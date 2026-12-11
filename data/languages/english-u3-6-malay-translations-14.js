@@ -1,0 +1,2226 @@
+/* U3.6 tranche 14 English-to-Malay translation overlay. AI-assisted Malaysian Standard Malay drafts; review pending. */
+(() => { window.SWIFT_DICTIONARY_MS_TRANSLATIONS ||= {schemaVersion:1,targetLanguage:"ms",status:"machine_assisted_draft",reviewerId:null,provenance:"U3.6 AI-assisted Malaysian Standard Malay translation draft; language review pending.",languages:{}}; const root=window.SWIFT_DICTIONARY_MS_TRANSLATIONS; root.languages ||= {}; root.languages.en ||= {}; Object.assign(root.languages.en,{
+  "employment": {
+    "entryId": "u36.en.dictionary.employment",
+    "headwordMs": "pekerjaan; penggajian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.employment.sense.1",
+        "definitionMs": "Keadaan seseorang mempunyai pekerjaan bergaji atau tindakan memberikan pekerjaan kepada seseorang.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara pekerjaan; penggajian mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan pekerjaan; penggajian semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "executive": {
+    "entryId": "u36.en.dictionary.executive",
+    "headwordMs": "eksekutif; pegawai kanan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.executive.sense.1",
+        "definitionMs": "Individu yang memegang tanggungjawab kanan untuk mengurus organisasi atau bahagiannya.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Ketua eksekutif membentangkan laporan tahunan.",
+          "Beberapa orang eksekutif menghadiri mesyuarat serantau."
+        ]
+      }
+    ]
+  },
+  "funding": {
+    "entryId": "u36.en.dictionary.funding",
+    "headwordMs": "pembiayaan; dana",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.funding.sense.1",
+        "definitionMs": "Wang yang disediakan untuk tujuan, projek atau organisasi tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara pembiayaan; dana mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan pembiayaan; dana semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "income": {
+    "entryId": "u36.en.dictionary.income",
+    "headwordMs": "pendapatan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.income.sense.1",
+        "definitionMs": "Wang yang diterima secara tetap daripada pekerjaan, perniagaan, pelaburan atau sumber lain.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara pendapatan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan pendapatan semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "leadership": {
+    "entryId": "u36.en.dictionary.leadership",
+    "headwordMs": "kepimpinan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.leadership.sense.1",
+        "definitionMs": "Keupayaan membimbing, mengurus atau mempengaruhi sesebuah kumpulan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara kepimpinan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan kepimpinan semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "membership": {
+    "entryId": "u36.en.dictionary.membership",
+    "headwordMs": "keahlian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.membership.sense.1",
+        "definitionMs": "Keadaan menjadi ahli sesebuah kumpulan atau organisasi, atau semua ahlinya.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara keahlian mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan keahlian semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "negotiation": {
+    "entryId": "u36.en.dictionary.negotiation",
+    "headwordMs": "rundingan; perundingan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.negotiation.sense.1",
+        "definitionMs": "Perbincangan yang bertujuan mencapai persetujuan antara individu atau kumpulan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara rundingan; perundingan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan rundingan; perundingan semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "organisation": {
+    "entryId": "u36.en.dictionary.organisation",
+    "headwordMs": "organisasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.organisation.sense.1",
+        "definitionMs": "Kumpulan yang ditubuhkan untuk mencapai tujuan bersama, atau cara sesuatu aktiviti disusun.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara organisasi mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan organisasi semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "partnership": {
+    "entryId": "u36.en.dictionary.partnership",
+    "headwordMs": "perkongsian; kerjasama",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.partnership.sense.1",
+        "definitionMs": "Hubungan apabila individu atau organisasi bekerjasama untuk mencapai matlamat bersama.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara perkongsian; kerjasama mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan perkongsian; kerjasama semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "procedure": {
+    "entryId": "u36.en.dictionary.procedure",
+    "headwordMs": "prosedur; tatacara",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.procedure.sense.1",
+        "definitionMs": "Cara yang telah ditetapkan untuk melaksanakan sesuatu tugas atau proses.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara prosedur; tatacara mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan prosedur; tatacara semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "recruitment": {
+    "entryId": "u36.en.dictionary.recruitment",
+    "headwordMs": "pengambilan pekerja; perekrutan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.recruitment.sense.1",
+        "definitionMs": "Proses mencari dan memilih individu untuk mengisi jawatan pekerjaan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara pengambilan pekerja; perekrutan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan pengambilan pekerja; perekrutan semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "responsibility": {
+    "entryId": "u36.en.dictionary.responsibility",
+    "headwordMs": "tanggungjawab",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.responsibility.sense.1",
+        "definitionMs": "Kewajipan untuk mengurus sesuatu atau menjaga seseorang atau sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara tanggungjawab mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan tanggungjawab semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "secretary": {
+    "entryId": "u36.en.dictionary.secretary",
+    "headwordMs": "setiausaha; kerani pentadbiran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.secretary.sense.1",
+        "definitionMs": "Individu yang menjalankan tugas pentadbiran, penyimpanan rekod atau surat-menyurat.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Setiausaha itu mengatur mesyuarat dan mengedarkan agenda.",
+          "Sila serahkan borang yang telah lengkap kepada setiausaha jabatan."
+        ]
+      }
+    ]
+  },
+  "supervisor": {
+    "entryId": "u36.en.dictionary.supervisor",
+    "headwordMs": "penyelia",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.supervisor.sense.1",
+        "definitionMs": "Individu yang menyelia kerja atau aktiviti orang lain.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Penyelia menyemak kerja pasukan sebelum meluluskannya.",
+          "Tanya penyelia anda jika memerlukan bantuan tentang prosedur itu."
+        ]
+      }
+    ]
+  },
+  "teamwork": {
+    "entryId": "u36.en.dictionary.teamwork",
+    "headwordMs": "kerja berpasukan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.teamwork.sense.1",
+        "definitionMs": "Aktiviti bekerjasama secara berkesan dengan orang lain sebagai satu pasukan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara kerja berpasukan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan kerja berpasukan semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "workforce": {
+    "entryId": "u36.en.dictionary.workforce",
+    "headwordMs": "tenaga kerja",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.workforce.sense.1",
+        "definitionMs": "Semua individu yang bekerja untuk organisasi atau dalam bidang tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menerangkan cara tenaga kerja mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan tenaga kerja semasa mesyuarat perancangan."
+        ]
+      }
+    ]
+  },
+  "abstract": {
+    "entryId": "u36.en.dictionary.abstract",
+    "headwordMs": "abstrak; ringkasan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.abstract.sense.1",
+        "definitionMs": "Ringkasan pendek tentang perkara utama dalam laporan, artikel atau kertas akademik.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Abstrak itu merumuskan tujuan dan dapatan utama kajian.",
+          "Baca abstrak sebelum memutuskan sama ada hendak meneliti keseluruhan kertas itu."
+        ]
+      }
+    ]
+  },
+  "citation": {
+    "entryId": "u36.en.dictionary.citation",
+    "headwordMs": "petikan; sitasi; rujukan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.citation.sense.1",
+        "definitionMs": "Rujukan yang mengenal pasti sumber maklumat atau kata-kata yang digunakan dalam sesuatu karya.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Sertakan rujukan setiap kali anda menggunakan maklumat daripada sumber lain.",
+          "Pensyarah menunjukkan cara memformat sitasi dengan betul kepada para pelajar."
+        ]
+      }
+    ]
+  },
+  "classification": {
+    "entryId": "u36.en.dictionary.classification",
+    "headwordMs": "pengelasan; klasifikasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.classification.sense.1",
+        "definitionMs": "Proses menyusun sesuatu ke dalam kumpulan berdasarkan ciri yang sama.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan pengelasan; klasifikasi melalui contoh praktikal.",
+          "Pelajar menggunakan pengelasan; klasifikasi untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "clue": {
+    "entryId": "u36.en.dictionary.clue",
+    "headwordMs": "petunjuk; klu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.clue.sense.1",
+        "definitionMs": "Maklumat yang membantu seseorang menemui jawapan atau menyelesaikan masalah.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Petunjuk terakhir membantu pasukan menyelesaikan teka-teki itu.",
+          "Penyiasat menemui petunjuk penting berhampiran pintu masuk."
+        ]
+      }
+    ]
+  },
+  "coherence": {
+    "entryId": "u36.en.dictionary.coherence",
+    "headwordMs": "koheren; kesinambungan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.coherence.sense.1",
+        "definitionMs": "Sifat sesuatu yang tersusun secara logik, jelas dan saling berkaitan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan koheren; kesinambungan melalui contoh praktikal.",
+          "Pelajar menggunakan koheren; kesinambungan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "entryId": "u36.en.dictionary.comparison",
+    "headwordMs": "perbandingan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.comparison.sense.1",
+        "definitionMs": "Tindakan meneliti dua perkara atau lebih untuk mengenal pasti persamaan dan perbezaan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan perbandingan melalui contoh praktikal.",
+          "Pelajar menggunakan perbandingan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "competence": {
+    "entryId": "u36.en.dictionary.competence",
+    "headwordMs": "kecekapan; kompetensi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.competence.sense.1",
+        "definitionMs": "Keupayaan melakukan sesuatu dengan berjaya atau mengikut tahap yang boleh diterima.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan kecekapan; kompetensi melalui contoh praktikal.",
+          "Pelajar menggunakan kecekapan; kompetensi untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "complexity": {
+    "entryId": "u36.en.dictionary.complexity",
+    "headwordMs": "kerumitan; kompleksiti",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.complexity.sense.1",
+        "definitionMs": "Keadaan yang mempunyai banyak bahagian saling berkaitan atau sukar difahami.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan kerumitan; kompleksiti melalui contoh praktikal.",
+          "Pelajar menggunakan kerumitan; kompleksiti untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "confirmation": {
+    "entryId": "u36.en.dictionary.confirmation",
+    "headwordMs": "pengesahan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.confirmation.sense.1",
+        "definitionMs": "Pernyataan atau tindakan yang menunjukkan sesuatu itu benar, dipersetujui atau telah diatur.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan pengesahan melalui contoh praktikal.",
+          "Pelajar menggunakan pengesahan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "consideration": {
+    "entryId": "u36.en.dictionary.consideration",
+    "headwordMs": "pertimbangan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.consideration.sense.1",
+        "definitionMs": "Pemikiran yang teliti tentang sesuatu sebelum membuat keputusan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan pertimbangan melalui contoh praktikal.",
+          "Pelajar menggunakan pertimbangan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "constraint": {
+    "entryId": "u36.en.dictionary.constraint",
+    "headwordMs": "kekangan; batasan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.constraint.sense.1",
+        "definitionMs": "Had atau sekatan yang mengehadkan perkara yang boleh dilakukan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan kekangan; batasan melalui contoh praktikal.",
+          "Pelajar menggunakan kekangan; batasan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "creativity": {
+    "entryId": "u36.en.dictionary.creativity",
+    "headwordMs": "kreativiti; daya cipta",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.creativity.sense.1",
+        "definitionMs": "Keupayaan menghasilkan idea asli atau menggunakan imaginasi untuk mencipta sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan kreativiti; daya cipta melalui contoh praktikal.",
+          "Pelajar menggunakan kreativiti; daya cipta untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "description": {
+    "entryId": "u36.en.dictionary.description",
+    "headwordMs": "penerangan; huraian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.description.sense.1",
+        "definitionMs": "Pernyataan yang menerangkan rupa, sifat atau keadaan seseorang atau sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan penerangan; huraian melalui contoh praktikal.",
+          "Pelajar menggunakan penerangan; huraian untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "determination": {
+    "entryId": "u36.en.dictionary.determination",
+    "headwordMs": "keazaman; ketetapan hati",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.determination.sense.1",
+        "definitionMs": "Sifat terus berusaha mencapai matlamat walaupun menghadapi kesukaran.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan keazaman; ketetapan hati melalui contoh praktikal.",
+          "Pelajar menggunakan keazaman; ketetapan hati untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "emphasis": {
+    "entryId": "u36.en.dictionary.emphasis",
+    "headwordMs": "penekanan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.emphasis.sense.1",
+        "definitionMs": "Kepentingan atau perhatian khusus yang diberikan kepada perkara atau idea tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan penekanan melalui contoh praktikal.",
+          "Pelajar menggunakan penekanan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "evaluation": {
+    "entryId": "u36.en.dictionary.evaluation",
+    "headwordMs": "penilaian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.evaluation.sense.1",
+        "definitionMs": "Pertimbangan tentang mutu, nilai atau keberkesanan sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan penilaian melalui contoh praktikal.",
+          "Pelajar menggunakan penilaian untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "examination": {
+    "entryId": "u36.en.dictionary.examination",
+    "headwordMs": "pemeriksaan; peperiksaan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.examination.sense.1",
+        "definitionMs": "Pemeriksaan atau kajian yang teliti, atau ujian rasmi untuk menilai pengetahuan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan pemeriksaan; peperiksaan melalui contoh praktikal.",
+          "Pelajar menggunakan pemeriksaan; peperiksaan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "exception": {
+    "entryId": "u36.en.dictionary.exception",
+    "headwordMs": "pengecualian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.exception.sense.1",
+        "definitionMs": "Individu atau perkara yang tidak mengikut peraturan atau corak umum.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan pengecualian melalui contoh praktikal.",
+          "Pelajar menggunakan pengecualian untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "expectation": {
+    "entryId": "u36.en.dictionary.expectation",
+    "headwordMs": "jangkaan; harapan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.expectation.sense.1",
+        "definitionMs": "Kepercayaan tentang perkara yang mungkin berlaku atau hasil yang patut dicapai.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan jangkaan; harapan melalui contoh praktikal.",
+          "Pelajar menggunakan jangkaan; harapan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "expertise": {
+    "entryId": "u36.en.dictionary.expertise",
+    "headwordMs": "kepakaran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.expertise.sense.1",
+        "definitionMs": "Tahap pengetahuan atau kemahiran khusus yang tinggi dalam sesuatu bidang.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan kepakaran melalui contoh praktikal.",
+          "Pelajar menggunakan kepakaran untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "extent": {
+    "entryId": "u36.en.dictionary.extent",
+    "headwordMs": "tahap; keluasan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.extent.sense.1",
+        "definitionMs": "Saiz, darjah atau lingkungan sesuatu perkara.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan tahap; keluasan melalui contoh praktikal.",
+          "Pelajar menggunakan tahap; keluasan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "foundation": {
+    "entryId": "u36.en.dictionary.foundation",
+    "headwordMs": "asas; dasar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.foundation.sense.1",
+        "definitionMs": "Idea, fakta atau struktur asas yang menjadi landasan kepada sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan asas; dasar melalui contoh praktikal.",
+          "Pelajar menggunakan asas; dasar untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "illustration": {
+    "entryId": "u36.en.dictionary.illustration",
+    "headwordMs": "ilustrasi; contoh penerangan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.illustration.sense.1",
+        "definitionMs": "Gambar atau contoh yang digunakan untuk menerangkan atau menghiasi sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan ilustrasi; contoh penerangan melalui contoh praktikal.",
+          "Pelajar menggunakan ilustrasi; contoh penerangan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "implication": {
+    "entryId": "u36.en.dictionary.implication",
+    "headwordMs": "implikasi; kesan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.implication.sense.1",
+        "definitionMs": "Kesan atau akibat yang mungkin timbul daripada tindakan, keputusan atau pernyataan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan implikasi; kesan melalui contoh praktikal.",
+          "Pelajar menggunakan implikasi; kesan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "impression": {
+    "entryId": "u36.en.dictionary.impression",
+    "headwordMs": "tanggapan; kesan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.impression.sense.1",
+        "definitionMs": "Idea atau perasaan tentang seseorang atau sesuatu yang terbentuk melalui pengalaman.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan tanggapan; kesan melalui contoh praktikal.",
+          "Pelajar menggunakan tanggapan; kesan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "indication": {
+    "entryId": "u36.en.dictionary.indication",
+    "headwordMs": "petunjuk; tanda",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.indication.sense.1",
+        "definitionMs": "Tanda atau bukti yang menunjukkan sesuatu mungkin benar atau akan berlaku.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan petunjuk; tanda melalui contoh praktikal.",
+          "Pelajar menggunakan petunjuk; tanda untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "inference": {
+    "entryId": "u36.en.dictionary.inference",
+    "headwordMs": "inferens; kesimpulan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inference.sense.1",
+        "definitionMs": "Kesimpulan yang dibuat berdasarkan bukti dan penaakulan, bukan pernyataan langsung.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan inferens; kesimpulan melalui contoh praktikal.",
+          "Pelajar menggunakan inferens; kesimpulan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "innovation": {
+    "entryId": "u36.en.dictionary.innovation",
+    "headwordMs": "inovasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.innovation.sense.1",
+        "definitionMs": "Idea, kaedah atau produk baharu, atau proses memperkenalkannya.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan inovasi melalui contoh praktikal.",
+          "Pelajar menggunakan inovasi untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "intention": {
+    "entryId": "u36.en.dictionary.intention",
+    "headwordMs": "niat; tujuan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.intention.sense.1",
+        "definitionMs": "Rancangan atau tujuan untuk melakukan sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan niat; tujuan melalui contoh praktikal.",
+          "Pelajar menggunakan niat; tujuan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "entryId": "u36.en.dictionary.interaction",
+    "headwordMs": "interaksi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.interaction.sense.1",
+        "definitionMs": "Komunikasi atau aktiviti antara dua pihak atau lebih.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan interaksi melalui contoh praktikal.",
+          "Pelajar menggunakan interaksi untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "investigation": {
+    "entryId": "u36.en.dictionary.investigation",
+    "headwordMs": "penyiasatan; kajian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.investigation.sense.1",
+        "definitionMs": "Pemeriksaan yang teliti untuk menemukan fakta atau mengetahui perkara yang berlaku.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan penyiasatan; kajian melalui contoh praktikal.",
+          "Pelajar menggunakan penyiasatan; kajian untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "judgement": {
+    "entryId": "u36.en.dictionary.judgement",
+    "headwordMs": "pertimbangan; penghakiman",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.judgement.sense.1",
+        "definitionMs": "Keupayaan membuat keputusan yang munasabah atau pendapat yang dibentuk selepas menilai bukti.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan pertimbangan; penghakiman melalui contoh praktikal.",
+          "Pelajar menggunakan pertimbangan; penghakiman untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "justification": {
+    "entryId": "u36.en.dictionary.justification",
+    "headwordMs": "justifikasi; alasan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.justification.sense.1",
+        "definitionMs": "Sebab atau penjelasan yang menunjukkan sesuatu tindakan atau keputusan itu munasabah.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan justifikasi; alasan melalui contoh praktikal.",
+          "Pelajar menggunakan justifikasi; alasan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "logic": {
+    "entryId": "u36.en.dictionary.logic",
+    "headwordMs": "logik; penaakulan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.logic.sense.1",
+        "definitionMs": "Kaedah berfikir berdasarkan prinsip yang jelas dan konsisten.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan logik; penaakulan melalui contoh praktikal.",
+          "Pelajar menggunakan logik; penaakulan untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "measurement": {
+    "entryId": "u36.en.dictionary.measurement",
+    "headwordMs": "pengukuran; ukuran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.measurement.sense.1",
+        "definitionMs": "Tindakan atau hasil menentukan saiz, jumlah atau tahap sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan pengukuran; ukuran melalui contoh praktikal.",
+          "Pelajar menggunakan pengukuran; ukuran untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "principle": {
+    "entryId": "u36.en.dictionary.principle",
+    "headwordMs": "prinsip",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.principle.sense.1",
+        "definitionMs": "Peraturan, kepercayaan atau idea asas yang membimbing tingkah laku atau keputusan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan prinsip melalui contoh praktikal.",
+          "Pelajar menggunakan prinsip untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "proof": {
+    "entryId": "u36.en.dictionary.proof",
+    "headwordMs": "bukti",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.proof.sense.1",
+        "definitionMs": "Bukti atau maklumat yang menunjukkan sesuatu itu benar.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan bukti melalui contoh praktikal.",
+          "Pelajar menggunakan bukti untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "proposal": {
+    "entryId": "u36.en.dictionary.proposal",
+    "headwordMs": "cadangan; usul",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.proposal.sense.1",
+        "definitionMs": "Rancangan atau saranan rasmi yang dikemukakan untuk dipertimbangkan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan cadangan; usul melalui contoh praktikal.",
+          "Pelajar menggunakan cadangan; usul untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "technique": {
+    "entryId": "u36.en.dictionary.technique",
+    "headwordMs": "teknik; kaedah",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.technique.sense.1",
+        "definitionMs": "Cara tertentu untuk melakukan sesuatu, khususnya yang memerlukan kemahiran.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan teknik; kaedah melalui contoh praktikal.",
+          "Pelajar menggunakan teknik; kaedah untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "theory": {
+    "entryId": "u36.en.dictionary.theory",
+    "headwordMs": "teori",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.theory.sense.1",
+        "definitionMs": "Kumpulan idea yang bertujuan menerangkan sesuatu, khususnya dalam bidang sains.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan teori melalui contoh praktikal.",
+          "Pelajar menggunakan teori untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "thesis": {
+    "entryId": "u36.en.dictionary.thesis",
+    "headwordMs": "tesis; disertasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.thesis.sense.1",
+        "definitionMs": "Penulisan akademik yang panjang berdasarkan penyelidikan asli.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan tesis; disertasi melalui contoh praktikal.",
+          "Pelajar menggunakan tesis; disertasi untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "trend": {
+    "entryId": "u36.en.dictionary.trend",
+    "headwordMs": "trend; aliran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.trend.sense.1",
+        "definitionMs": "Arah umum perubahan atau perkembangan sesuatu perkara.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pensyarah memperkenalkan trend; aliran melalui contoh praktikal.",
+          "Pelajar menggunakan trend; aliran untuk mengukuhkan analisis mereka."
+        ]
+      }
+    ]
+  },
+  "accommodation": {
+    "entryId": "u36.en.dictionary.accommodation",
+    "headwordMs": "penginapan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.accommodation.sense.1",
+        "definitionMs": "Tempat seseorang boleh tinggal, khususnya semasa melancong.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kami menempah penginapan berhampiran stesen kereta api.",
+          "Laman web pelancongan itu menyenaraikan penginapan mampu milik di kawasan tersebut."
+        ]
+      }
+    ]
+  },
+  "campsite": {
+    "entryId": "u36.en.dictionary.campsite",
+    "headwordMs": "tapak perkhemahan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.campsite.sense.1",
+        "definitionMs": "Tempat untuk mendirikan khemah atau meletakkan kenderaan perkhemahan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Tapak perkhemahan itu mempunyai tandas yang bersih dan ruang memasak bersama.",
+          "Kami tiba di tapak perkhemahan sebelum matahari terbenam."
+        ]
+      }
+    ]
+  },
+  "cathedral": {
+    "entryId": "u36.en.dictionary.cathedral",
+    "headwordMs": "katedral",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.cathedral.sense.1",
+        "definitionMs": "Gereja utama bagi kawasan pentadbiran seorang uskup.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Katedral lama itu merupakan salah satu mercu tanda paling terkenal di bandar tersebut.",
+          "Para pengunjung mengagumi tingkap kaca berwarna di dalam katedral itu."
+        ]
+      }
+    ]
+  },
+  "cemetery": {
+    "entryId": "u36.en.dictionary.cemetery",
+    "headwordMs": "tanah perkuburan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.cemetery.sense.1",
+        "definitionMs": "Kawasan tanah yang digunakan untuk mengebumikan jenazah.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang tanah perkuburan.",
+          "Para pengembara menyemak tanah perkuburan sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "district": {
+    "entryId": "u36.en.dictionary.district",
+    "headwordMs": "daerah",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.district.sense.1",
+        "definitionMs": "Kawasan di bandar, kota atau negara yang mempunyai sempadan tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang daerah.",
+          "Para pengembara menyemak daerah sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "facility": {
+    "entryId": "u36.en.dictionary.facility",
+    "headwordMs": "kemudahan; fasiliti",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.facility.sense.1",
+        "definitionMs": "Bangunan, perkhidmatan atau peralatan yang disediakan untuk tujuan tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang kemudahan; fasiliti.",
+          "Para pengembara menyemak kemudahan; fasiliti sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "highway": {
+    "entryId": "u36.en.dictionary.highway",
+    "headwordMs": "lebuh raya",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.highway.sense.1",
+        "definitionMs": "Jalan raya utama yang menghubungkan pekan, bandar atau wilayah.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang lebuh raya.",
+          "Para pengembara menyemak lebuh raya sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "intersection": {
+    "entryId": "u36.en.dictionary.intersection",
+    "headwordMs": "persimpangan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.intersection.sense.1",
+        "definitionMs": "Tempat dua atau lebih jalan atau garisan bertemu atau bersilang.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang persimpangan.",
+          "Para pengembara menyemak persimpangan sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "landmark": {
+    "entryId": "u36.en.dictionary.landmark",
+    "headwordMs": "mercu tanda",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.landmark.sense.1",
+        "definitionMs": "Bangunan, ciri atau tempat terkenal yang mudah dikenal pasti.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang mercu tanda.",
+          "Para pengembara menyemak mercu tanda sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "landscape": {
+    "entryId": "u36.en.dictionary.landscape",
+    "headwordMs": "landskap; pemandangan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.landscape.sense.1",
+        "definitionMs": "Ciri yang kelihatan pada sesuatu kawasan tanah, khususnya pemandangan semula jadinya.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang landskap; pemandangan.",
+          "Para pengembara menyemak landskap; pemandangan sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "pavement": {
+    "entryId": "u36.en.dictionary.pavement",
+    "headwordMs": "kaki lima; laluan pejalan kaki",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.pavement.sense.1",
+        "definitionMs": "Permukaan keras di tepi jalan yang disediakan untuk pejalan kaki.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang kaki lima; laluan pejalan kaki.",
+          "Para pengembara menyemak kaki lima; laluan pejalan kaki sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "peninsula": {
+    "entryId": "u36.en.dictionary.peninsula",
+    "headwordMs": "semenanjung",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.peninsula.sense.1",
+        "definitionMs": "Kawasan daratan yang hampir dikelilingi air tetapi masih bersambung dengan daratan yang lebih besar.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang semenanjung.",
+          "Para pengembara menyemak semenanjung sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "province": {
+    "entryId": "u36.en.dictionary.province",
+    "headwordMs": "wilayah; provinsi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.province.sense.1",
+        "definitionMs": "Kawasan pentadbiran utama dalam sesebuah negara.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang wilayah; provinsi.",
+          "Para pengembara menyemak wilayah; provinsi sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "railway": {
+    "entryId": "u36.en.dictionary.railway",
+    "headwordMs": "landasan kereta api; sistem kereta api",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.railway.sense.1",
+        "definitionMs": "Sistem landasan dan kereta api yang digunakan untuk mengangkut penumpang atau barangan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang landasan kereta api; sistem kereta api.",
+          "Para pengembara menyemak landasan kereta api; sistem kereta api sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "residence": {
+    "entryId": "u36.en.dictionary.residence",
+    "headwordMs": "kediaman",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.residence.sense.1",
+        "definitionMs": "Tempat seseorang tinggal, khususnya rumah atau kediaman rasmi.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang kediaman.",
+          "Para pengembara menyemak kediaman sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "route": {
+    "entryId": "u36.en.dictionary.route",
+    "headwordMs": "laluan; rute",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.route.sense.1",
+        "definitionMs": "Jalan atau arah yang diambil untuk sampai ke destinasi.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang laluan; rute.",
+          "Para pengembara menyemak laluan; rute sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "suburb": {
+    "entryId": "u36.en.dictionary.suburb",
+    "headwordMs": "pinggir bandar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.suburb.sense.1",
+        "definitionMs": "Kawasan kediaman di pinggir sesebuah pekan atau bandar.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang pinggir bandar.",
+          "Para pengembara menyemak pinggir bandar sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "terminal": {
+    "entryId": "u36.en.dictionary.terminal",
+    "headwordMs": "terminal; stesen akhir",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.terminal.sense.1",
+        "definitionMs": "Bangunan atau kawasan tempat penumpang memulakan atau mengakhiri perjalanan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang terminal; stesen akhir.",
+          "Para pengembara menyemak terminal; stesen akhir sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "territory": {
+    "entryId": "u36.en.dictionary.territory",
+    "headwordMs": "wilayah; jajahan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.territory.sense.1",
+        "definitionMs": "Kawasan daratan di bawah kawalan negara atau pihak berkuasa tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang wilayah; jajahan.",
+          "Para pengembara menyemak wilayah; jajahan sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "tunnel": {
+    "entryId": "u36.en.dictionary.tunnel",
+    "headwordMs": "terowong",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.tunnel.sense.1",
+        "definitionMs": "Laluan bawah tanah atau tertutup yang menembusi bukit, gunung atau halangan lain.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang terowong.",
+          "Para pengembara menyemak terowong sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "venue": {
+    "entryId": "u36.en.dictionary.venue",
+    "headwordMs": "tempat acara; lokasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.venue.sense.1",
+        "definitionMs": "Tempat sesuatu acara atau aktiviti diadakan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memberikan maklumat berguna tentang tempat acara; lokasi.",
+          "Para pengembara menyemak tempat acara; lokasi sebelum meneruskan perjalanan."
+        ]
+      }
+    ]
+  },
+  "bacteria": {
+    "entryId": "u36.en.dictionary.bacteria",
+    "headwordMs": "bakteria",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.bacteria.sense.1",
+        "definitionMs": "Organisma hidup yang sangat kecil; sesetengahnya menyebabkan penyakit manakala yang lain bermanfaat.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur bakteria di beberapa lokasi.",
+          "Kajian itu meneliti perubahan bakteria dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "continent": {
+    "entryId": "u36.en.dictionary.continent",
+    "headwordMs": "benua",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.continent.sense.1",
+        "definitionMs": "Salah satu kawasan daratan luas yang utama di dunia.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur benua di beberapa lokasi.",
+          "Kajian itu meneliti perubahan benua dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "current": {
+    "entryId": "u36.en.dictionary.current",
+    "headwordMs": "arus",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.current.sense.1",
+        "definitionMs": "Pergerakan air, udara atau elektrik yang berterusan ke arah tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur arus di beberapa lokasi.",
+          "Kajian itu meneliti perubahan arus dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "erosion": {
+    "entryId": "u36.en.dictionary.erosion",
+    "headwordMs": "hakisan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.erosion.sense.1",
+        "definitionMs": "Proses tanah, batuan atau permukaan bumi terhakis secara beransur-ansur oleh air, angin atau daya lain.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur hakisan di beberapa lokasi.",
+          "Kajian itu meneliti perubahan hakisan dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "extinction": {
+    "entryId": "u36.en.dictionary.extinction",
+    "headwordMs": "kepupusan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.extinction.sense.1",
+        "definitionMs": "Keadaan apabila sesuatu spesies tidak lagi mempunyai anggota yang masih hidup.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur kepupusan di beberapa lokasi.",
+          "Kajian itu meneliti perubahan kepupusan dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "fossil": {
+    "entryId": "u36.en.dictionary.fossil",
+    "headwordMs": "fosil",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fossil.sense.1",
+        "definitionMs": "Sisa atau kesan organisma purba yang terpelihara.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur fosil di beberapa lokasi.",
+          "Kajian itu meneliti perubahan fosil dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "humidity": {
+    "entryId": "u36.en.dictionary.humidity",
+    "headwordMs": "kelembapan udara",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.humidity.sense.1",
+        "definitionMs": "Jumlah wap air yang terdapat di dalam udara.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur kelembapan udara di beberapa lokasi.",
+          "Kajian itu meneliti perubahan kelembapan udara dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "irrigation": {
+    "entryId": "u36.en.dictionary.irrigation",
+    "headwordMs": "pengairan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.irrigation.sense.1",
+        "definitionMs": "Pembekalan air secara buatan ke kawasan tanah atau tanaman.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur pengairan di beberapa lokasi.",
+          "Kajian itu meneliti perubahan pengairan dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "mammal": {
+    "entryId": "u36.en.dictionary.mammal",
+    "headwordMs": "mamalia",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.mammal.sense.1",
+        "definitionMs": "Haiwan yang menyusukan anaknya dan biasanya mempunyai rambut atau bulu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur mamalia di beberapa lokasi.",
+          "Kajian itu meneliti perubahan mamalia dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "microorganism": {
+    "entryId": "u36.en.dictionary.microorganism",
+    "headwordMs": "mikroorganisma",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.microorganism.sense.1",
+        "definitionMs": "Organisma hidup yang terlalu kecil untuk dilihat dengan jelas tanpa mikroskop.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur mikroorganisma di beberapa lokasi.",
+          "Kajian itu meneliti perubahan mikroorganisma dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "molecule": {
+    "entryId": "u36.en.dictionary.molecule",
+    "headwordMs": "molekul",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.molecule.sense.1",
+        "definitionMs": "Unit terkecil sesuatu bahan yang masih mengekalkan sifat kimianya.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur molekul di beberapa lokasi.",
+          "Kajian itu meneliti perubahan molekul dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "nutrient": {
+    "entryId": "u36.en.dictionary.nutrient",
+    "headwordMs": "nutrien; zat makanan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.nutrient.sense.1",
+        "definitionMs": "Bahan yang diperlukan oleh hidupan untuk membesar dan kekal sihat.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur nutrien; zat makanan di beberapa lokasi.",
+          "Kajian itu meneliti perubahan nutrien; zat makanan dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "organism": {
+    "entryId": "u36.en.dictionary.organism",
+    "headwordMs": "organisma",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.organism.sense.1",
+        "definitionMs": "Satu hidupan individu seperti haiwan, tumbuhan atau mikroorganisma.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur organisma di beberapa lokasi.",
+          "Kajian itu meneliti perubahan organisma dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "oxygen": {
+    "entryId": "u36.en.dictionary.oxygen",
+    "headwordMs": "oksigen",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.oxygen.sense.1",
+        "definitionMs": "Gas tidak berwarna yang diperlukan oleh hidupan untuk pernafasan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur oksigen di beberapa lokasi.",
+          "Kajian itu meneliti perubahan oksigen dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "particle": {
+    "entryId": "u36.en.dictionary.particle",
+    "headwordMs": "zarah",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.particle.sense.1",
+        "definitionMs": "Bahagian atau unit jirim yang sangat kecil.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur zarah di beberapa lokasi.",
+          "Kajian itu meneliti perubahan zarah dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "precipitation": {
+    "entryId": "u36.en.dictionary.precipitation",
+    "headwordMs": "kerpasan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.precipitation.sense.1",
+        "definitionMs": "Air yang turun daripada awan dalam bentuk hujan, salji, hujan beku atau hujan batu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur kerpasan di beberapa lokasi.",
+          "Kajian itu meneliti perubahan kerpasan dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "pressure": {
+    "entryId": "u36.en.dictionary.pressure",
+    "headwordMs": "tekanan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.pressure.sense.1",
+        "definitionMs": "Daya yang dikenakan pada permukaan atau daya yang dihasilkan oleh bendalir atau gas.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur tekanan di beberapa lokasi.",
+          "Kajian itu meneliti perubahan tekanan dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "radiation": {
+    "entryId": "u36.en.dictionary.radiation",
+    "headwordMs": "sinaran; radiasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.radiation.sense.1",
+        "definitionMs": "Tenaga yang dipindahkan sebagai gelombang atau zarah melalui ruang atau jirim.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur sinaran; radiasi di beberapa lokasi.",
+          "Kajian itu meneliti perubahan sinaran; radiasi dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "rainfall": {
+    "entryId": "u36.en.dictionary.rainfall",
+    "headwordMs": "taburan hujan; jumlah hujan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.rainfall.sense.1",
+        "definitionMs": "Jumlah hujan yang turun di sesuatu kawasan dalam tempoh tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur taburan hujan; jumlah hujan di beberapa lokasi.",
+          "Kajian itu meneliti perubahan taburan hujan; jumlah hujan dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "species": {
+    "entryId": "u36.en.dictionary.species",
+    "headwordMs": "spesies",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.species.sense.1",
+        "definitionMs": "Kumpulan organisma hidup yang berkongsi ciri dan boleh membiak sesama sendiri.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur spesies di beberapa lokasi.",
+          "Kajian itu meneliti perubahan spesies dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "temperature": {
+    "entryId": "u36.en.dictionary.temperature",
+    "headwordMs": "suhu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.temperature.sense.1",
+        "definitionMs": "Ukuran tahap kepanasan atau kesejukan sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur suhu di beberapa lokasi.",
+          "Kajian itu meneliti perubahan suhu dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "tissue": {
+    "entryId": "u36.en.dictionary.tissue",
+    "headwordMs": "tisu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.tissue.sense.1",
+        "definitionMs": "Kumpulan sel yang serupa dan bekerjasama dalam organisma hidup.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur tisu di beberapa lokasi.",
+          "Kajian itu meneliti perubahan tisu dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "universe": {
+    "entryId": "u36.en.dictionary.universe",
+    "headwordMs": "alam semesta",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.universe.sense.1",
+        "definitionMs": "Keseluruhan ruang, masa, jirim dan tenaga.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur alam semesta di beberapa lokasi.",
+          "Kajian itu meneliti perubahan alam semesta dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "wildlife": {
+    "entryId": "u36.en.dictionary.wildlife",
+    "headwordMs": "hidupan liar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.wildlife.sense.1",
+        "definitionMs": "Haiwan dan tumbuhan yang hidup serta membesar dalam persekitaran semula jadi.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Para penyelidik mengukur hidupan liar di beberapa lokasi.",
+          "Kajian itu meneliti perubahan hidupan liar dari semasa ke semasa."
+        ]
+      }
+    ]
+  },
+  "database": {
+    "entryId": "u36.en.dictionary.database",
+    "headwordMs": "pangkalan data",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.database.sense.1",
+        "definitionMs": "Kumpulan maklumat tersusun yang boleh dicari dan dikemas kini.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pangkalan data itu menyimpan rekod pelanggan dengan selamat.",
+          "Pasukan itu mengemas kini pangkalan data selepas menyemak maklumat terkini."
+        ]
+      }
+    ]
+  },
+  "interface": {
+    "entryId": "u36.en.dictionary.interface",
+    "headwordMs": "antara muka",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.interface.sense.1",
+        "definitionMs": "Titik atau kaedah yang membolehkan seseorang atau sistem berinteraksi dengan pihak lain.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Antara muka yang dikemas kini memudahkan pengguna mencari tetapan.",
+          "Pengguna boleh menukar bahasa paparan melalui antara muka itu."
+        ]
+      }
+    ]
+  },
+  "processor": {
+    "entryId": "u36.en.dictionary.processor",
+    "headwordMs": "pemproses",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.processor.sense.1",
+        "definitionMs": "Bahagian komputer yang melaksanakan arahan dan pengiraan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pemproses itu mengendalikan pengiraan yang rumit dengan pantas.",
+          "Pemproses yang lebih laju boleh meningkatkan prestasi komputer."
+        ]
+      }
+    ]
+  },
+  "storage": {
+    "entryId": "u36.en.dictionary.storage",
+    "headwordMs": "storan; penyimpanan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.storage.sense.1",
+        "definitionMs": "Tindakan atau kaedah menyimpan maklumat atau objek untuk kegunaan kemudian.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Storan awan membolehkan pengguna mengakses fail daripada peranti yang berbeza.",
+          "Peranti itu mempunyai ruang storan yang mencukupi untuk foto dan dokumen."
+        ]
+      }
+    ]
+  },
+  "streaming": {
+    "entryId": "u36.en.dictionary.streaming",
+    "headwordMs": "penstriman",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.streaming.sense.1",
+        "definitionMs": "Penghantaran audio atau video secara berterusan melalui internet semasa dimainkan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Penstriman membolehkan penonton menyaksikan acara itu secara langsung dalam talian.",
+          "Sambungan yang stabil penting untuk penstriman video yang lancar."
+        ]
+      }
+    ]
+  },
+  "broadcast": {
+    "entryId": "u36.en.dictionary.broadcast",
+    "headwordMs": "siaran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.broadcast.sense.1",
+        "definitionMs": "Program atau mesej yang disampaikan kepada orang ramai melalui radio, televisyen atau internet.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Siaran radio itu sampai kepada pendengar di seluruh wilayah.",
+          "Stesen itu membatalkan siaran tersebut kerana masalah teknikal."
+        ]
+      }
+    ]
+  },
+  "content": {
+    "entryId": "u36.en.dictionary.content",
+    "headwordMs": "kandungan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.content.sense.1",
+        "definitionMs": "Maklumat, bahan atau idea yang terdapat dalam buku, laman web atau medium lain.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laman web itu menerbitkan kandungan pendidikan baharu setiap minggu.",
+          "Semak kandungan dengan teliti sebelum berkongsi halaman tersebut."
+        ]
+      }
+    ]
+  },
+  "editor": {
+    "entryId": "u36.en.dictionary.editor",
+    "headwordMs": "editor; penyunting",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.editor.sense.1",
+        "definitionMs": "Individu yang menyemak, membetulkan dan menyediakan bahan untuk diterbitkan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Editor itu menyemak artikel sebelum diterbitkan.",
+          "Editor yang berpengalaman membantu meningkatkan kejelasan laporan itu."
+        ]
+      }
+    ]
+  },
+  "headline": {
+    "entryId": "u36.en.dictionary.headline",
+    "headwordMs": "tajuk utama",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.headline.sense.1",
+        "definitionMs": "Tajuk laporan berita atau artikel yang dicetak dengan tulisan besar.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Tajuk utama itu merumuskan berita yang paling penting.",
+          "Editor mengubah tajuk utama supaya artikel itu lebih jelas."
+        ]
+      }
+    ]
+  },
+  "journalist": {
+    "entryId": "u36.en.dictionary.journalist",
+    "headwordMs": "wartawan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.journalist.sense.1",
+        "definitionMs": "Individu yang menyelidik dan melaporkan berita atau peristiwa semasa.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Wartawan itu menemu bual penduduk tentang dasar baharu tersebut.",
+          "Wartawan perlu mengesahkan maklumat sebelum menerbitkan laporan."
+        ]
+      }
+    ]
+  },
+  "media": {
+    "entryId": "u36.en.dictionary.media",
+    "headwordMs": "media",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.media.sense.1",
+        "definitionMs": "Saluran utama untuk menyampaikan maklumat kepada orang ramai.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Media melaporkan pilihan raya itu sepanjang hari.",
+          "Organisasi tersebut menggunakan media sosial untuk berkongsi perkembangan kepada orang ramai."
+        ]
+      }
+    ]
+  },
+  "podcast": {
+    "entryId": "u36.en.dictionary.podcast",
+    "headwordMs": "podcast; siar audio",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.podcast.sense.1",
+        "definitionMs": "Program audio atau video digital yang disediakan dalam talian, lazimnya meng分 episod.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Dia mendengar podcast sains semasa perjalanan ulang-aliknya.",
+          "Podcast baharu itu menampilkan temu bual dengan artis tempatan."
+        ]
+      }
+    ]
+  },
+  "press": {
+    "entryId": "u36.en.dictionary.press",
+    "headwordMs": "akhbar; pihak media",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.press.sense.1",
+        "definitionMs": "Akhbar, majalah dan organisasi berita yang dianggap sebagai satu kumpulan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pihak media mengajukan soalan kepada menteri tentang keputusan itu.",
+          "Syarikat itu mengeluarkan kenyataan kepada pihak media."
+        ]
+      }
+    ]
+  },
+  "reporter": {
+    "entryId": "u36.en.dictionary.reporter",
+    "headwordMs": "pemberita; wartawan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.reporter.sense.1",
+        "definitionMs": "Individu yang mengumpulkan maklumat dan melaporkan berita untuk media.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pemberita itu mengesahkan butiran dengan dua orang saksi.",
+          "Wartawan tempatan membuat liputan tentang pembukaan perpustakaan baharu."
+        ]
+      }
+    ]
+  }
+}); })();
