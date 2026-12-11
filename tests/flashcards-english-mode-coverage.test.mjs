@@ -98,6 +98,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
  assert.equal(englishDeck.length,1341);
  assert.equal(malayDeck.filter(card=>card.exampleMsReviewed&&card.exampleMs).length,43);
  const counts={};
+ const expectedCounts={en:{word:1339,definition:1339,sentence:1333},zh:{word:1329,definition:1339,sentence:1333},ms:{word:1339,definition:1339,sentence:43}};
  for(const language of ["en","zh","ms"]){
   counts[language]={};
   const deck=language==="ms"?malayDeck:englishDeck;
@@ -114,6 +115,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
    if(language==="ms"&&mode==="sentence")assert.ok(pool.candidates.length>30,"Malay Sentence Recall should retain its reviewed eligible pool");
    else assert.ok(pool.candidates.length>1200,language+"/"+mode+" lost too much usable content");
    counts[language][mode]=pool.candidates.length;
+   assert.equal(pool.candidates.length,expectedCounts[language][mode],language+"/"+mode+" eligible pool count changed unexpectedly.");
   }
  }
  console.log("English Flashcard eligible unique-cue pools:",JSON.stringify(counts));
