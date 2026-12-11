@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "ms",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft pack: 134 original questions total (72 knowledge, 56 word-definition, 6 Malay translation-answer). Final batch 04 added 36 supported English-answer questions. Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from runtime import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft pack: 134 original questions total (72 knowledge, 56 word-definition, 6 Malay translation-answer). Final batch 04 added 34 supported English-answer questions (19 knowledge, 15 word-definition). Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from runtime import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-ms-k-001",
@@ -3486,8 +3486,8 @@
       "learning_objective_id": "countable-and-uncountable",
       "difficulty": "beginner",
       "question_type": "knowledge",
-      "prompt_learning": "Which sentence uses “advice” correctly?",
-      "prompt_translation": "Ayat manakah menggunakan “advice” dengan betul?",
+      "prompt_learning": "Which example treats “advice” as an uncountable noun?",
+      "prompt_translation": "Contoh manakah menggunakan “advice” sebagai kata nama tidak boleh dikira?",
       "options": [
         {
           "id": "a",
@@ -4370,8 +4370,8 @@
       "learning_objective_id": "u36-a-participle-clauses-core",
       "difficulty": "advanced",
       "question_type": "knowledge",
-      "prompt_learning": "Choose the sentence with a correctly attached participle clause.",
-      "prompt_translation": "Pilih ayat yang mempunyai klausa partisipel yang disambungkan dengan betul.",
+      "prompt_learning": "Which revision avoids a dangling participle in the report example?",
+      "prompt_translation": "Pembetulan manakah mengelakkan participle tergantung dalam contoh laporan?",
       "options": [
         {
           "id": "a",
