@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "u3.6.0-phase2-p9",
+  "contentVersion": "u3.6.0-phase2-p11",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
@@ -40,10 +40,14 @@
         "data/english-expansion-u3-6-batch-11.js",
         "data/languages/english-u3-6-malay-translations-11.js",
         "data/english-expansion-u3-6-batch-12.js",
-        "data/languages/english-u3-6-malay-translations-12.js"
+        "data/languages/english-u3-6-malay-translations-12.js",
+        "data/english-expansion-u3-6-batch-13.js",
+        "data/languages/english-u3-6-malay-translations-13.js",
+        "data/english-expansion-u3-6-batch-14.js",
+        "data/languages/english-u3-6-malay-translations-14.js"
       ],
-      "knownHeadwordCount": 1875,
-      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 559 U3.6 tranche records (25 each in tranches 01-09, 200 in tranche 10 and 109 in tranche 11 and 25 in tranche 12)"
+      "knownHeadwordCount": 2122,
+      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 806 U3.6 tranche records (25 each in tranches 01-09, 200 in tranche 10, 109 in tranche 11, 25 in tranche 12, 130 in tranche 13 and 117 in tranche 14)."
     },
     "lessons": {
       "files": [
