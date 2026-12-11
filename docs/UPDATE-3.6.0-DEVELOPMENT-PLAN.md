@@ -1,7 +1,9 @@
 # U3.6 — English Expansion Development Plan
 
+**Latest Phase 2 checkpoint — 2026-12-11:** The English Dictionary now contains **2,122 unique headwords** (810 baseline + 506 legacy expansion + 806 U3.6 additions). Tranche 14 added 117 fully translated entries; exact-head GitHub Actions run #144 passed both validators, 10/10 Node tests and 5/5 Chromium browser tests. Content remains AI-assisted draft pending independent language review. No PR, Staging preview, Supabase operation/migration, Production change, main merge or deployment was performed. The retained-catalogue example-translation backlog, British/American variety audit and later U3.6 phase gates remain open. See [tranche 14 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-14-implementation.md).
+
 **Planning opened:** 2026-12-10  
-**Status:** Phase 1 approved on 2026-12-10; Phase 2 English Dictionary foundation and expansion in progress  
+**Status:** Phase 1 approved; Phase 2 Dictionary target achieved at 2,122 unique headwords; retained-catalogue translation audit and remaining Phase 2 work in progress  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** current Production `main` after U3.5 release commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`
 
