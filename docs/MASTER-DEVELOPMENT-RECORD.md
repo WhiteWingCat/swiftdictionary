@@ -1,3 +1,13 @@
+## 2026-12-11 — U3.6 Phase 4 English Daily Learning targets reached and CI green (LATEST)
+
+- English Daily Learning baseline plus tranches 01–04 now reaches the approved minimum catalogue counts: **56 Topics / 50 Applications / 186 Discovery**; Revision remains adaptive.
+- Four new additive lazy-loaded tranche assets contain 28 Topics, 25 Applications and 93 Discovery records. All new Topic titles/bodies/examples and Discovery definitions/explanations/examples/tips/word classes include English, Simplified Chinese and Malaysian Standard Malay fields. Applications have two English assessment questions each, localized prompts/explanations and bounded answer indices.
+- Final runtime package version: `u3.6.0-phase4-dl4`; content-loader script cache-bust: `3.6.0-p15`. English manifest and package regression assert all target counts and all four tranche assets.
+- Static audit confirmed unique IDs across all four new tranches and required localization/answer fields. Corrected tranche 01 Malay Topic titles and Chinese Discovery explanation text after finding language mix-ups in its first pass.
+- Automated CI run **#228** for feature head `5adc42e8db5ee3012263f24be232770a2ae4421f` completed **successfully**. It passed permanent English Lessons tests, all four Daily Learning tranche tests, dictionary expansion validators, package/translation/search tests, and the Playwright English expansion browser suite (**6 passed**). Earlier failed runs were resolved: missing translated lesson prompts filled, stale manifest/cache-version assertions updated, and browser expected level counts raised to 24/24/24.
+- Independent human language review remains pending. Daily Learning activity rendering was not separately browser-tested in all three display languages; existing browser regression covered English permanent Lessons and dictionary expansion. No Staging preview, Supabase migration/write, PR, merge or Production deployment performed.
+- Next development should focus on content quality review and a Daily Learning UI regression matrix for English, Simplified Chinese and Malaysian Standard Malay before phase gate/staging. Preserve adaptive Revision, session assignment, persistence and allowance logic.
+
 ## 2026-12-11 — U3.6 Phase 4 English Daily Learning expansion checkpoint (LATEST)
 
 - Added Daily Learning tranches 02–04 on application branch `u3.6-phase2-english-dictionary`, continuing the same branch rather than creating phase-specific branches.
