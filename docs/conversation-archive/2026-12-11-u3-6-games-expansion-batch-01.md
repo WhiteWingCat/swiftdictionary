@@ -3,8 +3,8 @@
 **Date:** 2026-12-11  
 **Application branch:** `u3.6-phase6-games-expansion`  
 **Base:** `main` at `cdd7111a0ab52dadef4ca6ff2cfc75e135e8b2e4`  
-**Verified application head:** `bb12cbf96f7f600a4fe8c5b123404b764a8a5198`  
-**Exact-head GitHub Actions:** [#48765641961](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48765641961) — success
+**Verified application head:** `ca7302eef853f33b8aa373a9e94ad500ec893964`  
+**Exact-head GitHub Actions:** [#48766249213](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48766249213) — success
 
 ## Scope and development-rule compliance
 
@@ -64,13 +64,19 @@ The existing English banks contain very little explicit British/American spellin
 
 They cover colour/color, centre/center, travelling/traveling, cheque/check, defence/defense, licence/license, favourite/favorite, jewellery/jewelry, organisation/organization, tyre/tire and programme/program. A target variety is explicit in each dialect-specific prompt; a Both-variety blank accepts both valid forms. All additions are original AI-assisted drafts with review status pending. They are not imported, runtime-visible or approved for release. No en→zh additions were made because the audit did not demonstrate a corresponding gap.
 
+## No-repeat / exposure rotation regression
+
+Added a focused contract test against the existing EducationTile exposure migration. It verifies that a question revision already used in a session is excluded, that exposure ordering favours the least-served question, and that the established 80/20 original/reuse preference remains a tie-breaker. No migration or database row was changed.
+
+An exploratory run of the legacy `tests/u3-3-games-runtime.test.cjs` suite exposed five stale assertions tied to old Games labels, old feature asset versions, an old Dashboard history label and an old animation name. The suite was not used as a release gate for this batch; instead, the focused no-repeat contract test was added, while the current U3.5 EducationTile expansion and content-validator suites were retained and passed.
+
 ## Verification
 
-Exact-head GitHub Actions run [#48765641961](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48765641961) passed:
+Exact-head GitHub Actions run [#48766249213](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48766249213) passed:
 - `node --check` for `flashcards.js` and both new validators.
 - English phrase-draft validator.
 - Read-only approved EducationTile bank and variant-supplement audit.
-- **18/18 focused Node tests**, including existing Malay support coverage, Chinese Flashcard mode regressions, synthetic duplicate-cue / duplicate-answer cases, current-main English en→en/en→zh/en→ms mode eligibility and the four-choice minimum.
+- **41/41 focused Node tests**, including existing Malay support coverage, Chinese Flashcard mode regressions, synthetic duplicate-cue / duplicate-answer cases, current-main English en→en/en→zh/en→ms mode eligibility, EducationTile no-repeat/exposure rotation contract, U3.5 content expansion and the four-choice minimum.
 
 This is source/Node verification, not browser or device acceptance. Desktop/mobile rendered gameplay, accessibility, feature loading/performance, EducationTile no-repeat session behaviour and the full cross-feature Phase 6 regression remain Not Run.
 
