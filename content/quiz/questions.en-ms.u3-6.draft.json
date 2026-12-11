@@ -426,22 +426,22 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Sila tunggu di sini.",
+          "learning_text": "Please wait here.",
           "translation_text": "Sila tunggu di sini."
         },
         {
           "id": "b",
-          "learning_text": "Sila menunggu di sana.",
+          "learning_text": "Please wait there.",
           "translation_text": "Sila menunggu di sana."
         },
         {
           "id": "c",
-          "learning_text": "Tolong tunggu semalam.",
+          "learning_text": "Please wait yesterday.",
           "translation_text": "Tolong tunggu semalam."
         },
         {
           "id": "d",
-          "learning_text": "Sila ditunggu di sini.",
+          "learning_text": "Please be waited here.",
           "translation_text": "Sila ditunggu di sini."
         }
       ],
@@ -461,22 +461,22 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Bolehkah anda membantu saya?",
+          "learning_text": "Could you help me?",
           "translation_text": "Bolehkah anda membantu saya?"
         },
         {
           "id": "b",
-          "learning_text": "Anda boleh membantu saya semalam?",
+          "learning_text": "You can help me yesterday?",
           "translation_text": "Anda boleh membantu saya semalam?"
         },
         {
           "id": "c",
-          "learning_text": "Membantu saya anda boleh.",
+          "learning_text": "You can help me.",
           "translation_text": "Membantu saya anda boleh."
         },
         {
           "id": "d",
-          "learning_text": "Boleh saya membantu anda?",
+          "learning_text": "Can I help you?",
           "translation_text": "Boleh saya membantu anda?"
         }
       ],
@@ -496,22 +496,22 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Rakan sekerja yang menelefon semalam akan menyertai kita.",
+          "learning_text": "The colleague who called yesterday will join us.",
           "translation_text": "Rakan sekerja yang menelefon semalam akan menyertai kita."
         },
         {
           "id": "b",
-          "learning_text": "Rakan sekerja menelefon kita semalam akan menyertai.",
+          "learning_text": "The colleague called us yesterday will join.",
           "translation_text": "Rakan sekerja menelefon kita semalam akan menyertai."
         },
         {
           "id": "c",
-          "learning_text": "Rakan sekerja yang akan menyertai kita menelefon esok.",
+          "learning_text": "The colleague who will join us called tomorrow.",
           "translation_text": "Rakan sekerja yang akan menyertai kita menelefon esok."
         },
         {
           "id": "d",
-          "learning_text": "Kita akan menelefon rakan sekerja yang menyertai semalam.",
+          "learning_text": "We will call the colleague who joined yesterday.",
           "translation_text": "Kita akan menelefon rakan sekerja yang menyertai semalam."
         }
       ],
@@ -531,22 +531,22 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Mereka telah bertolak sebelum hujan bermula.",
+          "learning_text": "They had left before the rain began.",
           "translation_text": "Mereka telah bertolak sebelum hujan bermula."
         },
         {
           "id": "b",
-          "learning_text": "Mereka akan bertolak selepas hujan bermula.",
+          "learning_text": "They will leave after the rain begins.",
           "translation_text": "Mereka akan bertolak selepas hujan bermula."
         },
         {
           "id": "c",
-          "learning_text": "Mereka bertolak kerana hujan sudah berhenti.",
+          "learning_text": "They left because the rain had stopped.",
           "translation_text": "Mereka bertolak kerana hujan sudah berhenti."
         },
         {
           "id": "d",
-          "learning_text": "Hujan bermula sebelum mereka akan bertolak.",
+          "learning_text": "The rain began before they would leave.",
           "translation_text": "Hujan bermula sebelum mereka akan bertolak."
         }
       ],
@@ -566,22 +566,22 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Bukti tersebut tidak menyokong kesimpulan itu sepenuhnya.",
+          "learning_text": "The evidence does not fully support that conclusion.",
           "translation_text": "Bukti tersebut tidak menyokong kesimpulan itu sepenuhnya."
         },
         {
           "id": "b",
-          "learning_text": "Bukti tersebut membuktikan kesimpulan itu sepenuhnya.",
+          "learning_text": "The evidence fully proves that conclusion.",
           "translation_text": "Bukti tersebut membuktikan kesimpulan itu sepenuhnya."
         },
         {
           "id": "c",
-          "learning_text": "Kesimpulan itu tidak mempunyai sebarang bukti.",
+          "learning_text": "That conclusion has no evidence.",
           "translation_text": "Kesimpulan itu tidak mempunyai sebarang bukti."
         },
         {
           "id": "d",
-          "learning_text": "Bukti tersebut menyokong semua kesimpulan lain.",
+          "learning_text": "The evidence supports every other conclusion.",
           "translation_text": "Bukti tersebut menyokong semua kesimpulan lain."
         }
       ],
@@ -601,22 +601,22 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Kami amat menghargai maklum balas anda selewat-lewatnya pada hari Isnin.",
+          "learning_text": "We would appreciate your response by Monday.",
           "translation_text": "Kami amat menghargai maklum balas anda selewat-lewatnya pada hari Isnin."
         },
         {
           "id": "b",
-          "learning_text": "Kami menghargai jawapan kamu pada Isnin yang lalu.",
+          "learning_text": "We appreciated your answer last Monday.",
           "translation_text": "Kami menghargai jawapan kamu pada Isnin yang lalu."
         },
         {
           "id": "c",
-          "learning_text": "Kami mahu anda menjawab pada hari Isnin dahulu.",
+          "learning_text": "We want you to answer on Monday first.",
           "translation_text": "Kami mahu anda menjawab pada hari Isnin dahulu."
         },
         {
           "id": "d",
-          "learning_text": "Kami akan menghargai respons anda selepas hari Isnin.",
+          "learning_text": "We will appreciate your response after Monday.",
           "translation_text": "Kami akan menghargai respons anda selepas hari Isnin."
         }
       ],
