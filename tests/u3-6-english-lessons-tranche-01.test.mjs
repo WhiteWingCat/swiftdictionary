@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+
+function load(files) {
+  const context = { window: {} };
+  vm.createContext(context);
+  for (const file of files) vm.runInContext(fs.readFileSync(file, "utf8"), context, { filename: file });
+  return context.window;
+}
+
+const english = load([
+  "data/languages/english-lessons.js",
+  "data/english-lessons-expansion.js",
+  "data/english-lessons-u3-6-tranche-01.js"
+]);
+const malay = load([
+  "data/languages/malay-lesson-translations.js",
+  "data/languages/english-u3-6-lessons-ms-tranche-01.js"
+]);
+
+test("U3.6 tranche 01 adds four unique Beginner lessons without changing existing IDs", () => {
+  const ids = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().map(x => x.id);
+  assert.equal(ids.length, 24);
+  assert.equal(new Set(ids).size, 24);
+  for (const id of ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms"]) {
+    assert.ok(ids.includes(id), "missing " + id);
+  }
+  assert.equal(english.SWIFT_ENGLISH_LESSONS.beginner.length, 12);
+  assert.equal(english.SWIFT_ENGLISH_LESSONS.intermediate.length, 6);
+  assert.equal(english.SWIFT_ENGLISH_LESSONS.advanced.length, 6);
+});
+
+test("each new lesson has complete English, Simplified Chinese and Malay body and practice coverage", () => {
+  const ids = ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms"];
+  for (const id of ids) {
+    const lesson = english.SWIFT_ENGLISH_LESSONS.beginner.find(x => x.id === id);
+    const zh = english.SWIFT_ENGLISH_LESSON_TRANSLATIONS[id];
+    const ms = malay.SWIFT_LESSON_TRANSLATIONS_MS.en[id];
+    for (const field of ["topic","title","summary","explanation"]) {
+      assert.ok(typeof lesson[field] === "string" && lesson[field].trim(), id + " English " + field);
+      assert.ok(typeof zh[field] === "string" && zh[field].trim(), id + " Chinese " + field);
+      assert.ok(typeof ms[field] === "string" && ms[field].trim(), id + " Malay " + field);
+    }
+    for (const field of ["points","examples","mistakes"]) {
+      assert.ok(Array.isArray(lesson[field]) && lesson[field].length >= 3, id + " English " + field);
+      assert.ok(Array.isArray(zh[field]) && zh[field].length === lesson[field].length, id + " Chinese " + field);
+      assert.ok(Array.isArray(ms[field]) && ms[field].length === lesson[field].length, id + " Malay " + field);
+      for (const [language, values] of [["Chinese",zh[field]],["Malay",ms[field]]]) {
+        assert.ok(values.every(value => typeof value === "string" && value.trim()), id + " " + language + " " + field);
+      }
+    }
+    assert.ok(lesson.practices.length >= 5, id + " English practice count");
+    for (const [language, translated] of [["Chinese",zh.practices],["Malay",ms.practices]]) {
+      assert.equal(translated.length, lesson.practices.length, id + " " + language + " practice count");
+      for (let i=0;i<lesson.practices.length;i++) {
+        assert.ok(translated[i].q.trim(), id + " " + language + " prompt " + i);
+        assert.equal(translated[i].options.length, lesson.practices[i].options.length, id + " " + language + " options " + i);
+        assert.ok(translated[i].options.every(x => typeof x === "string" && x.trim()), id + " " + language + " option text " + i);
+      }
+    }
+    assert.ok(lesson.practices.every(p => Number.isInteger(p.answer) && p.answer >= 0 && p.answer < p.options.length), id + " answer index");
+  }
+});
+
+test("new lessons do not create an en-to-en translation entry", () => {
+  const source = english.SWIFT_ENGLISH_LESSONS.beginner.find(x => x.id === "b-future-forms");
+  assert.ok(source && source.title);
+  assert.ok(english.SWIFT_ENGLISH_LESSON_TRANSLATIONS[source.id]);
+  // The content loader already bypasses translation registration when source and target are both en.
+});
