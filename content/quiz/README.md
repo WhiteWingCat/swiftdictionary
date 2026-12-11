@@ -131,3 +131,11 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - Questions cover additional permanent lesson objectives including greetings/politeness, directions, sentence structure, present simple, pronouns, there is/are, collocations, phrasal verbs, conditionals, word families, passive voice, reported speech, idioms, academic hedging and precise vocabulary. Every new record is an original four-option MCQ with a single answer key and lesson/objective mapping.
 - All 48 additions remain draft and are not release-approved. The English→Malay pack uses Malaysian Standard Malay prompts, options and explanations; it does not add Malay-answer question types.
 - Run node scripts/quiz/validate-english-u3-6-expansion.mjs and node --test tests/quiz/english-u3-6-expansion.test.mjs. Production and Staging remain unchanged; no SQL import or deployment is authorised by this content batch.
+
+
+### U3.6 Phase 5 — English Quiz expansion batch 03 (corrected totals)
+
+- Added **25 new English→English** and **25 new English→Malaysian Standard Malay** questions (50 new records total): 13 knowledge and 12 word-definition per pair, distributed across Beginner, Intermediate and Advanced.
+- Updated pack totals: **94 English→English** records (49 knowledge, 45 word-definition) and **100 English→Malay** records (53 knowledge, 41 word-definition, 6 Malay-answer records). Supported candidate inventory including the 63-question legacy fill-blank baseline is **157 English→English** and **157 English→Malay**; the six Malay-answer records remain excluded until runtime support exists.
+- All new questions are original four-option MCQs with a single answer key and valid permanent-lesson objective mapping. English→Malay additions include Malaysian Standard Malay prompts, options and explanations and do not add unsupported Malay-answer question types.
+- All additions remain draft and are not release-approved. Production and Staging remain unchanged; no SQL import or deployment is authorised by this content batch.
