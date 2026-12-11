@@ -35,3 +35,14 @@ Corrected 14 legacy headwords: ability, abiotic, abrogate, accretion, accurate, 
 - Regression test: tests/u3-6-english-dictionary-batch.test.cjs.
 - No PR or preview was opened; no Staging/Production Supabase operation, migration, database write, merge or deployment occurred.
 - The new regression assertions and cache-version checks have been committed, but no new CI run was available/observed at this checkpoint. Do not represent the latest audit patch as CI-verified until a run is observed.
+
+## Regression closeout — GitHub Actions run #107
+
+The first post-audit CI run failed because the legacy English expansion validator still expected the previous base/expansion asset cache versions, and the runtime expansion file had been edited without updating its canonical JSON batch source. Both causes were corrected:
+
+- Added the measure example translations to canonical source batch 06, including sense-level Chinese examples.
+- Regenerated data/english-expansion.js from the seven ordered canonical batch JSON files, restoring exact source/runtime parity.
+- Updated validate-english-expansion.mjs to expect the newly cache-busted English base and expansion assets.
+- GitHub Actions run **#107 completed successfully**: both dictionary validators, all three Node test files, Chromium installation and all **4 Playwright browser tests passed**.
+
+The 14-entry legacy correction set is now CI/browser-regression verified. The remaining 1,302 legacy entries still require paired Malay and Chinese examples. This does not mean the entire retained catalogue has passed language-quality review.
