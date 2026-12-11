@@ -110,3 +110,16 @@
 - Exact-head Quiz database foundation workflow **#48757857981** completed the `quiz-db-foundation` job successfully: **15/15 steps passed**, including application JS/frontend validation, Chinese Quiz/Flashcard draft validation, disposable local schema setup, Quiz question-bank and authenticated RPC migrations, and PostgreSQL question-bank/RPC/allowance validation.
 - The companion `Local Supabase Auth and RPC integration` job remained in progress at the latest check, still starting its disposable local Supabase services. Do not claim the authenticated browser integration is complete until that job concludes.
 - No connected Staging or Production project was accessed or modified; these checks ran in disposable CI environments only.
+
+## U3.6 Phase 5 Quiz compatibility completion — 2026-12-11
+
+- Continued from final Quiz batch 04; no additional question count was needed to meet the target.
+- Rewrote six provisional Malay-answer translation records as supported English-answer knowledge questions. The six now assess their mapped English lesson objectives and retain Malaysian Standard Malay prompt, option and explanation support. Their answer keys remain English; no unsupported question type was introduced.
+- Final en→en pack: 128 (68 knowledge, 60 word-definition); 63 approved legacy fill-blank baseline; 191 candidate questions.
+- Final en→ms pack: 134 (78 knowledge, 56 word-definition); 63 approved legacy fill-blank baseline; 197 candidate questions.
+- Updated validator and tests to require only the supported English-answer question types. Updated pack metadata and Quiz content README.
+- Prior exact-head full foundation run #48757857981 completed: 15/15 DB foundation steps and 41/41 isolated local Supabase Auth/RPC integration steps passed, including authenticated Quiz RPC and Chromium tests, signed-out Flashcards/Preferences, Lessons allowance, Chinese Dictionary regressions, Supabase security advisors and local service shutdown.
+- Exact-head reruns for the final compatibility edits: content validator #48758755683 and full Quiz database foundation #48758755684. Both were in progress at the time of this archive update; results must be appended after completion.
+- No new migration, SQL import, connected Staging/Production database access/write, PR, merge or deployment. Draft content remains unapproved.
+- Next: complete the exact-head reruns, then proceed to Flashcards and EducationTile on a separate feature branch. Quiz release approval remains a separate gate.
+
