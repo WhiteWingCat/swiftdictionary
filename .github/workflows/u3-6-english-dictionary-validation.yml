@@ -15,6 +15,9 @@ on:
       - "data/languages/malay-learning-support-lessons.js"
       - "lessons.js"
       - "daily-learning.js"
+      - "data/languages/english-daily-learning-ms-topics-applications.js"
+      - "data/languages/english-daily-learning-ms-discovery.js"
+      - "tests/u3-6-english-daily-learning-translation-coverage.test.mjs"
       - "tests/u3-6-english-lesson-translation-coverage.test.mjs"
       - "data/english-daily-learning-u3-6-tranche-*.js"
       - "tests/u3-6-english-lessons-tranche-01.test.mjs"
@@ -47,6 +50,9 @@ on:
       - "data/languages/malay-learning-support-lessons.js"
       - "lessons.js"
       - "daily-learning.js"
+      - "data/languages/english-daily-learning-ms-topics-applications.js"
+      - "data/languages/english-daily-learning-ms-discovery.js"
+      - "tests/u3-6-english-daily-learning-translation-coverage.test.mjs"
       - "tests/u3-6-english-lesson-translation-coverage.test.mjs"
       - "data/english-daily-learning-u3-6-tranche-*.js"
       - "tests/u3-6-english-daily-learning-tranche-*.test.mjs"
@@ -75,7 +81,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/u3-6-english-lessons-tranche-01.test.mjs tests/u3-6-english-lesson-translation-coverage.test.mjs tests/u3-6-english-daily-learning-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-02.test.mjs tests/u3-6-english-daily-learning-tranche-03.test.mjs tests/u3-6-english-daily-learning-tranche-04.test.mjs && node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
+      - run: node --test tests/u3-6-english-lessons-tranche-01.test.mjs tests/u3-6-english-lesson-translation-coverage.test.mjs tests/u3-6-english-daily-learning-translation-coverage.test.mjs tests/u3-6-english-daily-learning-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-02.test.mjs tests/u3-6-english-daily-learning-tranche-03.test.mjs tests/u3-6-english-daily-learning-tranche-04.test.mjs && node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
       - name: Install Playwright test runner
         run: |
           npm init -y
