@@ -98,7 +98,7 @@ const app = read("index.html");
 const adapters = read("js/languages/adapters.js");
 if (manifest.contentVersion !== "u3.6.0-phase2-p3" || manifest.packages?.dictionary?.knownHeadwordCount !== 1516) failures.push("English manifest version/count does not match the current package.");
 if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
-for (let n = 1; n <= 7; n += 1) {
+for (let n = 1; n <= 8; n += 1) {
   if (!manifest.packages.dictionary.files.includes(`data/english-expansion-u3-6-batch-0${n}.js`) || !loader.includes(`SWIFT_ENGLISH_U36_BATCH_0${n}`)) failures.push("Tranche " + n + " is not registered in the manifest and runtime loader.");
 }
 if (!loader.includes("english-u3-6-malay-translations-08.js?v=3.6.0-p3") || !loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("English Malay overlay is not cache-versioned in the loader.");
