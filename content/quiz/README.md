@@ -144,7 +144,16 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 ### U3.6 Phase 5 — English Quiz final expansion batch 04
 
 - Added **34 new English→English** and **34 new English→Malaysian Standard Malay** questions (**68 new records**): 19 knowledge and 15 word-definition per pair, across Beginner, Intermediate and Advanced.
-- Final authoring pack totals: **128 English→English** (68 knowledge, 60 word-definition) and **134 English→Malay** (72 knowledge, 56 word-definition, 6 Malay-answer draft-only records).
-- Supported candidate inventory including the 63 approved legacy fill-blank baseline: **191 English→English** and **191 English→Malay**. The 6 Malay-answer items remain excluded until runtime/schema/RPC/UI support is delivered.
+- Final authoring pack totals after the compatibility pass: **128 English→English** (68 knowledge, 60 word-definition) and **134 English→Malay** (78 knowledge, 56 word-definition). All 134 English→Malay records now use supported English-answer types; six translation-focused records were rewritten as English-answer knowledge questions with Malaysian Standard Malay support text rather than introducing an unimplemented answer-language type.
+- Supported candidate inventory including the 63 approved legacy fill-blank baseline: **191 English→English** and **197 English→Malay**. All U3.6 pack records are structurally eligible for the existing Quiz runtime; none are release-approved.
 - Final batch questions extend coverage to verb combinations, articles, countability, question forms, modals, imperatives, connectors, comparatives, prepositions, future forms, relative clauses, gerunds/infinitives, perfect tenses, question tags, modal deduction, subjunctive, clefting, parallelism, concession, participle clauses, ellipsis, nominalisation, academic stance and signposting. All items map to the permanent 72-lesson curriculum and have four options with one answer key.
 - English→Malay prompts, choices and explanations are written in Malaysian Standard Malay. All U3.6 records remain draft pending educational and language review; no SQL import or Staging/Production database modification is authorised by this batch.
+
+
+### U3.6 Phase 5 Quiz compatibility completion
+
+- The six provisional `malay_translation` items were rewritten as supported `knowledge` questions with English answer keys and Malaysian Standard Malay prompt/option/explanation support. This avoids shipping an answer language that the authenticated Quiz schema, snapshots, scoring and review RPCs do not support.
+- Final en→ms pack: **134 records** (78 knowledge, 56 word-definition); all use supported answer types. Together with the 63 approved legacy fill-blank records, the candidate inventory is **197**. The en→en pack remains **128** (68 knowledge, 60 word-definition), or **191** including its 63-row legacy baseline.
+- Both pairs now exceed the 120-question Phase 5 target and include at least three meaningful question types when combined with the existing fill-blank baseline. The 72-lesson curriculum map, difficulty mapping and objective linkage remain unchanged.
+- This is a compatibility resolution, not a new Malay-answer feature. A future true Malay-answer type requires a separate approved schema/RPC/UI feature and dedicated privacy/scoring tests.
+- All U3.6 records remain draft and not release-approved. No SQL import, connected Staging/Production database write, PR, merge or deployment is performed by this completion pass.
