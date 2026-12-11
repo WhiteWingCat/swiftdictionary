@@ -1922,8 +1922,8 @@
       "learning_objective_id": "u36-b-there-is-are-core",
       "difficulty": "beginner",
       "question_type": "knowledge",
-      "prompt_learning": "Choose the correct sentence.",
-      "prompt_translation": "Pilih ayat yang betul.",
+      "prompt_learning": "Which sentence correctly uses there is with a singular noun?",
+      "prompt_translation": "Ayat manakah menggunakan there is dengan kata nama tunggal secara betul?",
       "options": [
         {
           "id": "a",
@@ -2262,8 +2262,8 @@
       "learning_objective_id": "u36-i-past-perfect-core",
       "difficulty": "intermediate",
       "question_type": "knowledge",
-      "prompt_learning": "Choose the correct sentence.",
-      "prompt_translation": "Pilih ayat yang betul.",
+      "prompt_learning": "Which sentence correctly places the earlier event in the past perfect?",
+      "prompt_translation": "Ayat manakah menggunakan past perfect dengan betul untuk peristiwa yang berlaku lebih awal?",
       "options": [
         {
           "id": "a",
