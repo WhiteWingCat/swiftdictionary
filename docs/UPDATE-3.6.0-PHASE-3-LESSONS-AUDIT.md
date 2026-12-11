@@ -83,3 +83,17 @@ Risk-based regression should reuse the existing U3.4 Lessons browser workflow an
 - Approved requirements: `docs/UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md`
 - Latest MDR: `docs/MASTER-DEVELOPMENT-RECORD.md`
 - Feature branch: `u3.6-phase3-english-lessons`, based on current `main` commit above.
+
+## 8. Implementation checkpoint — 2026-12-11
+
+- Owner clarified that the project must use the established continuous feature-branch workflow, not create a new branch per phase. An unnecessary `u3.6-phase3-english-lessons` branch had been created in error before this correction. All subsequent Phase 3 application work is continuing on the existing `u3.6-phase2-english-dictionary` branch; no further phase branches should be created. MDR documentation remains on `docs/master-development-record`.
+- Added **8** new stable-ID lessons: 4 Beginner (adjectives/adverbs, comparisons, prepositions, future forms), 2 Intermediate (relative clauses, gerund/infinitive patterns) and 2 Advanced (paraphrase/synthesis, argument/evidence). Catalogue count is now **28/72**: Beginner 12, Intermediate 8, Advanced 8, assuming the verified 20-record Phase 0 baseline and the three existing U2.9 additive records are counted in the current 20.
+- Added paired Simplified Chinese and Malaysian Standard Malay support for all eight records, including explanations, points, examples, mistakes, practice prompts and option text. English answer indices remain source-owned. Malay and Chinese drafts are machine-assisted and await independent language review.
+- Added lazy-loaded tranche assets and cache revisions in `js/core/content-loader.js`; added corresponding English manifest file registrations and count; added a focused Node test covering IDs, level counts, field/practice translation coverage, answer-index bounds and en→en self-translation bypass.
+- **Static source inspection:** confirmed loader order loads English base + existing expansion + tranche 01 + tranche 02, and for en→ms loads the two Malay tranche support assets after the base Malay lesson translation map. Confirmed the support extension replaces the frozen root map safely instead of mutating its frozen `en` member.
+- **Not Run:** Node tests and browser regression. No CI run was observed for the branch commits, so no test pass is claimed. Independent language review is also pending.
+- No Staging preview, Supabase operation/migration/write, PR, merge, Production change or deployment occurred.
+
+## 9. Next implementation
+
+Continue adding stable-ID lessons on `u3.6-phase2-english-dictionary` until the exact 24/24/24 distribution is reached. Then complete full field-level coverage audit and risk-based browser regression before Phase 4 Daily Learning.
