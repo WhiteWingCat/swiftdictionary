@@ -13,8 +13,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Laporan itu menerangkan cara pekerjaan; penggajian mempengaruhi organisasi.",
-          "Pihak pengurusan membincangkan pekerjaan; penggajian semasa mesyuarat perancangan."
+          "Laporan itu menerangkan cara pekerjaan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan pekerjaan semasa mesyuarat perancangan."
         ]
       }
     ]
@@ -51,8 +51,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Laporan itu menerangkan cara pembiayaan; dana mempengaruhi organisasi.",
-          "Pihak pengurusan membincangkan pembiayaan; dana semasa mesyuarat perancangan."
+          "Laporan itu menerangkan cara pembiayaan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan pembiayaan semasa mesyuarat perancangan."
         ]
       }
     ]
@@ -127,8 +127,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Laporan itu menerangkan cara rundingan; perundingan mempengaruhi organisasi.",
-          "Pihak pengurusan membincangkan rundingan; perundingan semasa mesyuarat perancangan."
+          "Laporan itu menerangkan cara rundingan mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan rundingan semasa mesyuarat perancangan."
         ]
       }
     ]
@@ -165,8 +165,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Laporan itu menerangkan cara perkongsian; kerjasama mempengaruhi organisasi.",
-          "Pihak pengurusan membincangkan perkongsian; kerjasama semasa mesyuarat perancangan."
+          "Laporan itu menerangkan cara perkongsian mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan perkongsian semasa mesyuarat perancangan."
         ]
       }
     ]
@@ -184,8 +184,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Laporan itu menerangkan cara prosedur; tatacara mempengaruhi organisasi.",
-          "Pihak pengurusan membincangkan prosedur; tatacara semasa mesyuarat perancangan."
+          "Laporan itu menerangkan cara prosedur mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan prosedur semasa mesyuarat perancangan."
         ]
       }
     ]
@@ -203,8 +203,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Laporan itu menerangkan cara pengambilan pekerja; perekrutan mempengaruhi organisasi.",
-          "Pihak pengurusan membincangkan pengambilan pekerja; perekrutan semasa mesyuarat perancangan."
+          "Laporan itu menerangkan cara pengambilan pekerja mempengaruhi organisasi.",
+          "Pihak pengurusan membincangkan pengambilan pekerja semasa mesyuarat perancangan."
         ]
       }
     ]
@@ -355,8 +355,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah pengelasan; klasifikasi melalui contoh praktikal.",
-          "Bab itu menerangkan maksud pengelasan; klasifikasi dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah pengelasan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud pengelasan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -393,8 +393,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah koheren; kesinambungan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud koheren; kesinambungan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah koheren melalui contoh praktikal.",
+          "Bab itu menerangkan maksud koheren dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -431,8 +431,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah kecekapan; kompetensi melalui contoh praktikal.",
-          "Bab itu menerangkan maksud kecekapan; kompetensi dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah kecekapan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud kecekapan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -450,8 +450,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah kerumitan; kompleksiti melalui contoh praktikal.",
-          "Bab itu menerangkan maksud kerumitan; kompleksiti dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah kerumitan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud kerumitan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -507,8 +507,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah kekangan; batasan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud kekangan; batasan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah kekangan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud kekangan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -526,8 +526,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah kreativiti; daya cipta melalui contoh praktikal.",
-          "Bab itu menerangkan maksud kreativiti; daya cipta dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah kreativiti melalui contoh praktikal.",
+          "Bab itu menerangkan maksud kreativiti dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -545,8 +545,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah penerangan; huraian melalui contoh praktikal.",
-          "Bab itu menerangkan maksud penerangan; huraian dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah penerangan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud penerangan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -564,8 +564,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah keazaman; ketetapan hati melalui contoh praktikal.",
-          "Bab itu menerangkan maksud keazaman; ketetapan hati dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah keazaman melalui contoh praktikal.",
+          "Bab itu menerangkan maksud keazaman dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -621,8 +621,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah pemeriksaan; peperiksaan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud pemeriksaan; peperiksaan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah pemeriksaan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud pemeriksaan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -659,8 +659,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah jangkaan; harapan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud jangkaan; harapan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah jangkaan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud jangkaan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -697,8 +697,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah tahap; keluasan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud tahap; keluasan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah tahap melalui contoh praktikal.",
+          "Bab itu menerangkan maksud tahap dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -716,8 +716,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah asas; dasar melalui contoh praktikal.",
-          "Bab itu menerangkan maksud asas; dasar dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah asas melalui contoh praktikal.",
+          "Bab itu menerangkan maksud asas dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -735,8 +735,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah ilustrasi; contoh penerangan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud ilustrasi; contoh penerangan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah ilustrasi melalui contoh praktikal.",
+          "Bab itu menerangkan maksud ilustrasi dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -754,8 +754,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah implikasi; kesan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud implikasi; kesan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah implikasi melalui contoh praktikal.",
+          "Bab itu menerangkan maksud implikasi dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -773,8 +773,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah tanggapan; kesan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud tanggapan; kesan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah tanggapan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud tanggapan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -792,8 +792,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah petunjuk; tanda melalui contoh praktikal.",
-          "Bab itu menerangkan maksud petunjuk; tanda dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah petunjuk melalui contoh praktikal.",
+          "Bab itu menerangkan maksud petunjuk dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -811,8 +811,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah inferens; kesimpulan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud inferens; kesimpulan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah inferens melalui contoh praktikal.",
+          "Bab itu menerangkan maksud inferens dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -849,8 +849,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah niat; tujuan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud niat; tujuan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah niat melalui contoh praktikal.",
+          "Bab itu menerangkan maksud niat dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -887,8 +887,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah penyiasatan; kajian melalui contoh praktikal.",
-          "Bab itu menerangkan maksud penyiasatan; kajian dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah penyiasatan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud penyiasatan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -906,8 +906,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah pertimbangan; penghakiman melalui contoh praktikal.",
-          "Bab itu menerangkan maksud pertimbangan; penghakiman dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah pertimbangan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud pertimbangan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -925,8 +925,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah justifikasi; alasan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud justifikasi; alasan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah justifikasi melalui contoh praktikal.",
+          "Bab itu menerangkan maksud justifikasi dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -944,8 +944,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah logik; penaakulan melalui contoh praktikal.",
-          "Bab itu menerangkan maksud logik; penaakulan dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah logik melalui contoh praktikal.",
+          "Bab itu menerangkan maksud logik dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -963,8 +963,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah pengukuran; ukuran melalui contoh praktikal.",
-          "Bab itu menerangkan maksud pengukuran; ukuran dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah pengukuran melalui contoh praktikal.",
+          "Bab itu menerangkan maksud pengukuran dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -1020,8 +1020,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah cadangan; usul melalui contoh praktikal.",
-          "Bab itu menerangkan maksud cadangan; usul dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah cadangan melalui contoh praktikal.",
+          "Bab itu menerangkan maksud cadangan dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -1039,8 +1039,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah teknik; kaedah melalui contoh praktikal.",
-          "Bab itu menerangkan maksud teknik; kaedah dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah teknik melalui contoh praktikal.",
+          "Bab itu menerangkan maksud teknik dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -1077,8 +1077,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah tesis; disertasi melalui contoh praktikal.",
-          "Bab itu menerangkan maksud tesis; disertasi dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah tesis melalui contoh praktikal.",
+          "Bab itu menerangkan maksud tesis dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -1096,8 +1096,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Pensyarah memperkenalkan istilah trend; aliran melalui contoh praktikal.",
-          "Bab itu menerangkan maksud trend; aliran dan menunjukkan cara istilah itu digunakan."
+          "Pensyarah memperkenalkan istilah trend melalui contoh praktikal.",
+          "Bab itu menerangkan maksud trend dan menunjukkan cara istilah itu digunakan."
         ]
       }
     ]
@@ -1210,8 +1210,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang kemudahan; fasiliti di kawasan tersebut.",
-          "Pengunjung boleh mencari kemudahan; fasiliti pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang kemudahan di kawasan tersebut.",
+          "Pengunjung boleh mencari kemudahan pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1286,8 +1286,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang landskap; pemandangan di kawasan tersebut.",
-          "Pengunjung boleh mencari landskap; pemandangan pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang landskap di kawasan tersebut.",
+          "Pengunjung boleh mencari landskap pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1305,8 +1305,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang kaki lima; laluan pejalan kaki di kawasan tersebut.",
-          "Pengunjung boleh mencari kaki lima; laluan pejalan kaki pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang kaki lima di kawasan tersebut.",
+          "Pengunjung boleh mencari kaki lima pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1343,8 +1343,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang wilayah; negeri di kawasan tersebut.",
-          "Pengunjung boleh mencari wilayah; negeri pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang wilayah di kawasan tersebut.",
+          "Pengunjung boleh mencari wilayah pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1362,8 +1362,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang landasan kereta api; sistem kereta api di kawasan tersebut.",
-          "Pengunjung boleh mencari landasan kereta api; sistem kereta api pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang landasan kereta api di kawasan tersebut.",
+          "Pengunjung boleh mencari landasan kereta api pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1400,8 +1400,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang laluan; jalan di kawasan tersebut.",
-          "Pengunjung boleh mencari laluan; jalan pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang laluan di kawasan tersebut.",
+          "Pengunjung boleh mencari laluan pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1438,8 +1438,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang terminal; stesen akhir di kawasan tersebut.",
-          "Pengunjung boleh mencari terminal; stesen akhir pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang terminal di kawasan tersebut.",
+          "Pengunjung boleh mencari terminal pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1457,8 +1457,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang wilayah; jajahan di kawasan tersebut.",
-          "Pengunjung boleh mencari wilayah; jajahan pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang wilayah di kawasan tersebut.",
+          "Pengunjung boleh mencari wilayah pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1495,8 +1495,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan pelancongan itu memberikan butiran tentang tempat acara; lokasi di kawasan tersebut.",
-          "Pengunjung boleh mencari tempat acara; lokasi pada peta tempatan sebelum memulakan perjalanan."
+          "Panduan pelancongan itu memberikan butiran tentang tempat acara di kawasan tersebut.",
+          "Pengunjung boleh mencari tempat acara pada peta tempatan sebelum memulakan perjalanan."
         ]
       }
     ]
@@ -1723,8 +1723,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Para penyelidik mengumpulkan data tentang nutrien; zat makanan di beberapa lokasi.",
-          "Laporan itu menerangkan sebab para saintis mengkaji nutrien; zat makanan."
+          "Para penyelidik mengumpulkan data tentang nutrien di beberapa lokasi.",
+          "Laporan itu menerangkan sebab para saintis mengkaji nutrien."
         ]
       }
     ]
@@ -1837,8 +1837,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Para penyelidik mengumpulkan data tentang sinaran; radiasi di beberapa lokasi.",
-          "Laporan itu menerangkan sebab para saintis mengkaji sinaran; radiasi."
+          "Para penyelidik mengumpulkan data tentang sinaran di beberapa lokasi.",
+          "Laporan itu menerangkan sebab para saintis mengkaji sinaran."
         ]
       }
     ]
@@ -1856,8 +1856,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Para penyelidik mengumpulkan data tentang taburan hujan; jumlah hujan di beberapa lokasi.",
-          "Laporan itu menerangkan sebab para saintis mengkaji taburan hujan; jumlah hujan."
+          "Para penyelidik mengumpulkan data tentang taburan hujan di beberapa lokasi.",
+          "Laporan itu menerangkan sebab para saintis mengkaji taburan hujan."
         ]
       }
     ]
