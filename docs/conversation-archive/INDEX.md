@@ -111,6 +111,9 @@
 - [Legacy regression and CI trigger audit](2026-12-06-legacy-regression-audit.md) — identified broad historical PR triggers and expensive full-browser/performance checks; documented the manual-only and path-scoped exclusions while preserving tests.
 - [Risk-based regression rule and U3.4 planning approval](2026-12-06-risk-based-regression-rule-and-u3-4-planning.md) — owner-approved permanent risk-based regression policy, Full Chromium retry discipline, U3.4 planning approval and global browser-interface requirement.
 
+
+- [U3.6 Phase 2 English Dictionary tranche 12 implementation](2026-12-11-u3-6-phase2-tranche-12-implementation.md) — 25 fully translated English headwords, tranche 12 loader/manifest registration, 1,875 unique runtime count and successful validator/Node/Chromium CI run #128.
+
 This index lists the most recent development-session records. The Master Development Record remains the source of truth for standing rules and current project status.
 
 ## 2026-12-05
