@@ -223,7 +223,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Formal alternative to “get” in many contexts.",
     "course": "en",
     "categories": [
-      "memperoleh; mendapatkan"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -264,7 +264,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often used before a noun.",
     "course": "en",
     "categories": [
-      "tambahan"
+      "Everyday Terms"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -305,7 +305,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Usually a verb; compare with the noun “effect”.",
     "course": "en",
     "categories": [
-      "menjejaskan; mempengaruhi"
+      "Science & Environment"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -346,7 +346,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Related noun: annually (adverb) and annual report.",
     "course": "en",
     "categories": [
-      "tahunan"
+      "Time & Society"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -387,7 +387,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often followed by a noun or an -ing form.",
     "course": "en",
     "categories": [
-      "menjangka; menjangkakan"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -428,7 +428,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "“Apparently” is the related adverb.",
     "course": "en",
     "categories": [
-      "jelas; ketara"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -469,7 +469,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often followed by “for” or “to”.",
     "course": "en",
     "categories": [
-      "sesuai; wajar"
+      "Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -510,7 +510,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "As a verb, it means to come close to a value.",
     "course": "en",
     "categories": [
-      "anggaran; hampir tepat"
+      "Numbers & Measurement"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -551,7 +551,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Related noun: assessment.",
     "course": "en",
     "categories": [
-      "menilai; mentaksir"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -592,7 +592,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "More formal than “help”; often followed by “with” or “in”.",
     "course": "en",
     "categories": [
-      "membantu; memberikan bantuan"
+      "Actions"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -633,7 +633,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Common pattern: attitude towards something.",
     "course": "en",
     "categories": [
-      "sikap; pendirian"
+      "People & Relationships"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -674,7 +674,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "US spelling: behavior.",
     "course": "en",
     "categories": [
-      "tingkah laku; perilaku"
+      "People & Relationships"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -715,7 +715,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Can refer to ability or physical space.",
     "course": "en",
     "categories": [
-      "keupayaan; kapasiti"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -756,7 +756,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often used in the plural: circumstances.",
     "course": "en",
     "categories": [
-      "keadaan; situasi"
+      "Everyday Terms"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -797,7 +797,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "The noun “complexity” refers to the state of being complex.",
     "course": "en",
     "categories": [
-      "rumit; kompleks"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -838,7 +838,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Related noun: construction.",
     "course": "en",
     "categories": [
-      "membina; membangunkan"
+      "Actions"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -879,7 +879,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often used in the phrase “as a consequence”.",
     "course": "en",
     "categories": [
-      "akibat; kesan"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -920,7 +920,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often used before an uncountable noun.",
     "course": "en",
     "categories": [
-      "besar; ketara"
+      "Everyday Terms"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -961,7 +961,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Related noun: coordination.",
     "course": "en",
     "categories": [
-      "menyelaras; menyelaraskan"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -1002,7 +1002,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Related noun: credibility.",
     "course": "en",
     "categories": [
-      "boleh dipercayai; sahih"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
