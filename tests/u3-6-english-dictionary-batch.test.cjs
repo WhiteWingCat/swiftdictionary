@@ -93,8 +93,8 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
 
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
   const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(entries, "en");
-  assert.equal(coverage.totalEntries, 1875);
-  assert.equal(coverage.translatedEntries, 1875);
+  assert.equal(coverage.totalEntries, 2122);
+  assert.equal(coverage.translatedEntries, 2122);
   assert.equal(coverage.complete, true);
   for (const item of batch) {
     assert.ok(item.headwordMs, item.word + " Malay headword");
