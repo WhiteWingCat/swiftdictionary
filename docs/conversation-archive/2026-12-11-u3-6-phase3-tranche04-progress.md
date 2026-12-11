@@ -19,7 +19,7 @@ The owner asked for substantial progress in a single batch rather than a report 
   - focused test: `75f916990df6901da56143f70ca4ebb61df4feb6`
 
 ## Quality and verification boundary
-- Chinese and Malaysian Standard Malay topic/title/summary/explanation and localized practice prompts were added. English answer choices are retained where they are the grammatical target.
+- Chinese and Malaysian Standard Malay title/summary/explanation and localized practice prompts were added. Topic labels, key points, examples and mistakes remain in English. English answer choices are retained where they are the grammatical target.
 - **Open content gaps:** tranche 04 currently has three key points, three examples and two mistake notes per lesson, below the approved five-point/five-example standard. Its points/examples/mistakes are still in English rather than fully translated into Chinese and Malay. These must be expanded and translated before acceptance.
 - Node tests and browser/device regression have not been run. No CI run is claimed.
 - No staging preview, Supabase operation/migration/write, Production change, PR, merge or deployment occurred.
