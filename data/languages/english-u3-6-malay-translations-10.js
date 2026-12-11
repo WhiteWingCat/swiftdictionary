@@ -8,7 +8,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.administration.sense.1",
-        "definitionMs": "Pentadbiran merujuk kepada the management of an organisation or public service.",
+        "definitionMs": "Proses mengurus sesebuah organisasi atau perkhidmatan awam.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -23,7 +23,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.admission.sense.1",
-        "definitionMs": "Kemasukan merujuk kepada permission to enter a place or an acceptance that something is true.",
+        "definitionMs": "Kebenaran untuk memasuki sesuatu tempat, atau pengakuan bahawa sesuatu perkara adalah benar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -38,7 +38,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.agency.sense.1",
-        "definitionMs": "Agensi merujuk kepada an organisation that provides a service or represents others.",
+        "definitionMs": "Organisasi yang menyediakan perkhidmatan tertentu atau mewakili pihak lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -53,7 +53,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.analysis.sense.1",
-        "definitionMs": "Analisis merujuk kepada a careful examination of something by studying its parts.",
+        "definitionMs": "Pemeriksaan teliti terhadap sesuatu dengan meneliti bahagian dan butirannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -68,7 +68,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.aspect.sense.1",
-        "definitionMs": "Aspek merujuk kepada one part or feature of a situation, idea, or subject.",
+        "definitionMs": "Satu bahagian atau ciri dalam sesuatu keadaan, idea atau bidang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -83,7 +83,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.assistance.sense.1",
-        "definitionMs": "Bantuan merujuk kepada help or support given to someone who needs it.",
+        "definitionMs": "Bantuan atau sokongan yang diberikan kepada seseorang yang memerlukannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -98,7 +98,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.associate.sense.1",
-        "definitionMs": "Mengaitkan merujuk kepada to connect one person, thing, or idea with another.",
+        "definitionMs": "Menghubungkan seseorang, sesuatu benda atau sesuatu idea dengan perkara lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -113,7 +113,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.assumption.sense.1",
-        "definitionMs": "Andaian merujuk kepada something accepted as true without complete proof.",
+        "definitionMs": "Sesuatu yang dianggap benar tanpa bukti yang lengkap.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -128,7 +128,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.beneficial.sense.1",
-        "definitionMs": "Bermanfaat merujuk kepada having a helpful or positive effect.",
+        "definitionMs": "Membawa kesan yang baik atau memberi manfaat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -143,7 +143,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.category.sense.1",
-        "definitionMs": "Kategori merujuk kepada a group of things that share a particular feature or type.",
+        "definitionMs": "Kumpulan perkara yang mempunyai ciri atau jenis yang sama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -158,7 +158,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.comment.sense.1",
-        "definitionMs": "Komen merujuk kepada a spoken or written remark that expresses an opinion or gives information.",
+        "definitionMs": "Kenyataan lisan atau bertulis yang menyampaikan pendapat atau maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -173,7 +173,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.commit.sense.1",
-        "definitionMs": "Beriltizam merujuk kepada to promise or devote yourself to an action or responsibility.",
+        "definitionMs": "Berjanji atau memberikan komitmen terhadap sesuatu tindakan atau tanggungjawab.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -188,7 +188,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.concern.sense.1",
-        "definitionMs": "Kebimbangan merujuk kepada a feeling of worry or something important to someone.",
+        "definitionMs": "Perasaan bimbang atau perkara yang dianggap penting oleh seseorang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -203,7 +203,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.constant.sense.1",
-        "definitionMs": "Berterusan merujuk kepada happening all the time or remaining the same.",
+        "definitionMs": "Berlaku secara berterusan atau kekal sama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -218,7 +218,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.consume.sense.1",
-        "definitionMs": "Menggunakan merujuk kepada to use, eat, or drink something, or use up a resource.",
+        "definitionMs": "Menggunakan, memakan atau meminum sesuatu, atau menghabiskan sumber.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -233,7 +233,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.contribution.sense.1",
-        "definitionMs": "Sumbangan merujuk kepada something given or done to help produce a result.",
+        "definitionMs": "Sesuatu yang diberikan atau dilakukan untuk membantu mencapai sesuatu hasil.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -248,7 +248,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.convention.sense.1",
-        "definitionMs": "Konvensyen merujuk kepada an accepted way of behaving or a formal meeting about a shared subject.",
+        "definitionMs": "Cara perlakuan yang diterima umum, atau pertemuan rasmi tentang bidang tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -263,7 +263,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.convert.sense.1",
-        "definitionMs": "Menukar merujuk kepada to change something into a different form, use, or system.",
+        "definitionMs": "Menukar sesuatu kepada bentuk, kegunaan atau sistem yang berlainan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -278,7 +278,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.core.sense.1",
-        "definitionMs": "Teras merujuk kepada the central or most important part of something.",
+        "definitionMs": "Bahagian tengah atau bahagian yang paling penting bagi sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -293,7 +293,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.corporate.sense.1",
-        "definitionMs": "Korporat merujuk kepada connected with a large company or business organisation.",
+        "definitionMs": "Berkaitan dengan syarikat besar atau organisasi perniagaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -308,7 +308,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.criteria.sense.1",
-        "definitionMs": "Kriteria merujuk kepada standards or principles used to judge or decide something.",
+        "definitionMs": "Piawaian atau prinsip yang digunakan untuk menilai atau membuat keputusan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -323,7 +323,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.define.sense.1",
-        "definitionMs": "Mentakrifkan merujuk kepada to explain the exact meaning or limits of something.",
+        "definitionMs": "Menerangkan maksud atau batas sesuatu dengan tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -338,7 +338,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.definition.sense.1",
-        "definitionMs": "Definisi merujuk kepada a statement explaining the meaning of a word, idea, or thing.",
+        "definitionMs": "Pernyataan yang menerangkan maksud perkataan, idea atau perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -353,7 +353,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.demonstrate.sense.1",
-        "definitionMs": "Menunjukkan merujuk kepada to show clearly how something works or that something is true.",
+        "definitionMs": "Menunjukkan dengan jelas cara sesuatu berfungsi atau membuktikan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -368,7 +368,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.desire.sense.1",
-        "definitionMs": "Keinginan merujuk kepada a strong wish to have or do something.",
+        "definitionMs": "Keinginan yang kuat untuk memiliki atau melakukan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -383,7 +383,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.detect.sense.1",
-        "definitionMs": "Mengesan merujuk kepada to discover or notice something that is not easy to see.",
+        "definitionMs": "Menemui atau menyedari sesuatu yang sukar dilihat atau dikenal pasti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -398,7 +398,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.dimension.sense.1",
-        "definitionMs": "Dimensi merujuk kepada a measurable part of something or one aspect of a situation.",
+        "definitionMs": "Bahagian sesuatu yang boleh diukur, atau satu aspek dalam sesuatu keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -413,7 +413,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.distribute.sense.1",
-        "definitionMs": "Mengagihkan merujuk kepada to give or deliver things to different people or places.",
+        "definitionMs": "Memberikan atau menghantar sesuatu kepada orang atau tempat yang berlainan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -428,7 +428,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.distribution.sense.1",
-        "definitionMs": "Pengagihan merujuk kepada the way something is shared, spread, or delivered.",
+        "definitionMs": "Cara sesuatu dikongsi, disebarkan atau dihantar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -443,7 +443,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.document.sense.1",
-        "definitionMs": "Dokumen merujuk kepada a written, printed, or digital record that provides information.",
+        "definitionMs": "Rekod bertulis, bercetak atau digital yang mengandungi maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -458,7 +458,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.elementary.sense.1",
-        "definitionMs": "Asas merujuk kepada basic or suitable for people who are beginning to learn a subject.",
+        "definitionMs": "Bersifat asas atau sesuai untuk mereka yang baru mempelajari sesuatu bidang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -473,7 +473,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.emotional.sense.1",
-        "definitionMs": "Emosi merujuk kepada related to feelings or strongly affected by them.",
+        "definitionMs": "Berkaitan dengan perasaan atau dipengaruhi dengan kuat oleh perasaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -488,7 +488,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.establish.sense.1",
-        "definitionMs": "Menubuhkan merujuk kepada to start an organisation or system, or prove that something is true.",
+        "definitionMs": "Menubuhkan organisasi atau sistem, atau membuktikan bahawa sesuatu perkara benar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -503,7 +503,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.estimate.sense.1",
-        "definitionMs": "Menganggarkan merujuk kepada to judge an amount, size, value, or time without knowing it exactly.",
+        "definitionMs": "Membuat anggaran tentang jumlah, saiz, nilai atau tempoh tanpa mengetahui nilai tepatnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -518,7 +518,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.evolution.sense.1",
-        "definitionMs": "Evolusi merujuk kepada the gradual process by which something changes and develops over time.",
+        "definitionMs": "Proses perubahan dan perkembangan sesuatu secara beransur-ansur dari semasa ke semasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -533,7 +533,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.exact.sense.1",
-        "definitionMs": "Tepat merujuk kepada completely correct in every detail; precise.",
+        "definitionMs": "Tepat sepenuhnya dalam setiap butiran dan tidak mengandungi kesilapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -548,7 +548,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.exceed.sense.1",
-        "definitionMs": "Melebihi merujuk kepada to be greater than a number, limit, or expectation.",
+        "definitionMs": "Menjadi lebih besar daripada angka, had atau jangkaan tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -563,7 +563,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.exclude.sense.1",
-        "definitionMs": "Mengecualikan merujuk kepada to prevent someone or something from being included.",
+        "definitionMs": "Menghalang seseorang atau sesuatu daripada dimasukkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -578,7 +578,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.expert.sense.1",
-        "definitionMs": "Pakar merujuk kepada a person with a high level of knowledge or skill in a subject.",
+        "definitionMs": "Individu yang mempunyai pengetahuan atau kemahiran yang tinggi dalam sesuatu bidang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -593,7 +593,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.finance.sense.1",
-        "definitionMs": "Kewangan merujuk kepada the management of money, especially by a person, company, or government.",
+        "definitionMs": "Pengurusan wang, khususnya oleh individu, syarikat atau kerajaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -608,7 +608,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.financial.sense.1",
-        "definitionMs": "Kewangan merujuk kepada related to money, banking, or the management of funds.",
+        "definitionMs": "Berkaitan dengan wang, perbankan atau pengurusan dana.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -623,7 +623,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.formal.sense.1",
-        "definitionMs": "Formal merujuk kepada following accepted rules, especially in official situations.",
+        "definitionMs": "Mengikut peraturan atau kebiasaan yang diterima, khususnya dalam keadaan rasmi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -638,7 +638,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.framework.sense.1",
-        "definitionMs": "Rangka kerja merujuk kepada a basic structure or set of ideas used to organise or guide something.",
+        "definitionMs": "Struktur asas atau rangka idea yang digunakan untuk menyusun atau membimbing sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -653,7 +653,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.guideline.sense.1",
-        "definitionMs": "Garis panduan merujuk kepada a rule or piece of advice that helps people decide how to act.",
+        "definitionMs": "Peraturan atau nasihat yang membantu seseorang menentukan tindakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -668,7 +668,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.global.sense.1",
-        "definitionMs": "Global merujuk kepada relating to the whole world or involving many countries.",
+        "definitionMs": "Berkaitan dengan seluruh dunia atau melibatkan banyak negara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -683,7 +683,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.gradual.sense.1",
-        "definitionMs": "Beransur-ansur merujuk kepada happening slowly over time rather than suddenly.",
+        "definitionMs": "Berlaku secara perlahan-lahan dari semasa ke semasa, bukannya secara mendadak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -698,7 +698,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.implement.sense.1",
-        "definitionMs": "Melaksanakan merujuk kepada to put a plan, decision, or system into action.",
+        "definitionMs": "Melaksanakan rancangan, keputusan atau sistem.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -713,7 +713,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.industry.sense.1",
-        "definitionMs": "Industri merujuk kepada the production of goods or services in a particular area of business.",
+        "definitionMs": "Kegiatan menghasilkan barangan atau menyediakan perkhidmatan dalam sesuatu bidang perniagaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -728,7 +728,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.initial.sense.1",
-        "definitionMs": "Awal merujuk kepada happening at the beginning of a process or being the first version.",
+        "definitionMs": "Berlaku pada permulaan sesuatu proses atau merupakan versi pertama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -743,7 +743,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.initially.sense.1",
-        "definitionMs": "Pada mulanya merujuk kepada at the beginning of a process or situation.",
+        "definitionMs": "Pada peringkat permulaan sesuatu proses atau keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -758,7 +758,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inquiry.sense.1",
-        "definitionMs": "Pertanyaan merujuk kepada a question or a formal process of seeking information.",
+        "definitionMs": "Pertanyaan atau proses rasmi untuk mendapatkan maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -773,7 +773,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.insight.sense.1",
-        "definitionMs": "Wawasan merujuk kepada a clear and deep understanding of a complicated issue.",
+        "definitionMs": "Pemahaman yang jelas dan mendalam tentang sesuatu isu yang rumit.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -788,7 +788,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.institution.sense.1",
-        "definitionMs": "Institusi merujuk kepada a large organisation created for a public or educational purpose.",
+        "definitionMs": "Organisasi besar yang ditubuhkan untuk tujuan awam atau pendidikan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -803,7 +803,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.instruction.sense.1",
-        "definitionMs": "Arahan merujuk kepada information that tells someone how to do or use something.",
+        "definitionMs": "Maklumat yang menerangkan cara melakukan atau menggunakan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -818,7 +818,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.integrate.sense.1",
-        "definitionMs": "Mengintegrasikan merujuk kepada to combine parts so that they work together as a whole.",
+        "definitionMs": "Menggabungkan beberapa bahagian supaya semuanya berfungsi sebagai satu keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -833,7 +833,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.integration.sense.1",
-        "definitionMs": "Integrasi merujuk kepada the process of combining parts into an effective whole.",
+        "definitionMs": "Proses menggabungkan beberapa bahagian menjadi satu keseluruhan yang berkesan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -848,7 +848,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.intellectual.sense.1",
-        "definitionMs": "Intelektual merujuk kepada related to the ability to think, reason, and understand ideas.",
+        "definitionMs": "Berkaitan dengan kebolehan berfikir, menaakul dan memahami idea.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -863,7 +863,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.interpretation.sense.1",
-        "definitionMs": "Tafsiran merujuk kepada an explanation of the meaning of something.",
+        "definitionMs": "Penerangan tentang maksud sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -878,7 +878,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.legal.sense.1",
-        "definitionMs": "Sah di sisi undang-undang merujuk kepada allowed by law or connected with the law.",
+        "definitionMs": "Dibenarkan oleh undang-undang atau berkaitan dengan undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -893,7 +893,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.legislation.sense.1",
-        "definitionMs": "Perundangan merujuk kepada laws or the process of making laws.",
+        "definitionMs": "Undang-undang atau proses menggubal undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -908,7 +908,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.majority.sense.1",
-        "definitionMs": "Majoriti merujuk kepada the larger part of a group or more than half of the total.",
+        "definitionMs": "Bahagian terbesar dalam sesuatu kumpulan atau lebih daripada separuh jumlah keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -923,7 +923,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.management.sense.1",
-        "definitionMs": "Pengurusan merujuk kepada the process of controlling or organising people, resources, or activities.",
+        "definitionMs": "Proses mengawal atau mengurus orang, sumber atau aktiviti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -938,7 +938,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.monitor.sense.1",
-        "definitionMs": "Memantau merujuk kepada to watch or check a process or situation over time.",
+        "definitionMs": "Memerhati atau memeriksa sesuatu proses atau keadaan dari semasa ke semasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -953,7 +953,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.negative.sense.1",
-        "definitionMs": "Negatif merujuk kepada expressing disagreement or showing something is harmful or unfavourable.",
+        "definitionMs": "Menunjukkan ketidaksetujuan atau sesuatu yang memudaratkan atau tidak menguntungkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -968,7 +968,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.obligation.sense.1",
-        "definitionMs": "Kewajipan merujuk kepada a duty or responsibility to do something because of a rule or promise.",
+        "definitionMs": "Tugas atau tanggungjawab yang perlu dilaksanakan kerana peraturan atau janji.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -983,7 +983,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.observation.sense.1",
-        "definitionMs": "Pemerhatian merujuk kepada the act of watching something carefully or a comment based on what is noticed.",
+        "definitionMs": "Tindakan memerhati sesuatu dengan teliti atau ulasan berdasarkan perkara yang diperhatikan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -998,7 +998,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.occupation.sense.1",
-        "definitionMs": "Pekerjaan merujuk kepada a person's job or the activity of taking control of a place.",
+        "definitionMs": "Pekerjaan seseorang atau tindakan menguasai sesuatu tempat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1013,7 +1013,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.ongoing.sense.1",
-        "definitionMs": "Berterusan merujuk kepada still happening or continuing.",
+        "definitionMs": "Masih berlaku atau berterusan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1028,7 +1028,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.operator.sense.1",
-        "definitionMs": "Pengendali merujuk kepada a person who controls a machine or manages a service.",
+        "definitionMs": "Individu yang mengendalikan mesin atau mengurus sesuatu perkhidmatan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1043,7 +1043,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.opposition.sense.1",
-        "definitionMs": "Tentangan merujuk kepada disagreement with or resistance to an idea, plan, or group.",
+        "definitionMs": "Ketidaksetujuan atau tentangan terhadap idea, rancangan atau kumpulan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1058,7 +1058,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.originality.sense.1",
-        "definitionMs": "Keaslian merujuk kepada the quality of being new, unusual, or independently created.",
+        "definitionMs": "Sifat sesuatu yang baharu, luar biasa atau dihasilkan secara asli.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1073,7 +1073,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.outstanding.sense.1",
-        "definitionMs": "Cemerlang merujuk kepada extremely good or important, or not yet completed or paid.",
+        "definitionMs": "Sangat baik atau penting, atau masih belum diselesaikan atau dibayar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1088,7 +1088,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.overcome.sense.1",
-        "definitionMs": "Mengatasi merujuk kepada to succeed in dealing with a problem or difficulty.",
+        "definitionMs": "Berjaya menangani sesuatu masalah atau kesukaran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1103,7 +1103,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.participant.sense.1",
-        "definitionMs": "Peserta merujuk kepada a person who takes part in an activity, event, or study.",
+        "definitionMs": "Individu yang mengambil bahagian dalam aktiviti, acara atau kajian.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1118,7 +1118,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.perceive.sense.1",
-        "definitionMs": "Menganggap merujuk kepada to notice, understand, or think about something in a particular way.",
+        "definitionMs": "Menyedari, memahami atau menganggap sesuatu dengan cara tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1133,7 +1133,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.perception.sense.1",
-        "definitionMs": "Persepsi merujuk kepada the way someone notices, understands, or interprets something.",
+        "definitionMs": "Cara seseorang menyedari, memahami atau mentafsir sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1148,7 +1148,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.performance.sense.1",
-        "definitionMs": "Prestasi merujuk kepada how well someone does a task or the act of presenting entertainment.",
+        "definitionMs": "Tahap kecekapan seseorang melaksanakan tugas atau tindakan mempersembahkan hiburan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1163,7 +1163,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.permit.sense.1",
-        "definitionMs": "Membenarkan merujuk kepada to allow someone to do something or allow something to happen.",
+        "definitionMs": "Membenarkan seseorang melakukan sesuatu atau membenarkan sesuatu berlaku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1178,7 +1178,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.persistent.sense.1",
-        "definitionMs": "Berterusan merujuk kepada continuing for a long time or refusing to give up.",
+        "definitionMs": "Berterusan untuk tempoh yang lama atau tidak mudah berputus asa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1193,7 +1193,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.phenomenon.sense.1",
-        "definitionMs": "Fenomena merujuk kepada a fact or event that can be observed, especially an unusual one.",
+        "definitionMs": "Fakta atau peristiwa yang boleh diperhatikan, khususnya sesuatu yang luar biasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1208,7 +1208,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.policy.sense.1",
-        "definitionMs": "Dasar merujuk kepada a set of rules or principles used by an organisation or government.",
+        "definitionMs": "Set peraturan atau prinsip yang digunakan oleh organisasi atau kerajaan untuk membuat keputusan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1223,7 +1223,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.political.sense.1",
-        "definitionMs": "Politik merujuk kepada related to government, public affairs, or political groups.",
+        "definitionMs": "Berkaitan dengan kerajaan, hal ehwal awam atau kumpulan politik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1238,7 +1238,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.politics.sense.1",
-        "definitionMs": "Politik merujuk kepada the activities and ideas involved in governing a country or organisation.",
+        "definitionMs": "Aktiviti dan idea yang berkaitan dengan pentadbiran negara atau organisasi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1253,7 +1253,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.portion.sense.1",
-        "definitionMs": "Bahagian merujuk kepada a part or share of a larger amount, especially an amount of food.",
+        "definitionMs": "Sebahagian daripada jumlah yang lebih besar, khususnya bahagian makanan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1268,7 +1268,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.possess.sense.1",
-        "definitionMs": "Memiliki merujuk kepada to have or own something.",
+        "definitionMs": "Mempunyai atau memiliki sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1283,7 +1283,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.possession.sense.1",
-        "definitionMs": "Harta benda merujuk kepada something that someone owns or the state of owning something.",
+        "definitionMs": "Barang yang dimiliki seseorang atau keadaan memiliki sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1298,7 +1298,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.precisely.sense.1",
-        "definitionMs": "Dengan tepat merujuk kepada exactly and accurately; in a detailed way.",
+        "definitionMs": "Dengan tepat dan jitu, termasuk dari segi butiran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1313,7 +1313,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.prediction.sense.1",
-        "definitionMs": "Ramalan merujuk kepada a statement about what is likely to happen in the future.",
+        "definitionMs": "Pernyataan tentang perkara yang mungkin berlaku pada masa hadapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1328,7 +1328,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.predominant.sense.1",
-        "definitionMs": "Dominan merujuk kepada more common, powerful, or noticeable than other things.",
+        "definitionMs": "Lebih lazim, berkuasa atau ketara berbanding perkara lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1343,7 +1343,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.preference.sense.1",
-        "definitionMs": "Keutamaan merujuk kepada a greater liking for one thing or person than another.",
+        "definitionMs": "Kecenderungan untuk lebih menyukai sesuatu atau seseorang berbanding pilihan lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1358,7 +1358,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.previously.sense.1",
-        "definitionMs": "Sebelum ini merujuk kepada before the present time or event.",
+        "definitionMs": "Sebelum masa atau peristiwa yang sedang dibincangkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1373,7 +1373,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.primary.sense.1",
-        "definitionMs": "Utama merujuk kepada most important or basic; happening first.",
+        "definitionMs": "Paling penting atau asas, atau berlaku terlebih dahulu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1388,7 +1388,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.prior.sense.1",
-        "definitionMs": "Terdahulu merujuk kepada existing or happening before something else.",
+        "definitionMs": "Wujud atau berlaku sebelum sesuatu yang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1403,7 +1403,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.probability.sense.1",
-        "definitionMs": "Kebarangkalian merujuk kepada the chance that something will happen or be true.",
+        "definitionMs": "Kemungkinan bahawa sesuatu perkara akan berlaku atau benar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1418,7 +1418,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.proceed.sense.1",
-        "definitionMs": "Meneruskan merujuk kepada to continue doing something or move forward to the next stage.",
+        "definitionMs": "Meneruskan sesuatu atau bergerak ke peringkat seterusnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1433,7 +1433,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.productive.sense.1",
-        "definitionMs": "Produktif merujuk kepada producing useful results or a large amount of work.",
+        "definitionMs": "Menghasilkan keputusan yang berguna atau jumlah kerja yang banyak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1448,7 +1448,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.productivity.sense.1",
-        "definitionMs": "Produktiviti merujuk kepada the rate at which useful work or products are produced.",
+        "definitionMs": "Kadar penghasilan kerja atau produk yang berguna.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1463,7 +1463,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.profession.sense.1",
-        "definitionMs": "Profesion merujuk kepada a type of work that requires special education, training, or skill.",
+        "definitionMs": "Jenis pekerjaan yang memerlukan pendidikan, latihan atau kemahiran khusus.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1478,7 +1478,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.prominent.sense.1",
-        "definitionMs": "Terkemuka merujuk kepada important, well known, or easy to notice.",
+        "definitionMs": "Penting, terkenal atau mudah dilihat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1493,7 +1493,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.prospect.sense.1",
-        "definitionMs": "Prospek merujuk kepada the possibility that something may happen in the future.",
+        "definitionMs": "Kemungkinan bahawa sesuatu perkara akan berlaku pada masa hadapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1508,7 +1508,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.psychology.sense.1",
-        "definitionMs": "Psikologi merujuk kepada the scientific study of the mind and behaviour.",
+        "definitionMs": "Kajian saintifik tentang minda dan tingkah laku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1523,7 +1523,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.publication.sense.1",
-        "definitionMs": "Penerbitan merujuk kepada a book, magazine, report, or other work made available to the public.",
+        "definitionMs": "Buku, majalah, laporan atau bahan lain yang diterbitkan untuk orang ramai.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1538,7 +1538,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.publisher.sense.1",
-        "definitionMs": "Penerbit merujuk kepada a person or company that prepares and makes books or other materials available.",
+        "definitionMs": "Individu atau syarikat yang menyediakan dan menerbitkan buku atau bahan lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1553,7 +1553,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.purchaser.sense.1",
-        "definitionMs": "Pembeli merujuk kepada a person or organisation that buys something.",
+        "definitionMs": "Individu atau organisasi yang membeli sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1568,7 +1568,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.purchasing.sense.1",
-        "definitionMs": "Pembelian merujuk kepada the activity of buying goods or services, especially for an organisation.",
+        "definitionMs": "Aktiviti membeli barangan atau perkhidmatan, khususnya bagi sesebuah organisasi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1583,7 +1583,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.qualified.sense.1",
-        "definitionMs": "Berkelayakan merujuk kepada having the training, experience, or certificate needed for a task.",
+        "definitionMs": "Mempunyai latihan, pengalaman atau sijil yang diperlukan untuk sesuatu tugas.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1598,7 +1598,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.qualify.sense.1",
-        "definitionMs": "Melayakkan merujuk kepada to have or gain the necessary skills or conditions for something.",
+        "definitionMs": "Mempunyai atau memperoleh kemahiran atau syarat yang diperlukan untuk sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1613,7 +1613,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.qualitative.sense.1",
-        "definitionMs": "Kualitatif merujuk kepada related to the qualities or characteristics of something rather than its amount.",
+        "definitionMs": "Berkaitan dengan sifat atau ciri sesuatu, bukannya jumlahnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1628,7 +1628,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.quantity.sense.1",
-        "definitionMs": "Kuantiti merujuk kepada the amount or number of something.",
+        "definitionMs": "Jumlah atau bilangan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1643,7 +1643,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.questionnaire.sense.1",
-        "definitionMs": "Soal selidik merujuk kepada a written or online set of questions used to collect information.",
+        "definitionMs": "Set soalan bertulis atau dalam talian yang digunakan untuk mengumpulkan maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1658,7 +1658,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.quotation.sense.1",
-        "definitionMs": "Petikan merujuk kepada words taken from a text or speech, or an estimate of a price.",
+        "definitionMs": "Petikan daripada teks atau ucapan, atau anggaran harga.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1673,7 +1673,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.rational.sense.1",
-        "definitionMs": "Rasional merujuk kepada based on clear reasoning rather than emotion or guesswork.",
+        "definitionMs": "Berdasarkan penaakulan yang jelas, bukannya emosi atau tekaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1688,7 +1688,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.rationale.sense.1",
-        "definitionMs": "Rasional merujuk kepada the reasons or logical basis for a decision, action, or belief.",
+        "definitionMs": "Sebab atau asas logik bagi sesuatu keputusan, tindakan atau kepercayaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1703,7 +1703,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.recognition.sense.1",
-        "definitionMs": "Pengiktirafan merujuk kepada the act of identifying someone or accepting the importance of something.",
+        "definitionMs": "Tindakan mengenal pasti seseorang atau mengiktiraf kepentingan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1718,7 +1718,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.recommendation.sense.1",
-        "definitionMs": "Syor merujuk kepada a suggestion that someone or something is suitable or should be chosen.",
+        "definitionMs": "Cadangan bahawa seseorang atau sesuatu sesuai dipilih atau digunakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1733,7 +1733,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.recovery.sense.1",
-        "definitionMs": "Pemulihan merujuk kepada the process of returning to a normal or healthy condition.",
+        "definitionMs": "Proses kembali kepada keadaan normal atau sihat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1748,7 +1748,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reduction.sense.1",
-        "definitionMs": "Pengurangan merujuk kepada the act or result of making something smaller or less.",
+        "definitionMs": "Tindakan atau hasil mengurangkan sesuatu dari segi jumlah, saiz atau tahap.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1763,7 +1763,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reference.sense.1",
-        "definitionMs": "Rujukan merujuk kepada a source of information or a mention of something related to a subject.",
+        "definitionMs": "Sumber maklumat atau sebutan tentang sesuatu yang berkaitan dengan topik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1778,7 +1778,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reflection.sense.1",
-        "definitionMs": "Refleksi merujuk kepada serious thought about something or an image shown by a surface.",
+        "definitionMs": "Pemikiran mendalam tentang sesuatu atau imej yang dipantulkan oleh permukaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1793,7 +1793,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reform.sense.1",
-        "definitionMs": "Mereformasi merujuk kepada to change a system or organisation in order to improve it.",
+        "definitionMs": "Mengubah sistem atau organisasi untuk memperbaik keadaannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1808,7 +1808,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.regulate.sense.1",
-        "definitionMs": "Mengawal selia merujuk kepada to control an activity or process through rules or laws.",
+        "definitionMs": "Mengawal aktiviti atau proses melalui peraturan atau undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1823,7 +1823,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.regulation.sense.1",
-        "definitionMs": "Peraturan merujuk kepada an official rule or the process of controlling something by rules.",
+        "definitionMs": "Peraturan rasmi atau proses mengawal sesuatu melalui peraturan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1838,7 +1838,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reinforce.sense.1",
-        "definitionMs": "Mengukuhkan merujuk kepada to make an idea, structure, or feeling stronger.",
+        "definitionMs": "Menjadikan idea, struktur atau perasaan lebih kukuh.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1853,7 +1853,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.rejection.sense.1",
-        "definitionMs": "Penolakan merujuk kepada the act of refusing to accept or consider something.",
+        "definitionMs": "Tindakan enggan menerima atau mempertimbangkan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1868,7 +1868,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reliability.sense.1",
-        "definitionMs": "Kebolehpercayaan merujuk kepada the quality of being dependable or working as expected.",
+        "definitionMs": "Sifat boleh dipercayai atau keupayaan berfungsi seperti yang dijangkakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1883,7 +1883,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.remainder.sense.1",
-        "definitionMs": "Baki merujuk kepada the part left after the rest has been used, taken, or dealt with.",
+        "definitionMs": "Bahagian yang masih tinggal selepas bahagian lain digunakan atau diuruskan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1898,7 +1898,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.remarkable.sense.1",
-        "definitionMs": "Luar biasa merujuk kepada unusual or impressive enough to be noticed.",
+        "definitionMs": "Luar biasa atau mengagumkan sehingga menarik perhatian.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1913,7 +1913,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.remedy.sense.1",
-        "definitionMs": "Ubat merujuk kepada a treatment or action that corrects or improves a problem.",
+        "definitionMs": "Rawatan atau tindakan yang membetulkan atau memperbaik sesuatu masalah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1928,7 +1928,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.remote.sense.1",
-        "definitionMs": "Terpencil merujuk kepada far away in distance or time, or done from another location.",
+        "definitionMs": "Terletak jauh dari segi jarak atau masa, atau dilakukan dari lokasi lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1943,7 +1943,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.renew.sense.1",
-        "definitionMs": "Memperbaharui merujuk kepada to make something active, valid, or fresh again.",
+        "definitionMs": "Menjadikan sesuatu aktif, sah atau baharu semula.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1958,7 +1958,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.renewal.sense.1",
-        "definitionMs": "Pembaharuan merujuk kepada the act of making something active, valid, or fresh again.",
+        "definitionMs": "Tindakan menjadikan sesuatu aktif, sah atau baharu semula.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1973,7 +1973,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.replacement.sense.1",
-        "definitionMs": "Pengganti merujuk kepada a person or thing that takes the place of another.",
+        "definitionMs": "Individu atau benda yang mengambil tempat individu atau benda lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -1988,7 +1988,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.representation.sense.1",
-        "definitionMs": "Perwakilan merujuk kepada the act of speaking for someone or a way of showing something.",
+        "definitionMs": "Tindakan mewakili seseorang atau cara sesuatu perkara digambarkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2003,7 +2003,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.representative.sense.1",
-        "definitionMs": "Wakil merujuk kepada a person chosen to speak or act for others.",
+        "definitionMs": "Individu yang dipilih untuk bercakap atau bertindak bagi pihak orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2018,7 +2018,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reproduction.sense.1",
-        "definitionMs": "Penghasilan semula merujuk kepada the process of making copies or producing offspring.",
+        "definitionMs": "Proses menghasilkan salinan atau melahirkan anak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2033,7 +2033,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reputation.sense.1",
-        "definitionMs": "Reputasi merujuk kepada the opinion that people generally have about someone or something.",
+        "definitionMs": "Pandangan umum orang ramai terhadap seseorang atau sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2048,7 +2048,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.request.sense.1",
-        "definitionMs": "Permintaan merujuk kepada an act of asking for something politely or formally.",
+        "definitionMs": "Tindakan meminta sesuatu secara sopan atau rasmi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2063,7 +2063,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.researcher.sense.1",
-        "definitionMs": "Penyelidik merujuk kepada a person who studies a subject carefully to discover new information.",
+        "definitionMs": "Individu yang mengkaji sesuatu bidang dengan teliti untuk menemukan maklumat baharu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2078,7 +2078,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reservation.sense.1",
-        "definitionMs": "Tempahan merujuk kepada an arrangement to keep a place, room, or seat for someone.",
+        "definitionMs": "Pengaturan untuk menyimpan tempat, bilik atau tempat duduk bagi seseorang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2093,7 +2093,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.resolution.sense.1",
-        "definitionMs": "Azam merujuk kepada a firm decision to do something or the act of solving a problem.",
+        "definitionMs": "Keputusan yang tegas untuk melakukan sesuatu atau tindakan menyelesaikan masalah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2108,7 +2108,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.resourceful.sense.1",
-        "definitionMs": "Bijak mencari jalan merujuk kepada good at finding quick and clever ways to solve problems.",
+        "definitionMs": "Bijak mencari cara yang pantas dan kreatif untuk menyelesaikan masalah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2123,7 +2123,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.restriction.sense.1",
-        "definitionMs": "Sekatan merujuk kepada a rule or limit that controls what people can do.",
+        "definitionMs": "Peraturan atau had yang mengawal perkara yang boleh dilakukan oleh seseorang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2138,7 +2138,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.retention.sense.1",
-        "definitionMs": "Pengekalan merujuk kepada the act of keeping something or the ability to remember information.",
+        "definitionMs": "Tindakan mengekalkan sesuatu atau keupayaan mengingati maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2153,7 +2153,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.revelation.sense.1",
-        "definitionMs": "Pendedahan merujuk kepada a surprising fact or piece of information that becomes known.",
+        "definitionMs": "Fakta atau maklumat mengejutkan yang baru diketahui.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2168,7 +2168,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.revision.sense.1",
-        "definitionMs": "Semakan merujuk kepada the process of changing something or studying material again.",
+        "definitionMs": "Proses mengubah sesuatu atau mengulang kaji bahan pembelajaran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2183,7 +2183,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.revolution.sense.1",
-        "definitionMs": "Revolusi merujuk kepada a major change in a system or an attempt to change a government.",
+        "definitionMs": "Perubahan besar dalam sistem atau usaha menggulingkan kerajaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2198,7 +2198,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reward.sense.1",
-        "definitionMs": "Ganjaran merujuk kepada something given in return for good work, effort, or achievement.",
+        "definitionMs": "Sesuatu yang diberikan sebagai balasan atas kerja, usaha atau pencapaian yang baik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2213,7 +2213,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.risky.sense.1",
-        "definitionMs": "Berisiko merujuk kepada involving the possibility of danger, loss, or failure.",
+        "definitionMs": "Melibatkan kemungkinan bahaya, kerugian atau kegagalan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2228,7 +2228,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.satisfaction.sense.1",
-        "definitionMs": "Kepuasan merujuk kepada the feeling of pleasure that comes when a need or expectation is met.",
+        "definitionMs": "Perasaan gembira apabila keperluan atau jangkaan dipenuhi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2243,7 +2243,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.satisfactory.sense.1",
-        "definitionMs": "Memuaskan merujuk kepada good enough to meet a need or expectation.",
+        "definitionMs": "Cukup baik untuk memenuhi keperluan atau jangkaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2258,7 +2258,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.scheme.sense.1",
-        "definitionMs": "Skim merujuk kepada an organised plan or system for achieving a particular purpose.",
+        "definitionMs": "Rancangan atau sistem tersusun yang bertujuan mencapai sesuatu tujuan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2273,7 +2273,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.scope.sense.1",
-        "definitionMs": "Skop merujuk kepada the range or extent of something.",
+        "definitionMs": "Julat atau lingkungan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2288,7 +2288,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.seek.sense.1",
-        "definitionMs": "Mencari merujuk kepada to try to find or obtain something.",
+        "definitionMs": "Berusaha mencari atau mendapatkan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2303,7 +2303,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.selective.sense.1",
-        "definitionMs": "Selektif merujuk kepada carefully choosing only certain people or things.",
+        "definitionMs": "Memilih hanya individu atau perkara tertentu dengan teliti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2318,7 +2318,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.sensitivity.sense.1",
-        "definitionMs": "Kepekaan merujuk kepada the quality of being easily affected or aware of others' feelings.",
+        "definitionMs": "Sifat mudah terjejas atau peka terhadap perasaan orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2333,7 +2333,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.sequential.sense.1",
-        "definitionMs": "Berturutan merujuk kepada arranged or happening in a particular order, one after another.",
+        "definitionMs": "Disusun atau berlaku mengikut urutan tertentu, satu demi satu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2348,7 +2348,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.significance.sense.1",
-        "definitionMs": "Kepentingan merujuk kepada the importance or meaning of something.",
+        "definitionMs": "Kepentingan atau makna sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2363,7 +2363,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.similarity.sense.1",
-        "definitionMs": "Persamaan merujuk kepada a feature or quality that two or more things share.",
+        "definitionMs": "Ciri atau sifat yang dikongsi oleh dua atau lebih perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2378,7 +2378,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.simplify.sense.1",
-        "definitionMs": "Memudahkan merujuk kepada to make something easier to understand or do.",
+        "definitionMs": "Menjadikan sesuatu lebih mudah difahami atau dilakukan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2393,7 +2393,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.simplification.sense.1",
-        "definitionMs": "Pemudahan merujuk kepada the process of making something easier to understand or do.",
+        "definitionMs": "Proses menjadikan sesuatu lebih mudah difahami atau dilakukan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2408,7 +2408,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.simultaneous.sense.1",
-        "definitionMs": "Serentak merujuk kepada happening or existing at the same time.",
+        "definitionMs": "Berlaku atau wujud pada masa yang sama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2423,7 +2423,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.somewhat.sense.1",
-        "definitionMs": "Agak merujuk kepada to some degree, but not completely.",
+        "definitionMs": "Pada tahap tertentu, tetapi tidak sepenuhnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2438,7 +2438,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.specificity.sense.1",
-        "definitionMs": "Kekhususan merujuk kepada the quality of being clearly defined or limited to particular details.",
+        "definitionMs": "Sifat sesuatu yang ditakrifkan dengan jelas atau terhad kepada butiran tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2453,7 +2453,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.specify.sense.1",
-        "definitionMs": "Menyatakan dengan jelas merujuk kepada to state or describe something clearly and exactly.",
+        "definitionMs": "Menyatakan atau menerangkan sesuatu dengan jelas dan tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2468,7 +2468,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.stability.sense.1",
-        "definitionMs": "Kestabilan merujuk kepada the state of being steady, reliable, or unlikely to change suddenly.",
+        "definitionMs": "Keadaan yang mantap, boleh dipercayai atau tidak mudah berubah secara mendadak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2483,7 +2483,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.standard.sense.1",
-        "definitionMs": "Standard merujuk kepada a level of quality or a rule used to judge or measure something.",
+        "definitionMs": "Tahap kualiti atau peraturan yang digunakan untuk menilai atau mengukur sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2498,7 +2498,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.statement.sense.1",
-        "definitionMs": "Pernyataan merujuk kepada something said or written clearly to give information or an opinion.",
+        "definitionMs": "Sesuatu yang dinyatakan secara lisan atau bertulis untuk menyampaikan maklumat atau pendapat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2513,7 +2513,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.statistical.sense.1",
-        "definitionMs": "Statistik merujuk kepada related to the collection, analysis, or interpretation of numerical data.",
+        "definitionMs": "Berkaitan dengan pengumpulan, analisis atau tafsiran data berangka.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2528,7 +2528,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.statistics.sense.1",
-        "definitionMs": "Statistik merujuk kepada the science of collecting and analysing numerical information.",
+        "definitionMs": "Bidang ilmu yang mengumpulkan dan menganalisis maklumat berangka.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2543,7 +2543,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.submission.sense.1",
-        "definitionMs": "Penyerahan merujuk kepada something formally given for consideration, or the act of giving it.",
+        "definitionMs": "Sesuatu yang diserahkan secara rasmi untuk pertimbangan, atau tindakan menyerahkannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2558,7 +2558,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.substantial.sense.1",
-        "definitionMs": "Besar merujuk kepada large in amount, value, or importance.",
+        "definitionMs": "Besar dari segi jumlah, nilai atau kepentingan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2573,7 +2573,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.substitute.sense.1",
-        "definitionMs": "Pengganti merujuk kepada a person or thing used instead of another.",
+        "definitionMs": "Individu atau benda yang digunakan untuk menggantikan individu atau benda lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2588,7 +2588,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.substitution.sense.1",
-        "definitionMs": "Penggantian merujuk kepada the act of using someone or something instead of another.",
+        "definitionMs": "Tindakan menggunakan seseorang atau sesuatu sebagai pengganti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2603,7 +2603,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.successive.sense.1",
-        "definitionMs": "Berturut-turut merujuk kepada following one after another without interruption.",
+        "definitionMs": "Berlaku satu demi satu tanpa gangguan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2618,7 +2618,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.suitability.sense.1",
-        "definitionMs": "Kesesuaian merujuk kepada the quality of being right or appropriate for a purpose.",
+        "definitionMs": "Sifat sesuai atau bertepatan dengan sesuatu tujuan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2633,7 +2633,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.supplement.sense.1",
-        "definitionMs": "Suplemen merujuk kepada something added to improve or complete something else.",
+        "definitionMs": "Sesuatu yang ditambahkan untuk memperbaik atau melengkapkan perkara lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2648,7 +2648,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.supplementary.sense.1",
-        "definitionMs": "Tambahan merujuk kepada added to something else to make it more complete.",
+        "definitionMs": "Ditambahkan kepada sesuatu yang lain supaya menjadi lebih lengkap.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2663,7 +2663,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.survival.sense.1",
-        "definitionMs": "Kelangsungan hidup merujuk kepada the state of continuing to live or exist despite danger or difficulty.",
+        "definitionMs": "Keadaan terus hidup atau wujud walaupun menghadapi bahaya atau kesukaran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2678,7 +2678,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.survivor.sense.1",
-        "definitionMs": "Mangsa yang terselamat merujuk kepada a person who remains alive after a dangerous event.",
+        "definitionMs": "Individu yang masih hidup selepas sesuatu peristiwa berbahaya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2693,7 +2693,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.systematic.sense.1",
-        "definitionMs": "Sistematik merujuk kepada done according to a careful plan or organised method.",
+        "definitionMs": "Dilakukan mengikut rancangan atau kaedah yang tersusun.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2708,7 +2708,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.theoretical.sense.1",
-        "definitionMs": "Teori merujuk kepada based on ideas or principles rather than practical experience.",
+        "definitionMs": "Berdasarkan idea atau prinsip dan bukannya pengalaman praktikal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2723,7 +2723,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.thorough.sense.1",
-        "definitionMs": "Menyeluruh merujuk kepada complete and careful, including every important detail.",
+        "definitionMs": "Lengkap dan teliti serta merangkumi setiap butiran penting.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2738,7 +2738,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.tracking.sense.1",
-        "definitionMs": "Penjejakan merujuk kepada the activity of following or recording progress or movement.",
+        "definitionMs": "Aktiviti menjejaki atau merekod kemajuan dan pergerakan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2753,7 +2753,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.transformation.sense.1",
-        "definitionMs": "Transformasi merujuk kepada a major change in form, appearance, or character.",
+        "definitionMs": "Perubahan besar pada bentuk, rupa atau sifat sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2768,7 +2768,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.transmission.sense.1",
-        "definitionMs": "Penghantaran merujuk kepada the process of sending or passing something from one place to another.",
+        "definitionMs": "Proses menghantar atau memindahkan sesuatu dari satu tempat ke tempat lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2783,7 +2783,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.transmit.sense.1",
-        "definitionMs": "Menghantar merujuk kepada to send or pass information or signals from one place to another.",
+        "definitionMs": "Menghantar atau memindahkan maklumat atau isyarat dari satu tempat ke tempat lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2798,7 +2798,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.transparency.sense.1",
-        "definitionMs": "Ketelusan merujuk kepada the quality of being open and easy to understand.",
+        "definitionMs": "Sifat terbuka dan mudah difahami.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2813,7 +2813,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.transparent.sense.1",
-        "definitionMs": "Telus merujuk kepada allowing light to pass through, or being open and easy to understand.",
+        "definitionMs": "Membenarkan cahaya menembusinya atau bersifat terbuka dan mudah difahami.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2828,7 +2828,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.transportation.sense.1",
-        "definitionMs": "Pengangkutan merujuk kepada the movement of people or goods from one place to another.",
+        "definitionMs": "Pergerakan orang atau barangan dari satu tempat ke tempat lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2843,7 +2843,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.undergo.sense.1",
-        "definitionMs": "Menjalani merujuk kepada to experience or be subjected to a process, change, or treatment.",
+        "definitionMs": "Mengalami atau melalui sesuatu proses, perubahan atau rawatan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2858,7 +2858,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.undertake.sense.1",
-        "definitionMs": "Menjalankan merujuk kepada to agree to do or begin a task, responsibility, or project.",
+        "definitionMs": "Bersetuju untuk melakukan atau memulakan tugas, tanggungjawab atau projek.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2873,7 +2873,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.undertaking.sense.1",
-        "definitionMs": "Usaha merujuk kepada a task, project, or responsibility that requires effort.",
+        "definitionMs": "Tugas, projek atau tanggungjawab yang memerlukan usaha.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2888,7 +2888,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.uniformity.sense.1",
-        "definitionMs": "Keseragaman merujuk kepada the state of being the same or consistent in all parts.",
+        "definitionMs": "Keadaan yang sama atau konsisten dalam semua bahagian.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2903,7 +2903,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unify.sense.1",
-        "definitionMs": "Menyatukan merujuk kepada to bring people or things together into one group or whole.",
+        "definitionMs": "Menggabungkan orang atau perkara supaya menjadi satu kumpulan atau keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2918,7 +2918,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unification.sense.1",
-        "definitionMs": "Penyatuan merujuk kepada the process of bringing people or things together into one whole.",
+        "definitionMs": "Proses menggabungkan orang atau perkara menjadi satu keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2933,7 +2933,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.utility.sense.1",
-        "definitionMs": "Kegunaan merujuk kepada the usefulness of something or a public service such as water or electricity.",
+        "definitionMs": "Kegunaan sesuatu atau perkhidmatan awam seperti bekalan air dan elektrik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2948,7 +2948,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.variation.sense.1",
-        "definitionMs": "Variasi merujuk kepada a difference or change in form, amount, or condition.",
+        "definitionMs": "Perbezaan atau perubahan dari segi bentuk, jumlah atau keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2963,7 +2963,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.verification.sense.1",
-        "definitionMs": "Pengesahan merujuk kepada the process of checking that something is true or accurate.",
+        "definitionMs": "Proses menyemak sama ada sesuatu perkara benar atau tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2978,7 +2978,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.virtual.sense.1",
-        "definitionMs": "Maya merujuk kepada existing or happening online rather than physically.",
+        "definitionMs": "Wujud atau berlaku dalam talian dan bukannya secara fizikal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
@@ -2993,7 +2993,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.visual.sense.1",
-        "definitionMs": "Visual merujuk kepada related to seeing or to the use of pictures and images.",
+        "definitionMs": "Berkaitan dengan penglihatan atau penggunaan gambar dan imej.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
