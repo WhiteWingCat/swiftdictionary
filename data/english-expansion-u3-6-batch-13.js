@@ -2507,7 +2507,7 @@ window.SWIFT_ENGLISH_U36_BATCH_13 = [
     "part": "noun",
     "phonetic": "/ˈklɪərəns/",
     "definition": "official permission or the removal of unwanted items or obstacles",
-    "definitionZh": "许可；清理； clearance",
+    "definitionZh": "许可；清理；通关",
     "examples": [
       "The organisation published new information about the clearance.",
       "Staff discussed the clearance at the monthly meeting."
@@ -3081,7 +3081,7 @@ window.SWIFT_ENGLISH_U36_BATCH_13 = [
     "part": "noun",
     "phonetic": "/ˌkɒnsəˈveɪʃən/",
     "definition": "the protection and careful management of nature or resources",
-    "definitionZh": "保护； conservation",
+    "definitionZh": "保护；保存；资源保育",
     "examples": [
       "The report describes how the conservation behaves under different conditions.",
       "Scientists collected data about the conservation over several months."
