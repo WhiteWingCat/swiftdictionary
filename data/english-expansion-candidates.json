@@ -14,7 +14,7 @@
     "Prefer common and useful vocabulary; reject weak or low-value candidates rather than padding the target."
   ],
   "summary": {
-    "candidateCount": 660,
+    "candidateCount": 790,
     "existingDuplicatesRejected": 185,
     "categoryCandidateCounts": {
       "Actions": 71,
@@ -28,9 +28,9 @@
       "Science & Technology": 41,
       "Emotions & Descriptions": 90
     },
-    "authoredCount": 506,
+    "authoredCount": 636,
     "remainingCandidateCount": 154,
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-11"
   },
   "candidates": [
     {
@@ -4059,6 +4059,786 @@
       "category": "Emotions & Descriptions",
       "priority": "core",
       "status": "u3.6-authored-batch-05"
+    },
+    {
+      "word": "acclimatisation",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "acclimatization",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "accreditation",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "acquisition",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adaptation",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adherence",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adjustment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adoption",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "advocacy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aeration",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "airfare",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aircraft",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "airfield",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aisle",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "alliance",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "allotment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "amendment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "amplification",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "analyst",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "anatomy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "anecdote",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "anomaly",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "antibiotic",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "antibody",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "antiseptic",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "apprenticeship",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "arbitration",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "archive",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "assembly",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "assessment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "attendee",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "audience",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "audit",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "auditor",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "autobiography",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "automation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "autonomy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aviation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "backpack",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "baggage",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "baseline",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "beverage",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "biography",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "blueprint",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "boiler",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "booking",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "botanical",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "breakthrough",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "brochure",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "calibration",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "campaign",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "carbohydrate",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "caretaker",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "catalogue",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "catalog",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "census",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "certificate",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "charity",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "circulation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "citizenship",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "civilian",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "clearance",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "clerk",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "coalition",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "coastal",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "collateral",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "commute",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "commuter",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "compensation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "compliance",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "complication",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "component",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "composition",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "computation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "concession",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "conservation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consent",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consultant",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consultation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consumption",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "contamination",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "contributor",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "convenience",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "conveyance",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "corporation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "correspondence",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "council",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "coverage",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "credential",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "criticism",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "currency",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "custody",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "debris",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "declaration",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "deduction",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "deficit",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "delegation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "demonstration",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "departure",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "deposit",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "destruction",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "detention",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "diagnosis",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disability",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disaster",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disclosure",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "discount",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disposal",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "distinction",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "donation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "duration",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "economy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "editorial",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "electricity",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "eligibility",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "embassy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "emission",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "enclosure",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "endorsement",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "enrolment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "enrollment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "entitlement",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "entrepreneur",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "equipment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "equivalent",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "estate",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "exemption",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "exhibition",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "expansion",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "expense",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
     }
   ]
 }
