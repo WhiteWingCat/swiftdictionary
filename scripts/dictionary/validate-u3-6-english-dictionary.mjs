@@ -42,6 +42,7 @@ function extractJsonLiteral(source, marker, opener) {
 const base = extractJsonLiteral(read("data/languages/english-dictionary.js"), "window.SWIFT_ENGLISH_BASE_DICTIONARY =", "[");
 const expansionSource = read("data/english-expansion.js");
 const expansion = extractJsonLiteral(expansionSource, "window.SWIFT_ENGLISH_EXPANSION =", "[");
+// Tranche 11 is part of the cumulative uniqueness, translation and runtime-registration audit.
 const batches = [];
 for (let n = 1; n <= 11; n += 1) {
   const suffix = String(n).padStart(2, "0");
