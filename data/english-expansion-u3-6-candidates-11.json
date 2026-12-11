@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": 1,
+  "update": "U3.6 Phase 2",
+  "purpose": "New editorial candidate inventory for tranche 11. Candidates are not runtime dictionary records and must pass full bilingual authoring and QA before inclusion.",
+  "baselineHeadwords": 1741,
+  "candidateCount": 157,
+  "selectionRules": [
+    "Unique against the 1,741 current English headwords (case-insensitive NFKC).",
+    "Prefer useful contemporary vocabulary across daily communication, work, learning, places, science and technology.",
+    "Do not promote until a precise definition, IPA, two natural example sentences, Simplified Chinese definition/examples and Malaysian Standard Malay headword/definition/examples are authored.",
+    "Reject duplicates, weak candidates, inflectional forms better represented by lemmas, and region-specific terms without clear learner value."
+  ],
+  "candidates": [
+    {
+      "word": "acknowledgement",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "apology",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "arrangement",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "announcement",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "invitation",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "conversation",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "discussion",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "explanation",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "introduction",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "reminder",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "response",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "warning",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "compliment",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "greeting",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "farewell",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "silence",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "slogan",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "translation",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "wording",
+      "category": "Everyday Communication",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "accountability",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "accountant",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "applicant",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "cooperation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "coordinator",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "department",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "employment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "executive",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "funding",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "income",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "leadership",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "membership",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "negotiation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "organisation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "partnership",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "procedure",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "recruitment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "responsibility",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "secretary",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "supervisor",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "teamwork",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "workforce",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "abstract",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "accuracy",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "capability",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "citation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "classification",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "clue",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "coherence",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "comparison",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "competence",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "complexity",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "confirmation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "consideration",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "consistency",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "constraint",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "creativity",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "criterion",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "deduction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "demonstration",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "description",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "determination",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "diagnosis",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "distinction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "emphasis",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "evaluation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "examination",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "exception",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "expectation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "expertise",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "extent",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "foundation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "hypothesis",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "illustration",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "implication",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "impression",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "indication",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "inference",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "initiative",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "innovation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "intention",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "interaction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "investigation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "judgement",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "justification",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "logic",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "measurement",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "objective",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "principle",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "proof",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "proposal",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "technique",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "theory",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "thesis",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "trend",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "accommodation",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "campsite",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "cathedral",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "cemetery",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "district",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "facility",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "highway",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "intersection",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "landmark",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "landscape",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "pavement",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "peninsula",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "province",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "railway",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "residence",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "route",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "suburb",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "terminal",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "territory",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "tunnel",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "venue",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "bacteria",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "biodiversity",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "continent",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "current",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "debris",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "erosion",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "extinction",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "fossil",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "humidity",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "irrigation",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "mammal",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "microorganism",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "molecule",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "nutrient",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "organism",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "oxygen",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "particle",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "precipitation",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "pressure",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "radiation",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "rainfall",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "species",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "temperature",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "tissue",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "universe",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "wildlife",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "database",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "interface",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "processor",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "programme",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "storage",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "streaming",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "archive",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "broadcast",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "content",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "editor",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "headline",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "journalist",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "media",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "podcast",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "press",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    },
+    {
+      "word": "reporter",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 11 editorial discovery",
+      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+    }
+  ]
+}
