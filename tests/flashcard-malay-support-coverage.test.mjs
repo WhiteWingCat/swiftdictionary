@@ -113,10 +113,10 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  // Execute the same runtime pool builder against the selected English pairs.
  // This measures cards that can actually produce four distinct answer choices,
  // rather than counting raw dictionary records.
- const translationForSource=flashcards.match(/function translationFor\(word\)\{[\\s\\S]*?\\n  \\}/)?.[0];
- const questionKeySource=flashcards.match(/function questionKey\(card\)\\{[^\\n]+/)?.[0];
- const poolBuilderSource=flashcards.match(/function buildRoundPools\(deck\)\\{[\\s\\S]*?\\n  \\}/)?.[0];
- const eligibilitySource=flashcards.match(/function englishModeEligibilityStats\(deck=words\("en"\)\)\\{[\\s\\S]*?\\n  \\}/)?.[0];
+ const translationForSource=flashcards.match(/function translationFor\(word\)\{[\s\S]*?\n  \}/)?.[0];
+ const questionKeySource=flashcards.match(/function questionKey\(card\)\{[^\n]+/)?.[0];
+ const poolBuilderSource=flashcards.match(/function buildRoundPools\(deck\)\{[\s\S]*?\n  \}/)?.[0];
+ const eligibilitySource=flashcards.match(/function englishModeEligibilityStats\(deck=words\("en"\)\)\{[\s\S]*?\n  \}/)?.[0];
  assert.ok(translationForSource&&questionKeySource&&poolBuilderSource&&eligibilitySource,"runtime eligibility helpers must be present");
  vm.runInContext(
   'const state={game:{learningLanguage:"en",translationLanguage:"en"},mode:"word",weakOnly:false,weakKeys:new Set()}; const course="en"; const translationLanguage="en"; '+questionKeySource+' '+translationForSource+' '+poolBuilderSource+' '+eligibilitySource+'; window.__englishModeEligibility=englishModeEligibilityStats;',
