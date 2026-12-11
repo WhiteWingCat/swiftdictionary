@@ -73,7 +73,15 @@
           "summary",
           "explanation"
         ],
-        "practicePrompts": "source-language-pending",
+        "legacyDetailFile": "data/languages/english-lessons-ms-legacy-detail.js",
+        "legacyDetailLessonCount": 17,
+        "legacyDetailFields": ["points", "mistakes", "breakdown"],
+        "practiceSupportFile": "data/languages/malay-learning-support-lessons.js",
+        "practicePrompts": "translated for all 17 baseline lessons",
+        "additionalExpansionFile": "data/languages/english-lessons-ms-expansion.js",
+        "additionalExpansionLessonCount": 3,
+        "examples": "English source-language examples are intentionally retained as target-language learning material",
+        "reviewStatus": "Machine-assisted Chinese and Malaysian Standard Malay drafts; independent human review pending",
         "tranche01": {
           "lessonCount": 4,
           "fields": [
@@ -129,7 +137,8 @@
             "points",
             "examples",
             "mistakes",
-            "practice prompts"
+            "practice prompts",
+            "practice options"
           ],
           "reviewStatus": "machine-assisted draft; human review pending"
         }
@@ -151,9 +160,10 @@
           "title",
           "summary",
           "explanation",
-          "practice prompts"
+          "practice prompts",
+            "practice options"
         ],
-        "reviewStatus": "machine-assisted draft; key points/examples/mistakes still source-language; human review pending"
+        "reviewStatus": "machine-assisted draft; human review pending"
       },
       "tranche06": {
         "lessonCount": 10,
