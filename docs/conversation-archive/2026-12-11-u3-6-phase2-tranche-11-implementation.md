@@ -27,3 +27,11 @@ Static verification after correction:
 - No PR, staging preview, Supabase operation, migration, Production deployment, merge or main modification occurred.
 - Feature branch: u3.6-phase2-english-dictionary.
 - The previous 157-word editorial candidate inventory was created against the 1,741-word baseline. Eight of its candidates overlap with tranche 11; 149 remain unique before the next tranche's final duplicate/sense audit. At least 151 additional unique entries are needed to exceed 2,000.
+
+
+### Tranche 11 regression closeout — GitHub Actions run #121 (2026-12-11)
+
+- Current corrected feature-branch head: d2c118287f1f05857bd35bfc182061f0d7f6f52a.
+- GitHub Actions run #121 passed both dictionary validators, all 10 Node tests across the three dictionary test files, and all 4 Chromium browser regression tests.
+- The earlier failing run #120 exposed two issues in sequence: a CJK example left in the Malay translation for accuracy, then a stale test expectation of 1,741 translated entries. Both were corrected. The corrected audit found no CJK in tranche 11 Malay fields and no Latin text in its Chinese examples.
+- Tranche 11 is regression-verified. Staging preview and device acceptance are still pending; no PR, database operation, migration, merge or deployment.
