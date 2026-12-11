@@ -313,3 +313,12 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - Current runtime total: 1,850; at least 151 additional unique entries are needed to exceed the 2,000 target.
 
 - Created the dedicated tranche 12 queue at data/english-expansion-u3-6-candidates-12.json on the feature branch: 149 unique candidates, with eight terms overlapping tranche 11 excluded. This is an editorial queue only and does not change the runtime count.
+
+
+## 2026-12-11 tranche 12 implementation checkpoint
+
+- Implemented 25 complete English/Chinese/Malaysian Standard Malay dictionary records in runtime tranche 12; current catalogue is 1,875 unique headwords.
+- Manifest and lazy loader are on u3.6.0-phase2-p9. Tranche 12 and its Malay overlay are registered and cache-busted.
+- Cumulative validator, Node regression and Chromium English Dictionary browser regression passed in GitHub Actions run #128 (feature commit 60c745b8bd13a08a505158705221717052b776df).
+- The tranche 12 editorial queue now has 124 unimplemented candidates. At least 125 more unique entries are needed to exceed 2,000. Prioritise a larger-than-100 batch, provided every entry has complete English/IPA/Chinese/Malay content and passes QA.
+- No PR, preview, Supabase operation, migration, main merge or deployment. Continue on u3.6-phase2-english-dictionary.
