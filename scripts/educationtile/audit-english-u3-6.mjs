@@ -6,14 +6,14 @@ const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const errors=[];
 const parsePayload=file=>{
-  const source=read(file),match=source.match(/\\$u33_payload\\$([\\s\\S]*?)\\$u33_payload\\$/);
+  const source=read(file),match=source.match(/\$u33_payload\$([\s\S]*?)\$u33_payload\$/);
   if(!match)throw new Error("Missing $u33_payload$ JSON in "+file);
   return JSON.parse(match[1]);
 };
 const migration=parsePayload("supabase/migrations/20261204053154_u33_educationtile_approved_content_en.sql");
 const pairs=["en->en","en->ms","en->zh"];
 const types=["Q","T","L","B"],levels=["beginner","intermediate","advanced"];
-const normalise=value=>String(value??"").normalize("NFKC").toLocaleLowerCase("en").replace(/\\{\\{\\s*blank\\s*\\}\\}/gi," ").replace(/[＿_]/g," ").replace(/[^\\p{L}\\p{N}]+/gu," ").trim().replace(/\\s+/g," ");
+const normalise=value=>String(value??"").normalize("NFKC").toLocaleLowerCase("en").replace(/\{\{\s*blank\s*\}\}/gi," ").replace(/[＿_]/g," ").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");
 const summary={};
 for(const pair of pairs){
  const rows=migration.filter(q=>q.learning_language_code+"->"+q.translation_language_code===pair);
@@ -74,7 +74,7 @@ for(const pair of ["en-en","en-ms"]){
   if(q.question_type==="T"&&typeof q.expected_boolean!=="boolean")errors.push(pair+" T must have a boolean key: "+q.question_id);
   if(["L","B"].includes(q.question_type)){
    if(!Array.isArray(q.accepted_answers)||!q.accepted_answers.length||new Set(q.accepted_answers.map(normalise)).size!==q.accepted_answers.length)errors.push(pair+" accepted answers invalid: "+q.question_id);
-   if(q.question_type==="B"&&(q.prompt_learning.match(/\\{\\{blank\\}\\}/g)||[]).length!==1)errors.push(pair+" B must have exactly one blank: "+q.question_id);
+   if(q.question_type==="B"&&(q.prompt_learning.match(/\{\{blank\}\}/g)||[]).length!==1)errors.push(pair+" B must have exactly one blank: "+q.question_id);
    if(q.question_type==="L"&&!/[＿_]/.test(q.prompt_learning))errors.push(pair+" L must visibly mask missing letters: "+q.question_id);
    if(target==="Both"&&q.question_type==="B"){
     const answers=q.accepted_answers.map(normalise);
@@ -88,5 +88,5 @@ for(const pair of ["en-en","en-ms"]){
  for(const level of levels)if(levelCounts[level]!==4)errors.push(pair+" expected 4 "+level+" supplement questions.");
  supplementSummary[pair]={total:questions.length,types:typeCounts,difficulty:levelCounts,status:pack.status};
 }
-if(errors.length){console.error(errors.join("\\n"));process.exit(1);}
+if(errors.length){console.error(errors.join("\n"));process.exit(1);}
 console.log(JSON.stringify({status:"passed",approvedEnglishBanks:summary,unlabelledVariantAnswerFindings:spellingFindings.length,variantSupplements:supplementSummary,note:"Read-only migration-payload audit; no Supabase access or writes."},null,2));

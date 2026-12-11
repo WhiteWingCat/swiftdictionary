@@ -15,13 +15,13 @@ const parseAssignedArray=(source,marker)=>{
 const base=parseAssignedArray(read("data/languages/english-dictionary.js"),"window.SWIFT_ENGLISH_BASE_DICTIONARY = ");
 const legacyExpansion=parseAssignedArray(read("data/english-expansion.js"),"window.SWIFT_ENGLISH_EXPANSION = ");
 const dictionary=[...base,...legacyExpansion];
-const optionalTranches=fs.readdirSync(path.join(root,"data")).filter(name=>/^english-expansion-u3-6-batch-\\d{2}\\.js$/.test(name)).sort();
+const optionalTranches=fs.readdirSync(path.join(root,"data")).filter(name=>/^english-expansion-u3-6-batch-\d{2}\.js$/.test(name)).sort();
 for(const file of optionalTranches){
   const source=read("data/"+file);
-  const batchNo=file.match(/batch-(\\d{2})/)[1];
-  dictionary.push(...parseAssignedArray(source,`window.SWIFT_ENGLISH_U36_BATCH_${batchNo} = `));
+  const batchNo=file.match(/batch-(\d{2})/)[1];
+  dictionary.push(...parseAssignedArray(source,"window.SWIFT_ENGLISH_U36_BATCH_"+batchNo+" = "));
 }
-const normalise=value=>String(value??"").normalize("NFKC").trim().replace(/\\s+/g," ").toLocaleLowerCase("en");
+const normalise=value=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase("en");
 const dictionaryWords=new Set(dictionary.map(item=>normalise(item.word)));
 const pack=JSON.parse(read("content/flashcards/english-phrases-u3-6.draft.json"));
 const errors=[];
@@ -44,5 +44,5 @@ for(const [index,item] of phrases.entries()){
   if(item.malay_sentence_recall?.eligible!==false||item.malay_sentence_recall?.example_status!=="pending_human_review")errors.push(at+" must remain excluded from Malay Sentence Recall.");
   if(item.exampleMsReviewed===true)errors.push(at+" must not be marked human-reviewed.");
 }
-if(errors.length){console.error(errors.join("\\n"));process.exit(1);}
+if(errors.length){console.error(errors.join("\n"));process.exit(1);}
 console.log(JSON.stringify({status:"passed",dictionaryHeadwords:dictionaryWords.size,optionalU36DictionaryTranches:optionalTranches.length,phraseDrafts:phrases.length,translationTargets:["zh","ms"],malaySentenceRecallEligibleFromThisPack:0,duplicateHeadwords:0},null,2));
