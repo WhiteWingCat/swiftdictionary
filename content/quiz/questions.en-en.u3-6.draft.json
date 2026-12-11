@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "en",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English-English draft pack: 128 original questions total (68 knowledge, 60 word-definition), including 36 added in final expansion batch 04. Aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English-English draft pack: 128 original questions total (68 knowledge, 60 word-definition), including 34 added in final expansion batch 04 (19 knowledge, 15 word-definition). Aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-en-k-001",
@@ -4330,8 +4330,8 @@
       "learning_objective_id": "u36-a-evidence-qualification-core",
       "difficulty": "advanced",
       "question_type": "word_definition",
-      "prompt_learning": "What does “corroborate” mean in research?",
-      "prompt_translation": "What does “corroborate” mean in research?",
+      "prompt_learning": "When researchers corroborate a finding, what do they do?",
+      "prompt_translation": "When researchers corroborate a finding, what do they do?",
       "options": [
         {
           "id": "a",
