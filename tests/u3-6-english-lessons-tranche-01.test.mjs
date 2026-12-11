@@ -16,26 +16,28 @@ const english = load([
   "data/english-lessons-u3-6-tranche-01.js",
   "data/english-lessons-u3-6-tranche-02.js",
   "data/english-lessons-u3-6-tranche-03.js",
-  "data/english-lessons-u3-6-tranche-04.js"
+  "data/english-lessons-u3-6-tranche-04.js",
+  "data/english-lessons-u3-6-tranche-05.js"
 ]);
 const malay = load([
   "data/languages/malay-lesson-translations.js",
   "data/languages/english-u3-6-lessons-ms-tranche-01.js",
   "data/languages/english-u3-6-lessons-ms-tranche-02.js",
   "data/languages/english-u3-6-lessons-ms-tranche-03.js",
-  "data/languages/english-u3-6-lessons-ms-tranche-04.js"
+  "data/languages/english-u3-6-lessons-ms-tranche-04.js",
+  "data/languages/english-u3-6-lessons-ms-tranche-05.js"
 ]);
 
 test("U3.6 tranche 01 adds four unique Beginner lessons without changing existing IDs", () => {
   const ids = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().map(x => x.id);
-  assert.equal(ids.length, 47);
+  assert.equal(ids.length, 62);
   assert.equal(new Set(ids).size, 32);
   for (const id of ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence","b-adverbs-frequency","b-modal-can-could","b-imperatives-instructions","b-basic-connectors","b-countable-uncountable","b-articles-a-an-the","b-past-continuous","b-possessives-pronouns","i-present-perfect-experience","i-past-perfect","i-conditionals-zero-first","i-passive-present-past","i-reported-speech-statements","i-gerund-after-prepositions","a-inversion-emphasis","a-subjunctive-formal","a-cleft-sentences","a-hedging-academic","a-parallel-structure"]) {
     assert.ok(ids.includes(id), "missing " + id);
   }
-  assert.equal(english.SWIFT_ENGLISH_LESSONS.beginner.length, 20);
-  assert.equal(english.SWIFT_ENGLISH_LESSONS.intermediate.length, 14);
-  assert.equal(english.SWIFT_ENGLISH_LESSONS.advanced.length, 13);
+  assert.equal(english.SWIFT_ENGLISH_LESSONS.beginner.length, 22);
+  assert.equal(english.SWIFT_ENGLISH_LESSONS.intermediate.length, 21);
+  assert.equal(english.SWIFT_ENGLISH_LESSONS.advanced.length, 19);
 });
 
 test("each new lesson has complete English, Simplified Chinese and Malay body and practice coverage", () => {
