@@ -590,6 +590,18 @@
       :(isChineseLearningCourse()&&item.titleEn?item.titleEn:item.title);
     return dailyLocalizedText(candidate,translationLanguage,primary);
   }
+
+  function dailyDiscoveryPartLabel(item,language=translationLanguage) {
+    if(language==="ms") {
+      const labels={adjective:"kata sifat",verb:"kata kerja",noun:"kata nama",adverb:"kata keterangan",preposition:"kata sendi nama",conjunction:"kata hubung",pronoun:"kata ganti nama",determiner:"kata penentu",interjection:"kata seru"};
+      return item.partMs||labels[item.part]||"golongan kata";
+    }
+    if(language==="zh") {
+      const labels={adjective:"形容词",verb:"动词",noun:"名词",adverb:"副词",preposition:"介词",conjunction:"连词",pronoun:"代词",determiner:"限定词",interjection:"感叹词"};
+      return item.partZh||labels[item.part]||"词汇";
+    }
+    return item.partEn||item.part||"";
+  }
   function selectedTranslation(item) {
     const candidate=translationLanguage==="ms"?(item.bodyMs||item.ms||item.body)
       :translationLanguage==="zh"?(item.zh||item.bodyZh||item.body)
@@ -1065,7 +1077,7 @@
       const disabled = !!disabledReason || (exhausted && !alreadyCompleted);
       const indexAttribute = discoveryIndex === null ? "" : ' data-discovery-index="' + discoveryIndex + '"';
       const heading = type === "daily_discovery" ? dailyLocalizedText(content.word||content.title,snapshot.learningLanguage,content.id||"") : dailyTitle(content);
-      const discoveryPart = translationLanguage==="ms"?(content.partMs||content.part):translationLanguage==="zh"?(content.partZh||content.part):(content.partEn||content.part);
+      const discoveryPart = dailyDiscoveryPartLabel(content,translationLanguage);
       const subheading = type === "daily_discovery" ? '<p class="muted-note">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + " · " + esc(dailyLocalizedText(discoveryPart,translationLanguage,"")) + "</p>" : "";
       const reasonText=dailyLocalizedText(content.body,snapshot.learningLanguage,"");
       const reason = type === "daily_revision" ? '<p class="daily-activity-meta"><span class="daily-activity-tag">' + esc(translationLanguage === "zh" ? "根据你的学习记录选择" : reasonText) + "</span></p>" : "";
@@ -1296,7 +1308,7 @@
       const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
       const discoveryDefinitionSupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
       const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
-      const discoveryPart=dailyLocalizedText(translationLanguage==="ms"?(content.partMs||content.part):translationLanguage==="zh"?(content.partZh||content.part):(content.partEn||content.part),translationLanguage,"");
+      const discoveryPart=dailyDiscoveryPartLabel(content,translationLanguage);
       const discoveryTip=dailyLocalizedText(translationLanguage==="zh"&&content.tipZh?content.tipZh:translationLanguage==="ms"&&content.tipMs?content.tipMs:content.tip,snapshot.learningLanguage,"");
       html = '<div class="modal-head"><div><h2 class="modal-word">' + esc(discoveryWord) + '</h2><div class="modal-pronunciation">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + '</div><span class="part">' + esc(discoveryPart||dailyUi("Vocabulary","词汇")) + '</span></div>' + closeButton + '</div>'
         + '<div class="modal-content">'
