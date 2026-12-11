@@ -91,3 +91,25 @@ Each cross-language supplement contains 48 new EducationTile-original items and 
 The supplemental packs are validated separately by `scripts/educationtile/validate-phase5-expansion.mjs` because they are additive batches rather than replacements for the 120-question base packs. `scripts/educationtile/report-phase5-expansion.mjs` audits source identity and the planned 300-question inventory.
 
 All 180 Phase 5 additions remain `draft` with `review.status: pending`. The existing Staging 240-question banks were not modified or queried for writes. No Phase 5 import, approval, promotion or Production change has been made; a separate owner authorization is required before any Staging write or preview.
+
+## U3.6 English EducationTile approved-bank audit (2026-12-11)
+
+A read-only audit of the connected Production bank was performed; no database rows were changed.
+
+| Approved English learning pair | Approved questions | Q/T/L/B | Per-type difficulty distribution | Original / reused |
+|---|---:|---:|---:|---:|
+| English → English | 240 | 60 each | 20 per type at each difficulty | 216 / 24 |
+| English → Malaysian Malay | 240 | 60 each | 20 per type at each difficulty | 192 / 48 |
+| English → Simplified Chinese | 240 | 60 each | 20 per type at each difficulty | 192 / 48 |
+| **Total** | **720** | **180 each type** | **20 per type/difficulty/pair** | **600 / 120** |
+
+All 720 records are approved with review_status=approved. The cross-language pairs have complete prompt and explanation translations; all Q option translations are present. The audit found no malformed Q option sets, missing L/B accepted answers, duplicate normalized prompts, or reused source identities shared between the three pairs. Source reuse remains attributable to its Quiz/Lesson source IDs.
+
+### English variant fairness and minor data hygiene
+
+- The approved B items that test the spelling variant use both “sceptical” and “skeptical” as accepted answers in both English→English and English→Malay. Neither spelling is unfairly rejected.
+- Two approved cross-language Q prompts used the US-only spelling “canceled”; the spelling was incidental to the collocation question, not the answer. The U3.6 draft records have been revised to “called off” (revision 2) to avoid making a regional spelling choice part of the prompt. Production remains unchanged; promotion of these revisions requires the normal release approval.
+- 24 approved English→English Quiz-reuse rows contain redundant English text in support-language columns. This is a non-blocking legacy metadata inconsistency; same-language runtime display is not dependent on those duplicate fields. The current same-language draft pack follows the null/omitted support-field rule.
+- No blanket bank expansion is justified by this audit: the approved English pairs already meet the 240-question floor with balanced Q/T/L/B and difficulty coverage. Further additions should be driven by a demonstrated topic or regional-coverage gap, not count inflation.
+
+All new draft revisions remain draft/pending. The Production audit was read-only. No Staging or Production write, content import, approval, merge or deployment was performed.
