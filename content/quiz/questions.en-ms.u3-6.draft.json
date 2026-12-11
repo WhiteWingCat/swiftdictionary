@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "ms",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft pack: 100 original questions total (53 knowledge, 41 word-definition, 6 Malay translation-answer). Batch 03 added 25 supported English-answer questions. Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from runtime import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft pack: 134 original questions total (72 knowledge, 56 word-definition, 6 Malay translation-answer). Final batch 04 added 36 supported English-answer questions. Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from runtime import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-ms-k-001",
@@ -3411,6 +3411,1162 @@
       "correct_option_id": "a",
       "explanation_learning": "An ambiguous statement can have multiple possible meanings and may need clarification.",
       "explanation_translation": "Pernyataan ambiguous mempunyai beberapa kemungkinan maksud dan mungkin memerlukan penjelasan."
+    },
+    {
+      "question_id": "u36-en-ms-k-084",
+      "source_lesson_id": "b-verb-combinations",
+      "learning_objective_id": "everyday-collocations",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses the verb “make” naturally?",
+      "prompt_translation": "Ayat manakah menggunakan kata kerja “make” dengan betul?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We need to make a plan.",
+          "translation_text": "Kita perlu membuat rancangan."
+        },
+        {
+          "id": "b",
+          "learning_text": "We need to do a plan.",
+          "translation_text": "Kita perlu melakukan rancangan."
+        },
+        {
+          "id": "c",
+          "learning_text": "We need to build a plan.",
+          "translation_text": "Kita perlu membina rancangan."
+        },
+        {
+          "id": "d",
+          "learning_text": "We need to perform a plan.",
+          "translation_text": "Kita perlu mempersembahkan rancangan."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Make a plan” is the natural English collocation.",
+      "explanation_translation": "“Make a plan” ialah kolokasi bahasa Inggeris yang lazim."
+    },
+    {
+      "question_id": "u36-en-ms-k-085",
+      "source_lesson_id": "b-articles",
+      "learning_objective_id": "article-use-and-sound",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct article: “She is ___ university student.”",
+      "prompt_translation": "Pilih artikel yang betul: “She is ___ university student.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "seorang (a)"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "seorang (an)"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "itu"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "tanpa artikel"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“University” begins with a /juː/ consonant sound, so use “a”.",
+      "explanation_translation": "“University” bermula dengan bunyi konsonan /juː/, maka gunakan “a”."
+    },
+    {
+      "question_id": "u36-en-ms-k-086",
+      "source_lesson_id": "b-countable-nouns",
+      "learning_objective_id": "countable-and-uncountable",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses “advice” correctly?",
+      "prompt_translation": "Ayat manakah menggunakan “advice” dengan betul?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She gave me some advice.",
+          "translation_text": "Dia memberikan saya sedikit nasihat."
+        },
+        {
+          "id": "b",
+          "learning_text": "She gave me an advice.",
+          "translation_text": "Dia memberikan saya satu nasihat."
+        },
+        {
+          "id": "c",
+          "learning_text": "She gave me many advices.",
+          "translation_text": "Dia memberikan saya banyak nasihat-nasihat."
+        },
+        {
+          "id": "d",
+          "learning_text": "She gave me adviceses.",
+          "translation_text": "Dia memberikan saya nasihat-nasihats."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Advice” is uncountable; use “some advice” or “a piece of advice”.",
+      "explanation_translation": "“Advice” ialah kata nama tidak boleh dikira; gunakan “some advice” atau “a piece of advice”."
+    },
+    {
+      "question_id": "u36-en-ms-k-087",
+      "source_lesson_id": "b-question-forms-negatives",
+      "learning_objective_id": "question-forms-and-negatives",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct question: “They live nearby.”",
+      "prompt_translation": "Pilih soalan yang betul berdasarkan “They live nearby.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Do they live nearby?",
+          "translation_text": "Adakah mereka tinggal berdekatan?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Are they live nearby?",
+          "translation_text": "Adakah mereka sedang tinggal berdekatan?"
+        },
+        {
+          "id": "c",
+          "learning_text": "Does they live nearby?",
+          "translation_text": "Adakah mereka tinggal berdekatan? (bentuk salah)"
+        },
+        {
+          "id": "d",
+          "learning_text": "They do live nearby?",
+          "translation_text": "Mereka tinggal berdekatan?"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Use “do” with the subject “they” to form a present simple question.",
+      "explanation_translation": "Gunakan “do” dengan subjek “they” untuk membentuk soalan present simple."
+    },
+    {
+      "question_id": "u36-en-ms-k-088",
+      "source_lesson_id": "b-modal-can-could",
+      "learning_objective_id": "u36-b-modal-can-could-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence makes a polite request?",
+      "prompt_translation": "Ayat manakah merupakan permintaan yang sopan?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Could you open the window, please?",
+          "translation_text": "Bolehkah anda membuka tingkap, tolong?"
+        },
+        {
+          "id": "b",
+          "learning_text": "You can open window now.",
+          "translation_text": "Anda boleh buka tingkap sekarang."
+        },
+        {
+          "id": "c",
+          "learning_text": "Open the window for me.",
+          "translation_text": "Buka tingkap untuk saya."
+        },
+        {
+          "id": "d",
+          "learning_text": "You must opening the window.",
+          "translation_text": "Anda mesti sedang membuka tingkap."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Could you…?” is a polite way to make a request.",
+      "explanation_translation": "“Could you…?” ialah cara yang sopan untuk membuat permintaan."
+    },
+    {
+      "question_id": "u36-en-ms-k-089",
+      "source_lesson_id": "b-imperatives-instructions",
+      "learning_objective_id": "u36-b-imperatives-instructions-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which instruction is written as a clear imperative?",
+      "prompt_translation": "Arahan manakah ditulis dalam bentuk perintah yang jelas?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Turn left at the next street.",
+          "translation_text": "Belok kiri di jalan seterusnya."
+        },
+        {
+          "id": "b",
+          "learning_text": "You turning left next street.",
+          "translation_text": "Anda membelok kiri jalan seterusnya."
+        },
+        {
+          "id": "c",
+          "learning_text": "You should turned left.",
+          "translation_text": "Anda sepatutnya membelok kiri."
+        },
+        {
+          "id": "d",
+          "learning_text": "Turned left at next street.",
+          "translation_text": "Telah belok kiri di jalan seterusnya."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Imperatives use the base verb, usually without an expressed subject.",
+      "explanation_translation": "Ayat perintah menggunakan kata kerja dasar dan biasanya tidak menyatakan subjek."
+    },
+    {
+      "question_id": "u36-en-ms-k-090",
+      "source_lesson_id": "b-basic-connectors",
+      "learning_objective_id": "u36-b-basic-connectors-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the connector showing contrast: “It was raining, ___ we continued walking.”",
+      "prompt_translation": "Pilih kata hubung yang menunjukkan pertentangan: “It was raining, ___ we continued walking.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "but",
+          "translation_text": "tetapi"
+        },
+        {
+          "id": "b",
+          "learning_text": "because",
+          "translation_text": "kerana"
+        },
+        {
+          "id": "c",
+          "learning_text": "so",
+          "translation_text": "jadi"
+        },
+        {
+          "id": "d",
+          "learning_text": "and",
+          "translation_text": "dan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“But” introduces a contrast between the rain and continuing to walk.",
+      "explanation_translation": "“But” memperkenalkan pertentangan antara hujan dengan tindakan meneruskan perjalanan."
+    },
+    {
+      "question_id": "u36-en-ms-w-089",
+      "source_lesson_id": "b-comparatives-superlatives",
+      "learning_objective_id": "u36-b-comparatives-superlatives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “the tallest” express?",
+      "prompt_translation": "Apakah maksud “the tallest”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The greatest height in a group",
+          "translation_text": "Ketinggian paling tinggi dalam sesuatu kumpulan"
+        },
+        {
+          "id": "b",
+          "learning_text": "A height that is slightly greater than one other",
+          "translation_text": "Ketinggian yang sedikit lebih tinggi daripada satu yang lain"
+        },
+        {
+          "id": "c",
+          "learning_text": "A height that is unknown",
+          "translation_text": "Ketinggian yang tidak diketahui"
+        },
+        {
+          "id": "d",
+          "learning_text": "A height that is exactly average",
+          "translation_text": "Ketinggian yang tepat pada purata"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A superlative compares one item with all others in a group.",
+      "explanation_translation": "Bentuk superlatif membandingkan satu perkara dengan semua perkara lain dalam kumpulan."
+    },
+    {
+      "question_id": "u36-en-ms-w-090",
+      "source_lesson_id": "b-prepositions-time-place",
+      "learning_objective_id": "u36-b-prepositions-time-place-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does the preposition “between” indicate?",
+      "prompt_translation": "Apakah yang ditunjukkan oleh kata sendi “between”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A position in the middle of two things",
+          "translation_text": "Kedudukan di tengah-tengah dua perkara"
+        },
+        {
+          "id": "b",
+          "learning_text": "A position above something",
+          "translation_text": "Kedudukan di atas sesuatu"
+        },
+        {
+          "id": "c",
+          "learning_text": "Movement away from a place",
+          "translation_text": "Pergerakan menjauhi tempat"
+        },
+        {
+          "id": "d",
+          "learning_text": "A time before an event",
+          "translation_text": "Masa sebelum sesuatu peristiwa"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Between” usually identifies a position separating two people or things.",
+      "explanation_translation": "“Between” biasanya menunjukkan kedudukan yang memisahkan dua orang atau benda."
+    },
+    {
+      "question_id": "u36-en-ms-w-091",
+      "source_lesson_id": "b-future-forms",
+      "learning_objective_id": "u36-b-future-forms-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “be going to” commonly express?",
+      "prompt_translation": "Apakah yang biasanya dinyatakan oleh “be going to”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A prior intention or a prediction based on present evidence",
+          "translation_text": "Niat yang telah dibuat atau ramalan berdasarkan bukti semasa"
+        },
+        {
+          "id": "b",
+          "learning_text": "A completed past action",
+          "translation_text": "Tindakan lampau yang telah selesai"
+        },
+        {
+          "id": "c",
+          "learning_text": "A repeated past habit only",
+          "translation_text": "Hanya tabiat lampau yang berulang"
+        },
+        {
+          "id": "d",
+          "learning_text": "A command to another person",
+          "translation_text": "Arahan kepada orang lain"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Be going to” often expresses an intention or an evidence-based prediction.",
+      "explanation_translation": "“Be going to” sering menyatakan niat atau ramalan berdasarkan bukti."
+    },
+    {
+      "question_id": "u36-en-ms-w-092",
+      "source_lesson_id": "b-demonstratives",
+      "learning_objective_id": "u36-b-demonstratives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "Which demonstrative refers to one nearby object?",
+      "prompt_translation": "Kata penunjuk manakah merujuk kepada satu objek yang dekat?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "this",
+          "translation_text": "this (ini)"
+        },
+        {
+          "id": "b",
+          "learning_text": "those",
+          "translation_text": "those (itu, jamak)"
+        },
+        {
+          "id": "c",
+          "learning_text": "these",
+          "translation_text": "these (ini, jamak)"
+        },
+        {
+          "id": "d",
+          "learning_text": "that",
+          "translation_text": "that (itu)"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“This” is singular and refers to something near the speaker.",
+      "explanation_translation": "“This” berbentuk tunggal dan merujuk kepada sesuatu yang dekat dengan penutur."
+    },
+    {
+      "question_id": "u36-en-ms-w-093",
+      "source_lesson_id": "b-subject-object-pronouns",
+      "learning_objective_id": "u36-b-subject-object-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "Which pronoun can replace “Sarah and I” as the subject?",
+      "prompt_translation": "Kata ganti nama manakah boleh menggantikan “Sarah and I” sebagai subjek?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "we",
+          "translation_text": "we"
+        },
+        {
+          "id": "b",
+          "learning_text": "us",
+          "translation_text": "us"
+        },
+        {
+          "id": "c",
+          "learning_text": "they",
+          "translation_text": "they"
+        },
+        {
+          "id": "d",
+          "learning_text": "them",
+          "translation_text": "them"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“We” is the subject pronoun for the speaker and at least one other person.",
+      "explanation_translation": "“We” ialah kata ganti nama subjek bagi penutur bersama sekurang-kurangnya seorang yang lain."
+    },
+    {
+      "question_id": "u36-en-ms-k-091",
+      "source_lesson_id": "i-relative-clauses",
+      "learning_objective_id": "u36-i-relative-clauses-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the sentence with a correctly formed defining relative clause.",
+      "prompt_translation": "Pilih ayat yang mempunyai klausa relatif penentu yang betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The book that you lent me was fascinating.",
+          "translation_text": "Buku yang anda pinjamkan kepada saya itu sangat menarik."
+        },
+        {
+          "id": "b",
+          "learning_text": "The book what you lent me was fascinating.",
+          "translation_text": "Buku apa yang anda pinjamkan kepada saya sangat menarik."
+        },
+        {
+          "id": "c",
+          "learning_text": "The book, that you lent me, was fascinating.",
+          "translation_text": "Buku itu, yang anda pinjamkan kepada saya, sangat menarik."
+        },
+        {
+          "id": "d",
+          "learning_text": "The book which you lent me it was fascinating.",
+          "translation_text": "Buku yang anda pinjamkan kepada saya itu ia sangat menarik."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“That” can introduce a defining relative clause referring to a thing.",
+      "explanation_translation": "“That” boleh memperkenalkan klausa relatif penentu yang merujuk kepada benda."
+    },
+    {
+      "question_id": "u36-en-ms-k-092",
+      "source_lesson_id": "i-gerunds-infinitives",
+      "learning_objective_id": "u36-i-gerunds-infinitives-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct completion: “She avoided ___ about the delay.”",
+      "prompt_translation": "Pilih pelengkap yang betul: “She avoided ___ about the delay.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "talking",
+          "translation_text": "bercakap"
+        },
+        {
+          "id": "b",
+          "learning_text": "to talk",
+          "translation_text": "untuk bercakap"
+        },
+        {
+          "id": "c",
+          "learning_text": "talk",
+          "translation_text": "bercakap (kata dasar)"
+        },
+        {
+          "id": "d",
+          "learning_text": "talked",
+          "translation_text": "telah bercakap"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Avoid” is followed by a gerund, not an infinitive.",
+      "explanation_translation": "“Avoid” diikuti oleh gerund, bukannya infinitif."
+    },
+    {
+      "question_id": "u36-en-ms-k-093",
+      "source_lesson_id": "i-present-perfect-experience",
+      "learning_objective_id": "u36-i-present-perfect-experience-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence describes life experience without specifying when it happened?",
+      "prompt_translation": "Ayat manakah menerangkan pengalaman hidup tanpa menyatakan bila ia berlaku?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I have visited Japan twice.",
+          "translation_text": "Saya pernah melawat Jepun dua kali."
+        },
+        {
+          "id": "b",
+          "learning_text": "I visited Japan twice last year.",
+          "translation_text": "Saya melawat Jepun dua kali tahun lepas."
+        },
+        {
+          "id": "c",
+          "learning_text": "I am visiting Japan twice.",
+          "translation_text": "Saya sedang melawat Jepun dua kali."
+        },
+        {
+          "id": "d",
+          "learning_text": "I had visit Japan twice.",
+          "translation_text": "Saya telah melawat Jepun dua kali (bentuk salah)."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The present perfect can describe experience up to the present without a finished past-time reference.",
+      "explanation_translation": "Present perfect boleh menerangkan pengalaman sehingga kini tanpa rujukan masa lampau yang telah tamat."
+    },
+    {
+      "question_id": "u36-en-ms-k-094",
+      "source_lesson_id": "i-past-perfect",
+      "learning_objective_id": "u36-i-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the best form: “By the time we arrived, the film ___.”",
+      "prompt_translation": "Pilih bentuk terbaik: “By the time we arrived, the film ___.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "had started",
+          "translation_text": "telah bermula"
+        },
+        {
+          "id": "b",
+          "learning_text": "has started",
+          "translation_text": "sudah bermula (present perfect)"
+        },
+        {
+          "id": "c",
+          "learning_text": "was start",
+          "translation_text": "sedang mula"
+        },
+        {
+          "id": "d",
+          "learning_text": "would started",
+          "translation_text": "akan telah bermula"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The past perfect marks the film's start as earlier than our arrival.",
+      "explanation_translation": "Past perfect menunjukkan filem bermula lebih awal daripada ketibaan kami."
+    },
+    {
+      "question_id": "u36-en-ms-k-095",
+      "source_lesson_id": "i-question-tags",
+      "learning_objective_id": "u36-i-question-tags-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct question tag: “You have finished, ___?”",
+      "prompt_translation": "Pilih tag soalan yang betul: “You have finished, ___?”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "haven't you",
+          "translation_text": "belumkah? (haven't you)"
+        },
+        {
+          "id": "b",
+          "learning_text": "don't you",
+          "translation_text": "tidakkah? (don't you)"
+        },
+        {
+          "id": "c",
+          "learning_text": "didn't you",
+          "translation_text": "bukankah? (didn't you)"
+        },
+        {
+          "id": "d",
+          "learning_text": "aren't you",
+          "translation_text": "bukan? (aren't you)"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A positive present perfect statement takes the negative tag “haven't you?”.",
+      "explanation_translation": "Pernyataan present perfect positif menggunakan tag negatif “haven't you?”."
+    },
+    {
+      "question_id": "u36-en-ms-k-096",
+      "source_lesson_id": "i-modal-deduction",
+      "learning_objective_id": "u36-i-modal-deduction-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "The lights are off and nobody answers. They ___ be at home.",
+      "prompt_translation": "Lampu sudah dipadamkan dan tiada sesiapa menjawab. Mereka ___ berada di rumah.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "can't",
+          "translation_text": "tidak mungkin"
+        },
+        {
+          "id": "b",
+          "learning_text": "must",
+          "translation_text": "mesti"
+        },
+        {
+          "id": "c",
+          "learning_text": "should",
+          "translation_text": "sepatutnya"
+        },
+        {
+          "id": "d",
+          "learning_text": "will",
+          "translation_text": "akan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Can't” expresses a strong negative deduction from the available evidence.",
+      "explanation_translation": "“Can't” menyatakan kesimpulan negatif yang kuat berdasarkan bukti yang ada."
+    },
+    {
+      "question_id": "u36-en-ms-k-097",
+      "source_lesson_id": "i-used-to-would",
+      "learning_objective_id": "u36-i-used-to-would-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which form best describes a repeated past habit that no longer happens?",
+      "prompt_translation": "Bentuk manakah paling sesuai untuk tabiat lampau yang berulang tetapi tidak lagi berlaku?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "used to",
+          "translation_text": "used to"
+        },
+        {
+          "id": "b",
+          "learning_text": "is used to",
+          "translation_text": "is used to"
+        },
+        {
+          "id": "c",
+          "learning_text": "get used to",
+          "translation_text": "get used to"
+        },
+        {
+          "id": "d",
+          "learning_text": "use to be",
+          "translation_text": "use to be"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Used to” describes past states or habits that are no longer true.",
+      "explanation_translation": "“Used to” menerangkan keadaan atau tabiat lampau yang tidak lagi benar."
+    },
+    {
+      "question_id": "u36-en-ms-w-094",
+      "source_lesson_id": "i-relative-pronoun-omission",
+      "learning_objective_id": "u36-i-relative-pronoun-omission-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "When can a relative pronoun be omitted?",
+      "prompt_translation": "Bilakah kata ganti nama relatif boleh digugurkan?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "When it is the object in a defining relative clause",
+          "translation_text": "Apabila berfungsi sebagai objek dalam klausa relatif penentu"
+        },
+        {
+          "id": "b",
+          "learning_text": "When it is the subject of every relative clause",
+          "translation_text": "Apabila menjadi subjek dalam semua klausa relatif"
+        },
+        {
+          "id": "c",
+          "learning_text": "Whenever a comma appears",
+          "translation_text": "Setiap kali terdapat koma"
+        },
+        {
+          "id": "d",
+          "learning_text": "Only in questions",
+          "translation_text": "Hanya dalam soalan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "An object relative pronoun can often be omitted in a defining clause.",
+      "explanation_translation": "Kata ganti nama relatif objek sering boleh digugurkan dalam klausa penentu."
+    },
+    {
+      "question_id": "u36-en-ms-w-095",
+      "source_lesson_id": "i-participle-adjectives",
+      "learning_objective_id": "u36-i-participle-adjectives-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “boring” describe in “a boring lecture”?",
+      "prompt_translation": "Apakah yang diterangkan oleh “boring” dalam “a boring lecture”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Something that causes boredom",
+          "translation_text": "Sesuatu yang menyebabkan kebosanan"
+        },
+        {
+          "id": "b",
+          "learning_text": "Someone who feels bored",
+          "translation_text": "Seseorang yang berasa bosan"
+        },
+        {
+          "id": "c",
+          "learning_text": "An action completed in the past",
+          "translation_text": "Tindakan yang selesai pada masa lampau"
+        },
+        {
+          "id": "d",
+          "learning_text": "A lecture that is very short",
+          "translation_text": "Kuliah yang sangat pendek"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The -ing adjective describes the thing that produces the feeling.",
+      "explanation_translation": "Kata sifat -ing menerangkan perkara yang menyebabkan perasaan tersebut."
+    },
+    {
+      "question_id": "u36-en-ms-w-096",
+      "source_lesson_id": "i-causative-have-get",
+      "learning_objective_id": "u36-i-causative-have-get-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “have something repaired” mean?",
+      "prompt_translation": "Apakah maksud “have something repaired”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Arrange for another person to repair it",
+          "translation_text": "Mengatur supaya orang lain membaikinya"
+        },
+        {
+          "id": "b",
+          "learning_text": "Repair it personally",
+          "translation_text": "Membaikinya sendiri"
+        },
+        {
+          "id": "c",
+          "learning_text": "Refuse to repair it",
+          "translation_text": "Enggan membaikinya"
+        },
+        {
+          "id": "d",
+          "learning_text": "Discover that it is already new",
+          "translation_text": "Mendapati bahawa barang itu masih baharu"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The causative structure means arranging for a service to be done by someone else.",
+      "explanation_translation": "Struktur kausatif ini bermaksud mengatur supaya sesuatu perkhidmatan dilakukan oleh orang lain."
+    },
+    {
+      "question_id": "u36-en-ms-w-097",
+      "source_lesson_id": "i-adjective-preposition-patterns",
+      "learning_objective_id": "u36-i-adjective-preposition-patterns-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "Which preposition completes the common pattern “interested ___ science”?",
+      "prompt_translation": "Kata sendi manakah melengkapkan pola lazim “interested ___ science”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "in",
+          "translation_text": "in"
+        },
+        {
+          "id": "b",
+          "learning_text": "on",
+          "translation_text": "on"
+        },
+        {
+          "id": "c",
+          "learning_text": "at",
+          "translation_text": "at"
+        },
+        {
+          "id": "d",
+          "learning_text": "for",
+          "translation_text": "for"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The standard pattern is “interested in” something.",
+      "explanation_translation": "Pola standard ialah “interested in” sesuatu perkara."
+    },
+    {
+      "question_id": "u36-en-ms-w-098",
+      "source_lesson_id": "i-indirect-questions",
+      "learning_objective_id": "u36-i-indirect-questions-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What word order is normally used in an indirect question?",
+      "prompt_translation": "Susunan perkataan apakah yang biasanya digunakan dalam soalan tidak langsung?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Statement word order",
+          "translation_text": "Susunan ayat penyata"
+        },
+        {
+          "id": "b",
+          "learning_text": "Question word order with inversion",
+          "translation_text": "Susunan soalan dengan songsangan"
+        },
+        {
+          "id": "c",
+          "learning_text": "Verb-first order in every clause",
+          "translation_text": "Susunan kata kerja dahulu dalam setiap klausa"
+        },
+        {
+          "id": "d",
+          "learning_text": "Adjective before subject",
+          "translation_text": "Kata sifat sebelum subjek"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Indirect questions normally use subject-before-verb statement order.",
+      "explanation_translation": "Soalan tidak langsung biasanya menggunakan susunan ayat penyata, iaitu subjek sebelum kata kerja."
+    },
+    {
+      "question_id": "u36-en-ms-k-098",
+      "source_lesson_id": "a-subjunctive-formal",
+      "learning_objective_id": "u36-a-subjunctive-formal-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the formal subjunctive form: “The committee recommended that he ___ present.”",
+      "prompt_translation": "Pilih bentuk subjunktif formal: “The committee recommended that he ___ present.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "be",
+          "translation_text": "be"
+        },
+        {
+          "id": "b",
+          "learning_text": "is",
+          "translation_text": "is"
+        },
+        {
+          "id": "c",
+          "learning_text": "was",
+          "translation_text": "was"
+        },
+        {
+          "id": "d",
+          "learning_text": "being",
+          "translation_text": "being"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The mandative subjunctive uses the base form “be” after verbs such as “recommend”.",
+      "explanation_translation": "Subjunktif mandatif menggunakan bentuk dasar “be” selepas kata kerja seperti “recommend”."
+    },
+    {
+      "question_id": "u36-en-ms-k-099",
+      "source_lesson_id": "a-cleft-sentences",
+      "learning_objective_id": "u36-a-cleft-sentences-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence correctly emphasises the person using an it-cleft?",
+      "prompt_translation": "Ayat manakah menegaskan orang dengan betul menggunakan it-cleft?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "It was Maya who designed the logo.",
+          "translation_text": "Maya yang mereka bentuk logo itu."
+        },
+        {
+          "id": "b",
+          "learning_text": "It Maya was who designed the logo.",
+          "translation_text": "Maya itulah yang mereka bentuk logo itu."
+        },
+        {
+          "id": "c",
+          "learning_text": "Maya it was designed the logo.",
+          "translation_text": "Maya telah mereka bentuk logo itu."
+        },
+        {
+          "id": "d",
+          "learning_text": "It was who Maya designed the logo.",
+          "translation_text": "Itulah yang Maya mereka bentuk logo itu."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "An it-cleft follows “It is/was + focused element + who/that-clause”.",
+      "explanation_translation": "It-cleft mengikut pola “It is/was + unsur fokus + klausa who/that”."
+    },
+    {
+      "question_id": "u36-en-ms-k-100",
+      "source_lesson_id": "a-parallel-structure",
+      "learning_objective_id": "u36-a-parallel-structure-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence maintains parallel structure in its list?",
+      "prompt_translation": "Ayat manakah mengekalkan struktur selari dalam senarainya?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The role involves planning, writing and editing.",
+          "translation_text": "Peranan itu melibatkan perancangan, penulisan dan penyuntingan."
+        },
+        {
+          "id": "b",
+          "learning_text": "The role involves planning, to write and editing.",
+          "translation_text": "Peranan itu melibatkan perancangan, untuk menulis dan penyuntingan."
+        },
+        {
+          "id": "c",
+          "learning_text": "The role involves to plan, writing and edit.",
+          "translation_text": "Peranan itu melibatkan untuk merancang, penulisan dan menyunting."
+        },
+        {
+          "id": "d",
+          "learning_text": "The role involves plan, writing and to edit.",
+          "translation_text": "Peranan itu melibatkan rancang, penulisan dan untuk menyunting."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The three list items use the same -ing form, creating parallel structure.",
+      "explanation_translation": "Ketiga-tiga unsur senarai menggunakan bentuk -ing yang sama, lalu menghasilkan struktur selari."
+    },
+    {
+      "question_id": "u36-en-ms-k-101",
+      "source_lesson_id": "a-concession-although-despite",
+      "learning_objective_id": "u36-a-concession-although-despite-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the grammatically correct concessive phrase: “___ the delay, the team met its deadline.”",
+      "prompt_translation": "Pilih frasa konsesif yang gramatis: “___ the delay, the team met its deadline.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Despite",
+          "translation_text": "Walaupun terdapat kelewatan"
+        },
+        {
+          "id": "b",
+          "learning_text": "Although",
+          "translation_text": "Walaupun"
+        },
+        {
+          "id": "c",
+          "learning_text": "Even",
+          "translation_text": "Bahkan"
+        },
+        {
+          "id": "d",
+          "learning_text": "However",
+          "translation_text": "Bagaimanapun"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Despite” is followed by a noun phrase, such as “the delay”.",
+      "explanation_translation": "“Despite” diikuti oleh frasa nama seperti “the delay”."
+    },
+    {
+      "question_id": "u36-en-ms-k-102",
+      "source_lesson_id": "a-participle-clauses",
+      "learning_objective_id": "u36-a-participle-clauses-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the sentence with a correctly attached participle clause.",
+      "prompt_translation": "Pilih ayat yang mempunyai klausa partisipel yang disambungkan dengan betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Having finished the report, Lina sent it to her manager.",
+          "translation_text": "Selepas menyiapkan laporan itu, Lina menghantarnya kepada pengurus."
+        },
+        {
+          "id": "b",
+          "learning_text": "Having finished the report, the manager received it from Lina.",
+          "translation_text": "Selepas menyiapkan laporan itu, pengurus menerimanya daripada Lina."
+        },
+        {
+          "id": "c",
+          "learning_text": "Finished the report, Lina sending it to her manager.",
+          "translation_text": "Menyiapkan laporan itu, Lina sedang menghantarnya kepada pengurus."
+        },
+        {
+          "id": "d",
+          "learning_text": "Having finish the report, Lina sent it to her manager.",
+          "translation_text": "Selepas siapkan laporan itu, Lina menghantarnya kepada pengurus."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The understood subject of the participle clause must match the subject of the main clause.",
+      "explanation_translation": "Subjek tersirat klausa partisipel mesti sepadan dengan subjek klausa utama."
+    },
+    {
+      "question_id": "u36-en-ms-w-099",
+      "source_lesson_id": "a-ellipsis-substitution",
+      "learning_objective_id": "u36-a-ellipsis-substitution-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is ellipsis in grammar?",
+      "prompt_translation": "Apakah maksud ellipsis dalam tatabahasa?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Omitting words that are understood from context",
+          "translation_text": "Menggugurkan perkataan yang dapat difahami melalui konteks"
+        },
+        {
+          "id": "b",
+          "learning_text": "Repeating a phrase for emphasis",
+          "translation_text": "Mengulang frasa untuk penegasan"
+        },
+        {
+          "id": "c",
+          "learning_text": "Replacing every noun with a pronoun",
+          "translation_text": "Menggantikan setiap kata nama dengan kata ganti nama"
+        },
+        {
+          "id": "d",
+          "learning_text": "Changing a statement into a question",
+          "translation_text": "Menukar ayat penyata menjadi soalan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ellipsis leaves out recoverable words to avoid unnecessary repetition.",
+      "explanation_translation": "Ellipsis menggugurkan perkataan yang boleh difahami untuk mengelakkan pengulangan yang tidak perlu."
+    },
+    {
+      "question_id": "u36-en-ms-w-100",
+      "source_lesson_id": "a-nominalisation",
+      "learning_objective_id": "u36-a-nominalisation-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is nominalisation?",
+      "prompt_translation": "Apakah maksud nominalisation?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Turning a verb or adjective into a noun",
+          "translation_text": "Menukarkan kata kerja atau kata sifat menjadi kata nama"
+        },
+        {
+          "id": "b",
+          "learning_text": "Changing a noun into an adverb",
+          "translation_text": "Menukarkan kata nama menjadi kata keterangan"
+        },
+        {
+          "id": "c",
+          "learning_text": "Removing a subject from a clause",
+          "translation_text": "Menggugurkan subjek daripada klausa"
+        },
+        {
+          "id": "d",
+          "learning_text": "Adding a question tag",
+          "translation_text": "Menambah tag soalan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Nominalisation forms a noun from another word class, often in formal writing.",
+      "explanation_translation": "Nominalisation membentuk kata nama daripada golongan kata lain dan sering digunakan dalam penulisan formal."
+    },
+    {
+      "question_id": "u36-en-ms-w-101",
+      "source_lesson_id": "a-stance-reporting-verbs",
+      "learning_objective_id": "u36-a-stance-reporting-verbs-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "In academic writing, what does “concede” signal?",
+      "prompt_translation": "Dalam penulisan akademik, apakah yang ditandakan oleh “concede”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Acknowledging that an opposing point has some validity",
+          "translation_text": "Mengakui bahawa hujah yang bertentangan mempunyai asas tertentu"
+        },
+        {
+          "id": "b",
+          "learning_text": "Rejecting all opposing evidence without discussion",
+          "translation_text": "Menolak semua bukti bertentangan tanpa perbincangan"
+        },
+        {
+          "id": "c",
+          "learning_text": "Introducing an unrelated example",
+          "translation_text": "Memperkenalkan contoh yang tidak berkaitan"
+        },
+        {
+          "id": "d",
+          "learning_text": "Describing a method step by step",
+          "translation_text": "Menerangkan kaedah langkah demi langkah"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Concede” acknowledges a point, often before qualifying or challenging it.",
+      "explanation_translation": "“Concede” mengakui sesuatu hujah, lazimnya sebelum memberikan batasan atau sanggahan."
+    },
+    {
+      "question_id": "u36-en-ms-w-102",
+      "source_lesson_id": "a-metadiscourse-signposting",
+      "learning_objective_id": "u36-a-metadiscourse-signposting-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is the purpose of a signposting phrase such as “The next section examines…”?",
+      "prompt_translation": "Apakah tujuan frasa penanda wacana seperti “Bahagian seterusnya meneliti…”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To guide readers through the structure of a text",
+          "translation_text": "Membimbing pembaca memahami struktur teks"
+        },
+        {
+          "id": "b",
+          "learning_text": "To provide a dictionary definition",
+          "translation_text": "Memberikan definisi kamus"
+        },
+        {
+          "id": "c",
+          "learning_text": "To report a direct quotation",
+          "translation_text": "Melaporkan petikan langsung"
+        },
+        {
+          "id": "d",
+          "learning_text": "To replace the research evidence",
+          "translation_text": "Menggantikan bukti penyelidikan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Signposting tells readers how the argument or discussion is organised.",
+      "explanation_translation": "Penanda wacana memberitahu pembaca cara hujah atau perbincangan disusun."
+    },
+    {
+      "question_id": "u36-en-ms-w-103",
+      "source_lesson_id": "a-evidence-qualification",
+      "learning_objective_id": "u36-a-evidence-qualification-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “corroborate” mean in research?",
+      "prompt_translation": "Apakah maksud “corroborate” dalam penyelidikan?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To support a claim with additional evidence",
+          "translation_text": "Menyokong sesuatu dakwaan dengan bukti tambahan"
+        },
+        {
+          "id": "b",
+          "learning_text": "To remove all supporting data",
+          "translation_text": "Menghapuskan semua data sokongan"
+        },
+        {
+          "id": "c",
+          "learning_text": "To make a claim less specific",
+          "translation_text": "Menjadikan dakwaan kurang khusus"
+        },
+        {
+          "id": "d",
+          "learning_text": "To contradict a source deliberately",
+          "translation_text": "Menyanggah sumber dengan sengaja"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Evidence corroborates a claim when it independently supports or confirms it.",
+      "explanation_translation": "Bukti mengukuhkan dakwaan apabila menyokong atau mengesahkannya secara bebas."
     }
   ]
 }
