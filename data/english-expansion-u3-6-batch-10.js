@@ -254,12 +254,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to connect one person, thing, or idea with another",
     "definitionZh": "联系；联想",
     "examples": [
-      "The team will associate the proposal after reviewing the evidence.",
-      "Please associate the details before sending the report."
+      "Many people associate the colour blue with calmness.",
+      "The study associates regular exercise with better sleep."
     ],
     "examplesZh": [
-      "团队将在审查证据后联系这项提案。",
-      "请在发送报告前联系这些细节。"
+      "许多人把蓝色与平静联系在一起。",
+      "这项研究将规律运动与更好的睡眠联系起来。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -459,12 +459,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to promise or devote yourself to an action or responsibility",
     "definitionZh": "承诺；投入",
     "examples": [
-      "The team will commit the proposal after reviewing the evidence.",
-      "Please commit the details before sending the report."
+      "She committed herself to completing the project.",
+      "The company committed more resources to staff training."
     ],
     "examplesZh": [
-      "团队将在审查证据后承诺这项提案。",
-      "请在发送报告前承诺这些细节。"
+      "她承诺完成这个项目。",
+      "公司为员工培训投入了更多资源。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -582,12 +582,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to use, eat, or drink something, or use up a resource",
     "definitionZh": "消耗；消费；食用",
     "examples": [
-      "The team will consume the proposal after reviewing the evidence.",
-      "Please consume the details before sending the report."
+      "This appliance consumes very little electricity.",
+      "Many families consume fresh vegetables every day."
     ],
     "examplesZh": [
-      "团队将在审查证据后消耗这项提案。",
-      "请在发送报告前消耗这些细节。"
+      "这台电器耗电量很低。",
+      "许多家庭每天都食用新鲜蔬菜。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -705,12 +705,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to change something into a different form, use, or system",
     "definitionZh": "转换；转变",
     "examples": [
-      "The team will convert the proposal after reviewing the evidence.",
-      "Please convert the details before sending the report."
+      "The app can convert files into a different format.",
+      "They converted the old warehouse into a studio."
     ],
     "examplesZh": [
-      "团队将在审查证据后转换这项提案。",
-      "请在发送报告前转换这些细节。"
+      "这款应用可以将文件转换成另一种格式。",
+      "他们把旧仓库改造成了工作室。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -869,12 +869,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to explain the exact meaning or limits of something",
     "definitionZh": "定义；界定",
     "examples": [
-      "The team will define the proposal after reviewing the evidence.",
-      "Please define the details before sending the report."
+      "The dictionary defines the term clearly.",
+      "The team needs to define its goals."
     ],
     "examplesZh": [
-      "团队将在审查证据后定义这项提案。",
-      "请在发送报告前定义这些细节。"
+      "这本词典清楚地解释了这个词的含义。",
+      "团队需要明确自己的目标。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -951,12 +951,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to show clearly how something works or that something is true",
     "definitionZh": "展示；证明",
     "examples": [
-      "The team will demonstrate the proposal after reviewing the evidence.",
-      "Please demonstrate the details before sending the report."
+      "The experiment demonstrates how heat affects metal.",
+      "Please demonstrate the correct technique."
     ],
     "examplesZh": [
-      "团队将在审查证据后展示这项提案。",
-      "请在发送报告前展示这些细节。"
+      "这个实验展示了热量如何影响金属。",
+      "请示范正确的技巧。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -1033,12 +1033,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to discover or notice something that is not easy to see",
     "definitionZh": "发现；察觉",
     "examples": [
-      "The team will detect the proposal after reviewing the evidence.",
-      "Please detect the details before sending the report."
+      "The sensor can detect smoke.",
+      "Doctors use tests to detect the condition early."
     ],
     "examplesZh": [
-      "团队将在审查证据后发现这项提案。",
-      "请在发送报告前发现这些细节。"
+      "这个传感器能够探测到烟雾。",
+      "医生通过检查及早发现这种病况。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -1115,12 +1115,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to give or deliver things to different people or places",
     "definitionZh": "分发；分配",
     "examples": [
-      "The team will distribute the proposal after reviewing the evidence.",
-      "Please distribute the details before sending the report."
+      "Volunteers distribute food to local families.",
+      "The school will distribute the forms tomorrow."
     ],
     "examplesZh": [
-      "团队将在审查证据后分发这项提案。",
-      "请在发送报告前分发这些细节。"
+      "志愿者向当地家庭分发食物。",
+      "学校明天将分发这些表格。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -1320,12 +1320,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to start an organisation or system, or prove that something is true",
     "definitionZh": "建立；确立",
     "examples": [
-      "The team will establish the proposal after reviewing the evidence.",
-      "Please establish the details before sending the report."
+      "The organisation was established in 2010.",
+      "The evidence helps establish the cause."
     ],
     "examplesZh": [
-      "团队将在审查证据后建立这项提案。",
-      "请在发送报告前建立这些细节。"
+      "该组织成立于2010年。",
+      "这些证据有助于确定原因。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -1361,12 +1361,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to judge an amount, size, value, or time without knowing it exactly",
     "definitionZh": "估计；估算",
     "examples": [
-      "The team will estimate the proposal after reviewing the evidence.",
-      "Please estimate the details before sending the report."
+      "We estimate the journey will take two hours.",
+      "Please estimate the total cost."
     ],
     "examplesZh": [
-      "团队将在审查证据后估计这项提案。",
-      "请在发送报告前估计这些细节。"
+      "我们估计这段行程需要两个小时。",
+      "请估算总费用。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -1484,12 +1484,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to be greater than a number, limit, or expectation",
     "definitionZh": "超过；超出",
     "examples": [
-      "The team will exceed the proposal after reviewing the evidence.",
-      "Please exceed the details before sending the report."
+      "The final cost may exceed the original budget.",
+      "Do not exceed the speed limit."
     ],
     "examplesZh": [
-      "团队将在审查证据后超过这项提案。",
-      "请在发送报告前超过这些细节。"
+      "最终费用可能会超出原定预算。",
+      "请勿超过限速。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -1525,12 +1525,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to prevent someone or something from being included",
     "definitionZh": "排除；不包括",
     "examples": [
-      "The team will exclude the proposal after reviewing the evidence.",
-      "Please exclude the details before sending the report."
+      "The price excludes delivery charges.",
+      "The rules exclude visitors from restricted areas."
     ],
     "examplesZh": [
-      "团队将在审查证据后排除这项提案。",
-      "请在发送报告前排除这些细节。"
+      "这个价格不包括运费。",
+      "规定禁止访客进入限制区域。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -1894,12 +1894,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to put a plan, decision, or system into action",
     "definitionZh": "实施；执行",
     "examples": [
-      "The team will implement the proposal after reviewing the evidence.",
-      "Please implement the details before sending the report."
+      "The school will implement the new timetable next month.",
+      "The team implemented the changes carefully."
     ],
     "examplesZh": [
-      "团队将在审查证据后实施这项提案。",
-      "请在发送报告前实施这些细节。"
+      "学校将于下个月实施新的时间表。",
+      "团队谨慎地落实了这些变更。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -2017,12 +2017,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "at the beginning of a process or situation",
     "definitionZh": "起初；最初",
     "examples": [
-      "The team discussed initially during the meeting.",
-      "The report explains why initially matters in this field."
+      "Initially, the team used a simple method.",
+      "The project initially focused on basic needs."
     ],
     "examplesZh": [
-      "团队在会议期间讨论了起初。",
-      "这份报告解释了起初在这一领域的重要性。"
+      "起初，团队采用了一种简单的方法。",
+      "这个项目最初专注于基本需求。"
     ],
     "tip": "Commonly used in time contexts.",
     "course": "en",
@@ -2222,12 +2222,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to combine parts so that they work together as a whole",
     "definitionZh": "整合；融合",
     "examples": [
-      "The team will integrate the proposal after reviewing the evidence.",
-      "Please integrate the details before sending the report."
+      "The course integrates theory with practical work.",
+      "The system integrates data from several sources."
     ],
     "examplesZh": [
-      "团队将在审查证据后整合这项提案。",
-      "请在发送报告前整合这些细节。"
+      "这门课程将理论与实践结合起来。",
+      "这个系统整合了来自多个来源的数据。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -2550,12 +2550,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to watch or check a process or situation over time",
     "definitionZh": "监测；监督",
     "examples": [
-      "The team will monitor the proposal after reviewing the evidence.",
-      "Please monitor the details before sending the report."
+      "Staff monitor air quality throughout the day.",
+      "The app helps users monitor their spending."
     ],
     "examplesZh": [
-      "团队将在审查证据后监测这项提案。",
-      "请在发送报告前监测这些细节。"
+      "工作人员全天监测空气质量。",
+      "这款应用帮助用户监控开支。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -2960,12 +2960,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to succeed in dealing with a problem or difficulty",
     "definitionZh": "克服；战胜",
     "examples": [
-      "The team will overcome the proposal after reviewing the evidence.",
-      "Please overcome the details before sending the report."
+      "She worked hard to overcome her fear.",
+      "The team overcame several technical problems."
     ],
     "examplesZh": [
-      "团队将在审查证据后克服这项提案。",
-      "请在发送报告前克服这些细节。"
+      "她努力克服自己的恐惧。",
+      "团队克服了几个技术问题。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -3042,12 +3042,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to notice, understand, or think about something in a particular way",
     "definitionZh": "察觉；认为；理解",
     "examples": [
-      "The team will perceive the proposal after reviewing the evidence.",
-      "Please perceive the details before sending the report."
+      "Children may perceive the situation differently.",
+      "He perceived the comment as criticism."
     ],
     "examplesZh": [
-      "团队将在审查证据后察觉这项提案。",
-      "请在发送报告前察觉这些细节。"
+      "孩子们可能会以不同的方式看待这种情况。",
+      "他把这句话理解为批评。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -3165,12 +3165,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to allow someone to do something or allow something to happen",
     "definitionZh": "允许；准许",
     "examples": [
-      "The team will permit the proposal after reviewing the evidence.",
-      "Please permit the details before sending the report."
+      "The rules do not permit outside food.",
+      "This pass permits entry to the building."
     ],
     "examplesZh": [
-      "团队将在审查证据后允许这项提案。",
-      "请在发送报告前允许这些细节。"
+      "规定不允许携带外来食物。",
+      "这张通行证允许进入这栋建筑物。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -3452,12 +3452,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to have or own something",
     "definitionZh": "拥有；具有",
     "examples": [
-      "The team will possess the proposal after reviewing the evidence.",
-      "Please possess the details before sending the report."
+      "The athlete possesses exceptional strength.",
+      "The device possesses several useful features."
     ],
     "examplesZh": [
-      "团队将在审查证据后拥有这项提案。",
-      "请在发送报告前拥有这些细节。"
+      "这名运动员拥有非凡的力量。",
+      "这台设备具备几项实用功能。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -3534,12 +3534,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "exactly and accurately; in a detailed way",
     "definitionZh": "准确地；恰好",
     "examples": [
-      "The team discussed precisely during the meeting.",
-      "The report explains why precisely matters in this field."
+      "The report states precisely what changed.",
+      "Please follow the instructions precisely."
     ],
     "examplesZh": [
-      "团队在会议期间讨论了准确地。",
-      "这份报告解释了准确地在这一领域的重要性。"
+      "报告准确说明了发生的变化。",
+      "请严格按照说明操作。"
     ],
     "tip": "Commonly used in communication contexts.",
     "course": "en",
@@ -3698,12 +3698,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "before the present time or event",
     "definitionZh": "以前；先前",
     "examples": [
-      "The team discussed previously during the meeting.",
-      "The report explains why previously matters in this field."
+      "The building was previously used as a library.",
+      "She had previously worked in education."
     ],
     "examplesZh": [
-      "团队在会议期间讨论了以前。",
-      "这份报告解释了以前在这一领域的重要性。"
+      "这栋建筑以前曾用作图书馆。",
+      "她以前从事教育工作。"
     ],
     "tip": "Commonly used in time contexts.",
     "course": "en",
@@ -3862,12 +3862,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to continue doing something or move forward to the next stage",
     "definitionZh": "继续；进行",
     "examples": [
-      "The team will proceed the proposal after reviewing the evidence.",
-      "Please proceed the details before sending the report."
+      "After the break, we will proceed to the next topic.",
+      "The project cannot proceed without approval."
     ],
     "examplesZh": [
-      "团队将在审查证据后继续这项提案。",
-      "请在发送报告前继续这些细节。"
+      "休息后，我们将继续讨论下一个主题。",
+      "没有批准，这个项目就无法继续进行。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -4354,12 +4354,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to have or gain the necessary skills or conditions for something",
     "definitionZh": "取得资格；符合条件",
     "examples": [
-      "The team will qualify the proposal after reviewing the evidence.",
-      "Please qualify the details before sending the report."
+      "She hopes to qualify for the final round.",
+      "This certificate may qualify you for the role."
     ],
     "examplesZh": [
-      "团队将在审查证据后取得资格这项提案。",
-      "请在发送报告前取得资格这些细节。"
+      "她希望取得进入决赛的资格。",
+      "这张证书可能使你符合该职位的资格要求。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -4887,12 +4887,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to change a system or organisation in order to improve it",
     "definitionZh": "改革；改进",
     "examples": [
-      "The team will reform the proposal after reviewing the evidence.",
-      "Please reform the details before sending the report."
+      "The government plans to reform the education system.",
+      "The organisation reformed its hiring process."
     ],
     "examplesZh": [
-      "团队将在审查证据后改革这项提案。",
-      "请在发送报告前改革这些细节。"
+      "政府计划改革教育制度。",
+      "该组织改革了招聘流程。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -4928,12 +4928,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to control an activity or process through rules or laws",
     "definitionZh": "管理；监管",
     "examples": [
-      "The team will regulate the proposal after reviewing the evidence.",
-      "Please regulate the details before sending the report."
+      "The agency regulates food safety.",
+      "These rules regulate how data is stored."
     ],
     "examplesZh": [
-      "团队将在审查证据后管理这项提案。",
-      "请在发送报告前管理这些细节。"
+      "该机构负责监管食品安全。",
+      "这些规则规定了数据的储存方式。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -5010,12 +5010,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to make an idea, structure, or feeling stronger",
     "definitionZh": "加强；巩固",
     "examples": [
-      "The team will reinforce the proposal after reviewing the evidence.",
-      "Please reinforce the details before sending the report."
+      "The teacher used examples to reinforce the lesson.",
+      "The bridge was reinforced to improve safety."
     ],
     "examplesZh": [
-      "团队将在审查证据后加强这项提案。",
-      "请在发送报告前加强这些细节。"
+      "老师通过例子来巩固课程内容。",
+      "这座桥经过加固以提高安全性。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -5297,12 +5297,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to make something active, valid, or fresh again",
     "definitionZh": "续期；更新；恢复",
     "examples": [
-      "The team will renew the proposal after reviewing the evidence.",
-      "Please renew the details before sending the report."
+      "You can renew your library membership online.",
+      "They decided to renew the contract."
     ],
     "examplesZh": [
-      "团队将在审查证据后续期这项提案。",
-      "请在发送报告前续期这些细节。"
+      "你可以在线续办图书馆会员资格。",
+      "他们决定续签合同。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -6240,12 +6240,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to try to find or obtain something",
     "definitionZh": "寻找；寻求",
     "examples": [
-      "The team will seek the proposal after reviewing the evidence.",
-      "Please seek the details before sending the report."
+      "The team will seek advice from an expert.",
+      "Many graduates seek opportunities abroad."
     ],
     "examplesZh": [
-      "团队将在审查证据后寻找这项提案。",
-      "请在发送报告前寻找这些细节。"
+      "团队将向专家寻求建议。",
+      "许多毕业生在海外寻找机会。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -6486,12 +6486,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to make something easier to understand or do",
     "definitionZh": "简化；使简单",
     "examples": [
-      "The team will simplify the proposal after reviewing the evidence.",
-      "Please simplify the details before sending the report."
+      "The guide simplifies a complicated process.",
+      "We should simplify the instructions."
     ],
     "examplesZh": [
-      "团队将在审查证据后简化这项提案。",
-      "请在发送报告前简化这些细节。"
+      "这份指南简化了复杂的流程。",
+      "我们应该简化这些说明。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -6609,12 +6609,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to some degree, but not completely",
     "definitionZh": "有些；稍微",
     "examples": [
-      "The team discussed somewhat during the meeting.",
-      "The report explains why somewhat matters in this field."
+      "The task was somewhat more difficult than expected.",
+      "The new design is somewhat easier to use."
     ],
     "examplesZh": [
-      "团队在会议期间讨论了有些。",
-      "这份报告解释了有些在这一领域的重要性。"
+      "这项任务比预期稍微困难一些。",
+      "新设计用起来稍微容易一些。"
     ],
     "tip": "Commonly used in communication contexts.",
     "course": "en",
@@ -6691,12 +6691,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to state or describe something clearly and exactly",
     "definitionZh": "明确说明；具体指定",
     "examples": [
-      "The team will specify the proposal after reviewing the evidence.",
-      "Please specify the details before sending the report."
+      "Please specify your preferred date.",
+      "The contract specifies the delivery terms."
     ],
     "examplesZh": [
-      "团队将在审查证据后明确说明这项提案。",
-      "请在发送报告前明确说明这些细节。"
+      "请注明你偏好的日期。",
+      "合同明确规定了交付条款。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -7593,12 +7593,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to send or pass information or signals from one place to another",
     "definitionZh": "传送；传播",
     "examples": [
-      "The team will transmit the proposal after reviewing the evidence.",
-      "Please transmit the details before sending the report."
+      "The device can transmit data wirelessly.",
+      "Mosquitoes can transmit certain diseases."
     ],
     "examplesZh": [
-      "团队将在审查证据后传送这项提案。",
-      "请在发送报告前传送这些细节。"
+      "这台设备能够无线传输数据。",
+      "蚊子能够传播某些疾病。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -7757,12 +7757,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to experience or be subjected to a process, change, or treatment",
     "definitionZh": "经历；经受",
     "examples": [
-      "The team will undergo the proposal after reviewing the evidence.",
-      "Please undergo the details before sending the report."
+      "The building will undergo major repairs.",
+      "All applicants must undergo a security check."
     ],
     "examplesZh": [
-      "团队将在审查证据后经历这项提案。",
-      "请在发送报告前经历这些细节。"
+      "这栋建筑将进行大规模维修。",
+      "所有申请者都必须接受安全检查。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -7798,12 +7798,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to agree to do or begin a task, responsibility, or project",
     "definitionZh": "承担；着手进行",
     "examples": [
-      "The team will undertake the proposal after reviewing the evidence.",
-      "Please undertake the details before sending the report."
+      "The company will undertake a review of its policies.",
+      "She agreed to undertake the additional task."
     ],
     "examplesZh": [
-      "团队将在审查证据后承担这项提案。",
-      "请在发送报告前承担这些细节。"
+      "公司将着手审查其政策。",
+      "她同意承担额外的任务。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
@@ -7921,12 +7921,12 @@ window.SWIFT_ENGLISH_U36_BATCH_10 = [
     "definition": "to bring people or things together into one group or whole",
     "definitionZh": "统一；联合",
     "examples": [
-      "The team will unify the proposal after reviewing the evidence.",
-      "Please unify the details before sending the report."
+      "The proposal aims to unify the two departments.",
+      "The leader worked to unify the community."
     ],
     "examplesZh": [
-      "团队将在审查证据后统一这项提案。",
-      "请在发送报告前统一这些细节。"
+      "这项提案旨在统一两个部门。",
+      "这位领导努力团结社区。"
     ],
     "tip": "Commonly used in actions contexts.",
     "course": "en",
