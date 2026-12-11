@@ -2,8 +2,8 @@
 
 Date: 2026-12-11  
 Feature branch: `u3.6-phase2-english-dictionary`  
-Verified application head: `5aeef2f9a26ebb1ece7845908ba4c518c8e5c795`  
-GitHub Actions workflow run ID: `48733030453` (success)
+Verified application head: `16339bb7025f559b2e393a475e4fb15673ba4eb5`  
+GitHub Actions workflow run ID: `48733662259` (success)
 
 ## Implementation
 
@@ -14,7 +14,7 @@ GitHub Actions workflow run ID: `48733030453` (success)
 - Candidate reconciliation was performed against the complete pre-tranche catalogue (810 baseline + 506 legacy expansion + 806 prior U3.6 additions). The candidate pool contained 184 terms; 36 were already present in the catalogue or prior tranches and were excluded. The 148 selected headwords are unique.
 - No duplicate headwords were found within tranche 15 or against the previous catalogue.
 - Malay overlay includes all 148 headwords, definitions and two example translations each. No CJK characters were found in the tranche's Malay definitions/examples; Chinese definitions/examples contain no untranslated Latin-script text.
-- Examples and translations remain AI-assisted drafts pending independent language review.
+- The tranche examples were refined into category-specific learning contexts, and the English/Chinese/Malay pairs were regression-checked for headword alignment. All content remains AI-assisted drafts pending independent language review.
 
 ## Category distribution
 
@@ -43,10 +43,10 @@ antenna, aperture, attachment, bandwidth, circuit, compression, directory, elect
 
 ## Verification
 
-GitHub Actions workflow run `48733030453` completed successfully at application head `5aeef2f9a26ebb1ece7845908ba4c518c8e5c795`:
+GitHub Actions workflow run `48733662259` completed successfully at application head `16339bb7025f559b2e393a475e4fb15673ba4eb5`:
 
 - Both English Dictionary validators: passed; **2,270 unique headwords**, 954 U3.6 tranche records, 954 Chinese translation records and 954 Malay translation records; no validator failures.
-- Node tests: **10/10 passed**.
+- Node tests: **11/11 passed**.
 - Chromium English Dictionary browser regression: **6/6 passed**, including final tranche 15 search/detail rendering, 2,270 count and Chinese catalogue isolation.
 - Independent static reconciliation: baseline 810 + legacy 506 + U3.6 tranches 1–15 (954) = 2,270; all 2,270 unique. Tranche 15: 148/148 IPA and English/Chinese examples present, 148/148 Malay overlay records complete, zero Chinese Latin leakage and zero Malay CJK leakage.
 
