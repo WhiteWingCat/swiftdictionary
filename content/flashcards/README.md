@@ -40,3 +40,12 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 - Added Malaysian definitions and example translations for all 36 phrases. These new Malay examples remain unreviewed (`exampleMsReviewed: false`) and are not eligible for Malay Sentence Recall until reviewed.
 - Existing reviewed Malay phrase examples remain 24; total reviewed Malay Sentence Recall coverage remains 42 across the full Chinese bank.
 - Four pre-existing duplicate Chinese sentence cues were separated using card-specific `sentenceExampleZh`/Pinyin variants without invalidating the separately reviewed Malay examples.
+
+## U3.6 English Flashcard integration audit (2026-12-11)
+
+- The English dictionary source now contains **2,270** headwords. The Flashcards runtime also includes **25** curated English expressions, giving 2,295 raw English card candidates before mode-specific eligibility and four-choice checks.
+- All 2,270 dictionary headwords and all 25 curated expressions have Malaysian Standard Malay definition support.
+- Only **43** English examples currently qualify for Malay Sentence Recall: 18 reviewed dictionary examples and 25 reviewed curated-phrase examples. The 954 U3.6 dictionary entries retain machine-assisted Malay examples as unreviewed drafts; they must not enter Malay Sentence Recall until reviewed.
+- U3.6 runtime diagnostics now measure eligible English Word, Definition, Sentence and Mixed Recall pools separately for English, Chinese and Malay support-language selections. Counts are based on actual four-distinct-choice viability, not raw dictionary size. Exact counts are recorded after the validation run.
+- The Flashcard coverage test loads every U3.6 dictionary tranche and matching Malay translation overlay, then executes the same pool-builder logic used by the runtime. This prevents the previous 1,316-word test fixture from silently omitting the new English expansion.
+- No content is marked native-speaker reviewed by virtue of generated translation. No database writes or content imports are part of this audit.
