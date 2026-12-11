@@ -2513,8 +2513,8 @@ window.SWIFT_ENGLISH_U36_BATCH_13 = [
       "Staff discussed the clearance at the monthly meeting."
     ],
     "examplesZh": [
-      "该组织公布了有关许可；清理； clearance的新信息。",
-      "员工在月度会议上讨论了许可；清理； clearance。"
+      "该组织公布了有关通关许可的新信息。",
+      "员工在月度会议上讨论了清理工作。"
     ],
     "tip": "Use “clearance” as a noun in formal and everyday contexts.",
     "course": "en",
@@ -3083,12 +3083,12 @@ window.SWIFT_ENGLISH_U36_BATCH_13 = [
     "definition": "the protection and careful management of nature or resources",
     "definitionZh": "保护；保存；资源保育",
     "examples": [
-      "The report describes how the conservation behaves under different conditions.",
-      "Scientists collected data about the conservation over several months."
+      "The conservation team restored the damaged wetland.",
+      "Local conservation efforts helped protect the forest."
     ],
     "examplesZh": [
-      "报告说明了保护； conservation在不同条件下的表现。",
-      "科学家连续数月收集有关保护； conservation的数据。"
+      "自然保护团队修复了受损的湿地。",
+      "当地的保护工作有助于守护这片森林。"
     ],
     "tip": "Use “conservation” as a noun in formal and everyday contexts.",
     "course": "en",
