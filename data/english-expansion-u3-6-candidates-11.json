@@ -3,7 +3,7 @@
   "update": "U3.6 Phase 2",
   "purpose": "New editorial candidate inventory for tranche 11. Candidates are not runtime dictionary records and must pass full bilingual authoring and QA before inclusion.",
   "baselineHeadwords": 1741,
-  "candidateCount": 157,
+  "candidateCount": 156,
   "selectionRules": [
     "Unique against the 1,741 current English headwords (case-insensitive NFKC).",
     "Prefer useful contemporary vocabulary across daily communication, work, learning, places, science and technology.",
@@ -215,137 +215,137 @@
       "word": "employment",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "executive",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "funding",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "income",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "leadership",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "membership",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "negotiation",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "organisation",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "partnership",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "procedure",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "recruitment",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "responsibility",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "secretary",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "supervisor",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "teamwork",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "workforce",
       "category": "Work & Society",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "abstract",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "accuracy",
@@ -367,73 +367,73 @@
       "word": "citation",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "classification",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "clue",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "coherence",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "comparison",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "competence",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "complexity",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "confirmation",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "consideration",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "consistency",
@@ -447,17 +447,17 @@
       "word": "constraint",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "creativity",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "criterion",
@@ -487,17 +487,17 @@
       "word": "description",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "determination",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "diagnosis",
@@ -519,65 +519,65 @@
       "word": "emphasis",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "evaluation",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "examination",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "exception",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "expectation",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "expertise",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "extent",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "foundation",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "hypothesis",
@@ -591,41 +591,41 @@
       "word": "illustration",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "implication",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "impression",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "indication",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "inference",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "initiative",
@@ -639,65 +639,65 @@
       "word": "innovation",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "intention",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "interaction",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "investigation",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "judgement",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "justification",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "logic",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "measurement",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "objective",
@@ -711,233 +711,233 @@
       "word": "principle",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "proof",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "proposal",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "technique",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "theory",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "thesis",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "trend",
       "category": "Learning & Ideas",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "accommodation",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "campsite",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "cathedral",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "cemetery",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "district",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "facility",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "highway",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "intersection",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "landmark",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "landscape",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "pavement",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "peninsula",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "province",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "railway",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "residence",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "route",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "suburb",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "terminal",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "territory",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "tunnel",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "venue",
       "category": "Places & Travel",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "bacteria",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "biodiversity",
@@ -951,17 +951,17 @@
       "word": "continent",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "current",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "debris",
@@ -975,217 +975,209 @@
       "word": "erosion",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "extinction",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "fossil",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "humidity",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "irrigation",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "mammal",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "microorganism",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "molecule",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "nutrient",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "organism",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "oxygen",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "particle",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "precipitation",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "pressure",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "radiation",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "rainfall",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "species",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "temperature",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "tissue",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "universe",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "wildlife",
       "category": "Nature & Science",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "database",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "interface",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "processor",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
-    },
-    {
-      "word": "programme",
-      "category": "Technology & Media",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "storage",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "streaming",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "archive",
@@ -1199,73 +1191,83 @@
       "word": "broadcast",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "content",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "editor",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "headline",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "journalist",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "media",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "podcast",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "press",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     },
     {
       "word": "reporter",
       "category": "Technology & Media",
       "priority": "core",
-      "status": "candidate",
+      "status": "authored-tranche-14",
       "source": "U3.6 tranche 11 editorial discovery",
-      "notes": "Await definition, IPA, examples, Simplified Chinese and Malaysian Standard Malay authoring plus duplicate/sense review."
+      "notes": "Implemented in the English Dictionary runtime with Chinese and Malaysian Standard Malay translations; AI-assisted draft pending independent review."
     }
-  ]
+  ],
+  "deferredRegionalVariants": [
+    {
+      "word": "programme",
+      "relatedHeadword": "program",
+      "reason": "Deferred for sense-level British/American review; the existing US-form 'program' entry currently represents computing senses, so this event/broadcast sense must not be conflated."
+    }
+  ],
+  "authoredCount": 117,
+  "remainingCandidateCount": 39,
+  "lastUpdated": "2026-12-11"
 }
