@@ -144,6 +144,7 @@
     }
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+      "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
       "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
       "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
       "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
