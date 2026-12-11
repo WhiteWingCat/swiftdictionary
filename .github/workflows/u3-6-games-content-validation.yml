@@ -1,0 +1,45 @@
+name: U3.6 English Games content validation
+
+on:
+  push:
+    branches:
+      - u3.6-phase6-games-expansion
+    paths:
+      - "content/flashcards/english-phrases-u3-6.draft.json"
+      - "content/educationtile/phase6/**"
+      - "scripts/flashcards/validate-english-u3-6-phrases.mjs"
+      - "scripts/educationtile/audit-english-u3-6.mjs"
+      - "tests/flashcards-english-u3-6.test.mjs"
+      - "tests/educationtile-english-u3-6.test.mjs"
+      - "content/flashcards/README.md"
+      - "content/educationtile/README.md"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "content/flashcards/english-phrases-u3-6.draft.json"
+      - "content/educationtile/phase6/**"
+      - "scripts/flashcards/validate-english-u3-6-phrases.mjs"
+      - "scripts/educationtile/audit-english-u3-6.mjs"
+      - "tests/flashcards-english-u3-6.test.mjs"
+      - "tests/educationtile-english-u3-6.test.mjs"
+      - "content/flashcards/README.md"
+      - "content/educationtile/README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  english-games-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate English Flashcard phrase drafts
+        run: node scripts/flashcards/validate-english-u3-6-phrases.mjs
+      - name: Audit approved English EducationTile banks and variant drafts
+        run: node scripts/educationtile/audit-english-u3-6.mjs
+      - name: Run focused U3.6 Games content tests
+        run: node --test tests/flashcards-english-u3-6.test.mjs tests/educationtile-english-u3-6.test.mjs

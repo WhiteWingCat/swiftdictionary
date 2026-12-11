@@ -91,3 +91,26 @@ Each cross-language supplement contains 48 new EducationTile-original items and 
 The supplemental packs are validated separately by `scripts/educationtile/validate-phase5-expansion.mjs` because they are additive batches rather than replacements for the 120-question base packs. `scripts/educationtile/report-phase5-expansion.mjs` audits source identity and the planned 300-question inventory.
 
 All 180 Phase 5 additions remain `draft` with `review.status: pending`. The existing Staging 240-question banks were not modified or queried for writes. No Phase 5 import, approval, promotion or Production change has been made; a separate owner authorization is required before any Staging write or preview.
+
+
+## U3.6 English Games audit and British/American variant supplement
+
+### Read-only approved English EducationTile inventory audit
+
+The checked-in U3.3 Production migration payloads contain 240 approved English questions in each of en→en, en→ms and en→zh. Each pair has 60 Q, 60 T, 60 L and 60 B questions, with 80 questions at each difficulty. The audit found no duplicate question IDs or exact normalised learning prompts within any pair.
+
+Actual source provenance in the approved English payloads is:
+
+| Pair | EducationTile original | Lesson reuse | Quiz reuse | Total |
+|---|---:|---:|---:|---:|
+| en→en | 216 | 0 | 24 | 240 |
+| en→ms | 192 | 12 | 36 | 240 |
+| en→zh | 192 | 0 | 48 | 240 |
+
+The en→en payload therefore records a 90/10 original/reuse split, while en→ms and en→zh are 80/20. This historical source-count difference is documented rather than silently reclassified. No approved row was edited.
+
+### Variant-specific content gap and draft additions
+
+The audit found very little explicit British/American spelling context in the existing 720-question English bank. The existing spelling-sensitive accepted-answer sample includes both “sceptical” and “skeptical”, but the broader bank does not systematically label dialect-specific forms. Two additive draft packs now contain 12 questions each for en→en and en→ms (3 per Q/T/L/B; 4 per difficulty). They cover colour/color, centre/center, travelling/traveling, cheque/check, licence/license, defence/defense, favourite/favorite, jewellery/jewelry, organisation/organization, tyre/tire and programme/program. Prompts identify the target variety, or explicitly accept both forms.
+
+All 24 additions are original, AI-assisted drafts with review status pending. They are not approved, imported or included in the current runtime inventory. The existing 240-question minimum per pair is already met; these are narrowly targeted variant-coverage candidates, not a blanket volume increase. en→zh remains unchanged because no corresponding gap was demonstrated in this audit.

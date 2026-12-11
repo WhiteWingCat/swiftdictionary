@@ -40,3 +40,12 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 - Added Malaysian definitions and example translations for all 36 phrases. These new Malay examples remain unreviewed (`exampleMsReviewed: false`) and are not eligible for Malay Sentence Recall until reviewed.
 - Existing reviewed Malay phrase examples remain 24; total reviewed Malay Sentence Recall coverage remains 42 across the full Chinese bank.
 - Four pre-existing duplicate Chinese sentence cues were separated using card-specific `sentenceExampleZh`/Pinyin variants without invalidating the separately reviewed Malay examples.
+
+
+## U3.6 English Flashcards — additive phrase draft
+
+- Current-main runtime source: 1,316 unique English dictionary headwords plus 25 curated multiword expressions. The separate U3.6 Phase 2 dictionary candidate adds 954 unique headwords (2,270 total); Flashcards should continue deriving from the shared dictionary rather than copying those headwords into a second bank.
+- Added a separate draft pack, `english-phrases-u3-6.draft.json`, with **36 original multiword expressions**. The phrases were checked against all 1,316 current-main headwords and the 954 U3.6 Phase 2 candidate headwords; no exact headword duplicates were found.
+- Each draft phrase has an English definition/example and Simplified Chinese/Malaysian Standard Malay support text. The pack is AI-assisted and pending review; it is not loaded by the public runtime and is not approved for import or release.
+- Malay example translations are explicitly pending human review. They are **not** added to the reviewed-example allowlist and are **not eligible for Malay Sentence Recall**. The existing reviewed-example gate remains unchanged.
+- No Flashcards runtime code, review history, allowance, session, account data or database schema was changed in this authoring batch.
