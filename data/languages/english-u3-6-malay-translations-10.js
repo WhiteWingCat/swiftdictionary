@@ -11,7 +11,11 @@
         "definitionMs": "Proses mengurus sesebuah organisasi atau perkhidmatan awam.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pentadbiran semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pentadbiran dalam bidang ini."
+        ]
       }
     ]
   },
@@ -26,7 +30,11 @@
         "definitionMs": "Kebenaran untuk memasuki sesuatu tempat, atau pengakuan bahawa sesuatu perkara adalah benar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kemasukan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kemasukan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -41,7 +49,11 @@
         "definitionMs": "Organisasi yang menyediakan perkhidmatan tertentu atau mewakili pihak lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan agensi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan agensi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -56,7 +68,11 @@
         "definitionMs": "Pemeriksaan teliti terhadap sesuatu dengan meneliti bahagian dan butirannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan analisis semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan analisis dalam bidang ini."
+        ]
       }
     ]
   },
@@ -71,7 +87,11 @@
         "definitionMs": "Satu bahagian atau ciri dalam sesuatu keadaan, idea atau bidang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan aspek semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan aspek dalam bidang ini."
+        ]
       }
     ]
   },
@@ -86,7 +106,11 @@
         "definitionMs": "Bantuan atau sokongan yang diberikan kepada seseorang yang memerlukannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan bantuan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan bantuan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -120,7 +144,11 @@
         "definitionMs": "Sesuatu yang dianggap benar tanpa bukti yang lengkap.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan andaian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan andaian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -135,7 +163,11 @@
         "definitionMs": "Membawa kesan yang baik atau memberi manfaat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai bermanfaat.",
+          "Pasukan itu memilih pendekatan yang bermanfaat untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -150,7 +182,11 @@
         "definitionMs": "Kumpulan perkara yang mempunyai ciri atau jenis yang sama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kategori semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kategori dalam bidang ini."
+        ]
       }
     ]
   },
@@ -165,7 +201,11 @@
         "definitionMs": "Kenyataan lisan atau bertulis yang menyampaikan pendapat atau maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan komen semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan komen dalam bidang ini."
+        ]
       }
     ]
   },
@@ -199,7 +239,11 @@
         "definitionMs": "Perasaan bimbang atau perkara yang dianggap penting oleh seseorang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kebimbangan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kebimbangan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -214,7 +258,11 @@
         "definitionMs": "Berlaku secara berterusan atau kekal sama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai berterusan.",
+          "Pasukan itu memilih pendekatan yang berterusan untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -248,7 +296,11 @@
         "definitionMs": "Sesuatu yang diberikan atau dilakukan untuk membantu mencapai sesuatu hasil.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan sumbangan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan sumbangan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -263,7 +315,11 @@
         "definitionMs": "Cara perlakuan yang diterima umum, atau pertemuan rasmi tentang bidang tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan konvensyen semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan konvensyen dalam bidang ini."
+        ]
       }
     ]
   },
@@ -297,7 +353,11 @@
         "definitionMs": "Bahagian tengah atau bahagian yang paling penting bagi sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan teras semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan teras dalam bidang ini."
+        ]
       }
     ]
   },
@@ -312,7 +372,11 @@
         "definitionMs": "Berkaitan dengan syarikat besar atau organisasi perniagaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Dasar itu berkaitan dengan sektor korporat.",
+          "Syarikat tersebut mengamalkan tadbir urus korporat yang baik."
+        ]
       }
     ]
   },
@@ -327,7 +391,11 @@
         "definitionMs": "Piawaian atau prinsip yang digunakan untuk menilai atau membuat keputusan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kriteria semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kriteria dalam bidang ini."
+        ]
       }
     ]
   },
@@ -361,7 +429,11 @@
         "definitionMs": "Pernyataan yang menerangkan maksud perkataan, idea atau perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan definisi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan definisi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -395,7 +467,11 @@
         "definitionMs": "Keinginan yang kuat untuk memiliki atau melakukan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan keinginan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan keinginan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -429,7 +505,11 @@
         "definitionMs": "Bahagian sesuatu yang boleh diukur, atau satu aspek dalam sesuatu keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan dimensi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan dimensi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -463,7 +543,11 @@
         "definitionMs": "Cara sesuatu dikongsi, disebarkan atau dihantar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengagihan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengagihan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -478,7 +562,11 @@
         "definitionMs": "Rekod bertulis, bercetak atau digital yang mengandungi maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan dokumen semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan dokumen dalam bidang ini."
+        ]
       }
     ]
   },
@@ -493,7 +581,11 @@
         "definitionMs": "Bersifat asas atau sesuai untuk mereka yang baru mempelajari sesuatu bidang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kursus itu memperkenalkan konsep asas kepada pelajar baharu.",
+          "Buku ini menerangkan matematik pada peringkat asas."
+        ]
       }
     ]
   },
@@ -508,7 +600,11 @@
         "definitionMs": "Berkaitan dengan perasaan atau dipengaruhi dengan kuat oleh perasaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Keputusan itu memberi kesan emosi kepada keluarga.",
+          "Dia memberikan sokongan emosi kepada rakannya."
+        ]
       }
     ]
   },
@@ -561,7 +657,11 @@
         "definitionMs": "Proses perubahan dan perkembangan sesuatu secara beransur-ansur dari semasa ke semasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan evolusi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan evolusi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -576,7 +676,11 @@
         "definitionMs": "Tepat sepenuhnya dalam setiap butiran dan tidak mengandungi kesilapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai tepat.",
+          "Pasukan itu memilih pendekatan yang tepat untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -629,7 +733,11 @@
         "definitionMs": "Individu yang mempunyai pengetahuan atau kemahiran yang tinggi dalam sesuatu bidang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pakar semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pakar dalam bidang ini."
+        ]
       }
     ]
   },
@@ -644,7 +752,11 @@
         "definitionMs": "Pengurusan wang, khususnya oleh individu, syarikat atau kerajaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kewangan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kewangan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -659,7 +771,11 @@
         "definitionMs": "Berkaitan dengan wang, perbankan atau pengurusan dana.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu mengandungi maklumat kewangan yang penting.",
+          "Pasukan itu menyediakan penilaian kewangan sebelum membuat keputusan."
+        ]
       }
     ]
   },
@@ -674,7 +790,11 @@
         "definitionMs": "Mengikut peraturan atau kebiasaan yang diterima, khususnya dalam keadaan rasmi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai formal.",
+          "Pasukan itu memilih pendekatan yang formal untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -689,7 +809,11 @@
         "definitionMs": "Struktur asas atau rangka idea yang digunakan untuk menyusun atau membimbing sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan rangka kerja semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan rangka kerja dalam bidang ini."
+        ]
       }
     ]
   },
@@ -704,7 +828,11 @@
         "definitionMs": "Peraturan atau nasihat yang membantu seseorang menentukan tindakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan garis panduan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan garis panduan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -719,7 +847,11 @@
         "definitionMs": "Berkaitan dengan seluruh dunia atau melibatkan banyak negara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai global.",
+          "Pasukan itu memilih pendekatan yang global untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -734,7 +866,11 @@
         "definitionMs": "Berlaku secara perlahan-lahan dari semasa ke semasa, bukannya secara mendadak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Perubahan itu berlaku secara beransur-ansur.",
+          "Kadar peningkatan itu menjadi lebih ketara secara beransur-ansur."
+        ]
       }
     ]
   },
@@ -768,7 +904,11 @@
         "definitionMs": "Kegiatan menghasilkan barangan atau menyediakan perkhidmatan dalam sesuatu bidang perniagaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan industri semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan industri dalam bidang ini."
+        ]
       }
     ]
   },
@@ -783,7 +923,11 @@
         "definitionMs": "Berlaku pada permulaan sesuatu proses atau merupakan versi pertama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pada peringkat awal, pasukan itu menggunakan kaedah yang mudah.",
+          "Keputusan awal akan dinilai semula kemudian."
+        ]
       }
     ]
   },
@@ -817,7 +961,11 @@
         "definitionMs": "Pertanyaan atau proses rasmi untuk mendapatkan maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pertanyaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pertanyaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -832,7 +980,11 @@
         "definitionMs": "Pemahaman yang jelas dan mendalam tentang sesuatu isu yang rumit.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan wawasan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan wawasan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -847,7 +999,11 @@
         "definitionMs": "Organisasi besar yang ditubuhkan untuk tujuan awam atau pendidikan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan institusi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan institusi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -862,7 +1018,11 @@
         "definitionMs": "Maklumat yang menerangkan cara melakukan atau menggunakan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan arahan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan arahan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -896,7 +1056,11 @@
         "definitionMs": "Proses menggabungkan beberapa bahagian menjadi satu keseluruhan yang berkesan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan integrasi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan integrasi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -911,7 +1075,11 @@
         "definitionMs": "Berkaitan dengan kebolehan berfikir, menaakul dan memahami idea.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai intelektual.",
+          "Pasukan itu memilih pendekatan yang intelektual untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -926,7 +1094,11 @@
         "definitionMs": "Penerangan tentang maksud sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan tafsiran semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan tafsiran dalam bidang ini."
+        ]
       }
     ]
   },
@@ -941,7 +1113,11 @@
         "definitionMs": "Dibenarkan oleh undang-undang atau berkaitan dengan undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pihak pengurusan mendapatkan nasihat undang-undang sebelum membuat keputusan.",
+          "Dokumen itu perlu memenuhi semua syarat undang-undang."
+        ]
       }
     ]
   },
@@ -956,7 +1132,11 @@
         "definitionMs": "Undang-undang atau proses menggubal undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan perundangan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan perundangan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -971,7 +1151,11 @@
         "definitionMs": "Bahagian terbesar dalam sesuatu kumpulan atau lebih daripada separuh jumlah keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan majoriti semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan majoriti dalam bidang ini."
+        ]
       }
     ]
   },
@@ -986,7 +1170,11 @@
         "definitionMs": "Proses mengawal atau mengurus orang, sumber atau aktiviti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengurusan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengurusan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1020,7 +1208,11 @@
         "definitionMs": "Menunjukkan ketidaksetujuan atau sesuatu yang memudaratkan atau tidak menguntungkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Maklum balas itu mengandungi beberapa komen negatif.",
+          "Pasukan itu berusaha mengurangkan kesan negatif perubahan tersebut."
+        ]
       }
     ]
   },
@@ -1035,7 +1227,11 @@
         "definitionMs": "Tugas atau tanggungjawab yang perlu dilaksanakan kerana peraturan atau janji.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kewajipan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kewajipan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1050,7 +1246,11 @@
         "definitionMs": "Tindakan memerhati sesuatu dengan teliti atau ulasan berdasarkan perkara yang diperhatikan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pemerhatian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pemerhatian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1065,7 +1265,11 @@
         "definitionMs": "Pekerjaan seseorang atau tindakan menguasai sesuatu tempat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pekerjaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pekerjaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1080,7 +1284,11 @@
         "definitionMs": "Masih berlaku atau berterusan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Projek yang sedang berlangsung itu akan dinilai setiap bulan.",
+          "Perbincangan berterusan membantu pasukan menyelesaikan isu tersebut."
+        ]
       }
     ]
   },
@@ -1095,7 +1303,11 @@
         "definitionMs": "Individu yang mengendalikan mesin atau mengurus sesuatu perkhidmatan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengendali semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengendali dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1110,7 +1322,11 @@
         "definitionMs": "Ketidaksetujuan atau tentangan terhadap idea, rancangan atau kumpulan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan tentangan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan tentangan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1125,7 +1341,11 @@
         "definitionMs": "Sifat sesuatu yang baharu, luar biasa atau dihasilkan secara asli.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan keaslian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan keaslian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1140,7 +1360,11 @@
         "definitionMs": "Sangat baik atau penting, atau masih belum diselesaikan atau dibayar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Beliau menerima anugerah atas pencapaian yang cemerlang.",
+          "Masih terdapat beberapa bayaran yang belum dijelaskan."
+        ]
       }
     ]
   },
@@ -1174,7 +1398,11 @@
         "definitionMs": "Individu yang mengambil bahagian dalam aktiviti, acara atau kajian.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan peserta semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan peserta dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1208,7 +1436,11 @@
         "definitionMs": "Cara seseorang menyedari, memahami atau mentafsir sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan persepsi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan persepsi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1223,7 +1455,11 @@
         "definitionMs": "Tahap kecekapan seseorang melaksanakan tugas atau tindakan mempersembahkan hiburan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan prestasi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan prestasi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1257,7 +1493,11 @@
         "definitionMs": "Berterusan untuk tempoh yang lama atau tidak mudah berputus asa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Batuk yang berterusan perlu diperiksa oleh doktor.",
+          "Dia menunjukkan usaha yang gigih sepanjang latihan."
+        ]
       }
     ]
   },
@@ -1272,7 +1512,11 @@
         "definitionMs": "Fakta atau peristiwa yang boleh diperhatikan, khususnya sesuatu yang luar biasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan fenomena semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan fenomena dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1287,7 +1531,11 @@
         "definitionMs": "Set peraturan atau prinsip yang digunakan oleh organisasi atau kerajaan untuk membuat keputusan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan dasar semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan dasar dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1302,7 +1550,11 @@
         "definitionMs": "Berkaitan dengan kerajaan, hal ehwal awam atau kumpulan politik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Perbincangan itu menyentuh isu politik semasa.",
+          "Keputusan tersebut mempunyai kesan politik yang luas."
+        ]
       }
     ]
   },
@@ -1317,7 +1569,11 @@
         "definitionMs": "Aktiviti dan idea yang berkaitan dengan pentadbiran negara atau organisasi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan politik semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan politik dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1332,7 +1588,11 @@
         "definitionMs": "Sebahagian daripada jumlah yang lebih besar, khususnya bahagian makanan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan bahagian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan bahagian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1366,7 +1626,11 @@
         "definitionMs": "Barang yang dimiliki seseorang atau keadaan memiliki sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan harta benda semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan harta benda dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1400,7 +1664,11 @@
         "definitionMs": "Pernyataan tentang perkara yang mungkin berlaku pada masa hadapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan ramalan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan ramalan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1415,7 +1683,11 @@
         "definitionMs": "Lebih lazim, berkuasa atau ketara berbanding perkara lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Bahasa itu merupakan bahasa utama dalam perbualan tersebut.",
+          "Warna biru lebih dominan dalam reka bentuk ini."
+        ]
       }
     ]
   },
@@ -1430,7 +1702,11 @@
         "definitionMs": "Kecenderungan untuk lebih menyukai sesuatu atau seseorang berbanding pilihan lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan keutamaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan keutamaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1464,7 +1740,11 @@
         "definitionMs": "Paling penting atau asas, atau berlaku terlebih dahulu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Keselamatan ialah keutamaan utama dalam projek ini.",
+          "Sekolah rendah itu menyediakan pendidikan asas."
+        ]
       }
     ]
   },
@@ -1479,7 +1759,11 @@
         "definitionMs": "Wujud atau berlaku sebelum sesuatu yang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Maklumat terdahulu digunakan sebagai rujukan.",
+          "Sila dapatkan kelulusan terlebih dahulu."
+        ]
       }
     ]
   },
@@ -1494,7 +1778,11 @@
         "definitionMs": "Kemungkinan bahawa sesuatu perkara akan berlaku atau benar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kebarangkalian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kebarangkalian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1528,7 +1816,11 @@
         "definitionMs": "Menghasilkan keputusan yang berguna atau jumlah kerja yang banyak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu menjalankan sesi kerja yang produktif.",
+          "Persekitaran yang tenang membantu pekerja menjadi lebih produktif."
+        ]
       }
     ]
   },
@@ -1543,7 +1835,11 @@
         "definitionMs": "Kadar penghasilan kerja atau produk yang berguna.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan produktiviti semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan produktiviti dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1558,7 +1854,11 @@
         "definitionMs": "Jenis pekerjaan yang memerlukan pendidikan, latihan atau kemahiran khusus.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan profesion semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan profesion dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1573,7 +1873,11 @@
         "definitionMs": "Penting, terkenal atau mudah dilihat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Beliau ialah tokoh terkemuka dalam bidang tersebut.",
+          "Bangunan itu mempunyai kedudukan yang ketara di kawasan bandar."
+        ]
       }
     ]
   },
@@ -1588,7 +1892,11 @@
         "definitionMs": "Kemungkinan bahawa sesuatu perkara akan berlaku pada masa hadapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan prospek semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan prospek dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1603,7 +1911,11 @@
         "definitionMs": "Kajian saintifik tentang minda dan tingkah laku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan psikologi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan psikologi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1618,7 +1930,11 @@
         "definitionMs": "Buku, majalah, laporan atau bahan lain yang diterbitkan untuk orang ramai.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penerbitan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penerbitan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1633,7 +1949,11 @@
         "definitionMs": "Individu atau syarikat yang menyediakan dan menerbitkan buku atau bahan lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penerbit semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penerbit dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1648,7 +1968,11 @@
         "definitionMs": "Individu atau organisasi yang membeli sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pembeli semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pembeli dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1663,7 +1987,11 @@
         "definitionMs": "Aktiviti membeli barangan atau perkhidmatan, khususnya bagi sesebuah organisasi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pembelian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pembelian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1678,7 +2006,11 @@
         "definitionMs": "Mempunyai latihan, pengalaman atau sijil yang diperlukan untuk sesuatu tugas.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Calon yang berkelayakan boleh memohon jawatan itu.",
+          "Hanya kakitangan yang mempunyai latihan sesuai akan dipilih."
+        ]
       }
     ]
   },
@@ -1712,7 +2044,11 @@
         "definitionMs": "Berkaitan dengan sifat atau ciri sesuatu, bukannya jumlahnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kajian itu menggunakan kaedah kualitatif.",
+          "Data kualitatif membantu penyelidik memahami pengalaman peserta."
+        ]
       }
     ]
   },
@@ -1727,7 +2063,11 @@
         "definitionMs": "Jumlah atau bilangan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kuantiti semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kuantiti dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1742,7 +2082,11 @@
         "definitionMs": "Set soalan bertulis atau dalam talian yang digunakan untuk mengumpulkan maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan soal selidik semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan soal selidik dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1757,7 +2101,11 @@
         "definitionMs": "Petikan daripada teks atau ucapan, atau anggaran harga.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan petikan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan petikan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1772,7 +2120,11 @@
         "definitionMs": "Berdasarkan penaakulan yang jelas, bukannya emosi atau tekaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Keputusan itu dibuat secara rasional.",
+          "Perbincangan yang rasional membantu mengelakkan salah faham."
+        ]
       }
     ]
   },
@@ -1787,7 +2139,11 @@
         "definitionMs": "Sebab atau asas logik bagi sesuatu keputusan, tindakan atau kepercayaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan rasional semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan rasional dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1802,7 +2158,11 @@
         "definitionMs": "Tindakan mengenal pasti seseorang atau mengiktiraf kepentingan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengiktirafan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengiktirafan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1817,7 +2177,11 @@
         "definitionMs": "Cadangan bahawa seseorang atau sesuatu sesuai dipilih atau digunakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan syor semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan syor dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1832,7 +2196,11 @@
         "definitionMs": "Proses kembali kepada keadaan normal atau sihat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pemulihan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pemulihan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1847,7 +2215,11 @@
         "definitionMs": "Tindakan atau hasil mengurangkan sesuatu dari segi jumlah, saiz atau tahap.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengurangan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengurangan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1862,7 +2234,11 @@
         "definitionMs": "Sumber maklumat atau sebutan tentang sesuatu yang berkaitan dengan topik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan rujukan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan rujukan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1877,7 +2253,11 @@
         "definitionMs": "Pemikiran mendalam tentang sesuatu atau imej yang dipantulkan oleh permukaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan refleksi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan refleksi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1930,7 +2310,11 @@
         "definitionMs": "Peraturan rasmi atau proses mengawal sesuatu melalui peraturan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan peraturan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan peraturan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1964,7 +2348,11 @@
         "definitionMs": "Tindakan enggan menerima atau mempertimbangkan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penolakan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penolakan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1979,7 +2367,11 @@
         "definitionMs": "Sifat boleh dipercayai atau keupayaan berfungsi seperti yang dijangkakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kebolehpercayaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kebolehpercayaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -1994,7 +2386,11 @@
         "definitionMs": "Bahagian yang masih tinggal selepas bahagian lain digunakan atau diuruskan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan baki semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan baki dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2009,7 +2405,11 @@
         "definitionMs": "Luar biasa atau mengagumkan sehingga menarik perhatian.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai luar biasa.",
+          "Pasukan itu memilih pendekatan yang luar biasa untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -2024,7 +2424,11 @@
         "definitionMs": "Rawatan atau tindakan yang membetulkan atau memperbaik sesuatu masalah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan ubat semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan ubat dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2039,7 +2443,11 @@
         "definitionMs": "Terletak jauh dari segi jarak atau masa, atau dilakukan dari lokasi lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai terpencil.",
+          "Pasukan itu memilih pendekatan yang terpencil untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -2073,7 +2481,11 @@
         "definitionMs": "Tindakan menjadikan sesuatu aktif, sah atau baharu semula.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pembaharuan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pembaharuan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2088,7 +2500,11 @@
         "definitionMs": "Individu atau benda yang mengambil tempat individu atau benda lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengganti semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengganti dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2103,7 +2519,11 @@
         "definitionMs": "Tindakan mewakili seseorang atau cara sesuatu perkara digambarkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan perwakilan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan perwakilan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2118,7 +2538,11 @@
         "definitionMs": "Individu yang dipilih untuk bercakap atau bertindak bagi pihak orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan wakil semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan wakil dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2133,7 +2557,11 @@
         "definitionMs": "Proses menghasilkan salinan atau melahirkan anak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penghasilan semula semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penghasilan semula dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2148,7 +2576,11 @@
         "definitionMs": "Pandangan umum orang ramai terhadap seseorang atau sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan reputasi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan reputasi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2163,7 +2595,11 @@
         "definitionMs": "Tindakan meminta sesuatu secara sopan atau rasmi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan permintaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan permintaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2178,7 +2614,11 @@
         "definitionMs": "Individu yang mengkaji sesuatu bidang dengan teliti untuk menemukan maklumat baharu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penyelidik semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penyelidik dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2193,7 +2633,11 @@
         "definitionMs": "Pengaturan untuk menyimpan tempat, bilik atau tempat duduk bagi seseorang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan tempahan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan tempahan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2208,7 +2652,11 @@
         "definitionMs": "Keputusan yang tegas untuk melakukan sesuatu atau tindakan menyelesaikan masalah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan azam semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan azam dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2223,7 +2671,11 @@
         "definitionMs": "Bijak mencari cara yang pantas dan kreatif untuk menyelesaikan masalah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai bijak mencari jalan.",
+          "Pasukan itu memilih pendekatan yang bijak mencari jalan untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -2238,7 +2690,11 @@
         "definitionMs": "Peraturan atau had yang mengawal perkara yang boleh dilakukan oleh seseorang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan sekatan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan sekatan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2253,7 +2709,11 @@
         "definitionMs": "Tindakan mengekalkan sesuatu atau keupayaan mengingati maklumat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengekalan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengekalan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2268,7 +2728,11 @@
         "definitionMs": "Fakta atau maklumat mengejutkan yang baru diketahui.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pendedahan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pendedahan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2283,7 +2747,11 @@
         "definitionMs": "Proses mengubah sesuatu atau mengulang kaji bahan pembelajaran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan semakan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan semakan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2298,7 +2766,11 @@
         "definitionMs": "Perubahan besar dalam sistem atau usaha menggulingkan kerajaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan revolusi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan revolusi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2313,7 +2785,11 @@
         "definitionMs": "Sesuatu yang diberikan sebagai balasan atas kerja, usaha atau pencapaian yang baik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan ganjaran semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan ganjaran dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2328,7 +2804,11 @@
         "definitionMs": "Melibatkan kemungkinan bahaya, kerugian atau kegagalan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Tindakan itu dianggap berisiko.",
+          "Pelaburan berisiko tinggi memerlukan pertimbangan teliti."
+        ]
       }
     ]
   },
@@ -2343,7 +2823,11 @@
         "definitionMs": "Perasaan gembira apabila keperluan atau jangkaan dipenuhi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kepuasan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kepuasan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2358,7 +2842,11 @@
         "definitionMs": "Cukup baik untuk memenuhi keperluan atau jangkaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Hasil kerja itu memuaskan.",
+          "Prestasi pasukan mencapai tahap yang memuaskan."
+        ]
       }
     ]
   },
@@ -2373,7 +2861,11 @@
         "definitionMs": "Rancangan atau sistem tersusun yang bertujuan mencapai sesuatu tujuan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan skim semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan skim dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2388,7 +2880,11 @@
         "definitionMs": "Julat atau lingkungan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan skop semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan skop dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2422,7 +2918,11 @@
         "definitionMs": "Memilih hanya individu atau perkara tertentu dengan teliti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Proses pemilihan itu sangat selektif.",
+          "Sekolah itu menggunakan pendekatan yang selektif dalam pengambilan pelajar."
+        ]
       }
     ]
   },
@@ -2437,7 +2937,11 @@
         "definitionMs": "Sifat mudah terjejas atau peka terhadap perasaan orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kepekaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kepekaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2452,7 +2956,11 @@
         "definitionMs": "Disusun atau berlaku mengikut urutan tertentu, satu demi satu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Langkah-langkah itu perlu diikuti secara berturutan.",
+          "Data diproses mengikut susunan yang berurutan."
+        ]
       }
     ]
   },
@@ -2467,7 +2975,11 @@
         "definitionMs": "Kepentingan atau makna sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kepentingan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kepentingan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2482,7 +2994,11 @@
         "definitionMs": "Ciri atau sifat yang dikongsi oleh dua atau lebih perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan persamaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan persamaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2516,7 +3032,11 @@
         "definitionMs": "Proses menjadikan sesuatu lebih mudah difahami atau dilakukan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pemudahan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pemudahan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2531,7 +3051,11 @@
         "definitionMs": "Berlaku atau wujud pada masa yang sama.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kedua-dua proses berlaku secara serentak.",
+          "Sistem itu menyokong kemas kini serentak."
+        ]
       }
     ]
   },
@@ -2565,7 +3089,11 @@
         "definitionMs": "Sifat sesuatu yang ditakrifkan dengan jelas atau terhad kepada butiran tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kekhususan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kekhususan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2599,7 +3127,11 @@
         "definitionMs": "Keadaan yang mantap, boleh dipercayai atau tidak mudah berubah secara mendadak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kestabilan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kestabilan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2614,7 +3146,11 @@
         "definitionMs": "Tahap kualiti atau peraturan yang digunakan untuk menilai atau mengukur sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan standard semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan standard dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2629,7 +3165,11 @@
         "definitionMs": "Sesuatu yang dinyatakan secara lisan atau bertulis untuk menyampaikan maklumat atau pendapat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pernyataan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pernyataan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2644,7 +3184,11 @@
         "definitionMs": "Berkaitan dengan pengumpulan, analisis atau tafsiran data berangka.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menyediakan analisis statistik.",
+          "Kaedah statistik digunakan untuk menilai keputusan kajian."
+        ]
       }
     ]
   },
@@ -2659,7 +3203,11 @@
         "definitionMs": "Bidang ilmu yang mengumpulkan dan menganalisis maklumat berangka.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan statistik semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan statistik dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2674,7 +3222,11 @@
         "definitionMs": "Sesuatu yang diserahkan secara rasmi untuk pertimbangan, atau tindakan menyerahkannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penyerahan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penyerahan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2689,7 +3241,11 @@
         "definitionMs": "Besar dari segi jumlah, nilai atau kepentingan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Projek itu memerlukan pelaburan yang besar.",
+          "Syarikat itu mencatat peningkatan yang ketara."
+        ]
       }
     ]
   },
@@ -2704,7 +3260,11 @@
         "definitionMs": "Individu atau benda yang digunakan untuk menggantikan individu atau benda lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengganti semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengganti dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2719,7 +3279,11 @@
         "definitionMs": "Tindakan menggunakan seseorang atau sesuatu sebagai pengganti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penggantian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penggantian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2734,7 +3298,11 @@
         "definitionMs": "Berlaku satu demi satu tanpa gangguan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu mencatat kemenangan dalam beberapa pusingan berturut-turut.",
+          "Beberapa kejadian berturut-turut menyebabkan kelewatan."
+        ]
       }
     ]
   },
@@ -2749,7 +3317,11 @@
         "definitionMs": "Sifat sesuai atau bertepatan dengan sesuatu tujuan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kesesuaian semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kesesuaian dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2764,7 +3336,11 @@
         "definitionMs": "Sesuatu yang ditambahkan untuk memperbaik atau melengkapkan perkara lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan suplemen semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan suplemen dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2779,7 +3355,11 @@
         "definitionMs": "Ditambahkan kepada sesuatu yang lain supaya menjadi lebih lengkap.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pengurus menyifatkan hasil itu sebagai tambahan.",
+          "Pasukan itu memilih pendekatan yang tambahan untuk menangani masalah ini."
+        ]
       }
     ]
   },
@@ -2794,7 +3374,11 @@
         "definitionMs": "Keadaan terus hidup atau wujud walaupun menghadapi bahaya atau kesukaran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kelangsungan hidup semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kelangsungan hidup dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2809,7 +3393,11 @@
         "definitionMs": "Individu yang masih hidup selepas sesuatu peristiwa berbahaya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan mangsa yang terselamat semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan mangsa yang terselamat dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2824,7 +3412,11 @@
         "definitionMs": "Dilakukan mengikut rancangan atau kaedah yang tersusun.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Penyiasatan itu dijalankan secara sistematik.",
+          "Pendekatan yang teratur membantu mengurangkan kesilapan."
+        ]
       }
     ]
   },
@@ -2839,7 +3431,11 @@
         "definitionMs": "Berdasarkan idea atau prinsip dan bukannya pengalaman praktikal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kursus itu merangkumi konsep teori.",
+          "Penjelasan teori itu disokong oleh contoh praktikal."
+        ]
       }
     ]
   },
@@ -2854,7 +3450,11 @@
         "definitionMs": "Lengkap dan teliti serta merangkumi setiap butiran penting.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pemeriksaan menyeluruh dilakukan sebelum pelancaran.",
+          "Pasukan itu menjalankan semakan dengan teliti."
+        ]
       }
     ]
   },
@@ -2869,7 +3469,11 @@
         "definitionMs": "Aktiviti menjejaki atau merekod kemajuan dan pergerakan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penjejakan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penjejakan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2884,7 +3488,11 @@
         "definitionMs": "Perubahan besar pada bentuk, rupa atau sifat sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan transformasi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan transformasi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2899,7 +3507,11 @@
         "definitionMs": "Proses menghantar atau memindahkan sesuatu dari satu tempat ke tempat lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penghantaran semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penghantaran dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2933,7 +3545,11 @@
         "definitionMs": "Sifat terbuka dan mudah difahami.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan ketelusan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan ketelusan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -2948,7 +3564,11 @@
         "definitionMs": "Membenarkan cahaya menembusinya atau bersifat terbuka dan mudah difahami.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Proses itu perlu telus dan mudah difahami.",
+          "Organisasi tersebut mengamalkan pengurusan yang telus."
+        ]
       }
     ]
   },
@@ -2963,7 +3583,11 @@
         "definitionMs": "Pergerakan orang atau barangan dari satu tempat ke tempat lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengangkutan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengangkutan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -3016,7 +3640,11 @@
         "definitionMs": "Tugas, projek atau tanggungjawab yang memerlukan usaha.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan usaha semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan usaha dalam bidang ini."
+        ]
       }
     ]
   },
@@ -3031,7 +3659,11 @@
         "definitionMs": "Keadaan yang sama atau konsisten dalam semua bahagian.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan keseragaman semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan keseragaman dalam bidang ini."
+        ]
       }
     ]
   },
@@ -3065,7 +3697,11 @@
         "definitionMs": "Proses menggabungkan orang atau perkara menjadi satu keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan penyatuan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan penyatuan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -3080,7 +3716,11 @@
         "definitionMs": "Kegunaan sesuatu atau perkhidmatan awam seperti bekalan air dan elektrik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan kegunaan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan kegunaan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -3095,7 +3735,11 @@
         "definitionMs": "Perbezaan atau perubahan dari segi bentuk, jumlah atau keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan variasi semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan variasi dalam bidang ini."
+        ]
       }
     ]
   },
@@ -3110,7 +3754,11 @@
         "definitionMs": "Proses menyemak sama ada sesuatu perkara benar atau tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu membincangkan pengesahan semasa mesyuarat.",
+          "Laporan itu menerangkan kepentingan pengesahan dalam bidang ini."
+        ]
       }
     ]
   },
@@ -3125,7 +3773,11 @@
         "definitionMs": "Wujud atau berlaku dalam talian dan bukannya secara fizikal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Mesyuarat itu diadakan secara maya.",
+          "Pelajar boleh menyertai lawatan maya dari rumah."
+        ]
       }
     ]
   },
@@ -3140,7 +3792,11 @@
         "definitionMs": "Berkaitan dengan penglihatan atau penggunaan gambar dan imej.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Bahan visual membantu pelajar memahami topik.",
+          "Reka bentuk itu menggunakan elemen visual yang jelas."
+        ]
       }
     ]
   }
