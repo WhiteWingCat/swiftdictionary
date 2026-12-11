@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "u3.6.0-phase4-dl3",
+  "contentVersion": "u3.6.0-phase4-dl4",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
@@ -179,12 +179,13 @@
         "daily-learning.js",
         "data/english-daily-learning-u3-6-tranche-01.js",
         "data/english-daily-learning-u3-6-tranche-02.js",
-        "data/english-daily-learning-u3-6-tranche-03.js"
+        "data/english-daily-learning-u3-6-tranche-03.js",
+        "data/english-daily-learning-u3-6-tranche-04.js"
       ],
       "catalogueCounts": {
-        "dailyTopic": 53,
+        "dailyTopic": 56,
         "dailyApplication": 50,
-        "dailyDiscovery": 144,
+        "dailyDiscovery": 186,
         "dailyRevision": "adaptive"
       },
       "expansionTarget": {
@@ -193,7 +194,7 @@
         "dailyDiscovery": 186,
         "dailyRevision": "adaptive"
       },
-      "reviewStatus": "English tranches 01-03 machine-assisted zh/ms support drafts; human review pending"
+      "reviewStatus": "English tranches 01-04 machine-assisted zh/ms support drafts; human review pending"
     },
     "quiz": {
       "files": [
