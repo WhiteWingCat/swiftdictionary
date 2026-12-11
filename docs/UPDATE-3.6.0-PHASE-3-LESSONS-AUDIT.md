@@ -1,9 +1,9 @@
 # U3.6 Phase 3 — English permanent Lessons audit and implementation handoff
 
 **Date:** 2026-12-11  
-**Status:** Audit complete; implementation authorized under the owner-approved U3.6 Phase 1 requirements  
+**Status:** 72 permanent English Lessons authored; Phase 3 verification and earlier tranche QA remain open; Phase 4 Daily Learning expansion started  
 **Application baseline:** `main` at `8690c5afaae5c698294036a23033db707d275507`  
-**Feature branch:** `u3.6-phase3-english-lessons` (created from current `main`)  
+**Feature branch:** `u3.6-phase2-english-dictionary` (continuous U3.6 application branch; no phase-specific branch)  
 **Scope:** Permanent English Lessons only. Daily Learning is the next separate phase.
 
 ## 1. Confirmed target
@@ -118,3 +118,11 @@ Continue on `u3.6-phase2-english-dictionary` until the exact 24/24/24 distributi
 - Added tranche 05 English asset and separate Malay translation extension. Updated lazy-loader/cache version to `u3.6.0-phase3-l5`, manifest count to 62 and focused test coverage to include tranche 05 IDs and translation arrays.
 - Each new record has five key points, five examples, three mistake notes and five practice items. Translation fields are machine-assisted drafts. Practice option wording and example sentences remain in English where they test English grammar; the localized practice prompts and teaching prose are translated. Some generic guidance/option patterns still require editorial review for lesson-specific fit.
 - Node tests and browser/device regression have not been run. No staging, Supabase, Production, PR, merge or deployment actions occurred. Continue on `u3.6-phase2-english-dictionary`.
+
+## 9. Final Lessons and Phase 4 checkpoint — 2026-12-11
+
+- Final tranche 06 added 10 lessons and reaches 72 total, exactly 24 per level. New lesson IDs: `b-demonstratives`, `b-possessive-determiners-pronouns`, `i-indirect-questions`, `i-narrative-past-perfect`, `i-adjective-preposition-patterns`, `a-ellipsis-substitution`, `a-stance-reporting-verbs`, `a-metadiscourse-signposting`, `a-evidence-qualification`, `a-lexical-precision-colligation`.
+- Added tranche 06 English and Malay assets, loader registration, manifest count/version and expanded focused test coverage. The final 10 each have five points, five examples, three mistakes and five practice items with integer answer indices; zh/ms teaching fields and practice prompts are present.
+- **Phase 3 is not closed yet:** earlier tranche 04 still has three points/examples and two mistake notes per record. Its first practice item's malformed options/answer shape has been corrected. Some older tranches still have localized practice prompt/option gaps. Latest exact-head CI is not yet verified; browser/device regression and independent language review remain Not Run.
+- Phase 4 Daily Learning tranche 01 added 5 Topics, 5 Applications and 10 Discovery words with zh/ms support fields. Current catalogue totals are 33/30/103 against approved floors 56/50/186. Continue adding unique, balanced content without changing assignment/session or allowance logic.
+- Main-tree safety recovery: a feature-only tranche 04 repair was briefly written to default main by mistake, then removed immediately. Comparing main baseline `8690c5afaae5c698294036a23033db707d275507` to revert commit `cdd7111a0ab52dadef4ca6ff2cfc75e135e8b2e4` returns zero changed files. Feature repair is on the intended feature branch.
