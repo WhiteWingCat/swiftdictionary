@@ -8,7 +8,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.accuracy.sense.1",
-        "definitionMs": "the state of being correct and exact.",
+        "definitionMs": "Keadaan yang betul dan tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -27,7 +27,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.adjacent.sense.1",
-        "definitionMs": "next to or very near something.",
+        "definitionMs": "Terletak bersebelahan atau sangat hampir dengan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -46,7 +46,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.affordable.sense.1",
-        "definitionMs": "not too expensive for most people.",
+        "definitionMs": "Tidak terlalu mahal dan mampu dibeli oleh kebanyakan orang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -65,7 +65,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.agricultural.sense.1",
-        "definitionMs": "connected with farming and the cultivation of land.",
+        "definitionMs": "Berkaitan dengan pertanian dan pengusahaan tanah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -84,7 +84,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.alertness.sense.1",
-        "definitionMs": "the ability to notice and respond quickly.",
+        "definitionMs": "Keupayaan untuk menyedari sesuatu dan memberikan tindak balas dengan cepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -103,7 +103,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.ambiguous.sense.1",
-        "definitionMs": "having more than one possible meaning.",
+        "definitionMs": "Mempunyai lebih daripada satu maksud yang mungkin atau tidak jelas.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -122,7 +122,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.analytical.sense.1",
-        "definitionMs": "using careful examination and logical thinking.",
+        "definitionMs": "Menggunakan pemeriksaan teliti dan pemikiran yang logik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -141,7 +141,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.anxiety.sense.1",
-        "definitionMs": "a feeling of worry or nervousness.",
+        "definitionMs": "Perasaan bimbang, gelisah atau takut.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -160,7 +160,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.applicable.sense.1",
-        "definitionMs": "relevant or suitable in a particular situation.",
+        "definitionMs": "Berkaitan atau sesuai digunakan dalam keadaan tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -179,7 +179,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.architectural.sense.1",
-        "definitionMs": "connected with the design and construction of buildings.",
+        "definitionMs": "Berkaitan dengan reka bentuk dan pembinaan bangunan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -198,7 +198,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.artificial.sense.1",
-        "definitionMs": "made by people rather than occurring naturally.",
+        "definitionMs": "Dihasilkan oleh manusia dan bukannya terbentuk secara semula jadi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -217,7 +217,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.authentic.sense.1",
-        "definitionMs": "genuine and not copied or falsely presented.",
+        "definitionMs": "Asli, tulen dan bukan tiruan atau palsu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -236,7 +236,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.autonomous.sense.1",
-        "definitionMs": "able to operate independently.",
+        "definitionMs": "Mampu berfungsi atau membuat keputusan secara sendiri.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -255,7 +255,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.beneficiary.sense.1",
-        "definitionMs": "a person who receives help, money, or another benefit.",
+        "definitionMs": "Orang yang menerima bantuan, wang atau manfaat lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -274,7 +274,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.biodiversity.sense.1",
-        "definitionMs": "the variety of living things in an area or on Earth.",
+        "definitionMs": "Kepelbagaian organisma hidup di sesuatu kawasan atau di bumi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -293,7 +293,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.biological.sense.1",
-        "definitionMs": "connected with living organisms and life processes.",
+        "definitionMs": "Berkaitan dengan organisma hidup dan proses kehidupan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -312,7 +312,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.bureaucratic.sense.1",
-        "definitionMs": "involving complicated official rules and procedures.",
+        "definitionMs": "Melibatkan peraturan serta prosedur rasmi yang rumit.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -331,7 +331,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.capability.sense.1",
-        "definitionMs": "the ability or power to do something.",
+        "definitionMs": "Keupayaan atau kebolehan untuk melakukan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -350,7 +350,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.carbon.sense.1",
-        "definitionMs": "a chemical element found in all living things.",
+        "definitionMs": "Unsur kimia yang terdapat dalam semua benda hidup.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -369,7 +369,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.cautious.sense.1",
-        "definitionMs": "careful to avoid danger or mistakes.",
+        "definitionMs": "Berhati-hati untuk mengelakkan bahaya atau kesilapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -388,7 +388,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.chronological.sense.1",
-        "definitionMs": "arranged according to the order in which events happened.",
+        "definitionMs": "Disusun mengikut urutan masa berlakunya peristiwa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -407,7 +407,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.civic.sense.1",
-        "definitionMs": "connected with the people and activities of a town or society.",
+        "definitionMs": "Berkaitan dengan penduduk, kehidupan dan urusan masyarakat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -426,7 +426,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.coherent.sense.1",
-        "definitionMs": "clear, logical, and easy to understand.",
+        "definitionMs": "Jelas, logik dan mudah difahami.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -445,7 +445,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.comparable.sense.1",
-        "definitionMs": "similar enough to be compared fairly.",
+        "definitionMs": "Cukup serupa untuk dibandingkan secara adil.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -464,7 +464,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.complementary.sense.1",
-        "definitionMs": "combining well with something else.",
+        "definitionMs": "Saling melengkapi apabila digabungkan dengan sesuatu yang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -483,7 +483,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.comprehensive.sense.1",
-        "definitionMs": "including nearly everything that is important.",
+        "definitionMs": "Merangkumi hampir semua perkara penting secara menyeluruh.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -502,7 +502,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.confidentiality.sense.1",
-        "definitionMs": "the practice of keeping information private.",
+        "definitionMs": "Amalan memastikan maklumat kekal sulit dan tidak didedahkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -521,7 +521,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.consecutive.sense.1",
-        "definitionMs": "following one after another without interruption.",
+        "definitionMs": "Berlaku berturut-turut tanpa sebarang jeda.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -540,7 +540,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.consistency.sense.1",
-        "definitionMs": "the quality of remaining the same in behaviour or standard.",
+        "definitionMs": "Keadaan yang kekal sama dari segi tingkah laku atau piawaian.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -559,7 +559,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.contemporary.sense.1",
-        "definitionMs": "belonging to the present time.",
+        "definitionMs": "Berkaitan dengan zaman sekarang atau masa kini.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -578,7 +578,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.conventional.sense.1",
-        "definitionMs": "following ideas or methods that are commonly accepted.",
+        "definitionMs": "Mengikut idea atau kaedah yang lazim diterima.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -597,7 +597,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.criterion.sense.1",
-        "definitionMs": "a standard used to judge or decide something.",
+        "definitionMs": "Piawaian yang digunakan untuk menilai atau menentukan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -616,7 +616,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.cumulative.sense.1",
-        "definitionMs": "increasing gradually as more things are added.",
+        "definitionMs": "Bertambah secara beransur-ansur apabila perkara lain ditambahkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -635,7 +635,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.decentralised.sense.1",
-        "definitionMs": "organised so that control is shared among several places or groups.",
+        "definitionMs": "Disusun supaya kuasa atau kawalan dikongsi antara beberapa tempat atau kumpulan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -654,7 +654,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.deficiency.sense.1",
-        "definitionMs": "a lack or shortage of something necessary.",
+        "definitionMs": "Kekurangan sesuatu yang diperlukan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -673,7 +673,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.deliberate.sense.1",
-        "definitionMs": "done intentionally and with careful thought.",
+        "definitionMs": "Dilakukan dengan sengaja dan melalui pertimbangan yang teliti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -692,7 +692,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.demographic.sense.1",
-        "definitionMs": "relating to the structure of a population.",
+        "definitionMs": "Berkaitan dengan struktur atau ciri-ciri sesuatu populasi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -711,7 +711,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.dependency.sense.1",
-        "definitionMs": "a situation in which someone or something relies on another.",
+        "definitionMs": "Keadaan seseorang atau sesuatu bergantung pada pihak lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -730,7 +730,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.desirable.sense.1",
-        "definitionMs": "worth having or wanting.",
+        "definitionMs": "Sesuatu yang baik, sesuai atau wajar dimiliki.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -749,7 +749,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.deterrent.sense.1",
-        "definitionMs": "something that discourages an action or prevents it.",
+        "definitionMs": "Sesuatu yang menghalang atau mengurangkan keinginan untuk melakukan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -768,7 +768,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.diagnostic.sense.1",
-        "definitionMs": "used to identify the cause of a problem or illness.",
+        "definitionMs": "Digunakan untuk mengenal pasti punca masalah atau penyakit.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -787,7 +787,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.discrepancy.sense.1",
-        "definitionMs": "a difference between two things that should match.",
+        "definitionMs": "Perbezaan antara dua perkara yang sepatutnya sepadan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -806,7 +806,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.discretion.sense.1",
-        "definitionMs": "the freedom to decide what should be done in a situation.",
+        "definitionMs": "Kebebasan untuk membuat keputusan mengikut pertimbangan sendiri.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -825,7 +825,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.diversification.sense.1",
-        "definitionMs": "the act of adding variety or different types.",
+        "definitionMs": "Proses menambah kepelbagaian atau jenis yang berlainan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -844,7 +844,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.durability.sense.1",
-        "definitionMs": "the ability to last a long time without damage.",
+        "definitionMs": "Keupayaan untuk bertahan lama tanpa rosak.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -863,7 +863,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.ecological.sense.1",
-        "definitionMs": "connected with the relationships between living things and their environment.",
+        "definitionMs": "Berkaitan dengan hubungan antara hidupan dengan persekitarannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -882,7 +882,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.efficiency.sense.1",
-        "definitionMs": "the ability to work well without wasting time or resources.",
+        "definitionMs": "Keupayaan menjalankan kerja dengan baik tanpa membazir masa atau sumber.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -901,7 +901,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.eligible.sense.1",
-        "definitionMs": "having the right to do or receive something.",
+        "definitionMs": "Memenuhi syarat untuk melakukan atau menerima sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -920,7 +920,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.empirical.sense.1",
-        "definitionMs": "based on observation or experience rather than theory alone.",
+        "definitionMs": "Berasaskan pemerhatian atau pengalaman dan bukan teori semata-mata.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -939,7 +939,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.enforceable.sense.1",
-        "definitionMs": "able to be made effective by law or rules.",
+        "definitionMs": "Boleh dikuatkuasakan melalui undang-undang atau peraturan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -958,7 +958,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.equitable.sense.1",
-        "definitionMs": "fair and reasonable to everyone involved.",
+        "definitionMs": "Adil dan munasabah kepada semua pihak yang terlibat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -977,7 +977,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.ethical.sense.1",
-        "definitionMs": "relating to principles of right and wrong behaviour.",
+        "definitionMs": "Berkaitan dengan prinsip tentang tingkah laku yang betul dan salah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -996,7 +996,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.expenditure.sense.1",
-        "definitionMs": "the amount of money spent.",
+        "definitionMs": "Jumlah wang yang dibelanjakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1015,7 +1015,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.feasibility.sense.1",
-        "definitionMs": "the possibility that a plan can be carried out successfully.",
+        "definitionMs": "Kemungkinan sesuatu rancangan dapat dilaksanakan dengan jayanya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1034,7 +1034,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.fluctuation.sense.1",
-        "definitionMs": "a change that happens irregularly in amount or level.",
+        "definitionMs": "Perubahan yang tidak tetap dari segi jumlah atau tahap.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1053,7 +1053,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.formidable.sense.1",
-        "definitionMs": "causing admiration or fear because of great strength or difficulty.",
+        "definitionMs": "Sangat kuat atau sukar sehingga menimbulkan rasa kagum atau gerun.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1072,7 +1072,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.geographical.sense.1",
-        "definitionMs": "relating to the physical features or location of an area.",
+        "definitionMs": "Berkaitan dengan ciri fizikal atau lokasi sesuatu kawasan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1091,7 +1091,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.hierarchical.sense.1",
-        "definitionMs": "arranged in levels of importance or authority.",
+        "definitionMs": "Disusun mengikut beberapa peringkat kepentingan atau kuasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1110,7 +1110,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.holistic.sense.1",
-        "definitionMs": "considering something as a complete system rather than separate parts.",
+        "definitionMs": "Mengambil kira sesuatu sebagai satu keseluruhan dan bukan bahagian yang terpisah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1129,7 +1129,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.hypothesis.sense.1",
-        "definitionMs": "an idea or explanation that can be tested.",
+        "definitionMs": "Idea atau penjelasan yang boleh diuji.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1148,7 +1148,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.incentive.sense.1",
-        "definitionMs": "something that encourages a person to do something.",
+        "definitionMs": "Sesuatu yang mendorong seseorang untuk melakukan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1167,7 +1167,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.incidence.sense.1",
-        "definitionMs": "the rate or frequency at which something happens.",
+        "definitionMs": "Kadar atau kekerapan sesuatu perkara berlaku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1186,7 +1186,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.indigenous.sense.1",
-        "definitionMs": "belonging naturally to a particular place or region.",
+        "definitionMs": "Berasal secara semula jadi dari sesuatu tempat atau kawasan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1205,7 +1205,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inevitable.sense.1",
-        "definitionMs": "certain to happen and impossible to avoid.",
+        "definitionMs": "Pasti berlaku dan tidak dapat dielakkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1224,7 +1224,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.infrastructure.sense.1",
-        "definitionMs": "the basic systems and facilities needed by a society or organisation.",
+        "definitionMs": "Sistem dan kemudahan asas yang diperlukan oleh masyarakat atau organisasi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1243,7 +1243,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inherent.sense.1",
-        "definitionMs": "existing as a natural or permanent part of something.",
+        "definitionMs": "Wujud secara semula jadi atau menjadi sebahagian tetap daripada sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1262,7 +1262,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.initiative.sense.1",
-        "definitionMs": "a new plan or action intended to solve a problem.",
+        "definitionMs": "Rancangan atau tindakan baharu yang bertujuan menyelesaikan masalah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1281,7 +1281,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.integrity.sense.1",
-        "definitionMs": "the quality of being honest and having strong moral principles.",
+        "definitionMs": "Sifat jujur serta berpegang teguh pada prinsip moral.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1300,7 +1300,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.interdependent.sense.1",
-        "definitionMs": "depending on each other.",
+        "definitionMs": "Saling bergantung antara satu sama lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1319,7 +1319,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.interim.sense.1",
-        "definitionMs": "temporary and intended to last until something permanent is ready.",
+        "definitionMs": "Bersifat sementara sehingga sesuatu yang kekal tersedia.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1338,7 +1338,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.intuitive.sense.1",
-        "definitionMs": "easy to understand or use without special instruction.",
+        "definitionMs": "Mudah difahami atau digunakan tanpa arahan khusus.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1357,7 +1357,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.legitimate.sense.1",
-        "definitionMs": "allowed by law or reasonable and acceptable.",
+        "definitionMs": "Dibenarkan oleh undang-undang atau munasabah dan boleh diterima.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1376,7 +1376,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.logistical.sense.1",
-        "definitionMs": "relating to the organisation of people, equipment, or supplies.",
+        "definitionMs": "Berkaitan dengan pengurusan orang, peralatan atau bekalan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1395,7 +1395,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.magnitude.sense.1",
-        "definitionMs": "the great size, importance, or seriousness of something.",
+        "definitionMs": "Saiz, kepentingan atau tahap keseriusan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1414,7 +1414,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.mandatory.sense.1",
-        "definitionMs": "required by a rule or law.",
+        "definitionMs": "Diwajibkan oleh peraturan atau undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1433,7 +1433,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.marginal.sense.1",
-        "definitionMs": "small or not very important.",
+        "definitionMs": "Kecil atau tidak begitu penting.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1452,7 +1452,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.methodology.sense.1",
-        "definitionMs": "a system of methods used in a particular area of study or activity.",
+        "definitionMs": "Sistem kaedah yang digunakan dalam bidang kajian atau aktiviti tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1471,7 +1471,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.mutual.sense.1",
-        "definitionMs": "shared by two or more people or groups.",
+        "definitionMs": "Dikongsi atau dirasai oleh dua pihak atau lebih.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1490,7 +1490,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.negligible.sense.1",
-        "definitionMs": "so small that it is not important.",
+        "definitionMs": "Terlalu kecil sehingga tidak penting atau boleh diabaikan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1509,7 +1509,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.notorious.sense.1",
-        "definitionMs": "famous for something bad.",
+        "definitionMs": "Terkenal kerana perkara yang buruk atau tidak menyenangkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1528,7 +1528,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.objective.sense.1",
-        "definitionMs": "based on facts rather than personal feelings.",
+        "definitionMs": "Berasaskan fakta dan bukannya perasaan atau pendapat peribadi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1547,7 +1547,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.operational.sense.1",
-        "definitionMs": "relating to the way an organisation or system works.",
+        "definitionMs": "Berkaitan dengan cara organisasi atau sistem berfungsi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1566,7 +1566,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.optimisation.sense.1",
-        "definitionMs": "the process of making something as effective as possible.",
+        "definitionMs": "Proses menjadikan sesuatu seberkesan mungkin.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1585,7 +1585,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.organisational.sense.1",
-        "definitionMs": "relating to the structure or management of an organisation.",
+        "definitionMs": "Berkaitan dengan struktur atau pengurusan sesebuah organisasi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1604,7 +1604,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.overarching.sense.1",
-        "definitionMs": "including or connecting several different parts.",
+        "definitionMs": "Merangkumi atau menghubungkan beberapa bahagian yang berlainan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1623,7 +1623,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.peripheral.sense.1",
-        "definitionMs": "less important than the main part of something.",
+        "definitionMs": "Kurang penting berbanding bahagian utama sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1642,7 +1642,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.plausible.sense.1",
-        "definitionMs": "seeming reasonable or likely to be true.",
+        "definitionMs": "Kelihatan munasabah atau berkemungkinan benar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1661,7 +1661,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.preliminary.sense.1",
-        "definitionMs": "happening before the main part or final stage.",
+        "definitionMs": "Berlaku sebelum bahagian utama atau peringkat akhir.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1680,7 +1680,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.prevalent.sense.1",
-        "definitionMs": "common or widespread in a particular place or time.",
+        "definitionMs": "Lazim atau tersebar luas di tempat atau masa tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1699,7 +1699,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.proactive.sense.1",
-        "definitionMs": "taking action before a problem occurs.",
+        "definitionMs": "Mengambil tindakan sebelum sesuatu masalah berlaku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1718,7 +1718,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.procedural.sense.1",
-        "definitionMs": "relating to the official way in which something must be done.",
+        "definitionMs": "Berkaitan dengan tatacara rasmi untuk melaksanakan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1737,7 +1737,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.proficiency.sense.1",
-        "definitionMs": "a high level of skill or ability.",
+        "definitionMs": "Tahap kemahiran atau kebolehan yang tinggi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1756,7 +1756,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.proportionate.sense.1",
-        "definitionMs": "appropriate in size or degree compared with something else.",
+        "definitionMs": "Sesuai dari segi saiz atau tahap berbanding perkara lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1775,7 +1775,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.prospective.sense.1",
-        "definitionMs": "expected or likely to happen in the future.",
+        "definitionMs": "Dijangka atau berkemungkinan berlaku pada masa hadapan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1794,7 +1794,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.redundant.sense.1",
-        "definitionMs": "no longer needed or useful.",
+        "definitionMs": "Tidak lagi diperlukan atau berguna.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1813,7 +1813,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.regulatory.sense.1",
-        "definitionMs": "connected with official rules and control.",
+        "definitionMs": "Berkaitan dengan peraturan dan kawalan rasmi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1832,7 +1832,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.resilient.sense.1",
-        "definitionMs": "able to recover quickly after difficulty or change.",
+        "definitionMs": "Mampu pulih dengan cepat selepas menghadapi kesukaran atau perubahan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1851,7 +1851,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.rigorous.sense.1",
-        "definitionMs": "careful, thorough, and strict.",
+        "definitionMs": "Dilakukan dengan teliti, menyeluruh dan tegas.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1870,7 +1870,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.robust.sense.1",
-        "definitionMs": "strong and effective, and unlikely to fail.",
+        "definitionMs": "Kukuh dan berkesan serta tidak mudah gagal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1889,7 +1889,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.scarcity.sense.1",
-        "definitionMs": "a situation in which there is not enough of something.",
+        "definitionMs": "Keadaan apabila sesuatu tidak mencukupi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1908,7 +1908,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.significant.sense.1",
-        "definitionMs": "important or large enough to have an effect.",
+        "definitionMs": "Penting atau cukup besar sehingga memberikan kesan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1927,7 +1927,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.sustainable.sense.1",
-        "definitionMs": "able to continue without causing serious harm or using up resources.",
+        "definitionMs": "Mampu diteruskan tanpa menyebabkan kemudaratan serius atau menghabiskan sumber.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1946,7 +1946,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.tentative.sense.1",
-        "definitionMs": "not definite or certain because it may change.",
+        "definitionMs": "Belum pasti atau muktamad kerana masih boleh berubah.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1965,7 +1965,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.underlying.sense.1",
-        "definitionMs": "basic or important but not immediately obvious.",
+        "definitionMs": "Bersifat asas atau penting tetapi tidak kelihatan dengan serta-merta.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -1984,7 +1984,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unprecedented.sense.1",
-        "definitionMs": "never having happened or existed before.",
+        "definitionMs": "Belum pernah berlaku atau wujud sebelum ini.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -2003,7 +2003,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.versatile.sense.1",
-        "definitionMs": "able to be used for many different purposes.",
+        "definitionMs": "Boleh digunakan untuk pelbagai tujuan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -2022,7 +2022,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.viable.sense.1",
-        "definitionMs": "able to work successfully or be done in practice.",
+        "definitionMs": "Mampu dilaksanakan atau berfungsi dengan jayanya dalam amalan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -2041,7 +2041,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.vulnerability.sense.1",
-        "definitionMs": "the state of being open to harm or attack.",
+        "definitionMs": "Keadaan yang menyebabkan seseorang atau sesuatu mudah terjejas atau diserang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -2060,7 +2060,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.widespread.sense.1",
-        "definitionMs": "existing or happening over a large area or among many people.",
+        "definitionMs": "Wujud atau berlaku di kawasan yang luas atau melibatkan ramai orang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
@@ -2071,4 +2071,5 @@
       }
     ]
   }
-}); })();
+}
+); })();
