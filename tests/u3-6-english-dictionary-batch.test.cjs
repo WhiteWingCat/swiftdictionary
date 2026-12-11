@@ -15,11 +15,13 @@ require("../data/english-expansion-u3-6-batch-06.js");
 require("../data/english-expansion-u3-6-batch-07.js");
 require("../data/english-expansion-u3-6-batch-08.js");
 require("../data/english-expansion-u3-6-batch-10.js");
+require("../data/english-expansion-u3-6-batch-11.js");
 require("../data/english-expansion-u3-6-batch-09.js");
 require("../data/languages/malay-dictionary-translations-en.js");
 require("../data/languages/english-u3-6-malay-translations.js");
 require("../data/languages/english-u3-6-malay-translations-08.js");
 require("../data/languages/english-u3-6-malay-translations-10.js");
+require("../data/languages/english-u3-6-malay-translations-11.js");
 require("../data/languages/english-u3-6-malay-translations-09.js");
 require("../js/core/dictionary-translation-overlay.js");
 
@@ -35,9 +37,10 @@ const entries = [
   ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []),
   ...(window.SWIFT_ENGLISH_U36_BATCH_08 || []),
   ...(window.SWIFT_ENGLISH_U36_BATCH_09 || []),
-  ...(window.SWIFT_ENGLISH_U36_BATCH_10 || [])
+  ...(window.SWIFT_ENGLISH_U36_BATCH_10 || []),
+  ...(window.SWIFT_ENGLISH_U36_BATCH_11 || [])
 ];
-const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_08 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_09 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_10 || [])];
+const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_08 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_09 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_10 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_11 || [])];
 
 test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", () => {
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_01.length, 25);
@@ -50,9 +53,10 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_08.length, 25);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_09.length, 25);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_10.length, 200);
-  assert.equal(batch.length, 425);
-  assert.equal(entries.length, 1741);
-  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1741);
+  assert.equal(window.SWIFT_ENGLISH_U36_BATCH_11.length, 109);
+  assert.equal(batch.length, 534);
+  assert.equal(entries.length, 1850);
+  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1850);
   for (const item of batch) {
     assert.ok(item.id && item.word && item.part && item.definition && item.definitionZh);
     assert.ok(item.phonetic.startsWith("/") && item.phonetic.endsWith("/") && item.phonetic.length > 2, item.word + " IPA");
@@ -77,7 +81,7 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
 
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
   const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(entries, "en");
-  assert.equal(coverage.totalEntries, 1741);
+  assert.equal(coverage.totalEntries, 1850);
   assert.equal(coverage.translatedEntries, 1741);
   assert.equal(coverage.complete, true);
   for (const item of batch) {
@@ -99,7 +103,7 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   const loader = fs.readFileSync("js/core/content-loader.js", "utf8");
   const overlay = fs.readFileSync("index.html", "utf8");
   assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
-  assert.equal(manifest.contentVersion, "u3.6.0-phase2-p7");
+  assert.equal(manifest.contentVersion, "u3.6.0-phase2-p8");
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-01.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-02.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-03.js"));
@@ -110,6 +114,8 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-08.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-09.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-10.js"));
+  assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-11.js"));
+  assert.ok(manifest.packages.dictionary.files.includes("data/languages/english-u3-6-malay-translations-11.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/languages/english-u3-6-malay-translations-09.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/languages/english-u3-6-malay-translations-10.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/languages/english-u3-6-malay-translations-08.js"));
@@ -117,9 +123,11 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_08"));
   assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_09"));
   assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_10"));
+  assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_11"));
   assert.ok(loader.includes("english-u3-6-malay-translations-08.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations-09.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations-10.js"));
+  assert.ok(loader.includes("english-u3-6-malay-translations-11.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations.js"));
   assert.ok(loader.includes('data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2'));
   assert.ok(overlay.includes("item.examplesZh?.[exampleIndex]"));
