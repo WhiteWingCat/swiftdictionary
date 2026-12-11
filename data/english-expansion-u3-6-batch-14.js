@@ -758,12 +758,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the process of arranging things into groups according to shared features",
     "definitionZh": "分类；归类",
     "examples": [
-      "The lecturer introduced classification with a practical example.",
-      "Students used classification to strengthen their analysis."
+      "The lecturer introduced the term classification using a practical example.",
+      "The chapter explains the meaning of classification and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了分类；归类。",
-      "学生运用分类；归类来加强分析。"
+      "讲师通过一个实际例子介绍了“分类；归类”这一术语。",
+      "本章解释了“分类；归类”的含义，并展示了它的用法。"
     ],
     "tip": "Use “classification” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -840,12 +840,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the quality of being logical, clear, and connected in a consistent way",
     "definitionZh": "连贯性；条理性",
     "examples": [
-      "The lecturer introduced coherence with a practical example.",
-      "Students used coherence to strengthen their analysis."
+      "The lecturer introduced the term coherence using a practical example.",
+      "The chapter explains the meaning of coherence and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了连贯性；条理性。",
-      "学生运用连贯性；条理性来加强分析。"
+      "讲师通过一个实际例子介绍了“连贯性；条理性”这一术语。",
+      "本章解释了“连贯性；条理性”的含义，并展示了它的用法。"
     ],
     "tip": "Use “coherence” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -881,12 +881,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the act of examining two or more things to identify similarities and differences",
     "definitionZh": "比较；对比",
     "examples": [
-      "The lecturer introduced comparison with a practical example.",
-      "Students used comparison to strengthen their analysis."
+      "The lecturer introduced the term comparison using a practical example.",
+      "The chapter explains the meaning of comparison and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了比较；对比。",
-      "学生运用比较；对比来加强分析。"
+      "讲师通过一个实际例子介绍了“比较；对比”这一术语。",
+      "本章解释了“比较；对比”的含义，并展示了它的用法。"
     ],
     "tip": "Use “comparison” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -922,12 +922,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the ability to do something successfully or to an acceptable standard",
     "definitionZh": "能力；胜任力",
     "examples": [
-      "The lecturer introduced competence with a practical example.",
-      "Students used competence to strengthen their analysis."
+      "The lecturer introduced the term competence using a practical example.",
+      "The chapter explains the meaning of competence and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了能力；胜任力。",
-      "学生运用能力；胜任力来加强分析。"
+      "讲师通过一个实际例子介绍了“能力；胜任力”这一术语。",
+      "本章解释了“能力；胜任力”的含义，并展示了它的用法。"
     ],
     "tip": "Use “competence” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -963,12 +963,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the state of having many connected parts or being difficult to understand",
     "definitionZh": "复杂性；复杂程度",
     "examples": [
-      "The lecturer introduced complexity with a practical example.",
-      "Students used complexity to strengthen their analysis."
+      "The lecturer introduced the term complexity using a practical example.",
+      "The chapter explains the meaning of complexity and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了复杂性；复杂程度。",
-      "学生运用复杂性；复杂程度来加强分析。"
+      "讲师通过一个实际例子介绍了“复杂性；复杂程度”这一术语。",
+      "本章解释了“复杂性；复杂程度”的含义，并展示了它的用法。"
     ],
     "tip": "Use “complexity” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1004,12 +1004,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a statement or action that shows something is true, agreed, or arranged",
     "definitionZh": "确认；证实",
     "examples": [
-      "The lecturer introduced confirmation with a practical example.",
-      "Students used confirmation to strengthen their analysis."
+      "The lecturer introduced the term confirmation using a practical example.",
+      "The chapter explains the meaning of confirmation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了确认；证实。",
-      "学生运用确认；证实来加强分析。"
+      "讲师通过一个实际例子介绍了“确认；证实”这一术语。",
+      "本章解释了“确认；证实”的含义，并展示了它的用法。"
     ],
     "tip": "Use “confirmation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1045,12 +1045,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "careful thought about something before making a decision",
     "definitionZh": "考虑；斟酌",
     "examples": [
-      "The lecturer introduced consideration with a practical example.",
-      "Students used consideration to strengthen their analysis."
+      "The lecturer introduced the term consideration using a practical example.",
+      "The chapter explains the meaning of consideration and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了考虑；斟酌。",
-      "学生运用考虑；斟酌来加强分析。"
+      "讲师通过一个实际例子介绍了“考虑；斟酌”这一术语。",
+      "本章解释了“考虑；斟酌”的含义，并展示了它的用法。"
     ],
     "tip": "Use “consideration” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1086,12 +1086,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a limit or restriction that controls what can be done",
     "definitionZh": "限制；约束",
     "examples": [
-      "The lecturer introduced constraint with a practical example.",
-      "Students used constraint to strengthen their analysis."
+      "The lecturer introduced the term constraint using a practical example.",
+      "The chapter explains the meaning of constraint and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了限制；约束。",
-      "学生运用限制；约束来加强分析。"
+      "讲师通过一个实际例子介绍了“限制；约束”这一术语。",
+      "本章解释了“限制；约束”的含义，并展示了它的用法。"
     ],
     "tip": "Use “constraint” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1127,12 +1127,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the ability to produce original ideas or use imagination to make something",
     "definitionZh": "创造力；创意",
     "examples": [
-      "The lecturer introduced creativity with a practical example.",
-      "Students used creativity to strengthen their analysis."
+      "The lecturer introduced the term creativity using a practical example.",
+      "The chapter explains the meaning of creativity and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了创造力；创意。",
-      "学生运用创造力；创意来加强分析。"
+      "讲师通过一个实际例子介绍了“创造力；创意”这一术语。",
+      "本章解释了“创造力；创意”的含义，并展示了它的用法。"
     ],
     "tip": "Use “creativity” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1168,12 +1168,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a statement that explains what someone or something is like",
     "definitionZh": "描述；说明",
     "examples": [
-      "The lecturer introduced description with a practical example.",
-      "Students used description to strengthen their analysis."
+      "The lecturer introduced the term description using a practical example.",
+      "The chapter explains the meaning of description and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了描述；说明。",
-      "学生运用描述；说明来加强分析。"
+      "讲师通过一个实际例子介绍了“描述；说明”这一术语。",
+      "本章解释了“描述；说明”的含义，并展示了它的用法。"
     ],
     "tip": "Use “description” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1209,12 +1209,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the quality of continuing firmly towards a goal despite difficulty",
     "definitionZh": "决心；毅力",
     "examples": [
-      "The lecturer introduced determination with a practical example.",
-      "Students used determination to strengthen their analysis."
+      "The lecturer introduced the term determination using a practical example.",
+      "The chapter explains the meaning of determination and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了决心；毅力。",
-      "学生运用决心；毅力来加强分析。"
+      "讲师通过一个实际例子介绍了“决心；毅力”这一术语。",
+      "本章解释了“决心；毅力”的含义，并展示了它的用法。"
     ],
     "tip": "Use “determination” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1250,12 +1250,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "special importance or attention given to a particular point or idea",
     "definitionZh": "强调；重点",
     "examples": [
-      "The lecturer introduced emphasis with a practical example.",
-      "Students used emphasis to strengthen their analysis."
+      "The lecturer introduced the term emphasis using a practical example.",
+      "The chapter explains the meaning of emphasis and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了强调；重点。",
-      "学生运用强调；重点来加强分析。"
+      "讲师通过一个实际例子介绍了“强调；重点”这一术语。",
+      "本章解释了“强调；重点”的含义，并展示了它的用法。"
     ],
     "tip": "Use “emphasis” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1291,12 +1291,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a judgement about the quality, value, or effectiveness of something",
     "definitionZh": "评估；评价",
     "examples": [
-      "The lecturer introduced evaluation with a practical example.",
-      "Students used evaluation to strengthen their analysis."
+      "The lecturer introduced the term evaluation using a practical example.",
+      "The chapter explains the meaning of evaluation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了评估；评价。",
-      "学生运用评估；评价来加强分析。"
+      "讲师通过一个实际例子介绍了“评估；评价”这一术语。",
+      "本章解释了“评估；评价”的含义，并展示了它的用法。"
     ],
     "tip": "Use “evaluation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1332,12 +1332,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a careful inspection or study of something, or a formal test of knowledge",
     "definitionZh": "检查；考试",
     "examples": [
-      "The lecturer introduced examination with a practical example.",
-      "Students used examination to strengthen their analysis."
+      "The lecturer introduced the term examination using a practical example.",
+      "The chapter explains the meaning of examination and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了检查；考试。",
-      "学生运用检查；考试来加强分析。"
+      "讲师通过一个实际例子介绍了“检查；考试”这一术语。",
+      "本章解释了“检查；考试”的含义，并展示了它的用法。"
     ],
     "tip": "Use “examination” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1373,12 +1373,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a person or thing that does not follow a general rule or pattern",
     "definitionZh": "例外；除外情况",
     "examples": [
-      "The lecturer introduced exception with a practical example.",
-      "Students used exception to strengthen their analysis."
+      "The lecturer introduced the term exception using a practical example.",
+      "The chapter explains the meaning of exception and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了例外；除外情况。",
-      "学生运用例外；除外情况来加强分析。"
+      "讲师通过一个实际例子介绍了“例外；除外情况”这一术语。",
+      "本章解释了“例外；除外情况”的含义，并展示了它的用法。"
     ],
     "tip": "Use “exception” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1414,12 +1414,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a belief about what is likely to happen or what should be achieved",
     "definitionZh": "预期；期望",
     "examples": [
-      "The lecturer introduced expectation with a practical example.",
-      "Students used expectation to strengthen their analysis."
+      "The lecturer introduced the term expectation using a practical example.",
+      "The chapter explains the meaning of expectation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了预期；期望。",
-      "学生运用预期；期望来加强分析。"
+      "讲师通过一个实际例子介绍了“预期；期望”这一术语。",
+      "本章解释了“预期；期望”的含义，并展示了它的用法。"
     ],
     "tip": "Use “expectation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1455,12 +1455,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a high level of specialised knowledge or skill in a particular subject",
     "definitionZh": "专门知识；专业技能",
     "examples": [
-      "The lecturer introduced expertise with a practical example.",
-      "Students used expertise to strengthen their analysis."
+      "The lecturer introduced the term expertise using a practical example.",
+      "The chapter explains the meaning of expertise and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了专门知识；专业技能。",
-      "学生运用专门知识；专业技能来加强分析。"
+      "讲师通过一个实际例子介绍了“专门知识；专业技能”这一术语。",
+      "本章解释了“专门知识；专业技能”的含义，并展示了它的用法。"
     ],
     "tip": "Use “expertise” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1496,12 +1496,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the size, degree, or range of something",
     "definitionZh": "程度；范围",
     "examples": [
-      "The lecturer introduced extent with a practical example.",
-      "Students used extent to strengthen their analysis."
+      "The lecturer introduced the term extent using a practical example.",
+      "The chapter explains the meaning of extent and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了程度；范围。",
-      "学生运用程度；范围来加强分析。"
+      "讲师通过一个实际例子介绍了“程度；范围”这一术语。",
+      "本章解释了“程度；范围”的含义，并展示了它的用法。"
     ],
     "tip": "Use “extent” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1537,12 +1537,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the basic ideas, facts, or structures on which something is built",
     "definitionZh": "基础；根基",
     "examples": [
-      "The lecturer introduced foundation with a practical example.",
-      "Students used foundation to strengthen their analysis."
+      "The lecturer introduced the term foundation using a practical example.",
+      "The chapter explains the meaning of foundation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了基础；根基。",
-      "学生运用基础；根基来加强分析。"
+      "讲师通过一个实际例子介绍了“基础；根基”这一术语。",
+      "本章解释了“基础；根基”的含义，并展示了它的用法。"
     ],
     "tip": "Use “foundation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1578,12 +1578,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a picture or example used to explain or decorate something",
     "definitionZh": "插图；说明示例",
     "examples": [
-      "The lecturer introduced illustration with a practical example.",
-      "Students used illustration to strengthen their analysis."
+      "The lecturer introduced the term illustration using a practical example.",
+      "The chapter explains the meaning of illustration and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了插图；说明示例。",
-      "学生运用插图；说明示例来加强分析。"
+      "讲师通过一个实际例子介绍了“插图；说明示例”这一术语。",
+      "本章解释了“插图；说明示例”的含义，并展示了它的用法。"
     ],
     "tip": "Use “illustration” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1619,12 +1619,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a possible effect or consequence of an action, decision, or statement",
     "definitionZh": "可能的影响；含义",
     "examples": [
-      "The lecturer introduced implication with a practical example.",
-      "Students used implication to strengthen their analysis."
+      "The lecturer introduced the term implication using a practical example.",
+      "The chapter explains the meaning of implication and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了可能的影响；含义。",
-      "学生运用可能的影响；含义来加强分析。"
+      "讲师通过一个实际例子介绍了“可能的影响；含义”这一术语。",
+      "本章解释了“可能的影响；含义”的含义，并展示了它的用法。"
     ],
     "tip": "Use “implication” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1660,12 +1660,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an idea or feeling about someone or something formed from experience",
     "definitionZh": "印象；感觉",
     "examples": [
-      "The lecturer introduced impression with a practical example.",
-      "Students used impression to strengthen their analysis."
+      "The lecturer introduced the term impression using a practical example.",
+      "The chapter explains the meaning of impression and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了印象；感觉。",
-      "学生运用印象；感觉来加强分析。"
+      "讲师通过一个实际例子介绍了“印象；感觉”这一术语。",
+      "本章解释了“印象；感觉”的含义，并展示了它的用法。"
     ],
     "tip": "Use “impression” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1701,12 +1701,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a sign or piece of evidence that suggests something is true or likely",
     "definitionZh": "迹象；表明",
     "examples": [
-      "The lecturer introduced indication with a practical example.",
-      "Students used indication to strengthen their analysis."
+      "The lecturer introduced the term indication using a practical example.",
+      "The chapter explains the meaning of indication and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了迹象；表明。",
-      "学生运用迹象；表明来加强分析。"
+      "讲师通过一个实际例子介绍了“迹象；表明”这一术语。",
+      "本章解释了“迹象；表明”的含义，并展示了它的用法。"
     ],
     "tip": "Use “indication” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1742,12 +1742,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a conclusion reached by using evidence and reasoning rather than direct statements",
     "definitionZh": "推论；推断",
     "examples": [
-      "The lecturer introduced inference with a practical example.",
-      "Students used inference to strengthen their analysis."
+      "The lecturer introduced the term inference using a practical example.",
+      "The chapter explains the meaning of inference and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了推论；推断。",
-      "学生运用推论；推断来加强分析。"
+      "讲师通过一个实际例子介绍了“推论；推断”这一术语。",
+      "本章解释了“推论；推断”的含义，并展示了它的用法。"
     ],
     "tip": "Use “inference” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1783,12 +1783,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a new idea, method, or product, or the process of introducing one",
     "definitionZh": "创新；革新",
     "examples": [
-      "The lecturer introduced innovation with a practical example.",
-      "Students used innovation to strengthen their analysis."
+      "The lecturer introduced the term innovation using a practical example.",
+      "The chapter explains the meaning of innovation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了创新；革新。",
-      "学生运用创新；革新来加强分析。"
+      "讲师通过一个实际例子介绍了“创新；革新”这一术语。",
+      "本章解释了“创新；革新”的含义，并展示了它的用法。"
     ],
     "tip": "Use “innovation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1824,12 +1824,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a plan or purpose to do something",
     "definitionZh": "意图；打算",
     "examples": [
-      "The lecturer introduced intention with a practical example.",
-      "Students used intention to strengthen their analysis."
+      "The lecturer introduced the term intention using a practical example.",
+      "The chapter explains the meaning of intention and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了意图；打算。",
-      "学生运用意图；打算来加强分析。"
+      "讲师通过一个实际例子介绍了“意图；打算”这一术语。",
+      "本章解释了“意图；打算”的含义，并展示了它的用法。"
     ],
     "tip": "Use “intention” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1865,12 +1865,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "communication or activity between two or more people or things",
     "definitionZh": "互动；相互作用",
     "examples": [
-      "The lecturer introduced interaction with a practical example.",
-      "Students used interaction to strengthen their analysis."
+      "The lecturer introduced the term interaction using a practical example.",
+      "The chapter explains the meaning of interaction and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了互动；相互作用。",
-      "学生运用互动；相互作用来加强分析。"
+      "讲师通过一个实际例子介绍了“互动；相互作用”这一术语。",
+      "本章解释了“互动；相互作用”的含义，并展示了它的用法。"
     ],
     "tip": "Use “interaction” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1906,12 +1906,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a careful examination to discover facts or establish what happened",
     "definitionZh": "调查；研究",
     "examples": [
-      "The lecturer introduced investigation with a practical example.",
-      "Students used investigation to strengthen their analysis."
+      "The lecturer introduced the term investigation using a practical example.",
+      "The chapter explains the meaning of investigation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了调查；研究。",
-      "学生运用调查；研究来加强分析。"
+      "讲师通过一个实际例子介绍了“调查；研究”这一术语。",
+      "本章解释了“调查；研究”的含义，并展示了它的用法。"
     ],
     "tip": "Use “investigation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1947,12 +1947,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the ability to make sensible decisions or an opinion formed after considering evidence",
     "definitionZh": "判断力；判断",
     "examples": [
-      "The lecturer introduced judgement with a practical example.",
-      "Students used judgement to strengthen their analysis."
+      "The lecturer introduced the term judgement using a practical example.",
+      "The chapter explains the meaning of judgement and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了判断力；判断。",
-      "学生运用判断力；判断来加强分析。"
+      "讲师通过一个实际例子介绍了“判断力；判断”这一术语。",
+      "本章解释了“判断力；判断”的含义，并展示了它的用法。"
     ],
     "tip": "Use “judgement” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2000,12 +2000,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a reason or explanation that shows why an action or decision is reasonable",
     "definitionZh": "理由；正当解释",
     "examples": [
-      "The lecturer introduced justification with a practical example.",
-      "Students used justification to strengthen their analysis."
+      "The lecturer introduced the term justification using a practical example.",
+      "The chapter explains the meaning of justification and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了理由；正当解释。",
-      "学生运用理由；正当解释来加强分析。"
+      "讲师通过一个实际例子介绍了“理由；正当解释”这一术语。",
+      "本章解释了“理由；正当解释”的含义，并展示了它的用法。"
     ],
     "tip": "Use “justification” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2041,12 +2041,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a method of reasoning based on clear and consistent principles",
     "definitionZh": "逻辑；推理",
     "examples": [
-      "The lecturer introduced logic with a practical example.",
-      "Students used logic to strengthen their analysis."
+      "The lecturer introduced the term logic using a practical example.",
+      "The chapter explains the meaning of logic and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了逻辑；推理。",
-      "学生运用逻辑；推理来加强分析。"
+      "讲师通过一个实际例子介绍了“逻辑；推理”这一术语。",
+      "本章解释了“逻辑；推理”的含义，并展示了它的用法。"
     ],
     "tip": "Use “logic” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2082,12 +2082,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the act or result of finding the size, amount, or degree of something",
     "definitionZh": "测量；尺寸",
     "examples": [
-      "The lecturer introduced measurement with a practical example.",
-      "Students used measurement to strengthen their analysis."
+      "The lecturer introduced the term measurement using a practical example.",
+      "The chapter explains the meaning of measurement and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了测量；尺寸。",
-      "学生运用测量；尺寸来加强分析。"
+      "讲师通过一个实际例子介绍了“测量；尺寸”这一术语。",
+      "本章解释了“测量；尺寸”的含义，并展示了它的用法。"
     ],
     "tip": "Use “measurement” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2123,12 +2123,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a basic rule, belief, or idea that guides behaviour or decisions",
     "definitionZh": "原则；原理",
     "examples": [
-      "The lecturer introduced principle with a practical example.",
-      "Students used principle to strengthen their analysis."
+      "The lecturer introduced the term principle using a practical example.",
+      "The chapter explains the meaning of principle and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了原则；原理。",
-      "学生运用原则；原理来加强分析。"
+      "讲师通过一个实际例子介绍了“原则；原理”这一术语。",
+      "本章解释了“原则；原理”的含义，并展示了它的用法。"
     ],
     "tip": "Use “principle” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2164,12 +2164,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "evidence or information that shows something is true",
     "definitionZh": "证据；证明",
     "examples": [
-      "The lecturer introduced proof with a practical example.",
-      "Students used proof to strengthen their analysis."
+      "The lecturer introduced the term proof using a practical example.",
+      "The chapter explains the meaning of proof and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了证据；证明。",
-      "学生运用证据；证明来加强分析。"
+      "讲师通过一个实际例子介绍了“证据；证明”这一术语。",
+      "本章解释了“证据；证明”的含义，并展示了它的用法。"
     ],
     "tip": "Use “proof” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2205,12 +2205,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a formal plan or suggestion put forward for consideration",
     "definitionZh": "提议；建议方案",
     "examples": [
-      "The lecturer introduced proposal with a practical example.",
-      "Students used proposal to strengthen their analysis."
+      "The lecturer introduced the term proposal using a practical example.",
+      "The chapter explains the meaning of proposal and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了提议；建议方案。",
-      "学生运用提议；建议方案来加强分析。"
+      "讲师通过一个实际例子介绍了“提议；建议方案”这一术语。",
+      "本章解释了“提议；建议方案”的含义，并展示了它的用法。"
     ],
     "tip": "Use “proposal” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2246,12 +2246,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a particular way of doing something, especially one requiring skill",
     "definitionZh": "技巧；方法",
     "examples": [
-      "The lecturer introduced technique with a practical example.",
-      "Students used technique to strengthen their analysis."
+      "The lecturer introduced the term technique using a practical example.",
+      "The chapter explains the meaning of technique and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了技巧；方法。",
-      "学生运用技巧；方法来加强分析。"
+      "讲师通过一个实际例子介绍了“技巧；方法”这一术语。",
+      "本章解释了“技巧；方法”的含义，并展示了它的用法。"
     ],
     "tip": "Use “technique” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2287,12 +2287,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a set of ideas intended to explain something, especially in science",
     "definitionZh": "理论；学说",
     "examples": [
-      "The lecturer introduced theory with a practical example.",
-      "Students used theory to strengthen their analysis."
+      "The lecturer introduced the term theory using a practical example.",
+      "The chapter explains the meaning of theory and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了理论；学说。",
-      "学生运用理论；学说来加强分析。"
+      "讲师通过一个实际例子介绍了“理论；学说”这一术语。",
+      "本章解释了“理论；学说”的含义，并展示了它的用法。"
     ],
     "tip": "Use “theory” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2328,12 +2328,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a long piece of academic writing based on original research",
     "definitionZh": "论文；学位论文",
     "examples": [
-      "The lecturer introduced thesis with a practical example.",
-      "Students used thesis to strengthen their analysis."
+      "The lecturer introduced the term thesis using a practical example.",
+      "The chapter explains the meaning of thesis and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了论文；学位论文。",
-      "学生运用论文；学位论文来加强分析。"
+      "讲师通过一个实际例子介绍了“论文；学位论文”这一术语。",
+      "本章解释了“论文；学位论文”的含义，并展示了它的用法。"
     ],
     "tip": "Use “thesis” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2369,12 +2369,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a general direction in which something is changing or developing",
     "definitionZh": "趋势；趋向",
     "examples": [
-      "The lecturer introduced trend with a practical example.",
-      "Students used trend to strengthen their analysis."
+      "The lecturer introduced the term trend using a practical example.",
+      "The chapter explains the meaning of trend and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了趋势；趋向。",
-      "学生运用趋势；趋向来加强分析。"
+      "讲师通过一个实际例子介绍了“趋势；趋向”这一术语。",
+      "本章解释了“趋势；趋向”的含义，并展示了它的用法。"
     ],
     "tip": "Use “trend” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2533,12 +2533,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an area of land where people are buried",
     "definitionZh": "墓地；公墓",
     "examples": [
-      "The guide provides useful information about cemetery.",
-      "Travellers checked cemetery before continuing their journey."
+      "The travel guide provides details about cemetery in the area.",
+      "Visitors can find cemetery on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关墓地；公墓的实用信息。",
-      "旅客在继续行程前查看了墓地；公墓。"
+      "旅游指南提供了该地区有关墓地；公墓的详细资料。",
+      "游客出发前可以在当地地图上找到墓地；公墓。"
     ],
     "tip": "Use “cemetery” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2574,12 +2574,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an area of a town, city, or country with recognised boundaries",
     "definitionZh": "地区；区域",
     "examples": [
-      "The guide provides useful information about district.",
-      "Travellers checked district before continuing their journey."
+      "The travel guide provides details about district in the area.",
+      "Visitors can find district on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关地区；区域的实用信息。",
-      "旅客在继续行程前查看了地区；区域。"
+      "旅游指南提供了该地区有关地区；区域的详细资料。",
+      "游客出发前可以在当地地图上找到地区；区域。"
     ],
     "tip": "Use “district” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2615,12 +2615,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a building, service, or piece of equipment provided for a particular purpose",
     "definitionZh": "设施；设备",
     "examples": [
-      "The guide provides useful information about facility.",
-      "Travellers checked facility before continuing their journey."
+      "The travel guide provides details about facility in the area.",
+      "Visitors can find facility on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关设施；设备的实用信息。",
-      "旅客在继续行程前查看了设施；设备。"
+      "旅游指南提供了该地区有关设施；设备的详细资料。",
+      "游客出发前可以在当地地图上找到设施；设备。"
     ],
     "tip": "Use “facility” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2656,12 +2656,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a major public road connecting towns, cities, or regions",
     "definitionZh": "公路；干道",
     "examples": [
-      "The guide provides useful information about highway.",
-      "Travellers checked highway before continuing their journey."
+      "The travel guide provides details about highway in the area.",
+      "Visitors can find highway on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关公路；干道的实用信息。",
-      "旅客在继续行程前查看了公路；干道。"
+      "旅游指南提供了该地区有关公路；干道的详细资料。",
+      "游客出发前可以在当地地图上找到公路；干道。"
     ],
     "tip": "Use “highway” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2697,12 +2697,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a place where two or more roads or lines meet or cross",
     "definitionZh": "交叉路口；交点",
     "examples": [
-      "The guide provides useful information about intersection.",
-      "Travellers checked intersection before continuing their journey."
+      "The travel guide provides details about intersection in the area.",
+      "Visitors can find intersection on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关交叉路口；交点的实用信息。",
-      "旅客在继续行程前查看了交叉路口；交点。"
+      "旅游指南提供了该地区有关交叉路口；交点的详细资料。",
+      "游客出发前可以在当地地图上找到交叉路口；交点。"
     ],
     "tip": "Use “intersection” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2738,12 +2738,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a well-known building, feature, or place that is easy to recognise",
     "definitionZh": "地标；标志性建筑",
     "examples": [
-      "The guide provides useful information about landmark.",
-      "Travellers checked landmark before continuing their journey."
+      "The travel guide provides details about landmark in the area.",
+      "Visitors can find landmark on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关地标；标志性建筑的实用信息。",
-      "旅客在继续行程前查看了地标；标志性建筑。"
+      "旅游指南提供了该地区有关地标；标志性建筑的详细资料。",
+      "游客出发前可以在当地地图上找到地标；标志性建筑。"
     ],
     "tip": "Use “landmark” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2779,12 +2779,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the visible features of an area of land, especially its natural scenery",
     "definitionZh": "景观；地貌",
     "examples": [
-      "The guide provides useful information about landscape.",
-      "Travellers checked landscape before continuing their journey."
+      "The travel guide provides details about landscape in the area.",
+      "Visitors can find landscape on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关景观；地貌的实用信息。",
-      "旅客在继续行程前查看了景观；地貌。"
+      "旅游指南提供了该地区有关景观；地貌的详细资料。",
+      "游客出发前可以在当地地图上找到景观；地貌。"
     ],
     "tip": "Use “landscape” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2820,12 +2820,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a hard surface beside a road for people to walk on",
     "definitionZh": "人行道；路面",
     "examples": [
-      "The guide provides useful information about pavement.",
-      "Travellers checked pavement before continuing their journey."
+      "The travel guide provides details about pavement in the area.",
+      "Visitors can find pavement on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关人行道；路面的实用信息。",
-      "旅客在继续行程前查看了人行道；路面。"
+      "旅游指南提供了该地区有关人行道；路面的详细资料。",
+      "游客出发前可以在当地地图上找到人行道；路面。"
     ],
     "tip": "Use “pavement” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2861,12 +2861,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an area of land almost surrounded by water but connected to a larger land area",
     "definitionZh": "半岛",
     "examples": [
-      "The guide provides useful information about peninsula.",
-      "Travellers checked peninsula before continuing their journey."
+      "The travel guide provides details about peninsula in the area.",
+      "Visitors can find peninsula on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关半岛的实用信息。",
-      "旅客在继续行程前查看了半岛。"
+      "旅游指南提供了该地区有关半岛的详细资料。",
+      "游客出发前可以在当地地图上找到半岛。"
     ],
     "tip": "Use “peninsula” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2902,12 +2902,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a main administrative region of a country",
     "definitionZh": "省；行政区",
     "examples": [
-      "The guide provides useful information about province.",
-      "Travellers checked province before continuing their journey."
+      "The travel guide provides details about province in the area.",
+      "Visitors can find province on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关省；行政区的实用信息。",
-      "旅客在继续行程前查看了省；行政区。"
+      "旅游指南提供了该地区有关省；行政区的详细资料。",
+      "游客出发前可以在当地地图上找到省；行政区。"
     ],
     "tip": "Use “province” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2943,12 +2943,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a system of tracks and trains used to transport people or goods",
     "definitionZh": "铁路；铁路系统",
     "examples": [
-      "The guide provides useful information about railway.",
-      "Travellers checked railway before continuing their journey."
+      "The travel guide provides details about railway in the area.",
+      "Visitors can find railway on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关铁路；铁路系统的实用信息。",
-      "旅客在继续行程前查看了铁路；铁路系统。"
+      "旅游指南提供了该地区有关铁路；铁路系统的详细资料。",
+      "游客出发前可以在当地地图上找到铁路；铁路系统。"
     ],
     "tip": "Use “railway” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2984,12 +2984,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a place where someone lives, especially a house or official home",
     "definitionZh": "住所；居所",
     "examples": [
-      "The guide provides useful information about residence.",
-      "Travellers checked residence before continuing their journey."
+      "The travel guide provides details about residence in the area.",
+      "Visitors can find residence on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关住所；居所的实用信息。",
-      "旅客在继续行程前查看了住所；居所。"
+      "旅游指南提供了该地区有关住所；居所的详细资料。",
+      "游客出发前可以在当地地图上找到住所；居所。"
     ],
     "tip": "Use “residence” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3025,12 +3025,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a way or course taken to reach a destination",
     "definitionZh": "路线；路径",
     "examples": [
-      "The guide provides useful information about route.",
-      "Travellers checked route before continuing their journey."
+      "The travel guide provides details about route in the area.",
+      "Visitors can find route on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关路线；路径的实用信息。",
-      "旅客在继续行程前查看了路线；路径。"
+      "旅游指南提供了该地区有关路线；路径的详细资料。",
+      "游客出发前可以在当地地图上找到路线；路径。"
     ],
     "tip": "Use “route” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3066,12 +3066,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a residential area on the edge of a town or city",
     "definitionZh": "郊区；城郊",
     "examples": [
-      "The guide provides useful information about suburb.",
-      "Travellers checked suburb before continuing their journey."
+      "The travel guide provides details about suburb in the area.",
+      "Visitors can find suburb on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关郊区；城郊的实用信息。",
-      "旅客在继续行程前查看了郊区；城郊。"
+      "旅游指南提供了该地区有关郊区；城郊的详细资料。",
+      "游客出发前可以在当地地图上找到郊区；城郊。"
     ],
     "tip": "Use “suburb” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3107,12 +3107,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a building or area where passengers begin or end a journey",
     "definitionZh": "航站楼；终点站",
     "examples": [
-      "The guide provides useful information about terminal.",
-      "Travellers checked terminal before continuing their journey."
+      "The travel guide provides details about terminal in the area.",
+      "Visitors can find terminal on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关航站楼；终点站的实用信息。",
-      "旅客在继续行程前查看了航站楼；终点站。"
+      "旅游指南提供了该地区有关航站楼；终点站的详细资料。",
+      "游客出发前可以在当地地图上找到航站楼；终点站。"
     ],
     "tip": "Use “terminal” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3148,12 +3148,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an area of land under the control of a particular country or authority",
     "definitionZh": "领土；区域",
     "examples": [
-      "The guide provides useful information about territory.",
-      "Travellers checked territory before continuing their journey."
+      "The travel guide provides details about territory in the area.",
+      "Visitors can find territory on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关领土；区域的实用信息。",
-      "旅客在继续行程前查看了领土；区域。"
+      "旅游指南提供了该地区有关领土；区域的详细资料。",
+      "游客出发前可以在当地地图上找到领土；区域。"
     ],
     "tip": "Use “territory” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3189,12 +3189,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an underground or enclosed passage through a hill, mountain, or other obstacle",
     "definitionZh": "隧道",
     "examples": [
-      "The guide provides useful information about tunnel.",
-      "Travellers checked tunnel before continuing their journey."
+      "The travel guide provides details about tunnel in the area.",
+      "Visitors can find tunnel on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关隧道的实用信息。",
-      "旅客在继续行程前查看了隧道。"
+      "旅游指南提供了该地区有关隧道的详细资料。",
+      "游客出发前可以在当地地图上找到隧道。"
     ],
     "tip": "Use “tunnel” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3230,12 +3230,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the place where an event or activity happens",
     "definitionZh": "活动场地；会场",
     "examples": [
-      "The guide provides useful information about venue.",
-      "Travellers checked venue before continuing their journey."
+      "The travel guide provides details about venue in the area.",
+      "Visitors can find venue on the local map before setting out."
     ],
     "examplesZh": [
-      "指南提供了有关活动场地；会场的实用信息。",
-      "旅客在继续行程前查看了活动场地；会场。"
+      "旅游指南提供了该地区有关活动场地；会场的详细资料。",
+      "游客出发前可以在当地地图上找到活动场地；会场。"
     ],
     "tip": "Use “venue” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3271,12 +3271,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "very small living organisms, some of which cause disease while others are useful",
     "definitionZh": "细菌",
     "examples": [
-      "Researchers measured bacteria at several locations.",
-      "The study examines how bacteria changes over time."
+      "Researchers collected data about bacteria at several locations.",
+      "The report explains why scientists study bacteria."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了细菌。",
-      "这项研究探讨了细菌如何随时间变化。"
+      "研究人员在多个地点收集了有关细菌的数据。",
+      "报告解释了科学家研究细菌的原因。"
     ],
     "tip": "Use “bacteria” as a noun plural in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3312,12 +3312,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "one of the world's large continuous areas of land",
     "definitionZh": "大陆；洲",
     "examples": [
-      "Researchers measured continent at several locations.",
-      "The study examines how continent changes over time."
+      "Researchers collected data about continent at several locations.",
+      "The report explains why scientists study continent."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了大陆；洲。",
-      "这项研究探讨了大陆；洲如何随时间变化。"
+      "研究人员在多个地点收集了有关大陆；洲的数据。",
+      "报告解释了科学家研究大陆；洲的原因。"
     ],
     "tip": "Use “continent” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3353,12 +3353,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a steady movement of water, air, or electricity in a particular direction",
     "definitionZh": "水流；气流；电流",
     "examples": [
-      "Researchers measured current at several locations.",
-      "The study examines how current changes over time."
+      "Researchers collected data about current at several locations.",
+      "The report explains why scientists study current."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了水流；气流；电流。",
-      "这项研究探讨了水流；气流；电流如何随时间变化。"
+      "研究人员在多个地点收集了有关水流；气流；电流的数据。",
+      "报告解释了科学家研究水流；气流；电流的原因。"
     ],
     "tip": "Use “current” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3394,12 +3394,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the gradual wearing away of soil, rock, or land by water, wind, or other forces",
     "definitionZh": "侵蚀；风化",
     "examples": [
-      "Researchers measured erosion at several locations.",
-      "The study examines how erosion changes over time."
+      "Researchers collected data about erosion at several locations.",
+      "The report explains why scientists study erosion."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了侵蚀；风化。",
-      "这项研究探讨了侵蚀；风化如何随时间变化。"
+      "研究人员在多个地点收集了有关侵蚀；风化的数据。",
+      "报告解释了科学家研究侵蚀；风化的原因。"
     ],
     "tip": "Use “erosion” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3435,12 +3435,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the state of a species no longer having any living members",
     "definitionZh": "灭绝",
     "examples": [
-      "Researchers measured extinction at several locations.",
-      "The study examines how extinction changes over time."
+      "Researchers collected data about extinction at several locations.",
+      "The report explains why scientists study extinction."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了灭绝。",
-      "这项研究探讨了灭绝如何随时间变化。"
+      "研究人员在多个地点收集了有关灭绝的数据。",
+      "报告解释了科学家研究灭绝的原因。"
     ],
     "tip": "Use “extinction” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3476,12 +3476,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the preserved remains or trace of an ancient living organism",
     "definitionZh": "化石",
     "examples": [
-      "Researchers measured fossil at several locations.",
-      "The study examines how fossil changes over time."
+      "Researchers collected data about fossil at several locations.",
+      "The report explains why scientists study fossil."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了化石。",
-      "这项研究探讨了化石如何随时间变化。"
+      "研究人员在多个地点收集了有关化石的数据。",
+      "报告解释了科学家研究化石的原因。"
     ],
     "tip": "Use “fossil” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3517,12 +3517,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the amount of water vapour present in the air",
     "definitionZh": "湿度",
     "examples": [
-      "Researchers measured humidity at several locations.",
-      "The study examines how humidity changes over time."
+      "Researchers collected data about humidity at several locations.",
+      "The report explains why scientists study humidity."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了湿度。",
-      "这项研究探讨了湿度如何随时间变化。"
+      "研究人员在多个地点收集了有关湿度的数据。",
+      "报告解释了科学家研究湿度的原因。"
     ],
     "tip": "Use “humidity” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3558,12 +3558,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the artificial supply of water to land or crops",
     "definitionZh": "灌溉",
     "examples": [
-      "Researchers measured irrigation at several locations.",
-      "The study examines how irrigation changes over time."
+      "Researchers collected data about irrigation at several locations.",
+      "The report explains why scientists study irrigation."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了灌溉。",
-      "这项研究探讨了灌溉如何随时间变化。"
+      "研究人员在多个地点收集了有关灌溉的数据。",
+      "报告解释了科学家研究灌溉的原因。"
     ],
     "tip": "Use “irrigation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3599,12 +3599,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an animal that feeds its young with milk and usually has hair or fur",
     "definitionZh": "哺乳动物",
     "examples": [
-      "Researchers measured mammal at several locations.",
-      "The study examines how mammal changes over time."
+      "Researchers collected data about mammal at several locations.",
+      "The report explains why scientists study mammal."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了哺乳动物。",
-      "这项研究探讨了哺乳动物如何随时间变化。"
+      "研究人员在多个地点收集了有关哺乳动物的数据。",
+      "报告解释了科学家研究哺乳动物的原因。"
     ],
     "tip": "Use “mammal” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3640,12 +3640,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a living organism too small to be seen clearly without a microscope",
     "definitionZh": "微生物",
     "examples": [
-      "Researchers measured microorganism at several locations.",
-      "The study examines how microorganism changes over time."
+      "Researchers collected data about microorganism at several locations.",
+      "The report explains why scientists study microorganism."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了微生物。",
-      "这项研究探讨了微生物如何随时间变化。"
+      "研究人员在多个地点收集了有关微生物的数据。",
+      "报告解释了科学家研究微生物的原因。"
     ],
     "tip": "Use “microorganism” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3681,12 +3681,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the smallest unit of a substance that retains its chemical properties",
     "definitionZh": "分子",
     "examples": [
-      "Researchers measured molecule at several locations.",
-      "The study examines how molecule changes over time."
+      "Researchers collected data about molecule at several locations.",
+      "The report explains why scientists study molecule."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了分子。",
-      "这项研究探讨了分子如何随时间变化。"
+      "研究人员在多个地点收集了有关分子的数据。",
+      "报告解释了科学家研究分子的原因。"
     ],
     "tip": "Use “molecule” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3722,12 +3722,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a substance that living things need to grow and remain healthy",
     "definitionZh": "营养素；养分",
     "examples": [
-      "Researchers measured nutrient at several locations.",
-      "The study examines how nutrient changes over time."
+      "Researchers collected data about nutrient at several locations.",
+      "The report explains why scientists study nutrient."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了营养素；养分。",
-      "这项研究探讨了营养素；养分如何随时间变化。"
+      "研究人员在多个地点收集了有关营养素；养分的数据。",
+      "报告解释了科学家研究营养素；养分的原因。"
     ],
     "tip": "Use “nutrient” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3763,12 +3763,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "an individual living thing, such as an animal, plant, or microorganism",
     "definitionZh": "生物；有机体",
     "examples": [
-      "Researchers measured organism at several locations.",
-      "The study examines how organism changes over time."
+      "Researchers collected data about organism at several locations.",
+      "The report explains why scientists study organism."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了生物；有机体。",
-      "这项研究探讨了生物；有机体如何随时间变化。"
+      "研究人员在多个地点收集了有关生物；有机体的数据。",
+      "报告解释了科学家研究生物；有机体的原因。"
     ],
     "tip": "Use “organism” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3804,12 +3804,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a colourless gas that living things need for respiration",
     "definitionZh": "氧气",
     "examples": [
-      "Researchers measured oxygen at several locations.",
-      "The study examines how oxygen changes over time."
+      "Researchers collected data about oxygen at several locations.",
+      "The report explains why scientists study oxygen."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了氧气。",
-      "这项研究探讨了氧气如何随时间变化。"
+      "研究人员在多个地点收集了有关氧气的数据。",
+      "报告解释了科学家研究氧气的原因。"
     ],
     "tip": "Use “oxygen” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3845,12 +3845,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a very small piece or unit of matter",
     "definitionZh": "粒子；微粒",
     "examples": [
-      "Researchers measured particle at several locations.",
-      "The study examines how particle changes over time."
+      "Researchers collected data about particle at several locations.",
+      "The report explains why scientists study particle."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了粒子；微粒。",
-      "这项研究探讨了粒子；微粒如何随时间变化。"
+      "研究人员在多个地点收集了有关粒子；微粒的数据。",
+      "报告解释了科学家研究粒子；微粒的原因。"
     ],
     "tip": "Use “particle” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3886,12 +3886,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "water that falls from clouds as rain, snow, sleet, or hail",
     "definitionZh": "降水；沉淀",
     "examples": [
-      "Researchers measured precipitation at several locations.",
-      "The study examines how precipitation changes over time."
+      "Researchers collected data about precipitation at several locations.",
+      "The report explains why scientists study precipitation."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了降水；沉淀。",
-      "这项研究探讨了降水；沉淀如何随时间变化。"
+      "研究人员在多个地点收集了有关降水；沉淀的数据。",
+      "报告解释了科学家研究降水；沉淀的原因。"
     ],
     "tip": "Use “precipitation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3927,12 +3927,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the force applied to a surface or the force of a fluid or gas",
     "definitionZh": "压力；压强",
     "examples": [
-      "Researchers measured pressure at several locations.",
-      "The study examines how pressure changes over time."
+      "Researchers collected data about pressure at several locations.",
+      "The report explains why scientists study pressure."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了压力；压强。",
-      "这项研究探讨了压力；压强如何随时间变化。"
+      "研究人员在多个地点收集了有关压力；压强的数据。",
+      "报告解释了科学家研究压力；压强的原因。"
     ],
     "tip": "Use “pressure” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3968,12 +3968,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "energy transmitted as waves or particles through space or matter",
     "definitionZh": "辐射",
     "examples": [
-      "Researchers measured radiation at several locations.",
-      "The study examines how radiation changes over time."
+      "Researchers collected data about radiation at several locations.",
+      "The report explains why scientists study radiation."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了辐射。",
-      "这项研究探讨了辐射如何随时间变化。"
+      "研究人员在多个地点收集了有关辐射的数据。",
+      "报告解释了科学家研究辐射的原因。"
     ],
     "tip": "Use “radiation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4009,12 +4009,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "the amount of rain that falls in a particular area during a period",
     "definitionZh": "降雨量",
     "examples": [
-      "Researchers measured rainfall at several locations.",
-      "The study examines how rainfall changes over time."
+      "Researchers collected data about rainfall at several locations.",
+      "The report explains why scientists study rainfall."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了降雨量。",
-      "这项研究探讨了降雨量如何随时间变化。"
+      "研究人员在多个地点收集了有关降雨量的数据。",
+      "报告解释了科学家研究降雨量的原因。"
     ],
     "tip": "Use “rainfall” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4050,12 +4050,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a group of living organisms that share features and can reproduce with one another",
     "definitionZh": "物种；种类",
     "examples": [
-      "Researchers measured species at several locations.",
-      "The study examines how species changes over time."
+      "Researchers collected data about species at several locations.",
+      "The report explains why scientists study species."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了物种；种类。",
-      "这项研究探讨了物种；种类如何随时间变化。"
+      "研究人员在多个地点收集了有关物种；种类的数据。",
+      "报告解释了科学家研究物种；种类的原因。"
     ],
     "tip": "Use “species” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4091,12 +4091,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a measure of how hot or cold something is",
     "definitionZh": "温度",
     "examples": [
-      "Researchers measured temperature at several locations.",
-      "The study examines how temperature changes over time."
+      "Researchers collected data about temperature at several locations.",
+      "The report explains why scientists study temperature."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了温度。",
-      "这项研究探讨了温度如何随时间变化。"
+      "研究人员在多个地点收集了有关温度的数据。",
+      "报告解释了科学家研究温度的原因。"
     ],
     "tip": "Use “temperature” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4132,12 +4132,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "a group of similar cells that work together in a living organism",
     "definitionZh": "组织；生物组织",
     "examples": [
-      "Researchers measured tissue at several locations.",
-      "The study examines how tissue changes over time."
+      "Researchers collected data about tissue at several locations.",
+      "The report explains why scientists study tissue."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了组织；生物组织。",
-      "这项研究探讨了组织；生物组织如何随时间变化。"
+      "研究人员在多个地点收集了有关组织；生物组织的数据。",
+      "报告解释了科学家研究组织；生物组织的原因。"
     ],
     "tip": "Use “tissue” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4173,12 +4173,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "all of space, time, matter, and energy considered as a whole",
     "definitionZh": "宇宙",
     "examples": [
-      "Researchers measured universe at several locations.",
-      "The study examines how universe changes over time."
+      "Researchers collected data about universe at several locations.",
+      "The report explains why scientists study universe."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了宇宙。",
-      "这项研究探讨了宇宙如何随时间变化。"
+      "研究人员在多个地点收集了有关宇宙的数据。",
+      "报告解释了科学家研究宇宙的原因。"
     ],
     "tip": "Use “universe” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4214,12 +4214,12 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
     "definition": "animals and plants that live and grow in natural environments",
     "definitionZh": "野生动植物；野生生物",
     "examples": [
-      "Researchers measured wildlife at several locations.",
-      "The study examines how wildlife changes over time."
+      "Researchers collected data about wildlife at several locations.",
+      "The report explains why scientists study wildlife."
     ],
     "examplesZh": [
-      "研究人员在多个地点测量了野生动植物；野生生物。",
-      "这项研究探讨了野生动植物；野生生物如何随时间变化。"
+      "研究人员在多个地点收集了有关野生动植物；野生生物的数据。",
+      "报告解释了科学家研究野生动植物；野生生物的原因。"
     ],
     "tip": "Use “wildlife” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
