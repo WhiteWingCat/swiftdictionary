@@ -98,7 +98,7 @@ const manifest = JSON.parse(read("content/languages/en/manifest.json"));
 const loader = read("js/core/content-loader.js");
 const app = read("index.html");
 const adapters = read("js/languages/adapters.js");
-if (manifest.contentVersion !== "u3.6.0-phase2-p5" || manifest.packages?.dictionary?.knownHeadwordCount !== 1741) failures.push("English manifest version/count does not match the current package.");
+if (manifest.contentVersion !== "u3.6.0-phase2-p6" || manifest.packages?.dictionary?.knownHeadwordCount !== 1741) failures.push("English manifest version/count does not match the current package.");
 if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
 for (let n = 1; n <= 10; n += 1) {
   const suffix = String(n).padStart(2, "0");
@@ -108,10 +108,10 @@ for (const suffix of ["08", "09", "10"]) {
   if (!manifest.packages.dictionary.files.includes(`data/languages/english-u3-6-malay-translations-${suffix}.js`) || !loader.includes(`english-u3-6-malay-translations-${suffix}.js?v=3.6.0-p${suffix === "08" ? "3" : suffix === "09" ? "4" : "5"}`)) failures.push("Tranche " + suffix + " Malay overlay is not registered/cache-versioned.");
 }
 if (!loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("Base English Malay overlay is not cache-versioned in the loader.");
-if (!loader.includes('en: "u3.6.0-phase2-p5"')) failures.push("English content loader cache version is stale.");
+if (!loader.includes('en: "u3.6.0-phase2-p6"')) failures.push("English content loader cache version is stale.");
 if (!adapters.includes("entry?.searchAliases") || !adapters.includes("entry?.variants?.uk?.spelling") || !adapters.includes("entry?.variants?.us?.spelling")) failures.push("English dictionary search does not index linked spelling aliases.");
 if (!app.includes("item.examplesZh?.[exampleIndex]") || !app.includes("item.examplesMs?.[exampleIndex]")) failures.push("Dictionary example translations are not rendered for the selected support language.");
-if (!app.includes("js/core/content-loader.js?v=3.6.0-p5") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.6.0-p2")) failures.push("Changed English runtime scripts are not cache-busted.");
+if (!app.includes("js/core/content-loader.js?v=3.6.0-p6") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.6.0-p2")) failures.push("Changed English runtime scripts are not cache-busted.");
 
 const report = {
   update: "U3.6 Phase 2",
