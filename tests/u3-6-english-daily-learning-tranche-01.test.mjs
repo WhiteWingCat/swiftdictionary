@@ -19,6 +19,7 @@ test("U3.6 English Daily Learning tranche 01 appends unique translated content",
   }
   for(const item of en.topics.slice(1)){
     assert.ok(item.title && item.titleZh && item.titleMs && item.body && item.bodyZh && item.bodyMs && item.exampleZh && item.exampleMs);
+    assert.notEqual(item.titleMs,item.titleZh,item.id+" Malay title must not contain Chinese title text");
   }
   for(const item of en.applications.slice(1)){
     assert.ok(item.title && item.titleZh && item.titleMs && item.questions.length>=2);
@@ -31,5 +32,6 @@ test("U3.6 English Daily Learning tranche 01 appends unique translated content",
     assert.ok(item.definition && item.definitionZh && item.definitionMs && item.partZh && item.partMs);
     assert.ok(item.body && item.bodyZh && item.bodyMs);
     assert.ok(item.examples.length>=2 && item.exampleZh && item.exampleMs && item.tip && item.tipZh && item.tipMs);
+    assert.notEqual(item.bodyZh,item.body,item.id+" Chinese Discovery explanation must be localized");
   }
 });
