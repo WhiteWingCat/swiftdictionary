@@ -139,3 +139,12 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - Updated pack totals: **94 English→English** records (49 knowledge, 45 word-definition) and **100 English→Malay** records (53 knowledge, 41 word-definition, 6 Malay-answer records). Supported candidate inventory including the 63-question legacy fill-blank baseline is **157 English→English** and **157 English→Malay**; the six Malay-answer records remain excluded until runtime support exists.
 - All new questions are original four-option MCQs with a single answer key and valid permanent-lesson objective mapping. English→Malay additions include Malaysian Standard Malay prompts, options and explanations and do not add unsupported Malay-answer question types.
 - All additions remain draft and are not release-approved. Production and Staging remain unchanged; no SQL import or deployment is authorised by this content batch.
+
+
+### U3.6 Phase 5 — English Quiz final expansion batch 04
+
+- Added **36 new English→English** and **36 new English→Malaysian Standard Malay** questions (**72 new records**): 12 knowledge and 24 word-definition across the full set? See per-pair type counts in the current pack summaries below; content spans Beginner, Intermediate and Advanced.
+- Final authoring pack totals: **128 English→English** (68 knowledge, 60 word-definition) and **134 English→Malay** (72 knowledge, 56 word-definition, 6 Malay-answer draft-only records).
+- Supported candidate inventory including the 63 approved legacy fill-blank baseline: **191 English→English** and **191 English→Malay**. The 6 Malay-answer items remain excluded until runtime/schema/RPC/UI support is delivered.
+- Final batch questions extend coverage to verb combinations, articles, countability, question forms, modals, imperatives, connectors, comparatives, prepositions, future forms, relative clauses, gerunds/infinitives, perfect tenses, question tags, modal deduction, subjunctive, clefting, parallelism, concession, participle clauses, ellipsis, nominalisation, academic stance and signposting. All items map to the permanent 72-lesson curriculum and have four options with one answer key.
+- English→Malay prompts, choices and explanations are written in Malaysian Standard Malay. All U3.6 records remain draft pending educational and language review; no SQL import or Staging/Production database modification is authorised by this batch.
