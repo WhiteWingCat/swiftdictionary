@@ -125,7 +125,7 @@
         "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2",
         "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
       ];
-      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5");
+      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5", "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p6");
       return sources;
     }
     if (feature === "lessons") return [
