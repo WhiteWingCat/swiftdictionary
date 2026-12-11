@@ -1,3 +1,13 @@
+## 2026-12-11 — U3.6 Quiz expansion Production audit completed; Daily Learning UI regression recovery in progress (LATEST)
+
+- Read-only Production Supabase audit confirms English→English 63 approved questions, English→Malay 63, and English→Chinese 262. en→en and en→ms currently contain only `fill_blank`; en→zh contains four question types. All pairs have all three difficulty levels. English pair records reference 17 source lessons and 13 topics.
+- Production schema currently permits only `knowledge`, `word_definition`, `chinese_translation` and `fill_blank`; its answer-language constraint permits a translation-answer language only for `chinese_translation`. Current `quiz.js` also special-cases only Chinese translation. Phase 5 must implement a complete `malay_translation` path (schema, authenticated RPC/session snapshots, scoring/redaction/review, UI and validators) before en→ms can meet the approved fair-translation requirement.
+- Production currently has 17 active English lesson mappings. The 72-lesson U3.6 candidate curriculum is not yet migrated to Production; new Quiz content should align with the 72-lesson curriculum and be released only after the additive lesson catalog migration in the proper sequence.
+- Read-only queries only; no Supabase writes/migrations or staging actions. Quiz audit archive: `docs/conversation-archive/2026-12-11-u3-6-quiz-expansion-production-bank-audit.md`.
+- Daily Learning rendered translation UI test recovery: CI #263/#264 failed only in the newly added browser assertions/fixture; logs were inspected and the test setup/assertions corrected. Exact-head CI #265 is currently running on application head `059f8f9e778ef6bc7e30f6cb215c5fac115f5d3e`. Its Node/content validation group passed; Playwright browser regression is pending. Do not mark the UI gate complete until #265 passes.
+- The previous checkpoint and full archive remain in `docs/conversation-archive/2026-12-11-u3-6-phase4-daily-learning-ui-regression-checkpoint.md`.
+- Next: close exact-head CI #265, then start Phase 5 Quiz expansion with a minimum +57 unique questions each for en→en and en→ms (120 total per pair), preserving the existing 262 en→zh questions and meeting the approved question-type, difficulty, curriculum, privacy and no-repeat contracts. No Staging preview, PR, main merge or Production deployment is authorized by this checkpoint.
+
 ## 2026-12-11 — U3.6 Phase 4 rendered Daily Learning / Lessons translation UI regression added (LATEST)
 
 - Current application branch: `u3.6-phase2-english-dictionary`; exact head `4a73c5cafccb9b229f9afb375bba2362dc2dae01`.
