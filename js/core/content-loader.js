@@ -84,7 +84,7 @@
       ])
     }),
     dailyLearning: Object.freeze({
-      en: Object.freeze([]),
+      en: Object.freeze(["data/english-daily-learning-u3-6-tranche-01.js?v=3.6.0-dl1"]),
       zh: Object.freeze(["data/chinese-daily-learning.js?v=3.2.0-p1"]),
       ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1"])
     }),
