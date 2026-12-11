@@ -99,7 +99,7 @@ const manifest = JSON.parse(read("content/languages/en/manifest.json"));
 const loader = read("js/core/content-loader.js");
 const app = read("index.html");
 const adapters = read("js/languages/adapters.js");
-if (manifest.contentVersion !== "u3.6.0-phase4-dl1" || manifest.packages?.dictionary?.knownHeadwordCount !== 2270) failures.push("English manifest version/count does not match the current package.");
+if (manifest.contentVersion !== "u3.6.0-phase4-dl2" || manifest.packages?.dictionary?.knownHeadwordCount !== 2270) failures.push("English manifest version/count does not match the current package.");
 if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
 for (let n = 1; n <= 14; n += 1) {
   const suffix = String(n).padStart(2, "0");
@@ -115,7 +115,7 @@ if (!loader.includes("english-u3-6-malay-translations-15.js?v=3.6.0-p12")) failu
 if (!loader.includes("english-u3-6-malay-translations-11.js?v=3.6.0-p7")) failures.push("Tranche 11 Malay overlay is not cache-versioned in the runtime loader.");
 if (!loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("Base English Malay overlay is not cache-versioned in the loader.");
 if (!loader.includes('data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2')) failures.push("Legacy English Malay dictionary translation slice is not cache-versioned after the audit update.");
-if (!loader.includes('en: "u3.6.0-phase4-dl1"')) failures.push("English content loader cache version is stale.");
+if (!loader.includes('en: "u3.6.0-phase4-dl2"')) failures.push("English content loader cache version is stale.");
 if (!adapters.includes("entry?.searchAliases") || !adapters.includes("entry?.variants?.uk?.spelling") || !adapters.includes("entry?.variants?.us?.spelling")) failures.push("English dictionary search does not index linked spelling aliases.");
 if (!app.includes("item.examplesZh?.[exampleIndex]") || !app.includes("item.examplesMs?.[exampleIndex]")) failures.push("Dictionary example translations are not rendered for the selected support language.");
 if (!app.includes("js/core/content-loader.js?v=3.6.0-p12") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.6.0-p2")) failures.push("Changed English runtime scripts are not cache-busted.");
