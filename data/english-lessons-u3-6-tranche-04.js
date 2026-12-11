@@ -8,7 +8,5 @@ const seen=new Set(Object.values(groups).flat().map(x=>x.id));
 for(const row of rows){if(seen.has(row.id))throw new Error("Duplicate English lesson ID: "+row.id);seen.add(row.id);groups[row.level].push({id:row.id,topic:row.topic,title:row.title,summary:row.summary,explanation:row.explanation,points:row.points,examples:row.examples,mistakes:row.mistakes,practices:row.practices});}
 window.SWIFT_ENGLISH_LESSON_TRANSLATIONS ||= {};
 for(const row of rows)window.SWIFT_ENGLISH_LESSON_TRANSLATIONS[row.id]=row.zh;
-window.SWIFT_LESSON_TRANSLATIONS_MS ||= {};
-const root=window.SWIFT_LESSON_TRANSLATIONS_MS;
-window.SWIFT_LESSON_TRANSLATIONS_MS=Object.freeze({...root,en:Object.freeze({...root.en,...Object.fromEntries(rows.map(row=>[row.id,row.ms]))})});
+window.SWIFT_ENGLISH_LESSON_MS_TRANCHE_04=Object.freeze(Object.fromEntries(rows.map(row=>[row.id,row.ms])));
 })();
