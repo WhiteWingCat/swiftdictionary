@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "draft",
-  "content_version": "u33-et-en-zh-0.1",
+  "content_version": "u3.6-et-en-zh-0.2",
   "learning_language_code": "en",
   "translation_language_code": "zh",
   "notes": "First EducationTile English→Chinese content authoring batch. 96 EducationTile-original items plus 24 source-attributed approved Quiz reuse candidates. Every row remains pending review; this pack is not approved for import or runtime use.",
@@ -223,12 +223,12 @@
     },
     {
       "question_id": "et-en-zh-reuse-quiz-intermediate-002",
-      "revision": 1,
+      "revision": 2,
       "question_type": "Q",
       "difficulty": "intermediate",
       "topic": "English grammar and vocabulary",
       "answer_language_code": "en",
-      "prompt_learning": "The outdoor event was canceled because of ___ rain.",
+      "prompt_learning": "The outdoor event was called off because of ___ rain.",
       "prompt_translation": "由于下大雨，户外活动被取消了。",
       "explanation_learning": "“Heavy rain” is the natural collocation.",
       "explanation_translation": "heavy rain 是表示“大雨”的自然搭配。",
