@@ -13,8 +13,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"sempoa\".",
-          "Pelajar membincangkan \"sempoa\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah sempoa dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan sempoa semasa pelajaran."
         ]
       }
     ]
@@ -32,8 +32,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"penghormatan\".",
-          "Pelajar membincangkan \"penghormatan\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan penghormatan dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap penghormatan."
         ]
       }
     ]
@@ -51,8 +51,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pelekat\".",
-          "Pelajar membincangkan \"pelekat\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji pelekat semasa eksperimen.",
+          "Laporan itu menerangkan peranan pelekat dalam sistem semula jadi."
         ]
       }
     ]
@@ -70,8 +70,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kesusahan\".",
-          "Pelajar membincangkan \"kesusahan\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan kesusahan dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap kesusahan."
         ]
       }
     ]
@@ -89,8 +89,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"estetika\".",
-          "Pelajar membincangkan \"estetika\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah estetika dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan estetika semasa pelajaran."
         ]
       }
     ]
@@ -108,8 +108,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"minat\".",
-          "Pelajar membincangkan \"minat\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah minat dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan minat semasa pelajaran."
         ]
       }
     ]
@@ -127,8 +127,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kesan selepas\".",
-          "Pelajar membincangkan \"kesan selepas\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan kesan selepas dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap kesan selepas."
         ]
       }
     ]
@@ -146,8 +146,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"alga\".",
-          "Pelajar membincangkan \"alga\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji alga semasa eksperimen.",
+          "Laporan itu menerangkan peranan alga dalam sistem semula jadi."
         ]
       }
     ]
@@ -165,8 +165,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"altitud\".",
-          "Pelajar membincangkan \"altitud\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan altitud pada peta.",
+          "Pengunjung mempelajari altitud sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -184,8 +184,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"amfibia\".",
-          "Pelajar membincangkan \"amfibia\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji amfibia semasa eksperimen.",
+          "Laporan itu menerangkan peranan amfibia dalam sistem semula jadi."
         ]
       }
     ]
@@ -203,8 +203,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"amplitud\".",
-          "Pelajar membincangkan \"amplitud\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji amplitud semasa eksperimen.",
+          "Laporan itu menerangkan peranan amplitud dalam sistem semula jadi."
         ]
       }
     ]
@@ -222,8 +222,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"antena\".",
-          "Pelajar membincangkan \"antena\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa antena sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara antena berfungsi."
         ]
       }
     ]
@@ -241,8 +241,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"antologi\".",
-          "Pelajar membincangkan \"antologi\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah antologi dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan antologi semasa pelajaran."
         ]
       }
     ]
@@ -260,8 +260,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"bukaan\".",
-          "Pelajar membincangkan \"bukaan\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa bukaan sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara bukaan berfungsi."
         ]
       }
     ]
@@ -279,8 +279,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"akuarium\".",
-          "Pelajar membincangkan \"akuarium\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji akuarium semasa eksperimen.",
+          "Laporan itu menerangkan peranan akuarium dalam sistem semula jadi."
         ]
       }
     ]
@@ -298,8 +298,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"arketip\".",
-          "Pelajar membincangkan \"arketip\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah arketip dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan arketip semasa pelajaran."
         ]
       }
     ]
@@ -317,8 +317,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"arteri\".",
-          "Pelajar membincangkan \"arteri\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji arteri semasa eksperimen.",
+          "Laporan itu menerangkan peranan arteri dalam sistem semula jadi."
         ]
       }
     ]
@@ -336,8 +336,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"tukang mahir\".",
-          "Pelajar membincangkan \"tukang mahir\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan tukang mahir dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap tukang mahir."
         ]
       }
     ]
@@ -355,8 +355,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"asfalt\".",
-          "Pelajar membincangkan \"asfalt\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan asfalt pada peta.",
+          "Pengunjung mempelajari asfalt sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -374,8 +374,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"astronomi\".",
-          "Pelajar membincangkan \"astronomi\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji astronomi semasa eksperimen.",
+          "Laporan itu menerangkan peranan astronomi dalam sistem semula jadi."
         ]
       }
     ]
@@ -393,8 +393,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"lampiran\".",
-          "Pelajar membincangkan \"lampiran\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa lampiran sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara lampiran berfungsi."
         ]
       }
     ]
@@ -412,8 +412,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"lelongan\".",
-          "Pelajar membincangkan \"lelongan\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan lelongan dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap lelongan."
         ]
       }
     ]
@@ -431,8 +431,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"auditorium\".",
-          "Pelajar membincangkan \"auditorium\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan auditorium pada peta.",
+          "Pengunjung mempelajari auditorium sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -450,8 +450,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"runtuhan salji\".",
-          "Pelajar membincangkan \"runtuhan salji\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji runtuhan salji semasa eksperimen.",
+          "Laporan itu menerangkan peranan runtuhan salji dalam sistem semula jadi."
         ]
       }
     ]
@@ -469,8 +469,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"paksi\".",
-          "Pelajar membincangkan \"paksi\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji paksi semasa eksperimen.",
+          "Laporan itu menerangkan peranan paksi dalam sistem semula jadi."
         ]
       }
     ]
@@ -488,8 +488,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"lebar jalur\".",
-          "Pelajar membincangkan \"lebar jalur\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa lebar jalur sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara lebar jalur berfungsi."
         ]
       }
     ]
@@ -507,8 +507,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"barter\".",
-          "Pelajar membincangkan \"barter\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan barter dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap barter."
         ]
       }
     ]
@@ -526,8 +526,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"suar\".",
-          "Pelajar membincangkan \"suar\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan suar pada peta.",
+          "Pengunjung mempelajari suar sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -545,8 +545,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"birokrasi\".",
-          "Pelajar membincangkan \"birokrasi\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan birokrasi dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap birokrasi."
         ]
       }
     ]
@@ -564,8 +564,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kanopi\".",
-          "Pelajar membincangkan \"kanopi\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kanopi semasa eksperimen.",
+          "Laporan itu menerangkan peranan kanopi dalam sistem semula jadi."
         ]
       }
     ]
@@ -583,8 +583,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kapsul\".",
-          "Pelajar membincangkan \"kapsul\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kapsul semasa eksperimen.",
+          "Laporan itu menerangkan peranan kapsul dalam sistem semula jadi."
         ]
       }
     ]
@@ -602,8 +602,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pemangkin\".",
-          "Pelajar membincangkan \"pemangkin\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji pemangkin semasa eksperimen.",
+          "Laporan itu menerangkan peranan pemangkin dalam sistem semula jadi."
         ]
       }
     ]
@@ -621,8 +621,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"seramik\".",
-          "Pelajar membincangkan \"seramik\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan seramik dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap seramik."
         ]
       }
     ]
@@ -640,8 +640,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"koreografi\".",
-          "Pelajar membincangkan \"koreografi\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan koreografi dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap koreografi."
         ]
       }
     ]
@@ -659,8 +659,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kromosom\".",
-          "Pelajar membincangkan \"kromosom\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kromosom semasa eksperimen.",
+          "Laporan itu menerangkan peranan kromosom dalam sistem semula jadi."
         ]
       }
     ]
@@ -678,8 +678,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"litar\".",
-          "Pelajar membincangkan \"litar\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa litar sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara litar berfungsi."
         ]
       }
     ]
@@ -697,8 +697,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"lilitan\".",
-          "Pelajar membincangkan \"lilitan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji lilitan semasa eksperimen.",
+          "Laporan itu menerangkan peranan lilitan dalam sistem semula jadi."
         ]
       }
     ]
@@ -716,8 +716,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"garis pantai\".",
-          "Pelajar membincangkan \"garis pantai\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan garis pantai pada peta.",
+          "Pengunjung mempelajari garis pantai sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -735,8 +735,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pembakaran\".",
-          "Pelajar membincangkan \"pembakaran\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji pembakaran semasa eksperimen.",
+          "Laporan itu menerangkan peranan pembakaran dalam sistem semula jadi."
         ]
       }
     ]
@@ -754,8 +754,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"komoditi\".",
-          "Pelajar membincangkan \"komoditi\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan komoditi dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap komoditi."
         ]
       }
     ]
@@ -773,8 +773,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kompas\".",
-          "Pelajar membincangkan \"kompas\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan kompas pada peta.",
+          "Pengunjung mempelajari kompas sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -792,8 +792,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kompos\".",
-          "Pelajar membincangkan \"kompos\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kompos semasa eksperimen.",
+          "Laporan itu menerangkan peranan kompos dalam sistem semula jadi."
         ]
       }
     ]
@@ -811,8 +811,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pemampatan\".",
-          "Pelajar membincangkan \"pemampatan\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa pemampatan sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara pemampatan berfungsi."
         ]
       }
     ]
@@ -830,8 +830,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kekonduksian\".",
-          "Pelajar membincangkan \"kekonduksian\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kekonduksian semasa eksperimen.",
+          "Laporan itu menerangkan peranan kekonduksian dalam sistem semula jadi."
         ]
       }
     ]
@@ -849,8 +849,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"buruj\".",
-          "Pelajar membincangkan \"buruj\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji buruj semasa eksperimen.",
+          "Laporan itu menerangkan peranan buruj dalam sistem semula jadi."
         ]
       }
     ]
@@ -868,8 +868,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kontur\".",
-          "Pelajar membincangkan \"kontur\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah kontur dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan kontur semasa pelajaran."
         ]
       }
     ]
@@ -887,8 +887,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"perolakan\".",
-          "Pelajar membincangkan \"perolakan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji perolakan semasa eksperimen.",
+          "Laporan itu menerangkan peranan perolakan dalam sistem semula jadi."
         ]
       }
     ]
@@ -906,8 +906,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"koridor\".",
-          "Pelajar membincangkan \"koridor\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan koridor pada peta.",
+          "Pengunjung mempelajari koridor sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -925,8 +925,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kakisan\".",
-          "Pelajar membincangkan \"kakisan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kakisan semasa eksperimen.",
+          "Laporan itu menerangkan peranan kakisan dalam sistem semula jadi."
         ]
       }
     ]
@@ -944,8 +944,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kawah\".",
-          "Pelajar membincangkan \"kawah\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kawah semasa eksperimen.",
+          "Laporan itu menerangkan peranan kawah dalam sistem semula jadi."
         ]
       }
     ]
@@ -963,8 +963,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"dehidrasi\".",
-          "Pelajar membincangkan \"dehidrasi\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji dehidrasi semasa eksperimen.",
+          "Laporan itu menerangkan peranan dehidrasi dalam sistem semula jadi."
         ]
       }
     ]
@@ -982,8 +982,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"perwakilan\".",
-          "Pelajar membincangkan \"perwakilan\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan perwakilan dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap perwakilan."
         ]
       }
     ]
@@ -1001,8 +1001,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"penyebut\".",
-          "Pelajar membincangkan \"penyebut\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah penyebut dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan penyebut semasa pelajaran."
         ]
       }
     ]
@@ -1020,8 +1020,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"ketumpatan\".",
-          "Pelajar membincangkan \"ketumpatan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji ketumpatan semasa eksperimen.",
+          "Laporan itu menerangkan peranan ketumpatan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1039,8 +1039,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pemendapan\".",
-          "Pelajar membincangkan \"pemendapan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji pemendapan semasa eksperimen.",
+          "Laporan itu menerangkan peranan pemendapan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1058,8 +1058,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"terbitan\".",
-          "Pelajar membincangkan \"terbitan\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah terbitan dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan terbitan semasa pelajaran."
         ]
       }
     ]
@@ -1077,8 +1077,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"diameter\".",
-          "Pelajar membincangkan \"diameter\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji diameter semasa eksperimen.",
+          "Laporan itu menerangkan peranan diameter dalam sistem semula jadi."
         ]
       }
     ]
@@ -1096,8 +1096,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"dilema\".",
-          "Pelajar membincangkan \"dilema\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah dilema dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan dilema semasa pelajaran."
         ]
       }
     ]
@@ -1115,8 +1115,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"dinosaur\".",
-          "Pelajar membincangkan \"dinosaur\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji dinosaur semasa eksperimen.",
+          "Laporan itu menerangkan peranan dinosaur dalam sistem semula jadi."
         ]
       }
     ]
@@ -1134,8 +1134,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"diplomasi\".",
-          "Pelajar membincangkan \"diplomasi\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan diplomasi dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap diplomasi."
         ]
       }
     ]
@@ -1153,8 +1153,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"direktori\".",
-          "Pelajar membincangkan \"direktori\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa direktori sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara direktori berfungsi."
         ]
       }
     ]
@@ -1172,8 +1172,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pelepasan\".",
-          "Pelajar membincangkan \"pelepasan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji pelepasan semasa eksperimen.",
+          "Laporan itu menerangkan peranan pelepasan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1191,8 +1191,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"sesaran\".",
-          "Pelajar membincangkan \"sesaran\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji sesaran semasa eksperimen.",
+          "Laporan itu menerangkan peranan sesaran dalam sistem semula jadi."
         ]
       }
     ]
@@ -1210,8 +1210,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kemarau\".",
-          "Pelajar membincangkan \"kemarau\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kemarau semasa eksperimen.",
+          "Laporan itu menerangkan peranan kemarau dalam sistem semula jadi."
         ]
       }
     ]
@@ -1229,8 +1229,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"ekologi\".",
-          "Pelajar membincangkan \"ekologi\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji ekologi semasa eksperimen.",
+          "Laporan itu menerangkan peranan ekologi dalam sistem semula jadi."
         ]
       }
     ]
@@ -1248,8 +1248,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"keanjalan\".",
-          "Pelajar membincangkan \"keanjalan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji keanjalan semasa eksperimen.",
+          "Laporan itu menerangkan peranan keanjalan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1267,8 +1267,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"elektrod\".",
-          "Pelajar membincangkan \"elektrod\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa elektrod sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara elektrod berfungsi."
         ]
       }
     ]
@@ -1286,8 +1286,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"elektron\".",
-          "Pelajar membincangkan \"elektron\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji elektron semasa eksperimen.",
+          "Laporan itu menerangkan peranan elektron dalam sistem semula jadi."
         ]
       }
     ]
@@ -1305,8 +1305,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"ketinggian\".",
-          "Pelajar membincangkan \"ketinggian\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan ketinggian pada peta.",
+          "Pengunjung mempelajari ketinggian sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -1324,8 +1324,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"embrio\".",
-          "Pelajar membincangkan \"embrio\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji embrio semasa eksperimen.",
+          "Laporan itu menerangkan peranan embrio dalam sistem semula jadi."
         ]
       }
     ]
@@ -1343,8 +1343,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"daya tahan\".",
-          "Pelajar membincangkan \"daya tahan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji daya tahan semasa eksperimen.",
+          "Laporan itu menerangkan peranan daya tahan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1362,8 +1362,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"enzim\".",
-          "Pelajar membincangkan \"enzim\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji enzim semasa eksperimen.",
+          "Laporan itu menerangkan peranan enzim dalam sistem semula jadi."
         ]
       }
     ]
@@ -1381,8 +1381,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"wabak\".",
-          "Pelajar membincangkan \"wabak\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji wabak semasa eksperimen.",
+          "Laporan itu menerangkan peranan wabak dalam sistem semula jadi."
         ]
       }
     ]
@@ -1400,8 +1400,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"keseimbangan\".",
-          "Pelajar membincangkan \"keseimbangan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji keseimbangan semasa eksperimen.",
+          "Laporan itu menerangkan peranan keseimbangan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1419,8 +1419,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"penggalian\".",
-          "Pelajar membincangkan \"penggalian\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji penggalian semasa eksperimen.",
+          "Laporan itu menerangkan peranan penggalian dalam sistem semula jadi."
         ]
       }
     ]
@@ -1438,8 +1438,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"ekspedisi\".",
-          "Pelajar membincangkan \"ekspedisi\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan ekspedisi pada peta.",
+          "Pengunjung mempelajari ekspedisi sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -1457,8 +1457,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"serat\".",
-          "Pelajar membincangkan \"serat\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji serat semasa eksperimen.",
+          "Laporan itu menerangkan peranan serat dalam sistem semula jadi."
         ]
       }
     ]
@@ -1476,8 +1476,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"filamen\".",
-          "Pelajar membincangkan \"filamen\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa filamen sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara filamen berfungsi."
         ]
       }
     ]
@@ -1495,8 +1495,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"penurasan\".",
-          "Pelajar membincangkan \"penurasan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji penurasan semasa eksperimen.",
+          "Laporan itu menerangkan peranan penurasan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1514,8 +1514,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"keretakan\".",
-          "Pelajar membincangkan \"keretakan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji keretakan semasa eksperimen.",
+          "Laporan itu menerangkan peranan keretakan dalam sistem semula jadi."
         ]
       }
     ]
@@ -1533,8 +1533,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"frekuensi\".",
-          "Pelajar membincangkan \"frekuensi\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji frekuensi semasa eksperimen.",
+          "Laporan itu menerangkan peranan frekuensi dalam sistem semula jadi."
         ]
       }
     ]
@@ -1552,8 +1552,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"geseran\".",
-          "Pelajar membincangkan \"geseran\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji geseran semasa eksperimen.",
+          "Laporan itu menerangkan peranan geseran dalam sistem semula jadi."
         ]
       }
     ]
@@ -1571,8 +1571,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"sempadan\".",
-          "Pelajar membincangkan \"sempadan\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan sempadan pada peta.",
+          "Pengunjung mempelajari sempadan sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -1590,8 +1590,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"galaksi\".",
-          "Pelajar membincangkan \"galaksi\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji galaksi semasa eksperimen.",
+          "Laporan itu menerangkan peranan galaksi dalam sistem semula jadi."
         ]
       }
     ]
@@ -1609,8 +1609,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"geometri\".",
-          "Pelajar membincangkan \"geometri\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah geometri dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan geometri semasa pelajaran."
         ]
       }
     ]
@@ -1628,8 +1628,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"glasier\".",
-          "Pelajar membincangkan \"glasier\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji glasier semasa eksperimen.",
+          "Laporan itu menerangkan peranan glasier dalam sistem semula jadi."
         ]
       }
     ]
@@ -1647,8 +1647,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"glukosa\".",
-          "Pelajar membincangkan \"glukosa\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji glukosa semasa eksperimen.",
+          "Laporan itu menerangkan peranan glukosa dalam sistem semula jadi."
         ]
       }
     ]
@@ -1666,8 +1666,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"graviti\".",
-          "Pelajar membincangkan \"graviti\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji graviti semasa eksperimen.",
+          "Laporan itu menerangkan peranan graviti dalam sistem semula jadi."
         ]
       }
     ]
@@ -1685,8 +1685,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"hemisfera\".",
-          "Pelajar membincangkan \"hemisfera\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji hemisfera semasa eksperimen.",
+          "Laporan itu menerangkan peranan hemisfera dalam sistem semula jadi."
         ]
       }
     ]
@@ -1704,8 +1704,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"hierarki\".",
-          "Pelajar membincangkan \"hierarki\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan hierarki dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap hierarki."
         ]
       }
     ]
@@ -1723,8 +1723,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"ikon\".",
-          "Pelajar membincangkan \"ikon\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa ikon sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara ikon berfungsi."
         ]
       }
     ]
@@ -1742,8 +1742,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"latitud\".",
-          "Pelajar membincangkan \"latitud\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan latitud pada peta.",
+          "Pengunjung mempelajari latitud sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -1761,8 +1761,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kanta\".",
-          "Pelajar membincangkan \"kanta\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa kanta sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara kanta berfungsi."
         ]
       }
     ]
@@ -1780,8 +1780,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"literasi\".",
-          "Pelajar membincangkan \"literasi\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah literasi dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan literasi semasa pelajaran."
         ]
       }
     ]
@@ -1799,8 +1799,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"manuskrip\".",
-          "Pelajar membincangkan \"manuskrip\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah manuskrip dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan manuskrip semasa pelajaran."
         ]
       }
     ]
@@ -1818,8 +1818,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"maraton\".",
-          "Pelajar membincangkan \"maraton\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji maraton semasa eksperimen.",
+          "Laporan itu menerangkan peranan maraton dalam sistem semula jadi."
         ]
       }
     ]
@@ -1837,8 +1837,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"margin\".",
-          "Pelajar membincangkan \"margin\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah margin dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan margin semasa pelajaran."
         ]
       }
     ]
@@ -1856,8 +1856,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"metabolisme\".",
-          "Pelajar membincangkan \"metabolisme\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji metabolisme semasa eksperimen.",
+          "Laporan itu menerangkan peranan metabolisme dalam sistem semula jadi."
         ]
       }
     ]
@@ -1875,8 +1875,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"meteor\".",
-          "Pelajar membincangkan \"meteor\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji meteor semasa eksperimen.",
+          "Laporan itu menerangkan peranan meteor dalam sistem semula jadi."
         ]
       }
     ]
@@ -1894,8 +1894,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"naratif\".",
-          "Pelajar membincangkan \"naratif\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah naratif dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan naratif semasa pelajaran."
         ]
       }
     ]
@@ -1913,8 +1913,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"nebula\".",
-          "Pelajar membincangkan \"nebula\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji nebula semasa eksperimen.",
+          "Laporan itu menerangkan peranan nebula dalam sistem semula jadi."
         ]
       }
     ]
@@ -1932,8 +1932,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kecuaian\".",
-          "Pelajar membincangkan \"kecuaian\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan kecuaian dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap kecuaian."
         ]
       }
     ]
@@ -1951,8 +1951,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pengangka\".",
-          "Pelajar membincangkan \"pengangka\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah pengangka dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan pengangka semasa pelajaran."
         ]
       }
     ]
@@ -1970,8 +1970,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"oasis\".",
-          "Pelajar membincangkan \"oasis\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan oasis pada peta.",
+          "Pengunjung mempelajari oasis sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -1989,8 +1989,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"halangan\".",
-          "Pelajar membincangkan \"halangan\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan halangan dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap halangan."
         ]
       }
     ]
@@ -2008,8 +2008,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"orbit\".",
-          "Pelajar membincangkan \"orbit\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji orbit semasa eksperimen.",
+          "Laporan itu menerangkan peranan orbit dalam sistem semula jadi."
         ]
       }
     ]
@@ -2027,8 +2027,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"orientasi\".",
-          "Pelajar membincangkan \"orientasi\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah orientasi dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan orientasi semasa pelajaran."
         ]
       }
     ]
@@ -2046,8 +2046,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"parasit\".",
-          "Pelajar membincangkan \"parasit\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji parasit semasa eksperimen.",
+          "Laporan itu menerangkan peranan parasit dalam sistem semula jadi."
         ]
       }
     ]
@@ -2065,8 +2065,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"perimeter\".",
-          "Pelajar membincangkan \"perimeter\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah perimeter dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan perimeter semasa pelajaran."
         ]
       }
     ]
@@ -2084,8 +2084,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"foton\".",
-          "Pelajar membincangkan \"foton\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji foton semasa eksperimen.",
+          "Laporan itu menerangkan peranan foton dalam sistem semula jadi."
         ]
       }
     ]
@@ -2103,8 +2103,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pigmen\".",
-          "Pelajar membincangkan \"pigmen\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji pigmen semasa eksperimen.",
+          "Laporan itu menerangkan peranan pigmen dalam sistem semula jadi."
         ]
       }
     ]
@@ -2122,8 +2122,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"dataran tinggi\".",
-          "Pelajar membincangkan \"dataran tinggi\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan dataran tinggi pada peta.",
+          "Pengunjung mempelajari dataran tinggi sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -2141,8 +2141,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"bahan pencemar\".",
-          "Pelajar membincangkan \"bahan pencemar\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji bahan pencemar semasa eksperimen.",
+          "Laporan itu menerangkan peranan bahan pencemar dalam sistem semula jadi."
         ]
       }
     ]
@@ -2160,8 +2160,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"projektil\".",
-          "Pelajar membincangkan \"projektil\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji projektil semasa eksperimen.",
+          "Laporan itu menerangkan peranan projektil dalam sistem semula jadi."
         ]
       }
     ]
@@ -2179,8 +2179,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"propaganda\".",
-          "Pelajar membincangkan \"propaganda\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa propaganda sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara propaganda berfungsi."
         ]
       }
     ]
@@ -2198,8 +2198,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"protokol\".",
-          "Pelajar membincangkan \"protokol\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa protokol sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara protokol berfungsi."
         ]
       }
     ]
@@ -2217,8 +2217,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"jejari\".",
-          "Pelajar membincangkan \"jejari\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah jejari dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan jejari semasa pelajaran."
         ]
       }
     ]
@@ -2236,8 +2236,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"reseptor\".",
-          "Pelajar membincangkan \"reseptor\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji reseptor semasa eksperimen.",
+          "Laporan itu menerangkan peranan reseptor dalam sistem semula jadi."
         ]
       }
     ]
@@ -2255,8 +2255,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kemelesetan ekonomi\".",
-          "Pelajar membincangkan \"kemelesetan ekonomi\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan kemelesetan ekonomi dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap kemelesetan ekonomi."
         ]
       }
     ]
@@ -2274,8 +2274,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"rekreasi\".",
-          "Pelajar membincangkan \"rekreasi\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan rekreasi pada peta.",
+          "Pengunjung mempelajari rekreasi sebelum meneruskan perjalanan."
         ]
       }
     ]
@@ -2293,8 +2293,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"loji penapisan\".",
-          "Pelajar membincangkan \"loji penapisan\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa loji penapisan sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara loji penapisan berfungsi."
         ]
       }
     ]
@@ -2312,8 +2312,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"regresi\".",
-          "Pelajar membincangkan \"regresi\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah regresi dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan regresi semasa pelajaran."
         ]
       }
     ]
@@ -2331,8 +2331,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"takungan\".",
-          "Pelajar membincangkan \"takungan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji takungan semasa eksperimen.",
+          "Laporan itu menerangkan peranan takungan dalam sistem semula jadi."
         ]
       }
     ]
@@ -2350,8 +2350,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"resonans\".",
-          "Pelajar membincangkan \"resonans\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji resonans semasa eksperimen.",
+          "Laporan itu menerangkan peranan resonans dalam sistem semula jadi."
         ]
       }
     ]
@@ -2369,8 +2369,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"pemulihan\".",
-          "Pelajar membincangkan \"pemulihan\" dan berlatih menggunakannya mengikut konteks."
+          "Pengurus membincangkan pemulihan dengan pasukan semasa mesyuarat.",
+          "Organisasi itu menyemak semula pendekatannya terhadap pemulihan."
         ]
       }
     ]
@@ -2388,8 +2388,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"retina\".",
-          "Pelajar membincangkan \"retina\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji retina semasa eksperimen.",
+          "Laporan itu menerangkan peranan retina dalam sistem semula jadi."
         ]
       }
     ]
@@ -2407,8 +2407,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"retorik\".",
-          "Pelajar membincangkan \"retorik\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah retorik dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan retorik semasa pelajaran."
         ]
       }
     ]
@@ -2426,8 +2426,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"sedimen\".",
-          "Pelajar membincangkan \"sedimen\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji sedimen semasa eksperimen.",
+          "Laporan itu menerangkan peranan sedimen dalam sistem semula jadi."
         ]
       }
     ]
@@ -2445,8 +2445,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"simulasi\".",
-          "Pelajar membincangkan \"simulasi\" dan berlatih menggunakannya mengikut konteks."
+          "Juruteknik memeriksa simulasi sebelum sistem dihidupkan.",
+          "Manual itu menerangkan cara simulasi berfungsi."
         ]
       }
     ]
@@ -2464,8 +2464,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"rangka\".",
-          "Pelajar membincangkan \"rangka\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji rangka semasa eksperimen.",
+          "Laporan itu menerangkan peranan rangka dalam sistem semula jadi."
         ]
       }
     ]
@@ -2483,8 +2483,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"spektrum\".",
-          "Pelajar membincangkan \"spektrum\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji spektrum semasa eksperimen.",
+          "Laporan itu menerangkan peranan spektrum dalam sistem semula jadi."
         ]
       }
     ]
@@ -2502,8 +2502,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"spesimen\".",
-          "Pelajar membincangkan \"spesimen\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji spesimen semasa eksperimen.",
+          "Laporan itu menerangkan peranan spesimen dalam sistem semula jadi."
         ]
       }
     ]
@@ -2521,8 +2521,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"spiral\".",
-          "Pelajar membincangkan \"spiral\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji spiral semasa eksperimen.",
+          "Laporan itu menerangkan peranan spiral dalam sistem semula jadi."
         ]
       }
     ]
@@ -2540,8 +2540,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"rangsangan\".",
-          "Pelajar membincangkan \"rangsangan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji rangsangan semasa eksperimen.",
+          "Laporan itu menerangkan peranan rangsangan dalam sistem semula jadi."
         ]
       }
     ]
@@ -2559,8 +2559,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"stratum\".",
-          "Pelajar membincangkan \"stratum\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji stratum semasa eksperimen.",
+          "Laporan itu menerangkan peranan stratum dalam sistem semula jadi."
         ]
       }
     ]
@@ -2578,8 +2578,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"sintaksis\".",
-          "Pelajar membincangkan \"sintaksis\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah sintaksis dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan sintaksis semasa pelajaran."
         ]
       }
     ]
@@ -2597,8 +2597,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"teleskop\".",
-          "Pelajar membincangkan \"teleskop\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji teleskop semasa eksperimen.",
+          "Laporan itu menerangkan peranan teleskop dalam sistem semula jadi."
         ]
       }
     ]
@@ -2616,8 +2616,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"teorem\".",
-          "Pelajar membincangkan \"teorem\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah teorem dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan teorem semasa pelajaran."
         ]
       }
     ]
@@ -2635,8 +2635,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"terma\".",
-          "Pelajar membincangkan \"terma\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji terma semasa eksperimen.",
+          "Laporan itu menerangkan peranan terma dalam sistem semula jadi."
         ]
       }
     ]
@@ -2654,8 +2654,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"ambang\".",
-          "Pelajar membincangkan \"ambang\" dan berlatih menggunakannya mengikut konteks."
+          "Guru memperkenalkan istilah ambang dengan contoh yang jelas.",
+          "Pelajar membincangkan perkataan ambang semasa pelajaran."
         ]
       }
     ]
@@ -2673,8 +2673,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"trajektori\".",
-          "Pelajar membincangkan \"trajektori\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji trajektori semasa eksperimen.",
+          "Laporan itu menerangkan peranan trajektori dalam sistem semula jadi."
         ]
       }
     ]
@@ -2692,8 +2692,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"ultraungu\".",
-          "Pelajar membincangkan \"ultraungu\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji ultraungu semasa eksperimen.",
+          "Laporan itu menerangkan peranan ultraungu dalam sistem semula jadi."
         ]
       }
     ]
@@ -2711,8 +2711,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"halaju\".",
-          "Pelajar membincangkan \"halaju\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji halaju semasa eksperimen.",
+          "Laporan itu menerangkan peranan halaju dalam sistem semula jadi."
         ]
       }
     ]
@@ -2730,8 +2730,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"bekas\".",
-          "Pelajar membincangkan \"bekas\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji bekas semasa eksperimen.",
+          "Laporan itu menerangkan peranan bekas dalam sistem semula jadi."
         ]
       }
     ]
@@ -2749,8 +2749,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"getaran\".",
-          "Pelajar membincangkan \"getaran\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji getaran semasa eksperimen.",
+          "Laporan itu menerangkan peranan getaran dalam sistem semula jadi."
         ]
       }
     ]
@@ -2768,8 +2768,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kelikatan\".",
-          "Pelajar membincangkan \"kelikatan\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji kelikatan semasa eksperimen.",
+          "Laporan itu menerangkan peranan kelikatan dalam sistem semula jadi."
         ]
       }
     ]
@@ -2787,8 +2787,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"panjang gelombang\".",
-          "Pelajar membincangkan \"panjang gelombang\" dan berlatih menggunakannya mengikut konteks."
+          "Penyelidik mengkaji panjang gelombang semasa eksperimen.",
+          "Laporan itu menerangkan peranan panjang gelombang dalam sistem semula jadi."
         ]
       }
     ]
@@ -2806,8 +2806,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "Entri kamus itu menerangkan maksud dan penggunaan perkataan \"kawasan belantara\".",
-          "Pelajar membincangkan \"kawasan belantara\" dan berlatih menggunakannya mengikut konteks."
+          "Pemandu pelancong menandakan kawasan belantara pada peta.",
+          "Pengunjung mempelajari kawasan belantara sebelum meneruskan perjalanan."
         ]
       }
     ]
