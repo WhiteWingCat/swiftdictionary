@@ -1,10 +1,10 @@
-/* SwiftDictionary U3.6 Phase 2 — English Dictionary tranche 11. 109 unique headwords; bilingual definition and example drafts. */
+/* SwiftDictionary U3.6 Phase 2 — English Dictionary tranche 11. 109 unique headwords; Chinese and Malay translation drafts. */
 window.SWIFT_ENGLISH_U36_BATCH_11 = [
   {
     "id": "u36.en.dictionary.accuracy",
     "word": "accuracy",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˈækjərəsi/",
     "definition": "the state of being correct and exact",
     "definitionZh": "准确；精确",
     "examples": [
@@ -45,7 +45,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.adjacent",
     "word": "adjacent",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/əˈdʒeɪsənt/",
     "definition": "next to or very near something",
     "definitionZh": "邻近的；毗邻的",
     "examples": [
@@ -86,7 +86,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.affordable",
     "word": "affordable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/əˈfɔːrdəbəl/",
     "definition": "not too expensive for most people",
     "definitionZh": "负担得起的",
     "examples": [
@@ -127,7 +127,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.agricultural",
     "word": "agricultural",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌæɡrɪˈkʌltʃərəl/",
     "definition": "connected with farming and the cultivation of land",
     "definitionZh": "农业的",
     "examples": [
@@ -168,7 +168,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.alertness",
     "word": "alertness",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/əˈlɜːrtnəs/",
     "definition": "the ability to notice and respond quickly",
     "definitionZh": "警觉；机敏",
     "examples": [
@@ -209,7 +209,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.ambiguous",
     "word": "ambiguous",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/æmˈbɪɡjuəs/",
     "definition": "having more than one possible meaning",
     "definitionZh": "模棱两可的；含糊的",
     "examples": [
@@ -250,7 +250,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.analytical",
     "word": "analytical",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌænəˈlɪtɪkəl/",
     "definition": "using careful examination and logical thinking",
     "definitionZh": "分析的；善于分析的",
     "examples": [
@@ -291,7 +291,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.anxiety",
     "word": "anxiety",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/æŋˈzaɪəti/",
     "definition": "a feeling of worry or nervousness",
     "definitionZh": "焦虑；不安",
     "examples": [
@@ -332,7 +332,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.applicable",
     "word": "applicable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈæplɪkəbəl/",
     "definition": "relevant or suitable in a particular situation",
     "definitionZh": "适用的",
     "examples": [
@@ -373,7 +373,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.architectural",
     "word": "architectural",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌɑːrkɪˈtektʃərəl/",
     "definition": "connected with the design and construction of buildings",
     "definitionZh": "建筑学的；建筑设计的",
     "examples": [
@@ -414,7 +414,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.artificial",
     "word": "artificial",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌɑːrtɪˈfɪʃəl/",
     "definition": "made by people rather than occurring naturally",
     "definitionZh": "人造的；人工的",
     "examples": [
@@ -455,7 +455,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.authentic",
     "word": "authentic",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ɔːˈθentɪk/",
     "definition": "genuine and not copied or falsely presented",
     "definitionZh": "真实的；正宗的",
     "examples": [
@@ -496,7 +496,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.autonomous",
     "word": "autonomous",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ɔːˈtɑːnəməs/",
     "definition": "able to operate independently",
     "definitionZh": "自主的；自治的",
     "examples": [
@@ -537,7 +537,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.beneficiary",
     "word": "beneficiary",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌbenɪˈfɪʃieri/",
     "definition": "a person who receives help, money, or another benefit",
     "definitionZh": "受益人；受惠者",
     "examples": [
@@ -578,7 +578,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.biodiversity",
     "word": "biodiversity",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌbaɪoʊdaɪˈvɜːrsəti/",
     "definition": "the variety of living things in an area or on Earth",
     "definitionZh": "生物多样性",
     "examples": [
@@ -619,7 +619,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.biological",
     "word": "biological",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌbaɪəˈlɑːdʒɪkəl/",
     "definition": "connected with living organisms and life processes",
     "definitionZh": "生物学的；生物的",
     "examples": [
@@ -660,7 +660,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.bureaucratic",
     "word": "bureaucratic",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌbjʊrəˈkrætɪk/",
     "definition": "involving complicated official rules and procedures",
     "definitionZh": "官僚主义的；繁琐的",
     "examples": [
@@ -701,7 +701,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.capability",
     "word": "capability",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌkeɪpəˈbɪləti/",
     "definition": "the ability or power to do something",
     "definitionZh": "能力；才能",
     "examples": [
@@ -742,7 +742,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.carbon",
     "word": "carbon",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˈkɑːrbən/",
     "definition": "a chemical element found in all living things",
     "definitionZh": "碳",
     "examples": [
@@ -783,7 +783,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.cautious",
     "word": "cautious",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈkɔːʃəs/",
     "definition": "careful to avoid danger or mistakes",
     "definitionZh": "谨慎的；小心的",
     "examples": [
@@ -824,7 +824,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.chronological",
     "word": "chronological",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌkrɑːnəˈlɑːdʒɪkəl/",
     "definition": "arranged according to the order in which events happened",
     "definitionZh": "按时间顺序排列的",
     "examples": [
@@ -865,7 +865,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.civic",
     "word": "civic",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈsɪvɪk/",
     "definition": "connected with the people and activities of a town or society",
     "definitionZh": "公民的；市民的",
     "examples": [
@@ -906,7 +906,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.coherent",
     "word": "coherent",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/koʊˈhɪrənt/",
     "definition": "clear, logical, and easy to understand",
     "definitionZh": "连贯的；有条理的",
     "examples": [
@@ -947,7 +947,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.comparable",
     "word": "comparable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈkɑːmpərəbəl/",
     "definition": "similar enough to be compared fairly",
     "definitionZh": "可比较的；类似的",
     "examples": [
@@ -988,7 +988,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.complementary",
     "word": "complementary",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌkɑːmpləˈmentəri/",
     "definition": "combining well with something else",
     "definitionZh": "互补的",
     "examples": [
@@ -1029,7 +1029,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.comprehensive",
     "word": "comprehensive",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌkɑːmprɪˈhensɪv/",
     "definition": "including nearly everything that is important",
     "definitionZh": "全面的；综合的",
     "examples": [
@@ -1070,7 +1070,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.confidentiality",
     "word": "confidentiality",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌkɑːnfɪdenʃiˈæləti/",
     "definition": "the practice of keeping information private",
     "definitionZh": "保密；机密性",
     "examples": [
@@ -1111,7 +1111,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.consecutive",
     "word": "consecutive",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/kənˈsekjətɪv/",
     "definition": "following one after another without interruption",
     "definitionZh": "连续的；接连的",
     "examples": [
@@ -1152,7 +1152,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.consistency",
     "word": "consistency",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/kənˈsɪstənsi/",
     "definition": "the quality of remaining the same in behaviour or standard",
     "definitionZh": "一致性；连贯性",
     "examples": [
@@ -1193,7 +1193,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.contemporary",
     "word": "contemporary",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/kənˈtempəreri/",
     "definition": "belonging to the present time",
     "definitionZh": "当代的；现代的",
     "examples": [
@@ -1234,7 +1234,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.conventional",
     "word": "conventional",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/kənˈvenʃənəl/",
     "definition": "following ideas or methods that are commonly accepted",
     "definitionZh": "传统的；常规的",
     "examples": [
@@ -1275,7 +1275,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.criterion",
     "word": "criterion",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/kraɪˈtɪriən/",
     "definition": "a standard used to judge or decide something",
     "definitionZh": "标准；准则",
     "examples": [
@@ -1316,7 +1316,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.cumulative",
     "word": "cumulative",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈkjuːmjələtɪv/",
     "definition": "increasing gradually as more things are added",
     "definitionZh": "累积的；渐增的",
     "examples": [
@@ -1357,7 +1357,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.decentralised",
     "word": "decentralised",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌdiːˈsentrəlaɪzd/",
     "definition": "organised so that control is shared among several places or groups",
     "definitionZh": "分散式的；权力下放的",
     "examples": [
@@ -1398,7 +1398,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.deficiency",
     "word": "deficiency",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/dɪˈfɪʃənsi/",
     "definition": "a lack or shortage of something necessary",
     "definitionZh": "缺乏；不足",
     "examples": [
@@ -1439,7 +1439,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.deliberate",
     "word": "deliberate",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/dɪˈlɪbərət/",
     "definition": "done intentionally and with careful thought",
     "definitionZh": "故意的；深思熟虑的",
     "examples": [
@@ -1480,7 +1480,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.demographic",
     "word": "demographic",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌdeməˈɡræfɪk/",
     "definition": "relating to the structure of a population",
     "definitionZh": "人口统计的",
     "examples": [
@@ -1521,7 +1521,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.dependency",
     "word": "dependency",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/dɪˈpendənsi/",
     "definition": "a situation in which someone or something relies on another",
     "definitionZh": "依赖；依存关系",
     "examples": [
@@ -1562,7 +1562,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.desirable",
     "word": "desirable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/dɪˈzaɪrəbəl/",
     "definition": "worth having or wanting",
     "definitionZh": "值得拥有的；理想的",
     "examples": [
@@ -1603,7 +1603,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.deterrent",
     "word": "deterrent",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/dɪˈterənt/",
     "definition": "something that discourages an action or prevents it",
     "definitionZh": "威慑因素；遏制手段",
     "examples": [
@@ -1644,7 +1644,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.diagnostic",
     "word": "diagnostic",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌdaɪəɡˈnɑːstɪk/",
     "definition": "used to identify the cause of a problem or illness",
     "definitionZh": "诊断的；用于分析原因的",
     "examples": [
@@ -1685,7 +1685,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.discrepancy",
     "word": "discrepancy",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/dɪˈskrepənsi/",
     "definition": "a difference between two things that should match",
     "definitionZh": "差异；不一致",
     "examples": [
@@ -1726,7 +1726,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.discretion",
     "word": "discretion",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/dɪˈskreʃən/",
     "definition": "the freedom to decide what should be done in a situation",
     "definitionZh": "自行决定权；谨慎",
     "examples": [
@@ -1767,7 +1767,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.diversification",
     "word": "diversification",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/daɪˌvɜːrsɪfɪˈkeɪʃən/",
     "definition": "the act of adding variety or different types",
     "definitionZh": "多样化；多元化",
     "examples": [
@@ -1808,7 +1808,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.durability",
     "word": "durability",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌdʊrəˈbɪləti/",
     "definition": "the ability to last a long time without damage",
     "definitionZh": "耐用性；持久性",
     "examples": [
@@ -1849,7 +1849,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.ecological",
     "word": "ecological",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌiːkəˈlɑːdʒɪkəl/",
     "definition": "connected with the relationships between living things and their environment",
     "definitionZh": "生态的",
     "examples": [
@@ -1890,7 +1890,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.efficiency",
     "word": "efficiency",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ɪˈfɪʃənsi/",
     "definition": "the ability to work well without wasting time or resources",
     "definitionZh": "效率；效能",
     "examples": [
@@ -1931,7 +1931,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.eligible",
     "word": "eligible",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈelɪdʒəbəl/",
     "definition": "having the right to do or receive something",
     "definitionZh": "符合资格的",
     "examples": [
@@ -1972,7 +1972,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.empirical",
     "word": "empirical",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/emˈpɪrɪkəl/",
     "definition": "based on observation or experience rather than theory alone",
     "definitionZh": "实证的；经验性的",
     "examples": [
@@ -2013,7 +2013,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.enforceable",
     "word": "enforceable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ɪnˈfɔːrsəbəl/",
     "definition": "able to be made effective by law or rules",
     "definitionZh": "可依法执行的",
     "examples": [
@@ -2054,7 +2054,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.equitable",
     "word": "equitable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈekwɪtəbəl/",
     "definition": "fair and reasonable to everyone involved",
     "definitionZh": "公平的；公正的",
     "examples": [
@@ -2095,7 +2095,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.ethical",
     "word": "ethical",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈeθɪkəl/",
     "definition": "relating to principles of right and wrong behaviour",
     "definitionZh": "道德的；合乎伦理的",
     "examples": [
@@ -2136,7 +2136,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.expenditure",
     "word": "expenditure",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ɪkˈspendɪtʃər/",
     "definition": "the amount of money spent",
     "definitionZh": "支出；开销",
     "examples": [
@@ -2177,7 +2177,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.feasibility",
     "word": "feasibility",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌfiːzəˈbɪləti/",
     "definition": "the possibility that a plan can be carried out successfully",
     "definitionZh": "可行性",
     "examples": [
@@ -2218,7 +2218,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.fluctuation",
     "word": "fluctuation",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌflʌktʃuˈeɪʃən/",
     "definition": "a change that happens irregularly in amount or level",
     "definitionZh": "波动；起伏",
     "examples": [
@@ -2259,7 +2259,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.formidable",
     "word": "formidable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈfɔːrmɪdəbəl/",
     "definition": "causing admiration or fear because of great strength or difficulty",
     "definitionZh": "强大的；令人敬畏的",
     "examples": [
@@ -2300,7 +2300,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.geographical",
     "word": "geographical",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌdʒiːəˈɡræfɪkəl/",
     "definition": "relating to the physical features or location of an area",
     "definitionZh": "地理的；地理位置的",
     "examples": [
@@ -2341,7 +2341,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.hierarchical",
     "word": "hierarchical",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌhaɪəˈrɑːrkɪkəl/",
     "definition": "arranged in levels of importance or authority",
     "definitionZh": "等级制度的；分层的",
     "examples": [
@@ -2382,7 +2382,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.holistic",
     "word": "holistic",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/hoʊˈlɪstɪk/",
     "definition": "considering something as a complete system rather than separate parts",
     "definitionZh": "整体的；全面的",
     "examples": [
@@ -2423,7 +2423,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.hypothesis",
     "word": "hypothesis",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/haɪˈpɑːθəsɪs/",
     "definition": "an idea or explanation that can be tested",
     "definitionZh": "假设；假说",
     "examples": [
@@ -2464,7 +2464,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.incentive",
     "word": "incentive",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ɪnˈsentɪv/",
     "definition": "something that encourages a person to do something",
     "definitionZh": "激励；奖励",
     "examples": [
@@ -2505,7 +2505,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.incidence",
     "word": "incidence",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˈɪnsɪdəns/",
     "definition": "the rate or frequency at which something happens",
     "definitionZh": "发生率；发生频率",
     "examples": [
@@ -2546,7 +2546,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.indigenous",
     "word": "indigenous",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ɪnˈdɪdʒənəs/",
     "definition": "belonging naturally to a particular place or region",
     "definitionZh": "本土的；原住的",
     "examples": [
@@ -2587,7 +2587,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.inevitable",
     "word": "inevitable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ɪnˈevɪtəbəl/",
     "definition": "certain to happen and impossible to avoid",
     "definitionZh": "不可避免的",
     "examples": [
@@ -2628,7 +2628,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.infrastructure",
     "word": "infrastructure",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˈɪnfrəstrʌktʃər/",
     "definition": "the basic systems and facilities needed by a society or organisation",
     "definitionZh": "基础设施",
     "examples": [
@@ -2669,7 +2669,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.inherent",
     "word": "inherent",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ɪnˈhɪrənt/",
     "definition": "existing as a natural or permanent part of something",
     "definitionZh": "固有的；内在的",
     "examples": [
@@ -2710,7 +2710,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.initiative",
     "word": "initiative",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ɪˈnɪʃətɪv/",
     "definition": "a new plan or action intended to solve a problem",
     "definitionZh": "倡议；主动行动",
     "examples": [
@@ -2751,7 +2751,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.integrity",
     "word": "integrity",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ɪnˈteɡrəti/",
     "definition": "the quality of being honest and having strong moral principles",
     "definitionZh": "正直；诚信；完整性",
     "examples": [
@@ -2792,7 +2792,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.interdependent",
     "word": "interdependent",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌɪntərdɪˈpendənt/",
     "definition": "depending on each other",
     "definitionZh": "相互依赖的",
     "examples": [
@@ -2833,7 +2833,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.interim",
     "word": "interim",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈɪntərɪm/",
     "definition": "temporary and intended to last until something permanent is ready",
     "definitionZh": "临时的；过渡时期的",
     "examples": [
@@ -2874,7 +2874,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.intuitive",
     "word": "intuitive",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ɪnˈtuːɪtɪv/",
     "definition": "easy to understand or use without special instruction",
     "definitionZh": "直观的；易于理解的",
     "examples": [
@@ -2915,7 +2915,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.legitimate",
     "word": "legitimate",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/lɪˈdʒɪtɪmət/",
     "definition": "allowed by law or reasonable and acceptable",
     "definitionZh": "合法的；正当的",
     "examples": [
@@ -2956,7 +2956,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.logistical",
     "word": "logistical",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ləˈdʒɪstɪkəl/",
     "definition": "relating to the organisation of people, equipment, or supplies",
     "definitionZh": "后勤的；物流的",
     "examples": [
@@ -2997,7 +2997,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.magnitude",
     "word": "magnitude",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˈmæɡnɪtuːd/",
     "definition": "the great size, importance, or seriousness of something",
     "definitionZh": "规模；程度；重要性",
     "examples": [
@@ -3038,7 +3038,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.mandatory",
     "word": "mandatory",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈmændətɔːri/",
     "definition": "required by a rule or law",
     "definitionZh": "强制性的；必须的",
     "examples": [
@@ -3079,7 +3079,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.marginal",
     "word": "marginal",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈmɑːrdʒɪnəl/",
     "definition": "small or not very important",
     "definitionZh": "微小的；边缘的",
     "examples": [
@@ -3120,7 +3120,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.methodology",
     "word": "methodology",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌmeθəˈdɑːlədʒi/",
     "definition": "a system of methods used in a particular area of study or activity",
     "definitionZh": "方法论；研究方法",
     "examples": [
@@ -3161,7 +3161,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.mutual",
     "word": "mutual",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈmjuːtʃuəl/",
     "definition": "shared by two or more people or groups",
     "definitionZh": "相互的；共同的",
     "examples": [
@@ -3202,7 +3202,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.negligible",
     "word": "negligible",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈneɡlɪdʒəbəl/",
     "definition": "so small that it is not important",
     "definitionZh": "微不足道的；可忽略的",
     "examples": [
@@ -3243,7 +3243,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.notorious",
     "word": "notorious",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/noʊˈtɔːriəs/",
     "definition": "famous for something bad",
     "definitionZh": "臭名昭著的",
     "examples": [
@@ -3284,7 +3284,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.objective",
     "word": "objective",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/əbˈdʒektɪv/",
     "definition": "based on facts rather than personal feelings",
     "definitionZh": "客观的",
     "examples": [
@@ -3325,7 +3325,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.operational",
     "word": "operational",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌɑːpəˈreɪʃənəl/",
     "definition": "relating to the way an organisation or system works",
     "definitionZh": "运作的；操作上的",
     "examples": [
@@ -3366,7 +3366,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.optimisation",
     "word": "optimisation",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌɑːptɪmaɪˈzeɪʃən/",
     "definition": "the process of making something as effective as possible",
     "definitionZh": "优化",
     "examples": [
@@ -3407,7 +3407,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.organisational",
     "word": "organisational",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌɔːrɡənaɪˈzeɪʃənəl/",
     "definition": "relating to the structure or management of an organisation",
     "definitionZh": "组织的；机构的",
     "examples": [
@@ -3448,7 +3448,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.overarching",
     "word": "overarching",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌoʊvərˈɑːrtʃɪŋ/",
     "definition": "including or connecting several different parts",
     "definitionZh": "总体的；首要的",
     "examples": [
@@ -3489,7 +3489,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.peripheral",
     "word": "peripheral",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/pəˈrɪfərəl/",
     "definition": "less important than the main part of something",
     "definitionZh": "次要的；外围的",
     "examples": [
@@ -3530,7 +3530,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.plausible",
     "word": "plausible",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈplɔːzəbəl/",
     "definition": "seeming reasonable or likely to be true",
     "definitionZh": "看似合理的；可信的",
     "examples": [
@@ -3571,7 +3571,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.preliminary",
     "word": "preliminary",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/prɪˈlɪməneri/",
     "definition": "happening before the main part or final stage",
     "definitionZh": "初步的；预备的",
     "examples": [
@@ -3612,7 +3612,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.prevalent",
     "word": "prevalent",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈprevələnt/",
     "definition": "common or widespread in a particular place or time",
     "definitionZh": "普遍的；盛行的",
     "examples": [
@@ -3653,7 +3653,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.proactive",
     "word": "proactive",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌproʊˈæktɪv/",
     "definition": "taking action before a problem occurs",
     "definitionZh": "积极主动的；先发制人的",
     "examples": [
@@ -3694,7 +3694,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.procedural",
     "word": "procedural",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/prəˈsiːdʒərəl/",
     "definition": "relating to the official way in which something must be done",
     "definitionZh": "程序上的；手续的",
     "examples": [
@@ -3735,7 +3735,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.proficiency",
     "word": "proficiency",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/prəˈfɪʃənsi/",
     "definition": "a high level of skill or ability",
     "definitionZh": "熟练；精通",
     "examples": [
@@ -3776,7 +3776,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.proportionate",
     "word": "proportionate",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/prəˈpɔːrʃənət/",
     "definition": "appropriate in size or degree compared with something else",
     "definitionZh": "相称的；成比例的",
     "examples": [
@@ -3817,7 +3817,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.prospective",
     "word": "prospective",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/prəˈspektɪv/",
     "definition": "expected or likely to happen in the future",
     "definitionZh": "预期的；未来可能的",
     "examples": [
@@ -3858,7 +3858,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.redundant",
     "word": "redundant",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/rɪˈdʌndənt/",
     "definition": "no longer needed or useful",
     "definitionZh": "多余的；不再需要的",
     "examples": [
@@ -3899,7 +3899,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.regulatory",
     "word": "regulatory",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈreɡjələtɔːri/",
     "definition": "connected with official rules and control",
     "definitionZh": "监管的；法规的",
     "examples": [
@@ -3940,7 +3940,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.resilient",
     "word": "resilient",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/rɪˈzɪliənt/",
     "definition": "able to recover quickly after difficulty or change",
     "definitionZh": "有韧性的；适应力强的",
     "examples": [
@@ -3981,7 +3981,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.rigorous",
     "word": "rigorous",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈrɪɡərəs/",
     "definition": "careful, thorough, and strict",
     "definitionZh": "严谨的；严格的",
     "examples": [
@@ -4022,7 +4022,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.robust",
     "word": "robust",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/roʊˈbʌst/",
     "definition": "strong and effective, and unlikely to fail",
     "definitionZh": "稳健的；强健的",
     "examples": [
@@ -4063,7 +4063,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.scarcity",
     "word": "scarcity",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˈskersəti/",
     "definition": "a situation in which there is not enough of something",
     "definitionZh": "稀缺；短缺",
     "examples": [
@@ -4104,7 +4104,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.significant",
     "word": "significant",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/sɪɡˈnɪfɪkənt/",
     "definition": "important or large enough to have an effect",
     "definitionZh": "重要的；显著的",
     "examples": [
@@ -4145,7 +4145,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.sustainable",
     "word": "sustainable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/səˈsteɪnəbəl/",
     "definition": "able to continue without causing serious harm or using up resources",
     "definitionZh": "可持续的",
     "examples": [
@@ -4186,7 +4186,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.tentative",
     "word": "tentative",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈtentətɪv/",
     "definition": "not definite or certain because it may change",
     "definitionZh": "暂定的；试探性的",
     "examples": [
@@ -4227,7 +4227,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.underlying",
     "word": "underlying",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˌʌndərˈlaɪɪŋ/",
     "definition": "basic or important but not immediately obvious",
     "definitionZh": "潜在的；根本的",
     "examples": [
@@ -4268,7 +4268,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.unprecedented",
     "word": "unprecedented",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ʌnˈpresɪdentɪd/",
     "definition": "never having happened or existed before",
     "definitionZh": "前所未有的",
     "examples": [
@@ -4309,7 +4309,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.versatile",
     "word": "versatile",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈvɜːrsətəl/",
     "definition": "able to be used for many different purposes",
     "definitionZh": "多功能的；用途广泛的",
     "examples": [
@@ -4350,7 +4350,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.viable",
     "word": "viable",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈvaɪəbəl/",
     "definition": "able to work successfully or be done in practice",
     "definitionZh": "可行的；能成功实施的",
     "examples": [
@@ -4391,7 +4391,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.vulnerability",
     "word": "vulnerability",
     "part": "noun",
-    "phonetic": "",
+    "phonetic": "/ˌvʌlnərəˈbɪləti/",
     "definition": "the state of being open to harm or attack",
     "definitionZh": "脆弱性；易受伤害",
     "examples": [
@@ -4432,7 +4432,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     "id": "u36.en.dictionary.widespread",
     "word": "widespread",
     "part": "adjective",
-    "phonetic": "",
+    "phonetic": "/ˈwaɪdspred/",
     "definition": "existing or happening over a large area or among many people",
     "definitionZh": "广泛的；普遍的",
     "examples": [
