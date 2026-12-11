@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "u3.6.0-phase2-p5",
+  "contentVersion": "u3.6.0-phase2-p6",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
