@@ -3936,3 +3936,14 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - GitHub Actions run #121 passed both dictionary validators, all 10 Node tests across the three dictionary test files, and all 4 Chromium browser regression tests.
 - The earlier failing run #120 exposed two issues in sequence: a CJK example left in the Malay translation for accuracy, then a stale test expectation of 1,741 translated entries. Both were corrected. The corrected audit found no CJK in tranche 11 Malay fields and no Latin text in its Chinese examples.
 - Tranche 11 is regression-verified. Staging preview and device acceptance are still pending; no PR, database operation, migration, merge or deployment.
+
+
+## U3.6 Phase 2 — English Dictionary tranche 12 implementation and regression closeout (2026-12-11)
+
+- Added 25 new English headwords in tranche 12: acknowledgement, apology, arrangement, announcement, invitation, conversation, discussion, explanation, introduction, reminder, response, warning, compliment, greeting, farewell, silence, slogan, translation, wording, accountability, accountant, applicant, cooperation, coordinator and department.
+- Each new record includes an IPA transcription, English definition and two contextual examples, Simplified Chinese definition and two translated examples, category and AI-assisted provenance. Added matching Malaysian Standard Malay headword, definition and two translated examples for all 25.
+- Registered tranche 12 and its Malay overlay in the lazy dictionary loader and English manifest. Updated the English content version to u3.6.0-phase2-p9, runtime asset cache version and build revision. The manifest now records 1,875 unique headwords (810 baseline + 506 legacy + 559 U3.6 tranche entries).
+- Extended the cumulative validator and Node regression test through tranche 12; updated the candidate queue to remove the 25 implemented terms, leaving 124 editorial candidates. The candidate queue is not counted as runtime content.
+- GitHub Actions run #128 on feature commit 60c745b8bd13a08a505158705221717052b776df passed both dictionary validators, all targeted Node tests and the Chromium English Dictionary browser regression.
+- Feature branch only: u3.6-phase2-english-dictionary. No staging preview, PR, Production deployment, Supabase operation, migration, main merge or database write. Continue expansion: 125 additional unique entries are still required to exceed 2,000; keep tranche batches above 100 where the complete bilingual/multilingual content can be authored and verified to the required standard.
+- See [tranche 12 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-12-implementation.md).
