@@ -108,6 +108,7 @@ for (const suffix of ["08", "09", "10"]) {
   if (!manifest.packages.dictionary.files.includes(`data/languages/english-u3-6-malay-translations-${suffix}.js`) || !loader.includes(`english-u3-6-malay-translations-${suffix}.js?v=3.6.0-p${suffix === "08" ? "3" : suffix === "09" ? "4" : "5"}`)) failures.push("Tranche " + suffix + " Malay overlay is not registered/cache-versioned.");
 }
 if (!loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("Base English Malay overlay is not cache-versioned in the loader.");
+if (!loader.includes('data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2')) failures.push("Legacy English Malay dictionary translation slice is not cache-versioned after the audit update.");
 if (!loader.includes('en: "u3.6.0-phase2-p7"')) failures.push("English content loader cache version is stale.");
 if (!adapters.includes("entry?.searchAliases") || !adapters.includes("entry?.variants?.uk?.spelling") || !adapters.includes("entry?.variants?.us?.spelling")) failures.push("English dictionary search does not index linked spelling aliases.");
 if (!app.includes("item.examplesZh?.[exampleIndex]") || !app.includes("item.examplesMs?.[exampleIndex]")) failures.push("Dictionary example translations are not rendered for the selected support language.");
