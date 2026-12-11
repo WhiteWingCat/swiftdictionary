@@ -2,7 +2,7 @@
 (() => { window.SWIFT_DICTIONARY_MS_TRANSLATIONS ||= {schemaVersion:1,targetLanguage:"ms",status:"machine_assisted_draft",reviewerId:null,provenance:"U3.6 AI-assisted Malaysian Standard Malay translation draft; language review pending.",languages:{}}; const root=window.SWIFT_DICTIONARY_MS_TRANSLATIONS; root.languages ||= {}; root.languages.en ||= {}; Object.assign(root.languages.en,{
   "acclimatisation": {
     "entryId": "u36.en.dictionary.acclimatisation",
-    "headwordMs": "适asi diri dengan iklim baharu",
+    "headwordMs": "penyesuaian diri dengan iklim baharu",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
