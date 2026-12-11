@@ -4123,3 +4123,13 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - Feature work remains on `u3.6-phase2-english-dictionary`; this is not a staging or release approval. No PR, merge, staging preview, Supabase operation, database migration, Production deployment or main-branch change was performed. Daily Learning assignment, session persistence, allowance and adaptive Revision were not intentionally changed.
 - Translation text remains machine-assisted draft content. Independent Chinese and Malaysian Standard Malay review is still required before release. The browser checks cover dynamic Daily Learning translation loading and permanent Lessons Malay support loading, while the full 72-lesson Node test verifies detailed Chinese/Malay field coverage. This is not complete visual/device acceptance for every activity and language combination.
 - See [U3.6 Daily Learning and permanent Lessons translation verification archive](conversation-archive/2026-12-11-u3-6-daily-learning-and-permanent-lesson-translation-verification.md).
+
+
+## U3.6 Phase 5 — English Quiz expansion batch 03 (2026-12-11)
+
+- Added 25 new English→English and 25 new English→Malaysian Standard Malay questions (50 records total) to the U3.6 draft packs. Batch mix: 13 knowledge and 12 word-definition questions per pair, covering Beginner, Intermediate and Advanced.
+- Current pack totals: English→English 94 records (49 knowledge, 45 word-definition); English→Malay 100 records (53 knowledge, 41 word-definition, 6 Malay-answer draft-only records). The supported candidate inventory including the 63 approved legacy fill-blank baseline is 157 per pair. The six Malay-answer records remain excluded from import pending runtime/schema support.
+- All new questions are linked to existing permanent English lesson objectives and use four options with one answer key. English→Malay additions include Malaysian Standard Malay prompt, option and explanation support; no unsupported Malay-answer type was added.
+- Application branch: `u3.6-phase5-quiz-expansion`. Latest recorded app head after the batch and prompt corrections: `89bf9cbbc4d14df48e8884b76d7736c1cb321f80`.
+- The first exact-head content workflow found two duplicate prompts in the English→Malay pack. Both prompts were made lesson-context-specific and the corrected file committed. A fresh exact-head validation run is required; do not report the batch as validated until it passes.
+- Content remains draft-only. No generated SQL was imported, no Staging or Production database was changed, and no PR, main merge or deployment was performed.
