@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "u3.6.0-phase3-l5",
+  "contentVersion": "u3.6.0-phase3-l6",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
@@ -59,9 +59,10 @@
         "data/english-lessons-u3-6-tranche-02.js",
         "data/english-lessons-u3-6-tranche-03.js",
         "data/english-lessons-u3-6-tranche-04.js",
-        "data/english-lessons-u3-6-tranche-05.js"
+        "data/english-lessons-u3-6-tranche-05.js",
+        "data/english-lessons-u3-6-tranche-06.js"
       ],
-      "permanentLessonCount": 62,
+      "permanentLessonCount": 72,
       "translationFile": "data/languages/english-lessons.js",
       "malaySupportTranslations": {
         "file": "data/languages/malay-lesson-translations.js",
@@ -138,7 +139,8 @@
         "data/languages/english-u3-6-lessons-ms-tranche-02.js",
         "data/languages/english-u3-6-lessons-ms-tranche-03.js",
         "data/languages/english-u3-6-lessons-ms-tranche-04.js",
-        "data/languages/english-u3-6-lessons-ms-tranche-05.js"
+        "data/languages/english-u3-6-lessons-ms-tranche-05.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-06.js"
       ],
       "tranche04": {
         "lessonCount": 15,
@@ -150,6 +152,26 @@
           "practice prompts"
         ],
         "reviewStatus": "machine-assisted draft; key points/examples/mistakes still source-language; human review pending"
+      },
+      "tranche06": {
+        "lessonCount": 10,
+        "levelDistribution": {
+          "beginner": 2,
+          "intermediate": 3,
+          "advanced": 5
+        },
+        "fields": [
+          "topic",
+          "title",
+          "summary",
+          "explanation",
+          "points",
+          "examples",
+          "mistakes",
+          "practice prompts",
+          "practice options"
+        ],
+        "reviewStatus": "machine-assisted draft; human review pending"
       }
     },
     "dailyLearning": {
