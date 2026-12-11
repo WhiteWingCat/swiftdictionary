@@ -4133,3 +4133,9 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - Application branch: `u3.6-phase5-quiz-expansion`. Latest recorded app head after the batch and prompt corrections: `89bf9cbbc4d14df48e8884b76d7736c1cb321f80`.
 - The first exact-head content workflow found two duplicate prompts in the English→Malay pack. Both prompts were made lesson-context-specific and the corrected file committed. A fresh exact-head validation run is required; do not report the batch as validated until it passes.
 - Content remains draft-only. No generated SQL was imported, no Staging or Production database was changed, and no PR, main merge or deployment was performed.
+
+
+### Batch 03 validation follow-up
+
+- The corrected question packs passed the dedicated structural validator on application head `89bf9cbbc4d14df48e8884b76d7736c1cb321f80`, including lesson/objective mapping, four-option structure, unique IDs and unique prompts. The same run then exposed stale hard-coded inventory expectations in `tests/quiz/english-u3-6-expansion.test.mjs` (the test still expected the pre-batch 69/75 totals). Updated the test expectations to 94/100 and their new type distributions.
+- Latest application head after the test update: `06e265e5989935ce19afbfa36ab4498a5750c8c3`. A fresh exact-head CI run is required to verify the full suite.
