@@ -256,3 +256,14 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - No PR, preview, Staging/Production Supabase operation, migration, database write, merge or deployment occurred. Continue Phase 2 with the remaining 259 entries and the other approved audit/feature work.
 - See [tranche 10 archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-10.md).
 
+
+
+## 2026-12-11 legacy English translation audit checkpoint
+
+- Audited all 1,316 retained English headwords (810 baseline + 506 legacy expansion). All had Malay definition records with aligned sense counts, but all were missing Malay and Chinese example translations.
+- Corrected 14 malformed/incorrect Malay headwords and added 34 Malay plus 34 Chinese example translations, preserving multi-sense mappings.
+- Regenerated the English Malay runtime slice from the canonical source and updated relevant cache versions; added regression assertions for the corrections.
+- **1,302 legacy entries remain** without Malay/Chinese example translations. Wider headword/definition quality audit remains open.
+- New regression assertions and cache-version checks have not yet been verified by a new CI run. No PR/preview, database operation, migration, merge or deployment.
+- See [legacy translation audit archive](conversation-archive/2026-12-11-u3-6-legacy-translation-audit.md).
+
