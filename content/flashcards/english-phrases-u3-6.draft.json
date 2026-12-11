@@ -770,5 +770,11 @@
         "eligible": false
       }
     }
-  ]
+  ],
+  "dictionary_cross_branch_audit": {
+    "source_branch": "u3.6-phase2-english-dictionary",
+    "source_commit": "16339bb7025f559b2e393a475e4fb15673ba4eb5",
+    "unique_headwords": 954,
+    "phrase_collisions": 0
+  }
 }

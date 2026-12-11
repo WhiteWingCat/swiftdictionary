@@ -45,6 +45,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check Flashcards runtime and validator syntax
+        run: |
+          node --check flashcards.js
+          node --check scripts/flashcards/validate-english-u3-6-phrases.mjs
+          node --check scripts/educationtile/audit-english-u3-6.mjs
       - name: Validate English Flashcard phrase drafts
         run: node scripts/flashcards/validate-english-u3-6-phrases.mjs
       - name: Audit approved English EducationTile banks and variant drafts

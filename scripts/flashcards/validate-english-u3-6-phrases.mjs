@@ -29,6 +29,7 @@ if(pack.schema_version!==1||pack.status!=="draft")errors.push("Pack must remain 
 if(pack.content_version!=="u3.6-flashcards-en-phrases-01")errors.push("Unexpected content version.");
 if(pack.learning_language_code!=="en"||!pack.translation_languages?.includes("zh")||!pack.translation_languages?.includes("ms"))errors.push("Expected en source with zh/ms support.");
 if(pack.review_status!=="pending"||pack.reviewer_id!==null||pack.reviewed_at!==null)errors.push("Pack must remain pending review.");
+if(pack.dictionary_cross_branch_audit?.source_commit!=="16339bb7025f559b2e393a475e4fb15673ba4eb5"||pack.dictionary_cross_branch_audit?.unique_headwords!==954||pack.dictionary_cross_branch_audit?.phrase_collisions!==0)errors.push("Cross-branch U3.6 dictionary duplicate audit metadata is missing or inconsistent.");
 const phrases=Array.isArray(pack.phrases)?pack.phrases:[];
 if(phrases.length!==36)errors.push("Expected 36 additive phrase drafts; found "+phrases.length+".");
 const ids=new Set(),words=new Set();

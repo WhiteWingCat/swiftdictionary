@@ -49,3 +49,18 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 - Each draft phrase has an English definition/example and Simplified Chinese/Malaysian Standard Malay support text. The pack is AI-assisted and pending review; it is not loaded by the public runtime and is not approved for import or release.
 - Malay example translations are explicitly pending human review. They are **not** added to the reviewed-example allowlist and are **not eligible for Malay Sentence Recall**. The existing reviewed-example gate remains unchanged.
 - No Flashcards runtime code, review history, allowance, session, account data or database schema was changed in this authoring batch.
+
+
+### English Recall eligibility audit and runtime correction — U3.6
+
+The English Flashcards runtime now filters both the displayed prompt cue and the correct answer value for normalized uniqueness before a card can enter a round. This closes a real ambiguity gap: the previous pool builder deduplicated answer options but could still select two cards with the same definition/translation cue or the same sentence after blanking. The four-distinct-choice requirement and existing session/allowance behaviour are preserved.
+
+Read-only, source-backed eligibility after the new filter (current main baseline: 1,316 English dictionary headwords + 25 curated phrases = 1,341 raw cards):
+
+| Translation pair | Word Recall | Definition Recall | Sentence Recall |
+|---|---:|---:|---:|
+| en→en | 1,339 | 1,339 | 1,333 |
+| en→zh | 1,329 | 1,339 | 1,333 |
+| en→ms | 1,339 | 1,339 | 43 |
+
+Counts are after unique-cue, unique-answer and four-choice filtering. The 43 English→Malay Sentence Recall cards remain exactly the reviewed-example pool; no pending Malay example was promoted. The separate Phase 2 English Dictionary branch adds 954 unique headwords (2,270 total); these counts will be remeasured after the dictionary branch is integrated with this Games branch.
