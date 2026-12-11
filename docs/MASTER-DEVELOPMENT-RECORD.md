@@ -1,3 +1,17 @@
+## 2026-12-11 — U3.6 Phase 2 English Dictionary tranche 10 checkpoint (LATEST)
+
+- Continued implementation on `u3.6-phase2-english-dictionary`. The owner reiterated the previously agreed batch target of approximately **200 entries per batch**, provided quality is maintained and no padding is used; tranche 10 contains 200 entries.
+- Added 200 unique English headwords with part of speech, pronunciation, English definition and two examples, Simplified Chinese definition and two translated examples, category and explicit AI-assisted draft/provenance metadata.
+- Added 200 matching Malaysian Standard Malay overlay records, each with a Malay headword, Malay definition and two Malay example translations. Before integration, English-placeholder Malay definitions were replaced with Malay-language definitions; missing Malay example arrays were completed; and verb/adverb examples that did not fit their grammatical use were rewritten.
+- Full catalogue now contains **1,741 unique English headwords** (810 baseline + 506 legacy expansion + 425 U3.6: 225 in tranches 01–09 and 200 in tranche 10). **259 more unique headwords** are required to reach 2,000+.
+- Registered tranche 10 and its Malay overlay in the lazy content loader. Advanced English package version to `u3.6.0-phase2-p5` and updated the HTML loader cache-buster.
+- Static validation passed: 200/200 unique tranche entries; zero duplicate headwords across the full 1,741-entry catalogue; all English/Chinese fields and examples present; exact 200/200 Malay overlay entry-ID/headword mapping; 200/200 Malay definitions and two examples; zero CJK characters in the Malay overlay; no English-placeholder phrases detected in Malay definitions; loader and cache-buster wiring confirmed.
+- **Not Run:** Node regression suite, Playwright browser tests, GitHub Actions CI, real browser/device checks, performance benchmark and retained-catalogue example-level Chinese/Malay audit. No PR or preview was opened to trigger CI; static checks are not a CI/browser pass.
+- All new content remains AI-assisted draft material; independent native-speaker review is pending.
+- No PR, preview, Staging/Production Supabase operation, migration, database write, merge or deployment occurred. Main remains untouched.
+- Recovery/archive: [tranche 10 archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-10.md). Application files: `data/english-expansion-u3-6-batch-10.js`, `data/languages/english-u3-6-malay-translations-10.js`, `js/core/content-loader.js`, and `index.html`.
+- Phase 2 remains active: 259 more headwords, retained-catalogue Chinese/Malay example translation audit, Both/British/American preference UI and regional audit, Lessons/Daily Learning/Quiz/Games expansion, and later performance/mobile and staging gates remain outstanding.
+
 ## 2026-12-11 — U3.6 Phase 2 English Dictionary tranche 09 checkpoint (LATEST)
 
 - Continued implementation on `u3.6-phase2-english-dictionary`; no PR, preview, Staging operation, Production change, Supabase migration/database write, merge or deployment was performed.
