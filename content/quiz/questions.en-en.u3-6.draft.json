@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "en",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English-English draft bank: 57 original additive questions across all three difficulty levels (29 knowledge, 28 word-definition), aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English-English draft bank: 69 original additive questions across all three difficulty levels (35 knowledge, 34 word-definition), aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-en-k-001",
@@ -2079,6 +2079,278 @@
       "correct_option_id": "d",
       "explanation_learning": "Colligation describes a word's tendency to occur with particular grammatical patterns.",
       "explanation_translation": "Colligation describes a word's tendency to occur with particular grammatical patterns."
+    },
+    {
+      "question_id": "u36-en-en-k-056",
+      "source_lesson_id": "b-articles",
+      "learning_objective_id": "article-use-and-sound",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct article: “We saw ___ European museum.”",
+      "prompt_translation": "Choose the correct article: “We saw ___ European museum.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "a"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "an"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "the"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "no article"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Use a because European begins with the consonant sound /j/.",
+      "explanation_translation": "Use a because European begins with the consonant sound /j/."
+    },
+    {
+      "question_id": "u36-en-en-w-057",
+      "source_lesson_id": "b-countable-nouns",
+      "learning_objective_id": "countable-and-uncountable",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “a piece of equipment” mean?",
+      "prompt_translation": "What does “a piece of equipment” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A measurement of time",
+          "translation_text": "A measurement of time"
+        },
+        {
+          "id": "b",
+          "learning_text": "One item or unit of equipment",
+          "translation_text": "One item or unit of equipment"
+        },
+        {
+          "id": "c",
+          "learning_text": "A type of plural verb",
+          "translation_text": "A type of plural verb"
+        },
+        {
+          "id": "d",
+          "learning_text": "A group of people",
+          "translation_text": "A group of people"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Equipment is uncountable; a piece of equipment identifies one item.",
+      "explanation_translation": "Equipment is uncountable; a piece of equipment identifies one item."
+    },
+    {
+      "question_id": "u36-en-en-k-058",
+      "source_lesson_id": "i-relative-clauses",
+      "learning_objective_id": "u36-i-relative-clauses-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses a defining relative clause correctly?",
+      "prompt_translation": "Which sentence uses a defining relative clause correctly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The book, which won the prize is here.",
+          "translation_text": "The book, which won the prize is here."
+        },
+        {
+          "id": "b",
+          "learning_text": "The book won that the prize is here.",
+          "translation_text": "The book won that the prize is here."
+        },
+        {
+          "id": "c",
+          "learning_text": "The book, that won the prize, is here.",
+          "translation_text": "The book, that won the prize, is here."
+        },
+        {
+          "id": "d",
+          "learning_text": "The book that won the prize is here.",
+          "translation_text": "The book that won the prize is here."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "A defining relative clause identifies which book is meant and is not separated by commas.",
+      "explanation_translation": "A defining relative clause identifies which book is meant and is not separated by commas."
+    },
+    {
+      "question_id": "u36-en-en-w-059",
+      "source_lesson_id": "i-conditionals",
+      "learning_objective_id": "conditional-meaning-and-forms",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “hypothetical” mean?",
+      "prompt_translation": "What does “hypothetical” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Guaranteed to happen",
+          "translation_text": "Guaranteed to happen"
+        },
+        {
+          "id": "b",
+          "learning_text": "Already completed and recorded",
+          "translation_text": "Already completed and recorded"
+        },
+        {
+          "id": "c",
+          "learning_text": "Required by law",
+          "translation_text": "Required by law"
+        },
+        {
+          "id": "d",
+          "learning_text": "Imagined or supposed rather than known to be real",
+          "translation_text": "Imagined or supposed rather than known to be real"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "A hypothetical situation is imagined for reasoning or discussion.",
+      "explanation_translation": "A hypothetical situation is imagined for reasoning or discussion."
+    },
+    {
+      "question_id": "u36-en-en-k-060",
+      "source_lesson_id": "i-passive-voice",
+      "learning_objective_id": "passive-voice-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct present simple passive form.",
+      "prompt_translation": "Choose the correct present simple passive form.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The forms check every morning.",
+          "translation_text": "The forms check every morning."
+        },
+        {
+          "id": "b",
+          "learning_text": "The forms are checked every morning.",
+          "translation_text": "The forms are checked every morning."
+        },
+        {
+          "id": "c",
+          "learning_text": "The forms is checked every morning.",
+          "translation_text": "The forms is checked every morning."
+        },
+        {
+          "id": "d",
+          "learning_text": "The forms are checking every morning.",
+          "translation_text": "The forms are checking every morning."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The present simple passive uses am, is or are plus a past participle.",
+      "explanation_translation": "The present simple passive uses am, is or are plus a past participle."
+    },
+    {
+      "question_id": "u36-en-en-k-061",
+      "source_lesson_id": "a-subjunctive-formal",
+      "learning_objective_id": "u36-a-subjunctive-formal-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses the mandative subjunctive correctly?",
+      "prompt_translation": "Which sentence uses the mandative subjunctive correctly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The committee recommends that he was appoint.",
+          "translation_text": "The committee recommends that he was appoint."
+        },
+        {
+          "id": "b",
+          "learning_text": "The committee recommends that he be appointed.",
+          "translation_text": "The committee recommends that he be appointed."
+        },
+        {
+          "id": "c",
+          "learning_text": "The committee recommends that he is appointed yesterday.",
+          "translation_text": "The committee recommends that he is appointed yesterday."
+        },
+        {
+          "id": "d",
+          "learning_text": "The committee recommends that he being appointed.",
+          "translation_text": "The committee recommends that he being appointed."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The mandative subjunctive uses the base form be after recommend that.",
+      "explanation_translation": "The mandative subjunctive uses the base form be after recommend that."
+    },
+    {
+      "question_id": "u36-en-en-w-062",
+      "source_lesson_id": "a-stance-reporting-verbs",
+      "learning_objective_id": "u36-a-stance-reporting-verbs-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “acknowledge” mean in academic argument?",
+      "prompt_translation": "What does “acknowledge” mean in academic argument?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To make a prediction without evidence",
+          "translation_text": "To make a prediction without evidence"
+        },
+        {
+          "id": "b",
+          "learning_text": "To change a quotation",
+          "translation_text": "To change a quotation"
+        },
+        {
+          "id": "c",
+          "learning_text": "To recognise or admit a point",
+          "translation_text": "To recognise or admit a point"
+        },
+        {
+          "id": "d",
+          "learning_text": "To erase a source",
+          "translation_text": "To erase a source"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Acknowledge means recognise or admit that something exists or is valid.",
+      "explanation_translation": "Acknowledge means recognise or admit that something exists or is valid."
+    },
+    {
+      "question_id": "u36-en-en-k-063",
+      "source_lesson_id": "a-lexical-precision-colligation",
+      "learning_objective_id": "u36-a-lexical-precision-colligation-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which word best completes the formal collocation: “draw a ___ from the findings”?",
+      "prompt_translation": "Which word best completes the formal collocation: “draw a ___ from the findings”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "decisioning",
+          "translation_text": "decisioning"
+        },
+        {
+          "id": "b",
+          "learning_text": "resulted",
+          "translation_text": "resulted"
+        },
+        {
+          "id": "c",
+          "learning_text": "proofing",
+          "translation_text": "proofing"
+        },
+        {
+          "id": "d",
+          "learning_text": "conclusion",
+          "translation_text": "conclusion"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Draw a conclusion is a conventional collocation meaning to infer a result from evidence.",
+      "explanation_translation": "Draw a conclusion is a conventional collocation meaning to infer a result from evidence."
     }
   ]
 }
