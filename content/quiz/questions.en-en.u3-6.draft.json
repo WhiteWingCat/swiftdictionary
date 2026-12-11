@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "en",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English-English draft pack: 93 original questions total, including 24 added in expansion batch 03 (12 knowledge, 12 word-definition across the full pack), aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English-English draft pack: 94 original questions total (49 knowledge, 45 word-definition), including 25 added in expansion batch 03. Aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-en-k-001",
@@ -2353,7 +2353,7 @@
       "explanation_translation": "Draw a conclusion is a conventional collocation meaning to infer a result from evidence."
     },
     {
-      "question_id": "u36-en-en-k-064",
+      "question_id": "u36-en-en-k-071",
       "source_lesson_id": "b-greetings-polite-expressions",
       "learning_objective_id": "greetings-and-politeness",
       "difficulty": "beginner",
@@ -2387,7 +2387,7 @@
       "explanation_translation": "A natural response to thanks is “You're welcome.”"
     },
     {
-      "question_id": "u36-en-en-k-064",
+      "question_id": "u36-en-en-k-072",
       "source_lesson_id": "b-places-getting-around",
       "learning_objective_id": "places-and-directions",
       "difficulty": "beginner",
@@ -2421,7 +2421,7 @@
       "explanation_translation": "“Opposite” means facing or across from a place."
     },
     {
-      "question_id": "u36-en-en-k-065",
+      "question_id": "u36-en-en-k-073",
       "source_lesson_id": "b-sentence",
       "learning_objective_id": "basic-sentence-structure",
       "difficulty": "beginner",
@@ -2455,7 +2455,7 @@
       "explanation_translation": "A basic affirmative clause commonly places the subject before the verb and the object after it."
     },
     {
-      "question_id": "u36-en-en-k-065",
+      "question_id": "u36-en-en-k-074",
       "source_lesson_id": "b-present",
       "learning_objective_id": "present-simple-routines",
       "difficulty": "beginner",
@@ -2489,7 +2489,7 @@
       "explanation_translation": "With a third-person singular subject, the present simple verb normally takes -s or -es."
     },
     {
-      "question_id": "u36-en-en-k-066",
+      "question_id": "u36-en-en-k-075",
       "source_lesson_id": "b-possessives-pronouns",
       "learning_objective_id": "u36-b-possessives-pronouns-core",
       "difficulty": "beginner",
@@ -2523,7 +2523,7 @@
       "explanation_translation": "A possessive pronoun such as “mine” stands alone and does not come before a noun."
     },
     {
-      "question_id": "u36-en-en-k-066",
+      "question_id": "u36-en-en-k-076",
       "source_lesson_id": "b-there-is-are",
       "learning_objective_id": "u36-b-there-is-are-core",
       "difficulty": "beginner",
@@ -2557,7 +2557,7 @@
       "explanation_translation": "Use “there are” with plural countable nouns such as “three chairs”."
     },
     {
-      "question_id": "u36-en-en-k-067",
+      "question_id": "u36-en-en-k-077",
       "source_lesson_id": "i-collocations",
       "learning_objective_id": "natural-collocations",
       "difficulty": "intermediate",
@@ -2591,7 +2591,7 @@
       "explanation_translation": "The conventional collocation is “make a decision”."
     },
     {
-      "question_id": "u36-en-en-k-067",
+      "question_id": "u36-en-en-k-078",
       "source_lesson_id": "i-phrasal",
       "learning_objective_id": "phrasal-verbs-in-context",
       "difficulty": "intermediate",
@@ -2625,7 +2625,7 @@
       "explanation_translation": "“Put off” means to postpone something until a later time."
     },
     {
-      "question_id": "u36-en-en-k-068",
+      "question_id": "u36-en-en-k-079",
       "source_lesson_id": "i-conditionals",
       "learning_objective_id": "conditional-meaning-and-forms",
       "difficulty": "intermediate",
@@ -2659,7 +2659,7 @@
       "explanation_translation": "The second conditional uses a past-form condition and “would” plus the base verb for an unreal or unlikely present situation."
     },
     {
-      "question_id": "u36-en-en-k-068",
+      "question_id": "u36-en-en-k-080",
       "source_lesson_id": "i-word-families",
       "learning_objective_id": "word-formation-and-confusable-forms",
       "difficulty": "intermediate",
@@ -2693,7 +2693,7 @@
       "explanation_translation": "“Affect” is normally the verb meaning to influence; “effect” is usually a noun meaning a result."
     },
     {
-      "question_id": "u36-en-en-k-069",
+      "question_id": "u36-en-en-k-081",
       "source_lesson_id": "i-passive-voice",
       "learning_objective_id": "passive-voice-forms",
       "difficulty": "intermediate",
@@ -2727,7 +2727,7 @@
       "explanation_translation": "The present perfect passive is formed with “has/have been” plus a past participle."
     },
     {
-      "question_id": "u36-en-en-k-069",
+      "question_id": "u36-en-en-k-082",
       "source_lesson_id": "a-reported-speech",
       "learning_objective_id": "reported-speech-accuracy",
       "difficulty": "advanced",
@@ -2761,7 +2761,7 @@
       "explanation_translation": "Reported questions use statement word order and usually backshift the tense when the reporting verb is past."
     },
     {
-      "question_id": "u36-en-en-k-070",
+      "question_id": "u36-en-en-k-083",
       "source_lesson_id": "a-idioms",
       "learning_objective_id": "figurative-idioms",
       "difficulty": "advanced",
@@ -2795,7 +2795,7 @@
       "explanation_translation": "“A long shot” describes something unlikely to succeed, though it is still possible."
     },
     {
-      "question_id": "u36-en-en-w-070",
+      "question_id": "u36-en-en-w-077",
       "source_lesson_id": "b-greetings-polite-expressions",
       "learning_objective_id": "greetings-and-politeness",
       "difficulty": "beginner",
@@ -2829,7 +2829,7 @@
       "explanation_translation": "To apologise is to express regret for an action or mistake."
     },
     {
-      "question_id": "u36-en-en-w-071",
+      "question_id": "u36-en-en-w-078",
       "source_lesson_id": "b-places-getting-around",
       "learning_objective_id": "places-and-directions",
       "difficulty": "beginner",
@@ -2863,7 +2863,7 @@
       "explanation_translation": "A road junction is a point where two or more roads meet or cross."
     },
     {
-      "question_id": "u36-en-en-w-071",
+      "question_id": "u36-en-en-w-079",
       "source_lesson_id": "b-countable-nouns",
       "learning_objective_id": "countable-and-uncountable",
       "difficulty": "beginner",
@@ -2897,7 +2897,7 @@
       "explanation_translation": "“Furniture” is an uncountable noun for movable items used in a room or building."
     },
     {
-      "question_id": "u36-en-en-w-072",
+      "question_id": "u36-en-en-w-080",
       "source_lesson_id": "b-adjectives-adverbs",
       "learning_objective_id": "u36-b-adjectives-adverbs-core",
       "difficulty": "beginner",
@@ -2931,7 +2931,7 @@
       "explanation_translation": "“Carefully” is an adverb describing how an action is performed."
     },
     {
-      "question_id": "u36-en-en-w-072",
+      "question_id": "u36-en-en-w-081",
       "source_lesson_id": "i-collocations",
       "learning_objective_id": "natural-collocations",
       "difficulty": "intermediate",
@@ -2965,7 +2965,7 @@
       "explanation_translation": "To take responsibility is to accept accountability for an action, duty or result."
     },
     {
-      "question_id": "u36-en-en-w-073",
+      "question_id": "u36-en-en-w-082",
       "source_lesson_id": "i-phrasal",
       "learning_objective_id": "phrasal-verbs-in-context",
       "difficulty": "intermediate",
@@ -2999,7 +2999,7 @@
       "explanation_translation": "“Look after” means to care for a person, animal or thing."
     },
     {
-      "question_id": "u36-en-en-w-073",
+      "question_id": "u36-en-en-w-083",
       "source_lesson_id": "i-perfect",
       "learning_objective_id": "perfect-aspect",
       "difficulty": "intermediate",
@@ -3033,7 +3033,7 @@
       "explanation_translation": "A reference point is the time against which an event or situation is considered."
     },
     {
-      "question_id": "u36-en-en-w-074",
+      "question_id": "u36-en-en-w-084",
       "source_lesson_id": "i-word-families",
       "learning_objective_id": "word-formation-and-confusable-forms",
       "difficulty": "intermediate",
@@ -3067,7 +3067,7 @@
       "explanation_translation": "A suffix is an affix placed after a word or root, often changing its form or meaning."
     },
     {
-      "question_id": "u36-en-en-w-074",
+      "question_id": "u36-en-en-w-085",
       "source_lesson_id": "a-hedging",
       "learning_objective_id": "qualified-academic-claims",
       "difficulty": "advanced",
@@ -3101,7 +3101,7 @@
       "explanation_translation": "A tentative conclusion is cautious and may change if further evidence emerges."
     },
     {
-      "question_id": "u36-en-en-w-075",
+      "question_id": "u36-en-en-w-086",
       "source_lesson_id": "a-inversion",
       "learning_objective_id": "formal-inversion",
       "difficulty": "advanced",
@@ -3135,7 +3135,7 @@
       "explanation_translation": "Inversion changes the usual subject–auxiliary order, often for emphasis or formality."
     },
     {
-      "question_id": "u36-en-en-w-075",
+      "question_id": "u36-en-en-w-087",
       "source_lesson_id": "a-mixed-conditionals",
       "learning_objective_id": "mixed-conditional-meaning",
       "difficulty": "advanced",
@@ -3169,7 +3169,7 @@
       "explanation_translation": "Mixed conditionals combine time references, such as an unreal past condition with a present result."
     },
     {
-      "question_id": "u36-en-en-w-076",
+      "question_id": "u36-en-en-w-088",
       "source_lesson_id": "a-near-synonyms",
       "learning_objective_id": "precise-word-choice",
       "difficulty": "advanced",
