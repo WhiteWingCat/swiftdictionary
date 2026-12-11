@@ -12,7 +12,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "u3.6.0-phase2-p6",
+    en: "u3.6.0-phase2-p7",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
@@ -20,8 +20,8 @@
   const assets = Object.freeze({
     dictionary: Object.freeze({
       en: Object.freeze([
-        "data/languages/english-dictionary.js?v=3.0.0",
-        "data/english-expansion.js?v=2.9.0-u1",
+        "data/languages/english-dictionary.js?v=3.0.1",
+        "data/english-expansion.js?v=2.9.0-u2",
         "data/english-expansion-u3-6-batch-01.js?v=3.6.0-p2",
         "data/english-expansion-u3-6-batch-02.js?v=3.6.0-p2",
         "data/english-expansion-u3-6-batch-03.js?v=3.6.0-p2",
@@ -121,7 +121,7 @@
     if (translationCode !== "ms" || code === "ms") return [];
     if (feature === "dictionary") {
       const sources = [
-        "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1",
+        "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2",
         "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
       ];
       if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5");
