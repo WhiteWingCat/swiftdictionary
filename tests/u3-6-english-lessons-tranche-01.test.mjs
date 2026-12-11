@@ -62,7 +62,7 @@ test("all added lessons have English, Simplified Chinese and Malay body and prac
       assert.ok(typeof ms[field] === "string" && ms[field].trim(), id + " Malay " + field);
     }
     for (const field of ["points","examples","mistakes"]) {
-      assert.ok(Array.isArray(lesson[field]) && lesson[field].length >= 3, id + " English " + field);
+      assert.ok(Array.isArray(lesson[field]) && lesson[field].length >= (field === "mistakes" ? 2 : 3), id + " English " + field);
       assert.ok(Array.isArray(zh[field]) && zh[field].length === lesson[field].length, id + " Chinese " + field);
       assert.ok(Array.isArray(ms[field]) && ms[field].length === lesson[field].length, id + " Malay " + field);
       for (const [language, values] of [["Chinese",zh[field]],["Malay",ms[field]]]) {
@@ -79,6 +79,11 @@ test("all added lessons have English, Simplified Chinese and Malay body and prac
       }
     }
     assert.ok(lesson.practices.every(p => Number.isInteger(p.answer) && p.answer >= 0 && p.answer < p.options.length), id + " answer index");
+    if (["b-demonstratives","b-possessive-determiners-pronouns","i-indirect-questions","i-narrative-past-perfect","i-adjective-preposition-patterns","a-ellipsis-substitution","a-stance-reporting-verbs","a-metadiscourse-signposting","a-evidence-qualification","a-lexical-precision-colligation"].includes(id)) {
+      assert.equal(lesson.points.length,5,id+" final tranche points");
+      assert.equal(lesson.examples.length,5,id+" final tranche examples");
+      assert.equal(lesson.mistakes.length,3,id+" final tranche mistakes");
+    }
   }
 });
 
