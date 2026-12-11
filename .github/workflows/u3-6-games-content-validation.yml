@@ -48,6 +48,7 @@ jobs:
       - name: Check Flashcards runtime and validator syntax
         run: |
           node --check flashcards.js
+          node --check games.js
           node --check scripts/flashcards/validate-english-u3-6-phrases.mjs
           node --check scripts/educationtile/audit-english-u3-6.mjs
       - name: Validate English Flashcard phrase drafts
@@ -55,4 +56,4 @@ jobs:
       - name: Audit approved English EducationTile banks and variant drafts
         run: node scripts/educationtile/audit-english-u3-6.mjs
       - name: Run focused U3.6 Games content tests
-        run: node --test tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs
+        run: node --test tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs tests/u3-3-games-runtime.test.cjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs
