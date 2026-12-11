@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "en",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English-English draft pack: 69 original questions total, including 57 added in expansion batch 02 (36 knowledge, 33 word-definition across the full pack), aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English-English draft pack: 93 original questions total, including 24 added in expansion batch 03 (12 knowledge, 12 word-definition across the full pack), aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-en-k-001",
@@ -2351,6 +2351,856 @@
       "correct_option_id": "d",
       "explanation_learning": "Draw a conclusion is a conventional collocation meaning to infer a result from evidence.",
       "explanation_translation": "Draw a conclusion is a conventional collocation meaning to infer a result from evidence."
+    },
+    {
+      "question_id": "u36-en-en-k-064",
+      "source_lesson_id": "b-greetings-polite-expressions",
+      "learning_objective_id": "greetings-and-politeness",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which reply is most appropriate after someone says “Thank you for your help”?",
+      "prompt_translation": "Which reply is most appropriate after someone says “Thank you for your help”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "You're welcome.",
+          "translation_text": "You're welcome."
+        },
+        {
+          "id": "b",
+          "learning_text": "You are thanked.",
+          "translation_text": "You are thanked."
+        },
+        {
+          "id": "c",
+          "learning_text": "Never mind you.",
+          "translation_text": "Never mind you."
+        },
+        {
+          "id": "d",
+          "learning_text": "I thank.",
+          "translation_text": "I thank."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A natural response to thanks is “You're welcome.”",
+      "explanation_translation": "A natural response to thanks is “You're welcome.”"
+    },
+    {
+      "question_id": "u36-en-en-k-064",
+      "source_lesson_id": "b-places-getting-around",
+      "learning_objective_id": "places-and-directions",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "The library is opposite the bank. Where is the library?",
+      "prompt_translation": "The library is opposite the bank. Where is the library?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Across from the bank",
+          "translation_text": "Across from the bank"
+        },
+        {
+          "id": "b",
+          "learning_text": "Inside the bank",
+          "translation_text": "Inside the bank"
+        },
+        {
+          "id": "c",
+          "learning_text": "Behind the bank",
+          "translation_text": "Behind the bank"
+        },
+        {
+          "id": "d",
+          "learning_text": "Far above the bank",
+          "translation_text": "Far above the bank"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Opposite” means facing or across from a place.",
+      "explanation_translation": "“Opposite” means facing or across from a place."
+    },
+    {
+      "question_id": "u36-en-en-k-065",
+      "source_lesson_id": "b-sentence",
+      "learning_objective_id": "basic-sentence-structure",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence follows the usual subject–verb–object order?",
+      "prompt_translation": "Which sentence follows the usual subject–verb–object order?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The chef prepared dinner.",
+          "translation_text": "The chef prepared dinner."
+        },
+        {
+          "id": "b",
+          "learning_text": "Prepared the chef dinner.",
+          "translation_text": "Prepared the chef dinner."
+        },
+        {
+          "id": "c",
+          "learning_text": "Dinner the chef prepareds.",
+          "translation_text": "Dinner the chef prepareds."
+        },
+        {
+          "id": "d",
+          "learning_text": "The dinner prepared chef.",
+          "translation_text": "The dinner prepared chef."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A basic affirmative clause commonly places the subject before the verb and the object after it.",
+      "explanation_translation": "A basic affirmative clause commonly places the subject before the verb and the object after it."
+    },
+    {
+      "question_id": "u36-en-en-k-065",
+      "source_lesson_id": "b-present",
+      "learning_objective_id": "present-simple-routines",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct present simple form: “My brother ___ to work by train.”",
+      "prompt_translation": "Choose the correct present simple form: “My brother ___ to work by train.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "go",
+          "translation_text": "go"
+        },
+        {
+          "id": "b",
+          "learning_text": "goes",
+          "translation_text": "goes"
+        },
+        {
+          "id": "c",
+          "learning_text": "going",
+          "translation_text": "going"
+        },
+        {
+          "id": "d",
+          "learning_text": "is go",
+          "translation_text": "is go"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "With a third-person singular subject, the present simple verb normally takes -s or -es.",
+      "explanation_translation": "With a third-person singular subject, the present simple verb normally takes -s or -es."
+    },
+    {
+      "question_id": "u36-en-en-k-066",
+      "source_lesson_id": "b-possessives-pronouns",
+      "learning_objective_id": "u36-b-possessives-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct possessive pronoun: “That blue bag is ___.”",
+      "prompt_translation": "Choose the correct possessive pronoun: “That blue bag is ___.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "my",
+          "translation_text": "my"
+        },
+        {
+          "id": "b",
+          "learning_text": "mine",
+          "translation_text": "mine"
+        },
+        {
+          "id": "c",
+          "learning_text": "me",
+          "translation_text": "me"
+        },
+        {
+          "id": "d",
+          "learning_text": "I",
+          "translation_text": "I"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A possessive pronoun such as “mine” stands alone and does not come before a noun.",
+      "explanation_translation": "A possessive pronoun such as “mine” stands alone and does not come before a noun."
+    },
+    {
+      "question_id": "u36-en-en-k-066",
+      "source_lesson_id": "b-there-is-are",
+      "learning_objective_id": "u36-b-there-is-are-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence correctly describes three chairs in the room?",
+      "prompt_translation": "Which sentence correctly describes three chairs in the room?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "There is three chairs in the room.",
+          "translation_text": "There is three chairs in the room."
+        },
+        {
+          "id": "b",
+          "learning_text": "There are three chairs in the room.",
+          "translation_text": "There are three chairs in the room."
+        },
+        {
+          "id": "c",
+          "learning_text": "There be three chairs in the room.",
+          "translation_text": "There be three chairs in the room."
+        },
+        {
+          "id": "d",
+          "learning_text": "There has three chairs in the room.",
+          "translation_text": "There has three chairs in the room."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Use “there are” with plural countable nouns such as “three chairs”.",
+      "explanation_translation": "Use “there are” with plural countable nouns such as “three chairs”."
+    },
+    {
+      "question_id": "u36-en-en-k-067",
+      "source_lesson_id": "i-collocations",
+      "learning_objective_id": "natural-collocations",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the natural collocation: “Please ___ a decision before Friday.”",
+      "prompt_translation": "Choose the natural collocation: “Please ___ a decision before Friday.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make",
+          "translation_text": "make"
+        },
+        {
+          "id": "b",
+          "learning_text": "do",
+          "translation_text": "do"
+        },
+        {
+          "id": "c",
+          "learning_text": "build",
+          "translation_text": "build"
+        },
+        {
+          "id": "d",
+          "learning_text": "perform",
+          "translation_text": "perform"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The conventional collocation is “make a decision”.",
+      "explanation_translation": "The conventional collocation is “make a decision”."
+    },
+    {
+      "question_id": "u36-en-en-k-067",
+      "source_lesson_id": "i-phrasal",
+      "learning_objective_id": "phrasal-verbs-in-context",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "If a meeting is put off, what happens to it?",
+      "prompt_translation": "If a meeting is put off, what happens to it?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "It is postponed.",
+          "translation_text": "It is postponed."
+        },
+        {
+          "id": "b",
+          "learning_text": "It is cancelled permanently.",
+          "translation_text": "It is cancelled permanently."
+        },
+        {
+          "id": "c",
+          "learning_text": "It starts early.",
+          "translation_text": "It starts early."
+        },
+        {
+          "id": "d",
+          "learning_text": "It is recorded.",
+          "translation_text": "It is recorded."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Put off” means to postpone something until a later time.",
+      "explanation_translation": "“Put off” means to postpone something until a later time."
+    },
+    {
+      "question_id": "u36-en-en-k-068",
+      "source_lesson_id": "i-conditionals",
+      "learning_objective_id": "conditional-meaning-and-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct form: “If I had more time, I ___ another language.”",
+      "prompt_translation": "Choose the correct form: “If I had more time, I ___ another language.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "learn",
+          "translation_text": "learn"
+        },
+        {
+          "id": "b",
+          "learning_text": "will learn",
+          "translation_text": "will learn"
+        },
+        {
+          "id": "c",
+          "learning_text": "would learn",
+          "translation_text": "would learn"
+        },
+        {
+          "id": "d",
+          "learning_text": "would have learn",
+          "translation_text": "would have learn"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "The second conditional uses a past-form condition and “would” plus the base verb for an unreal or unlikely present situation.",
+      "explanation_translation": "The second conditional uses a past-form condition and “would” plus the base verb for an unreal or unlikely present situation."
+    },
+    {
+      "question_id": "u36-en-en-k-068",
+      "source_lesson_id": "i-word-families",
+      "learning_objective_id": "word-formation-and-confusable-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which word correctly completes the sentence: “The new evidence may ___ the outcome”?",
+      "prompt_translation": "Which word correctly completes the sentence: “The new evidence may ___ the outcome”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "effect",
+          "translation_text": "effect"
+        },
+        {
+          "id": "b",
+          "learning_text": "affect",
+          "translation_text": "affect"
+        },
+        {
+          "id": "c",
+          "learning_text": "effective",
+          "translation_text": "effective"
+        },
+        {
+          "id": "d",
+          "learning_text": "affection",
+          "translation_text": "affection"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "“Affect” is normally the verb meaning to influence; “effect” is usually a noun meaning a result.",
+      "explanation_translation": "“Affect” is normally the verb meaning to influence; “effect” is usually a noun meaning a result."
+    },
+    {
+      "question_id": "u36-en-en-k-069",
+      "source_lesson_id": "i-passive-voice",
+      "learning_objective_id": "passive-voice-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct present perfect passive sentence.",
+      "prompt_translation": "Choose the correct present perfect passive sentence.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The forms have submitted.",
+          "translation_text": "The forms have submitted."
+        },
+        {
+          "id": "b",
+          "learning_text": "The forms have been submitted.",
+          "translation_text": "The forms have been submitted."
+        },
+        {
+          "id": "c",
+          "learning_text": "The forms has been submitting.",
+          "translation_text": "The forms has been submitting."
+        },
+        {
+          "id": "d",
+          "learning_text": "The forms were been submitted.",
+          "translation_text": "The forms were been submitted."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The present perfect passive is formed with “has/have been” plus a past participle.",
+      "explanation_translation": "The present perfect passive is formed with “has/have been” plus a past participle."
+    },
+    {
+      "question_id": "u36-en-en-k-069",
+      "source_lesson_id": "a-reported-speech",
+      "learning_objective_id": "reported-speech-accuracy",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct reported question: “Where does Nina work?”",
+      "prompt_translation": "Choose the correct reported question: “Where does Nina work?”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "He asked where did Nina work.",
+          "translation_text": "He asked where did Nina work."
+        },
+        {
+          "id": "b",
+          "learning_text": "He asked where Nina worked.",
+          "translation_text": "He asked where Nina worked."
+        },
+        {
+          "id": "c",
+          "learning_text": "He asked where does Nina work.",
+          "translation_text": "He asked where does Nina work."
+        },
+        {
+          "id": "d",
+          "learning_text": "He asked where was Nina working?",
+          "translation_text": "He asked where was Nina working?"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Reported questions use statement word order and usually backshift the tense when the reporting verb is past.",
+      "explanation_translation": "Reported questions use statement word order and usually backshift the tense when the reporting verb is past."
+    },
+    {
+      "question_id": "u36-en-en-k-070",
+      "source_lesson_id": "a-idioms",
+      "learning_objective_id": "figurative-idioms",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "If a proposal is “a long shot”, how likely is it to succeed?",
+      "prompt_translation": "If a proposal is “a long shot”, how likely is it to succeed?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "It is almost certain.",
+          "translation_text": "It is almost certain."
+        },
+        {
+          "id": "b",
+          "learning_text": "It has a low chance of success.",
+          "translation_text": "It has a low chance of success."
+        },
+        {
+          "id": "c",
+          "learning_text": "It has already succeeded.",
+          "translation_text": "It has already succeeded."
+        },
+        {
+          "id": "d",
+          "learning_text": "It requires very little effort.",
+          "translation_text": "It requires very little effort."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "“A long shot” describes something unlikely to succeed, though it is still possible.",
+      "explanation_translation": "“A long shot” describes something unlikely to succeed, though it is still possible."
+    },
+    {
+      "question_id": "u36-en-en-w-070",
+      "source_lesson_id": "b-greetings-polite-expressions",
+      "learning_objective_id": "greetings-and-politeness",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “apologise” mean?",
+      "prompt_translation": "What does “apologise” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To say you are sorry for something",
+          "translation_text": "To say you are sorry for something"
+        },
+        {
+          "id": "b",
+          "learning_text": "To welcome a visitor",
+          "translation_text": "To welcome a visitor"
+        },
+        {
+          "id": "c",
+          "learning_text": "To ask for directions",
+          "translation_text": "To ask for directions"
+        },
+        {
+          "id": "d",
+          "learning_text": "To offer a reward",
+          "translation_text": "To offer a reward"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To apologise is to express regret for an action or mistake.",
+      "explanation_translation": "To apologise is to express regret for an action or mistake."
+    },
+    {
+      "question_id": "u36-en-en-w-071",
+      "source_lesson_id": "b-places-getting-around",
+      "learning_objective_id": "places-and-directions",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “junction” on a road?",
+      "prompt_translation": "What is a “junction” on a road?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A place where roads meet or cross",
+          "translation_text": "A place where roads meet or cross"
+        },
+        {
+          "id": "b",
+          "learning_text": "A covered place to wait for a bus",
+          "translation_text": "A covered place to wait for a bus"
+        },
+        {
+          "id": "c",
+          "learning_text": "A path for pedestrians only",
+          "translation_text": "A path for pedestrians only"
+        },
+        {
+          "id": "d",
+          "learning_text": "A sign showing a street name",
+          "translation_text": "A sign showing a street name"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A road junction is a point where two or more roads meet or cross.",
+      "explanation_translation": "A road junction is a point where two or more roads meet or cross."
+    },
+    {
+      "question_id": "u36-en-en-w-071",
+      "source_lesson_id": "b-countable-nouns",
+      "learning_objective_id": "countable-and-uncountable",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “furniture” refer to?",
+      "prompt_translation": "What does “furniture” refer to?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Movable items such as tables and chairs",
+          "translation_text": "Movable items such as tables and chairs"
+        },
+        {
+          "id": "b",
+          "learning_text": "Clothes worn outdoors",
+          "translation_text": "Clothes worn outdoors"
+        },
+        {
+          "id": "c",
+          "learning_text": "Food stored in a fridge",
+          "translation_text": "Food stored in a fridge"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tools used for gardening",
+          "translation_text": "Tools used for gardening"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Furniture” is an uncountable noun for movable items used in a room or building.",
+      "explanation_translation": "“Furniture” is an uncountable noun for movable items used in a room or building."
+    },
+    {
+      "question_id": "u36-en-en-w-072",
+      "source_lesson_id": "b-adjectives-adverbs",
+      "learning_objective_id": "u36-b-adjectives-adverbs-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “carefully” describe?",
+      "prompt_translation": "What does “carefully” describe?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The manner in which an action is done",
+          "translation_text": "The manner in which an action is done"
+        },
+        {
+          "id": "b",
+          "learning_text": "The colour of an object",
+          "translation_text": "The colour of an object"
+        },
+        {
+          "id": "c",
+          "learning_text": "The number of people",
+          "translation_text": "The number of people"
+        },
+        {
+          "id": "d",
+          "learning_text": "The ownership of an item",
+          "translation_text": "The ownership of an item"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Carefully” is an adverb describing how an action is performed.",
+      "explanation_translation": "“Carefully” is an adverb describing how an action is performed."
+    },
+    {
+      "question_id": "u36-en-en-w-072",
+      "source_lesson_id": "i-collocations",
+      "learning_objective_id": "natural-collocations",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “take responsibility” mean?",
+      "prompt_translation": "What does “take responsibility” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Accept that you are accountable for something",
+          "translation_text": "Accept that you are accountable for something"
+        },
+        {
+          "id": "b",
+          "learning_text": "Transfer a task to a stranger",
+          "translation_text": "Transfer a task to a stranger"
+        },
+        {
+          "id": "c",
+          "learning_text": "Avoid making a decision",
+          "translation_text": "Avoid making a decision"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ask someone else to pay",
+          "translation_text": "Ask someone else to pay"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To take responsibility is to accept accountability for an action, duty or result.",
+      "explanation_translation": "To take responsibility is to accept accountability for an action, duty or result."
+    },
+    {
+      "question_id": "u36-en-en-w-073",
+      "source_lesson_id": "i-phrasal",
+      "learning_objective_id": "phrasal-verbs-in-context",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “look after” mean?",
+      "prompt_translation": "What does “look after” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To take care of someone or something",
+          "translation_text": "To take care of someone or something"
+        },
+        {
+          "id": "b",
+          "learning_text": "To search for a missing item",
+          "translation_text": "To search for a missing item"
+        },
+        {
+          "id": "c",
+          "learning_text": "To examine something briefly",
+          "translation_text": "To examine something briefly"
+        },
+        {
+          "id": "d",
+          "learning_text": "To wait for an opportunity",
+          "translation_text": "To wait for an opportunity"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Look after” means to care for a person, animal or thing.",
+      "explanation_translation": "“Look after” means to care for a person, animal or thing."
+    },
+    {
+      "question_id": "u36-en-en-w-073",
+      "source_lesson_id": "i-perfect",
+      "learning_objective_id": "perfect-aspect",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "In grammar, what is a “reference point”?",
+      "prompt_translation": "In grammar, what is a “reference point”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A time from which another event is viewed",
+          "translation_text": "A time from which another event is viewed"
+        },
+        {
+          "id": "b",
+          "learning_text": "A list of irregular verbs",
+          "translation_text": "A list of irregular verbs"
+        },
+        {
+          "id": "c",
+          "learning_text": "The first word in a sentence",
+          "translation_text": "The first word in a sentence"
+        },
+        {
+          "id": "d",
+          "learning_text": "A phrase that gives a location",
+          "translation_text": "A phrase that gives a location"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A reference point is the time against which an event or situation is considered.",
+      "explanation_translation": "A reference point is the time against which an event or situation is considered."
+    },
+    {
+      "question_id": "u36-en-en-w-074",
+      "source_lesson_id": "i-word-families",
+      "learning_objective_id": "word-formation-and-confusable-forms",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “suffix”?",
+      "prompt_translation": "What is a “suffix”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A group of letters added to the end of a word",
+          "translation_text": "A group of letters added to the end of a word"
+        },
+        {
+          "id": "b",
+          "learning_text": "A group of letters added before a word",
+          "translation_text": "A group of letters added before a word"
+        },
+        {
+          "id": "c",
+          "learning_text": "A word with the opposite meaning",
+          "translation_text": "A word with the opposite meaning"
+        },
+        {
+          "id": "d",
+          "learning_text": "A shortened form of a sentence",
+          "translation_text": "A shortened form of a sentence"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A suffix is an affix placed after a word or root, often changing its form or meaning.",
+      "explanation_translation": "A suffix is an affix placed after a word or root, often changing its form or meaning."
+    },
+    {
+      "question_id": "u36-en-en-w-074",
+      "source_lesson_id": "a-hedging",
+      "learning_objective_id": "qualified-academic-claims",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “tentative” mean in an academic conclusion?",
+      "prompt_translation": "What does “tentative” mean in an academic conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Not yet certain or final",
+          "translation_text": "Not yet certain or final"
+        },
+        {
+          "id": "b",
+          "learning_text": "Supported by every possible source",
+          "translation_text": "Supported by every possible source"
+        },
+        {
+          "id": "c",
+          "learning_text": "Written without any evidence",
+          "translation_text": "Written without any evidence"
+        },
+        {
+          "id": "d",
+          "learning_text": "Unrelated to the research question",
+          "translation_text": "Unrelated to the research question"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A tentative conclusion is cautious and may change if further evidence emerges.",
+      "explanation_translation": "A tentative conclusion is cautious and may change if further evidence emerges."
+    },
+    {
+      "question_id": "u36-en-en-w-075",
+      "source_lesson_id": "a-inversion",
+      "learning_objective_id": "formal-inversion",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is “inversion” in formal English grammar?",
+      "prompt_translation": "What is “inversion” in formal English grammar?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A change from the usual word order",
+          "translation_text": "A change from the usual word order"
+        },
+        {
+          "id": "b",
+          "learning_text": "The removal of all auxiliary verbs",
+          "translation_text": "The removal of all auxiliary verbs"
+        },
+        {
+          "id": "c",
+          "learning_text": "The use of informal vocabulary",
+          "translation_text": "The use of informal vocabulary"
+        },
+        {
+          "id": "d",
+          "learning_text": "The repetition of a noun",
+          "translation_text": "The repetition of a noun"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Inversion changes the usual subject–auxiliary order, often for emphasis or formality.",
+      "explanation_translation": "Inversion changes the usual subject–auxiliary order, often for emphasis or formality."
+    },
+    {
+      "question_id": "u36-en-en-w-075",
+      "source_lesson_id": "a-mixed-conditionals",
+      "learning_objective_id": "mixed-conditional-meaning",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does a “mixed conditional” connect?",
+      "prompt_translation": "What does a “mixed conditional” connect?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A condition and result referring to different times",
+          "translation_text": "A condition and result referring to different times"
+        },
+        {
+          "id": "b",
+          "learning_text": "Two questions in one sentence",
+          "translation_text": "Two questions in one sentence"
+        },
+        {
+          "id": "c",
+          "learning_text": "A quotation and its source",
+          "translation_text": "A quotation and its source"
+        },
+        {
+          "id": "d",
+          "learning_text": "Two unrelated present facts",
+          "translation_text": "Two unrelated present facts"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Mixed conditionals combine time references, such as an unreal past condition with a present result.",
+      "explanation_translation": "Mixed conditionals combine time references, such as an unreal past condition with a present result."
+    },
+    {
+      "question_id": "u36-en-en-w-076",
+      "source_lesson_id": "a-near-synonyms",
+      "learning_objective_id": "precise-word-choice",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “ambiguous” mean?",
+      "prompt_translation": "What does “ambiguous” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Open to more than one interpretation",
+          "translation_text": "Open to more than one interpretation"
+        },
+        {
+          "id": "b",
+          "learning_text": "Extremely detailed and precise",
+          "translation_text": "Extremely detailed and precise"
+        },
+        {
+          "id": "c",
+          "learning_text": "Clearly supported by evidence",
+          "translation_text": "Clearly supported by evidence"
+        },
+        {
+          "id": "d",
+          "learning_text": "Too informal for conversation",
+          "translation_text": "Too informal for conversation"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "An ambiguous statement can have multiple possible meanings and may need clarification.",
+      "explanation_translation": "An ambiguous statement can have multiple possible meanings and may need clarification."
     }
   ]
 }
