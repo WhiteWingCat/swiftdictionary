@@ -54,3 +54,10 @@
 - Exact-head full Quiz database foundation workflow [#54779](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48753054779) **passed** on `16cf4d9c9da5221281de15bbf7cdf5f891dfd71e`. The quiz-db-foundation job passed all 15 steps. The local Supabase Auth/RPC integration job passed all 41 steps, including prerequisite and Quiz migrations in disposable local Supabase, authenticated Quiz RPC and Chromium Quiz lifecycle tests, signed-out Flashcards/Preferences, permanent Lessons allowance, Chinese Dictionary pinyin/category/course switching, Supabase security advisors, and service shutdown. No connected Staging or Production project was changed.
 - Updated `content/quiz/README.md` with the U3.6 bank totals, import boundary and release-review requirements.
 - No Supabase project was changed. No content SQL was generated or imported. No Staging preview, Production migration/write, PR, main merge or deployment.
+
+
+### Final inventory-note cleanup and exact-head verification
+
+- Clarified the pack metadata and README so totals are not confused with the 57 newly authored questions in batch 02: English→English has 69 U3.6 draft records total (57 added in batch 02); English→Malay has 75 total (57 added in batch 02). The 6 Malay-answer records are part of the existing 18-question English→Malay draft pack and remain blocked from import.
+- Latest application branch head after metadata-only cleanup: `a96e1358e5236c4a98e752718755baf1ef0f1075`. No question content, answer key, application code or database migration changed after the fully passing integration head `16cf4d9c9da5221281de15bbf7cdf5f891dfd71e`.
+- Latest exact-head draft validation [#50163](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48753650163) passed. Latest exact-head quiz-db-foundation job [#50211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48753650211) passed all 15 steps. Its local Supabase Auth/RPC integration job was still running after completing setup; the preceding exact application-content head passed all 41 steps in #54779.
