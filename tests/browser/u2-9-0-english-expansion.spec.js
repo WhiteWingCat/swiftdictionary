@@ -154,3 +154,38 @@ test("English Daily Learning applies Malay translations when the translation lan
   expect(translated.discoveryDefinition).toContain("Sangat teliti");
   expect(translated.discoveryPart).toBe("kata sifat");
 });
+
+test("English permanent Lessons loads Malay fields and practice support for legacy and expanded lessons", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    window.SWIFT_ACTIVE_COURSE = "en";
+    window.SWIFT_ACTIVE_TRANSLATION = "ms";
+    await window.SwiftDictionaryFeatureLoader.load("lessons");
+  });
+
+  const coverage = await page.evaluate(() => {
+    const catalogue = window.SWIFT_ENGLISH_LESSONS;
+    const records = window.SWIFT_LESSON_TRANSLATIONS_MS?.en || {};
+    const legacyPractice = window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons?.en || {};
+    const ids = ["b-question-forms-negatives", "i-passive-voice", "a-reported-speech"];
+    return {
+      lessonCount: Object.values(catalogue || {}).flat().length,
+      expanded: ids.map(id => ({
+        id,
+        title: records[id]?.title,
+        practiceCount: records[id]?.practices?.length,
+        prompt: records[id]?.practices?.[0]?.q
+      })),
+      legacyPracticeCount: legacyPractice["b-sentence"]?.length
+    };
+  });
+
+  expect(coverage.lessonCount).toBe(72);
+  expect(coverage.expanded).toEqual([
+    expect.objectContaining({ id: "b-question-forms-negatives", practiceCount: 5 }),
+    expect.objectContaining({ id: "i-passive-voice", practiceCount: 5 }),
+    expect.objectContaining({ id: "a-reported-speech", practiceCount: 5 })
+  ]);
+  expect(coverage.expanded.every(item => item.title && item.prompt)).toBeTruthy();
+  expect(coverage.legacyPracticeCount).toBeGreaterThan(0);
+});
