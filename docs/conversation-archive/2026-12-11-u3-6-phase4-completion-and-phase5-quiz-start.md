@@ -123,3 +123,13 @@
 - No new migration, SQL import, connected Staging/Production database access/write, PR, merge or deployment. Draft content remains unapproved.
 - Next: complete the exact-head reruns, then proceed to Flashcards and EducationTile on a separate feature branch. Quiz release approval remains a separate gate.
 
+
+## Exact-head Quiz verification completed — 2026-12-11
+
+- Final application head: `27b60c959388764c2fe670803e9ebd24dcdac8bf`.
+- Exact-head draft content validation [#48758938776](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48758938776) passed after fixing the punctuation-normalized duplicate relative-clause distractor.
+- Exact-head Quiz database foundation [#48758938775](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48758938775) passed both jobs: `quiz-db-foundation` **15/15** steps and local Supabase Auth/RPC integration **41/41** steps. Auth integration included authenticated Quiz RPC tests, authenticated Chromium Quiz runtime tests, signed-out Flashcards/Preferences browser regressions, Lessons allowance regression, Chinese Dictionary pinyin/category/course-switching tests, Supabase security advisors and disposable local service shutdown.
+- The six unsupported Malay-answer items have been replaced with supported English-answer knowledge questions. Final packs remain draft and not release-approved.
+- Quiz content/runtime work is now complete for the current U3.6 target. No connected Staging/Production database operation, SQL import, PR, main merge or deployment was performed.
+- Next work begins on English Flashcards/Recall and EducationTile, using the approved U3.6 Phase 1 criteria: expand/measure Flashcard runtime eligibility by mode/pair and improve reviewed Malay sentence examples without bypassing review; retain EducationTile's 240 approved questions per English pair unless the UK/US fairness/content audit identifies a real gap.
+
