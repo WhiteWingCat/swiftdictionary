@@ -419,185 +419,185 @@
       "source_lesson_id": "b-basic-connectors",
       "learning_objective_id": "u36-b-basic-connectors-core",
       "difficulty": "beginner",
-      "question_type": "malay_translation",
-      "answer_language_code": "ms",
-      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “Please wait here.”",
-      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “Please wait here.”",
+      "question_type": "knowledge",
+      "answer_language_code": "en",
+      "prompt_learning": "Which connector best completes the sentence: “We stayed inside ___ the storm passed.”",
+      "prompt_translation": "Kata hubung manakah paling sesuai untuk melengkapkan ayat: “Kami menunggu di dalam ___ ribut itu reda.”",
       "options": [
         {
           "id": "a",
-          "learning_text": "Please wait here.",
-          "translation_text": "Sila tunggu di sini."
+          "learning_text": "until",
+          "translation_text": "sehingga"
         },
         {
           "id": "b",
-          "learning_text": "Please wait there.",
-          "translation_text": "Sila menunggu di sana."
+          "learning_text": "because",
+          "translation_text": "kerana"
         },
         {
           "id": "c",
-          "learning_text": "Please wait yesterday.",
-          "translation_text": "Tolong tunggu semalam."
+          "learning_text": "although",
+          "translation_text": "walaupun"
         },
         {
           "id": "d",
-          "learning_text": "Please be waited here.",
-          "translation_text": "Sila ditunggu di sini."
+          "learning_text": "unless",
+          "translation_text": "melainkan"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "“Sila tunggu di sini” is a natural polite instruction in Malaysian Standard Malay.",
-      "explanation_translation": "“Sila tunggu di sini” ialah arahan sopan yang semula jadi dalam Bahasa Melayu standard Malaysia."
+      "explanation_learning": "“Until” marks the endpoint of the period spent inside: the group stayed there up to the time the storm passed.",
+      "explanation_translation": "“Until” menandakan titik akhir tempoh mereka berada di dalam, iaitu sehingga ribut itu reda."
     },
     {
       "question_id": "u36-en-ms-t-002",
       "source_lesson_id": "b-modal-can-could",
       "learning_objective_id": "u36-b-modal-can-could-core",
       "difficulty": "beginner",
-      "question_type": "malay_translation",
-      "answer_language_code": "ms",
-      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “Could you help me?”",
-      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “Could you help me?”",
+      "question_type": "knowledge",
+      "answer_language_code": "en",
+      "prompt_learning": "In a polite conversation, what is the speaker doing by asking, “Could you help me?”",
+      "prompt_translation": "Dalam perbualan yang sopan, apakah tujuan penutur apabila bertanya, “Could you help me?”",
       "options": [
         {
           "id": "a",
-          "learning_text": "Could you help me?",
-          "translation_text": "Bolehkah anda membantu saya?"
+          "learning_text": "Making a polite request for assistance",
+          "translation_text": "Membuat permintaan bantuan secara sopan"
         },
         {
           "id": "b",
-          "learning_text": "You can help me yesterday?",
-          "translation_text": "Anda boleh membantu saya semalam?"
+          "learning_text": "Offering assistance to the listener",
+          "translation_text": "Menawarkan bantuan kepada pendengar"
         },
         {
           "id": "c",
-          "learning_text": "You can help me.",
-          "translation_text": "Membantu saya anda boleh."
+          "learning_text": "Asking permission to leave",
+          "translation_text": "Meminta izin untuk beredar"
         },
         {
           "id": "d",
-          "learning_text": "Can I help you?",
-          "translation_text": "Boleh saya membantu anda?"
+          "learning_text": "Describing a past ability",
+          "translation_text": "Menerangkan kebolehan pada masa lalu"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "“Bolehkah anda membantu saya?” preserves the polite request and the direction of the action.",
-      "explanation_translation": "“Bolehkah anda membantu saya?” mengekalkan permintaan yang sopan dan arah tindakan yang betul."
+      "explanation_learning": "The speaker is politely asking the listener to provide help; the sentence is a request, not an offer.",
+      "explanation_translation": "Penutur meminta pendengar memberikan bantuan secara sopan; ayat ini ialah permintaan, bukannya tawaran."
     },
     {
       "question_id": "u36-en-ms-t-003",
       "source_lesson_id": "i-relative-clauses",
       "learning_objective_id": "u36-i-relative-clauses-core",
       "difficulty": "intermediate",
-      "question_type": "malay_translation",
-      "answer_language_code": "ms",
-      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “The colleague who called yesterday will join us.”",
-      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “The colleague who called yesterday will join us.”",
+      "question_type": "knowledge",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence uses a defining relative clause correctly?",
+      "prompt_translation": "Ayat manakah menggunakan klausa relatif penentu dengan betul?",
       "options": [
         {
           "id": "a",
           "learning_text": "The colleague who called yesterday will join us.",
-          "translation_text": "Rakan sekerja yang menelefon semalam akan menyertai kita."
+          "translation_text": "Rakan sekerja yang menelefon semalam akan menyertai kami."
         },
         {
           "id": "b",
-          "learning_text": "The colleague called us yesterday will join.",
-          "translation_text": "Rakan sekerja menelefon kita semalam akan menyertai."
+          "learning_text": "The colleague, who called yesterday, will join us.",
+          "translation_text": "Rakan sekerja itu, yang menelefon semalam, akan menyertai kami."
         },
         {
           "id": "c",
-          "learning_text": "The colleague who will join us called tomorrow.",
-          "translation_text": "Rakan sekerja yang akan menyertai kita menelefon esok."
+          "learning_text": "The colleague called who yesterday will join us.",
+          "translation_text": "Rakan sekerja menelefon siapa semalam akan menyertai kami."
         },
         {
           "id": "d",
-          "learning_text": "We will call the colleague who joined yesterday.",
-          "translation_text": "Kita akan menelefon rakan sekerja yang menyertai semalam."
+          "learning_text": "The colleague who yesterday calling will join us.",
+          "translation_text": "Rakan sekerja yang semalam sedang menelefon akan menyertai kami."
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "The relative clause identifies the colleague, and the future verb phrase is retained.",
-      "explanation_translation": "Klausa relatif mengenal pasti rakan sekerja tersebut dan frasa kata kerja masa hadapan dikekalkan."
+      "explanation_learning": "The clause “who called yesterday” identifies which colleague is meant, so it is defining and has no separating commas.",
+      "explanation_translation": "Klausa “who called yesterday” mengenal pasti rakan sekerja yang dimaksudkan, maka klausa itu bersifat penentu dan tidak dipisahkan dengan koma."
     },
     {
       "question_id": "u36-en-ms-t-004",
       "source_lesson_id": "i-past-perfect",
       "learning_objective_id": "u36-i-past-perfect-core",
       "difficulty": "intermediate",
-      "question_type": "malay_translation",
-      "answer_language_code": "ms",
-      "prompt_learning": "Choose the most accurate Malaysian Standard Malay translation of “They had left before the rain began.”",
-      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling tepat bagi “They had left before the rain began.”",
+      "question_type": "knowledge",
+      "answer_language_code": "en",
+      "prompt_learning": "In “They had left before the rain began,” which event occurred first?",
+      "prompt_translation": "Dalam ayat “They had left before the rain began,” peristiwa manakah berlaku terlebih dahulu?",
       "options": [
         {
           "id": "a",
-          "learning_text": "They had left before the rain began.",
-          "translation_text": "Mereka telah bertolak sebelum hujan bermula."
+          "learning_text": "Their departure",
+          "translation_text": "Pemergian mereka"
         },
         {
           "id": "b",
-          "learning_text": "They will leave after the rain begins.",
-          "translation_text": "Mereka akan bertolak selepas hujan bermula."
+          "learning_text": "The start of the rain",
+          "translation_text": "Permulaan hujan"
         },
         {
           "id": "c",
-          "learning_text": "They left because the rain had stopped.",
-          "translation_text": "Mereka bertolak kerana hujan sudah berhenti."
+          "learning_text": "Their return",
+          "translation_text": "Kepulangan mereka"
         },
         {
           "id": "d",
-          "learning_text": "The rain began before they would leave.",
-          "translation_text": "Hujan bermula sebelum mereka akan bertolak."
+          "learning_text": "Their arrival at the destination",
+          "translation_text": "Ketibaan mereka di destinasi"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "The sentence states that their departure was completed before the rain started.",
-      "explanation_translation": "Ayat ini menyatakan bahawa mereka telah bertolak sebelum hujan mula turun."
+      "explanation_learning": "The past perfect “had left” places their departure before the later past event, when the rain began.",
+      "explanation_translation": "Bentuk past perfect “had left” menunjukkan bahawa mereka bertolak sebelum peristiwa lampau yang berlaku kemudian, iaitu hujan mula turun."
     },
     {
       "question_id": "u36-en-ms-t-005",
       "source_lesson_id": "a-evidence-qualification",
       "learning_objective_id": "u36-a-evidence-qualification-core",
       "difficulty": "advanced",
-      "question_type": "malay_translation",
-      "answer_language_code": "ms",
-      "prompt_learning": "Choose the most accurate Malaysian Standard Malay translation of “The evidence does not fully support that conclusion.”",
-      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling tepat bagi “The evidence does not fully support that conclusion.”",
+      "question_type": "knowledge",
+      "answer_language_code": "en",
+      "prompt_learning": "A report says, “The evidence does not fully support the conclusion.” What is the writer’s position?",
+      "prompt_translation": "Sebuah laporan menyatakan, “The evidence does not fully support the conclusion.” Apakah pendirian penulis?",
       "options": [
         {
           "id": "a",
-          "learning_text": "The evidence does not fully support that conclusion.",
-          "translation_text": "Bukti tersebut tidak menyokong kesimpulan itu sepenuhnya."
+          "learning_text": "The evidence offers some support but not full confirmation",
+          "translation_text": "Bukti itu memberikan sedikit sokongan tetapi bukan pengesahan sepenuhnya"
         },
         {
           "id": "b",
-          "learning_text": "The evidence fully proves that conclusion.",
-          "translation_text": "Bukti tersebut membuktikan kesimpulan itu sepenuhnya."
+          "learning_text": "The evidence proves the conclusion beyond doubt",
+          "translation_text": "Bukti itu membuktikan kesimpulan tersebut tanpa sebarang keraguan"
         },
         {
           "id": "c",
-          "learning_text": "That conclusion has no evidence.",
-          "translation_text": "Kesimpulan itu tidak mempunyai sebarang bukti."
+          "learning_text": "The evidence completely contradicts the conclusion",
+          "translation_text": "Bukti itu bercanggah sepenuhnya dengan kesimpulan tersebut"
         },
         {
           "id": "d",
-          "learning_text": "The evidence supports every other conclusion.",
-          "translation_text": "Bukti tersebut menyokong semua kesimpulan lain."
+          "learning_text": "The conclusion has no connection to the evidence",
+          "translation_text": "Kesimpulan itu tidak mempunyai kaitan dengan bukti tersebut"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "“Does not fully support” is preserved as a qualified negative, not changed into a complete rejection.",
-      "explanation_translation": "Ungkapan “does not fully support” dikekalkan sebagai penafian yang bersyarat, bukannya penolakan sepenuhnya."
+      "explanation_learning": "“Does not fully support” expresses qualified support: the evidence is insufficient for complete confirmation, but it is not necessarily contradictory.",
+      "explanation_translation": "“Does not fully support” menyatakan sokongan yang terbatas: bukti itu tidak mencukupi untuk pengesahan sepenuhnya, tetapi tidak semestinya bercanggah."
     },
     {
       "question_id": "u36-en-ms-t-006",
       "source_lesson_id": "a-register-genre",
       "learning_objective_id": "u36-a-register-genre-core",
       "difficulty": "advanced",
-      "question_type": "malay_translation",
-      "answer_language_code": "ms",
-      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “We would appreciate your response by Monday.”",
-      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “We would appreciate your response by Monday.”",
+      "question_type": "knowledge",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence uses a suitably formal register to request a reply by Monday?",
+      "prompt_translation": "Ayat manakah menggunakan laras bahasa formal yang sesuai untuk meminta jawapan selewat-lewatnya pada hari Isnin?",
       "options": [
         {
           "id": "a",
@@ -606,23 +606,23 @@
         },
         {
           "id": "b",
-          "learning_text": "We appreciated your answer last Monday.",
-          "translation_text": "Kami menghargai jawapan kamu pada Isnin yang lalu."
+          "learning_text": "Send us an answer by Monday, okay?",
+          "translation_text": "Hantarkan jawapan kepada kami sebelum hari Isnin, boleh?"
         },
         {
           "id": "c",
-          "learning_text": "We want you to answer on Monday first.",
-          "translation_text": "Kami mahu anda menjawab pada hari Isnin dahulu."
+          "learning_text": "We need you to get back to us whenever.",
+          "translation_text": "Kami mahu anda memberikan maklum balas kepada kami bila-bila masa."
         },
         {
           "id": "d",
-          "learning_text": "We will appreciate your response after Monday.",
-          "translation_text": "Kami akan menghargai respons anda selepas hari Isnin."
+          "learning_text": "You better reply before Monday.",
+          "translation_text": "Lebih baik anda membalas sebelum hari Isnin."
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "The translation keeps the courteous formal tone and the Monday deadline.",
-      "explanation_translation": "Terjemahan ini mengekalkan nada rasmi yang sopan serta tarikh akhir pada hari Isnin."
+      "explanation_learning": "“We would appreciate your response” is courteous and appropriately formal, while the deadline remains clear.",
+      "explanation_translation": "“We would appreciate your response” bersifat sopan dan sesuai untuk laras formal, sementara tarikh akhir dinyatakan dengan jelas."
     },
     {
       "question_id": "u36-en-ms-k-007",
