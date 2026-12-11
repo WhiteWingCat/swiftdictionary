@@ -250,9 +250,9 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - Added 200 unique English headwords in tranche 10, each with pronunciation, English definition/examples, Simplified Chinese definition/examples, category and AI-assisted provenance metadata.
 - Added exact 200/200 Malaysian Standard Malay headword, definition and two-example mappings. English-placeholder Malay definitions and missing example arrays were corrected before integration; unsuitable verb/adverb examples were rewritten.
 - Catalogue reaches **1,741 unique headwords** (810 baseline + 506 legacy + 425 U3.6). **259** additional unique headwords remain to reach 2,000+.
-- English package version advanced to `u3.6.0-phase2-p5`; tranche 10 English and Malay assets are lazy-loaded; HTML loader cache-buster updated.
-- Static checks passed for 200 unique tranche entries, full-catalogue duplicate-free count, required English/Chinese fields, exact Malay overlay mapping, Malay definitions/examples, zero CJK leakage and lazy-loader wiring.
-- Node/Playwright/CI, real browser/mobile checks, performance benchmark and retained-catalogue translation audit are **Not Run**. No PR or preview was used to trigger CI. New translations remain AI-assisted drafts pending independent language review.
+- English package version advanced to `u3.6.0-phase2-p6`; tranche 10 English and Malay assets are lazy-loaded; HTML loader cache-buster updated.
+- Static checks passed for 200 unique tranche entries, full-catalogue duplicate-free count, required English/Chinese fields, exact Malay overlay mapping, Malay definitions/examples, zero CJK leakage and lazy-loader wiring. Initial CI findings were corrected by extending the validator and Node regression coverage to tranche 10 and merging tranche 09/10 into the runtime catalogue.
+- GitHub Actions run #95 passed both dictionary validators and all three Node test files; Playwright runner installation succeeded and Chromium installation/browser regression remained in progress at the time of this update. Real browser/mobile checks beyond CI, performance benchmark and retained-catalogue translation audit remain outstanding. New translations remain AI-assisted drafts pending independent language review.
 - No PR, preview, Staging/Production Supabase operation, migration, database write, merge or deployment occurred. Continue Phase 2 with the remaining 259 entries and the other approved audit/feature work.
 - See [tranche 10 archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-10.md).
 
