@@ -89,6 +89,9 @@
 
 ## 2026-12-11
 
+- [U3.6 Phase 4 completion and Phase 5 Quiz expansion start](2026-12-11-u3-6-phase4-completion-and-phase5-quiz-start.md) — records exact-head 10/10 browser pass for rendered Daily Learning/lessons translations, creates the focused Phase 5 Quiz branch from main, adds the 72-lesson Quiz curriculum map and initial en→en/en→ms draft batches, and records current CI/release boundaries.
+
+
 - [U3.6 Quiz expansion Production bank and runtime contract audit](2026-12-11-u3-6-quiz-expansion-production-bank-audit.md) — read-only Production inventory confirms 63 en→en and 63 en→ms questions (fill-blank only), 262 en→zh questions (four types), and identifies the required end-to-end Malay translation question type plus the dependency on the 72-lesson catalog migration.
 
 
