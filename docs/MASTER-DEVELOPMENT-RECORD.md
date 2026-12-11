@@ -1,6 +1,18 @@
 ## 2026-12-11 — U3.6 Phase 3 English Lessons implementation (LATEST)
 
 - Owner correction: continue all U3.6 phases on the existing feature branch `u3.6-phase2-english-dictionary`; do not create a new branch merely because a phase changes. The accidentally created `u3.6-phase3-english-lessons` branch is not used. MDR stays on `docs/master-development-record`.
+- Added **12** new stable-ID English permanent Lessons with Simplified Chinese and Malaysian Standard Malay support. Current catalogue count is **32/72**: Beginner 16, Intermediate 8, Advanced 8; 40 new records remain to reach 24/24/24.
+- Beginner topics: adjective/adverb choice; comparisons; time/place prepositions; future forms; frequency adverbs; can/could; imperatives; basic connectors. Intermediate: relative clauses; gerund/infinitive patterns. Advanced: paraphrase/synthesis; argument/evidence.
+- New lessons include substantive explanations, points, examples, mistakes and five practice questions; Chinese and Malay assets support all displayed fields and practice prompt/options. Machine-assisted translations remain pending independent language review.
+- Added three lazy-loaded English tranche assets and three paired Malay support assets; updated content-loader asset registration/cache version and English manifest. Added focused Node tests for unique IDs, level totals, translation/practice coverage, answer-index bounds and en→en self-translation bypass.
+- Static inspection confirmed loader ordering and safe extension of frozen Malay translation maps.
+- **Not Run:** Node tests, Chromium/browser/device regression. No CI run was observed; no test pass is claimed. Independent language review remains pending.
+- No Staging preview, Supabase operation/migration/write, PR, merge, Production change or deployment occurred.
+- Recovery: application branch `u3.6-phase2-english-dictionary`; Phase 3 audit `docs/UPDATE-3.6.0-PHASE-3-LESSONS-AUDIT.md`; test `tests/u3-6-english-lessons-tranche-01.test.mjs`.
+
+## 2026-12-11 — U3.6 Phase 3 English Lessons implementation (LATEST)
+
+- Owner correction: continue all U3.6 phases on the existing feature branch `u3.6-phase2-english-dictionary`; do not create a new branch merely because a phase changes. The accidentally created `u3.6-phase3-english-lessons` branch is not used. MDR stays on `docs/master-development-record`.
 - Added eight stable-ID English permanent Lessons with Simplified Chinese and Malaysian Standard Malay support: 4 Beginner, 2 Intermediate and 2 Advanced. Current catalogue count is **28/72**: Beginner 12, Intermediate 8, Advanced 8.
 - New topics: adjective/adverb choice; comparative/superlative forms; time/place prepositions; future forms; relative clauses; gerund/infinitive verb patterns; paraphrase/synthesis; argument/evidence.
 - Every new lesson includes English explanation, points, examples, mistakes and five practice questions, plus Chinese and Malay support for displayed fields and practice prompt/options. Machine-assisted translations remain pending independent language review.
