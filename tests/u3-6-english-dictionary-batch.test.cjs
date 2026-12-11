@@ -95,6 +95,16 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
   assert.ok(theatre.searchAliases.includes("theater"));
 });
 
+test("final tranche 15 examples use the English, Chinese and Malay headwords in context", () => {
+  for (const item of window.SWIFT_ENGLISH_U36_BATCH_15) {
+    const primaryZh = item.definitionZh.split(/[；;]/)[0];
+    const primaryMs = item.headwordMs.split(/[;]/)[0];
+    assert.ok(item.examples.every(example => example.includes(item.word)), item.word + " English examples");
+    assert.ok(item.examplesZh.every(example => example.includes(primaryZh)), item.word + " Chinese examples");
+    assert.ok(item.examplesMs.every(example => example.includes(primaryMs)), item.word + " Malay examples");
+  }
+});
+
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
   const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(entries, "en");
   assert.equal(coverage.totalEntries, 2270);
