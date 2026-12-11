@@ -99,14 +99,42 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  const chineseFlashcards=add(chineseCards,"zh");
  const count=(items,predicate)=>items.filter(predicate).length;
 
- assert.equal(englishDictionary.length,1316);
- assert.equal(count(englishDictionary,word=>!!word.definitionMs),1316);
+ assert.equal(englishDictionary.length,2270);
+ assert.equal(count(englishDictionary,word=>!!word.definitionMs),2270);
  assert.equal(englishPhrases.length,25);
  assert.equal(count(englishPhrases,word=>!!word.definitionMs),25);
- assert.equal(count(englishDictionary,word=>word.examples?.length>0),1316);
+ assert.equal(count(englishDictionary,word=>word.examples?.length>0),2270);
  assert.equal(count(englishDictionary,word=>word.exampleMsReviewed&&!!word.exampleMs),18);
  assert.equal(count(englishPhrases,word=>word.examples?.length>0),25);
  assert.equal(count(englishPhrases,word=>word.exampleMsReviewed&&!!word.exampleMs),25);
+ assert.equal(englishDictionary.length+englishPhrases.length,2295);
+ assert.equal(count([...englishDictionary,...englishPhrases],word=>word.exampleMsReviewed&&!!word.exampleMs),43);
+
+ // Execute the same runtime pool builder against the selected English pairs.
+ // This measures cards that can actually produce four distinct answer choices,
+ // rather than counting raw dictionary records.
+ const translationForSource=flashcards.match(/function translationFor\(word\)\{[\\s\\S]*?\\n  \\}/)?.[0];
+ const questionKeySource=flashcards.match(/function questionKey\(card\)\\{[^\\n]+/)?.[0];
+ const poolBuilderSource=flashcards.match(/function buildRoundPools\(deck\)\\{[\\s\\S]*?\\n  \\}/)?.[0];
+ const eligibilitySource=flashcards.match(/function englishModeEligibilityStats\(deck=words\("en"\)\)\\{[\\s\\S]*?\\n  \\}/)?.[0];
+ assert.ok(translationForSource&&questionKeySource&&poolBuilderSource&&eligibilitySource,"runtime eligibility helpers must be present");
+ vm.runInContext(
+  'const state={game:{learningLanguage:"en",translationLanguage:"en"},mode:"word",weakOnly:false,weakKeys:new Set()}; const course="en"; const translationLanguage="en"; '+questionKeySource+' '+translationForSource+' '+poolBuilderSource+' '+eligibilitySource+'; window.__englishModeEligibility=englishModeEligibilityStats;',
+  context
+ );
+ context.window.__englishFlashcardDeck=[...englishDictionary,...englishPhrases];
+ const modeEligibility=context.window.__englishModeEligibility(context.window.__englishFlashcardDeck);
+ console.log("U3.6 English Flashcard runtime eligibility",JSON.stringify(modeEligibility));
+ for(const language of ["en","zh","ms"]){
+  assert.ok(modeEligibility[language].word>0,language+" Word Recall must have four-choice candidates");
+  assert.ok(modeEligibility[language].definition>0,language+" Definition Recall must have four-choice candidates");
+  assert.ok(modeEligibility[language].mixed.total>0,language+" Mixed Recall must have eligible candidates");
+ }
+ assert.equal(modeEligibility.en.sentence,2295);
+ assert.equal(modeEligibility.zh.sentence,2295);
+ assert.equal(modeEligibility.ms.sentence,43,"Malay Sentence Recall must remain restricted to reviewed examples");
+ assert.equal(modeEligibility.ms.mixed.sentence,43);
+
 
  assert.equal(chineseFlashcards.length,1483);
  assert.equal(count(chineseFlashcards,word=>!!word.definitionMs),1483);
