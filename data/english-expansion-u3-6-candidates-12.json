@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "update": "U3.6 Phase 2",
-  "purpose": "Deduplicated candidate queue for English Dictionary tranche 12. These are editorial candidates, not runtime dictionary records.",
-  "baselineHeadwords": 1850,
-  "candidateCount": 149,
+  "purpose": "Remaining deduplicated candidate queue after tranche 12 was implemented. These are editorial candidates, not runtime dictionary records.",
+  "baselineHeadwords": 1875,
+  "candidateCount": 124,
   "excludedDuplicates": [
     "accuracy",
     "capability",
@@ -15,212 +15,12 @@
     "biodiversity"
   ],
   "selectionRules": [
-    "Unique against the 1,741 current English headwords (case-insensitive NFKC).",
+    "Unique against the 1,875 current English headwords (case-insensitive NFKC).",
     "Prefer useful contemporary vocabulary across daily communication, work, learning, places, science and technology.",
     "Do not promote until a precise definition, IPA, two natural example sentences, Simplified Chinese definition/examples and Malaysian Standard Malay headword/definition/examples are authored.",
     "Reject duplicates, weak candidates, inflectional forms better represented by lemmas, and region-specific terms without clear learner value."
   ],
   "candidates": [
-    {
-      "word": "acknowledgement",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "apology",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "arrangement",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "announcement",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "invitation",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "conversation",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "discussion",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "explanation",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "introduction",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "reminder",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "response",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "warning",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "compliment",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "greeting",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "farewell",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "silence",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "slogan",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "translation",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "wording",
-      "category": "Everyday Communication",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "accountability",
-      "category": "Work & Society",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "accountant",
-      "category": "Work & Society",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "applicant",
-      "category": "Work & Society",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "cooperation",
-      "category": "Work & Society",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "coordinator",
-      "category": "Work & Society",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
-    {
-      "word": "department",
-      "category": "Work & Society",
-      "priority": "core",
-      "status": "candidate",
-      "source": "U3.6 tranche 12 deduplicated editorial queue",
-      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
-    },
     {
       "word": "employment",
       "category": "Work & Society",
