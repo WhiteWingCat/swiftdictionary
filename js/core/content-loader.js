@@ -12,7 +12,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "u3.6.0-phase3-l5",
+    en: "u3.6.0-phase3-l6",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
@@ -66,7 +66,8 @@
         "data/english-lessons-u3-6-tranche-02.js?v=3.6.0-l2",
         "data/english-lessons-u3-6-tranche-03.js?v=3.6.0-l3",
         "data/english-lessons-u3-6-tranche-04.js?v=3.6.0-l4",
-      "data/english-lessons-u3-6-tranche-05.js?v=3.6.0-l5"
+      "data/english-lessons-u3-6-tranche-05.js?v=3.6.0-l5",
+        "data/english-lessons-u3-6-tranche-06.js?v=3.6.0-l6"
       ]),
       zh: Object.freeze([
         "data/chinese-lessons.js?v=3.5.0-p2"
@@ -144,6 +145,7 @@
       "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
       "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
       "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
+      "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
       "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
       "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
