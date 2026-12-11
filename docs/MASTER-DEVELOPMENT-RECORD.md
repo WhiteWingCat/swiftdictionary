@@ -4162,3 +4162,10 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - Exact-head draft validation workflow **#48757857965** passed on application commit `675b6e5a1e4d822c87383e9628e1a4cff71f221f`. This includes `node --check`, the full U3.6 draft validator, and all four focused Node tests. The corrected content has unique question IDs and prompts, four distinct options per item, valid answer keys, supported question types, and curriculum-aligned difficulty/objectives.
 - Verified final authoring totals: 128 en→en (68 knowledge, 60 word-definition) and 134 en→ms (72 knowledge, 56 word-definition, six blocked Malay-answer records). Supported candidate inventory with the 63-question legacy baseline is 191 per pair.
 - Latest database-foundation workflow **#48757857981** was still queued/pending at this check. The prior batch's exact-head DB foundation workflow completed successfully, but this latest run's Auth/RPC integration has not yet been verified. Content remains draft-only and no database writes were made.
+
+
+### Final batch database-foundation CI follow-up
+
+- Exact-head Quiz database foundation workflow **#48757857981** completed the `quiz-db-foundation` job successfully: **15/15 steps passed**, including application JS/frontend validation, Chinese Quiz/Flashcard draft validation, disposable local schema setup, Quiz question-bank and authenticated RPC migrations, and PostgreSQL question-bank/RPC/allowance validation.
+- The companion `Local Supabase Auth and RPC integration` job remained in progress at the latest check, still starting its disposable local Supabase services. Do not claim the authenticated browser integration is complete until that job concludes.
+- No connected Staging or Production project was accessed or modified; these checks ran in disposable CI environments only.
