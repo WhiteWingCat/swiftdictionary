@@ -122,3 +122,12 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - New questions use original wording and are aligned to a mapped source lesson and learning objective. All options are four-way MCQ with one keyed answer; answer positions are varied. Run `node scripts/quiz/validate-english-u3-6-expansion.mjs` and `node --test tests/quiz/english-u3-6-expansion.test.mjs`.
 - Structural validation does not replace educational review. Before release, inspect factual correctness, ambiguity, distractor plausibility, difficulty calibration, topic caps, same-day no-repeat inventory and Malaysian Standard Malay naturalness.
 - Production and connected Staging remain unchanged. No generated SQL from these draft packs should be applied before the release gate.
+
+
+### U3.6 Phase 5 — English Quiz expansion batch 03
+
+- Added **24 new English→English** and **24 new English→Malaysian Standard Malay** questions (48 new records total): 12 knowledge and 12 word-definition per pair, evenly split across Beginner, Intermediate and Advanced.
+- Updated pack totals: **93 English→English** records (48 knowledge, 45 word-definition) and **99 English→Malay** records (52 knowledge, 41 word-definition, 6 Malay-answer records). The 6 Malay-answer records remain blocked from runtime import. Supported candidate inventory, including the 63 approved legacy fill-blank baseline, is now **156 per pair** (English→Malay excludes the 6 blocked records).
+- Questions cover additional permanent lesson objectives including greetings/politeness, directions, sentence structure, present simple, pronouns, there is/are, collocations, phrasal verbs, conditionals, word families, passive voice, reported speech, idioms, academic hedging and precise vocabulary. Every new record is an original four-option MCQ with a single answer key and lesson/objective mapping.
+- All 48 additions remain draft and are not release-approved. The English→Malay pack uses Malaysian Standard Malay prompts, options and explanations; it does not add Malay-answer question types.
+- Run node scripts/quiz/validate-english-u3-6-expansion.mjs and node --test tests/quiz/english-u3-6-expansion.test.mjs. Production and Staging remain unchanged; no SQL import or deployment is authorised by this content batch.
