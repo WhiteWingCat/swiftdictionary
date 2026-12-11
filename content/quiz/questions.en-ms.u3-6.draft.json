@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "content_pack": "swift-quiz-en-ms-u36-draft",
+  "learning_language_code": "en",
+  "translation_language_code": "ms",
+  "status": "draft",
+  "notes": "U3.6 Phase 5 initial additive draft: 18 original SwiftDictionary questions (6 knowledge, 6 word-definition, 6 Malaysian Standard Malay translation) across the 72-lesson curriculum. The existing Production baseline is 63 fill-blank questions. The malay_translation type requires the planned schema/RPC/UI implementation before import. All new rows remain draft; no release approval is implied.",
+  "questions": [
+    {
+      "question_id": "u36-en-ms-k-001",
+      "source_lesson_id": "b-articles-a-an-the",
+      "learning_objective_id": "u36-b-articles-a-an-the-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct article: She waited for ___ hour.",
+      "prompt_translation": "Pilih artikel yang betul: She waited for ___ hour.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "a"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "an"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "the"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "tanpa artikel"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Use “an” because hour begins with a vowel sound; the h is silent.",
+      "explanation_translation": "Gunakan “an” kerana hour bermula dengan bunyi vokal; huruf h tidak disebut."
+    },
+    {
+      "question_id": "u36-en-ms-k-002",
+      "source_lesson_id": "b-basic-connectors",
+      "learning_objective_id": "u36-b-basic-connectors-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the connector that shows a reason: “We stayed indoors ___ it was raining.”",
+      "prompt_translation": "Pilih kata penghubung yang menunjukkan sebab: “We stayed indoors ___ it was raining.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "although",
+          "translation_text": "walaupun"
+        },
+        {
+          "id": "b",
+          "learning_text": "because",
+          "translation_text": "kerana"
+        },
+        {
+          "id": "c",
+          "learning_text": "but",
+          "translation_text": "tetapi"
+        },
+        {
+          "id": "d",
+          "learning_text": "so",
+          "translation_text": "jadi"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Because introduces the reason for staying indoors.",
+      "explanation_translation": "Because memperkenalkan sebab kami berada di dalam rumah."
+    },
+    {
+      "question_id": "u36-en-ms-k-003",
+      "source_lesson_id": "i-modal-deduction",
+      "learning_objective_id": "u36-i-modal-deduction-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "The lights are off and nobody answers. Which deduction is appropriately cautious?",
+      "prompt_translation": "Lampu telah dipadamkan dan tiada sesiapa menjawab. Kesimpulan manakah yang paling berhati-hati?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "They must be away, although other explanations are possible.",
+          "translation_text": "Mereka pasti tiada di rumah dan tiada penjelasan lain."
+        },
+        {
+          "id": "b",
+          "learning_text": "They might be out at the moment.",
+          "translation_text": "Mereka mungkin tiada di rumah buat masa ini."
+        },
+        {
+          "id": "c",
+          "learning_text": "They cannot be at home under any circumstances.",
+          "translation_text": "Mereka langsung tidak mungkin berada di rumah."
+        },
+        {
+          "id": "d",
+          "learning_text": "They are definitely asleep.",
+          "translation_text": "Mereka semestinya sedang tidur."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Might expresses a possibility without claiming certainty from limited evidence.",
+      "explanation_translation": "Might menyatakan kemungkinan tanpa membuat kesimpulan yang terlalu pasti berdasarkan bukti yang terhad."
+    },
+    {
+      "question_id": "u36-en-ms-k-004",
+      "source_lesson_id": "i-indirect-questions",
+      "learning_objective_id": "u36-i-indirect-questions-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which is the correct polite indirect question?",
+      "prompt_translation": "Yang manakah soalan tidak langsung yang sopan dan betul?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Could you tell me where is the station?",
+          "translation_text": "Bolehkah anda beritahu saya di manakah stesen itu?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Could you tell me where the station is?",
+          "translation_text": "Bolehkah anda beritahu saya lokasi stesen itu?"
+        },
+        {
+          "id": "c",
+          "learning_text": "Could you tell me where does the station be?",
+          "translation_text": "Bolehkah anda beritahu saya di manakah stesen itu berada?"
+        },
+        {
+          "id": "d",
+          "learning_text": "Could you tell me where station?",
+          "translation_text": "Bolehkah anda beritahu saya lokasi stesen?"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "An indirect question uses statement word order: “where the station is”.",
+      "explanation_translation": "Soalan tidak langsung menggunakan susunan ayat penyata: “where the station is”."
+    },
+    {
+      "question_id": "u36-en-ms-k-005",
+      "source_lesson_id": "a-register-genre",
+      "learning_objective_id": "u36-a-register-genre-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which opening best suits a formal request to a university office?",
+      "prompt_translation": "Pembukaan yang manakah paling sesuai untuk permintaan rasmi kepada pejabat universiti?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Hey, I need you to sort this out.",
+          "translation_text": "Hai, saya mahu anda selesaikan perkara ini."
+        },
+        {
+          "id": "b",
+          "learning_text": "I am writing to enquire about the application procedure.",
+          "translation_text": "Saya menulis untuk mendapatkan maklumat tentang prosedur permohonan."
+        },
+        {
+          "id": "c",
+          "learning_text": "Give me the details as soon as possible.",
+          "translation_text": "Berikan butiran itu kepada saya secepat mungkin."
+        },
+        {
+          "id": "d",
+          "learning_text": "What's going on with my application?",
+          "translation_text": "Apa yang berlaku dengan permohonan saya?"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The wording is courteous, specific and appropriate for formal correspondence.",
+      "explanation_translation": "Ungkapan ini sopan, khusus dan sesuai untuk surat-menyurat rasmi."
+    },
+    {
+      "question_id": "u36-en-ms-k-006",
+      "source_lesson_id": "a-concession-although-despite",
+      "learning_objective_id": "u36-a-concession-although-despite-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the grammatically correct sentence.",
+      "prompt_translation": "Pilih ayat yang betul dari segi tatabahasa.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Despite it was late, they continued.",
+          "translation_text": "Walaupun sudah lewat, mereka meneruskan kerja."
+        },
+        {
+          "id": "b",
+          "learning_text": "Although the delay, they continued.",
+          "translation_text": "Walaupun kelewatan itu, mereka meneruskan kerja."
+        },
+        {
+          "id": "c",
+          "learning_text": "Despite the delay, they continued.",
+          "translation_text": "Walaupun berlaku kelewatan, mereka meneruskan kerja."
+        },
+        {
+          "id": "d",
+          "learning_text": "Although of the delay, they continued.",
+          "translation_text": "Walaupun disebabkan kelewatan itu, mereka meneruskan kerja."
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Despite is followed by a noun phrase; although is followed by a clause.",
+      "explanation_translation": "Despite diikuti frasa nama, manakala although diikuti klausa yang mempunyai subjek dan kata kerja."
+    },
+    {
+      "question_id": "u36-en-ms-w-001",
+      "source_lesson_id": "b-demonstratives",
+      "learning_objective_id": "u36-b-demonstratives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “accurate” mean?",
+      "prompt_translation": "Apakah maksud “accurate”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Correct and free from important errors",
+          "translation_text": "Betul dan bebas daripada kesilapan penting"
+        },
+        {
+          "id": "b",
+          "learning_text": "Very expensive",
+          "translation_text": "Sangat mahal"
+        },
+        {
+          "id": "c",
+          "learning_text": "Difficult to locate",
+          "translation_text": "Sukar ditemukan"
+        },
+        {
+          "id": "d",
+          "learning_text": "Suitable only for children",
+          "translation_text": "Sesuai untuk kanak-kanak sahaja"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Accurate information is correct and does not contain significant mistakes.",
+      "explanation_translation": "Maklumat yang accurate adalah betul dan tidak mengandungi kesilapan yang ketara."
+    },
+    {
+      "question_id": "u36-en-ms-w-002",
+      "source_lesson_id": "b-possessive-determiners-pronouns",
+      "learning_objective_id": "u36-b-possessive-determiners-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “postpone” mean?",
+      "prompt_translation": "Apakah maksud “postpone”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Move something to a later time",
+          "translation_text": "Menangguhkan sesuatu ke waktu yang lebih lewat"
+        },
+        {
+          "id": "b",
+          "learning_text": "Cancel something permanently",
+          "translation_text": "Membatalkan sesuatu buat selama-lamanya"
+        },
+        {
+          "id": "c",
+          "learning_text": "Begin something earlier",
+          "translation_text": "Memulakan sesuatu lebih awal"
+        },
+        {
+          "id": "d",
+          "learning_text": "Divide something into equal parts",
+          "translation_text": "Membahagikan sesuatu kepada bahagian yang sama"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To postpone an event is to arrange for it to happen at a later time.",
+      "explanation_translation": "Postpone bermaksud menjadualkan sesuatu acara supaya berlangsung pada waktu yang lebih lewat."
+    },
+    {
+      "question_id": "u36-en-ms-w-003",
+      "source_lesson_id": "i-participle-adjectives",
+      "learning_objective_id": "u36-i-participle-adjectives-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “sufficient” mean?",
+      "prompt_translation": "Apakah maksud “sufficient”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Enough for a particular purpose",
+          "translation_text": "Mencukupi untuk tujuan tertentu"
+        },
+        {
+          "id": "b",
+          "learning_text": "Unusually complicated",
+          "translation_text": "Luar biasa rumit"
+        },
+        {
+          "id": "c",
+          "learning_text": "Impossible to measure",
+          "translation_text": "Mustahil untuk diukur"
+        },
+        {
+          "id": "d",
+          "learning_text": "Available only temporarily",
+          "translation_text": "Tersedia untuk sementara waktu sahaja"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Sufficient means enough in amount or degree for a stated need.",
+      "explanation_translation": "Sufficient bermaksud cukup dari segi jumlah atau tahap untuk memenuhi keperluan tertentu."
+    },
+    {
+      "question_id": "u36-en-ms-w-004",
+      "source_lesson_id": "i-causative-have-get",
+      "learning_objective_id": "u36-i-causative-have-get-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “coordinate” mean in an event-planning context?",
+      "prompt_translation": "Apakah maksud “coordinate” dalam konteks perancangan acara?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Organise people or activities so they work together",
+          "translation_text": "Mengatur orang atau aktiviti supaya semuanya berjalan secara terselaras"
+        },
+        {
+          "id": "b",
+          "learning_text": "Prevent all communication",
+          "translation_text": "Menghalang semua komunikasi"
+        },
+        {
+          "id": "c",
+          "learning_text": "Choose a location without consulting anyone",
+          "translation_text": "Memilih lokasi tanpa berbincang dengan sesiapa"
+        },
+        {
+          "id": "d",
+          "learning_text": "Record an event after it has ended",
+          "translation_text": "Merekodkan acara selepas acara itu tamat"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To coordinate is to organise different people or activities so that they work effectively together.",
+      "explanation_translation": "Coordinate bermaksud mengatur orang atau aktiviti yang berbeza supaya semuanya dapat bekerjasama dengan berkesan."
+    },
+    {
+      "question_id": "u36-en-ms-w-005",
+      "source_lesson_id": "a-argument-counterargument",
+      "learning_objective_id": "u36-a-argument-counterargument-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “rebuttal” in an argument?",
+      "prompt_translation": "Apakah maksud “rebuttal” dalam sesuatu hujah?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A response that challenges an opposing argument with reasons or evidence",
+          "translation_text": "Jawapan yang mencabar hujah pihak lawan dengan alasan atau bukti"
+        },
+        {
+          "id": "b",
+          "learning_text": "A list of the writer's personal preferences",
+          "translation_text": "Senarai pilihan peribadi penulis"
+        },
+        {
+          "id": "c",
+          "learning_text": "A statement that repeats the opposing view without comment",
+          "translation_text": "Pernyataan yang mengulangi pandangan pihak lawan tanpa ulasan"
+        },
+        {
+          "id": "d",
+          "learning_text": "A conclusion unrelated to the main claim",
+          "translation_text": "Kesimpulan yang tidak berkaitan dengan dakwaan utama"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A rebuttal responds to an opposing point by explaining why it is weak, incomplete or less persuasive.",
+      "explanation_translation": "Rebuttal menjawab hujah yang bertentangan dengan menerangkan sebab hujah itu lemah, tidak lengkap atau kurang meyakinkan."
+    },
+    {
+      "question_id": "u36-en-ms-w-006",
+      "source_lesson_id": "a-stance-reporting-verbs",
+      "learning_objective_id": "u36-a-stance-reporting-verbs-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “substantiate” mean?",
+      "prompt_translation": "Apakah maksud “substantiate”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Support a claim with evidence",
+          "translation_text": "Menyokong sesuatu dakwaan dengan bukti"
+        },
+        {
+          "id": "b",
+          "learning_text": "Make a claim sound more emotional",
+          "translation_text": "Menjadikan sesuatu dakwaan lebih beremosi"
+        },
+        {
+          "id": "c",
+          "learning_text": "Remove a claim from a report",
+          "translation_text": "Mengeluarkan sesuatu dakwaan daripada laporan"
+        },
+        {
+          "id": "d",
+          "learning_text": "Repeat a claim without checking it",
+          "translation_text": "Mengulangi sesuatu dakwaan tanpa menyemaknya"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To substantiate a claim is to provide evidence that supports it.",
+      "explanation_translation": "Substantiate bermaksud memberikan bukti yang menyokong sesuatu dakwaan."
+    },
+    {
+      "question_id": "u36-en-ms-t-001",
+      "source_lesson_id": "b-basic-connectors",
+      "learning_objective_id": "u36-b-basic-connectors-core",
+      "difficulty": "beginner",
+      "question_type": "malay_translation",
+      "answer_language_code": "ms",
+      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “Please wait here.”",
+      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “Please wait here.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sila tunggu di sini.",
+          "translation_text": "Sila tunggu di sini."
+        },
+        {
+          "id": "b",
+          "learning_text": "Sila menunggu di sana.",
+          "translation_text": "Sila menunggu di sana."
+        },
+        {
+          "id": "c",
+          "learning_text": "Tolong tunggu semalam.",
+          "translation_text": "Tolong tunggu semalam."
+        },
+        {
+          "id": "d",
+          "learning_text": "Sila ditunggu di sini.",
+          "translation_text": "Sila ditunggu di sini."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Sila tunggu di sini” is a natural polite instruction in Malaysian Standard Malay.",
+      "explanation_translation": "“Sila tunggu di sini” ialah arahan sopan yang semula jadi dalam Bahasa Melayu standard Malaysia."
+    },
+    {
+      "question_id": "u36-en-ms-t-002",
+      "source_lesson_id": "b-modal-can-could",
+      "learning_objective_id": "u36-b-modal-can-could-core",
+      "difficulty": "beginner",
+      "question_type": "malay_translation",
+      "answer_language_code": "ms",
+      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “Could you help me?”",
+      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “Could you help me?”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Bolehkah anda membantu saya?",
+          "translation_text": "Bolehkah anda membantu saya?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Anda boleh membantu saya semalam?",
+          "translation_text": "Anda boleh membantu saya semalam?"
+        },
+        {
+          "id": "c",
+          "learning_text": "Membantu saya anda boleh.",
+          "translation_text": "Membantu saya anda boleh."
+        },
+        {
+          "id": "d",
+          "learning_text": "Boleh saya membantu anda?",
+          "translation_text": "Boleh saya membantu anda?"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Bolehkah anda membantu saya?” preserves the polite request and the direction of the action.",
+      "explanation_translation": "“Bolehkah anda membantu saya?” mengekalkan permintaan yang sopan dan arah tindakan yang betul."
+    },
+    {
+      "question_id": "u36-en-ms-t-003",
+      "source_lesson_id": "i-relative-clauses",
+      "learning_objective_id": "u36-i-relative-clauses-core",
+      "difficulty": "intermediate",
+      "question_type": "malay_translation",
+      "answer_language_code": "ms",
+      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “The colleague who called yesterday will join us.”",
+      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “The colleague who called yesterday will join us.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Rakan sekerja yang menelefon semalam akan menyertai kita.",
+          "translation_text": "Rakan sekerja yang menelefon semalam akan menyertai kita."
+        },
+        {
+          "id": "b",
+          "learning_text": "Rakan sekerja menelefon kita semalam akan menyertai.",
+          "translation_text": "Rakan sekerja menelefon kita semalam akan menyertai."
+        },
+        {
+          "id": "c",
+          "learning_text": "Rakan sekerja yang akan menyertai kita menelefon esok.",
+          "translation_text": "Rakan sekerja yang akan menyertai kita menelefon esok."
+        },
+        {
+          "id": "d",
+          "learning_text": "Kita akan menelefon rakan sekerja yang menyertai semalam.",
+          "translation_text": "Kita akan menelefon rakan sekerja yang menyertai semalam."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The relative clause identifies the colleague, and the future verb phrase is retained.",
+      "explanation_translation": "Klausa relatif mengenal pasti rakan sekerja tersebut dan frasa kata kerja masa hadapan dikekalkan."
+    },
+    {
+      "question_id": "u36-en-ms-t-004",
+      "source_lesson_id": "i-past-perfect",
+      "learning_objective_id": "u36-i-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "malay_translation",
+      "answer_language_code": "ms",
+      "prompt_learning": "Choose the most accurate Malaysian Standard Malay translation of “They had left before the rain began.”",
+      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling tepat bagi “They had left before the rain began.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mereka telah bertolak sebelum hujan bermula.",
+          "translation_text": "Mereka telah bertolak sebelum hujan bermula."
+        },
+        {
+          "id": "b",
+          "learning_text": "Mereka akan bertolak selepas hujan bermula.",
+          "translation_text": "Mereka akan bertolak selepas hujan bermula."
+        },
+        {
+          "id": "c",
+          "learning_text": "Mereka bertolak kerana hujan sudah berhenti.",
+          "translation_text": "Mereka bertolak kerana hujan sudah berhenti."
+        },
+        {
+          "id": "d",
+          "learning_text": "Hujan bermula sebelum mereka akan bertolak.",
+          "translation_text": "Hujan bermula sebelum mereka akan bertolak."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The sentence states that their departure was completed before the rain started.",
+      "explanation_translation": "Ayat ini menyatakan bahawa mereka telah bertolak sebelum hujan mula turun."
+    },
+    {
+      "question_id": "u36-en-ms-t-005",
+      "source_lesson_id": "a-evidence-qualification",
+      "learning_objective_id": "u36-a-evidence-qualification-core",
+      "difficulty": "advanced",
+      "question_type": "malay_translation",
+      "answer_language_code": "ms",
+      "prompt_learning": "Choose the most accurate Malaysian Standard Malay translation of “The evidence does not fully support that conclusion.”",
+      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling tepat bagi “The evidence does not fully support that conclusion.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Bukti tersebut tidak menyokong kesimpulan itu sepenuhnya.",
+          "translation_text": "Bukti tersebut tidak menyokong kesimpulan itu sepenuhnya."
+        },
+        {
+          "id": "b",
+          "learning_text": "Bukti tersebut membuktikan kesimpulan itu sepenuhnya.",
+          "translation_text": "Bukti tersebut membuktikan kesimpulan itu sepenuhnya."
+        },
+        {
+          "id": "c",
+          "learning_text": "Kesimpulan itu tidak mempunyai sebarang bukti.",
+          "translation_text": "Kesimpulan itu tidak mempunyai sebarang bukti."
+        },
+        {
+          "id": "d",
+          "learning_text": "Bukti tersebut menyokong semua kesimpulan lain.",
+          "translation_text": "Bukti tersebut menyokong semua kesimpulan lain."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Does not fully support” is preserved as a qualified negative, not changed into a complete rejection.",
+      "explanation_translation": "Ungkapan “does not fully support” dikekalkan sebagai penafian yang bersyarat, bukannya penolakan sepenuhnya."
+    },
+    {
+      "question_id": "u36-en-ms-t-006",
+      "source_lesson_id": "a-register-genre",
+      "learning_objective_id": "u36-a-register-genre-core",
+      "difficulty": "advanced",
+      "question_type": "malay_translation",
+      "answer_language_code": "ms",
+      "prompt_learning": "Choose the most natural Malaysian Standard Malay translation of “We would appreciate your response by Monday.”",
+      "prompt_translation": "Pilih terjemahan Bahasa Melayu standard Malaysia yang paling semula jadi bagi “We would appreciate your response by Monday.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kami amat menghargai maklum balas anda selewat-lewatnya pada hari Isnin.",
+          "translation_text": "Kami amat menghargai maklum balas anda selewat-lewatnya pada hari Isnin."
+        },
+        {
+          "id": "b",
+          "learning_text": "Kami menghargai jawapan kamu pada Isnin yang lalu.",
+          "translation_text": "Kami menghargai jawapan kamu pada Isnin yang lalu."
+        },
+        {
+          "id": "c",
+          "learning_text": "Kami mahu anda menjawab pada hari Isnin dahulu.",
+          "translation_text": "Kami mahu anda menjawab pada hari Isnin dahulu."
+        },
+        {
+          "id": "d",
+          "learning_text": "Kami akan menghargai respons anda selepas hari Isnin.",
+          "translation_text": "Kami akan menghargai respons anda selepas hari Isnin."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The translation keeps the courteous formal tone and the Monday deadline.",
+      "explanation_translation": "Terjemahan ini mengekalkan nada rasmi yang sopan serta tarikh akhir pada hari Isnin."
+    }
+  ]
+}
