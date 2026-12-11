@@ -82,3 +82,9 @@
 
 - The corrected question packs passed the dedicated structural validator on application head `89bf9cbbc4d14df48e8884b76d7736c1cb321f80`, including lesson/objective mapping, four-option structure, unique IDs and unique prompts. The same run then exposed stale hard-coded inventory expectations in `tests/quiz/english-u3-6-expansion.test.mjs` (the test still expected the pre-batch 69/75 totals). Updated the test expectations to 94/100 and their new type distributions.
 - Latest application head after the test update: `06e265e5989935ce19afbfa36ab4498a5750c8c3`. A fresh exact-head CI run is required to verify the full suite.
+
+
+### Exact-head draft validation passed
+
+- Exact-head English Quiz draft workflow [#48756661050](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48756661050) passed on `06e265e5989935ce19afbfa36ab4498a5750c8c3`: the U3.6 draft validator and all four focused Node tests passed. This verifies the 94-record English→English and 100-record English→Malay draft packs, including their current type counts and mapped lesson objectives.
+- Exact-head quiz-db-foundation run [#48756661263](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48756661263) was still running at the time of this note; do not infer its completion from the dedicated content workflow.
