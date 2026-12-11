@@ -96,3 +96,10 @@
 - The final bank broadens mapped lesson coverage from beginner grammar and everyday usage through intermediate clause/tense structures and advanced academic/formal writing.
 - Corrected duplicate prompts and a punctuation-only duplicate distractor after exact-head validation feedback. Application head: `5dfd583f879e625c9720bdd135652315fc0a8b6f`. Corrected-head CI pending at time of writing.
 - Draft-only; no Staging/Production write, SQL import, merge or deployment.
+
+
+### Final batch corrected-head verification
+
+- Exact-head draft validation workflow **#48757857965** passed on application commit `675b6e5a1e4d822c87383e9628e1a4cff71f221f`. This includes `node --check`, the full U3.6 draft validator, and all four focused Node tests. The corrected content has unique question IDs and prompts, four distinct options per item, valid answer keys, supported question types, and curriculum-aligned difficulty/objectives.
+- Verified final authoring totals: 128 en→en (68 knowledge, 60 word-definition) and 134 en→ms (72 knowledge, 56 word-definition, six blocked Malay-answer records). Supported candidate inventory with the 63-question legacy baseline is 191 per pair.
+- Latest database-foundation workflow **#48757857981** was still queued/pending at this check. The prior batch's exact-head DB foundation workflow completed successfully, but this latest run's Auth/RPC integration has not yet been verified. Content remains draft-only and no database writes were made.
