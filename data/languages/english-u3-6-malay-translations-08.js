@@ -27,7 +27,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.advice.sense.1",
-        "definitionMs": "nasihat",
+        "definitionMs": "Pendapat atau cadangan tentang perkara yang patut dilakukan oleh seseorang.",
         "examplesMs": [
           "Guru saya memberikan nasihat yang berguna.",
           "Anda patut mendapatkan nasihat profesional sebelum membuat keputusan."
@@ -46,7 +46,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.afford.sense.1",
-        "definitionMs": "mampu; berkemampuan",
+        "definitionMs": "Mempunyai wang, masa atau sumber yang mencukupi untuk melakukan atau membeli sesuatu.",
         "examplesMs": [
           "Kami belum mampu menyewa apartmen yang lebih besar sekarang.",
           "Adakah anda mampu meluangkan satu jam lagi untuk tugasan ini?"
@@ -65,7 +65,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.analyze.sense.1",
-        "definitionMs": "menganalisis",
+        "definitionMs": "Memeriksa maklumat atau sesuatu dengan teliti untuk memahaminya.",
         "examplesMs": [
           "Para pelajar menganalisis keputusan eksperimen itu.",
           "Kita perlu menganalisis data sebelum membuat kesimpulan."
@@ -84,7 +84,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.approach.sense.1",
-        "definitionMs": "pendekatan; menghampiri",
+        "definitionMs": "Cara menangani sesuatu tugas, masalah atau keadaan.",
         "examplesMs": [
           "Kita memerlukan pendekatan yang berbeza untuk masalah ini.",
           "Pendekatannya yang tenang membantu kumpulan itu bekerjasama."
@@ -103,7 +103,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.arrange.sense.1",
-        "definitionMs": "menyusun; mengatur",
+        "definitionMs": "Meletakkan sesuatu mengikut susunan tertentu atau membuat persiapan untuk sesuatu.",
         "examplesMs": [
           "Sila susun buku-buku itu mengikut mata pelajaran.",
           "Saya mengatur pertemuan dengan pasukan projek."
@@ -122,7 +122,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.assume.sense.1",
-        "definitionMs": "menganggap; membuat andaian",
+        "definitionMs": "Mempercayai sesuatu itu benar tanpa mempunyai bukti.",
         "examplesMs": [
           "Jangan anggap semua orang memahami arahan tersebut.",
           "Saya menyangka kedai itu tutup kerana lampunya tidak menyala."
@@ -141,7 +141,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.aware.sense.1",
-        "definitionMs": "sedar; mengetahui",
+        "definitionMs": "Mengetahui atau memahami bahawa sesuatu wujud atau sedang berlaku.",
         "examplesMs": [
           "Adakah anda mengetahui perubahan pada jadual itu?",
           "Dia mula menyedari bunyi bising di luar."
@@ -160,7 +160,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.benefit.sense.1",
-        "definitionMs": "manfaat; faedah",
+        "definitionMs": "Kelebihan atau hasil baik yang diberikan oleh sesuatu.",
         "examplesMs": [
           "Amalan membaca secara berkala mempunyai banyak manfaat.",
           "Salah satu faedah kursus itu ialah jadualnya yang fleksibel."
@@ -179,7 +179,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.challenge.sense.1",
-        "definitionMs": "cabaran",
+        "definitionMs": "Tugas atau keadaan sukar yang memerlukan usaha dan kemahiran.",
         "examplesMs": [
           "Mempelajari bahasa baharu boleh menjadi satu cabaran.",
           "Pasukan itu menerima cabaran untuk menambah baik perkhidmatan."
@@ -198,7 +198,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.compare.sense.1",
-        "definitionMs": "membandingkan",
+        "definitionMs": "Meneliti dua perkara atau lebih untuk mengenal pasti persamaan dan perbezaannya.",
         "examplesMs": [
           "Bandingkan kedua-dua reka bentuk sebelum memilih satu.",
           "Laporan itu membandingkan harga daripada beberapa pembekal."
@@ -217,7 +217,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.conclude.sense.1",
-        "definitionMs": "membuat kesimpulan; mengakhiri",
+        "definitionMs": "Memutuskan atau menyatakan sesuatu selepas mempertimbangkan fakta yang ada.",
         "examplesMs": [
           "Para penyelidik membuat kesimpulan bahawa lebih banyak ujian diperlukan.",
           "Kita boleh mengakhiri mesyuarat dengan rumusan ringkas."
@@ -236,7 +236,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.consider.sense.1",
-        "definitionMs": "mempertimbangkan",
+        "definitionMs": "Memikirkan sesuatu dengan teliti sebelum membuat keputusan.",
         "examplesMs": [
           "Sila pertimbangkan semua pilihan sebelum memberikan jawapan.",
           "Kami sedang mempertimbangkan perubahan pada jadual."
@@ -255,7 +255,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.contain.sense.1",
-        "definitionMs": "mengandungi",
+        "definitionMs": "Mempunyai sesuatu di dalam atau sebagai sebahagian daripadanya.",
         "examplesMs": [
           "Dokumen ini mengandungi maklumat penting.",
           "Kotak itu mengandungi beberapa alat kecil."
@@ -274,7 +274,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.contribute.sense.1",
-        "definitionMs": "menyumbang",
+        "definitionMs": "Memberikan sesuatu seperti masa, wang atau idea untuk membantu mencapai hasil tertentu.",
         "examplesMs": [
           "Semua orang boleh menyumbangkan idea kepada perbincangan itu.",
           "Perniagaan tempatan menyumbangkan wang kepada acara tersebut."
@@ -293,7 +293,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.create.sense.1",
-        "definitionMs": "mencipta; menghasilkan",
+        "definitionMs": "Menghasilkan sesuatu yang baharu atau menyebabkan sesuatu wujud.",
         "examplesMs": [
           "Pereka itu mencipta logo ringkas untuk projek tersebut.",
           "Kami menghasilkan folder kongsi untuk pasukan itu."
@@ -312,7 +312,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.decide.sense.1",
-        "definitionMs": "membuat keputusan; memilih",
+        "definitionMs": "Memilih sesuatu selepas memikirkan beberapa kemungkinan.",
         "examplesMs": [
           "Kita perlu memutuskan topik yang hendak dipelajari dahulu.",
           "Dia memutuskan untuk memohon jawatan itu."
@@ -331,7 +331,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.develop.sense.1",
-        "definitionMs": "membangunkan; mengembangkan",
+        "definitionMs": "Berkembang, berubah atau menjadikan sesuatu lebih maju.",
         "examplesMs": [
           "Syarikat itu merancang untuk membangunkan alat pembelajaran baharu.",
           "Kanak-kanak mengembangkan kemahiran bahasa melalui latihan."
@@ -350,7 +350,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.effective.sense.1",
-        "definitionMs": "berkesan",
+        "definitionMs": "Menghasilkan keputusan yang diingini atau dimaksudkan.",
         "examplesMs": [
           "Pelan pembelajaran yang jelas boleh menjadi sangat berkesan.",
           "Sistem baharu itu berkesan dalam mengurangkan kelewatan."
@@ -369,7 +369,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.environment.sense.1",
-        "definitionMs": "alam sekitar; persekitaran",
+        "definitionMs": "Dunia semula jadi atau keadaan tempat seseorang, haiwan atau sesuatu berada.",
         "examplesMs": [
           "Sisa plastik boleh menjejaskan alam sekitar marin.",
           "Persekitaran yang tenang membantu saya menumpukan perhatian."
@@ -388,7 +388,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.evaluate.sense.1",
-        "definitionMs": "menilai; membuat penilaian",
+        "definitionMs": "Menentukan mutu, nilai atau kepentingan sesuatu.",
         "examplesMs": [
           "Guru akan menilai kemajuan setiap pelajar.",
           "Kita patut menilai hasilnya sebelum mengubah rancangan."
@@ -407,7 +407,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.evidence.sense.1",
-        "definitionMs": "bukti",
+        "definitionMs": "Fakta atau maklumat yang menunjukkan sama ada sesuatu itu benar.",
         "examplesMs": [
           "Terdapat bukti kukuh bahawa kaedah itu berkesan.",
           "Laporan itu memberikan bukti yang menyokong kesimpulan pasukan."
@@ -426,7 +426,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.experience.sense.1",
-        "definitionMs": "pengalaman",
+        "definitionMs": "Pengetahuan atau kemahiran yang diperoleh melalui perkara yang dilakukan atau dilihat.",
         "examplesMs": [
           "Dia mempunyai pengalaman dalam reka bentuk grafik.",
           "Mengembara boleh menjadi pengalaman pembelajaran yang bernilai."
@@ -445,7 +445,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.improve.sense.1",
-        "definitionMs": "menambah baik; meningkatkan",
+        "definitionMs": "Menjadikan sesuatu lebih baik atau menjadi lebih baik.",
         "examplesMs": [
           "Latihan harian boleh meningkatkan sebutan anda.",
           "Pasukan itu sedang berusaha menambah baik kelajuan laman web."
@@ -464,7 +464,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.require.sense.1",
-        "definitionMs": "memerlukan; menghendaki",
+        "definitionMs": "Memerlukan sesuatu atau menetapkan bahawa seseorang perlu melakukan sesuatu.",
         "examplesMs": [
           "Tugasan ini memerlukan perhatian yang teliti.",
           "Sesetengah kursus menghendaki pelajar menyiapkan projek."
