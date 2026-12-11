@@ -131,6 +131,8 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
   assert.equal(manifest.contentVersion, "u3.6.0-phase4-dl4");
   assert.equal(manifest.packages.dictionary.knownHeadwordCount, 2270);
+  assert.deepEqual(manifest.packages.dailyLearning.catalogueCounts, {dailyTopic:56,dailyApplication:50,dailyDiscovery:186,dailyRevision:"adaptive"});
+  for (const tranche of ["01","02","03","04"]) assert.ok(manifest.packages.dailyLearning.files.includes("data/english-daily-learning-u3-6-tranche-"+tranche+".js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-01.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-02.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-03.js"));
