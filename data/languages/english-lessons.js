@@ -39,5 +39,5 @@ window.SWIFT_ENGLISH_LESSON_TRANSLATIONS = {"b-sentence":{"topic":"句子基础"
   };
   const updated={...root};
   for(const [id,fields] of Object.entries(additions)) updated[id]={...(root[id]||{}),...fields};
-  window.SWIFT_ENGLISH_LESSON_TRANSLATIONS=Object.freeze(updated);
+  window.SWIFT_ENGLISH_LESSON_TRANSLATIONS=updated;
 })();
