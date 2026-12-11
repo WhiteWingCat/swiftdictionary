@@ -31,8 +31,8 @@ const malay = load([
 test("U3.6 tranche 01 adds four unique Beginner lessons without changing existing IDs", () => {
   const ids = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().map(x => x.id);
   assert.equal(ids.length, 62);
-  assert.equal(new Set(ids).size, 32);
-  for (const id of ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence","b-adverbs-frequency","b-modal-can-could","b-imperatives-instructions","b-basic-connectors","b-countable-uncountable","b-articles-a-an-the","b-past-continuous","b-possessives-pronouns","i-present-perfect-experience","i-past-perfect","i-conditionals-zero-first","i-passive-present-past","i-reported-speech-statements","i-gerund-after-prepositions","a-inversion-emphasis","a-subjunctive-formal","a-cleft-sentences","a-hedging-academic","a-parallel-structure"]) {
+  assert.equal(new Set(ids).size, 62);
+  for (const id of ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence","b-adverbs-frequency","b-modal-can-could","b-imperatives-instructions","b-basic-connectors","b-countable-uncountable","b-articles-a-an-the","b-past-continuous","b-possessives-pronouns","i-present-perfect-experience","i-past-perfect","i-conditionals-zero-first","i-passive-present-past","i-reported-speech-statements","i-gerund-after-prepositions","a-inversion-emphasis","a-subjunctive-formal","a-cleft-sentences","a-hedging-academic","a-parallel-structure","b-subject-object-pronouns","b-there-is-are","i-future-perfect-continuous","i-modal-deduction","i-question-tags","i-relative-pronoun-omission","i-participle-adjectives","i-used-to-would","i-causative-have-get","a-nominalisation","a-advanced-conditionals","a-concession-although-despite","a-participle-clauses","a-argument-counterargument","a-register-genre"]) {
     assert.ok(ids.includes(id), "missing " + id);
   }
   assert.equal(english.SWIFT_ENGLISH_LESSONS.beginner.length, 22);
