@@ -802,6 +802,39 @@
       mode:state.mode,weakOnly:state.weakOnly,weakKeys:state.weakKeys,pools,chinese,normalize,
       optionValueForMode:mode=>chinese&&mode==="word"?w=>w.pinyin:mode==="word"?w=>translationFor(w):w=>w.word};
   }
+  function englishModeEligibilityStats(deck=words("en")){
+    const previous={game:state.game,mode:state.mode,weakOnly:state.weakOnly,weakKeys:state.weakKeys};
+    const result={};
+    try{
+      state.weakOnly=false;
+      state.weakKeys=new Set();
+      for(const language of ["en","zh","ms"]){
+        state.game={learningLanguage:"en",translationLanguage:language};
+        const counts={};
+        for(const mode of ["word","definition","sentence","mixed"]){
+          state.mode=mode;
+          try{
+            const pools=buildRoundPools(deck).pools;
+            if(mode==="mixed"){
+              const byMode=Object.fromEntries(["word","definition","sentence"].map(name=>[name,pools.find(pool=>pool.mode===name)?.candidates.length||0]));
+              counts.mixed={...byMode,total:Object.values(byMode).reduce((sum,value)=>sum+value,0)};
+            }else{
+              counts[mode]=pools.find(pool=>pool.mode===mode)?.candidates.length||0;
+            }
+          }catch{
+            counts[mode]=mode==="mixed"?{word:0,definition:0,sentence:0,total:0}:0;
+          }
+        }
+        result[language]=counts;
+      }
+    }finally{
+      state.game=previous.game;
+      state.mode=previous.mode;
+      state.weakOnly=previous.weakOnly;
+      state.weakKeys=previous.weakKeys;
+    }
+    return result;
+  }
   function makeRound(deck){
     const learningLanguage=state.game?.learningLanguage||course;
     const activeTranslation=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
@@ -1653,6 +1686,7 @@
       malayChineseSentenceCardCount:malayAuditChineseCards.filter(card=>card.examples?.length).length,
       malayChineseSentenceSupportedCount:malayAuditChineseCards.filter(card=>card.exampleMsReviewed&&card.exampleMs&&card.examples?.length).length,
       malayEnglishReviewedSentenceCardCount:malayAuditEnglishCards.filter(card=>card.exampleMsReviewed&&card.exampleMs&&card.examples?.length).length,
+      englishModeEligibility:englishModeEligibilityStats(malayAuditEnglishCards),
       malayChineseReviewedSentenceCardCount:malayAuditChineseCards.filter(card=>card.exampleMsReviewed&&card.exampleMs&&card.examples?.length).length,
       get customCardCount(){return (state.data.cards||[]).filter(card=>card.card_type==="custom").length;},
       get customCardMalaySupportedCount(){return (state.data.cards||[]).filter(card=>card.card_type==="custom"&&card.translation_language_code==="ms"&&String(card.translation_text||"").trim()).length;},
