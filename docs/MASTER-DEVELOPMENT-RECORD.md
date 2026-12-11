@@ -1,3 +1,17 @@
+## 2026-12-11 — U3.6 Phase 3 English Lessons expansion kickoff (LATEST)
+
+- Owner confirmed the English Dictionary expansion is complete for the 2,000+ headword target and directed the next work to English Lessons and Daily Learning. Follow the approved sequence: Phase 3 Lessons, then Phase 4 Daily Learning.
+- Current-main baseline: `8690c5afaae5c698294036a23033db707d275507`. Created focused application branch `u3.6-phase3-english-lessons` from this main head.
+- Reconciled the Phase 0 and Phase 1 approved targets: 72 permanent English Lessons (24 Beginner / 24 Intermediate / 24 Advanced); Daily Learning floors 56 Topics, 50 Applications and 186 complete Discovery payloads; Revision remains adaptive.
+- Re-inspected `data/languages/english-lessons.js`, `data/english-lessons-expansion.js`, `data/languages/malay-lesson-translations.js`, `js/core/content-loader.js`, `lessons.js` and `content/languages/en/manifest.json`. The lesson manifest remains stale at 20 records and its Malay support declaration is limited to 17 lessons / selected fields; do not update it until complete runtime translation coverage is proven.
+- Added `docs/UPDATE-3.6.0-PHASE-3-LESSONS-AUDIT.md` with the additive curriculum map, data contract, source findings and risk-based regression gates. Added the dated kickoff archive and archive-index entry.
+- The Phase 3 target requires 52 new stable-ID lessons, full English/Chinese/Malay support for all displayed fields including practice prompts/options/feedback, and preservation of existing progress IDs and lesson runtime behaviour.
+- The separate dictionary retained-catalogue translation backlog remains open: 1,302 legacy headwords still lack paired Malay/Chinese translated examples. Reaching 2,270 headwords closes the numerical expansion target, not that independent translation QA item.
+- **Passed:** standing rules and current U3.6 planning/archive review; source-level lesson package/runtime/manifest inspection; feature branch creation; documentation audit/archive/index updates.
+- **Not Run:** new lesson content validation, Node/browser/device regression, independent language review. No new lesson content has yet been committed.
+- **Not performed:** Staging preview, Supabase operation/migration/database write, PR, Production change, main merge or deployment.
+- Recovery: application branch `u3.6-phase3-english-lessons` at its initial base; audit `docs/UPDATE-3.6.0-PHASE-3-LESSONS-AUDIT.md`; archive `docs/conversation-archive/2026-12-11-u3-6-phase3-english-lessons-kickoff.md`.
+
 ## 2026-12-11 — U3.6 Phase 2 legacy English translation audit (LATEST)
 
 - Audited the 810-entry English base dictionary and 506-entry U2.9 expansion against the canonical Malay translation source. All 1,316/1,316 legacy headwords had a matching Malay definition record and matching sense count.
