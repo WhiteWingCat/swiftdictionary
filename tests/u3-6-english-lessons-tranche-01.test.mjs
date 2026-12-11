@@ -14,28 +14,30 @@ const english = load([
   "data/languages/english-lessons.js",
   "data/english-lessons-expansion.js",
   "data/english-lessons-u3-6-tranche-01.js",
-  "data/english-lessons-u3-6-tranche-02.js"
+  "data/english-lessons-u3-6-tranche-02.js",
+  "data/english-lessons-u3-6-tranche-03.js"
 ]);
 const malay = load([
   "data/languages/malay-lesson-translations.js",
   "data/languages/english-u3-6-lessons-ms-tranche-01.js",
-  "data/languages/english-u3-6-lessons-ms-tranche-02.js"
+  "data/languages/english-u3-6-lessons-ms-tranche-02.js",
+  "data/languages/english-u3-6-lessons-ms-tranche-03.js"
 ]);
 
 test("U3.6 tranche 01 adds four unique Beginner lessons without changing existing IDs", () => {
   const ids = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().map(x => x.id);
-  assert.equal(ids.length, 28);
-  assert.equal(new Set(ids).size, 28);
-  for (const id of ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence"]) {
+  assert.equal(ids.length, 32);
+  assert.equal(new Set(ids).size, 32);
+  for (const id of ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence","b-adverbs-frequency","b-modal-can-could","b-imperatives-instructions","b-basic-connectors"]) {
     assert.ok(ids.includes(id), "missing " + id);
   }
-  assert.equal(english.SWIFT_ENGLISH_LESSONS.beginner.length, 12);
+  assert.equal(english.SWIFT_ENGLISH_LESSONS.beginner.length, 16);
   assert.equal(english.SWIFT_ENGLISH_LESSONS.intermediate.length, 8);
   assert.equal(english.SWIFT_ENGLISH_LESSONS.advanced.length, 8);
 });
 
 test("each new lesson has complete English, Simplified Chinese and Malay body and practice coverage", () => {
-  const ids = ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence"];
+  const ids = ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence","b-adverbs-frequency","b-modal-can-could","b-imperatives-instructions","b-basic-connectors"];
   for (const id of ids) {
     const lesson = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().find(x => x.id === id);
     const zh = english.SWIFT_ENGLISH_LESSON_TRANSLATIONS[id];
