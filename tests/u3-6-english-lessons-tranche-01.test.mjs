@@ -70,6 +70,7 @@ test("all added lessons have English, Simplified Chinese and Malay body and prac
       }
     }
     assert.ok(lesson.practices.length >= 5, id + " English practice count");
+    assert.ok(lesson.practices.every(p => Array.isArray(p.options) && Number.isInteger(p.answer)), id + " practice option and answer shape");
     for (const [language, translated] of [["Chinese",zh.practices],["Malay",ms.practices]]) {
       assert.equal(translated.length, lesson.practices.length, id + " " + language + " practice count");
       for (let i=0;i<lesson.practices.length;i++) {
