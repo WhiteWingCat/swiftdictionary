@@ -1,0 +1,4824 @@
+/* SwiftDictionary U3.6 Phase 2 — English Dictionary tranche 14. 117 unique headwords; Simplified Chinese and Malaysian Standard Malay drafts. */
+window.SWIFT_ENGLISH_U36_BATCH_14 = [
+  {
+    "id": "u36.en.dictionary.employment",
+    "word": "employment",
+    "part": "noun",
+    "phonetic": "/ɪmˈplɔɪmənt/",
+    "definition": "the state of having paid work, or the act of giving someone a job",
+    "definitionZh": "就业；雇用",
+    "examples": [
+      "The report explains how employment affects the organisation.",
+      "Managers discussed employment during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了就业；雇用如何影响组织。",
+      "管理人员在规划会议上讨论了就业；雇用。"
+    ],
+    "tip": "Use “employment” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.executive",
+    "word": "executive",
+    "part": "noun",
+    "phonetic": "/ɪɡˈzekjətɪv/",
+    "definition": "a person with senior responsibility for managing an organisation or part of it",
+    "definitionZh": "主管；行政人员",
+    "examples": [
+      "The chief executive presented the annual report.",
+      "Several executives attended the regional meeting."
+    ],
+    "examplesZh": [
+      "首席执行官提交了年度报告。",
+      "多位高层管理人员出席了区域会议。"
+    ],
+    "tip": "Use “executive” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.funding",
+    "word": "funding",
+    "part": "noun",
+    "phonetic": "/ˈfʌndɪŋ/",
+    "definition": "money provided for a particular purpose, project, or organisation",
+    "definitionZh": "资金；经费",
+    "examples": [
+      "The report explains how funding affects the organisation.",
+      "Managers discussed funding during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了资金；经费如何影响组织。",
+      "管理人员在规划会议上讨论了资金；经费。"
+    ],
+    "tip": "Use “funding” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.income",
+    "word": "income",
+    "part": "noun",
+    "phonetic": "/ˈɪnkʌm/",
+    "definition": "money received regularly from work, business, investments, or other sources",
+    "definitionZh": "收入",
+    "examples": [
+      "The report explains how income affects the organisation.",
+      "Managers discussed income during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了收入如何影响组织。",
+      "管理人员在规划会议上讨论了收入。"
+    ],
+    "tip": "Use “income” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.leadership",
+    "word": "leadership",
+    "part": "noun",
+    "phonetic": "/ˈliːdəʃɪp/",
+    "definition": "the ability to guide, manage, or influence a group",
+    "definitionZh": "领导能力；领导层",
+    "examples": [
+      "The report explains how leadership affects the organisation.",
+      "Managers discussed leadership during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了领导能力；领导层如何影响组织。",
+      "管理人员在规划会议上讨论了领导能力；领导层。"
+    ],
+    "tip": "Use “leadership” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.membership",
+    "word": "membership",
+    "part": "noun",
+    "phonetic": "/ˈmembəʃɪp/",
+    "definition": "the state of belonging to a group or organisation, or the people who belong to it",
+    "definitionZh": "会员资格；成员身份",
+    "examples": [
+      "The report explains how membership affects the organisation.",
+      "Managers discussed membership during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了会员资格；成员身份如何影响组织。",
+      "管理人员在规划会议上讨论了会员资格；成员身份。"
+    ],
+    "tip": "Use “membership” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.negotiation",
+    "word": "negotiation",
+    "part": "noun",
+    "phonetic": "/nɪˌɡəʊʃiˈeɪʃən/",
+    "definition": "a discussion intended to reach an agreement between people or groups",
+    "definitionZh": "谈判；协商",
+    "examples": [
+      "The report explains how negotiation affects the organisation.",
+      "Managers discussed negotiation during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了谈判；协商如何影响组织。",
+      "管理人员在规划会议上讨论了谈判；协商。"
+    ],
+    "tip": "Use “negotiation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.organisation",
+    "word": "organisation",
+    "part": "noun",
+    "phonetic": "/ˌɔːɡənaɪˈzeɪʃən/",
+    "definition": "a group formed to work towards a shared purpose, or the way activities are arranged",
+    "definitionZh": "组织；机构",
+    "examples": [
+      "The report explains how organisation affects the organisation.",
+      "Managers discussed organisation during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了组织；机构如何影响组织。",
+      "管理人员在规划会议上讨论了组织；机构。"
+    ],
+    "tip": "Use “organisation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    },
+    "variantPolicy": "linked-variant",
+    "variants": {
+      "uk": {
+        "spelling": "organisation"
+      },
+      "us": {
+        "spelling": "organization"
+      }
+    },
+    "searchAliases": [
+      "organization"
+    ]
+  },
+  {
+    "id": "u36.en.dictionary.partnership",
+    "word": "partnership",
+    "part": "noun",
+    "phonetic": "/ˈpɑːtnəʃɪp/",
+    "definition": "a relationship in which people or organisations work together towards a shared goal",
+    "definitionZh": "合作关系；伙伴关系",
+    "examples": [
+      "The report explains how partnership affects the organisation.",
+      "Managers discussed partnership during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了合作关系；伙伴关系如何影响组织。",
+      "管理人员在规划会议上讨论了合作关系；伙伴关系。"
+    ],
+    "tip": "Use “partnership” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.procedure",
+    "word": "procedure",
+    "part": "noun",
+    "phonetic": "/prəˈsiːdʒə(r)/",
+    "definition": "an established way of carrying out a task or process",
+    "definitionZh": "程序；步骤",
+    "examples": [
+      "The report explains how procedure affects the organisation.",
+      "Managers discussed procedure during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了程序；步骤如何影响组织。",
+      "管理人员在规划会议上讨论了程序；步骤。"
+    ],
+    "tip": "Use “procedure” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.recruitment",
+    "word": "recruitment",
+    "part": "noun",
+    "phonetic": "/rɪˈkruːtmənt/",
+    "definition": "the process of finding and choosing people for jobs",
+    "definitionZh": "招聘；招募",
+    "examples": [
+      "The report explains how recruitment affects the organisation.",
+      "Managers discussed recruitment during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了招聘；招募如何影响组织。",
+      "管理人员在规划会议上讨论了招聘；招募。"
+    ],
+    "tip": "Use “recruitment” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.responsibility",
+    "word": "responsibility",
+    "part": "noun",
+    "phonetic": "/rɪˌspɒnsəˈbɪləti/",
+    "definition": "a duty to deal with something or take care of someone or something",
+    "definitionZh": "责任；职责",
+    "examples": [
+      "The report explains how responsibility affects the organisation.",
+      "Managers discussed responsibility during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了责任；职责如何影响组织。",
+      "管理人员在规划会议上讨论了责任；职责。"
+    ],
+    "tip": "Use “responsibility” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.secretary",
+    "word": "secretary",
+    "part": "noun",
+    "phonetic": "/ˈsekrətri/",
+    "definition": "a person who performs administrative, record-keeping, or correspondence duties",
+    "definitionZh": "秘书；文书",
+    "examples": [
+      "The secretary arranged the meeting and circulated the agenda.",
+      "Please send the completed form to the department secretary."
+    ],
+    "examplesZh": [
+      "秘书安排了会议并分发了议程。",
+      "请将填妥的表格交给部门秘书。"
+    ],
+    "tip": "Use “secretary” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.supervisor",
+    "word": "supervisor",
+    "part": "noun",
+    "phonetic": "/ˈsuːpəvaɪzə(r)/",
+    "definition": "a person who oversees the work or activities of others",
+    "definitionZh": "主管；监督员",
+    "examples": [
+      "The supervisor checked the team's work before approving it.",
+      "Ask your supervisor if you need help with the procedure."
+    ],
+    "examplesZh": [
+      "主管在批准前检查了团队的工作。",
+      "如果你需要程序方面的帮助，请询问主管。"
+    ],
+    "tip": "Use “supervisor” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.teamwork",
+    "word": "teamwork",
+    "part": "noun",
+    "phonetic": "/ˈtiːmwɜːk/",
+    "definition": "the activity of working effectively with other people as a team",
+    "definitionZh": "团队合作",
+    "examples": [
+      "The report explains how teamwork affects the organisation.",
+      "Managers discussed teamwork during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了团队合作如何影响组织。",
+      "管理人员在规划会议上讨论了团队合作。"
+    ],
+    "tip": "Use “teamwork” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.workforce",
+    "word": "workforce",
+    "part": "noun",
+    "phonetic": "/ˈwɜːkfɔːs/",
+    "definition": "all the people who work for a particular organisation or in a particular area",
+    "definitionZh": "劳动力；员工队伍",
+    "examples": [
+      "The report explains how workforce affects the organisation.",
+      "Managers discussed workforce during the planning meeting."
+    ],
+    "examplesZh": [
+      "报告解释了劳动力；员工队伍如何影响组织。",
+      "管理人员在规划会议上讨论了劳动力；员工队伍。"
+    ],
+    "tip": "Use “workforce” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Work & Society"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.abstract",
+    "word": "abstract",
+    "part": "noun",
+    "phonetic": "/ˈæbstrækt/",
+    "definition": "a short summary of the main points of a report, article, or academic paper",
+    "definitionZh": "摘要；概要",
+    "examples": [
+      "The abstract summarises the study's purpose and main findings.",
+      "Read the abstract before deciding whether to study the full paper."
+    ],
+    "examplesZh": [
+      "摘要概述了研究的目的和主要发现。",
+      "在决定是否阅读整篇论文之前，先阅读摘要。"
+    ],
+    "tip": "Use “abstract” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.citation",
+    "word": "citation",
+    "part": "noun",
+    "phonetic": "/saɪˈteɪʃən/",
+    "definition": "a reference that identifies the source of information or words used in a piece of work",
+    "definitionZh": "引文；引用；参考文献",
+    "examples": [
+      "Include a citation whenever you use information from another source.",
+      "The lecturer showed students how to format a citation correctly."
+    ],
+    "examplesZh": [
+      "使用其他来源的信息时，请注明出处。",
+      "讲师向学生示范了如何正确编排引文。"
+    ],
+    "tip": "Use “citation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.classification",
+    "word": "classification",
+    "part": "noun",
+    "phonetic": "/ˌklæsɪfɪˈkeɪʃən/",
+    "definition": "the process of arranging things into groups according to shared features",
+    "definitionZh": "分类；归类",
+    "examples": [
+      "The lecturer introduced classification with a practical example.",
+      "Students used classification to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了分类；归类。",
+      "学生运用分类；归类来加强分析。"
+    ],
+    "tip": "Use “classification” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.clue",
+    "word": "clue",
+    "part": "noun",
+    "phonetic": "/kluː/",
+    "definition": "a piece of information that helps someone discover an answer or solve a problem",
+    "definitionZh": "线索；提示",
+    "examples": [
+      "The final clue helped the team solve the puzzle.",
+      "Investigators found an important clue near the entrance."
+    ],
+    "examplesZh": [
+      "最后一条线索帮助团队解开了谜题。",
+      "调查人员在入口附近发现了一条重要线索。"
+    ],
+    "tip": "Use “clue” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.coherence",
+    "word": "coherence",
+    "part": "noun",
+    "phonetic": "/kəʊˈhɪərəns/",
+    "definition": "the quality of being logical, clear, and connected in a consistent way",
+    "definitionZh": "连贯性；条理性",
+    "examples": [
+      "The lecturer introduced coherence with a practical example.",
+      "Students used coherence to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了连贯性；条理性。",
+      "学生运用连贯性；条理性来加强分析。"
+    ],
+    "tip": "Use “coherence” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.comparison",
+    "word": "comparison",
+    "part": "noun",
+    "phonetic": "/kəmˈpærɪsən/",
+    "definition": "the act of examining two or more things to identify similarities and differences",
+    "definitionZh": "比较；对比",
+    "examples": [
+      "The lecturer introduced comparison with a practical example.",
+      "Students used comparison to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了比较；对比。",
+      "学生运用比较；对比来加强分析。"
+    ],
+    "tip": "Use “comparison” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.competence",
+    "word": "competence",
+    "part": "noun",
+    "phonetic": "/ˈkɒmpɪtəns/",
+    "definition": "the ability to do something successfully or to an acceptable standard",
+    "definitionZh": "能力；胜任力",
+    "examples": [
+      "The lecturer introduced competence with a practical example.",
+      "Students used competence to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了能力；胜任力。",
+      "学生运用能力；胜任力来加强分析。"
+    ],
+    "tip": "Use “competence” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.complexity",
+    "word": "complexity",
+    "part": "noun",
+    "phonetic": "/kəmˈpleksəti/",
+    "definition": "the state of having many connected parts or being difficult to understand",
+    "definitionZh": "复杂性；复杂程度",
+    "examples": [
+      "The lecturer introduced complexity with a practical example.",
+      "Students used complexity to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了复杂性；复杂程度。",
+      "学生运用复杂性；复杂程度来加强分析。"
+    ],
+    "tip": "Use “complexity” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.confirmation",
+    "word": "confirmation",
+    "part": "noun",
+    "phonetic": "/ˌkɒnfəˈmeɪʃən/",
+    "definition": "a statement or action that shows something is true, agreed, or arranged",
+    "definitionZh": "确认；证实",
+    "examples": [
+      "The lecturer introduced confirmation with a practical example.",
+      "Students used confirmation to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了确认；证实。",
+      "学生运用确认；证实来加强分析。"
+    ],
+    "tip": "Use “confirmation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.consideration",
+    "word": "consideration",
+    "part": "noun",
+    "phonetic": "/kənˌsɪdəˈreɪʃən/",
+    "definition": "careful thought about something before making a decision",
+    "definitionZh": "考虑；斟酌",
+    "examples": [
+      "The lecturer introduced consideration with a practical example.",
+      "Students used consideration to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了考虑；斟酌。",
+      "学生运用考虑；斟酌来加强分析。"
+    ],
+    "tip": "Use “consideration” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.constraint",
+    "word": "constraint",
+    "part": "noun",
+    "phonetic": "/kənˈstreɪnt/",
+    "definition": "a limit or restriction that controls what can be done",
+    "definitionZh": "限制；约束",
+    "examples": [
+      "The lecturer introduced constraint with a practical example.",
+      "Students used constraint to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了限制；约束。",
+      "学生运用限制；约束来加强分析。"
+    ],
+    "tip": "Use “constraint” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.creativity",
+    "word": "creativity",
+    "part": "noun",
+    "phonetic": "/ˌkriːeɪˈtɪvəti/",
+    "definition": "the ability to produce original ideas or use imagination to make something",
+    "definitionZh": "创造力；创意",
+    "examples": [
+      "The lecturer introduced creativity with a practical example.",
+      "Students used creativity to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了创造力；创意。",
+      "学生运用创造力；创意来加强分析。"
+    ],
+    "tip": "Use “creativity” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.description",
+    "word": "description",
+    "part": "noun",
+    "phonetic": "/dɪˈskrɪpʃən/",
+    "definition": "a statement that explains what someone or something is like",
+    "definitionZh": "描述；说明",
+    "examples": [
+      "The lecturer introduced description with a practical example.",
+      "Students used description to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了描述；说明。",
+      "学生运用描述；说明来加强分析。"
+    ],
+    "tip": "Use “description” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.determination",
+    "word": "determination",
+    "part": "noun",
+    "phonetic": "/dɪˌtɜːmɪˈneɪʃən/",
+    "definition": "the quality of continuing firmly towards a goal despite difficulty",
+    "definitionZh": "决心；毅力",
+    "examples": [
+      "The lecturer introduced determination with a practical example.",
+      "Students used determination to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了决心；毅力。",
+      "学生运用决心；毅力来加强分析。"
+    ],
+    "tip": "Use “determination” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.emphasis",
+    "word": "emphasis",
+    "part": "noun",
+    "phonetic": "/ˈemfəsɪs/",
+    "definition": "special importance or attention given to a particular point or idea",
+    "definitionZh": "强调；重点",
+    "examples": [
+      "The lecturer introduced emphasis with a practical example.",
+      "Students used emphasis to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了强调；重点。",
+      "学生运用强调；重点来加强分析。"
+    ],
+    "tip": "Use “emphasis” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.evaluation",
+    "word": "evaluation",
+    "part": "noun",
+    "phonetic": "/ɪˌvæljuˈeɪʃən/",
+    "definition": "a judgement about the quality, value, or effectiveness of something",
+    "definitionZh": "评估；评价",
+    "examples": [
+      "The lecturer introduced evaluation with a practical example.",
+      "Students used evaluation to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了评估；评价。",
+      "学生运用评估；评价来加强分析。"
+    ],
+    "tip": "Use “evaluation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.examination",
+    "word": "examination",
+    "part": "noun",
+    "phonetic": "/ɪɡˌzæmɪˈneɪʃən/",
+    "definition": "a careful inspection or study of something, or a formal test of knowledge",
+    "definitionZh": "检查；考试",
+    "examples": [
+      "The lecturer introduced examination with a practical example.",
+      "Students used examination to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了检查；考试。",
+      "学生运用检查；考试来加强分析。"
+    ],
+    "tip": "Use “examination” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.exception",
+    "word": "exception",
+    "part": "noun",
+    "phonetic": "/ɪkˈsepʃən/",
+    "definition": "a person or thing that does not follow a general rule or pattern",
+    "definitionZh": "例外；除外情况",
+    "examples": [
+      "The lecturer introduced exception with a practical example.",
+      "Students used exception to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了例外；除外情况。",
+      "学生运用例外；除外情况来加强分析。"
+    ],
+    "tip": "Use “exception” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.expectation",
+    "word": "expectation",
+    "part": "noun",
+    "phonetic": "/ˌekspekˈteɪʃən/",
+    "definition": "a belief about what is likely to happen or what should be achieved",
+    "definitionZh": "预期；期望",
+    "examples": [
+      "The lecturer introduced expectation with a practical example.",
+      "Students used expectation to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了预期；期望。",
+      "学生运用预期；期望来加强分析。"
+    ],
+    "tip": "Use “expectation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.expertise",
+    "word": "expertise",
+    "part": "noun",
+    "phonetic": "/ˌekspɜːˈtiːz/",
+    "definition": "a high level of specialised knowledge or skill in a particular subject",
+    "definitionZh": "专门知识；专业技能",
+    "examples": [
+      "The lecturer introduced expertise with a practical example.",
+      "Students used expertise to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了专门知识；专业技能。",
+      "学生运用专门知识；专业技能来加强分析。"
+    ],
+    "tip": "Use “expertise” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.extent",
+    "word": "extent",
+    "part": "noun",
+    "phonetic": "/ɪkˈstent/",
+    "definition": "the size, degree, or range of something",
+    "definitionZh": "程度；范围",
+    "examples": [
+      "The lecturer introduced extent with a practical example.",
+      "Students used extent to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了程度；范围。",
+      "学生运用程度；范围来加强分析。"
+    ],
+    "tip": "Use “extent” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.foundation",
+    "word": "foundation",
+    "part": "noun",
+    "phonetic": "/faʊnˈdeɪʃən/",
+    "definition": "the basic ideas, facts, or structures on which something is built",
+    "definitionZh": "基础；根基",
+    "examples": [
+      "The lecturer introduced foundation with a practical example.",
+      "Students used foundation to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了基础；根基。",
+      "学生运用基础；根基来加强分析。"
+    ],
+    "tip": "Use “foundation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.illustration",
+    "word": "illustration",
+    "part": "noun",
+    "phonetic": "/ˌɪləˈstreɪʃən/",
+    "definition": "a picture or example used to explain or decorate something",
+    "definitionZh": "插图；说明示例",
+    "examples": [
+      "The lecturer introduced illustration with a practical example.",
+      "Students used illustration to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了插图；说明示例。",
+      "学生运用插图；说明示例来加强分析。"
+    ],
+    "tip": "Use “illustration” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.implication",
+    "word": "implication",
+    "part": "noun",
+    "phonetic": "/ˌɪmplɪˈkeɪʃən/",
+    "definition": "a possible effect or consequence of an action, decision, or statement",
+    "definitionZh": "可能的影响；含义",
+    "examples": [
+      "The lecturer introduced implication with a practical example.",
+      "Students used implication to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了可能的影响；含义。",
+      "学生运用可能的影响；含义来加强分析。"
+    ],
+    "tip": "Use “implication” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.impression",
+    "word": "impression",
+    "part": "noun",
+    "phonetic": "/ɪmˈpreʃən/",
+    "definition": "an idea or feeling about someone or something formed from experience",
+    "definitionZh": "印象；感觉",
+    "examples": [
+      "The lecturer introduced impression with a practical example.",
+      "Students used impression to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了印象；感觉。",
+      "学生运用印象；感觉来加强分析。"
+    ],
+    "tip": "Use “impression” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.indication",
+    "word": "indication",
+    "part": "noun",
+    "phonetic": "/ˌɪndɪˈkeɪʃən/",
+    "definition": "a sign or piece of evidence that suggests something is true or likely",
+    "definitionZh": "迹象；表明",
+    "examples": [
+      "The lecturer introduced indication with a practical example.",
+      "Students used indication to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了迹象；表明。",
+      "学生运用迹象；表明来加强分析。"
+    ],
+    "tip": "Use “indication” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.inference",
+    "word": "inference",
+    "part": "noun",
+    "phonetic": "/ˈɪnfərəns/",
+    "definition": "a conclusion reached by using evidence and reasoning rather than direct statements",
+    "definitionZh": "推论；推断",
+    "examples": [
+      "The lecturer introduced inference with a practical example.",
+      "Students used inference to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了推论；推断。",
+      "学生运用推论；推断来加强分析。"
+    ],
+    "tip": "Use “inference” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.innovation",
+    "word": "innovation",
+    "part": "noun",
+    "phonetic": "/ˌɪnəˈveɪʃən/",
+    "definition": "a new idea, method, or product, or the process of introducing one",
+    "definitionZh": "创新；革新",
+    "examples": [
+      "The lecturer introduced innovation with a practical example.",
+      "Students used innovation to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了创新；革新。",
+      "学生运用创新；革新来加强分析。"
+    ],
+    "tip": "Use “innovation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.intention",
+    "word": "intention",
+    "part": "noun",
+    "phonetic": "/ɪnˈtenʃən/",
+    "definition": "a plan or purpose to do something",
+    "definitionZh": "意图；打算",
+    "examples": [
+      "The lecturer introduced intention with a practical example.",
+      "Students used intention to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了意图；打算。",
+      "学生运用意图；打算来加强分析。"
+    ],
+    "tip": "Use “intention” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.interaction",
+    "word": "interaction",
+    "part": "noun",
+    "phonetic": "/ˌɪntərˈækʃən/",
+    "definition": "communication or activity between two or more people or things",
+    "definitionZh": "互动；相互作用",
+    "examples": [
+      "The lecturer introduced interaction with a practical example.",
+      "Students used interaction to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了互动；相互作用。",
+      "学生运用互动；相互作用来加强分析。"
+    ],
+    "tip": "Use “interaction” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.investigation",
+    "word": "investigation",
+    "part": "noun",
+    "phonetic": "/ɪnˌvestɪˈɡeɪʃən/",
+    "definition": "a careful examination to discover facts or establish what happened",
+    "definitionZh": "调查；研究",
+    "examples": [
+      "The lecturer introduced investigation with a practical example.",
+      "Students used investigation to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了调查；研究。",
+      "学生运用调查；研究来加强分析。"
+    ],
+    "tip": "Use “investigation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.judgement",
+    "word": "judgement",
+    "part": "noun",
+    "phonetic": "/ˈdʒʌdʒmənt/",
+    "definition": "the ability to make sensible decisions or an opinion formed after considering evidence",
+    "definitionZh": "判断力；判断",
+    "examples": [
+      "The lecturer introduced judgement with a practical example.",
+      "Students used judgement to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了判断力；判断。",
+      "学生运用判断力；判断来加强分析。"
+    ],
+    "tip": "Use “judgement” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    },
+    "variantPolicy": "linked-variant",
+    "variants": {
+      "uk": {
+        "spelling": "judgement"
+      },
+      "us": {
+        "spelling": "judgment"
+      }
+    },
+    "searchAliases": [
+      "judgment"
+    ]
+  },
+  {
+    "id": "u36.en.dictionary.justification",
+    "word": "justification",
+    "part": "noun",
+    "phonetic": "/ˌdʒʌstɪfɪˈkeɪʃən/",
+    "definition": "a reason or explanation that shows why an action or decision is reasonable",
+    "definitionZh": "理由；正当解释",
+    "examples": [
+      "The lecturer introduced justification with a practical example.",
+      "Students used justification to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了理由；正当解释。",
+      "学生运用理由；正当解释来加强分析。"
+    ],
+    "tip": "Use “justification” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.logic",
+    "word": "logic",
+    "part": "noun",
+    "phonetic": "/ˈlɒdʒɪk/",
+    "definition": "a method of reasoning based on clear and consistent principles",
+    "definitionZh": "逻辑；推理",
+    "examples": [
+      "The lecturer introduced logic with a practical example.",
+      "Students used logic to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了逻辑；推理。",
+      "学生运用逻辑；推理来加强分析。"
+    ],
+    "tip": "Use “logic” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.measurement",
+    "word": "measurement",
+    "part": "noun",
+    "phonetic": "/ˈmeʒəmənt/",
+    "definition": "the act or result of finding the size, amount, or degree of something",
+    "definitionZh": "测量；尺寸",
+    "examples": [
+      "The lecturer introduced measurement with a practical example.",
+      "Students used measurement to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了测量；尺寸。",
+      "学生运用测量；尺寸来加强分析。"
+    ],
+    "tip": "Use “measurement” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.principle",
+    "word": "principle",
+    "part": "noun",
+    "phonetic": "/ˈprɪnsəpəl/",
+    "definition": "a basic rule, belief, or idea that guides behaviour or decisions",
+    "definitionZh": "原则；原理",
+    "examples": [
+      "The lecturer introduced principle with a practical example.",
+      "Students used principle to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了原则；原理。",
+      "学生运用原则；原理来加强分析。"
+    ],
+    "tip": "Use “principle” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.proof",
+    "word": "proof",
+    "part": "noun",
+    "phonetic": "/pruːf/",
+    "definition": "evidence or information that shows something is true",
+    "definitionZh": "证据；证明",
+    "examples": [
+      "The lecturer introduced proof with a practical example.",
+      "Students used proof to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了证据；证明。",
+      "学生运用证据；证明来加强分析。"
+    ],
+    "tip": "Use “proof” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.proposal",
+    "word": "proposal",
+    "part": "noun",
+    "phonetic": "/prəˈpəʊzəl/",
+    "definition": "a formal plan or suggestion put forward for consideration",
+    "definitionZh": "提议；建议方案",
+    "examples": [
+      "The lecturer introduced proposal with a practical example.",
+      "Students used proposal to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了提议；建议方案。",
+      "学生运用提议；建议方案来加强分析。"
+    ],
+    "tip": "Use “proposal” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.technique",
+    "word": "technique",
+    "part": "noun",
+    "phonetic": "/tekˈniːk/",
+    "definition": "a particular way of doing something, especially one requiring skill",
+    "definitionZh": "技巧；方法",
+    "examples": [
+      "The lecturer introduced technique with a practical example.",
+      "Students used technique to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了技巧；方法。",
+      "学生运用技巧；方法来加强分析。"
+    ],
+    "tip": "Use “technique” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.theory",
+    "word": "theory",
+    "part": "noun",
+    "phonetic": "/ˈθɪəri/",
+    "definition": "a set of ideas intended to explain something, especially in science",
+    "definitionZh": "理论；学说",
+    "examples": [
+      "The lecturer introduced theory with a practical example.",
+      "Students used theory to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了理论；学说。",
+      "学生运用理论；学说来加强分析。"
+    ],
+    "tip": "Use “theory” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.thesis",
+    "word": "thesis",
+    "part": "noun",
+    "phonetic": "/ˈθiːsɪs/",
+    "definition": "a long piece of academic writing based on original research",
+    "definitionZh": "论文；学位论文",
+    "examples": [
+      "The lecturer introduced thesis with a practical example.",
+      "Students used thesis to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了论文；学位论文。",
+      "学生运用论文；学位论文来加强分析。"
+    ],
+    "tip": "Use “thesis” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.trend",
+    "word": "trend",
+    "part": "noun",
+    "phonetic": "/trend/",
+    "definition": "a general direction in which something is changing or developing",
+    "definitionZh": "趋势；趋向",
+    "examples": [
+      "The lecturer introduced trend with a practical example.",
+      "Students used trend to strengthen their analysis."
+    ],
+    "examplesZh": [
+      "讲师通过一个实际例子介绍了趋势；趋向。",
+      "学生运用趋势；趋向来加强分析。"
+    ],
+    "tip": "Use “trend” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.accommodation",
+    "word": "accommodation",
+    "part": "noun",
+    "phonetic": "/əˌkɒməˈdeɪʃən/",
+    "definition": "a place where people can stay, especially when travelling",
+    "definitionZh": "住宿；住处",
+    "examples": [
+      "We booked our accommodation near the railway station.",
+      "The travel website lists affordable accommodation in the area."
+    ],
+    "examplesZh": [
+      "我们预订了铁路车站附近的住宿。",
+      "旅游网站列出了该地区价格实惠的住宿。"
+    ],
+    "tip": "Use “accommodation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.campsite",
+    "word": "campsite",
+    "part": "noun",
+    "phonetic": "/ˈkæmpsaɪt/",
+    "definition": "a place where people can put up tents or park camping vehicles",
+    "definitionZh": "露营地",
+    "examples": [
+      "The campsite has clean toilets and a shared cooking area.",
+      "We reached the campsite before sunset."
+    ],
+    "examplesZh": [
+      "露营地设有干净的厕所和共用烹饪区。",
+      "我们在日落前抵达了露营地。"
+    ],
+    "tip": "Use “campsite” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.cathedral",
+    "word": "cathedral",
+    "part": "noun",
+    "phonetic": "/kəˈθiːdrəl/",
+    "definition": "the principal church of a bishop's area",
+    "definitionZh": "大教堂",
+    "examples": [
+      "The old cathedral is one of the city's best-known landmarks.",
+      "Visitors admired the stained-glass windows inside the cathedral."
+    ],
+    "examplesZh": [
+      "这座古老的大教堂是该市最著名的地标之一。",
+      "游客欣赏了大教堂内的彩色玻璃窗。"
+    ],
+    "tip": "Use “cathedral” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.cemetery",
+    "word": "cemetery",
+    "part": "noun",
+    "phonetic": "/ˈsemətri/",
+    "definition": "an area of land where people are buried",
+    "definitionZh": "墓地；公墓",
+    "examples": [
+      "The guide provides useful information about cemetery.",
+      "Travellers checked cemetery before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关墓地；公墓的实用信息。",
+      "旅客在继续行程前查看了墓地；公墓。"
+    ],
+    "tip": "Use “cemetery” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.district",
+    "word": "district",
+    "part": "noun",
+    "phonetic": "/ˈdɪstrɪkt/",
+    "definition": "an area of a town, city, or country with recognised boundaries",
+    "definitionZh": "地区；区域",
+    "examples": [
+      "The guide provides useful information about district.",
+      "Travellers checked district before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关地区；区域的实用信息。",
+      "旅客在继续行程前查看了地区；区域。"
+    ],
+    "tip": "Use “district” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.facility",
+    "word": "facility",
+    "part": "noun",
+    "phonetic": "/fəˈsɪləti/",
+    "definition": "a building, service, or piece of equipment provided for a particular purpose",
+    "definitionZh": "设施；设备",
+    "examples": [
+      "The guide provides useful information about facility.",
+      "Travellers checked facility before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关设施；设备的实用信息。",
+      "旅客在继续行程前查看了设施；设备。"
+    ],
+    "tip": "Use “facility” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.highway",
+    "word": "highway",
+    "part": "noun",
+    "phonetic": "/ˈhaɪweɪ/",
+    "definition": "a major public road connecting towns, cities, or regions",
+    "definitionZh": "公路；干道",
+    "examples": [
+      "The guide provides useful information about highway.",
+      "Travellers checked highway before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关公路；干道的实用信息。",
+      "旅客在继续行程前查看了公路；干道。"
+    ],
+    "tip": "Use “highway” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.intersection",
+    "word": "intersection",
+    "part": "noun",
+    "phonetic": "/ˌɪntəˈsekʃən/",
+    "definition": "a place where two or more roads or lines meet or cross",
+    "definitionZh": "交叉路口；交点",
+    "examples": [
+      "The guide provides useful information about intersection.",
+      "Travellers checked intersection before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关交叉路口；交点的实用信息。",
+      "旅客在继续行程前查看了交叉路口；交点。"
+    ],
+    "tip": "Use “intersection” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.landmark",
+    "word": "landmark",
+    "part": "noun",
+    "phonetic": "/ˈlændmɑːk/",
+    "definition": "a well-known building, feature, or place that is easy to recognise",
+    "definitionZh": "地标；标志性建筑",
+    "examples": [
+      "The guide provides useful information about landmark.",
+      "Travellers checked landmark before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关地标；标志性建筑的实用信息。",
+      "旅客在继续行程前查看了地标；标志性建筑。"
+    ],
+    "tip": "Use “landmark” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.landscape",
+    "word": "landscape",
+    "part": "noun",
+    "phonetic": "/ˈlændskeɪp/",
+    "definition": "the visible features of an area of land, especially its natural scenery",
+    "definitionZh": "景观；地貌",
+    "examples": [
+      "The guide provides useful information about landscape.",
+      "Travellers checked landscape before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关景观；地貌的实用信息。",
+      "旅客在继续行程前查看了景观；地貌。"
+    ],
+    "tip": "Use “landscape” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.pavement",
+    "word": "pavement",
+    "part": "noun",
+    "phonetic": "/ˈpeɪvmənt/",
+    "definition": "a hard surface beside a road for people to walk on",
+    "definitionZh": "人行道；路面",
+    "examples": [
+      "The guide provides useful information about pavement.",
+      "Travellers checked pavement before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关人行道；路面的实用信息。",
+      "旅客在继续行程前查看了人行道；路面。"
+    ],
+    "tip": "Use “pavement” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.peninsula",
+    "word": "peninsula",
+    "part": "noun",
+    "phonetic": "/pəˈnɪnsjələ/",
+    "definition": "an area of land almost surrounded by water but connected to a larger land area",
+    "definitionZh": "半岛",
+    "examples": [
+      "The guide provides useful information about peninsula.",
+      "Travellers checked peninsula before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关半岛的实用信息。",
+      "旅客在继续行程前查看了半岛。"
+    ],
+    "tip": "Use “peninsula” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.province",
+    "word": "province",
+    "part": "noun",
+    "phonetic": "/ˈprɒvɪns/",
+    "definition": "a main administrative region of a country",
+    "definitionZh": "省；行政区",
+    "examples": [
+      "The guide provides useful information about province.",
+      "Travellers checked province before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关省；行政区的实用信息。",
+      "旅客在继续行程前查看了省；行政区。"
+    ],
+    "tip": "Use “province” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.railway",
+    "word": "railway",
+    "part": "noun",
+    "phonetic": "/ˈreɪlweɪ/",
+    "definition": "a system of tracks and trains used to transport people or goods",
+    "definitionZh": "铁路；铁路系统",
+    "examples": [
+      "The guide provides useful information about railway.",
+      "Travellers checked railway before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关铁路；铁路系统的实用信息。",
+      "旅客在继续行程前查看了铁路；铁路系统。"
+    ],
+    "tip": "Use “railway” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.residence",
+    "word": "residence",
+    "part": "noun",
+    "phonetic": "/ˈrezɪdəns/",
+    "definition": "a place where someone lives, especially a house or official home",
+    "definitionZh": "住所；居所",
+    "examples": [
+      "The guide provides useful information about residence.",
+      "Travellers checked residence before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关住所；居所的实用信息。",
+      "旅客在继续行程前查看了住所；居所。"
+    ],
+    "tip": "Use “residence” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.route",
+    "word": "route",
+    "part": "noun",
+    "phonetic": "/ruːt/",
+    "definition": "a way or course taken to reach a destination",
+    "definitionZh": "路线；路径",
+    "examples": [
+      "The guide provides useful information about route.",
+      "Travellers checked route before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关路线；路径的实用信息。",
+      "旅客在继续行程前查看了路线；路径。"
+    ],
+    "tip": "Use “route” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.suburb",
+    "word": "suburb",
+    "part": "noun",
+    "phonetic": "/ˈsʌbɜːb/",
+    "definition": "a residential area on the edge of a town or city",
+    "definitionZh": "郊区；城郊",
+    "examples": [
+      "The guide provides useful information about suburb.",
+      "Travellers checked suburb before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关郊区；城郊的实用信息。",
+      "旅客在继续行程前查看了郊区；城郊。"
+    ],
+    "tip": "Use “suburb” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.terminal",
+    "word": "terminal",
+    "part": "noun",
+    "phonetic": "/ˈtɜːmɪnəl/",
+    "definition": "a building or area where passengers begin or end a journey",
+    "definitionZh": "航站楼；终点站",
+    "examples": [
+      "The guide provides useful information about terminal.",
+      "Travellers checked terminal before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关航站楼；终点站的实用信息。",
+      "旅客在继续行程前查看了航站楼；终点站。"
+    ],
+    "tip": "Use “terminal” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.territory",
+    "word": "territory",
+    "part": "noun",
+    "phonetic": "/ˈterɪtəri/",
+    "definition": "an area of land under the control of a particular country or authority",
+    "definitionZh": "领土；区域",
+    "examples": [
+      "The guide provides useful information about territory.",
+      "Travellers checked territory before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关领土；区域的实用信息。",
+      "旅客在继续行程前查看了领土；区域。"
+    ],
+    "tip": "Use “territory” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.tunnel",
+    "word": "tunnel",
+    "part": "noun",
+    "phonetic": "/ˈtʌnəl/",
+    "definition": "an underground or enclosed passage through a hill, mountain, or other obstacle",
+    "definitionZh": "隧道",
+    "examples": [
+      "The guide provides useful information about tunnel.",
+      "Travellers checked tunnel before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关隧道的实用信息。",
+      "旅客在继续行程前查看了隧道。"
+    ],
+    "tip": "Use “tunnel” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.venue",
+    "word": "venue",
+    "part": "noun",
+    "phonetic": "/ˈvenjuː/",
+    "definition": "the place where an event or activity happens",
+    "definitionZh": "活动场地；会场",
+    "examples": [
+      "The guide provides useful information about venue.",
+      "Travellers checked venue before continuing their journey."
+    ],
+    "examplesZh": [
+      "指南提供了有关活动场地；会场的实用信息。",
+      "旅客在继续行程前查看了活动场地；会场。"
+    ],
+    "tip": "Use “venue” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Places & Travel"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.bacteria",
+    "word": "bacteria",
+    "part": "noun plural",
+    "phonetic": "/bækˈtɪəriə/",
+    "definition": "very small living organisms, some of which cause disease while others are useful",
+    "definitionZh": "细菌",
+    "examples": [
+      "Researchers measured bacteria at several locations.",
+      "The study examines how bacteria changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了细菌。",
+      "这项研究探讨了细菌如何随时间变化。"
+    ],
+    "tip": "Use “bacteria” as a noun plural in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.continent",
+    "word": "continent",
+    "part": "noun",
+    "phonetic": "/ˈkɒntɪnənt/",
+    "definition": "one of the world's large continuous areas of land",
+    "definitionZh": "大陆；洲",
+    "examples": [
+      "Researchers measured continent at several locations.",
+      "The study examines how continent changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了大陆；洲。",
+      "这项研究探讨了大陆；洲如何随时间变化。"
+    ],
+    "tip": "Use “continent” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.current",
+    "word": "current",
+    "part": "noun",
+    "phonetic": "/ˈkʌrənt/",
+    "definition": "a steady movement of water, air, or electricity in a particular direction",
+    "definitionZh": "水流；气流；电流",
+    "examples": [
+      "Researchers measured current at several locations.",
+      "The study examines how current changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了水流；气流；电流。",
+      "这项研究探讨了水流；气流；电流如何随时间变化。"
+    ],
+    "tip": "Use “current” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.erosion",
+    "word": "erosion",
+    "part": "noun",
+    "phonetic": "/ɪˈrəʊʒən/",
+    "definition": "the gradual wearing away of soil, rock, or land by water, wind, or other forces",
+    "definitionZh": "侵蚀；风化",
+    "examples": [
+      "Researchers measured erosion at several locations.",
+      "The study examines how erosion changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了侵蚀；风化。",
+      "这项研究探讨了侵蚀；风化如何随时间变化。"
+    ],
+    "tip": "Use “erosion” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.extinction",
+    "word": "extinction",
+    "part": "noun",
+    "phonetic": "/ɪkˈstɪŋkʃən/",
+    "definition": "the state of a species no longer having any living members",
+    "definitionZh": "灭绝",
+    "examples": [
+      "Researchers measured extinction at several locations.",
+      "The study examines how extinction changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了灭绝。",
+      "这项研究探讨了灭绝如何随时间变化。"
+    ],
+    "tip": "Use “extinction” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.fossil",
+    "word": "fossil",
+    "part": "noun",
+    "phonetic": "/ˈfɒsəl/",
+    "definition": "the preserved remains or trace of an ancient living organism",
+    "definitionZh": "化石",
+    "examples": [
+      "Researchers measured fossil at several locations.",
+      "The study examines how fossil changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了化石。",
+      "这项研究探讨了化石如何随时间变化。"
+    ],
+    "tip": "Use “fossil” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.humidity",
+    "word": "humidity",
+    "part": "noun",
+    "phonetic": "/hjuːˈmɪdəti/",
+    "definition": "the amount of water vapour present in the air",
+    "definitionZh": "湿度",
+    "examples": [
+      "Researchers measured humidity at several locations.",
+      "The study examines how humidity changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了湿度。",
+      "这项研究探讨了湿度如何随时间变化。"
+    ],
+    "tip": "Use “humidity” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.irrigation",
+    "word": "irrigation",
+    "part": "noun",
+    "phonetic": "/ˌɪrɪˈɡeɪʃən/",
+    "definition": "the artificial supply of water to land or crops",
+    "definitionZh": "灌溉",
+    "examples": [
+      "Researchers measured irrigation at several locations.",
+      "The study examines how irrigation changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了灌溉。",
+      "这项研究探讨了灌溉如何随时间变化。"
+    ],
+    "tip": "Use “irrigation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.mammal",
+    "word": "mammal",
+    "part": "noun",
+    "phonetic": "/ˈmæməl/",
+    "definition": "an animal that feeds its young with milk and usually has hair or fur",
+    "definitionZh": "哺乳动物",
+    "examples": [
+      "Researchers measured mammal at several locations.",
+      "The study examines how mammal changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了哺乳动物。",
+      "这项研究探讨了哺乳动物如何随时间变化。"
+    ],
+    "tip": "Use “mammal” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.microorganism",
+    "word": "microorganism",
+    "part": "noun",
+    "phonetic": "/ˌmaɪkrəʊˈɔːɡənɪzəm/",
+    "definition": "a living organism too small to be seen clearly without a microscope",
+    "definitionZh": "微生物",
+    "examples": [
+      "Researchers measured microorganism at several locations.",
+      "The study examines how microorganism changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了微生物。",
+      "这项研究探讨了微生物如何随时间变化。"
+    ],
+    "tip": "Use “microorganism” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.molecule",
+    "word": "molecule",
+    "part": "noun",
+    "phonetic": "/ˈmɒlɪkjuːl/",
+    "definition": "the smallest unit of a substance that retains its chemical properties",
+    "definitionZh": "分子",
+    "examples": [
+      "Researchers measured molecule at several locations.",
+      "The study examines how molecule changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了分子。",
+      "这项研究探讨了分子如何随时间变化。"
+    ],
+    "tip": "Use “molecule” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.nutrient",
+    "word": "nutrient",
+    "part": "noun",
+    "phonetic": "/ˈnjuːtriənt/",
+    "definition": "a substance that living things need to grow and remain healthy",
+    "definitionZh": "营养素；养分",
+    "examples": [
+      "Researchers measured nutrient at several locations.",
+      "The study examines how nutrient changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了营养素；养分。",
+      "这项研究探讨了营养素；养分如何随时间变化。"
+    ],
+    "tip": "Use “nutrient” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.organism",
+    "word": "organism",
+    "part": "noun",
+    "phonetic": "/ˈɔːɡənɪzəm/",
+    "definition": "an individual living thing, such as an animal, plant, or microorganism",
+    "definitionZh": "生物；有机体",
+    "examples": [
+      "Researchers measured organism at several locations.",
+      "The study examines how organism changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了生物；有机体。",
+      "这项研究探讨了生物；有机体如何随时间变化。"
+    ],
+    "tip": "Use “organism” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.oxygen",
+    "word": "oxygen",
+    "part": "noun",
+    "phonetic": "/ˈɒksɪdʒən/",
+    "definition": "a colourless gas that living things need for respiration",
+    "definitionZh": "氧气",
+    "examples": [
+      "Researchers measured oxygen at several locations.",
+      "The study examines how oxygen changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了氧气。",
+      "这项研究探讨了氧气如何随时间变化。"
+    ],
+    "tip": "Use “oxygen” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.particle",
+    "word": "particle",
+    "part": "noun",
+    "phonetic": "/ˈpɑːtɪkəl/",
+    "definition": "a very small piece or unit of matter",
+    "definitionZh": "粒子；微粒",
+    "examples": [
+      "Researchers measured particle at several locations.",
+      "The study examines how particle changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了粒子；微粒。",
+      "这项研究探讨了粒子；微粒如何随时间变化。"
+    ],
+    "tip": "Use “particle” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.precipitation",
+    "word": "precipitation",
+    "part": "noun",
+    "phonetic": "/prɪˌsɪpɪˈteɪʃən/",
+    "definition": "water that falls from clouds as rain, snow, sleet, or hail",
+    "definitionZh": "降水；沉淀",
+    "examples": [
+      "Researchers measured precipitation at several locations.",
+      "The study examines how precipitation changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了降水；沉淀。",
+      "这项研究探讨了降水；沉淀如何随时间变化。"
+    ],
+    "tip": "Use “precipitation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.pressure",
+    "word": "pressure",
+    "part": "noun",
+    "phonetic": "/ˈpreʃə(r)/",
+    "definition": "the force applied to a surface or the force of a fluid or gas",
+    "definitionZh": "压力；压强",
+    "examples": [
+      "Researchers measured pressure at several locations.",
+      "The study examines how pressure changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了压力；压强。",
+      "这项研究探讨了压力；压强如何随时间变化。"
+    ],
+    "tip": "Use “pressure” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.radiation",
+    "word": "radiation",
+    "part": "noun",
+    "phonetic": "/ˌreɪdiˈeɪʃən/",
+    "definition": "energy transmitted as waves or particles through space or matter",
+    "definitionZh": "辐射",
+    "examples": [
+      "Researchers measured radiation at several locations.",
+      "The study examines how radiation changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了辐射。",
+      "这项研究探讨了辐射如何随时间变化。"
+    ],
+    "tip": "Use “radiation” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.rainfall",
+    "word": "rainfall",
+    "part": "noun",
+    "phonetic": "/ˈreɪnfɔːl/",
+    "definition": "the amount of rain that falls in a particular area during a period",
+    "definitionZh": "降雨量",
+    "examples": [
+      "Researchers measured rainfall at several locations.",
+      "The study examines how rainfall changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了降雨量。",
+      "这项研究探讨了降雨量如何随时间变化。"
+    ],
+    "tip": "Use “rainfall” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.species",
+    "word": "species",
+    "part": "noun",
+    "phonetic": "/ˈspiːʃiːz/",
+    "definition": "a group of living organisms that share features and can reproduce with one another",
+    "definitionZh": "物种；种类",
+    "examples": [
+      "Researchers measured species at several locations.",
+      "The study examines how species changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了物种；种类。",
+      "这项研究探讨了物种；种类如何随时间变化。"
+    ],
+    "tip": "Use “species” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.temperature",
+    "word": "temperature",
+    "part": "noun",
+    "phonetic": "/ˈtemprətʃə(r)/",
+    "definition": "a measure of how hot or cold something is",
+    "definitionZh": "温度",
+    "examples": [
+      "Researchers measured temperature at several locations.",
+      "The study examines how temperature changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了温度。",
+      "这项研究探讨了温度如何随时间变化。"
+    ],
+    "tip": "Use “temperature” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.tissue",
+    "word": "tissue",
+    "part": "noun",
+    "phonetic": "/ˈtɪʃuː/",
+    "definition": "a group of similar cells that work together in a living organism",
+    "definitionZh": "组织；生物组织",
+    "examples": [
+      "Researchers measured tissue at several locations.",
+      "The study examines how tissue changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了组织；生物组织。",
+      "这项研究探讨了组织；生物组织如何随时间变化。"
+    ],
+    "tip": "Use “tissue” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.universe",
+    "word": "universe",
+    "part": "noun",
+    "phonetic": "/ˈjuːnɪvɜːs/",
+    "definition": "all of space, time, matter, and energy considered as a whole",
+    "definitionZh": "宇宙",
+    "examples": [
+      "Researchers measured universe at several locations.",
+      "The study examines how universe changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了宇宙。",
+      "这项研究探讨了宇宙如何随时间变化。"
+    ],
+    "tip": "Use “universe” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.wildlife",
+    "word": "wildlife",
+    "part": "noun",
+    "phonetic": "/ˈwaɪldlaɪf/",
+    "definition": "animals and plants that live and grow in natural environments",
+    "definitionZh": "野生动植物；野生生物",
+    "examples": [
+      "Researchers measured wildlife at several locations.",
+      "The study examines how wildlife changes over time."
+    ],
+    "examplesZh": [
+      "研究人员在多个地点测量了野生动植物；野生生物。",
+      "这项研究探讨了野生动植物；野生生物如何随时间变化。"
+    ],
+    "tip": "Use “wildlife” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Nature & Science"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.database",
+    "word": "database",
+    "part": "noun",
+    "phonetic": "/ˈdeɪtəbeɪs/",
+    "definition": "an organised collection of information that can be searched and updated",
+    "definitionZh": "数据库",
+    "examples": [
+      "The database stores customer records securely.",
+      "The team updated the database after checking the latest information."
+    ],
+    "examplesZh": [
+      "数据库会安全地储存客户记录。",
+      "团队核对最新信息后更新了数据库。"
+    ],
+    "tip": "Use “database” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.interface",
+    "word": "interface",
+    "part": "noun",
+    "phonetic": "/ˈɪntəfeɪs/",
+    "definition": "the point or means through which a person or system interacts with another",
+    "definitionZh": "界面；接口",
+    "examples": [
+      "The updated interface makes the settings easier to find.",
+      "Users can change the display language through the interface."
+    ],
+    "examplesZh": [
+      "更新后的界面让设置更容易查找。",
+      "用户可以通过界面更改显示语言。"
+    ],
+    "tip": "Use “interface” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.processor",
+    "word": "processor",
+    "part": "noun",
+    "phonetic": "/ˈprəʊsesə(r)/",
+    "definition": "the part of a computer that carries out instructions and calculations",
+    "definitionZh": "处理器",
+    "examples": [
+      "The processor handles complex calculations quickly.",
+      "A faster processor can improve the performance of the computer."
+    ],
+    "examplesZh": [
+      "处理器能够快速处理复杂的计算。",
+      "更快的处理器可以提升电脑的性能。"
+    ],
+    "tip": "Use “processor” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.storage",
+    "word": "storage",
+    "part": "noun",
+    "phonetic": "/ˈstɔːrɪdʒ/",
+    "definition": "the act or method of keeping information or objects for future use",
+    "definitionZh": "存储；储存",
+    "examples": [
+      "Cloud storage allows users to access files from different devices.",
+      "The device has enough storage for photographs and documents."
+    ],
+    "examplesZh": [
+      "云存储让用户能够通过不同设备访问文件。",
+      "这台设备有足够的存储空间来保存照片和文件。"
+    ],
+    "tip": "Use “storage” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.streaming",
+    "word": "streaming",
+    "part": "noun",
+    "phonetic": "/ˈstriːmɪŋ/",
+    "definition": "the continuous delivery of audio or video over the internet as it is played",
+    "definitionZh": "流媒体播放；串流",
+    "examples": [
+      "Streaming allows viewers to watch the event online as it happens.",
+      "A stable connection is important for smooth video streaming."
+    ],
+    "examplesZh": [
+      "串流播放让观众能够在线实时观看活动。",
+      "稳定的连接对于流畅播放视频很重要。"
+    ],
+    "tip": "Use “streaming” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.broadcast",
+    "word": "broadcast",
+    "part": "noun",
+    "phonetic": "/ˈbrɔːdkɑːst/",
+    "definition": "a programme or message transmitted to the public by radio, television, or the internet",
+    "definitionZh": "广播；播送节目",
+    "examples": [
+      "The radio broadcast reached listeners across the region.",
+      "The station cancelled the broadcast because of a technical problem."
+    ],
+    "examplesZh": [
+      "这次广播传达给了整个地区的听众。",
+      "电台因技术问题取消了节目播送。"
+    ],
+    "tip": "Use “broadcast” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.content",
+    "word": "content",
+    "part": "noun",
+    "phonetic": "/ˈkɒntent/",
+    "definition": "the information, material, or ideas contained in a book, website, or other medium",
+    "definitionZh": "内容；资料",
+    "examples": [
+      "The website publishes new educational content every week.",
+      "Check the content carefully before sharing the page."
+    ],
+    "examplesZh": [
+      "该网站每周都会发布新的教育内容。",
+      "分享页面之前，请仔细检查内容。"
+    ],
+    "tip": "Use “content” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.editor",
+    "word": "editor",
+    "part": "noun",
+    "phonetic": "/ˈedɪtə(r)/",
+    "definition": "a person who checks, corrects, and prepares material for publication",
+    "definitionZh": "编辑",
+    "examples": [
+      "The editor checked the article before publication.",
+      "An experienced editor helped improve the clarity of the report."
+    ],
+    "examplesZh": [
+      "编辑在文章发表前进行了检查。",
+      "一位经验丰富的编辑帮助提升了报告的清晰度。"
+    ],
+    "tip": "Use “editor” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.headline",
+    "word": "headline",
+    "part": "noun",
+    "phonetic": "/ˈhedlaɪn/",
+    "definition": "the title of a news report or article, printed in large type",
+    "definitionZh": "标题；新闻标题",
+    "examples": [
+      "The headline summarised the main news story.",
+      "The editor changed the headline to make the article clearer."
+    ],
+    "examplesZh": [
+      "标题概括了主要新闻内容。",
+      "编辑修改了标题，让文章更加清晰。"
+    ],
+    "tip": "Use “headline” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.journalist",
+    "word": "journalist",
+    "part": "noun",
+    "phonetic": "/ˈdʒɜːnəlɪst/",
+    "definition": "a person who researches and reports news or current events",
+    "definitionZh": "记者；新闻工作者",
+    "examples": [
+      "The journalist interviewed residents about the new policy.",
+      "A journalist should verify information before publishing a report."
+    ],
+    "examplesZh": [
+      "记者就新政策采访了居民。",
+      "记者在发布报道前应核实信息。"
+    ],
+    "tip": "Use “journalist” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.media",
+    "word": "media",
+    "part": "noun plural",
+    "phonetic": "/ˈmiːdiə/",
+    "definition": "the main ways of communicating information to large numbers of people",
+    "definitionZh": "媒体；传播媒介",
+    "examples": [
+      "The media reported on the election throughout the day.",
+      "The organisation uses social media to share public updates."
+    ],
+    "examplesZh": [
+      "媒体全天都在报道这场选举。",
+      "该组织利用社交媒体发布公开消息。"
+    ],
+    "tip": "Use “media” as a noun plural in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.podcast",
+    "word": "podcast",
+    "part": "noun",
+    "phonetic": "/ˈpɒdkɑːst/",
+    "definition": "a digital audio or video programme made available online, often in episodes",
+    "definitionZh": "播客；网络音频节目",
+    "examples": [
+      "She listens to a science podcast during her commute.",
+      "The new podcast features interviews with local artists."
+    ],
+    "examplesZh": [
+      "她在通勤途中收听科学播客。",
+      "这个新播客邀请了本地艺术家进行访谈。"
+    ],
+    "tip": "Use “podcast” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.press",
+    "word": "press",
+    "part": "noun",
+    "phonetic": "/pres/",
+    "definition": "newspapers, magazines, and news organisations considered as a group",
+    "definitionZh": "新闻界；报刊",
+    "examples": [
+      "The press asked the minister about the decision.",
+      "The company issued a statement to the press."
+    ],
+    "examplesZh": [
+      "新闻界就这项决定向部长提问。",
+      "公司向新闻界发表了一份声明。"
+    ],
+    "tip": "Use “press” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.reporter",
+    "word": "reporter",
+    "part": "noun",
+    "phonetic": "/rɪˈpɔːtə(r)/",
+    "definition": "a person who gathers information and reports news for the media",
+    "definitionZh": "记者；报道员",
+    "examples": [
+      "The reporter confirmed the details with two witnesses.",
+      "A local reporter covered the opening of the new library."
+    ],
+    "examplesZh": [
+      "记者向两名目击者核实了细节。",
+      "一名当地记者报道了新图书馆的开幕活动。"
+    ],
+    "tip": "Use “reporter” as a noun in context; note the meaning and typical collocations.",
+    "course": "en",
+    "categories": [
+      "Technology & Media"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 14",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  }
+];
