@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "ms",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft bank: 57 original additive questions across all three difficulty levels (41 knowledge, 28 word-definition, 6 Malay translation-answer). Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft pack: 75 original questions total, including 57 added in expansion batch 02. Full-pack mix: 40 knowledge, 29 word-definition and 6 Malay translation-answer questions. Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-ms-k-001",
