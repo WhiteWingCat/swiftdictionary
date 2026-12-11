@@ -84,7 +84,7 @@
 
 ## 2026-12-11
 
-- [U3.6 Phase 2 final English Dictionary tranche 15 implementation](2026-12-11-u3-6-phase2-tranche-15-final-implementation.md) — adds the final 148 unique English headwords, reaches 2,270 total headwords, completes Chinese/Malay translation overlays and records passing validators, 10 Node tests and 6 Chromium browser regressions.
+- [U3.6 Phase 2 final English Dictionary tranche 15 implementation](2026-12-11-u3-6-phase2-tranche-15-final-implementation.md) — adds the final 148 unique English headwords, reaches 2,270 total headwords, completes Chinese/Malay translation overlays and records passing validators, 11 Node tests and 6 Chromium browser regressions.
 
 ## 2026-12-06
 
