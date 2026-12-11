@@ -24,8 +24,8 @@ test("English-English expanded draft adds a substantial balanced MCQ bank",()=>{
  assert.equal(enEn.status,"draft");
  assert.equal(enEn.learning_language_code,"en");
  assert.equal(enEn.translation_language_code,"en");
- assert.equal(enEn.questions.length,69);
- assert.deepEqual(enEn.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:36,word_definition:33});
+ assert.equal(enEn.questions.length,94);
+ assert.deepEqual(enEn.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:49,word_definition:45});
  assert.ok(enEn.questions.every(q=>q.options.length===4&&q.answer_language_code!=="ms"));
 });
 
@@ -33,8 +33,8 @@ test("English-Malay expanded draft adds lesson-aligned English-answer and Malay 
  assert.equal(enMs.status,"draft");
  assert.equal(enMs.learning_language_code,"en");
  assert.equal(enMs.translation_language_code,"ms");
- assert.equal(enMs.questions.length,75);
- assert.deepEqual(enMs.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:40,word_definition:29,malay_translation:6});
+ assert.equal(enMs.questions.length,100);
+ assert.deepEqual(enMs.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:53,word_definition:41,malay_translation:6});
  const translated=enMs.questions.filter(q=>q.question_type==="malay_translation");
  assert.ok(translated.every(q=>q.answer_language_code==="ms"));
  assert.ok(translated.every(q=>q.options.every(o=>o.learning_text!==o.translation_text)));
