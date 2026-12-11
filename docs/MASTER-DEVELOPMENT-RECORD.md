@@ -1,3 +1,16 @@
+## 2026-12-11 — U3.6 Phase 5 Quiz compatibility completion (LATEST)
+
+- Application branch: `u3.6-phase5-quiz-expansion`; exact application head at this checkpoint: `7c9188c81bcb007fd05330240f8663f45e1c42bc`.
+- Resolved the six provisional `malay_translation` records by rewriting them as supported English-answer `knowledge` questions with Malaysian Standard Malay prompt, option and explanation support. This avoids shipping an unsupported answer language or making a risky schema/RPC/UI extension for six optional items.
+- Final English→English pack: **128** questions (68 knowledge, 60 word-definition). With the read-only audited 63 approved legacy fill-blank records, candidate inventory is **191**.
+- Final English→Malaysian Standard Malay pack: **134** questions (78 knowledge, 56 word-definition). With the 63 approved legacy fill-blank records, candidate inventory is **197**. All 134 U3.6 records use currently supported English-answer types.
+- Both pairs exceed the Phase 5 target of 120 questions and, with the legacy fill-blank baseline, contain three meaningful question types. All U3.6 records remain draft and not release-approved.
+- Updated the English Quiz draft validator, four focused test assertions, pack notes and `content/quiz/README.md`. The validator now rejects unsupported question types in these packs.
+- Prior exact-head Quiz database foundation run [#48757857981](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48757857981) completed successfully: the database foundation job passed 15/15 steps and the isolated local Supabase Auth/RPC integration job passed 41/41 steps, including authenticated Quiz RPC/Chromium, signed-out Flashcards/Preferences, Lessons allowance, Chinese Dictionary regression, security advisors and disposable service shutdown.
+- New exact-head content validation [#48758755683](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48758755683) and full Quiz database foundation [#48758755684](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48758755684) were triggered for the compatibility edits and were still running at this checkpoint. Do not mark the new exact head fully verified until both finish successfully.
+- No new SQL migration is needed for the compatibility resolution. No generated SQL was imported; no connected Staging or Production database was accessed or modified; no PR, main merge or deployment was performed.
+- Next phase may begin content/runtime work for Flashcards and EducationTile on its own feature branch after the exact-head validation jobs finish. Keep Quiz content draft-only until its separate release gate and owner approval.
+
 ## 2026-12-11 — U3.6 Phase 5 English Quiz expansion batch 02 (LATEST)
 
 - Latest application branch head: `98abdc76d4e5583e6a927a40bc657d8c8e80233c` on `u3.6-phase5-quiz-expansion`. After the full integration pass on `16cf4d9c9da5221281de15bbf7cdf5f891dfd71e`, only pack notes and README wording were clarified; no question content, answer keys, application code or migrations changed.
