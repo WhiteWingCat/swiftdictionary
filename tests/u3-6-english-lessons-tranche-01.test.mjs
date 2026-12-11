@@ -30,7 +30,7 @@ const malay = load([
   "data/languages/english-u3-6-lessons-ms-tranche-06.js"
 ]);
 
-test("U3.6 English lesson tranches add 57 unique lessons with the planned level distribution", () => {
+test("U3.6 English lesson tranches add 52 new lessons with the planned level distribution", () => {
   const ids = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().map(x => x.id);
   assert.equal(ids.length, 72);
   assert.equal(new Set(ids).size, 72);
