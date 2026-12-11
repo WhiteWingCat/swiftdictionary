@@ -1,3 +1,16 @@
+## 2026-12-11 — U3.6 Phase 2 English Dictionary tranche 09 checkpoint (LATEST)
+
+- Continued implementation on `u3.6-phase2-english-dictionary`; no PR, preview, Staging operation, Production change, Supabase migration/database write, merge or deployment was performed.
+- Added tranche 09 with 25 additional unique English headwords. Each record includes an English definition and two examples, Simplified Chinese definition and two translated examples, categories and AI-assisted draft/provenance metadata.
+- Added a separate Malaysian Standard Malay overlay for all 25 entries, with translated headword, definition and two translated examples. An initial generated overlay included Chinese text in Malay fields; a static CJK scan caught it, the overlay was replaced with Malaysian Standard Malay content, and the corrected file passed a zero-CJK scan.
+- Catalogue total: **1,541 unique English headwords** (810 baseline + 506 legacy expansion + 225 U3.6). **459 additional unique headwords** remain to reach 2,000+.
+- Registered tranche 09 and its Malay overlay in the lazy content loader. Advanced English content package cache version to `u3.6.0-phase2-p4` and updated the HTML loader cache-buster.
+- Static structural checks passed: 25/25 unique records; required English/Chinese fields and two examples per record; 25/25 exact Malay overlay mappings with headword, definition and two examples; zero CJK characters in the corrected Malay overlay; loader and cache-buster wiring confirmed.
+- **Not Run:** Node regression suite, Playwright browser tests, GitHub Actions CI, real browser/device checks, performance benchmark and retained-catalogue example translation audit. No PR or preview was used to trigger CI. Static checks are not a substitute for those gates.
+- All new content remains AI-assisted draft content; independent native-speaker review is not claimed.
+- Recovery/archive: [tranche 09 archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-09.md). Application files: `data/english-expansion-u3-6-batch-09.js`, `data/languages/english-u3-6-malay-translations-09.js`, `js/core/content-loader.js`, and `index.html`.
+- Phase 2 remains active: 459 more unique headwords, retained-catalogue Chinese/Malay example translation audit, Both/British/American preference UI and regional audit, Lessons/Daily Learning/Quiz/Games expansion, and later performance/mobile and staging gates remain outstanding.
+
 ## 2026-12-11 — U3.6 Phase 2 English Dictionary tranche 08 checkpoint (LATEST)
 
 - Continued implementation on `u3.6-phase2-english-dictionary`; no merge, PR opening, preview, Staging operation, Production change, Supabase migration or database write was performed.
