@@ -35,7 +35,7 @@ test("U3.6 tranche 01 adds four unique Beginner lessons without changing existin
 });
 
 test("each new lesson has complete English, Simplified Chinese and Malay body and practice coverage", () => {
-  const ids = ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms"];
+  const ids = ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence"];
   for (const id of ids) {
     const lesson = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().find(x => x.id === id);
     const zh = english.SWIFT_ENGLISH_LESSON_TRANSLATIONS[id];
