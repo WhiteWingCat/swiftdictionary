@@ -8,13 +8,13 @@
     "senses": [
       {
         "id": "u36.en.dictionary.acclimatisation.sense.1",
-        "definitionMs": "Istilah yang merujuk kepada 适asi diri dengan iklim baharu.",
+        "definitionMs": "Istilah yang merujuk kepada penyesuaian diri dengan iklim baharu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Para penyelidik mengukur 适asi diri dengan iklim baharu semasa kajian itu.",
-          "Perubahan pada 适asi diri dengan iklim baharu boleh menjejaskan persekitaran sekeliling."
+          "Para penyelidik mengukur penyesuaian diri dengan iklim baharu semasa kajian itu.",
+          "Perubahan pada penyesuaian diri dengan iklim baharu boleh menjejaskan persekitaran sekeliling."
         ]
       }
     ]
