@@ -32,6 +32,7 @@
         "data/english-expansion-u3-6-batch-08.js?v=3.6.0-p3",
         "data/english-expansion-u3-6-batch-09.js?v=3.6.0-p4",
         "data/english-expansion-u3-6-batch-10.js?v=3.6.0-p5",
+        "data/english-expansion-u3-6-batch-11.js?v=3.6.0-p6",
         "data/english-baseline-categories.js?v=2.9.0-p3"
       ]),
       zh: Object.freeze([
