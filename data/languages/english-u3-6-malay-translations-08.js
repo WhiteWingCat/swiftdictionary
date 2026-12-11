@@ -1,214 +1,5 @@
 /* U3.6 tranche 08 English-to-Malay translations. AI-assisted drafts; review pending. */
 (() => { window.SWIFT_DICTIONARY_MS_TRANSLATIONS ||= {schemaVersion:1,targetLanguage:"ms",status:"machine_assisted_draft",reviewerId:null,provenance:"U3.6 AI-assisted Malaysian Standard Malay translation draft; review pending.",languages:{}}; const root=window.SWIFT_DICTIONARY_MS_TRANSLATIONS; root.languages ||= {}; root.languages.en ||= {}; Object.assign(root.languages.en,{
-  "adapt": {
-    "entryId": "u36.en.dictionary.adapt",
-    "headwordMs": "menyesuaikan diri; mengubah",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.adapt.sense.1",
-        "definitionMs": "Mengubah sesuatu atau diri sendiri supaya sesuai dengan keadaan baharu.",
-        "examplesMs": [
-          "Kanak-kanak mudah menyesuaikan diri dengan rutin baharu.",
-          "Pasukan itu mengubah rancangannya selepas menerima maklum balas."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "advice": {
-    "entryId": "u36.en.dictionary.advice",
-    "headwordMs": "nasihat",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.advice.sense.1",
-        "definitionMs": "Pendapat atau cadangan tentang perkara yang patut dilakukan oleh seseorang.",
-        "examplesMs": [
-          "Guru saya memberikan nasihat yang berguna.",
-          "Anda patut mendapatkan nasihat profesional sebelum membuat keputusan."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "afford": {
-    "entryId": "u36.en.dictionary.afford",
-    "headwordMs": "mampu; berkemampuan",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.afford.sense.1",
-        "definitionMs": "Mempunyai wang, masa atau sumber yang mencukupi untuk melakukan atau membeli sesuatu.",
-        "examplesMs": [
-          "Kami belum mampu menyewa apartmen yang lebih besar sekarang.",
-          "Adakah anda mampu meluangkan satu jam lagi untuk tugasan ini?"
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "analyze": {
-    "entryId": "u36.en.dictionary.analyze",
-    "headwordMs": "menganalisis",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.analyze.sense.1",
-        "definitionMs": "Memeriksa maklumat atau sesuatu dengan teliti untuk memahaminya.",
-        "examplesMs": [
-          "Para pelajar menganalisis keputusan eksperimen itu.",
-          "Kita perlu menganalisis data sebelum membuat kesimpulan."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "approach": {
-    "entryId": "u36.en.dictionary.approach",
-    "headwordMs": "pendekatan; menghampiri",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.approach.sense.1",
-        "definitionMs": "Cara menangani sesuatu tugas, masalah atau keadaan.",
-        "examplesMs": [
-          "Kita memerlukan pendekatan yang berbeza untuk masalah ini.",
-          "Pendekatannya yang tenang membantu kumpulan itu bekerjasama."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "arrange": {
-    "entryId": "u36.en.dictionary.arrange",
-    "headwordMs": "menyusun; mengatur",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.arrange.sense.1",
-        "definitionMs": "Meletakkan sesuatu mengikut susunan tertentu atau membuat persiapan untuk sesuatu.",
-        "examplesMs": [
-          "Sila susun buku-buku itu mengikut mata pelajaran.",
-          "Saya mengatur pertemuan dengan pasukan projek."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "assume": {
-    "entryId": "u36.en.dictionary.assume",
-    "headwordMs": "menganggap; membuat andaian",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.assume.sense.1",
-        "definitionMs": "Mempercayai sesuatu itu benar tanpa mempunyai bukti.",
-        "examplesMs": [
-          "Jangan anggap semua orang memahami arahan tersebut.",
-          "Saya menyangka kedai itu tutup kerana lampunya tidak menyala."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "aware": {
-    "entryId": "u36.en.dictionary.aware",
-    "headwordMs": "sedar; mengetahui",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.aware.sense.1",
-        "definitionMs": "Mengetahui atau memahami bahawa sesuatu wujud atau sedang berlaku.",
-        "examplesMs": [
-          "Adakah anda mengetahui perubahan pada jadual itu?",
-          "Dia mula menyedari bunyi bising di luar."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "benefit": {
-    "entryId": "u36.en.dictionary.benefit",
-    "headwordMs": "manfaat; faedah",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.benefit.sense.1",
-        "definitionMs": "Kelebihan atau hasil baik yang diberikan oleh sesuatu.",
-        "examplesMs": [
-          "Amalan membaca secara berkala mempunyai banyak manfaat.",
-          "Salah satu faedah kursus itu ialah jadualnya yang fleksibel."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "challenge": {
-    "entryId": "u36.en.dictionary.challenge",
-    "headwordMs": "cabaran",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.challenge.sense.1",
-        "definitionMs": "Tugas atau keadaan sukar yang memerlukan usaha dan kemahiran.",
-        "examplesMs": [
-          "Mempelajari bahasa baharu boleh menjadi satu cabaran.",
-          "Pasukan itu menerima cabaran untuk menambah baik perkhidmatan."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "compare": {
-    "entryId": "u36.en.dictionary.compare",
-    "headwordMs": "membandingkan",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.compare.sense.1",
-        "definitionMs": "Meneliti dua perkara atau lebih untuk mengenal pasti persamaan dan perbezaannya.",
-        "examplesMs": [
-          "Bandingkan kedua-dua reka bentuk sebelum memilih satu.",
-          "Laporan itu membandingkan harga daripada beberapa pembekal."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
   "conclude": {
     "entryId": "u36.en.dictionary.conclude",
     "headwordMs": "membuat kesimpulan; mengakhiri",
@@ -221,25 +12,6 @@
         "examplesMs": [
           "Para penyelidik membuat kesimpulan bahawa lebih banyak ujian diperlukan.",
           "Kita boleh mengakhiri mesyuarat dengan rumusan ringkas."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "consider": {
-    "entryId": "u36.en.dictionary.consider",
-    "headwordMs": "mempertimbangkan",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.consider.sense.1",
-        "definitionMs": "Memikirkan sesuatu dengan teliti sebelum membuat keputusan.",
-        "examplesMs": [
-          "Sila pertimbangkan semua pilihan sebelum memberikan jawapan.",
-          "Kami sedang mempertimbangkan perubahan pada jadual."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -285,101 +57,6 @@
       }
     ]
   },
-  "create": {
-    "entryId": "u36.en.dictionary.create",
-    "headwordMs": "mencipta; menghasilkan",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.create.sense.1",
-        "definitionMs": "Menghasilkan sesuatu yang baharu atau menyebabkan sesuatu wujud.",
-        "examplesMs": [
-          "Pereka itu mencipta logo ringkas untuk projek tersebut.",
-          "Kami menghasilkan folder kongsi untuk pasukan itu."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "decide": {
-    "entryId": "u36.en.dictionary.decide",
-    "headwordMs": "membuat keputusan; memilih",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.decide.sense.1",
-        "definitionMs": "Memilih sesuatu selepas memikirkan beberapa kemungkinan.",
-        "examplesMs": [
-          "Kita perlu memutuskan topik yang hendak dipelajari dahulu.",
-          "Dia memutuskan untuk memohon jawatan itu."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "develop": {
-    "entryId": "u36.en.dictionary.develop",
-    "headwordMs": "membangunkan; mengembangkan",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.develop.sense.1",
-        "definitionMs": "Berkembang, berubah atau menjadikan sesuatu lebih maju.",
-        "examplesMs": [
-          "Syarikat itu merancang untuk membangunkan alat pembelajaran baharu.",
-          "Kanak-kanak mengembangkan kemahiran bahasa melalui latihan."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "effective": {
-    "entryId": "u36.en.dictionary.effective",
-    "headwordMs": "berkesan",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.effective.sense.1",
-        "definitionMs": "Menghasilkan keputusan yang diingini atau dimaksudkan.",
-        "examplesMs": [
-          "Pelan pembelajaran yang jelas boleh menjadi sangat berkesan.",
-          "Sistem baharu itu berkesan dalam mengurangkan kelewatan."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
-  "environment": {
-    "entryId": "u36.en.dictionary.environment",
-    "headwordMs": "alam sekitar; persekitaran",
-    "headwordTranslationMethod": "curated_ai_assisted_draft",
-    "translationStatus": "machine_assisted_draft",
-    "senses": [
-      {
-        "id": "u36.en.dictionary.environment.sense.1",
-        "definitionMs": "Dunia semula jadi atau keadaan tempat seseorang, haiwan atau sesuatu berada.",
-        "examplesMs": [
-          "Sisa plastik boleh menjejaskan alam sekitar marin.",
-          "Persekitaran yang tenang membantu saya menumpukan perhatian."
-        ],
-        "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    ]
-  },
   "evaluate": {
     "entryId": "u36.en.dictionary.evaluate",
     "headwordMs": "menilai; membuat penilaian",
@@ -399,18 +76,18 @@
       }
     ]
   },
-  "evidence": {
-    "entryId": "u36.en.dictionary.evidence",
-    "headwordMs": "bukti",
+  "accomplish": {
+    "entryId": "u36.en.dictionary.accomplish",
+    "headwordMs": "menyelesaikan; mencapai",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
-        "id": "u36.en.dictionary.evidence.sense.1",
-        "definitionMs": "Fakta atau maklumat yang menunjukkan sama ada sesuatu itu benar.",
+        "id": "u36.en.dictionary.accomplish.sense.1",
+        "definitionMs": "Berjaya melakukan atau menyiapkan sesuatu.",
         "examplesMs": [
-          "Terdapat bukti kukuh bahawa kaedah itu berkesan.",
-          "Laporan itu memberikan bukti yang menyokong kesimpulan pasukan."
+          "Dia mencapai matlamatnya melalui latihan yang berterusan.",
+          "Pasukan itu menyelesaikan lebih banyak tugas daripada yang dijangkakan bulan ini."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -418,18 +95,18 @@
       }
     ]
   },
-  "experience": {
-    "entryId": "u36.en.dictionary.experience",
-    "headwordMs": "pengalaman",
+  "acquire": {
+    "entryId": "u36.en.dictionary.acquire",
+    "headwordMs": "Mendapatkan sesuatu seperti pengetahuan, kemahiran atau objek.",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
-        "id": "u36.en.dictionary.experience.sense.1",
-        "definitionMs": "Pengetahuan atau kemahiran yang diperoleh melalui perkara yang dilakukan atau dilihat.",
+        "id": "u36.en.dictionary.acquire.sense.1",
+        "definitionMs": "Anda boleh memperoleh kemahiran baharu melalui latihan berkala.",
         "examplesMs": [
-          "Dia mempunyai pengalaman dalam reka bentuk grafik.",
-          "Mengembara boleh menjadi pengalaman pembelajaran yang bernilai."
+          "Perpustakaan itu memperoleh beberapa buah buku tentang reka bentuk.",
+          null
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -437,18 +114,18 @@
       }
     ]
   },
-  "improve": {
-    "entryId": "u36.en.dictionary.improve",
-    "headwordMs": "menambah baik; meningkatkan",
+  "additional": {
+    "entryId": "u36.en.dictionary.additional",
+    "headwordMs": "Lebih banyak daripada jumlah biasa, yang dijangka atau yang sudah tersedia.",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
-        "id": "u36.en.dictionary.improve.sense.1",
-        "definitionMs": "Menjadikan sesuatu lebih baik atau menjadi lebih baik.",
+        "id": "u36.en.dictionary.additional.sense.1",
+        "definitionMs": "Sila berikan maklumat tambahan jika perlu.",
         "examplesMs": [
-          "Latihan harian boleh meningkatkan sebutan anda.",
-          "Pasukan itu sedang berusaha menambah baik kelajuan laman web."
+          "Projek itu memerlukan masa tambahan untuk disiapkan.",
+          null
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -456,18 +133,341 @@
       }
     ]
   },
-  "require": {
-    "entryId": "u36.en.dictionary.require",
-    "headwordMs": "memerlukan; menghendaki",
+  "affect": {
+    "entryId": "u36.en.dictionary.affect",
+    "headwordMs": "Menyebabkan perubahan atau memberikan pengaruh terhadap seseorang atau sesuatu.",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
-        "id": "u36.en.dictionary.require.sense.1",
-        "definitionMs": "Memerlukan sesuatu atau menetapkan bahawa seseorang perlu melakukan sesuatu.",
+        "id": "u36.en.dictionary.affect.sense.1",
+        "definitionMs": "Kurang tidur boleh menjejaskan tumpuan anda.",
         "examplesMs": [
-          "Tugasan ini memerlukan perhatian yang teliti.",
-          "Sesetengah kursus menghendaki pelajar menyiapkan projek."
+          "Cuaca mungkin mempengaruhi rancangan perjalanan kami.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "annual": {
+    "entryId": "u36.en.dictionary.annual",
+    "headwordMs": "Berlaku sekali setiap tahun atau berkaitan dengan tempoh setahun.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.annual.sense.1",
+        "definitionMs": "Sekolah itu mengadakan hari sukan tahunan.",
+        "examplesMs": [
+          "Kami menyemak belanjawan semasa mesyuarat tahunan.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "anticipate": {
+    "entryId": "u36.en.dictionary.anticipate",
+    "headwordMs": "Menjangkakan sesuatu akan berlaku dan membuat persediaan untuknya.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.anticipate.sense.1",
+        "definitionMs": "Kami menjangkakan minggu yang sibuk selepas pelancaran.",
+        "examplesMs": [
+          "Pasukan itu menjangkakan kemungkinan kelewatan.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "apparent": {
+    "entryId": "u36.en.dictionary.apparent",
+    "headwordMs": "Mudah dilihat atau difahami; kelihatan seolah-olah benar.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.apparent.sense.1",
+        "definitionMs": "Jelas bahawa arahan itu tidak cukup terang.",
+        "examplesMs": [
+          "Penyelesaian yang kelihatan sesuai itu tidak menyelesaikan masalah.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "appropriate": {
+    "entryId": "u36.en.dictionary.appropriate",
+    "headwordMs": "Sesuai atau tepat untuk seseorang, tujuan atau keadaan tertentu.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.appropriate.sense.1",
+        "definitionMs": "Pilih pakaian yang sesuai untuk temu duga itu.",
+        "examplesMs": [
+          "Contoh ini sesuai untuk pelajar peringkat permulaan.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "approximate": {
+    "entryId": "u36.en.dictionary.approximate",
+    "headwordMs": "Hampir sama dengan jumlah, nombor atau nilai sebenar tetapi tidak tepat sepenuhnya.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.approximate.sense.1",
+        "definitionMs": "Anggaran kosnya ialah dua ratus ringgit.",
+        "examplesMs": [
+          "Sila berikan anggaran waktu ketibaan.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "assess": {
+    "entryId": "u36.en.dictionary.assess",
+    "headwordMs": "Membuat pertimbangan tentang mutu, nilai atau kepentingan sesuatu.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.assess.sense.1",
+        "definitionMs": "Guru menilai kemahiran pertuturan para pelajar.",
+        "examplesMs": [
+          "Kita perlu menilai risiko sebelum meneruskan kerja.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "assist": {
+    "entryId": "u36.en.dictionary.assist",
+    "headwordMs": "Membantu seseorang melakukan sesuatu atau memudahkan sesuatu tugas.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.assist.sense.1",
+        "definitionMs": "Seorang kakitangan akan membantu anda membuat pendaftaran.",
+        "examplesMs": [
+          "Pemandu pelancong itu membantu para pengunjung sepanjang lawatan.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "attitude": {
+    "entryId": "u36.en.dictionary.attitude",
+    "headwordMs": "Cara seseorang berfikir atau berasa tentang seseorang atau sesuatu.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.attitude.sense.1",
+        "definitionMs": "Sikap positif boleh memudahkan pembelajaran.",
+        "examplesMs": [
+          "Sikapnya terhadap maklum balas telah bertambah baik.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "behaviour": {
+    "entryId": "u36.en.dictionary.behaviour",
+    "headwordMs": "Cara seseorang, haiwan atau kumpulan bertindak.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.behaviour.sense.1",
+        "definitionMs": "Guru membincangkan tingkah laku yang menghormati orang lain di dalam kelas.",
+        "examplesMs": [
+          "Kajian itu meneliti perubahan tingkah laku pengguna.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "capacity": {
+    "entryId": "u36.en.dictionary.capacity",
+    "headwordMs": "Kebolehan untuk melakukan sesuatu atau jumlah maksimum yang boleh ditampung.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.capacity.sense.1",
+        "definitionMs": "Bilik itu mempunyai kapasiti untuk lima puluh orang.",
+        "examplesMs": [
+          "Dia mempunyai keupayaan untuk mempelajari kemahiran yang rumit.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "circumstance": {
+    "entryId": "u36.en.dictionary.circumstance",
+    "headwordMs": "Fakta atau keadaan yang mempengaruhi sesuatu situasi atau kehidupan seseorang.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.circumstance.sense.1",
+        "definitionMs": "Berdasarkan keadaan tersebut, kami memutuskan untuk menangguhkan acara itu.",
+        "examplesMs": [
+          "Keputusan itu bergantung pada keadaan peribadi anda.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "complex": {
+    "entryId": "u36.en.dictionary.complex",
+    "headwordMs": "Mempunyai banyak bahagian yang saling berkaitan sehingga sukar difahami atau ditangani.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.complex.sense.1",
+        "definitionMs": "Arahan itu menerangkan proses yang rumit.",
+        "examplesMs": [
+          "Ini ialah isu yang rumit dan tiada jawapan yang mudah.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "construct": {
+    "entryId": "u36.en.dictionary.construct",
+    "headwordMs": "Membina atau menghasilkan sesuatu, biasanya dengan mencantumkan beberapa bahagian.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.construct.sense.1",
+        "definitionMs": "Pekerja akan membina jambatan pejalan kaki yang baharu.",
+        "examplesMs": [
+          "Para pelajar membina model sistem suria.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "consequence": {
+    "entryId": "u36.en.dictionary.consequence",
+    "headwordMs": "Hasil atau kesan daripada sesuatu tindakan atau keadaan.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.consequence.sense.1",
+        "definitionMs": "Setiap keputusan mempunyai akibatnya.",
+        "examplesMs": [
+          "Kelewatan itu merupakan kesan daripada hujan lebat.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "considerable": {
+    "entryId": "u36.en.dictionary.considerable",
+    "headwordMs": "Besar dari segi jumlah, saiz atau kepentingan.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.considerable.sense.1",
+        "definitionMs": "Projek itu memerlukan usaha yang besar.",
+        "examplesMs": [
+          "Kemajuan yang ketara telah dicapai pada tahun ini.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "coordinate": {
+    "entryId": "u36.en.dictionary.coordinate",
+    "headwordMs": "Mengatur orang atau aktiviti supaya semuanya dapat bekerjasama dengan baik.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.coordinate.sense.1",
+        "definitionMs": "Dia menyelaraskan kerja tiga jabatan.",
+        "examplesMs": [
+          "Kita perlu menyelaraskan jadual masing-masing.",
+          null
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "credible": {
+    "entryId": "u36.en.dictionary.credible",
+    "headwordMs": "Boleh dipercayai kerana kelihatan munasabah atau mempunyai asas yang kukuh.",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.credible.sense.1",
+        "definitionMs": "Gunakan sumber yang boleh dipercayai semasa mengkaji sesuatu topik.",
+        "examplesMs": [
+          "Saksi itu memberikan penjelasan yang boleh dipercayai.",
+          null
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
