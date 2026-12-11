@@ -67,3 +67,12 @@
 
 - Corrected the English→Malay supported candidate count to include the original 18-question U3.6 pack: it contains 69 currently supported English-answer records (40 knowledge + 29 word-definition) and 6 additional Malay-answer draft-only records. Combined with the 63 approved legacy fill-blank baseline, the supported candidate inventory is **132**, with 6 blocked records additional. This is a documentation clarification only; no question records or runtime code changed.
 - Latest application branch head after this README-only clarification: `98abdc76d4e5583e6a927a40bc657d8c8e80233c`. Exact-head draft validation [#53890563](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48753890563) passed. Exact-head Quiz database foundation run [#53890586](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48753890586) was queued/running; full Auth/RPC integration already passed 41/41 on the content-identical application head `16cf4d9c9da5221281de15bbf7cdf5f891dfd71e`.
+
+
+### English Quiz expansion batch 03 — 2026-12-11
+
+- Added 25 original English→English and 25 original English→Malaysian Standard Malay questions. Each pair gained 13 knowledge and 12 word-definition questions across all three difficulty levels.
+- Pack totals are 94 en→en (49 knowledge, 45 word-definition) and 100 en→ms (53 knowledge, 41 word-definition, six blocked Malay-answer records). Supported candidate inventory including the 63-question legacy fill-blank baseline is 157 per pair.
+- Added lesson-aligned questions for everyday politeness, directions, sentence order, present simple, possessives, there is/are, collocations, phrasal verbs, conditionals, word families, passive voice, reported questions, idioms, inversion and academic vocabulary.
+- The initial exact-head validator detected two repeated en→ms prompts. Both were revised to include distinct grammar/home contexts; latest application commit is `89bf9cbbc4d14df48e8884b76d7736c1cb321f80`. Await the corrected-head CI result before marking validation complete.
+- No SQL import, Staging/Production database change, PR, main merge or deployment.
