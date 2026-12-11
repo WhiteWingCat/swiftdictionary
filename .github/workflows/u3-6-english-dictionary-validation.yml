@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/u3-6-english-lessons-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-02.test.mjs tests/u3-6-english-daily-learning-tranche-03.test.mjs && node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
+      - run: node --test tests/u3-6-english-lessons-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-02.test.mjs tests/u3-6-english-daily-learning-tranche-03.test.mjs tests/u3-6-english-daily-learning-tranche-04.test.mjs && node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
       - name: Install Playwright test runner
         run: |
           npm init -y
