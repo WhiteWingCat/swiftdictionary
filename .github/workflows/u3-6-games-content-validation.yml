@@ -13,6 +13,10 @@ on:
       - "tests/educationtile-english-u3-6.test.mjs"
       - "content/flashcards/README.md"
       - "content/educationtile/README.md"
+      - "flashcards.js"
+      - "tests/flashcards-english-mode-coverage.test.mjs"
+      - "tests/flashcard-malay-support-coverage.test.mjs"
+      - "tests/flashcards-chinese-mode-coverage.test.mjs"
   pull_request:
     branches:
       - main
@@ -42,4 +46,4 @@ jobs:
       - name: Audit approved English EducationTile banks and variant drafts
         run: node scripts/educationtile/audit-english-u3-6.mjs
       - name: Run focused U3.6 Games content tests
-        run: node --test tests/flashcards-english-u3-6.test.mjs tests/educationtile-english-u3-6.test.mjs
+        run: node --test tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs

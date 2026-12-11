@@ -720,18 +720,23 @@
   function buildRoundPools(deck){
     const chinese=(state.game?.learningLanguage||course)==="zh";
     const normalize=v=>String(v||"").normalize("NFKC").replace(/[\s\p{P}\p{S}]+/gu,"").toLocaleLowerCase();
+    // cueFor represents the prompt actually shown to the learner. answerFor
+    // represents the value selected from the four answer choices. Both must
+    // be unique across the eligible pool or a card can have multiple valid
+    // interpretations / duplicate correct choices.
     const cueFor=(w,mode)=>{
       if(chinese){
-        if(mode==="word")return w.pinyin||"";
+        if(mode==="word")return w.word||"";
         if(mode==="definition")return w.definitionCueZh||w.definitionZh||"";
         if(mode==="translation")return translationFor(w);
-        if(mode==="sentence")return (w.examples||[])[0]||"";
+        if(mode==="sentence")return blankAllOccurrences((w.examples||[])[0]||"",w.word,true);
       }
-      if(mode==="word")return translationFor(w);
+      if(mode==="word")return w.word||"";
       if(mode==="definition")return w.definition||"";
-      if(mode==="sentence")return (w.examples||[])[0]||"";
+      if(mode==="sentence")return blankAllOccurrences((w.examples||[])[0]||"",w.word,false);
       return "";
     };
+    const answerFor=(w,mode)=>chinese&&mode==="word"?w.pinyin||"":mode==="word"&&!chinese?translationFor(w):w.word||"";
     const supportsMode=(w,mode)=>{
       if(!chinese){
         const language=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
@@ -776,16 +781,23 @@
     const modes=state.mode==="mixed"?(chinese?["word","definition","translation","sentence"]:["word","definition","sentence"]):[state.mode];
     const pools=modes.map(mode=>{
       const modeCards=available.filter(card=>supportsMode(card,mode));
-      const optionValue=w=>chinese&&mode==="word"?w.pinyin:mode==="word"&&!chinese?translationFor(w):w.word;
-      const optionIndex=new Map();
+      const cueCounts=new Map(),answerCounts=new Map(),optionIndex=new Map();
       for(const card of modeCards){
-        const key=normalize(optionValue(card));
-        if(key&&!optionIndex.has(key))optionIndex.set(key,card);
+        const cueKey=normalize(cueFor(card,mode));
+        const answerKey=normalize(answerFor(card,mode));
+        if(cueKey)cueCounts.set(cueKey,(cueCounts.get(cueKey)||0)+1);
+        if(answerKey){
+          answerCounts.set(answerKey,(answerCounts.get(answerKey)||0)+1);
+          if(!optionIndex.has(answerKey))optionIndex.set(answerKey,card);
+        }
       }
       const viable=targets.filter(target=>{
-        if(!supportsMode(target,mode)||!cueFor(target,mode))return false;
-        const key=normalize(optionValue(target));
-        return optionIndex.size-(optionIndex.has(key)?1:0)>=3;
+        if(!supportsMode(target,mode))return false;
+        const cueKey=normalize(cueFor(target,mode));
+        const answerKey=normalize(answerFor(target,mode));
+        if(!cueKey||cueCounts.get(cueKey)!==1)return false;
+        if(!answerKey||answerCounts.get(answerKey)!==1)return false;
+        return optionIndex.size-(optionIndex.has(answerKey)?1:0)>=3;
       });
       if(!viable.length)return null;
       for(let i=viable.length-1;i>0;i--){
