@@ -92,7 +92,7 @@ Risk-based regression should reuse the existing U3.4 Lessons browser workflow an
 - Intermediate additions (2): defining/non-defining relative clauses; gerund/infinitive verb patterns.
 - Advanced additions (2): paraphrasing/synthesis; argument/evidence.
 - Every new record contains English teaching content, at least five practice questions and answer-index validation requirements; zh/ms assets translate all displayed content and practice prompts/options. The source answer key remains authoritative. Machine-assisted translations await independent language review.
-- Added three lazy-loaded English tranche assets and three paired Malay support assets. Updated `js/core/content-loader.js` asset ordering/cache revision and `content/languages/en/manifest.json` to register all three tranches and 32 lessons. Added a focused Node test for unique IDs, level totals, full zh/ms body/practice coverage, answer-index bounds and en→en self-translation bypass.
+- Added tranche 04 with 15 additional permanent lessons: 4 Beginner, 6 Intermediate and 5 Advanced. The new tranche is lazy-loaded by `js/core/content-loader.js`; the manifest now records 47 lessons and cache version `u3.6.0-phase3-l4`. The focused Node test now asserts 47 unique records and level totals 20/14/13. The tranche includes Chinese and Malaysian Standard Malay topic/title/summary/explanation and localized practice prompts; answer-choice strings remain in English where they test English forms. **Translation/content quality remains incomplete:** the tranche's key points, examples and mistakes are currently source-language text rather than fully translated; it also has only three key points, three examples and two mistakes per lesson, below the approved minimum of five points, five examples and three mistake notes. Do not treat this tranche as acceptance-ready until those fields are completed and validated.
 - Static inspection confirmed English assets load after the existing expansion, and Malay support assets load after the base Malay lesson map. Frozen Malay translation maps are extended by replacing the root object safely.
 - **Not Run:** Node tests, Chromium/browser/device regression; no CI run was observed for the branch commits. Independent language review remains pending.
 - No Staging preview, Supabase operation/migration/write, PR, merge, Production change or deployment occurred.
@@ -100,3 +100,12 @@ Risk-based regression should reuse the existing U3.4 Lessons browser workflow an
 ## 9. Next implementation
 
 Continue on `u3.6-phase2-english-dictionary` until the exact 24/24/24 distribution is reached (40 further lessons), then complete field-level translation QA and focused browser regression before Phase 4 Daily Learning.
+
+
+## 10. Implementation checkpoint — 2026-12-11 (tranche 04)
+
+- Added 15 permanent English lessons on the existing application branch; total is now **47/72** (Beginner 20 / Intermediate 14 / Advanced 13).
+- New topics: countable/uncountable nouns; articles; past continuous; possessives; present perfect experience; past perfect; zero/first conditionals; passive voice; reported statements; gerunds after prepositions; inversion; mandative subjunctive; cleft sentences; academic hedging; parallel structure.
+- Updated lazy-load registration, English manifest count/cache version and focused test expectations.
+- Quality gate remains open: key points/examples/mistakes need expansion to the approved minimums and full zh/ms translation. Browser regression and Node execution remain unrun. No staging, Supabase, production, PR, merge or deployment activity.
+- Continue on `u3.6-phase2-english-dictionary`; next work must complete the 25 remaining lesson IDs and close content/translation quality gaps before Phase 3 acceptance.
