@@ -1,4 +1,5 @@
 /* SwiftDictionary U3.2 — language- and feature-scoped content loader.
+ * U3.6 English content packages remain lazy-loaded; Lessons and Daily Learning tranches are additive.
  * Only the active course package and requested feature catalogues are fetched.
  */
 (() => {
