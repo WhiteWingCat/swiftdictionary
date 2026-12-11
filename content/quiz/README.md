@@ -109,3 +109,19 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - Updated supabase/tests/quiz_translation_language_eligibility_fix.sql to assert selected-language filtering, explicit Malay support and authenticated-only RPC permissions. The test passed against Staging.
 - Focused GitHub Actions workflow #48284814865 passed on the migration-enabled branch head before the final test/documentation additions. A fresh exact-head run is required for the latest commit.
 - This is Staging verification, not a Production release. The 585-question banks remain drafts; the existing 63 legacy zh→ms rows remain separately approved. AI-assisted content is still owner-approved for live community review, not independently native-speaker certified.
+
+
+## U3.6 Phase 5 — English-learning Quiz expansion (draft; not released)
+
+- Application branch: `u3.6-phase5-quiz-expansion`, created from current `main` as required by the temporary-feature-branch rule.
+- The authoring curriculum map now contains **all 72 U3.6 permanent English lessons** (24 Beginner / 24 Intermediate / 24 Advanced), each with a stable topic mapping and learning objective. New questions must be linked to an objective in this map and to a concept taught in its source lesson.
+- Production read-only audit: English→English has **63 approved fill-blank** questions; English→Malaysian Standard Malay has **63 approved fill-blank** questions; English→Simplified Chinese has **262 approved questions** across four types. The first two pairs each need at least **57 additional unique questions** to reach the 120-question Phase 5 floor. Preserve the 262-question en→zh bank unless a concrete defect is found.
+- Initial new draft batches:
+  - `questions.en-en.u3-6.draft.json`: **12** draft MCQs (6 knowledge, 6 word-definition). Combined with the existing 63 fill-blank questions, this begins the required three-type inventory.
+  - `questions.en-ms.u3-6.draft.json`: **18** draft MCQs (6 knowledge, 6 word-definition, 6 Malaysian Standard Malay translation-answer questions). Combined with the existing 63 fill-blank questions, this begins a four-type inventory.
+- The `malay_translation` question type is an authoring-only draft contract at this point. The current database schema and Quiz runtime do not yet support Malay as a translation-answer language. Do not export/import these records until the dedicated additive migration and end-to-end authenticated RPC/UI implementation are complete.
+- New drafts remain `status: draft`; no `release_approved` flags are set. Do not use an approval exporter or import these packs into any Supabase project as part of routine authoring.
+- Validator: `node scripts/quiz/validate-english-u3-6-expansion.mjs`. Focused tests: `node --test tests/quiz/english-u3-6-expansion.test.mjs`. CI workflow: `.github/workflows/u3-6-quiz-expansion-validation.yml`.
+- Exact-head draft validation passed in CI run [#2](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48750424619): 72 lesson mappings, 12 en→en questions and 18 en→ms questions; difficulty coverage and required draft question types passed.
+- The full existing Quiz database foundation integration workflow is running on this branch to ensure the pre-existing authenticated Quiz, RPC, allowance, session and security contracts remain intact. It is a disposable local CI Supabase environment; no connected Staging or Production database was changed.
+- Before any Quiz release: implement and test `malay_translation` end-to-end, complete the remaining **45 en→en** and **39 en→ms** additions (57 new records per pair total), run content/duplicate/difficulty/topic/variant fairness checks, align the additive 72-lesson catalog migration, and pass the full authenticated Quiz integration/browser suite. Keep correct-answer keys private and preserve same-day no-repeat, answer redaction, resume, allowance and local-date semantics.
