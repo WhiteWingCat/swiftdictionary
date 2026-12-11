@@ -135,6 +135,7 @@
         }
       },
       "additionalTranslationFiles": [
+        "data/languages/english-lessons-ms-expansion.js",
         "data/languages/english-u3-6-lessons-ms-tranche-01.js",
         "data/languages/english-u3-6-lessons-ms-tranche-02.js",
         "data/languages/english-u3-6-lessons-ms-tranche-03.js",
