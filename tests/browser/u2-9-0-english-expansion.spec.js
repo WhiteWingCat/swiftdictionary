@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 async function englishHeadwordCount(page) {
   await expect.poll(async () => Number.parseInt((await page.locator("#count").textContent()) || "0", 10))
-    .toBeGreaterThanOrEqual(1316);
+    .toBeGreaterThanOrEqual(2122);
   const text = await page.locator("#count").textContent();
   return Number.parseInt(text || "", 10);
 }
@@ -35,7 +35,7 @@ test("English expansion loads before dictionary state and preserves headword-onl
   await page.goto("/");
 
   const englishCount = await englishHeadwordCount(page);
-  expect(englishCount).toBeGreaterThanOrEqual(1316);
+  expect(englishCount).toBeGreaterThanOrEqual(2122);
   await expect(page.locator("#pageStatus")).toHaveText(`Page 1 of ${Math.ceil(englishCount / 100)}`);
 
   await page.locator("#search").fill("bus stop");
@@ -46,6 +46,17 @@ test("English expansion loads before dictionary state and preserves headword-onl
   await page.locator("#search").fill("place beside a road");
   await expect(page.locator("#count")).toHaveText("0 words");
   await expect(page.locator(".word-card")).toHaveCount(0);
+});
+
+test("tranche 14 English headwords load into search and the existing detail drawer", async ({ page }) => {
+  await page.goto("/");
+  const count = await englishHeadwordCount(page);
+  expect(count).toBeGreaterThanOrEqual(2122);
+  await page.locator("#search").fill("employment");
+  await expect(page.locator("#count")).toHaveText("1 word");
+  await page.locator(".word-card .word-name").click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await expect(page.locator("#modalDefinition")).toContainText("the state of having paid work");
 });
 
 test("new English entries open in the existing detail drawer", async ({ page }) => {
@@ -61,7 +72,7 @@ test("new English entries open in the existing detail drawer", async ({ page }) 
 test("switching to Chinese keeps the existing character-only catalogue isolated", async ({ page }) => {
   await page.goto("/");
   const englishCount = await englishHeadwordCount(page);
-  expect(englishCount).toBeGreaterThanOrEqual(1316);
+  expect(englishCount).toBeGreaterThanOrEqual(2122);
 
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
