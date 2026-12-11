@@ -25,29 +25,39 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "ability": {
         "entryId": "legacy.en.dictionary.ability.noun",
-        "headwordMs": "kemampuan mahkluk",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "keupayaan; kemampuan",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.ability.noun.sense.1",
             "definitionMs": "Keupayaan atau kemahiran untuk melakukan sesuatu.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Dia mempunyai keupayaan untuk menerangkan idea yang sukar dengan jelas.",
+              "Latihan dapat meningkatkan kemampuan anda untuk bertutur dengan yakin."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
       "abiotic": {
         "entryId": "legacy.en.dictionary.abiotic.adjective",
-        "headwordMs": "antibiotik",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "abiotik; bukan hidup",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.abiotic.adjective.sense.1",
             "definitionMs": "Berkaitan komponen fizikal dan kimia persekitaran yang bukan hidupan.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Kajian itu mengukur kesan faktor abiotik terhadap pertumbuhan tumbuhan.",
+              "Suhu dan pH tanah ialah keadaan abiotik yang mempengaruhi ekosistem."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -67,15 +77,20 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "abrogate": {
         "entryId": "legacy.en.dictionary.abrogate.verb",
-        "headwordMs": "[ Gambar di hlm.",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "memansuhkan; membatalkan",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.abrogate.verb.sense.1",
             "definitionMs": "Memansuhkan secara rasmi atau menamatkan undang-undang, perjanjian atau aturan yang telah ditetapkan.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Statut baharu itu tidak secara automatik memansuhkan perjanjian terdahulu.",
+              "Mahkamah tidak boleh membatalkan kontrak hanya kerana satu pihak tidak menyukainya."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -149,29 +164,39 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "accretion": {
         "entryId": "legacy.en.dictionary.accretion.noun",
-        "headwordMs": "Akurtasi",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "pertambahan beransur-ansur; pengumpulan",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.accretion.noun.sense.1",
             "definitionMs": "Pertumbuhan beransur-ansur sesuatu jasad atau struktur melalui penambahan bahan.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Planet itu terbentuk melalui pengumpulan habuk dan batuan secara beransur-ansur.",
+              "Pengumpulan sedimen yang perlahan membentuk beting pasir baharu."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
       "accurate": {
         "entryId": "legacy.en.dictionary.accurate.adjective",
-        "headwordMs": "Bahawa akurat",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "tepat; jitu",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.accurate.adjective.sense.1",
             "definitionMs": "Tepat dan bebas daripada kesilapan.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Sila pastikan maklumat itu tepat.",
+              "Peta itu cukup jitu untuk membantu kita mencari lokasi tersebut."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -653,15 +678,20 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "apoptosis": {
         "entryId": "legacy.en.dictionary.apoptosis.noun",
-        "headwordMs": "[Apoptosis]",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "apoptosis; kematian sel terancang",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.apoptosis.noun.sense.1",
             "definitionMs": "Proses terkawal apabila sesuatu sel memusnahkan dirinya sendiri.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Eksperimen itu menjejaki proses apoptosis dalam sel yang rosak.",
+              "Apoptosis membantu menyingkirkan sel yang rosak semasa perkembangan normal."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -4819,21 +4849,31 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "heuristic": {
         "entryId": "legacy.en.dictionary.heuristic.noun-adjective",
-        "headwordMs": "[ Gambar di hlm.",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "heuristik; kaedah cuba jaya",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.heuristic.noun-adjective.sense.1",
             "definitionMs": "Peraturan atau strategi praktikal yang membantu menyelesaikan masalah dengan cepat walaupun tidak semestinya menghasilkan jawapan terbaik.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Pereka itu menggunakan kaedah heuristik yang mudah untuk mengutamakan tugasan mendesak.",
+              "Kaedah heuristik itu membantu pasukan membuat keputusan dengan cepat."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           },
           {
             "id": "legacy.en.dictionary.heuristic.noun-adjective.sense.2",
             "definitionMs": "Membantu seseorang menemui atau menyelesaikan sesuatu melalui penerokaan praktikal dan bukannya prosedur tetap.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Pendekatan heuristik menggalakkan penerokaan praktikal dan bukannya prosedur yang tetap.",
+              "Aktiviti itu menggunakan teknik heuristik untuk membantu pelajar menemui jawapan."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -5653,15 +5693,20 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "lacunary": {
         "entryId": "legacy.en.dictionary.lacunary.adjective",
-        "headwordMs": "[ Gambar di hlm.",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "tidak lengkap; mempunyai kelompangan",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.lacunary.adjective.sense.1",
             "definitionMs": "Mempunyai ruang kosong, jurang atau bahagian yang tertinggal.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Arkib itu memberikan rekod rundingan yang tidak lengkap.",
+              "Arkib tersebut tidak mencatat sebahagian peristiwa dari tempoh itu."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -6677,15 +6722,20 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "overwhelm": {
         "entryId": "legacy.en.dictionary.overwhelm.verb",
-        "headwordMs": "[ Gambar di atas]",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "membebani; mengatasi; menenggelamkan",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.overwhelm.verb.sense.1",
             "definitionMs": "Memberikan kesan atau beban yang terlalu kuat sehingga sukar dikendalikan oleh seseorang.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Jumlah kerja itu membebani pasukan kecil tersebut.",
+              "Dia sangat terharu dengan kebaikan semua orang."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -6795,15 +6845,20 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "parsimony": {
         "entryId": "legacy.en.dictionary.parsimony.noun",
-        "headwordMs": "[ Gambar di hlm.",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "kesederhanaan; prinsip penjimatan",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.parsimony.noun.sense.1",
             "definitionMs": "Prinsip memilih penjelasan atau model paling ringkas yang masih mencukupi.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Pasukan itu memilih model yang menerangkan data dengan lebih ringkas.",
+              "Prinsip parsimoni mengutamakan penjelasan paling ringkas yang masih selaras dengan bukti."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -7073,15 +7128,20 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "pleiotropy": {
         "entryId": "legacy.en.dictionary.pleiotropy.noun",
-        "headwordMs": "[ Gambar di hlm.",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "pleiotropi; kesan pelbagai gen",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.pleiotropy.noun.sense.1",
             "definitionMs": "Keadaan apabila satu gen mempengaruhi beberapa ciri yang berbeza.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Penyelidik mengkaji pleiotropi dalam keadaan yang diwarisi.",
+              "Kajian itu menemukan bukti pleiotropi apabila satu gen mempengaruhi beberapa ciri."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -8735,21 +8795,31 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "shudder": {
         "entryId": "legacy.en.dictionary.shudder.verb-noun",
-        "headwordMs": "[ Gambar di hlm.",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "menggigil; menggeletar; getaran",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.shudder.verb-noun.sense.1",
             "definitionMs": "Untuk bergoyang tiba-tiba, sering kali kerana ketakutan, jijik atau dingin.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Dia menggigil apabila membayangkan dirinya memasuki bilik gelap itu.",
+              "Tubuhnya menggeletar kerana kesejukan."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           },
           {
             "id": "legacy.en.dictionary.shudder.verb-noun.sense.2",
             "definitionMs": "Getar tiba-tiba kerana ketakutan, jijik atau dingin.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Satu getaran melanda dirinya apabila pintu berkeriut.",
+              "Bangunan itu bergegar sedikit semasa ribut."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -9705,15 +9775,20 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "transdisciplinary": {
         "entryId": "legacy.en.dictionary.transdisciplinary.adjective",
-        "headwordMs": "[ Gambar di hlm.",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "rentas disiplin; transdisiplin",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.transdisciplinary.adjective.sense.1",
             "definitionMs": "Pengetahuan dan metode gabungan untuk mengatasi masalah yang melebihi satu bidang.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Projek itu menggunakan pendekatan rentas disiplin untuk mengurus sumber air bandar.",
+              "Pasukan rentas disiplin itu menghimpunkan jurutera, pereka dan penyelidik kesihatan awam."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
@@ -15981,21 +16056,31 @@ window.SWIFT_DICTIONARY_MS_TRANSLATIONS = {
       },
       "measure": {
         "entryId": "legacy.en.dictionary.measure.verb-noun",
-        "headwordMs": "ukuran [3]",
-        "headwordTranslationMethod": "source_headword_or_gloss",
+        "headwordMs": "mengukur; ukuran; langkah",
+        "headwordTranslationMethod": "curated_ai_assisted_draft",
         "translationStatus": "machine_assisted_draft",
         "senses": [
           {
             "id": "legacy.en.dictionary.measure.verb-noun.sense.1",
             "definitionMs": "Untuk menemukan ukuran, jumlah, atau tingkat sesuatu dengan menggunakan satuan atau metode yang sesuai.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Ukur meja itu sebelum membeli alas.",
+              "Penyelidik mengukur suhu air setiap jam."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           },
           {
             "id": "legacy.en.dictionary.measure.verb-noun.sense.2",
             "definitionMs": "Tindakan yang diambil untuk mencapai suatu tujuan atau mencegah suatu masalah; suatu satuan atau jumlah standar.",
             "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "examplesMs": [
+              "Pihak sekolah memperkenalkan langkah keselamatan.",
+              "Sentimeter ialah unit ukuran panjang."
+            ],
+            "provenance": "Curated AI-assisted Malaysian Standard Malay translation draft; independent language review pending."
           }
         ]
       },
