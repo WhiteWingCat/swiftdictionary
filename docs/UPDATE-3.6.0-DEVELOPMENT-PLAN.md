@@ -1,9 +1,9 @@
 # U3.6 — English Expansion Development Plan
 
-**Latest Phase 2 checkpoint — 2026-12-11:** The English Dictionary now contains **2,122 unique headwords** (810 baseline + 506 legacy expansion + 806 U3.6 additions). Tranche 14 added 117 fully translated entries; exact-head GitHub Actions run #149 passed both validators, 10/10 Node tests and 5/5 Chromium browser tests. Content remains AI-assisted draft pending independent language review. No PR, Staging preview, Supabase operation/migration, Production change, main merge or deployment was performed. The retained-catalogue example-translation backlog, British/American variety audit and later U3.6 phase gates remain open. See [tranche 14 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-14-implementation.md).
+**Latest Phase 2 checkpoint — 2026-12-11:** The English Dictionary now contains **2,270 unique headwords** (810 baseline + 506 legacy expansion + 954 U3.6 additions). Final tranche 15 added 148 unique entries with Simplified Chinese and Malaysian Standard Malay drafts. GitHub Actions run #158 (workflow run ID 48733030453) passed both validators, 10/10 Node tests and 6/6 Chromium browser tests at feature head `5aeef2f9a26ebb1ece7845908ba4c518c8e5c795`. Content remains AI-assisted draft pending independent language review. No PR, Staging preview, Supabase operation/migration, Production change, main merge or deployment was performed. Retained-catalogue example-translation backlog, British/American variety audit and remaining U3.6 learning-content work remain open. See [final tranche 15 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-15-final-implementation.md).
 
 **Planning opened:** 2026-12-10  
-**Status:** Phase 1 approved; Phase 2 Dictionary target achieved at 2,122 unique headwords; retained-catalogue translation audit and remaining Phase 2 work in progress  
+**Status:** Phase 1 approved; final English Dictionary expansion tranche complete at 2,270 unique headwords; retained-catalogue translation audit and remaining Phase 2 work in progress  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** current Production `main` after U3.5 release commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`
 
@@ -324,3 +324,13 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - Cumulative validator, Node regression and Chromium English Dictionary browser regression passed in GitHub Actions run #128 (feature commit 60c745b8bd13a08a505158705221717052b776df).
 - The tranche 12 editorial queue now has 124 unimplemented candidates. At least 125 more unique entries are needed to exceed 2,000. Prioritise a larger-than-100 batch, provided every entry has complete English/IPA/Chinese/Malay content and passes QA.
 - No PR, preview, Supabase operation, migration, main merge or deployment. Continue on u3.6-phase2-english-dictionary.
+
+
+## 2026-12-11 — final English Dictionary tranche 15 closeout
+
+- Added 148 new unique English headwords with IPA, English definitions/examples, Simplified Chinese definitions/examples, and Malaysian Standard Malay headword/definition/examples. Excluded 36 candidates already present in the 2,122-entry catalogue.
+- Updated the lazy loader, cache versions and English manifest to `u3.6.0-phase2-p12`; final catalogue count is **2,270 unique headwords** (810 baseline + 506 legacy + 954 U3.6 additions).
+- GitHub Actions run #158 passed both validators, 10/10 Node tests and 6/6 Chromium browser regressions at feature head `5aeef2f9a26ebb1ece7845908ba4c518c8e5c795`. Static checks confirm all 148 tranche 15 Malay overlays and Chinese examples are present, with zero CJK leakage in Malay fields and zero untranslated Latin text in Chinese examples.
+- This closes the final English dictionary expansion tranche for the 2,000+ target. Wider U3.6 work remains: retained-catalogue translation-example completeness, British/American variety audit, permanent Lessons alignment, Daily Learning expansion, Quiz/Games content and later phase acceptance gates.
+- No PR, Staging preview, Supabase operation/migration, main merge, Production change or deployment.
+- See [final tranche 15 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-15-final-implementation.md).
