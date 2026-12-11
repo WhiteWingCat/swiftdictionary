@@ -189,3 +189,80 @@ test("English permanent Lessons loads Malay fields and practice support for lega
   expect(coverage.expanded.every(item => item.title && item.prompt)).toBeTruthy();
   expect(coverage.legacyPracticeCount).toBeGreaterThan(0);
 });
+
+
+// U3.6: verify selected translation language in the rendered Daily Learning and
+// permanent English Lessons UI, not only in the underlying content objects.
+async function openEnglishLessonsForTranslationCheck(page) {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about = document.getElementById("swiftAboutBackdrop");
+      if (about && !about.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.goto("/");
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
+  await page.locator("#lessonsPage").evaluate(node => node.classList.remove("learning-signed-out"));
+}
+
+test("U3.6 Daily Learning cards refresh their rendered support language between English, Chinese and Malay", async ({page}) => {
+  await openEnglishLessonsForTranslationCheck(page);
+  const topicTab = page.locator("#dailyTab-daily_topic");
+  await topicTab.click();
+  const panel = page.locator("#dailyActivityPanel");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator(".daily-activity-card").first()).toBeVisible();
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("每日主题");
+  await expect(panel.locator(".daily-activity-card").first().locator("h3")).not.toBeEmpty();
+  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toBeVisible();
+  const chinese = await panel.locator(".daily-activity-card").first().innerText();
+  expect(/[\u3400-\u9fff]/.test(chinese)).toBeTruthy();
+
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Topic");
+  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toBeVisible();
+  const malay = await panel.locator(".daily-activity-card").first().innerText();
+  expect(malay).not.toBe(chinese);
+  expect(malay.length).toBeGreaterThan(20);
+
+  await page.locator("#dailyTab-daily_application").click();
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
+  await expect(panel.locator(".daily-activity-card").first()).toBeVisible();
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("每日应用");
+  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toBeVisible();
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
+  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toHaveCount(0);
+});
+
+test("U3.6 permanent English Lessons refresh rendered lesson titles and summaries for Chinese and Malay", async ({page}) => {
+  await openEnglishLessonsForTranslationCheck(page);
+  const firstCard = page.locator("#lessonCards .lesson-card").first();
+  await expect(firstCard).toBeVisible();
+  const englishTitle = await firstCard.locator("h3").innerText();
+  const englishSummary = await firstCard.locator("p").innerText();
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect.poll(() => firstCard.locator("h3").innerText()).not.toBe(englishTitle);
+  const chineseTitle = await firstCard.locator("h3").innerText();
+  const chineseSummary = await firstCard.locator("p").innerText();
+  expect(/[\u3400-\u9fff]/.test(chineseTitle + chineseSummary)).toBeTruthy();
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect.poll(() => firstCard.locator("h3").innerText()).not.toBe(chineseTitle);
+  const malayTitle = await firstCard.locator("h3").innerText();
+  const malaySummary = await firstCard.locator("p").innerText();
+  expect(malayTitle.length).toBeGreaterThan(2);
+  expect(malaySummary.length).toBeGreaterThan(5);
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(firstCard.locator("h3")).toHaveText(englishTitle);
+  await expect(firstCard.locator("p")).toHaveText(englishSummary);
+});
