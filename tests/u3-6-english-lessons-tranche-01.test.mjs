@@ -66,9 +66,21 @@ test("each new lesson has complete English, Simplified Chinese and Malay body an
   }
 });
 
-test("new lessons do not create an en-to-en translation entry", () => {
-  const source = english.SWIFT_ENGLISH_LESSONS.beginner.find(x => x.id === "b-future-forms");
-  assert.ok(source && source.title);
-  assert.ok(english.SWIFT_ENGLISH_LESSON_TRANSLATIONS[source.id]);
-  // The content loader already bypasses translation registration when source and target are both en.
+test("English-to-English lesson packages skip self-translation registration", () => {
+  const context = { window: {} };
+  vm.createContext(context);
+  for (const file of [
+    "js/core/language-registry.js",
+    "js/core/content-contracts.js",
+    "js/core/translation-registry.js",
+    "js/core/content-packages.js"
+  ]) vm.runInContext(fs.readFileSync(file, "utf8"), context, { filename: file });
+  const pack = context.window.SWIFT_CONTENT_PACKAGES.createPackage({
+    languageCode: "en",
+    translationLanguageCode: "en",
+    contentVersion: "u3.6-test",
+    content: { lessons: { permanent: [], translations: english.SWIFT_ENGLISH_LESSON_TRANSLATIONS } }
+  });
+  assert.equal(pack.lessons.translations.length, 0);
+  assert.ok(pack.lessons.legacyTranslations["b-future-forms"]);
 });
