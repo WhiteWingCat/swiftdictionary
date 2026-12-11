@@ -2,7 +2,7 @@
 
 Date: 2026-12-11  
 Application branch: `u3.6-phase2-english-dictionary`  
-Verified feature head: `0412bdbd53af494093e81ddab0a879d8907d3648`
+Verified feature head: `42526d7353f1b98025480cb3e2777c781de5f1c0`
 
 ## Scope
 
@@ -12,7 +12,7 @@ The owner requested a focused verification and correction pass so translation se
 
 - Corrected the Malay field-selection path in `lessons.js`. Malay lesson records are now selected for both English and Chinese learning courses when Malay is the chosen translation language; Malay-course content continues to avoid self-translation.
 - Corrected practice translation selection. Runtime now prefers the lesson record's own Malay `practices` array and falls back to the legacy Malay practice support pack for the older lessons that still use it.
-- Added the missing Malaysian Standard Malay record for the three older English expansion lessons: `b-question-forms-negatives`, `i-passive-voice` and `a-reported-speech`. Added a separate legacy-detail support asset for the 17 older baseline lessons, translating all 116 key points, 28 common mistakes and all five lesson breakdown headings/labels. English example sentences remain in English as the target-language learning material. Added missing Chinese breakdown labels for four older lessons. The Chinese translation catalogue remains extensible so the legacy English expansion can append its three translation records safely. Registered the new asset in the lazy Lessons translation loader and English manifest.
+- Added the missing Malaysian Standard Malay record for the three older English expansion lessons: `b-question-forms-negatives`, `i-passive-voice` and `a-reported-speech`. Added a separate legacy-detail support asset for the 17 older baseline lessons, translating all 116 key points, 28 common mistakes and all five lesson breakdown headings/labels. Updated the English manifest to describe the combined legacy detail/practice support, the three expansion records and the verified coverage rather than the former pending-translation status. English example sentences remain in English as the target-language learning material. Added missing Chinese breakdown labels for four older lessons. The Chinese translation catalogue remains extensible so the legacy English expansion can append its three translation records safely. Registered the new asset in the lazy Lessons translation loader and English manifest.
 - A full 72-lesson coverage test exposed one legacy practice translation with only two translated choices where the English question has three. Completed the missing Chinese and Malay third options for `i-perfect`.
 - Added `tests/u3-6-english-lesson-translation-coverage.test.mjs`. It loads the complete 72-lesson catalogue and checks Chinese/Malay topic, title, summary, explanation, practice prompt and option coverage, including practice counts and option counts.
 
@@ -41,7 +41,7 @@ Added `tests/u3-6-english-daily-learning-translation-coverage.test.mjs` to verif
 
 ## Validation
 
-GitHub Actions run **#261** on feature head `ad91be7fc299b1b5b39d81baa28f92d8d851baf9` completed successfully:
+GitHub Actions run **#262** on feature head `ad91be7fc299b1b5b39d81baa28f92d8d851baf9` completed successfully:
 
 - First Node test group: 13 passed, 0 failed.
 - Second Node test group: 11 passed, 0 failed.
