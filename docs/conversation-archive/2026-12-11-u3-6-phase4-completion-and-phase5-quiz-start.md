@@ -76,3 +76,9 @@
 - Added lesson-aligned questions for everyday politeness, directions, sentence order, present simple, possessives, there is/are, collocations, phrasal verbs, conditionals, word families, passive voice, reported questions, idioms, inversion and academic vocabulary.
 - The initial exact-head validator detected two repeated en→ms prompts. Both were revised to include distinct grammar/home contexts; latest application commit is `89bf9cbbc4d14df48e8884b76d7736c1cb321f80`. Await the corrected-head CI result before marking validation complete.
 - No SQL import, Staging/Production database change, PR, main merge or deployment.
+
+
+### Batch 03 validation follow-up
+
+- The corrected question packs passed the dedicated structural validator on application head `89bf9cbbc4d14df48e8884b76d7736c1cb321f80`, including lesson/objective mapping, four-option structure, unique IDs and unique prompts. The same run then exposed stale hard-coded inventory expectations in `tests/quiz/english-u3-6-expansion.test.mjs` (the test still expected the pre-batch 69/75 totals). Updated the test expectations to 94/100 and their new type distributions.
+- Latest application head after the test update: `06e265e5989935ce19afbfa36ab4498a5750c8c3`. A fresh exact-head CI run is required to verify the full suite.
