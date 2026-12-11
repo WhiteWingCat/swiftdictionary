@@ -109,3 +109,12 @@ Continue on `u3.6-phase2-english-dictionary` until the exact 24/24/24 distributi
 - Updated lazy-load registration, English manifest count/cache version and focused test expectations.
 - Quality gate remains open: key points/examples/mistakes need expansion to the approved minimums and full zh/ms translation. Browser regression and Node execution remain unrun. No staging, Supabase, production, PR, merge or deployment activity.
 - Continue on `u3.6-phase2-english-dictionary`; next work must complete the 25 remaining lesson IDs and close content/translation quality gaps before Phase 3 acceptance.
+
+
+## 11. Implementation checkpoint — 2026-12-11 (tranche 05)
+
+- Added 15 further permanent English Lessons on the existing feature branch. Catalogue is now **62/72**: Beginner 22, Intermediate 21, Advanced 19; 10 remain (2 Beginner / 3 Intermediate / 5 Advanced).
+- Tranche 05 topics: subject/object pronouns; there is/are; future perfect and future perfect continuous; modal deduction; question tags; relative-pronoun omission; -ed/-ing adjectives; used to/would; causative have/get; nominalisation; mixed/inverted conditionals; concession; participle clauses; counterarguments/rebuttals; register and genre.
+- Added tranche 05 English asset and separate Malay translation extension. Updated lazy-loader/cache version to `u3.6.0-phase3-l5`, manifest count to 62 and focused test coverage to include tranche 05 IDs and translation arrays.
+- Each new record has five key points, five examples, three mistake notes and five practice items. Translation fields are machine-assisted drafts. Practice option wording and example sentences remain in English where they test English grammar; the localized practice prompts and teaching prose are translated. Some generic guidance/option patterns still require editorial review for lesson-specific fit.
+- Node tests and browser/device regression have not been run. No staging, Supabase, Production, PR, merge or deployment actions occurred. Continue on `u3.6-phase2-english-dictionary`.
