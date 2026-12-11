@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "content_pack": "swift-quiz-en-en-u36-draft",
+  "learning_language_code": "en",
+  "translation_language_code": "en",
+  "status": "draft",
+  "notes": "U3.6 Phase 5 initial additive draft: 12 original SwiftDictionary questions (6 knowledge, 6 word-definition) across the 72-lesson curriculum. The existing Production baseline is 63 fill-blank questions. All new rows remain draft; no release approval is implied.",
+  "questions": [
+    {
+      "question_id": "u36-en-en-k-001",
+      "source_lesson_id": "b-adverbs-frequency",
+      "learning_objective_id": "u36-b-adverbs-frequency-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence places the adverb of frequency in the usual position?",
+      "prompt_translation": "Which sentence places the adverb of frequency in the usual position?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She walks usually to class.",
+          "translation_text": "She walks usually to class."
+        },
+        {
+          "id": "b",
+          "learning_text": "She usually walks to class.",
+          "translation_text": "She usually walks to class."
+        },
+        {
+          "id": "c",
+          "learning_text": "Usually she walk to class.",
+          "translation_text": "Usually she walk to class."
+        },
+        {
+          "id": "d",
+          "learning_text": "She does usually walks to class.",
+          "translation_text": "She does usually walks to class."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Frequency adverbs normally come before a main verb: “She usually walks”.",
+      "explanation_translation": "Frequency adverbs normally come before a main verb: “She usually walks”."
+    },
+    {
+      "question_id": "u36-en-en-k-002",
+      "source_lesson_id": "b-modal-can-could",
+      "learning_objective_id": "u36-b-modal-can-could-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which request is the most polite in a formal email?",
+      "prompt_translation": "Which request is the most polite in a formal email?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Send me the report now.",
+          "translation_text": "Send me the report now."
+        },
+        {
+          "id": "b",
+          "learning_text": "You send the report.",
+          "translation_text": "You send the report."
+        },
+        {
+          "id": "c",
+          "learning_text": "Could you send me the report, please?",
+          "translation_text": "Could you send me the report, please?"
+        },
+        {
+          "id": "d",
+          "learning_text": "Can you must send the report?",
+          "translation_text": "Can you must send the report?"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "“Could you…?” softens a request and is suitable for courteous professional communication.",
+      "explanation_translation": "“Could you…?” softens a request and is suitable for courteous professional communication."
+    },
+    {
+      "question_id": "u36-en-en-k-003",
+      "source_lesson_id": "i-relative-clauses",
+      "learning_objective_id": "u36-i-relative-clauses-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct non-defining relative clause.",
+      "prompt_translation": "Choose the correct non-defining relative clause.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "My laptop, that I bought last year, still works.",
+          "translation_text": "My laptop, that I bought last year, still works."
+        },
+        {
+          "id": "b",
+          "learning_text": "My laptop, which I bought last year, still works.",
+          "translation_text": "My laptop, which I bought last year, still works."
+        },
+        {
+          "id": "c",
+          "learning_text": "My laptop which, I bought last year, still works.",
+          "translation_text": "My laptop which, I bought last year, still works."
+        },
+        {
+          "id": "d",
+          "learning_text": "My laptop, what I bought last year, still works.",
+          "translation_text": "My laptop, what I bought last year, still works."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Non-defining clauses are separated by commas and use which, who or whose—not that.",
+      "explanation_translation": "Non-defining clauses are separated by commas and use which, who or whose—not that."
+    },
+    {
+      "question_id": "u36-en-en-k-004",
+      "source_lesson_id": "i-past-perfect",
+      "learning_objective_id": "u36-i-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "The film had already started when we arrived. Which event happened first?",
+      "prompt_translation": "The film had already started when we arrived. Which event happened first?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We arrived.",
+          "translation_text": "We arrived."
+        },
+        {
+          "id": "b",
+          "learning_text": "The film started.",
+          "translation_text": "The film started."
+        },
+        {
+          "id": "c",
+          "learning_text": "We bought tickets.",
+          "translation_text": "We bought tickets."
+        },
+        {
+          "id": "d",
+          "learning_text": "The film ended.",
+          "translation_text": "The film ended."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The past perfect (“had started”) marks the event earlier than the past arrival.",
+      "explanation_translation": "The past perfect (“had started”) marks the event earlier than the past arrival."
+    },
+    {
+      "question_id": "u36-en-en-k-005",
+      "source_lesson_id": "a-hedging-academic",
+      "learning_objective_id": "u36-a-hedging-academic-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence makes a suitably qualified academic claim?",
+      "prompt_translation": "Which sentence makes a suitably qualified academic claim?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "This proves that every learner benefits.",
+          "translation_text": "This proves that every learner benefits."
+        },
+        {
+          "id": "b",
+          "learning_text": "The findings may suggest a benefit for some learners.",
+          "translation_text": "The findings may suggest a benefit for some learners."
+        },
+        {
+          "id": "c",
+          "learning_text": "There is no possible alternative explanation.",
+          "translation_text": "There is no possible alternative explanation."
+        },
+        {
+          "id": "d",
+          "learning_text": "The results are certainly true in all contexts.",
+          "translation_text": "The results are certainly true in all contexts."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "“May suggest” and “some learners” limit the claim to match uncertain or context-specific evidence.",
+      "explanation_translation": "“May suggest” and “some learners” limit the claim to match uncertain or context-specific evidence."
+    },
+    {
+      "question_id": "u36-en-en-k-006",
+      "source_lesson_id": "a-paraphrase-synthesis",
+      "learning_objective_id": "u36-a-paraphrase-synthesis-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which approach best distinguishes synthesis from a simple list of source summaries?",
+      "prompt_translation": "Which approach best distinguishes synthesis from a simple list of source summaries?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Present each source separately without connecting them.",
+          "translation_text": "Present each source separately without connecting them."
+        },
+        {
+          "id": "b",
+          "learning_text": "Combine related findings and explain how they agree or differ.",
+          "translation_text": "Combine related findings and explain how they agree or differ."
+        },
+        {
+          "id": "c",
+          "learning_text": "Copy the most persuasive sentence from each source.",
+          "translation_text": "Copy the most persuasive sentence from each source."
+        },
+        {
+          "id": "d",
+          "learning_text": "Remove all qualifications to make the paragraph shorter.",
+          "translation_text": "Remove all qualifications to make the paragraph shorter."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Synthesis connects sources around a shared point and explains relationships, agreements or tensions.",
+      "explanation_translation": "Synthesis connects sources around a shared point and explains relationships, agreements or tensions."
+    },
+    {
+      "question_id": "u36-en-en-w-001",
+      "source_lesson_id": "b-comparatives-superlatives",
+      "learning_objective_id": "u36-b-comparatives-superlatives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “reliable” mean when describing information?",
+      "prompt_translation": "What does “reliable” mean when describing information?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Likely to be correct and trusted",
+          "translation_text": "Likely to be correct and trusted"
+        },
+        {
+          "id": "b",
+          "learning_text": "Difficult to understand",
+          "translation_text": "Difficult to understand"
+        },
+        {
+          "id": "c",
+          "learning_text": "Recently published",
+          "translation_text": "Recently published"
+        },
+        {
+          "id": "d",
+          "learning_text": "Written in a very short form",
+          "translation_text": "Written in a very short form"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Reliable information can be trusted because it is accurate or comes from a dependable source.",
+      "explanation_translation": "Reliable information can be trusted because it is accurate or comes from a dependable source."
+    },
+    {
+      "question_id": "u36-en-en-w-002",
+      "source_lesson_id": "b-prepositions-time-place",
+      "learning_objective_id": "u36-b-prepositions-time-place-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "Which meaning best matches “adjacent”?",
+      "prompt_translation": "Which meaning best matches “adjacent”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Located next to something",
+          "translation_text": "Located next to something"
+        },
+        {
+          "id": "b",
+          "learning_text": "Located far below something",
+          "translation_text": "Located far below something"
+        },
+        {
+          "id": "c",
+          "learning_text": "Temporarily unavailable",
+          "translation_text": "Temporarily unavailable"
+        },
+        {
+          "id": "d",
+          "learning_text": "Similar in colour only",
+          "translation_text": "Similar in colour only"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Adjacent means next to or directly beside something.",
+      "explanation_translation": "Adjacent means next to or directly beside something."
+    },
+    {
+      "question_id": "u36-en-en-w-003",
+      "source_lesson_id": "i-gerunds-infinitives",
+      "learning_objective_id": "u36-i-gerunds-infinitives-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “reluctant” mean?",
+      "prompt_translation": "What does “reluctant” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Unwilling or hesitant to do something",
+          "translation_text": "Unwilling or hesitant to do something"
+        },
+        {
+          "id": "b",
+          "learning_text": "Eager to begin immediately",
+          "translation_text": "Eager to begin immediately"
+        },
+        {
+          "id": "c",
+          "learning_text": "Unable to remember details",
+          "translation_text": "Unable to remember details"
+        },
+        {
+          "id": "d",
+          "learning_text": "Certain that something will succeed",
+          "translation_text": "Certain that something will succeed"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A reluctant person is not willing or is hesitant, often because of doubt or discomfort.",
+      "explanation_translation": "A reluctant person is not willing or is hesitant, often because of doubt or discomfort."
+    },
+    {
+      "question_id": "u36-en-en-w-004",
+      "source_lesson_id": "i-present-perfect-experience",
+      "learning_objective_id": "u36-i-present-perfect-experience-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "In project planning, what does “allocate” mean?",
+      "prompt_translation": "In project planning, what does “allocate” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Assign or distribute something for a particular purpose",
+          "translation_text": "Assign or distribute something for a particular purpose"
+        },
+        {
+          "id": "b",
+          "learning_text": "Remove something without recording it",
+          "translation_text": "Remove something without recording it"
+        },
+        {
+          "id": "c",
+          "learning_text": "Delay a decision indefinitely",
+          "translation_text": "Delay a decision indefinitely"
+        },
+        {
+          "id": "d",
+          "learning_text": "Estimate something without evidence",
+          "translation_text": "Estimate something without evidence"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To allocate is to assign resources, time or tasks to a specific purpose or person.",
+      "explanation_translation": "To allocate is to assign resources, time or tasks to a specific purpose or person."
+    },
+    {
+      "question_id": "u36-en-en-w-005",
+      "source_lesson_id": "a-argument-evidence",
+      "learning_objective_id": "u36-a-argument-evidence-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “counterargument”?",
+      "prompt_translation": "What is a “counterargument”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A reasoned point that challenges or opposes a claim",
+          "translation_text": "A reasoned point that challenges or opposes a claim"
+        },
+        {
+          "id": "b",
+          "learning_text": "A repeated statement of the main claim",
+          "translation_text": "A repeated statement of the main claim"
+        },
+        {
+          "id": "c",
+          "learning_text": "A list of unrelated examples",
+          "translation_text": "A list of unrelated examples"
+        },
+        {
+          "id": "d",
+          "learning_text": "A conclusion that introduces a new topic",
+          "translation_text": "A conclusion that introduces a new topic"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A counterargument presents a reasoned opposing view that an argument may then address.",
+      "explanation_translation": "A counterargument presents a reasoned opposing view that an argument may then address."
+    },
+    {
+      "question_id": "u36-en-en-w-006",
+      "source_lesson_id": "a-evidence-qualification",
+      "learning_objective_id": "u36-a-evidence-qualification-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “corroborate” mean in research?",
+      "prompt_translation": "What does “corroborate” mean in research?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Provide additional evidence that supports a statement",
+          "translation_text": "Provide additional evidence that supports a statement"
+        },
+        {
+          "id": "b",
+          "learning_text": "Replace a source with an unrelated opinion",
+          "translation_text": "Replace a source with an unrelated opinion"
+        },
+        {
+          "id": "c",
+          "learning_text": "Remove details that weaken a claim",
+          "translation_text": "Remove details that weaken a claim"
+        },
+        {
+          "id": "d",
+          "learning_text": "Present a possibility as a proven fact",
+          "translation_text": "Present a possibility as a proven fact"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To corroborate a claim is to support it with additional evidence or independent confirmation.",
+      "explanation_translation": "To corroborate a claim is to support it with additional evidence or independent confirmation."
+    }
+  ]
+}
