@@ -2,7 +2,7 @@
 
 Date: 2026-12-11  
 Application branch: `u3.6-phase2-english-dictionary`  
-Verified feature head: `ad91be7fc299b1b5b39d81baa28f92d8d851baf9`
+Verified feature head: `62a05ca517a46f0ba4517d9a521b831cd1c0431e`
 
 ## Scope
 
@@ -37,16 +37,16 @@ Additional runtime corrections:
 - Discovery example translations are displayed in the Examples section, not beneath Definition.
 - Daily Topic example support is displayed alongside its English example context.
 
-Added `tests/u3-6-english-daily-learning-translation-coverage.test.mjs` to verify all baseline Chinese and Malay fields, all 93 Discovery records, and the loader/runtime application hook. Added a Chromium regression that loads Daily Learning in English first, changes the translation language to Malay, and verifies that the baseline Topic title, Application prompt and Discovery definition/word class are applied after the runtime is already loaded.
+Added `tests/u3-6-english-daily-learning-translation-coverage.test.mjs` to verify all baseline Chinese and Malay fields, all 93 Discovery records, and the loader/runtime application hook. Added Chromium regressions that load Daily Learning in English first, change the translation language to Malay, and verify baseline Topic/Application/Discovery fields are applied after runtime load; a second browser test verifies Malay lesson fields and practice support load for the three legacy expansion lessons and the legacy practice pack.
 
 ## Validation
 
-GitHub Actions run **#248** on feature head `ad91be7fc299b1b5b39d81baa28f92d8d851baf9` completed successfully:
+GitHub Actions run **#249** on feature head `ad91be7fc299b1b5b39d81baa28f92d8d851baf9` completed successfully:
 
 - First Node test group: 13 passed, 0 failed.
 - Second Node test group: 11 passed, 0 failed.
 - Both English dictionary validators passed.
-- Playwright Chromium regression: **7 passed**, including the new Daily Learning dynamic-translation-load test.
+- Playwright Chromium regression: **8 passed**, including new Daily Learning dynamic-translation-load and permanent Lessons Malay asset/practice-load tests.
 
 Earlier failed CI attempts were resolved before this closeout:
 - The new full-catalogue test identified and led to correction of the `i-perfect` third-option mismatch.
@@ -59,4 +59,4 @@ Earlier failed CI attempts were resolved before this closeout:
 - No staging preview, Supabase operation, database migration, Production deployment or main-branch change was performed.
 - Daily Learning assignment, session persistence, daily allowance, completion behaviour and adaptive Revision were not intentionally changed.
 - The new and existing Chinese/Malay translation text remains machine-assisted draft content. Independent human language review is still required before release.
-- The browser test verifies the dynamic Daily Learning translation-load path and selected data fields. It is not a complete visual/device acceptance pass for every activity and all language combinations.
+- The browser tests verify dynamic Daily Learning translation loading and permanent Lessons Malay support loading, including practice records. They are not a complete visual/device acceptance pass for every activity and all language combinations.
