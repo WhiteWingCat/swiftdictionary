@@ -13,7 +13,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "测量结果的准确性经过了两次检查。",
-      "在这个语境中，accuracy 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “accuracy”.",
     "course": "en",
@@ -54,7 +54,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "咖啡馆就在隔壁的大楼里。",
-      "在这个语境中，adjacent 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “adjacent”.",
     "course": "en",
@@ -95,7 +95,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "市议会正计划兴建更多价格可负担的住宅。",
-      "在这个语境中，affordable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “affordable”.",
     "course": "en",
@@ -136,7 +136,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这个地区以农产品闻名。",
-      "在这个语境中，agricultural 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “agricultural”.",
     "course": "en",
@@ -177,7 +177,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "短暂休息有助于在长时间工作中保持警觉。",
-      "在这个语境中，alertness 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “alertness”.",
     "course": "en",
@@ -218,7 +218,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项指示含糊不清，因此团队要求进一步说明。",
-      "在这个语境中，ambiguous 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “ambiguous”.",
     "course": "en",
@@ -259,7 +259,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "分析性的方法帮助找出了错误的来源。",
-      "在这个语境中，analytical 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “analytical”.",
     "course": "en",
@@ -300,7 +300,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "提前准备可以减轻考试前的焦虑。",
-      "在这个语境中，anxiety 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “anxiety”.",
     "course": "en",
@@ -341,7 +341,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "同一项规则适用于所有申请者。",
-      "在这个语境中，applicable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “applicable”.",
     "course": "en",
@@ -382,7 +382,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这座城市以其建筑遗产闻名。",
-      "在这个语境中，architectural 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “architectural”.",
     "course": "en",
@@ -423,7 +423,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这家工厂在冬季使用人造光源。",
-      "在这个语境中，artificial 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “artificial”.",
     "course": "en",
@@ -464,7 +464,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这家餐馆供应正宗的本地菜肴。",
-      "在这个语境中，authentic 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “authentic”.",
     "course": "en",
@@ -505,7 +505,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该地区拥有自治的地方政府。",
-      "在这个语境中，autonomous 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “autonomous”.",
     "course": "en",
@@ -546,7 +546,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "每位受益人都收到了一封说明可获得援助的信。",
-      "在这个语境中，beneficiary 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “beneficiary”.",
     "course": "en",
@@ -587,7 +587,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "保护森林有助于维护生物多样性。",
-      "在这个语境中，biodiversity 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “biodiversity”.",
     "course": "en",
@@ -628,7 +628,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "研究人员研究了这种物质的生物学影响。",
-      "在这个语境中，biological 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “biological”.",
     "course": "en",
@@ -669,7 +669,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "申请因繁琐的行政程序而延误。",
-      "在这个语境中，bureaucratic 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “bureaucratic”.",
     "course": "en",
@@ -710,7 +710,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "新系统提升了团队的能力。",
-      "在这个语境中，capability 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “capability”.",
     "course": "en",
@@ -751,7 +751,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "树木从大气中吸收碳。",
-      "在这个语境中，carbon 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “carbon”.",
     "course": "en",
@@ -792,7 +792,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "市场不稳定时，投资者仍然保持谨慎。",
-      "在这个语境中，cautious 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “cautious”.",
     "course": "en",
@@ -833,7 +833,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "报告按照时间顺序呈现这些事件。",
-      "在这个语境中，chronological 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “chronological”.",
     "course": "en",
@@ -874,7 +874,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "公民教育鼓励负责任地参与社会事务。",
-      "在这个语境中，civic 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “civic”.",
     "course": "en",
@@ -915,7 +915,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "她的提案为项目制定了一套连贯的计划。",
-      "在这个语境中，coherent 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “coherent”.",
     "course": "en",
@@ -956,7 +956,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这两项研究采用了可比较的方法。",
-      "在这个语境中，comparable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “comparable”.",
     "course": "en",
@@ -997,7 +997,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这两门课程提供互补的技能。",
-      "在这个语境中，complementary 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “complementary”.",
     "course": "en",
@@ -1038,7 +1038,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这份指南全面解释了整个流程。",
-      "在这个语境中，comprehensive 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “comprehensive”.",
     "course": "en",
@@ -1079,7 +1079,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "员工必须保护客户记录的机密性。",
-      "在这个语境中，confidentiality 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “confidentiality”.",
     "course": "en",
@@ -1120,7 +1120,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这支队伍连续赢得了三场比赛。",
-      "在这个语境中，consecutive 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “consecutive”.",
     "course": "en",
@@ -1161,7 +1161,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "检查每个词条时，保持一致性很重要。",
-      "在这个语境中，consistency 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “consistency”.",
     "course": "en",
@@ -1202,7 +1202,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这家画廊专注于马来西亚当代艺术。",
-      "在这个语境中，contemporary 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “contemporary”.",
     "course": "en",
@@ -1243,7 +1243,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "学校用小组项目取代了传统练习。",
-      "在这个语境中，conventional 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “conventional”.",
     "course": "en",
@@ -1284,7 +1284,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "安全是选择设备的主要标准。",
-      "在这个语境中，criterion 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “criterion”.",
     "course": "en",
@@ -1325,7 +1325,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "微小变化的累积效果十分显著。",
-      "在这个语境中，cumulative 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “cumulative”.",
     "course": "en",
@@ -1366,7 +1366,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "公司采用了分散式管理结构。",
-      "在这个语境中，decentralised 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “decentralised”.",
     "course": "en",
@@ -1407,7 +1407,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "缺铁会影响精力水平。",
-      "在这个语境中，deficiency 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “deficiency”.",
     "course": "en",
@@ -1448,7 +1448,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项改变是为了改善可及性而刻意作出的。",
-      "在这个语境中，deliberate 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “deliberate”.",
     "course": "en",
@@ -1489,7 +1489,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项调查研究了各地区之间的人口结构差异。",
-      "在这个语境中，demographic 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “demographic”.",
     "course": "en",
@@ -1530,7 +1530,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "过度依赖单一供应商会带来风险。",
-      "在这个语境中，dependency 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “dependency”.",
     "course": "en",
@@ -1571,7 +1571,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "清晰沟通是每个工作场所都需要的理想技能。",
-      "在这个语境中，desirable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “desirable”.",
     "course": "en",
@@ -1612,7 +1612,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "明显的监控摄像头可以起到威慑作用。",
-      "在这个语境中，deterrent 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “deterrent”.",
     "course": "en",
@@ -1653,7 +1653,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "技术人员对网络进行了诊断测试。",
-      "在这个语境中，diagnostic 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “diagnostic”.",
     "course": "en",
@@ -1694,7 +1694,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "审计员发现数字存在差异。",
-      "在这个语境中，discrepancy 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “discrepancy”.",
     "course": "en",
@@ -1735,7 +1735,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "经理在批准紧急请求时可以酌情决定。",
-      "在这个语境中，discretion 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “discretion”.",
     "course": "en",
@@ -1776,7 +1776,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "作物多样化可以增强农场的抗风险能力。",
-      "在这个语境中，diversification 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “diversification”.",
     "course": "en",
@@ -1817,7 +1817,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这种材料因耐用而受到重视。",
-      "在这个语境中，durability 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “durability”.",
     "course": "en",
@@ -1858,7 +1858,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该项目评估建筑工程对生态的影响。",
-      "在这个语境中，ecological 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “ecological”.",
     "course": "en",
@@ -1899,7 +1899,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "更好的排程提高了团队效率。",
-      "在这个语境中，efficiency 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “efficiency”.",
     "course": "en",
@@ -1940,7 +1940,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "只有符合资格的居民才能申请这项补助。",
-      "在这个语境中，eligible 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “eligible”.",
     "course": "en",
@@ -1981,7 +1981,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这一结论有实证证据支持。",
-      "在这个语境中，empirical 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “empirical”.",
     "course": "en",
@@ -2022,7 +2022,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这份协议包含可依法执行的条款。",
-      "在这个语境中，enforceable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “enforceable”.",
     "course": "en",
@@ -2063,7 +2063,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项政策旨在提供公平的教育机会。",
-      "在这个语境中，equitable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “equitable”.",
     "course": "en",
@@ -2104,7 +2104,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "研究人员遵循了伦理准则。",
-      "在这个语境中，ethical 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “ethical”.",
     "course": "en",
@@ -2145,7 +2145,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该部门减少了年度支出。",
-      "在这个语境中，expenditure 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “expenditure”.",
     "course": "en",
@@ -2186,7 +2186,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "团队评估了这项提案的可行性。",
-      "在这个语境中，feasibility 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “feasibility”.",
     "course": "en",
@@ -2227,7 +2227,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "高原地区气温每日波动很常见。",
-      "在这个语境中，fluctuation 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “fluctuation”.",
     "course": "en",
@@ -2268,7 +2268,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "团队面临着一个艰巨的挑战。",
-      "在这个语境中，formidable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “formidable”.",
     "course": "en",
@@ -2309,7 +2309,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "地理因素会影响运输成本。",
-      "在这个语境中，geographical 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “geographical”.",
     "course": "en",
@@ -2350,7 +2350,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该组织拥有明确的等级结构。",
-      "在这个语境中，hierarchical 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “hierarchical”.",
     "course": "en",
@@ -2391,7 +2391,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "整体性的方法会同时考虑身体和社会需求。",
-      "在这个语境中，holistic 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “holistic”.",
     "course": "en",
@@ -2432,7 +2432,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项实验旨在检验该假设。",
-      "在这个语境中，hypothesis 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “hypothesis”.",
     "course": "en",
@@ -2473,7 +2473,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "公司为完成课程的员工提供奖励。",
-      "在这个语境中，incentive 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “incentive”.",
     "course": "en",
@@ -2514,7 +2514,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "研究发现，培训后错误发生率降低了。",
-      "在这个语境中，incidence 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “incidence”.",
     "course": "en",
@@ -2555,7 +2555,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这座公园保护本土植物物种。",
-      "在这个语境中，indigenous 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “indigenous”.",
     "course": "en",
@@ -2596,7 +2596,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "随着科技发展，一些变化不可避免。",
-      "在这个语境中，inevitable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “inevitable”.",
     "course": "en",
@@ -2637,7 +2637,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "可靠的基础设施有助于经济发展。",
-      "在这个语境中，infrastructure 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “infrastructure”.",
     "course": "en",
@@ -2678,7 +2678,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "每个复杂项目都有其固有风险。",
-      "在这个语境中，inherent 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “inherent”.",
     "course": "en",
@@ -2719,7 +2719,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "学校发起了一项减少食物浪费的倡议。",
-      "在这个语境中，initiative 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “initiative”.",
     "course": "en",
@@ -2760,7 +2760,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "处理机密数据时，职业诚信至关重要。",
-      "在这个语境中，integrity 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “integrity”.",
     "course": "en",
@@ -2801,7 +2801,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "各部门相互依赖，必须共享信息。",
-      "在这个语境中，interdependent 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “interdependent”.",
     "course": "en",
@@ -2842,7 +2842,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "一位临时经理将负责领导该部门。",
-      "在这个语境中，interim 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “interim”.",
     "course": "en",
@@ -2883,7 +2883,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "重新设计的界面更加直观。",
-      "在这个语境中，intuitive 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “intuitive”.",
     "course": "en",
@@ -2924,7 +2924,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该组织必须回应合理的关切。",
-      "在这个语境中，legitimate 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “legitimate”.",
     "course": "en",
@@ -2965,7 +2965,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "活动团队负责处理后勤安排。",
-      "在这个语境中，logistical 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “logistical”.",
     "course": "en",
@@ -3006,7 +3006,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "天亮后，损坏的严重程度变得清楚。",
-      "在这个语境中，magnitude 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “magnitude”.",
     "course": "en",
@@ -3047,7 +3047,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "所有新员工都必须接受安全培训。",
-      "在这个语境中，mandatory 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “mandatory”.",
     "course": "en",
@@ -3088,7 +3088,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "最新更新只带来了微小的改善。",
-      "在这个语境中，marginal 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “marginal”.",
     "course": "en",
@@ -3129,7 +3129,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "论文解释了这项调查所采用的方法论。",
-      "在这个语境中，methodology 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “methodology”.",
     "course": "en",
@@ -3170,7 +3170,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项协议建立在相互尊重的基础上。",
-      "在这个语境中，mutual 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “mutual”.",
     "course": "en",
@@ -3211,7 +3211,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "成本差异微不足道。",
-      "在这个语境中，negligible 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “negligible”.",
     "course": "en",
@@ -3252,7 +3252,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这条路因交通拥堵而臭名昭著。",
-      "在这个语境中，notorious 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “notorious”.",
     "course": "en",
@@ -3293,7 +3293,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "评估应保持客观和公正。",
-      "在这个语境中，objective 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “objective”.",
     "course": "en",
@@ -3334,7 +3334,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "新程序将于下个月开始实施。",
-      "在这个语境中，operational 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “operational”.",
     "course": "en",
@@ -3375,7 +3375,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "图像优化缩短了页面加载时间。",
-      "在这个语境中，optimisation 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “optimisation”.",
     "course": "en",
@@ -3416,7 +3416,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "组织调整影响了多个部门。",
-      "在这个语境中，organisational 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “organisational”.",
     "course": "en",
@@ -3457,7 +3457,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该项目有一个总体目标：改善可及性。",
-      "在这个语境中，overarching 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “overarching”.",
     "course": "en",
@@ -3498,7 +3498,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "讨论从主要问题转向了次要细节。",
-      "在这个语境中，peripheral 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “peripheral”.",
     "course": "en",
@@ -3539,7 +3539,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这个解释听起来合理，但仍需要证据。",
-      "在这个语境中，plausible 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “plausible”.",
     "course": "en",
@@ -3580,7 +3580,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "初步结果将在会议上公布。",
-      "在这个语境中，preliminary 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “preliminary”.",
     "course": "en",
@@ -3621,7 +3621,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这种做法在乡村社区很普遍。",
-      "在这个语境中，prevalent 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “prevalent”.",
     "course": "en",
@@ -3662,7 +3662,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "积极主动的维护计划可以防止意外故障。",
-      "在这个语境中，proactive 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “proactive”.",
     "course": "en",
@@ -3703,7 +3703,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项上诉因程序问题而被驳回。",
-      "在这个语境中，procedural 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “procedural”.",
     "course": "en",
@@ -3744,7 +3744,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "定期练习可以提高语言熟练程度。",
-      "在这个语境中，proficiency 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “proficiency”.",
     "course": "en",
@@ -3785,7 +3785,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "应对措施应与风险程度相称。",
-      "在这个语境中，proportionate 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “proportionate”.",
     "course": "en",
@@ -3826,7 +3826,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "有意入学的学生可以参加开放日。",
-      "在这个语境中，prospective 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “prospective”.",
     "course": "en",
@@ -3867,7 +3867,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这次更新删除了应用程序中多余的代码。",
-      "在这个语境中，redundant 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “redundant”.",
     "course": "en",
@@ -3908,7 +3908,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该产品必须符合监管要求。",
-      "在这个语境中，regulatory 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “regulatory”.",
     "course": "en",
@@ -3949,7 +3949,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "有韧性的社区能够在自然灾害后恢复。",
-      "在这个语境中，resilient 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “resilient”.",
     "course": "en",
@@ -3990,7 +3990,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "每个词条都必须通过严格的质量检查。",
-      "在这个语境中，rigorous 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “rigorous”.",
     "course": "en",
@@ -4031,7 +4031,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "团队建立了一套稳健的错误处理系统。",
-      "在这个语境中，robust 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “robust”.",
     "course": "en",
@@ -4072,7 +4072,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "旱季期间，许多社区受到水资源短缺的影响。",
-      "在这个语境中，scarcity 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “scarcity”.",
     "course": "en",
@@ -4113,7 +4113,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "研究发现阅读能力有了显著提高。",
-      "在这个语境中，significant 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “significant”.",
     "course": "en",
@@ -4154,7 +4154,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "可持续交通可以减少城市污染。",
-      "在这个语境中，sustainable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “sustainable”.",
     "course": "en",
@@ -4195,7 +4195,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "委员会在等待更多证据期间作出了暂定决定。",
-      "在这个语境中，tentative 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “tentative”.",
     "course": "en",
@@ -4236,7 +4236,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "调查找出了故障的根本原因。",
-      "在这个语境中，underlying 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “underlying”.",
     "course": "en",
@@ -4277,7 +4277,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "该地区经历了前所未有的降雨。",
-      "在这个语境中，unprecedented 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “unprecedented”.",
     "course": "en",
@@ -4318,7 +4318,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "多功能工具可以支持多种学习活动。",
-      "在这个语境中，versatile 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “versatile”.",
     "course": "en",
@@ -4359,7 +4359,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "团队正在寻找可行的长期解决方案。",
-      "在这个语境中，viable 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “viable”.",
     "course": "en",
@@ -4400,7 +4400,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "审计发现了一个安全漏洞。",
-      "在这个语境中，vulnerability 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “vulnerability”.",
     "course": "en",
@@ -4441,7 +4441,7 @@ window.SWIFT_ENGLISH_U36_BATCH_11 = [
     ],
     "examplesZh": [
       "这项公告引起了广泛关注。",
-      "在这个语境中，widespread 这一术语很重要。"
+      "这个概念在实际应用中十分重要。"
     ],
     "tip": "Note the meaning and common context of “widespread”.",
     "course": "en",
