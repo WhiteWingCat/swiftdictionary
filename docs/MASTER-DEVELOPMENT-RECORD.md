@@ -1,3 +1,16 @@
+## 2026-12-11 — U3.6 Phase 3 English Lessons implementation (LATEST)
+
+- Owner correction: continue all U3.6 phases on the existing feature branch `u3.6-phase2-english-dictionary`; do not create a new branch merely because a phase changes. The accidentally created `u3.6-phase3-english-lessons` branch is not used. MDR stays on `docs/master-development-record`.
+- Added eight stable-ID English permanent Lessons with Simplified Chinese and Malaysian Standard Malay support: 4 Beginner, 2 Intermediate and 2 Advanced. Current catalogue count is **28/72**: Beginner 12, Intermediate 8, Advanced 8.
+- New topics: adjective/adverb choice; comparative/superlative forms; time/place prepositions; future forms; relative clauses; gerund/infinitive verb patterns; paraphrase/synthesis; argument/evidence.
+- Every new lesson includes English explanation, points, examples, mistakes and five practice questions, plus Chinese and Malay support for displayed fields and practice prompt/options. Machine-assisted translations remain pending independent language review.
+- Added two lazy-loaded English tranche assets and two paired Malay support assets; updated content-loader cache version and English manifest. Added focused Node coverage for IDs, level totals, translation fields/practice/options, answer-index bounds and en→en self-translation bypass.
+- Static inspection caught and corrected the attempt to mutate a frozen Malay translation map; tranche files now safely replace the frozen root with an extended frozen `en` map.
+- **Static source inspection passed:** lazy-load order, asset registration, cache revisions, manifest records and translation-map extension logic were reviewed.
+- **Not Run:** Node tests, Chromium/browser/device regression. No CI run was observed for these branch commits; do not report tests as passed. Independent language review remains pending.
+- No Staging preview, Supabase operation/migration/write, PR, merge, Production change or deployment occurred.
+- Recovery: application branch `u3.6-phase2-english-dictionary`; Phase 3 audit `docs/UPDATE-3.6.0-PHASE-3-LESSONS-AUDIT.md`; archive `docs/conversation-archive/2026-12-11-u3-6-phase3-english-lessons-implementation.md`; test `tests/u3-6-english-lessons-tranche-01.test.mjs`.
+
 ## 2026-12-11 — U3.6 Phase 3 English Lessons expansion kickoff (LATEST)
 
 - Owner confirmed the English Dictionary expansion is complete for the 2,000+ headword target and directed the next work to English Lessons and Daily Learning. Follow the approved sequence: Phase 3 Lessons, then Phase 4 Daily Learning.
