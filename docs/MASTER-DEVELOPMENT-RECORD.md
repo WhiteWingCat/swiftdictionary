@@ -1,5 +1,13 @@
 ## 2026-12-11 — U3.6 Phase 3 English Lessons implementation (LATEST)
 
+- Added 15 further English permanent Lessons on the existing feature branch. Catalogue is now **47/72**: Beginner 20, Intermediate 14, Advanced 13; 25 remain (4/10/11).
+- Tranche 04 covers countability/articles, past continuous, possessives, present-perfect experience, past perfect, conditionals, passive voice, reported speech, gerunds after prepositions, inversion, subjunctive, cleft sentences, academic hedging and parallel structure.
+- Updated lazy-load registration, content version and manifest; expanded the focused test's expected catalogue totals.
+- **Quality gaps explicitly remain:** tranche 04 has not yet met the five-point/five-example minimum; it currently contains three points, three examples and two mistake notes per lesson. The points/examples/mistakes are not yet fully translated into Chinese and Malay. The localized topic/title/summary/explanation and practice prompts are present; answer choices retain English forms where needed to test English grammar. Do not mark Phase 3 complete until these gaps are closed.
+- Node tests and browser regression have not been run. No staging, Supabase, production, PR, merge or deployment actions occurred. Continue on `u3.6-phase2-english-dictionary`; no phase-specific branch creation.
+
+## 2026-12-11 — U3.6 Phase 3 English Lessons implementation (LATEST)
+
 - Owner correction: continue all U3.6 phases on the existing feature branch `u3.6-phase2-english-dictionary`; do not create a new branch merely because a phase changes. The accidentally created `u3.6-phase3-english-lessons` branch is not used. MDR stays on `docs/master-development-record`.
 - Added **12** new stable-ID English permanent Lessons with Simplified Chinese and Malaysian Standard Malay support. Current catalogue count is **32/72**: Beginner 16, Intermediate 8, Advanced 8; 40 new records remain to reach 24/24/24.
 - Beginner topics: adjective/adverb choice; comparisons; time/place prepositions; future forms; frequency adverbs; can/could; imperatives; basic connectors. Intermediate: relative clauses; gerund/infinitive patterns. Advanced: paraphrase/synthesis; argument/evidence.
