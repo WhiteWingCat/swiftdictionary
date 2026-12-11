@@ -60,7 +60,7 @@
         "data/english-lessons-u3-6-tranche-03.js",
         "data/english-lessons-u3-6-tranche-04.js"
       ],
-      "permanentLessonCount": 44,
+      "permanentLessonCount": 47,
       "translationFile": "data/languages/english-lessons.js",
       "malaySupportTranslations": {
         "file": "data/languages/malay-lesson-translations.js",
