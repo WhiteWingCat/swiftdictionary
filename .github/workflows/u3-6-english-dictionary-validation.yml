@@ -7,6 +7,7 @@ on:
     paths:
       - "data/english-expansion-u3-6-batch-*.js"
       - "data/languages/english-u3-6-malay-translations.js"
+      - "data/languages/english-u3-6-malay-translations-08.js"
       - "data/languages/english-dictionary.js"
       - "data/english-expansion.js"
       - "js/core/content-loader.js"
