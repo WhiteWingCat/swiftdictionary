@@ -407,7 +407,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.competition.sense.1",
-        "definitionMs": "Acara yang melibatkan peserta互相較量，或彼此競爭的情況。",
+        "definitionMs": "Acara yang melibatkan peserta cuba mengatasi satu sama lain, atau keadaan saling bersaing.",
         "examplesMs": [
           "Dia menyertai pertandingan fotografi.",
           "Persaingan menggalakkan perniagaan meningkatkan perkhidmatan mereka。"
