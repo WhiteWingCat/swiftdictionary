@@ -1332,7 +1332,7 @@
   },
   "province": {
     "entryId": "u36.en.dictionary.province",
-    "headwordMs": "wilayah; provinsi",
+    "headwordMs": "wilayah; negeri",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -1389,7 +1389,7 @@
   },
   "route": {
     "entryId": "u36.en.dictionary.route",
-    "headwordMs": "laluan; rute",
+    "headwordMs": "laluan; jalan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
