@@ -66,6 +66,13 @@ test("all baseline English Daily Learning topics and applications have Malay tra
   }
 });
 
+test("baseline English Daily Learning retains complete Simplified Chinese support", () => {
+  assert.equal(topics.filter(item => item.zh && item.zhExample).length, 28);
+  assert.equal(applications.reduce((count, item) => count + item.questions.filter(question => question.zh).length, 0), 50);
+  assert.equal(discoveryCore.filter(item => item.definitionZh && item.tipZh).length
+    + discoveryRows.filter(row => row[5] && row[10]).length, 93);
+});
+
 test("all 93 baseline English Daily Discovery records have Malay definitions, word classes and usage notes", () => {
   const support = loadMalaySupport();
   assert.equal(discovery.length, 93);
