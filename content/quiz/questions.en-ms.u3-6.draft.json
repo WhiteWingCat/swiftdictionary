@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "ms",
   "status": "draft",
-  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft bank: 75 original additive questions across all three difficulty levels (40 knowledge, 29 word-definition, 6 Malay translation-answer). Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
+  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft bank: 57 original additive questions across all three difficulty levels (41 knowledge, 28 word-definition, 6 Malay translation-answer). Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from import until dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-ms-k-001",
@@ -2493,6 +2493,74 @@
       "correct_option_id": "a",
       "explanation_learning": "Notwithstanding introduces a contrast or concession similar to despite.",
       "explanation_translation": "Notwithstanding memperkenalkan pertentangan atau konsesi, seperti despite."
+    },
+    {
+      "question_id": "u36-en-ms-k-062",
+      "source_lesson_id": "b-present",
+      "learning_objective_id": "present-simple-routines",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct sentence about a regular routine.",
+      "prompt_translation": "Pilih ayat yang betul tentang rutin harian.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "My sister does studies every evening.",
+          "translation_text": "My sister does studies every evening."
+        },
+        {
+          "id": "b",
+          "learning_text": "My sister studies every evening.",
+          "translation_text": "Kakak saya belajar setiap petang."
+        },
+        {
+          "id": "c",
+          "learning_text": "My sister study every evening.",
+          "translation_text": "My sister study every evening."
+        },
+        {
+          "id": "d",
+          "learning_text": "My sister studying every evening.",
+          "translation_text": "My sister studying every evening."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The third-person singular subject my sister takes the verb form studies.",
+      "explanation_translation": "Subjek orang ketiga tunggal my sister menggunakan bentuk kata kerja studies."
+    },
+    {
+      "question_id": "u36-en-ms-w-063",
+      "source_lesson_id": "a-paraphrase-synthesis",
+      "learning_objective_id": "u36-a-paraphrase-synthesis-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “attribute a claim to a source” mean?",
+      "prompt_translation": "Apakah maksud “attribute a claim to a source”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To remove the claim from the discussion",
+          "translation_text": "Mengeluarkan dakwaan itu daripada perbincangan"
+        },
+        {
+          "id": "b",
+          "learning_text": "To change the claim into a question",
+          "translation_text": "Menukar dakwaan itu menjadi soalan"
+        },
+        {
+          "id": "c",
+          "learning_text": "To identify the person or work from which the claim comes",
+          "translation_text": "Mengenal pasti individu atau karya yang menjadi sumber dakwaan itu"
+        },
+        {
+          "id": "d",
+          "learning_text": "To present the claim as your own discovery",
+          "translation_text": "Menyampaikan dakwaan itu seolah-olah penemuan sendiri"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Attributing a claim identifies its source and distinguishes it from the writer's own position.",
+      "explanation_translation": "Attributing a claim bermaksud mengenal pasti sumber dakwaan dan membezakannya daripada pendirian penulis sendiri."
     }
   ]
 }
