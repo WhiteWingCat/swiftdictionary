@@ -2,7 +2,7 @@
 
 Date: 2026-12-11  
 Feature branch: `u3.6-phase2-english-dictionary`  
-Verified head at CI closeout: `94af8dc0daf01f49797d30e9deca2184a0225d8b`
+Verified head at CI closeout: `e69d1bfc6619953353c839722e77ac33fa77e060`
 
 ## Implementation
 
@@ -12,6 +12,7 @@ Verified head at CI closeout: `94af8dc0daf01f49797d30e9deca2184a0225d8b`
 - Categories: Work & Society 16; Learning & Ideas 42; Places & Travel 21; Nature & Science 24; Technology & Media 14.
 - The tranche 11 candidate inventory was reconciled: 117 candidates marked authored, 39 already-present overlaps marked as existing, and no unresolved candidates remain. `programme` is separately deferred for sense-level British/American review because the existing `program` record currently represents computing senses; the event/broadcast sense must not be conflated.
 - British/American linked spellings were added for `organisation/organization` and `judgement/judgment` with search aliases.
+- Polished 94 contextual example pairs across Learning & Ideas, Places & Travel, Nature & Science and Work & Society so translated examples use a single natural gloss rather than semicolon-separated alternatives. Corrected Malaysian Standard Malay choices for `route` and `province`.
 - No exact headword duplicates were found against the complete prior catalogue or within tranche 14.
 
 ## Runtime integration
@@ -23,7 +24,7 @@ Verified head at CI closeout: `94af8dc0daf01f49797d30e9deca2184a0225d8b`
 
 ## Verification
 
-GitHub Actions run **#144** passed at the exact head above:
+GitHub Actions run **#149** passed at the exact head above:
 
 - Both English Dictionary validators: passed; cumulative catalogue **2,122 unique headwords**, 806 U3.6 tranche records, 806 Chinese translation records and 806 Malay translation records.
 - Node tests: **10/10 passed**.
