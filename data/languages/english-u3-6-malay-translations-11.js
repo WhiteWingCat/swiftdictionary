@@ -13,8 +13,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "测量结果的准确性检查了两次。",
-          "Istilah 准确性 penting dalam konteks ini."
+          "Ketepatan ukuran itu diperiksa sebanyak dua kali.",
+          "Contoh ini menunjukkan penggunaan istilah ketepatan."
         ]
       }
     ]
@@ -33,7 +33,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kafe itu terletak di bangunan yang bersebelahan.",
-          "Istilah bersebelahan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah bersebelahan."
         ]
       }
     ]
@@ -51,8 +51,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Majlis itu merancang lebih banyak rumah mampu milik.",
-          "Istilah mampu milik penting dalam konteks ini."
+          "Majlis itu merancang untuk membina lebih banyak rumah mampu milik.",
+          "Contoh ini menunjukkan penggunaan istilah mampu milik."
         ]
       }
     ]
@@ -71,7 +71,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kawasan itu terkenal dengan hasil pertaniannya.",
-          "Istilah pertanian penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah pertanian."
         ]
       }
     ]
@@ -89,8 +89,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Rehat sebentar dapat meningkatkan kepekaan semasa melakukan tugas yang panjang.",
-          "Istilah kepekaan penting dalam konteks ini."
+          "Rehat sebentar dapat membantu mengekalkan kepekaan semasa melakukan tugas yang panjang.",
+          "Contoh ini menunjukkan penggunaan istilah kepekaan."
         ]
       }
     ]
@@ -108,8 +108,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Arahan itu kabur, jadi pasukan meminta penjelasan lanjut.",
-          "Istilah kabur; mempunyai lebih daripada satu makna penting dalam konteks ini."
+          "Arahan itu tidak jelas, jadi pasukan meminta penjelasan lanjut.",
+          "Contoh ini menunjukkan penggunaan istilah kabur; mempunyai lebih daripada satu makna."
         ]
       }
     ]
@@ -128,7 +128,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pendekatan analitis membantu mengenal pasti punca kesilapan.",
-          "Istilah analitis penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah analitis."
         ]
       }
     ]
@@ -147,7 +147,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Persediaan awal dapat mengurangkan kebimbangan sebelum peperiksaan.",
-          "Istilah kebimbangan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kebimbangan."
         ]
       }
     ]
@@ -166,7 +166,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Peraturan yang sama terpakai kepada semua pemohon.",
-          "Istilah terpakai penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah terpakai."
         ]
       }
     ]
@@ -185,7 +185,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Bandar itu terkenal dengan warisan seni binanya.",
-          "Istilah seni bina penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah seni bina."
         ]
       }
     ]
@@ -204,7 +204,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Loji itu menggunakan cahaya buatan pada musim sejuk.",
-          "Istilah buatan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah buatan."
         ]
       }
     ]
@@ -223,7 +223,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Restoran itu menghidangkan masakan tempatan yang asli.",
-          "Istilah asli; tulen penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah asli; tulen."
         ]
       }
     ]
@@ -242,7 +242,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Wilayah itu mempunyai kerajaan tempatan yang autonomi.",
-          "Istilah autonomi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah autonomi."
         ]
       }
     ]
@@ -261,7 +261,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Setiap penerima manfaat menerima surat yang menerangkan bantuan yang tersedia.",
-          "Istilah penerima manfaat penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah penerima manfaat."
         ]
       }
     ]
@@ -280,7 +280,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Perlindungan hutan membantu memelihara biodiversiti.",
-          "Istilah biodiversiti penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah biodiversiti."
         ]
       }
     ]
@@ -299,7 +299,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Para penyelidik mengkaji kesan biologi bahan tersebut.",
-          "Istilah biologi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah biologi."
         ]
       }
     ]
@@ -318,7 +318,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Permohonan itu tertangguh akibat prosedur birokratik.",
-          "Istilah birokratik penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah birokratik."
         ]
       }
     ]
@@ -337,7 +337,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Sistem baharu itu meningkatkan keupayaan pasukan.",
-          "Istilah keupayaan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah keupayaan."
         ]
       }
     ]
@@ -356,7 +356,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pokok menyerap karbon daripada atmosfera.",
-          "Istilah karbon penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah karbon."
         ]
       }
     ]
@@ -375,7 +375,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pelabur kekal berhati-hati ketika pasaran tidak stabil.",
-          "Istilah berhati-hati penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah berhati-hati."
         ]
       }
     ]
@@ -393,8 +393,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Laporan itu menyusun peristiwa mengikut kronologi.",
-          "Istilah mengikut kronologi penting dalam konteks ini."
+          "Laporan itu menyusun peristiwa mengikut urutan kronologi.",
+          "Contoh ini menunjukkan penggunaan istilah mengikut kronologi."
         ]
       }
     ]
@@ -413,7 +413,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pendidikan sivik menggalakkan penyertaan yang bertanggungjawab.",
-          "Istilah sivik penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah sivik."
         ]
       }
     ]
@@ -432,7 +432,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Cadangan beliau membentuk rancangan projek yang tersusun.",
-          "Istilah koheren; tersusun penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah koheren; tersusun."
         ]
       }
     ]
@@ -451,7 +451,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kedua-dua kajian menggunakan kaedah yang setanding.",
-          "Istilah setanding penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah setanding."
         ]
       }
     ]
@@ -470,7 +470,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kedua-dua kursus itu memberikan kemahiran yang saling melengkapi.",
-          "Istilah saling melengkapi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah saling melengkapi."
         ]
       }
     ]
@@ -488,8 +488,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Panduan itu memberikan penerangan yang menyeluruh tentang proses tersebut.",
-          "Istilah menyeluruh penting dalam konteks ini."
+          "Panduan itu memberikan penerangan menyeluruh tentang proses tersebut.",
+          "Contoh ini menunjukkan penggunaan istilah menyeluruh."
         ]
       }
     ]
@@ -508,7 +508,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kakitangan mesti menjaga kerahsiaan rekod pelanggan.",
-          "Istilah kerahsiaan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kerahsiaan."
         ]
       }
     ]
@@ -527,7 +527,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pasukan itu memenangi tiga perlawanan berturut-turut.",
-          "Istilah berturut-turut penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah berturut-turut."
         ]
       }
     ]
@@ -546,7 +546,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Konsistensi penting ketika menyemak setiap entri.",
-          "Istilah konsistensi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah konsistensi."
         ]
       }
     ]
@@ -565,7 +565,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Galeri itu memberikan tumpuan kepada seni kontemporari Malaysia.",
-          "Istilah kontemporari penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kontemporari."
         ]
       }
     ]
@@ -584,7 +584,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Sekolah itu menggantikan latihan konvensional dengan projek berkumpulan.",
-          "Istilah konvensional penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah konvensional."
         ]
       }
     ]
@@ -603,7 +603,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Keselamatan ialah kriteria utama dalam pemilihan peralatan.",
-          "Istilah kriteria penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kriteria."
         ]
       }
     ]
@@ -622,7 +622,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kesan terkumpul daripada perubahan kecil itu amat ketara.",
-          "Istilah terkumpul penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah terkumpul."
         ]
       }
     ]
@@ -641,7 +641,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Syarikat itu menggunakan struktur pengurusan yang terdesentralisasi.",
-          "Istilah terdesentralisasi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah terdesentralisasi."
         ]
       }
     ]
@@ -660,7 +660,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kekurangan zat besi boleh menjejaskan tahap tenaga.",
-          "Istilah kekurangan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kekurangan."
         ]
       }
     ]
@@ -679,7 +679,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Perubahan itu merupakan usaha yang disengajakan untuk meningkatkan akses.",
-          "Istilah disengajakan; teliti penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah disengajakan; teliti."
         ]
       }
     ]
@@ -698,7 +698,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Tinjauan itu meneliti perbezaan demografi antara wilayah.",
-          "Istilah demografi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah demografi."
         ]
       }
     ]
@@ -717,7 +717,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kebergantungan yang berlebihan pada satu pembekal mewujudkan risiko.",
-          "Istilah kebergantungan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kebergantungan."
         ]
       }
     ]
@@ -736,7 +736,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Komunikasi yang jelas ialah kemahiran yang diingini di setiap tempat kerja.",
-          "Istilah diingini penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah diingini."
         ]
       }
     ]
@@ -755,7 +755,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kamera keselamatan yang jelas kelihatan boleh bertindak sebagai penghalang.",
-          "Istilah penghalang penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah penghalang."
         ]
       }
     ]
@@ -774,7 +774,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Juruteknik menjalankan ujian diagnostik pada rangkaian.",
-          "Istilah diagnostik penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah diagnostik."
         ]
       }
     ]
@@ -793,7 +793,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Juruaudit mengesan percanggahan dalam angka tersebut.",
-          "Istilah percanggahan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah percanggahan."
         ]
       }
     ]
@@ -812,7 +812,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pengurus boleh menggunakan budi bicara ketika meluluskan permintaan segera.",
-          "Istilah budi bicara penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah budi bicara."
         ]
       }
     ]
@@ -831,7 +831,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kepelbagaian tanaman boleh menjadikan ladang lebih berdaya tahan.",
-          "Istilah kepelbagaian penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kepelbagaian."
         ]
       }
     ]
@@ -850,7 +850,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Bahan itu dihargai kerana ketahanannya.",
-          "Istilah ketahanan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah ketahanan."
         ]
       }
     ]
@@ -869,7 +869,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Projek itu mengukur kesan ekologi pembinaan.",
-          "Istilah ekologi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah ekologi."
         ]
       }
     ]
@@ -888,7 +888,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Penjadualan yang lebih baik meningkatkan kecekapan pasukan.",
-          "Istilah kecekapan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kecekapan."
         ]
       }
     ]
@@ -907,7 +907,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Hanya penduduk yang layak boleh memohon geran itu.",
-          "Istilah layak penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah layak."
         ]
       }
     ]
@@ -926,7 +926,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kesimpulan itu disokong oleh bukti empirik.",
-          "Istilah empirik penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah empirik."
         ]
       }
     ]
@@ -945,7 +945,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Perjanjian itu mengandungi syarat yang boleh dikuatkuasakan di sisi undang-undang.",
-          "Istilah boleh dikuatkuasakan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah boleh dikuatkuasakan."
         ]
       }
     ]
@@ -964,7 +964,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Dasar itu bertujuan menyediakan akses pendidikan yang saksama.",
-          "Istilah saksama penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah saksama."
         ]
       }
     ]
@@ -983,7 +983,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Para penyelidik mematuhi garis panduan etika.",
-          "Istilah beretika penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah beretika."
         ]
       }
     ]
@@ -1002,7 +1002,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Jabatan itu mengurangkan perbelanjaan tahunannya.",
-          "Istilah perbelanjaan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah perbelanjaan."
         ]
       }
     ]
@@ -1021,7 +1021,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pasukan itu menilai kebolehlaksanaan cadangan tersebut.",
-          "Istilah kebolehlaksanaan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kebolehlaksanaan."
         ]
       }
     ]
@@ -1040,7 +1040,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Turun naik suhu harian merupakan perkara biasa di tanah tinggi.",
-          "Istilah turun naik penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah turun naik."
         ]
       }
     ]
@@ -1059,7 +1059,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pasukan itu menghadapi cabaran yang amat hebat.",
-          "Istilah hebat; menggerunkan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah hebat; menggerunkan."
         ]
       }
     ]
@@ -1078,7 +1078,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Faktor geografi mempengaruhi kos pengangkutan.",
-          "Istilah geografi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah geografi."
         ]
       }
     ]
@@ -1097,7 +1097,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Organisasi itu mempunyai struktur yang jelas dan berhierarki.",
-          "Istilah berhierarki penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah berhierarki."
         ]
       }
     ]
@@ -1116,7 +1116,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pendekatan menyeluruh mengambil kira keperluan fizikal dan sosial.",
-          "Istilah menyeluruh penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah menyeluruh."
         ]
       }
     ]
@@ -1135,7 +1135,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Eksperimen itu direka untuk menguji hipotesis tersebut.",
-          "Istilah hipotesis penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah hipotesis."
         ]
       }
     ]
@@ -1154,7 +1154,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Syarikat itu menawarkan insentif kepada kakitangan yang menamatkan kursus.",
-          "Istilah insentif penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah insentif."
         ]
       }
     ]
@@ -1173,7 +1173,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kajian itu mendapati kadar kejadian kesilapan menurun selepas latihan.",
-          "Istilah kadar kejadian penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kadar kejadian."
         ]
       }
     ]
@@ -1192,7 +1192,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Taman itu melindungi spesies tumbuhan pribumi.",
-          "Istilah pribumi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah pribumi."
         ]
       }
     ]
@@ -1211,7 +1211,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Sesetengah perubahan tidak dapat dielakkan apabila teknologi berkembang.",
-          "Istilah tidak dapat dielakkan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah tidak dapat dielakkan."
         ]
       }
     ]
@@ -1230,7 +1230,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Infrastruktur yang boleh dipercayai menyokong pembangunan ekonomi.",
-          "Istilah infrastruktur penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah infrastruktur."
         ]
       }
     ]
@@ -1249,7 +1249,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Setiap projek yang kompleks mempunyai risiko yang sedia ada.",
-          "Istilah semula jadi; sedia ada penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah semula jadi; sedia ada."
         ]
       }
     ]
@@ -1268,7 +1268,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Sekolah itu melancarkan inisiatif untuk mengurangkan pembaziran makanan.",
-          "Istilah inisiatif penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah inisiatif."
         ]
       }
     ]
@@ -1287,7 +1287,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Integriti profesional amat penting ketika mengendalikan data sulit.",
-          "Istilah integriti penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah integriti."
         ]
       }
     ]
@@ -1306,7 +1306,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Jabatan-jabatan itu saling bergantung dan perlu berkongsi maklumat.",
-          "Istilah saling bergantung penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah saling bergantung."
         ]
       }
     ]
@@ -1325,7 +1325,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Seorang pengurus sementara akan mengetuai jabatan itu.",
-          "Istilah sementara penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah sementara."
         ]
       }
     ]
@@ -1344,7 +1344,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Antara muka yang direka semula itu lebih intuitif.",
-          "Istilah intuitif penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah intuitif."
         ]
       }
     ]
@@ -1363,7 +1363,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Organisasi itu mesti menangani kebimbangan yang munasabah.",
-          "Istilah sah; munasabah penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah sah; munasabah."
         ]
       }
     ]
@@ -1382,7 +1382,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pasukan acara menguruskan urusan logistik.",
-          "Istilah logistik penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah logistik."
         ]
       }
     ]
@@ -1401,7 +1401,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Magnitud kerosakan itu menjadi jelas pada waktu siang.",
-          "Istilah magnitud; skala penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah magnitud; skala."
         ]
       }
     ]
@@ -1420,7 +1420,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Latihan keselamatan diwajibkan kepada semua kakitangan baharu.",
-          "Istilah wajib penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah wajib."
         ]
       }
     ]
@@ -1439,7 +1439,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kemas kini terkini hanya menghasilkan peningkatan yang kecil.",
-          "Istilah kecil; marginal penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kecil; marginal."
         ]
       }
     ]
@@ -1458,7 +1458,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kertas itu menerangkan metodologi di sebalik tinjauan tersebut.",
-          "Istilah metodologi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah metodologi."
         ]
       }
     ]
@@ -1477,7 +1477,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Perjanjian itu berasaskan rasa hormat bersama.",
-          "Istilah bersama; saling penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah bersama; saling."
         ]
       }
     ]
@@ -1496,7 +1496,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Perbezaan kos itu boleh diabaikan.",
-          "Istilah boleh diabaikan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah boleh diabaikan."
         ]
       }
     ]
@@ -1515,7 +1515,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Jalan itu terkenal dengan kesesakan lalu lintas yang teruk.",
-          "Istilah terkenal dengan perkara buruk penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah terkenal dengan perkara buruk."
         ]
       }
     ]
@@ -1534,7 +1534,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Penilaian itu harus kekal objektif dan adil.",
-          "Istilah objektif penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah objektif."
         ]
       }
     ]
@@ -1553,7 +1553,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Prosedur baharu itu akan mula beroperasi pada bulan hadapan.",
-          "Istilah operasi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah operasi."
         ]
       }
     ]
@@ -1572,7 +1572,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pengoptimuman imej mengurangkan masa pemuatan halaman.",
-          "Istilah pengoptimuman penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah pengoptimuman."
         ]
       }
     ]
@@ -1591,7 +1591,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Perubahan organisasi menjejaskan beberapa jabatan.",
-          "Istilah organisasi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah organisasi."
         ]
       }
     ]
@@ -1609,8 +1609,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
-          "Projek itu mempunyai satu matlamat utama: meningkatkan akses.",
-          "Istilah menyeluruh; utama penting dalam konteks ini."
+          "Projek itu mempunyai satu matlamat utama, iaitu meningkatkan akses.",
+          "Contoh ini menunjukkan penggunaan istilah menyeluruh; utama."
         ]
       }
     ]
@@ -1629,7 +1629,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Perbincangan beralih daripada isu utama kepada butiran sampingan.",
-          "Istilah pinggiran; sampingan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah pinggiran; sampingan."
         ]
       }
     ]
@@ -1648,7 +1648,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Penjelasan itu kedengaran munasabah tetapi masih memerlukan bukti.",
-          "Istilah munasabah penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah munasabah."
         ]
       }
     ]
@@ -1667,7 +1667,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Hasil awal akan dikongsi dalam mesyuarat.",
-          "Istilah awal; permulaan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah awal; permulaan."
         ]
       }
     ]
@@ -1686,7 +1686,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Amalan itu lazim dalam komuniti luar bandar.",
-          "Istilah lazim; berleluasa penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah lazim; berleluasa."
         ]
       }
     ]
@@ -1705,7 +1705,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pelan penyelenggaraan proaktif dapat mencegah kerosakan yang tidak dijangka.",
-          "Istilah proaktif penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah proaktif."
         ]
       }
     ]
@@ -1724,7 +1724,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Rayuan itu ditolak atas alasan prosedur.",
-          "Istilah prosedur penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah prosedur."
         ]
       }
     ]
@@ -1743,7 +1743,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Latihan berkala meningkatkan kecekapan berbahasa.",
-          "Istilah kecekapan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kecekapan."
         ]
       }
     ]
@@ -1762,7 +1762,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Tindak balas harus berkadaran dengan tahap risiko.",
-          "Istilah berkadaran penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah berkadaran."
         ]
       }
     ]
@@ -1781,7 +1781,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Bakal pelajar boleh menghadiri hari terbuka.",
-          "Istilah bakal; berpotensi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah bakal; berpotensi."
         ]
       }
     ]
@@ -1800,7 +1800,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kemas kini itu membuang kod yang tidak diperlukan lagi daripada aplikasi.",
-          "Istilah tidak diperlukan lagi penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah tidak diperlukan lagi."
         ]
       }
     ]
@@ -1819,7 +1819,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Produk itu mesti memenuhi keperluan kawal selia.",
-          "Istilah kawal selia penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kawal selia."
         ]
       }
     ]
@@ -1838,7 +1838,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Komuniti yang berdaya tahan mampu pulih selepas bencana alam.",
-          "Istilah berdaya tahan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah berdaya tahan."
         ]
       }
     ]
@@ -1857,7 +1857,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Setiap entri mesti melalui pemeriksaan kualiti yang teliti.",
-          "Istilah ketat; teliti penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah ketat; teliti."
         ]
       }
     ]
@@ -1876,7 +1876,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pasukan itu membina sistem yang mantap untuk mengendalikan ralat.",
-          "Istilah teguh; mantap penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah teguh; mantap."
         ]
       }
     ]
@@ -1895,7 +1895,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kekurangan air menjejaskan banyak komuniti semasa musim kering.",
-          "Istilah kekurangan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kekurangan."
         ]
       }
     ]
@@ -1914,7 +1914,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kajian itu mendapati peningkatan ketara dalam kemahiran membaca.",
-          "Istilah ketara; penting penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah ketara; penting."
         ]
       }
     ]
@@ -1933,7 +1933,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pengangkutan mampan dapat mengurangkan pencemaran bandar.",
-          "Istilah mampan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah mampan."
         ]
       }
     ]
@@ -1952,7 +1952,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Jawatankuasa membuat keputusan sementara sementara menunggu bukti lanjut.",
-          "Istilah sementara; belum muktamad penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah sementara; belum muktamad."
         ]
       }
     ]
@@ -1971,7 +1971,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Siasatan itu mengenal pasti punca asas kegagalan tersebut.",
-          "Istilah asas; mendasari penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah asas; mendasari."
         ]
       }
     ]
@@ -1990,7 +1990,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kawasan itu mengalami hujan yang belum pernah berlaku sebelum ini.",
-          "Istilah belum pernah berlaku penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah belum pernah berlaku."
         ]
       }
     ]
@@ -2009,7 +2009,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Alat serba boleh dapat menyokong beberapa aktiviti pembelajaran.",
-          "Istilah serba boleh penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah serba boleh."
         ]
       }
     ]
@@ -2028,7 +2028,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pasukan itu sedang mencari penyelesaian jangka panjang yang berdaya maju.",
-          "Istilah berdaya maju penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah berdaya maju."
         ]
       }
     ]
@@ -2047,7 +2047,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Audit itu mengenal pasti kerentanan keselamatan.",
-          "Istilah kerentanan penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah kerentanan."
         ]
       }
     ]
@@ -2066,7 +2066,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Pengumuman itu mendapat perhatian yang meluas.",
-          "Istilah meluas penting dalam konteks ini."
+          "Contoh ini menunjukkan penggunaan istilah meluas."
         ]
       }
     ]
