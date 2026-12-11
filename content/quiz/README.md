@@ -143,7 +143,7 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 
 ### U3.6 Phase 5 — English Quiz final expansion batch 04
 
-- Added **36 new English→English** and **36 new English→Malaysian Standard Malay** questions (**72 new records**): 12 knowledge and 24 word-definition across the full set? See per-pair type counts in the current pack summaries below; content spans Beginner, Intermediate and Advanced.
+- Added **34 new English→English** and **34 new English→Malaysian Standard Malay** questions (**68 new records**): 19 knowledge and 15 word-definition per pair, across Beginner, Intermediate and Advanced.
 - Final authoring pack totals: **128 English→English** (68 knowledge, 60 word-definition) and **134 English→Malay** (72 knowledge, 56 word-definition, 6 Malay-answer draft-only records).
 - Supported candidate inventory including the 63 approved legacy fill-blank baseline: **191 English→English** and **191 English→Malay**. The 6 Malay-answer items remain excluded until runtime/schema/RPC/UI support is delivered.
 - Final batch questions extend coverage to verb combinations, articles, countability, question forms, modals, imperatives, connectors, comparatives, prepositions, future forms, relative clauses, gerunds/infinitives, perfect tenses, question tags, modal deduction, subjunctive, clefting, parallelism, concession, participle clauses, ellipsis, nominalisation, academic stance and signposting. All items map to the permanent 72-lesson curriculum and have four options with one answer key.
