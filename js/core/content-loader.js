@@ -12,7 +12,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "u3.6.0-phase2-p5",
+    en: "u3.6.0-phase2-p6",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
@@ -156,7 +156,9 @@
         ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []),
-        ...(window.SWIFT_ENGLISH_U36_BATCH_08 || [])
+        ...(window.SWIFT_ENGLISH_U36_BATCH_08 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_09 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_10 || [])
       ];
     }
     if (code === "zh") {
