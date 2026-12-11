@@ -12,7 +12,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "u3.6.0-phase2-p12",
+    en: "u3.6.0-phase3-l1",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
@@ -61,7 +61,8 @@
     lessons: Object.freeze({
       en: Object.freeze([
         "data/languages/english-lessons.js?v=3.0.0-ms1",
-        "data/english-lessons-expansion.js?v=3.0.0"
+        "data/english-lessons-expansion.js?v=3.0.0",
+        "data/english-lessons-u3-6-tranche-01.js?v=3.6.0-l1"
       ]),
       zh: Object.freeze([
         "data/chinese-lessons.js?v=3.5.0-p2"
@@ -134,6 +135,7 @@
     }
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+      "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
       "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
       "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
