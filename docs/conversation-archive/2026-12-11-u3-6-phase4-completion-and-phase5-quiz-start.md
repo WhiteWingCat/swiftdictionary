@@ -88,3 +88,11 @@
 
 - Exact-head English Quiz draft workflow [#48756661050](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48756661050) passed on `06e265e5989935ce19afbfa36ab4498a5750c8c3`: the U3.6 draft validator and all four focused Node tests passed. This verifies the 94-record English→English and 100-record English→Malay draft packs, including their current type counts and mapped lesson objectives.
 - Exact-head quiz-db-foundation run [#48756661263](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48756661263) was still running at the time of this note; do not infer its completion from the dedicated content workflow.
+
+
+### Final English Quiz expansion batch 04 — 2026-12-11
+
+- Added 34 questions per supported pair (68 total): 19 knowledge and 15 word-definition each. Pack totals are 128 en→en and 134 en→ms; supported candidate inventory with the 63 legacy fill-blank baseline is 191 per pair. Six Malay-answer records remain blocked from import.
+- The final bank broadens mapped lesson coverage from beginner grammar and everyday usage through intermediate clause/tense structures and advanced academic/formal writing.
+- Corrected duplicate prompts and a punctuation-only duplicate distractor after exact-head validation feedback. Application head: `5dfd583f879e625c9720bdd135652315fc0a8b6f`. Corrected-head CI pending at time of writing.
+- Draft-only; no Staging/Production write, SQL import, merge or deployment.
