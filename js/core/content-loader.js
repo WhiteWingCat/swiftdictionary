@@ -141,7 +141,6 @@
       "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
       "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
       "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
-      "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
       "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
       "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
