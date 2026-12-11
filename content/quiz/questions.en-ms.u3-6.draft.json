@@ -4,7 +4,7 @@
   "learning_language_code": "en",
   "translation_language_code": "ms",
   "status": "draft",
-  "notes": "U3.6 Phase 5 initial additive draft: 18 original SwiftDictionary questions (6 knowledge, 6 word-definition, 6 Malaysian Standard Malay translation) across the 72-lesson curriculum. The existing Production baseline is 63 fill-blank questions. The malay_translation type requires the planned schema/RPC/UI implementation before import. All new rows remain draft; no release approval is implied.",
+  "notes": "U3.6 Phase 5 English–Malaysian Standard Malay draft bank: 57 original additive questions across all three difficulty levels (27 knowledge, 24 word-definition, 6 Malay translation-answer). Existing Production baseline: 63 approved fill-blank questions. The 6 malay_translation records remain blocked from import until the dedicated schema/RPC/UI implementation is complete. All U3.6 additions remain draft and are not release-approved.",
   "questions": [
     {
       "question_id": "u36-en-ms-k-001",
@@ -623,6 +623,1162 @@
       "correct_option_id": "a",
       "explanation_learning": "The translation keeps the courteous formal tone and the Monday deadline.",
       "explanation_translation": "Terjemahan ini mengekalkan nada rasmi yang sopan serta tarikh akhir pada hari Isnin."
+    },
+    {
+      "question_id": "u36-en-ms-k-007",
+      "source_lesson_id": "b-articles",
+      "learning_objective_id": "article-use-and-sound",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct article: “She bought ___ useful guide.”",
+      "prompt_translation": "Pilih artikel yang betul: “She bought ___ useful guide.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "the",
+          "translation_text": "the"
+        },
+        {
+          "id": "b",
+          "learning_text": "no article",
+          "translation_text": "tanpa artikel"
+        },
+        {
+          "id": "c",
+          "learning_text": "a",
+          "translation_text": "a"
+        },
+        {
+          "id": "d",
+          "learning_text": "an",
+          "translation_text": "an"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Use a before useful because it begins with the consonant sound /j/.",
+      "explanation_translation": "Gunakan a sebelum useful kerana perkataan itu bermula dengan bunyi konsonan /j/."
+    },
+    {
+      "question_id": "u36-en-ms-k-008",
+      "source_lesson_id": "b-countable-uncountable",
+      "learning_objective_id": "u36-b-countable-uncountable-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses “advice” correctly?",
+      "prompt_translation": "Ayat manakah menggunakan perkataan advice dengan betul?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She gave me an advice.",
+          "translation_text": "Dia memberi saya satu nasihat."
+        },
+        {
+          "id": "b",
+          "learning_text": "She gave me many advices.",
+          "translation_text": "Dia memberi saya banyak nasihat-nasihat."
+        },
+        {
+          "id": "c",
+          "learning_text": "She gave me two advice.",
+          "translation_text": "Dia memberi saya dua nasihat."
+        },
+        {
+          "id": "d",
+          "learning_text": "She gave me some advice.",
+          "translation_text": "Dia memberi saya sedikit nasihat."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Advice is uncountable; use some advice or a piece of advice.",
+      "explanation_translation": "Advice ialah kata nama tidak boleh bil ang; gunakan some advice atau a piece of advice."
+    },
+    {
+      "question_id": "u36-en-ms-k-009",
+      "source_lesson_id": "b-verb-combinations",
+      "learning_objective_id": "everyday-collocations",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the natural collocation.",
+      "prompt_translation": "Pilih gabungan perkataan yang paling lazim.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make a decision",
+          "translation_text": "membuat keputusan"
+        },
+        {
+          "id": "b",
+          "learning_text": "do a decision",
+          "translation_text": "melakukan sebuah keputusan"
+        },
+        {
+          "id": "c",
+          "learning_text": "take a decisioning",
+          "translation_text": "mengambil keputusanan"
+        },
+        {
+          "id": "d",
+          "learning_text": "create a decide",
+          "translation_text": "mencipta sebuah memutuskan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Make a decision is the standard collocation in this context.",
+      "explanation_translation": "Make a decision ialah gabungan kata kerja dan kata nama yang lazim."
+    },
+    {
+      "question_id": "u36-en-ms-k-010",
+      "source_lesson_id": "b-present",
+      "learning_objective_id": "present-simple-routines",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct sentence.",
+      "prompt_translation": "Pilih ayat yang betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "He does goes to work by bus.",
+          "translation_text": "He does goes to work by bus."
+        },
+        {
+          "id": "b",
+          "learning_text": "He go to work by bus.",
+          "translation_text": "He go to work by bus."
+        },
+        {
+          "id": "c",
+          "learning_text": "He goes to work by bus.",
+          "translation_text": "He goes to work by bus."
+        },
+        {
+          "id": "d",
+          "learning_text": "He going to work by bus.",
+          "translation_text": "He going to work by bus."
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "A third-person singular present-simple verb usually takes -s or -es.",
+      "explanation_translation": "Kata kerja present simple bagi subjek orang ketiga tunggal biasanya menerima akhiran -s atau -es."
+    },
+    {
+      "question_id": "u36-en-ms-k-011",
+      "source_lesson_id": "b-prepositions-time-place",
+      "learning_objective_id": "u36-b-prepositions-time-place-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Complete the sentence: “The meeting starts ___ 9 a.m.”",
+      "prompt_translation": "Lengkapkan ayat: “The meeting starts ___ 9 a.m.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "on",
+          "translation_text": "on"
+        },
+        {
+          "id": "b",
+          "learning_text": "by",
+          "translation_text": "by"
+        },
+        {
+          "id": "c",
+          "learning_text": "at",
+          "translation_text": "at"
+        },
+        {
+          "id": "d",
+          "learning_text": "in",
+          "translation_text": "in"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Use at with a precise clock time.",
+      "explanation_translation": "Gunakan at untuk menyatakan waktu yang tepat."
+    },
+    {
+      "question_id": "u36-en-ms-k-012",
+      "source_lesson_id": "b-greetings-polite-expressions",
+      "learning_objective_id": "greetings-and-politeness",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which response is most appropriate after someone says “Thank you for your help”?",
+      "prompt_translation": "Apakah jawapan yang paling sesuai apabila seseorang berkata “Thank you for your help”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "You are help.",
+          "translation_text": "You are help."
+        },
+        {
+          "id": "b",
+          "learning_text": "No welcome.",
+          "translation_text": "No welcome."
+        },
+        {
+          "id": "c",
+          "learning_text": "I thank you help.",
+          "translation_text": "I thank you help."
+        },
+        {
+          "id": "d",
+          "learning_text": "You're welcome.",
+          "translation_text": "Sama-sama."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "You're welcome is a natural polite response to thanks.",
+      "explanation_translation": "You're welcome ialah jawapan sopan yang biasa digunakan selepas menerima ucapan terima kasih."
+    },
+    {
+      "question_id": "u36-en-ms-k-013",
+      "source_lesson_id": "b-places-getting-around",
+      "learning_objective_id": "places-and-directions",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which instruction means to continue past a place without turning?",
+      "prompt_translation": "Arahan manakah bermaksud terus bergerak tanpa membelok?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Go straight ahead.",
+          "translation_text": "Teruskan perjalanan."
+        },
+        {
+          "id": "b",
+          "learning_text": "Turn back immediately.",
+          "translation_text": "Berpatah balik serta-merta."
+        },
+        {
+          "id": "c",
+          "learning_text": "Take the first left.",
+          "translation_text": "Belok kiri di simpang pertama."
+        },
+        {
+          "id": "d",
+          "learning_text": "Cross the road twice.",
+          "translation_text": "Lintas jalan dua kali."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Go straight ahead means continue in the same direction.",
+      "explanation_translation": "Go straight ahead bermaksud terus bergerak ke arah yang sama."
+    },
+    {
+      "question_id": "u36-en-ms-k-014",
+      "source_lesson_id": "b-modal-can-could",
+      "learning_objective_id": "u36-b-modal-can-could-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence asks for permission politely?",
+      "prompt_translation": "Ayat manakah meminta kebenaran dengan sopan?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Could I used your phone?",
+          "translation_text": "Could I used your phone?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Could I use your phone, please?",
+          "translation_text": "Bolehkah saya menggunakan telefon anda?"
+        },
+        {
+          "id": "c",
+          "learning_text": "I could use your phone yesterday?",
+          "translation_text": "I could use your phone yesterday?"
+        },
+        {
+          "id": "d",
+          "learning_text": "I can to use your phone?",
+          "translation_text": "I can to use your phone?"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Could I…? is a polite way to ask for permission.",
+      "explanation_translation": "Could I…? ialah cara yang sopan untuk meminta kebenaran."
+    },
+    {
+      "question_id": "u36-en-ms-w-015",
+      "source_lesson_id": "b-adjectives-adverbs",
+      "learning_objective_id": "u36-b-adjectives-adverbs-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “carefully” describe?",
+      "prompt_translation": "Apakah yang diterangkan oleh perkataan “carefully”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The number of items available",
+          "translation_text": "Bilangan barang yang tersedia"
+        },
+        {
+          "id": "b",
+          "learning_text": "The time an event begins",
+          "translation_text": "Waktu sesuatu acara bermula"
+        },
+        {
+          "id": "c",
+          "learning_text": "The manner in which an action is done",
+          "translation_text": "Cara sesuatu tindakan dilakukan"
+        },
+        {
+          "id": "d",
+          "learning_text": "The person who owns an object",
+          "translation_text": "Orang yang memiliki sesuatu barang"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Carefully is an adverb describing how an action is performed.",
+      "explanation_translation": "Carefully ialah kata keterangan yang menerangkan cara sesuatu tindakan dilakukan."
+    },
+    {
+      "question_id": "u36-en-ms-w-016",
+      "source_lesson_id": "b-demonstratives",
+      "learning_objective_id": "u36-b-demonstratives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "When is “those” normally used?",
+      "prompt_translation": "Bilakah perkataan “those” biasanya digunakan?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "For one nearby thing",
+          "translation_text": "Untuk satu benda yang berdekatan"
+        },
+        {
+          "id": "b",
+          "learning_text": "For one person speaking",
+          "translation_text": "Untuk seorang yang sedang bercakap"
+        },
+        {
+          "id": "c",
+          "learning_text": "For an uncountable idea only",
+          "translation_text": "Untuk idea tidak boleh bil ang sahaja"
+        },
+        {
+          "id": "d",
+          "learning_text": "For plural things that are farther away",
+          "translation_text": "Untuk beberapa benda yang jauh dari penutur"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Those refers to plural items at a distance from the speaker.",
+      "explanation_translation": "Those merujuk kepada beberapa benda yang berada jauh daripada penutur."
+    },
+    {
+      "question_id": "u36-en-ms-w-017",
+      "source_lesson_id": "b-possessives-pronouns",
+      "learning_objective_id": "u36-b-possessives-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “hers” express?",
+      "prompt_translation": "Apakah maksud “hers”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Something belongs to a female person or girl",
+          "translation_text": "Sesuatu kepunyaan perempuan atau wanita"
+        },
+        {
+          "id": "b",
+          "learning_text": "A person receiving an action",
+          "translation_text": "Seseorang yang menerima tindakan"
+        },
+        {
+          "id": "c",
+          "learning_text": "A place near the speaker",
+          "translation_text": "Tempat yang dekat dengan penutur"
+        },
+        {
+          "id": "d",
+          "learning_text": "An action happening now",
+          "translation_text": "Tindakan yang sedang berlaku"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Hers is a possessive pronoun indicating that something belongs to her.",
+      "explanation_translation": "Hers ialah kata ganti nama milik yang menunjukkan sesuatu kepunyaannya."
+    },
+    {
+      "question_id": "u36-en-ms-w-018",
+      "source_lesson_id": "b-countable-nouns",
+      "learning_objective_id": "countable-and-uncountable",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “furniture” refer to?",
+      "prompt_translation": "Apakah maksud “furniture”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A measurement of distance",
+          "translation_text": "Ukuran jarak"
+        },
+        {
+          "id": "b",
+          "learning_text": "Movable items such as tables and chairs",
+          "translation_text": "Perabot seperti meja dan kerusi"
+        },
+        {
+          "id": "c",
+          "learning_text": "A type of food",
+          "translation_text": "Sejenis makanan"
+        },
+        {
+          "id": "d",
+          "learning_text": "A set of instructions",
+          "translation_text": "Satu set arahan"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Furniture is an uncountable noun for items such as tables, chairs and beds.",
+      "explanation_translation": "Furniture ialah kata nama tidak boleh bil ang yang merujuk kepada perabot seperti meja, kerusi dan katil."
+    },
+    {
+      "question_id": "u36-en-ms-w-019",
+      "source_lesson_id": "b-basic-connectors",
+      "learning_objective_id": "u36-b-basic-connectors-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “therefore” signal?",
+      "prompt_translation": "Apakah maksud “therefore” dalam ayat?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A time before another event",
+          "translation_text": "Waktu sebelum peristiwa lain"
+        },
+        {
+          "id": "b",
+          "learning_text": "An example that is unrelated",
+          "translation_text": "Contoh yang tidak berkaitan"
+        },
+        {
+          "id": "c",
+          "learning_text": "A result or conclusion",
+          "translation_text": "Hasil atau kesimpulan"
+        },
+        {
+          "id": "d",
+          "learning_text": "A contrast only",
+          "translation_text": "Pertentangan sahaja"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Therefore introduces a result or conclusion.",
+      "explanation_translation": "Therefore digunakan untuk memperkenalkan hasil atau kesimpulan."
+    },
+    {
+      "question_id": "u36-en-ms-k-020",
+      "source_lesson_id": "i-conditionals-zero-first",
+      "learning_objective_id": "u36-i-conditionals-zero-first-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct first conditional sentence.",
+      "prompt_translation": "Pilih ayat conditional pertama yang betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "If it will rain, we stay inside yesterday.",
+          "translation_text": "Jika it will rain, we stay inside yesterday."
+        },
+        {
+          "id": "b",
+          "learning_text": "If it rained, we will stayed inside.",
+          "translation_text": "Jika it rained, we will stayed inside."
+        },
+        {
+          "id": "c",
+          "learning_text": "If it rains, we stayed inside.",
+          "translation_text": "Jika hujan, kami stayed inside."
+        },
+        {
+          "id": "d",
+          "learning_text": "If it rains, we will stay inside.",
+          "translation_text": "Jika hujan, kami akan berada di dalam."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "The first conditional uses present simple in the if-clause and will plus base verb in the result.",
+      "explanation_translation": "First conditional menggunakan present simple dalam klausa if dan will bersama kata kerja asas dalam klausa hasil."
+    },
+    {
+      "question_id": "u36-en-ms-k-021",
+      "source_lesson_id": "i-passive-voice",
+      "learning_objective_id": "passive-voice-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct passive sentence.",
+      "prompt_translation": "Pilih ayat pasif yang betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The results announced yesterday.",
+          "translation_text": "The results announced yesterday."
+        },
+        {
+          "id": "b",
+          "learning_text": "The results were announced yesterday.",
+          "translation_text": "Keputusan itu diumumkan semalam."
+        },
+        {
+          "id": "c",
+          "learning_text": "The results was announce yesterday.",
+          "translation_text": "The results was announce yesterday."
+        },
+        {
+          "id": "d",
+          "learning_text": "The results have announcing yesterday.",
+          "translation_text": "The results have announcing yesterday."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The past simple passive uses were plus the past participle for a plural subject.",
+      "explanation_translation": "Past simple passive menggunakan were diikuti past participle bagi subjek jamak."
+    },
+    {
+      "question_id": "u36-en-ms-k-022",
+      "source_lesson_id": "i-collocations",
+      "learning_objective_id": "natural-collocations",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Complete the collocation: “Please ___ responsibility for your part of the project.”",
+      "prompt_translation": "Lengkapkan gabungan perkataan: “Please ___ responsibility for your part of the project.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "put",
+          "translation_text": "put"
+        },
+        {
+          "id": "b",
+          "learning_text": "take",
+          "translation_text": "take"
+        },
+        {
+          "id": "c",
+          "learning_text": "do",
+          "translation_text": "do"
+        },
+        {
+          "id": "d",
+          "learning_text": "make",
+          "translation_text": "make"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Take responsibility is the conventional collocation.",
+      "explanation_translation": "Take responsibility ialah gabungan perkataan yang lazim."
+    },
+    {
+      "question_id": "u36-en-ms-k-023",
+      "source_lesson_id": "i-gerunds-infinitives",
+      "learning_objective_id": "u36-i-gerunds-infinitives-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct form: “She avoided ___ about the delay.”",
+      "prompt_translation": "Pilih bentuk kata kerja yang betul: “She avoided ___ about the delay.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "talking",
+          "translation_text": "talking"
+        },
+        {
+          "id": "b",
+          "learning_text": "talked",
+          "translation_text": "talked"
+        },
+        {
+          "id": "c",
+          "learning_text": "to talk",
+          "translation_text": "to talk"
+        },
+        {
+          "id": "d",
+          "learning_text": "talk",
+          "translation_text": "talk"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Avoid is followed by a gerund ending in -ing.",
+      "explanation_translation": "Avoid diikuti oleh gerund yang berakhir dengan -ing."
+    },
+    {
+      "question_id": "u36-en-ms-k-024",
+      "source_lesson_id": "i-phrasal",
+      "learning_objective_id": "phrasal-verbs-in-context",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "What does “put off a meeting” mean?",
+      "prompt_translation": "Apakah maksud “put off a meeting”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To cancel it permanently",
+          "translation_text": "Membatalkannya selama-lamanya"
+        },
+        {
+          "id": "b",
+          "learning_text": "To attend it early",
+          "translation_text": "Menghadirinya lebih awal"
+        },
+        {
+          "id": "c",
+          "learning_text": "To discuss it in detail",
+          "translation_text": "Membincangkannya dengan terperinci"
+        },
+        {
+          "id": "d",
+          "learning_text": "To postpone it",
+          "translation_text": "Menangguhkannya"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Put off means postpone or arrange something for a later time.",
+      "explanation_translation": "Put off bermaksud menangguhkan sesuatu ke waktu yang lebih lewat."
+    },
+    {
+      "question_id": "u36-en-ms-k-025",
+      "source_lesson_id": "i-reported-speech-statements",
+      "learning_objective_id": "u36-i-reported-speech-statements-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct reported version: “I am tired,” he said.",
+      "prompt_translation": "Pilih bentuk reported speech yang betul bagi “I am tired,” he said.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "He said that he was tired.",
+          "translation_text": "Dia berkata bahawa dia letih."
+        },
+        {
+          "id": "b",
+          "learning_text": "He said that I am tired.",
+          "translation_text": "Dia berkata bahawa saya am tired."
+        },
+        {
+          "id": "c",
+          "learning_text": "He said that he tired.",
+          "translation_text": "Dia berkata bahawa dia tired."
+        },
+        {
+          "id": "d",
+          "learning_text": "He said that he is tiring.",
+          "translation_text": "Dia berkata bahawa dia sedang memenatkan."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "In a typical past reporting context, am changes to was and the pronoun changes to he.",
+      "explanation_translation": "Dalam konteks pelaporan lampau yang biasa, am berubah kepada was dan kata ganti nama berubah kepada he."
+    },
+    {
+      "question_id": "u36-en-ms-k-026",
+      "source_lesson_id": "i-perfect",
+      "learning_objective_id": "perfect-aspect",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct present perfect sentence.",
+      "prompt_translation": "Pilih ayat present perfect yang betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I visited Penang twice already yesterday.",
+          "translation_text": "I visited Penang twice already yesterday."
+        },
+        {
+          "id": "b",
+          "learning_text": "I have visited Penang twice.",
+          "translation_text": "Saya pernah melawat Pulau Pinang dua kali."
+        },
+        {
+          "id": "c",
+          "learning_text": "I has visited Penang twice.",
+          "translation_text": "I has visited Penang twice."
+        },
+        {
+          "id": "d",
+          "learning_text": "I have visit Penang twice.",
+          "translation_text": "I have visit Penang twice."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The present perfect uses have or has plus the past participle.",
+      "explanation_translation": "Present perfect menggunakan have atau has diikuti past participle."
+    },
+    {
+      "question_id": "u36-en-ms-w-027",
+      "source_lesson_id": "i-word-families",
+      "learning_objective_id": "word-formation-and-confusable-forms",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What is the noun form of “decide”?",
+      "prompt_translation": "Apakah bentuk kata nama bagi “decide”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "decided",
+          "translation_text": "decided"
+        },
+        {
+          "id": "b",
+          "learning_text": "decidingly",
+          "translation_text": "decidingly"
+        },
+        {
+          "id": "c",
+          "learning_text": "decision",
+          "translation_text": "decision"
+        },
+        {
+          "id": "d",
+          "learning_text": "decisive",
+          "translation_text": "decisive"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Decision is the noun formed from decide.",
+      "explanation_translation": "Decision ialah bentuk kata nama yang berasal daripada decide."
+    },
+    {
+      "question_id": "u36-en-ms-w-028",
+      "source_lesson_id": "i-conditionals",
+      "learning_objective_id": "conditional-meaning-and-forms",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “unless” mean?",
+      "prompt_translation": "Apakah maksud “unless”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Because",
+          "translation_text": "Kerana"
+        },
+        {
+          "id": "b",
+          "learning_text": "As soon as",
+          "translation_text": "Sebaik sahaja"
+        },
+        {
+          "id": "c",
+          "learning_text": "Even though",
+          "translation_text": "Walaupun"
+        },
+        {
+          "id": "d",
+          "learning_text": "If not",
+          "translation_text": "Jika tidak"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Unless introduces a condition meaning if not.",
+      "explanation_translation": "Unless memperkenalkan syarat yang bermaksud if not."
+    },
+    {
+      "question_id": "u36-en-ms-w-029",
+      "source_lesson_id": "i-past-perfect",
+      "learning_objective_id": "u36-i-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “previously” mean?",
+      "prompt_translation": "Apakah maksud “previously”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Before the time being discussed",
+          "translation_text": "Pada waktu yang lebih awal"
+        },
+        {
+          "id": "b",
+          "learning_text": "At the same moment",
+          "translation_text": "Pada masa yang sama"
+        },
+        {
+          "id": "c",
+          "learning_text": "After a long delay",
+          "translation_text": "Selepas kelewatan yang lama"
+        },
+        {
+          "id": "d",
+          "learning_text": "Only in the future",
+          "translation_text": "Hanya pada masa hadapan"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Previously means at an earlier time.",
+      "explanation_translation": "Previously bermaksud pada waktu yang lebih awal."
+    },
+    {
+      "question_id": "u36-en-ms-w-030",
+      "source_lesson_id": "i-modal-deduction",
+      "learning_objective_id": "u36-i-modal-deduction-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “evidence” mean?",
+      "prompt_translation": "Apakah maksud “evidence”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A type of punctuation",
+          "translation_text": "Sejenis tanda baca"
+        },
+        {
+          "id": "b",
+          "learning_text": "Information that helps show whether something is true",
+          "translation_text": "Maklumat atau fakta yang membantu menentukan kebenaran sesuatu"
+        },
+        {
+          "id": "c",
+          "learning_text": "A personal wish",
+          "translation_text": "Keinginan peribadi"
+        },
+        {
+          "id": "d",
+          "learning_text": "A future arrangement",
+          "translation_text": "Rancangan masa hadapan"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Evidence is information or facts used to support or challenge a conclusion.",
+      "explanation_translation": "Evidence ialah maklumat atau fakta yang digunakan untuk menyokong atau mencabar sesuatu kesimpulan."
+    },
+    {
+      "question_id": "u36-en-ms-w-031",
+      "source_lesson_id": "i-causative-have-get",
+      "learning_objective_id": "u36-i-causative-have-get-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “arrange” mean in “arrange for a repair”?",
+      "prompt_translation": "Apakah maksud “arrange” dalam “arrange for a repair”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To damage an object deliberately",
+          "translation_text": "Merosakkan barang dengan sengaja"
+        },
+        {
+          "id": "b",
+          "learning_text": "To describe something from memory",
+          "translation_text": "Menerangkan sesuatu berdasarkan ingatan"
+        },
+        {
+          "id": "c",
+          "learning_text": "To organise or make plans for something",
+          "translation_text": "Menguruskan atau membuat rancangan untuk sesuatu"
+        },
+        {
+          "id": "d",
+          "learning_text": "To refuse to discuss something",
+          "translation_text": "Enggan membincangkan sesuatu"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Arrange means organise or make the necessary plans.",
+      "explanation_translation": "Arrange bermaksud menguruskan atau membuat rancangan yang diperlukan."
+    },
+    {
+      "question_id": "u36-en-ms-k-032",
+      "source_lesson_id": "a-hedging",
+      "learning_objective_id": "qualified-academic-claims",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which statement is appropriately cautious for a study with a small sample?",
+      "prompt_translation": "Pernyataan manakah paling berhati-hati bagi kajian dengan sampel kecil?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The results prove the claim for everyone.",
+          "translation_text": "Hasilnya membuktikan dakwaan itu untuk semua orang."
+        },
+        {
+          "id": "b",
+          "learning_text": "No other explanation is possible.",
+          "translation_text": "Tiada penjelasan lain yang mungkin."
+        },
+        {
+          "id": "c",
+          "learning_text": "The finding is universally certain.",
+          "translation_text": "Dapatan itu pasti benar secara universal."
+        },
+        {
+          "id": "d",
+          "learning_text": "The results may indicate a pattern, although further research is needed.",
+          "translation_text": "Hasilnya mungkin menunjukkan satu corak, namun kajian lanjut diperlukan."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "May indicate and the qualification acknowledge the limits of a small sample.",
+      "explanation_translation": "May indicate dan frasa kelayakan mengakui batasan sampel yang kecil."
+    },
+    {
+      "question_id": "u36-en-ms-k-033",
+      "source_lesson_id": "a-inversion-emphasis",
+      "learning_objective_id": "u36-a-inversion-emphasis-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct formal inversion.",
+      "prompt_translation": "Pilih ayat inversion formal yang betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Rarely we have seen such a result.",
+          "translation_text": "Rarely we have seen such a result."
+        },
+        {
+          "id": "b",
+          "learning_text": "Rarely have we seen such a result.",
+          "translation_text": "Jarang sekali kita melihat hasil sebegini."
+        },
+        {
+          "id": "c",
+          "learning_text": "Rarely did we have saw such a result.",
+          "translation_text": "Rarely did we have saw such a result."
+        },
+        {
+          "id": "d",
+          "learning_text": "Rarely seen we have such a result.",
+          "translation_text": "Rarely seen we have such a result."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A negative adverbial at the beginning triggers subject–auxiliary inversion.",
+      "explanation_translation": "Adverbial negatif pada awal ayat menyebabkan susunan subjek dan kata bantu diterbalikkan."
+    },
+    {
+      "question_id": "u36-en-ms-k-034",
+      "source_lesson_id": "a-advanced-conditionals",
+      "learning_objective_id": "u36-a-advanced-conditionals-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence correctly expresses a past condition with a present result?",
+      "prompt_translation": "Ayat manakah menyatakan syarat lampau dengan hasil pada masa kini?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "If I accept the role, I would be lived abroad now.",
+          "translation_text": "If I accept the role, I would be lived abroad now."
+        },
+        {
+          "id": "b",
+          "learning_text": "If I had accepted the role, I would be living abroad now.",
+          "translation_text": "Jika saya menerima jawatan itu dahulu, saya mungkin tinggal di luar negara sekarang."
+        },
+        {
+          "id": "c",
+          "learning_text": "If I accepted the role, I would have live abroad now.",
+          "translation_text": "If I accepted the role, I would have live abroad now."
+        },
+        {
+          "id": "d",
+          "learning_text": "If I had accept the role, I live abroad now.",
+          "translation_text": "If I had accept the role, I live abroad now."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A mixed conditional uses past perfect in the condition and would plus base form for the present result.",
+      "explanation_translation": "Mixed conditional menggunakan past perfect dalam klausa syarat dan would bersama bentuk asas untuk hasil masa kini."
+    },
+    {
+      "question_id": "u36-en-ms-k-035",
+      "source_lesson_id": "a-participle-clauses",
+      "learning_objective_id": "u36-a-participle-clauses-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the sentence with a correctly attached participle clause.",
+      "prompt_translation": "Pilih ayat yang menggunakan participle clause dengan betul.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Walking into the room, the lights were noticed by me unusually bright.",
+          "translation_text": "Walking into the room, the lights were noticed by me unusually bright."
+        },
+        {
+          "id": "b",
+          "learning_text": "Walking into the room, there was bright lights.",
+          "translation_text": "Walking into the room, there was bright lights."
+        },
+        {
+          "id": "c",
+          "learning_text": "Walking into the room, the lights seemed unusually bright.",
+          "translation_text": "Walking into the room, the lights seemed unusually bright."
+        },
+        {
+          "id": "d",
+          "learning_text": "Walking into the room, I noticed the lights were unusually bright.",
+          "translation_text": "Apabila saya masuk ke bilik itu, saya mendapati lampunya sangat terang."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "The understood subject of the participle clause must match the subject of the main clause.",
+      "explanation_translation": "Subjek tersirat bagi participle clause mesti sepadan dengan subjek klausa utama."
+    },
+    {
+      "question_id": "u36-en-ms-k-036",
+      "source_lesson_id": "a-argument-counterargument",
+      "learning_objective_id": "u36-a-argument-counterargument-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which response most effectively addresses a counterargument?",
+      "prompt_translation": "Respons manakah paling berkesan untuk menangani hujah balas?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Acknowledge its strongest point, then explain why the main claim still holds.",
+          "translation_text": "Mengakui hujah terkuatnya, kemudian menjelaskan sebab dakwaan utama masih kukuh."
+        },
+        {
+          "id": "b",
+          "learning_text": "Repeat the original claim more loudly.",
+          "translation_text": "Mengulangi dakwaan asal dengan lebih tegas."
+        },
+        {
+          "id": "c",
+          "learning_text": "Introduce an unrelated example.",
+          "translation_text": "Memperkenalkan contoh yang tidak berkaitan."
+        },
+        {
+          "id": "d",
+          "learning_text": "Dismiss it without explanation.",
+          "translation_text": "Menolaknya tanpa penjelasan."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A strong response fairly acknowledges the opposing point before explaining its limits.",
+      "explanation_translation": "Respons yang kukuh mengakui hujah pihak lawan secara adil sebelum menerangkan batasannya."
+    },
+    {
+      "question_id": "u36-en-ms-k-037",
+      "source_lesson_id": "a-register-genre",
+      "learning_objective_id": "u36-a-register-genre-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which opening is most suitable for a formal report?",
+      "prompt_translation": "Pembukaan manakah paling sesuai untuk laporan formal?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Hey, here's what happened.",
+          "translation_text": "Hey, here's what happened."
+        },
+        {
+          "id": "b",
+          "learning_text": "This report examines the factors affecting service quality.",
+          "translation_text": "Laporan ini meneliti faktor yang mempengaruhi kualiti perkhidmatan."
+        },
+        {
+          "id": "c",
+          "learning_text": "You won't believe these results!",
+          "translation_text": "You won't believe these results!"
+        },
+        {
+          "id": "d",
+          "learning_text": "So, basically, stuff went wrong.",
+          "translation_text": "So, basically, stuff went wrong."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A formal report opening states its purpose precisely and avoids conversational language.",
+      "explanation_translation": "Pembukaan laporan formal menyatakan tujuannya dengan tepat dan mengelakkan bahasa perbualan."
+    },
+    {
+      "question_id": "u36-en-ms-w-038",
+      "source_lesson_id": "a-near-synonyms",
+      "learning_objective_id": "precise-word-choice",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “meticulous” mean?",
+      "prompt_translation": "Apakah maksud “meticulous”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Uncertain about the future",
+          "translation_text": "Tidak pasti tentang masa hadapan"
+        },
+        {
+          "id": "b",
+          "learning_text": "Very careful and attentive to detail",
+          "translation_text": "Sangat teliti dan memberikan perhatian kepada butiran"
+        },
+        {
+          "id": "c",
+          "learning_text": "Quick but often careless",
+          "translation_text": "Cepat tetapi sering cuai"
+        },
+        {
+          "id": "d",
+          "learning_text": "Unwilling to cooperate",
+          "translation_text": "Tidak mahu bekerjasama"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Meticulous describes work done with great care and attention to detail.",
+      "explanation_translation": "Meticulous menerangkan kerja yang dilakukan dengan sangat teliti dan cermat."
+    },
+    {
+      "question_id": "u36-en-ms-w-039",
+      "source_lesson_id": "a-argument-evidence",
+      "learning_objective_id": "u36-a-argument-evidence-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “limitation” of a study?",
+      "prompt_translation": "Apakah maksud “limitation” dalam sesuatu kajian?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A list of unrelated references",
+          "translation_text": "Senarai rujukan yang tidak berkaitan"
+        },
+        {
+          "id": "b",
+          "learning_text": "A method for increasing the sample automatically",
+          "translation_text": "Kaedah untuk meningkatkan sampel secara automatik"
+        },
+        {
+          "id": "c",
+          "learning_text": "A factor that restricts how its findings can be interpreted or applied",
+          "translation_text": "Faktor yang mengehadkan tafsiran atau penggunaan dapatan kajian"
+        },
+        {
+          "id": "d",
+          "learning_text": "A statement that proves every result",
+          "translation_text": "Pernyataan yang membuktikan setiap hasil"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "A limitation is a constraint that affects the scope or interpretation of findings.",
+      "explanation_translation": "Limitation ialah kekangan yang mempengaruhi skop atau tafsiran dapatan."
+    },
+    {
+      "question_id": "u36-en-ms-w-040",
+      "source_lesson_id": "a-paraphrase-synthesis",
+      "learning_objective_id": "u36-a-paraphrase-synthesis-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “synthesise” mean when working with sources?",
+      "prompt_translation": "Apakah maksud “synthesise” ketika menggunakan sumber?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Copy each source in full",
+          "translation_text": "Menyalin setiap sumber sepenuhnya"
+        },
+        {
+          "id": "b",
+          "learning_text": "List sources without explaining their relationship",
+          "translation_text": "Menyenaraikan sumber tanpa menjelaskan hubungannya"
+        },
+        {
+          "id": "c",
+          "learning_text": "Replace evidence with personal preference",
+          "translation_text": "Menggantikan bukti dengan pilihan peribadi"
+        },
+        {
+          "id": "d",
+          "learning_text": "Combine ideas from different sources into a connected account",
+          "translation_text": "Menggabungkan idea daripada beberapa sumber menjadi huraian yang saling berkaitan"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Synthesis combines related ideas and explains how they connect or differ.",
+      "explanation_translation": "Synthesis menggabungkan idea berkaitan dan menerangkan hubungan atau perbezaannya."
     }
   ]
 }
