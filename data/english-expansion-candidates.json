@@ -26,7 +26,14 @@
       "People & Relationships": 69,
       "History & Culture": 38,
       "Science & Technology": 41,
-      "Emotions & Descriptions": 90
+      "Emotions & Descriptions": 90,
+      "Science & Nature": 23,
+      "Work & Society": 54,
+      "Learning & Ideas": 20,
+      "Travel & Places": 14,
+      "Technology & Systems": 7,
+      "Communication": 8,
+      "Everyday Life": 4
     },
     "authoredCount": 636,
     "remainingCandidateCount": 154,
@@ -4074,19 +4081,19 @@
     },
     {
       "word": "accreditation",
-      "category": "Science & Nature",
+      "category": "Work & Society",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "acquisition",
-      "category": "Science & Nature",
+      "category": "Work & Society",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "adaptation",
-      "category": "Science & Nature",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4116,31 +4123,31 @@
     },
     {
       "word": "aeration",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "airfare",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "aircraft",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "airfield",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "aisle",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4164,7 +4171,7 @@
     },
     {
       "word": "amplification",
-      "category": "Work & Society",
+      "category": "Technology & Systems",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4176,43 +4183,43 @@
     },
     {
       "word": "anatomy",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "anecdote",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "anomaly",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "antibiotic",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "antibody",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "antiseptic",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "apprenticeship",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4224,7 +4231,7 @@
     },
     {
       "word": "archive",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4236,7 +4243,7 @@
     },
     {
       "word": "assessment",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4248,7 +4255,7 @@
     },
     {
       "word": "audience",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4266,13 +4273,13 @@
     },
     {
       "word": "autobiography",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "automation",
-      "category": "Work & Society",
+      "category": "Technology & Systems",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4284,79 +4291,79 @@
     },
     {
       "word": "aviation",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "backpack",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "baggage",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "baseline",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "beverage",
-      "category": "Work & Society",
+      "category": "Everyday Life",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "biography",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "blueprint",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "boiler",
-      "category": "Work & Society",
+      "category": "Technology & Systems",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "booking",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "botanical",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "breakthrough",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "brochure",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "calibration",
-      "category": "Work & Society",
+      "category": "Technology & Systems",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4368,7 +4375,7 @@
     },
     {
       "word": "carbohydrate",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4380,13 +4387,13 @@
     },
     {
       "word": "catalogue",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "catalog",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4398,7 +4405,7 @@
     },
     {
       "word": "certificate",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4410,7 +4417,7 @@
     },
     {
       "word": "circulation",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4446,7 +4453,7 @@
     },
     {
       "word": "coastal",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4458,13 +4465,13 @@
     },
     {
       "word": "commute",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "commuter",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4482,25 +4489,25 @@
     },
     {
       "word": "complication",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "component",
-      "category": "Work & Society",
+      "category": "Technology & Systems",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "composition",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "computation",
-      "category": "Work & Society",
+      "category": "Technology & Systems",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4512,7 +4519,7 @@
     },
     {
       "word": "conservation",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4536,13 +4543,13 @@
     },
     {
       "word": "consumption",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "contamination",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4554,13 +4561,13 @@
     },
     {
       "word": "convenience",
-      "category": "Work & Society",
+      "category": "Everyday Life",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "conveyance",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4572,7 +4579,7 @@
     },
     {
       "word": "correspondence",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4584,7 +4591,7 @@
     },
     {
       "word": "coverage",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4596,7 +4603,7 @@
     },
     {
       "word": "criticism",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4614,19 +4621,19 @@
     },
     {
       "word": "debris",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "declaration",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "deduction",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4644,13 +4651,13 @@
     },
     {
       "word": "demonstration",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "departure",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4662,7 +4669,7 @@
     },
     {
       "word": "destruction",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4674,7 +4681,7 @@
     },
     {
       "word": "diagnosis",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4686,13 +4693,13 @@
     },
     {
       "word": "disaster",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "disclosure",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4704,13 +4711,13 @@
     },
     {
       "word": "disposal",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "distinction",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4722,7 +4729,7 @@
     },
     {
       "word": "duration",
-      "category": "Work & Society",
+      "category": "Everyday Life",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4734,13 +4741,13 @@
     },
     {
       "word": "editorial",
-      "category": "Work & Society",
+      "category": "Communication",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "electricity",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4752,19 +4759,19 @@
     },
     {
       "word": "embassy",
-      "category": "Work & Society",
+      "category": "Travel & Places",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "emission",
-      "category": "Work & Society",
+      "category": "Science & Nature",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "enclosure",
-      "category": "Work & Society",
+      "category": "Everyday Life",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4776,13 +4783,13 @@
     },
     {
       "word": "enrolment",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "enrollment",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4800,13 +4807,13 @@
     },
     {
       "word": "equipment",
-      "category": "Work & Society",
+      "category": "Technology & Systems",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
     {
       "word": "equivalent",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
@@ -4824,7 +4831,7 @@
     },
     {
       "word": "exhibition",
-      "category": "Work & Society",
+      "category": "Learning & Ideas",
       "priority": "core",
       "status": "u3.6-authored-batch-13"
     },
