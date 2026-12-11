@@ -43,13 +43,16 @@ const base = extractJsonLiteral(read("data/languages/english-dictionary.js"), "w
 const expansionSource = read("data/english-expansion.js");
 const expansion = extractJsonLiteral(expansionSource, "window.SWIFT_ENGLISH_EXPANSION =", "[");
 const batches = [];
-for (let n = 1; n <= 7; n += 1) {
+for (let n = 1; n <= 8; n += 1) {
   const file = `data/english-expansion-u3-6-batch-0${n}.js`;
   const batch = extractJsonLiteral(read(file), `window.SWIFT_ENGLISH_U36_BATCH_0${n} =`, "[");
   batches.push({ file, entries: batch });
 }
 const translationsSource = read("data/languages/english-u3-6-malay-translations.js");
 const translations = extractJsonLiteral(translationsSource, "Object.assign(root.languages.en,", "{");
+const tranche08TranslationsSource = read("data/languages/english-u3-6-malay-translations-08.js");
+const tranche08Translations = extractJsonLiteral(tranche08TranslationsSource, "Object.assign(root.languages.en,", "{");
+Object.assign(translations, tranche08Translations);
 const allEntries = [...base, ...expansion, ...batches.flatMap(batch => batch.entries)];
 const newEntries = batches.flatMap(batch => batch.entries);
 const normalizedWords = allEntries.map(entry => String(entry.word || "").normalize("NFKC").toLowerCase().trim());
@@ -59,7 +62,7 @@ const missing = [];
 if (base.length !== 810) failures.push("Unexpected baseline count: " + base.length);
 if (expansion.length !== 506) failures.push("Unexpected legacy expansion count: " + expansion.length);
 if (batches.some(batch => batch.entries.length !== 25)) failures.push("Each of the seven U3.6 tranches must contain 25 entries.");
-if (allEntries.length !== 1491) failures.push("Expected 1,491 total unique English headwords; found " + allEntries.length + ".");
+if (allEntries.length !== 1516) failures.push("Expected 1,516 total unique English headwords; found " + allEntries.length + ".");
 if (duplicateWords.length) failures.push("Duplicate headwords: " + [...new Set(duplicateWords)].join(", "));
 
 for (const entry of newEntries) {
@@ -93,16 +96,16 @@ const manifest = JSON.parse(read("content/languages/en/manifest.json"));
 const loader = read("js/core/content-loader.js");
 const app = read("index.html");
 const adapters = read("js/languages/adapters.js");
-if (manifest.contentVersion !== "u3.6.0-phase2-p2" || manifest.packages?.dictionary?.knownHeadwordCount !== 1491) failures.push("English manifest version/count does not match the current package.");
+if (manifest.contentVersion !== "u3.6.0-phase2-p3" || manifest.packages?.dictionary?.knownHeadwordCount !== 1516) failures.push("English manifest version/count does not match the current package.");
 if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
 for (let n = 1; n <= 7; n += 1) {
   if (!manifest.packages.dictionary.files.includes(`data/english-expansion-u3-6-batch-0${n}.js`) || !loader.includes(`SWIFT_ENGLISH_U36_BATCH_0${n}`)) failures.push("Tranche " + n + " is not registered in the manifest and runtime loader.");
 }
-if (!loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("English Malay overlay is not cache-versioned in the loader.");
-if (!loader.includes('en: "u3.6.0-phase2-p2"')) failures.push("English content loader cache version is stale.");
+if (!loader.includes("english-u3-6-malay-translations-08.js?v=3.6.0-p3") || !loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("English Malay overlay is not cache-versioned in the loader.");
+if (!loader.includes('en: "u3.6.0-phase2-p3"')) failures.push("English content loader cache version is stale.");
 if (!adapters.includes("entry?.searchAliases") || !adapters.includes("entry?.variants?.uk?.spelling") || !adapters.includes("entry?.variants?.us?.spelling")) failures.push("English dictionary search does not index linked spelling aliases.");
 if (!app.includes("item.examplesZh?.[exampleIndex]") || !app.includes("item.examplesMs?.[exampleIndex]")) failures.push("Dictionary example translations are not rendered for the selected support language.");
-if (!app.includes("js/core/content-loader.js?v=3.6.0-p2") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.6.0-p2")) failures.push("Changed English runtime scripts are not cache-busted.");
+if (!app.includes("js/core/content-loader.js?v=3.6.0-p3") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.6.0-p2")) failures.push("Changed English runtime scripts are not cache-busted.");
 
 const report = {
   update: "U3.6 Phase 2",
