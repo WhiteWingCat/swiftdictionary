@@ -98,6 +98,7 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  ].filter(word=>word&&word.word).map(word=>[String(word.word),word])).values()];
  const englishOverlay=context.window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(english,"en");
  const chineseOverlay=context.window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(chinese,"zh");
+ if(!englishOverlay.complete)console.log("English overlay gaps",JSON.stringify({summary:englishOverlay,missingWords:english.filter(word=>!word.definitionMs).map(word=>word.word).slice(0,200)}));
  assert.equal(englishOverlay.complete,true);
  assert.equal(chineseOverlay.complete,true);
 
