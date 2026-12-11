@@ -89,6 +89,9 @@
 
 ## 2026-12-11
 
+- [U3.6 Quiz expansion Production bank and runtime contract audit](2026-12-11-u3-6-quiz-expansion-production-bank-audit.md) — read-only Production inventory confirms 63 en→en and 63 en→ms questions (fill-blank only), 262 en→zh questions (four types), and identifies the required end-to-end Malay translation question type plus the dependency on the 72-lesson catalog migration.
+
+
 
 - [U3.6 Phase 4 Daily Learning rendered translation regression checkpoint](2026-12-11-u3-6-phase4-daily-learning-ui-regression-checkpoint.md) — confirms 56/50/186 Daily Learning targets and 72 permanent Lessons, adds real rendered UI language-switch regression for Daily Topic/Application cards and permanent lesson cards, and records exact-head CI #263 as pending browser/Chromium completion.
 
