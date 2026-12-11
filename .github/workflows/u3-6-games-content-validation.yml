@@ -5,6 +5,7 @@ on:
     branches:
       - u3.6-phase6-games-expansion
     paths:
+      - ".github/workflows/u3-6-games-content-validation.yml"
       - "content/flashcards/english-phrases-u3-6.draft.json"
       - "content/educationtile/phase6/**"
       - "scripts/flashcards/validate-english-u3-6-phrases.mjs"
@@ -21,6 +22,7 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/u3-6-games-content-validation.yml"
       - "content/flashcards/english-phrases-u3-6.draft.json"
       - "content/educationtile/phase6/**"
       - "scripts/flashcards/validate-english-u3-6-phrases.mjs"
