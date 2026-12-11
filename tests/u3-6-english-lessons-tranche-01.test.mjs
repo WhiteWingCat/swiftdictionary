@@ -28,7 +28,7 @@ const malay = load([
   "data/languages/english-u3-6-lessons-ms-tranche-05.js"
 ]);
 
-test("U3.6 tranche 01 adds four unique Beginner lessons without changing existing IDs", () => {
+test("U3.6 English lesson tranches add 47 unique lessons with the planned level distribution", () => {
   const ids = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().map(x => x.id);
   assert.equal(ids.length, 62);
   assert.equal(new Set(ids).size, 62);
@@ -40,8 +40,8 @@ test("U3.6 tranche 01 adds four unique Beginner lessons without changing existin
   assert.equal(english.SWIFT_ENGLISH_LESSONS.advanced.length, 19);
 });
 
-test("each new lesson has complete English, Simplified Chinese and Malay body and practice coverage", () => {
-  const ids = ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence","b-adverbs-frequency","b-modal-can-could","b-imperatives-instructions","b-basic-connectors"];
+test("all added lessons have English, Simplified Chinese and Malay body and practice coverage", () => {
+  const ids = ["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms","i-relative-clauses","i-gerunds-infinitives","a-paraphrase-synthesis","a-argument-evidence","b-adverbs-frequency","b-modal-can-could","b-imperatives-instructions","b-basic-connectors","b-countable-uncountable","b-articles-a-an-the","b-past-continuous","b-possessives-pronouns","i-present-perfect-experience","i-past-perfect","i-conditionals-zero-first","i-passive-present-past","i-reported-speech-statements","i-gerund-after-prepositions","a-inversion-emphasis","a-subjunctive-formal","a-cleft-sentences","a-hedging-academic","a-parallel-structure","b-subject-object-pronouns","b-there-is-are","i-future-perfect-continuous","i-modal-deduction","i-question-tags","i-relative-pronoun-omission","i-participle-adjectives","i-used-to-would","i-causative-have-get","a-nominalisation","a-advanced-conditionals","a-concession-although-despite","a-participle-clauses","a-argument-counterargument","a-register-genre"];
   for (const id of ids) {
     const lesson = Object.values(english.SWIFT_ENGLISH_LESSONS).flat().find(x => x.id === id);
     const zh = english.SWIFT_ENGLISH_LESSON_TRANSLATIONS[id];
