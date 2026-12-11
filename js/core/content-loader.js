@@ -142,6 +142,10 @@
       if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5", "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7", "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9", "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10", "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11", "data/languages/english-u3-6-malay-translations-15.js?v=3.6.0-p12");
       return sources;
     }
+    if (feature === "dailyLearning" && code === "en") return [
+      "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
+      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms2"
+    ];
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
       "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
