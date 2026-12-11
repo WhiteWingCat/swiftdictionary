@@ -13,8 +13,10 @@ require("../data/english-expansion-u3-6-batch-04.js");
 require("../data/english-expansion-u3-6-batch-05.js");
 require("../data/english-expansion-u3-6-batch-06.js");
 require("../data/english-expansion-u3-6-batch-07.js");
+require("../data/english-expansion-u3-6-batch-08.js");
 require("../data/languages/malay-dictionary-translations-en.js");
 require("../data/languages/english-u3-6-malay-translations.js");
+require("../data/languages/english-u3-6-malay-translations-08.js");
 require("../js/core/dictionary-translation-overlay.js");
 
 const entries = [
@@ -26,9 +28,10 @@ const entries = [
   ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []),
   ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []),
   ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []),
-  ...(window.SWIFT_ENGLISH_U36_BATCH_07 || [])
+  ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []),
+  ...(window.SWIFT_ENGLISH_U36_BATCH_08 || [])
 ];
-const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_07 || [])];
+const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_08 || [])];
 
 test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", () => {
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_01.length, 25);
@@ -38,9 +41,10 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_05.length, 25);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_06.length, 25);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_07.length, 25);
-  assert.equal(batch.length, 175);
-  assert.equal(entries.length, 1491);
-  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1491);
+  assert.equal(window.SWIFT_ENGLISH_U36_BATCH_08.length, 25);
+  assert.equal(batch.length, 200);
+  assert.equal(entries.length, 1516);
+  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1516);
   for (const item of batch) {
     assert.ok(item.id && item.word && item.part && item.definition && item.definitionZh);
     assert.ok(item.phonetic.startsWith("/") && item.phonetic.endsWith("/") && item.phonetic.length > 2, item.word + " IPA");
@@ -65,8 +69,8 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
 
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
   const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(entries, "en");
-  assert.equal(coverage.totalEntries, 1491);
-  assert.equal(coverage.translatedEntries, 1491);
+  assert.equal(coverage.totalEntries, 1516);
+  assert.equal(coverage.translatedEntries, 1516);
   assert.equal(coverage.complete, true);
   for (const item of batch) {
     assert.ok(item.headwordMs, item.word + " Malay headword");
@@ -87,7 +91,7 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   const loader = fs.readFileSync("js/core/content-loader.js", "utf8");
   const overlay = fs.readFileSync("index.html", "utf8");
   assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
-  assert.equal(manifest.contentVersion, "u3.6.0-phase2-p2");
+  assert.equal(manifest.contentVersion, "u3.6.0-phase2-p3");
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-01.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-02.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-03.js"));
@@ -95,7 +99,11 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-05.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-06.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-07.js"));
+  assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-08.js"));
+  assert.ok(manifest.packages.dictionary.files.includes("data/languages/english-u3-6-malay-translations-08.js"));
   assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_01"));
+  assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_08"));
+  assert.ok(loader.includes("english-u3-6-malay-translations-08.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations.js"));
   assert.ok(overlay.includes("item.examplesZh?.[exampleIndex]"));
   assert.ok(overlay.includes("item.examplesMs?.[exampleIndex]"));
