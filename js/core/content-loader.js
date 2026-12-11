@@ -12,7 +12,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "u3.6.0-phase2-p11",
+    en: "u3.6.0-phase2-p12",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
@@ -36,6 +36,7 @@
         "data/english-expansion-u3-6-batch-12.js?v=3.6.0-p9",
         "data/english-expansion-u3-6-batch-13.js?v=3.6.0-p10",
         "data/english-expansion-u3-6-batch-14.js?v=3.6.0-p11",
+        "data/english-expansion-u3-6-batch-15.js?v=3.6.0-p12",
         "data/english-baseline-categories.js?v=2.9.0-p3"
       ]),
       zh: Object.freeze([
@@ -128,7 +129,7 @@
         "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2",
         "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
       ];
-      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5", "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7", "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9", "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10", "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11");
+      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5", "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7", "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9", "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10", "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11", "data/languages/english-u3-6-malay-translations-15.js?v=3.6.0-p12");
       return sources;
     }
     if (feature === "lessons") return [
@@ -166,7 +167,8 @@
         ...(window.SWIFT_ENGLISH_U36_BATCH_11 || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_12 || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_13 || []),
-        ...(window.SWIFT_ENGLISH_U36_BATCH_14 || [])
+        ...(window.SWIFT_ENGLISH_U36_BATCH_14 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_15 || [])
       ];
     }
     if (code === "zh") {
