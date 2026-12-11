@@ -3078,7 +3078,7 @@
       "learning_objective_id": "countable-and-uncountable",
       "difficulty": "beginner",
       "question_type": "word_definition",
-      "prompt_learning": "What does “furniture” refer to?",
+      "prompt_learning": "In a home, what does “furniture” refer to?",
       "prompt_translation": "Apakah yang dimaksudkan dengan “furniture”?",
       "options": [
         {
@@ -3112,7 +3112,7 @@
       "learning_objective_id": "u36-b-adjectives-adverbs-core",
       "difficulty": "beginner",
       "question_type": "word_definition",
-      "prompt_learning": "What does “carefully” describe?",
+      "prompt_learning": "In grammar, what does “carefully” describe?",
       "prompt_translation": "Apakah yang diterangkan oleh perkataan “carefully”?",
       "options": [
         {
