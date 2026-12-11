@@ -85,6 +85,8 @@
 - [U3.4 Dictionary dropdown and Lessons shape correction](2026-12-07-u3-4-dictionary-dropdown-and-lessons-shape-correction.md) — fixes filter dropdown clipping with viewport positioning, removes duplicate intro button and action-row backing box, reshapes Daily Learning tabs/panel, spaces activity footer actions, restores one lesson per row and adds Lessons text shadows; Phase 3 14/14 and Phase 2 21/21 plus 7/7 passed.
 
 ## 2026-12-11
+- `2026-12-11-u3-6-phase3-tranche05-progress.md` — 15 further English Lessons; catalogue reaches 62/72 with validation boundaries.
+
 - `2026-12-11-u3-6-phase3-tranche04-progress.md` — 15 further English Lessons, 47/72 catalogue status, code changes and explicit translation/content verification gaps.
 
 
