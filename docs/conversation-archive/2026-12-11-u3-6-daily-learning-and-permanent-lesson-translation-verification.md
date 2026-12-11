@@ -2,7 +2,7 @@
 
 Date: 2026-12-11  
 Application branch: `u3.6-phase2-english-dictionary`  
-Verified feature head: `62a05ca517a46f0ba4517d9a521b831cd1c0431e`
+Verified feature head: `96c5ff616325f767a3bf89aaa4f6ad355eea28e7`
 
 ## Scope
 
@@ -12,7 +12,7 @@ The owner requested a focused verification and correction pass so translation se
 
 - Corrected the Malay field-selection path in `lessons.js`. Malay lesson records are now selected for both English and Chinese learning courses when Malay is the chosen translation language; Malay-course content continues to avoid self-translation.
 - Corrected practice translation selection. Runtime now prefers the lesson record's own Malay `practices` array and falls back to the legacy Malay practice support pack for the older lessons that still use it.
-- Added the missing Malaysian Standard Malay record for the three older English expansion lessons: `b-question-forms-negatives`, `i-passive-voice` and `a-reported-speech`. Registered the new asset in the lazy Lessons translation loader and English manifest.
+- Added the missing Malaysian Standard Malay record for the three older English expansion lessons: `b-question-forms-negatives`, `i-passive-voice` and `a-reported-speech`. Added a separate legacy-detail support asset for the 17 older baseline lessons, translating all 116 key points, 28 common mistakes and all five lesson breakdown headings/labels. English example sentences remain in English as the target-language learning material. Added missing Chinese breakdown labels for four older lessons. Registered the new asset in the lazy Lessons translation loader and English manifest.
 - A full 72-lesson coverage test exposed one legacy practice translation with only two translated choices where the English question has three. Completed the missing Chinese and Malay third options for `i-perfect`.
 - Added `tests/u3-6-english-lesson-translation-coverage.test.mjs`. It loads the complete 72-lesson catalogue and checks Chinese/Malay topic, title, summary, explanation, practice prompt and option coverage, including practice counts and option counts.
 
@@ -41,7 +41,7 @@ Added `tests/u3-6-english-daily-learning-translation-coverage.test.mjs` to verif
 
 ## Validation
 
-GitHub Actions run **#249** on feature head `ad91be7fc299b1b5b39d81baa28f92d8d851baf9` completed successfully:
+GitHub Actions run **#258** on feature head `ad91be7fc299b1b5b39d81baa28f92d8d851baf9` completed successfully:
 
 - First Node test group: 13 passed, 0 failed.
 - Second Node test group: 11 passed, 0 failed.
@@ -59,4 +59,4 @@ Earlier failed CI attempts were resolved before this closeout:
 - No staging preview, Supabase operation, database migration, Production deployment or main-branch change was performed.
 - Daily Learning assignment, session persistence, daily allowance, completion behaviour and adaptive Revision were not intentionally changed.
 - The new and existing Chinese/Malay translation text remains machine-assisted draft content. Independent human language review is still required before release.
-- The browser tests verify dynamic Daily Learning translation loading and permanent Lessons Malay support loading, including practice records. They are not a complete visual/device acceptance pass for every activity and all language combinations.
+- The browser tests verify dynamic Daily Learning translation loading and permanent Lessons Malay support loading, including practice records. The full 72-lesson Node coverage additionally checks all translated key points, mistakes and breakdown labels. They are not a complete visual/device acceptance pass for every activity and all language combinations.
