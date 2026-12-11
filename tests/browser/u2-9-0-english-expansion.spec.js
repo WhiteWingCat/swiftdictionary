@@ -128,3 +128,29 @@ test("English permanent lesson expansion adds three translated, practice-ready l
   ]);
   expect(catalogue.lessons.every(item => item.title && item.translationTitle && item.pointsCount >= 5)).toBeTruthy();
 });
+
+test("English Daily Learning applies Malay translations when the translation language changes", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    window.SWIFT_ACTIVE_COURSE = "en";
+    window.SWIFT_ACTIVE_TRANSLATION = "en";
+    await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+    window.SWIFT_ACTIVE_TRANSLATION = "ms";
+    await window.SwiftDictionaryContentLoader.ensure("en", "dailyLearning", "ms");
+  });
+
+  const translated = await page.evaluate(() => {
+    const content = window.SWIFT_DAILY_LEARNING_CONTENT?.en;
+    return {
+      topicTitle: content?.topics?.find(item => item.id === "topic-present-perfect-01")?.titleMs,
+      applicationPrompt: content?.applications?.find(item => item.id === "application-verb-patterns-01")?.questions?.[0]?.qMs,
+      discoveryDefinition: content?.discovery?.find(item => item.id === "discovery-word-meticulous-01")?.definitionMs,
+      discoveryPart: content?.discovery?.find(item => item.id === "discovery-word-meticulous-01")?.partMs
+    };
+  });
+
+  expect(translated.topicTitle).toBe("Past simple atau present perfect?");
+  expect(translated.applicationPrompt).toContain("Pilih bentuk kata kerja yang betul");
+  expect(translated.discoveryDefinition).toContain("Sangat teliti");
+  expect(translated.discoveryPart).toBe("kata sifat");
+});
