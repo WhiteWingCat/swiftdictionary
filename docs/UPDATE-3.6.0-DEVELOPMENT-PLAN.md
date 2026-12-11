@@ -267,3 +267,14 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - New regression assertions and cache-version checks have not yet been verified by a new CI run. No PR/preview, database operation, migration, merge or deployment.
 - See [legacy translation audit archive](conversation-archive/2026-12-11-u3-6-legacy-translation-audit.md).
 
+
+
+## 2026-12-11 legacy English translation audit — regression closeout
+
+- Audited all 1,316 retained English headwords. All had Malay definition records with aligned sense counts, but all were initially missing Malay and Chinese example translations.
+- Corrected 14 malformed/incorrect Malay headwords and added 34 Malay plus 34 Chinese example translations, preserving multi-sense mappings.
+- Regenerated the English Malay runtime slice from the canonical source and cache-busted relevant assets. Updated canonical expansion batch 06 for measure, regenerated the runtime expansion from the seven canonical source batches, and aligned validator cache-version expectations.
+- GitHub Actions run #107 passed both dictionary validators, all three Node test files and all 4 English Dictionary Playwright browser tests.
+- **1,302 legacy entries remain** without Malay/Chinese example translations. Wider headword/definition quality audit remains open. No PR/preview, database operation, migration, merge or deployment.
+- See [legacy translation audit archive](conversation-archive/2026-12-11-u3-6-legacy-translation-audit.md).
+
