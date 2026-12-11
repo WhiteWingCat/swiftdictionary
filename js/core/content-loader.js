@@ -61,7 +61,7 @@
     }),
     lessons: Object.freeze({
       en: Object.freeze([
-        "data/languages/english-lessons.js?v=3.0.0-ms1",
+        "data/languages/english-lessons.js?v=3.0.0-ms2",
         "data/english-lessons-expansion.js?v=3.0.0",
         "data/english-lessons-u3-6-tranche-01.js?v=3.6.0-l1",
         "data/english-lessons-u3-6-tranche-02.js?v=3.6.0-l2",
