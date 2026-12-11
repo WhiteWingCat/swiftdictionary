@@ -1,1 +1,0 @@
-One-time trigger for the U3.6 Malay translation question type migration filename. The workflow creates the timestamped file with Supabase CLI; SQL content is added and validated separately.
