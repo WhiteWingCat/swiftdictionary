@@ -34,10 +34,12 @@ test("English-Malay expanded draft adds lesson-aligned English-answer and Malay 
  assert.equal(enMs.learning_language_code,"en");
  assert.equal(enMs.translation_language_code,"ms");
  assert.equal(enMs.questions.length,134);
- assert.deepEqual(enMs.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:72,word_definition:56,malay_translation:6});
- const translated=enMs.questions.filter(q=>q.question_type==="malay_translation");
- assert.ok(translated.every(q=>q.answer_language_code==="ms"));
- assert.ok(translated.every(q=>q.options.every(o=>o.learning_text!==o.translation_text)));
+ assert.deepEqual(enMs.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:78,word_definition:56});
+ assert.ok(enMs.questions.every(q=>q.answer_language_code!=="ms"));
+ const finalSix=enMs.questions.filter(q=>q.question_id.startsWith("u36-en-ms-t-"));
+ assert.equal(finalSix.length,6);
+ assert.ok(finalSix.every(q=>q.question_type==="knowledge"&&q.answer_language_code==="en"));
+ assert.ok(finalSix.every(q=>q.options.length===4&&new Set(q.options.map(o=>o.learning_text)).size===4));
 });
 
 test("All expanded draft questions are aligned to a mapped lesson and objective",()=>{
