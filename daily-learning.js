@@ -338,6 +338,31 @@
       topicId:"daily-discovery-vocabulary",difficulty:"intermediate"
     }))
   ];
+
+  function applyEnglishDailyLearningMalayTranslations() {
+    const translations=window.SWIFT_ENGLISH_DAILY_LEARNING_MS_TRANSLATIONS||{};
+    for(const item of dailyTopics) {
+      const support=translations.topics?.[item.id];
+      if(support) Object.assign(item,support);
+    }
+    for(const item of dailyApplications) {
+      const support=translations.applications?.[item.id];
+      if(!support) continue;
+      if(support.titleMs) item.titleMs=support.titleMs;
+      (support.questions||[]).forEach((translated,index)=>{
+        const question=item.questions?.[index];
+        if(!question) return;
+        if(translated.qMs) question.qMs=translated.qMs;
+        if(translated.explanationMs) question.explanationMs=translated.explanationMs;
+      });
+    }
+    for(const item of dailyDiscoveryVocabulary) {
+      const support=translations.discovery?.[item.id];
+      if(support) Object.assign(item,support);
+    }
+  }
+  window.applySwiftEnglishDailyLearningMalayTranslations=applyEnglishDailyLearningMalayTranslations;
+  applyEnglishDailyLearningMalayTranslations();
   const DAILY_DISCOVERY_SCHEDULE_VERSION = 1;
   const DAILY_DISCOVERY_SCHEDULE_EPOCH = "2026-11-15";
   const DAILY_DISCOVERY_SCHEDULE_POOL_SIZE = 93;
