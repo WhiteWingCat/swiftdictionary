@@ -6,6 +6,11 @@ on:
       - u3.6-phase2-english-dictionary
     paths:
       - "data/english-expansion-u3-6-batch-*.js"
+      - "data/english-lessons-u3-6-tranche-*.js"
+      - "data/languages/english-u3-6-lessons-ms-tranche-*.js"
+      - "data/english-daily-learning-u3-6-tranche-*.js"
+      - "tests/u3-6-english-lessons-tranche-01.test.mjs"
+      - "tests/u3-6-english-daily-learning-tranche-*.test.mjs"
       - "data/languages/english-u3-6-malay-translations.js"
       - "data/languages/english-u3-6-malay-translations-08.js"
       - "data/languages/english-u3-6-malay-translations-13.js"
@@ -51,7 +56,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
+      - run: node --test tests/u3-6-english-lessons-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-01.test.mjs && node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
       - name: Install Playwright test runner
         run: |
           npm init -y
