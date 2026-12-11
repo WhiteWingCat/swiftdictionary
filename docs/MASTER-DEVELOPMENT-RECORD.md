@@ -1,7 +1,7 @@
 ## 2026-12-11 — U3.6 Phase 4 accepted; Phase 5 Quiz authoring underway (LATEST)
 
 - **Phase 4 complete for content and rendered translation UI.** Exact application head `059f8f9e778ef6bc7e30f6cb215c5fac115f5d3e`, CI [#265](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48749697159) passed. Node/content validation and all 10 Chromium browser tests passed, including live rendered Daily Topic/Application card title switching and permanent Lesson title/summary switching across English → Chinese → Malay → English. Content totals: 72 permanent English Lessons (24/24/24), 56 Daily Topics, 50 Daily Applications, 186 Daily Discovery. Revision remains adaptive.
-- Current Phase 5 branch head after migration scaffold cleanup: `9282cd8412c488a3a6c1175e1939fcbdf1de0ac`.
+- Current Phase 5 branch head after migration scaffold cleanup: `9282cd8412c488a3eb6c1175e1939fcbdf1de0ac`.
 - English Quiz curriculum map now covers all 72 permanent English lesson IDs with 24 Beginner / 24 Intermediate / 24 Advanced, 53 mapped topic IDs and stable objective IDs.
 - Read-only Production bank audit: en→en 63 approved fill-blank, en→ms 63 approved fill-blank, en→zh 262 approved across four types. En→en and en→ms need 57 new unique records each to reach the 120-question floor; en→zh inventory is preserved pending concrete quality defects.
 - Initial authoring batches committed: en→en 12 new draft MCQs (6 knowledge + 6 word-definition); en→ms 18 new draft MCQs (6 knowledge + 6 word-definition + 6 Malaysian Standard Malay translation-answer). Difficulty coverage exists in all three levels. Draft validator and tests pass exact-head CI [#3](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48750561033).
