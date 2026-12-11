@@ -78,16 +78,16 @@
   },
   "accomplish": {
     "entryId": "u36.en.dictionary.accomplish",
-    "headwordMs": "menyelesaikan; mencapai",
+    "headwordMs": "Actions",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.accomplish.sense.1",
-        "definitionMs": "Berjaya melakukan atau menyiapkan sesuatu.",
+        "definitionMs": "menyelesaikan; mencapai",
         "examplesMs": [
-          "Dia mencapai matlamatnya melalui latihan yang berterusan.",
-          "Pasukan itu menyelesaikan lebih banyak tugas daripada yang dijangkakan bulan ini."
+          "Berjaya melakukan atau menyiapkan sesuatu.",
+          "Dia mencapai matlamatnya melalui latihan yang berterusan."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -97,16 +97,16 @@
   },
   "acquire": {
     "entryId": "u36.en.dictionary.acquire",
-    "headwordMs": "Mendapatkan sesuatu seperti pengetahuan, kemahiran atau objek.",
+    "headwordMs": "Education & Work",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.acquire.sense.1",
-        "definitionMs": "Anda boleh memperoleh kemahiran baharu melalui latihan berkala.",
+        "definitionMs": "Mendapatkan sesuatu seperti pengetahuan, kemahiran atau objek.",
         "examplesMs": [
-          "Perpustakaan itu memperoleh beberapa buah buku tentang reka bentuk.",
-          null
+          "Anda boleh memperoleh kemahiran baharu melalui latihan berkala.",
+          "Perpustakaan itu memperoleh beberapa buah buku tentang reka bentuk."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -116,16 +116,16 @@
   },
   "additional": {
     "entryId": "u36.en.dictionary.additional",
-    "headwordMs": "Lebih banyak daripada jumlah biasa, yang dijangka atau yang sudah tersedia.",
+    "headwordMs": "Everyday Terms",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.additional.sense.1",
-        "definitionMs": "Sila berikan maklumat tambahan jika perlu.",
+        "definitionMs": "Lebih banyak daripada jumlah biasa, yang dijangka atau yang sudah tersedia.",
         "examplesMs": [
-          "Projek itu memerlukan masa tambahan untuk disiapkan.",
-          null
+          "Sila berikan maklumat tambahan jika perlu.",
+          "Projek itu memerlukan masa tambahan untuk disiapkan."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -135,16 +135,16 @@
   },
   "affect": {
     "entryId": "u36.en.dictionary.affect",
-    "headwordMs": "Menyebabkan perubahan atau memberikan pengaruh terhadap seseorang atau sesuatu.",
+    "headwordMs": "Science & Environment",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.affect.sense.1",
-        "definitionMs": "Kurang tidur boleh menjejaskan tumpuan anda.",
+        "definitionMs": "Menyebabkan perubahan atau memberikan pengaruh terhadap seseorang atau sesuatu.",
         "examplesMs": [
-          "Cuaca mungkin mempengaruhi rancangan perjalanan kami.",
-          null
+          "Kurang tidur boleh menjejaskan tumpuan anda.",
+          "Cuaca mungkin mempengaruhi rancangan perjalanan kami."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -154,16 +154,16 @@
   },
   "annual": {
     "entryId": "u36.en.dictionary.annual",
-    "headwordMs": "Berlaku sekali setiap tahun atau berkaitan dengan tempoh setahun.",
+    "headwordMs": "Time & Society",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.annual.sense.1",
-        "definitionMs": "Sekolah itu mengadakan hari sukan tahunan.",
+        "definitionMs": "Berlaku sekali setiap tahun atau berkaitan dengan tempoh setahun.",
         "examplesMs": [
-          "Kami menyemak belanjawan semasa mesyuarat tahunan.",
-          null
+          "Sekolah itu mengadakan hari sukan tahunan.",
+          "Kami menyemak belanjawan semasa mesyuarat tahunan."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -173,16 +173,16 @@
   },
   "anticipate": {
     "entryId": "u36.en.dictionary.anticipate",
-    "headwordMs": "Menjangkakan sesuatu akan berlaku dan membuat persediaan untuknya.",
+    "headwordMs": "Thinking & Communication",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.anticipate.sense.1",
-        "definitionMs": "Kami menjangkakan minggu yang sibuk selepas pelancaran.",
+        "definitionMs": "Menjangkakan sesuatu akan berlaku dan membuat persediaan untuknya.",
         "examplesMs": [
-          "Pasukan itu menjangkakan kemungkinan kelewatan.",
-          null
+          "Kami menjangkakan minggu yang sibuk selepas pelancaran.",
+          "Pasukan itu menjangkakan kemungkinan kelewatan."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -192,16 +192,16 @@
   },
   "apparent": {
     "entryId": "u36.en.dictionary.apparent",
-    "headwordMs": "Mudah dilihat atau difahami; kelihatan seolah-olah benar.",
+    "headwordMs": "Thinking & Communication",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.apparent.sense.1",
-        "definitionMs": "Jelas bahawa arahan itu tidak cukup terang.",
+        "definitionMs": "Mudah dilihat atau difahami; kelihatan seolah-olah benar.",
         "examplesMs": [
-          "Penyelesaian yang kelihatan sesuai itu tidak menyelesaikan masalah.",
-          null
+          "Jelas bahawa arahan itu tidak cukup terang.",
+          "Penyelesaian yang kelihatan sesuai itu tidak menyelesaikan masalah."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -211,16 +211,16 @@
   },
   "appropriate": {
     "entryId": "u36.en.dictionary.appropriate",
-    "headwordMs": "Sesuai atau tepat untuk seseorang, tujuan atau keadaan tertentu.",
+    "headwordMs": "Communication",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.appropriate.sense.1",
-        "definitionMs": "Pilih pakaian yang sesuai untuk temu duga itu.",
+        "definitionMs": "Sesuai atau tepat untuk seseorang, tujuan atau keadaan tertentu.",
         "examplesMs": [
-          "Contoh ini sesuai untuk pelajar peringkat permulaan.",
-          null
+          "Pilih pakaian yang sesuai untuk temu duga itu.",
+          "Contoh ini sesuai untuk pelajar peringkat permulaan."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -230,16 +230,16 @@
   },
   "approximate": {
     "entryId": "u36.en.dictionary.approximate",
-    "headwordMs": "Hampir sama dengan jumlah, nombor atau nilai sebenar tetapi tidak tepat sepenuhnya.",
+    "headwordMs": "Numbers & Measurement",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.approximate.sense.1",
-        "definitionMs": "Anggaran kosnya ialah dua ratus ringgit.",
+        "definitionMs": "Hampir sama dengan jumlah, nombor atau nilai sebenar tetapi tidak tepat sepenuhnya.",
         "examplesMs": [
-          "Sila berikan anggaran waktu ketibaan.",
-          null
+          "Anggaran kosnya ialah dua ratus ringgit.",
+          "Sila berikan anggaran waktu ketibaan."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -249,16 +249,16 @@
   },
   "assess": {
     "entryId": "u36.en.dictionary.assess",
-    "headwordMs": "Membuat pertimbangan tentang mutu, nilai atau kepentingan sesuatu.",
+    "headwordMs": "Education & Work",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.assess.sense.1",
-        "definitionMs": "Guru menilai kemahiran pertuturan para pelajar.",
+        "definitionMs": "Membuat pertimbangan tentang mutu, nilai atau kepentingan sesuatu.",
         "examplesMs": [
-          "Kita perlu menilai risiko sebelum meneruskan kerja.",
-          null
+          "Guru menilai kemahiran pertuturan para pelajar.",
+          "Kita perlu menilai risiko sebelum meneruskan kerja."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -268,16 +268,16 @@
   },
   "assist": {
     "entryId": "u36.en.dictionary.assist",
-    "headwordMs": "Membantu seseorang melakukan sesuatu atau memudahkan sesuatu tugas.",
+    "headwordMs": "Actions",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.assist.sense.1",
-        "definitionMs": "Seorang kakitangan akan membantu anda membuat pendaftaran.",
+        "definitionMs": "Membantu seseorang melakukan sesuatu atau memudahkan sesuatu tugas.",
         "examplesMs": [
-          "Pemandu pelancong itu membantu para pengunjung sepanjang lawatan.",
-          null
+          "Seorang kakitangan akan membantu anda membuat pendaftaran.",
+          "Pemandu pelancong itu membantu para pengunjung sepanjang lawatan."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -287,16 +287,16 @@
   },
   "attitude": {
     "entryId": "u36.en.dictionary.attitude",
-    "headwordMs": "Cara seseorang berfikir atau berasa tentang seseorang atau sesuatu.",
+    "headwordMs": "People & Relationships",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.attitude.sense.1",
-        "definitionMs": "Sikap positif boleh memudahkan pembelajaran.",
+        "definitionMs": "Cara seseorang berfikir atau berasa tentang seseorang atau sesuatu.",
         "examplesMs": [
-          "Sikapnya terhadap maklum balas telah bertambah baik.",
-          null
+          "Sikap positif boleh memudahkan pembelajaran.",
+          "Sikapnya terhadap maklum balas telah bertambah baik."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -306,16 +306,16 @@
   },
   "behaviour": {
     "entryId": "u36.en.dictionary.behaviour",
-    "headwordMs": "Cara seseorang, haiwan atau kumpulan bertindak.",
+    "headwordMs": "People & Relationships",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.behaviour.sense.1",
-        "definitionMs": "Guru membincangkan tingkah laku yang menghormati orang lain di dalam kelas.",
+        "definitionMs": "Cara seseorang, haiwan atau kumpulan bertindak.",
         "examplesMs": [
-          "Kajian itu meneliti perubahan tingkah laku pengguna.",
-          null
+          "Guru membincangkan tingkah laku yang menghormati orang lain di dalam kelas.",
+          "Kajian itu meneliti perubahan tingkah laku pengguna."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -325,16 +325,16 @@
   },
   "capacity": {
     "entryId": "u36.en.dictionary.capacity",
-    "headwordMs": "Kebolehan untuk melakukan sesuatu atau jumlah maksimum yang boleh ditampung.",
+    "headwordMs": "Education & Work",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.capacity.sense.1",
-        "definitionMs": "Bilik itu mempunyai kapasiti untuk lima puluh orang.",
+        "definitionMs": "Kebolehan untuk melakukan sesuatu atau jumlah maksimum yang boleh ditampung.",
         "examplesMs": [
-          "Dia mempunyai keupayaan untuk mempelajari kemahiran yang rumit.",
-          null
+          "Bilik itu mempunyai kapasiti untuk lima puluh orang.",
+          "Dia mempunyai keupayaan untuk mempelajari kemahiran yang rumit."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -344,16 +344,16 @@
   },
   "circumstance": {
     "entryId": "u36.en.dictionary.circumstance",
-    "headwordMs": "Fakta atau keadaan yang mempengaruhi sesuatu situasi atau kehidupan seseorang.",
+    "headwordMs": "Everyday Terms",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.circumstance.sense.1",
-        "definitionMs": "Berdasarkan keadaan tersebut, kami memutuskan untuk menangguhkan acara itu.",
+        "definitionMs": "Fakta atau keadaan yang mempengaruhi sesuatu situasi atau kehidupan seseorang.",
         "examplesMs": [
-          "Keputusan itu bergantung pada keadaan peribadi anda.",
-          null
+          "Berdasarkan keadaan tersebut, kami memutuskan untuk menangguhkan acara itu.",
+          "Keputusan itu bergantung pada keadaan peribadi anda."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -363,16 +363,16 @@
   },
   "complex": {
     "entryId": "u36.en.dictionary.complex",
-    "headwordMs": "Mempunyai banyak bahagian yang saling berkaitan sehingga sukar difahami atau ditangani.",
+    "headwordMs": "Education & Work",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.complex.sense.1",
-        "definitionMs": "Arahan itu menerangkan proses yang rumit.",
+        "definitionMs": "Mempunyai banyak bahagian yang saling berkaitan sehingga sukar difahami atau ditangani.",
         "examplesMs": [
-          "Ini ialah isu yang rumit dan tiada jawapan yang mudah.",
-          null
+          "Arahan itu menerangkan proses yang rumit.",
+          "Ini ialah isu yang rumit dan tiada jawapan yang mudah."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -382,16 +382,16 @@
   },
   "construct": {
     "entryId": "u36.en.dictionary.construct",
-    "headwordMs": "Membina atau menghasilkan sesuatu, biasanya dengan mencantumkan beberapa bahagian.",
+    "headwordMs": "Actions",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.construct.sense.1",
-        "definitionMs": "Pekerja akan membina jambatan pejalan kaki yang baharu.",
+        "definitionMs": "Membina atau menghasilkan sesuatu, biasanya dengan mencantumkan beberapa bahagian.",
         "examplesMs": [
-          "Para pelajar membina model sistem suria.",
-          null
+          "Pekerja akan membina jambatan pejalan kaki yang baharu.",
+          "Para pelajar membina model sistem suria."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -401,16 +401,16 @@
   },
   "consequence": {
     "entryId": "u36.en.dictionary.consequence",
-    "headwordMs": "Hasil atau kesan daripada sesuatu tindakan atau keadaan.",
+    "headwordMs": "Thinking & Communication",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.consequence.sense.1",
-        "definitionMs": "Setiap keputusan mempunyai akibatnya.",
+        "definitionMs": "Hasil atau kesan daripada sesuatu tindakan atau keadaan.",
         "examplesMs": [
-          "Kelewatan itu merupakan kesan daripada hujan lebat.",
-          null
+          "Setiap keputusan mempunyai akibatnya.",
+          "Kelewatan itu merupakan kesan daripada hujan lebat."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -420,16 +420,16 @@
   },
   "considerable": {
     "entryId": "u36.en.dictionary.considerable",
-    "headwordMs": "Besar dari segi jumlah, saiz atau kepentingan.",
+    "headwordMs": "Everyday Terms",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.considerable.sense.1",
-        "definitionMs": "Projek itu memerlukan usaha yang besar.",
+        "definitionMs": "Besar dari segi jumlah, saiz atau kepentingan.",
         "examplesMs": [
-          "Kemajuan yang ketara telah dicapai pada tahun ini.",
-          null
+          "Projek itu memerlukan usaha yang besar.",
+          "Kemajuan yang ketara telah dicapai pada tahun ini."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -439,16 +439,16 @@
   },
   "coordinate": {
     "entryId": "u36.en.dictionary.coordinate",
-    "headwordMs": "Mengatur orang atau aktiviti supaya semuanya dapat bekerjasama dengan baik.",
+    "headwordMs": "Education & Work",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.coordinate.sense.1",
-        "definitionMs": "Dia menyelaraskan kerja tiga jabatan.",
+        "definitionMs": "Mengatur orang atau aktiviti supaya semuanya dapat bekerjasama dengan baik.",
         "examplesMs": [
-          "Kita perlu menyelaraskan jadual masing-masing.",
-          null
+          "Dia menyelaraskan kerja tiga jabatan.",
+          "Kita perlu menyelaraskan jadual masing-masing."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -458,16 +458,16 @@
   },
   "credible": {
     "entryId": "u36.en.dictionary.credible",
-    "headwordMs": "Boleh dipercayai kerana kelihatan munasabah atau mempunyai asas yang kukuh.",
+    "headwordMs": "Education & Work",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.credible.sense.1",
-        "definitionMs": "Gunakan sumber yang boleh dipercayai semasa mengkaji sesuatu topik.",
+        "definitionMs": "Boleh dipercayai kerana kelihatan munasabah atau mempunyai asas yang kukuh.",
         "examplesMs": [
-          "Saksi itu memberikan penjelasan yang boleh dipercayai.",
-          null
+          "Gunakan sumber yang boleh dipercayai semasa mengkaji sesuatu topik.",
+          "Saksi itu memberikan penjelasan yang boleh dipercayai."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
