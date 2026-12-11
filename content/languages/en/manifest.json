@@ -183,6 +183,11 @@
         "data/english-daily-learning-u3-6-tranche-03.js",
         "data/english-daily-learning-u3-6-tranche-04.js"
       ],
+      "translationFiles": [
+        "data/languages/english-daily-learning-ms-topics-applications.js",
+        "data/languages/english-daily-learning-ms-discovery.js"
+      ],
+      "translationReviewStatus": "Baseline English Daily Learning Malay support is machine-assisted and pending independent human review; U3.6 tranches 01-04 zh/ms drafts also require review.",
       "catalogueCounts": {
         "dailyTopic": 56,
         "dailyApplication": 50,
