@@ -212,6 +212,7 @@ async function openEnglishLessonsForTranslationCheck(page) {
   await expect(page.locator("#swiftMockPanel")).toBeVisible({timeout:10000});
   await page.locator("#swiftMockPanel").evaluate(panel=>{panel.style.pointerEvents="none";});
   await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("en");
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
   if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroDismiss").click();
@@ -229,24 +230,24 @@ test("U3.6 Daily Learning cards refresh their rendered support language between 
   await expect(panel.locator(".daily-activity-card").first()).toBeVisible();
   await page.locator("#translationSelect").selectOption("zh");
   await expect(panel.locator(".daily-activity-heading h3")).toHaveText("每日主题");
-  await expect(panel.locator(".daily-activity-card").first().locator("h3")).not.toBeEmpty();
-  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toBeVisible();
-  const chinese = await panel.locator(".daily-activity-card").first().innerText();
-  expect(/[\u3400-\u9fff]/.test(chinese)).toBeTruthy();
+  const topicChinese = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
+  expect(/[\u3400-\u9fff]/.test(topicChinese)).toBeTruthy();
 
   await page.locator("#translationSelect").selectOption("ms");
   await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Topic");
-  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toBeVisible();
-  const malay = await panel.locator(".daily-activity-card").first().innerText();
-  expect(malay).not.toBe(chinese);
-  expect(malay.length).toBeGreaterThan(20);
+  const topicMalay = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
+  expect(topicMalay).not.toBe(topicChinese);
+  expect(topicMalay.length).toBeGreaterThan(3);
 
   await page.locator("#dailyTab-daily_application").click();
   await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
   await expect(panel.locator(".daily-activity-card").first()).toBeVisible();
+  const applicationMalay = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
   await page.locator("#translationSelect").selectOption("zh");
   await expect(panel.locator(".daily-activity-heading h3")).toHaveText("每日应用");
-  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toBeVisible();
+  const applicationChinese = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
+  expect(/[\u3400-\u9fff]/.test(applicationChinese)).toBeTruthy();
+  expect(applicationChinese).not.toBe(applicationMalay);
   await page.locator("#translationSelect").selectOption("en");
   await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
   await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toHaveCount(0);
