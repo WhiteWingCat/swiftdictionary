@@ -12,8 +12,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed employment during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了就业；雇用如何影响组织。",
-      "管理人员在规划会议上讨论了就业；雇用。"
+      "报告解释了就业如何影响组织。",
+      "管理人员在规划会议上讨论了就业。"
     ],
     "tip": "Use “employment” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -94,8 +94,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed funding during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了资金；经费如何影响组织。",
-      "管理人员在规划会议上讨论了资金；经费。"
+      "报告解释了资金如何影响组织。",
+      "管理人员在规划会议上讨论了资金。"
     ],
     "tip": "Use “funding” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -176,8 +176,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed leadership during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了领导能力；领导层如何影响组织。",
-      "管理人员在规划会议上讨论了领导能力；领导层。"
+      "报告解释了领导能力如何影响组织。",
+      "管理人员在规划会议上讨论了领导能力。"
     ],
     "tip": "Use “leadership” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -217,8 +217,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed membership during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了会员资格；成员身份如何影响组织。",
-      "管理人员在规划会议上讨论了会员资格；成员身份。"
+      "报告解释了会员资格如何影响组织。",
+      "管理人员在规划会议上讨论了会员资格。"
     ],
     "tip": "Use “membership” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -258,8 +258,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed negotiation during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了谈判；协商如何影响组织。",
-      "管理人员在规划会议上讨论了谈判；协商。"
+      "报告解释了谈判如何影响组织。",
+      "管理人员在规划会议上讨论了谈判。"
     ],
     "tip": "Use “negotiation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -299,8 +299,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed organisation during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了组织；机构如何影响组织。",
-      "管理人员在规划会议上讨论了组织；机构。"
+      "报告解释了组织如何影响组织。",
+      "管理人员在规划会议上讨论了组织。"
     ],
     "tip": "Use “organisation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -352,8 +352,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed partnership during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了合作关系；伙伴关系如何影响组织。",
-      "管理人员在规划会议上讨论了合作关系；伙伴关系。"
+      "报告解释了合作关系如何影响组织。",
+      "管理人员在规划会议上讨论了合作关系。"
     ],
     "tip": "Use “partnership” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -393,8 +393,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed procedure during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了程序；步骤如何影响组织。",
-      "管理人员在规划会议上讨论了程序；步骤。"
+      "报告解释了程序如何影响组织。",
+      "管理人员在规划会议上讨论了程序。"
     ],
     "tip": "Use “procedure” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -434,8 +434,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed recruitment during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了招聘；招募如何影响组织。",
-      "管理人员在规划会议上讨论了招聘；招募。"
+      "报告解释了招聘如何影响组织。",
+      "管理人员在规划会议上讨论了招聘。"
     ],
     "tip": "Use “recruitment” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -475,8 +475,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed responsibility during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了责任；职责如何影响组织。",
-      "管理人员在规划会议上讨论了责任；职责。"
+      "报告解释了责任如何影响组织。",
+      "管理人员在规划会议上讨论了责任。"
     ],
     "tip": "Use “responsibility” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -639,8 +639,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Managers discussed workforce during the planning meeting."
     ],
     "examplesZh": [
-      "报告解释了劳动力；员工队伍如何影响组织。",
-      "管理人员在规划会议上讨论了劳动力；员工队伍。"
+      "报告解释了劳动力如何影响组织。",
+      "管理人员在规划会议上讨论了劳动力。"
     ],
     "tip": "Use “workforce” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -762,8 +762,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of classification and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“分类；归类”这一术语。",
-      "本章解释了“分类；归类”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“分类”这一术语。",
+      "本章解释了“分类”的含义，并展示了它的用法。"
     ],
     "tip": "Use “classification” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -844,8 +844,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of coherence and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“连贯性；条理性”这一术语。",
-      "本章解释了“连贯性；条理性”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“连贯性”这一术语。",
+      "本章解释了“连贯性”的含义，并展示了它的用法。"
     ],
     "tip": "Use “coherence” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -885,8 +885,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of comparison and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“比较；对比”这一术语。",
-      "本章解释了“比较；对比”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“比较”这一术语。",
+      "本章解释了“比较”的含义，并展示了它的用法。"
     ],
     "tip": "Use “comparison” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -926,8 +926,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of competence and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“能力；胜任力”这一术语。",
-      "本章解释了“能力；胜任力”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“能力”这一术语。",
+      "本章解释了“能力”的含义，并展示了它的用法。"
     ],
     "tip": "Use “competence” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -967,8 +967,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of complexity and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“复杂性；复杂程度”这一术语。",
-      "本章解释了“复杂性；复杂程度”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“复杂性”这一术语。",
+      "本章解释了“复杂性”的含义，并展示了它的用法。"
     ],
     "tip": "Use “complexity” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1008,8 +1008,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of confirmation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“确认；证实”这一术语。",
-      "本章解释了“确认；证实”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“确认”这一术语。",
+      "本章解释了“确认”的含义，并展示了它的用法。"
     ],
     "tip": "Use “confirmation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1049,8 +1049,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of consideration and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“考虑；斟酌”这一术语。",
-      "本章解释了“考虑；斟酌”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“考虑”这一术语。",
+      "本章解释了“考虑”的含义，并展示了它的用法。"
     ],
     "tip": "Use “consideration” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1090,8 +1090,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of constraint and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“限制；约束”这一术语。",
-      "本章解释了“限制；约束”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“限制”这一术语。",
+      "本章解释了“限制”的含义，并展示了它的用法。"
     ],
     "tip": "Use “constraint” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1131,8 +1131,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of creativity and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“创造力；创意”这一术语。",
-      "本章解释了“创造力；创意”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“创造力”这一术语。",
+      "本章解释了“创造力”的含义，并展示了它的用法。"
     ],
     "tip": "Use “creativity” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1172,8 +1172,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of description and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“描述；说明”这一术语。",
-      "本章解释了“描述；说明”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“描述”这一术语。",
+      "本章解释了“描述”的含义，并展示了它的用法。"
     ],
     "tip": "Use “description” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1213,8 +1213,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of determination and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“决心；毅力”这一术语。",
-      "本章解释了“决心；毅力”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“决心”这一术语。",
+      "本章解释了“决心”的含义，并展示了它的用法。"
     ],
     "tip": "Use “determination” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1254,8 +1254,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of emphasis and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“强调；重点”这一术语。",
-      "本章解释了“强调；重点”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“强调”这一术语。",
+      "本章解释了“强调”的含义，并展示了它的用法。"
     ],
     "tip": "Use “emphasis” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1295,8 +1295,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of evaluation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“评估；评价”这一术语。",
-      "本章解释了“评估；评价”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“评估”这一术语。",
+      "本章解释了“评估”的含义，并展示了它的用法。"
     ],
     "tip": "Use “evaluation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1336,8 +1336,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of examination and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“检查；考试”这一术语。",
-      "本章解释了“检查；考试”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“检查”这一术语。",
+      "本章解释了“检查”的含义，并展示了它的用法。"
     ],
     "tip": "Use “examination” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1377,8 +1377,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of exception and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“例外；除外情况”这一术语。",
-      "本章解释了“例外；除外情况”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“例外”这一术语。",
+      "本章解释了“例外”的含义，并展示了它的用法。"
     ],
     "tip": "Use “exception” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1418,8 +1418,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of expectation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“预期；期望”这一术语。",
-      "本章解释了“预期；期望”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“预期”这一术语。",
+      "本章解释了“预期”的含义，并展示了它的用法。"
     ],
     "tip": "Use “expectation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1459,8 +1459,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of expertise and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“专门知识；专业技能”这一术语。",
-      "本章解释了“专门知识；专业技能”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“专门知识”这一术语。",
+      "本章解释了“专门知识”的含义，并展示了它的用法。"
     ],
     "tip": "Use “expertise” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1500,8 +1500,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of extent and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“程度；范围”这一术语。",
-      "本章解释了“程度；范围”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“程度”这一术语。",
+      "本章解释了“程度”的含义，并展示了它的用法。"
     ],
     "tip": "Use “extent” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1541,8 +1541,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of foundation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“基础；根基”这一术语。",
-      "本章解释了“基础；根基”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“基础”这一术语。",
+      "本章解释了“基础”的含义，并展示了它的用法。"
     ],
     "tip": "Use “foundation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1582,8 +1582,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of illustration and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“插图；说明示例”这一术语。",
-      "本章解释了“插图；说明示例”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“插图”这一术语。",
+      "本章解释了“插图”的含义，并展示了它的用法。"
     ],
     "tip": "Use “illustration” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1623,8 +1623,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of implication and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“可能的影响；含义”这一术语。",
-      "本章解释了“可能的影响；含义”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“可能的影响”这一术语。",
+      "本章解释了“可能的影响”的含义，并展示了它的用法。"
     ],
     "tip": "Use “implication” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1664,8 +1664,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of impression and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“印象；感觉”这一术语。",
-      "本章解释了“印象；感觉”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“印象”这一术语。",
+      "本章解释了“印象”的含义，并展示了它的用法。"
     ],
     "tip": "Use “impression” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1705,8 +1705,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of indication and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“迹象；表明”这一术语。",
-      "本章解释了“迹象；表明”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“迹象”这一术语。",
+      "本章解释了“迹象”的含义，并展示了它的用法。"
     ],
     "tip": "Use “indication” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1746,8 +1746,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of inference and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“推论；推断”这一术语。",
-      "本章解释了“推论；推断”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“推论”这一术语。",
+      "本章解释了“推论”的含义，并展示了它的用法。"
     ],
     "tip": "Use “inference” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1787,8 +1787,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of innovation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“创新；革新”这一术语。",
-      "本章解释了“创新；革新”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“创新”这一术语。",
+      "本章解释了“创新”的含义，并展示了它的用法。"
     ],
     "tip": "Use “innovation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1828,8 +1828,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of intention and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“意图；打算”这一术语。",
-      "本章解释了“意图；打算”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“意图”这一术语。",
+      "本章解释了“意图”的含义，并展示了它的用法。"
     ],
     "tip": "Use “intention” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1869,8 +1869,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of interaction and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“互动；相互作用”这一术语。",
-      "本章解释了“互动；相互作用”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“互动”这一术语。",
+      "本章解释了“互动”的含义，并展示了它的用法。"
     ],
     "tip": "Use “interaction” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1910,8 +1910,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of investigation and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“调查；研究”这一术语。",
-      "本章解释了“调查；研究”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“调查”这一术语。",
+      "本章解释了“调查”的含义，并展示了它的用法。"
     ],
     "tip": "Use “investigation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -1951,8 +1951,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of judgement and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“判断力；判断”这一术语。",
-      "本章解释了“判断力；判断”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“判断力”这一术语。",
+      "本章解释了“判断力”的含义，并展示了它的用法。"
     ],
     "tip": "Use “judgement” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2004,8 +2004,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of justification and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“理由；正当解释”这一术语。",
-      "本章解释了“理由；正当解释”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“理由”这一术语。",
+      "本章解释了“理由”的含义，并展示了它的用法。"
     ],
     "tip": "Use “justification” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2045,8 +2045,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of logic and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“逻辑；推理”这一术语。",
-      "本章解释了“逻辑；推理”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“逻辑”这一术语。",
+      "本章解释了“逻辑”的含义，并展示了它的用法。"
     ],
     "tip": "Use “logic” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2086,8 +2086,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of measurement and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“测量；尺寸”这一术语。",
-      "本章解释了“测量；尺寸”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“测量”这一术语。",
+      "本章解释了“测量”的含义，并展示了它的用法。"
     ],
     "tip": "Use “measurement” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2127,8 +2127,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of principle and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“原则；原理”这一术语。",
-      "本章解释了“原则；原理”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“原则”这一术语。",
+      "本章解释了“原则”的含义，并展示了它的用法。"
     ],
     "tip": "Use “principle” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2168,8 +2168,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of proof and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“证据；证明”这一术语。",
-      "本章解释了“证据；证明”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“证据”这一术语。",
+      "本章解释了“证据”的含义，并展示了它的用法。"
     ],
     "tip": "Use “proof” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2209,8 +2209,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of proposal and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“提议；建议方案”这一术语。",
-      "本章解释了“提议；建议方案”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“提议”这一术语。",
+      "本章解释了“提议”的含义，并展示了它的用法。"
     ],
     "tip": "Use “proposal” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2250,8 +2250,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of technique and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“技巧；方法”这一术语。",
-      "本章解释了“技巧；方法”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“技巧”这一术语。",
+      "本章解释了“技巧”的含义，并展示了它的用法。"
     ],
     "tip": "Use “technique” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2291,8 +2291,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of theory and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“理论；学说”这一术语。",
-      "本章解释了“理论；学说”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“理论”这一术语。",
+      "本章解释了“理论”的含义，并展示了它的用法。"
     ],
     "tip": "Use “theory” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2332,8 +2332,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of thesis and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“论文；学位论文”这一术语。",
-      "本章解释了“论文；学位论文”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“论文”这一术语。",
+      "本章解释了“论文”的含义，并展示了它的用法。"
     ],
     "tip": "Use “thesis” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2373,8 +2373,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The chapter explains the meaning of trend and shows how it is used."
     ],
     "examplesZh": [
-      "讲师通过一个实际例子介绍了“趋势；趋向”这一术语。",
-      "本章解释了“趋势；趋向”的含义，并展示了它的用法。"
+      "讲师通过一个实际例子介绍了“趋势”这一术语。",
+      "本章解释了“趋势”的含义，并展示了它的用法。"
     ],
     "tip": "Use “trend” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2537,8 +2537,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find cemetery on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关墓地；公墓的详细资料。",
-      "游客出发前可以在当地地图上找到墓地；公墓。"
+      "旅游指南提供了该地区有关墓地的详细资料。",
+      "游客出发前可以在当地地图上找到墓地。"
     ],
     "tip": "Use “cemetery” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2578,8 +2578,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find district on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关地区；区域的详细资料。",
-      "游客出发前可以在当地地图上找到地区；区域。"
+      "旅游指南提供了该地区有关地区的详细资料。",
+      "游客出发前可以在当地地图上找到地区。"
     ],
     "tip": "Use “district” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2619,8 +2619,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find facility on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关设施；设备的详细资料。",
-      "游客出发前可以在当地地图上找到设施；设备。"
+      "旅游指南提供了该地区有关设施的详细资料。",
+      "游客出发前可以在当地地图上找到设施。"
     ],
     "tip": "Use “facility” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2660,8 +2660,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find highway on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关公路；干道的详细资料。",
-      "游客出发前可以在当地地图上找到公路；干道。"
+      "旅游指南提供了该地区有关公路的详细资料。",
+      "游客出发前可以在当地地图上找到公路。"
     ],
     "tip": "Use “highway” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2701,8 +2701,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find intersection on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关交叉路口；交点的详细资料。",
-      "游客出发前可以在当地地图上找到交叉路口；交点。"
+      "旅游指南提供了该地区有关交叉路口的详细资料。",
+      "游客出发前可以在当地地图上找到交叉路口。"
     ],
     "tip": "Use “intersection” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2742,8 +2742,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find landmark on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关地标；标志性建筑的详细资料。",
-      "游客出发前可以在当地地图上找到地标；标志性建筑。"
+      "旅游指南提供了该地区有关地标的详细资料。",
+      "游客出发前可以在当地地图上找到地标。"
     ],
     "tip": "Use “landmark” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2783,8 +2783,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find landscape on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关景观；地貌的详细资料。",
-      "游客出发前可以在当地地图上找到景观；地貌。"
+      "旅游指南提供了该地区有关景观的详细资料。",
+      "游客出发前可以在当地地图上找到景观。"
     ],
     "tip": "Use “landscape” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2824,8 +2824,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find pavement on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关人行道；路面的详细资料。",
-      "游客出发前可以在当地地图上找到人行道；路面。"
+      "旅游指南提供了该地区有关人行道的详细资料。",
+      "游客出发前可以在当地地图上找到人行道。"
     ],
     "tip": "Use “pavement” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2906,8 +2906,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find province on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关省；行政区的详细资料。",
-      "游客出发前可以在当地地图上找到省；行政区。"
+      "旅游指南提供了该地区有关省的详细资料。",
+      "游客出发前可以在当地地图上找到省。"
     ],
     "tip": "Use “province” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2947,8 +2947,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find railway on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关铁路；铁路系统的详细资料。",
-      "游客出发前可以在当地地图上找到铁路；铁路系统。"
+      "旅游指南提供了该地区有关铁路的详细资料。",
+      "游客出发前可以在当地地图上找到铁路。"
     ],
     "tip": "Use “railway” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -2988,8 +2988,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find residence on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关住所；居所的详细资料。",
-      "游客出发前可以在当地地图上找到住所；居所。"
+      "旅游指南提供了该地区有关住所的详细资料。",
+      "游客出发前可以在当地地图上找到住所。"
     ],
     "tip": "Use “residence” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3029,8 +3029,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find route on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关路线；路径的详细资料。",
-      "游客出发前可以在当地地图上找到路线；路径。"
+      "旅游指南提供了该地区有关路线的详细资料。",
+      "游客出发前可以在当地地图上找到路线。"
     ],
     "tip": "Use “route” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3070,8 +3070,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find suburb on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关郊区；城郊的详细资料。",
-      "游客出发前可以在当地地图上找到郊区；城郊。"
+      "旅游指南提供了该地区有关郊区的详细资料。",
+      "游客出发前可以在当地地图上找到郊区。"
     ],
     "tip": "Use “suburb” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3111,8 +3111,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find terminal on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关航站楼；终点站的详细资料。",
-      "游客出发前可以在当地地图上找到航站楼；终点站。"
+      "旅游指南提供了该地区有关航站楼的详细资料。",
+      "游客出发前可以在当地地图上找到航站楼。"
     ],
     "tip": "Use “terminal” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3152,8 +3152,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find territory on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关领土；区域的详细资料。",
-      "游客出发前可以在当地地图上找到领土；区域。"
+      "旅游指南提供了该地区有关领土的详细资料。",
+      "游客出发前可以在当地地图上找到领土。"
     ],
     "tip": "Use “territory” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3234,8 +3234,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "Visitors can find venue on the local map before setting out."
     ],
     "examplesZh": [
-      "旅游指南提供了该地区有关活动场地；会场的详细资料。",
-      "游客出发前可以在当地地图上找到活动场地；会场。"
+      "旅游指南提供了该地区有关活动场地的详细资料。",
+      "游客出发前可以在当地地图上找到活动场地。"
     ],
     "tip": "Use “venue” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3316,8 +3316,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study continent."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关大陆；洲的数据。",
-      "报告解释了科学家研究大陆；洲的原因。"
+      "研究人员在多个地点收集了有关大陆的数据。",
+      "报告解释了科学家研究大陆的原因。"
     ],
     "tip": "Use “continent” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3357,8 +3357,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study current."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关水流；气流；电流的数据。",
-      "报告解释了科学家研究水流；气流；电流的原因。"
+      "研究人员在多个地点收集了有关水流的数据。",
+      "报告解释了科学家研究水流的原因。"
     ],
     "tip": "Use “current” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3398,8 +3398,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study erosion."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关侵蚀；风化的数据。",
-      "报告解释了科学家研究侵蚀；风化的原因。"
+      "研究人员在多个地点收集了有关侵蚀的数据。",
+      "报告解释了科学家研究侵蚀的原因。"
     ],
     "tip": "Use “erosion” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3726,8 +3726,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study nutrient."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关营养素；养分的数据。",
-      "报告解释了科学家研究营养素；养分的原因。"
+      "研究人员在多个地点收集了有关营养素的数据。",
+      "报告解释了科学家研究营养素的原因。"
     ],
     "tip": "Use “nutrient” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3767,8 +3767,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study organism."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关生物；有机体的数据。",
-      "报告解释了科学家研究生物；有机体的原因。"
+      "研究人员在多个地点收集了有关生物的数据。",
+      "报告解释了科学家研究生物的原因。"
     ],
     "tip": "Use “organism” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3849,8 +3849,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study particle."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关粒子；微粒的数据。",
-      "报告解释了科学家研究粒子；微粒的原因。"
+      "研究人员在多个地点收集了有关粒子的数据。",
+      "报告解释了科学家研究粒子的原因。"
     ],
     "tip": "Use “particle” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3890,8 +3890,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study precipitation."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关降水；沉淀的数据。",
-      "报告解释了科学家研究降水；沉淀的原因。"
+      "研究人员在多个地点收集了有关降水的数据。",
+      "报告解释了科学家研究降水的原因。"
     ],
     "tip": "Use “precipitation” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -3931,8 +3931,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study pressure."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关压力；压强的数据。",
-      "报告解释了科学家研究压力；压强的原因。"
+      "研究人员在多个地点收集了有关压力的数据。",
+      "报告解释了科学家研究压力的原因。"
     ],
     "tip": "Use “pressure” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4054,8 +4054,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study species."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关物种；种类的数据。",
-      "报告解释了科学家研究物种；种类的原因。"
+      "研究人员在多个地点收集了有关物种的数据。",
+      "报告解释了科学家研究物种的原因。"
     ],
     "tip": "Use “species” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4136,8 +4136,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study tissue."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关组织；生物组织的数据。",
-      "报告解释了科学家研究组织；生物组织的原因。"
+      "研究人员在多个地点收集了有关组织的数据。",
+      "报告解释了科学家研究组织的原因。"
     ],
     "tip": "Use “tissue” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
@@ -4218,8 +4218,8 @@ window.SWIFT_ENGLISH_U36_BATCH_14 = [
       "The report explains why scientists study wildlife."
     ],
     "examplesZh": [
-      "研究人员在多个地点收集了有关野生动植物；野生生物的数据。",
-      "报告解释了科学家研究野生动植物；野生生物的原因。"
+      "研究人员在多个地点收集了有关野生动植物的数据。",
+      "报告解释了科学家研究野生动植物的原因。"
     ],
     "tip": "Use “wildlife” as a noun in context; note the meaning and typical collocations.",
     "course": "en",
