@@ -131,3 +131,16 @@ test("English-to-English selection does not create duplicate translation lines",
   assert.match(html, /translationLanguage === "ms" \? item\.examplesMs/);
   assert.match(html, /: ""/);
 });
+
+
+test("legacy English translation audit repairs known Malay headword artifacts and supplies paired examples", () => {
+  const fixes = {"ability":"keupayaan; kemampuan","abiotic":"abiotik; bukan hidup","abrogate":"memansuhkan; membatalkan","accretion":"pertambahan beransur-ansur; pengumpulan","accurate":"tepat; jitu","apoptosis":"apoptosis; kematian sel terancang","heuristic":"heuristik; kaedah cuba jaya","lacunary":"tidak lengkap; mempunyai kelompangan","overwhelm":"membebani; mengatasi; menenggelamkan","parsimony":"kesederhanaan; prinsip penjimatan","pleiotropy":"pleiotropi; kesan pelbagai gen","shudder":"menggigil; menggeletar; getaran","transdisciplinary":"rentas disiplin; transdisiplin","measure":"mengukur; ukuran; langkah"};
+  for (const [word, headwordMs] of Object.entries(fixes)) {
+    const entry = entries.find(item => item.word === word);
+    assert.ok(entry, word + " English entry");
+    assert.equal(entry.headwordMs, headwordMs, word + " curated Malay headword");
+    assert.equal(entry.examplesZh?.length, entry.examples.length, word + " Chinese examples");
+    const source = window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[word];
+    assert.ok(source.senses.every(sense => sense.examplesMs?.length === 2), word + " Malay examples");
+  }
+});
