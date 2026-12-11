@@ -20,21 +20,21 @@ test("U3.6 Quiz curriculum maps all 72 permanent English lessons",()=>{
  }
 });
 
-test("English-English initial draft adds two MCQ types without changing the typed baseline",()=>{
+test("English-English expanded draft adds a substantial balanced MCQ bank",()=>{
  assert.equal(enEn.status,"draft");
  assert.equal(enEn.learning_language_code,"en");
  assert.equal(enEn.translation_language_code,"en");
- assert.equal(enEn.questions.length,12);
- assert.deepEqual(enEn.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:6,word_definition:6});
+ assert.equal(enEn.questions.length,61);
+ assert.deepEqual(enEn.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:31,word_definition:30});
  assert.ok(enEn.questions.every(q=>q.options.length===4&&q.answer_language_code!=="ms"));
 });
 
-test("English-Malay initial draft adds fair Malay translation-answer questions",()=>{
+test("English-Malay expanded draft adds lesson-aligned English-answer and Malay translation records",()=>{
  assert.equal(enMs.status,"draft");
  assert.equal(enMs.learning_language_code,"en");
  assert.equal(enMs.translation_language_code,"ms");
- assert.equal(enMs.questions.length,18);
- assert.deepEqual(enMs.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:6,word_definition:6,malay_translation:6});
+ assert.equal(enMs.questions.length,52);
+ assert.deepEqual(enMs.questions.reduce((a,q)=>(a[q.question_type]=(a[q.question_type]||0)+1,a),{}),{knowledge:24,word_definition:22,malay_translation:6});
  const translated=enMs.questions.filter(q=>q.question_type==="malay_translation");
  assert.ok(translated.every(q=>q.answer_language_code==="ms"));
  assert.ok(translated.every(q=>q.options.every(o=>o.learning_text!==o.translation_text)));
