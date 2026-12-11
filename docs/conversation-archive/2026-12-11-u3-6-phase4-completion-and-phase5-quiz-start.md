@@ -1,0 +1,43 @@
+# U3.6 Phase 4 completion and Phase 5 Quiz expansion start
+
+**Date:** 2026-12-11  
+**Phase 4 application branch:** `u3.6-phase2-english-dictionary`  
+**Phase 4 exact verified head:** `059f8f9e778ef6bc7e30f6cb215c5fac115f5d3e`  
+**Phase 5 application branch:** `u3.6-phase5-quiz-expansion`  
+**Phase 5 base:** current `main` at `cdd7111a0ab52dadef4ca6ff2cfc75e135e8b2e4`
+
+## Phase 4 Daily Learning / Lessons closure
+
+- Confirmed content floors: 72 permanent English Lessons (24 Beginner / 24 Intermediate / 24 Advanced), 56 Daily Topics, 50 Daily Applications and 186 Daily Discovery records. Daily Revision remains adaptive.
+- Added rendered UI regression for Daily Topic/Application cards and permanent lesson titles/summaries across English → Simplified Chinese → Malaysian Standard Malay → English.
+- CI runs #263 and #264 exposed fixture and expectation errors. The first fixture did not mock signed-out Supabase state; after correcting the fixture, logs showed the application cards should be checked through their translated titles rather than a translation paragraph that is not rendered for every card. The permanent Lessons test also needed to explicitly select English before taking its baseline because the default preference was Chinese.
+- Exact-head CI [#265](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48749697159) passed: Node/content validation passed and the complete English expansion Chromium browser suite passed **10/10**. The new rendered language-switch tests are included.
+- No Supabase operation/migration, staging preview, PR, main merge, Production deployment or hosting change.
+
+## Phase 5 Quiz expansion started
+
+- Created `u3.6-phase5-quiz-expansion` from current `main` in accordance with the standing rule requiring one focused feature branch per active task. This is not an owner-approved cumulative release-branch exception.
+- Expanded `content/quiz/curriculum-map.en.json` to all **72** U3.6 permanent English lesson IDs with stable topic and objective mappings.
+- Read-only Production Quiz bank audit (no data writes): en→en has 63 approved fill-blank questions; en→ms has 63 approved fill-blank questions; en→zh has 262 approved questions across four types. All pairs cover the three difficulty levels. The first two pairs each require at least 57 additional unique questions to reach the 120-question Phase 5 floor. Preserve en→zh's 262 existing questions unless a specific defect is proven.
+- Added initial draft content:
+  - `content/quiz/questions.en-en.u3-6.draft.json`: 12 new records (6 knowledge, 6 word-definition), covering all three difficulties. Combined with the existing 63 fill-blank records, the pair begins a three-type inventory; 45 further additions are needed to reach 120.
+  - `content/quiz/questions.en-ms.u3-6.draft.json`: 18 new records (6 knowledge, 6 word-definition, 6 Malay translation-answer), covering all three difficulties. Combined with the existing 63 fill-blank records, the pair begins a four-type inventory; 39 further additions are needed to reach 120.
+- Introduced draft validator `scripts/quiz/validate-english-u3-6-expansion.mjs`, focused Node tests `tests/quiz/english-u3-6-expansion.test.mjs`, and a dedicated validation workflow.
+- First draft validation CI #1 found a duplicate relative-clause distractor in the en→en draft. Replaced the duplicate with a distinct subject-verb-agreement distractor. Exact-head draft CI [#2](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48750424619) passed: both packs, all 72 curriculum mappings, difficulty coverage and question-type coverage.
+- Updated `content/quiz/README.md` with current inventory, authoring rules and remaining work.
+- Production schema currently does not permit `malay_translation`. A dedicated additive migration and end-to-end support in authenticated session selection/snapshots, answer redaction/scoring/review and Quiz UI are required before these records can be imported. The Supabase CLI is not installed in the active editing environment; do not bypass the migration workflow or write directly to Production.
+- Full existing Quiz database foundation regression workflow [#5352](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48750424523) was running on the prior Phase 5 head when this archive was written. Run #5351 was cancelled by a subsequent push while still starting; #5352 must be inspected on completion. Avoid repeated pushes while the cancel-in-progress workflow is running.
+
+## Remaining Phase 5 work
+
+1. Complete the existing Quiz database foundation CI and inspect all logs.
+2. Implement the new Malay translation answer type end-to-end using an additive migration created through the proper Supabase CLI migration workflow. Preserve server-only answer keys, snapshots, scoring, same-day no-repeat, resume, allowance and local-date semantics.
+3. Add the remaining 45 en→en and 39 en→ms original questions (57 additional per pair total), balanced across three difficulties and at least three meaningful types per pair; check topic caps, source lesson/objective alignment, plausibility, unique prompts/options, and Malaysian Standard Malay naturalness.
+4. Run local Supabase authenticated RPC tests, browser tests, schema/security checks and exact-head CI. Keep new content draft until release approval. Align eventual content migration with the 72-lesson catalog migration.
+5. No Staging preview, Production migration/write, PR, main merge or deployment until the applicable later release gates and explicit owner authorization.
+
+## Recovery point
+
+- Phase 4 verified at `059f8f9e778ef6bc7e30f6cb215c5fac115f5d3e`.
+- Phase 5 current branch head at archive time: `61539d2efb93b5ade8a870e594e27d24736e7fcc`.
+- Continue Phase 5 on `u3.6-phase5-quiz-expansion`; documentation only remains on `docs/master-development-record`.
