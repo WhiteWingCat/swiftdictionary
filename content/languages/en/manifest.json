@@ -122,8 +122,13 @@
         "data/languages/english-u3-6-lessons-ms-tranche-01.js",
         "data/languages/english-u3-6-lessons-ms-tranche-02.js",
         "data/languages/english-u3-6-lessons-ms-tranche-03.js",
-        "data/english-lessons-u3-6-tranche-04.js"
-      ]
+        "data/languages/english-u3-6-lessons-ms-tranche-04.js"
+      ],
+      "tranche04": {
+        "lessonCount": 15,
+        "fields": ["topic", "title", "summary", "explanation", "practice prompts"],
+        "reviewStatus": "machine-assisted draft; key points/examples/mistakes still source-language; human review pending"
+      }
     },
     "dailyLearning": {
       "files": [
