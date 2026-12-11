@@ -105,6 +105,9 @@
 
 - [U3.6 Phase 2 final English Dictionary tranche 15 implementation](2026-12-11-u3-6-phase2-tranche-15-final-implementation.md) — adds the final 148 unique English headwords, reaches 2,270 total headwords, completes Chinese/Malay translation overlays and records passing validators, 11 Node tests and 6 Chromium browser regressions.
 
+- [U3.6 Games English expansion — Flashcards and EducationTile batch 01](2026-12-11-u3-6-games-expansion-batch-01.md) — adds 36 English phrase drafts, 12 UK/US EducationTile questions per en→en/en→ms pair, fixes duplicate Flashcard cue/answer eligibility, records mode pool counts and exact-head CI #48765641961 (18/18 tests passed).
+
+
 ## 2026-12-06
 
 - [U3.4 Dictionary and Lessons follow-up — inline filters and numeric allowance](2026-12-06-u3-4-dictionary-lessons-inline-filters-and-allowance.md) — restores inline desktop Dictionary pills, a non-scrolling mobile filter sheet, exact English/Malay/Chinese pill sets, plain numeric allowance styling, Lessons CSS p15 cache invalidation and verified Phase 2/3 browser plus Pages preview checks.

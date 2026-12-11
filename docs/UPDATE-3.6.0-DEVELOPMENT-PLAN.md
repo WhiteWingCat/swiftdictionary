@@ -334,3 +334,14 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - This closes the final English dictionary expansion tranche for the 2,000+ target. Wider U3.6 work remains: retained-catalogue translation-example completeness, British/American variety audit, permanent Lessons alignment, Daily Learning expansion, Quiz/Games content and later phase acceptance gates.
 - No PR, Staging preview, Supabase operation/migration, main merge, Production change or deployment.
 - See [final tranche 15 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-15-final-implementation.md).
+
+
+## 2026-12-11 — Games English expansion batch 01 checkpoint
+
+The first evidence-led Flashcards / EducationTile batch is recorded in [the Games expansion archive](conversation-archive/2026-12-11-u3-6-games-expansion-batch-01.md).
+
+- Flashcards: reconstructed the round-pool eligibility function to require unique normalized displayed cues and unique correct answer values after sentence blanking, while preserving the four-choice minimum and the reviewed Malay Sentence Recall gate. Current-main 1,341-card English baseline eligibility: en→en 1,339/1,339/1,333; en→zh 1,329/1,339/1,333; en→ms 1,339/1,339/43 (Word/Definition/Sentence). Recalculate after the separate Phase 2 dictionary branch is integrated.
+- Authored 36 AI-assisted multiword-expression drafts with Chinese and Malay support. Cross-checked against the 954 additional Phase 2 English headwords; zero phrase/headword collisions. Malay examples remain pending human review and ineligible for Malay Sentence Recall. No runtime import.
+- EducationTile: audited approved migration payloads at 240 per English pair, 60 per Q/T/L/B type and 80 per difficulty; no within-pair duplicate IDs/prompts. Added 12 targeted UK/US variant drafts each for en→en and en→ms; no en→zh additions without an evidenced gap. Existing approved content was not changed.
+- Exact-head CI #48765641961 passed both validators, syntax checks and 18/18 focused Node tests. Browser/device, accessibility, performance and full Phase 6 integration regression remain Not Run.
+- No PR, Staging preview, database operation/migration, Production change, main merge or deployment. Draft content remains pending review and the Phase 7 Staging gate has not been entered.
