@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "u3.6.0-phase3-l1",
+  "contentVersion": "u3.6.0-phase3-l2",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
@@ -55,9 +55,10 @@
       "files": [
         "data/languages/english-lessons.js",
         "data/english-lessons-expansion.js",
-        "data/english-lessons-u3-6-tranche-01.js"
+        "data/english-lessons-u3-6-tranche-01.js",
+        "data/english-lessons-u3-6-tranche-02.js"
       ],
-      "permanentLessonCount": 24,
+      "permanentLessonCount": 28,
       "translationFile": "data/languages/english-lessons.js",
       "malaySupportTranslations": {
         "file": "data/languages/malay-lesson-translations.js",
@@ -83,10 +84,26 @@
             "practice options"
           ],
           "reviewStatus": "machine-assisted draft; human review pending"
+        },
+        "tranche02": {
+          "lessonCount": 4,
+          "fields": [
+            "topic",
+            "title",
+            "summary",
+            "explanation",
+            "points",
+            "examples",
+            "mistakes",
+            "practice prompts",
+            "practice options"
+          ],
+          "reviewStatus": "machine-assisted draft; human review pending"
         }
       },
       "additionalTranslationFiles": [
-        "data/languages/english-u3-6-lessons-ms-tranche-01.js"
+        "data/languages/english-u3-6-lessons-ms-tranche-01.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-02.js"
       ]
     },
     "dailyLearning": {
