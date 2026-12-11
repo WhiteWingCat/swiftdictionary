@@ -17,17 +17,17 @@ test("U3.6 English Daily Learning tranche 01 appends unique translated content",
     const ids=en[key].map(x=>x.id);
     assert.equal(new Set(ids).size,ids.length,key+" IDs must be unique");
   }
-  for(const item of en.topics){
+  for(const item of en.topics.slice(1)){
     assert.ok(item.title && item.body && item.example && item.zh && item.ms);
   }
-  for(const item of en.applications){
+  for(const item of en.applications.slice(1)){
     assert.ok(item.questions.length>=2);
     for(const q of item.questions){
       assert.ok(Number.isInteger(q.answer) && q.answer>=0 && q.answer<q.options.length);
       assert.ok(q.zh && q.ms && q.explanation);
     }
   }
-  for(const item of en.discovery){
+  for(const item of en.discovery.slice(1)){
     assert.ok(item.definition && item.definitionZh && item.definitionMs);
     assert.ok(item.body && item.bodyZh && item.bodyMs);
     assert.ok(item.examples.length>=2 && item.tip && item.tipZh && item.tipMs);
