@@ -1,4 +1,5 @@
-name: U3.6 English Dictionary validation
+name: U3.6 English Dictionary, Lessons and Daily Learning validation
+# Keep the English content, translated Lessons and Daily Learning tranche tests in one focused gate.
 
 on:
   push:
