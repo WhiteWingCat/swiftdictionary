@@ -729,11 +729,11 @@
         if(mode==="word")return w.word||"";
         if(mode==="definition")return w.definitionCueZh||w.definitionZh||"";
         if(mode==="translation")return translationFor(w);
-        if(mode==="sentence")return blankAllOccurrences((w.examples||[])[0]||"",w.word,true);
+        if(mode==="sentence"){const sentence=(w.examples||[])[0]||"";return sentence?blankAllOccurrences(sentence,w.word,true):"";}
       }
       if(mode==="word")return w.word||"";
       if(mode==="definition")return w.definition||"";
-      if(mode==="sentence")return blankAllOccurrences((w.examples||[])[0]||"",w.word,false);
+      if(mode==="sentence"){const sentence=(w.examples||[])[0]||"";return sentence?blankAllOccurrences(sentence,w.word,false):"";}
       return "";
     };
     const answerFor=(w,mode)=>chinese&&mode==="word"?w.pinyin||"":mode==="word"&&!chinese?translationFor(w):w.word||"";

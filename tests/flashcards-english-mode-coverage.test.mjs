@@ -11,7 +11,7 @@ const extractFunction=(name,nextName)=>{
  return flashSource.slice(start,end);
 };
 const blankFunction=extractFunction("blankAllOccurrences","buildRoundPools");
-const poolFunction=extractFunction("buildRoundPools","nextRound");
+const poolFunction=extractFunction("buildRoundPools","makeRound");
 const questionKey=card=>String(card.word||card.dictionary_word||card.front_text||"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase("en");
 const cardKey=card=>"dict:en:"+String(card.word||"").toLocaleLowerCase("en");
 const createBuilder=({learningLanguage="en",translationLanguage="en",mode="definition"}={})=>{
@@ -21,7 +21,7 @@ const createBuilder=({learningLanguage="en",translationLanguage="en",mode="defin
   translationFor:card=>translationLanguage==="zh"?card.definitionZh||"":translationLanguage==="ms"?card.definitionMs||"":card.definition||""
  };
  vm.createContext(context);
- vm.runInContext(blankFunction+"\\nwindow.__blankAllOccurrences=blankAllOccurrences;",context);
+ vm.runInContext(blankFunction+"\nwindow.__blankAllOccurrences=blankAllOccurrences;",context);
  context.blankAllOccurrences=context.window.__blankAllOccurrences;
  const build=vm.runInContext("("+poolFunction+")",context);
  return {build,context};
@@ -52,8 +52,9 @@ test("English Recall excludes duplicate prompt cues and duplicate answer values"
 
 test("Malay Sentence Recall still requires a reviewed translated example",()=>{
  const {build}=createBuilder({translationLanguage:"ms",mode:"sentence"});
- const pool=build(synthetic).pools[0];
- assert.deepEqual(pool.candidates.map(card=>card.word).sort(),["alpha","delta","gamma"]);
+ const reviewedDeck=synthetic.map((card,index)=>({...card,examples:["The "+card.word+" item has marker "+index+"."]}));
+ const pool=build(reviewedDeck).pools[0];
+ assert.deepEqual(pool.candidates.map(card=>card.word).sort(),["alpha","beta","delta","gamma"]);
  assert.equal(pool.candidates.some(card=>card.word==="epsilon"),false);
 });
 

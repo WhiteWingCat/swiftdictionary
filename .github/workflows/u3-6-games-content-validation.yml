@@ -29,6 +29,10 @@ on:
       - "tests/educationtile-english-u3-6.test.mjs"
       - "content/flashcards/README.md"
       - "content/educationtile/README.md"
+      - "flashcards.js"
+      - "tests/flashcards-english-mode-coverage.test.mjs"
+      - "tests/flashcard-malay-support-coverage.test.mjs"
+      - "tests/flashcards-chinese-mode-coverage.test.mjs"
 
 permissions:
   contents: read
