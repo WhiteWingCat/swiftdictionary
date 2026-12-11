@@ -17,6 +17,7 @@ on:
       - feature/update-3.1-phase-3-lessons
       - feature/update-3.1-phase-4-quiz
       - u3.4-development
+      - u3.6-phase5-quiz-expansion
       - feature/update-3.1-phase-5-content
     paths:
       - "supabase/config.toml"
