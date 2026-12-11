@@ -13,7 +13,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "u3.6.0-phase4-dl3",
+    en: "u3.6.0-phase4-dl4",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
@@ -87,7 +87,8 @@
     dailyLearning: Object.freeze({
       en: Object.freeze(["data/english-daily-learning-u3-6-tranche-01.js?v=3.6.0-dl1",
         "data/english-daily-learning-u3-6-tranche-02.js?v=3.6.0-dl2",
-        "data/english-daily-learning-u3-6-tranche-03.js?v=3.6.0-dl3"]),
+        "data/english-daily-learning-u3-6-tranche-03.js?v=3.6.0-dl3",
+        "data/english-daily-learning-u3-6-tranche-04.js?v=3.6.0-dl4"]),
       zh: Object.freeze(["data/chinese-daily-learning.js?v=3.2.0-p1"]),
       ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1"])
     }),
