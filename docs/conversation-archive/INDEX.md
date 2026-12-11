@@ -85,6 +85,8 @@
 - [U3.4 Dictionary dropdown and Lessons shape correction](2026-12-07-u3-4-dictionary-dropdown-and-lessons-shape-correction.md) — fixes filter dropdown clipping with viewport positioning, removes duplicate intro button and action-row backing box, reshapes Daily Learning tabs/panel, spaces activity footer actions, restores one lesson per row and adds Lessons text shadows; Phase 3 14/14 and Phase 2 21/21 plus 7/7 passed.
 
 ## 2026-12-11
+- `2026-12-11-u3-6-phase3-tranche04-progress.md` — 15 further English Lessons, 47/72 catalogue status, code changes and explicit translation/content verification gaps.
+
 
 - [U3.6 Phase 2 final English Dictionary tranche 15 implementation](2026-12-11-u3-6-phase2-tranche-15-final-implementation.md) — adds the final 148 unique English headwords, reaches 2,270 total headwords, completes Chinese/Malay translation overlays and records passing validators, 11 Node tests and 6 Chromium browser regressions.
 
