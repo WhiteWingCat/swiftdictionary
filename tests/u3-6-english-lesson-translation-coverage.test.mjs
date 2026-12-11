@@ -15,6 +15,7 @@ const files = [
 ];
 const supportFiles = [
   "data/languages/malay-lesson-translations.js",
+  "data/languages/english-lessons-ms-legacy-detail.js",
   "data/languages/english-lessons-ms-expansion.js",
   "data/languages/english-u3-6-lessons-ms-tranche-01.js",
   "data/languages/english-u3-6-lessons-ms-tranche-02.js",
@@ -55,6 +56,19 @@ test("all 72 permanent English lessons have Chinese and Malay lesson/practice tr
     for (const field of ["topic", "title", "summary", "explanation"]) {
       assert.ok(typeof zhRecord[field] === "string" && zhRecord[field].trim(), lesson.id + " Chinese " + field);
       assert.ok(typeof msRecord[field] === "string" && msRecord[field].trim(), lesson.id + " Malay " + field);
+    }
+    for (const field of ["points", "mistakes"]) {
+      assert.ok(Array.isArray(zhRecord[field]), lesson.id + " Chinese " + field);
+      assert.ok(Array.isArray(msRecord[field]), lesson.id + " Malay " + field);
+      assert.equal(zhRecord[field].length, lesson[field].length, lesson.id + " Chinese " + field + " count");
+      assert.equal(msRecord[field].length, lesson[field].length, lesson.id + " Malay " + field + " count");
+    }
+    if (lesson.breakdown) {
+      for (const [language, translated] of [["Chinese", zhRecord.breakdown], ["Malay", msRecord.breakdown]]) {
+        assert.ok(translated?.title && translated?.intro, lesson.id + " " + language + " breakdown heading");
+        assert.equal(translated.parts?.length, lesson.breakdown.parts?.length, lesson.id + " " + language + " breakdown parts");
+        assert.ok(translated.parts.every(part => part.label?.trim()), lesson.id + " " + language + " breakdown labels");
+      }
     }
 
     const zhPractice = zhRecord.practices;
