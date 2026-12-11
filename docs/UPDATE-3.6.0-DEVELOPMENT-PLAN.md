@@ -278,3 +278,11 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - **1,302 legacy entries remain** without Malay/Chinese example translations. Wider headword/definition quality audit remains open. No PR/preview, database operation, migration, merge or deployment.
 - See [legacy translation audit archive](conversation-archive/2026-12-11-u3-6-legacy-translation-audit.md).
 
+
+
+## 2026-12-11 tranche 11 candidate recovery checkpoint
+
+- Reconciled the original candidate inventory against the current 1,741-word runtime catalogue. All 154 previously marked remaining candidates are already present; the old remaining count is stale and must not be used as a source queue.
+- Added a separate 157-word editorial candidate inventory on the feature branch, spanning everyday communication, work/society, learning/ideas, places/travel, nature/science, and technology/media. Candidates are not runtime records and do not change the verified dictionary count.
+- The next tranche must author complete English/Chinese/Malay records and pass the existing uniqueness, translation, loader, provenance, Node and browser gates before updating the count. Current verified runtime total remains 1,741; 259 are needed to reach 2,000.
+- See [tranche 11 candidate inventory archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-11-candidate-inventory.md).
