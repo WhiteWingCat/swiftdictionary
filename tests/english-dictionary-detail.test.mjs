@@ -21,6 +21,9 @@ test("English verb forms distinguish -ing participles from future constructions"
   assert.equal(detail.verbForms("analyze")[4][1],"analyzing");
   assert.equal(detail.verbForms("go")[2][1],"went");
   assert.equal(detail.verbForms("go")[3][1],"gone");
+  assert.equal(detail.verbForms("take off")[1][1],"takes off");
+  assert.equal(detail.verbForms("take off")[2][1],"took off");
+  assert.equal(detail.verbForms("take off")[4][1],"taking off");
   assert.equal(detail.verbForms("travel")[4][1],"traveling (US) / travelling (UK)");
   assert.equal(detail.verbForms("stop")[2][1],"stopped");
   assert.equal(detail.verbForms("stop")[4][1],"stopping");
