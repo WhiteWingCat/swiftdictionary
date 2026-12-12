@@ -7,7 +7,9 @@ on:
     paths:
       - "index.html"
       - "dashboard.js"
-      - "dictionary.js"
+      - "js/core/dictionary-search-index.js"
+      - "js/core/dictionary-translation-overlay.js"
+      - "js/languages/malay-dictionary-detail.js"
       - "lessons.js"
       - "quiz.js"
       - "games.js"
@@ -64,7 +66,9 @@ jobs:
       - name: Check affected runtime JavaScript
         run: |
           node --check dashboard.js
-          node --check dictionary.js
+          node --check js/core/dictionary-search-index.js
+          node --check js/core/dictionary-translation-overlay.js
+          node --check js/languages/malay-dictionary-detail.js
           node --check lessons.js
           node --check quiz.js
           node --check games.js
