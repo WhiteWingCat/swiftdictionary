@@ -1,0 +1,1010 @@
+/* U3.6 morphology-led tranche 16 English-to-Malay translation overlay. AI-assisted Malaysian Standard Malay drafts; review pending. */
+(() => { window.SWIFT_DICTIONARY_MS_TRANSLATIONS ||= {schemaVersion:1,targetLanguage:"ms",status:"machine_assisted_draft",reviewerId:null,provenance:"U3.6 AI-assisted Malaysian Standard Malay translation draft; language review pending.",languages:{}}; const root=window.SWIFT_DICTIONARY_MS_TRANSLATIONS; root.languages ||= {}; root.languages.en ||= {}; Object.assign(root.languages.en,{
+  "helpfulness": {
+    "entryId": "u36.en.dictionary.helpfulness",
+    "headwordMs": "乐于助人的态度",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.helpfulness.sense.1",
+        "definitionMs": "the quality of being willing and able to help others",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "她乐于助人的态度让新生感到受欢迎。",
+          "团队感谢他在项目期间给予的帮助。"
+        ]
+      }
+    ]
+  },
+  "helpless": {
+    "entryId": "u36.en.dictionary.helpless",
+    "headwordMs": "无助的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.helpless.sense.1",
+        "definitionMs": "unable to act or manage a situation without help",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "迷路的孩子身边没有成年人时感到无助。",
+          "暴风雨期间停电，居民感到无能为力。"
+        ]
+      }
+    ]
+  },
+  "unhelpful": {
+    "entryId": "u36.en.dictionary.unhelpful",
+    "headwordMs": "没有帮助的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unhelpful.sense.1",
+        "definitionMs": "not giving useful help or making a situation easier",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "含糊的说明对首次使用者没有帮助。",
+          "团队解决问题时，互相责怪并无帮助。"
+        ]
+      }
+    ]
+  },
+  "helplessness": {
+    "entryId": "u36.en.dictionary.helplessness",
+    "headwordMs": "無助感",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.helplessness.sense.1",
+        "definitionMs": "the feeling or condition of being unable to do anything to improve a situation",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "她描述了等待消息时感受到的无助。",
+          "清晰的信息可以减轻一个人的无助感。"
+        ]
+      }
+    ]
+  },
+  "unkind": {
+    "entryId": "u36.en.dictionary.unkind",
+    "headwordMs": "不友善的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unkind.sense.1",
+        "definitionMs": "not considerate or caring toward another person",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "嘲笑他的错误是不友善的。",
+          "一句刻薄的话可能让人记住很多年。"
+        ]
+      }
+    ]
+  },
+  "unkindness": {
+    "entryId": "u36.en.dictionary.unkindness",
+    "headwordMs": "不友善的行为",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unkindness.sense.1",
+        "definitionMs": "behaviour that is not considerate or caring",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "她为自己先前言论中的不友善道歉。",
+          "小小的不友善行为也会破坏朋友之间的信任。"
+        ]
+      }
+    ]
+  },
+  "careless": {
+    "entryId": "u36.en.dictionary.careless",
+    "headwordMs": "粗心的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.careless.sense.1",
+        "definitionMs": "not giving enough attention to avoid mistakes or harm",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "粗心的司机可能会危及其他道路使用者。",
+          "一个粗心的错误改变了计算结果。"
+        ]
+      }
+    ]
+  },
+  "carelessness": {
+    "entryId": "u36.en.dictionary.carelessness",
+    "headwordMs": "粗心；疏忽",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.carelessness.sense.1",
+        "definitionMs": "a lack of attention or sufficient care",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这起事故是由粗心造成的，而不是天气恶劣。",
+          "不谨慎地处理密码可能会危及账户安全。"
+        ]
+      }
+    ]
+  },
+  "carelessly": {
+    "entryId": "u36.en.dictionary.carelessly",
+    "headwordMs": "粗心地",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.carelessly.sense.1",
+        "definitionMs": "without enough attention or care",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "他粗心地让前门没有上锁。",
+          "玻璃杯被不小心放在桌边。"
+        ]
+      }
+    ]
+  },
+  "reusable": {
+    "entryId": "u36.en.dictionary.reusable",
+    "headwordMs": "可重复使用的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.reusable.sense.1",
+        "definitionMs": "designed to be used more than once",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "带上可重复使用的水瓶，不必购买新的塑料瓶。",
+          "商店在收银处附近出售可重复使用的袋子。"
+        ]
+      }
+    ]
+  },
+  "reuse": {
+    "entryId": "u36.en.dictionary.reuse",
+    "headwordMs": "重复使用",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.reuse.sense.1",
+        "definitionMs": "to use something again, often for a different purpose",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "你可以重复使用这个玻璃罐来存放干粮。",
+          "学校鼓励学生尽可能重复使用纸张。"
+        ]
+      }
+    ]
+  },
+  "unusable": {
+    "entryId": "u36.en.dictionary.unusable",
+    "headwordMs": "无法使用的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unusable.sense.1",
+        "definitionMs": "not able to be used for its intended purpose",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "损坏的电缆使显示器无法使用。",
+          "没有有效密码，账户便无法使用。"
+        ]
+      }
+    ]
+  },
+  "usefulness": {
+    "entryId": "u36.en.dictionary.usefulness",
+    "headwordMs": "实用性",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.usefulness.sense.1",
+        "definitionMs": "the quality of being practical or helpful for a purpose",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这份指南的实用性在第一周就变得明显。",
+          "我们测试这个工具，以评估它对初学者的实用性。"
+        ]
+      }
+    ]
+  },
+  "useless": {
+    "entryId": "u36.en.dictionary.useless",
+    "headwordMs": "无用的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.useless.sense.1",
+        "definitionMs": "not useful or effective for the purpose needed",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "没有街道名称的地图对访客几乎没有用处。",
+          "损坏的钥匙无法用来打开柜子。"
+        ]
+      }
+    ]
+  },
+  "readable": {
+    "entryId": "u36.en.dictionary.readable",
+    "headwordMs": "易读的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.readable.sense.1",
+        "definitionMs": "clear and easy to read or understand",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "说明应使用易读的字体大小。",
+          "即使是刚接触该主题的人，也能读懂这份报告。"
+        ]
+      }
+    ]
+  },
+  "readability": {
+    "entryId": "u36.en.dictionary.readability",
+    "headwordMs": "可读性",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.readability.sense.1",
+        "definitionMs": "the quality of being easy to read and understand",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "简短的段落可以提高文章的可读性。",
+          "编辑在发布前检查了页面的可读性。"
+        ]
+      }
+    ]
+  },
+  "unreadable": {
+    "entryId": "u36.en.dictionary.unreadable",
+    "headwordMs": "难以阅读的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unreadable.sense.1",
+        "definitionMs": "too difficult to read or understand clearly",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "褪色的标签几乎无法辨认。",
+          "字体太小的文字在手机上会难以阅读。"
+        ]
+      }
+    ]
+  },
+  "enjoyment": {
+    "entryId": "u36.en.dictionary.enjoyment",
+    "headwordMs": "乐趣；享受",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.enjoyment.sense.1",
+        "definitionMs": "the pleasure someone gets from an activity or experience",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这门课程兼顾学习和乐趣。",
+          "她从绘画风景中获得很大的乐趣。"
+        ]
+      }
+    ]
+  },
+  "enjoyable": {
+    "entryId": "u36.en.dictionary.enjoyable",
+    "headwordMs": "令人愉快的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.enjoyable.sense.1",
+        "definitionMs": "pleasant and giving a feeling of enjoyment",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "尽管下雨，这次导览仍然很愉快。",
+          "与互相支持的团队合作会让体验更加愉快。"
+        ]
+      }
+    ]
+  },
+  "affordability": {
+    "entryId": "u36.en.dictionary.affordability",
+    "headwordMs": "可负担性",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.affordability.sense.1",
+        "definitionMs": "the quality of being reasonably priced and within people's budgets",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这座城市正在研究年轻家庭的住房可负担性。",
+          "选择长期服务时，价格是否负担得起十分重要。"
+        ]
+      }
+    ]
+  },
+  "unaffordable": {
+    "entryId": "u36.en.dictionary.unaffordable",
+    "headwordMs": "负担不起的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unaffordable.sense.1",
+        "definitionMs": "too expensive for someone to pay without difficulty",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这笔月费对许多学生来说负担不起。",
+          "租金变得无法负担后，他们开始寻找更实惠的住房。"
+        ]
+      }
+    ]
+  },
+  "washable": {
+    "entryId": "u36.en.dictionary.washable",
+    "headwordMs": "可清洗的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.washable.sense.1",
+        "definitionMs": "able to be washed without being damaged",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "为儿童卧室选择可清洗的油漆。",
+          "标签说明这种布料可以用低温水清洗。"
+        ]
+      }
+    ]
+  },
+  "waterproof": {
+    "entryId": "u36.en.dictionary.waterproof",
+    "headwordMs": "防水的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.waterproof.sense.1",
+        "definitionMs": "not allowing water to pass through or cause damage",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "在泳池附近时，请把手机放进防水保护套。",
+          "这件外套既防水，又足够轻便，方便收纳。"
+        ]
+      }
+    ]
+  },
+  "predictable": {
+    "entryId": "u36.en.dictionary.predictable",
+    "headwordMs": "可预测的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.predictable.sense.1",
+        "definitionMs": "able to be expected because it follows a familiar pattern",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "工作日早晨的巴士服务很稳定，容易预料。",
+          "可预测的日常安排能让孩子更有安全感。"
+        ]
+      }
+    ]
+  },
+  "unpredictable": {
+    "entryId": "u36.en.dictionary.unpredictable",
+    "headwordMs": "不可预测的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unpredictable.sense.1",
+        "definitionMs": "likely to change in a way that cannot be known in advance",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "即使在夏天，山区天气也可能难以预测。",
+          "公告发布后，市场变得难以预料。"
+        ]
+      }
+    ]
+  },
+  "predictability": {
+    "entryId": "u36.en.dictionary.predictability",
+    "headwordMs": "可预测性",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.predictability.sense.1",
+        "definitionMs": "the quality of being able to be expected or forecast",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "时间表的可预测性有助于员工安排轮班。",
+          "研究人员测量了这种季节性模式的可预测性。"
+        ]
+      }
+    ]
+  },
+  "dependence": {
+    "entryId": "u36.en.dictionary.dependence",
+    "headwordMs": "依赖",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.dependence.sense.1",
+        "definitionMs": "the state of needing or relying on someone or something",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这个项目减少了对纸本记录的依赖。",
+          "过度依赖单一供应商可能带来风险。"
+        ]
+      }
+    ]
+  },
+  "dependent": {
+    "entryId": "u36.en.dictionary.dependent",
+    "headwordMs": "依赖的；取决于",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.dependent.sense.1",
+        "definitionMs": "needing or relying on someone or something for support",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "最终费用取决于所用材料的数量。",
+          "幼苗依赖定期浇水才能生长。"
+        ]
+      }
+    ]
+  },
+  "independence": {
+    "entryId": "u36.en.dictionary.independence",
+    "headwordMs": "独立",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.independence.sense.1",
+        "definitionMs": "the ability or state of managing without relying on others",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "离家生活帮助她培养独立能力。",
+          "该机构重视学术自主性。"
+        ]
+      }
+    ]
+  },
+  "independently": {
+    "entryId": "u36.en.dictionary.independently",
+    "headwordMs": "独立地",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.independently.sense.1",
+        "definitionMs": "without needing help or control from another person or group",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "学生独立完成了研究。",
+          "这台设备可以独立运行数小时。"
+        ]
+      }
+    ]
+  },
+  "unreliable": {
+    "entryId": "u36.en.dictionary.unreliable",
+    "headwordMs": "不可靠的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unreliable.sense.1",
+        "definitionMs": "not able to be trusted to work well or behave consistently",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "不稳定的网络连接可能会中断线上课程。",
+          "这份报告使用了不可靠的信息来源。"
+        ]
+      }
+    ]
+  },
+  "reliably": {
+    "entryId": "u36.en.dictionary.reliably",
+    "headwordMs": "可靠地",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.reliably.sense.1",
+        "definitionMs": "in a way that can be trusted to work or happen consistently",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "备份系统每晚都会可靠地储存文件。",
+          "这种方法能可靠地识别常见拼写错误。"
+        ]
+      }
+    ]
+  },
+  "unreliability": {
+    "entryId": "u36.en.dictionary.unreliability",
+    "headwordMs": "不可靠性",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unreliability.sense.1",
+        "definitionMs": "the quality of not being dependable or consistent",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "旧设备的不可靠性延误了工作。",
+          "顾客投诉这项服务不可靠。"
+        ]
+      }
+    ]
+  },
+  "inaccessible": {
+    "entryId": "u36.en.dictionary.inaccessible",
+    "headwordMs": "无法进入的；难以使用的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inaccessible.sense.1",
+        "definitionMs": "difficult or impossible to reach, enter or use",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "大雪期间，这个山村会变得难以到达。",
+          "某些残障用户无法访问该网站。"
+        ]
+      }
+    ]
+  },
+  "accessibility": {
+    "entryId": "u36.en.dictionary.accessibility",
+    "headwordMs": "无障碍程度；易用性",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.accessibility.sense.1",
+        "definitionMs": "the quality of being easy for people to reach, enter or use",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "重新设计提高了网站的无障碍程度。",
+          "无障碍功能可以让公共服务更容易使用。"
+        ]
+      }
+    ]
+  },
+  "inaccessibility": {
+    "entryId": "u36.en.dictionary.inaccessibility",
+    "headwordMs": "难以进入；无法使用的状态",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inaccessibility.sense.1",
+        "definitionMs": "the state of being difficult or impossible to reach or use",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "建筑物难以进入，给访客带来不便。",
+          "团队正努力减少线上信息难以获取的问题。"
+        ]
+      }
+    ]
+  },
+  "availability": {
+    "entryId": "u36.en.dictionary.availability",
+    "headwordMs": "可用性；供应情况",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.availability.sense.1",
+        "definitionMs": "the state of being ready to be used, obtained or accessed",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "预订前请先确认会议室是否可用。",
+          "该应用会显示附近服务的供应情况。"
+        ]
+      }
+    ]
+  },
+  "unavailable": {
+    "entryId": "u36.en.dictionary.unavailable",
+    "headwordMs": "无法使用的；无法获得的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unavailable.sense.1",
+        "definitionMs": "not able to be obtained, used or reached at a particular time",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "医生今天下午无法接诊。",
+          "部分功能在没有网络连接时无法使用。"
+        ]
+      }
+    ]
+  },
+  "unavailability": {
+    "entryId": "u36.en.dictionary.unavailability",
+    "headwordMs": "无法使用；无法获得",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unavailability.sense.1",
+        "definitionMs": "the state of not being available for use or access",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "服务暂时无法使用的消息已在网上公布。",
+          "对于预订系统暂时无法使用，我们深表歉意。"
+        ]
+      }
+    ]
+  },
+  "hopeful": {
+    "entryId": "u36.en.dictionary.hopeful",
+    "headwordMs": "充满希望的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.hopeful.sense.1",
+        "definitionMs": "feeling or showing belief that something good may happen",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "第一轮结果公布后，团队仍然充满希望。",
+          "面试结束时，她露出充满期待的微笑。"
+        ]
+      }
+    ]
+  },
+  "hopeless": {
+    "entryId": "u36.en.dictionary.hopeless",
+    "headwordMs": "毫无希望的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.hopeless.sense.1",
+        "definitionMs": "having no reasonable chance of success or improvement",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "援助到来之前，情况似乎毫无希望。",
+          "几次尝试失败后，他感到很绝望。"
+        ]
+      }
+    ]
+  },
+  "hopelessness": {
+    "entryId": "u36.en.dictionary.hopelessness",
+    "headwordMs": "绝望感",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.hopelessness.sense.1",
+        "definitionMs": "a feeling that nothing can improve or succeed",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "与信任的朋友交谈帮助她减轻绝望感。",
+          "这个故事描述了角色如何走出绝望。"
+        ]
+      }
+    ]
+  },
+  "meaningless": {
+    "entryId": "u36.en.dictionary.meaningless",
+    "headwordMs": "没有意义的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.meaningless.sense.1",
+        "definitionMs": "having no clear purpose, importance or meaning",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "没有正确的背景，这些数字就没有意义。",
+          "如果行为始终没有改变，道歉可能显得毫无意义。"
+        ]
+      }
+    ]
+  },
+  "meaningfully": {
+    "entryId": "u36.en.dictionary.meaningfully",
+    "headwordMs": "有意义地",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.meaningfully.sense.1",
+        "definitionMs": "in a way that has purpose, importance or clear meaning",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "学生为讨论作出了有意义的贡献。",
+          "这些改动实质上改善了用户体验。"
+        ]
+      }
+    ]
+  },
+  "meaninglessness": {
+    "entryId": "u36.en.dictionary.meaninglessness",
+    "headwordMs": "无意义",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.meaninglessness.sense.1",
+        "definitionMs": "the quality or state of having no purpose or meaning",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这首诗探讨了无休止日常所带来的无意义感。",
+          "目标被取消后，他开始质疑这项任务是否还有意义。"
+        ]
+      }
+    ]
+  },
+  "unsuccessful": {
+    "entryId": "u36.en.dictionary.unsuccessful",
+    "headwordMs": "不成功的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unsuccessful.sense.1",
+        "definitionMs": "not achieving the result that was intended or hoped for",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "他们第一次尝试没有成功，但后来再次尝试。",
+          "搜索不成功，并不一定代表资料不存在。"
+        ]
+      }
+    ]
+  },
+  "unsuccessfully": {
+    "entryId": "u36.en.dictionary.unsuccessfully",
+    "headwordMs": "未能成功地",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unsuccessfully.sense.1",
+        "definitionMs": "without achieving the result that was intended",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "她去年申请该职位，但未能成功。",
+          "团队尝试恢复损坏的文件，但没有成功。"
+        ]
+      }
+    ]
+  },
+  "impossibility": {
+    "entryId": "u36.en.dictionary.impossibility",
+    "headwordMs": "不可能；不可能的事",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.impossibility.sense.1",
+        "definitionMs": "the state of being impossible or something that cannot be done",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "今天完成所有任务是不可能的，这一点已经很明显。",
+          "他们讨论了无法通过公路抵达该岛的情况。"
+        ]
+      }
+    ]
+  },
+  "impossibly": {
+    "entryId": "u36.en.dictionary.impossibly",
+    "headwordMs": "极其；难以置信地",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.impossibly.sense.1",
+        "definitionMs": "in a way that seems impossible, or to an extreme degree",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "对于如此大型的项目，这个期限短得几乎不可能完成。",
+          "这个行李箱重得一个人几乎无法抬起。"
+        ]
+      }
+    ]
+  },
+  "uncomfortable": {
+    "entryId": "u36.en.dictionary.uncomfortable",
+    "headwordMs": "不舒服的；不自在的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.uncomfortable.sense.1",
+        "definitionMs": "causing or experiencing physical discomfort or unease",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "坐了一个小时后，这张椅子变得不舒服。",
+          "她在公众场合讨论私人事务时感到不自在。"
+        ]
+      }
+    ]
+  },
+  "discomfort": {
+    "entryId": "u36.en.dictionary.discomfort",
+    "headwordMs": "不适；不自在",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.discomfort.sense.1",
+        "definitionMs": "a feeling of slight pain, physical unease or embarrassment",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "新鞋让他步行时感到有些不适。",
+          "话题改变时，他明显表现出不自在。"
+        ]
+      }
+    ]
+  },
+  "unfamiliar": {
+    "entryId": "u36.en.dictionary.unfamiliar",
+    "headwordMs": "不熟悉的",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unfamiliar.sense.1",
+        "definitionMs": "not known or recognised from previous experience",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "这条路线不熟悉，因此他们查看了两次地图。",
+          "新软件起初可能会让人感到陌生。"
+        ]
+      }
+    ]
+  },
+  "unfamiliarity": {
+    "entryId": "u36.en.dictionary.unfamiliarity",
+    "headwordMs": "不熟悉",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.unfamiliarity.sense.1",
+        "definitionMs": "the state of not knowing or recognising something well",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "她不熟悉这款软件，因此第一次操作花了更长时间。",
+          "这份指南帮助访客熟悉该地区。"
+        ]
+      }
+    ]
+  }
+}); })();
