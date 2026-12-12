@@ -561,6 +561,63 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"communicate",title:"Communicate family",members:[
       {word:"communicate",relation:"base",morpheme:""},
       {word:"miscommunication",relation:"noun",morpheme:"mis- prefix + -ation suffix"}
+    ]},
+    {id:"education",title:"Education family",members:[
+      {word:"education",relation:"base",morpheme:""},
+      {word:"educational",relation:"adjective",morpheme:"-al suffix"},
+      {word:"educator",relation:"noun",morpheme:"-or suffix"}
+    ]},
+    {id:"decision",title:"Decision family",members:[
+      {word:"decide",relation:"base",morpheme:""},
+      {word:"decision",relation:"noun",morpheme:"-sion suffix"},
+      {word:"decisive",relation:"adjective",morpheme:"-ive suffix"},
+      {word:"indecisive",relation:"negative",morpheme:"in- prefix"},
+      {word:"indecision",relation:"noun",morpheme:"in- prefix + -sion suffix"}
+    ]},
+    {id:"development",title:"Development family",members:[
+      {word:"develop",relation:"base",morpheme:""},
+      {word:"development",relation:"noun",morpheme:"-ment suffix"},
+      {word:"developer",relation:"noun",morpheme:"-er suffix"},
+      {word:"developmental",relation:"adjective",morpheme:"-al suffix"},
+      {word:"redevelopment",relation:"noun",morpheme:"re- prefix + -ment suffix"}
+    ]},
+    {id:"employment",title:"Employment family",members:[
+      {word:"employment",relation:"base",morpheme:""},
+      {word:"employer",relation:"noun",morpheme:"-er suffix"},
+      {word:"employee",relation:"noun",morpheme:"-ee suffix"}
+    ]},
+    {id:"production",title:"Production family",members:[
+      {word:"product",relation:"base",morpheme:""},
+      {word:"productive",relation:"adjective",morpheme:"-ive suffix"},
+      {word:"productivity",relation:"noun",morpheme:"-ity suffix"},
+      {word:"reproduction",relation:"noun",morpheme:"re- prefix + -tion suffix"}
+    ]},
+    {id:"performance-forms",title:"Performance forms family",members:[
+      {word:"perform",relation:"base",morpheme:""},
+      {word:"performance",relation:"noun",morpheme:"-ance suffix"}
+    ]},
+    {id:"information-forms",title:"Information forms family",members:[
+      {word:"inform",relation:"base",morpheme:""},
+      {word:"information",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"transformation",title:"Transformation family",members:[
+      {word:"transformation",relation:"noun",morpheme:"-ation suffix"},
+      {word:"form",relation:"base",morpheme:""},
+      {word:"formal",relation:"adjective",morpheme:"-al suffix"},
+      {word:"reform",relation:"verb",morpheme:"re- prefix"}
+    ]},
+    {id:"activity",title:"Activity family",members:[
+      {word:"act",relation:"base",morpheme:""},
+      {word:"active",relation:"adjective",morpheme:"-ive suffix"},
+      {word:"reaction",relation:"noun",morpheme:"re- prefix + -tion suffix"},
+      {word:"interaction",relation:"noun",morpheme:"inter- prefix + -tion suffix"}
+    ]},
+    {id:"construction",title:"Construction family",members:[
+      {word:"construct",relation:"base",morpheme:""},
+      {word:"contract",relation:"verb",morpheme:"con- prefix"},
+      {word:"destruction",relation:"noun",morpheme:"-tion suffix"},
+      {word:"instruction",relation:"noun",morpheme:"in- prefix + -tion suffix"},
+      {word:"instructor",relation:"noun",morpheme:"-or suffix"}
     ]}
   ]
 };
