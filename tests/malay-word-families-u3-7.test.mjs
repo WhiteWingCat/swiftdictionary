@@ -71,3 +71,12 @@ test("U3.7 family source is loaded only with the Malay Dictionary package",()=>{
   assert.match(loader,/data\/malay-word-families-u3-7\.js\?v=3\.7\.0-wf1/);
   assert.match(loader,/js\/languages\/malay-dictionary-detail\.js\?v=3\.7\.0-wf1/);
 });
+
+test("Malay word-family detail metadata is localized for English and Simplified Chinese",()=>{
+  const detail=read("js/languages/malay-dictionary-detail.js");
+  assert.match(detail,/function relationLabel/);
+  assert.match(detail,/Related forms built from the base word/);
+  assert.match(detail,/由词根/);
+  assert.match(detail,/relationLabel\(relation,language,labels\)/);
+  assert.match(detail,/morphemeLabel\(morpheme,language\)/);
+});
