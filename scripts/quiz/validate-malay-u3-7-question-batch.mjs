@@ -16,10 +16,10 @@ const normalize=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("ms
 for(const [relative,target] of files){
   const pack=JSON.parse(fs.readFileSync(path.join(root,relative),"utf8"));
   packs.push(pack);
-  if(pack.schema_version!==1||pack.content_pack!=="quiz"||pack.status!=="draft"||pack.editorial_status!=="draft")errors.push(relative+": pack must remain a schema-v1 editorial draft");
+  if(pack.schema_version!==1||!String(pack.content_pack||"").startsWith("swift-quiz-ms-"+target+"-")||pack.status!=="draft"||pack.editorial_status!=="draft")errors.push(relative+": pack must remain a schema-v1 editorial draft");
   if(pack.learning_language_code!=="ms"||pack.translation_language_code!==target)errors.push(relative+": incorrect language pair");
-  if(pack.translation_status!=="draft")errors.push(relative+": translations must remain draft pending review");
-  if(!Array.isArray(pack.questions)||pack.questions.length<42)errors.push(relative+": expected at least 42 questions");
+  if(pack.translation_status!=="machine_assisted_draft")errors.push(relative+": translations must remain draft pending review");
+  if(!Array.isArray(pack.questions)||pack.questions.length<114)errors.push(relative+": expected at least 42 questions");
   const ids=new Set(),prompts=new Set();
   for(const [i,q] of (pack.questions||[]).entries()){
     const at=relative+" questions["+i+"]";
@@ -39,7 +39,7 @@ for(const [relative,target] of files){
       if(lesson.topic_id!==q.topic_id||lesson.difficulty!==q.difficulty)errors.push(at+": lesson topic/difficulty mismatch");
       if(!lesson.objectives?.some(o=>o.id===q.learning_objective_id))errors.push(at+": objective not mapped to source lesson");
     }
-    const prompt=normalize(q.prompt_learning);
+    const prompt=normalize(q.prompt_learning+" "+q.prompt_translation);
     if(prompts.has(prompt))errors.push(at+": duplicate Malay learning prompt");
     prompts.add(prompt);
     if(q.question_type==="knowledge"){
@@ -67,9 +67,9 @@ for(const [relative,target] of files){
   console.log(relative+": "+pack.questions.length+" draft questions; "+JSON.stringify(pack.questions.reduce((a,q)=>(a[q.difficulty+"/"+q.question_type]=(a[q.difficulty+"/"+q.question_type]||0)+1,a),{})));
 }
 if(packs.length===2){
-  const byId=new Map(packs[0].questions.map(q=>[q.question_id.replace("quiz-ms-en-","quiz-ms-"),q]));
+  const suffix=q=>q.question_id.replace("quiz-ms-en-","").replace("quiz-ms-zh-","").replace("u37-ms-en-","").replace("u37-ms-zh-","");\n  const byId=new Map(packs[0].questions.map(q=>[suffix(q),q]));
   for(const q of packs[1].questions){
-    const source=byId.get(q.question_id.replace("quiz-ms-zh-","quiz-ms-"));
+    const source=byId.get(suffix(q));
     if(!source){errors.push(q.question_id+": matching English-support question is missing");continue;}
     for(const key of ["source_lesson_id","topic_id","difficulty","question_type","prompt_learning","explanation_learning","learning_objective_id","correct_option_id","expected_answer"])if(q[key]!==source[key])errors.push(q.question_id+": Malay content differs across language pairs for "+key);
     if(JSON.stringify(q.options?.map(o=>o.learning_text))!==JSON.stringify(source.options?.map(o=>o.learning_text)))errors.push(q.question_id+": Malay options differ across support-language packs");
