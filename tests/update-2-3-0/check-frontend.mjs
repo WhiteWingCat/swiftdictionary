@@ -22,7 +22,7 @@ function readDailyDiscoveryVocabulary() {
   const end = dailyScript.indexOf("const DAILY_DISCOVERY_SCHEDULE_VERSION", start);
   if (start < 0 || end < 0) throw new Error("Could not locate the complete Daily Discovery vocabulary source.");
   const source = dailyScript.slice(start, end);
-  return vm.runInNewContext(`(() => { ${source}; return dailyDiscoveryVocabulary; })()`);
+  return vm.runInNewContext(`(() => { ${source}; return dailyDiscoveryVocabulary; })()`, { window: {} });
 }
 const curated = {
   topics: readCuratedArray("dailyTopics"),
