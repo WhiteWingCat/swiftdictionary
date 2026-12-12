@@ -1,3 +1,14 @@
+## 2026-12-12 — U3.6 English word-family audit and expansion batch 08 (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `2eb0973de9eab8e95892fbfc15adea4d41d60bf9`.
+- Further catalogue sweeps added **10 new families / 20 member links** and extended Work, Water and Rain with three more compound members. New groups: noise/noisy, risk/risky, luck/lucky, emotion/emotional, worth/worthwhile, home/homework, rain/rainfall, earth/earthquake, class/classroom and side/sidewalk. Existing groups also gain workplace, waterfall and rainbow.
+- Word Family now contains **229 curated families / 632 distinct member words** across the unchanged 2,414-headword English Dictionary. No new Dictionary headwords or family-only detail records were added.
+- Updated `data/english-word-families-u3-6.js`, Dictionary detail cache (`wf34`) and focused tests. Structural check: 229 unique family IDs / 632 unique member words, no duplicate IDs or member words; test floor is 229 / 632 and asserts the new relationships.
+- Transparent compounds are included consistently with existing groups such as supermarket, outcome, undertake and waterproof. Inflectional `-ing` forms remain in Word Forms, not Word Family.
+- Exact-head Games content validation [#48948371102](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48948371102) was in progress at archive creation. Do not claim the browser regression passed until the exact-head workflow completes.
+- No Supabase Staging/Production writes or migrations, PR, main merge, Pages preview/deployment or Production release.
+- Archive: [U3.6 English word-family audit and expansion batch 08](conversation-archive/2026-12-12-u3-6-english-word-family-audit-expansion-batch-08.md).
+
 ## 2026-12-12 — U3.6 English word-family audit and expansion batch 07 (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head: `819c846c0ac97dc0df75f0675dec308a4d5c8797`.
