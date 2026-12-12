@@ -1,3 +1,7 @@
+## 2026-12-12
+
+- [U3.7 Dictionary, Daily Learning, Quiz and Games implementation checkpoint](2026-12-12-u3-7-phases-b-to-e-progress.md) — records the owner-authorized single-branch implementation through U3.7-B–E, exact content inventories, focused CI evidence, failures corrected, draft-only/release gates and remaining navigation/achievement work.
+
 - [U3.6 Phase 7 Staging bug-focused acceptance](2026-12-12-u3-6-phase7-staging-bug-acceptance.md) — owner-directed bug-only acceptance; Staging catalogue and migration history checked read-only, preview environment separated from Production, and manual bug review pending.
 - [U3.6 Phase 6.5 noun morphology and modal regression polish](2026-12-12-u3-6-phase6-5-noun-morphology-polish.md) — final evidence-led polish complete; irregular plurals and Word Family derivation/inflection boundaries corrected; exact-head Node 7/7 and Chromium 5/5 passed.
 - [U3.6 English word-family audit and expansion batch 08](2026-12-12-u3-6-english-word-family-audit-expansion-batch-08.md) — adds 10 families and extends three existing compound families, reaching 229 families / 632 distinct members; exact-head CI and Chromium regression pending.
