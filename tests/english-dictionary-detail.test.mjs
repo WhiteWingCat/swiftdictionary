@@ -335,6 +335,9 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.come.members.some(member=>member.word==="income"));
   assert.ok(byId.solve.members.some(member=>member.word==="resolve"));
   assert.equal(byId.solve.members.find(member=>member.word==="resolve").morpheme,"historical derivation from the same Latin root");
+  assert.equal(byId.solve.members.find(member=>member.word==="resolution").morpheme,"derived noun from resolve (stem change)");
+  assert.equal(byId.strange.members.find(member=>member.word==="stranger").morpheme,"-er suffix (person noun)");
+  assert.ok(!byId.understand.members.some(member=>member.word==="misunderstood"),"inflectional past forms belong in Word Forms, not Word Family");
   assert.equal(byId.come.members.find(member=>member.word==="overcome").morpheme,"over + come compound");
   assert.equal(byId.come.members.find(member=>member.word==="income").morpheme,"in + come compound");
   assert.equal(byId.water.members.find(member=>member.word==="waterproof").morpheme,"water + -proof suffix");
