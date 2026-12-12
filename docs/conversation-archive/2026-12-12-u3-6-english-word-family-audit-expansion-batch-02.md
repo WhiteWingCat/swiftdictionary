@@ -29,7 +29,7 @@ The owner requested continued expansion of English word families and specificall
 - English Dictionary content/translation validators and focused Node tests: **passed** on the exact final head.
 - English Dictionary Chromium browser regression: **passed** on the exact final head.
 - Exact-head workflows:
-  - Games content validation [#48940484434](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48940484434) — Flashcards Chromium regression was still running at archive creation; do not report it as passed until completed.
+  - Games content validation [#48940484434](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48940484434) — Flashcards Chromium regression in exact-head workflow [#48940487875](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48940487875) was still running at archive creation; do not report it as passed until completed.
   - Dictionary/Lessons/Daily Learning validation [#48940484403](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48940484403) — passed, including Chromium Dictionary regression.
 
 ## Release and data boundaries
