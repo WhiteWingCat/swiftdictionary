@@ -57,7 +57,7 @@ for(const item of expansion){
  for(const sense of item.senses||[]){summary.expansionSenseCount++;if(typeof sense.definitionZh!=="string"||!sense.definitionZh.trim()){summary.expansionSenseMissingZh++;errors.push("Expansion sense lacks Simplified Chinese definition: "+item.word+" / "+sense.part);}else auditTranslation(sense.definitionZh,"senseTranslationsWithoutCjk");}
 }
 const contentLoader=fs.readFileSync(path.join(root,"js","core","content-loader.js"),"utf8");
-if(!/js\\/core\\/content-loader\\.js\\?v=\\d+\\.\\d+\\.\\d+-p\\d+/.test(app))errors.push("index.html does not load the versioned language content loader.");
+if(!/js\/core\/content-loader\.js\?v=\d+\.\d+\.\d+-p\d+/.test(app))errors.push("index.html does not load the versioned language content loader.");
 if(!contentLoader.includes('"data/english-baseline-categories.js?v=2.9.0-p3"'))errors.push("The English Dictionary package does not register its category metadata.");
 if(!contentLoader.includes('await loadScript("english-category-filters.js?v=2.9.0-p3")'))errors.push("The English Dictionary package does not lazily load its category filter runtime.");
 if(summary.baselineCategorised!==baseline.length)errors.push("Not all baseline entries have category assignments.");
