@@ -7,6 +7,7 @@ The owner asked to continue Phase 6.5 polishing, complete as much as possible, a
 ## Findings and changes
 
 - Added the `dye` spelling exception: **dyeing** (not *dying*, which belongs to `die`); the past form remains **dyed**.
+- Corrected the compound verb **text message**: the verb head is `message`, so its forms are **text messages**, **text messaged**, **text messaged** and **text messaging**, not *texts message* / *texted message*. This agrees with the verb sense and forms documented by [Cambridge](https://dictionary.cambridge.org/dictionary/english/text-message) and [Oxford](https://www.oxfordlearnersdictionaries.com/definition/english/text-message_2).
 - Corrected the plural of **quiz** to **quizzes** rather than the incorrect regular-rule output *quizes*.
 - Corrected the common verb spelling of **program** to **programmed / programming** by adding it to the final-consonant doubling exceptions.
 - Found that existing plural dictionary headwords were being treated as singular bases, causing incorrect outputs such as *peoples*, *criterias* and *medias*. Added reverse mappings so:
@@ -28,11 +29,11 @@ The owner asked to continue Phase 6.5 polishing, complete as much as possible, a
 
 ## Regression evidence
 
-- **Passed — exact-head focused workflow:** [GitHub Actions #48953353000](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953353000), application head `6b43a89b7c4e3df357581d7fda578ed5745c73ac`.
+- **Passed — exact-head focused workflow:** [GitHub Actions #48954501996](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48954501996), application head `712148d5505a4a9ebe16f6d90a30f7250cac66c7`.
 - An intermediate run [#48953129116](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953129116) caught an incorrectly placed plural-rule condition; it was moved from verb third-person formation to noun plural formation before the final passing run. A further browser-only test extension verified the real dictionary modal for plural headwords.
 - Script syntax checks passed.
-- Focused Node suite: **5/5 passed**, 0 failures.
-- Dedicated Chromium browser suite: **3/3 passed**, including the Word Forms explanation and language-switching tests, noun plural UI for `people`, `criteria` and `media`, plus Chinese/Malay Word Family localization checks.
+- Focused Node suite: **6/6 passed**, 0 failures, including a catalogue-wide check that all **605 English verb headwords** produce five complete inflection rows.
+- Dedicated Chromium browser suite: **3/3 passed**, including the Word Forms explanation and language-switching tests, noun plural UI for `people`, `criteria` and `media`, compound verb UI for `text message`, plus Chinese/Malay Word Family localization checks.
 - Unit coverage also verifies `bacteria → bacterium / bacteria` and invariant plurals `species` and `aircraft`.
 - The corrected Node audit covers all 159 distinct curated morpheme labels in both target languages. Browser regression remained scoped to the affected English Dictionary detail page.
 - Broad workflows triggered by shared path filters are not treated as required proof for these localized helper changes.
