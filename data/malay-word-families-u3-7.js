@@ -511,10 +511,11 @@
   addMember11("satu",["satu-satu","kata adverba / kata bilangan","penggandaan penuh"]);
   addMember11("rumah",["rumah-rumah","kata nama jamak","penggandaan penuh"]);
   addMember11("orang",["orang-orang","kata nama jamak","penggandaan penuh"]);
+  addMember11("ibu",["ibu-ibu","kata nama jamak","penggandaan penuh"]);
   window.SWIFT_MALAY_WORD_FAMILIES_U37.families.push(
     {id:"anak",title:"Keluarga kata: anak",description:"Beranak menyatakan perbuatan melahirkan atau mempunyai anak; anak-anak ialah bentuk jamak; keanak-anakan menerangkan sifat seperti kanak-kanak.",members:[["anak","kata dasar",""],["beranak","kata kerja terbitan","ber-"],["anak-anak","kata nama jamak","penggandaan penuh"],["keanak-anakan","kata adjektif terbitan","ke-...-an + penggandaan"]]},
     {id:"pagi",title:"Keluarga kata: pagi",description:"Pagi-pagi menegaskan waktu pagi yang awal.",members:[["pagi","kata dasar",""],["pagi-pagi","kata adverba","penggandaan penuh"]]},
     {id:"buku",title:"Keluarga kata: buku",description:"Buku-buku ialah bentuk jamak yang merujuk kepada beberapa buah buku.",members:[["buku","kata dasar",""],["buku-buku","kata nama jamak","penggandaan penuh"]]},
-    {id:"ibu",title:"Keluarga kata: ibu",description:"Ibu-ibu ialah bentuk jamak bagi ibu; keibuan pula merujuk kepada sifat atau peranan keibuan.",members:[["ibu","kata dasar",""],["ibu-ibu","kata nama jamak","penggandaan penuh"],["keibuan","kata nama / kata adjektif","ke-...-an"]]}
+    
   );
 })();
