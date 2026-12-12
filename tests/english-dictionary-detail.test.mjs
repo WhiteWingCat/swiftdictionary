@@ -90,6 +90,10 @@ test("English word-family morpheme labels localize with the selected support lan
 test("English countable nouns show singular and plural forms",()=>{
   assert.deepEqual(Array.from(detail.nounForms("child"),row=>Array.from(row)),[["Singular","child"],["Plural","children"]]);
   assert.equal(detail.nounForms("analysis")[1][1],"analyses");
+  assert.deepEqual(Array.from(detail.nounForms("people"),row=>Array.from(row)),[["Singular","person"],["Plural","people"]]);
+  assert.deepEqual(Array.from(detail.nounForms("criteria"),row=>Array.from(row)),[["Singular","criterion"],["Plural","criteria"]]);
+  assert.deepEqual(Array.from(detail.nounForms("media"),row=>Array.from(row)),[["Singular","medium"],["Plural","media"]]);
+  assert.deepEqual(Array.from(detail.wordForms("people","noun"),row=>Array.from(row)),[["Singular","person"],["Plural","people"]]);
   assert.equal(detail.nounForms("box")[1][1],"boxes");
   assert.equal(detail.nounForms("quiz")[1][1],"quizzes");
   assert.equal(detail.nounForms("book")[1][1],"books");
