@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "u3.6.0-phase4-dl4",
+  "contentVersion": "u3.6.0-phase6-dictionary-16",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
@@ -46,10 +46,12 @@
         "data/english-expansion-u3-6-batch-14.js",
         "data/languages/english-u3-6-malay-translations-14.js",
         "data/english-expansion-u3-6-batch-15.js",
-        "data/languages/english-u3-6-malay-translations-15.js"
+        "data/languages/english-u3-6-malay-translations-15.js",
+        "data/english-expansion-u3-6-batch-16.js",
+        "data/languages/english-u3-6-malay-translations-16.js"
       ],
-      "knownHeadwordCount": 2270,
-      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 954 U3.6 tranche records (25 each in tranches 01-09, 200 in tranche 10, 109 in tranche 11, 25 in tranche 12, 130 in tranche 13, 117 in tranche 14 and 148 in tranche 15)."
+      "knownHeadwordCount": 2327,
+      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 954 U3.6 tranche records (25 each in tranches 01-09, 200 in tranche 10, 109 in tranche 11, 25 in tranche 12, 130 in tranche 13, 117 in tranche 14 and 148 in tranche 15). plus 57 morphology-led headwords in tranche 16."
     },
     "lessons": {
       "files": [
@@ -75,7 +77,11 @@
         ],
         "legacyDetailFile": "data/languages/english-lessons-ms-legacy-detail.js",
         "legacyDetailLessonCount": 17,
-        "legacyDetailFields": ["points", "mistakes", "breakdown"],
+        "legacyDetailFields": [
+          "points",
+          "mistakes",
+          "breakdown"
+        ],
         "practiceSupportFile": "data/languages/malay-learning-support-lessons.js",
         "practicePrompts": "translated for all 17 baseline lessons",
         "additionalExpansionFile": "data/languages/english-lessons-ms-expansion.js",
@@ -161,7 +167,7 @@
           "summary",
           "explanation",
           "practice prompts",
-            "practice options"
+          "practice options"
         ],
         "reviewStatus": "machine-assisted draft; human review pending"
       },
