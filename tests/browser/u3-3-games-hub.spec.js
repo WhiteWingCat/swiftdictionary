@@ -378,7 +378,7 @@ test("English EducationTile panels show Simplified Chinese support for en-to-zh"
  await page.addInitScript(()=>{
   const dismiss=()=>{
    const release=document.getElementById("swiftReleaseBackdrop");
-   if(release&&!release.hidden)release.querySelector(".swiftReleaseDone,.swift-release-close")?.click();
+   if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
    const about=document.getElementById("swiftAboutBackdrop");
    if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
    const intro=document.getElementById("learningIntroBackdrop");
