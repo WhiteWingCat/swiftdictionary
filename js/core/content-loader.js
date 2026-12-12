@@ -15,7 +15,7 @@
   const versions = Object.freeze({
     en: "u3.6.0-phase6-dictionary-17",
     zh: "u3.5.0-p7",
-    ms: "u3-ms-dict-0.8.0"
+    ms: "u3-ms-dict-0.9.0"
   });
 
   const assets = Object.freeze({
@@ -59,7 +59,9 @@
         "js/languages/chinese-dictionary-detail.js?v=3.5.0-p7"
       ]),
       ms: Object.freeze([
-        "data/languages/malay-dictionary.js?v=3.0.0"
+        "data/languages/malay-dictionary.js?v=3.0.0",
+        "data/malay-word-families-u3-7.js?v=3.7.0-wf1",
+        "js/languages/malay-dictionary-detail.js?v=3.7.0-wf1"
       ])
     }),
     lessons: Object.freeze({
