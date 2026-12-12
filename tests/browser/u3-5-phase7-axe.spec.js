@@ -79,6 +79,8 @@ test("axe-core finds no critical or serious violations on core learning surfaces
   await expect(page.locator('[data-position="1"]')).toBeEnabled();
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
+  // Audit the fully rendered palette, not the transient entrance-animation blend.
+  await page.locator(".educationtile-question").evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
   await auditVisiblePage(page,"EducationTile question panel");
   await page.locator("[data-abandon]").click();
   await page.locator(".educationtile-dialog [data-confirm]").click();
