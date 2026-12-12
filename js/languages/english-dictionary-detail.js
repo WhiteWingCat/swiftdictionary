@@ -253,7 +253,7 @@
   const FORM_LABELS=Object.freeze({
     en:["Base form","Third-person singular","Past tense","Past participle","-ing form"],
     zh:["基本形式","第三人称单数","过去式","过去分词","-ing 形式"],
-    ms:["Kata dasar","Orang ketiga tunggal","Bentuk lampau","Past participle","Bentuk -ing"]
+    ms:["Kata dasar","Orang ketiga tunggal","Bentuk lampau","Partisipel lampau","Bentuk -ing"]
   });
   const NOUN_FORM_LABELS=Object.freeze({en:["Singular","Plural"],zh:["单数","复数"],ms:["Tunggal","Jamak"]});
   const RELATION_LABELS = Object.freeze({
