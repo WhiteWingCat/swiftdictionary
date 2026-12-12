@@ -2,7 +2,7 @@
 
 ## Owner direction and scope
 
-The owner requested continued polishing until complete, with regression restricted to directly affected areas. Work remained on `u3.6-phase6-games-expansion`. This pass focused on English Dictionary noun Word Forms and its modal presentation.
+The owner requested continued polishing until complete, with regression restricted to directly affected areas. Work remained on `u3.6-phase6-games-expansion`. This pass covered English Dictionary noun Word Forms and modal presentation, followed by a consistency review of Word Family morphology and its Chinese/Malay labels.
 
 ## Audit findings and implementation
 
@@ -11,14 +11,17 @@ A read-only sweep of the 19 English dictionary source files (baseline, legacy ex
 - Added reverse singular mappings for **algae → alga** and **quanta → quantum**.
 - Added irregular plural mapping **axis → axes**, plus compound noun plurals **x-axis → x-axes** and **y-axis → y-axes**. The generic rule would otherwise produce the incorrect *axises*, *x-axises* and *y-axises*.
 - Marked **social media** as uncountable in this singular/plural display, consistent with its mass-noun use in standard English.
-- Added focused Node coverage for all five behaviours.
-- Added a dedicated Chromium modal regression that opens the real dictionary entries for algae, quanta, x-axis and y-axis and verifies both displayed forms.
-- Refreshed the English Dictionary detail script cache key to `wf26`.
+- Added focused Node coverage for the irregular/plural-only noun cases.
+- Added a dedicated Chromium modal regression that opens the real dictionary entries for axis, algae, quanta, x-axis and y-axis and verifies both displayed forms.
+- Refreshed the English Dictionary detail script cache key through `wf28` as the polish continued.
 
-No dictionary headwords, definitions, family records, search index, Lessons, Quiz, Games pools, database schema or database records were changed.
+- A separate Word Family consistency sweep removed **misunderstood** from the Understand family because it is an inflectional past form, already covered by Word Forms, rather than a derivational family member. The family remains useful with understand, misunderstand, understanding and misunderstanding.
+- Clarified two ambiguous morphology labels: resolution is described as a derived noun from resolve with a stem change; stranger is described as a person noun formed with `-er`, without conflating its noun use with its comparative-adjective use.
+- Localized both new derivation explanations in Simplified Chinese and Malaysian Malay. The Word Family catalogue now has **258 unique families / 699 unique member words** (previously 258 / 700); no duplicate member words remain.
 
 ## Changed files
 
+- `data/english-word-families-u3-6.js`
 - `js/languages/english-dictionary-detail.js`
 - `js/core/content-loader.js`
 - `tests/english-dictionary-detail.test.mjs`
@@ -26,21 +29,22 @@ No dictionary headwords, definitions, family records, search index, Lessons, Qui
 
 ## Regression evidence
 
-- **Passed — exact-head focused English Dictionary detail workflow:** [GitHub Actions #48955217307](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955217307), head `d21084dfa50f0581ed4929b0830787e8f8d0a6da`.
-- Script syntax checks and focused Node tests passed.
-- Chromium setup and the complete dedicated English Dictionary detail browser regression passed, including the new four-entry modal check and the existing Word Forms/Word Family localization checks.
-- The earlier run [#48955084477](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955084477) used an intermediate test commit before its malformed selector was corrected; it failed in the browser step. The selector was corrected, and the exact final-head run above passed.
-- The Dictionary/Lessons/Daily Learning workflow [#48955049180](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955049180) also passed on implementation head `c791c5de4659f6b3c4172173bbfae001a35b81da`; its broader coverage was triggered by existing shared-file path filters and was not required to establish this noun-only change.
+- **Passed — exact-head focused English Dictionary detail workflow:** [GitHub Actions #48956072143](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48956072143), head `02930da912ddf32a2727450b70ff54968e6818aa`.
+- Script syntax checks passed; focused Node suite: **7/7 passed**.
+- Dedicated Chromium browser suite: **5/5 passed**, including the -ing explanation and support-language switching, irregular/compound noun forms, Word Family localization and the corrected derivation-label modal checks.
+
+- Correction trail: [#48955424540](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955424540) exposed a stale `700` family-member floor after the intentional removal of one inflectional member; the threshold was corrected to 699. [#48955910540](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955910540) exposed a browser assertion that checked the resolution family while the stranger modal was open; the test now reopens resolution before checking its Malay label. Final exact-head run above passed.
+- The Dictionary/Lessons/Daily Learning workflow [#48955210889](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955210889) passed on the preceding morphology head; its broader coverage was triggered by shared-file path filters and was not required for this focused polish.
 - Other broad path-triggered Games and disposable local Quiz/Supabase jobs were not used as evidence for this UI-only change; no connected Staging or Production database was accessed.
 
 ## Release boundary and remaining review
 
-- No PR, Staging preview/deployment, Production deployment, connected Supabase operation/migration, main merge or Pages deployment was performed.
-- No unrelated feature regression was run intentionally.
+- No PR, manually initiated Staging acceptance, Production deployment, connected Supabase operation/migration, main merge or Production Pages deployment was performed. Automatic branch-preview builds may be triggered by the existing Cloudflare Pages integration when feature-branch commits are pushed.
+- No unrelated feature regression was run intentionally. Existing path filters also started broad Games and disposable local Quiz/Supabase jobs after shared Word Family data changes; those jobs are not required evidence for this Dictionary-only polish, and no connected Staging or Production database was accessed.
 - The morphology rules are curated English-learning support, not a claim that every rare, specialist or dialectal noun has been exhaustively certified. AI-assisted language content remains pending independent editorial review.
 - Phase 6.5 remains in progress pending the remaining evidence-led polish review. Phase 7 Staging acceptance and Phase 8 release readiness have not been entered.
 
 ## Exact recovery point
 
 - Application branch: `u3.6-phase6-games-expansion`
-- Latest exact application head: `d21084dfa50f0581ed4929b0830787e8f8d0a6da`
+- Latest exact application head: `02930da912ddf32a2727450b70ff54968e6818aa`
