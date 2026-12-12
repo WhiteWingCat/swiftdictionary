@@ -1,3 +1,15 @@
+## 2026-12-12 — U3.6 English Dictionary word-family and word-form feedback remediation (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; latest remediation head: `d7c8776256265546a7dbd8af941420073b385949`.
+- Owner feedback implemented: Word Family rows now match the existing Dictionary detail appearance; family description paragraphs are removed from the panel.
+- Word Forms now show verb base, third-person singular, past, past participle and -ing forms only. Continuous/future constructions and the long -ing explanation have been removed.
+- Added countable noun singular/plural forms, including common irregular and invariant plurals; common uncountable nouns are suppressed.
+- Audited the active 2,270-word English dictionary and added 53 curated families / 113 distinct family-member links. Total: 66 families / 168 distinct family words, all linked to existing searchable headwords.
+- Updated focused Node and browser regression coverage, refreshed the English Dictionary detail asset cache revision to wf9, and updated the U3.6 Games workflow browser grep.
+- Earlier exact-head run #48935464207 caught two test-authoring defects (literal escaped newline and incorrect noun-form language argument). Both have been corrected at the current head. Verb form and family completeness tests passed in that run; the noun test then failed only because of its test argument. Exact-head rerun after correction is pending; do not claim final validation yet.
+- No Staging/Production database writes, no PR, no main merge and no Production deployment. No new Pages preview published from this head.
+- Archive: [2026-12-12 U3.6 English Dictionary word-family and word-form feedback remediation](conversation-archive/2026-12-12-u3-6-english-dictionary-word-family-feedback-remediation.md).
+
 ## 2026-12-12 — U3.6 English Dictionary grammar, word families and Daily Learning loader correction (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; latest preview build commit `437d6d29c607280fed5b856b9841b0bc262c9362`. Cloudflare Pages reports **Deploy successful** for the branch preview: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev.
