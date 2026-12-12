@@ -62,6 +62,8 @@ test("English word-family morpheme labels localize with the selected support lan
   assert.equal(detail.localizedMorpheme("class + room compound","zh"),"class + room 复合词");
   assert.equal(detail.localizedMorpheme("historical derivation from the same Latin root","ms"),"terbitan sejarah daripada akar Latin yang sama");
   assert.equal(detail.localizedMorpheme("un- prefix + -ly suffix","en"),"un- prefix + -ly suffix");
+  assert.equal(detail.localizedMorpheme("-less + -ly suffixes","zh"),"-less + -ly 后缀");
+  assert.equal(detail.localizedMorpheme("-less + -ly suffixes","ms"),"-less + -ly akhiran");
 });
 
 test("English countable nouns show singular and plural forms",()=>{
