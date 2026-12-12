@@ -572,7 +572,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"development",title:"Development family",members:[
       {word:"develop",relation:"base",morpheme:""},
-      {word:"development",relation:"noun",morpheme:"-ment suffix"}
+      {word:"development",relation:"noun",morpheme:"-ment suffix",entry:{part:"noun",phonetic:"/dɪˈveləpmənt/",definition:"The process of growing, changing or becoming more advanced.",definitionZh:"发展；开发；成长",definitionMs:"Proses berkembang, berubah atau menjadi lebih maju.",examples:["The development of new skills takes time and practice.","The city invested in the development of public transport."],examplesZh:["新技能的发展需要时间和练习。","这座城市投资发展公共交通。"],examplesMs:["Pembangunan kemahiran baharu memerlukan masa dan latihan.","Bandar itu melabur dalam pembangunan pengangkutan awam."],course:"en"}}
     ]},
     {id:"employment",title:"Employment family",members:[
       {word:"employment",relation:"base",morpheme:""},
