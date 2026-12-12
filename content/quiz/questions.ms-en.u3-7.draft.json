@@ -3744,6 +3744,1176 @@
       "explanation_translation": "Genre and intended readers determine the appropriate form and tone of writing.",
       "learning_objective_id": "u37-audience-purpose-adaptation",
       "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k073",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-b-greetings",
+      "topic_id": "ms-greetings",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Seseorang berkata “Terima kasih” selepas anda membantunya. Apakah balasan yang paling sesuai?",
+      "prompt_translation": "Someone says “Terima kasih” after you help them. What is the most appropriate reply?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sama-sama",
+          "translation_text": "You're welcome"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selamat tinggal",
+          "translation_text": "Goodbye"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selamat malam",
+          "translation_text": "Good evening"
+        },
+        {
+          "id": "d",
+          "learning_text": "Maafkan saya",
+          "translation_text": "Excuse me"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Sama-sama” ialah balasan lazim untuk ucapan terima kasih.",
+      "explanation_translation": "“Sama-sama” is a conventional reply to thanks.",
+      "learning_objective_id": "greeting-choice",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k074",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-b-personal-information",
+      "topic_id": "ms-personal-information",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menyatakan tempat seseorang menetap sekarang?",
+      "prompt_translation": "Which sentence states where someone currently lives?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya tinggal di Kuching.",
+          "translation_text": "I live in Kuching."
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya berasal dari Kuching.",
+          "translation_text": "I come from Kuching."
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya melawat Kuching.",
+          "translation_text": "I am visiting Kuching."
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya menuju ke Kuching.",
+          "translation_text": "I am heading to Kuching."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Saya tinggal di …” menyatakan tempat seseorang menetap sekarang.",
+      "explanation_translation": "“Saya tinggal di …” states where a person currently lives.",
+      "learning_objective_id": "introducing-personal-details",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k075",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-b-basic-sentence-order",
+      "topic_id": "ms-basic-sentence-order",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
+      "prompt_translation": "In “Murid itu membaca buku”, which phrase is the subject?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Murid itu",
+          "translation_text": "That pupil"
+        },
+        {
+          "id": "b",
+          "learning_text": "membaca",
+          "translation_text": "reads"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "book"
+        },
+        {
+          "id": "d",
+          "learning_text": "membaca buku",
+          "translation_text": "reads a book"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Murid itu” ialah perkara yang diperkatakan, maka frasa itu subjek.",
+      "explanation_translation": "“Murid itu” is what the sentence is about, so it is the subject.",
+      "learning_objective_id": "subject-predicate-structure",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k076",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-imbuhan-meN",
+      "topic_id": "ms-affixes-meN",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “baca”.",
+      "prompt_translation": "Choose the correctly formed meN- verb derived from “baca” (read).",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "membaca",
+          "translation_text": "to read"
+        },
+        {
+          "id": "b",
+          "learning_text": "menbaca",
+          "translation_text": "incorrect form"
+        },
+        {
+          "id": "c",
+          "learning_text": "mengbaca",
+          "translation_text": "incorrect form"
+        },
+        {
+          "id": "d",
+          "learning_text": "mebaca",
+          "translation_text": "incorrect form"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Kata dasar “baca” menerima bentuk awalan meN- menjadi “membaca”.",
+      "explanation_translation": "The root “baca” takes the meN- prefix as “membaca”.",
+      "learning_objective_id": "men-prefix-verb",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k077",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-penjodoh-bilangan",
+      "topic_id": "ms-classifiers",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penjodoh bilangan manakah sesuai untuk menyatakan tiga ekor burung?",
+      "prompt_translation": "Which classifier is suitable for referring to three birds?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "ekor",
+          "translation_text": "animal classifier"
+        },
+        {
+          "id": "b",
+          "learning_text": "orang",
+          "translation_text": "human classifier"
+        },
+        {
+          "id": "c",
+          "learning_text": "helai",
+          "translation_text": "flat-item classifier"
+        },
+        {
+          "id": "d",
+          "learning_text": "batang",
+          "translation_text": "long-object classifier"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Ekor” digunakan sebagai penjodoh bilangan bagi haiwan seperti burung.",
+      "explanation_translation": "“Ekor” is used as a classifier for animals such as birds.",
+      "learning_objective_id": "animal-classifier",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k078",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-kata-ganda",
+      "topic_id": "ms-reduplication",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud kata ganda “kanak-kanak” dalam penggunaan biasa?",
+      "prompt_translation": "What does the reduplicated word “kanak-kanak” mean in ordinary use?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Children",
+          "translation_text": "Children"
+        },
+        {
+          "id": "b",
+          "learning_text": "A single child",
+          "translation_text": "A single child"
+        },
+        {
+          "id": "c",
+          "learning_text": "A teacher",
+          "translation_text": "A teacher"
+        },
+        {
+          "id": "d",
+          "learning_text": "A classroom",
+          "translation_text": "A classroom"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Kanak-kanak” merujuk kepada golongan anak atau beberapa orang budak.",
+      "explanation_translation": "“Kanak-kanak” refers to children as a group.",
+      "learning_objective_id": "reduplication-meaning",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k079",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ragam-bahasa",
+      "topic_id": "ms-register",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah paling sesuai untuk memulakan permohonan rasmi kepada sebuah agensi?",
+      "prompt_translation": "Which expression is most suitable for beginning a formal application to an agency?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya ingin memohon…",
+          "translation_text": "I would like to apply…"
+        },
+        {
+          "id": "b",
+          "learning_text": "Aku nak…",
+          "translation_text": "I want… (very informal)"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kau bagi…",
+          "translation_text": "You give… (informal command)"
+        },
+        {
+          "id": "d",
+          "learning_text": "Wei, tolong…",
+          "translation_text": "Hey, please… (very informal)"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Saya ingin memohon…” mengekalkan nada formal dan sopan.",
+      "explanation_translation": "“Saya ingin memohon…” maintains a polite formal tone.",
+      "learning_objective_id": "formal-register-choice",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k080",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-wacana-penanda",
+      "topic_id": "ms-discourse-markers",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penanda wacana manakah paling tepat untuk memperkenalkan maklumat yang berbeza daripada kenyataan sebelumnya?",
+      "prompt_translation": "Which discourse marker best introduces information that contrasts with the previous statement?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Walau bagaimanapun",
+          "translation_text": "Nevertheless / however"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selain itu",
+          "translation_text": "Furthermore"
+        },
+        {
+          "id": "c",
+          "learning_text": "Seterusnya",
+          "translation_text": "Next"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sebagai contoh",
+          "translation_text": "For example"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Walau bagaimanapun” memperkenalkan maklumat yang berbeza atau bertentangan.",
+      "explanation_translation": "“Walau bagaimanapun” introduces contrasting or qualifying information.",
+      "learning_objective_id": "discourse-connector-contrast",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k081",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-penyuntingan",
+      "topic_id": "ms-editing",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah pembetulan terbaik bagi frasa “para peserta semua” dalam ayat rasmi?",
+      "prompt_translation": "What is the best edit for “para peserta semua” in a formal sentence?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "para peserta",
+          "translation_text": "the participants"
+        },
+        {
+          "id": "b",
+          "learning_text": "para semua peserta-peserta",
+          "translation_text": "all the participants (redundant)"
+        },
+        {
+          "id": "c",
+          "learning_text": "semua para peserta-peserta",
+          "translation_text": "all participants (redundant)"
+        },
+        {
+          "id": "d",
+          "learning_text": "peserta semua para",
+          "translation_text": "participants all the"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Para” sudah menandakan kumpulan jamak; perkataan “semua” tidak diperlukan dalam frasa itu.",
+      "explanation_translation": "“Para” already marks a plural group, so “semua” is redundant in that phrase.",
+      "learning_objective_id": "editing-clarity",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k082",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ayat-pasif",
+      "topic_id": "ms-passive-voice",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat pasif “Laporan itu disediakan ___ pegawai tersebut”, perkataan manakah memperkenalkan pelaku?",
+      "prompt_translation": "In the passive sentence “Laporan itu disediakan ___ pegawai tersebut”, which word introduces the agent?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "oleh",
+          "translation_text": "by"
+        },
+        {
+          "id": "b",
+          "learning_text": "kepada",
+          "translation_text": "to"
+        },
+        {
+          "id": "c",
+          "learning_text": "daripada",
+          "translation_text": "from"
+        },
+        {
+          "id": "d",
+          "learning_text": "tentang",
+          "translation_text": "about"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Kata sendi “oleh” memperkenalkan pelaku dalam binaan ayat pasif.",
+      "explanation_translation": "The preposition “oleh” introduces the agent in a passive construction.",
+      "learning_objective_id": "passive-agent-phrase",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k083",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-aspek-perbuatan",
+      "topic_id": "ms-aspect",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata bantu aspek yang menunjukkan tindakan sedang berlaku sekarang.",
+      "prompt_translation": "Choose the aspect marker that shows an action is happening now.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "sedang",
+          "translation_text": "currently / in progress"
+        },
+        {
+          "id": "b",
+          "learning_text": "sudah",
+          "translation_text": "already / completed"
+        },
+        {
+          "id": "c",
+          "learning_text": "pernah",
+          "translation_text": "ever / once"
+        },
+        {
+          "id": "d",
+          "learning_text": "akan",
+          "translation_text": "will / future"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Sedang” menandakan sesuatu tindakan masih berlangsung.",
+      "explanation_translation": "“Sedang” marks an action that is in progress.",
+      "learning_objective_id": "ongoing-aspect",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k084",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-kata-sendi",
+      "topic_id": "ms-prepositions",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ayat: “Mereka akan pergi ___ perpustakaan selepas kelas.”",
+      "prompt_translation": "Complete the sentence: “They will go ___ the library after class.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "ke",
+          "translation_text": "to (destination)"
+        },
+        {
+          "id": "b",
+          "learning_text": "di",
+          "translation_text": "at (location)"
+        },
+        {
+          "id": "c",
+          "learning_text": "dari",
+          "translation_text": "from"
+        },
+        {
+          "id": "d",
+          "learning_text": "daripada",
+          "translation_text": "from / than"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Ke” menandakan arah atau destinasi pergerakan.",
+      "explanation_translation": "“Ke” marks the direction or destination of movement.",
+      "learning_objective_id": "destination-preposition",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k085",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-kata-hubung",
+      "topic_id": "ms-conjunctions",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung manakah sesuai untuk melengkapkan ayat “Dia tidak hadir ___ kurang sihat”?",
+      "prompt_translation": "Which conjunction completes “Dia tidak hadir ___ kurang sihat” (He was absent ___ he was unwell)?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "kerana",
+          "translation_text": "because"
+        },
+        {
+          "id": "b",
+          "learning_text": "walaupun",
+          "translation_text": "although"
+        },
+        {
+          "id": "c",
+          "learning_text": "tetapi",
+          "translation_text": "but"
+        },
+        {
+          "id": "d",
+          "learning_text": "manakala",
+          "translation_text": "whereas"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi sesuatu tindakan atau keadaan.",
+      "explanation_translation": "“Kerana” introduces the reason for an action or condition.",
+      "learning_objective_id": "cause-conjunction",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k086",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-perbandingan",
+      "topic_id": "ms-comparison",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan struktur perbandingan “lebih … daripada” dengan betul.",
+      "prompt_translation": "Choose the sentence that correctly uses the comparative structure “lebih … daripada”.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Jalan ini lebih luas daripada jalan itu.",
+          "translation_text": "This road is wider than that road."
+        },
+        {
+          "id": "b",
+          "learning_text": "Jalan ini paling luas daripada jalan itu.",
+          "translation_text": "This road most wide than that road."
+        },
+        {
+          "id": "c",
+          "learning_text": "Jalan ini lebih luas kepada jalan itu.",
+          "translation_text": "This road more wide to that road."
+        },
+        {
+          "id": "d",
+          "learning_text": "Jalan ini luas lebih jalan itu.",
+          "translation_text": "This road wide more that road."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Struktur “lebih … daripada” digunakan untuk membandingkan dua perkara.",
+      "explanation_translation": "The structure “lebih … daripada” is used to compare two things.",
+      "learning_objective_id": "comparative-structure",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k087",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-kata-penguat",
+      "topic_id": "ms-intensifiers",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata penguat yang paling sesuai: “Air di dalam cerek itu ___ panas.”",
+      "prompt_translation": "Choose the most suitable intensifier: “The water in the kettle is ___ hot.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "sangat",
+          "translation_text": "very"
+        },
+        {
+          "id": "b",
+          "learning_text": "kerana",
+          "translation_text": "because"
+        },
+        {
+          "id": "c",
+          "learning_text": "tetapi",
+          "translation_text": "but"
+        },
+        {
+          "id": "d",
+          "learning_text": "semasa",
+          "translation_text": "while"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Sangat” menguatkan darjah kata adjektif “panas”.",
+      "explanation_translation": "“Sangat” intensifies the adjective “panas” (hot).",
+      "learning_objective_id": "intensifier-choice",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k088",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-ayat-majmuk",
+      "topic_id": "ms-compound-sentences",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata hubung yang sesuai: “Aina suka membaca, ___ adiknya lebih gemar bersukan.”",
+      "prompt_translation": "Choose the suitable conjunction: “Aina likes reading, ___ her younger sibling prefers sports.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "tetapi",
+          "translation_text": "but"
+        },
+        {
+          "id": "b",
+          "learning_text": "kerana",
+          "translation_text": "because"
+        },
+        {
+          "id": "c",
+          "learning_text": "supaya",
+          "translation_text": "so that"
+        },
+        {
+          "id": "d",
+          "learning_text": "sejak",
+          "translation_text": "since"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Tetapi” menghubungkan dua klausa yang menunjukkan pertentangan.",
+      "explanation_translation": "“Tetapi” joins two clauses that express contrast.",
+      "learning_objective_id": "contrastive-compound-clause",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k089",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-cause-and-effect",
+      "topic_id": "ms-topic-cause-and-effect",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bekalan elektrik terputus akibat ribut. ___, pihak sekolah menangguhkan kelas dalam talian.",
+      "prompt_translation": "The power supply failed because of the storm. ___, the school postponed online classes.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Oleh itu",
+          "translation_text": "Therefore"
+        },
+        {
+          "id": "b",
+          "learning_text": "Walaupun begitu",
+          "translation_text": "Even so"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sebagai contoh",
+          "translation_text": "For example"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pada mulanya",
+          "translation_text": "At first"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Oleh itu” memperkenalkan kesan atau akibat daripada sebab yang dinyatakan.",
+      "explanation_translation": "“Oleh itu” introduces a consequence of the stated cause.",
+      "learning_objective_id": "effect-linker",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k090",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-conditionals",
+      "topic_id": "ms-topic-conditionals",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata yang sesuai untuk memulakan ayat bersyarat: “___ hujan berhenti, perlawanan akan diteruskan.”",
+      "prompt_translation": "Choose the word that correctly begins the conditional sentence: “___ the rain stops, the match will continue.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sekiranya",
+          "translation_text": "If"
+        },
+        {
+          "id": "b",
+          "learning_text": "Walaupun",
+          "translation_text": "Although"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kerana",
+          "translation_text": "Because"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sementara",
+          "translation_text": "While"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Sekiranya” memperkenalkan keadaan atau syarat yang perlu dipenuhi.",
+      "explanation_translation": "“Sekiranya” introduces a condition that must be met.",
+      "learning_objective_id": "conditional-clause",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k091",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-relative-clauses",
+      "topic_id": "ms-topic-relative-clauses",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat “Buku ___ dipinjam oleh Aina itu sudah dipulangkan”, kata manakah memperkenalkan klausa penerang?",
+      "prompt_translation": "In “The book ___ was borrowed by Aina has been returned”, which word introduces the relative clause?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "yang",
+          "translation_text": "which / that"
+        },
+        {
+          "id": "b",
+          "learning_text": "dan",
+          "translation_text": "and"
+        },
+        {
+          "id": "c",
+          "learning_text": "atau",
+          "translation_text": "or"
+        },
+        {
+          "id": "d",
+          "learning_text": "tetapi",
+          "translation_text": "but"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Yang” memperkenalkan klausa yang menerangkan kata nama “buku”.",
+      "explanation_translation": "“Yang” introduces a clause that describes the noun “buku”.",
+      "learning_objective_id": "relative-clause-marker",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k092",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-kohesi-wacana",
+      "topic_id": "ms-discourse-cohesion",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dua ayat menggunakan kata ganti “ia”, tetapi pembaca tidak pasti sama ada kata itu merujuk kepada mesin atau sistem. Apakah pembaikan terbaik?",
+      "prompt_translation": "Two sentences use “it”, but readers cannot tell whether it refers to the machine or the system. What is the best revision?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Ulang nama rujukan yang tepat pada ayat yang mengelirukan.",
+          "translation_text": "Repeat the precise noun in the confusing sentence."
+        },
+        {
+          "id": "b",
+          "learning_text": "Gugurkan semua kata nama.",
+          "translation_text": "Remove all nouns."
+        },
+        {
+          "id": "c",
+          "learning_text": "Tukar semua kata ganti kepada “mereka”.",
+          "translation_text": "Change every pronoun to “they”."
+        },
+        {
+          "id": "d",
+          "learning_text": "Tambah lebih banyak kata adjektif.",
+          "translation_text": "Add more adjectives."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Pengulangan kata nama yang tepat boleh menjelaskan rujukan dan mengelakkan kekeliruan.",
+      "explanation_translation": "Repeating the precise noun can clarify the reference and prevent confusion.",
+      "learning_objective_id": "cohesive-reference",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k093",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-variasi-struktur",
+      "topic_id": "ms-sentence-variation",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah mendahulukan keterangan tempat tanpa mengubah hubungan tatabahasa utama?",
+      "prompt_translation": "Which sentence places a location phrase first without changing the main grammatical relationships?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Di perpustakaan, para pelajar menjalankan penyelidikan.",
+          "translation_text": "In the library, the students conduct research."
+        },
+        {
+          "id": "b",
+          "learning_text": "Perpustakaan di menjalankan para pelajar penyelidikan.",
+          "translation_text": "Library in conduct the students research."
+        },
+        {
+          "id": "c",
+          "learning_text": "Para pelajar di penyelidikan menjalankan perpustakaan.",
+          "translation_text": "The students in research conduct library."
+        },
+        {
+          "id": "d",
+          "learning_text": "Menjalankan perpustakaan para pelajar di penyelidikan.",
+          "translation_text": "Conduct library students in research."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Frasa “Di perpustakaan” menetapkan latar tempat sebelum klausa utama.",
+      "explanation_translation": "“Di perpustakaan” establishes the setting before the main clause.",
+      "learning_objective_id": "sentence-variation",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k094",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-parafrasa",
+      "topic_id": "ms-paraphrasing",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah ciri terpenting parafrasa yang tepat?",
+      "prompt_translation": "What is the most important feature of an accurate paraphrase?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mengubah pilihan kata sambil mengekalkan maksud asal.",
+          "translation_text": "Changing the wording while preserving the original meaning."
+        },
+        {
+          "id": "b",
+          "learning_text": "Menyalin ayat asal sepenuhnya.",
+          "translation_text": "Copying the original sentence completely."
+        },
+        {
+          "id": "c",
+          "learning_text": "Mengubah maksud supaya lebih menarik.",
+          "translation_text": "Changing the meaning to make it more interesting."
+        },
+        {
+          "id": "d",
+          "learning_text": "Menggugurkan semua maklumat sokongan.",
+          "translation_text": "Removing all supporting information."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Parafrasa yang baik menggunakan ungkapan sendiri tanpa mengubah maksud sumber.",
+      "explanation_translation": "A good paraphrase uses one's own wording without changing the source meaning.",
+      "learning_objective_id": "paraphrase-preserve-meaning",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k095",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-bacaan-kritis",
+      "topic_id": "ms-critical-reading",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah gabungan maklumat yang paling membantu menilai kebolehpercayaan sesuatu laporan?",
+      "prompt_translation": "Which combination of information best helps assess a report's reliability?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Nama pengarang, tarikh penerbitan dan bukti yang boleh dijejaki.",
+          "translation_text": "Author, publication date and traceable evidence."
+        },
+        {
+          "id": "b",
+          "learning_text": "Warna kulit laporan dan bilangan gambar.",
+          "translation_text": "The report cover colour and number of pictures."
+        },
+        {
+          "id": "c",
+          "learning_text": "Panjang tajuk dan jenis huruf.",
+          "translation_text": "Title length and font type."
+        },
+        {
+          "id": "d",
+          "learning_text": "Jumlah komen tanpa mengetahui sumbernya.",
+          "translation_text": "The number of comments without knowing their source."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Pengarang, tarikh dan bukti yang boleh disemak membantu menilai kesahihan maklumat.",
+      "explanation_translation": "Authorship, date and verifiable evidence help assess information reliability.",
+      "learning_objective_id": "source-evaluation",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k096",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-argument-structure",
+      "topic_id": "ms-topic-argument-structure",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah susunan yang membentuk hujah yang jelas dan berasas?",
+      "prompt_translation": "Which sequence forms a clear, well-supported argument?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Dakwaan, bukti yang relevan dan penjelasan hubungan bukti dengan dakwaan.",
+          "translation_text": "Claim, relevant evidence and an explanation linking the evidence to the claim."
+        },
+        {
+          "id": "b",
+          "learning_text": "Dakwaan, hiasan bahasa dan pengulangan tanpa bukti.",
+          "translation_text": "Claim, decorative language and repetition without evidence."
+        },
+        {
+          "id": "c",
+          "learning_text": "Kesimpulan, tajuk dan pendapat yang tidak berkaitan.",
+          "translation_text": "Conclusion, heading and unrelated opinions."
+        },
+        {
+          "id": "d",
+          "learning_text": "Bukti rawak tanpa dakwaan atau penjelasan.",
+          "translation_text": "Random evidence without a claim or explanation."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Hujah yang jelas menghubungkan dakwaan dengan bukti dan alasan yang menerangkan kaitannya.",
+      "explanation_translation": "A clear argument links a claim to evidence and reasoning that explains the connection.",
+      "learning_objective_id": "argument-structure",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k097",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-counterargument-and-rebuttal",
+      "topic_id": "ms-topic-counterargument-and-rebuttal",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah langkah yang menunjukkan sanggahan yang adil terhadap hujah pihak lain?",
+      "prompt_translation": "Which step demonstrates a fair rebuttal to another party's argument?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mengakui bahagian yang munasabah, kemudian menjawabnya dengan bukti relevan.",
+          "translation_text": "Acknowledge the reasonable part, then respond with relevant evidence."
+        },
+        {
+          "id": "b",
+          "learning_text": "Menyatakan pihak lain langsung tidak memahami isu.",
+          "translation_text": "Claim the other party understands nothing about the issue."
+        },
+        {
+          "id": "c",
+          "learning_text": "Mengabaikan hujah lawan dan mengulang pendirian sendiri.",
+          "translation_text": "Ignore the opposing argument and repeat one's own position."
+        },
+        {
+          "id": "d",
+          "learning_text": "Menyerang peribadi pihak yang berbeza pendapat.",
+          "translation_text": "Attack the person who disagrees."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Sanggahan yang adil mengakui perkara yang munasabah dan menjawab hujah dengan alasan atau bukti.",
+      "explanation_translation": "A fair rebuttal acknowledges reasonable points and responds with reasoning or evidence.",
+      "learning_objective_id": "acknowledge-counterargument",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k098",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-source-credibility",
+      "topic_id": "ms-topic-source-credibility",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sebuah hantaran media sosial memetik perubahan dasar kerajaan. Sumber manakah patut disemak terlebih dahulu?",
+      "prompt_translation": "A social media post quotes a change in government policy. Which source should be checked first?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pengumuman atau dokumen asal daripada agensi kerajaan berkaitan.",
+          "translation_text": "The original announcement or document from the relevant government agency."
+        },
+        {
+          "id": "b",
+          "learning_text": "Komen pengguna yang paling banyak menerima tanda suka.",
+          "translation_text": "The user comment with the most likes."
+        },
+        {
+          "id": "c",
+          "learning_text": "Hantaran semula tanpa pautan sumber.",
+          "translation_text": "A repost without a source link."
+        },
+        {
+          "id": "d",
+          "learning_text": "Tajuk ringkas daripada akaun yang tidak dikenal pasti.",
+          "translation_text": "A short headline from an unidentified account."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Sumber primer rasmi ialah rujukan utama untuk mengesahkan dasar agensi berkenaan.",
+      "explanation_translation": "The official primary source is the key reference for verifying that agency's policy.",
+      "learning_objective_id": "verify-claim-with-source",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k099",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-hujah-berasas",
+      "topic_id": "ms-reasoned-argument",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dakwaan: “Program membaca meningkatkan kefahaman murid.” Bukti manakah paling relevan?",
+      "prompt_translation": "Claim: “The reading programme improves pupils' comprehension.” Which evidence is most relevant?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Perbandingan markah kefahaman sebelum dan selepas program dengan kaedah yang sama.",
+          "translation_text": "A comparison of comprehension scores before and after the programme using the same method."
+        },
+        {
+          "id": "b",
+          "learning_text": "Jumlah poster yang dicetak untuk program.",
+          "translation_text": "The number of posters printed for the programme."
+        },
+        {
+          "id": "c",
+          "learning_text": "Pendapat seorang pemerhati tentang warna bilik bacaan.",
+          "translation_text": "One observer's opinion about the reading room colour."
+        },
+        {
+          "id": "d",
+          "learning_text": "Jumlah kerusi di dewan sekolah.",
+          "translation_text": "The number of chairs in the school hall."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Bukti perlu mengukur perkara yang berkaitan secara langsung dengan dakwaan.",
+      "explanation_translation": "Evidence should measure something directly related to the claim.",
+      "learning_objective_id": "argument-evidence",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k100",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-b-asking-for-help",
+      "topic_id": "ms-topic-asking-for-help",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah paling sesuai untuk meminta bantuan dengan sopan?",
+      "prompt_translation": "Which expression is most suitable for asking for help politely?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Boleh kamu bantu saya?",
+          "translation_text": "Could you help me?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Kamu mesti buat sekarang!",
+          "translation_text": "You must do it now!"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pergi dari sini!",
+          "translation_text": "Go away!"
+        },
+        {
+          "id": "d",
+          "learning_text": "Aku tak peduli.",
+          "translation_text": "I don't care."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Boleh kamu bantu saya?” ialah permintaan bantuan yang sopan.",
+      "explanation_translation": "“Boleh kamu bantu saya?” is a polite request for help.",
+      "learning_objective_id": "polite-help-request",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k101",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-b-community-places",
+      "topic_id": "ms-topic-community-places",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Di manakah seseorang boleh meminjam buku untuk dibaca di rumah?",
+      "prompt_translation": "Where can someone borrow books to read at home?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Perpustakaan",
+          "translation_text": "Library"
+        },
+        {
+          "id": "b",
+          "learning_text": "Bengkel",
+          "translation_text": "Workshop"
+        },
+        {
+          "id": "c",
+          "learning_text": "Balai bomba",
+          "translation_text": "Fire station"
+        },
+        {
+          "id": "d",
+          "learning_text": "Stesen bas",
+          "translation_text": "Bus station"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Perpustakaan menyediakan bahan bacaan dan perkhidmatan pinjaman buku.",
+      "explanation_translation": "A library provides reading materials and book-lending services.",
+      "learning_objective_id": "community-place-vocabulary",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k102",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-b-daily-activities",
+      "topic_id": "ms-topic-daily-activities",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud kata kerja “bersarapan”?",
+      "prompt_translation": "What does the verb “bersarapan” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Makan pada waktu pagi",
+          "translation_text": "To have breakfast"
+        },
+        {
+          "id": "b",
+          "learning_text": "Makan pada waktu malam",
+          "translation_text": "To have dinner"
+        },
+        {
+          "id": "c",
+          "learning_text": "Tidur pada waktu petang",
+          "translation_text": "To sleep in the evening"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bersukan pada tengah hari",
+          "translation_text": "To exercise at noon"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Bersarapan” bermaksud makan sarapan pada waktu pagi.",
+      "explanation_translation": "“Bersarapan” means to have breakfast in the morning.",
+      "learning_objective_id": "daily-activity-verb",
+      "release_approved": false
     }
   ]
 }
