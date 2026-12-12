@@ -51,10 +51,10 @@ test("new headwords are removed from former base-word aliases to prevent search 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
   assert.equal(families.length,39);
   const byId=new Map(families.map(family=>[family.id,family]));
-  assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="peN-"));
+  assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
   assert.ok(byId.get("ajar").members.some(member=>member[0]==="pelajar"&&member[2]==="pel-"));
   assert.ok(byId.get("ajar").members.some(member=>member[0]==="pelajaran"&&member[2]==="pel-...-an"));
-  assert.ok(byId.get("tulis").members.some(member=>member[0]==="penulis"&&member[2]==="peN-"));
+  assert.ok(byId.get("tulis").members.some(member=>member[0]==="penulis"&&member[2]==="pen-"));
   assert.ok(byId.get("guna").members.some(member=>member[0]==="kegunaan"&&member[2]==="ke-...-an"));
   assert.ok(byId.get("terima").members.some(member=>member[0]==="penerimaan"));
   for(const family of families){
