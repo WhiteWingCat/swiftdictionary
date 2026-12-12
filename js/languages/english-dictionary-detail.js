@@ -188,7 +188,7 @@
     if(shouldDoubleFinal(base))return base+base.slice(-1)+"ed";
     return base+"ed";
   }
-  const PRESERVE_FINAL_E_ING = new Set(["singe","tinge"]);
+  const PRESERVE_FINAL_E_ING = new Set(["dye","singe","tinge"]);
   function regularIng(base){
     if(/ic$/i.test(base))return base+"king";
     if(PRESERVE_FINAL_E_ING.has(base))return base+"ing";
@@ -218,6 +218,7 @@
     return [[labels[0],base],[labels[1],third],[labels[2],past],[labels[3],participle],[labels[4],ing]];
   }
   const IRREGULAR_NOUNS=Object.freeze({
+    quiz:"quizzes",
     child:"children",person:"people",man:"men",woman:"women",mouse:"mice",louse:"lice",foot:"feet",tooth:"teeth",goose:"geese",ox:"oxen",
     analysis:"analyses",basis:"bases",crisis:"crises",diagnosis:"diagnoses",hypothesis:"hypotheses",oasis:"oases",parenthesis:"parentheses",synopsis:"synopses",thesis:"theses",
     phenomenon:"phenomena",criterion:"criteria",datum:"data",medium:"media",memorandum:"memoranda",curriculum:"curricula",bacterium:"bacteria",
