@@ -301,6 +301,7 @@
   const MORPHEME_TERM_TRANSLATIONS=Object.freeze({
     zh:[
       ["historical derivation from the same Latin root","源自相同拉丁词根的历史派生"],
+      ["prefixes","前缀"],["suffixes","后缀"],
       ["from the same Latin root","源自相同的拉丁词根"],
       ["y-to-i spelling change","y→i 拼写变化"],
       ["with final-e deletion","删除词尾 e"],
@@ -311,6 +312,7 @@
     ],
     ms:[
       ["historical derivation from the same Latin root","terbitan sejarah daripada akar Latin yang sama"],
+      ["prefixes","awalan"],["suffixes","akhiran"],
       ["from the same Latin root","daripada akar Latin yang sama"],
       ["y-to-i spelling change","perubahan ejaan y kepada i"],
       ["with final-e deletion","pengguguran e akhir"],
