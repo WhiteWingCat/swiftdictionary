@@ -1,0 +1,39 @@
+name: U3.7 Malay word-family validation
+
+on:
+  push:
+    branches: [u3.7-malay-expansion]
+    paths:
+      - "data/languages/malay-dictionary.js"
+      - "data/malay-word-families-u3-7.js"
+      - "js/languages/malay-dictionary-detail.js"
+      - "js/core/content-loader.js"
+      - "index.html"
+      - "tests/malay-word-families-u3-7.test.mjs"
+      - "tests/u3-phase2-malay-dictionary.test.mjs"
+      - "tests/content-loader.test.cjs"
+      - ".github/workflows/u3-7-malay-word-family-validation.yml"
+  pull_request:
+    paths:
+      - "data/languages/malay-dictionary.js"
+      - "data/malay-word-families-u3-7.js"
+      - "js/languages/malay-dictionary-detail.js"
+      - "js/core/content-loader.js"
+      - "index.html"
+      - "tests/malay-word-families-u3-7.test.mjs"
+      - "tests/u3-phase2-malay-dictionary.test.mjs"
+      - "tests/content-loader.test.cjs"
+
+permissions:
+  contents: read
+
+jobs:
+  malay-word-families:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Malay word families and Dictionary contracts
+        run: node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/content-loader.test.cjs
