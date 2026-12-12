@@ -157,12 +157,14 @@
   function verbForms(word,courseCode="en"){
     const base=String(word||"").trim().toLowerCase();
     if(!base || courseCode!=="en")return null;
-    const irregular=IRREGULAR[base]||{};
-    const variants=SPELLING_VARIANTS[base]||{};
-    const third=irregular.third||regularThird(base);
-    const past=irregular.past||variants.past||regularPast(base);
-    const participle=irregular.participle||variants.participle||past;
-    const ing=irregular.ing||variants.ing||regularIng(base);
+    const tokens=base.split(/\\s+/),head=tokens.shift(),tail=tokens.join(" ");
+    const irregular=IRREGULAR[head]||{};
+    const variants=SPELLING_VARIANTS[head]||{};
+    const join=form=>[form,tail].filter(Boolean).join(" ");
+    const third=join(irregular.third||regularThird(head));
+    const past=join(irregular.past||variants.past||regularPast(head));
+    const participle=join(irregular.participle||variants.participle||past.split(" ")[0]);
+    const ing=join(irregular.ing||variants.ing||regularIng(head));
     return [
       ["Base form",base],
       ["Third-person singular",third],
