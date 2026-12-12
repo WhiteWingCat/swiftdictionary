@@ -60,8 +60,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=205);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=575);
+  assert.ok(families.length>=215);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())   )).size>=599);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -172,6 +172,21 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.science.members.some(member=>member.word==="scientist"));
   assert.ok(byId.politics.members.some(member=>member.word==="political"));
   assert.ok(byId.politics.members.some(member=>member.word==="politician"));
+
+  assert.ok(byId.prove.members.some(member=>member.word==="proof"));
+  assert.ok(byId.argue.members.some(member=>member.word==="argument"));
+  assert.ok(byId.permit.members.some(member=>member.word==="permission"));
+  assert.ok(byId.reduce.members.some(member=>member.word==="reduction"));
+  assert.ok(byId.introduce.members.some(member=>member.word==="introduction"));
+  assert.ok(byId.explain.members.some(member=>member.word==="explanation"));
+  assert.ok(byId.qualify.members.some(member=>member.word==="qualification"));
+  assert.ok(byId.profession.members.some(member=>member.word==="professional"));
+  assert.ok(byId.simple.members.some(member=>member.word==="simplify"));
+  assert.ok(byId.apology.members.some(member=>member.word==="apologize"));
+  assert.ok(byId.apology.members.some(member=>member.word==="apologise"));
+  assert.ok(byId.charge.members.some(member=>member.word==="discharge"));
+  assert.ok(byId.science.members.some(member=>member.word==="scientific"));
+  assert.ok(byId.art.members.some(member=>member.word==="artistic"));
   const familyOwners=new Map();
   for(const family of families)for(const member of family.members){
     const word=member.word.toLowerCase();
