@@ -1559,7 +1559,7 @@ Lessons and Quiz use one text anchor and size. */
             wordFormsNote.setAttribute("role","note");
             t.insertAdjacentElement("afterend",wordFormsNote);
           }
-          const showIngNote=/\\bverb\\b/i.test(item.part||"");
+          const showIngNote=/\bverb\b/i.test(item.part||"");
           wordFormsNote.hidden=!showIngNote;
           wordFormsNote.textContent=showIngNote?(window.SwiftEnglishDictionaryDetail?.wordFormNote(translationLanguage)||""):"";
         }
