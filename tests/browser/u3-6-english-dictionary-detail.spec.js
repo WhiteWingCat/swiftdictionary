@@ -133,6 +133,28 @@ test("Word Family morpheme labels follow the selected support language", async (
 });
 
 
+test("Word Family derivation notes localize accurately", async ({ page }) => {
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("zh");
+  await page.locator("#search").fill("resolution");
+  const resolution = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^resolution$/i });
+  await expect(resolution).toBeVisible();
+  await resolution.click();
+  const family = page.locator("#modalEnglishWordFamily");
+  await expect(family).toContainText("由 resolve 派生的名词（词干变化）");
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("stranger");
+  const stranger = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^stranger$/i });
+  await expect(stranger).toBeVisible();
+  await stranger.click();
+  await expect(family).toContainText("-er 后缀（表示人的名词）");
+
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(family).toContainText("kata nama terbitan daripada resolve");
+  await expect(family).toContainText("akhiran -er (kata nama yang merujuk kepada orang)");
+});
+
 test("Word Family extended morpheme terms localize without English leftovers", async ({ page }) => {
   await page.locator("#courseSelect").selectOption("en");
   await page.locator("#translationSelect").selectOption("zh");
