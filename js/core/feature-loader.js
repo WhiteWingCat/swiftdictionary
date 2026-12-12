@@ -111,6 +111,10 @@
 
     const promise = (async () => {
       const styleLoads = Promise.all((definition.styles || []).map(loadStyle));
+      const runtimeMustPrecedeContent = featureName === "dailyLearning";
+      if (runtimeMustPrecedeContent) {
+        for (const src of definition.scripts) await loadScript(src);
+      }
       if (definition.contentFeature) {
         const contentLoader = window.SwiftDictionaryContentLoader;
         if (!contentLoader?.ensure) throw new Error("The language content loader is unavailable.");
@@ -122,7 +126,9 @@
         await styleLoads;
       }
       if (loadedFeatures.has(featureName)) return;
-      for (const src of definition.scripts) await loadScript(src);
+      if (!runtimeMustPrecedeContent) {
+        for (const src of definition.scripts) await loadScript(src);
+      }
       loadedFeatures.add(featureName);
     })();
 
