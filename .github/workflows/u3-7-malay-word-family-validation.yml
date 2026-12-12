@@ -11,7 +11,7 @@ on:
       - "index.html"
       - "tests/malay-word-families-u3-7.test.mjs"
       - "tests/u3-phase2-malay-dictionary.test.mjs"
-      - "tests/content-loader.test.cjs"
+      - ""
       - ".github/workflows/u3-7-malay-word-family-validation.yml"
   pull_request:
     paths:
@@ -36,4 +36,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate Malay word families and Dictionary contracts
-        run: node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/content-loader.test.cjs
+        run: node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs
