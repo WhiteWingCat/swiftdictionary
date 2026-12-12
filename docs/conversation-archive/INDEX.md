@@ -175,3 +175,5 @@ Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retai
 - [U3.6 English word-family audit and expansion batch 03](2026-12-12-u3-6-english-word-family-audit-expansion-batch-03.md) — adds 25 curated families and 53 links, reaching 187 families / 533 distinct words; final exact-head browser regression status is recorded in the archive.
 
 - [U3.6 English word-family and verb-form audit batch 04](2026-12-12-u3-6-english-word-family-and-verb-form-audit-batch-04.md) — adds 15 curated families / 36 links and completes the missing irregular sew forms; reaches 205 families / 575 distinct members, with exact-head CI status recorded in the archive.
+
+- [U3.6 Phase 7 active-game chrome correction](2026-12-12-u3-6-phase7-active-game-chrome-fix.md) — owner feedback and implementation hiding the global header during EducationTile, Flashcards and Quiz tests, cache-busting, affected browser assertions and pending exact-head verification.
