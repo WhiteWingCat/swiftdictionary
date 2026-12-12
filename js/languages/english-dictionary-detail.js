@@ -198,7 +198,7 @@
     if(shouldDoubleFinal(base))return base+base.slice(-1)+"ing";
     return base+"ing";
   }
-  const COMPOUND_VERB_HEAD_INDEX = Object.freeze({"ice skate":1});
+  const COMPOUND_VERB_HEAD_INDEX = Object.freeze({"ice skate":1,"text message":1});
   function verbForms(word,courseCode="en",language="en"){
     const base=String(word||"").trim().toLowerCase();
     if(!base || courseCode!=="en")return null;
