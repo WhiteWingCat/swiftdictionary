@@ -1345,6 +1345,1198 @@
       "explanation_translation": "“Mula-mula” and “kemudian” place two activities in sequence.",
       "learning_objective_id": "u37-time-sequence-markers",
       "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k025",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-reported-speech",
+      "topic_id": "ms-topic-reported-speech",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah mengekalkan kata-kata penutur secara langsung?",
+      "prompt_translation": "Which sentence preserves the speaker's words directly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Dia berkata, “Saya akan pulang esok.”",
+          "translation_text": "He said, “I will return tomorrow.”"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dia berkata bahawa dia akan pulang pada hari berikutnya.",
+          "translation_text": "He said that he would return the following day."
+        },
+        {
+          "id": "c",
+          "learning_text": "Dia memaklumkan tentang kepulangannya.",
+          "translation_text": "He informed them about his return."
+        },
+        {
+          "id": "d",
+          "learning_text": "Dia menyatakan rancangan untuk pulang.",
+          "translation_text": "He stated a plan to return."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Cakap ajuk mengekalkan kata-kata asal penutur dan biasanya menggunakan tanda petik.",
+      "explanation_translation": "Direct speech preserves the speaker's original words and usually uses quotation marks.",
+      "learning_objective_id": "u37-direct-speech-features",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k026",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-reported-speech",
+      "topic_id": "ms-topic-reported-speech",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah perubahan yang lazim apabila cakap ajuk ditukar kepada cakap pindah?",
+      "prompt_translation": "What change commonly occurs when direct speech is changed to reported speech?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kata ganti nama dan rujukan masa disesuaikan",
+          "translation_text": "Pronouns and time references are adjusted"
+        },
+        {
+          "id": "b",
+          "learning_text": "Semua kata nama digugurkan",
+          "translation_text": "All nouns are removed"
+        },
+        {
+          "id": "c",
+          "learning_text": "Ayat mesti ditukar menjadi soalan",
+          "translation_text": "The sentence must become a question"
+        },
+        {
+          "id": "d",
+          "learning_text": "Semua kata kerja digantikan dengan kata adjektif",
+          "translation_text": "All verbs are replaced with adjectives"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Cakap pindah menyesuaikan kata ganti nama dan penanda masa mengikut konteks pelaporan.",
+      "explanation_translation": "Reported speech adjusts pronouns and time markers to the reporting context.",
+      "learning_objective_id": "u37-reported-speech-shifts",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k027",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-modality-and-obligation",
+      "topic_id": "ms-topic-modality-and-obligation",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata bantu manakah paling jelas menyatakan kewajipan?",
+      "prompt_translation": "Which auxiliary most clearly expresses obligation?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mesti",
+          "translation_text": "Must"
+        },
+        {
+          "id": "b",
+          "learning_text": "Mungkin",
+          "translation_text": "Might"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pernah",
+          "translation_text": "Ever / once"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sedang",
+          "translation_text": "Currently"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Mesti” menyatakan keperluan atau kewajipan yang kuat.",
+      "explanation_translation": "“Mesti” expresses a strong requirement or obligation.",
+      "learning_objective_id": "u37-obligation-modality",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k028",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-modality-and-obligation",
+      "topic_id": "ms-topic-modality-and-obligation",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menggunakan “boleh” untuk menyatakan keizinan?",
+      "prompt_translation": "Which sentence uses “boleh” to express permission?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Anda boleh masuk selepas mendapat kebenaran.",
+          "translation_text": "You may enter after receiving permission."
+        },
+        {
+          "id": "b",
+          "learning_text": "Anda mesti menunggu kerana mungkin hujan.",
+          "translation_text": "You must wait because it might rain."
+        },
+        {
+          "id": "c",
+          "learning_text": "Dia sedang membaca buku.",
+          "translation_text": "He is reading a book."
+        },
+        {
+          "id": "d",
+          "learning_text": "Mereka pernah tinggal di sini.",
+          "translation_text": "They once lived here."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Dalam konteks ini, “boleh” memberikan keizinan untuk masuk.",
+      "explanation_translation": "In this context, “boleh” grants permission to enter.",
+      "learning_objective_id": "u37-ability-permission-modality",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k029",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-quantifiers-and-classifiers",
+      "topic_id": "ms-topic-quantifiers-and-classifiers",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penjodoh bilangan manakah sesuai untuk dua ekor kucing?",
+      "prompt_translation": "Which classifier is suitable for two cats?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Dua ekor kucing",
+          "translation_text": "Two cats (animal classifier)"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dua helai kucing",
+          "translation_text": "Two sheets of cats"
+        },
+        {
+          "id": "c",
+          "learning_text": "Dua batang kucing",
+          "translation_text": "Two sticks of cats"
+        },
+        {
+          "id": "d",
+          "learning_text": "Dua bidang kucing",
+          "translation_text": "Two fields of cats"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Ekor” ialah penjodoh bilangan yang lazim untuk haiwan.",
+      "explanation_translation": "“Ekor” is the common classifier for animals.",
+      "learning_objective_id": "u37-classifier-category",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k030",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-quantifiers-and-classifiers",
+      "topic_id": "ms-topic-quantifiers-and-classifiers",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Frasa manakah menggunakan penjodoh bilangan yang sesuai untuk kertas?",
+      "prompt_translation": "Which phrase uses the suitable classifier for paper?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tiga helai kertas",
+          "translation_text": "Three sheets of paper"
+        },
+        {
+          "id": "b",
+          "learning_text": "Tiga ekor kertas",
+          "translation_text": "Three animals of paper"
+        },
+        {
+          "id": "c",
+          "learning_text": "Tiga orang kertas",
+          "translation_text": "Three people of paper"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tiga batang kertas",
+          "translation_text": "Three sticks of paper"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Helai” digunakan untuk benda nipis seperti kertas dan kain.",
+      "explanation_translation": "“Helai” is used for thin items such as paper and cloth.",
+      "learning_objective_id": "u37-quantity-expression",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k031",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-pronouns-and-reference",
+      "topic_id": "ms-topic-pronouns-and-reference",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah perbezaan utama antara “kami” dengan “kita”?",
+      "prompt_translation": "What is the main difference between “kami” and “kita”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "“Kami” tidak merangkumi pendengar, manakala “kita” merangkuminya",
+          "translation_text": "“Kami” excludes the listener, while “kita” includes the listener"
+        },
+        {
+          "id": "b",
+          "learning_text": "Kedua-duanya hanya merujuk kepada seorang",
+          "translation_text": "Both refer only to one person"
+        },
+        {
+          "id": "c",
+          "learning_text": "“Kita” hanya digunakan untuk masa lalu",
+          "translation_text": "“Kita” is used only for the past"
+        },
+        {
+          "id": "d",
+          "learning_text": "“Kami” ialah kata nama tempat",
+          "translation_text": "“Kami” is a place noun"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Kami” merujuk kepada kumpulan penutur tanpa pendengar; “kita” termasuk pendengar.",
+      "explanation_translation": "“Kami” refers to the speakers without the listener; “kita” includes the listener.",
+      "learning_objective_id": "u37-inclusive-pronoun-use",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k032",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-pronouns-and-reference",
+      "topic_id": "ms-topic-pronouns-and-reference",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata ganti nama manakah sesuai untuk merujuk kepada beberapa orang yang dibincangkan?",
+      "prompt_translation": "Which pronoun is suitable for referring to several people being discussed?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mereka",
+          "translation_text": "They"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya",
+          "translation_text": "I"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kamu",
+          "translation_text": "You"
+        },
+        {
+          "id": "d",
+          "learning_text": "Kita",
+          "translation_text": "We including you"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Mereka” ialah kata ganti nama diri ketiga jamak.",
+      "explanation_translation": "“Mereka” is a third-person plural pronoun.",
+      "learning_objective_id": "u37-personal-pronoun-reference",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k033",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-noun-and-verb-derivation",
+      "topic_id": "ms-topic-noun-and-verb-derivation",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata nama manakah menamakan proses yang berkaitan dengan kata dasar “ajar”?",
+      "prompt_translation": "Which noun names the process associated with the root “ajar” (teach)?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pengajaran",
+          "translation_text": "Teaching / instruction"
+        },
+        {
+          "id": "b",
+          "learning_text": "Mengajar",
+          "translation_text": "To teach"
+        },
+        {
+          "id": "c",
+          "learning_text": "Diajar",
+          "translation_text": "Be taught"
+        },
+        {
+          "id": "d",
+          "learning_text": "Terajar",
+          "translation_text": "Accidentally taught"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Pengajaran” ialah kata nama yang merujuk kepada proses atau kandungan mengajar.",
+      "explanation_translation": "“Pengajaran” is a noun referring to the process or content of teaching.",
+      "learning_objective_id": "u37-derived-word-function",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k034",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-noun-and-verb-derivation",
+      "topic_id": "ms-topic-noun-and-verb-derivation",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bentuk manakah ialah kata nama pelaku daripada kata dasar “tulis”?",
+      "prompt_translation": "Which form is the agent noun derived from “tulis” (write)?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Penulis",
+          "translation_text": "Writer"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menulis",
+          "translation_text": "To write"
+        },
+        {
+          "id": "c",
+          "learning_text": "Ditulis",
+          "translation_text": "Written"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tulislah",
+          "translation_text": "Write!"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Penulis” menamakan orang yang melakukan perbuatan menulis.",
+      "explanation_translation": "“Penulis” names a person who performs the act of writing.",
+      "learning_objective_id": "u37-root-to-derived-form",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k035",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-paragraph-development",
+      "topic_id": "ms-topic-paragraph-development",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah fungsi utama ayat topik dalam perenggan?",
+      "prompt_translation": "What is the main function of a topic sentence in a paragraph?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Memperkenalkan idea utama perenggan",
+          "translation_text": "Introduce the paragraph's main idea"
+        },
+        {
+          "id": "b",
+          "learning_text": "Mengulangi semua contoh tanpa tujuan",
+          "translation_text": "Repeat all examples without purpose"
+        },
+        {
+          "id": "c",
+          "learning_text": "Menukar topik secara tiba-tiba",
+          "translation_text": "Change the topic abruptly"
+        },
+        {
+          "id": "d",
+          "learning_text": "Menggantikan keseluruhan kesimpulan",
+          "translation_text": "Replace the entire conclusion"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ayat topik memperkenalkan perkara utama yang akan dihuraikan dalam perenggan.",
+      "explanation_translation": "A topic sentence introduces the main point developed in the paragraph.",
+      "learning_objective_id": "u37-topic-sentence-function",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k036",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-paragraph-development",
+      "topic_id": "ms-topic-paragraph-development",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Selepas ayat topik, bahan manakah paling membantu mengembangkan idea?",
+      "prompt_translation": "After a topic sentence, what best helps develop the idea?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Huraian dan contoh yang berkaitan",
+          "translation_text": "Relevant explanation and examples"
+        },
+        {
+          "id": "b",
+          "learning_text": "Maklumat yang tidak berkaitan",
+          "translation_text": "Unrelated information"
+        },
+        {
+          "id": "c",
+          "learning_text": "Senarai perkataan rawak",
+          "translation_text": "A list of random words"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ayat penutup tanpa huraian",
+          "translation_text": "A closing sentence without explanation"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Huraian dan contoh yang relevan menjelaskan serta menyokong idea utama.",
+      "explanation_translation": "Relevant explanation and examples clarify and support the main idea.",
+      "learning_objective_id": "u37-paragraph-support-example",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k037",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-word-order-emphasis",
+      "topic_id": "ms-topic-word-order-emphasis",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah susunan asas yang lazim bagi ayat penyata bahasa Melayu?",
+      "prompt_translation": "What is the common basic order of a Malay declarative sentence?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Subjek diikuti predikat",
+          "translation_text": "Subject followed by predicate"
+        },
+        {
+          "id": "b",
+          "learning_text": "Predikat diikuti kata hubung sahaja",
+          "translation_text": "Predicate followed only by a conjunction"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kata adjektif diikuti tanda baca",
+          "translation_text": "Adjective followed by punctuation"
+        },
+        {
+          "id": "d",
+          "learning_text": "Objek diikuti nombor",
+          "translation_text": "Object followed by a number"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ayat penyata lazimnya mempunyai subjek yang diikuti predikat.",
+      "explanation_translation": "A declarative sentence commonly has a subject followed by a predicate.",
+      "learning_objective_id": "u37-basic-svo-order",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k038",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-word-order-emphasis",
+      "topic_id": "ms-topic-word-order-emphasis",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah kesan mendahulukan keterangan tempat dalam ayat?",
+      "prompt_translation": "What is the effect of placing a place expression at the beginning of a sentence?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Memberikan fokus kepada tempat",
+          "translation_text": "Place emphasis on the location"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menghapuskan hubungan subjek dan predikat",
+          "translation_text": "Remove the subject-predicate relationship"
+        },
+        {
+          "id": "c",
+          "learning_text": "Menukar semua kata kerja menjadi kata nama",
+          "translation_text": "Turn all verbs into nouns"
+        },
+        {
+          "id": "d",
+          "learning_text": "Menjadikan ayat tidak mempunyai makna",
+          "translation_text": "Make the sentence meaningless"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Pendepanan keterangan tempat boleh memberikan fokus kepada lokasi yang disebut.",
+      "explanation_translation": "Fronting a place expression can emphasise the location.",
+      "learning_objective_id": "u37-fronting-for-emphasis",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k039",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-idioms-and-fixed-expressions",
+      "topic_id": "ms-topic-idioms-and-fixed-expressions",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud simpulan bahasa “ringan tulang”?",
+      "prompt_translation": "What does the idiom “ringan tulang” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Rajin membantu atau bekerja",
+          "translation_text": "Helpful and hardworking"
+        },
+        {
+          "id": "b",
+          "learning_text": "Mudah mengalami kecederaan",
+          "translation_text": "Easily injured"
+        },
+        {
+          "id": "c",
+          "learning_text": "Tidak suka bergerak",
+          "translation_text": "Dislikes moving"
+        },
+        {
+          "id": "d",
+          "learning_text": "Mempunyai tubuh yang kecil",
+          "translation_text": "Has a small body"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Ringan tulang” ialah simpulan bahasa yang menggambarkan orang rajin dan suka membantu.",
+      "explanation_translation": "“Ringan tulang” describes someone who is hardworking and helpful.",
+      "learning_objective_id": "u37-idiom-figurative-meaning",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k040",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-idioms-and-fixed-expressions",
+      "topic_id": "ms-topic-idioms-and-fixed-expressions",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menggunakan simpulan bahasa “buah tangan” dengan tepat?",
+      "prompt_translation": "Which sentence uses the idiom “buah tangan” correctly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Dia membawa buah tangan untuk tuan rumah.",
+          "translation_text": "He brought a gift for the host."
+        },
+        {
+          "id": "b",
+          "learning_text": "Dia memakan tangan yang berbuah.",
+          "translation_text": "He ate a hand that bore fruit."
+        },
+        {
+          "id": "c",
+          "learning_text": "Buah tangan itu tumbuh di atas pokok.",
+          "translation_text": "The hand fruit grew on a tree."
+        },
+        {
+          "id": "d",
+          "learning_text": "Dia menggunakan buah tangan untuk menulis.",
+          "translation_text": "He used a hand fruit to write."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Buah tangan” bermaksud hadiah atau cenderamata yang dibawa kepada seseorang.",
+      "explanation_translation": "“Buah tangan” means a gift or souvenir brought for someone.",
+      "learning_objective_id": "u37-idiom-context",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k041",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-cause-concession-contrast",
+      "topic_id": "ms-topic-cause-concession-contrast",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung manakah memperkenalkan sebab?",
+      "prompt_translation": "Which conjunction introduces a reason?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kerana",
+          "translation_text": "Because"
+        },
+        {
+          "id": "b",
+          "learning_text": "Walaupun",
+          "translation_text": "Although"
+        },
+        {
+          "id": "c",
+          "learning_text": "Namun",
+          "translation_text": "However"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sebaliknya",
+          "translation_text": "On the contrary"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi sesuatu keadaan atau tindakan.",
+      "explanation_translation": "“Kerana” introduces the reason for a condition or action.",
+      "learning_objective_id": "u37-cause-marker",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k042",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-cause-concession-contrast",
+      "topic_id": "ms-topic-cause-concession-contrast",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menggunakan kata hubung pertentangan dengan tepat?",
+      "prompt_translation": "Which sentence uses a contrast or concession conjunction correctly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Walaupun hujan, mereka meneruskan perjalanan.",
+          "translation_text": "Although it rained, they continued the journey."
+        },
+        {
+          "id": "b",
+          "learning_text": "Kerana hujan, tetapi mereka payung.",
+          "translation_text": "Because rain, but they umbrella."
+        },
+        {
+          "id": "c",
+          "learning_text": "Namun dia kerana sangat.",
+          "translation_text": "However he because very."
+        },
+        {
+          "id": "d",
+          "learning_text": "Sebaliknya mereka walaupun rumah.",
+          "translation_text": "On the contrary they although house."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Walaupun” memperkenalkan keadaan yang berlawanan dengan hasil yang berlaku.",
+      "explanation_translation": "“Walaupun” introduces a condition that contrasts with the outcome.",
+      "learning_objective_id": "u37-concession-contrast-marker",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k043",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-active-passive-voice",
+      "topic_id": "ms-topic-active-passive-voice",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat aktif, siapakah yang lazimnya menjadi subjek?",
+      "prompt_translation": "In an active sentence, what commonly functions as the subject?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pelaku tindakan",
+          "translation_text": "The actor performing the action"
+        },
+        {
+          "id": "b",
+          "learning_text": "Tempat kejadian sahaja",
+          "translation_text": "Only the location"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kata hubung",
+          "translation_text": "A conjunction"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tanda baca",
+          "translation_text": "Punctuation"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ayat aktif menonjolkan pelaku sebagai subjek yang melakukan tindakan.",
+      "explanation_translation": "An active sentence places the actor performing the action as the subject.",
+      "learning_objective_id": "u37-active-actor-subject",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k044",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-active-passive-voice",
+      "topic_id": "ms-topic-active-passive-voice",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menonjolkan objek yang menerima tindakan?",
+      "prompt_translation": "Which sentence focuses on the object receiving the action?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Laporan itu disediakan oleh pegawai.",
+          "translation_text": "The report was prepared by the officer."
+        },
+        {
+          "id": "b",
+          "learning_text": "Pegawai menyediakan laporan itu.",
+          "translation_text": "The officer prepared the report."
+        },
+        {
+          "id": "c",
+          "learning_text": "Pegawai itu sedang berehat.",
+          "translation_text": "The officer is resting."
+        },
+        {
+          "id": "d",
+          "learning_text": "Laporan itu sangat panjang.",
+          "translation_text": "The report is very long."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ayat pasif meletakkan perkara yang menerima tindakan sebagai fokus ayat.",
+      "explanation_translation": "A passive sentence focuses on the entity receiving the action.",
+      "learning_objective_id": "u37-passive-patient-focus",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k045",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-compound-complex-sentences",
+      "topic_id": "ms-topic-compound-complex-sentences",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung manakah memperkenalkan syarat?",
+      "prompt_translation": "Which conjunction introduces a condition?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Jika",
+          "translation_text": "If"
+        },
+        {
+          "id": "b",
+          "learning_text": "Kerana",
+          "translation_text": "Because"
+        },
+        {
+          "id": "c",
+          "learning_text": "Apabila",
+          "translation_text": "When"
+        },
+        {
+          "id": "d",
+          "learning_text": "Walaupun",
+          "translation_text": "Although"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Jika” memperkenalkan syarat yang perlu dipenuhi untuk sesuatu berlaku.",
+      "explanation_translation": "“Jika” introduces a condition that must be met for something to happen.",
+      "learning_objective_id": "u37-condition-time-cause-clauses",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k046",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-compound-complex-sentences",
+      "topic_id": "ms-topic-compound-complex-sentences",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menggabungkan dua klausa dengan hubungan masa yang jelas?",
+      "prompt_translation": "Which sentence combines two clauses with a clear time relationship?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Apabila loceng berbunyi, murid-murid masuk ke kelas.",
+          "translation_text": "When the bell rings, the pupils enter the classroom."
+        },
+        {
+          "id": "b",
+          "learning_text": "Kerana meja itu, buku membaca.",
+          "translation_text": "Because of that table, book reading."
+        },
+        {
+          "id": "c",
+          "learning_text": "Walaupun tetapi mereka sekolah.",
+          "translation_text": "Although but they school."
+        },
+        {
+          "id": "d",
+          "learning_text": "Jika dan kerana apabila.",
+          "translation_text": "If and because when."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Apabila” memperkenalkan klausa masa yang berkaitan dengan tindakan dalam klausa utama.",
+      "explanation_translation": "“Apabila” introduces a time clause related to the action in the main clause.",
+      "learning_objective_id": "u37-clause-combination",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k047",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-formal-correspondence",
+      "topic_id": "ms-topic-formal-correspondence",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maklumat yang patut dinyatakan dalam ruangan “Perkara” e-mel rasmi?",
+      "prompt_translation": "What information should appear in the “Subject” field of a formal email?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tujuan utama mesej",
+          "translation_text": "The main purpose of the message"
+        },
+        {
+          "id": "b",
+          "learning_text": "Warna kegemaran pengirim",
+          "translation_text": "The sender's favourite colour"
+        },
+        {
+          "id": "c",
+          "learning_text": "Senarai semua kata kerja",
+          "translation_text": "A list of all verbs"
+        },
+        {
+          "id": "d",
+          "learning_text": "Cerita yang tidak berkaitan",
+          "translation_text": "An unrelated story"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ruangan “Perkara” merumuskan tujuan utama e-mel supaya penerima memahami topiknya.",
+      "explanation_translation": "The subject field summarises the email's purpose so the recipient understands its topic.",
+      "learning_objective_id": "u37-formal-email-structure",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k048",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-formal-correspondence",
+      "topic_id": "ms-topic-formal-correspondence",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah paling sesuai untuk membuat permintaan rasmi?",
+      "prompt_translation": "Which expression is most suitable for making a formal request?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya memohon pertimbangan pihak tuan/puan.",
+          "translation_text": "I respectfully request your consideration."
+        },
+        {
+          "id": "b",
+          "learning_text": "Buat sekarang juga!",
+          "translation_text": "Do it right now!"
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya mahu, jadi ikut sahaja.",
+          "translation_text": "I want it, so just comply."
+        },
+        {
+          "id": "d",
+          "learning_text": "Tidak perlu membaca permintaan ini.",
+          "translation_text": "There is no need to read this request."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Saya memohon pertimbangan pihak tuan/puan” ialah ungkapan formal dan berhemah.",
+      "explanation_translation": "“Saya memohon pertimbangan pihak tuan/puan” is a formal and tactful expression.",
+      "learning_objective_id": "u37-formal-request-language",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb019",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-reported-speech",
+      "topic_id": "ms-topic-reported-speech",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Cakap pindah menyampaikan semula kata-kata tanpa mengekalkan petikan secara {{blank}}.",
+      "prompt_translation": "Reported speech conveys someone's words without preserving the quotation {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "langsung",
+      "accepted_alternatives": [
+        "secara langsung"
+      ],
+      "explanation_learning": "Cakap pindah menyampaikan maksud penutur tanpa memetik kata-kata asal secara langsung.",
+      "explanation_translation": "Reported speech conveys the speaker's meaning without quoting the original words directly.",
+      "learning_objective_id": "u37-reported-speech-shifts",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb020",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-modality-and-obligation",
+      "topic_id": "ms-topic-modality-and-obligation",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata bantu “mesti” menyatakan {{blank}}.",
+      "prompt_translation": "The auxiliary “mesti” expresses {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "kewajipan",
+      "accepted_alternatives": [
+        "keperluan"
+      ],
+      "explanation_learning": "“Mesti” menyatakan kewajipan atau keperluan yang kuat.",
+      "explanation_translation": "“Mesti” expresses obligation or a strong requirement.",
+      "learning_objective_id": "u37-obligation-modality",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb021",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-quantifiers-and-classifiers",
+      "topic_id": "ms-topic-quantifiers-and-classifiers",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dua {{blank}} murid sedang menunggu di luar kelas.",
+      "prompt_translation": "Two {{blank}} pupils are waiting outside the classroom.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "orang",
+      "accepted_alternatives": [],
+      "explanation_learning": "“Orang” ialah penjodoh bilangan yang digunakan untuk manusia.",
+      "explanation_translation": "“Orang” is the classifier used for people.",
+      "learning_objective_id": "u37-classifier-category",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb022",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-pronouns-and-reference",
+      "topic_id": "ms-topic-pronouns-and-reference",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata ganti nama “kita” lazimnya {{blank}} pendengar dalam kumpulan yang dirujuk.",
+      "prompt_translation": "The pronoun “kita” usually {{blank}} the listener in the group being referred to.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "merangkumi",
+      "accepted_alternatives": [
+        "termasuk"
+      ],
+      "explanation_learning": "“Kita” merujuk kepada penutur bersama pendengar.",
+      "explanation_translation": "“Kita” refers to the speaker together with the listener.",
+      "learning_objective_id": "u37-inclusive-pronoun-use",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb023",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-noun-and-verb-derivation",
+      "topic_id": "ms-topic-noun-and-verb-derivation",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata nama yang menamakan proses mengajar ialah {{blank}}.",
+      "prompt_translation": "The noun that names the process of teaching is {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "pengajaran",
+      "accepted_alternatives": [],
+      "explanation_learning": "“Pengajaran” merujuk kepada proses atau kandungan mengajar.",
+      "explanation_translation": "“Pengajaran” refers to the process or content of teaching.",
+      "learning_objective_id": "u37-derived-word-function",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb024",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-paragraph-development",
+      "topic_id": "ms-topic-paragraph-development",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat yang memperkenalkan idea utama perenggan disebut ayat {{blank}}.",
+      "prompt_translation": "The sentence that introduces a paragraph's main idea is called the {{blank}} sentence.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "topik",
+      "accepted_alternatives": [],
+      "explanation_learning": "Ayat topik menyatakan perkara utama yang akan dihuraikan.",
+      "explanation_translation": "A topic sentence states the main point that will be developed.",
+      "learning_objective_id": "u37-topic-sentence-function",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb025",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-word-order-emphasis",
+      "topic_id": "ms-topic-word-order-emphasis",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Susunan asas ayat penyata bahasa Melayu lazimnya subjek diikuti {{blank}}.",
+      "prompt_translation": "The basic order of a Malay declarative sentence is usually subject followed by the {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "predikat",
+      "accepted_alternatives": [],
+      "explanation_learning": "Subjek diikuti predikat dalam susunan asas ayat penyata.",
+      "explanation_translation": "The predicate follows the subject in the basic declarative order.",
+      "learning_objective_id": "u37-basic-svo-order",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb026",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-idioms-and-fixed-expressions",
+      "topic_id": "ms-topic-idioms-and-fixed-expressions",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Simpulan bahasa “ringan tulang” menggambarkan orang yang rajin dan suka {{blank}}.",
+      "prompt_translation": "The idiom “ringan tulang” describes someone who is hardworking and likes to {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "membantu",
+      "accepted_alternatives": [
+        "menolong"
+      ],
+      "explanation_learning": "“Ringan tulang” menggambarkan orang yang rajin bekerja dan membantu orang lain.",
+      "explanation_translation": "“Ringan tulang” describes someone who works hard and helps others.",
+      "learning_objective_id": "u37-idiom-figurative-meaning",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb027",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-cause-concession-contrast",
+      "topic_id": "ms-topic-cause-concession-contrast",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung “kerana” memperkenalkan {{blank}} bagi sesuatu tindakan.",
+      "prompt_translation": "The conjunction “kerana” introduces the {{blank}} for an action.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "sebab",
+      "accepted_alternatives": [
+        "punca"
+      ],
+      "explanation_learning": "“Kerana” memperkenalkan sebab atau punca sesuatu berlaku.",
+      "explanation_translation": "“Kerana” introduces the reason or cause of something.",
+      "learning_objective_id": "u37-cause-marker",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb028",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-active-passive-voice",
+      "topic_id": "ms-topic-active-passive-voice",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat pasif, fokus boleh diberikan kepada {{blank}} tindakan.",
+      "prompt_translation": "In a passive sentence, focus can be placed on the {{blank}} of the action.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "penerima",
+      "accepted_alternatives": [
+        "objek"
+      ],
+      "explanation_learning": "Ayat pasif menonjolkan pihak atau benda yang menerima tindakan.",
+      "explanation_translation": "A passive sentence highlights the person or thing receiving the action.",
+      "learning_objective_id": "u37-passive-patient-focus",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb029",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-compound-complex-sentences",
+      "topic_id": "ms-topic-compound-complex-sentences",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung “jika” memperkenalkan klausa {{blank}}.",
+      "prompt_translation": "The conjunction “jika” introduces a {{blank}} clause.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "syarat",
+      "accepted_alternatives": [
+        "bersyarat"
+      ],
+      "explanation_learning": "“Jika” memperkenalkan syarat yang perlu dipenuhi.",
+      "explanation_translation": "“Jika” introduces a condition that must be met.",
+      "learning_objective_id": "u37-condition-time-cause-clauses",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb030",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-i-formal-correspondence",
+      "topic_id": "ms-topic-formal-correspondence",
+      "difficulty": "intermediate",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ruangan “Perkara” dalam e-mel rasmi menyatakan {{blank}} utama mesej.",
+      "prompt_translation": "The “Subject” field in a formal email states the main {{blank}} of the message.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "tujuan",
+      "accepted_alternatives": [
+        "perkara"
+      ],
+      "explanation_learning": "Ruangan perkara merumuskan tujuan utama e-mel.",
+      "explanation_translation": "The subject field summarises the main purpose of the email.",
+      "learning_objective_id": "u37-formal-email-structure",
+      "release_approved": false
     }
   ]
 }
