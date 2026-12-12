@@ -14,7 +14,7 @@ const families=context.window.SWIFT_MALAY_WORD_FAMILIES_U37.families;
 
 test("U3.7 adds new Malay derivational headwords as independent Dictionary entries",()=>{
   assert.equal(baseCount,650);
-  assert.equal(entries.length,664);
+  assert.equal(entries.length,668);
   const expected=["pembaca","pembacaan","pengajar","pengajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan"];
   for(const word of expected){
     const matches=entries.filter(entry=>entry.word===word);
@@ -24,6 +24,15 @@ test("U3.7 adds new Malay derivational headwords as independent Dictionary entri
     assert.equal(matches[0].morphology?.type,"kata terbitan");
     assert.equal(matches[0].morphology?.derivedFrom.length>0,true);
     assert.equal(matches[0].provenance?.editorialStatus,"draft");
+  }
+});
+
+test("missing Malay roots are added as independent searchable headwords",()=>{
+  for(const word of ["tulis","guna","nilai","terima"]){
+    const matches=entries.filter(entry=>entry.word===word);
+    assert.equal(matches.length,1,word+" should be one searchable root headword");
+    assert.equal(matches[0].morphology?.type,"kata dasar");
+    assert.equal(matches[0].morphology?.morpheme,"kata dasar");
   }
 });
 
