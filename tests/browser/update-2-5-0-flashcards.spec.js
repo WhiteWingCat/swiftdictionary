@@ -1543,4 +1543,6 @@ test("English Flashcards loads all 2,270 headwords with Chinese and Malay defini
   await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.filter(w=>w.definitionMs).length")),{timeout:15000}).toBe(2270);
   await page.locator("#translationSelect").selectOption("zh");
   await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.filter(w=>w.definitionZh).length")),{timeout:15000}).toBe(2270);
+  await page.locator("#translationSelect").selectOption("en");
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.length")),{timeout:15000}).toBe(2270);
 });

@@ -63,6 +63,21 @@ test("axe-core finds no critical or serious violations on core learning surfaces
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await auditVisiblePage(page,"Games hub");
+  await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
+  await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  const difficulty=page.locator(".educationtile-difficulty-dialog");
+  if(await difficulty.isVisible().catch(()=>false)){
+    await difficulty.locator("[data-start-mode]").click();
+    await expect(page.locator("#gamesSessionLoading")).toBeVisible();
+    await expect(page.locator(".educationtile-announcement-text")).toContainText("Ready?");
+    await expect(page.locator(".educationtile-announcement-text")).toContainText("Pick a Tile!",{timeout:3000});
+    await expect(page.locator(".educationtile-announcement-backdrop")).toHaveCount(0,{timeout:5000});
+  }
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+  await page.locator('[data-position="1"]').click();
+  await expect(page.locator(".educationtile-question")).toBeVisible();
+  await auditVisiblePage(page,"EducationTile question panel");
   const card=page.locator('#gamesHub [data-action="flashcards"]');
   await expect(card).toBeVisible();
   await card.click();
