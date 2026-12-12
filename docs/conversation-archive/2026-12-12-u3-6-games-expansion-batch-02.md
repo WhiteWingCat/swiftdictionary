@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-12  
 **Application branch:** `u3.6-phase6-games-expansion`  
-**Application head at checkpoint:** `c966a3419c3b3319f2adf14f9d97231f1e0ecc2e`  
+**Verified code head:** `c966a3419c3b3319f2adf14f9d97231f1e0ecc2e`  
+**Documentation-only follow-up:** `993f6775a6b2966dcdaa18b9ee9407522d531126` (Flashcards README exact Malay pool-count update; no runtime or test-source changes).  
 **Exact-head Actions:** [#48920436902](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48920436902) — success.
 
 ## Phase integration
