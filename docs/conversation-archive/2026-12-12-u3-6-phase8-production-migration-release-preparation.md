@@ -57,3 +57,7 @@ Latest feature head at this checkpoint: `02547ac4fd2932347fc7994415d6e9aa94f2f47
 - No Production auth settings, RLS, user data, entitlement settings or account records were modified.
 - Independent English/Chinese/Malay native-speaker/editorial review remains deferred until after the Production release, per owner direction. No language certification is claimed.
 - Do not merge until exact-head required regressions pass and the PR is marked ready. Then merge PR #50 to `main` and verify Cloudflare Pages Production deployment and live activity availability.
+
+## Migration history reconciliation note
+
+The Supabase migration action records applied migrations under server-generated versions `20261212100708` and `20261212100712`, while the source files retain their original repository prefixes `20261212034002` and `20261212034318`. The SQL is applied and schema/data verification passed; however, the remote/local migration-version ledger is not yet filename-aligned. Do not reapply either SQL migration. Before a future CLI-based migration deployment, reconcile the two version records using the Supabase migration-repair workflow (or an equivalent controlled migration-ledger reconciliation) and verify both Staging and Production history. This does not invalidate the applied schema or block this application merge, but it must remain visible as an operational follow-up.
