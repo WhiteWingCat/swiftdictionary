@@ -369,3 +369,10 @@ body .swift-release-dialog .swift-release-close:focus-visible{
 @media(prefers-reduced-motion:reduce){
   body .swift-release-dialog .swift-release-close{transition:none}
 }
+
+/* U3.6 Phase 7 — give active learning activities an uncluttered play surface. */
+body.educationtile-active-game>header,
+body.flashcards-active-game>header,
+body.quiz-test-active>header{
+  display:none!important;
+}
