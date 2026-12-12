@@ -45,6 +45,7 @@ async function openMockFlashcards(page,{acknowledgeAbout=true}={}) {
   await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
   try {
     await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.length")),{timeout:10000}).toBe(2270);
   } catch(error) {
     throw new Error("Games hub did not render. Browser page errors: "+(browserErrors.join("\\n")||"(none)")+"\\n"+error.message);
   }

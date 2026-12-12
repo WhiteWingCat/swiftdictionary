@@ -70,3 +70,11 @@ jobs:
         run: node scripts/educationtile/audit-english-u3-6.mjs
       - name: Run focused U3.6 Games content tests
         run: node --test tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/educationtile-english-no-repeat-contract.test.mjs
+      - name: Install Playwright test runner
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Flashcards browser regression
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js
