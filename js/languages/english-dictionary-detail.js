@@ -156,7 +156,7 @@
   const FINAL_STRESS_DOUBLING = new Set([
     "admit","begin","commit","control","defer","equip","excel","expel","occur","omit",
     "permit","prefer","propel","refer","regret","submit","transfer","upset","format",
-    "recur","infer","confer","compel"
+    "recur","infer","confer","compel","program"
   ]);
   const SPELLING_VARIANTS = Object.freeze({
     travel:{ing:"traveling (US) / travelling (UK)",past:"traveled (US) / travelled (UK)",participle:"traveled (US) / travelled (UK)"},
