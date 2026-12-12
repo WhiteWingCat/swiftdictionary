@@ -380,7 +380,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"water",title:"Water family",members:[
       {word:"water",relation:"base",morpheme:""},
-      {word:"waterproof",relation:"adjective",morpheme:"water + -proof compound"},
+      {word:"waterproof",relation:"adjective",morpheme:"water + -proof suffix"},
       {word:"waterfall",relation:"noun",morpheme:"water + fall compound"}
     ]},
     {id:"predict",title:"Predict family",members:[
@@ -824,14 +824,14 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"solve",title:"Solve family",members:[
       {word:"solve",relation:"base",morpheme:""},
       {word:"solution",relation:"noun",morpheme:"-tion suffix"},
-      {word:"resolve",relation:"verb",morpheme:"re- prefix + solve root (historical derivation)"},
+      {word:"resolve",relation:"verb",morpheme:"historical derivation from the same Latin root"},
       {word:"resolution",relation:"noun",morpheme:"-tion suffix from resolve"}
     ]},
     {id:"come",title:"Come family",members:[
       {word:"come",relation:"base",morpheme:""},
       {word:"outcome",relation:"noun",morpheme:"out- prefix"},
-      {word:"overcome",relation:"verb",morpheme:"over- prefix + come compound"},
-      {word:"income",relation:"noun",morpheme:"in- prefix + come compound"}
+      {word:"overcome",relation:"verb",morpheme:"over + come compound"},
+      {word:"income",relation:"noun",morpheme:"in + come compound"}
     ]},
     {id:"empathy",title:"Empathy family",members:[
       {word:"empathy",relation:"base",morpheme:""},
@@ -1227,7 +1227,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"face",title:"Face family",members:[
       {word:"face",relation:"base",morpheme:""},
-      {word:"interface",relation:"noun / verb",morpheme:"inter- prefix + face compound"}
+      {word:"interface",relation:"noun / verb",morpheme:"inter- prefix + face root"}
     ]},
     {id:"town",title:"Town family",members:[
       {word:"town",relation:"base",morpheme:""},
