@@ -125,8 +125,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.negotiate.members.some(member=>member.word==="negotiation"));
   assert.ok(byId.examine.members.some(member=>member.word==="examination"));
   assert.ok(byId.search.members.some(member=>member.word==="researcher"));
-  assert.ok(byId.present.members.some(member=>member.word==="presentation"));
-  assert.ok(byId.represent.members.some(member=>member.word==="representation"));
+  assert.ok(byId.prior.members.some(member=>member.word==="priority"));
+  assert.ok(byId.expert.members.some(member=>member.word==="expertise"));
   assert.ok(byId.turn.members.some(member=>member.word==="return"));
   assert.ok(byId.view.members.some(member=>member.word==="review"));
   const familyOwners=new Map();
