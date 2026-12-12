@@ -1008,7 +1008,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"politics",relation:"base",morpheme:""},
       {word:"political",relation:"adjective",morpheme:"-al suffix"},
       {word:"politician",relation:"noun",morpheme:"-ian suffix"}
-    ]}
+    ]},
     {id:"prove",title:"Prove family",members:[
       {word:"prove",relation:"base",morpheme:""},
       {word:"proof",relation:"noun",morpheme:"irregular derivation with stem and spelling change"}
