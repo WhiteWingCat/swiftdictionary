@@ -1,6 +1,6 @@
-# SwiftDictionary — Update 3.6.0 Release Candidate
+# SwiftDictionary — Update 3.6.0 Release
 
-> **Current production release candidate:** Update 3.6.0 English Expansion. Production Supabase migrations `u36_english_catalog_production` and `u36_multilingual_discovery_rotation` have been applied and verified before the application merge. The English catalogue now contains 72 permanent Lessons, 56 Daily Topics, 50 Daily Applications and 186 rotating Daily Discovery records. Chinese and Malay Discovery remain at 93 active records each. The application merge and Cloudflare Pages Production deployment are pending. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
+> **Current production release (2026-12-12):** SwiftDictionary Update 3.6.0 was squash-merged to `main` as `009ee170e438ff038f212f181be99e50d9a19063` via [PR #50](https://github.com/WhiteWingCat/swiftdictionary/pull/50). The two Production Supabase migrations were applied and verified before merge. Production English catalogue counts are 72 permanent Lessons, 56 Daily Topics, 50 Daily Applications and 186 rotating Daily Discovery records; Chinese and Malay Discovery remain at 93 each. Cloudflare Pages Production build and deploy both succeeded for the merge commit. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
 
 ## Update 3.6.0 — English Expansion
 
