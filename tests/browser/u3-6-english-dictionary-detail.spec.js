@@ -85,3 +85,20 @@ test("Word Family morpheme labels follow the selected support language", async (
   await expect(family).not.toContainText("prefix");
   await expect(family).not.toContainText("suffix");
 });
+
+
+test("Word Family plural morpheme terms localize without English plural endings", async ({ page }) => {
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("zh");
+  await page.locator("#search").fill("carelessly");
+  const card = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^carelessly$/i });
+  await expect(card).toBeVisible();
+  await card.click();
+  const family = page.locator("#modalEnglishWordFamily");
+  await expect(family).toContainText("-less + -ly 后缀");
+  await expect(family).not.toContainText("后缀es");
+
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(family).toContainText("-less + -ly akhiran");
+  await expect(family).not.toContainText("akhiranes");
+});
