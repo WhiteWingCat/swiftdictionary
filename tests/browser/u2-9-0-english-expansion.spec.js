@@ -276,7 +276,7 @@ test("U3.6 permanent English Lessons refresh rendered lesson titles and summarie
 });
 
 
-test("English Dictionary shows the correct -ing form and future constructions", async ({page}) => {
+test("English Dictionary shows concise verb and noun word forms", async ({page}) => {
   await page.goto("/");
   const openWord = async word => {
     await page.locator("#search").fill(word);
@@ -287,12 +287,16 @@ test("English Dictionary shows the correct -ing form and future constructions", 
   };
   await openWord("admit");
   await expect(page.locator("#tenseSection")).toBeVisible();
+  await expect(page.locator("#tenseSection h3")).toHaveText("Word Forms");
+  await expect(page.locator("#modalTenses")).toContainText("Past tense");
   await expect(page.locator("#modalTenses")).toContainText("admitting");
-  await expect(page.locator("#modalTenses")).toContainText("am/is/are admitting");
-  await expect(page.locator("#modalTenses")).toContainText("was/were admitting");
-  await expect(page.locator("#modalTenses")).toContainText("will admit");
-  await expect(page.locator("#modalTenses")).toContainText("will be admitting");
-  await expect(page.locator("#modalTenses")).toContainText("The -ing form is not a tense by itself.");
+  await expect(page.locator("#modalTenses")).not.toContainText("continuous");
+  await expect(page.locator("#modalTenses")).not.toContainText("will admit");
+  await expect(page.locator("#modalTenses")).not.toContainText("future");
+  await page.locator("#closeButton").click();
+  await openWord("child");
+  await expect(page.locator("#modalTenses")).toContainText("Singular");
+  await expect(page.locator("#modalTenses")).toContainText("children");
   await page.locator("#closeButton").click();
   await openWord("access");
   await expect(page.locator("#modalTenses")).toContainText("accessing");
@@ -310,7 +314,7 @@ test("English Dictionary word families open full related-word details", async ({
     await card.click();
     await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
   };
-  await openWord("fortunately");
+  await openWord("adapt");\n  await expect(page.locator("#englishWordFamilySection")).toBeVisible();\n  await expect(page.locator("#modalEnglishWordFamily")).toContainText("adaptation");\n  await expect(page.locator("#modalEnglishWordFamily")).toContainText("-able suffix");\n  await page.locator("#closeButton").click();\n  await openWord("fortunately");
   await expect(page.locator("#englishWordFamilySection")).toBeVisible();
   const family=page.locator("#modalEnglishWordFamily");
   await expect(family).toContainText("fortune");
