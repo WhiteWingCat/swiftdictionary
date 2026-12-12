@@ -823,5 +823,106 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"empathy",relation:"base",morpheme:""},
       {word:"empathetic",relation:"adjective",morpheme:"-etic suffix"}
     ]}
+    {id:"archive",title:"Archive family",members:[
+      {word:"archive",relation:"base",morpheme:""},
+      {word:"archival",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"exact",title:"Exact family",members:[
+      {word:"exact",relation:"base",morpheme:""},
+      {word:"exactly",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"operational",title:"Operational family",members:[
+      {word:"operational",relation:"base",morpheme:""},
+      {word:"operationalize",relation:"verb",morpheme:"-ize suffix"}
+    ]},
+    {id:"real",title:"Real family",members:[
+      {word:"real",relation:"base",morpheme:""},
+      {word:"realise",relation:"verb",morpheme:"-ise suffix (UK spelling)"},
+      {word:"realize",relation:"verb",morpheme:"-ize suffix (US spelling)"}
+    ]},
+    {id:"conclude",title:"Conclude family",members:[
+      {word:"conclude",relation:"base",morpheme:""},
+      {word:"conclusion",relation:"noun",morpheme:"-sion suffix"}
+    ]},
+    {id:"distribute",title:"Distribute family",members:[
+      {word:"distribute",relation:"base",morpheme:""},
+      {word:"distribution",relation:"noun",morpheme:"-ion suffix"}
+    ]},
+    {id:"interpret",title:"Interpret family",members:[
+      {word:"interpret",relation:"base",morpheme:""},
+      {word:"interpretation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"observe",title:"Observe family",members:[
+      {word:"observe",relation:"base",morpheme:""},
+      {word:"observation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"sensitive",title:"Sensitive family",members:[
+      {word:"sensitive",relation:"base",morpheme:""},
+      {word:"sensitivity",relation:"noun",morpheme:"-ity suffix"}
+    ]},
+    {id:"specific",title:"Specific family",members:[
+      {word:"specific",relation:"base",morpheme:""},
+      {word:"specificity",relation:"noun",morpheme:"-ity suffix"}
+    ]},
+    {id:"state",title:"State family",members:[
+      {word:"state",relation:"base",morpheme:""},
+      {word:"statement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"substitute",title:"Substitute family",members:[
+      {word:"substitute",relation:"base",morpheme:""},
+      {word:"substitution",relation:"noun",morpheme:"-ion suffix"}
+    ]},
+    {id:"survive",title:"Survive family",members:[
+      {word:"survive",relation:"base",morpheme:""},
+      {word:"survival",relation:"noun",morpheme:"-al suffix"}
+    ]},
+    {id:"compare",title:"Compare family",members:[
+      {word:"compare",relation:"base",morpheme:""},
+      {word:"comparable",relation:"adjective",morpheme:"-able suffix"}
+    ]},
+    {id:"announce",title:"Announce family",members:[
+      {word:"announce",relation:"base",morpheme:""},
+      {word:"announcement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"invite",title:"Invite family",members:[
+      {word:"invite",relation:"base",morpheme:""},
+      {word:"invitation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"remind",title:"Remind family",members:[
+      {word:"remind",relation:"base",morpheme:""},
+      {word:"reminder",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"cooperate",title:"Cooperate family",members:[
+      {word:"cooperate",relation:"base",morpheme:""},
+      {word:"cooperation",relation:"noun",morpheme:"-ion suffix"}
+    ]},
+    {id:"negotiate",title:"Negotiate family",members:[
+      {word:"negotiate",relation:"base",morpheme:""},
+      {word:"negotiation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"examine",title:"Examine family",members:[
+      {word:"examine",relation:"base",morpheme:""},
+      {word:"examination",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"search",title:"Search family",members:[
+      {word:"search",relation:"base",morpheme:""},
+      {word:"research",relation:"verb / noun",morpheme:"re- prefix"}
+    ]},
+    {id:"present",title:"Present family",members:[
+      {word:"present",relation:"base",morpheme:""},
+      {word:"presentation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"represent",title:"Represent family",members:[
+      {word:"represent",relation:"base",morpheme:""},
+      {word:"representation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"turn",title:"Turn family",members:[
+      {word:"turn",relation:"base",morpheme:""},
+      {word:"return",relation:"verb / noun",morpheme:"re- prefix"}
+    ]},
+    {id:"view",title:"View family",members:[
+      {word:"view",relation:"base",morpheme:""},
+      {word:"review",relation:"verb / noun",morpheme:"re- prefix"}
+    ]}
   ]
 };
