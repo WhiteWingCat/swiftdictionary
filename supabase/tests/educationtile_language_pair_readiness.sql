@@ -12,7 +12,7 @@ values('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','en','zh','Asia/Kuala_Lumpur');
 insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
  question_type,difficulty,prompt_learning,prompt_translation,options,correct_option_id,
- expected_boolean,accepted_answers,source_kind,content_version,status,approved_at
+ expected_boolean,accepted_answers,source_kind,content_version,status,review_status,approved_at
 )
 select 'u33lang_'||pair.learning||'_'||pair.translation||'_'||types.qt||'_'||g.n,
  1,pair.learning,pair.translation,pair.learning,types.qt,'beginner',
@@ -21,7 +21,7 @@ select 'u33lang_'||pair.learning||'_'||pair.translation||'_'||types.qt||'_'||g.n
  case when types.qt='Q' then 'a' else null end,
  case when types.qt='T' then true else null end,
  case when types.qt in ('L','B') then array['answer']::text[] else null end,
- 'educationtile_original','u33-language-pairs-tx','approved',now()
+ 'educationtile_original','u33-language-pairs-tx','approved','approved',now()
 from (values ('en','zh'),('zh','en'),('ms','en'),('en','ms'),('zh','ms'),('ms','zh')) pair(learning,translation)
 cross join generate_series(1,30) g(n)
 cross join (values('Q'),('T'),('L'),('B')) types(qt);

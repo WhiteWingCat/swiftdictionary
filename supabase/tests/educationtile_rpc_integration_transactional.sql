@@ -24,7 +24,7 @@ insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
  question_type,difficulty,prompt_learning,prompt_translation,options,correct_option_id,
  expected_boolean,accepted_answers,explanation_learning,explanation_translation,
- source_kind,content_version,status,approved_at
+ source_kind,content_version,status,review_status,approved_at
 )
 select 'u33tx_'||types.qt||'_'||g.n,1,'en','zh','en',types.qt,'beginner',
  'Temporary transactional test prompt '||types.qt||' '||g.n,
@@ -34,7 +34,7 @@ select 'u33tx_'||types.qt||'_'||g.n,1,'en','zh','en',types.qt,'beginner',
  case when types.qt='T' then true else null end,
  case when types.qt in ('L','B') then array['answer']::text[] else null end,
  'Temporary test explanation','Temporary test translation explanation',
- 'educationtile_original','u33-test-tx','approved',pg_catalog.now()
+ 'educationtile_original','u33-test-tx','approved','approved',pg_catalog.now()
 from generate_series(1,30) g(n) cross join (values('Q'),('T'),('L'),('B')) types(qt);
 
 select set_config('request.jwt.claim.sub','cccccccc-cccc-4ccc-8ccc-cccccccccccc',true);

@@ -10,11 +10,11 @@ insert into public.user_preferences(user_id,learning_language,translation_langua
 values('ffffffff-ffff-4fff-8fff-ffffffffffff','en','zh','Asia/Kuala_Lumpur');
 insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
- question_type,difficulty,prompt_learning,source_kind,content_version,status,approved_at,
+ question_type,difficulty,prompt_learning,source_kind,content_version,status,review_status,approved_at,
  options,correct_option_id,expected_boolean,accepted_answers
 )
 select 'u33guard_'||types.qt||'_'||g.n,1,'en','zh','en',types.qt,'beginner',
- 'Temporary guard test prompt','educationtile_original','u33-guard-tx','approved',pg_catalog.now(),
+ 'Temporary guard test prompt','educationtile_original','u33-guard-tx','approved','approved',pg_catalog.now(),
  case when types.qt='Q' then '[{"id":"a","text":"A"},{"id":"b","text":"B"},{"id":"c","text":"C"},{"id":"d","text":"D"}]'::jsonb else null end,
  case when types.qt='Q' then 'a' else null end,
  case when types.qt='T' then true else null end,
