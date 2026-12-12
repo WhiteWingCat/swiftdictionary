@@ -242,6 +242,7 @@ async function startQuiz(page,difficulty="beginner") {
   await modal.locator('[data-confirm="yes"]').click();
   await expect(modal).toBeHidden();
   await expect(page.locator("#quizSession")).toBeVisible();
+  await expect(page.locator("body > header")).toBeHidden();
   await expect(page.locator("#quizPage > .learning-banner")).toBeHidden();
 }
 
@@ -256,6 +257,7 @@ async function abandonQuiz(page) {
   await modal.locator('[data-confirm="yes"]').click();
   await expect(modal).toBeHidden();
   await expect(page.locator("#quizHome")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
 }
 
 async function submitQuiz(page) {
