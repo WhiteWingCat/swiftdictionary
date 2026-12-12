@@ -161,7 +161,7 @@ test("failed content assets are removed and can be retried without reloading the
 
   const retry = h.window.SwiftDictionaryContentLoader.ensure("zh", "dailyLearning", "en");
   await tick();
-  assert.equal(h.scripts.length, 2);
+  assert.equal(h.scripts.length, 4);
   assert.equal(h.scripts[1].src, failedScript.src);
   h.scripts[1].onload();
   await retry;
@@ -176,6 +176,8 @@ test("concurrent and repeated requests share loaded assets and package promises"
   const second = h.window.SwiftDictionaryContentLoader.ensure("ms", "dictionary", "en");
   await finishScripts(h, [
     "data/languages/malay-dictionary.js?v=3.0.0",
+    "data/malay-word-families-u3-7.js?v=3.7.0-wf1",
+    "js/languages/malay-dictionary-detail.js?v=3.7.0-wf1",
     "malay-category-filters.js?v=3.0.0"
   ]);
   await Promise.all([first, second]);
