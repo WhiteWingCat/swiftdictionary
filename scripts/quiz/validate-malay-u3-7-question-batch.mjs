@@ -80,6 +80,5 @@ if(packs.length===2){
     if(JSON.stringify(q.accepted_alternatives)!==JSON.stringify(source.accepted_alternatives))errors.push(q.question_id+": accepted answers differ across support-language packs");
   }
 }
-if(errors.length){console.error(errors.join("\
-"));process.exit(1);}
+if(errors.length){console.error(errors.join(String.fromCharCode(10)));process.exit(1);}
 console.log("Malay U3.7 Quiz draft validation passed. Human language/answer review and explicit release approval remain required.");
