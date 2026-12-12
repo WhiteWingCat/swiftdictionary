@@ -1,9 +1,11 @@
+**Latest Phase 6.5 polishing checkpoint — 2026-12-12:** Focused English Dictionary Word Forms polish adds a localized explanation of the `-ing` present-participle/gerund function (and clarifies that it does not independently express future time) in English, Simplified Chinese and Malaysian Malay; localizes the Malay Past participle label; and adds a focused detail-only Node/Chromium workflow. Exact-head focused validation [#48950169424](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950169424) passed at `d4f4d5aa9c8c5306f2bf767550bca3880e2018b8`. Polishing continues; Phase 7 Staging acceptance and Phase 8 release gates are not yet entered. No PR, Staging preview, connected Supabase operation/migration, main merge or Production deployment. See [Phase 6.5 polish archive](conversation-archive/2026-12-12-u3-6-phase6-5-word-forms-polish.md).
+
 # U3.6 — English Expansion Development Plan
 
 **Latest Phase 2 checkpoint — 2026-12-11:** The English Dictionary now contains **2,270 unique headwords** (810 baseline + 506 legacy expansion + 954 U3.6 additions). Final tranche 15 added 148 unique entries with Simplified Chinese and Malaysian Standard Malay drafts. GitHub Actions run #162 (workflow run ID 48733662259) passed both validators, 11/11 Node tests and 6/6 Chromium browser tests at feature head `16339bb7025f559b2e393a475e4fb15673ba4eb5`. Content remains AI-assisted draft pending independent language review. No PR, Staging preview, Supabase operation/migration, Production change, main merge or deployment was performed. Retained-catalogue example-translation backlog, British/American variety audit and remaining U3.6 learning-content work remain open. See [final tranche 15 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-15-final-implementation.md).
 
 **Planning opened:** 2026-12-10  
-**Status:** Phase 1 approved; final English Dictionary expansion tranche complete at 2,270 unique headwords; retained-catalogue translation audit and remaining Phase 2 work in progress  
+**Status:** Phase 1 approved; English Dictionary contains 2,414 searchable headwords; final Word Family batch complete at 258 families / 700 distinct members; Phase 6 integration complete; Phase 6.5 polishing in progress; Phase 7 Staging acceptance and Phase 8 release readiness not yet started  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** current Production `main` after U3.5 release commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`
 
@@ -129,6 +131,20 @@ Validate structure, uniqueness, answer keys, distractors, British/American varia
 ### Phase 6 — Integration, responsive, accessibility, performance and regression
 
 Use focused/cross-feature regression based on actual changed dependencies. Verify variant selection/display alongside selector refresh across all supported English course/translation pairs, same-language paths, Daily Learning assignment/persistence, Quiz sessions and Games sessions; test desktop/mobile layout, accessibility, feature loading and account/data isolation. Measure like-for-like cold/warm performance and initial/feature transfer; report synthetic lab limitations.
+
+### Phase 6.5 — Final polish before Staging
+
+This owner-requested polish checkpoint follows Phase 6 integration and precedes Phase 7 Staging acceptance. Keep scope evidence-led: correct concrete Dictionary, Word Forms, Word Family presentation, translation, accessibility or responsive issues; do not expand unrelated features or repeat full regression by default.
+
+- Identify changed files and direct dependencies before editing.
+- Use focused Node and browser tests for the English Dictionary detail UI and the affected language pairs (English, Simplified Chinese and Malaysian Malay).
+- Include desktop/mobile and reduced-motion/accessibility checks only where the changed presentation or interaction requires them.
+- Do not rerun Lessons, Quiz, Flashcards, EducationTile, authentication, database or full-application suites unless a changed shared dependency or contract creates a real impact.
+- Keep Word Family and Word Forms linguistically distinct; `-ing` is a non-finite verb form used as a present participle or gerund, not a future tense. Do not place it under future-tense forms.
+- Retain AI-assisted content status accurately; do not claim independent native-speaker certification.
+- No Staging preview, database operation/migration, main merge or Production deployment during polishing without the applicable owner approval.
+
+**Exit gate:** finish identified polish items, pass exact-head focused regression for each changed area, record unresolved language-review items and residual risks, then prepare Phase 7 Staging acceptance.
 
 ### Phase 7 — Staging acceptance
 
