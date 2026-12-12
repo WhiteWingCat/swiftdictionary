@@ -15,6 +15,7 @@ The owner asked to continue Phase 6.5 polishing, complete as much as possible, a
   - media → medium / media
   - and a broader set of unambiguous irregular plural headwords (including children, phenomena, indices, appendices and common -f/-fe plurals) receive their singular/plural relationship in the correct order.
 - Corrected an over-escaped word-boundary expression in the localization audit. The audit now genuinely checks the 159 distinct curated Word Family morpheme labels for untranslated grammatical terms in both Chinese and Malay; all labels pass.
+- Extended noun plural handling for Greek-derived `-sis` forms (for example, `autopoiesis → autopoieses`, `anastomosis → anastomoses`, and `hydrolysis → hydrolyses`) and added `locus → loci`. Marked plural-looking mass/discipline nouns such as `acoustics`, `mathematics`, `statistics`, `politics` and `debris` as not taking an ordinary count plural in this display.
 - Audited the dictionary's 538 verb headwords against a standard inventory of common irregular base verbs. No additional missing common irregular base-form entries were identified in that comparison. This was a catalogue cross-check, not a claim that every dialectal or rare verb variant has been exhaustively certified.
 - Refreshed the English Dictionary detail script cache key.
 
@@ -26,7 +27,8 @@ The owner asked to continue Phase 6.5 polishing, complete as much as possible, a
 
 ## Regression evidence
 
-- **Passed — exact-head focused workflow:** [GitHub Actions #48952892889](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48952892889), application head `677e67df640b80288cb0c23d93fb631421e2a05f`.
+- **Passed — exact-head focused workflow:** [GitHub Actions #48953184650](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953184650), application head `cffa49451cf932c1a44d3c605a7c5582dfdd0a5f`.
+- An intermediate run [#48953129116](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953129116) caught an incorrectly placed plural-rule condition; it was moved from verb third-person formation to noun plural formation before the final passing run.
 - Script syntax checks passed.
 - Focused Node suite: **5/5 passed**, 0 failures.
 - Dedicated Chromium browser suite: **3/3 passed**, including the Word Forms explanation and language-switching tests plus Chinese/Malay Word Family localization checks.
