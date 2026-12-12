@@ -182,7 +182,7 @@
     return base+"ed";
   }
   function regularIng(base){
-    if(/c$/i.test(base))return base+"king";
+    if(/ic$/i.test(base))return base+"king";
     if(/ie$/i.test(base))return base.slice(0,-2)+"ying";
     if(/(?:ee|ye|oe)$/i.test(base))return base+"ing";
     if(/e$/i.test(base))return base.slice(0,-1)+"ing";
