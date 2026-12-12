@@ -54,26 +54,37 @@ for(const pair of ["en-en","en-ms"]){
  const expectedTranslation=pair==="en-ms"?"ms":"en";
  if(pack.status!=="draft"||pack.learning_language_code!=="en"||pack.translation_language_code!==expectedTranslation)errors.push(pair+" supplement metadata mismatch.");
  if(questions.length!==24)errors.push(pair+" expected 24 variant supplement questions; found "+questions.length);
- const typeCounts={},levelCounts={};
+ const typeCounts={},levelCounts={},variantQuestionIds=new Set(),variantPrompts=new Set();
  for(const q of questions){
+  if(variantQuestionIds.has(q.question_id))errors.push(pair+" duplicate supplement question ID: "+q.question_id);variantQuestionIds.add(q.question_id);
+  const promptKey=normalise(q.prompt_learning);
+  if(!promptKey||variantPrompts.has(promptKey))errors.push(pair+" duplicate/empty supplement prompt: "+q.question_id);variantPrompts.add(promptKey);
   typeCounts[q.question_type]=(typeCounts[q.question_type]||0)+1;
   levelCounts[q.difficulty]=(levelCounts[q.difficulty]||0)+1;
   if(allIds.has(q.question_id))errors.push(pair+" supplement ID collides with approved bank: "+q.question_id);
   allIds.add(q.question_id);
   if(q.source_kind!=="educationtile_original"||q.review?.status!=="pending")errors.push(pair+" content must remain original/pending: "+q.question_id);
   if(!q.variant_focus?.british_form||!q.variant_focus?.american_form)errors.push(pair+" missing variant metadata: "+q.question_id);
+  if(normalise(q.variant_focus?.british_form)===normalise(q.variant_focus?.american_form))errors.push(pair+" British and American forms must differ: "+q.question_id);
   const target=q.variant_focus?.target_variety;
   if(!["British","American","Both"].includes(target))errors.push(pair+" invalid target variety: "+q.question_id);
   if(target!=="Both"&&!new RegExp(target+" English","i").test(q.prompt_learning))errors.push(pair+" prompt does not name "+target+" English: "+q.question_id);
   if(q.question_type==="Q"){
    if(q.options?.length!==4||new Set(q.options.map(o=>normalise(o.learning_text))).size!==4)errors.push(pair+" Q must have four distinct options: "+q.question_id);
    if(!q.options.some(o=>o.id===q.correct_option_id))errors.push(pair+" Q correct option missing: "+q.question_id);
+   const correctOption=q.options.find(o=>o.id===q.correct_option_id);
+   const targetForm=target==="British"?q.variant_focus.british_form:target==="American"?q.variant_focus.american_form:null;
+   if(targetForm&&normalise(correctOption?.learning_text)!==normalise(targetForm))errors.push(pair+" Q answer does not match the requested variety: "+q.question_id);
    if(pair==="en-ms"&&q.options.some(o=>!o.translation_text?.trim()))errors.push(pair+" Q option translation missing: "+q.question_id);
    if(pair==="en-en"&&q.options.some(o=>o.translation_text))errors.push(pair+" same-language Q must not contain support translations: "+q.question_id);
   }
   if(q.question_type==="T"&&typeof q.expected_boolean!=="boolean")errors.push(pair+" T must have a boolean key: "+q.question_id);
   if(["L","B"].includes(q.question_type)){
    if(!Array.isArray(q.accepted_answers)||!q.accepted_answers.length||new Set(q.accepted_answers.map(normalise)).size!==q.accepted_answers.length)errors.push(pair+" accepted answers invalid: "+q.question_id);
+   if(target!=="Both"&&Array.isArray(q.accepted_answers)){
+    const requiredForm=target==="British"?q.variant_focus.british_form:q.variant_focus.american_form;
+    if(!q.accepted_answers.map(normalise).includes(normalise(requiredForm)))errors.push(pair+" accepted answer does not match the requested variety: "+q.question_id);
+   }
    if(q.question_type==="B"&&(q.prompt_learning.match(/\{\{blank\}\}/g)||[]).length!==1)errors.push(pair+" B must have exactly one blank: "+q.question_id);
    if(q.question_type==="L"&&!/[＿_]/.test(q.prompt_learning))errors.push(pair+" L must visibly mask missing letters: "+q.question_id);
    if(target==="Both"&&q.question_type==="B"){
