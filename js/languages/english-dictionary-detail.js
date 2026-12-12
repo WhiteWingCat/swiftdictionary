@@ -218,7 +218,7 @@
     return [[labels[0],base],[labels[1],third],[labels[2],past],[labels[3],participle],[labels[4],ing]];
   }
   const IRREGULAR_NOUNS=Object.freeze({
-    quiz:"quizzes",
+    quiz:"quizzes","x-axis":"x-axes","y-axis":"y-axes",
     child:"children",person:"people",man:"men",woman:"women",mouse:"mice",louse:"lice",foot:"feet",tooth:"teeth",goose:"geese",ox:"oxen",
     analysis:"analyses",basis:"bases",crisis:"crises",diagnosis:"diagnoses",hypothesis:"hypotheses",oasis:"oases",parenthesis:"parentheses",synopsis:"synopses",thesis:"theses",
     phenomenon:"phenomena",criterion:"criteria",datum:"data",medium:"media",memorandum:"memoranda",curriculum:"curricula",bacterium:"bacteria",
@@ -229,13 +229,13 @@
   const PLURAL_NOUN_TO_SINGULAR=Object.freeze({
     children:"child",people:"person",men:"man",women:"woman",mice:"mouse",lice:"louse",feet:"foot",teeth:"tooth",geese:"goose",oxen:"ox",
     analyses:"analysis",crises:"crisis",diagnoses:"diagnosis",hypotheses:"hypothesis",oases:"oasis",parentheses:"parenthesis",synopses:"synopsis",theses:"thesis",
-    phenomena:"phenomenon",criteria:"criterion",data:"datum",media:"medium",memoranda:"memorandum",curricula:"curriculum",bacteria:"bacterium",
+    phenomena:"phenomenon",criteria:"criterion",data:"datum",media:"medium",memoranda:"memorandum",curricula:"curriculum",bacteria:"bacterium",algae:"alga",quanta:"quantum",
     loci:"locus",indexes:"index",indices:"index",appendixes:"appendix",appendices:"appendix",matrices:"matrix",vertices:"vertex",funguses:"fungus",fungi:"fungus",cactuses:"cactus",cacti:"cactus",
     nuclei:"nucleus",radii:"radius",stimuli:"stimulus",syllabuses:"syllabus",syllabi:"syllabus",
     leaves:"leaf",knives:"knife",lives:"life",wives:"wife",wolves:"wolf",shelves:"shelf",loaves:"loaf",halves:"half",calves:"calf",elves:"elf",selves:"self",thieves:"thief",scarves:"scarf",scarfs:"scarf",hooves:"hoof",hoofs:"hoof",sheaves:"sheaf"
   });
   const INVARIANT_NOUNS=new Set(["sheep","deer","fish","species","series","aircraft","offspring","means","salmon","trout"]);
-  const UNCOUNTABLE_NOUNS=new Set(["advice","information","knowledge","equipment","furniture","research","traffic","luggage","money","news","progress","work","software","water","milk","rice","sugar","music","homework","evidence","assistance","awareness","courage","honesty","safety","weather","bread","coffee","tea","meat","feedback","damage","education","employment","machinery","stationery","accommodation","baggage","scenery","jewellery","jewelry","pollution","health","fun","patience","permission","behaviour","behavior","acoustics","cladistics","hermeneutics","kinematics","kinetics","mathematics","pharmacokinetics","politics","psychometrics","semiotics","statistics","thermodynamics","debris"]);
+  const UNCOUNTABLE_NOUNS=new Set(["advice","information","knowledge","equipment","furniture","research","traffic","luggage","money","news","social media","progress","work","software","water","milk","rice","sugar","music","homework","evidence","assistance","awareness","courage","honesty","safety","weather","bread","coffee","tea","meat","feedback","damage","education","employment","machinery","stationery","accommodation","baggage","scenery","jewellery","jewelry","pollution","health","fun","patience","permission","behaviour","behavior","acoustics","cladistics","hermeneutics","kinematics","kinetics","mathematics","pharmacokinetics","politics","psychometrics","semiotics","statistics","thermodynamics","debris"]);
   const F_TO_VES=new Set(["leaf","knife","life","wife","wolf","shelf","loaf","half","calf","elf","self","thief","scarf","hoof","sheaf"]);
   const O_TO_OES=new Set(["potato","tomato","hero","echo","torpedo","veto"]);
   function regularPlural(base){
