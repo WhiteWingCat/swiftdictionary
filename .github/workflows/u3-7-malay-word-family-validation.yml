@@ -14,6 +14,10 @@ on:
       - "index.html"
       - "supabase/migrations/20261212100000_u37_malay_daily_learning_tranche_01.sql"
       - "supabase/migrations/20261212110000_u37_malay_daily_learning_tranche_02.sql"
+      - "content/quiz/questions.ms-en.draft.json"
+      - "content/quiz/questions.ms-zh.draft.json"
+      - "content/quiz/curriculum-map.ms.json"
+      - "scripts/quiz/validate-malay-question-bank.mjs"
       - "tests/malay-word-families-u3-7.test.mjs"
       - "tests/malay-daily-learning-u3-7.test.mjs"
       - "tests/malay-daily-discovery-pool.test.mjs"
@@ -46,5 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate Malay word families, dictionary and Daily Learning
-        run: node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/malay-daily-learning-u3-7.test.mjs
+      - name: Validate Malay word families, Dictionary, Daily Learning and Quiz bank
+        run: |
+          node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/malay-daily-learning-u3-7.test.mjs
+          node scripts/quiz/validate-malay-question-bank.mjs
