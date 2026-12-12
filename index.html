@@ -2059,7 +2059,8 @@ Lessons and Quiz use one text anchor and size. */
       if (code === "en") {
         englishWords = [
           ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
-          ...(window.SWIFT_ENGLISH_EXPANSION || [])
+          ...(window.SWIFT_ENGLISH_EXPANSION || []),
+          ...Array.from({length:15},(_,index)=>window["SWIFT_ENGLISH_U36_BATCH_"+String(index+1).padStart(2,"0")]||[]).flat()
         ];
       } else if (code === "zh") {
         const source = [

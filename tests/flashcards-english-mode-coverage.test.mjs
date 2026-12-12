@@ -130,3 +130,23 @@ test("Recall refuses a deck with fewer than four distinct answer choices",()=>{
  const {build}=createBuilder({mode:"definition"});
  assert.throws(()=>build(synthetic.slice(0,3)),/four distinct choices/);
 });
+
+
+test("The application English dictionary handle exposes all 2,270 headwords to Flashcards",()=>{
+ const indexSource=fs.readFileSync("index.html","utf8");
+ const start=indexSource.indexOf("function updateLegacyDictionaryHandles(code) {");
+ const end=indexSource.indexOf("\n    async function ensureDictionaryPackage",start);
+ assert.ok(start>=0&&end>start,"Could not extract the live dictionary-handle function");
+ const source=indexSource.slice(start,end);
+ const context={window:dataContextForEnglishHandle(),englishWords:[]};
+ vm.createContext(context);
+ vm.runInContext(source+"\nupdateLegacyDictionaryHandles('en');",context);
+ assert.equal(context.englishWords.length,2270);
+ assert.equal(new Set(context.englishWords.map(card=>String(card.word).toLowerCase())).size,2270);
+ function dataContextForEnglishHandle(){
+  const sandbox={window:{}};
+  vm.createContext(sandbox);
+  for(const file of ["data/languages/english-dictionary.js","data/english-expansion.js",...Array.from({length:15},(_,i)=>"data/english-expansion-u3-6-batch-"+String(i+1).padStart(2,"0")+".js")])vm.runInContext(fs.readFileSync(file,"utf8"),sandbox);
+  return sandbox.window;
+ }
+});
