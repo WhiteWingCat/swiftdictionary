@@ -42,7 +42,7 @@ A read-only sweep of the 19 English dictionary source files (baseline, legacy ex
 - No PR, manually initiated Staging acceptance, Production deployment, connected Supabase operation/migration, main merge or Production Pages deployment was performed. Automatic branch-preview builds may be triggered by the existing Cloudflare Pages integration when feature-branch commits are pushed.
 - No unrelated feature regression was run intentionally. Existing path filters also started broad Games and disposable local Quiz/Supabase jobs after shared Word Family data changes; those jobs are not required evidence for this Dictionary-only polish, and no connected Staging or Production database was accessed.
 - The morphology rules are curated English-learning support, not a claim that every rare, specialist or dialectal noun has been exhaustively certified. AI-assisted language content remains pending independent editorial review.
-- Phase 6.5 remains in progress pending the remaining evidence-led polish review. Phase 7 Staging acceptance and Phase 8 release readiness have not been entered.
+- **Phase 6.5 exit gate passed on 2026-12-12.** All identified evidence-led polish items are complete. Phase 7 Staging acceptance is the next phase but has not started; Phase 8 release readiness has not started. AI-assisted language content remains pending independent editorial review.
 
 ## Exact recovery point
 
