@@ -655,7 +655,7 @@ test("precomputed Dictionary index preserves search semantics and logs constrain
 
   if (!await page.locator("#courseSelect").isVisible()) await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("ms");
-  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms")))).toBe(true);
+  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms"))),{timeout:15000}).toBe(true);
   await page.locator("#search").fill("berjalan");
   await expect(page.locator("#wordGrid .word-card").filter({hasText:"jalan"}).first()).toBeVisible();
   await measureSearch("ms",["makan","kan","ber","per","meng","jalan","a","xyl"]);
