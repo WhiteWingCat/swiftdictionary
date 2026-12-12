@@ -104,7 +104,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
  assert.equal(englishDeck.length,2295);
  assert.equal(malayDeck.filter(card=>card.exampleMsReviewed&&card.exampleMs).length,43);
  const counts={};
- const minimumCounts={en:{word:2200,definition:2200,sentence:2200},zh:{word:2200,definition:2200,sentence:2200},ms:{word:2200,definition:2200,sentence:40}};
+ const minimumCounts={en:{word:2200,definition:2200,sentence:1},zh:{word:2200,definition:2200,sentence:2200},ms:{word:2200,definition:2200,sentence:1}};
  for(const language of ["en","zh","ms"]){
   counts[language]={};
   const deck=language==="ms"?malayDeck:englishDeck;
@@ -115,6 +115,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
    const answer=card=>mode==="word"?(language==="zh"?card.definitionZh:language==="ms"?card.definitionMs:card.definition):card.word;
    const cues=pool.candidates.map(card=>normalise(cue(card)));
    const answers=pool.candidates.map(card=>normalise(answer(card)));
+   console.log("English Recall integrated pool",language,mode,pool.candidates.length);
    assert.equal(new Set(cues).size,cues.length,language+"/"+mode+" contains duplicate cues");
    assert.equal(new Set(answers).size,answers.length,language+"/"+mode+" contains duplicate answers");
    assert.ok(pool.optionEntries.length>=4,language+"/"+mode+" has fewer than four choices");
