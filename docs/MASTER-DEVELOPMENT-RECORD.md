@@ -1,3 +1,13 @@
+## 2026-12-12 — U3.6 Phase 6.5 Word Family morpheme localization (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact head `1d55cea16b955d23094bc8ccaacc3408c5b86746`.
+- Continued focused polishing of the English Dictionary Word Family UI. Morpheme terms now localize with the selected support language: Chinese uses localized terms for prefix/suffix/compound/derivation/root/spelling changes; Malay uses awalan/akhiran/kata majmuk/terbitan/akar kata and localized spelling-change descriptions. The English affix notation itself (e.g. `un-`, `-ly`) remains unchanged; English UI remains English.
+- Updated `js/languages/english-dictionary-detail.js`, content-loader cache to `wf13`, Node tests and the dedicated browser test. No dictionary headwords/family records, definitions, search index, Lessons/Games content, or database schema/data changed.
+- Exact-head focused validation [#48950410869](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950410869) passed syntax, Node tests, Chromium setup and focused English Dictionary detail browser tests for English/Chinese/Malay relation labels and translation switching.
+- Broad path-triggered English Dictionary/Lessons/Daily Learning, Games and disposable Quiz DB workflows also started because shared files are in their path filters; these are not required evidence for this Word Family UI-only change. No connected Staging/Production database access or writes.
+- No PR, Staging preview, Supabase migration/write, main merge, Pages deployment or Production change. No independent native-speaker certification is claimed.
+- Detailed archive: [U3.6 Phase 6.5 Word Family morpheme localization](conversation-archive/2026-12-12-u3-6-phase6-5-word-family-morpheme-localization.md).
+
 ## 2026-12-12 — U3.6 Phase 6.5 Word Forms clarity and focused polish (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact head `d4f4d5aa9c8c5306f2bf767550bca3880e2018b8`.
