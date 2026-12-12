@@ -1084,5 +1084,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"emotion",relation:"base",morpheme:""},
       {word:"emotional",relation:"adjective",morpheme:"-al suffix"}
     ]},
+    {id:"worth",title:"Worth family",members:[
+      {word:"worth",relation:"base",morpheme:""},
+      {word:"worthwhile",relation:"compound adjective",morpheme:"worth + while compound"}
+    ]},
   ]
 };
