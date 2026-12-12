@@ -97,6 +97,7 @@ test("irregular plural and compound-axis forms render correctly in the dictionar
   await page.locator("#translationSelect").selectOption("en");
 
   for (const [word, singular, plural] of [
+    ["axis", "axis", "axes"],
     ["algae", "alga", "algae"],
     ["quanta", "quantum", "quanta"],
     ["x-axis", "x-axis", "x-axes"],
