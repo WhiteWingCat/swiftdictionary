@@ -1,3 +1,15 @@
+## 2026-12-12 — U3.6 Phase 6.5 Word Family consistency polish (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact latest head `02930da912ddf32a2727450b70ff54968e6818aa`.
+- Continued the English Dictionary morphology audit. Removed **misunderstood** from the Understand Word Family because it is an inflectional past form, not a derivational family member; it remains covered by Word Forms. The curated catalogue now has **258 unique families / 699 unique members**, with no duplicate member words.
+- Clarified and localized the Word Family labels for **resolution** (derived noun from resolve with stem change) and **stranger** (`-er` person noun) in Simplified Chinese and Malaysian Malay.
+- The same polish pass added irregular noun mappings for algae → alga, quanta → quantum, axis → axes, x-axis → x-axes and y-axis → y-axes, and excluded uncountable social media from the singular/plural display.
+- Exact-head focused Dictionary validation [#48956072143](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48956072143) passed syntax checks, **7/7 Node tests** and **5/5 Chromium browser tests**.
+- Corrections were driven by exact test evidence: [#48955424540](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955424540) found the stale 700-member floor after the intentional removal; [#48955910540](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955910540) found a browser test checking the wrong still-open modal. Both were corrected before the final passing run.
+- No Dictionary headwords, definitions, search index, Lessons, Quiz or Games runtime content pools changed. No connected Supabase operation/migration, PR, manually initiated Staging acceptance, main merge or Production deployment. Automatic branch-preview builds may occur under the existing Pages integration.
+- Phase 6.5 remains in progress pending the remaining evidence-led polish review; Phase 7 Staging acceptance and Phase 8 release readiness are not entered. AI-assisted language content remains pending independent editorial review.
+- Detailed archive: [U3.6 Phase 6.5 noun morphology and modal regression polish](conversation-archive/2026-12-12-u3-6-phase6-5-noun-morphology-polish.md).
+
 ## 2026-12-12 — U3.6 Phase 6.5 noun morphology follow-up (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact latest head `d21084dfa50f0581ed4929b0830787e8f8d0a6da`.
