@@ -168,4 +168,4 @@ This index lists the most recent development-session records. The Master Develop
 Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retained in this directory. Use the repository history for the complete archive sequence.
 - [U3.6 English word-family audit and expansion batch 03](2026-12-12-u3-6-english-word-family-audit-expansion-batch-03.md) — adds 25 curated families and 53 links, reaching 187 families / 533 distinct words; final exact-head browser regression status is recorded in the archive.
 
-- [U3.6 English word-family and verb-form audit batch 04](2026-12-12-u3-6-english-word-family-and-verb-form-audit-batch-04.md) — adds 15 curated families / 35 links and completes the missing irregular sew forms; reaches 205 families / 574 distinct members, with exact-head CI status recorded in the archive.
+- [U3.6 English word-family and verb-form audit batch 04](2026-12-12-u3-6-english-word-family-and-verb-form-audit-batch-04.md) — adds 15 curated families / 36 links and completes the missing irregular sew forms; reaches 205 families / 575 distinct members, with exact-head CI status recorded in the archive.
