@@ -1,3 +1,13 @@
+## 2026-12-12 — U3.6 Phase 6.5 noun morphology follow-up (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact latest head `d21084dfa50f0581ed4929b0830787e8f8d0a6da`.
+- The continued noun-form sweep caught one more irregular form: **axis → axes**. Added it alongside algae → alga, quanta → quantum, x-axis → x-axes and y-axis → y-axes; social media remains excluded from the singular/plural display as an uncountable noun.
+- Extended Node and real-modal Chromium coverage to verify axis and the other irregular/compound forms. Updated detail-script cache to `wf27`.
+- Exact-head focused validation [#48955217307](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955217307) passed script syntax, focused Node tests, Chromium installation and the complete English Dictionary detail browser suite.
+- No dictionary headwords, definitions, family records, search index, learning pools or database records changed. No connected Supabase operation/migration, PR, Staging preview, main merge, Pages deployment or Production change.
+- Phase 6.5 remains in progress; Phase 7 Staging acceptance and Phase 8 release readiness remain not started. AI-assisted language content remains pending independent editorial review.
+- Detailed archive: [U3.6 Phase 6.5 noun morphology and modal regression polish](conversation-archive/2026-12-12-u3-6-phase6-5-noun-morphology-polish.md).
+
 ## 2026-12-12 — U3.6 Phase 6.5 noun morphology and modal polish (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact latest head `3055bc2b1c69fbfb6885bf97fbfa7dcc7f8a6d67`.
