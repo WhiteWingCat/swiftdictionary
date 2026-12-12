@@ -1052,7 +1052,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"apology",relation:"base",morpheme:""},
       {word:"apologize",relation:"verb",morpheme:"-ize suffix with y-to-i spelling change (US spelling)"},
       {word:"apologise",relation:"verb",morpheme:"-ise suffix with y-to-i spelling change (UK spelling)"}
-    ]}
+    ]},
     {id:"describe",title:"Describe family",members:[
       {word:"describe",relation:"base",morpheme:""},
       {word:"description",relation:"noun",morpheme:"-tion suffix with spelling change"}
