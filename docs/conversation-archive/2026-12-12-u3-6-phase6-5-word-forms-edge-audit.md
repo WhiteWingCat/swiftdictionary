@@ -27,11 +27,12 @@ The owner asked to continue Phase 6.5 polishing, complete as much as possible, a
 
 ## Regression evidence
 
-- **Passed — exact-head focused workflow:** [GitHub Actions #48953184650](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953184650), application head `cffa49451cf932c1a44d3c605a7c5582dfdd0a5f`.
-- An intermediate run [#48953129116](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953129116) caught an incorrectly placed plural-rule condition; it was moved from verb third-person formation to noun plural formation before the final passing run.
+- **Passed — exact-head focused workflow:** [GitHub Actions #48953353000](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953353000), application head `6b43a89b7c4e3df357581d7fda578ed5745c73ac`.
+- An intermediate run [#48953129116](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48953129116) caught an incorrectly placed plural-rule condition; it was moved from verb third-person formation to noun plural formation before the final passing run. A further browser-only test extension verified the real dictionary modal for plural headwords.
 - Script syntax checks passed.
 - Focused Node suite: **5/5 passed**, 0 failures.
-- Dedicated Chromium browser suite: **3/3 passed**, including the Word Forms explanation and language-switching tests plus Chinese/Malay Word Family localization checks.
+- Dedicated Chromium browser suite: **3/3 passed**, including the Word Forms explanation and language-switching tests, noun plural UI for `people`, `criteria` and `media`, plus Chinese/Malay Word Family localization checks.
+- Unit coverage also verifies `bacteria → bacterium / bacteria` and invariant plurals `species` and `aircraft`.
 - The corrected Node audit covers all 159 distinct curated morpheme labels in both target languages. Browser regression remained scoped to the affected English Dictionary detail page.
 - Broad workflows triggered by shared path filters are not treated as required proof for these localized helper changes.
 
