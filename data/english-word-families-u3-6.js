@@ -564,7 +564,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"education",title:"Education family",members:[
       {word:"education",relation:"base",morpheme:""},
-      {word:"educate",relation:"verb",morpheme:"-ate suffix"}
+      {word:"educate",relation:"verb",morpheme:"-ate suffix",entry:{part:"verb",phonetic:"/ˈedʒʊkeɪt/",definition:"To teach or train someone, especially by developing knowledge and skills.",definitionZh:"教育；培养",definitionMs:"Mengajar atau melatih seseorang, khususnya dengan mengembangkan pengetahuan dan kemahiran.",examples:["The programme aims to educate young people about online safety.","Parents and teachers work together to educate children."],examplesZh:["该计划旨在教育年轻人了解网络安全。","家长和教师共同努力教育孩子。"],examplesMs:["Program itu bertujuan mendidik golongan muda tentang keselamatan dalam talian.","Ibu bapa dan guru bekerjasama untuk mendidik kanak-kanak."],course:"en"}}
     ]},
     {id:"decision",title:"Decision family",members:[
       {word:"decide",relation:"base",morpheme:""},
