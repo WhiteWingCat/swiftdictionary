@@ -59,9 +59,9 @@ test("U3.7 multilingual glosses keep Malay, English and Chinese in their correct
   for(const word of ["pakar oftalmologi","pakar psikologi klinikal","ahli terapi cara kerja","jurutera perisian","pustakawan","kurator"]){
     const entry=entries.find(item=>item.word===word);
     assert.ok(entry,word+" should exist");
-    assert.ok(!/[\\u3400-\\u9fff]/.test(entry.definition),"Malay definition should not contain Chinese text: "+word);
-    assert.ok(!/[\\u3400-\\u9fff]/.test(entry.definitionEn),"English definition should not contain Chinese text: "+word);
-    assert.ok(/[\\u3400-\\u9fff]/.test(entry.definitionZh),"Chinese definition should contain Chinese text: "+word);
+    assert.ok(!/[\u3400-\u9fff]/.test(entry.definition),"Malay definition should not contain Chinese text: "+word);
+    assert.ok(!/[\u3400-\u9fff]/.test(entry.definitionEn),"English definition should not contain Chinese text: "+word);
+    assert.ok(/[\u3400-\u9fff]/.test(entry.definitionZh),"Chinese definition should contain Chinese text: "+word);
   }
 });
 
@@ -87,7 +87,7 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,195);
+  assert.equal(families.length,198);
   assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
