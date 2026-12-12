@@ -572,7 +572,6 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"understand",title:"Understand family",members:[
       {word:"understand",relation:"base",morpheme:""},
       {word:"misunderstand",relation:"verb",morpheme:"mis- prefix"},
-      {word:"misunderstood",relation:"verb",morpheme:"irregular past form"},
       {word:"understanding",relation:"noun",morpheme:"-ing suffix"},
       {word:"misunderstanding",relation:"noun",morpheme:"mis- prefix + -ing suffix"}
     ]},
@@ -674,7 +673,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"strange",title:"Strange family",members:[
       {word:"strange",relation:"base",morpheme:""},
-      {word:"stranger",relation:"noun",morpheme:"-er suffix / comparative form"}
+      {word:"stranger",relation:"noun",morpheme:"-er suffix (person noun)"}
     ]},
     {id:"visit",title:"Visit family",members:[
       {word:"visit",relation:"base",morpheme:""},
@@ -825,7 +824,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"solve",relation:"base",morpheme:""},
       {word:"solution",relation:"noun",morpheme:"-tion suffix"},
       {word:"resolve",relation:"verb",morpheme:"historical derivation from the same Latin root"},
-      {word:"resolution",relation:"noun",morpheme:"-tion suffix from resolve"}
+      {word:"resolution",relation:"noun",morpheme:"derived noun from resolve (stem change)"}
     ]},
     {id:"come",title:"Come family",members:[
       {word:"come",relation:"base",morpheme:""},
