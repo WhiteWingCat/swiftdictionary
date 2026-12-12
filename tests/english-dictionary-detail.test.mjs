@@ -25,7 +25,7 @@ test("English verb forms distinguish -ing participles from future constructions"
   assert.equal(detail.verbForms("panic")[4][1],"panicking");
   assert.equal(detail.verbForms("arc")[2][1],"arced");
   assert.equal(detail.verbForms("arc")[4][1],"arcing");
-  assert.equal(detail.verbForms("panic")[2][1],"panicked");;
+  assert.equal(detail.verbForms("panic")[2][1],"panicked");
   assert.equal(detail.verbForms("go")[3][1],"gone");
   assert.equal(detail.verbForms("take off")[1][1],"takes off");
   assert.equal(detail.verbForms("take off")[2][1],"took off");
