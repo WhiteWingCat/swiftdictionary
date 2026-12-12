@@ -57,7 +57,7 @@ test("curated English word families resolve to dictionary entries or complete fa
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
   assert.ok(families.length>=205);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=570);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=574);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -148,11 +148,14 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.possess.members.some(member=>member.word==="possess"));
   assert.ok(byId.advise.members.some(member=>member.word==="advice"));
   assert.ok(byId.apply.members.some(member=>member.word==="application"));
+  assert.ok(byId.apply.members.some(member=>member.word==="applicant"));
+  assert.ok(byId.apply.members.some(member=>member.word==="applicable"));
   assert.ok(byId.know.members.some(member=>member.word==="knowledge"));
   assert.ok(byId.strong.members.some(member=>member.word==="strength"));
   assert.ok(byId.young.members.some(member=>member.word==="youth"));
   assert.ok(byId.lose.members.some(member=>member.word==="loss"));
   assert.ok(byId.live.members.some(member=>member.word==="life"));
+  assert.ok(byId.live.members.some(member=>member.word==="alive"));
   assert.ok(byId.receive.members.some(member=>member.word==="receipt"));
   assert.ok(byId.safe.members.some(member=>member.word==="safety"));
   assert.ok(byId.different.members.some(member=>member.word==="difference"));
@@ -162,6 +165,7 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.practice.members.some(member=>member.word==="practise"));
   assert.ok(byId.science.members.some(member=>member.word==="scientist"));
   assert.ok(byId.politics.members.some(member=>member.word==="political"));
+  assert.ok(byId.politics.members.some(member=>member.word==="politician"));
   const familyOwners=new Map();
   for(const family of families)for(const member of family.members){
     const word=member.word.toLowerCase();
