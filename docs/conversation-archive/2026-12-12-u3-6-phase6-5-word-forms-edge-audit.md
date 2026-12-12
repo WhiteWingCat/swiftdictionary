@@ -1,0 +1,41 @@
+# 2026-12-12 — U3.6 Phase 6.5 Word Forms edge-case audit
+
+## Owner direction and scope
+
+The owner asked to continue Phase 6.5 polishing, complete as much as possible, and run regression only for affected areas. All application changes remain on `u3.6-phase6-games-expansion`. This work is scoped to English Dictionary Word Forms and its focused test suite.
+
+## Findings and changes
+
+- Added the `dye` spelling exception: **dyeing** (not *dying*, which belongs to `die`); the past form remains **dyed**.
+- Corrected the plural of **quiz** to **quizzes** rather than the incorrect regular-rule output *quizes*.
+- Corrected the common verb spelling of **program** to **programmed / programming** by adding it to the final-consonant doubling exceptions.
+- Found that existing plural dictionary headwords were being treated as singular bases, causing incorrect outputs such as *peoples*, *criterias* and *medias*. Added reverse mappings so:
+  - people → person / people
+  - criteria → criterion / criteria
+  - media → medium / media
+  - and a broader set of unambiguous irregular plural headwords (including children, phenomena, indices, appendices and common -f/-fe plurals) receive their singular/plural relationship in the correct order.
+- Corrected an over-escaped word-boundary expression in the localization audit. The audit now genuinely checks the 159 distinct curated Word Family morpheme labels for untranslated grammatical terms in both Chinese and Malay; all labels pass.
+- Audited the dictionary's 538 verb headwords against a standard inventory of common irregular base verbs. No additional missing common irregular base-form entries were identified in that comparison. This was a catalogue cross-check, not a claim that every dialectal or rare verb variant has been exhaustively certified.
+- Refreshed the English Dictionary detail script cache key.
+
+## Changed files
+
+- `js/languages/english-dictionary-detail.js`
+- `js/core/content-loader.js`
+- `tests/english-dictionary-detail.test.mjs`
+
+## Regression evidence
+
+- **Passed — exact-head focused workflow:** [GitHub Actions #48952892889](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48952892889), application head `677e67df640b80288cb0c23d93fb631421e2a05f`.
+- Script syntax checks passed.
+- Focused Node suite: **5/5 passed**, 0 failures.
+- Dedicated Chromium browser suite: **3/3 passed**, including the Word Forms explanation and language-switching tests plus Chinese/Malay Word Family localization checks.
+- The corrected Node audit covers all 159 distinct curated morpheme labels in both target languages. Browser regression remained scoped to the affected English Dictionary detail page.
+- Broad workflows triggered by shared path filters are not treated as required proof for these localized helper changes.
+
+## Release boundaries
+
+- No PR, main merge, Staging preview/deployment, Production deployment, connected Supabase operation/migration or database write.
+- No dictionary headword content, Lessons, Quiz or Games content pools were changed.
+- AI-assisted linguistic content remains pending independent language review.
+- Phase 6.5 polishing remains in progress; Phase 7 Staging acceptance and Phase 8 release readiness remain not started.
