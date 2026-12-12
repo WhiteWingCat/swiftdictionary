@@ -84,5 +84,225 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"composition",relation:"noun",morpheme:"-ition suffix"},
       {word:"decompose",relation:"opposite",morpheme:"de- prefix",entry:{part:"verb",phonetic:"/ˌdiːkəmˈpoʊz/",definition:"To break down into simpler parts, especially through a natural process of decay.",definitionZh:"分解；腐烂",definitionMs:"Terurai menjadi bahagian yang lebih ringkas, khususnya melalui proses pereputan semula jadi.",examples:["Leaves decompose and return nutrients to the soil.","The chemical compound can decompose when heated."],examplesZh:["树叶分解后会把养分还给土壤。","这种化合物加热后可能会分解。"],examplesMs:["Daun mereput lalu mengembalikan nutrien kepada tanah.","Sebatian kimia itu boleh terurai apabila dipanaskan."],course:"en"}}
     ]}
+,
+    {id:"adapt",title:"Adapt family",members:[
+      {word:"adapt",relation:"base"},
+      {word:"adaptable",relation:"adjective",morpheme:"-able suffix"},
+      {word:"adaptation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"patient",title:"Patient family",members:[
+      {word:"patient",relation:"base"},
+      {word:"impatient",relation:"negative",morpheme:"im- prefix"},
+      {word:"patiently",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"secure",title:"Secure family",members:[
+      {word:"secure",relation:"base"},
+      {word:"insecure",relation:"negative",morpheme:"in- prefix"},
+      {word:"security",relation:"noun",morpheme:"-ity suffix"}
+    ]},
+    {id:"help",title:"Help family",members:[
+      {word:"help",relation:"base"},
+      {word:"helpful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"use",title:"Use family",members:[
+      {word:"use",relation:"base"},
+      {word:"useful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"success",title:"Success family",members:[
+      {word:"success",relation:"base"},
+      {word:"successful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"consider",title:"Consider family",members:[
+      {word:"consider",relation:"base"},
+      {word:"reconsider",relation:"verb",morpheme:"re- prefix"},
+      {word:"considerable",relation:"adjective",morpheme:"-able suffix"},
+      {word:"consideration",relation:"noun",morpheme:"-ation suffix"},
+      {word:"considerate",relation:"adjective",morpheme:"-ate suffix"}
+    ]},
+    {id:"inform",title:"Inform family",members:[
+      {word:"inform",relation:"base"},
+      {word:"information",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"create",title:"Create family",members:[
+      {word:"create",relation:"base"},
+      {word:"creative",relation:"adjective",morpheme:"-ive suffix"},
+      {word:"creativity",relation:"noun",morpheme:"-ity suffix"}
+    ]},
+    {id:"arrange",title:"Arrange family",members:[
+      {word:"arrange",relation:"base"},
+      {word:"arrangement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"replace",title:"Replace family",members:[
+      {word:"replace",relation:"base"},
+      {word:"replacement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"value",title:"Value family",members:[
+      {word:"value",relation:"base"},
+      {word:"valuable",relation:"adjective",morpheme:"-able suffix"}
+    ]},
+    {id:"comfort",title:"Comfort family",members:[
+      {word:"comfort",relation:"base"},
+      {word:"comfortable",relation:"adjective",morpheme:"-able suffix"}
+    ]},
+    {id:"kind",title:"Kind family",members:[
+      {word:"kind",relation:"base"},
+      {word:"kindness",relation:"noun",morpheme:"-ness suffix"}
+    ]},
+    {id:"polite",title:"Polite family",members:[
+      {word:"polite",relation:"base"},
+      {word:"politely",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"reason",title:"Reason family",members:[
+      {word:"reason",relation:"base"},
+      {word:"reasonable",relation:"adjective",morpheme:"-able suffix"}
+    ]},
+    {id:"prefer",title:"Prefer family",members:[
+      {word:"prefer",relation:"base"},
+      {word:"preference",relation:"noun",morpheme:"-ence suffix"}
+    ]},
+    {id:"recommend",title:"Recommend family",members:[
+      {word:"recommend",relation:"base"},
+      {word:"recommendation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"perform",title:"Perform family",members:[
+      {word:"perform",relation:"base"},
+      {word:"performance",relation:"noun",morpheme:"-ance suffix"}
+    ]},
+    {id:"publish",title:"Publish family",members:[
+      {word:"publish",relation:"base"},
+      {word:"publisher",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"support",title:"Support family",members:[
+      {word:"support",relation:"base"},
+      {word:"supportive",relation:"adjective",morpheme:"-ive suffix"}
+    ]},
+    {id:"select",title:"Select family",members:[
+      {word:"select",relation:"base"},
+      {word:"selective",relation:"adjective",morpheme:"-ive suffix"}
+    ]},
+    {id:"achieve",title:"Achieve family",members:[
+      {word:"achieve",relation:"base"},
+      {word:"achievement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"aware",title:"Aware family",members:[
+      {word:"aware",relation:"base"},
+      {word:"awareness",relation:"noun",morpheme:"-ness suffix"}
+    ]},
+    {id:"assist",title:"Assist family",members:[
+      {word:"assist",relation:"base"},
+      {word:"assistance",relation:"noun",morpheme:"-ance suffix"}
+    ]},
+    {id:"adjust",title:"Adjust family",members:[
+      {word:"adjust",relation:"base"},
+      {word:"adjustment",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"assess",title:"Assess family",members:[
+      {word:"assess",relation:"base"},
+      {word:"assessment",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"citizen",title:"Citizen family",members:[
+      {word:"citizen",relation:"base"},
+      {word:"citizenship",relation:"noun",morpheme:"-ship suffix"}
+    ]},
+    {id:"leader",title:"Leader family",members:[
+      {word:"leader",relation:"base"},
+      {word:"leadership",relation:"noun",morpheme:"-ship suffix"}
+    ]},
+    {id:"member",title:"Member family",members:[
+      {word:"member",relation:"base"},
+      {word:"membership",relation:"noun",morpheme:"-ship suffix"}
+    ]},
+    {id:"partner",title:"Partner family",members:[
+      {word:"partner",relation:"base"},
+      {word:"partnership",relation:"noun",morpheme:"-ship suffix"}
+    ]},
+    {id:"confirm",title:"Confirm family",members:[
+      {word:"confirm",relation:"base"},
+      {word:"confirmation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"expect",title:"Expect family",members:[
+      {word:"expect",relation:"base"},
+      {word:"expectation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"judge",title:"Judge family",members:[
+      {word:"judge",relation:"base"},
+      {word:"judgement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"measure",title:"Measure family",members:[
+      {word:"measure",relation:"base"},
+      {word:"measurement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"attach",title:"Attach family",members:[
+      {word:"attach",relation:"base"},
+      {word:"attachment",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"report",title:"Report family",members:[
+      {word:"report",relation:"base"},
+      {word:"reporter",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"audit",title:"Audit family",members:[
+      {word:"audit",relation:"base"},
+      {word:"auditor",relation:"noun",morpheme:"-or suffix"}
+    ]},
+    {id:"process",title:"Process family",members:[
+      {word:"process",relation:"base"},
+      {word:"processor",relation:"noun",morpheme:"-or suffix"}
+    ]},
+    {id:"resource",title:"Resource family",members:[
+      {word:"resource",relation:"base"},
+      {word:"resourceful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"thought",title:"Thought family",members:[
+      {word:"thought",relation:"base"},
+      {word:"thoughtful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"meaning",title:"Meaning family",members:[
+      {word:"meaning",relation:"base"},
+      {word:"meaningful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"precise",title:"Precise family",members:[
+      {word:"precise",relation:"base"},
+      {word:"precisely",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"quiet",title:"Quiet family",members:[
+      {word:"quiet",relation:"base"},
+      {word:"quietly",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"serious",title:"Serious family",members:[
+      {word:"serious",relation:"base"},
+      {word:"seriously",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"gradual",title:"Gradual family",members:[
+      {word:"gradual",relation:"base"},
+      {word:"gradually",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"current",title:"Current family",members:[
+      {word:"current",relation:"base"},
+      {word:"currently",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"frequent",title:"Frequent family",members:[
+      {word:"frequent",relation:"base"},
+      {word:"frequently",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"initial",title:"Initial family",members:[
+      {word:"initial",relation:"base"},
+      {word:"initially",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"essential",title:"Essential family",members:[
+      {word:"essential",relation:"base"},
+      {word:"essentially",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"apparent",title:"Apparent family",members:[
+      {word:"apparent",relation:"base"},
+      {word:"apparently",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"honest",title:"Honest family",members:[
+      {word:"honest",relation:"base"},
+      {word:"honestly",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"productive",title:"Productive family",members:[
+      {word:"productive",relation:"base"},
+      {word:"productivity",relation:"noun",morpheme:"-ity suffix"}
+    ]}
   ]
 };
