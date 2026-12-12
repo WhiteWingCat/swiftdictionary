@@ -31,6 +31,10 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("panic")[4][1],"panicking");
   assert.equal(detail.verbForms("arc")[2][1],"arced");
   assert.equal(detail.verbForms("arc")[4][1],"arcing");
+  assert.equal(detail.verbForms("singe")[2][1],"singed");
+  assert.equal(detail.verbForms("singe")[4][1],"singeing");
+  assert.equal(detail.verbForms("tinge")[2][1],"tinged");
+  assert.equal(detail.verbForms("tinge")[4][1],"tingeing");
   assert.match(detail.verbForms("lie")[2][1],/lay.*lied/);
   assert.equal(detail.verbForms("arise")[2][1],"arose");
   assert.equal(detail.verbForms("arise")[3][1],"arisen");
