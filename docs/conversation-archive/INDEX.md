@@ -1,5 +1,6 @@
 ## 2026-12-12
 
+- [U3.7 navigation and achievements checkpoint](2026-12-12-u3-7-phase-f-navigation-achievements.md) — records the final consistency pass: updated Malay Daily Learning/Games guidance in three languages, added a Games help entry hidden during gameplay, corrected achievement milestone descriptions while preserving IDs/thresholds/earned states, and captured exact-head CI evidence.
 - [U3.7 Dictionary, Daily Learning, Quiz and Games implementation checkpoint](2026-12-12-u3-7-phases-b-to-e-progress.md) — records the owner-authorized single-branch implementation through U3.7-B–E, exact content inventories, focused CI evidence, failures corrected, draft-only/release gates and remaining navigation/achievement work.
 
 - [U3.6 Phase 7 Staging bug-focused acceptance](2026-12-12-u3-6-phase7-staging-bug-acceptance.md) — owner-directed bug-only acceptance; Staging catalogue and migration history checked read-only, preview environment separated from Production, and manual bug review pending.
