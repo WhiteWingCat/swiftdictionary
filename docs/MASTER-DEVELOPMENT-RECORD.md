@@ -1,3 +1,15 @@
+## 2026-12-12 — U3.6 Phase 8 Production migrations applied; release validation in progress (LATEST)
+
+- Owner approved merge and explicitly required live Production Supabase migration before merge completion.
+- Production project `pzymiesazmpyvnfvsbsc` (`ap-northeast-1`) received `u36_english_catalog_production` and `u36_multilingual_discovery_rotation` in sequence. Both migration calls returned success; Production migration history confirms versions `20261212100708` and `20261212100712`.
+- Read-only Production verification: English 72 permanent Lessons / 56 Daily Topics / 50 Daily Applications / 186 Daily Discovery. Chinese and Malay Discovery remain 93 each, with unique contiguous rotation slots.
+- Preserved live approved banks: English Quiz en→en 63, en→ms 63, en→zh 262; existing Chinese/Malay Quiz inventories remain intact. EducationTile retains 240 approved questions for each of nine en/zh/ms language pairs (2,160 total). No U3.6 Quiz, Flashcard phrase or EducationTile preview drafts were imported.
+- README and `data/release-notes.json` now describe U3.6.0. What's New script/data cache versions and Cloudflare Pages rewrite were aligned.
+- Corrected release QA assumptions for the current loader cache version, 3.6.0 release manifest, and Flashcards answer-key candidate variable. Remaining legacy mock-bank fixture assertion is being assessed; do not claim release CI complete until exact-head reruns pass or the obsolete test is explicitly dispositioned.
+- Application PR #50 remains draft, base `main`, branch `u3.6-phase6-games-expansion`; latest application head at checkpoint `02547ac4fd2932347fc7994415d6e9aa94f2f47a`. Required exact-head CI is queued/in progress. No application merge or Production Pages deployment yet.
+- Independent English/Chinese/Malay language-accuracy review remains deferred until after Production release per owner instruction; no native-speaker certification is claimed.
+- Detailed archive: [U3.6 Phase 8 Production migration and release preparation](conversation-archive/2026-12-12-u3-6-phase8-production-migration-release-preparation.md). Roadmap checkpoint: [U3.6 development plan](UPDATE-3.6.0-DEVELOPMENT-PLAN.md).
+
 ## 2026-12-12 — U3.6 Phase 7 Staging bug acceptance started (LATEST)
 
 - Owner direction: Phase 7 is for bug checking only. Independent English/Chinese/Malay language-accuracy review is deferred until after the update is live on Production `main`. Do not perform or claim editorial/native-speaker review during this phase; retain functional course/translation selector refresh checks under standing rule 11.
