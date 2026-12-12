@@ -8,6 +8,47 @@
 
   const IRREGULAR = Object.freeze({
     be:{third:"is",past:"was / were",participle:"been",ing:"being"},
+    become:{third:"becomes",past:"became",participle:"become",ing:"becoming"},
+    beat:{third:"beats",past:"beat",participle:"beaten",ing:"beating"},
+    bend:{third:"bends",past:"bent",participle:"bent",ing:"bending"},
+    bet:{third:"bets",past:"bet",participle:"bet",ing:"betting"},
+    bite:{third:"bites",past:"bit",participle:"bitten",ing:"biting"},
+    bleed:{third:"bleeds",past:"bled",participle:"bled",ing:"bleeding"},
+    build:{third:"builds",past:"built",participle:"built",ing:"building"},
+    catch:{third:"catches",past:"caught",participle:"caught",ing:"catching"},
+    cost:{third:"costs",past:"cost",participle:"cost",ing:"costing"},
+    cut:{third:"cuts",past:"cut",participle:"cut",ing:"cutting"},
+    deal:{third:"deals",past:"dealt",participle:"dealt",ing:"dealing"},
+    dig:{third:"digs",past:"dug",participle:"dug",ing:"digging"},
+    draw:{third:"draws",past:"drew",participle:"drawn",ing:"drawing"},
+    feed:{third:"feeds",past:"fed",participle:"fed",ing:"feeding"},
+    fight:{third:"fights",past:"fought",participle:"fought",ing:"fighting"},
+    forgive:{third:"forgives",past:"forgave",participle:"forgiven",ing:"forgiving"},
+    hang:{third:"hangs",past:"hung (usual) / hanged (execution)",participle:"hung (usual) / hanged (execution)",ing:"hanging"},
+    hide:{third:"hides",past:"hid",participle:"hidden",ing:"hiding"},
+    hit:{third:"hits",past:"hit",participle:"hit",ing:"hitting"},
+    hurt:{third:"hurts",past:"hurt",participle:"hurt",ing:"hurting"},
+    lay:{third:"lays",past:"laid",participle:"laid",ing:"laying"},
+    lend:{third:"lends",past:"lent",participle:"lent",ing:"lending"},
+    let:{third:"lets",past:"let",participle:"let",ing:"letting"},
+    light:{third:"lights",past:"lit / lighted",participle:"lit / lighted",ing:"lighting"},
+    mean:{third:"means",past:"meant",participle:"meant",ing:"meaning"},
+    quit:{third:"quits",past:"quit",participle:"quit",ing:"quitting"},
+    seek:{third:"seeks",past:"sought",participle:"sought",ing:"seeking"},
+    set:{third:"sets",past:"set",participle:"set",ing:"setting"},
+    shake:{third:"shakes",past:"shook",participle:"shaken",ing:"shaking"},
+    shine:{third:"shines",past:"shone / shined",participle:"shone / shined",ing:"shining"},
+    shoot:{third:"shoots",past:"shot",participle:"shot",ing:"shooting"},
+    show:{third:"shows",past:"showed",participle:"shown / showed",ing:"showing"},
+    shut:{third:"shuts",past:"shut",participle:"shut",ing:"shutting"},
+    sink:{third:"sinks",past:"sank",participle:"sunk",ing:"sinking"},
+    slide:{third:"slides",past:"slid",participle:"slid",ing:"sliding"},
+    spend:{third:"spends",past:"spent",participle:"spent",ing:"spending"},
+    steal:{third:"steals",past:"stole",participle:"stolen",ing:"stealing"},
+    strike:{third:"strikes",past:"struck",participle:"struck / stricken",ing:"striking"},
+    swear:{third:"swears",past:"swore",participle:"sworn",ing:"swearing"},
+    tear:{third:"tears",past:"tore",participle:"torn",ing:"tearing"},
+    wake:{third:"wakes",past:"woke",participle:"woken",ing:"waking"},
     have:{third:"has",past:"had",participle:"had",ing:"having"},
     do:{third:"does",past:"did",participle:"done",ing:"doing"},
     go:{third:"goes",past:"went",participle:"gone",ing:"going"},
@@ -89,21 +130,24 @@
   function shouldDoubleFinal(base){
     if(!/[a-z]$/i.test(base) || /[wxy]$/i.test(base))return false;
     if(FINAL_STRESS_DOUBLING.has(base))return true;
-    if(base.length===3 && isConsonant(base[0]) && /[aeiou]/i.test(base[1]) && isConsonant(base[2]))return true;
+    const vowelGroups=base.match(/[aeiouy]+/gi)||[];
+    if(vowelGroups.length===1 && /[^aeiou][aeiou][^aeiouwxy]$/i.test(base))return true;
     return false;
   }
   function regularThird(base){
     if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ies";
-    if(/(?:s|x|z|ch|sh|o)$/i.test(base))return base+"es";
+    if(/(?:s|x|z|ch|sh|[^aeiou]o)$/i.test(base))return base+"es";
     return base+"s";
   }
   function regularPast(base){
+    if(/c$/i.test(base))return base+"ked";
     if(/e$/i.test(base))return base+"d";
     if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ied";
     if(shouldDoubleFinal(base))return base+base.slice(-1)+"ed";
     return base+"ed";
   }
   function regularIng(base){
+    if(/c$/i.test(base))return base+"king";
     if(/ie$/i.test(base))return base.slice(0,-2)+"ying";
     if(/(?:ee|ye|oe)$/i.test(base))return base+"ing";
     if(/e$/i.test(base))return base.slice(0,-1)+"ing";
