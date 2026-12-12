@@ -314,7 +314,12 @@ test("English Dictionary word families open full related-word details", async ({
     await card.click();
     await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
   };
-  await openWord("adapt");\n  await expect(page.locator("#englishWordFamilySection")).toBeVisible();\n  await expect(page.locator("#modalEnglishWordFamily")).toContainText("adaptation");\n  await expect(page.locator("#modalEnglishWordFamily")).toContainText("-able suffix");\n  await page.locator("#closeButton").click();\n  await openWord("fortunately");
+  await openWord("adapt");
+  await expect(page.locator("#englishWordFamilySection")).toBeVisible();
+  await expect(page.locator("#modalEnglishWordFamily")).toContainText("adaptation");
+  await expect(page.locator("#modalEnglishWordFamily")).toContainText("-able suffix");
+  await page.locator("#closeButton").click();
+  await openWord("fortunately");
   await expect(page.locator("#englishWordFamilySection")).toBeVisible();
   const family=page.locator("#modalEnglishWordFamily");
   await expect(family).toContainText("fortune");
