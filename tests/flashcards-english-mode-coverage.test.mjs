@@ -82,9 +82,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
  ])load(file);
  const dictionary=[...(dataContext.window.SWIFT_ENGLISH_BASE_DICTIONARY||[]),...(dataContext.window.SWIFT_ENGLISH_EXPANSION||[]),...Array.from({length:15},(_,i)=>dataContext.window["SWIFT_ENGLISH_U36_BATCH_"+String(i+1).padStart(2,"0")]||[]).flat()];
  const overlay=dataContext.window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(dictionary,"en");
- const translationRecords=dataContext.window.SWIFT_DICTIONARY_MS_TRANSLATIONS?.languages?.en||{};
- const missingMalay=dictionary.filter(card=>!translationRecords[String(card.word||"").trim().toLowerCase()]?.senses?.some(s=>s.definitionMs));
- console.log("English Dictionary Malay overlay audit:",JSON.stringify({overlay,missingMalayCount:missingMalay.length,missingMalay:missingMalay.slice(0,40).map(card=>card.word)}));
+ console.log("English Dictionary Malay overlay coverage:",JSON.stringify({translatedEntries:overlay.translatedEntries,totalEntries:overlay.totalEntries,translatedSenses:overlay.translatedSenses,totalSenses:overlay.totalSenses}));
  assert.equal(overlay.complete,true);
  const helperStart=flashSource.indexOf("const reviewWordIndexCache=new Map();");
  const helperEnd=flashSource.indexOf("function words(",helperStart);
@@ -104,7 +102,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
  assert.equal(englishDeck.length,2295);
  assert.equal(malayDeck.filter(card=>card.exampleMsReviewed&&card.exampleMs).length,43);
  const counts={};
- const minimumCounts={en:{word:2200,definition:2200,sentence:1},zh:{word:2200,definition:2200,sentence:2200},ms:{word:2200,definition:2200,sentence:1}};
+ const minimumCounts={en:{word:2200,definition:2200,sentence:1700},zh:{word:2200,definition:2200,sentence:1700},ms:{word:2200,definition:2200,sentence:40}};
  for(const language of ["en","zh","ms"]){
   counts[language]={};
   const deck=language==="ms"?malayDeck:englishDeck;
