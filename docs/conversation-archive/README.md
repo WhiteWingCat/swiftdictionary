@@ -1,3 +1,7 @@
+## 2026-12-12 — U3.6 Phase 6.5 Word Forms clarity and focused polish
+
+- [U3.6 Phase 6.5 Word Forms clarity and focused polish](2026-12-12-u3-6-phase6-5-word-forms-polish.md) — records the localized `-ing` explanation, Malay past-participle label, cache refresh, dedicated detail-only test workflow, exact-head focused Chromium pass, earlier corrected test findings, and release boundaries. No main, Staging, Production or connected database change.
+
 ## 2026-12-12 — U3.6 English word-family final large batch
 
 - [U3.6 English word-family final large batch](2026-12-12-u3-6-english-word-family-final-large-batch.md) — records the final large family sweep, 29 new groups and 8 extensions, growth from 229/632 to 258/700, catalogue/duplicate checks, exact-head CI status, and the remaining polishing/release gates. No Supabase, Staging, main or Production changes.
