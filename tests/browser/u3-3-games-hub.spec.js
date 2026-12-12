@@ -21,6 +21,7 @@ async function startEducationTile(page) {
   }
   await expect(page.locator(".educationtile-board")).toBeVisible();
   await expect(page.locator("#gamesSessionLoading")).toBeHidden();
+  await expect(page.locator("body > header")).toBeHidden();
 }
 
 async function waitForAnswerReveal(page) {
@@ -542,6 +543,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: Q focus verified");
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.locator("[data-exit]").click();
+  await expect(page.locator("body > header")).toBeVisible();
   console.log("U3.3 gameplay: exited to hub");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toHaveText("Resume EducationTile");
