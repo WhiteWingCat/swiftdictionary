@@ -409,6 +409,8 @@
   addMember09("bulat",["kebulatan","kata nama keadaan","ke-...-an"]);
   addMember09("buruk",["memburukkan","kata kerja transitif","meN-...-kan (mem-...-kan)"]);
   addMember09("dekat",["mendekat","kata kerja terbitan","meN- (men-)"]);
+  addMember09("makan",["makanan","kata nama benda / hasil","-an"]);
+  addMember09("minum",["minuman","kata nama benda","-an"]);
   window.SWIFT_MALAY_WORD_FAMILIES_U37.families.push(
     {id:"bahasa",title:"Keluarga kata: bahasa",description:"Berbahasa menyatakan penggunaan bahasa; kebahasaan merujuk kepada hal atau bidang yang berkaitan dengan bahasa.",members:[["bahasa","kata dasar",""],["berbahasa","kata kerja terbitan","ber-"],["kebahasaan","kata nama bidang","ke-...-an"]]},
     {id:"bantu",title:"Keluarga kata: bantu",description:"Bantuan ialah pertolongan yang diberikan; pembantu ialah orang yang memberikan bantuan.",members:[["bantu","kata dasar",""],["bantuan","kata nama hasil / sokongan","-an"],["pembantu","kata nama pelaku","peN- (pem-)"]]},
