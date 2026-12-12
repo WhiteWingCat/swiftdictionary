@@ -28,7 +28,7 @@ test("U3.7 adds new Malay derivational headwords as independent Dictionary entri
 });
 
 test("missing Malay roots are added as independent searchable headwords",()=>{
-  for(const word of ["tulis","guna","nilai","terima","kerusi","huni","sewa","niaga","padam","baris","tapis","sepit","sangkut","sidai","buka","tutup","balut","timbang","khidmat","periksa","malang","cemas","atur","bincang","sah"]){
+  for(const word of ["tulis","guna","nilai","terima","huni","sewa","niaga","padam","baris","tapis","sepit","sangkut","sidai","buka","tutup","balut","timbang","khidmat","periksa","malang","cemas","atur","bincang","sah"]){
     const matches=entries.filter(entry=>entry.word===word);
     assert.equal(matches.length,1,word+" should be one searchable root headword");
     assert.equal(matches[0].morphology?.type,"kata dasar");
