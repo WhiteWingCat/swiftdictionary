@@ -6,7 +6,7 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const base = read("daily-learning.js");
 const tranches = ["01","02","03","04"].map((n) => read(`data/english-daily-learning-u3-6-tranche-${n}.js`));
-const sql = read("supabase/migrations/20261212033612_u36_stage_english_catalog.sql");
+const sql = read("supabase/migrations/20261212034002_u36_stage_english_catalog.sql");
 const malayDiscovery = read("data/languages/english-daily-learning-ms-discovery.js");
 
 function extract(pattern, source) {
