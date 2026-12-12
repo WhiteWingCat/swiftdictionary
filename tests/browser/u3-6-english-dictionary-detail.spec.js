@@ -87,7 +87,7 @@ test("Word Family morpheme labels follow the selected support language", async (
 });
 
 
-test("Word Family plural morpheme terms localize without English plural endings", async ({ page }) => {
+test("Word Family extended morpheme terms localize without English leftovers", async ({ page }) => {
   await page.locator("#courseSelect").selectOption("en");
   await page.locator("#translationSelect").selectOption("zh");
   await page.locator("#search").fill("carelessly");
@@ -107,6 +107,7 @@ test("Word Family plural morpheme terms localize without English plural endings"
   const create = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^create$/i });
   await expect(create).toBeVisible();
   await create.click();
+  await page.locator("#translationSelect").selectOption("zh");
   await expect(family).toContainText("源自相同拉丁词根的历史 -ure 派生形式");
   await page.locator("#translationSelect").selectOption("ms");
   await expect(family).toContainText("bentuk terbitan sejarah -ure daripada akar Latin yang sama");
