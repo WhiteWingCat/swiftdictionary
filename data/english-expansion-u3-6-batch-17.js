@@ -2138,7 +2138,7 @@ window.SWIFT_ENGLISH_U36_BATCH_17 = [
     "part": "verb",
     "phonetic": "/ˌmɪsʌndərˈstʊd/",
     "definition": "past tense and past participle of misunderstand",
-    "definitionZh": "误解；理解错误（misunderstand 的过去式和过去分词）",
+    "definitionZh": "误解；理解错误（过去式和过去分词）",
     "examples": [
       "I misunderstood the instructions and took the wrong train.",
       "Her comment was misunderstood by several readers."
