@@ -13,3 +13,5 @@
 .english-word-family-meaning{color:#d1dced;font-size:.82rem;line-height:1.45}
 @media(max-width:560px){.english-word-family-members{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.english-word-family-member{transition:none}}
+
+.tense-note{grid-column:1/-1;margin:4px 0 0;color:#b9c9df;font-size:.82rem;line-height:1.55}
