@@ -1006,5 +1006,81 @@
         ]
       }
     ]
+  },
+  "predict": {
+    "entryId": "u36.en.dictionary.predict",
+    "headwordMs": "meramalkan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.predict.sense.1",
+        "definitionMs": "Mengatakan atau menganggarkan bahawa sesuatu akan berlaku pada masa hadapan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Sukar untuk meramalkan cuaca beberapa minggu lebih awal.",
+          "Model itu boleh meramalkan permintaan berdasarkan data jualan terkini."
+        ]
+      }
+    ]
+  },
+  "rely": {
+    "entryId": "u36.en.dictionary.rely",
+    "headwordMs": "bergantung pada",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.rely.sense.1",
+        "definitionMs": "Bergantung pada seseorang atau sesuatu untuk mendapatkan bantuan, sokongan atau maklumat.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Anda boleh bergantung pada jadual untuk mengetahui waktu pelepasan terkini.",
+          "Pasukan itu bergantung pada maklumat yang tepat untuk membuat keputusan."
+        ]
+      }
+    ]
+  },
+  "hope": {
+    "entryId": "u36.en.dictionary.hope",
+    "headwordMs": "harapan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.hope.sense.1",
+        "definitionMs": "Perasaan bahawa sesuatu yang baik mungkin berlaku atau keadaan yang sukar boleh bertambah baik.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Masih ada harapan bahawa fail yang hilang dapat dipulihkan.",
+          "Mesejnya memberikan harapan kepada keluarga itu."
+        ]
+      }
+    ]
+  },
+  "fear": {
+    "entryId": "u36.en.dictionary.fear",
+    "headwordMs": "ketakutan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fear.sense.1",
+        "definitionMs": "Perasaan tidak menyenangkan yang timbul kerana percaya bahawa seseorang atau sesuatu mungkin berbahaya atau memudaratkan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Kanak-kanak itu mengatasi ketakutannya untuk bercakap di hadapan kelas.",
+          "Ketakutan terhadap kegagalan tidak sepatutnya menghalang anda daripada mencuba."
+        ]
+      }
+    ]
   }
 }); })();
