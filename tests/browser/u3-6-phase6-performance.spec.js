@@ -46,7 +46,7 @@ test("cold and warm Games feature loads record startup and transfer metrics with
   await page.evaluate(()=>window.__gamesColdStart=performance.now());
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible({timeout:20000});
-  await expect.poll(()=>page.evaluate(()=>window.eval("typeof englishWords==='undefined'?0:englishWords.length")),{timeout:30000}).toBe(2270);
+  console.log("[U3.6 Games perf] Games hub ready");
   const intro=page.locator("#learningIntroBackdrop");
   if(await intro.isVisible().catch(()=>false))await page.locator("#learningIntroDismiss").click();
   const supportLanguage=await page.locator("#translationSelect").inputValue();
@@ -54,6 +54,9 @@ test("cold and warm Games feature loads record startup and transfer metrics with
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible({timeout:20000});
+  console.log("[U3.6 Games perf] Flashcards modal ready");
+  await expect.poll(()=>page.evaluate(()=>window.eval("typeof englishWords===\'undefined\'?0:englishWords.length")),{timeout:30000}).toBe(2270);
+  console.log("[U3.6 Games perf] English dictionary ready");
   const cold=await page.evaluate(()=>{
     const resources=performance.getEntriesByType("resource");
     const scripts=resources.filter(entry=>/\/(games|flashcards)\.js(?:\?|$)/.test(entry.name));
@@ -65,6 +68,7 @@ test("cold and warm Games feature loads record startup and transfer metrics with
   });
   expect(cold.featureScripts.some(entry=>entry.name.includes("games.js"))).toBe(true);
   expect(cold.featureScripts.some(entry=>entry.name.includes("flashcards.js"))).toBe(true);
+  console.log("[U3.6 Games perf] Cold metrics captured");
 
   await page.locator(".games-flashcards-close").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -83,4 +87,5 @@ test("cold and warm Games feature loads record startup and transfer metrics with
   });
   console.log("[U3.6 Games cold/warm synthetic performance]",JSON.stringify({initial,cold,warm}));
   expect(warm.featureScripts).toEqual([]);
+  console.log("[U3.6 Games perf] Warm navigation metrics captured");
 });
