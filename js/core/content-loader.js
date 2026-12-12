@@ -85,7 +85,7 @@
       ])
     }),
     dailyLearning: Object.freeze({
-      en: Object.freeze(["data/english-daily-learning-u3-6-tranche-01.js?v=3.6.0-dl1",
+      en: Object.freeze(["data/english-daily-learning-u3-6-tranche-01.js?v=3.6.0-dl5",
         "data/english-daily-learning-u3-6-tranche-02.js?v=3.6.0-dl2",
         "data/english-daily-learning-u3-6-tranche-03.js?v=3.6.0-dl3",
         "data/english-daily-learning-u3-6-tranche-04.js?v=3.6.0-dl4"]),
@@ -144,7 +144,7 @@
     }
     if (feature === "dailyLearning" && code === "en") return [
       "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
-      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms2"
+      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms3"
     ];
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
