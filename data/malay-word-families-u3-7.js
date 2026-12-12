@@ -87,7 +87,7 @@
   }
   dictionary.push(...additions);
   window.SWIFT_MALAY_WORD_FAMILIES_U37 = {
-    version:"u3.7.0-wf3",
+    version:"u3.7.0-wf4",
     families:[
       {id:"baca",title:"Keluarga kata: baca",description:"Awalan peN- membentuk kata nama pelaku dan proses; bentuk meN- dan di- ialah bentuk kata kerja yang berkaitan.",members:[["baca","kata dasar",""],["pembaca","kata nama pelaku","pem-"],["pembacaan","kata nama proses","pem-...-an"]]},
       {id:"ajar",title:"Keluarga kata: ajar",description:"Keluarga ini membezakan pelajar (orang yang belajar) daripada pengajar (orang yang mengajar). Bentuk pel- dan pel-...-an ialah bentuk khusus yang berkaitan dengan ajar; jangan samakan fungsi pelajar dengan pengajar.",members:[["ajar","kata dasar",""],["pelajar","kata nama orang yang belajar","pel-"],["pelajaran","kata nama perkara yang dipelajari","pel-...-an"],["pengajar","kata nama pelaku yang mengajar","peng-"],["pengajaran","kata nama proses / hasil","peng-...-an"],["belajar","kata kerja terbitan","beR-"],["pembelajaran","kata nama proses","pem-...-an"]]},
@@ -723,4 +723,33 @@
     for(const member of members)if(!family.members.some(existing=>existing[0]===member[0]))family.members.push(member);
   }
   console.info("U3.7 tranche 19: "+tranche19Added.length+" new derived headwords; "+(tranche19.length-tranche19Added.length)+" duplicates or unresolved roots skipped; "+tranche19Groups.size+" root families linked.");
+
+  // Keep every legacy and U3.7 entry/sense compatible with the shared stable-ID contract.
+  const stableDictionaryId=/^[a-z0-9][a-z0-9._:-]{1,119}$/;
+  const usedDictionaryIds=new Set();
+  const usedMalaySenseIds=new Set();
+  let normalizedDictionaryIds=0,normalizedSenseIds=0;
+  for(const entry of dictionary){
+    let entryId=String(entry.id||"");
+    if(!stableDictionaryId.test(entryId)||usedDictionaryIds.has(entryId)){
+      const slug=String(entry.word||"entry").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,88)||"entry";
+      const stem="ms.dict.u37-"+slug;
+      let candidate=stem,n=2;
+      while(usedDictionaryIds.has(candidate)||!stableDictionaryId.test(candidate))candidate=stem+"-"+(n++);
+      entry.id=candidate;entryId=candidate;normalizedDictionaryIds++;
+    }
+    usedDictionaryIds.add(entryId);
+    for(let index=0;index<(entry.senses||[]).length;index++){
+      const sense=entry.senses[index];
+      let senseId=String(sense.id||"");
+      if(!stableDictionaryId.test(senseId)||usedMalaySenseIds.has(senseId)){
+        const stem=entryId+".s"+(index+1);
+        let candidate=stem,n=2;
+        while(usedMalaySenseIds.has(candidate)||!stableDictionaryId.test(candidate))candidate=stem+"-"+(n++);
+        sense.id=candidate;senseId=candidate;normalizedSenseIds++;
+      }
+      usedMalaySenseIds.add(senseId);
+    }
+  }
+  console.info("U3.7 stable identity audit: "+normalizedDictionaryIds+" entry IDs and "+normalizedSenseIds+" sense IDs normalized.");
 })();
