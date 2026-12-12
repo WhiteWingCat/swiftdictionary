@@ -1,3 +1,14 @@
+## 2026-12-12 — U3.6 English word-family audit and expansion batch 05 (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `2c993f656d151533fb6890dab1a6cc3a79ba3e51`.
+- Continued the full 2,414-headword English Dictionary audit. Added **11 new curated families / 23 member links** and extended Charge and Contribute with two further members. Word Family now contains **216 families / 600 distinct member words**; Dictionary remains at 2,414 searchable headwords.
+- New families: respond/response, prove/proof, argue/argument, permit/permission, reduce/reduction, introduce/introduction, explain/explanation, qualify/qualification, profession/professional, simple/simplify and apology/apologize/apologise (US/UK forms). Existing extensions: charge/discharge and contribute/contribution.
+- Excluded candidate lookalikes not present in the searchable Dictionary (including artistic and scientific); no family-only definitions or new headwords were added.
+- Updated `data/english-word-families-u3-6.js`, Dictionary detail cache (`wf27`) and focused tests. Catalogue check: 216 unique family IDs / 600 unique member words; no duplicate family IDs or member words. The focused test requires at least 216 families / 600 members and verifies each member resolves to an existing searchable headword or complete family detail record.
+- First exact-head CI attempts exposed and corrected a missing family-array separator and two non-catalogue candidates. An intermediate member-count assertion ran against a commit before the final two links were added; the exact final head is `2c993f656d151533fb6890dab1a6cc3a79ba3e51`. Final Games content validation is pending at archive creation; update this entry with its exact result.
+- No Supabase Staging/Production writes or migrations, PR, main merge, Pages preview/deployment or Production release.
+- Archive: [U3.6 English word-family audit and expansion batch 05](conversation-archive/2026-12-12-u3-6-english-word-family-audit-expansion-batch-05.md).
+
 ## 2026-12-12 — U3.6 English word-family and verb-form audit batch 04 (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head: `fbd7f1ef147793597d268e735c606116d3627eba`.
