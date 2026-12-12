@@ -43,6 +43,14 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("arise")[2][1],"arose");
   assert.equal(detail.verbForms("arise")[3][1],"arisen");
   assert.equal(detail.verbForms("withdraw")[2][1],"withdrew");
+  assert.equal(detail.verbForms("undertake")[2][1],"undertook");
+  assert.equal(detail.verbForms("undertake")[3][1],"undertaken");
+  assert.equal(detail.verbForms("overcome")[2][1],"overcame");
+  assert.equal(detail.verbForms("overcome")[3][1],"overcome");
+  assert.equal(detail.verbForms("undergo")[2][1],"underwent");
+  assert.equal(detail.verbForms("undergo")[3][1],"undergone");
+  assert.equal(detail.verbForms("misunderstand")[2][1],"misunderstood");
+  assert.equal(detail.verbForms("misunderstand")[3][1],"misunderstood");
   assert.equal(detail.verbForms("broadcast")[2][1],"broadcast");
   assert.equal(detail.verbForms("admit","en","ms")[3][0],"Partisipel lampau");
   assert.equal(detail.verbForms("admit","ms"),null);
