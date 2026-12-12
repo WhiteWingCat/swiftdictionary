@@ -182,8 +182,10 @@
     if(shouldDoubleFinal(base))return base+base.slice(-1)+"ed";
     return base+"ed";
   }
+  const PRESERVE_FINAL_E_ING = new Set(["singe","tinge"]);
   function regularIng(base){
     if(/ic$/i.test(base))return base+"king";
+    if(PRESERVE_FINAL_E_ING.has(base))return base+"ing";
     if(/ie$/i.test(base))return base.slice(0,-2)+"ying";
     if(/(?:ee|ye|oe)$/i.test(base))return base+"ing";
     if(/e$/i.test(base))return base.slice(0,-1)+"ing";
