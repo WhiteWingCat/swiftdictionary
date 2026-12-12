@@ -24,6 +24,10 @@ test("English verb forms show inflections only, without tense constructions",()=
     ["Base form","ice skate"],["Third-person singular","ice skates"],["Past tense","ice skated"],["Past participle","ice skated"],["-ing form","ice skating"]
   ]);
   assert.equal(detail.verbForms("travel")[4][1],"traveling (US) / travelling (UK)");
+  assert.equal(detail.verbForms("age")[4][1],"aging (US) / ageing (UK)");
+  assert.equal(detail.verbForms("age")[2][1],"aged");
+  assert.equal(detail.verbForms("queue")[4][1],"queuing / queueing");
+  assert.equal(detail.verbForms("queue")[2][1],"queued");
   assert.equal(detail.verbForms("stop")[2][1],"stopped");
   assert.equal(detail.verbForms("stop")[4][1],"stopping");
   assert.equal(detail.verbForms("plan")[4][1],"planning");
