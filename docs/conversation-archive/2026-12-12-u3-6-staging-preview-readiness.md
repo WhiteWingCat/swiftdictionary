@@ -3,9 +3,9 @@
 ## Scope and application branch
 
 - Application branch: `u3.6-phase6-games-expansion`.
-- Exact preview deployment commit: `73d13643dc2662e925e6129eea3bb46b4e3aaf52`.
+- Latest preview deployment commit: `1f1edb93e47923988c64f877b0d9c54bc584f7e8` (branch head later advanced with CI-only workflow edits).
 - The branch includes U3.6 English Dictionary, permanent Lessons, Daily Learning, Quiz authoring, Flashcards and EducationTile work integrated for the preview.
-- Cloudflare Pages check run `150479070439` reported **Deployed successfully** for commit `73d1364`.
+- Cloudflare Pages check run `150480085274` reported **Deployed successfully** for commit `1f1edb9`.
 - Branch preview: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev/
 - The existing `build.sh` pins all non-main Cloudflare Pages builds to the SwiftDictionary Indie Staging Supabase project `ivatvkfrtifgfheeaelj`. No Production Pages build or Production database operation was performed.
 
@@ -41,8 +41,10 @@ Rollback order is second migration first, then the catalogue migration. These sc
 
 - U3.6 Games content validation had already passed on the preceding exact feature integration head. It includes Flashcards phrase validation, Quiz draft validation, EducationTile bank/variant audit and focused Node tests.
 - Added `tests/u3-6-daily-discovery-pool.test.mjs` to assert 186 unique English Discovery IDs and alignment between the client pool and SQL RPC.
+- Bumped Daily Learning runtime and content-asset cache keys (`daily-learning.js` p18, English tranche 01 dl5, Malay Discovery translations dlms3) in both the feature loader and Cloudflare build rewrite so the preview cannot reuse pre-U3.6 cached assets.
 - Added `supabase/tests/u36_english_catalog.sql` and wired both U3.6 Staging migrations into the disposable local Supabase CI workflow. Assertions cover English 72/56/50/186, preservation of Chinese/Malay 93-item pools and RPC grants.
-- At the time of this checkpoint, exact-head local Supabase Auth/RPC integration and the focused Flashcards browser regression were still running. Do not mark those checks passed until the exact-head runs conclude.
+- First local Supabase CI attempt exposed an incomplete disposable baseline: the U2.7 legacy regression correctly rejected Chinese Daily Learning content when the Chinese 93-word Discovery seed was applied too early. The workflow now applies that seed only after the U2.7 regression, then checks all three language pools. A fresh exact-head CI run is pending.
+- The exact-head Games content workflow passed focused Node tests and is running the Flashcards Chromium regression. Do not mark that browser check passed until the run concludes.
 - Full visual/device acceptance against the deployed Pages preview remains owner testing. A successful Pages deployment is not equivalent to manual acceptance.
 
 ## Release boundary
