@@ -242,6 +242,7 @@ async function startQuiz(page,difficulty="beginner") {
   await modal.locator('[data-confirm="yes"]').click();
   await expect(modal).toBeHidden();
   await expect(page.locator("#quizSession")).toBeVisible();
+  await expect(page.locator("body > header")).toBeHidden();
   await expect(page.locator("#quizPage > .learning-banner")).toBeHidden();
 }
 
@@ -256,6 +257,7 @@ async function abandonQuiz(page) {
   await modal.locator('[data-confirm="yes"]').click();
   await expect(modal).toBeHidden();
   await expect(page.locator("#quizHome")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
 }
 
 async function submitQuiz(page) {
@@ -269,6 +271,7 @@ async function submitQuiz(page) {
   await modal.locator('[data-confirm="yes"]').click();
   await expect(modal).toBeHidden();
   await expect(page.locator("#quizResults")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
   await expect(page.locator("#quizPage > .learning-banner")).toBeHidden();
   await expect(page.locator("#quizResultsContent [data-quiz-review-close]")).toBeVisible();
 }
@@ -623,7 +626,7 @@ test("learning introductions are independent per page and help controls reopen t
   expect(rows.ok()).toBeTruthy();
   const pages = (await rows.json()).map(row => row.page_key).sort();
   expect(pages).toContain("about:2026-12-05");
-  expect(pages).toContain("release:3.5.0");
+  expect(pages).toContain("release:3.6.0");
   const learningPages = pages.filter(page => ["flashcards", "lessons", "quiz"].includes(page));
   expect(learningPages).toEqual(["flashcards", "lessons", "quiz"]);
 

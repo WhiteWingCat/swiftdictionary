@@ -70,3 +70,25 @@ test("precomputed Dictionary rows are sorted once and retain original entry refe
   assert.ok(index.rows.every(row => entries.includes(row.entry)));
   assert.deepEqual(Array.from(index.availableLetters).sort(), ["A", "W", "Z"]);
 });
+
+
+test("English search accepts linked British and American spelling variants", () => {
+  const window = loadSearchModules();
+  const adapter = window.SWIFT_LANGUAGE_ADAPTERS.get("en");
+  const entries = [{
+    word: "civilization",
+    part: "noun",
+    searchAliases: ["civilisation"],
+    variantPolicy: "linked-variant",
+    variants: {
+      uk: { spelling: "civilisation", label: "British English" },
+      us: { spelling: "civilization", label: "American English" }
+    }
+  }];
+  const index = window.SWIFT_DICTIONARY_SEARCH_INDEX.build("en", entries, adapter);
+  for (const query of ["civilization", "civilisation"]) {
+    const normalised = adapter.normaliseSearch(query);
+    const found = index.rows.filter(row => row.searchFields.some(field => field.includes(normalised)));
+    assert.deepEqual(Array.from(found, row => row.entry.word), ["civilization"]);
+  }
+});

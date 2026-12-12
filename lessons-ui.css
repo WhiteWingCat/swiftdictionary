@@ -1739,3 +1739,27 @@
 #dailyActivityReader .daily-discovery-modal button{
   background-image:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#1b365d 100%)!important;
 }
+
+
+/* U3.6 owner feedback: slightly reduce the brightness of the Lessons panels
+   while preserving the existing blue palette and text contrast. */
+#lessonsPage .lessons-content-panel{
+  background:
+    radial-gradient(circle at 100% 0,rgba(179,196,255,.15),transparent 30%),
+    linear-gradient(135deg,#214a79 0%,#294371 48%,#142846 100%)!important;
+}
+#lessonsPage #dailyActivityGrid .daily-activity-panel{
+  background:linear-gradient(135deg,#2d5886 0%,#304979 54%,#172f51 100%)!important;
+}
+#lessonsPage #lessonLibrary{
+  background:linear-gradient(145deg,#1a395f 0%,#213a68 52%,#142846 100%)!important;
+}
+
+
+/* Slightly lower the brightness of the permanent lesson and lesson-reader panels. */
+#lessonsPage #permanentLessonsPanel.permanent-lessons-panel{
+  background:radial-gradient(circle at 94% 0,rgba(122,168,222,.14),transparent 28%),linear-gradient(145deg,#1a385f 0%,#192f51 55%,#142846 100%)!important;
+}
+#lessonDetailPage #lessonReader.lesson-detail-reader{
+  background:radial-gradient(circle at 100% 0,rgba(139,181,228,.15),transparent 28%),linear-gradient(145deg,#1f426e 0%,#1b365b 58%,#142846 100%)!important;
+}

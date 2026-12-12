@@ -5,6 +5,9 @@ async function autoDismissLearningIntro(page) {
   // Install this on every page explicitly, including pages created via
   // browser.newPage() which do not run the Playwright page fixture's beforeEach.
   await page.addInitScript(() => {
+    window.__swiftBrowserErrors=[];
+    window.addEventListener("error",event=>window.__swiftBrowserErrors.push(event.message||"Script error"));
+    window.addEventListener("unhandledrejection",event=>window.__swiftBrowserErrors.push(String(event.reason?.message||event.reason||"Unhandled rejection")));
     const startGuideObserver = () => {
       const root = document.documentElement;
       if (!root) return;
@@ -50,7 +53,20 @@ async function waitForDailyLearning(page) {
   if (signedIn) {
     await expect(page.locator("#lessonCards .lesson-card").first()).toBeAttached({ timeout: 15000 });
   }
-  await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4, { timeout: 15000 });
+  await expect.poll(async () => page.evaluate(() => {
+    const grid=document.getElementById("dailyActivityGrid");
+    const diagnostic={
+      tabCount:grid?.querySelectorAll("[data-daily-tab]").length ?? -1,
+      ready:grid?.dataset.dailyLearningReady || "missing",
+      runtime:typeof window.SwiftDictionaryDailyLearning,
+      initializer:typeof window.SwiftDictionaryDailyLearning?.initialise,
+      status:document.getElementById("dailyLearningStatus")?.textContent || "",
+      featureError:document.querySelector('[data-feature-load-error="dailyLearning"]')?.textContent || "",
+      pageErrors:window.__swiftBrowserErrors || [],
+      gridText:grid?.innerText || ""
+    };
+    return diagnostic.tabCount===4 && diagnostic.ready==="true" ? "ready" : JSON.stringify(diagnostic);
+  }), { timeout: 15000 }).toBe("ready");
 }
 
 test.beforeEach(async ({ page }) => {

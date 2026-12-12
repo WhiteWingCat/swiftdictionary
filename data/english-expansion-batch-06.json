@@ -847,6 +847,9 @@
           "definitionZh": "测量；衡量",
           "examples": [
             "Measure the table before buying a cover."
+          ],
+          "examplesZh": [
+            "购买桌布前先测量桌子的尺寸。"
           ]
         },
         {
@@ -856,8 +859,16 @@
           "examples": [
             "The school introduced safety measures.",
             "A centimetre is a unit of measure."
+          ],
+          "examplesZh": [
+            "学校采取了安全措施。",
+            "厘米是长度单位。"
           ]
         }
+      ],
+      "examplesZh": [
+        "购买桌布前先测量桌子的尺寸。",
+        "政府推出了安全措施。"
       ]
     },
     {

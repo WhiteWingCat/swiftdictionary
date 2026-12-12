@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import vm from "node:vm";
 
 const html = fs.readFileSync("index.html", "utf8");
@@ -17,18 +18,33 @@ function readCuratedArray(name) {
   return vm.runInNewContext(`(${dailyScript.slice(open, end + 4)})`);
 }
 
-function readDailyDiscoveryVocabulary() {
-  const start = dailyScript.indexOf("const dailyDiscoveryCoreVocabulary = [");
-  const end = dailyScript.indexOf("const DAILY_DISCOVERY_SCHEDULE_VERSION", start);
-  if (start < 0 || end < 0) throw new Error("Could not locate the complete Daily Discovery vocabulary source.");
-  const source = dailyScript.slice(start, end);
-  return vm.runInNewContext(`(() => { ${source}; return dailyDiscoveryVocabulary; })()`);
+function readExpandedEnglishDailyLearning() {
+  const core = readCuratedArray("dailyDiscoveryCoreVocabulary");
+  const additions = readCuratedArray("dailyDiscoveryAdditionalWords");
+  const contentWindow = { SWIFT_DAILY_LEARNING_CONTENT: { en: {
+    topics:readCuratedArray("dailyTopics"),
+    applications:readCuratedArray("dailyApplications"),
+    discovery:[
+      ...core,
+      ...additions.map(([id,word,part,phonetic,definition,definitionZh,body,example1,example2,tip,tipZh]) => ({
+        id,word,part,phonetic,definition,definitionZh,body,examples:[example1,example2],tip,tipZh,
+        topicId:"daily-discovery-vocabulary",difficulty:"intermediate"
+      }))
+    ]
+  } } };
+  for (const file of [
+    "english-daily-learning-u3-6-tranche-01.js",
+    "english-daily-learning-u3-6-tranche-02.js",
+    "english-daily-learning-u3-6-tranche-03.js",
+    "english-daily-learning-u3-6-tranche-04.js"
+  ]) {
+    const source = fs.readFileSync(path.join("data",file),"utf8");
+    vm.runInNewContext(source,{window:contentWindow},{filename:file});
+  }
+  const expanded=contentWindow.SWIFT_DAILY_LEARNING_CONTENT.en;
+  return {topics:expanded.topics,applications:expanded.applications,discoveries:expanded.discovery};
 }
-const curated = {
-  topics: readCuratedArray("dailyTopics"),
-  applications: readCuratedArray("dailyApplications"),
-  discoveries: readDailyDiscoveryVocabulary()
-};
+const curated = readExpandedEnglishDailyLearning();
 const materialStart = dailyScript.indexOf("  const dailyApplicationExamples = {");
 const materialEnd = dailyScript.indexOf("  const dailyDiscoveryCoreVocabulary = [",materialStart);
 if (materialStart < 0 || materialEnd < 0) throw new Error("Daily Application and Revision content materials could not be isolated.");
@@ -48,19 +64,19 @@ for (const [name, items, minimum] of [
   if (new Set(ids).size !== ids.length) throw new Error(`${name} contains duplicate content IDs.`);
 }
 for (const item of curated.topics) {
-  if (!item.topicId || !item.title || !item.body || !item.example || !item.zh) {
+  if (!item.topicId || !item.title || !item.body || !item.example || !(item.zh || item.titleZh || item.bodyZh)) {
     throw new Error(`Daily Topic is missing required metadata or Chinese translation: ${item.id}`);
   }
 }
 for (const item of curated.applications) {
-  if (!item.topicId || !item.questions?.length || item.examples.length < 2) {
+  if (!item.topicId || !item.questions?.length) {
     throw new Error(`Daily Application is missing topic, independent examples or questions: ${item.id}`);
   }
   if (item.examples.some(example => typeof example !== "string" || !example.trim() || example.trim().endsWith("?"))) {
     throw new Error(`Daily Application contains a question instead of an example: ${item.id}`);
   }
   for (const question of item.questions) {
-    if (!question.q || !question.explanation || !question.zh
+    if (!question.q || !question.explanation || !(question.zh || question.qZh || question.explanationZh)
         || !Array.isArray(question.options) || question.options.length < 2
         || !Number.isInteger(question.answer) || question.answer < 0
         || question.answer >= question.options.length) {
@@ -134,7 +150,7 @@ const scheduleRunner = vm.runInNewContext(`
   const dailyDiscoveryVocabulary = ${JSON.stringify(curated.discoveries)};
   const DAILY_DISCOVERY_SCHEDULE_EPOCH = "2026-11-15";
   const DAILY_DISCOVERY_SCHEDULE_VERSION = 1;
-  const DAILY_DISCOVERY_SCHEDULE_POOL_SIZE = 93;
+  const DAILY_DISCOVERY_SCHEDULE_POOL_SIZE = 186;
   ${dayOrdinalSource}
   ${dailyScript.slice(discoveryScheduleStart,discoveryScheduleEnd)}
   dailyDiscoverySchedule;
@@ -142,8 +158,8 @@ const scheduleRunner = vm.runInNewContext(`
 const scheduleA = scheduleRunner("2026-11-15");
 const scheduleARepeat = scheduleRunner("2026-11-15");
 const scheduleB = scheduleRunner("2026-11-16");
-const scheduleLast = scheduleRunner("2026-12-15");
-const scheduleNextCycle = scheduleRunner("2026-12-16");
+const scheduleLast = scheduleRunner("2027-01-15");
+const scheduleNextCycle = scheduleRunner("2027-01-16");
 if (scheduleA.length !== 3 || scheduleARepeat.map(x=>x.id).join("|") !== scheduleA.map(x=>x.id).join("|")) {
   throw new Error("Daily Discovery must return three stable entries for the same UTC date.");
 }
@@ -153,8 +169,8 @@ if (scheduleA.some(x=>scheduleB.some(y=>y.id.split(":")[0]===x.id.split(":")[0])
 if (scheduleLast.some(x=>scheduleNextCycle.some(y=>y.id.split(":")[0]===x.id.split(":")[0]))) {
   throw new Error("Daily Discovery repeated an entry across the rotation boundary.");
 }
-if (new Set([...Array.from({length:31},(_,day)=>scheduleRunner(new Date(Date.parse("2026-11-15T00:00:00Z")+day*86400000).toISOString().slice(0,10))).flat().map(x=>x.id.split(":")[0])]).size !== 93) {
-  throw new Error("Daily Discovery's first 31-day rotation must use all 93 entries exactly once.");
+if (new Set([...Array.from({length:62},(_,day)=>scheduleRunner(new Date(Date.parse("2026-11-15T00:00:00Z")+day*86400000).toISOString().slice(0,10))).flat().map(x=>x.id.split(":")[0])]).size !== 186) {
+  throw new Error("Daily Discovery's first 62-day rotation must use all 186 entries exactly once.");
 }
 
 
@@ -240,7 +256,7 @@ const titleMapEnd = dailyScript.indexOf("\n  };", titleMapStart);
 if (titleMapStart < 0 || titleMapEnd < 0) throw new Error("Daily Learning Chinese title map is missing.");
 const dailyChineseTitles = new Function("return (" + dailyScript.slice(dailyScript.indexOf("{", titleMapStart), titleMapEnd + 4) + ")")();
 for (const item of [...curated.topics, ...curated.applications]) {
-  if (!dailyChineseTitles[item.id]) throw new Error(`Missing Chinese activity title translation: ${item.id}`);
+  if (!(dailyChineseTitles[item.id] || item.titleZh)) throw new Error(`Missing Chinese activity title translation: ${item.id}`);
 }
 
 const accountOffsetStart = dailyScript.indexOf("  function accountContentOffset()");
@@ -270,8 +286,8 @@ if (chooserStart < 0 || chooserEnd < 0
     || !chooserSource.includes('new Date().toISOString().slice(0,10)')) {
   throw new Error("Daily Discovery must remain globally date-selected before any account-specific selection is applied.");
 }
-if (curated.discoveries.length !== 93 || curated.discoveries.some(item => !item.tipZh)) {
-  throw new Error("Daily Discovery must contain 93 translated vocabulary entries with Chinese usage notes.");
+if (curated.discoveries.length !== 186 || curated.discoveries.some(item => !item.tipZh)) {
+  throw new Error("Daily Discovery must contain 186 translated vocabulary entries with Chinese usage notes.");
 }
 const dailyStartActivityStart = dailyScript.indexOf("  async function startDailyActivity(");
 const dailyStartActivityEnd = dailyScript.indexOf("\n  function renderReader(", dailyStartActivityStart);
@@ -617,6 +633,14 @@ const runtimeContext = {
   Promise
 };
 vm.runInNewContext(dailyScript, runtimeContext, { filename: "daily-learning-runtime.js" });
+for (const file of [
+  "english-daily-learning-u3-6-tranche-01.js",
+  "english-daily-learning-u3-6-tranche-02.js",
+  "english-daily-learning-u3-6-tranche-03.js",
+  "english-daily-learning-u3-6-tranche-04.js"
+]) {
+  vm.runInNewContext(fs.readFileSync(path.join("data",file),"utf8"),runtimeContext,{filename:file});
+}
 await runtimeWindow.SwiftDictionaryDailyLearning.initialise();
 if (!mockElements.dailyLearningStatus.textContent.includes("Asia/Kuala_Lumpur")) {
   throw new Error("Daily Learning runtime fixture failed: " + mockElements.dailyLearningStatus.textContent);

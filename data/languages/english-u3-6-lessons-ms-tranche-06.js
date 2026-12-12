@@ -1,0 +1,2 @@
+/* U3.6 English Lessons tranche 06 — Malaysian Standard Malay support drafts; human review pending. */
+(()=>{const root=window.SWIFT_LESSON_TRANSLATIONS_MS||{};const additions=window.SWIFT_ENGLISH_LESSON_MS_TRANCHE_06||{};for(const id of Object.keys(additions))if(root.en?.[id])throw Error("Duplicate Malay translation "+id);window.SWIFT_LESSON_TRANSLATIONS_MS=Object.freeze({...root,en:Object.freeze({...root.en,...additions})});})();

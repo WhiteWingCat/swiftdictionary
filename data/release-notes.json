@@ -1,31 +1,28 @@
 {
-  "currentVersion": "3.5.0",
-  "title": "SwiftDictionary Update 3.5.0",
-  "releasedAt": "2026-12-10",
-  "intro": "Update 3.5.0 expands Simplified Chinese across Dictionary, permanent Lessons, Quiz, Flashcards and EducationTile, with multilingual support, enriched Related Words and full-catalogue example Pinyin coverage.",
+  "currentVersion": "3.6.0",
+  "title": "SwiftDictionary Update 3.6.0",
+  "releasedAt": "2026-12-12",
+  "intro": "Update 3.6.0 expands English across Dictionary, permanent Lessons and Daily Learning, improves English morphology support, and provides a focused gameplay surface for Quiz, Flashcards and EducationTile.",
   "sections": {
     "added": [
-      "Expanded the Chinese Dictionary to 1,710 unique characters, with enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.",
-      "Added 2,116 translated Chinese Related Words records with pinyin and English, Chinese and Malaysian Malay values; unresolved entries remain hidden.",
-      "Expanded permanent Chinese Lessons to 72 lessons across Beginner, Intermediate and Advanced, with 442 practice questions and Malaysian Standard Malay support.",
-      "Expanded approved Chinese Quiz coverage across the 72-lesson curriculum: 440 new Chinese–English and 585 new Chinese–Malay questions were promoted to Production, alongside the preserved existing bank.",
-      "Expanded the Chinese Flashcards bank to 1,483 cards, including 60 phrase cards and broader Definition, Translation and Sentence Recall eligibility.",
-      "Prepared 180 Chinese EducationTile draft questions across Chinese–English, Chinese–Malay and Chinese–Chinese Staging preview packs."
+      "Expanded the searchable English Dictionary to 2,414 headwords with English, Simplified Chinese and Malaysian Standard Malay support.",
+      "Expanded the English Word Family catalogue to 258 curated families and 699 unique members.",
+      "Expanded English permanent Lessons to 72 lessons across Beginner, Intermediate and Advanced.",
+      "Expanded English Daily Learning to 56 Topics, 50 Applications and 186 rotating Discovery records.",
+      "Added localized guidance explaining the -ing present-participle and gerund forms."
     ],
     "changed": [
-      "Chinese Quiz follows the selected English, Malay or Chinese support language while keeping Chinese as the learning and answer language.",
-      "Chinese learning content refreshes with course/translation changes, including same-language selections.",
-      "Chinese Dictionary, Lessons, Quiz and Games content remains lazy-loaded by active feature and language."
+      "Improved irregular and plural-only noun forms, and clarified derivational versus inflectional Word Family relationships.",
+      "Localized Word Family morphology labels for Simplified Chinese and Malaysian Malay.",
+      "Kept same-language and cross-language course/translation selection behaviour."
     ],
     "fixed": [
-      "Restored Malay–Malay course/translation selection and refresh.",
-      "Corrected the Chinese Lessons legacy-catalogue fallback.",
-      "Fixed the lesson-detail accessible-name relationship and Flashcards setup-modal keyboard focus lifecycle.",
-      "Added responsive, language-pair, lazy-loading and accessibility regression coverage.",
-      "Completed the Chinese Dictionary example-Pinyin audit across all 1,676 examples and concealed stale UI during first-route loading."
+      "Hide the global site header and navigation, language selectors, account panel and Premium controls during active EducationTile and Flashcards gameplay and active Quiz tests.",
+      "Restore the global header when an activity is exited, completed or returns to its home/results view.",
+      "Align the changed feature asset cache versions in Cloudflare Pages builds."
     ],
     "removed": [
-      "Removed development-only test adapters, draft authoring packs, answer-key sources, migration files and internal documentation from Cloudflare Pages preview artifacts."
+      "No previously available learning activity or approved content was removed."
     ]
   }
 }

@@ -617,6 +617,7 @@
     return mount;
   }
   function render(){
+    document.body.classList.toggle("flashcards-active-game",!!state.game);
     const mount=shell();style();
     if(!state.game){const adapter=adapterFor(course);const modes=adapter?.flashcardModes||[];if(!modes.includes(state.mode)){if(state.mode==="mixed"&&modes.includes("translation"))state.mode="translation";else if(state.mode==="translation"&&modes.includes("mixed"))state.mode="mixed";else state.mode=modes.includes("mixed")?"mixed":modes[0]||"word";}if(!adapter?.flashcardCardSets?.includes(state.cardSet))state.cardSet="all";}
     if(!currentUser){mount.innerHTML=`<div class="flash-home"><section class="flash-banner"><div class="flash-banner-copy"><h2>${uiText("Flashcards","闪卡")}</h2><p>${uiText("Choose a recall mode and a 60- or 120-second challenge. Memory and answer windows adapt to your difficulty, with a consistent two-second transition between rounds.","选择回忆模式和 60 秒或 120 秒挑战。记忆与答题时间会根据难度调整，每轮之间固定间隔两秒。")}</p></div></section><section class="flash-section learning-auth-card"><h2>${uiText("Sign in to use Flashcards","登录以使用闪卡")}</h2><p class="flash-muted">${uiText("Your learning progress is saved securely to your account.","你的学习进度会安全地保存到帐户中。")}</p><button class="flash-primary learning-auth-button" data-action="signin">${uiText("Sign in","登录")}</button></section></div>`;return;}
@@ -720,18 +721,23 @@
   function buildRoundPools(deck){
     const chinese=(state.game?.learningLanguage||course)==="zh";
     const normalize=v=>String(v||"").normalize("NFKC").replace(/[\s\p{P}\p{S}]+/gu,"").toLocaleLowerCase();
+    // cueFor represents the prompt actually shown to the learner. answerFor
+    // represents the value selected from the four answer choices. Both must
+    // be unique across the eligible pool or a card can have multiple valid
+    // interpretations / duplicate correct choices.
     const cueFor=(w,mode)=>{
       if(chinese){
-        if(mode==="word")return w.pinyin||"";
+        if(mode==="word")return w.word||"";
         if(mode==="definition")return w.definitionCueZh||w.definitionZh||"";
         if(mode==="translation")return translationFor(w);
-        if(mode==="sentence")return (w.examples||[])[0]||"";
+        if(mode==="sentence"){const sentence=(w.examples||[])[0]||"";return sentence?blankAllOccurrences(sentence,w.word,true):"";}
       }
-      if(mode==="word")return translationFor(w);
+      if(mode==="word")return w.word||"";
       if(mode==="definition")return w.definition||"";
-      if(mode==="sentence")return (w.examples||[])[0]||"";
+      if(mode==="sentence"){const sentence=(w.examples||[])[0]||"";return sentence?blankAllOccurrences(sentence,w.word,false):"";}
       return "";
     };
+    const answerFor=(w,mode)=>chinese&&mode==="word"?w.pinyin||"":mode==="word"&&!chinese?translationFor(w):w.word||"";
     const supportsMode=(w,mode)=>{
       if(!chinese){
         const language=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
@@ -776,16 +782,23 @@
     const modes=state.mode==="mixed"?(chinese?["word","definition","translation","sentence"]:["word","definition","sentence"]):[state.mode];
     const pools=modes.map(mode=>{
       const modeCards=available.filter(card=>supportsMode(card,mode));
-      const optionValue=w=>chinese&&mode==="word"?w.pinyin:mode==="word"&&!chinese?translationFor(w):w.word;
-      const optionIndex=new Map();
+      const cueCounts=new Map(),answerCounts=new Map(),optionIndex=new Map();
       for(const card of modeCards){
-        const key=normalize(optionValue(card));
-        if(key&&!optionIndex.has(key))optionIndex.set(key,card);
+        const cueKey=normalize(cueFor(card,mode));
+        const answerKey=normalize(answerFor(card,mode));
+        if(cueKey)cueCounts.set(cueKey,(cueCounts.get(cueKey)||0)+1);
+        if(answerKey){
+          answerCounts.set(answerKey,(answerCounts.get(answerKey)||0)+1);
+          if(!optionIndex.has(answerKey))optionIndex.set(answerKey,card);
+        }
       }
       const viable=targets.filter(target=>{
-        if(!supportsMode(target,mode)||!cueFor(target,mode))return false;
-        const key=normalize(optionValue(target));
-        return optionIndex.size-(optionIndex.has(key)?1:0)>=3;
+        if(!supportsMode(target,mode))return false;
+        const cueKey=normalize(cueFor(target,mode));
+        const answerKey=normalize(answerFor(target,mode));
+        if(!cueKey||cueCounts.get(cueKey)!==1)return false;
+        if(!answerKey||answerCounts.get(answerKey)!==1)return false;
+        return optionIndex.size-(optionIndex.has(answerKey)?1:0)>=3;
       });
       if(!viable.length)return null;
       for(let i=viable.length-1;i>0;i--){

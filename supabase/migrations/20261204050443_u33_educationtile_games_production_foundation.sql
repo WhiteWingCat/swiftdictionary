@@ -1066,7 +1066,6 @@ declare
   v_used integer;
   v_error_message text;
   v_bucket text;
-  v_bucket text;
 begin
   if auth.uid() is null or auth.uid() <> new.user_id then
     raise exception 'Authentication required for own learning activity'

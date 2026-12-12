@@ -1,0 +1,18 @@
+/* U3.6 English Dictionary word-family detail rows, styled to match the existing Dictionary panel. */
+#englishWordFamilySection{min-width:0}
+.english-word-family-group{display:grid;gap:4px;margin:0 0 16px;padding:0;border:0;background:transparent}
+.english-word-family-group:last-child{margin-bottom:0}
+.english-word-family-heading{margin:0 0 4px;color:var(--muted);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.english-word-family-description{display:none}
+.english-word-family-members{display:grid;gap:0;min-width:0}
+.english-word-family-member{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;width:100%;min-width:0;padding:9px 3px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;color:var(--text);text-align:left;cursor:pointer;transition:background .16s ease}
+.english-word-family-member:last-child{border-bottom:0}
+.english-word-family-member:hover{background:rgba(255,255,255,.035)}
+.english-word-family-member:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.english-word-family-member strong{color:var(--accent);font-size:.98rem;line-height:1.35}
+.english-word-family-relation{color:var(--muted);font-size:.76rem;font-weight:750}
+.english-word-family-meaning{flex-basis:100%;color:var(--text);font-size:.92rem;line-height:1.55}
+@media(prefers-reduced-motion:reduce){.english-word-family-member{transition:none}}
+
+/* Clarifies the grammatical role of the -ing form without implying future tense. */
+.english-word-forms-note{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--accent-bg);color:var(--muted);font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}

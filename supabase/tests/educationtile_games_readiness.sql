@@ -2,12 +2,12 @@
 -- Uses a synthetic account and temporary approved questions; the entire test rolls back.
 begin;
 insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,is_sso_user,is_anonymous)
-values('33333333-3333-4333-8333-333333333333','authenticated','authenticated',
+values('77777777-7777-4777-8777-777777777777','authenticated','authenticated',
  'u33-phase3-readiness@example.invalid',now(),
  '{"provider":"email","providers":["email"]}'::jsonb,'{}'::jsonb,now(),now(),false,false);
 insert into public.user_preferences(user_id,learning_language,translation_language,timezone)
-values('33333333-3333-4333-8333-333333333333','en','ms','Asia/Kuala_Lumpur');
-select set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',true);
+values('77777777-7777-4777-8777-777777777777','en','ms','Asia/Kuala_Lumpur');
+select set_config('request.jwt.claim.sub','77777777-7777-4777-8777-777777777777',true);
 
 do $$
 declare v_overview jsonb;
@@ -30,7 +30,7 @@ end $$;
 insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
  question_type,difficulty,prompt_learning,prompt_translation,options,correct_option_id,
- expected_boolean,accepted_answers,explanation_learning,source_kind,content_version,status,approved_at
+ expected_boolean,accepted_answers,explanation_learning,source_kind,content_version,status,review_status,approved_at
 )
 select
  'u33-readiness-'||q.question_type||'-'||n::text,1,'en','ms','en',
@@ -42,7 +42,7 @@ select
  case when q.question_type='Q' then 'a' else null end,
  case when q.question_type='T' then true else null end,
  case when q.question_type in ('L','B') then array['synthetic']::text[] else null end,
- 'Synthetic explanation','educationtile_original','u33-readiness-test-v1','approved',now()
+ 'Synthetic explanation','educationtile_original','u33-readiness-test-v1','approved','approved',now()
 from (values ('Q'),('T'),('L'),('B')) q(question_type)
 cross join generate_series(1,30) n;
 

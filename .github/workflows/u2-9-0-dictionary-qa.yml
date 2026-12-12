@@ -102,6 +102,8 @@ jobs:
           node-version: 22
       - name: Validate baseline, expansion batches, senses and runtime dataset
         run: node scripts/dictionary/validate-english-expansion.mjs
+      - name: Validate U3.6 English Dictionary translations and runtime integration
+        run: node --test tests/u3-6-english-dictionary-batch.test.cjs
       - name: Audit English topic categories and Chinese translations
         run: node scripts/dictionary/validate-english-phase3.mjs
       - name: Run whole-catalogue editorial integrity audit

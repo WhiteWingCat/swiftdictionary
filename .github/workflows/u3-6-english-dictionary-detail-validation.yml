@@ -1,0 +1,51 @@
+name: U3.6 English Dictionary detail validation
+
+on:
+  push:
+    branches:
+      - u3.6-phase6-games-expansion
+    paths:
+      - ".github/workflows/u3-6-english-dictionary-detail-validation.yml"
+      - "js/languages/english-dictionary-detail.js"
+      - "js/core/content-loader.js"
+      - "data/english-dictionary-detail.css"
+      - "data/english-word-families-u3-6.js"
+      - "tests/english-dictionary-detail.test.mjs"
+      - "tests/browser/u3-6-english-dictionary-detail.spec.js"
+      - "index.html"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "js/languages/english-dictionary-detail.js"
+      - "js/core/content-loader.js"
+      - "data/english-dictionary-detail.css"
+      - "data/english-word-families-u3-6.js"
+      - "tests/english-dictionary-detail.test.mjs"
+      - "tests/browser/u3-6-english-dictionary-detail.spec.js"
+
+permissions:
+  contents: read
+
+jobs:
+  english-dictionary-detail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check English Dictionary detail scripts
+        run: |
+          node --check js/languages/english-dictionary-detail.js
+          node --check js/core/content-loader.js
+      - name: Run focused English Dictionary detail unit tests
+        run: node --test tests/english-dictionary-detail.test.mjs
+      - name: Install focused browser test runner
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run English Dictionary detail browser regression
+        run: npx playwright test tests/browser/u3-6-english-dictionary-detail.spec.js

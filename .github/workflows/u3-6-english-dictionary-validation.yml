@@ -1,0 +1,102 @@
+name: U3.6 English Dictionary, Lessons and Daily Learning validation
+# Keep the English content, translated Lessons and Daily Learning tranche tests in one focused gate.
+
+on:
+  push:
+    branches:
+      - u3.6-phase2-english-dictionary
+      - u3.6-phase6-games-expansion
+    paths:
+      - "data/english-expansion-u3-6-batch-*.js"
+      - "data/english-lessons-u3-6-tranche-*.js"
+      - "data/languages/english-u3-6-lessons-ms-tranche-*.js"
+      - "data/languages/english-lessons-ms-expansion.js"
+      - "data/languages/english-lessons-ms-legacy-detail.js"
+      - "data/languages/english-lessons.js"
+      - "data/languages/malay-lesson-translations.js"
+      - "data/languages/malay-learning-support-lessons.js"
+      - "lessons.js"
+      - "daily-learning.js"
+      - "data/languages/english-daily-learning-ms-topics-applications.js"
+      - "data/languages/english-daily-learning-ms-discovery.js"
+      - "tests/u3-6-english-daily-learning-translation-coverage.test.mjs"
+      - "tests/u3-6-english-lesson-translation-coverage.test.mjs"
+      - "data/english-daily-learning-u3-6-tranche-*.js"
+      - "tests/u3-6-english-lessons-tranche-01.test.mjs"
+      - "tests/u3-6-english-daily-learning-tranche-*.test.mjs"
+      - "data/languages/english-u3-6-malay-translations.js"
+      - "data/languages/english-u3-6-malay-translations-16.js"
+      - "data/languages/english-u3-6-malay-translations-17.js"
+      - "data/english-word-families-u3-6.js"
+      - "js/languages/english-dictionary-detail.js"
+      - "js/languages/english-dictionary-detail.js"
+      - "data/languages/english-u3-6-malay-translations-08.js"
+      - "data/languages/english-u3-6-malay-translations-13.js"
+      - "data/languages/english-u3-6-malay-translations-14.js"
+      - "data/languages/english-u3-6-malay-translations-16.js"
+      - "data/english-word-families-u3-6.js"
+      - "data/languages/english-dictionary.js"
+      - "data/english-expansion.js"
+      - "js/core/content-loader.js"
+      - "js/languages/adapters.js"
+      - "tests/dictionary-search-index.test.cjs"
+      - "tests/browser/u2-9-0-english-expansion.spec.js"
+      - "playwright.config.js"
+      - "js/core/dictionary-translation-overlay.js"
+      - "content/languages/en/manifest.json"
+      - "index.html"
+      - "tests/u3-6-english-dictionary-batch.test.cjs"
+      - "scripts/dictionary/validate-english-expansion.mjs"
+      - "scripts/dictionary/validate-u3-6-english-dictionary.mjs"
+      - ".github/workflows/u3-6-english-dictionary-validation.yml"
+  pull_request:
+    paths:
+      - "data/english-lessons-u3-6-tranche-*.js"
+      - "data/languages/english-u3-6-lessons-ms-tranche-*.js"
+      - "data/languages/english-lessons-ms-expansion.js"
+      - "data/languages/english-lessons-ms-legacy-detail.js"
+      - "data/languages/english-lessons.js"
+      - "data/languages/malay-lesson-translations.js"
+      - "data/languages/malay-learning-support-lessons.js"
+      - "lessons.js"
+      - "daily-learning.js"
+      - "data/languages/english-daily-learning-ms-topics-applications.js"
+      - "data/languages/english-daily-learning-ms-discovery.js"
+      - "tests/u3-6-english-daily-learning-translation-coverage.test.mjs"
+      - "tests/u3-6-english-lesson-translation-coverage.test.mjs"
+      - "data/english-daily-learning-u3-6-tranche-*.js"
+      - "tests/u3-6-english-daily-learning-tranche-*.test.mjs"
+      - "data/english-expansion-u3-6-batch-*.js"
+      - "tests/browser/u2-9-0-english-expansion.spec.js"
+      - "playwright.config.js"
+      - "scripts/dictionary/validate-english-expansion.mjs"
+      - "scripts/dictionary/validate-u3-6-english-dictionary.mjs"
+      - "js/languages/adapters.js"
+      - "tests/dictionary-search-index.test.cjs"
+      - "data/languages/english-u3-6-malay-translations.js"
+      - "data/languages/english-dictionary.js"
+      - "data/english-expansion.js"
+      - "js/core/content-loader.js"
+      - "js/core/dictionary-translation-overlay.js"
+      - "content/languages/en/manifest.json"
+      - "index.html"
+      - "tests/u3-6-english-dictionary-batch.test.cjs"
+      - ".github/workflows/u3-6-english-dictionary-validation.yml"
+
+jobs:
+  validate-english-dictionary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/u3-6-english-lessons-tranche-01.test.mjs tests/u3-6-english-lesson-translation-coverage.test.mjs tests/u3-6-english-daily-learning-translation-coverage.test.mjs tests/u3-6-english-daily-learning-tranche-01.test.mjs tests/u3-6-english-daily-learning-tranche-02.test.mjs tests/u3-6-english-daily-learning-tranche-03.test.mjs tests/u3-6-english-daily-learning-tranche-04.test.mjs && node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
+      - name: Install Playwright test runner
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run English Dictionary browser regression
+        run: npx playwright test tests/browser/u2-9-0-english-expansion.spec.js

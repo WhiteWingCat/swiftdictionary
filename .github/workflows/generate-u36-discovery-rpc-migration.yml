@@ -1,0 +1,43 @@
+name: Generate U3.6 multilingual Discovery RPC migration
+
+on:
+  push:
+    branches: [u3.6-phase6-games-expansion]
+    paths:
+      - ".github/u36-discovery-rpc-trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: u36-discovery-rpc-migration-name
+  cancel-in-progress: false
+
+jobs:
+  create-migration:
+    if: github.ref_name == 'u3.6-phase6-games-expansion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.81.3
+      - name: Create CLI-generated migration filename
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase --version
+          supabase migration --help
+          supabase migration new --help
+          supabase migration new u36_multilingual_discovery_rotation
+          migration="$(find supabase/migrations -maxdepth 1 -type f -name '*_u36_multilingual_discovery_rotation.sql' -print -quit)"
+          test -n "$migration"
+          test -f "$migration"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+WhiteWingCat@users.noreply.github.com"
+          git add "$migration"
+          git commit -m "Generate U3.6 multilingual Discovery RPC migration"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

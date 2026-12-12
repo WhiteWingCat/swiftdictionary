@@ -17,8 +17,13 @@ on:
       - feature/update-3.1-phase-3-lessons
       - feature/update-3.1-phase-4-quiz
       - u3.4-development
+      - u3.6-phase5-quiz-expansion
+      - u3.6-phase6-games-expansion
       - feature/update-3.1-phase-5-content
     paths:
+      - "index.html"
+      - "ui-polish.css"
+      - "scripts/quiz/validate-quiz-frontend.mjs"
       - "supabase/config.toml"
       - "supabase/migrations/**"
       - "supabase/tests/**"
@@ -26,8 +31,13 @@ on:
       - "supabase/functions/**"
       - "tests/quiz/**"
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "tests/browser/update-2-3-0-smoke.spec.js"
       - ".github/workflows/quiz-db-foundation.yml"
       - "tests/update-2-3-0/**"
+      - "tests/update-2-5-0/check-flashcards-page.mjs"
+      - "tests/browser/update-2-3-0-smoke.spec.js"
       - "tests/update-2-6-0/**"
       - "content/quiz/**"
       - "scripts/quiz/**"
@@ -35,11 +45,24 @@ on:
       - "games.js"
       - "flashcards.js"
       - "daily-learning.js"
+      - "data/languages/english-daily-learning-ms-discovery.js"
+      - "js/core/content-loader.js"
+      - "js/core/feature-loader.js"
   pull_request:
     branches:
       - main
     types: [opened, reopened, ready_for_review, synchronize]
     paths:
+      - "index.html"
+      - "ui-polish.css"
+      - "scripts/quiz/validate-quiz-frontend.mjs"
+      - "quiz.js"
+      - "games.js"
+      - "flashcards.js"
+      - "js/core/feature-loader.js"
+      - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
       - "supabase/config.toml"
       - "supabase/migrations/**"
       - "supabase/tests/**"
@@ -47,6 +70,7 @@ on:
       - "supabase/functions/**"
       - "tests/quiz/**"
       - "tests/update-2-3-0/**"
+      - "tests/update-2-5-0/check-flashcards-page.mjs"
       - "tests/update-2-6-0/**"
       - "content/quiz/**"
       - "scripts/quiz/**"
@@ -174,6 +198,7 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261121140000_swiftdictionary_update_2_7_0_language_aware_lessons.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261122143000_update_2_7_0_lesson_start_allowance.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/update_2_7_0_language_aware_lessons.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261122123000_update_2_7_0_chinese_daily_learning_catalog.sql"
 
       - name: Apply U2.8.0 Chinese review foundation and privacy regression tests
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
@@ -275,6 +300,49 @@ jobs:
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$migration"
           done
 
+      - name: Apply U3.3 EducationTile foundation and exposure rotation
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          # Create the private schema first, then replace its presentation RPC.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204050443_u33_educationtile_games_production_foundation.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261203045251_u33_educationtile_exposure_first_rotation.sql"
+
+      - name: Verify EducationTile foundation and empty-bank readiness before content import
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_backend_foundation.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_games_readiness.sql"
+          # These synthetic readiness/session contracts deliberately run while
+          # the approved content tables are still empty. The later import step
+          # installs the owner-approved 2,160-question baseline.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_language_pair_readiness.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_rpc_integration_transactional.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_shared_active_game_guard.sql"
+
+      - name: Apply approved English, Malay and Chinese EducationTile banks
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053154_u33_educationtile_approved_content_en.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053200_u33_educationtile_approved_content_ms.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053205_u33_educationtile_approved_content_zh.sql"
+
+      - name: Run EducationTile allowance, history and Flashcards authenticated RPC regressions
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          for sql in \
+            educationtile_games_allowance_compatibility.sql \
+            educationtile_history_deletion.sql \
+            educationtile_history_deletion_transactional.sql
+          do
+            echo "Running disposable EducationTile regression: $sql"
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/$sql"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/flashcards_authenticated_rpcs.sql"
+
       - name: Verify explicit grants for all staged public tables
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
@@ -332,6 +400,14 @@ jobs:
       - name: Validate Malay Daily Discovery runtime slug and dictionary pool
         run: node --test tests/malay-daily-discovery-pool.test.mjs
 
+      - name: Apply and verify U3.6 English catalogue and 186-item Discovery RPC
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261212034002_u36_stage_english_catalog.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261212034318_u36_multilingual_discovery_rotation.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u36_english_catalog.sql"
+
       - name: Seed disposable synthetic approved Quiz content
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
@@ -359,7 +435,7 @@ jobs:
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
           npm --prefix "$GITHUB_WORKSPACE" install --no-save @playwright/test
-          "$GITHUB_WORKSPACE/node_modules/.bin/playwright" install --with-deps chromium
+          "$GITHUB_WORKSPACE/node_modules/.bin/playwright" install chromium
           eval "$(supabase status --output env)"
           export API_URL ANON_KEY SERVICE_ROLE_KEY
           cd "$GITHUB_WORKSPACE"

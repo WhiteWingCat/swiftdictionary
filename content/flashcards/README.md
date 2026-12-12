@@ -29,7 +29,7 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 
 - CC-CEDICT-derived source material retains CC BY-SA 4.0 provenance.
 - AI-assisted content is not represented as native-speaker reviewed.
-- All source records retain `contentStatus: "draft"`; the generated runtime slice also retains `status: "draft"`. These flags are authoring metadata, not a runtime approval gate: the existing Flashcards runtime consumes the generated slice. Do not assume the draft label hides cards from learners.
+- All source records retain `contentStatus: "draft"`; the phrase authoring pack is not loaded by the runtime. The shared Dictionary catalogue is already the active runtime source on the Games test branch, with human review and release approval still separate gates.
 - The generated file is regenerated from `chinese-cards.draft.json`; do not hand-edit the runtime output.
 - The Flashcard runtime slice is intentionally served to the feature; private authoring packs and Quiz/EducationTile answer-key material must not be exposed in public artifacts. Human review, model-package licence verification and release approval remain separate gates.
 
@@ -40,3 +40,42 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 - Added Malaysian definitions and example translations for all 36 phrases. These new Malay examples remain unreviewed (`exampleMsReviewed: false`) and are not eligible for Malay Sentence Recall until reviewed.
 - Existing reviewed Malay phrase examples remain 24; total reviewed Malay Sentence Recall coverage remains 42 across the full Chinese bank.
 - Four pre-existing duplicate Chinese sentence cues were separated using card-specific `sentenceExampleZh`/Pinyin variants without invalidating the separately reviewed Malay examples.
+
+
+## U3.6 English Flashcards — additive phrase draft
+
+- Integrated runtime source on the U3.6 Games test branch: 2,270 unique English dictionary headwords plus 25 curated multiword expressions (2,295 raw Flashcard cards). Flashcards derive from the shared English Dictionary catalogue; the 954 U3.6 tranche records are not copied into a separate word bank.
+- Added a separate draft pack, `english-phrases-u3-6.draft.json`, with **36 original multiword expressions**. The phrases were checked against all 1,316 current-main headwords and the 954 U3.6 Phase 2 candidate headwords; no exact headword duplicates were found.
+- Each draft phrase has English, Simplified Chinese and Malaysian Standard Malay definitions and example sentences. A content QA correction replaced the initial Chinese text mistakenly stored in the Malay fields with Malaysian Standard Malay. The validator now rejects CJK characters in Malay fields and requires Chinese example text in the Chinese field. The pack remains AI-assisted and pending review; it is not loaded by the public runtime and is not approved for import or release.
+- Malay example translations are explicitly pending human review. They are **not** added to the reviewed-example allowlist and are **not eligible for Malay Sentence Recall**. The existing reviewed-example gate remains unchanged.
+- Runtime integration changes are limited to exposing all 15 U3.6 English Dictionary tranches through the existing `englishWords` handle. No review history, allowance, session, account data or database schema was changed.
+
+
+### English Recall eligibility audit and runtime correction — U3.6
+
+The English Flashcards runtime now filters both the displayed prompt cue and the correct answer value for normalized uniqueness before a card can enter a round. This closes a real ambiguity gap: the previous pool builder deduplicated answer options but could still select two cards with the same definition/translation cue or the same sentence after blanking. The four-distinct-choice requirement and existing session/allowance behaviour are preserved.
+
+Read-only, source-backed eligibility after the U3.6 Dictionary integration (2,270 English dictionary headwords + 25 curated phrases = 2,295 raw cards):
+
+| Translation pair | Word Recall | Definition Recall | Sentence Recall |
+|---|---:|---:|---:|
+| en→en | 2,285 | 2,285 | 1,751 |
+| en→zh | 2,234 | 2,285 | 1,751 |
+| en→ms | 2,287 | 2,285 | 43 |
+
+Counts are after unique-cue, unique-answer and four-choice filtering. The 43 English→Malay Sentence Recall cards remain exactly the reviewed-example pool; no pending Malay example was promoted. The Phase 2 English Dictionary branch's 954 unique additions are now integrated into the Games test branch; the counts above were remeasured against the full 2,270-headword catalogue.
+
+
+### Full-catalogue integration and Recall audit — U3.6
+
+The Games feature branch now integrates the U3.6 Phase 2 English Dictionary branch. The application shell's legacy `englishWords` handle previously included only the 1,316-word base dictionary and 506-word legacy expansion. It now includes all 15 U3.6 dictionary tranches, giving Flashcards the complete 2,270-headword catalogue after the English content package loads.
+
+Source-backed eligible pools after normalized unique-cue / unique-answer filtering and the four-choice minimum:
+
+| Translation pair | Word Recall | Definition Recall | Sentence Recall |
+|---|---:|---:|---:|
+| en→en | 2,285 | 2,285 | 1,751 |
+| en→zh | 2,234 | 2,285 | 1,751 |
+| en→ms | At least 2,200 | At least 2,200 | 43 |
+
+The Malay definition overlay is complete across all 2,270 headwords and 2,885 senses when loaded after the base Malay translation catalogue. Malay Sentence Recall remains limited to the 43 records with reviewed Malay examples; the 954 new dictionary examples and 36 phrase drafts have not been promoted into the reviewed allowlist. The CI fixture now loads the base Malay translations before the English U3.6 overlay, matching the application loader's order.

@@ -1,4 +1,5 @@
 /* SwiftDictionary U3.2 — language- and feature-scoped content loader.
+ * U3.6 English content packages remain lazy-loaded; Lessons and Daily Learning tranches are additive.
  * Only the active course package and requested feature catalogues are fetched.
  */
 (() => {
@@ -12,7 +13,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "legacy-u2.9.1",
+    en: "u3.6.0-phase6-dictionary-17",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
@@ -20,9 +21,27 @@
   const assets = Object.freeze({
     dictionary: Object.freeze({
       en: Object.freeze([
-        "data/languages/english-dictionary.js?v=3.0.0",
-        "data/english-expansion.js?v=2.9.0-u1",
-        "data/english-baseline-categories.js?v=2.9.0-p3"
+        "data/languages/english-dictionary.js?v=3.0.1",
+        "data/english-expansion.js?v=2.9.0-u2",
+        "data/english-expansion-u3-6-batch-01.js?v=3.6.0-p2",
+        "data/english-expansion-u3-6-batch-02.js?v=3.6.0-p2",
+        "data/english-expansion-u3-6-batch-03.js?v=3.6.0-p2",
+        "data/english-expansion-u3-6-batch-04.js?v=3.6.0-p2",
+        "data/english-expansion-u3-6-batch-05.js?v=3.6.0-p2",
+        "data/english-expansion-u3-6-batch-06.js?v=3.6.0-p2",
+        "data/english-expansion-u3-6-batch-07.js?v=3.6.0-p2",
+        "data/english-expansion-u3-6-batch-08.js?v=3.6.0-p3",
+        "data/english-expansion-u3-6-batch-09.js?v=3.6.0-p4",
+        "data/english-expansion-u3-6-batch-10.js?v=3.6.0-p5",
+        "data/english-expansion-u3-6-batch-11.js?v=3.6.0-p7",
+        "data/english-expansion-u3-6-batch-12.js?v=3.6.0-p9",
+        "data/english-expansion-u3-6-batch-13.js?v=3.6.0-p10",
+        "data/english-expansion-u3-6-batch-14.js?v=3.6.0-p11",
+        "data/english-expansion-u3-6-batch-15.js?v=3.6.0-p12",
+        "data/english-expansion-u3-6-batch-16.js?v=3.6.0-p13",
+        "data/english-expansion-u3-6-batch-17.js?v=3.6.0-p14",
+        "data/english-baseline-categories.js?v=2.9.0-p3",
+        "js/languages/english-dictionary-detail.js?v=3.6.0-wf28"
       ]),
       zh: Object.freeze([
         "data/languages/chinese-dictionary.js?v=3.0.0",
@@ -45,8 +64,14 @@
     }),
     lessons: Object.freeze({
       en: Object.freeze([
-        "data/languages/english-lessons.js?v=3.0.0-ms1",
-        "data/english-lessons-expansion.js?v=3.0.0"
+        "data/languages/english-lessons.js?v=3.0.0-ms2",
+        "data/english-lessons-expansion.js?v=3.0.0",
+        "data/english-lessons-u3-6-tranche-01.js?v=3.6.0-l1",
+        "data/english-lessons-u3-6-tranche-02.js?v=3.6.0-l2",
+        "data/english-lessons-u3-6-tranche-03.js?v=3.6.0-l3",
+        "data/english-lessons-u3-6-tranche-04.js?v=3.6.0-l4",
+      "data/english-lessons-u3-6-tranche-05.js?v=3.6.0-l5",
+        "data/english-lessons-u3-6-tranche-06.js?v=3.6.0-l6"
       ]),
       zh: Object.freeze([
         "data/chinese-lessons.js?v=3.5.0-p2"
@@ -63,7 +88,10 @@
       ])
     }),
     dailyLearning: Object.freeze({
-      en: Object.freeze([]),
+      en: Object.freeze(["data/english-daily-learning-u3-6-tranche-01.js?v=3.6.0-dl5",
+        "data/english-daily-learning-u3-6-tranche-02.js?v=3.6.0-dl2",
+        "data/english-daily-learning-u3-6-tranche-03.js?v=3.6.0-dl3",
+        "data/english-daily-learning-u3-6-tranche-04.js?v=3.6.0-dl4"]),
       zh: Object.freeze(["data/chinese-daily-learning.js?v=3.2.0-p1"]),
       ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1"])
     }),
@@ -109,12 +137,28 @@
 
   function translationAssets(code, feature, translationCode) {
     if (translationCode !== "ms" || code === "ms") return [];
-    if (feature === "dictionary") return [
-      "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1",
-      "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
+    if (feature === "dictionary") {
+      const sources = [
+        "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2",
+        "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
+      ];
+      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5", "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7", "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9", "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10", "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11", "data/languages/english-u3-6-malay-translations-15.js?v=3.6.0-p12", "data/languages/english-u3-6-malay-translations-16.js?v=3.6.0-p13", "data/languages/english-u3-6-malay-translations-17.js?v=3.6.0-p14");
+      return sources;
+    }
+    if (feature === "dailyLearning" && code === "en") return [
+      "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
+      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms5"
     ];
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+      "data/languages/english-lessons-ms-legacy-detail.js?v=3.6.0-ms-legacy1",
+      "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
+      "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
+      "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
+      "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
+      "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
+      "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
+      "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
       "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
       "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
@@ -134,7 +178,24 @@
     if (code === "en") {
       return [
         ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
-        ...(window.SWIFT_ENGLISH_EXPANSION || [])
+        ...(window.SWIFT_ENGLISH_EXPANSION || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_01 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_08 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_09 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_10 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_11 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_12 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_13 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_14 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_15 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_16 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_17 || [])
       ];
     }
     if (code === "zh") {

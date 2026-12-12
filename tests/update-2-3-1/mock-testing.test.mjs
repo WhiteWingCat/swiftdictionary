@@ -610,7 +610,7 @@ test("Flash Recall filters out targets that cannot produce four distinct choices
   const source=flashcardsSource.slice(start,end);
   assert.ok(source.includes("const viable=targets.filter(target=>"),
     "Each target must be checked before it can be selected");
-  assert.ok(source.includes("return optionIndex.size-(optionIndex.has(key)?1:0)>=3"),
+  assert.ok(source.includes("return optionIndex.size-(optionIndex.has(answerKey)?1:0)>=3"),
     "Only targets with three distinct distractors may be used");
   assert.ok(source.includes("if(!pools.length)throw new Error"),
     "A deck with no viable target must fail before the game session starts");

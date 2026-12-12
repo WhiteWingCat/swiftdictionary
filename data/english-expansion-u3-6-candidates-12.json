@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 1,
+  "update": "U3.6 Phase 2",
+  "purpose": "Remaining deduplicated candidate queue after tranche 12 was implemented. These are editorial candidates, not runtime dictionary records.",
+  "baselineHeadwords": 1875,
+  "candidateCount": 124,
+  "excludedDuplicates": [
+    "accuracy",
+    "capability",
+    "consistency",
+    "criterion",
+    "hypothesis",
+    "initiative",
+    "objective",
+    "biodiversity"
+  ],
+  "selectionRules": [
+    "Unique against the 1,875 current English headwords (case-insensitive NFKC).",
+    "Prefer useful contemporary vocabulary across daily communication, work, learning, places, science and technology.",
+    "Do not promote until a precise definition, IPA, two natural example sentences, Simplified Chinese definition/examples and Malaysian Standard Malay headword/definition/examples are authored.",
+    "Reject duplicates, weak candidates, inflectional forms better represented by lemmas, and region-specific terms without clear learner value."
+  ],
+  "candidates": [
+    {
+      "word": "employment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "executive",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "funding",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "income",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "leadership",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "membership",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "negotiation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "organisation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "partnership",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "procedure",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "recruitment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "responsibility",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "secretary",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "supervisor",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "teamwork",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "workforce",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "abstract",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "citation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "classification",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "clue",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "coherence",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "comparison",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "competence",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "complexity",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "confirmation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "consideration",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "constraint",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "creativity",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "deduction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "demonstration",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "description",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "determination",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "diagnosis",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "distinction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "emphasis",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "evaluation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "examination",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "exception",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "expectation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "expertise",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "extent",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "foundation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "illustration",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "implication",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "impression",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "indication",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "inference",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "innovation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "intention",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "interaction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "investigation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "judgement",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "justification",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "logic",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "measurement",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "principle",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "proof",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "proposal",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "technique",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "theory",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "thesis",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "trend",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "accommodation",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "campsite",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "cathedral",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "cemetery",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "district",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "facility",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "highway",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "intersection",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "landmark",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "landscape",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "pavement",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "peninsula",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "province",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "railway",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "residence",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "route",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "suburb",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "terminal",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "territory",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "tunnel",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "venue",
+      "category": "Places & Travel",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "bacteria",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "continent",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "current",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "debris",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "erosion",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "extinction",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "fossil",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "humidity",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "irrigation",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "mammal",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "microorganism",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "molecule",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "nutrient",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "organism",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "oxygen",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "particle",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "precipitation",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "pressure",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "radiation",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "rainfall",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "species",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "temperature",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "tissue",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "universe",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "wildlife",
+      "category": "Nature & Science",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "database",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "interface",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "processor",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "programme",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "storage",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "streaming",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "archive",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "broadcast",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "content",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "editor",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "headline",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "journalist",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "media",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "podcast",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "press",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    },
+    {
+      "word": "reporter",
+      "category": "Technology & Media",
+      "priority": "core",
+      "status": "candidate",
+      "source": "U3.6 tranche 12 deduplicated editorial queue",
+      "notes": "Unique against the 1,850-entry runtime catalogue; still requires complete English, IPA, Simplified Chinese and Malaysian Standard Malay authoring and QA."
+    }
+  ]
+}

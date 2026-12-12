@@ -7,27 +7,27 @@
 
   const definitions = Object.freeze({
     dailyLearning: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p25"]),
-      scripts: Object.freeze(["daily-learning.js?v=3.4.0-p14"]),
+      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p26"]),
+      scripts: Object.freeze(["daily-learning.js?v=3.6.0-p20"]),
       contentFeature: "dailyLearning"
     }),
     lessons: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p25"]),
+      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p26"]),
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p4",
         "permanent-lesson-confirmation.js?v=2.8.0-r4",
-        "lessons.js?v=3.4.0-p3",
+        "lessons.js?v=3.4.0-p4",
         "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
       contentFeature: "lessons"
     }),
     quiz: Object.freeze({
       styles: Object.freeze(["quiz-ui.css?v=3.4.0-p4"]),
-      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r4", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.4.0-p7"]),
+      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r4", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.4.0-p8"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
-      scripts: Object.freeze(["flashcards.js?v=3.2.1-p57", "games.js?v=3.3.0-p68"]),
+      scripts: Object.freeze(["flashcards.js?v=3.2.1-p58", "games.js?v=3.3.0-p69"]),
       contentFeature: "flashcards"
     }),
     collections: Object.freeze({
@@ -111,6 +111,10 @@
 
     const promise = (async () => {
       const styleLoads = Promise.all((definition.styles || []).map(loadStyle));
+      const runtimeMustPrecedeContent = featureName === "dailyLearning";
+      if (runtimeMustPrecedeContent) {
+        for (const src of definition.scripts) await loadScript(src);
+      }
       if (definition.contentFeature) {
         const contentLoader = window.SwiftDictionaryContentLoader;
         if (!contentLoader?.ensure) throw new Error("The language content loader is unavailable.");
@@ -122,7 +126,9 @@
         await styleLoads;
       }
       if (loadedFeatures.has(featureName)) return;
-      for (const src of definition.scripts) await loadScript(src);
+      if (!runtimeMustPrecedeContent) {
+        for (const src of definition.scripts) await loadScript(src);
+      }
       loadedFeatures.add(featureName);
     })();
 

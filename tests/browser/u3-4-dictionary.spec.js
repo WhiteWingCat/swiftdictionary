@@ -166,28 +166,33 @@ test("word detail navigation follows the filtered results and stops at both boun
   await page.locator("#wordGrid .word-card").first().click();
 
   await expect(page.locator("#modalWord")).toHaveText("ability");
-  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 3 in the current results");
+  const initialStatus = await page.locator("#modalNavigationStatus").textContent();
+  const totalResults = Number(initialStatus.match(/of (\d+) in the current results/)?.[1]);
+  expect(totalResults).toBeGreaterThanOrEqual(3);
+  await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word 1 of ${totalResults} in the current results`);
   await expect(page.locator("#previousButton")).toBeDisabled();
   await expect(page.locator("#nextButton")).toBeEnabled();
 
   await test.step("move from first to second filtered result", async () => {
     await page.locator("#nextButton").click({ timeout: 5000 });
-    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
+    await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word 2 of ${totalResults} in the current results`);
   });
   await expect(page.locator("#previousButton")).toBeEnabled();
   await expect(page.locator("#nextButton")).toBeEnabled();
 
-  await test.step("move from second to last filtered result", async () => {
-    await page.locator("#nextButton").click({ timeout: 5000 });
-    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
+  await test.step("move through the remaining filtered results to the last result", async () => {
+    for (let index = 3; index <= totalResults; index++) {
+      await page.locator("#nextButton").click({ timeout: 5000 });
+      await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word ${index} of ${totalResults} in the current results`);
+    }
   });
   await expect(page.locator("#nextButton")).toBeDisabled();
 
   await test.step("move backward to the first result", async () => {
-    await page.locator("#previousButton").click({ timeout: 5000 });
-    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
-    await page.locator("#previousButton").click({ timeout: 5000 });
-    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 3 in the current results");
+    for (let index = totalResults - 1; index >= 1; index--) {
+      await page.locator("#previousButton").click({ timeout: 5000 });
+      await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word ${index} of ${totalResults} in the current results`);
+    }
   });
   await expect(page.locator("#previousButton")).toBeDisabled();
 });

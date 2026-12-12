@@ -98,7 +98,7 @@
       element.addEventListener("animationend",()=>element.classList.remove("quiz-screen-enter"),{once:true});
     }
     function quizShowHome(){
-      quizPageState.sessionView=false;document.body.classList.remove("quiz-focused");
+      quizPageState.sessionView=false;document.body.classList.remove("quiz-focused","quiz-test-active");
       quizRenderActiveSession(quizPageState.session);
       const home=quizEl("quizHome");
       home.hidden=false;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;
@@ -218,7 +218,7 @@
     function quizCurrentQuestion(){const s=quizPageState.session;return s&&Array.isArray(s.questions)?s.questions[(s.current_position||1)-1]:null;}
     function quizRenderSession(transitionDirection=null){
       const s=quizPageState.session;if(!s||!s.questions){quizStatus("The saved Quiz session could not be displayed.",true);return;}
-      quizPageState.sessionView=true;document.body.classList.add("quiz-focused");
+      quizPageState.sessionView=true;document.body.classList.add("quiz-focused","quiz-test-active");
       const sessionWasHidden=quizEl("quizSession").hidden;
       quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=false;quizEl("quizResults").hidden=true;quizEl("quizSignedOut").hidden=true;
       if(sessionWasHidden)quizAnimateScreen(quizEl("quizSession"));
@@ -442,7 +442,7 @@
     }
     function quizRenderResult(data){
       const resultsWereHidden=quizEl("quizResults").hidden;
-      quizPageState.result=data;quizPageState.sessionView=false;document.body.classList.add("quiz-focused");quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=false;
+      quizPageState.result=data;quizPageState.sessionView=false;document.body.classList.remove("quiz-test-active");document.body.classList.add("quiz-focused");quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=false;
       if(resultsWereHidden)quizAnimateScreen(quizEl("quizResults"));
       quizUpdateTranslationNotice(data);
       quizEl("quizResultsContent").innerHTML=quizBuildResultMarkup(data);
@@ -537,7 +537,7 @@
     quizEl("quizResultsHome").addEventListener("click",async()=>{const returnPage=quizPageState.returnPage||"quiz";quizPageState.result=null;quizPageState.returnPage="quiz";if(returnPage!=="quiz"){showPage(returnPage);return;}await quizLoadHome();});
     window.SwiftDictionaryQuiz = Object.freeze({
       deactivate() {
-        document.body.classList.remove("quiz-focused");
+        document.body.classList.remove("quiz-focused","quiz-test-active");
         if (!quizPageState.sessionView && !quizPageState.result) {
           quizPageState.history = [];
           quizPageState.historyPage = 0;
@@ -553,7 +553,7 @@
       // session that the learner has already resumed when that same account's
       // delayed auth notification arrives. Reset only when identity changes.
       if(quizPageState.userId===nextUserId)return;
-      document.body.classList.remove("quiz-focused");
+      document.body.classList.remove("quiz-focused","quiz-test-active");
       quizPageState={loaded:false,loading:false,userId:nextUserId,availability:null,session:null,sessionView:false,result:null,history:[],historyPage:0,saving:false,selectedReviewId:null,returnPage:"quiz",typedAnswersForReview:{}};
       if(location.hash==="#quiz")initialiseQuizPage();
     });

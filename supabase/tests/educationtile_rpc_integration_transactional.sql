@@ -6,25 +6,25 @@
 begin;
 
 insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,is_sso_user,is_anonymous)
-values('11111111-1111-4111-8111-111111111111','authenticated','authenticated',
+values('cccccccc-cccc-4ccc-8ccc-cccccccccccc','authenticated','authenticated',
  'u33-phase2-integration@example.invalid',pg_catalog.now(),
  '{"provider":"email","providers":["email"]}'::jsonb,'{}'::jsonb,
  pg_catalog.now(),pg_catalog.now(),false,false);
 
 insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,is_sso_user,is_anonymous)
-values('22222222-2222-4222-8222-222222222222','authenticated','authenticated',
+values('dddddddd-dddd-4ddd-8ddd-dddddddddddd','authenticated','authenticated',
  'u33-phase2-integration-other@example.invalid',pg_catalog.now(),
  '{"provider":"email","providers":["email"]}'::jsonb,'{}'::jsonb,
  pg_catalog.now(),pg_catalog.now(),false,false);
 
 insert into public.user_preferences(user_id,learning_language,translation_language,timezone)
-values('11111111-1111-4111-8111-111111111111','en','zh','Asia/Kuala_Lumpur');
+values('cccccccc-cccc-4ccc-8ccc-cccccccccccc','en','zh','Asia/Kuala_Lumpur');
 
 insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
  question_type,difficulty,prompt_learning,prompt_translation,options,correct_option_id,
  expected_boolean,accepted_answers,explanation_learning,explanation_translation,
- source_kind,content_version,status,approved_at
+ source_kind,content_version,status,review_status,approved_at
 )
 select 'u33tx_'||types.qt||'_'||g.n,1,'en','zh','en',types.qt,'beginner',
  'Temporary transactional test prompt '||types.qt||' '||g.n,
@@ -34,10 +34,10 @@ select 'u33tx_'||types.qt||'_'||g.n,1,'en','zh','en',types.qt,'beginner',
  case when types.qt='T' then true else null end,
  case when types.qt in ('L','B') then array['answer']::text[] else null end,
  'Temporary test explanation','Temporary test translation explanation',
- 'educationtile_original','u33-test-tx','approved',pg_catalog.now()
+ 'educationtile_original','u33-test-tx','approved','approved',pg_catalog.now()
 from generate_series(1,30) g(n) cross join (values('Q'),('T'),('L'),('B')) types(qt);
 
-select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+select set_config('request.jwt.claim.sub','cccccccc-cccc-4ccc-8ccc-cccccccccccc',true);
 
 do $$
 declare
@@ -56,7 +56,7 @@ begin
   if sqlerrm like 'Unexpected:%' then raise; end if;
   if sqlerrm not like 'Authentication required%' then raise exception 'Wrong unauthenticated response: %',sqlerrm; end if;
  end;
- perform pg_catalog.set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+ perform pg_catalog.set_config('request.jwt.claim.sub','cccccccc-cccc-4ccc-8ccc-cccccccccccc',true);
 
  -- Read RPCs work for a signed-in user with no active games.
  if public.get_my_active_educationtile_game() is not null then raise exception 'Expected no active game'; end if;
@@ -69,7 +69,7 @@ begin
   raise exception 'Unexpected: incomplete pool passed readiness gate';
  exception when others then
   if sqlerrm like 'Unexpected:%' then raise; end if;
-  if sqlerrm not like 'EducationTile requires at least 30 available questions per type%' then
+  if sqlerrm not like 'EducationTile requires at least 30 approved questions per type%' then
    raise exception 'Wrong content-readiness response: %',sqlerrm;
   end if;
  end;
@@ -123,7 +123,7 @@ begin
   end if;
   if i=1 then
    begin
-    perform public.submit_my_educationtile_answer(v_session,1::smallint,'33333333-3333-4333-8333-333333333333'::uuid,v_answer);
+    perform public.submit_my_educationtile_answer(v_session,1::smallint,'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'::uuid,v_answer);
     raise exception 'Unexpected: stale attempt token was accepted';
    exception when others then
     if sqlerrm like 'Unexpected:%' then raise; end if;
@@ -248,7 +248,7 @@ begin
  end if;
 
  -- A different authenticated account cannot retrieve the first account's review.
- perform pg_catalog.set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',true);
+ perform pg_catalog.set_config('request.jwt.claim.sub','dddddddd-dddd-4ddd-8ddd-dddddddddddd',true);
  begin
   perform public.get_my_educationtile_game_review(v_win_session);
   raise exception 'Unexpected: another account read the winner review';
@@ -263,7 +263,7 @@ begin
  end if;
 
  -- Quota exhaustion is checked before a new session is created.
- perform pg_catalog.set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+ perform pg_catalog.set_config('request.jwt.claim.sub','cccccccc-cccc-4ccc-8ccc-cccccccccccc',true);
  update private.learning_allowance_usage set used_count=3
  where user_id=auth.uid() and activity_type='games';
  begin

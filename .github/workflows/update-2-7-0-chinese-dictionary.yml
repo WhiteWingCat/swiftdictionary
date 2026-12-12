@@ -41,6 +41,7 @@ on:
       - "supabase/migrations/*language_aware_lessons*"
       - "supabase/tests/update_2_7_0_language_aware_lessons.sql"
       - "tests/update-2-7-0/**"
+      - "tests/update-2-3-0/check-frontend.mjs"
       - "tests/browser/update-2-7-0-chinese-filters.spec.js"
 
   workflow_dispatch:

@@ -29,7 +29,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "能力",
     "breakdown": "English word: examine its spelling, prefix/root/suffix where applicable; this entry does not claim a Chinese-character decomposition.",
-    "related": "See related English words through the search field."
+    "related": "See related English words through the search field.",
+    "examplesZh": [
+      "她有能力清楚地解释复杂的想法。",
+      "练习可以提高你自信表达的能力。"
+    ]
   },
   {
     "word": "abiotic",
@@ -44,7 +48,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "非生物的",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "这项研究测量了非生物因素对植物生长的影响。",
+      "温度和土壤酸碱度是影响生态系统的非生物条件。"
+    ]
   },
   {
     "word": "ablation",
@@ -74,7 +82,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "废除；取消",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "新法规并未自动废除先前的条约。",
+      "法院不能仅因一方不喜欢合同就废除它。"
+    ]
   },
   {
     "word": "abscission",
@@ -189,7 +201,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "积聚；增长",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "这颗行星由尘埃和岩石逐渐聚积形成。",
+      "沉积物缓慢堆积，逐渐形成新的沙洲。"
+    ]
   },
   {
     "word": "accurate",
@@ -204,7 +220,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "准确的",
     "breakdown": "English word: examine its spelling, prefix/root/suffix where applicable; this entry does not claim a Chinese-character decomposition.",
-    "related": "See related English words through the search field."
+    "related": "See related English words through the search field.",
+    "examplesZh": [
+      "请确保资料准确无误。",
+      "这张地图足够准确，可以帮助我们找到地点。"
+    ]
   },
   {
     "word": "achievable",
@@ -818,7 +838,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "细胞凋亡",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "实验追踪了受损细胞的细胞凋亡。",
+      "细胞凋亡有助于在正常发育过程中清除受损细胞。"
+    ]
   },
   {
     "word": "apparently",
@@ -6611,6 +6635,10 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "examples": [
           "The designer used a simple heuristic to prioritise urgent tasks.",
           "A useful heuristic is to check the source before sharing a claim."
+        ],
+        "examplesZh": [
+          "设计师使用简单的启发式规则来优先处理紧急任务。",
+          "启发式方法帮助团队快速作出决定。"
         ]
       },
       {
@@ -6620,8 +6648,16 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "examples": [
           "The class used a heuristic approach to investigate the problem.",
           "The guide provides heuristic techniques for early-stage research."
+        ],
+        "examplesZh": [
+          "启发式方法鼓励实际探索，而不是遵循固定程序。",
+          "这项活动运用启发式技巧帮助学生找到答案。"
         ]
       }
+    ],
+    "examplesZh": [
+      "设计师使用简单的启发式规则来优先处理最紧急的任务。",
+      "团队使用简单的启发式方法缩小了可能原因的范围。"
     ]
   },
   {
@@ -7659,7 +7695,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "有空缺的；不完整的",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "档案只提供了谈判过程不完整的记录。",
+      "档案中缺少该时期的部分事件记录。"
+    ]
   },
   {
     "word": "lacustrine",
@@ -8919,7 +8959,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "压倒；使不知所措",
     "breakdown": "English word: examine its spelling, prefix/root/suffix where applicable; this entry does not claim a Chinese-character decomposition.",
-    "related": "See related English words through the search field."
+    "related": "See related English words through the search field.",
+    "examplesZh": [
+      "工作量使这个小团队难以招架。",
+      "她被所有人的善意深深打动。"
+    ]
   },
   {
     "word": "overwhelmed",
@@ -9059,7 +9103,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "简约原则；简约",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "团队选择了能够更简洁解释数据的模型。",
+      "简约原则倾向于选择符合证据的最简单解释。"
+    ]
   },
   {
     "word": "participate",
@@ -9382,7 +9430,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "基因多效性",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "研究人员调查了遗传疾病中的基因多效性。",
+      "研究发现了基因多效性的证据，即一个基因影响多种性状。"
+    ]
   },
   {
     "word": "point",
@@ -11505,6 +11557,10 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "examples": [
           "She shuddered at the thought of entering the dark room.",
           "The old windows shuddered in the strong wind."
+        ],
+        "examplesZh": [
+          "想到要进入那个黑暗的房间，她不禁发抖。",
+          "她因寒冷而颤抖。"
         ]
       },
       {
@@ -11514,8 +11570,16 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "examples": [
           "A shudder ran through him as the door creaked.",
           "The building gave a slight shudder during the storm."
+        ],
+        "examplesZh": [
+          "门发出吱呀声时，他突然打了个寒颤。",
+          "暴风雨期间，建筑物轻微震动。"
         ]
       }
+    ],
+    "examplesZh": [
+      "想到要进入那个黑暗的房间，她不禁发抖。",
+      "强风吹来时，旧窗户剧烈震动。"
     ]
   },
   {
@@ -12859,7 +12923,11 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "course": "en",
     "definitionZh": "跨学科的",
     "breakdown": "Technical vocabulary: learn the word as a whole and note its field-specific use. The spelling does not imply a Chinese-character decomposition.",
-    "related": "Explore related English terms by searching for connected topics and concepts."
+    "related": "Explore related English terms by searching for connected topics and concepts.",
+    "examplesZh": [
+      "该项目采用跨学科整合的方法管理城市水资源。",
+      "跨学科团队汇集了工程师、设计师和公共卫生研究人员。"
+    ]
   },
   {
     "word": "transduction",

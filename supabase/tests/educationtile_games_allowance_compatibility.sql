@@ -2,16 +2,16 @@
 -- All rows are transaction-scoped and rolled back.
 begin;
 insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,is_sso_user,is_anonymous)
-values('11111111-1111-4111-8111-111111111111','authenticated','authenticated',
+values('66666666-6666-4666-8666-666666666666','authenticated','authenticated',
  'u33-phase2-allowance@example.invalid',now(),
  '{"provider":"email","providers":["email"]}'::jsonb,'{}'::jsonb,now(),now(),false,false);
 insert into public.user_preferences(user_id,learning_language,translation_language,timezone)
-values('11111111-1111-4111-8111-111111111111','en','zh','Asia/Kuala_Lumpur');
+values('66666666-6666-4666-8666-666666666666','en','zh','Asia/Kuala_Lumpur');
 insert into private.learning_allowance_usage(user_id,activity_type,window_start,window_end,used_count)
-values('11111111-1111-4111-8111-111111111111','games',
+values('66666666-6666-4666-8666-666666666666','games',
  ((now() at time zone 'Asia/Kuala_Lumpur')::date::timestamp at time zone 'Asia/Kuala_Lumpur'),
  (((now() at time zone 'Asia/Kuala_Lumpur')::date+1)::timestamp at time zone 'Asia/Kuala_Lumpur'),3);
-select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+select set_config('request.jwt.claim.sub','66666666-6666-4666-8666-666666666666',true);
 do $$
 declare v_flashcard jsonb; v_games jsonb; v_detail text; v_state text; v_payload jsonb;
 begin

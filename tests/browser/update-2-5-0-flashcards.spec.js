@@ -45,6 +45,7 @@ async function openMockFlashcards(page,{acknowledgeAbout=true}={}) {
   await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
   try {
     await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.length")),{timeout:10000}).toBe(2270);
   } catch(error) {
     throw new Error("Games hub did not render. Browser page errors: "+(browserErrors.join("\\n")||"(none)")+"\\n"+error.message);
   }
@@ -143,6 +144,7 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await page.locator('[data-action="begin-game"]').click();
   try {
     await expect(page.locator(".flash-game")).toBeVisible();
+    await expect(page.locator("body > header")).toBeHidden();
     await expect(page.locator("#flashGameModeTitle")).toHaveText(/\S/);
     await expect(page.locator("#flashcardsApp .flash-game")).toBeVisible();
     await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
@@ -217,6 +219,7 @@ test("Chinese same-language Translation Recall starts with Chinese cues and opti
   expect(options.every(value=>/[\u3400-\u9fff]/.test(value))).toBe(true);
   await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
 });
 
 // Isolated CI diagnostic for the first legacy modal interaction that timed out.
@@ -676,6 +679,7 @@ test("60-second completion shows results and requires closing the prompt to retu
   await expect(page.locator(".flash-times-up-text")).toHaveText("Time's Up!");
   await page.clock.fastForward(2000);
   await expect(page.locator("#flashResultTitle")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
   await expect(page.locator(".flash-modal")).toContainText("60-second Flash Recall summary");
   await expect(page.locator(".flash-modal")).toContainText("Accuracy");
   await expect(page.locator(".flash-accuracy-hero strong")).toHaveText(/\d+%/);
@@ -1532,4 +1536,16 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise the card");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
+});
+
+
+test("English Flashcards loads all 2,270 headwords with Chinese and Malay definitions",async({page})=>{
+  test.setTimeout(45000);
+  await openMockFlashcards(page);
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.filter(w=>w.definitionMs).length")),{timeout:15000}).toBe(2270);
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.filter(w=>w.definitionZh).length")),{timeout:15000}).toBe(2270);
+  await page.locator("#translationSelect").selectOption("en");
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.length")),{timeout:15000}).toBe(2270);
 });

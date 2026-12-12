@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u3.6-flashcards-en-phrases-01",
+  "learning_language_code": "en",
+  "translation_languages": [
+    "zh",
+    "ms"
+  ],
+  "source_policy": "Original SwiftDictionary-authored multiword expressions; checked against the 1,316 current-main headwords and the separate U3.6 Phase 2 expansion tranche inventory (954 additional headwords).",
+  "authoring_method": "ai_assisted",
+  "review_status": "pending",
+  "reviewer_id": null,
+  "reviewed_at": null,
+  "sentence_recall_policy": "Malay example translations are AI-assisted drafts and remain ineligible for Malay Sentence Recall. No example is marked human-reviewed; the existing reviewed-example allowlist remains authoritative.",
+  "phrases": [
+    {
+      "id": "u36.en.flashcard.phrase.make-up-ones-mind",
+      "word": "make up one's mind",
+      "part": "phrase",
+      "definition_en": "To make a decision after thinking about the available choices.",
+      "definition_zh": "经过考虑后作出决定；下定决心。",
+      "definition_ms": "Membuat keputusan selepas mempertimbangkan pilihan yang ada.",
+      "example_en": "She finally made up her mind to study abroad.",
+      "example_ms": "Akhirnya, dia membuat keputusan untuk melanjutkan pelajaran di luar negara.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "她终于下定决心去国外留学。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.keep-an-eye-on",
+      "word": "keep an eye on",
+      "part": "phrase",
+      "definition_en": "To watch or look after someone or something carefully.",
+      "definition_zh": "留意；照看；密切关注。",
+      "definition_ms": "Memerhatikan atau menjaga seseorang atau sesuatu dengan teliti.",
+      "example_en": "Please keep an eye on the bags while I buy the tickets.",
+      "example_ms": "Tolong perhatikan beg-beg ini sementara saya membeli tiket.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "我买票时，请帮我照看这些行李。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.get-along-with",
+      "word": "get along with",
+      "part": "phrase",
+      "definition_en": "To have a friendly or cooperative relationship with someone.",
+      "definition_zh": "与某人相处融洽。",
+      "definition_ms": "Mempunyai hubungan yang mesra atau bekerjasama dengan seseorang.",
+      "example_en": "He gets along with his new classmates.",
+      "example_ms": "Dia mudah mesra dengan rakan sekelasnya yang baharu.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "他和新同学相处得很好。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.take-part-in",
+      "word": "take part in",
+      "part": "phrase",
+      "definition_en": "To participate in an activity, event or organised action.",
+      "definition_zh": "参加；参与某项活动或事件。",
+      "definition_ms": "Menyertai sesuatu aktiviti, acara atau tindakan yang dianjurkan.",
+      "example_en": "Our team will take part in the regional debate.",
+      "example_ms": "Pasukan kami akan menyertai pertandingan debat peringkat wilayah.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "我们的团队将参加地区辩论赛。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.make-room-for",
+      "word": "make room for",
+      "part": "phrase",
+      "definition_en": "To create enough space for someone or something.",
+      "definition_zh": "为某人或某物腾出空间。",
+      "definition_ms": "Menyediakan ruang yang mencukupi untuk seseorang atau sesuatu.",
+      "example_en": "We moved the chairs to make room for more guests.",
+      "example_ms": "Kami mengalihkan kerusi untuk menyediakan ruang bagi tetamu tambahan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "我们挪动椅子，为更多客人腾出空间。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.come-across",
+      "word": "come across",
+      "part": "phrase",
+      "definition_en": "To find or meet someone or something unexpectedly.",
+      "definition_zh": "偶然发现；意外遇见。",
+      "definition_ms": "Menemui seseorang atau sesuatu secara tidak sengaja.",
+      "example_en": "I came across an old photograph in the drawer.",
+      "example_ms": "Saya terjumpa sekeping gambar lama di dalam laci.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "我在抽屉里偶然发现了一张旧照片。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.put-up-with",
+      "word": "put up with",
+      "part": "phrase",
+      "definition_en": "To tolerate something unpleasant without complaining or giving up.",
+      "definition_zh": "忍受；容忍令人不快的事物。",
+      "definition_ms": "Bertahan menghadapi sesuatu yang tidak menyenangkan tanpa mengeluh atau berputus asa.",
+      "example_en": "She will not put up with rude behaviour.",
+      "example_ms": "Dia tidak akan bertolak ansur dengan tingkah laku biadab.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "她不会容忍粗鲁的行为。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.look-into",
+      "word": "look into",
+      "part": "phrase",
+      "definition_en": "To investigate a situation, problem or complaint.",
+      "definition_zh": "调查；查明某种情况、问题或投诉。",
+      "definition_ms": "Menyiasat sesuatu keadaan, masalah atau aduan.",
+      "example_en": "The manager promised to look into the complaint.",
+      "example_ms": "Pengurus berjanji akan menyiasat aduan tersebut.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "经理承诺会调查这项投诉。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.carry-on",
+      "word": "carry on",
+      "part": "phrase",
+      "definition_en": "To continue doing something.",
+      "definition_zh": "继续；持续进行。",
+      "definition_ms": "Meneruskan sesuatu yang sedang dilakukan.",
+      "example_en": "Despite the noise, they carried on working.",
+      "example_ms": "Walaupun bising, mereka terus bekerja.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "尽管周围很吵，他们仍继续工作。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.turn-down",
+      "word": "turn down",
+      "part": "phrase",
+      "definition_en": "To refuse an offer, request or invitation.",
+      "definition_zh": "拒绝提议、请求或邀请。",
+      "definition_ms": "Menolak tawaran, permintaan atau jemputan.",
+      "example_en": "He turned down the invitation because he was busy.",
+      "example_ms": "Dia menolak jemputan itu kerana sibuk.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "他因为很忙而拒绝了邀请。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.set-aside",
+      "word": "set aside",
+      "part": "phrase",
+      "definition_en": "To keep something, such as money or time, for a particular purpose.",
+      "definition_zh": "留出；预留（时间、金钱等）。",
+      "definition_ms": "Mengasingkan atau menyimpan sesuatu seperti wang atau masa untuk tujuan tertentu.",
+      "example_en": "Set aside some money for unexpected expenses.",
+      "example_ms": "Simpan sedikit wang untuk perbelanjaan yang tidak dijangka.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "留出一些钱以应付意外开支。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.bring-about",
+      "word": "bring about",
+      "part": "phrase",
+      "definition_en": "To cause a change or event to happen.",
+      "definition_zh": "引起；促成某种变化或事件。",
+      "definition_ms": "Menyebabkan sesuatu perubahan atau peristiwa berlaku.",
+      "example_en": "The new policy may bring about positive changes.",
+      "example_ms": "Dasar baharu itu mungkin membawa perubahan positif.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "新政策可能带来积极的变化。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.in-advance",
+      "word": "in advance",
+      "part": "phrase",
+      "definition_en": "Before a particular time or event.",
+      "definition_zh": "提前；预先。",
+      "definition_ms": "Sebelum waktu atau peristiwa tertentu.",
+      "example_en": "Please book your seat in advance.",
+      "example_ms": "Sila tempah tempat duduk lebih awal.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "请提前预订座位。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.at-short-notice",
+      "word": "at short notice",
+      "part": "phrase",
+      "definition_en": "With very little warning or preparation time.",
+      "definition_zh": "在通知时间很短的情况下；临时。",
+      "definition_ms": "Dengan tempoh amaran atau persediaan yang sangat singkat.",
+      "example_en": "We had to change the venue at short notice.",
+      "example_ms": "Kami terpaksa menukar lokasi pada saat-saat akhir.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "由于通知时间很短，我们不得不更换场地。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.on-behalf-of",
+      "word": "on behalf of",
+      "part": "phrase",
+      "definition_en": "As the representative of another person or group.",
+      "definition_zh": "代表；受某人或某团体委托。",
+      "definition_ms": "Bertindak sebagai wakil seseorang atau kumpulan.",
+      "example_en": "I am speaking on behalf of the whole team.",
+      "example_ms": "Saya berucap bagi pihak seluruh pasukan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "我代表整个团队发言。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.in-the-meantime",
+      "word": "in the meantime",
+      "part": "phrase",
+      "definition_en": "During the period before something expected happens.",
+      "definition_zh": "与此同时；在此期间。",
+      "definition_ms": "Dalam tempoh menunggu sebelum sesuatu yang dijangka berlaku.",
+      "example_en": "The results will arrive tomorrow; in the meantime, continue practising.",
+      "example_ms": "Keputusan akan diumumkan esok; sementara itu, teruskan latihan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "结果明天就会公布；与此同时，请继续练习。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.by-all-means",
+      "word": "by all means",
+      "part": "phrase",
+      "definition_en": "Used to give permission or to encourage someone to do something.",
+      "definition_zh": "当然可以；请便（用于表示许可或鼓励）。",
+      "definition_ms": "Ungkapan untuk memberikan kebenaran atau menggalakkan seseorang melakukan sesuatu.",
+      "example_en": "If you need help, by all means contact me.",
+      "example_ms": "Jika anda memerlukan bantuan, jangan teragak-agak untuk menghubungi saya.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "如果你需要帮助，尽管联系我。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.in-particular",
+      "word": "in particular",
+      "part": "phrase",
+      "definition_en": "Especially; used to identify one specific person or thing.",
+      "definition_zh": "尤其；特别是。",
+      "definition_ms": "Secara khusus; digunakan untuk menyebut seseorang atau sesuatu yang tertentu.",
+      "example_en": "I enjoy outdoor activities, in particular hiking.",
+      "example_ms": "Saya suka aktiviti luar, khususnya mendaki.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "我喜欢户外活动，尤其是徒步旅行。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.for-the-time-being",
+      "word": "for the time being",
+      "part": "phrase",
+      "definition_en": "For a limited period now, but not necessarily permanently.",
+      "definition_zh": "暂时；目前。",
+      "definition_ms": "Untuk tempoh yang terhad pada masa ini, tetapi tidak semestinya selama-lamanya.",
+      "example_en": "We will use the smaller room for the time being.",
+      "example_ms": "Buat sementara waktu, kita akan menggunakan bilik yang lebih kecil.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "目前我们会暂时使用较小的房间。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.to-some-extent",
+      "word": "to some extent",
+      "part": "phrase",
+      "definition_en": "Partly or to a limited degree.",
+      "definition_zh": "在某种程度上；部分地。",
+      "definition_ms": "Sebahagiannya atau pada tahap yang terhad.",
+      "example_en": "The two plans are similar to some extent.",
+      "example_ms": "Kedua-dua rancangan itu agak serupa pada tahap tertentu.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "这两个计划在某种程度上相似。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.in-contrast",
+      "word": "in contrast",
+      "part": "phrase",
+      "definition_en": "Used to show a difference between two people, things or situations.",
+      "definition_zh": "相比之下；形成对照。",
+      "definition_ms": "Digunakan untuk menunjukkan perbezaan antara dua orang, benda atau keadaan.",
+      "example_en": "The first route is busy; in contrast, the second is quiet.",
+      "example_ms": "Laluan pertama sesak; sebaliknya, laluan kedua lengang.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "第一条路线很繁忙；相比之下，第二条路线很安静。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.take-effect",
+      "word": "take effect",
+      "part": "phrase",
+      "definition_en": "To begin to produce the intended result or influence.",
+      "definition_zh": "生效；开始产生预期效果。",
+      "definition_ms": "Mula berkuat kuasa atau menghasilkan kesan yang dimaksudkan.",
+      "example_en": "The new timetable will take effect next Monday.",
+      "example_ms": "Jadual waktu baharu akan berkuat kuasa pada Isnin depan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "新时间表将于下周一生效。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.come-into-effect",
+      "word": "come into effect",
+      "part": "phrase",
+      "definition_en": "To begin to be applied or enforced.",
+      "definition_zh": "开始生效；开始实施。",
+      "definition_ms": "Mula digunakan atau dikuatkuasakan.",
+      "example_en": "The revised rules come into effect in July.",
+      "example_ms": "Peraturan yang disemak itu akan mula berkuat kuasa pada bulan Julai.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "修订后的规则将于七月开始实施。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.make-a-difference",
+      "word": "make a difference",
+      "part": "phrase",
+      "definition_en": "To have an important or noticeable effect on a situation.",
+      "definition_zh": "产生影响；起作用。",
+      "definition_ms": "Memberikan kesan yang penting atau ketara terhadap sesuatu keadaan.",
+      "example_en": "A small act of kindness can make a difference.",
+      "example_ms": "Perbuatan baik yang kecil pun boleh membawa perubahan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "一个小小的善举也能产生影响。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.keep-an-open-mind",
+      "word": "keep an open mind",
+      "part": "phrase",
+      "definition_en": "To remain willing to consider different ideas or opinions.",
+      "definition_zh": "保持开放的心态；愿意考虑不同观点。",
+      "definition_ms": "Kekal bersedia menerima dan mempertimbangkan idea atau pendapat yang berbeza.",
+      "example_en": "Try to keep an open mind when you hear new ideas.",
+      "example_ms": "Cuba bersikap terbuka apabila mendengar idea baharu.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "听到新想法时，尽量保持开放的心态。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.give-rise-to",
+      "word": "give rise to",
+      "part": "phrase",
+      "definition_en": "To cause something, especially a problem, reaction or result.",
+      "definition_zh": "引起；导致（尤指问题、反应或结果）。",
+      "definition_ms": "Menyebabkan sesuatu berlaku, khususnya masalah, tindak balas atau hasil.",
+      "example_en": "The sudden change gave rise to several questions.",
+      "example_ms": "Perubahan mendadak itu menimbulkan beberapa persoalan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "这项突然的变化引发了几个问题。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.take-advantage-of",
+      "word": "take advantage of",
+      "part": "phrase",
+      "definition_en": "To make good use of an opportunity or beneficial situation.",
+      "definition_zh": "利用；善用机会或有利条件。",
+      "definition_ms": "Menggunakan peluang atau keadaan yang menguntungkan dengan sebaik-baiknya.",
+      "example_en": "Take advantage of the free workshops offered this month.",
+      "example_ms": "Manfaatkan bengkel percuma yang ditawarkan pada bulan ini.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "善用本月提供的免费工作坊。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.come-to-terms-with",
+      "word": "come to terms with",
+      "part": "phrase",
+      "definition_en": "To gradually accept a difficult or unwelcome situation.",
+      "definition_zh": "逐渐接受困难或不如意的事实。",
+      "definition_ms": "Beransur-ansur menerima keadaan yang sukar atau tidak diingini.",
+      "example_en": "It took her time to come to terms with the result.",
+      "example_ms": "Dia mengambil masa untuk menerima keputusan itu.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "她花了一些时间才逐渐接受这个结果。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.bear-in-mind",
+      "word": "bear in mind",
+      "part": "phrase",
+      "definition_en": "To remember or consider a fact when making a decision.",
+      "definition_zh": "记住；考虑到某项事实。",
+      "definition_ms": "Mengingati atau mempertimbangkan sesuatu fakta ketika membuat keputusan.",
+      "example_en": "Bear in mind that the road may be closed.",
+      "example_ms": "Ingat bahawa jalan itu mungkin ditutup.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "请记住，这条道路可能会封闭。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.on-the-whole",
+      "word": "on the whole",
+      "part": "phrase",
+      "definition_en": "Considering everything; generally.",
+      "definition_zh": "总体而言；整体来看。",
+      "definition_ms": "Apabila mempertimbangkan segala-galanya; secara umum.",
+      "example_en": "On the whole, the event was well organised.",
+      "example_ms": "Secara keseluruhan, acara itu dianjurkan dengan baik.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "总体而言，这场活动组织得很好。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.in-the-first-place",
+      "word": "in the first place",
+      "part": "phrase",
+      "definition_en": "Used to refer to the original reason or situation before other events.",
+      "definition_zh": "首先；原本；从一开始。",
+      "definition_ms": "Merujuk kepada sebab atau keadaan asal sebelum perkara lain berlaku.",
+      "example_en": "Why did you choose this option in the first place?",
+      "example_ms": "Mengapa anda memilih pilihan ini sejak awal lagi?",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "你当初为什么选择这个选项？"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.under-pressure",
+      "word": "under pressure",
+      "part": "phrase",
+      "definition_en": "Experiencing stress or strong demands to perform.",
+      "definition_zh": "承受压力；处于压力之下。",
+      "definition_ms": "Mengalami tekanan atau tuntutan yang tinggi untuk menunjukkan prestasi.",
+      "example_en": "She works well under pressure.",
+      "example_ms": "Dia bekerja dengan baik walaupun dalam keadaan tertekan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "她在压力下仍能出色地工作。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.in-response-to",
+      "word": "in response to",
+      "part": "phrase",
+      "definition_en": "As a reaction to something that has happened or been said.",
+      "definition_zh": "作为对某事的回应；因应。",
+      "definition_ms": "Sebagai tindak balas terhadap sesuatu yang telah berlaku atau dikatakan.",
+      "example_en": "The school changed its schedule in response to feedback.",
+      "example_ms": "Pihak sekolah mengubah jadual sebagai tindak balas terhadap maklum balas yang diterima.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "学校根据收到的反馈调整了时间表。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.in-accordance-with",
+      "word": "in accordance with",
+      "part": "phrase",
+      "definition_en": "In a way that follows a rule, agreement or instruction.",
+      "definition_zh": "按照；依据；符合。",
+      "definition_ms": "Dengan cara yang mematuhi peraturan, perjanjian atau arahan.",
+      "example_en": "All work must be completed in accordance with the safety rules.",
+      "example_ms": "Semua kerja mesti disiapkan mengikut peraturan keselamatan.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "所有工作都必须按照安全规定完成。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.have-a-say-in",
+      "word": "have a say in",
+      "part": "phrase",
+      "definition_en": "To have the right or opportunity to express an opinion about a decision.",
+      "definition_zh": "对某项决定有发言权。",
+      "definition_ms": "Mempunyai hak atau peluang untuk menyuarakan pendapat tentang sesuatu keputusan.",
+      "example_en": "Students should have a say in decisions that affect them.",
+      "example_ms": "Pelajar patut diberi peluang bersuara dalam keputusan yang mempengaruhi mereka.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "学生应该有机会参与影响他们的决定。"
+    },
+    {
+      "id": "u36.en.flashcard.phrase.at-stake",
+      "word": "at stake",
+      "part": "phrase",
+      "definition_en": "At risk of being lost, harmed or affected.",
+      "definition_zh": "处于风险之中；有利害关系。",
+      "definition_ms": "Berada dalam keadaan berisiko kehilangan, mengalami kerosakan atau terjejas.",
+      "example_en": "There is a lot at stake in the final match.",
+      "example_ms": "Banyak perkara menjadi taruhan dalam perlawanan akhir itu.",
+      "source_kind": "swift_dictionary_original",
+      "authoring_method": "ai_assisted",
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "malay_sentence_recall": {
+        "example_status": "pending_human_review",
+        "eligible": false
+      },
+      "example_zh": "这场决赛关系重大，许多东西都可能受到影响。"
+    }
+  ],
+  "dictionary_cross_branch_audit": {
+    "source_branch": "u3.6-phase2-english-dictionary",
+    "source_commit": "16339bb7025f559b2e393a475e4fb15673ba4eb5",
+    "unique_headwords": 954,
+    "phrase_collisions": 0
+  }
+}

@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "legacy-u2.9.1",
+  "contentVersion": "u3.6.0-phase6-dictionary-17",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
@@ -22,16 +22,51 @@
       "files": [
         "data/languages/english-dictionary.js",
         "data/english-expansion.js",
-        "data/english-baseline-categories.js"
+        "data/english-baseline-categories.js",
+        "data/english-expansion-u3-6-batch-01.js",
+        "data/english-expansion-u3-6-batch-02.js",
+        "data/english-expansion-u3-6-batch-03.js",
+        "data/english-expansion-u3-6-batch-04.js",
+        "data/english-expansion-u3-6-batch-05.js",
+        "data/english-expansion-u3-6-batch-06.js",
+        "data/english-expansion-u3-6-batch-07.js",
+        "data/languages/english-u3-6-malay-translations.js",
+        "data/english-expansion-u3-6-batch-08.js",
+        "data/languages/english-u3-6-malay-translations-08.js",
+        "data/english-expansion-u3-6-batch-09.js",
+        "data/english-expansion-u3-6-batch-10.js",
+        "data/languages/english-u3-6-malay-translations-09.js",
+        "data/languages/english-u3-6-malay-translations-10.js",
+        "data/english-expansion-u3-6-batch-11.js",
+        "data/languages/english-u3-6-malay-translations-11.js",
+        "data/english-expansion-u3-6-batch-12.js",
+        "data/languages/english-u3-6-malay-translations-12.js",
+        "data/english-expansion-u3-6-batch-13.js",
+        "data/languages/english-u3-6-malay-translations-13.js",
+        "data/english-expansion-u3-6-batch-14.js",
+        "data/languages/english-u3-6-malay-translations-14.js",
+        "data/english-expansion-u3-6-batch-15.js",
+        "data/languages/english-u3-6-malay-translations-15.js",
+        "data/english-expansion-u3-6-batch-16.js",
+        "data/languages/english-u3-6-malay-translations-16.js",
+        "data/english-expansion-u3-6-batch-17.js",
+        "data/languages/english-u3-6-malay-translations-17.js"
       ],
-      "knownHeadwordCount": 1316,
-      "sourceComposition": "810 inline baseline records plus 506 expansion records; source count from Phase 0 audit"
+      "knownHeadwordCount": 2414,
+      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 954 U3.6 tranche records (25 each in tranches 01-09, 200 in tranche 10, 109 in tranche 11, 25 in tranche 12, 130 in tranche 13, 117 in tranche 14 and 148 in tranche 15). plus 82 morphology-led headwords in tranche 16. plus 59 morphology-led headwords in tranche 17."
     },
     "lessons": {
       "files": [
-        "data/languages/english-lessons.js"
+        "data/languages/english-lessons.js",
+        "data/english-lessons-expansion.js",
+        "data/english-lessons-u3-6-tranche-01.js",
+        "data/english-lessons-u3-6-tranche-02.js",
+        "data/english-lessons-u3-6-tranche-03.js",
+        "data/english-lessons-u3-6-tranche-04.js",
+        "data/english-lessons-u3-6-tranche-05.js",
+        "data/english-lessons-u3-6-tranche-06.js"
       ],
-      "permanentLessonCount": 20,
+      "permanentLessonCount": 72,
       "translationFile": "data/languages/english-lessons.js",
       "malaySupportTranslations": {
         "file": "data/languages/malay-lesson-translations.js",
@@ -42,19 +77,149 @@
           "summary",
           "explanation"
         ],
-        "practicePrompts": "source-language-pending"
+        "legacyDetailFile": "data/languages/english-lessons-ms-legacy-detail.js",
+        "legacyDetailLessonCount": 17,
+        "legacyDetailFields": [
+          "points",
+          "mistakes",
+          "breakdown"
+        ],
+        "practiceSupportFile": "data/languages/malay-learning-support-lessons.js",
+        "practicePrompts": "translated for all 17 baseline lessons",
+        "additionalExpansionFile": "data/languages/english-lessons-ms-expansion.js",
+        "additionalExpansionLessonCount": 3,
+        "examples": "English source-language examples are intentionally retained as target-language learning material",
+        "reviewStatus": "Machine-assisted Chinese and Malaysian Standard Malay drafts; independent human review pending",
+        "tranche01": {
+          "lessonCount": 4,
+          "fields": [
+            "topic",
+            "title",
+            "summary",
+            "explanation",
+            "points",
+            "examples",
+            "mistakes",
+            "practice prompts",
+            "practice options"
+          ],
+          "reviewStatus": "machine-assisted draft; human review pending"
+        },
+        "tranche02": {
+          "lessonCount": 4,
+          "fields": [
+            "topic",
+            "title",
+            "summary",
+            "explanation",
+            "points",
+            "examples",
+            "mistakes",
+            "practice prompts",
+            "practice options"
+          ],
+          "reviewStatus": "machine-assisted draft; human review pending"
+        },
+        "tranche03": {
+          "lessonCount": 4,
+          "fields": [
+            "topic",
+            "title",
+            "summary",
+            "explanation",
+            "points",
+            "examples",
+            "mistakes",
+            "practice prompts",
+            "practice options"
+          ],
+          "reviewStatus": "machine-assisted draft; human review pending"
+        },
+        "tranche05": {
+          "lessonCount": 15,
+          "fields": [
+            "topic",
+            "title",
+            "summary",
+            "explanation",
+            "points",
+            "examples",
+            "mistakes",
+            "practice prompts",
+            "practice options"
+          ],
+          "reviewStatus": "machine-assisted draft; human review pending"
+        }
+      },
+      "additionalTranslationFiles": [
+        "data/languages/english-lessons-ms-legacy-detail.js",
+        "data/languages/english-lessons-ms-expansion.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-01.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-02.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-03.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-04.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-05.js",
+        "data/languages/english-u3-6-lessons-ms-tranche-06.js"
+      ],
+      "tranche04": {
+        "lessonCount": 15,
+        "fields": [
+          "topic",
+          "title",
+          "summary",
+          "explanation",
+          "practice prompts",
+          "practice options"
+        ],
+        "reviewStatus": "machine-assisted draft; human review pending"
+      },
+      "tranche06": {
+        "lessonCount": 10,
+        "levelDistribution": {
+          "beginner": 2,
+          "intermediate": 3,
+          "advanced": 5
+        },
+        "fields": [
+          "topic",
+          "title",
+          "summary",
+          "explanation",
+          "points",
+          "examples",
+          "mistakes",
+          "practice prompts",
+          "practice options"
+        ],
+        "reviewStatus": "machine-assisted draft; human review pending"
       }
     },
     "dailyLearning": {
       "files": [
-        "daily-learning.js"
+        "daily-learning.js",
+        "data/english-daily-learning-u3-6-tranche-01.js",
+        "data/english-daily-learning-u3-6-tranche-02.js",
+        "data/english-daily-learning-u3-6-tranche-03.js",
+        "data/english-daily-learning-u3-6-tranche-04.js"
       ],
+      "translationFiles": [
+        "data/languages/english-daily-learning-ms-topics-applications.js",
+        "data/languages/english-daily-learning-ms-discovery.js"
+      ],
+      "translationReviewStatus": "Baseline English Daily Learning Malay support is machine-assisted and pending independent human review; U3.6 tranches 01-04 zh/ms drafts also require review.",
       "catalogueCounts": {
-        "dailyTopic": 28,
-        "dailyApplication": 25,
-        "dailyDiscovery": 93,
+        "dailyTopic": 56,
+        "dailyApplication": 50,
+        "dailyDiscovery": 186,
         "dailyRevision": "adaptive"
-      }
+      },
+      "expansionTarget": {
+        "dailyTopic": 56,
+        "dailyApplication": 50,
+        "dailyDiscovery": 186,
+        "dailyRevision": "adaptive"
+      },
+      "reviewStatus": "English tranches 01-04 machine-assisted zh/ms support drafts; human review pending"
     },
     "quiz": {
       "files": [
@@ -84,7 +249,9 @@
     }
   },
   "translationTargets": [
-    "zh"
+    "en",
+    "zh",
+    "ms"
   ],
   "notes": [
     "Dictionary search remains free and unlimited.",
