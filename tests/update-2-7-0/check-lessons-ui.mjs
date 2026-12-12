@@ -22,6 +22,7 @@ assert(html.includes('Explore words, discover meanings and examples, and build y
 assert(/\.dictionary-filter-pills,\s*#dictionaryFilterColumn\s*\{[^}]*display:flex!important;flex-flow:row nowrap!important/.test(html), "Dictionary filter pills must remain in one horizontal row.");
 assert(css.includes('#lessonsPage #dailyActivityGrid .daily-activity-tabs{') && css.includes('display:flex!important;flex-flow:row nowrap!important'));
 assert(daily.includes('data-allowance-display="numeric-only"'));
+assert(daily.includes("const DAILY_DISCOVERY_SCHEDULE_POOL_SIZE = 186"), "English Daily Discovery must retain the expanded 186-item rotation.");
 assert(!daily.includes('daily-activity-allowance-track'), "Daily allowance must be numeric only; no progress gauge markup.");
 
 const d0=html.indexOf('<section id="dailyLearningPage"'); const d1=html.indexOf("</section>",d0);
