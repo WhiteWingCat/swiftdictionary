@@ -27,6 +27,11 @@
     if(language==="ms")return relation;
     const value=String(relation||"").toLocaleLowerCase("ms-MY");
     if(value.includes("kata dasar"))return labels.base;
+    if(value.includes("kata adjektif")&&value.includes("kata nama"))return language==="en"?"Adjective / noun":"形容词 / 名词";
+    if(value.includes("pelaku"))return language==="en"?"Agent noun":"施事名词";
+    if(value.includes("proses"))return language==="en"?"Process noun":"过程名词";
+    if(value.includes("alat"))return language==="en"?"Instrument noun":"工具名词";
+    if(value.includes("hasil"))return language==="en"?"Result noun":"结果名词";
     if(value.includes("kata kerja"))return language==="en"?"Verb":"动词";
     if(value.includes("kata nama"))return language==="en"?"Noun":"名词";
     if(value.includes("kata adjektif"))return language==="en"?"Adjective":"形容词";
