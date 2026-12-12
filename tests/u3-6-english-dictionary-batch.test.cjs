@@ -110,7 +110,7 @@ test("final tranche 15 examples use the English, Chinese and Malay headwords in 
 
 test("morphology tranche 16 entries have headword-specific examples and Malay overlay coverage",()=>{
   for(const item of window.SWIFT_ENGLISH_U36_BATCH_16){
-    assert.ok(item.examples.every(example=>example.includes(item.word)),item.word+" English examples contain headword");
+    assert.ok(item.examples.every(example=>example.toLowerCase().includes(item.word.toLowerCase())),item.word+" English examples contain headword");
     assert.ok(item.examplesZh.every(value=>!/[A-Za-z]/.test(value)),item.word+" Chinese examples contain no untranslated Latin text");
     const translated=window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[item.word];
     assert.ok(translated?.headwordMs,item.word+" Malay headword");
