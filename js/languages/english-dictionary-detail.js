@@ -201,22 +201,28 @@
     const participle=join(irregular.participle||variants.participle||past.split(" ")[0]);
     const ing=join(irregular.ing||variants.ing||regularIng(head));
     const labels=FORM_LABELS[language]||FORM_LABELS.en;
-    return [
+    const forms=[
       [labels[0],base],
       [labels[1],third],
       [labels[2],past],
       [labels[3],participle],
-      [labels[4],ing],
-      [labels[5],"will "+base],
-      [labels[6],"will be "+ing]
+      [labels[4],ing]
     ];
+    if(!STATIVE_VERBS.has(head)){
+      forms.push([labels[5],"am/is/are "+ing]);
+      forms.push([labels[6],"was/were "+ing]);
+    }
+    forms.push([labels[7],"will "+base]);
+    if(!STATIVE_VERBS.has(head))forms.push([labels[8],"will be "+ing]);
+    return forms;
   }
 
   const FORM_LABELS = Object.freeze({
-    en:["Base form","Third-person singular","Past simple","Past participle","Present participle / gerund","Future simple construction","Future continuous construction"],
-    zh:["动词原形","第三人称单数","一般过去时","过去分词","现在分词 / 动名词","一般将来时结构","将来进行时结构"],
-    ms:["Kata dasar","Orang ketiga tunggal","Past simple","Past participle","Present participle / gerund","Binaan future simple","Binaan future continuous"]
+    en:["Base form","Third-person singular","Past simple","Past participle","Present participle / gerund","Present continuous construction","Past continuous construction","Future simple construction","Future continuous construction"],
+    zh:["动词原形","第三人称单数","一般过去时","过去分词","现在分词 / 动名词","现在进行时结构","过去进行时结构","一般将来时结构","将来进行时结构"],
+    ms:["Kata dasar","Orang ketiga tunggal","Past simple","Past participle","Present participle / gerund","Binaan present continuous","Binaan past continuous","Binaan future simple","Binaan future continuous"]
   });
+  const STATIVE_VERBS = new Set(["be","believe","belong","consist","contain","depend","deserve","doubt","hate","hear","know","like","love","matter","mean","need","own","prefer","realize","recognize","remember","resemble","seem","suppose","understand","want","wish"]);
   const RELATION_LABELS = Object.freeze({
     en:{base:"Base word",negative:"Negative form",opposite:"Opposite / reversal",noun:"Noun",adjective:"Adjective",adverb:"Adverb",verb:"Verb"},
     zh:{base:"基本词",negative:"否定形式",opposite:"相反或逆向形式",noun:"名词",adjective:"形容词",adverb:"副词",verb:"动词"},
