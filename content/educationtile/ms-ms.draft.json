@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "draft",
-  "content_version": "u33-et-ms-ms-0.1",
+  "content_version": "u37-et-ms-ms-0.2",
   "learning_language_code": "ms",
   "translation_language_code": "ms",
   "notes": "Native ms EducationTile pack for same-language ms→ms. Learning prompts, answers and explanations are in the learning language. Translation/support-language fields are intentionally null; no translated text is relabelled as same-language content. All items remain pending human review.",
@@ -3665,6 +3665,556 @@
         "pair": "ms→zh",
         "question_id": "et-ms-zh-b-a-004"
       }
+    },
+    {
+      "question_id": "et-ms-ms-u37-121",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "penjodoh bilangan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih frasa yang menggunakan penjodoh bilangan dengan betul untuk sekeping kertas.",
+      "prompt_translation": null,
+      "explanation_learning": "“Helai” digunakan untuk benda nipis dan leper seperti kertas.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "sehelai kertas",
+          "translation_text": null
+        },
+        {
+          "id": "b",
+          "learning_text": "seekor kertas",
+          "translation_text": null
+        },
+        {
+          "id": "c",
+          "learning_text": "sebatang kertas",
+          "translation_text": null
+        },
+        {
+          "id": "d",
+          "learning_text": "sebiji kertas",
+          "translation_text": null
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-ms-u37-122",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "kata sendi",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata sendi “di” boleh digunakan untuk menandakan lokasi.",
+      "prompt_translation": null,
+      "explanation_learning": "“Di” menandakan tempat, contohnya “di sekolah”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-ms-u37-123",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "kata hubung",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung “kerana” lazimnya memperkenalkan akibat, bukan sebab.",
+      "prompt_translation": null,
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi sesuatu tindakan atau keadaan.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-ms-u37-124",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "imbuhan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bentuk awalan meN- boleh berubah mengikut bunyi awal kata dasar.",
+      "prompt_translation": null,
+      "explanation_learning": "Awalan meN- mempunyai bentuk permukaan yang berubah mengikut bunyi awal kata dasar.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-ms-u37-125",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "nuansa penulisan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan “mungkin” menyatakan kepastian yang mutlak dalam penulisan analitis.",
+      "prompt_translation": null,
+      "explanation_learning": "“Mungkin” menandakan kemungkinan atau tahap kepastian yang terhad.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-ms-u37-126",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "penilaian sumber",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sumber primer boleh membantu mengesahkan kandungan dan tarikh pengumuman asal.",
+      "prompt_translation": null,
+      "explanation_learning": "Dokumen atau pengumuman asal ialah rujukan utama untuk menyemak maklumat tersebut.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-ms-u37-127",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "kosa kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan perkataan bagi minuman daripada buah: j_s",
+      "prompt_translation": null,
+      "explanation_learning": "“Jus” ialah minuman yang diperoleh daripada buah.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "jus"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-128",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "kegiatan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata kerja yang bermaksud bekerja di kebun: b_rk_bun",
+      "prompt_translation": null,
+      "explanation_learning": "“Berkebun” bermaksud melakukan kerja atau kegiatan di kebun.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "berkebun"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-129",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "kata kerja",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata kerja yang bermaksud menaiki bas: m_na_ki",
+      "prompt_translation": null,
+      "explanation_learning": "“Menaiki” digunakan untuk menyatakan perbuatan menaiki kenderaan.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menaiki"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-130",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "kata terbitan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata nama bagi proses yang berkaitan dengan kata dasar “ajar”: p_ng_j_ran",
+      "prompt_translation": null,
+      "explanation_learning": "“Pengajaran” menamakan proses atau kaedah mengajar.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pengajaran"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-131",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "kata nama abstrak",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata nama yang menamakan sifat berani: k_b_r_nian",
+      "prompt_translation": null,
+      "explanation_learning": "“Keberanian” ialah kata nama yang menamakan sifat atau keadaan berani.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keberanian"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-132",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "aktiviti harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Setiap pagi, saya {{blank}} sebelum pergi ke sekolah.",
+      "prompt_translation": null,
+      "explanation_learning": "“Bersarapan” ialah kegiatan makan pada waktu pagi.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bersarapan"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-133",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "aspek perbuatan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dia {{blank}} menyiapkan tugasan ketika saya tiba.",
+      "prompt_translation": null,
+      "explanation_learning": "“Sedang” menandakan tindakan yang masih berlangsung.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sedang"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-134",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "kata hubung",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kami tidak keluar {{blank}} hujan turun dengan lebat.",
+      "prompt_translation": null,
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi tindakan tidak keluar.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerana"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-135",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "penilaian data",
+      "answer_language_code": "ms",
+      "prompt_learning": "Data daripada dua kajian perlu dibandingkan berdasarkan {{blank}} yang setara.",
+      "prompt_translation": null,
+      "explanation_learning": "Kaedah yang setara membolehkan perbandingan dibuat dengan lebih adil.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kaedah"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-136",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "komunikasi rasmi",
+      "answer_language_code": "ms",
+      "prompt_learning": "Arahan rasmi perlu menyatakan tarikh akhir dan {{blank}} yang bertanggungjawab.",
+      "prompt_translation": null,
+      "explanation_learning": "Pihak yang bertanggungjawab perlu dikenal pasti dengan jelas.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pihak"
+      ]
+    },
+    {
+      "question_id": "et-ms-ms-u37-137",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "kosa kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata yang merujuk kepada tempat mendapatkan rawatan asas.",
+      "prompt_translation": null,
+      "explanation_learning": "Klinik menyediakan pemeriksaan dan rawatan kesihatan asas.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "klinik",
+          "translation_text": null
+        },
+        {
+          "id": "b",
+          "learning_text": "perpustakaan",
+          "translation_text": null
+        },
+        {
+          "id": "c",
+          "learning_text": "stesen",
+          "translation_text": null
+        },
+        {
+          "id": "d",
+          "learning_text": "pasar",
+          "translation_text": null
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-ms-u37-138",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "penjodoh bilangan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih frasa yang paling tepat untuk menyatakan dua orang guru.",
+      "prompt_translation": null,
+      "explanation_learning": "“Orang” ialah penjodoh bilangan yang digunakan untuk manusia.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "dua orang guru",
+          "translation_text": null
+        },
+        {
+          "id": "b",
+          "learning_text": "dua ekor guru",
+          "translation_text": null
+        },
+        {
+          "id": "c",
+          "learning_text": "dua helai guru",
+          "translation_text": null
+        },
+        {
+          "id": "d",
+          "learning_text": "dua batang guru",
+          "translation_text": null
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-ms-u37-139",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "kata adjektif",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata penguat yang sesuai untuk melengkapkan ayat “Cuaca hari ini ___ panas”.",
+      "prompt_translation": null,
+      "explanation_learning": "“Agak” menunjukkan darjah yang sederhana.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "agak",
+          "translation_text": null
+        },
+        {
+          "id": "b",
+          "learning_text": "kerana",
+          "translation_text": null
+        },
+        {
+          "id": "c",
+          "learning_text": "supaya",
+          "translation_text": null
+        },
+        {
+          "id": "d",
+          "learning_text": "semasa",
+          "translation_text": null
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-ms-u37-140",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "penyuntingan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang paling jelas dan tidak mengandungi rujukan kata ganti yang kabur.",
+      "prompt_translation": null,
+      "explanation_learning": "Pengulangan nama yang tepat menjelaskan siapa yang melakukan setiap tindakan.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Aina menyerahkan laporan itu kepada Farah selepas Aina menyemaknya.",
+          "translation_text": null
+        },
+        {
+          "id": "b",
+          "learning_text": "Aina menyerahkan laporan itu kepadanya selepas dia menyemaknya.",
+          "translation_text": null
+        },
+        {
+          "id": "c",
+          "learning_text": "Dia memberitahu dia bahawa dia telah lewat.",
+          "translation_text": null
+        },
+        {
+          "id": "d",
+          "learning_text": "Mereka memaklumkan mereka tentang keputusan mereka.",
+          "translation_text": null
+        }
+      ],
+      "correct_option_id": "a"
     }
   ]
 }
