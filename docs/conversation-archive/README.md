@@ -5,6 +5,8 @@
 
 - [U3.7 Malay Expansion scope clarification](2026-12-12-u3-7-scope-clarification.md) — narrows U3.7 to Malay Dictionary morphology/word-family expansion, Daily Learning expansion, Quiz question-bank expansion and Games question-bank expansion. Permanent Lessons expansion is explicitly excluded because the existing catalogue is already substantial.
 
+- The same scope record now requires a final post-content pass to refresh existing navigation prompts and achievement descriptions/content/criteria for the completed Malay additions, while preserving earned progress and validating course/translation switching.
+
 - [SwiftDictionary roadmap revision](2026-12-12-roadmap-revision.md) — records the owner's updated U3.7–U4.2 sequence, the new SwiftDictionary Application milestone, the shifted Japanese preparation milestone, Permanent Lessons unlock benefits, and the sentence-building Quiz add-on. Documentation-only; no application, database, deployment or Production changes.
 
 ## 2026-12-12 — U3.6 Phase 6.5 Word Family morpheme localization
