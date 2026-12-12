@@ -18,11 +18,12 @@ function readCuratedArray(name) {
   return vm.runInNewContext(`(${dailyScript.slice(open, end + 4)})`);
 }
 
-function readDailyDiscoveryVocabulary() {
+function readExpandedEnglishDailyLearning() {
   const core = readCuratedArray("dailyDiscoveryCoreVocabulary");
   const additions = readCuratedArray("dailyDiscoveryAdditionalWords");
-  const discoveryWindow = { SWIFT_DAILY_LEARNING_CONTENT: { en: {
-    topics:[], applications:[],
+  const contentWindow = { SWIFT_DAILY_LEARNING_CONTENT: { en: {
+    topics:readCuratedArray("dailyTopics"),
+    applications:readCuratedArray("dailyApplications"),
     discovery:[
       ...core,
       ...additions.map(([id,word,part,phonetic,definition,definitionZh,body,example1,example2,tip,tipZh]) => ({
@@ -38,15 +39,12 @@ function readDailyDiscoveryVocabulary() {
     "english-daily-learning-u3-6-tranche-04.js"
   ]) {
     const source = fs.readFileSync(path.join("data",file),"utf8");
-    vm.runInNewContext(source,{window:discoveryWindow},{filename:file});
+    vm.runInNewContext(source,{window:contentWindow},{filename:file});
   }
-  return discoveryWindow.SWIFT_DAILY_LEARNING_CONTENT.en.discovery;
+  const expanded=contentWindow.SWIFT_DAILY_LEARNING_CONTENT.en;
+  return {topics:expanded.topics,applications:expanded.applications,discoveries:expanded.discovery};
 }
-const curated = {
-  topics: readCuratedArray("dailyTopics"),
-  applications: readCuratedArray("dailyApplications"),
-  discoveries: readDailyDiscoveryVocabulary()
-};
+const curated = readExpandedEnglishDailyLearning();
 const materialStart = dailyScript.indexOf("  const dailyApplicationExamples = {");
 const materialEnd = dailyScript.indexOf("  const dailyDiscoveryCoreVocabulary = [",materialStart);
 if (materialStart < 0 || materialEnd < 0) throw new Error("Daily Application and Revision content materials could not be isolated.");
