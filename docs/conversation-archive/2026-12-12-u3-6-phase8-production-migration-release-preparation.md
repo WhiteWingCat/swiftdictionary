@@ -65,3 +65,17 @@ The Supabase migration action records applied migrations under server-generated 
 ## Deployment target clarification
 
 The successful workflow runs `48964013682` and `48964115169` are GitHub Actions' **GitHub Pages** build/deployment workflow (the job log names `Deploy to GitHub Pages`). They are not proof that Cloudflare Pages deployed. The Cloudflare build-routing guard did pass, but Cloudflare Pages Production deployment itself could not be independently verified with the available connected tools. README was corrected to state this accurately. Do not report Cloudflare Pages deployment as confirmed until its own deployment status or live production version is checked.
+
+## Final merge and Production release status
+
+- Exact application head: `68a8c0b648c65dc9d8e4bfce4a7a0cbfea3402c3`. All required exact-head checks passed: U3.6 Games/Flashcards, U3.5 Games hub/EducationTile/Flashcards, authenticated Quiz/Auth/RPC integration, U2.7 Chinese Dictionary, U2.9 English Dictionary, U3.5 Chinese Dictionary, ACL drift, EducationTile content, U3.6 Dictionary detail, U3.6 Dictionary/Lessons/Daily Learning, Quiz draft validation and Cloudflare routing guard.
+- PR #50 was marked ready and squash-merged to `main` at `009ee170e438ff038f212f181be99e50d9a19063`.
+- GitHub Actions' `pages build and deployment` workflow for the merge commit succeeded (`48964013682`), and the follow-up README release-summary commit `a5bfac81c3d98625961b76b3cb4f3bd23bf277a1` also had a successful GitHub Pages workflow (`48964115169`).
+- Important target distinction: those are GitHub Pages workflows, not Cloudflare Pages. The Cloudflare build-routing guard passed, but Cloudflare Pages Production deployment was not independently verified through available tools. The README has been corrected to say so.
+- The main branch was cleaned after finalization to remove the mistakenly copied MDR/plan/archive files; these records remain on this dedicated docs branch. The three cleanup commits only remove those docs from `main`.
+- No further Staging preview was created, per owner instruction.
+
+### Remaining operational follow-ups
+
+1. Reconcile Production Supabase migration history before the next CLI-based migration deployment: Supabase generated versions `20261212100708` and `20261212100712` for repository SQL filename prefixes `20261212034002` and `20261212034318`. Do not reapply either migration; use Supabase migration repair and verify Staging/Production history.
+2. Independently confirm Cloudflare Pages Production deployment via Cloudflare's own deployment status or the live production version. Do not treat the GitHub Pages workflow as Cloudflare evidence.
