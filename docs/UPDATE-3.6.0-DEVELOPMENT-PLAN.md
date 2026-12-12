@@ -398,3 +398,14 @@ See [Games expansion batch 03 archive](conversation-archive/2026-12-12-u3-6-game
 - Browser regression on application head `468979c2cb0b4662a93c7c6d38c0a029faffdf35` passed **84/84** selected Chromium tests, including both English Dictionary tests and Daily Discovery loader-order coverage. Final spelling-edge correction is on branch head `437d6d29c607280fed5b856b9841b0bc262c9362`; focused Node tests pass; exact-head disposable local Supabase integration [#48933365830](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48933365830) passed 15/15 database foundation steps and 46/46 Auth/RPC integration steps. The final exact-head Chromium job [#48933371549](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48933371549) was still running at this plan update.
 - Cloudflare Pages Staging preview for `437d6d2` deployed successfully: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev. No Staging/Production database writes, no `main` merge and no Production deployment.
 - See [the detailed 2026-12-12 follow-up archive](conversation-archive/2026-12-12-u3-6-english-dictionary-families-daily-learning-fix.md).
+
+
+## 2026-12-12 — Phase 6.5 morphology and Word Family consistency polish
+
+See [the morphology consistency polish archive](conversation-archive/2026-12-12-u3-6-phase6-5-morphology-consistency.md).
+
+- Corrected `singe` → `singeing` and `tinge` → `tingeing`, preserving the final `e` in these `-ing` forms.
+- Corrected inconsistent Word Family morphology descriptions for `waterproof`, `overcome`, `income`, `interface` and `resolve`; the latter is described as a historical Latin-root relationship rather than a modern `re-` + `solve` segmentation.
+- Fixed plural morpheme localization so Chinese/Malay no longer display malformed English plural endings (for example `后缀es` / `akhiranes`). Added unit and browser coverage.
+- Updated family-data and detail-script cache keys. Exact-head focused workflow [#48950994144](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950994144) passed at `bd70420635335a1ce9b9bdb923bdf158bebc40e7`: 5/5 Node tests and 3/3 Chromium tests.
+- No PR, main merge, Staging preview, connected Supabase operation/migration, database write or deployment. Phase 6.5 remains in progress; Phase 7 and Phase 8 have not started.
