@@ -64,6 +64,11 @@ test("English word-family morpheme labels localize with the selected support lan
   assert.equal(detail.localizedMorpheme("un- prefix + -ly suffix","en"),"un- prefix + -ly suffix");
   assert.equal(detail.localizedMorpheme("-less + -ly suffixes","zh"),"-less + -ly 后缀");
   assert.equal(detail.localizedMorpheme("-less + -ly suffixes","ms"),"-less + -ly akhiran");
+  assert.equal(detail.localizedMorpheme("historical -ure derivation from the same Latin root","zh"),"源自相同拉丁词根的历史 -ure 派生形式");
+  assert.equal(detail.localizedMorpheme("irregular related form (ablaut)","zh"),"不规则相关形式（元音交替）");
+  assert.equal(detail.localizedMorpheme("British English -ce / -se distinction","ms"),"perbezaan -ce / -se dalam Bahasa Inggeris British");
+  assert.equal(detail.localizedMorpheme("-er suffix / comparative form","zh"),"-er 后缀 / 比较级 形式");
+  assert.equal(detail.localizedMorpheme("irregular spelling change (-ise to -ice); uncountable noun","ms"),"perubahan ejaan tidak sekata (-ise kepada -ice); kata nama tidak boleh dikira");
 });
 
 test("English countable nouns show singular and plural forms",()=>{
