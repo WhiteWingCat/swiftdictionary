@@ -19,6 +19,9 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("take off")[1][1],"takes off");
   assert.equal(detail.verbForms("take off")[2][1],"took off");
   assert.equal(detail.verbForms("take off")[4][1],"taking off");
+  assert.deepEqual(Array.from(detail.verbForms("ice skate"),row=>Array.from(row)),[
+    ["Base form","ice skate"],["Third-person singular","ice skates"],["Past tense","ice skated"],["Past participle","ice skated"],["-ing form","ice skating"]
+  ]);
   assert.equal(detail.verbForms("travel")[4][1],"traveling (US) / travelling (UK)");
   assert.equal(detail.verbForms("stop")[2][1],"stopped");
   assert.equal(detail.verbForms("stop")[4][1],"stopping");
