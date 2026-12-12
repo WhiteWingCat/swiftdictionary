@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf35";
-  const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf9";
+  const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf10";
   let familyDataPromise = null;
   let stylePromise = null;
 
@@ -242,6 +242,14 @@
     if(/\bnoun\b/.test(p))return nounForms(word,courseCode,language);
     return null;
   }
+  const WORD_FORM_NOTES=Object.freeze({
+    en:"The -ing form can function as a present participle or a gerund. It does not, by itself, express future time.",
+    zh:"-ing 形式可用作现在分词或动名词；它本身并不表示将来时间。",
+    ms:"Bentuk -ing boleh berfungsi sebagai partisipel kini atau gerund (bentuk kata kerja yang digunakan sebagai kata nama). Bentuk ini sendiri tidak menyatakan masa hadapan."
+  });
+  function wordFormNote(language="en"){
+    return WORD_FORM_NOTES[language]||WORD_FORM_NOTES.en;
+  }
   const FORM_LABELS=Object.freeze({
     en:["Base form","Third-person singular","Past tense","Past participle","-ing form"],
     zh:["基本形式","第三人称单数","过去式","过去分词","-ing 形式"],
@@ -339,5 +347,5 @@
     section.querySelector("h3").textContent=translationLanguage==="zh"?"Word Family · 词族":translationLanguage==="ms"?"Word Family · Keluarga Kata":"Word Family";
     renderFamilies(host,section,item,entries,translationLanguage,onSelectWord);
   }
-  window.SwiftEnglishDictionaryDetail=Object.freeze({verbForms,nounForms,wordForms,render,renderFamilies});
+  window.SwiftEnglishDictionaryDetail=Object.freeze({verbForms,nounForms,wordForms,wordFormNote,render,renderFamilies});
 })();
