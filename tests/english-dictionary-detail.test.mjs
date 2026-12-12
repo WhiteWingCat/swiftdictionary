@@ -33,6 +33,8 @@ test("English verb forms distinguish -ing participles from future constructions"
   assert.equal(detail.verbForms("panic")[4][1],"panicking");
   assert.match(detail.verbForms("lie")[2][1],/lay.*lied/);
   assert.equal(detail.verbForms("admit","ms"),null);
+  assert.equal(detail.verbForms("admit","en","zh")[0][0],"动词原形");
+  assert.equal(detail.verbForms("admit","en","ms")[0][0],"Kata dasar");
 });
 
 test("curated English word families resolve to dictionary entries or complete family detail records",()=>{
