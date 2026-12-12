@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const base = read("daily-learning.js");
+const tranches = ["01","02","03","04"].map((n) => read(`data/english-daily-learning-u3-6-tranche-${n}.js`));
+const sql = read("supabase/migrations/20261212033612_u36_stage_english_catalog.sql");
+
+function extract(pattern, source) {
+  return [...source.matchAll(pattern)].map((match) => match[1]);
+}
+
+test("English Daily Discovery rotation contains 186 unique stable IDs", () => {
+  const coreStart = base.indexOf("const dailyDiscoveryCoreVocabulary");
+  const extraStart = base.indexOf("const dailyDiscoveryAdditionalWords");
+  const vocabStart = base.indexOf("const dailyDiscoveryVocabulary");
+  const original = [
+    ...extract(/id:"(discovery-[^"]+)"/g, base.slice(coreStart, extraStart)),
+    ...extract(/\["(discovery-[^"]+)"/g, base.slice(extraStart, vocabStart))
+  ];
+  const additions = tranches.flatMap((source) => extract(/"id"\s*:\s*"(discovery-[^"]+)"/g, source));
+  const all = [...original, ...additions];
+  assert.equal(original.length, 93);
+  assert.equal(additions.length, 93);
+  assert.equal(new Set(all).size, 186);
+  assert.match(base, /DAILY_DISCOVERY_SCHEDULE_POOL_SIZE\s*=\s*186/);
+});
+
+test("Staging migration and private approval RPC enforce the same 186-item pool", () => {
+  assert.match(sql, /rotation_order between 1 and 186/);
+  assert.match(sql, /v_discovery_pool_size<>186/);
+  assert.match(sql, /v_discovery_pool_size<>186 or pg_catalog\.mod\(v_discovery_pool_size,3\)<>0/);
+  assert.match(sql, /'daily_discovery'.*186/s);
+});
