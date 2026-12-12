@@ -166,3 +166,4 @@ This index lists the most recent development-session records. The Master Develop
 ## 2026-11-14
 
 Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retained in this directory. Use the repository history for the complete archive sequence.
+- [U3.6 English word-family audit and expansion batch 03](2026-12-12-u3-6-english-word-family-audit-expansion-batch-03.md) — adds 25 curated families and 53 links, reaching 187 families / 533 distinct words; final exact-head browser regression status is recorded in the archive.
