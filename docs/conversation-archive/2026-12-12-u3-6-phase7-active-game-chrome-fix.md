@@ -38,3 +38,13 @@ Latest application branch commit at this checkpoint: `4ad7ed35a4ce6ccca2af1f0162
 ## Merge-approval preparation
 
 Once the latest affected regressions pass, Phase 7 owner bug acceptance can be closed and the U3.6 change set can be prepared for merge approval. This does not authorize a Production migration, main merge or deployment. Those remain gated by explicit owner approval and the standing release checklist (including Production migration ordering, README and What's New updates).
+
+
+## Follow-up verification and test-harness corrections (2026-12-12)
+
+- Updated the Pages build script so it no longer rewrites the changed lazy runtimes back to stale cache versions: Flashcards `p58`, Games `p69`, Quiz `p8`, Lessons `p4`. The Cloudflare routing guard now distinguishes the source Lessons stylesheet version `p26` from the Pages-built version `p27`.
+- Refreshed the corresponding stale cache expectations in the Flashcards, account-deletion and Cloudflare guard tests. Updated the Daily Discovery test's migration reference to the actual already-applied Staging migration filename `20261212034002_u36_stage_english_catalog.sql`.
+- A first Games browser run timed out because its account-isolation test attempted to open the account menu during gameplay. This is now intentionally hidden by the feature. The test was adapted to call the mock Supabase auth sign-out API directly, then assert that the global header returns on sign-out and is hidden again when the owner's session resumes. This preserves the authentication-isolation coverage without exposing account controls during a game.
+- Cloudflare build-routing guard [#48960281535](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48960281535) passed. Quiz frontend/static validation has passed in the latest run; the exact-head local Auth/RPC browser job, Games/Flashcards Chromium regression and U3.6 Flashcards browser regression are still running at this checkpoint.
+- Draft PR [#50](https://github.com/WhiteWingCat/swiftdictionary/pull/50) was opened for review preparation only. It remains a draft; no merge, Production migration or deployment is authorized/performed.
+- Latest application branch head: `cbfcf1ca90103049850d536270f75d6476644540`. Phase 7 remains open until the latest affected browser regressions complete successfully.
