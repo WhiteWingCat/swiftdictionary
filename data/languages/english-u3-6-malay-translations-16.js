@@ -2,7 +2,7 @@
 (() => { window.SWIFT_DICTIONARY_MS_TRANSLATIONS ||= {schemaVersion:1,targetLanguage:"ms",status:"machine_assisted_draft",reviewerId:null,provenance:"U3.6 AI-assisted Malaysian Standard Malay translation draft; language review pending.",languages:{}}; const root=window.SWIFT_DICTIONARY_MS_TRANSLATIONS; root.languages ||= {}; root.languages.en ||= {}; Object.assign(root.languages.en,{
   "helpfulness": {
     "entryId": "u36.en.dictionary.helpfulness",
-    "headwordMs": "乐于助人的态度",
+    "headwordMs": "sikap suka membantu",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -21,7 +21,7 @@
   },
   "helpless": {
     "entryId": "u36.en.dictionary.helpless",
-    "headwordMs": "无助的",
+    "headwordMs": "tidak berdaya",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -40,7 +40,7 @@
   },
   "unhelpful": {
     "entryId": "u36.en.dictionary.unhelpful",
-    "headwordMs": "没有帮助的",
+    "headwordMs": "tidak membantu",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -59,7 +59,7 @@
   },
   "helplessness": {
     "entryId": "u36.en.dictionary.helplessness",
-    "headwordMs": "無助感",
+    "headwordMs": "rasa tidak berdaya",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -78,7 +78,7 @@
   },
   "unkind": {
     "entryId": "u36.en.dictionary.unkind",
-    "headwordMs": "不友善的",
+    "headwordMs": "tidak baik hati",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -97,7 +97,7 @@
   },
   "unkindness": {
     "entryId": "u36.en.dictionary.unkindness",
-    "headwordMs": "不友善的行为",
+    "headwordMs": "sikap tidak baik hati",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -116,7 +116,7 @@
   },
   "careless": {
     "entryId": "u36.en.dictionary.careless",
-    "headwordMs": "粗心的",
+    "headwordMs": "cuai",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -135,7 +135,7 @@
   },
   "carelessness": {
     "entryId": "u36.en.dictionary.carelessness",
-    "headwordMs": "粗心；疏忽",
+    "headwordMs": "kecuaian",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -154,7 +154,7 @@
   },
   "carelessly": {
     "entryId": "u36.en.dictionary.carelessly",
-    "headwordMs": "粗心地",
+    "headwordMs": "dengan cuai",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -173,7 +173,7 @@
   },
   "reusable": {
     "entryId": "u36.en.dictionary.reusable",
-    "headwordMs": "可重复使用的",
+    "headwordMs": "boleh digunakan semula",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -192,7 +192,7 @@
   },
   "reuse": {
     "entryId": "u36.en.dictionary.reuse",
-    "headwordMs": "重复使用",
+    "headwordMs": "guna semula",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -211,7 +211,7 @@
   },
   "unusable": {
     "entryId": "u36.en.dictionary.unusable",
-    "headwordMs": "无法使用的",
+    "headwordMs": "tidak boleh digunakan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -230,7 +230,7 @@
   },
   "usefulness": {
     "entryId": "u36.en.dictionary.usefulness",
-    "headwordMs": "实用性",
+    "headwordMs": "kegunaan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -249,7 +249,7 @@
   },
   "useless": {
     "entryId": "u36.en.dictionary.useless",
-    "headwordMs": "无用的",
+    "headwordMs": "tidak berguna",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -268,7 +268,7 @@
   },
   "readable": {
     "entryId": "u36.en.dictionary.readable",
-    "headwordMs": "易读的",
+    "headwordMs": "mudah dibaca",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -287,7 +287,7 @@
   },
   "readability": {
     "entryId": "u36.en.dictionary.readability",
-    "headwordMs": "可读性",
+    "headwordMs": "kebolehbacaan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -306,7 +306,7 @@
   },
   "unreadable": {
     "entryId": "u36.en.dictionary.unreadable",
-    "headwordMs": "难以阅读的",
+    "headwordMs": "sukar dibaca",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -325,7 +325,7 @@
   },
   "enjoyment": {
     "entryId": "u36.en.dictionary.enjoyment",
-    "headwordMs": "乐趣；享受",
+    "headwordMs": "keseronokan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -344,7 +344,7 @@
   },
   "enjoyable": {
     "entryId": "u36.en.dictionary.enjoyable",
-    "headwordMs": "令人愉快的",
+    "headwordMs": "menyeronokkan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -363,7 +363,7 @@
   },
   "affordability": {
     "entryId": "u36.en.dictionary.affordability",
-    "headwordMs": "可负担性",
+    "headwordMs": "kemampuan untuk membayar",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -382,7 +382,7 @@
   },
   "unaffordable": {
     "entryId": "u36.en.dictionary.unaffordable",
-    "headwordMs": "负担不起的",
+    "headwordMs": "tidak mampu dibayar",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -401,7 +401,7 @@
   },
   "washable": {
     "entryId": "u36.en.dictionary.washable",
-    "headwordMs": "可清洗的",
+    "headwordMs": "boleh dibasuh",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -420,7 +420,7 @@
   },
   "waterproof": {
     "entryId": "u36.en.dictionary.waterproof",
-    "headwordMs": "防水的",
+    "headwordMs": "kalis air",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -439,7 +439,7 @@
   },
   "predictable": {
     "entryId": "u36.en.dictionary.predictable",
-    "headwordMs": "可预测的",
+    "headwordMs": "boleh diramalkan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -458,7 +458,7 @@
   },
   "unpredictable": {
     "entryId": "u36.en.dictionary.unpredictable",
-    "headwordMs": "不可预测的",
+    "headwordMs": "tidak dapat diramalkan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -477,7 +477,7 @@
   },
   "predictability": {
     "entryId": "u36.en.dictionary.predictability",
-    "headwordMs": "可预测性",
+    "headwordMs": "kebolehramalan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -496,7 +496,7 @@
   },
   "dependence": {
     "entryId": "u36.en.dictionary.dependence",
-    "headwordMs": "依赖",
+    "headwordMs": "kebergantungan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -515,7 +515,7 @@
   },
   "dependent": {
     "entryId": "u36.en.dictionary.dependent",
-    "headwordMs": "依赖的；取决于",
+    "headwordMs": "bergantung",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -534,7 +534,7 @@
   },
   "independence": {
     "entryId": "u36.en.dictionary.independence",
-    "headwordMs": "独立",
+    "headwordMs": "kebebasan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -553,7 +553,7 @@
   },
   "independently": {
     "entryId": "u36.en.dictionary.independently",
-    "headwordMs": "独立地",
+    "headwordMs": "secara berdikari",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -572,7 +572,7 @@
   },
   "unreliable": {
     "entryId": "u36.en.dictionary.unreliable",
-    "headwordMs": "不可靠的",
+    "headwordMs": "tidak boleh dipercayai",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -591,7 +591,7 @@
   },
   "reliably": {
     "entryId": "u36.en.dictionary.reliably",
-    "headwordMs": "可靠地",
+    "headwordMs": "dengan konsisten",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -610,7 +610,7 @@
   },
   "unreliability": {
     "entryId": "u36.en.dictionary.unreliability",
-    "headwordMs": "不可靠性",
+    "headwordMs": "sifat tidak boleh dipercayai",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -629,7 +629,7 @@
   },
   "inaccessible": {
     "entryId": "u36.en.dictionary.inaccessible",
-    "headwordMs": "无法进入的；难以使用的",
+    "headwordMs": "tidak dapat diakses",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -648,7 +648,7 @@
   },
   "accessibility": {
     "entryId": "u36.en.dictionary.accessibility",
-    "headwordMs": "无障碍程度；易用性",
+    "headwordMs": "kebolehcapaian",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -667,7 +667,7 @@
   },
   "inaccessibility": {
     "entryId": "u36.en.dictionary.inaccessibility",
-    "headwordMs": "难以进入；无法使用的状态",
+    "headwordMs": "ketidakbolehcapaian",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -686,7 +686,7 @@
   },
   "availability": {
     "entryId": "u36.en.dictionary.availability",
-    "headwordMs": "可用性；供应情况",
+    "headwordMs": "ketersediaan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -705,7 +705,7 @@
   },
   "unavailable": {
     "entryId": "u36.en.dictionary.unavailable",
-    "headwordMs": "无法使用的；无法获得的",
+    "headwordMs": "tidak tersedia",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -724,7 +724,7 @@
   },
   "unavailability": {
     "entryId": "u36.en.dictionary.unavailability",
-    "headwordMs": "无法使用；无法获得",
+    "headwordMs": "ketidaktersediaan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -743,7 +743,7 @@
   },
   "hopeful": {
     "entryId": "u36.en.dictionary.hopeful",
-    "headwordMs": "充满希望的",
+    "headwordMs": "penuh harapan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -762,7 +762,7 @@
   },
   "hopeless": {
     "entryId": "u36.en.dictionary.hopeless",
-    "headwordMs": "毫无希望的",
+    "headwordMs": "tiada harapan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -781,7 +781,7 @@
   },
   "hopelessness": {
     "entryId": "u36.en.dictionary.hopelessness",
-    "headwordMs": "绝望感",
+    "headwordMs": "keputusasaan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -800,7 +800,7 @@
   },
   "meaningless": {
     "entryId": "u36.en.dictionary.meaningless",
-    "headwordMs": "没有意义的",
+    "headwordMs": "tidak bermakna",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -819,7 +819,7 @@
   },
   "meaningfully": {
     "entryId": "u36.en.dictionary.meaningfully",
-    "headwordMs": "有意义地",
+    "headwordMs": "secara bermakna",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -838,7 +838,7 @@
   },
   "meaninglessness": {
     "entryId": "u36.en.dictionary.meaninglessness",
-    "headwordMs": "无意义",
+    "headwordMs": "ketiadaan makna",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -857,7 +857,7 @@
   },
   "unsuccessful": {
     "entryId": "u36.en.dictionary.unsuccessful",
-    "headwordMs": "不成功的",
+    "headwordMs": "tidak berjaya",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -876,7 +876,7 @@
   },
   "unsuccessfully": {
     "entryId": "u36.en.dictionary.unsuccessfully",
-    "headwordMs": "未能成功地",
+    "headwordMs": "tanpa berjaya",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -895,7 +895,7 @@
   },
   "impossibility": {
     "entryId": "u36.en.dictionary.impossibility",
-    "headwordMs": "不可能；不可能的事",
+    "headwordMs": "kemustahilan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -914,7 +914,7 @@
   },
   "impossibly": {
     "entryId": "u36.en.dictionary.impossibly",
-    "headwordMs": "极其；难以置信地",
+    "headwordMs": "dengan cara yang mustahil",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -933,7 +933,7 @@
   },
   "uncomfortable": {
     "entryId": "u36.en.dictionary.uncomfortable",
-    "headwordMs": "不舒服的；不自在的",
+    "headwordMs": "tidak selesa",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -952,7 +952,7 @@
   },
   "discomfort": {
     "entryId": "u36.en.dictionary.discomfort",
-    "headwordMs": "不适；不自在",
+    "headwordMs": "ketidakselesaan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -971,7 +971,7 @@
   },
   "unfamiliar": {
     "entryId": "u36.en.dictionary.unfamiliar",
-    "headwordMs": "不熟悉的",
+    "headwordMs": "tidak biasa",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
@@ -990,7 +990,7 @@
   },
   "unfamiliarity": {
     "entryId": "u36.en.dictionary.unfamiliarity",
-    "headwordMs": "不熟悉",
+    "headwordMs": "ketidakbiasaan",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
