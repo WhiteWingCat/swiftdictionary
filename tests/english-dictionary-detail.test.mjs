@@ -38,7 +38,7 @@ test("curated English word families resolve to dictionary entries or complete fa
   const dictionaryWords=new Set();
   for(const source of sources){
     const text=fs.readFileSync(source,"utf8");
-    for(const match of text.matchAll(/"word"\\s*:\\s*"([^"]+)"/g))dictionaryWords.add(match[1].toLowerCase());
+    for(const match of text.matchAll(/"word"\s*:\s*"([^"]+)"/g))dictionaryWords.add(match[1].toLowerCase());
   }
   for(const family of families){
     assert.ok(family.members.length>=2,family.id);
