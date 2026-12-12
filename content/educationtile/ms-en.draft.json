@@ -3691,12 +3691,12 @@
       "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Seseorang berkata “Terima kasih” selepas anda membantunya. Apakah balasan yang paling sesuai?",
-      "prompt_translation": "Someone says “Terima kasih” after you help them. What is the most appropriate reply?",
-      "explanation_learning": "“Sama-sama” ialah balasan lazim untuk ucapan terima kasih.",
-      "explanation_translation": "“Sama-sama” is a conventional reply to thanks.",
+      "prompt_learning": "Apakah penanda masa yang paling sesuai untuk memulakan urutan kegiatan harian?",
+      "prompt_translation": "Which time marker is most suitable for beginning a sequence of daily activities?",
+      "explanation_learning": "“Mula-mula” memperkenalkan langkah atau kegiatan pertama dalam urutan.",
+      "explanation_translation": "“Mula-mula” introduces the first step or activity in a sequence.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-u37-k073",
+      "source_question_id": "quiz-ms-en-u37-k001",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3706,23 +3706,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Sama-sama",
-          "translation_text": "You're welcome"
+          "learning_text": "Mula-mula",
+          "translation_text": "First"
         },
         {
           "id": "b",
-          "learning_text": "Selamat tinggal",
-          "translation_text": "Goodbye"
+          "learning_text": "Walaupun",
+          "translation_text": "Although"
         },
         {
           "id": "c",
-          "learning_text": "Selamat malam",
-          "translation_text": "Good evening"
+          "learning_text": "Sebaliknya",
+          "translation_text": "On the contrary"
         },
         {
           "id": "d",
-          "learning_text": "Maafkan saya",
-          "translation_text": "Excuse me"
+          "learning_text": "Namun",
+          "translation_text": "However"
         }
       ],
       "correct_option_id": "a"
@@ -3734,12 +3734,12 @@
       "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Ayat manakah menyatakan tempat seseorang menetap sekarang?",
-      "prompt_translation": "Which sentence states where someone currently lives?",
-      "explanation_learning": "“Saya tinggal di …” menyatakan tempat seseorang menetap sekarang.",
-      "explanation_translation": "“Saya tinggal di …” states where a person currently lives.",
+      "prompt_learning": "Ayat manakah menerangkan rutin pagi dengan susunan masa yang jelas?",
+      "prompt_translation": "Which sentence describes a morning routine with a clear time sequence?",
+      "explanation_learning": "“Kemudian” menyusun kegiatan selepas tindakan pertama.",
+      "explanation_translation": "“Kemudian” places the next activity after the first action.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-u37-k074",
+      "source_question_id": "quiz-ms-en-u37-k002",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3749,23 +3749,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Saya tinggal di Kuching.",
-          "translation_text": "I live in Kuching."
+          "learning_text": "Saya bangun, kemudian bersarapan.",
+          "translation_text": "I wake up, then have breakfast."
         },
         {
           "id": "b",
-          "learning_text": "Saya berasal dari Kuching.",
-          "translation_text": "I come from Kuching."
+          "learning_text": "Saya kerana bangun bersarapan.",
+          "translation_text": "I because wake breakfast."
         },
         {
           "id": "c",
-          "learning_text": "Saya melawat Kuching.",
-          "translation_text": "I am visiting Kuching."
+          "learning_text": "Saya bersarapan tetapi sebelum bangun.",
+          "translation_text": "I have breakfast but before waking up."
         },
         {
           "id": "d",
-          "learning_text": "Saya menuju ke Kuching.",
-          "translation_text": "I am heading to Kuching."
+          "learning_text": "Saya bangun walaupun tidur semalam.",
+          "translation_text": "I wake up although slept last night."
         }
       ],
       "correct_option_id": "a"
@@ -3777,12 +3777,12 @@
       "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
-      "prompt_translation": "In “Murid itu membaca buku”, which phrase is the subject?",
-      "explanation_learning": "“Murid itu” ialah perkara yang diperkatakan, maka frasa itu subjek.",
-      "explanation_translation": "“Murid itu” is what the sentence is about, so it is the subject.",
+      "prompt_learning": "Bagaimanakah waktu 7.30 pagi disebut dengan tepat?",
+      "prompt_translation": "How is 7:30 a.m. expressed accurately in Malay?",
+      "explanation_learning": "“Setengah” menunjukkan tiga puluh minit selepas jam yang disebut.",
+      "explanation_translation": "“Setengah” indicates thirty minutes past the stated hour.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-u37-k075",
+      "source_question_id": "quiz-ms-en-u37-k003",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3792,23 +3792,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Murid itu",
-          "translation_text": "That pupil"
+          "learning_text": "Pukul tujuh setengah pagi",
+          "translation_text": "Half past seven in the morning"
         },
         {
           "id": "b",
-          "learning_text": "membaca",
-          "translation_text": "reads"
+          "learning_text": "Pukul tujuh suku pagi",
+          "translation_text": "Quarter past seven in the morning"
         },
         {
           "id": "c",
-          "learning_text": "buku",
-          "translation_text": "book"
+          "learning_text": "Pukul lapan setengah pagi",
+          "translation_text": "Half past eight in the morning"
         },
         {
           "id": "d",
-          "learning_text": "membaca buku",
-          "translation_text": "reads a book"
+          "learning_text": "Pukul enam setengah pagi",
+          "translation_text": "Half past six in the morning"
         }
       ],
       "correct_option_id": "a"
@@ -3817,15 +3817,15 @@
       "question_id": "et-ms-en-u37-140",
       "revision": 1,
       "question_type": "Q",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “baca”.",
-      "prompt_translation": "Choose the correctly formed meN- verb derived from “baca” (read).",
-      "explanation_learning": "Kata dasar “baca” menerima bentuk awalan meN- menjadi “membaca”.",
-      "explanation_translation": "The root “baca” takes the meN- prefix as “membaca”.",
+      "prompt_learning": "Ayat manakah menyatakan hari dan tarikh dengan jelas?",
+      "prompt_translation": "Which sentence clearly states the day and date?",
+      "explanation_learning": "Hari dan tarikh dinyatakan secara khusus supaya masa acara tidak mengelirukan.",
+      "explanation_translation": "A specific weekday and date make the event time clear.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-u37-k076",
+      "source_question_id": "quiz-ms-en-u37-k004",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3835,23 +3835,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "membaca",
-          "translation_text": "to read"
+          "learning_text": "Mesyuarat diadakan pada hari Isnin, 12 Disember.",
+          "translation_text": "The meeting is held on Monday, 12 December."
         },
         {
           "id": "b",
-          "learning_text": "menbaca",
-          "translation_text": "non-standard: missing nasal assimilation"
+          "learning_text": "Mesyuarat itu sangat penting.",
+          "translation_text": "The meeting is very important."
         },
         {
           "id": "c",
-          "learning_text": "mengbaca",
-          "translation_text": "non-standard: incorrect nasal allomorph"
+          "learning_text": "Mesyuarat itu di dalam bilik.",
+          "translation_text": "The meeting is in the room."
         },
         {
           "id": "d",
-          "learning_text": "mebaca",
-          "translation_text": "non-standard: nasal prefix omitted"
+          "learning_text": "Mesyuarat itu berlangsung dengan cepat.",
+          "translation_text": "The meeting took place quickly."
         }
       ],
       "correct_option_id": "a"
