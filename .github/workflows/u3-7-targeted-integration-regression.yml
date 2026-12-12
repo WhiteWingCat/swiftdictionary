@@ -47,6 +47,10 @@ on:
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
       - "tests/browser/update-2-5-0-flashcards.spec.js"
 
+concurrency:
+  group: u3-7-browser-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
