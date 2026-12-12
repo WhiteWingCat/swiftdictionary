@@ -617,6 +617,7 @@
     return mount;
   }
   function render(){
+    document.body.classList.toggle("flashcards-active-game",!!state.game);
     const mount=shell();style();
     if(!state.game){const adapter=adapterFor(course);const modes=adapter?.flashcardModes||[];if(!modes.includes(state.mode)){if(state.mode==="mixed"&&modes.includes("translation"))state.mode="translation";else if(state.mode==="translation"&&modes.includes("mixed"))state.mode="mixed";else state.mode=modes.includes("mixed")?"mixed":modes[0]||"word";}if(!adapter?.flashcardCardSets?.includes(state.cardSet))state.cardSet="all";}
     if(!currentUser){mount.innerHTML=`<div class="flash-home"><section class="flash-banner"><div class="flash-banner-copy"><h2>${uiText("Flashcards","闪卡")}</h2><p>${uiText("Choose a recall mode and a 60- or 120-second challenge. Memory and answer windows adapt to your difficulty, with a consistent two-second transition between rounds.","选择回忆模式和 60 秒或 120 秒挑战。记忆与答题时间会根据难度调整，每轮之间固定间隔两秒。")}</p></div></section><section class="flash-section learning-auth-card"><h2>${uiText("Sign in to use Flashcards","登录以使用闪卡")}</h2><p class="flash-muted">${uiText("Your learning progress is saved securely to your account.","你的学习进度会安全地保存到帐户中。")}</p><button class="flash-primary learning-auth-button" data-action="signin">${uiText("Sign in","登录")}</button></section></div>`;return;}
