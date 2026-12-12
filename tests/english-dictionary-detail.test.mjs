@@ -52,6 +52,14 @@ test("English -ing form explanation is accurate and localized",()=>{
   assert.equal(detail.wordFormNote("unknown"),detail.wordFormNote("en"));
 });
 
+test("English word-family morpheme labels localize with the selected support language",()=>{
+  assert.equal(detail.localizedMorpheme("un- prefix + -ly suffix","zh"),"un- 前缀 + -ly 后缀");
+  assert.equal(detail.localizedMorpheme("un- prefix + -ly suffix","ms"),"un- awalan + -ly akhiran");
+  assert.equal(detail.localizedMorpheme("class + room compound","zh"),"class + room 复合词");
+  assert.equal(detail.localizedMorpheme("historical derivation from the same Latin root","ms"),"terbitan sejarah daripada akar Latin yang sama");
+  assert.equal(detail.localizedMorpheme("un- prefix + -ly suffix","en"),"un- prefix + -ly suffix");
+});
+
 test("English countable nouns show singular and plural forms",()=>{
   assert.deepEqual(Array.from(detail.nounForms("child"),row=>Array.from(row)),[["Singular","child"],["Plural","children"]]);
   assert.equal(detail.nounForms("analysis")[1][1],"analyses");
