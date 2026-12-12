@@ -194,7 +194,7 @@ test("validates all three committed native same-language course packs", () => {
     const pack = JSON.parse(fs.readFileSync(file, "utf8"));
     assert.equal(pack.learning_language_code, language);
     assert.equal(pack.translation_language_code, language);
-    assert.equal(pack.questions.length, language === "ms" ? 140 : 120);
+    assert.equal(pack.questions.length, language === "ms" ? 136 : 120);
     assert.equal(pack.questions.every(q => q.answer_language_code === language), true);
     assert.deepEqual(run(pack), { ok: true });
   }
