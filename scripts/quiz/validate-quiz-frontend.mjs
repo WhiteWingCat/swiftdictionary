@@ -37,7 +37,7 @@ for (const selector of ["#quizPage .quiz-question-card", "#quizPage .quiz-diffic
 for (const obsoleteSelector of [".quiz-home-hero", ".quiz-home-kicker", ".quiz-home-benefits", ".quiz-page-heading", ".quiz-overview-grid", ".quiz-history-row", ".quiz-history-score{", ".quiz-results-score", ".quiz-session-card"]) {
   if (quizCss.includes(obsoleteSelector)) throw new Error("Obsolete Quiz UI styling must be removed: " + obsoleteSelector);
 }
-if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p4") || !featureLoader.includes("quiz.js?v=3.4.0-p7")) {
+if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p4") || !featureLoader.includes("quiz.js?v=3.4.0-p8")) {
   throw new Error("Quiz UI styles and runtime must be loaded on demand with current cache versions.");
 }
 if (!quiz.includes("quiz-review-question-meta") || !quiz.includes("quiz-review-answer-card") || !quizCss.includes("#quizPage .quiz-review-question-meta") || !quizCss.includes("#quizPage .quiz-review-answer-card.is-correct") || quiz.includes("quiz-review-question-head") || quiz.includes("quiz-review-option")) {
