@@ -41,6 +41,12 @@ on:
       - "tests/browser/u3-2-feature-loading.spec.js"
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "tests/browser/u3-6-phase6-performance.spec.js"
+      - "js/languages/english-dictionary-detail.js"
+      - "data/english-word-families-u3-6.js"
+      - "data/english-dictionary-detail.css"
+      - "tests/english-dictionary-detail.test.mjs"
+      - "tests/browser/u2-9-0-english-expansion.spec.js"
+      - "index.html"
       - "playwright.config.js"
       - "tests/u3-6-daily-discovery-pool.test.mjs"
       - "tests/educationtile-english-no-repeat-contract.test.mjs"
@@ -93,6 +99,7 @@ jobs:
           node --check js/core/content-loader.js
           node --check data/languages/english-daily-learning-ms-discovery.js
           node --check js/core/feature-loader.js
+          node --check js/languages/english-dictionary-detail.js
           node --check scripts/flashcards/validate-english-u3-6-phrases.mjs
           node --check scripts/educationtile/audit-english-u3-6.mjs
           node --check scripts/quiz/validate-english-u3-6-expansion.mjs
@@ -103,7 +110,7 @@ jobs:
       - name: Audit approved English EducationTile banks and variant drafts
         run: node scripts/educationtile/audit-english-u3-6.mjs
       - name: Run focused U3.6 Games content tests
-        run: node --test tests/u3-6-daily-discovery-pool.test.mjs tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/educationtile-english-no-repeat-contract.test.mjs tests/quiz/english-u3-6-expansion.test.mjs
+        run: node --test tests/u3-6-daily-discovery-pool.test.mjs tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/educationtile-english-no-repeat-contract.test.mjs tests/quiz/english-u3-6-expansion.test.mjs tests/english-dictionary-detail.test.mjs
       - name: Install Playwright test runner
         run: |
           npm init -y
@@ -111,4 +118,4 @@ jobs:
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Run Flashcards browser regression
-        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js tests/browser/u3-3-games-hub.spec.js tests/browser/u3-5-phase7-accessibility.spec.js tests/browser/u3-5-phase7-axe.spec.js tests/browser/u3-5-phase7-candidate-responsive.spec.js tests/browser/u3-2-feature-loading.spec.js tests/browser/u3-4-quiz-design.spec.js tests/browser/u3-6-phase6-performance.spec.js --grep "Flashcards|Flashcard|Games hub|EducationTile|cold Dictionary load|page loading surface|page loading overlay|inactive feature runtimes|Daily Discovery|direct Quiz|direct Lessons|direct Games|Quiz difficulty navigation|Quiz answer cards|Shared page banners|cold and warm Games feature loads|mobile cold and warm Games loads" --grep-invert "Dictionary filter panel expands below the search row and toggles closed|Lessons and Quiz share the new banner presentation and retain help controls"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js tests/browser/u3-3-games-hub.spec.js tests/browser/u3-5-phase7-accessibility.spec.js tests/browser/u3-5-phase7-axe.spec.js tests/browser/u3-5-phase7-candidate-responsive.spec.js tests/browser/u3-2-feature-loading.spec.js tests/browser/u3-4-quiz-design.spec.js tests/browser/u3-6-phase6-performance.spec.js tests/browser/u2-9-0-english-expansion.spec.js --grep "Flashcards|Flashcard|Games hub|EducationTile|cold Dictionary load|page loading surface|page loading overlay|inactive feature runtimes|Daily Discovery|direct Quiz|direct Lessons|direct Games|Quiz difficulty navigation|Quiz answer cards|Shared page banners|cold and warm Games feature loads|mobile cold and warm Games loads|English Dictionary shows the correct -ing form and future constructions|English Dictionary word families open full related-word details" --grep-invert "Dictionary filter panel expands below the search row and toggles closed|Lessons and Quiz share the new banner presentation and retain help controls"
