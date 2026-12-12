@@ -14,6 +14,9 @@ on:
       - "index.html"
       - "supabase/migrations/20261212100000_u37_malay_daily_learning_tranche_01.sql"
       - "supabase/migrations/20261212110000_u37_malay_daily_learning_tranche_02.sql"
+      - "content/quiz/questions.ms-en.u3-7.draft.json"
+      - "content/quiz/questions.ms-zh.u3-7.draft.json"
+      - "scripts/quiz/validate-malay-u3-7-question-batch.mjs"
       - "content/quiz/questions.ms-en.draft.json"
       - "content/quiz/questions.ms-zh.draft.json"
       - "content/quiz/curriculum-map.ms.json"
@@ -60,6 +63,7 @@ jobs:
         run: |
           node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/malay-daily-learning-u3-7.test.mjs
           node scripts/quiz/validate-malay-question-bank.mjs
+          node scripts/quiz/validate-malay-u3-7-question-batch.mjs
           node --test tests/educationtile-content-validator.test.mjs
           node scripts/educationtile/validate-content.mjs content/educationtile/ms-en.draft.json
           node scripts/educationtile/validate-content.mjs content/educationtile/ms-ms.draft.json
