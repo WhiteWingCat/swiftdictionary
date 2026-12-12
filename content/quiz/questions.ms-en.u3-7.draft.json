@@ -2340,7 +2340,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "orang",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "orang"
+      ],
       "explanation_learning": "“Orang” ialah penjodoh bilangan yang digunakan untuk manusia.",
       "explanation_translation": "“Orang” is the classifier used for people.",
       "learning_objective_id": "u37-classifier-category",
@@ -2382,7 +2384,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "pengajaran",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "pengajaran"
+      ],
       "explanation_learning": "“Pengajaran” merujuk kepada proses atau kandungan mengajar.",
       "explanation_translation": "“Pengajaran” refers to the process or content of teaching.",
       "learning_objective_id": "u37-derived-word-function",
@@ -2402,7 +2406,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "topik",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "topik"
+      ],
       "explanation_learning": "Ayat topik menyatakan perkara utama yang akan dihuraikan.",
       "explanation_translation": "A topic sentence states the main point that will be developed.",
       "learning_objective_id": "u37-topic-sentence-function",
@@ -2422,7 +2428,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "predikat",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "predikat"
+      ],
       "explanation_learning": "Subjek diikuti predikat dalam susunan asas ayat penyata.",
       "explanation_translation": "The predicate follows the subject in the basic declarative order.",
       "learning_objective_id": "u37-basic-svo-order",
@@ -3510,7 +3518,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "struktur",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "struktur"
+      ],
       "explanation_learning": "Tujuan dan struktur perlu jelas sebelum kesalahan kecil dibetulkan.",
       "explanation_translation": "Purpose and structure should be clear before minor errors are corrected.",
       "learning_objective_id": "u37-editing-content-first",
@@ -3530,7 +3540,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "masalah",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "masalah"
+      ],
       "explanation_learning": "Pernyataan masalah menerangkan isu yang menjadi asas cadangan.",
       "explanation_translation": "The problem statement explains the issue on which the proposal is based.",
       "learning_objective_id": "u37-proposal-problem-statement",
@@ -3550,7 +3562,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "pemerhatian",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "pemerhatian"
+      ],
       "explanation_learning": "Tempoh pemerhatian membantu pembaca memahami bila data dikumpulkan.",
       "explanation_translation": "The observation period helps readers understand when the data was collected.",
       "learning_objective_id": "u37-data-context-limits",
@@ -3636,7 +3650,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "bukti",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "bukti"
+      ],
       "explanation_learning": "Bukti daripada sumber yang berbeza digunakan untuk membina kesimpulan yang lebih menyeluruh.",
       "explanation_translation": "Evidence from different sources is used to build a fuller conclusion.",
       "learning_objective_id": "u37-evidence-synthesis",
@@ -3656,7 +3672,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "kelengkapan",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "kelengkapan"
+      ],
       "explanation_learning": "Hujah perlu lengkap dan disokong sebelum dokumen dimuktamadkan.",
       "explanation_translation": "An argument should be complete and supported before the document is finalised.",
       "learning_objective_id": "u37-content-revision",
