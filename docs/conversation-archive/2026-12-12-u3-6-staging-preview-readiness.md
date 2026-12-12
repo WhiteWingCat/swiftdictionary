@@ -3,9 +3,9 @@
 ## Scope and application branch
 
 - Application branch: `u3.6-phase6-games-expansion`.
-- Latest preview deployment commit: `1f1edb93e47923988c64f877b0d9c54bc584f7e8` (branch head later advanced with CI-only workflow edits).
+- Latest preview deployment commit: `eb57bd3938e61e7f354c198ecdb016178011706d` (branch head later advanced with CI-only workflow edits).
 - The branch includes U3.6 English Dictionary, permanent Lessons, Daily Learning, Quiz authoring, Flashcards and EducationTile work integrated for the preview.
-- Cloudflare Pages check run `150480085274` reported **Deployed successfully** for commit `1f1edb9`.
+- Cloudflare Pages check run `150481709308` reported **Deploy successful** for commit `eb57bd3`.
 - Branch preview: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev/
 - The existing `build.sh` pins all non-main Cloudflare Pages builds to the SwiftDictionary Indie Staging Supabase project `ivatvkfrtifgfheeaelj`. No Production Pages build or Production database operation was performed.
 
@@ -41,9 +41,10 @@ Rollback order is second migration first, then the catalogue migration. These sc
 
 - U3.6 Games content validation had already passed on the preceding exact feature integration head. It includes Flashcards phrase validation, Quiz draft validation, EducationTile bank/variant audit and focused Node tests.
 - Added `tests/u3-6-daily-discovery-pool.test.mjs` to assert 186 unique English Discovery IDs and alignment between the client pool and SQL RPC.
-- Bumped Daily Learning runtime and content-asset cache keys (`daily-learning.js` p18, English tranche 01 dl5, Malay Discovery translations dlms3) in both the feature loader and Cloudflare build rewrite so the preview cannot reuse pre-U3.6 cached assets.
+- Bumped Daily Learning runtime and content-asset cache keys (`daily-learning.js` p18, English tranche 01 dl5, Malay Discovery translations dlms5) in both the feature loader and Cloudflare build rewrite so the preview cannot reuse pre-U3.6 cached assets.
+- Restored six baseline Malay Discovery translation keys that had been temporarily renamed during duplicate-ID cleanup. The 93 original English Discovery words now have 93 Malay overlay keys; the 93 new tranche words carry inline Malay definition/body/example/tip/part translations. Added static coverage tests for both sets.
 - Added `supabase/tests/u36_english_catalog.sql` and wired both U3.6 Staging migrations into the disposable local Supabase CI workflow. Assertions cover English 72/56/50/186, preservation of Chinese/Malay 93-item pools and RPC grants.
-- First local Supabase CI attempt exposed an incomplete disposable baseline: the U2.7 legacy regression correctly rejected Chinese Daily Learning content when the Chinese 93-word Discovery seed was applied too early. The workflow now applies that seed only after the U2.7 regression, then checks all three language pools. A fresh exact-head CI run is pending.
+- Local Supabase migration and authenticated RPC SQL assertions passed in the disposable database, including first-slot approval for English 186, Chinese 93 and Malay 93. The earlier browser suite failure was traced to a malformed separator in the restored Malay translation overlay; this was corrected, cache-busted, and a fresh exact-head run is pending. The Chinese 93-word Discovery seed is applied only after the legacy U2.7 no-Daily-Learning regression.
 - The exact-head Games content workflow passed focused Node tests and is running the Flashcards Chromium regression. Do not mark that browser check passed until the run concludes.
 - Full visual/device acceptance against the deployed Pages preview remains owner testing. A successful Pages deployment is not equivalent to manual acceptance.
 
