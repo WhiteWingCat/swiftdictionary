@@ -23,7 +23,7 @@ const packs={en:json("content/quiz/questions.ms-en.u3-7.draft.json"),zh:json("co
 const old=json("content/quiz/questions.ms-en.draft.json");
 for(const [lang,p] of Object.entries(packs)){
  const qs=p.questions||[],knowledge=qs.filter(q=>q.question_type==="knowledge"),fill=qs.filter(q=>q.question_type==="fill_blank");
- if(p.status!=="draft"||p.staging_release?.status!=="not_authorized"||p.staging_release?.production_release!==false)fail[lang+": release gate must remain closed."];
+ if(p.status!=="draft"||p.editorial_status!=="draft"||p.staging_release?.status!=="not_authorized"||p.staging_release?.production_release!==false)fail.push(lang+": release gate must remain closed.");
  if(p.learning_language_code!=="ms"||p.translation_language_code!==lang||qs.length!==114||knowledge.length!==72||fill.length!==42)fail[lang+": pack metadata or inventory count mismatch."];
  const counts=(items)=>["beginner","intermediate","advanced"].map(d=>items.filter(q=>q.difficulty===d).length).join("/");
  if(counts(knowledge)!=="24/24/24"||counts(fill)!=="18/12/12")fail[lang+": difficulty distribution mismatch."];
@@ -45,7 +45,7 @@ for(const [lang,p] of Object.entries(packs)){
    }
    const key=norm(q.prompt_learning);if(prompts.has(key))fail.push(q.question_id+": duplicate Malay prompt.");prompts.add(key);
   }else if(q.question_type==="fill_blank"){
-   if(q.options!==null||q.correct_option_id!==null||!q.expected_answer?.trim()||!Array.isArray(q.accepted_alternatives)||q.accepted_alternatives.length>12)fail.push(q.question_id+": invalid typed-answer structure.");
+   if(q.options!==null||q.correct_option_id!==null||!q.expected_answer?.trim()||!Array.isArray(q.accepted_alternatives)||q.accepted_alternatives.length>12||Array.from(q.expected_answer||"").length>128)fail.push(q.question_id+": invalid typed-answer structure.");
    if((q.prompt_learning.match(/\{\{blank\}\}/g)||[]).length!==1||(q.prompt_translation.match(/\{\{blank\}\}/g)||[]).length!==1)fail.push(q.question_id+": typed prompt must contain one blank.");
    if(q.difficulty==="beginner"&&!q.prompt_learning.startsWith("Tulis keseluruhan ayat bahasa Melayu:"))fail.push(q.question_id+": Beginner typed prompt must request a complete Malay sentence.");
    const key=norm(q.expected_answer);if(answers.has(key))fail.push(q.question_id+": duplicate typed expected answer.");answers.add(key);
@@ -65,6 +65,7 @@ const oldCovered=new Set(old.questions.map(q=>q.source_lesson_id));
 const missing=[...lessonIds].filter(id=>!oldCovered.has(id));
 const newKnowledge=new Set(packs.en.questions.filter(q=>q.question_type==="knowledge").map(q=>q.source_lesson_id));
 if(missing.length!==36||newKnowledge.size!==36||missing.some(id=>!newKnowledge.has(id)))fail.push("New knowledge questions must cover the 36 lessons missing from the existing bank.");
+for(const id of newKnowledge)if(packs.en.questions.filter(q=>q.question_type==="knowledge"&&q.source_lesson_id===id).length!==2)fail.push(id+": expected exactly two new knowledge questions.");
 const extra=["ms-b-family-and-people","ms-b-food-and-drink","ms-b-hobbies-and-free-time","ms-b-home-and-household","ms-b-places-and-directions","ms-b-shopping-and-prices"];
 const fillLessons=new Set(packs.en.questions.filter(q=>q.question_type==="fill_blank").map(q=>q.source_lesson_id));
 if(fillLessons.size!==42||[...missing,...extra].some(id=>!fillLessons.has(id)))fail.push("Typed questions must cover the 36 new lessons and six additional Beginner lessons.");
