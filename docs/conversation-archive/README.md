@@ -574,4 +574,4 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 ## 2026-12-12 — U3.6 Phase 6.5 morphology and Word Family consistency polish
 
-- [U3.6 Phase 6.5 morphology and Word Family consistency polish](2026-12-12-u3-6-phase6-5-morphology-consistency.md) — records corrected `singeing` / `tingeing`, US/UK `aging` / `ageing` and `queuing` / `queueing` forms, clarified historical/compound/prefix morphology labels, localization audit across 159 morpheme labels, cache refresh and exact-head 5/5 Node + 3/3 Chromium regression. No main merge, Staging/Production or connected database changes.
+- [U3.6 Phase 6.5 morphology and Word Family consistency polish](2026-12-12-u3-6-phase6-5-morphology-consistency.md) — records corrected `singeing` / `tingeing`, US/UK `aging` / `ageing` and `queuing` / `queueing`, added compound irregular verb inflections, clarified historical/compound/prefix morphology labels, localization audit across 159 morpheme labels, cache refresh and exact-head 5/5 Node + 3/3 Chromium regression. No main merge, Staging/Production or connected database changes.
