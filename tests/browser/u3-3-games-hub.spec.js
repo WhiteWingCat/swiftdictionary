@@ -1093,9 +1093,13 @@ test("Signing out clears EducationTile client state and the owner can resume wit
   await startEducationTile(page);
   await expect(page.locator(".educationtile-board")).toBeVisible();
 
-  await page.locator("#accountButton").click();
-  await page.locator("#menuSignOut").click();
+  await expect(page.locator("body > header")).toBeHidden();
+  // The global account menu is intentionally unavailable during gameplay.
+  // Drive the mock auth event directly so this test still verifies that a
+  // sign-out clears the active session without reopening global navigation.
+  await page.evaluate(()=>window.__swiftDictionaryMock.setActiveUser(null));
   await expect(page.locator("#gamesHub")).toContainText("Sign in to play Games");
+  await expect(page.locator("body > header")).toBeVisible();
   await expect(page.locator(".educationtile-board")).toHaveCount(0);
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock.activeUser())).toBe(null);
 
@@ -1106,6 +1110,7 @@ test("Signing out clears EducationTile client state and the owner can resume wit
 
   await page.evaluate(()=>window.__swiftDictionaryMock.setActiveUser("mock-user-a"));
   await expect(page.locator(".educationtile-board")).toBeVisible();
+  await expect(page.locator("body > header")).toBeHidden();
 });
 
 
