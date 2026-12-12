@@ -34,6 +34,9 @@ on:
       - "tests/flashcard-malay-support-coverage.test.mjs"
       - "tests/malay-word-families-u3-7.test.mjs"
       - "tests/malay-daily-learning-u3-7.test.mjs"
+      - "tests/malay-daily-learning-migration-u3-7.test.mjs"
+      - "supabase/rollback/20261212_u37_malay_daily_learning_tranche_02.sql"
+      - "supabase/rollback/20261212_u37_malay_daily_learning_tranche_01.sql"
       - "tests/malay-daily-discovery-pool.test.mjs"
       - "tests/u3-phase2-malay-dictionary.test.mjs"
       - ".github/workflows/u3-7-malay-word-family-validation.yml"
@@ -66,7 +69,7 @@ jobs:
           node-version: 22
       - name: Validate Malay word families, Dictionary, Daily Learning and Quiz bank
         run: |
-          node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/malay-daily-learning-u3-7.test.mjs
+          node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/malay-daily-learning-u3-7.test.mjs tests/malay-daily-learning-migration-u3-7.test.mjs
           node scripts/quiz/validate-malay-question-bank.mjs
           node scripts/quiz/validate-malay-u3-7-question-batch.mjs
           node --test tests/educationtile-content-validator.test.mjs tests/flashcard-malay-support-coverage.test.mjs
