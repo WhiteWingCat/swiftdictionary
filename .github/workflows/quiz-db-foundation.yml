@@ -379,6 +379,13 @@ jobs:
       - name: Validate Malay Daily Discovery runtime slug and dictionary pool
         run: node --test tests/malay-daily-discovery-pool.test.mjs
 
+      - name: Apply and verify U3.6 English catalogue and 186-item Discovery RPC
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261212033612_u36_stage_english_catalog.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u36_english_catalog.sql"
+
       - name: Seed disposable synthetic approved Quiz content
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
