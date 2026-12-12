@@ -42,7 +42,7 @@ if [[ -f index.html ]]; then
     sed -i -E 's#(permanent-lesson-confirmation[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r4#g' js/core/feature-loader.js
     sed -i -E 's#(lessons[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p3#g' js/core/feature-loader.js
     sed -i -E 's#(lesson-topic-highlights[.]js)([?]v=[^"]*)?#\1?v=2.7.0-r7#g' js/core/feature-loader.js
-    sed -i -E 's#(lessons-ui[.]css)([?]v=[^\"]*)?#\1?v=3.4.0-p26#g' js/core/feature-loader.js
+    sed -i -E 's#(lessons-ui[.]css)([?]v=[^\"]*)?#\1?v=3.4.0-p27#g' js/core/feature-loader.js
   fi
   sed -i -E 's#(lesson-typed-practices[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p6#g' index.html
   # Lessons-only runtimes are loaded by the on-demand feature loader. Do not
