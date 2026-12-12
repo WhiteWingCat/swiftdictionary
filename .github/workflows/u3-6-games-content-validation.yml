@@ -25,6 +25,10 @@ on:
       - "js/core/dictionary-translation-overlay.js"
       - "flashcards.js"
       - "games.js"
+      - "daily-learning.js"
+      - "js/core/content-loader.js"
+      - "js/core/feature-loader.js"
+      - "build.sh"
       - "tests/flashcards-english-mode-coverage.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
       - "tests/flashcards-chinese-mode-coverage.test.mjs"
@@ -84,6 +88,9 @@ jobs:
         run: |
           node --check flashcards.js
           node --check games.js
+          node --check daily-learning.js
+          node --check js/core/content-loader.js
+          node --check js/core/feature-loader.js
           node --check scripts/flashcards/validate-english-u3-6-phrases.mjs
           node --check scripts/educationtile/audit-english-u3-6.mjs
           node --check scripts/quiz/validate-english-u3-6-expansion.mjs
