@@ -928,8 +928,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"review",relation:"verb / noun",morpheme:"re- prefix"}
     ]},
     {id:"ability",title:"Ability family",members:[
-      {word:"ability",relation:"base",morpheme:""},
-      {word:"disability",relation:"negative",morpheme:"dis- prefix"}
+      {word:"able",relation:"base",morpheme:""},
+      {word:"ability",relation:"noun",morpheme:"-ity suffix with spelling change"},
+      {word:"disability",relation:"negative noun",morpheme:"dis- prefix + -ity suffix"}
     ]},
     {id:"art",title:"Art family",members:[
       {word:"art",relation:"base",morpheme:""},
