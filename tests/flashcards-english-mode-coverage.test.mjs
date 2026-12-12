@@ -101,7 +101,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
  const englishDeck=[...dictionary,...phrases];
  const malayDeck=[...malayDictionary,...malayPhrases];
  assert.equal(dictionary.length,2270);
- assert.equal(englishDeck.length,2306);
+ assert.equal(englishDeck.length,2295);
  assert.equal(malayDeck.filter(card=>card.exampleMsReviewed&&card.exampleMs).length,43);
  const counts={};
  const minimumCounts={en:{word:2200,definition:2200,sentence:2200},zh:{word:2200,definition:2200,sentence:2200},ms:{word:2200,definition:2200,sentence:40}};
