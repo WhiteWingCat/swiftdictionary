@@ -1053,5 +1053,17 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"apologize",relation:"verb",morpheme:"-ize suffix with y-to-i spelling change (US spelling)"},
       {word:"apologise",relation:"verb",morpheme:"-ise suffix with y-to-i spelling change (UK spelling)"}
     ]}
+    {id:"describe",title:"Describe family",members:[
+      {word:"describe",relation:"base",morpheme:""},
+      {word:"description",relation:"noun",morpheme:"-tion suffix with spelling change"}
+    ]},
+    {id:"complain",title:"Complain family",members:[
+      {word:"complain",relation:"base",morpheme:""},
+      {word:"complaint",relation:"noun",morpheme:"irregular noun derivation with stem and spelling change"}
+    ]},
+    {id:"behave",title:"Behave family",members:[
+      {word:"behave",relation:"base",morpheme:""},
+      {word:"behaviour",relation:"noun",morpheme:"-our suffix (British English spelling)"}
+    ]},
   ]
 };
