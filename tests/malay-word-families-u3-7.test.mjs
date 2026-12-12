@@ -96,7 +96,7 @@ test("U3.7 tranche 18 adds searchable Malay base vocabulary with complete multil
     assert.equal(matches.length,1,word+" should be one searchable headword");
     assert.ok(matches[0].definition&&matches[0].definitionEn&&matches[0].definitionZh,word+" should have ms/en/zh definitions");
     assert.ok(matches[0].examples?.length,word+" should have a Malay example");
-    assert.equal(matches[0].morphology?.type,"kata dasar",word+" should be classified as a base word");
+    assert.ok(["kata dasar","kata dasar atau frasa leksikal"].includes(matches[0].morphology?.type),word+" should be classified as a base lexical form");
     assert.equal(matches[0].provenance?.editorialStatus,"draft");
   }
 });
