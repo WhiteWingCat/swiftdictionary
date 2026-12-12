@@ -218,7 +218,7 @@
     return [[labels[0],base],[labels[1],third],[labels[2],past],[labels[3],participle],[labels[4],ing]];
   }
   const IRREGULAR_NOUNS=Object.freeze({
-    quiz:"quizzes","x-axis":"x-axes","y-axis":"y-axes",
+    quiz:"quizzes",axis:"axes","x-axis":"x-axes","y-axis":"y-axes",
     child:"children",person:"people",man:"men",woman:"women",mouse:"mice",louse:"lice",foot:"feet",tooth:"teeth",goose:"geese",ox:"oxen",
     analysis:"analyses",basis:"bases",crisis:"crises",diagnosis:"diagnoses",hypothesis:"hypotheses",oasis:"oases",parenthesis:"parentheses",synopsis:"synopses",thesis:"theses",
     phenomenon:"phenomena",criterion:"criteria",datum:"data",medium:"media",memorandum:"memoranda",curriculum:"curricula",bacterium:"bacteria",
