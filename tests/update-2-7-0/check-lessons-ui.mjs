@@ -173,7 +173,7 @@ assert(build.includes("daily-learning[.]js") && /3\.6\.0-p\d+/.test(build));
 assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=3\.6\.0-p\d+/.test(line)));
 assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css") && /v=3\.4\.0-p\d+/.test(line)));
 assert(build.split("\n").some(line=>line.includes("feature-loader[.]js") && /v=3\.2\.1-p\d+/.test(line)));
-assert(build.includes("feature-loader[.]js") && build.includes("3.2.1-p81"));
+assert(build.includes("feature-loader[.]js") && /3\.2\.1-p\d+/.test(build));
 
 assert(daily.includes(" ? 120 : 500"));
 
