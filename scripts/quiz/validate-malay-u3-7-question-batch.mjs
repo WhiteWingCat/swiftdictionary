@@ -18,14 +18,14 @@ for(const [relative,target] of files){
   packs.push(pack);
   if(pack.schema_version!==1||!String(pack.content_pack||"").startsWith("swift-quiz-ms-"+target+"-")||pack.status!=="draft"||pack.editorial_status!=="draft")errors.push(relative+": pack must remain a schema-v1 editorial draft");
   if(pack.learning_language_code!=="ms"||pack.translation_language_code!==target)errors.push(relative+": incorrect language pair");
-  if(pack.translation_status!=="machine_assisted_draft")errors.push(relative+": translations must remain draft pending review");
-  if(!Array.isArray(pack.questions)||pack.questions.length<114)errors.push(relative+": expected at least 42 questions");
-  const ids=new Set(),prompts=new Set();
+  if(pack.translation_status!=="machine_assisted_draft")errors.push(relative+": translations must remain draft pending review");\n  if(pack.staging_release?.status!=="not_authorized"||pack.staging_release?.production_release!==false)errors.push(relative+": staging and production release must remain unauthorized");
+  if(!Array.isArray(pack.questions)||pack.questions.length!==144)errors.push(relative+": expected exactly 144 questions in the completed 72-lesson draft batch");
+  const ids=new Set(),prompts=new Set(),lessons=new Set();
   for(const [i,q] of (pack.questions||[]).entries()){
     const at=relative+" questions["+i+"]";
     for(const key of ["question_id","source_lesson_id","topic_id","difficulty","question_type","answer_language_code","prompt_learning","prompt_translation","explanation_learning","explanation_translation","learning_objective_id"])if(typeof q[key]!=="string"||!q[key].trim())errors.push(at+": missing "+key);
     if(ids.has(q.question_id))errors.push(at+": duplicate question ID "+q.question_id);
-    ids.add(q.question_id);
+    ids.add(q.question_id);\n    lessons.add(q.source_lesson_id);
     if(q.learning_language_code!=="ms"||q.translation_language_code!==target||q.answer_language_code!=="ms")errors.push(at+": inconsistent language metadata");
     if(!["beginner","intermediate","advanced"].includes(q.difficulty))errors.push(at+": invalid difficulty");
     if(!["knowledge","fill_blank"].includes(q.question_type))errors.push(at+": unsupported question type");
@@ -64,7 +64,7 @@ for(const [relative,target] of files){
       if(q.prompt_learning.includes(q.expected_answer))errors.push(at+": expected answer is exposed in Malay prompt");
     }
   }
-  console.log(relative+": "+pack.questions.length+" draft questions; "+JSON.stringify(pack.questions.reduce((a,q)=>(a[q.difficulty+"/"+q.question_type]=(a[q.difficulty+"/"+q.question_type]||0)+1,a),{})));
+  if(lessons.size!==72||Object.keys(curriculum).some(id=>!lessons.has(id)))errors.push(relative+": all 72 mapped lessons must have Quiz coverage");\n  console.log(relative+": "+pack.questions.length+" draft questions across "+lessons.size+" lessons; "+JSON.stringify(pack.questions.reduce((a,q)=>(a[q.difficulty+"/"+q.question_type]=(a[q.difficulty+"/"+q.question_type]||0)+1,a),{})));
 }
 if(packs.length===2){
   const suffix=q=>q.question_id.replace("quiz-ms-en-","").replace("quiz-ms-zh-","").replace("u37-ms-en-","").replace("u37-ms-zh-","");\n  const byId=new Map(packs[0].questions.map(q=>[suffix(q),q]));
