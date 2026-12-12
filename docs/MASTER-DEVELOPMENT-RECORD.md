@@ -1,3 +1,13 @@
+## 2026-12-12 — U3.6 Phase 6.5 polish complete (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head `02930da912ddf32a2727450b70ff54968e6818aa`.
+- Phase 6.5 exit gate is **passed**. The evidence-led English Dictionary polish covered Word Forms, noun plurals, Word Family derivation/inflection boundaries, support-language localization and focused modal behaviour.
+- Final exact-head validation [#48956072143](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48956072143) passed script syntax checks, **7/7 Node tests** and **5/5 Chromium browser tests**.
+- Word Family catalogue: **258 unique families / 699 unique members**, no duplicates. The count intentionally decreased by one when inflectional `misunderstood` was removed from the derivational family catalogue; Word Forms remains responsible for its inflectional relationship.
+- Residual risk is explicitly retained: AI-assisted English, Chinese and Malay language content has not received independent native-speaker/editorial certification. Phase 7 Staging acceptance is the next step but has not started; Phase 8 release readiness has not started.
+- No connected Supabase operation/migration, PR, main merge or Production deployment occurred. Automatic feature-branch Pages preview builds may occur under the existing integration.
+- Detailed evidence: [Phase 6.5 noun morphology and modal regression polish](conversation-archive/2026-12-12-u3-6-phase6-5-noun-morphology-polish.md); plan: [U3.6 development plan](UPDATE-3.6.0-DEVELOPMENT-PLAN.md).
+
 ## 2026-12-12 — U3.6 Phase 6.5 Word Family consistency polish (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact latest head `02930da912ddf32a2727450b70ff54968e6818aa`.
