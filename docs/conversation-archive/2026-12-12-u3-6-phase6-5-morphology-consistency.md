@@ -8,6 +8,7 @@ The owner asked to continue the polishing stage and complete as much work as pos
 
 - Corrected English `-ing` formation for the exception verbs `singe` and `tinge`: the final `e` is retained, producing **singeing** and **tingeing** (while past forms remain `singed` and `tinged`).
 - Added common spelling variants for `age` (**aging** US / **ageing** UK) and `queue` (**queuing / queueing**) with the shared past form **queued**.
+- Cross-checked the complete English headword catalogue for prefixed/compound verbs whose irregular base forms were not inherited by the helper. Added explicit forms for `undertake` (undertook / undertaken), `overcome` (overcame / overcome), `undergo` (underwent / undergone) and `misunderstand` (misunderstood / misunderstood); confirmed `upset` was already covered.
 - Audited curated Word Family morphology labels and corrected five inconsistent descriptions:
   - `waterproof`: `water + -proof suffix` (not a compound label).
   - `overcome`: `over + come compound` (not a prefix plus compound).
@@ -28,7 +29,7 @@ The owner asked to continue the polishing stage and complete as much work as pos
 
 ## Regression evidence
 
-- **Passed — exact-head focused workflow:** [GitHub Actions #48951597287](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950994144), application head `39a2bcbd1fa2736ea81a8aa2c877ff94d2995aa1`.
+- **Passed — exact-head focused workflow:** [GitHub Actions #48951831114](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950994144), application head `182c711280a9e7ab5d24eab6b55e1cb3afd87034`.
 - Script syntax checks passed.
 - Focused Node suite: **5/5 passed**, 0 failures. The suite audits all 159 distinct curated morpheme labels in both Chinese and Malay to ensure grammatical metadata is localized.
 - Dedicated Chromium browser suite: **3/3 passed**, including English/Chinese/Malay Word Forms explanation, live support-language switching, Word Family terminology localization, plural morpheme terms, and historical -ure terminology in Chinese and Malay.
