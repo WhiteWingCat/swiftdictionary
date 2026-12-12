@@ -14,6 +14,8 @@ test("English verb forms distinguish -ing participles from future constructions"
     ["Past simple","admitted"],
     ["Past participle","admitted"],
     ["Present participle / gerund","admitting"],
+    ["Present continuous construction","am/is/are admitting"],
+    ["Past continuous construction","was/were admitting"],
     ["Future simple construction","will admit"],
     ["Future continuous construction","will be admitting"]
   ]);
@@ -36,6 +38,8 @@ test("English verb forms distinguish -ing participles from future constructions"
   assert.equal(detail.verbForms("arise")[3][1],"arisen");
   assert.equal(detail.verbForms("withdraw")[2][1],"withdrew");
   assert.equal(detail.verbForms("broadcast")[2][1],"broadcast");
+  assert.equal(detail.verbForms("know")[4][1],"knowing");
+  assert.equal(detail.verbForms("know").some(row=>row[0]==="Future continuous construction"),false);
   assert.equal(detail.verbForms("admit","ms"),null);
   assert.equal(detail.verbForms("admit","en","zh")[0][0],"动词原形");
   assert.equal(detail.verbForms("admit","en","ms")[0][0],"Kata dasar");
