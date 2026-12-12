@@ -60,8 +60,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=229);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=632);
+  assert.ok(families.length>=258);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=700);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -206,6 +206,46 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.apology.members.some(member=>member.word==="apologize"));
   assert.ok(byId.apology.members.some(member=>member.word==="apologise"));
   assert.ok(byId.charge.members.some(member=>member.word==="discharge"));
+
+  assert.ok(byId.intention.members.some(member=>member.word==="intentional"));
+  assert.ok(byId.juxtapose.members.some(member=>member.word==="juxtaposition"));
+  assert.ok(byId.quantity.members.some(member=>member.word==="quantitative"));
+  assert.ok(byId.sediment.members.some(member=>member.word==="sedimentology"));
+  assert.ok(byId.type.members.some(member=>member.word==="typical"));
+  assert.ok(byId.bake.members.some(member=>member.word==="bakery"));
+  assert.ok(byId.finance.members.some(member=>member.word==="financial"));
+  assert.ok(byId.capable.members.some(member=>member.word==="capability"));
+  assert.ok(byId.vulnerable.members.some(member=>member.word==="vulnerability"));
+  assert.ok(byId.account.members.some(member=>member.word==="accountant"));
+  assert.ok(byId.account.members.some(member=>member.word==="accountability"));
+  assert.ok(byId.attend.members.some(member=>member.word==="attendee"));
+  assert.ok(byId.coast.members.some(member=>member.word==="coastal"));
+  assert.ok(byId.editor.members.some(member=>member.word==="editorial"));
+  assert.ok(byId.eligible.members.some(member=>member.word==="eligibility"));
+  assert.ok(byId.press.members.some(member=>member.word==="pressure"));
+  assert.ok(byId.history.members.some(member=>member.word==="historiography"));
+  assert.ok(byId.method.members.some(member=>member.word==="methodology"));
+  assert.ok(byId.unify.members.some(member=>member.word==="unification"));
+  assert.ok(byId.autonomy.members.some(member=>member.word==="autonomous"));
+  assert.ok(byId.demography.members.some(member=>member.word==="demographic"));
+  assert.ok(byId.supplement.members.some(member=>member.word==="supplementary"));
+  assert.ok(byId.flexible.members.some(member=>member.word==="flexibly"));
+  assert.ok(byId.gentle.members.some(member=>member.word==="gently"));
+  assert.ok(byId.custom.members.some(member=>member.word==="customer"));
+  assert.ok(byId.object.members.some(member=>member.word==="objective"));
+  assert.ok(byId.define.members.some(member=>member.word==="definition"));
+  assert.ok(byId.face.members.some(member=>member.word==="interface"));
+  assert.ok(byId.town.members.some(member=>member.word==="downtown"));
+  assert.ok(byId.study.members.some(member=>member.word==="student"));
+  assert.ok(byId.class.members.some(member=>member.word==="classification"));
+  assert.ok(byId.create.members.some(member=>member.word==="creature"));
+  assert.ok(byId.success.members.some(member=>member.word==="successive"));
+  assert.ok(byId.come.members.some(member=>member.word==="overcome"));
+  assert.ok(byId.come.members.some(member=>member.word==="income"));
+  assert.ok(byId.solve.members.some(member=>member.word==="resolve"));
+  assert.ok(byId.solve.members.some(member=>member.word==="resolution"));
+  assert.ok(byId.depend.members.some(member=>member.word==="dependency"));
+  assert.ok(byId.regulate.members.some(member=>member.word==="regulatory"));
   const familyOwners=new Map();
   for(const family of families)for(const member of family.members){
     const word=member.word.toLowerCase();
