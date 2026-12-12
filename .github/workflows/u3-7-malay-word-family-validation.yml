@@ -56,6 +56,10 @@ on:
       - "tests/malay-daily-discovery-pool.test.mjs"
       - "tests/u3-phase2-malay-dictionary.test.mjs"
 
+concurrency:
+  group: u3-7-content-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
