@@ -49,7 +49,8 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,39);
+  assert.equal(families.length,49);
+  assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
   assert.ok(byId.get("ajar").members.some(member=>member[0]==="pelajar"&&member[2]==="pel-"));
@@ -57,6 +58,8 @@ test("Malay word-family groups distinguish roots, derivation and semantic functi
   assert.ok(byId.get("tulis").members.some(member=>member[0]==="penulis"&&member[2]==="pen-"));
   assert.ok(byId.get("guna").members.some(member=>member[0]==="kegunaan"&&member[2]==="ke-...-an"));
   assert.ok(byId.get("terima").members.some(member=>member[0]==="penerimaan"));
+  for (const id of ["kerja","bayar","jalan","bulat","debu","arah","hantar","simpang","lembap","duduk","satu"]) assert.ok(byId.has(id),"existing derived headwords should be categorized: "+id);
+  for (const word of ["pekerjaan","bayaran","perjalanan","bulatan","berdebu","arahan","penghantaran","persimpangan","kelembapan","penduduk","persatuan"]) assert.ok(families.some(family=>family.members.some(member=>member[0]===word)),"missing family member "+word);
   for(const family of families){
     for(const [word] of family.members)assert.ok(entries.some(entry=>entry.word===word),family.id+" missing member "+word);
   }
