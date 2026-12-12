@@ -30,6 +30,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"accessible",relation:"adjective",morpheme:"-ible suffix",entry:{part:"adjective",phonetic:"/əkˈsesəbəl/",definition:"Easy to reach, enter, use or understand; available to people who need it.",definitionZh:"可到达的；可使用的；易懂的",definitionMs:"Mudah dicapai, dimasuki, digunakan atau difahami; tersedia kepada orang yang memerlukannya.",examples:["The building is accessible by public transport.","The guide makes technical ideas accessible to beginners."],examplesZh:["这栋建筑可乘坐公共交通工具到达。","这份指南让初学者也能理解技术概念。"],examplesMs:["Bangunan itu mudah dikunjungi dengan pengangkutan awam.","Panduan itu menjadikan idea teknikal mudah difahami oleh pemula."],course:"en"}},
       {word:"inaccessible",relation:"negative",morpheme:"in- prefix",entry:{part:"adjective",phonetic:"/ˌɪnəkˈsesəbəl/",definition:"Difficult or impossible to reach, enter, use or understand.",definitionZh:"难以到达的；无法使用的；难以理解的",definitionMs:"Sukar atau mustahil dicapai, dimasuki, digunakan atau difahami.",examples:["The village becomes inaccessible during heavy rain.","The instructions were inaccessible to new users."],examplesZh:["大雨期间，这个村庄会变得难以到达。","新用户难以理解这些说明。"],examplesMs:["Kampung itu menjadi sukar dikunjungi ketika hujan lebat.","Arahan itu sukar difahami oleh pengguna baharu."],course:"en"}},
       {word:"accessibility",relation:"noun",morpheme:"-ity suffix",entry:{part:"noun",phonetic:"/əkˌsesəˈbɪləti/",definition:"The quality of being easy to reach, use or understand, including for people with disabilities.",definitionZh:"可及性；无障碍程度",definitionMs:"Keadaan yang mudah dicapai, digunakan atau difahami, termasuk oleh orang kurang upaya.",examples:["The website team improved keyboard accessibility.","Accessibility should be considered from the start of a project."],examplesZh:["网站团队改善了键盘无障碍功能。","项目从一开始就应考虑无障碍设计。"],examplesMs:["Pasukan laman web meningkatkan kebolehcapaian melalui papan kekunci.","Kebolehcapaian perlu dipertimbangkan sejak awal projek."],course:"en"}}
+    ,
+      {word:"inaccessibility",relation:"noun",morpheme:"in- prefix + -ity suffix"}
     ]},
     {id:"happy",title:"Happy family",description:"The prefix un- forms the opposite adjective; -ness forms a noun and -ly forms an adverb.",members:[
       {word:"happy",relation:"base"},
@@ -42,6 +44,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"possibility",relation:"noun",morpheme:"-ity suffix"},
       {word:"possible",relation:"base",morpheme:"",entry:{part:"adjective",phonetic:"/ˈpɑːsəbəl/",definition:"Able to happen, be done or be achieved; not impossible.",definitionZh:"可能的；可实现的",definitionMs:"Boleh berlaku, dilakukan atau dicapai; bukan mustahil.",examples:["Is it possible to finish the work today?","We considered every possible solution."],examplesZh:["今天有可能完成这项工作吗？","我们考虑了所有可能的解决方案。"],examplesMs:["Adakah mungkin untuk menyiapkan kerja itu hari ini?","Kami mempertimbangkan setiap penyelesaian yang mungkin."],course:"en"}},
       {word:"possibly",relation:"adverb",morpheme:"-ly suffix",entry:{part:"adverb",phonetic:"/ˈpɑːsəbli/",definition:"Perhaps; used to say that something may happen or be true, or to add emphasis to a question or statement.",definitionZh:"可能；也许",definitionMs:"Mungkin; digunakan untuk menyatakan bahawa sesuatu boleh berlaku atau benar, atau untuk memberikan penegasan.",examples:["Could you possibly help me tomorrow?","The delay was possibly caused by bad weather."],examplesZh:["你明天能帮我一下吗？","延误可能是由恶劣天气造成的。"],examplesMs:["Bolehkah anda membantu saya esok?","Kelewatan itu mungkin disebabkan oleh cuaca buruk."],course:"en"}}
+    ,
+      {word:"impossibility",relation:"noun",morpheme:"im- prefix + -ity suffix"},
+      {word:"impossibly",relation:"adverb",morpheme:"im- prefix + -ly suffix"}
     ]},
     {id:"agree",title:"Agree family",description:"The prefix dis- reverses or negates agree; -ment forms the noun agreement.",members:[
       {word:"agree",relation:"base"},
@@ -61,6 +66,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"care",relation:"base",morpheme:"",entry:{part:"noun / verb",phonetic:"/ker/",definition:"Attention, concern or responsibility for someone or something; to feel concern or take an interest.",definitionZh:"关心；照料；在意",definitionMs:"Perhatian, keprihatinan atau tanggungjawab terhadap seseorang atau sesuatu; mengambil berat atau berminat.",examples:["The child needs constant care.","She cares about the quality of her work."],examplesZh:["这个孩子需要持续的照料。","她很在意自己的工作质量。"],examplesMs:["Kanak-kanak itu memerlukan penjagaan yang berterusan.","Dia mengambil berat tentang mutu kerjanya."],course:"en"}},
       {word:"careless",relation:"opposite",morpheme:"-less suffix",entry:{part:"adjective",phonetic:"/ˈkerləs/",definition:"Not giving enough attention or thought; likely to make mistakes or cause damage.",definitionZh:"粗心的；不小心的",definitionMs:"Tidak memberikan perhatian atau pertimbangan yang mencukupi; mudah melakukan kesilapan atau menyebabkan kerosakan.",examples:["A careless mistake changed the result.","It was careless to leave the door unlocked."],examplesZh:["一个粗心的错误改变了结果。","忘记锁门是很不小心的。"],examplesMs:["Kesilapan cuai mengubah keputusan.","Tindakan membiarkan pintu tidak berkunci itu cuai."],course:"en"}},
       {word:"carelessness",relation:"noun",morpheme:"-less suffix + -ness suffix",entry:{part:"noun",phonetic:"/ˈkerləsnəs/",definition:"A lack of sufficient attention or care.",definitionZh:"粗心；疏忽",definitionMs:"Kekurangan perhatian atau kecermatan yang sewajarnya.",examples:["The accident was caused by carelessness.","A moment of carelessness can damage the equipment."],examplesZh:["这起事故是由疏忽造成的。","一时的疏忽可能损坏设备。"],examplesMs:["Kemalangan itu berpunca daripada kecuaian.","Kecuaian seketika boleh merosakkan peralatan."],course:"en"}}
+    ,
+      {word:"carelessly",relation:"adverb",morpheme:"-less + -ly suffixes"}
     ]},
     {id:"responsible",title:"Responsible family",description:"The prefix ir- creates the negative adjective; -ity forms the noun and -ly forms the adverb.",members:[
       {word:"responsible",relation:"base"},
@@ -94,6 +101,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"patient",relation:"base"},
       {word:"impatient",relation:"negative",morpheme:"im- prefix"},
       {word:"patiently",relation:"adverb",morpheme:"-ly suffix"}
+    ,
+      {word:"impatience",relation:"noun",morpheme:"im- prefix + -ence suffix"},
+      {word:"impatiently",relation:"adverb",morpheme:"im- prefix + -ly suffix"}
     ]},
     {id:"secure",title:"Secure family",members:[
       {word:"secure",relation:"base"},
@@ -103,14 +113,28 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"help",title:"Help family",members:[
       {word:"help",relation:"base"},
       {word:"helpful",relation:"adjective",morpheme:"-ful suffix"}
+    ,
+      {word:"helpfulness",relation:"noun",morpheme:"-ness suffix"},
+      {word:"helpless",relation:"adjective",morpheme:"-less suffix"},
+      {word:"unhelpful",relation:"adjective",morpheme:"un- prefix"},
+      {word:"helplessness",relation:"noun",morpheme:"-less + -ness suffixes"}
     ]},
     {id:"use",title:"Use family",members:[
       {word:"use",relation:"base"},
       {word:"useful",relation:"adjective",morpheme:"-ful suffix"}
+    ,
+      {word:"reusable",relation:"adjective",morpheme:"re- prefix + -able suffix"},
+      {word:"reuse",relation:"verb",morpheme:"re- prefix"},
+      {word:"unusable",relation:"adjective",morpheme:"un- prefix + -able suffix"},
+      {word:"usefulness",relation:"noun",morpheme:"-ful + -ness suffixes"},
+      {word:"useless",relation:"adjective",morpheme:"-less suffix"}
     ]},
     {id:"success",title:"Success family",members:[
       {word:"success",relation:"base"},
       {word:"successful",relation:"adjective",morpheme:"-ful suffix"}
+    ,
+      {word:"unsuccessful",relation:"adjective",morpheme:"un- prefix"},
+      {word:"unsuccessfully",relation:"adverb",morpheme:"un- prefix + -ly suffix"}
     ]},
     {id:"consider",title:"Consider family",members:[
       {word:"consider",relation:"base"},
@@ -143,10 +167,16 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"comfort",title:"Comfort family",members:[
       {word:"comfort",relation:"base"},
       {word:"comfortable",relation:"adjective",morpheme:"-able suffix"}
+    ,
+      {word:"uncomfortable",relation:"adjective",morpheme:"un- prefix + -able suffix"},
+      {word:"discomfort",relation:"noun",morpheme:"dis- prefix"}
     ]},
     {id:"kind",title:"Kind family",members:[
       {word:"kind",relation:"base"},
       {word:"kindness",relation:"noun",morpheme:"-ness suffix"}
+    ,
+      {word:"unkind",relation:"adjective",morpheme:"un- prefix"},
+      {word:"unkindness",relation:"noun",morpheme:"un- prefix + -ness suffix"}
     ]},
     {id:"polite",title:"Polite family",members:[
       {word:"polite",relation:"base"},
@@ -255,10 +285,18 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"thought",title:"Thought family",members:[
       {word:"thought",relation:"base"},
       {word:"thoughtful",relation:"adjective",morpheme:"-ful suffix"}
+    ,
+      {word:"thoughtless",relation:"adjective",morpheme:"-less suffix"},
+      {word:"thoughtlessness",relation:"noun",morpheme:"-less + -ness suffixes"},
+      {word:"thoughtlessly",relation:"adverb",morpheme:"-less + -ly suffixes"}
     ]},
     {id:"meaning",title:"Meaning family",members:[
       {word:"meaning",relation:"base"},
       {word:"meaningful",relation:"adjective",morpheme:"-ful suffix"}
+    ,
+      {word:"meaningless",relation:"adjective",morpheme:"-less suffix"},
+      {word:"meaningfully",relation:"adverb",morpheme:"-ful + -ly suffixes"},
+      {word:"meaninglessness",relation:"noun",morpheme:"-less + -ness suffixes"}
     ]},
     {id:"precise",title:"Precise family",members:[
       {word:"precise",relation:"base"},
@@ -303,6 +341,113 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"productive",title:"Productive family",members:[
       {word:"productive",relation:"base"},
       {word:"productivity",relation:"noun",morpheme:"-ity suffix"}
+    ]}
+,
+    {id:"read",title:"Read family",members:[
+      {word:"read",relation:"base",morpheme:""},
+      {word:"readable",relation:"adjective",morpheme:"-able suffix"},
+      {word:"readability",relation:"noun",morpheme:"-able + -ity suffixes"},
+      {word:"unreadable",relation:"adjective",morpheme:"un- prefix + -able suffix"}
+    ]},
+    {id:"enjoy",title:"Enjoy family",members:[
+      {word:"enjoy",relation:"base",morpheme:""},
+      {word:"enjoyment",relation:"noun",morpheme:"-ment suffix"},
+      {word:"enjoyable",relation:"adjective",morpheme:"-able suffix"}
+    ]},
+    {id:"afford",title:"Afford family",members:[
+      {word:"afford",relation:"base",morpheme:""},
+      {word:"affordable",relation:"adjective",morpheme:"-able suffix"},
+      {word:"affordability",relation:"noun",morpheme:"-able + -ity suffixes"},
+      {word:"unaffordable",relation:"adjective",morpheme:"un- prefix + -able suffix"}
+    ]},
+    {id:"wash",title:"Wash family",members:[
+      {word:"wash",relation:"base",morpheme:""},
+      {word:"washable",relation:"adjective",morpheme:"-able suffix"}
+    ]},
+    {id:"water",title:"Water family",members:[
+      {word:"water",relation:"base",morpheme:""},
+      {word:"waterproof",relation:"adjective",morpheme:"water + -proof compound"}
+    ]},
+    {id:"predict",title:"Predict family",members:[
+      {word:"predict",relation:"base",morpheme:""},
+      {word:"predictable",relation:"adjective",morpheme:"-able suffix"},
+      {word:"unpredictable",relation:"adjective",morpheme:"un- prefix + -able suffix"},
+      {word:"predictability",relation:"noun",morpheme:"-able + -ity suffixes"}
+    ]},
+    {id:"depend",title:"Depend family",members:[
+      {word:"depend",relation:"base",morpheme:""},
+      {word:"dependable",relation:"adjective",morpheme:"-able suffix"},
+      {word:"dependence",relation:"noun",morpheme:"-ence suffix"},
+      {word:"dependent",relation:"adjective",morpheme:"-ent suffix"},
+      {word:"independence",relation:"noun",morpheme:"in- prefix + -ence suffix"},
+      {word:"independently",relation:"adverb",morpheme:"in- prefix + -ly suffix"}
+    ]},
+    {id:"rely",title:"Rely family",members:[
+      {word:"rely",relation:"base",morpheme:""},
+      {word:"reliable",relation:"adjective",morpheme:"-able suffix"},
+      {word:"unreliable",relation:"adjective",morpheme:"un- prefix + -able suffix"},
+      {word:"reliably",relation:"adverb",morpheme:"-ly suffix"},
+      {word:"unreliability",relation:"noun",morpheme:"un- prefix + -ity suffix"}
+    ]},
+    {id:"available",title:"Available family",members:[
+      {word:"available",relation:"base",morpheme:""},
+      {word:"availability",relation:"noun",morpheme:"-ity suffix"},
+      {word:"unavailable",relation:"adjective",morpheme:"un- prefix"},
+      {word:"unavailability",relation:"noun",morpheme:"un- prefix + -ity suffix"}
+    ]},
+    {id:"hope",title:"Hope family",members:[
+      {word:"hope",relation:"base",morpheme:""},
+      {word:"hopeful",relation:"adjective",morpheme:"-ful suffix"},
+      {word:"hopeless",relation:"adjective",morpheme:"-less suffix"},
+      {word:"hopelessness",relation:"noun",morpheme:"-less + -ness suffixes"}
+    ]},
+    {id:"familiar",title:"Familiar family",members:[
+      {word:"familiar",relation:"base",morpheme:""},
+      {word:"unfamiliar",relation:"adjective",morpheme:"un- prefix"},
+      {word:"unfamiliarity",relation:"noun",morpheme:"un- prefix + -ity suffix"}
+    ]},
+    {id:"accurate",title:"Accurate family",members:[
+      {word:"accurate",relation:"base",morpheme:""},
+      {word:"accurately",relation:"adverb",morpheme:"-ly suffix"},
+      {word:"inaccurate",relation:"adjective",morpheme:"in- prefix"},
+      {word:"inaccuracy",relation:"noun",morpheme:"in- prefix + -acy suffix"}
+    ]},
+    {id:"legal",title:"Legal family",members:[
+      {word:"legal",relation:"base",morpheme:""},
+      {word:"illegal",relation:"adjective",morpheme:"il- prefix"},
+      {word:"illegality",relation:"noun",morpheme:"il- prefix + -ity suffix"}
+    ]},
+    {id:"regular",title:"Regular family",members:[
+      {word:"regular",relation:"base",morpheme:""},
+      {word:"irregular",relation:"adjective",morpheme:"ir- prefix"},
+      {word:"irregularity",relation:"noun",morpheme:"ir- prefix + -ity suffix"}
+    ]},
+    {id:"formal",title:"Formal family",members:[
+      {word:"formal",relation:"base",morpheme:""},
+      {word:"informal",relation:"adjective",morpheme:"in- prefix"},
+      {word:"informality",relation:"noun",morpheme:"in- prefix + -ity suffix"}
+    ]},
+    {id:"active",title:"Active family",members:[
+      {word:"active",relation:"base",morpheme:""},
+      {word:"inactive",relation:"adjective",morpheme:"in- prefix"},
+      {word:"inactivity",relation:"noun",morpheme:"in- prefix + -ity suffix"}
+    ]},
+    {id:"effective",title:"Effective family",members:[
+      {word:"effective",relation:"base",morpheme:""},
+      {word:"ineffective",relation:"adjective",morpheme:"in- prefix"},
+      {word:"ineffectiveness",relation:"noun",morpheme:"in- prefix + -ness suffix"}
+    ]},
+    {id:"efficient",title:"Efficient family",members:[
+      {word:"efficient",relation:"base",morpheme:""},
+      {word:"inefficient",relation:"adjective",morpheme:"in- prefix"},
+      {word:"inefficiency",relation:"noun",morpheme:"in- prefix + -cy suffix"}
+    ]},
+    {id:"fear",title:"Fear family",members:[
+      {word:"fear",relation:"base",morpheme:""},
+      {word:"fearless",relation:"adjective",morpheme:"-less suffix"},
+      {word:"fearlessness",relation:"noun",morpheme:"-less + -ness suffixes"},
+      {word:"fearful",relation:"adjective",morpheme:"-ful suffix"},
+      {word:"fearfully",relation:"adverb",morpheme:"-ful + -ly suffixes"}
     ]}
   ]
 };
