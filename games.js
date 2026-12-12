@@ -38,17 +38,21 @@ function questionPinyinMarkup(value){
  const pinyin=questionPinyin(value);
  return pinyin?'<p class="educationtile-pinyin" lang="zh-Latn"><strong>Pinyin:</strong> '+esc(pinyin)+'</p>':"";
 }
-function questionTranslationMarkup(q){
- const learning=state.session?.learning_language_code||q.answer_language_code||"en";
+function hasDistinctTranslation(q=null){
+ const learning=state.session?.learning_language_code||q?.answer_language_code||"en";
  const selected=state.session?.translation_language_code||learning;
+ return selected!==learning;
+}
+function questionTranslationMarkup(q){
+ if(!hasDistinctTranslation(q))return "";
+ const selected=state.session?.translation_language_code||state.session?.learning_language_code||"en";
  const translation=String(q.translation_prompt||q.prompt_translation||"").trim();
- return translation&&selected!==learning?'<p class="educationtile-translation"><strong>'+esc(languageLabel(selected))+' translation:</strong> '+esc(translation)+'</p>':"";
+ return translation?'<p class="educationtile-translation"><strong>'+esc(languageLabel(selected))+' translation:</strong> '+esc(translation)+'</p>':"";
 }
 function optionTranslationMarkup(option){
- const learning=state.session?.learning_language_code||"en";
- const selected=state.session?.translation_language_code||learning;
+ if(!hasDistinctTranslation())return "";
  const translation=String(option.translation_text||"").trim();
- return translation&&selected!==learning?'<small class="educationtile-option-translation">'+esc(translation)+'</small>':"";
+ return translation?'<small class="educationtile-option-translation">'+esc(translation)+'</small>':"";
 }
 function lockDocumentScroll(){
  const body=document.body,root=document.documentElement,scrollX=window.scrollX||0,scrollY=window.scrollY||0;
@@ -529,10 +533,10 @@ function questionMarkup(q,entering=false){
  const prompt=promptText(q),pinyin=questionPinyinMarkup(prompt),translation=questionTranslationMarkup(q);
  const hint=String(q.hint||"").trim(),translatedHint=String(q.translation_hint||"").trim();
  const hintMarkup=hint?'<p class="educationtile-hint">'+esc(hint)+'</p>':"";
- const hintTranslationMarkup=translatedHint?'<p class="educationtile-translation"><strong>'+esc(languageLabel(state.session?.translation_language_code))+' translation:</strong> '+esc(translatedHint)+'</p>':"";
+ const hintTranslationMarkup=translatedHint&&hasDistinctTranslation(q)?'<p class="educationtile-translation"><strong>'+esc(languageLabel(state.session?.translation_language_code))+' translation:</strong> '+esc(translatedHint)+'</p>':"";
  if(state.feedback){
   const explanation=String(state.feedback.explanation||"").trim(),translationExplanation=String(state.feedback.translationExplanation||"").trim();
-  return '<section class="educationtile-question educationtile-feedback-panel '+motionClass+'" role="status" aria-live="polite" tabindex="-1"><h3 class="educationtile-prompt">'+esc(prompt)+'</h3>'+pinyin+translation+'<div class="educationtile-feedback '+(state.feedback.is_correct?"correct":"incorrect")+'"><strong>'+(state.feedback.is_correct?"✓ Correct!":"✕ Not quite.")+'</strong><span>'+(state.feedback.is_correct?"Great work. Your tile is secured.":"This tile is locked for the rest of the game.")+'</span></div>'+(!state.feedback.is_correct&&state.feedback.correct_answer?'<div class="educationtile-feedback-answer"><strong>Correct answer</strong><p>'+esc(state.feedback.correct_answer)+'</p>'+(state.feedback.correctAnswerTranslation?'<p class="educationtile-translation">'+esc(state.feedback.correctAnswerTranslation)+'</p>':'')+'</div>':'')+(explanation?'<div class="educationtile-hint"><strong>Explanation</strong><p>'+esc(explanation)+'</p></div>':'<p class="educationtile-hint">Take a moment to review your answer before continuing.</p>')+(translationExplanation?'<p class="educationtile-translation"><strong>'+esc(languageLabel(state.session?.translation_language_code))+' explanation:</strong> '+esc(translationExplanation)+'</p>':'')+'<p class="educationtile-status">You can continue in a moment…</p></section>';
+  return '<section class="educationtile-question educationtile-feedback-panel '+motionClass+'" role="status" aria-live="polite" tabindex="-1"><h3 class="educationtile-prompt">'+esc(prompt)+'</h3>'+pinyin+translation+'<div class="educationtile-feedback '+(state.feedback.is_correct?"correct":"incorrect")+'"><strong>'+(state.feedback.is_correct?"✓ Correct!":"✕ Not quite.")+'</strong><span>'+(state.feedback.is_correct?"Great work. Your tile is secured.":"This tile is locked for the rest of the game.")+'</span></div>'+(!state.feedback.is_correct&&state.feedback.correct_answer?'<div class="educationtile-feedback-answer"><strong>Correct answer</strong><p>'+esc(state.feedback.correct_answer)+'</p>'+(state.feedback.correctAnswerTranslation&&hasDistinctTranslation(q)?'<p class="educationtile-translation">'+esc(state.feedback.correctAnswerTranslation)+'</p>':'')+'</div>':'')+(explanation?'<div class="educationtile-hint"><strong>Explanation</strong><p>'+esc(explanation)+'</p></div>':'<p class="educationtile-hint">Take a moment to review your answer before continuing.</p>')+(translationExplanation&&hasDistinctTranslation(q)?'<p class="educationtile-translation"><strong>'+esc(languageLabel(state.session?.translation_language_code))+' explanation:</strong> '+esc(translationExplanation)+'</p>':'')+'<p class="educationtile-status">You can continue in a moment…</p></section>';
  }
  const previewQuestionId=state.overview?.educationtile?.preview_only===true?'<p class="educationtile-preview-question-id">Preview question ID: <code>'+esc(q.question_id)+'</code></p>':"";
  let controls="";
