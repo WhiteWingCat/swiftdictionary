@@ -476,3 +476,13 @@ The requested global-header suppression is complete and the affected regressions
 - Operational follow-up: Supabase's migration action recorded Production versions `20261212100708` and `20261212100712`, whereas repository migration files retain prefixes `20261212034002` and `20261212034318`. Schema/data are applied and verified; do not reapply. Reconcile local/remote migration ledgers with the Supabase migration-repair workflow before the next CLI-based migration deployment. This is documented in the Phase 8 archive and does not invalidate the current release schema.
 
 - Deployment-target clarification: workflows `48964013682` and `48964115169` are GitHub Pages build/deployment workflows, not Cloudflare Pages. The Cloudflare build-routing guard passed, but Cloudflare Pages Production deployment was not independently verifiable through available tools. README and the Phase 8 archive now state this accurately; confirm Cloudflare's own deployment status/live production version before claiming it deployed.
+
+## 2026-12-12 — Phase 8 release completed; deployment target follow-ups documented
+
+- PR #50 was marked ready after exact-head regressions passed and squash-merged at `009ee170e438ff038f212f181be99e50d9a19063`.
+- GitHub Actions `pages build and deployment` for the merge commit succeeded (`48964013682`); the README release-summary update also passed its GitHub Pages workflow (`48964115169`).
+- These workflows are GitHub Pages, not Cloudflare Pages. Cloudflare build-routing guard passed, but Cloudflare Pages Production deployment was not independently verified. Confirm via Cloudflare's own deployment status/live production version before claiming Cloudflare deployment.
+- Final regression coverage passed: U3.6 Games/Flashcards, U3.5 Games hub/EducationTile/Flashcards, authenticated Quiz/Auth/RPC integration, U2.7 Chinese Dictionary, U2.9 English Dictionary, U3.5 Chinese Dictionary, ACL drift, EducationTile content, U3.6 Dictionary detail, U3.6 Dictionary/Lessons/Daily Learning and Quiz draft validation.
+- Production Supabase migrations were applied before merge; live catalogue and approved banks were verified. No U3.6 draft packs were promoted; all four activities remain live.
+- Main-branch cleanup removed mistakenly copied MDR/plan/archive files; all project documentation remains on the dedicated docs branch.
+- Operational follow-up: reconcile generated Production migration versions `20261212100708` and `20261212100712` against repository migration filenames `20261212034002` and `20261212034318` before the next CLI migration deployment. Do not reapply the SQL.
