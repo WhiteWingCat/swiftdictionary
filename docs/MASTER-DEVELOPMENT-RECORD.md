@@ -1,3 +1,14 @@
+## 2026-12-12 — U3.6 Phase 6.5 noun morphology and modal polish (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact latest head `3055bc2b1c69fbfb6885bf97fbfa7dcc7f8a6d67`.
+- Continued the evidence-led English Dictionary Word Forms audit. Added plural mappings for algae → alga and quanta → quantum, compound axis forms x-axis → x-axes and y-axis → y-axes, and marked social media as uncountable in the singular/plural display.
+- Added focused Node tests and Chromium modal coverage for the four searchable headwords; refreshed the detail-script loader cache to `wf26`.
+- Exact-head focused Dictionary detail validation [#48955097197](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955097197) passed syntax, Node tests, Chromium setup and the complete focused browser suite. An intermediate malformed browser selector was corrected before the final passing head.
+- Dictionary/Lessons/Daily Learning validation [#48955049180](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955049180) also passed on implementation head `c791c5de4659f6b3c4172173bbfae001a35b81da`; broader path-triggered workflows are not treated as required evidence for this focused change.
+- No headwords, definitions, Word Family records, search index, learning pools or database records changed. No connected Supabase operation/migration, PR, Staging preview, main merge, Pages deployment or Production change.
+- Phase 6.5 polishing continues; Phase 7 Staging acceptance and Phase 8 release readiness remain not started. AI-assisted language content remains pending independent editorial review.
+- Detailed archive: [U3.6 Phase 6.5 noun morphology and modal regression polish](conversation-archive/2026-12-12-u3-6-phase6-5-noun-morphology-polish.md).
+
 ## 2026-12-12 — U3.6 Phase 6.5 Word Family morpheme localization (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact head `1d55cea16b955d23094bc8ccaacc3408c5b86746`.
