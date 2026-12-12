@@ -14,8 +14,8 @@ const families=context.window.SWIFT_MALAY_WORD_FAMILIES_U37.families;
 
 test("U3.7 adds new Malay derivational headwords as independent Dictionary entries",()=>{
   assert.equal(baseCount,650);
-  assert.equal(entries.length,668);
-  const expected=["pembaca","pembacaan","pengajar","pengajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan"];
+  assert.equal(entries.length,669);
+  const expected=["pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan"];
   for(const word of expected){
     const matches=entries.filter(entry=>entry.word===word);
     assert.equal(matches.length,1,word+" should be one searchable headword");
@@ -52,6 +52,8 @@ test("Malay word-family groups distinguish roots, derivation and semantic functi
   assert.equal(families.length,6);
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="peN-"));
+  assert.ok(byId.get("ajar").members.some(member=>member[0]==="pelajar"&&member[2]==="pel-"));
+  assert.ok(byId.get("ajar").members.some(member=>member[0]==="pelajaran"&&member[2]==="pel-...-an"));
   assert.ok(byId.get("tulis").members.some(member=>member[0]==="penulis"&&member[2]==="peN-"));
   assert.ok(byId.get("guna").members.some(member=>member[0]==="kegunaan"&&member[2]==="ke-...-an"));
   assert.ok(byId.get("terima").members.some(member=>member[0]==="penerimaan"));
