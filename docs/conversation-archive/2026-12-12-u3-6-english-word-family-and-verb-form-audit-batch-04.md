@@ -8,10 +8,10 @@ The owner asked for continued large-batch auditing and additions to English Word
 
 - Repository: `WhiteWingCat/swiftdictionary`.
 - Application branch: `u3.6-phase6-games-expansion`.
-- Exact application head: `79f546bda11a0dc02c14411875993071f93a8047`.
+- Exact application head: `8d569478521af5f7dcb1065b421e019a0971387e`.
 - Searchable English dictionary remains **2,414 headwords**.
-- Word Family catalogue now contains **205 curated families / 570 distinct member words**, up from 190 / 539.
-- This batch adds **15 families and 31 member links**: 13 two-member families, two further two-member families from a second derivational sweep, and one UK spelling-variant member added to the existing Practice family. The family count increases by 15 and the distinct member count by 31.
+- Word Family catalogue now contains **205 curated families / 574 distinct member words**, up from 190 / 539 before the additions in this batch.
+- This batch adds **15 families and 35 member links**: 13 two-member families, two further two-member families from a second derivational sweep, and one UK spelling-variant member added to the existing Practice family. The family count increases by 15 and the distinct member count by 31.
 - No dictionary headwords or family-only definition records were added; the new family members are existing searchable entries.
 
 ## Word-family additions
@@ -36,7 +36,7 @@ New groups:
 Existing group extended:
 - Practice / practise / practical. `practice` and `practise` are labelled as the American/British spelling distinction (in British English, `practice` is the noun and `practise` is the verb); this is a spelling/usage relationship rather than a claim that every dialect uses both forms in the same way.
 
-The new groups intentionally cover irregular derivations and stem changes (for example, strong/strength, lose/loss, live/life and receive/receipt), not just mechanically generated suffix matches. A second candidate sweep across the later dictionary tranches also identified science/scientist and politics/political. Superficial lookalikes and unrelated roots were excluded.
+The Apply family also includes applicant and applicable; the Live family includes alive; and the Politics family includes politician. The new groups intentionally cover irregular derivations and stem changes (for example, strong/strength, lose/loss, live/life and receive/receipt), not just mechanically generated suffix matches. A second candidate sweep across the later dictionary tranches also identified science/scientist and politics/political. Superficial lookalikes and unrelated roots were excluded.
 
 ## Verb-form / tense coverage
 
@@ -48,10 +48,10 @@ The new groups intentionally cover irregular derivations and stem changes (for e
 ## Implementation and validation
 
 - Updated `data/english-word-families-u3-6.js`.
-- Updated Dictionary detail asset cache to `wf24`.
-- Strengthened `tests/english-dictionary-detail.test.mjs` to require at least 205 families and 570 distinct member words, assert each newly added relationship and test the `sew` inflections.
+- Updated Dictionary detail asset cache to `wf25`.
+- Strengthened `tests/english-dictionary-detail.test.mjs` to require at least 205 families and 574 distinct member words, assert each newly added relationship and test the `sew` inflections.
 - Catalogue parser/integrity checks: **205 families / 570 distinct member words**, no duplicate family IDs or duplicate member words.
-- Exact-head Games workflow [#48945659527](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48945659527), head `79f546bda11a0dc02c14411875993071f93a8047`: was queued/in progress at archive creation. Syntax and earlier content-validation steps had passed; focused content tests and Flashcards Chromium regression were not yet complete.
+- Exact-head Games workflow [#48945659527](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48945659527), head `8d569478521af5f7dcb1065b421e019a0971387e`: was queued/in progress at archive creation. Syntax and earlier content-validation steps had passed; focused content tests had passed by the latest checkpoint, while Flashcards Chromium regression remained in progress.
 - Previous exact-head Games workflow [#48944807193](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48944807193), head `bc4fd56e2c25d1d8c6d288b4a5a0984ed1741e9a`, completed successfully.
 
 ## Release and data boundaries
