@@ -14,7 +14,7 @@ const families=context.window.SWIFT_MALAY_WORD_FAMILIES_U37.families;
 
 test("U3.7 adds new Malay derivational headwords as independent Dictionary entries",()=>{
   assert.equal(baseCount,650);
-  assert.equal(entries.length,3577);
+  assert.equal(entries.length,3848);
   const expected=["perniagaan","mempengerusikan","pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian","pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum","persekolahan","perumahan","penolong","pertolongan","kebolehan","kedatangan","pendatang","pemergian","berkawan","berair","pengairan","mengairi","bacaan","membolehkan","tertidur","mencantikkan","mempercepat","mencukupi","harian","seharian","menghidupkan","mengecil","membenarkan","membenci","memberatkan","membersihkan","membetulkan","mendalami","berdekatan","kedekatan","menghargai","kehijauan","menghijau","kekecilan","keberatan","berharga","berada","mengadakan","bercakap","berumah","berkeluarga","bekerja","mengerjakan","peminta","bernama","menamakan","perorangan","perseorangan","bersatu","menyatukan","kesatuan","tinggalan","membangunkan","berbaring","membasahkan","berbuah","berbunga","bercermin","bergaji","bergambar","menggambarkan","menggelapkan","bergigi","pergunungan","berbahasa","kebahasaan","bantuan","pembantu","pembesaran","makanan","minuman","bersekolah","menyekolahkan","menidurkan","menolong","secukupnya","sehari","berdua","kedua","beradik","mengamalkan","berangin","berapi","mengarahkan","terbangun","mempelajari","berbesi","kebiruan","bulanan","membulat","kebulatan","memburukkan","berdaun","mendekat","berdepan","sedunia","keempat","keenam","kebaikan","terbaik","membesar","mendatang","serumah","tercantik","tercepat","kedua-dua","berjalan","menjalankan","terkecil","meninggalkan","tertinggal","pembelajar","mendudukkan","duduk-duduk","berterima kasih","mengucapkan terima kasih","terbesar","beranak","anak-anak","keanak-anakan","jalan-jalan","hari-hari","pagi-pagi","satu-satu","rumah-rumah","buku-buku","orang-orang","ibu-ibu","mengajar","membaca","membantu","memakan","meminum","mencari","meminta","membayar","membeli","mengambil","menghantar","termakan","sebaik","menggaram","empat-empat","enam-enam","secepat"];
   for(const word of expected){
     const matches=entries.filter(entry=>entry.word===word);
@@ -58,7 +58,7 @@ test("U3.7 adds standalone Malay roots for newly catalogued derived forms",()=>{
 
 test("U3.7 derived entries have matching root entries and family membership",()=>{
   const derived=entries.filter(entry=>entry.morphology?.type==="kata terbitan"&&entry.morphology.derivedFrom);
-  assert.equal(derived.length,277);
+  assert.equal(derived.length,427);
   for(const entry of derived){
     const root=entries.find(candidate=>candidate.word===entry.morphology.derivedFrom);
     assert.ok(root,entry.word+" should have a searchable root");
@@ -88,6 +88,29 @@ test("missing Malay roots are added as independent searchable headwords",()=>{
   }
 });
 
+
+test("U3.7 tranche 18 adds searchable Malay base vocabulary with complete multilingual entries",()=>{
+  const expected=["rakyat","kerajaan","negara","negeri","desa","pekan","laut","bukit","rimba","dusun","tanah","batu","lumpur","batang","benih","rumput","pokok","haiwan","mamalia","reptilia","amfibia","serangga","burung","ikan","siput","kerang","kancil","monyet","ayam","itik","angsa","lembu","kuda","biri-biri","arnab","kucing","anjing","tikus","ular","semut","lalat","cacing","matahari","bintang","angkasa","langit","petir","kabus","wap","udara","musim","bayang","merah","kuning","hitam","putih","kelabu","ungu","jingga","bujur","lurus","bengkok","tajam","tumpul","licin","kasar","lembut","keras","rapuh","ringan","tinggi","rendah","lebar","sempit","tebal","nipis","panjang","pendek","cetek","jauh","lambat","pantas","perlahan","kuat","lemah","senyap","bising","sunyi","ramai","sibuk","tenang","selesa","selamat","bahaya","sihat","sakit","letih","lapar","dahaga","kenyang","mengantuk","sedar","cergas","rajin","malas","tekun","sabar","jujur","ikhlas","sopan","mesra","ramah","sombong","angkuh","takut","gentar","pasti","bimbang","risau","gembira","sedih","marah","kecewa","bangga","malu","hairan","kagum","terkejut","gelisah","damai","zalim","palsu","tepat","salah","silap","mudah","sukar","rumit","penting","utama","perlu","harus","patut","layak","mampu","cekap","mahir","bijak","pandai","cerdas","pintar","kreatif","inovatif","kritis","rasional","munasabah"];
+  for(const word of expected){
+    const matches=entries.filter(entry=>entry.word===word);
+    assert.equal(matches.length,1,word+" should be one searchable headword");
+    assert.ok(matches[0].definition&&matches[0].definitionEn&&matches[0].definitionZh,word+" should have ms/en/zh definitions");
+    assert.ok(matches[0].examples?.length,word+" should have a Malay example");
+    assert.equal(matches[0].morphology?.type,"kata dasar",word+" should be classified as a base word");
+    assert.equal(matches[0].provenance?.editorialStatus,"draft");
+  }
+});
+
+test("U3.7 tranche 19 links new affixed forms to their base words and family panels",()=>{
+  for(const [derived,root,affix] of [["kerakyatan","rakyat","ke-...-an"],["kenegaraan","negara","ke-...-an"],["pelaut","laut","peN-"],["perikanan","ikan","peR-...-an"],["pengudaraan","udara","peN-...-an"],["bayangan","bayang","-an"],["kemerahan","merah","ke-...-an"],["kekuningan","kuning","ke-...-an"],["ketajaman","tajam","ke-...-an"],["kelembutan","lembut","ke-...-an"],["kekuatan","kuat","ke-...-an"],["kelemahan","lemah","ke-...-an"],["keselamatan","selamat","ke-...-an"],["kesedaran","sedar","ke-...-an"],["kesabaran","sabar","ke-...-an"],["kebijaksanaan","bijak","ke-...-an"],["kemudahan","mudah","ke-...-an"],["kesukaran","sukar","ke-...-an"],["kepentingan","penting","ke-...-an"],["keutamaan","utama","ke-...-an"],["keperluan","perlu","ke-...-an"],["kemahiran","mahir","ke-...-an"],["kreativiti","kreatif","-iti"],["inovasi","inovatif","-asi"]]){
+    const entry=entries.find(item=>item.word===derived);
+    assert.ok(entry,derived+" should be searchable");
+    assert.equal(entry.morphology?.derivedFrom,root,derived+" should point to its base word");
+    assert.equal(entry.morphology?.morpheme,affix,derived+" should retain its affix label");
+    assert.ok(families.some(family=>family.id===root&&family.members.some(member=>member[0]===derived)),derived+" should appear in the root family");
+  }
+});
+
 test("new headwords are removed from former base-word aliases to prevent search collisions",()=>{
   const owner=new Map();
   for(const entry of entries){
@@ -101,7 +124,7 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,197);
+  assert.equal(families.length,290);
   assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
