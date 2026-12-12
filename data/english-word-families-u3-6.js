@@ -814,6 +814,14 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"solve",title:"Solve family",members:[
       {word:"solve",relation:"base",morpheme:""},
       {word:"solution",relation:"noun",morpheme:"-tion suffix"}
+    ]},
+    {id:"come",title:"Come family",members:[
+      {word:"come",relation:"base",morpheme:""},
+      {word:"outcome",relation:"noun",morpheme:"out- prefix"}
+    ]},
+    {id:"empathy",title:"Empathy family",members:[
+      {word:"empathy",relation:"base",morpheme:""},
+      {word:"empathetic",relation:"adjective",morpheme:"-etic suffix"}
     ]}
   ]
 };
