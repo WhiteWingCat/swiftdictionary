@@ -518,4 +518,52 @@
     {id:"buku",title:"Keluarga kata: buku",description:"Buku-buku ialah bentuk jamak yang merujuk kepada beberapa buah buku.",members:[["buku","kata dasar",""],["buku-buku","kata nama jamak","penggandaan penuh"]]},
     
   );
+
+  const batch12 = [
+    makeEntry("mengajar","mengajar","kata kerja","Menyampaikan ilmu, kemahiran atau panduan kepada seseorang.","To teach or instruct someone by providing knowledge, skills or guidance.","教；传授知识、技能或指导。",["Guru mengajar tatabahasa kepada murid.","Dia mengajar muzik di sekolah itu."],["ajar","pelajar","pengajaran"],["pendidikan","pekerjaan"],"meN- (meng-; melakukan perbuatan mengajar)","ajar"),
+    makeEntry("membaca","membaca","kata kerja","Melihat dan memahami tulisan atau simbol untuk memperoleh maklumat atau menikmati bahan bacaan.","To read and understand written words or symbols for information or enjoyment.","阅读；通过文字或符号获取信息或享受读物。",["Adik membaca buku cerita sebelum tidur.","Baca arahan dengan teliti sebelum menggunakan alat."],["baca","bacaan","pembaca"],["pendidikan","komunikasi"],"meN- (mem-; melakukan perbuatan membaca)","baca"),
+    makeEntry("membantu","membantu","kata kerja","Memberikan pertolongan atau sokongan kepada seseorang dalam melakukan sesuatu.","To help or assist someone in doing something.","帮助；协助某人完成某事。",["Rakan sekelas membantu saya menyiapkan tugasan.","Aplikasi itu membantu pengguna mengurus masa."],["bantu","bantuan","pembantu"],["hubungan","masyarakat"],"meN- (mem-; melakukan perbuatan membantu)","bantu"),
+    makeEntry("memakan","memakan","kata kerja","Makan atau mengambil sesuatu sebagai makanan; juga menggunakan atau menghabiskan sesuatu secara beransur-ansur.","To eat or consume something; also to use up or gradually wear something away.","吃；食用；也指逐渐消耗或侵蚀某物。",["Burung itu memakan biji-bijian.","Karat memakan bahagian besi yang terdedah."],["makan","makanan","termakan"],["makanan dan minuman","alam"],"meN- (mem-; melakukan perbuatan makan)","makan"),
+    makeEntry("meminum","meminum","kata kerja","Minum atau mengambil sesuatu cecair sebagai minuman.","To drink or consume a liquid.","饮用；喝下某种液体。",["Dia meminum segelas air selepas bersenam.","Elakkan meminum air yang tidak dirawat."],["minum","minuman","peminum"],["makanan dan minuman","kesihatan"],"meN- (mem-; melakukan perbuatan minum)","minum"),
+    makeEntry("mencari","mencari","kata kerja","Berusaha mendapatkan, menemukan atau mengenal pasti seseorang atau sesuatu.","To look for, seek, find or try to identify someone or something.","寻找；搜寻；努力获得、发现或辨认某人或某物。",["Mereka mencari jalan keluar daripada masalah itu.","Saya sedang mencari maklumat untuk tugasan."],["cari","carian","pencarian"],["tindakan","komunikasi"],"meN- (men-; melakukan perbuatan mencari)","cari"),
+    makeEntry("meminta","meminta","kata kerja","Memohon atau menghendaki sesuatu daripada seseorang; mengajukan permintaan.","To ask or request something from someone; to make a request.","请求；要求；向某人提出所需事项。",["Dia meminta bantuan daripada gurunya.","Pelanggan meminta resit selepas membuat bayaran."],["minta","permintaan","peminta"],["komunikasi","perkhidmatan"],"meN- (mem-; melakukan perbuatan meminta)","minta"),
+    makeEntry("membayar","membayar","kata kerja","Menyerahkan wang sebagai balasan bagi barang, perkhidmatan atau kewajipan.","To pay money in exchange for goods, services or an obligation.","付款；支付；为商品、服务或义务交付金钱。",["Mereka membayar bil elektrik secara dalam talian.","Pembeli perlu membayar sebelum barang dihantar."],["bayar","bayaran","pembayaran"],["perniagaan","kewangan"],"meN- (mem-; melakukan perbuatan membayar)","bayar"),
+    makeEntry("membeli","membeli","kata kerja","Mendapatkan barang atau perkhidmatan dengan membayar wang.","To buy or purchase goods or services by paying money.","购买；通过付款取得商品或服务。",["Ibu membeli sayur di pasar.","Dia membeli tiket lebih awal."],["beli","pembeli","pembelian"],["perniagaan","kehidupan harian"],"meN- (mem-; melakukan perbuatan membeli)","beli"),
+    makeEntry("mengambil","mengambil","kata kerja","Memegang, mengangkat atau membawa sesuatu; juga menerima, memilih atau menggunakan sesuatu.","To take, pick up or carry something; also to receive, choose or use something.","拿取；带走；也指接受、选择或使用某物。",["Sila mengambil nombor giliran di kaunter.","Dia mengambil buku dari rak."],["ambil","pengambilan","diambil"],["tindakan","kehidupan harian"],"meN- (meng-; melakukan perbuatan mengambil)","ambil"),
+    makeEntry("menghantar","menghantar","kata kerja","Membawa atau mengirim seseorang atau sesuatu ke tempat atau penerima yang dituju.","To send or deliver someone or something to a destination or recipient.","发送；运送；把某人或某物送到指定地点或接收者处。",["Ayah menghantar adik ke sekolah.","Kedai itu menghantar pesanan ke rumah pelanggan."],["hantar","penghantar","penghantaran"],["perkhidmatan","pergerakan"],"meN- (meng-; melakukan perbuatan menghantar)","hantar"),
+    makeEntry("termakan","termakan","kata kerja","Makan sesuatu tanpa sengaja atau tanpa menyedari; secara kiasan, terpengaruh atau tertipu oleh sesuatu.","To eat something accidentally or unknowingly; figuratively, to be taken in or influenced by something.","误食；不知情地吃下；也可比喻受某事影响或蒙骗。",["Kanak-kanak itu termakan makanan yang sudah basi.","Dia hampir termakan pujukan penipu itu."],["makan","memakan","makanan"],["kesihatan","kehidupan harian"],"ter- (perbuatan tidak sengaja atau tidak disedari)","makan"),
+    makeEntry("sebaik","sebaik","kata adverba / kata hubung","Sejurus selepas sesuatu berlaku; lazim digunakan dalam ungkapan sebaik sahaja. Dalam konteks perbandingan, bermaksud sama baik.","As soon as or immediately after; commonly used in sebaik sahaja. In comparisons, it can mean equally good.","一……就；紧接着；常用于“sebaik sahaja”结构。比较语境中也可表示同样好。",["Sebaik tiba di rumah, hubungi saya.","Dia sebaik kakaknya dalam pelajaran."],["baik","terbaik","kebaikan"],["masa","perbandingan"],"se- (makna kesetaraan atau sejurus selepas)","baik"),
+    makeEntry("menggaram","menggaram","kata kerja","Menambahkan garam pada makanan atau bahan untuk memberikan rasa atau mengawetkannya.","To salt food or another substance to add flavour or preserve it.","加盐；向食物或其他材料添加盐以调味或保存。",["Ibu menggaram ikan sebelum menjemurnya.","Jangan menggaram makanan secara berlebihan."],["garam","masin","pengasinan"],["makanan dan minuman","tindakan"],"meN- (meng-; menambahkan garam)","garam"),
+    makeEntry("empat-empat","empat-empat","kata bilangan / kata adverba","Kesemua empat orang atau benda; juga menunjukkan pembahagian atau tindakan secara empat serentak.","All four; referring to four people or things together, or an action involving all four.","四个全部；指四个人或物全部，也可表示四者同时进行。",["Empat-empat peserta berjaya menamatkan cabaran.","Mereka mengangkat empat-empat kotak itu serentak."],["empat","keempat","enam-enam"],["bilangan","pendidikan"],"penggandaan penuh (keseluruhan empat perkara)","empat"),
+    makeEntry("enam-enam","enam-enam","kata bilangan / kata adverba","Kesemua enam orang atau benda; juga menunjukkan pembahagian atau tindakan secara enam serentak.","All six; referring to six people or things together, or an action involving all six.","六个全部；指六个人或物全部，也可表示六者同时进行。",["Enam-enam peserta menerima sijil penyertaan.","Mereka menyusun enam-enam kerusi dalam satu barisan."],["enam","keenam","empat-empat"],["bilangan","pendidikan"],"penggandaan penuh (keseluruhan enam perkara)","enam")
+  ];
+  const batch12Words = new Set(batch12.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const existingBatch12 = new Set(dictionary.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const duplicateBatch12 = batch12.filter(entry=>existingBatch12.has(entry.word.toLocaleLowerCase("ms-MY")));
+  if (duplicateBatch12.length) throw new Error("U3.7 batch 12 duplicates: "+duplicateBatch12.map(entry=>entry.word).join(", "));
+  dictionary.push(...batch12);
+  for (const entry of dictionary) {
+    entry.searchForms = (Array.isArray(entry.searchForms)?entry.searchForms:[]).filter(form=>!batch12Words.has(String(form).toLocaleLowerCase("ms-MY")));
+    if (Array.isArray(entry.morphology?.forms)) entry.morphology.forms=entry.morphology.forms.filter(form=>!batch12Words.has(String(form).toLocaleLowerCase("ms-MY")));
+  }
+  const familyById12 = new Map(window.SWIFT_MALAY_WORD_FAMILIES_U37.families.map(family=>[family.id,family]));
+  const addMember12=(id,member)=>{const family=familyById12.get(id);if(!family)throw new Error("Missing family "+id);if(!family.members.some(existing=>existing[0]===member[0]))family.members.push(member);};
+  addMember12("ajar",["mengajar","kata kerja transitif","meN- (meng-)"]);
+  addMember12("baca",["membaca","kata kerja transitif","meN- (mem-)"]);
+  addMember12("bantu",["membantu","kata kerja transitif","meN- (mem-)"]);
+  addMember12("makan",["memakan","kata kerja transitif","meN- (mem-)"]);
+  addMember12("makan",["termakan","kata kerja tidak sengaja","ter-"]);
+  addMember12("minum",["meminum","kata kerja transitif","meN- (mem-)"]);
+  addMember12("cari",["mencari","kata kerja transitif","meN- (men-)"]);
+  addMember12("minta",["meminta","kata kerja transitif","meN- (mem-)"]);
+  addMember12("bayar",["membayar","kata kerja transitif","meN- (mem-)"]);
+  addMember12("beli",["membeli","kata kerja transitif","meN- (mem-)"]);
+  addMember12("ambil",["mengambil","kata kerja transitif","meN- (meng-)"]);
+  addMember12("hantar",["menghantar","kata kerja transitif","meN- (meng-)"]);
+  addMember12("baik",["sebaik","kata adverba / kata hubung","se-"]);
+  addMember12("empat",["empat-empat","kata bilangan / kata adverba","penggandaan penuh"]);
+  addMember12("enam",["enam-enam","kata bilangan / kata adverba","penggandaan penuh"]);
+  window.SWIFT_MALAY_WORD_FAMILIES_U37.families.push(
+    {id:"garam",title:"Keluarga kata: garam",description:"Menggaram ialah tindakan menambahkan garam pada makanan atau bahan.",members:[["garam","kata dasar",""],["menggaram","kata kerja terbitan","meN- (meng-)"]]}
+  );
 })();
