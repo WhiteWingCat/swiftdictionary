@@ -50,8 +50,8 @@
         "data/english-expansion-u3-6-batch-16.js",
         "data/languages/english-u3-6-malay-translations-16.js"
       ],
-      "knownHeadwordCount": 2327,
-      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 954 U3.6 tranche records (25 each in tranches 01-09, 200 in tranche 10, 109 in tranche 11, 25 in tranche 12, 130 in tranche 13, 117 in tranche 14 and 148 in tranche 15). plus 57 morphology-led headwords in tranche 16."
+      "knownHeadwordCount": 2352,
+      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 954 U3.6 tranche records (25 each in tranches 01-09, 200 in tranche 10, 109 in tranche 11, 25 in tranche 12, 130 in tranche 13, 117 in tranche 14 and 148 in tranche 15). plus 82 morphology-led headwords in tranche 16."
     },
     "lessons": {
       "files": [
