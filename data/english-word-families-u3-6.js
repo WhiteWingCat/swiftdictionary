@@ -775,7 +775,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"contribute",title:"Contribute family",members:[
       {word:"contribute",relation:"base",morpheme:""},
-      {word:"contributor",relation:"noun",morpheme:"-or suffix"}
+      {word:"contributor",relation:"noun",morpheme:"-or suffix"},
+      {word:"contribution",relation:"noun",morpheme:"-tion suffix with stem change"}
     ]},
     {id:"corporate",title:"Corporate family",members:[
       {word:"corporate",relation:"base",morpheme:""},
@@ -1006,6 +1007,10 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"politics",relation:"base",morpheme:""},
       {word:"political",relation:"adjective",morpheme:"-al suffix"},
       {word:"politician",relation:"noun",morpheme:"-ian suffix"}
+    ]},
+    {id:"respond",title:"Respond family",members:[
+      {word:"respond",relation:"base",morpheme:""},
+      {word:"response",relation:"noun",morpheme:"-se noun-forming derivation with stem change"}
     ]},
     {id:"prove",title:"Prove family",members:[
       {word:"prove",relation:"base",morpheme:""},
