@@ -661,7 +661,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"manage",title:"Manage family",members:[
       {word:"manage",relation:"base",morpheme:""},
-      {word:"manager",relation:"noun",morpheme:"-er suffix"}
+      {word:"manager",relation:"noun",morpheme:"-er suffix"},
+      {word:"management",relation:"noun",morpheme:"-ment suffix with spelling change"}
     ]},
     {id:"play",title:"Play family",members:[
       {word:"play",relation:"base",morpheme:""},
@@ -951,7 +952,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"apply",relation:"base",morpheme:""},
       {word:"application",relation:"noun",morpheme:"-ication derivation with y-to-i spelling change"},
       {word:"applicant",relation:"noun",morpheme:"-ant suffix"},
-      {word:"applicable",relation:"adjective",morpheme:"-able suffix with spelling change"}
+      {word:"applicable",relation:"adjective",morpheme:"-able suffix with spelling change"},
+      {word:"appliance",relation:"noun",morpheme:"-ance suffix with y-to-i spelling change"}
     ]},
     {id:"know",title:"Know family",members:[
       {word:"know",relation:"base",morpheme:""},
@@ -1046,7 +1048,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"simple",title:"Simple family",members:[
       {word:"simple",relation:"base",morpheme:""},
-      {word:"simplify",relation:"verb",morpheme:"-ify suffix with final-e deletion"}
+      {word:"simplify",relation:"verb",morpheme:"-ify suffix with final-e deletion"},
+      {word:"simplification",relation:"noun",morpheme:"-ification derivation"}
     ]},
     {id:"apology",title:"Apology family",members:[
       {word:"apology",relation:"base",morpheme:""},
