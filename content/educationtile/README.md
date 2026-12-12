@@ -38,23 +38,26 @@ Each pack is a JSON object with:
 
 Answer keys are included only in the private draft authoring files. Do not place these files in public runtime bundles, public schemas, browser fixtures or published JSON assets.
 
-## Current inventory checkpoint (2026-12-01)
+## Current inventory checkpoint (updated 2026-12-12)
 
-All six directional draft packs are now present:
+All six directional and all three same-language draft packs are present. U3.7 adds a further Malay tranche: 20 questions to each Malay directional pair (16 EducationTile-original and 4 Quiz-reuse) and 16 native Malay same-language questions.
 
 | Pair | Total | Q | T | L | B | Original | Reused |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | English → Chinese | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
 | Chinese → English | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
-| Malay → English | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
 | English → Malay | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
+| Malay → English | 140 | 35 | 35 | 35 | 35 | 112 | 28 |
 | Chinese → Malay | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
-| Malay → Chinese | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
-| **Total** | **720** | **180** | **180** | **180** | **180** | **576** | **144** |
+| Malay → Chinese | 140 | 35 | 35 | 35 | 35 | 112 | 28 |
+| English → English | 120 | 30 | 30 | 30 | 30 | 120 | 0 |
+| Chinese → Chinese | 120 | 30 | 30 | 30 | 30 | 120 | 0 |
+| Malay → Malay | 136 | 31 | 35 | 35 | 35 | 136 | 0 |
+| **Total** | **1,136** | **281** | **285** | **285** | **285** | **984** | **152** |
 
-Every pack has 10 questions per difficulty band for each type and an 80/20 original/reuse mix. The cross-pack audit reports no reused source identities shared between directional packs. CI run `46644841084` passed the validator, all six pack checks, inventory reporting and the cross-pack audit.
+Every pack retains at least 10 questions per difficulty band for each type. Each cross-language pack preserves the 80/20 original/reuse source mix; same-language packs contain only native EducationTile content. The cross-pack audit must continue to show no reused source identities shared between directional pairs.
 
-**Important:** all 720 questions remain draft-only with `review.status: pending`. Human review of language, answer keys, distractors and teaching value, followed by explicit release approval, is still required. No staging import, Supabase write, production change, `main` merge or deployment is authorized by this checkpoint.
+**Important:** all draft questions remain pending human review. Machine-assisted translation is not approval. Human review of language, answer keys, distractors and teaching value, followed by explicit release approval, is still required. No staging import, Supabase write, production change, `main` merge or deployment is authorized by this checkpoint.
 
 ## Same-language preview inventory (2026-12-02)\n\nThree same-language packs are present: English→English, Chinese→Chinese and Malay→Malay. Each contains 120 questions (30 Q/T/L/B; 10 per type at each difficulty band). They adapt existing EducationTile-original learning-language material from the same course's cross-language packs; they do not reuse Quiz/Lesson items or copy support-language translations. Every question retains its exact source pair and source question ID in `adapted_from` (and staging `review_notes`). Translation fields are null/omitted. These are adaptations, not 360 newly authored questions. All 360 items remain `draft`/`pending`; this is a structural staging-content addition, not linguistic or pedagogical approval.\n\n## Workflow
 
