@@ -21,6 +21,9 @@ on:
       - u3.6-phase6-games-expansion
       - feature/update-3.1-phase-5-content
     paths:
+      - "index.html"
+      - "ui-polish.css"
+      - "scripts/quiz/validate-quiz-frontend.mjs"
       - "supabase/config.toml"
       - "supabase/migrations/**"
       - "supabase/tests/**"
@@ -49,6 +52,9 @@ on:
       - main
     types: [opened, reopened, ready_for_review, synchronize]
     paths:
+      - "index.html"
+      - "ui-polish.css"
+      - "scripts/quiz/validate-quiz-frontend.mjs"
       - "supabase/config.toml"
       - "supabase/migrations/**"
       - "supabase/tests/**"
