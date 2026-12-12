@@ -53,12 +53,13 @@ Application branch:
 
 - Static audit of the English base dictionary, legacy expansion and 15 U3.6 dictionary batches found 2,270 unique headwords.
 - Family candidate groups were filtered against that searchable headword set; duplicate family members were rejected.
-- Earlier exact-head Games workflow attempts exposed two test-authoring defects, not runtime failures:
-  - An escaped newline was committed literally into the test file; corrected.
+- Earlier exact-head Games workflow attempts exposed three test-authoring defects, not runtime defects:
+  - An escaped newline was committed literally into the unit test file; corrected.
   - A noun-form test passed the translation language in the course-code argument; corrected to pass English course and Malay display language separately.
-- Verb morphology tests passed in workflow run [#48935464207](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48935464207), including the concise verb-form test. The noun-form test in that run failed on the incorrect test argument and was corrected at the current head.
-- The 66-family/168-member completeness test passed in run #48935464207.
-- The full focused Games workflow and targeted browser regression on the corrected final head are **Pending / Not Yet Verified** at this checkpoint. Do not claim the remediation is fully validated until an exact-head run passes.
+  - A literal escaped newline was committed in the browser regression; corrected.
+- Exact-head workflow [#48935513989](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48935513989) passed syntax checks, content validators and all focused Node tests, including verb forms, noun singular/plural and 66-family/168-member completeness. Its browser step failed only on the browser test's literal escaped newline; that test was corrected.
+- Exact-head workflow [#48935587578](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48935587578) is now running on the corrected head `e54b67699543b4ba488a20b479a49522f2fe2ba4`. Syntax checks, content validators and focused Node tests have passed; the targeted Chromium browser regression is still in progress.
+- Do not claim the remediation is fully validated until the exact-head browser job passes.
 - The earlier U3.6 English Games workflow passed 84/84 selected Chromium tests at the previous baseline head [#48932926922](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48932926922); that result predates these UI and word-form changes and is not evidence for this remediation.
 
 ## Safety and release boundary
