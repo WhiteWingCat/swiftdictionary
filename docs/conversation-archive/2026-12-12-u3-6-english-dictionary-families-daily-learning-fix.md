@@ -5,7 +5,7 @@
 Follow-up to the U3.6 Phase 6 English expansion staging preview. The owner asked for a grammar-accuracy review of English verb forms, clickable derivational/negative word families, investigation of a Daily Learning load failure, and a slight reduction in Lessons panel brightness.
 
 Application branch: `u3.6-phase6-games-expansion`  
-Latest preview build at checkpoint: `828f36c485f9500ab02a53a0eed34815f39eddea`  
+Latest preview build at checkpoint: `437d6d29c607280fed5b856b9841b0bc262c9362`  
 Branch preview: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev
 
 ## English grammar research and verb forms
@@ -20,7 +20,7 @@ The owner's suggested change from `will admit` to `admitting` was not adopted. T
 
 The Dictionary detail section is now titled **Verb Forms & Future Constructions**. It shows base form, third-person singular, past simple, past participle, present participle/gerund, present continuous, past continuous, future simple and future continuous where appropriate. Continuous constructions are suppressed for common stative verbs where they are not normally used. Future-time constructions are not presented as a new inflected verb ending.
 
-Implementation: `js/languages/english-dictionary-detail.js`, integrated in `index.html`. The morphology helper handles regular spelling changes (including consonant doubling, final -ie, final -c), common irregular verbs, phrasal verbs, and common US/UK spelling variants. The section labels and grammar note adapt to English, Chinese or Malay translation selection.
+Implementation: `js/languages/english-dictionary-detail.js`, integrated in `index.html`. The morphology helper handles regular spelling changes (including consonant doubling, final -ie, final -c), common irregular verbs, phrasal verbs, and common US/UK spelling variants. A follow-up accuracy check narrowed the `-k` insertion rule to `-ic` endings only: `panic` → `panicked/panicking`, while `arc` → `arced/arcing`. The detail asset cache key was bumped to `wf8` so the preview cannot retain the earlier morphology helper. The section labels and grammar note adapt to English, Chinese or Malay translation selection.
 
 ## Clickable English word families
 
@@ -70,8 +70,8 @@ Reduced the brightness of the Lessons content, Daily Learning and library panels
 - The same integration run verified the U3.6 English catalogue and 186-item Discovery RPC. The permanent Lessons allowance / Daily Learning browser regression step passed; its two tests passed, including the local-midnight reset test.
 - Focused Node coverage includes `tests/english-dictionary-detail.test.mjs` and `tests/feature-loader-order.test.mjs`; the focused U3.6 content-test workflow step passed at the latest Games validation checkpoint.
 - New browser coverage in `tests/browser/u2-9-0-english-expansion.spec.js` checks `admitting`, `accessing`, `analyzing`, continuous constructions, clickable family members and Chinese/Malay family translations.
-- The latest full U3.6 English Games browser regression workflow [#48931955097](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48931955097) was still running at the time of this archive checkpoint; do not record it as passed until the job concludes.
-- Cloudflare Pages deployed commit `828f36c` successfully. Branch preview URL: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev
+- The first full U3.6 English Games browser regression run [#48932926922](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48932926922) passed **84/84** selected Chromium tests, including both English Dictionary form/family tests and the Daily Discovery loader-order regression. A follow-up exact-head browser run [#48933371549](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48933371549) is validating the final plain-`c` morphology edge-case correction; it was still running at this archive update. The exact-head focused Node tests passed.
+- Cloudflare Pages deployed final branch head `437d6d2` successfully: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev Branch preview URL: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev
 
 No Production database changes, no Staging database writes, no main merge and no Production deployment were performed.
 
