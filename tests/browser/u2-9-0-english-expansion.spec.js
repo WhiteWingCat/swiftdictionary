@@ -317,6 +317,14 @@ test("English Dictionary word families open full related-word details", async ({
   await expect(page.locator("#modalWord")).toHaveText("unfortunate");
   await expect(page.locator("#modalDefinition")).toContainText("Unlucky");
   await page.locator("#closeButton").click();
+  await openWord("fortunately");
+  await family.locator(".english-word-family-member").filter({hasText:"fortune"}).click();
+  await expect(page.locator("#modalWord")).toHaveText("fortune");
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(page.locator("#modalDefinition")).toContainText("运气");
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(page.locator("#modalDefinition")).toContainText("Nasib");
+  await page.locator("#closeButton").click();
   await openWord("stability");
   await expect(page.locator("#modalEnglishWordFamily")).toContainText("unstable");
   await page.locator("#modalEnglishWordFamily .english-word-family-member").filter({hasText:"stable"}).click();
