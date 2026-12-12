@@ -357,3 +357,16 @@ See [the batch 02 archive](conversation-archive/2026-12-12-u3-6-games-expansion-
 - Expanded EducationTile UK/US supplements to 24 each for en→en and en→ms, balanced 6 per Q/T/L/B and 8 per difficulty; added variety-specific answer validation and Malay translation checks. Existing approved 240-question banks unchanged.
 - Added browser coverage for all English dictionary headwords, English→Malay EducationTile translations and existing Games interactions. Exact-head CI #48920436902 passed syntax/content checks, 47/47 Node tests and 61/61 relevant browser tests. Only a README pool-count update followed (993f677); no runtime/test source changed after the verified code head. Two unrelated stale legacy assertions are excluded from the focused gate.
 - No PR, main merge, preview, Supabase operation/migration or connected database write. Content review and Phase 6 acceptance remain outstanding.
+
+
+## 2026-12-12 — Phase 6 Games integration and acceptance batch 03
+
+See [Games expansion batch 03 archive](conversation-archive/2026-12-12-u3-6-games-expansion-batch-03.md).
+
+- Integrated Phase 2's 2,270 English headwords into the Flashcards runtime coverage test and remeasured exact eligible pools: Word Recall en/zh/ms = 2,285/2,234/2,287; Definition = 2,285/2,285/2,285; Sentence = 1,751/1,751/43.
+- Corrected same-language EducationTile rendering so translated hints and feedback explanations are suppressed alongside prompt/option translations. Added browser coverage for en→en and en→zh while retaining en→ms coverage.
+- Fixed disabled EducationTile answer contrast and made the axe test audit the settled question panel rather than its entrance-animation blend.
+- Desktop performance regression passed: 218 ms cold feature-ready / 276,147 bytes for Games+Flashcards scripts; 121 ms warm feature-ready / zero script transfer. Initial page metrics: DOMContentLoaded 142 ms, load 359 ms, 436,394 bytes transferred.
+- Desktop browser CI #48924128174: 48/48 focused Node tests and 81/81 browser tests passed. Disposable Supabase CI #48924304161: both jobs passed, including EducationTile empty-bank readiness, six directional pairs, authenticated RPC, shared session guards and quota compatibility.
+- Constrained mobile performance test added (390×844, 2× scale, 4× CPU throttle, 3G 150 ms / 200 KB/s). Run #48924673729 was still in progress at this checkpoint; its outcome remains required before closing Phase 6 acceptance.
+- All new phrase and UK/US variant content remains draft-only and pending human review. No PR, main merge, Staging preview, Supabase connected operation/migration, Production change or deployment.

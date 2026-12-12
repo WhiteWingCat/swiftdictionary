@@ -4216,3 +4216,16 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - Added browser coverage for all 2,270 English headwords and Chinese/Malay definitions, plus English EducationTile en→ms translation rendering. The preceding focused browser run passed 61 tests; two unrelated stale assertions (Dictionary filter panel and legacy Quiz refresh selector) are excluded from the current Games gate.
 - Phase 5 Quiz validator and test are now included in the Games branch CI. Exact-head run [#48920436902](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48920436902) passed syntax, phrase/Quiz validators, EducationTile audit and focused Node tests; exact-head browser regression completed successfully: 47/47 Node tests and 61/61 browser tests passed.
 - No PR, main merge, Pages preview, Staging/Production deployment, connected Supabase operation/migration or database write. See [Games expansion batch 02 archive](conversation-archive/2026-12-12-u3-6-games-expansion-batch-02.md).
+
+
+## U3.6 Games English expansion — Flashcards and EducationTile integration / acceptance batch 03 (2026-12-12)
+
+- Application branch u3.6-phase6-games-expansion reached 7bf098e53023c13d2a81480c7c4f92c67c393b8c. Phase 2 English Dictionary (2,270 headwords) and Phase 5 Quiz are integrated into the isolated Games branch; no main merge or deployment.
+- Full-catalogue Flashcards unique-cue/answer eligibility was measured across en→en/en→zh/en→ms: Word 2,285/2,234/2,287; Definition 2,285/2,285/2,285; Sentence 1,751/1,751/43. The 43 English→Malay Sentence Recall cards remain the reviewed pool only.
+- Same-language EducationTile runtime rendering now suppresses translated hints and feedback explanations as well as prompt/options when translation language equals learning language. Browser coverage includes en→en, en→zh and existing en→ms.
+- EducationTile disabled answer choices retain full opacity and contrast; the axe audit waits for the entrance animation to finish before measuring the rendered question panel.
+- Desktop cold/warm metrics: initial DOMContentLoaded 142 ms, load 359 ms, 436,394-byte document transfer; cold Games/Flashcards ready 218 ms with 276,147 bytes of feature scripts; warm ready 121 ms with zero feature-script transfer.
+- Exact-head desktop browser run #48924128174 passed 48/48 focused Node tests and 81/81 browser tests. Disposable local Supabase run #48924304161 passed both jobs, including empty-bank readiness, six directional pairs, authenticated RPC, shared session guards and quota compatibility.
+- Added a constrained mobile performance test (390×844, 2× device scale, 4× CPU throttle, 3G 150 ms / 200 KB/s). Exact-head run #48924673729 was still running at archive creation; follow up with its result before closing Phase 6 acceptance.
+- 36 English phrase candidates and 24 UK/US variant questions each for en→en/en→ms remain pending review and draft-only. No content import or connected database change.
+- No PR, main merge, Pages preview, Staging preview, Production write or deployment. See [Games expansion batch 03 archive](conversation-archive/2026-12-12-u3-6-games-expansion-batch-03.md).
