@@ -64,7 +64,7 @@ async function waitForDailyLearning(page) {
       pageErrors:window.__swiftBrowserErrors || [],
       gridText:grid?.innerText || ""
     };
-    return diagnostic.tabCount===4 ? "ready" : JSON.stringify(diagnostic);
+    return diagnostic.tabCount===4 && diagnostic.ready==="true" ? "ready" : JSON.stringify(diagnostic);
   }), { timeout: 15000 }).toBe("ready");
 }
 
