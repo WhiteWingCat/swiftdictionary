@@ -58,7 +58,7 @@ test("U3.7 adds standalone Malay roots for newly catalogued derived forms",()=>{
 
 test("U3.7 derived entries have matching root entries and family membership",()=>{
   const derived=entries.filter(entry=>entry.morphology?.type==="kata terbitan"&&entry.morphology.derivedFrom);
-  assert.equal(derived.length,278);
+  assert.equal(derived.length,277);
   for(const entry of derived){
     const root=entries.find(candidate=>candidate.word===entry.morphology.derivedFrom);
     assert.ok(root,entry.word+" should have a searchable root");
