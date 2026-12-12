@@ -271,6 +271,7 @@ async function submitQuiz(page) {
   await modal.locator('[data-confirm="yes"]').click();
   await expect(modal).toBeHidden();
   await expect(page.locator("#quizResults")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
   await expect(page.locator("#quizPage > .learning-banner")).toBeHidden();
   await expect(page.locator("#quizResultsContent [data-quiz-review-close]")).toBeVisible();
 }
