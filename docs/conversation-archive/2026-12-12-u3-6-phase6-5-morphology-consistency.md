@@ -27,14 +27,15 @@ The owner asked to continue the polishing stage and complete as much work as pos
 
 ## Regression evidence
 
-- **Passed — exact-head focused workflow:** [GitHub Actions #48950994144](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950994144), application head `bd70420635335a1ce9b9bdb923bdf158bebc40e7`.
+- **Passed — exact-head focused workflow:** [GitHub Actions #48951446449](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950994144), application head `54eb1a3019ff6c0677c850f6d3b558543d461a8b`.
 - Script syntax checks passed.
-- Focused Node suite: **5/5 passed**, 0 failures.
-- Dedicated Chromium browser suite: **3/3 passed**, including English/Chinese/Malay Word Forms explanation, live support-language switching, Word Family terminology localization, and the plural morpheme edge case.
+- Focused Node suite: **5/5 passed**, 0 failures. The suite audits all 159 distinct curated morpheme labels in both Chinese and Malay to ensure grammatical metadata is localized.
+- Dedicated Chromium browser suite: **3/3 passed**, including English/Chinese/Malay Word Forms explanation, live support-language switching, Word Family terminology localization, plural morpheme terms, and historical -ure terminology in Chinese and Malay.
 - Existing broad Dictionary/Lessons/Daily Learning, Games and disposable Quiz database workflows were also triggered by shared-file path filters. They are not treated as required evidence for these morphology-only changes. No connected Supabase environment was accessed or modified.
 
 ## Release boundaries
 
+- Two intermediate validation findings were corrected before closeout: literal parentheses in exact morphology phrases required literal string matching, and the browser test had to explicitly reset the support language before checking Chinese copy. The final exact-head run passed all checks.
 - No PR, main merge, Staging preview/deployment, Production deployment, connected Supabase operation/migration or database write.
 - No dictionary headwords, Lessons, Quiz or Games runtime content pools were changed.
 - AI-assisted family definitions/translations remain pending independent language review; these morphology corrections do not constitute native-speaker certification.
