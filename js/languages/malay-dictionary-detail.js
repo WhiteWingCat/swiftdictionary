@@ -7,7 +7,7 @@
     stylePromise=new Promise(resolve=>{
       if(document.querySelector('link[data-swift-malay-family="u37"]'))return resolve();
       const link=document.createElement("link");
-      link.rel="stylesheet";link.href="data/malay-dictionary-detail.css?v=3.7.0-wf1";
+      link.rel="stylesheet";link.href="data/english-dictionary-detail.css?v=3.6.0-wf10";
       link.dataset.swiftMalayFamily="u37";link.onload=resolve;link.onerror=resolve;
       document.head.appendChild(link);
     });
@@ -67,23 +67,23 @@
     section.hidden=false;
     section.querySelector("h3").textContent=labels.title;
     for(const family of groups){
-      const group=document.createElement("section");group.className="malay-word-family-group";
-      const heading=document.createElement("h4");heading.className="malay-word-family-heading";
+      const group=document.createElement("section");group.className="english-word-family-group";
+      const heading=document.createElement("h4");heading.className="english-word-family-heading";
       heading.textContent=language==="ms"?family.title:labels.title+": "+family.id;
       group.appendChild(heading);
-      const description=document.createElement("p");description.className="malay-word-family-description";
+      const description=document.createElement("p");description.className="english-word-family-description";
       description.textContent=language==="ms"?family.description:(language==="en"?"Related forms built from the base word "+family.id+".":"由词根“"+family.id+"”构成的相关词形。");
       group.appendChild(description);
-      const list=document.createElement("div");list.className="malay-word-family-members";
+      const list=document.createElement("div");list.className="english-word-family-members";
       for(const [word,relation,morpheme] of family.members){
         const entry=index.get(word.toLocaleLowerCase("ms-MY"));if(!entry)continue;
-        const button=document.createElement("button");button.type="button";button.className="malay-word-family-member";
+        const button=document.createElement("button");button.type="button";button.className="english-word-family-member";
         const meaning=definitionFor(entry,language);
         button.setAttribute("aria-label",[word,relation,morpheme,meaning].filter(Boolean).join(" — "));
         const name=document.createElement("strong");name.textContent=word;
-        const meta=document.createElement("small");meta.className="malay-word-family-relation";
+        const meta=document.createElement("small");meta.className="english-word-family-relation";
         meta.textContent=[relationLabel(relation,language,labels),morpheme?labels.process+": "+morphemeLabel(morpheme,language):""].filter(Boolean).join(" · ");
-        const definition=document.createElement("span");definition.className="malay-word-family-meaning";definition.textContent=meaning;
+        const definition=document.createElement("span");definition.className="english-word-family-meaning";definition.textContent=meaning;
         button.append(name,meta,definition);
         button.addEventListener("click",()=>onSelectWord?.(entry));
         list.appendChild(button);
