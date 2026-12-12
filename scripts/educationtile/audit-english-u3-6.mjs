@@ -84,7 +84,7 @@ for(const pair of ["en-en","en-ms"]){
   if(pair==="en-ms"&&(!q.prompt_translation?.trim()||!q.explanation_translation?.trim()))errors.push(pair+" translation missing: "+q.question_id);
   if(pair==="en-ms"){
    const malayText=[q.prompt_translation,q.explanation_translation,...(q.options||[]).map(option=>option.translation_text)].join(" ");
-   if(/[\\u3400-\\u9fff\\uf900-\\ufaff]/u.test(malayText))errors.push(pair+" Malay support contains CJK characters: "+q.question_id);
+   if(/[\u3400-\u9fff\uf900-\ufaff]/u.test(malayText))errors.push(pair+" Malay support contains CJK characters: "+q.question_id);
   }
   if(pair==="en-en"&&(q.prompt_translation!==null||q.explanation_translation!==null))errors.push(pair+" same-language support fields must be null: "+q.question_id);
  }
