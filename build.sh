@@ -32,15 +32,15 @@ if [[ -f index.html ]]; then
     sed -i -E 's#(dashboard-ui[.]css)([?]v=[^"]*)?#\1?v=3.4.0-p9#g' js/core/feature-loader.js
     sed -i -E 's#(dashboard[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p8#g' js/core/feature-loader.js
     sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.6.0-p20#g' js/core/feature-loader.js
-    sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p57#g' js/core/feature-loader.js
-    sed -i -E 's#(games[.]js)([?]v=[^"]*)?#\1?v=3.3.0-p68#g' js/core/feature-loader.js
+    sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p58#g' js/core/feature-loader.js
+    sed -i -E 's#(games[.]js)([?]v=[^"]*)?#\1?v=3.3.0-p69#g' js/core/feature-loader.js
     sed -i -E 's#(favorite-collections[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
     sed -i -E 's#(quiz-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p6#g' js/core/feature-loader.js
-    sed -i -E 's#(quiz[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p7#g' js/core/feature-loader.js
+    sed -i -E 's#(quiz[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p8#g' js/core/feature-loader.js
     sed -i -E 's#(quiz-ui[.]css)([?]v=[^\"]*)?#\1?v=3.4.0-p4#g' js/core/feature-loader.js
     sed -i -E 's#(lesson-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p4#g' js/core/feature-loader.js
     sed -i -E 's#(permanent-lesson-confirmation[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r4#g' js/core/feature-loader.js
-    sed -i -E 's#(lessons[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p3#g' js/core/feature-loader.js
+    sed -i -E 's#(lessons[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p4#g' js/core/feature-loader.js
     sed -i -E 's#(lesson-topic-highlights[.]js)([?]v=[^"]*)?#\1?v=2.7.0-r7#g' js/core/feature-loader.js
     sed -i -E 's#(lessons-ui[.]css)([?]v=[^\"]*)?#\1?v=3.4.0-p27#g' js/core/feature-loader.js
   fi
