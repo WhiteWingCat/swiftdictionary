@@ -1120,5 +1120,62 @@
         ]
       }
     ]
+  },
+  "pleasantly": {
+    "entryId": "u36.en.dictionary.pleasantly",
+    "headwordMs": "dengan menyenangkan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.pleasantly.sense.1",
+        "definitionMs": "Dengan cara yang mesra, menggembirakan atau menyenangkan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Dia berasa terkejut dengan cara yang menyenangkan apabila melihat hasilnya.",
+          "Kakitangan itu bercakap dengan mesra kepada setiap pengunjung."
+        ]
+      }
+    ]
+  },
+  "harm": {
+    "entryId": "u36.en.dictionary.harm",
+    "headwordMs": "kemudaratan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.harm.sense.1",
+        "definitionMs": "Kecederaan fizikal, kerosakan atau kesan negatif yang lain.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Dasar itu bertujuan mencegah kemudaratan terhadap kanak-kanak.",
+          "Bahan kimia itu boleh menyebabkan kemudaratan jika dikendalikan dengan cara yang salah."
+        ]
+      }
+    ]
+  },
+  "respect": {
+    "entryId": "u36.en.dictionary.respect",
+    "headwordMs": "rasa hormat",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.respect.sense.1",
+        "definitionMs": "Perasaan kagum atau pertimbangan terhadap seseorang atau sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Tunjukkan rasa hormat terhadap pendapat orang lain.",
+          "Para pelajar sangat menghormati guru mereka."
+        ]
+      }
+    ]
   }
 }); })();
