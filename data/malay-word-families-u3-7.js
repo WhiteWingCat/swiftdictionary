@@ -331,7 +331,6 @@
   addMember07("satu",["bersatu","kata kerja terbitan","ber-"]);
   addMember07("satu",["menyatukan","kata kerja transitif","meN-...-kan (meny-...-kan)"]);
   addMember07("satu",["kesatuan","kata nama keadaan / organisasi","ke-...-an"]);
-  addMember07("tinggal",["tinggalan","kata nama baki / warisan","-an"]);
   window.SWIFT_MALAY_WORD_FAMILIES_U37.families.push(
     {id:"ada",title:"Keluarga kata: ada",description:"Berada menyatakan kedudukan atau keadaan; mengadakan bermaksud menganjurkan atau menyediakan sesuatu.",members:[["ada","kata dasar",""],["berada","kata kerja terbitan","ber-"],["mengadakan","kata kerja transitif","meN-...-kan (meng-...-kan)"]]},
     {id:"bangun",title:"Keluarga kata: bangun",description:"Membangunkan boleh bermaksud membina atau memajukan sesuatu, dan juga menyebabkan seseorang bangun.",members:[["bangun","kata dasar",""],["membangunkan","kata kerja transitif","meN-...-kan (mem-...-kan)"]]},
@@ -344,7 +343,8 @@
     {id:"gambar",title:"Keluarga kata: gambar",description:"Bergambar merujuk kepada perbuatan mengambil atau keadaan mempunyai gambar; menggambarkan bermaksud menerangkan atau menunjukkan sesuatu.",members:[["gambar","kata dasar",""],["bergambar","kata kerja / kata adjektif","ber-"],["menggambarkan","kata kerja transitif","meN-...-kan (meng-...-kan)"]]},
     {id:"gigi",title:"Keluarga kata: gigi",description:"Bergigi menerangkan sesuatu yang mempunyai gigi atau bahagian berbentuk gigi.",members:[["gigi","kata dasar",""],["bergigi","kata adjektif terbitan","ber-"]]},
     {id:"gunung",title:"Keluarga kata: gunung",description:"Pergunungan ialah kawasan yang terdiri daripada banyak gunung atau banjaran.",members:[["gunung","kata dasar",""],["pergunungan","kata nama kawasan","peR-...-an"]]},
-    {id:"orang",title:"Keluarga kata: orang",description:"Perorangan merujuk kepada hal individu; perseorangan menekankan kegiatan atau penyertaan oleh seorang individu.",members:[["orang","kata dasar",""],["perorangan","kata nama / kata adjektif","peR-...-an"],["perseorangan","kata nama / kata adjektif","per-...-an"]]}
+    {id:"orang",title:"Keluarga kata: orang",description:"Perorangan merujuk kepada hal individu; perseorangan menekankan kegiatan atau penyertaan oleh seorang individu.",members:[["orang","kata dasar",""],["perorangan","kata nama / kata adjektif","peR-...-an"],["perseorangan","kata nama / kata adjektif","per-...-an"]]},
+    {id:"tinggal",title:"Keluarga kata: tinggal",description:"Tinggalan ialah baki atau sesuatu yang ditinggalkan, berbeza daripada kata kerja tinggal.",members:[["tinggal","kata dasar",""],["tinggalan","kata nama baki / warisan","-an"]]}
   );
   addMember07("gelap",["menggelapkan","kata kerja kausatif","meN-...-kan (meng-...-kan)"]);
 })();
