@@ -154,7 +154,7 @@
     if(shouldDoubleFinal(base))return base+base.slice(-1)+"ing";
     return base+"ing";
   }
-  function verbForms(word,courseCode="en"){
+  function verbForms(word,courseCode="en",language="en"){
     const base=String(word||"").trim().toLowerCase();
     if(!base || courseCode!=="en")return null;
     const tokens=base.split(/\s+/),head=tokens.shift(),tail=tokens.join(" ");
@@ -165,17 +165,23 @@
     const past=join(irregular.past||variants.past||regularPast(head));
     const participle=join(irregular.participle||variants.participle||past.split(" ")[0]);
     const ing=join(irregular.ing||variants.ing||regularIng(head));
+    const labels=FORM_LABELS[language]||FORM_LABELS.en;
     return [
-      ["Base form",base],
-      ["Third-person singular",third],
-      ["Past simple",past],
-      ["Past participle",participle],
-      ["Present participle / gerund",ing],
-      ["Future simple construction","will "+base],
-      ["Future continuous construction","will be "+ing]
+      [labels[0],base],
+      [labels[1],third],
+      [labels[2],past],
+      [labels[3],participle],
+      [labels[4],ing],
+      [labels[5],"will "+base],
+      [labels[6],"will be "+ing]
     ];
   }
 
+  const FORM_LABELS = Object.freeze({
+    en:["Base form","Third-person singular","Past simple","Past participle","Present participle / gerund","Future simple construction","Future continuous construction"],
+    zh:["动词原形","第三人称单数","一般过去时","过去分词","现在分词 / 动名词","一般将来时结构","将来进行时结构"],
+    ms:["Kata dasar","Orang ketiga tunggal","Past simple","Past participle","Present participle / gerund","Binaan future simple","Binaan future continuous"]
+  });
   const RELATION_LABELS = Object.freeze({
     en:{base:"Base word",negative:"Negative form",opposite:"Opposite / reversal",noun:"Noun",adjective:"Adjective",adverb:"Adverb",verb:"Verb"},
     zh:{base:"基本词",negative:"否定形式",opposite:"相反或逆向形式",noun:"名词",adjective:"形容词",adverb:"副词",verb:"动词"},
