@@ -2336,5 +2336,1030 @@ window.SWIFT_ENGLISH_U36_BATCH_16 = [
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     }
+  },
+  {
+    "id": "u36.en.dictionary.impatience",
+    "word": "impatience",
+    "part": "noun",
+    "phonetic": "/ɪmˈpeɪʃəns/",
+    "definition": "the inability or unwillingness to wait calmly",
+    "definitionZh": "不耐烦；急躁",
+    "examples": [
+      "His impatience grew as the queue moved slowly.",
+      "A little patience can prevent impatience from affecting a decision."
+    ],
+    "examplesZh": [
+      "队伍移动缓慢时，他变得越来越不耐烦。",
+      "多一点耐心可以避免急躁影响决定。"
+    ],
+    "tip": "Notice how impatience is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.impatiently",
+    "word": "impatiently",
+    "part": "adverb",
+    "phonetic": "/ɪmˈpeɪʃəntli/",
+    "definition": "in an annoyed way because something is taking too long",
+    "definitionZh": "不耐烦地；急切地",
+    "examples": [
+      "She waited impatiently outside the office.",
+      "He tapped his foot impatiently while the computer restarted."
+    ],
+    "examplesZh": [
+      "她在办公室外不耐烦地等待。",
+      "电脑重新启动时，他不耐烦地跺着脚。"
+    ],
+    "tip": "Notice how impatiently is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.thoughtless",
+    "word": "thoughtless",
+    "part": "adjective",
+    "phonetic": "/ˈθɔːtləs/",
+    "definition": "not considering how one's words or actions may affect other people",
+    "definitionZh": "欠考虑的；不体贴的",
+    "examples": [
+      "It was thoughtless to cancel the meeting without telling anyone.",
+      "A thoughtless joke can hurt someone's feelings."
+    ],
+    "examplesZh": [
+      "没有通知任何人就取消会议，这样做欠考虑。",
+      "一句不体贴的玩笑可能会伤害别人的感情。"
+    ],
+    "tip": "Notice how thoughtless is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.thoughtlessness",
+    "word": "thoughtlessness",
+    "part": "noun",
+    "phonetic": "/ˈθɔːtləsnəs/",
+    "definition": "failure to consider other people's feelings or the possible results of an action",
+    "definitionZh": "不体贴；欠考虑",
+    "examples": [
+      "She apologised for the thoughtlessness of her remark.",
+      "Thoughtlessness can cause problems even when no harm is intended."
+    ],
+    "examplesZh": [
+      "她为自己言语中的不体贴道了歉。",
+      "即使没有伤害他人的意图，欠考虑的行为也可能造成问题。"
+    ],
+    "tip": "Notice how thoughtlessness is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.thoughtlessly",
+    "word": "thoughtlessly",
+    "part": "adverb",
+    "phonetic": "/ˈθɔːtləsli/",
+    "definition": "without considering how an action may affect others or what may happen next",
+    "definitionZh": "不假思索地；不体贴地",
+    "examples": [
+      "He thoughtlessly shared the private message with the group.",
+      "The equipment was thoughtlessly left in the rain."
+    ],
+    "examplesZh": [
+      "他不假思索地把私人信息分享给了群组。",
+      "设备被随意放在雨中。"
+    ],
+    "tip": "Notice how thoughtlessly is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.accurately",
+    "word": "accurately",
+    "part": "adverb",
+    "phonetic": "/ˈækjərətli/",
+    "definition": "correctly and without mistakes or important omissions",
+    "definitionZh": "准确地；精确地",
+    "examples": [
+      "The survey accurately reflects the views of local residents.",
+      "Please measure the room accurately before ordering furniture."
+    ],
+    "examplesZh": [
+      "这项调查准确反映了当地居民的看法。",
+      "订购家具前，请准确测量房间。"
+    ],
+    "tip": "Notice how accurately is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.inaccurate",
+    "word": "inaccurate",
+    "part": "adjective",
+    "phonetic": "/ɪnˈækjərət/",
+    "definition": "not correct or exact",
+    "definitionZh": "不准确的；有误的",
+    "examples": [
+      "The article contained inaccurate information about the event.",
+      "An inaccurate measurement can lead to a poor result."
+    ],
+    "examplesZh": [
+      "这篇文章包含有关该事件的不准确信息。",
+      "测量不准确可能导致结果不理想。"
+    ],
+    "tip": "Notice how inaccurate is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.inaccuracy",
+    "word": "inaccuracy",
+    "part": "noun",
+    "phonetic": "/ɪnˈækjərəsi/",
+    "definition": "a mistake or lack of correctness in information or measurement",
+    "definitionZh": "不准确；错误",
+    "examples": [
+      "The editor corrected an inaccuracy in the report.",
+      "Even a small inaccuracy can change the final calculation."
+    ],
+    "examplesZh": [
+      "编辑纠正了报告中的一处错误。",
+      "即使是很小的误差，也可能改变最终计算结果。"
+    ],
+    "tip": "Notice how inaccuracy is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.illegal",
+    "word": "illegal",
+    "part": "adjective",
+    "phonetic": "/ɪˈliːɡəl/",
+    "definition": "not allowed by law",
+    "definitionZh": "非法的；违法的",
+    "examples": [
+      "It is illegal to use someone else's identity without permission.",
+      "The notice explains which activities are illegal in the area."
+    ],
+    "examplesZh": [
+      "未经允许使用他人的身份是违法的。",
+      "告示说明了该地区哪些活动属于非法行为。"
+    ],
+    "tip": "Notice how illegal is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Everyday Terms"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.illegality",
+    "word": "illegality",
+    "part": "noun",
+    "phonetic": "/ˌɪliːˈɡæləti/",
+    "definition": "the state or quality of being against the law",
+    "definitionZh": "非法性；违法状态",
+    "examples": [
+      "The court considered the illegality of the agreement.",
+      "The report raised concerns about the illegality of the activity."
+    ],
+    "examplesZh": [
+      "法院审查了该协议的违法性。",
+      "报告对该活动的非法性提出了担忧。"
+    ],
+    "tip": "Notice how illegality is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.regular",
+    "word": "regular",
+    "part": "adjective",
+    "phonetic": "/ˈreɡjələr/",
+    "definition": "happening at fixed times or intervals, or following a usual pattern",
+    "definitionZh": "定期的；规律的；经常的",
+    "examples": [
+      "Regular exercise can improve sleep and general health.",
+      "The library holds regular reading sessions for children."
+    ],
+    "examplesZh": [
+      "定期运动可以改善睡眠和整体健康。",
+      "图书馆定期为儿童举办阅读活动。"
+    ],
+    "tip": "Notice how regular is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Everyday Terms"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.irregular",
+    "word": "irregular",
+    "part": "adjective",
+    "phonetic": "/ɪˈreɡjələr/",
+    "definition": "not following a usual pattern, rule or fixed schedule",
+    "definitionZh": "不规则的；不定期的",
+    "examples": [
+      "The patient reported an irregular heartbeat.",
+      "Irregular bus services made the journey difficult to plan."
+    ],
+    "examplesZh": [
+      "患者报告心跳不规律。",
+      "巴士班次不固定，让行程难以安排。"
+    ],
+    "tip": "Notice how irregular is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.irregularity",
+    "word": "irregularity",
+    "part": "noun",
+    "phonetic": "/ɪˌreɡjəˈlærəti/",
+    "definition": "something that differs from what is usual, correct or expected",
+    "definitionZh": "不规则；异常；不合常规之处",
+    "examples": [
+      "The inspection found an irregularity in the payment records.",
+      "A small irregularity in the pattern was easy to miss."
+    ],
+    "examplesZh": [
+      "检查发现付款记录中有一处异常。",
+      "模式中的一个小异常很容易被忽略。"
+    ],
+    "tip": "Notice how irregularity is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.informal",
+    "word": "informal",
+    "part": "adjective",
+    "phonetic": "/ɪnˈfɔːrməl/",
+    "definition": "relaxed and friendly rather than official or strictly organised",
+    "definitionZh": "非正式的；随意的",
+    "examples": [
+      "The team arranged an informal meeting over lunch.",
+      "You can use an informal tone when writing to a close friend."
+    ],
+    "examplesZh": [
+      "团队安排了一场午餐时间的非正式会议。",
+      "给亲密朋友写信时，可以使用比较随意的语气。"
+    ],
+    "tip": "Notice how informal is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Everyday Terms"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.informality",
+    "word": "informality",
+    "part": "noun",
+    "phonetic": "/ˌɪnfɔːrˈmæləti/",
+    "definition": "a relaxed style or lack of official formality",
+    "definitionZh": "非正式；随意的风格",
+    "examples": [
+      "The informality of the event helped guests feel comfortable.",
+      "Some workplaces encourage informality while keeping clear rules."
+    ],
+    "examplesZh": [
+      "活动轻松随意的氛围让来宾感到自在。",
+      "有些工作场所鼓励轻松的氛围，同时保留明确的规则。"
+    ],
+    "tip": "Notice how informality is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Everyday Terms"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.inactive",
+    "word": "inactive",
+    "part": "adjective",
+    "phonetic": "/ɪnˈæktɪv/",
+    "definition": "not taking part in activity or not currently being used",
+    "definitionZh": "不活跃的；未启用的",
+    "examples": [
+      "The account becomes inactive after a long period without use.",
+      "An inactive volcano is not currently erupting."
+    ],
+    "examplesZh": [
+      "账户长时间未使用后会变为不活跃状态。",
+      "休眠火山目前没有喷发。"
+    ],
+    "tip": "Notice how inactive is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Everyday Terms"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.inactivity",
+    "word": "inactivity",
+    "part": "noun",
+    "phonetic": "/ˌɪnækˈtɪvəti/",
+    "definition": "the state of not moving, working or taking part in activity",
+    "definitionZh": "不活跃；静止；缺乏活动",
+    "examples": [
+      "Long periods of inactivity can affect physical fitness.",
+      "The system signs users out after a period of inactivity."
+    ],
+    "examplesZh": [
+      "长时间缺乏活动可能影响身体健康。",
+      "系统会在一段时间没有活动后自动将用户登出。"
+    ],
+    "tip": "Notice how inactivity is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Everyday Terms"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.ineffective",
+    "word": "ineffective",
+    "part": "adjective",
+    "phonetic": "/ˌɪnɪˈfektɪv/",
+    "definition": "not producing the result that was intended",
+    "definitionZh": "无效的；效果不佳的",
+    "examples": [
+      "The old method proved ineffective for larger classes.",
+      "An ineffective warning may fail to prevent the same problem."
+    ],
+    "examplesZh": [
+      "事实证明，旧方法不适用于人数较多的班级。",
+      "无效的警告可能无法防止同样的问题再次发生。"
+    ],
+    "tip": "Notice how ineffective is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.ineffectiveness",
+    "word": "ineffectiveness",
+    "part": "noun",
+    "phonetic": "/ˌɪnɪˈfektɪvnəs/",
+    "definition": "the state of failing to produce the intended result",
+    "definitionZh": "无效；效果不佳",
+    "examples": [
+      "The review highlighted the ineffectiveness of the current process.",
+      "They replaced the system after repeated signs of ineffectiveness."
+    ],
+    "examplesZh": [
+      "审查强调了现行流程的无效性。",
+      "由于系统多次表现不佳，他们决定更换系统。"
+    ],
+    "tip": "Notice how ineffectiveness is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.inefficient",
+    "word": "inefficient",
+    "part": "adjective",
+    "phonetic": "/ˌɪnɪˈfɪʃənt/",
+    "definition": "wasting time, energy or resources instead of using them well",
+    "definitionZh": "效率低的；效率不高的",
+    "examples": [
+      "The manual process was slow and inefficient.",
+      "An inefficient route increased the delivery time."
+    ],
+    "examplesZh": [
+      "人工流程既缓慢又缺乏效率。",
+      "路线安排不合理，增加了送货时间。"
+    ],
+    "tip": "Notice how inefficient is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.inefficiency",
+    "word": "inefficiency",
+    "part": "noun",
+    "phonetic": "/ˌɪnɪˈfɪʃənsi/",
+    "definition": "the quality or state of wasting time, energy or resources",
+    "definitionZh": "效率低下；低效",
+    "examples": [
+      "The audit identified inefficiency in the approval process.",
+      "Reducing inefficiency can save both time and money."
+    ],
+    "examplesZh": [
+      "审计发现审批流程存在效率低下的问题。",
+      "减少低效可以同时节省时间和金钱。"
+    ],
+    "tip": "Notice how inefficiency is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.fearless",
+    "word": "fearless",
+    "part": "adjective",
+    "phonetic": "/ˈfɪrləs/",
+    "definition": "showing courage and not being easily frightened",
+    "definitionZh": "无畏的；勇敢的",
+    "examples": [
+      "The fearless firefighter entered the building to help others.",
+      "She remained fearless while speaking up for her team."
+    ],
+    "examplesZh": [
+      "这位无畏的消防员进入建筑物帮助他人。",
+      "她勇敢地为团队发声，毫不畏惧。"
+    ],
+    "tip": "Notice how fearless is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.fearlessness",
+    "word": "fearlessness",
+    "part": "noun",
+    "phonetic": "/ˈfɪrləsnəs/",
+    "definition": "the quality of being brave and not easily frightened",
+    "definitionZh": "无畏；勇敢",
+    "examples": [
+      "Her fearlessness inspired the rest of the group.",
+      "Fearlessness does not mean ignoring every possible danger."
+    ],
+    "examplesZh": [
+      "她的勇敢鼓舞了团队中的其他人。",
+      "无畏并不意味着忽视所有可能的危险。"
+    ],
+    "tip": "Notice how fearlessness is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.fearful",
+    "word": "fearful",
+    "part": "adjective",
+    "phonetic": "/ˈfɪrfəl/",
+    "definition": "feeling afraid or causing worry and fear",
+    "definitionZh": "害怕的；令人担忧的",
+    "examples": [
+      "The fearful child held tightly to her parent's hand.",
+      "They waited through a fearful night of heavy storms."
+    ],
+    "examplesZh": [
+      "害怕的孩子紧紧握住父母的手。",
+      "他们在令人担忧的暴风雨之夜中等待。"
+    ],
+    "tip": "Notice how fearful is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.fearfully",
+    "word": "fearfully",
+    "part": "adverb",
+    "phonetic": "/ˈfɪrfəli/",
+    "definition": "in a way that shows fear or great concern",
+    "definitionZh": "害怕地；担忧地",
+    "examples": [
+      "The child looked fearfully toward the dark hallway.",
+      "She fearfully opened the letter from the hospital."
+    ],
+    "examplesZh": [
+      "孩子害怕地望向黑暗的走廊。",
+      "她怀着恐惧打开医院寄来的信。"
+    ],
+    "tip": "Notice how fearfully is formed and how its prefix or suffix changes the meaning.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
   }
 ];
