@@ -345,3 +345,15 @@ The first evidence-led Flashcards / EducationTile batch is recorded in [the Game
 - EducationTile: audited approved migration payloads at 240 per English pair, 60 per Q/T/L/B type and 80 per difficulty; no within-pair duplicate IDs/prompts. Added 12 targeted UK/US variant drafts each for en→en and en→ms; no en→zh additions without an evidenced gap. Existing approved content was not changed.
 - Exact-head CI #48766249213 passed both validators, syntax checks and 41/41 focused Node tests. Browser/device, accessibility, performance and full Phase 6 integration regression remain Not Run.
 - No PR, Staging preview, database operation/migration, Production change, main merge or deployment. Draft content remains pending review and the Phase 7 Staging gate has not been entered.
+
+
+## 2026-12-12 — Games English expansion batch 02 checkpoint
+
+See [the batch 02 archive](conversation-archive/2026-12-12-u3-6-games-expansion-batch-02.md).
+
+- The isolated Phase 6 branch now has merge ancestry from the completed Phase 2 English Dictionary and Phase 5 English Quiz branches; no file conflicts. Main remains unchanged.
+- Flashcards reads all 2,270 English dictionary headwords after correcting the legacy `englishWords` handle. The English→Malay dictionary overlay covers all 2,270 entries and 2,885 senses. Eligible pools after cue/answer uniqueness and four-choice filtering: en→en 2,285/2,285/1,751; en→zh 2,234/2,285/1,751; en→ms at least 2,200/at least 2,200/43 (Word/Definition/Sentence). Malay Sentence Recall remains restricted to the 43 reviewed examples.
+- Corrected all 36 phrase draft Malay translations and added Chinese examples; validators now enforce Chinese-script fields, CJK-free Malay fields and no duplicate against Dictionary/curated phrases. Draft-only.
+- Expanded EducationTile UK/US supplements to 24 each for en→en and en→ms, balanced 6 per Q/T/L/B and 8 per difficulty; added variety-specific answer validation and Malay translation checks. Existing approved 240-question banks unchanged.
+- Added browser coverage for all English dictionary headwords, English→Malay EducationTile translations and existing Games interactions. Exact-head CI #48920436902 passed syntax/content/Node checks; browser suite was in progress at checkpoint write. Two unrelated stale legacy assertions are excluded from the focused gate.
+- No PR, main merge, preview, Supabase operation/migration or connected database write. Content review and Phase 6 acceptance remain outstanding.
