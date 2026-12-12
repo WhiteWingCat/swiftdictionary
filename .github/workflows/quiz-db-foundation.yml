@@ -18,6 +18,7 @@ on:
       - feature/update-3.1-phase-4-quiz
       - u3.4-development
       - u3.6-phase5-quiz-expansion
+      - u3.6-phase6-games-expansion
       - feature/update-3.1-phase-5-content
     paths:
       - "supabase/config.toml"
@@ -27,6 +28,8 @@ on:
       - "supabase/functions/**"
       - "tests/quiz/**"
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
       - ".github/workflows/quiz-db-foundation.yml"
       - "tests/update-2-3-0/**"
       - "tests/update-2-6-0/**"
