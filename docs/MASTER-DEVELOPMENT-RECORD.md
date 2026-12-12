@@ -1,3 +1,16 @@
+## 2026-12-12 — U3.6 Phase 7 Staging bug acceptance started (LATEST)
+
+- Owner direction: Phase 7 is for bug checking only. Independent English/Chinese/Malay language-accuracy review is deferred until after the update is live on Production `main`. Do not perform or claim editorial/native-speaker review during this phase; retain functional course/translation selector refresh checks under standing rule 11.
+- Application branch/head: `u3.6-phase6-games-expansion` / `c3adf8662d820b0bbb349ce57e31a5a3cb895bab`.
+- Staging Supabase: `ivatvkfrtifgfheeaelj`, healthy, `ap-southeast-1`. Production remains `pzymiesazmpyvnfvsbsc`, `ap-northeast-1`. Preview build configuration pins non-main Cloudflare Pages builds to Staging; production remains separate.
+- Read-only Staging catalogue counts: English 72 permanent lessons / 56 topics / 50 applications / 186 Discovery; Chinese and Malay Discovery retain 93 active records each. English Discovery rotation has unique positions 1–186. EducationTile has 720 preview rows (60 Q/T/L/B each for en→en/ms/zh).
+- Approved Staging Quiz bank: en→en 63 fill-blank; en→ms 63 fill-blank; en→zh 262 mixed-type. U3.6 English Quiz draft packs (128 en→en, 134 en→ms) remain draft and are not imported; 36 English Flashcard phrase drafts are also not runtime-loaded.
+- Reconciled two Staging-applied migration versions with repository filenames: `20261212034002_u36_stage_english_catalog.sql` and `20261212034318_u36_multilingual_discovery_rotation.sql`. SQL bodies were preserved; no database was changed. Production has neither U3.6 migration version.
+- U3.6 Quiz draft structural validation passed [#48956934923](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48956934923). Dictionary detail focused regression passed [#48956072143](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48956072143); Games content validation passed [#48955969131](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48955969131). Migration CI first failed because of stale workflow filename references; corrected on the feature branch. Replacement disposable Auth/RPC run [#48957008244](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48957008244) was in progress at this checkpoint (foundation job passed; Auth/RPC job pending).
+- Staging and Production security scans share two existing warnings (leaked-password protection disabled; authenticated-callable SECURITY DEFINER age-eligibility RPC). Production additionally reports a duplicate learning-activity index; Staging does not. No settings or schema changed.
+- No Staging writes/migrations, Production changes, PR, merge or deployment performed in this session. Phase 7 owner browser review remains pending.
+- Detailed record and bug checklist: [U3.6 Phase 7 Staging bug-focused acceptance](conversation-archive/2026-12-12-u3-6-phase7-staging-bug-acceptance.md).
+
 ## 2026-12-12 — U3.6 Phase 6.5 polish complete (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head `02930da912ddf32a2727450b70ff54968e6818aa`.
