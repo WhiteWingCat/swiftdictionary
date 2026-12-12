@@ -279,26 +279,35 @@ jobs:
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$migration"
           done
 
-      - name: Apply U3.3 EducationTile foundation, exposure rotation and approved language banks
+      - name: Apply U3.3 EducationTile foundation and exposure rotation
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
           eval "$(supabase status --output env)"
-          # The production foundation creates the private schema first; the
-          # exposure-first-rotation migration then replaces its presentation RPC.
+          # Create the private schema first, then replace its presentation RPC.
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204050443_u33_educationtile_games_production_foundation.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261203045251_u33_educationtile_exposure_first_rotation.sql"
+
+      - name: Verify EducationTile foundation and empty-bank readiness before content import
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_backend_foundation.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_games_readiness.sql"
+
+      - name: Apply approved English, Malay and Chinese EducationTile banks
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053154_u33_educationtile_approved_content_en.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053200_u33_educationtile_approved_content_ms.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053205_u33_educationtile_approved_content_zh.sql"
 
-      - name: Run EducationTile schema, language-pair, allowance and authenticated RPC regressions
+      - name: Run EducationTile allowance, language-pair, history and authenticated RPC regressions
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
           eval "$(supabase status --output env)"
           for sql in \
-            educationtile_backend_foundation.sql \
             educationtile_games_allowance_compatibility.sql \
-            educationtile_games_readiness.sql \
             educationtile_history_deletion.sql \
             educationtile_history_deletion_transactional.sql \
             educationtile_language_pair_readiness.sql \
@@ -308,8 +317,6 @@ jobs:
             echo "Running disposable EducationTile regression: $sql"
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/$sql"
           done
-          # Re-run the Flashcards authenticated RPC contract after the shared Games
-          # session/allowance migrations are present.
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/flashcards_authenticated_rpcs.sql"
 
       - name: Verify explicit grants for all staged public tables
