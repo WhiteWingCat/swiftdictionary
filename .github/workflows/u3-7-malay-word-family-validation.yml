@@ -27,6 +27,7 @@ on:
       - "scripts/educationtile/validate-content.mjs"
       - "scripts/educationtile/audit-cross-pack.mjs"
       - "tests/educationtile-content-validator.test.mjs"
+      - "tests/flashcard-malay-support-coverage.test.mjs"
       - "tests/malay-word-families-u3-7.test.mjs"
       - "tests/malay-daily-learning-u3-7.test.mjs"
       - "tests/malay-daily-discovery-pool.test.mjs"
@@ -64,7 +65,7 @@ jobs:
           node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/malay-daily-learning-u3-7.test.mjs
           node scripts/quiz/validate-malay-question-bank.mjs
           node scripts/quiz/validate-malay-u3-7-question-batch.mjs
-          node --test tests/educationtile-content-validator.test.mjs
+          node --test tests/educationtile-content-validator.test.mjs tests/flashcard-malay-support-coverage.test.mjs
           node scripts/educationtile/validate-content.mjs content/educationtile/ms-en.draft.json
           node scripts/educationtile/validate-content.mjs content/educationtile/ms-ms.draft.json
           node scripts/educationtile/validate-content.mjs content/educationtile/ms-zh.draft.json
