@@ -76,7 +76,7 @@ for (const item of curated.applications) {
     throw new Error(`Daily Application contains a question instead of an example: ${item.id}`);
   }
   for (const question of item.questions) {
-    if (!question.q || !question.explanation || !question.zh
+    if (!question.q || !question.explanation || !(question.zh || question.qZh || question.explanationZh)
         || !Array.isArray(question.options) || question.options.length < 2
         || !Number.isInteger(question.answer) || question.answer < 0
         || question.answer >= question.options.length) {
