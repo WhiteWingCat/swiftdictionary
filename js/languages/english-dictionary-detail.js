@@ -190,12 +190,17 @@
     if(shouldDoubleFinal(base))return base+base.slice(-1)+"ing";
     return base+"ing";
   }
+  const COMPOUND_VERB_HEAD_INDEX = Object.freeze({"ice skate":1});
   function verbForms(word,courseCode="en",language="en"){
     const base=String(word||"").trim().toLowerCase();
     if(!base || courseCode!=="en")return null;
-    const tokens=base.split(/\s+/),head=tokens.shift(),tail=tokens.join(" ");
+    const tokens=base.split(/\s+/);
+    const headIndex=COMPOUND_VERB_HEAD_INDEX[base]??0;
+    const head=tokens[headIndex]||tokens[0];
+    const prefix=tokens.slice(0,headIndex).join(" ");
+    const tail=tokens.slice(headIndex+1).join(" ");
     const irregular=IRREGULAR[head]||{},variants=SPELLING_VARIANTS[head]||{};
-    const join=form=>[form,tail].filter(Boolean).join(" ");
+    const join=form=>[prefix,form,tail].filter(Boolean).join(" ");
     const third=join(irregular.third||regularThird(head));
     const past=join(irregular.past||variants.past||regularPast(head));
     const participle=join(irregular.participle||variants.participle||past.split(" ")[0]);
