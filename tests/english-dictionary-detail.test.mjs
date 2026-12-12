@@ -55,8 +55,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=160);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()))).size>=470);
+  assert.ok(families.length>=162);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()) )).size>=470);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -100,6 +100,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.productive.members.some(member=>member.word==="reproduction"));
   assert.ok(byId.believe.members.some(member=>member.word==="believable"));
   assert.ok(byId.confidence.members.some(member=>member.word==="confident"));
+  assert.ok(byId.come.members.some(member=>member.word==="outcome"));
+  assert.ok(byId.empathy.members.some(member=>member.word==="empathetic"));
   const familyOwners=new Map();
   for(const family of families)for(const member of family.members){
     const word=member.word.toLowerCase();
