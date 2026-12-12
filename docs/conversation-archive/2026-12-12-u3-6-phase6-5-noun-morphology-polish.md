@@ -48,10 +48,3 @@ A read-only sweep of the 19 English dictionary source files (baseline, legacy ex
 
 - Application branch: `u3.6-phase6-games-expansion`
 - Latest exact application head: `02930da912ddf32a2727450b70ff54968e6818aa`
-
-## Word Family consistency follow-up
-
-- Removed **misunderstood** from the Understand Word Family because it is an inflectional past form, not a derivational family member; it remains covered by Word Forms. The catalogue now has **258 unique families / 699 unique members**, with no duplicate member words.
-- Clarified and localized the labels for **resolution** (derived noun from resolve with stem change) and **stranger** (`-er` person noun) in Chinese and Malay.
-- Exact-head Dictionary validation [#48956072143](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48956072143) passed syntax checks, **7/7 Node tests** and **5/5 Chromium browser tests**. Corrections to the member-count floor and modal test sequencing are recorded in the earlier entry above.
-- Latest application head: `02930da912ddf32a2727450b70ff54968e6818aa`.
