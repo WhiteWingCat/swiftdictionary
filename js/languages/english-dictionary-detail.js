@@ -1,7 +1,7 @@
 /* U3.6 English Dictionary detail enrichment: verb morphology and curated word families. */
 (() => {
   "use strict";
-  const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf22";
+  const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf23";
   const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf9";
   let familyDataPromise = null;
   let stylePromise = null;
@@ -70,6 +70,7 @@
     mean:{third:"means",past:"meant",participle:"meant",ing:"meaning"},
     quit:{third:"quits",past:"quit",participle:"quit",ing:"quitting"},
     seek:{third:"seeks",past:"sought",participle:"sought",ing:"seeking"},
+    sew:{third:"sews",past:"sewed",participle:"sewn / sewed",ing:"sewing"},
     set:{third:"sets",past:"set",participle:"set",ing:"setting"},
     shake:{third:"shakes",past:"shook",participle:"shaken",ing:"shaking"},
     shine:{third:"shines",past:"shone / shined",participle:"shone / shined",ing:"shining"},
