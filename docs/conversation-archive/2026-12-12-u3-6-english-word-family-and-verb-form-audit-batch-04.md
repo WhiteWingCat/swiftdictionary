@@ -51,7 +51,7 @@ The Apply family also includes applicant and applicable; the Live family include
 - Updated Dictionary detail asset cache to `wf25`.
 - Strengthened `tests/english-dictionary-detail.test.mjs` to require at least 205 families and 574 distinct member words, assert each newly added relationship and test the `sew` inflections.
 - Catalogue parser/integrity checks: **205 families / 570 distinct member words**, no duplicate family IDs or duplicate member words.
-- Exact-head Games workflow [#48945659527](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48945659527), head `8d569478521af5f7dcb1065b421e019a0971387e`: was queued/in progress at archive creation. Syntax and earlier content-validation steps had passed; focused content tests had passed by the latest checkpoint, while Flashcards Chromium regression remained in progress.
+- Exact-head Games workflow [#48945835366](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48945835366), head `8d569478521af5f7dcb1065b421e019a0971387e`: was queued/in progress at archive creation. Syntax and earlier content-validation steps had passed; focused content tests had passed by the latest checkpoint, while Flashcards Chromium regression remained in progress.
 - Previous exact-head Games workflow [#48944807193](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48944807193), head `bc4fd56e2c25d1d8c6d288b4a5a0984ed1741e9a`, completed successfully.
 
 ## Release and data boundaries
