@@ -135,7 +135,8 @@ test("U3.7 Malay Daily Learning tranche 01 catalogue migration is additive and m
   const insertSection=migration.split(/on conflict do nothing/i)[0];
   assert.equal((insertSection.match(/\('daily_(?:topic|application)'/g)||[]).length,60);
   for(const [activityType,item] of expected){
-    const row="("+JSON.stringify(activityType)+", "+JSON.stringify(item.id)+", "+JSON.stringify(item.topicId)+", "+JSON.stringify(item.difficulty)+", 'ms', true)";
+    const sqlQuote=value=>"'" + String(value).replace(/'/g,"''") + "'";
+    const row="("+[activityType,item.id,item.topicId,item.difficulty].map(sqlQuote).join(", ")+", 'ms', true)";
     assert.ok(insertSection.includes(row),item.id+" catalogue row must match source metadata");
   }
   assert.match(migration,/insert into private\.learning_content_catalog/i);
