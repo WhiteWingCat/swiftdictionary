@@ -424,16 +424,20 @@
       "explanation_translation": null,
       "options": [
         {
-          "id": "a"
+          "id": "a",
+          "learning_text": "lorry"
         },
         {
-          "id": "b"
+          "id": "b",
+          "learning_text": "truck"
         },
         {
-          "id": "c"
+          "id": "c",
+          "learning_text": "van"
         },
         {
-          "id": "d"
+          "id": "d",
+          "learning_text": "bus"
         }
       ],
       "correct_option_id": "a"
@@ -465,16 +469,20 @@
       "explanation_translation": null,
       "options": [
         {
-          "id": "a"
+          "id": "a",
+          "learning_text": "elevator"
         },
         {
-          "id": "b"
+          "id": "b",
+          "learning_text": "lift"
         },
         {
-          "id": "c"
+          "id": "c",
+          "learning_text": "escalator"
         },
         {
-          "id": "d"
+          "id": "d",
+          "learning_text": "staircase"
         }
       ],
       "correct_option_id": "a"
@@ -506,16 +514,20 @@
       "explanation_translation": null,
       "options": [
         {
-          "id": "a"
+          "id": "a",
+          "learning_text": "cookie"
         },
         {
-          "id": "b"
+          "id": "b",
+          "learning_text": "biscuit"
         },
         {
-          "id": "c"
+          "id": "c",
+          "learning_text": "muffin"
         },
         {
-          "id": "d"
+          "id": "d",
+          "learning_text": "cracker"
         }
       ],
       "correct_option_id": "a"

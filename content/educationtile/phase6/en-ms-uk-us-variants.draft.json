@@ -437,18 +437,22 @@
       "options": [
         {
           "id": "a",
+          "learning_text": "lorry",
           "translation_text": "lori"
         },
         {
           "id": "b",
+          "learning_text": "truck",
           "translation_text": "trak"
         },
         {
           "id": "c",
+          "learning_text": "van",
           "translation_text": "van"
         },
         {
           "id": "d",
+          "learning_text": "bus",
           "translation_text": "bas"
         }
       ],
@@ -482,18 +486,22 @@
       "options": [
         {
           "id": "a",
+          "learning_text": "elevator",
           "translation_text": "lif"
         },
         {
           "id": "b",
+          "learning_text": "lift",
           "translation_text": "lif"
         },
         {
           "id": "c",
+          "learning_text": "escalator",
           "translation_text": "eskalator"
         },
         {
           "id": "d",
+          "learning_text": "staircase",
           "translation_text": "tangga"
         }
       ],
@@ -527,18 +535,22 @@
       "options": [
         {
           "id": "a",
+          "learning_text": "cookie",
           "translation_text": "biskut"
         },
         {
           "id": "b",
+          "learning_text": "biscuit",
           "translation_text": "biskut"
         },
         {
           "id": "c",
+          "learning_text": "muffin",
           "translation_text": "mufin"
         },
         {
           "id": "d",
+          "learning_text": "cracker",
           "translation_text": "keropok rangup"
         }
       ],
