@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED — 2026-12-12.** This file is retained as a chronological evidence archive and is no longer the authoritative development reference. It contains duplicated historical checkpoints and superseded phase/roadmap states. Use [MASTER-DEVELOPMENT-RECORD-v2.md](MASTER-DEVELOPMENT-RECORD-v2.md) for current standing rules, project facts, open follow-ups and owner-approved roadmap. Do not interpret older pending/in-progress labels or forward roadmap lists below as current status.
+
+---
+
 ## Current owner-approved roadmap — revised 2026-12-12
 
 U3.6 English Expansion is owner-confirmed live on the main website. The following is the current forward roadmap and supersedes older forward-looking roadmap sequences retained in historical sections below.
