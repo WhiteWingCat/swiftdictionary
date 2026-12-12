@@ -9,7 +9,7 @@
   const makeEntry = (slug,word,part,definition,definitionEn,definitionZh,examples,related,categories,morpheme,baseWord) => {
     const id = "ms.dict." + slug;
     return {
-      id,schemaVersion:1,languageCode:"ms",contentVersion:"u3-ms-dict-0.9.0",
+      id,schemaVersion:1,languageCode:"ms",contentVersion:"u3-ms-dict-0.8.0",
       word,part,definition,definitionEn,definitionZh,examples,related,categories,
       searchForms:[],
       morphology:{type:"kata terbitan",derivedFrom:baseWord,morpheme,forms:[],notes:"Entri kata terbitan berasingan. Hubungan keluarga kata menerangkan pembentukan dan perubahan makna; bentuk ini bukan sekadar alias carian."},
