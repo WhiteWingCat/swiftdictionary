@@ -591,6 +591,8 @@ test("direct Games hash navigation loads the Games hub on demand", async ({ page
 
  
 test("precomputed Dictionary index preserves search semantics and logs constrained mobile latency", async ({ page }) => {
+  page.on("pageerror",error=>console.log("[BROWSER PAGEERROR]",error.message,error.stack||""));
+  page.on("console",message=>{if(message.type()==="error")console.log("[BROWSER CONSOLE ERROR]",message.text());});
   await page.setViewportSize({width:412,height:823});
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate",{rate:4});
