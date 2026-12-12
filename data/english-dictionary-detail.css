@@ -1,0 +1,15 @@
+/* U3.6 English Dictionary word-family detail cards. */
+#englishWordFamilySection{min-width:0}
+.english-word-family-group{display:grid;gap:10px;margin:0 0 18px;padding:14px;border:1px solid #405573;border-radius:14px;background:linear-gradient(145deg,#1c2c43,#172235 70%,#141e2e)}
+.english-word-family-group:last-child{margin-bottom:0}
+.english-word-family-heading{margin:0;color:#e7efff;font-size:.98rem;font-weight:850}
+.english-word-family-description{margin:0;color:#bdcce1;font-size:.86rem;line-height:1.55}
+.english-word-family-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:9px}
+.english-word-family-member{display:grid;justify-items:start;gap:5px;min-width:0;padding:12px;border:1px solid #49617f;border-radius:11px;background:linear-gradient(140deg,#253c59,#1c2c43);color:#f4f7ff;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.english-word-family-member:hover{transform:translateY(-2px);border-color:#93b4e3;background:linear-gradient(140deg,#2c496c,#213550)}
+.english-word-family-member:focus-visible{outline:2px solid #b8d1f5;outline-offset:3px}
+.english-word-family-member strong{font-size:.98rem;line-height:1.3}
+.english-word-family-relation{color:#b6ccef;font-size:.72rem;font-weight:800}
+.english-word-family-meaning{color:#d1dced;font-size:.82rem;line-height:1.45}
+@media(max-width:560px){.english-word-family-members{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.english-word-family-member{transition:none}}
