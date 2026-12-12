@@ -602,7 +602,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"transformation",relation:"noun",morpheme:"-ation suffix"},
       {word:"form",relation:"base",morpheme:""},
       {word:"reform",relation:"verb",morpheme:"re- prefix"}
-    ]},,
+    ]},
     {id:"believe",title:"Believe family",members:[
       {word:"believe",relation:"base",morpheme:""},
       {word:"believable",relation:"adjective",morpheme:"-able suffix"}
