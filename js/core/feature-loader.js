@@ -12,7 +12,7 @@
       contentFeature: "dailyLearning"
     }),
     lessons: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p25"]),
+      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p26"]),
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p4",
         "permanent-lesson-confirmation.js?v=2.8.0-r4",
