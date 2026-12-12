@@ -15,7 +15,7 @@ const families=context.window.SWIFT_MALAY_WORD_FAMILIES_U37.families;
 test("U3.7 adds new Malay derivational headwords as independent Dictionary entries",()=>{
   assert.equal(baseCount,650);
   assert.equal(entries.length,729);
-  const expected=["pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian","pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum","persekolahan","perumahan","penolong","pertolongan","kebolehan","kedatangan","pendatang","pemergian","berkawan"];
+  const expected=["perniagaan","pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian","pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum","persekolahan","perumahan","penolong","pertolongan","kebolehan","kedatangan","pendatang","pemergian","berkawan"];
   for(const word of expected){
     const matches=entries.filter(entry=>entry.word===word);
     assert.equal(matches.length,1,word+" should be one searchable headword");
