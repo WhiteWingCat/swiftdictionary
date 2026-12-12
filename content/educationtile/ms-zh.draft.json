@@ -3688,15 +3688,15 @@
       "question_id": "et-ms-zh-u37-137",
       "revision": 1,
       "question_type": "Q",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Penjodoh bilangan manakah sesuai untuk menyatakan tiga ekor burung?",
-      "prompt_translation": "表示三只鸟时，应该使用哪个量词？",
-      "explanation_learning": "“Ekor” digunakan sebagai penjodoh bilangan bagi haiwan seperti burung.",
-      "explanation_translation": "“ekor”用于鸟类等动物的量词。",
+      "prompt_learning": "Ungkapan manakah paling sopan untuk memesan makanan?",
+      "prompt_translation": "哪种表达最适合礼貌地点餐？",
+      "explanation_learning": "“Boleh saya pesan …?” ialah permintaan yang sopan dalam situasi layanan.",
+      "explanation_translation": "“Boleh saya pesan …?”是在服务场合礼貌点餐的表达。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-zh-u37-k077",
+      "source_question_id": "quiz-ms-zh-u37-k005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3706,23 +3706,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "ekor",
-          "translation_text": "动物量词"
+          "learning_text": "Boleh saya pesan nasi goreng?",
+          "translation_text": "我可以点炒饭吗？"
         },
         {
           "id": "b",
-          "learning_text": "orang",
-          "translation_text": "人类量词"
+          "learning_text": "Bagi nasi goreng sekarang!",
+          "translation_text": "现在给我炒饭！"
         },
         {
           "id": "c",
-          "learning_text": "helai",
-          "translation_text": "片状物量词"
+          "learning_text": "Saya ambil tanpa bercakap.",
+          "translation_text": "我不说话就拿走。"
         },
         {
           "id": "d",
-          "learning_text": "batang",
-          "translation_text": "长条物量词"
+          "learning_text": "Nasi goreng mesti datang.",
+          "translation_text": "炒饭必须过来。"
         }
       ],
       "correct_option_id": "a"
@@ -3731,15 +3731,15 @@
       "question_id": "et-ms-zh-u37-138",
       "revision": 1,
       "question_type": "Q",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Apakah maksud kata ganda “kanak-kanak” dalam penggunaan biasa?",
-      "prompt_translation": "重叠词“kanak-kanak”在日常用法中是什么意思？",
-      "explanation_learning": "“Kanak-kanak” merujuk kepada golongan anak atau beberapa orang budak.",
-      "explanation_translation": "“Kanak-kanak”指儿童群体。",
+      "prompt_learning": "Apakah ungkapan yang sesuai untuk menyatakan pilihan minuman?",
+      "prompt_translation": "哪种表达适合说明饮料选择？",
+      "explanation_learning": "“Saya ingin …” menyatakan pilihan atau permintaan dengan sopan.",
+      "explanation_translation": "“Saya ingin …”用于礼貌地表达选择或请求。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-zh-u37-k078",
+      "source_question_id": "quiz-ms-zh-u37-k006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3749,23 +3749,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Children",
-          "translation_text": "儿童"
+          "learning_text": "Saya ingin air kosong.",
+          "translation_text": "我想要白开水。"
         },
         {
           "id": "b",
-          "learning_text": "A single child",
-          "translation_text": "一个孩子"
+          "learning_text": "Saya kerana air kosong.",
+          "translation_text": "我因为白开水。"
         },
         {
           "id": "c",
-          "learning_text": "A teacher",
-          "translation_text": "教师"
+          "learning_text": "Air kosong saya semalam.",
+          "translation_text": "我的白开水昨天。"
         },
         {
           "id": "d",
-          "learning_text": "A classroom",
-          "translation_text": "教室"
+          "learning_text": "Air kosong tetapi berjalan.",
+          "translation_text": "白开水但是走路。"
         }
       ],
       "correct_option_id": "a"
@@ -3774,15 +3774,15 @@
       "question_id": "et-ms-zh-u37-139",
       "revision": 1,
       "question_type": "Q",
-      "difficulty": "advanced",
+      "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Ungkapan manakah paling sesuai untuk memulakan permohonan rasmi kepada sebuah agensi?",
-      "prompt_translation": "向机构提出正式申请时，哪种表达最合适？",
-      "explanation_learning": "“Saya ingin memohon…” mengekalkan nada formal dan sopan.",
-      "explanation_translation": "“Saya ingin memohon……”保持正式且礼貌的语气。",
+      "prompt_learning": "Perkataan manakah menerangkan cuaca yang mempunyai banyak angin?",
+      "prompt_translation": "哪个词语表示风很大的天气？",
+      "explanation_learning": "“Berangin” menerangkan keadaan yang mempunyai angin.",
+      "explanation_translation": "“berangin”用于描述有风的天气。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-zh-u37-k079",
+      "source_question_id": "quiz-ms-zh-u37-k007",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3792,23 +3792,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Saya ingin memohon…",
-          "translation_text": "我谨此申请……"
+          "learning_text": "Berangin",
+          "translation_text": "有风的"
         },
         {
           "id": "b",
-          "learning_text": "Aku nak…",
-          "translation_text": "我想要……（非常口语）"
+          "learning_text": "Mendung",
+          "translation_text": "多云的"
         },
         {
           "id": "c",
-          "learning_text": "Kau bagi…",
-          "translation_text": "你给……（非正式命令）"
+          "learning_text": "Kering",
+          "translation_text": "干燥的"
         },
         {
           "id": "d",
-          "learning_text": "Wei, tolong…",
-          "translation_text": "喂，帮忙……（非常口语）"
+          "learning_text": "Gelap",
+          "translation_text": "昏暗的"
         }
       ],
       "correct_option_id": "a"
@@ -3817,15 +3817,15 @@
       "question_id": "et-ms-zh-u37-140",
       "revision": 1,
       "question_type": "Q",
-      "difficulty": "advanced",
+      "difficulty": "beginner",
       "topic": "Quiz reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Penanda wacana manakah paling tepat untuk memperkenalkan maklumat yang berbeza daripada kenyataan sebelumnya?",
-      "prompt_translation": "哪个篇章衔接词最适合引出与前一句不同或相反的信息？",
-      "explanation_learning": "“Walau bagaimanapun” memperkenalkan maklumat yang berbeza atau bertentangan.",
-      "explanation_translation": "“Walau bagaimanapun”用于引出不同或相反的信息。",
+      "prompt_learning": "Pakaian manakah paling sesuai dipakai ketika hujan lebat?",
+      "prompt_translation": "下大雨时穿哪种衣物最合适？",
+      "explanation_learning": "Baju hujan membantu melindungi badan daripada air hujan.",
+      "explanation_translation": "雨衣有助于避免身体被雨淋湿。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-zh-u37-k080",
+      "source_question_id": "quiz-ms-zh-u37-k008",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3835,23 +3835,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Walau bagaimanapun",
-          "translation_text": "然而／尽管如此"
+          "learning_text": "Baju hujan",
+          "translation_text": "雨衣"
         },
         {
           "id": "b",
-          "learning_text": "Selain itu",
-          "translation_text": "此外"
+          "learning_text": "Baju renang",
+          "translation_text": "泳衣"
         },
         {
           "id": "c",
-          "learning_text": "Seterusnya",
-          "translation_text": "接下来"
+          "learning_text": "Selipar rumah sahaja",
+          "translation_text": "只有家用拖鞋"
         },
         {
           "id": "d",
-          "learning_text": "Sebagai contoh",
-          "translation_text": "例如"
+          "learning_text": "Pakaian tebal untuk cuaca panas",
+          "translation_text": "适合炎热天气的厚衣服"
         }
       ],
       "correct_option_id": "a"
