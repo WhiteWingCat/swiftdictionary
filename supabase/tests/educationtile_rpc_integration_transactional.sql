@@ -69,7 +69,7 @@ begin
   raise exception 'Unexpected: incomplete pool passed readiness gate';
  exception when others then
   if sqlerrm like 'Unexpected:%' then raise; end if;
-  if sqlerrm not like 'EducationTile requires at least 30 available questions per type%' then
+  if sqlerrm not like 'EducationTile requires at least 30 approved questions per type%' then
    raise exception 'Wrong content-readiness response: %',sqlerrm;
   end if;
  end;
