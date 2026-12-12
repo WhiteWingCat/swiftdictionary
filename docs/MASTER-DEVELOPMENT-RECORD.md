@@ -1,11 +1,11 @@
 ## 2026-12-12 — U3.6 English word-family and verb-form audit batch 04 (LATEST)
 
-- Application branch: `u3.6-phase6-games-expansion`; exact application head: `8d569478521af5f7dcb1065b421e019a0971387e`.
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `702f6ad141d61ae8914cfd05c5220bd06f70c6af`.
 - Continued the 2,414-headword English dictionary audit. Added **15 curated families / 35 member links** and extended the existing Practice family with the UK verb spelling `practise`. Word Family now contains **205 families / 574 distinct member words**; dictionary remains at 2,414 searchable headwords.
 - New groups: advise/advice, apply/application, know/knowledge, strong/strength, young/youth, lose/loss, live/life, receive/receipt, safe/safety, different/difference, significant/significance, transmit/transmission, possess/possession, science/scientist and politics/political. The additions include irregular derivations and stem changes, not just straightforward suffixes.
-- Added the missing irregular `sew` verb forms (sews; sewed; sewn/sewed; sewing). The `-ing` form remains an inflection, not a future tense.
+- Added the missing irregular `sew` verb forms (sews; sewed; sewn/sewed; sewing). The `-ing` form remains an inflection, not a future tense. Corrected compound-verb inflection for `ice skate` (inflect `skate`, not `ice`) and added coverage while preserving phrasal verbs such as `take off`.
 - Added applicant, applicable, alive and politician to their existing families; updated `data/english-word-families-u3-6.js`, Dictionary detail cache (`wf25`) and focused tests; tests now require at least 205 families / 574 distinct members and verify the new families and `sew` inflections. Catalogue checks found no duplicate family IDs or member words.
-- Exact-head Games workflow [#48945835366](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48945835366), head `8d569478521af5f7dcb1065b421e019a0971387e`, was still running at this checkpoint; syntax and focused content tests passed, while Flashcards Chromium regression was still in progress.
+- Exact-head Games workflow [#48946008288](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48946008288), head `8d569478521af5f7dcb1065b421e019a0971387e`, was still running at this checkpoint; syntax and focused content tests passed, while Flashcards Chromium regression was still in progress.
 - No Supabase Staging/Production changes, PR, main merge, Pages deployment or release.
 - Archive: [U3.6 English word-family and verb-form audit batch 04](conversation-archive/2026-12-12-u3-6-english-word-family-and-verb-form-audit-batch-04.md).
 
