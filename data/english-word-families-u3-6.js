@@ -936,7 +936,6 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"art",title:"Art family",members:[
       {word:"art",relation:"base",morpheme:""},
       {word:"artist",relation:"noun",morpheme:"-ist suffix"},
-      {word:"artistic",relation:"adjective",morpheme:"-istic suffix"}
     ]},
     {id:"take",title:"Take family",members:[
       {word:"take",relation:"base",morpheme:""},
@@ -1002,7 +1001,6 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"science",title:"Science family",members:[
       {word:"science",relation:"base",morpheme:""},
       {word:"scientist",relation:"noun",morpheme:"-ist suffix"},
-      {word:"scientific",relation:"adjective",morpheme:"-ific suffix"}
     ]},
     {id:"politics",title:"Politics family",members:[
       {word:"politics",relation:"base",morpheme:""},
