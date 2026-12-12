@@ -103,7 +103,7 @@ test("irregular plural and compound-axis forms render correctly in the dictionar
     ["y-axis", "y-axis", "y-axes"]
   ]) {
     await page.locator("#search").fill(word);
-    const card = page.locator("#wordGrid .word-card .word-name").filter({ hasText: new RegExp("^" + word.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\test("Word Family morpheme labels follow the selected support language", async ({ page }) => {") + "$", "i") });
+    const card = page.locator("#wordGrid .word-card .word-name").filter({ hasText: new RegExp("^" + word + "$", "i") });
     await expect(card).toBeVisible();
     await card.click();
     await expect(page.locator("#modalTenses")).toContainText(singular);
