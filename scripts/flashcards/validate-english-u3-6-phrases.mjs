@@ -36,6 +36,7 @@ const ids=new Set(),words=new Set();
 for(const [index,item] of phrases.entries()){
   const at="phrases["+index+"]";
   for(const field of ["id","word","definition_en","definition_zh","definition_ms","example_en","example_ms"])if(typeof item[field]!=="string"||!item[field].trim())errors.push(at+"."+field+" is required.");
+  if(/[\\u3400-\\u9fff\\uf900-\\ufaff]/u.test(item.definition_ms||"")||/[\\u3400-\\u9fff\\uf900-\\ufaff]/u.test(item.example_ms||""))errors.push(at+" Malay fields contain CJK characters instead of Malaysian Standard Malay.");
   const id=normalise(item.id),word=normalise(item.word);
   if(ids.has(id))errors.push(at+" duplicates id "+id);ids.add(id);
   if(words.has(word))errors.push(at+" duplicates phrase "+word);words.add(word);
