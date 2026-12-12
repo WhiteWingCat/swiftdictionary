@@ -691,17 +691,30 @@
   const tranche19Groups = new Map();
   for (const [word,root,part,affix,definition,definitionEn,definitionZh,example,exampleEn,exampleZh,category] of tranche19) {
     const key=word.normalize("NFKC").toLocaleLowerCase("ms-MY");
-    if(tranche19Seen.has(key))continue;
     const base=dictionary.find(entry=>entry.word===root);
     if(!base){console.info("U3.7 skipped derived form without root: "+word+" → "+root);continue;}
-    const id="ms.dict.u37-"+key.normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-    const entry={id,schemaVersion:1,languageCode:"ms",contentVersion:"u3-ms-dict-0.9.0",word,part,definition,definitionEn,definitionZh,examples:[example],examplesEn:[exampleEn],examplesZh:[exampleZh],related:affix==="kata pinjaman"?[]:[root],categories:[category],searchForms:[],morphology:{type:affix==="kata pinjaman"?"kata pinjaman":"kata terbitan",...(affix==="kata pinjaman"?{}:{derivedFrom:root}),morpheme:affix,forms:[],notes:affix==="kata pinjaman"?"Istilah pinjaman yang dikatalogkan secara berasingan; hubungan konsep tidak dianggap sebagai imbuhan Melayu yang produktif.":"Kata terbitan U3.7 yang dipautkan kepada kata dasar. Bentuk ini mempunyai makna dan fungsi tersendiri, bukan sekadar alias carian."},senses:[{id:id+".s1",definition,definitionEn,definitionZh,translationStatus:{en:"machine_assisted_draft",zh:"machine_assisted_draft"},examples:[example]}],provenance:{authoringMethod:"original-authored",sourcesConsulted:[],sourceTextCopied:false,authoringNote:"Original AI-assisted Malaysian Standard Malay draft; lexical and usage verification pending.",licenceStatus:"original-draft-rights-review-pending",editorialStatus:"draft",reviewerId:null}};
-    dictionary.push(entry);tranche19Seen.add(key);tranche19Added.push(word);
-    if(affix!=="kata pinjaman"){
-      base.related=[...new Set([...(base.related||[]),word])];
-      if(!tranche19Groups.has(root))tranche19Groups.set(root,[]);
-      tranche19Groups.get(root).push([word,part,affix]);
+    const existingEntry=dictionary.find(entry=>entry.word.normalize("NFKC").toLocaleLowerCase("ms-MY")===key);
+    if(existingEntry){
+      if(affix!=="kata pinjaman"){
+        existingEntry.morphology={type:"kata terbitan",derivedFrom:root,morpheme:affix,forms:[],notes:"Bentuk terbitan sedia ada yang dipautkan kepada kata dasar selepas semakan hubungan morfologi U3.7."};
+        existingEntry.related=[...new Set([...(existingEntry.related||[]),root])];
+        base.related=[...new Set([...(base.related||[]),word])];
+        if(!tranche19Groups.has(root))tranche19Groups.set(root,[]);
+        tranche19Groups.get(root).push([word,part,affix]);
+      }
+      continue;
     }
+    if(affix==="kata pinjaman"){
+      const id="ms.dict.u37-"+key.normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      const loan={id,schemaVersion:1,languageCode:"ms",contentVersion:"u3-ms-dict-0.9.0",word,part,definition,definitionEn,definitionZh,examples:[example],examplesEn:[exampleEn],examplesZh:[exampleZh],related:[],categories:[category],searchForms:[],morphology:{type:"kata pinjaman",morpheme:affix,forms:[],notes:"Istilah pinjaman yang dikatalogkan secara berasingan; hubungan konsep tidak dianggap sebagai imbuhan Melayu yang produktif."},senses:[{id:id+".s1",definition,definitionEn,definitionZh,translationStatus:{en:"machine_assisted_draft",zh:"machine_assisted_draft"},examples:[example]}],provenance:{authoringMethod:"original-authored",sourcesConsulted:[],sourceTextCopied:false,authoringNote:"Original AI-assisted Malaysian Standard Malay draft; lexical and usage verification pending.",licenceStatus:"original-draft-rights-review-pending",editorialStatus:"draft",reviewerId:null}};
+      dictionary.push(loan);tranche19Seen.add(key);tranche19Added.push(word);continue;
+    }
+    const id="ms.dict.u37-"+key.normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    const entry={id,schemaVersion:1,languageCode:"ms",contentVersion:"u3-ms-dict-0.9.0",word,part,definition,definitionEn,definitionZh,examples:[example],examplesEn:[exampleEn],examplesZh:[exampleZh],related:[root],categories:[category],searchForms:[],morphology:{type:"kata terbitan",derivedFrom:root,morpheme:affix,forms:[],notes:"Kata terbitan U3.7 yang dipautkan kepada kata dasar. Bentuk ini mempunyai makna dan fungsi tersendiri, bukan sekadar alias carian."},senses:[{id:id+".s1",definition,definitionEn,definitionZh,translationStatus:{en:"machine_assisted_draft",zh:"machine_assisted_draft"},examples:[example]}],provenance:{authoringMethod:"original-authored",sourcesConsulted:[],sourceTextCopied:false,authoringNote:"Original AI-assisted Malaysian Standard Malay draft; lexical and usage verification pending.",licenceStatus:"original-draft-rights-review-pending",editorialStatus:"draft",reviewerId:null}};
+    dictionary.push(entry);tranche19Seen.add(key);tranche19Added.push(word);
+    base.related=[...new Set([...(base.related||[]),word])];
+    if(!tranche19Groups.has(root))tranche19Groups.set(root,[]);
+    tranche19Groups.get(root).push([word,part,affix]);
   }
   const tranche19FamilyIndex=new Map(window.SWIFT_MALAY_WORD_FAMILIES_U37.families.map(family=>[family.id,family]));
   for(const [root,members] of tranche19Groups){
