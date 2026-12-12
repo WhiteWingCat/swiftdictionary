@@ -19,6 +19,8 @@ async function chooseDictionaryOption(page,id,label){
 }
 
 test.beforeEach(async ({ page }) => {
+  page.on("pageerror",error=>console.log("[BROWSER PAGEERROR]",error.message,error.stack||""));
+  page.on("console",message=>{if(message.type()==="error")console.log("[BROWSER CONSOLE ERROR]",message.text());});
   await page.addInitScript(() => {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
