@@ -50,7 +50,37 @@ async function waitForDailyLearning(page) {
   if (signedIn) {
     await expect(page.locator("#lessonCards .lesson-card").first()).toBeAttached({ timeout: 15000 });
   }
-  await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4, { timeout: 15000 });
+  await expect.poll(async () => page.evaluate(() => {
+    const grid=document.getElementById("dailyActivityGrid");
+    return JSON.stringify({
+      tabCount:grid?.querySelectorAll("[data-daily-tab]").length ?? -1,
+      runtime:typeof window.SwiftDictionaryDailyLearning,
+      status:document.getElementById("dailyLearningStatus")?.textContent || "",
+      featureError:document.querySelector('[data-feature-load-error="dailyLearning"]')?.textContent || "",
+      pageErrors:window.__swiftBrowserErrors || [],
+      gridText:grid?.innerText || ""
+    });
+  }), { timeout: 15000 }).toBe(JSON.stringify({
+    tabCount:4,
+    runtime:"object",
+    status:"Sign in to start activities and sync your preferences and progress across devices.",
+    featureError:"",
+    pageErrors:[],
+    gridText:""
+  })).catch(async error => {
+    const diagnostic=await page.evaluate(()=>{
+      const grid=document.getElementById("dailyActivityGrid");
+      return {
+        tabCount:grid?.querySelectorAll("[data-daily-tab]").length ?? -1,
+        runtime:typeof window.SwiftDictionaryDailyLearning,
+        status:document.getElementById("dailyLearningStatus")?.textContent || "",
+        featureError:document.querySelector('[data-feature-load-error="dailyLearning"]')?.textContent || "",
+        pageErrors:window.__swiftBrowserErrors || [],
+        gridText:grid?.innerText || ""
+      };
+    });
+    throw new Error("Daily Learning initialisation diagnostic: "+JSON.stringify(diagnostic)+"; "+error.message);
+  });
 }
 
 test.beforeEach(async ({ page }) => {
