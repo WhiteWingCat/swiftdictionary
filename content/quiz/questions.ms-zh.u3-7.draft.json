@@ -1,0 +1,1350 @@
+{
+  "schema_version": 1,
+  "content_pack": "swift-quiz-ms-zh-u3-7-draft-batch-01",
+  "learning_language_code": "ms",
+  "translation_language_code": "en",
+  "status": "draft",
+  "batch": 1,
+  "editorial_status": "draft",
+  "translation_status": "machine_assisted_draft",
+  "notes": "U3.7 Quiz expansion draft. Beginner questions cover all remaining mapped Malay lesson gaps and provide 18 full-sentence typed prompts. Not authorized for staging or production; independent human linguistic review is required before any release.",
+  "staging_release": {
+    "status": "not_authorized",
+    "human_linguistic_review": "required_before_staging",
+    "production_release": false
+  },
+  "questions": [
+    {
+      "question_id": "quiz-ms-zh-u37-k001",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-daily-routine",
+      "topic_id": "ms-daily-routine",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah penanda masa yang paling sesuai untuk memulakan urutan kegiatan harian?",
+      "prompt_translation": "哪个时间标记最适合用来开始描述日常活动？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mula-mula",
+          "translation_text": "首先"
+        },
+        {
+          "id": "b",
+          "learning_text": "Walaupun",
+          "translation_text": "虽然"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sebaliknya",
+          "translation_text": "相反"
+        },
+        {
+          "id": "d",
+          "learning_text": "Namun",
+          "translation_text": "然而"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Mula-mula” memperkenalkan langkah atau kegiatan pertama dalam urutan.",
+      "explanation_translation": "“mula-mula”用于引出顺序中的第一个步骤或活动。",
+      "learning_objective_id": "u37-daily-routine-sequence",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k002",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-daily-routine",
+      "topic_id": "ms-daily-routine",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menerangkan rutin pagi dengan susunan masa yang jelas?",
+      "prompt_translation": "哪句话以清楚的时间顺序描述早晨日常活动？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya bangun, kemudian bersarapan.",
+          "translation_text": "我起床，然后吃早餐。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya kerana bangun bersarapan.",
+          "translation_text": "我因为起床早餐。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya bersarapan tetapi sebelum bangun.",
+          "translation_text": "我吃早餐但在起床之前。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya bangun walaupun tidur semalam.",
+          "translation_text": "我起床虽然昨晚睡觉。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Kemudian” menyusun kegiatan selepas tindakan pertama.",
+      "explanation_translation": "“kemudian”用于说明第一项行动之后发生的活动。",
+      "learning_objective_id": "u37-daily-routine-frequency",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k003",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-time-and-days",
+      "topic_id": "ms-time-and-days",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bagaimanakah waktu 7.30 pagi disebut dengan tepat?",
+      "prompt_translation": "马来语如何准确表达早上7点30分？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pukul tujuh setengah pagi",
+          "translation_text": "早上七点半"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pukul tujuh suku pagi",
+          "translation_text": "早上七点一刻"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pukul lapan setengah pagi",
+          "translation_text": "早上八点半"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pukul enam setengah pagi",
+          "translation_text": "早上六点半"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Setengah” menunjukkan tiga puluh minit selepas jam yang disebut.",
+      "explanation_translation": "“setengah”表示所说小时之后三十分钟。",
+      "learning_objective_id": "u37-time-expression-clock",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k004",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-time-and-days",
+      "topic_id": "ms-time-and-days",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah fungsi perkataan “pukul” dalam frasa “pukul sembilan”?",
+      "prompt_translation": "“pukul sembilan”中的“pukul”有什么作用？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Menunjukkan waktu pada jam",
+          "translation_text": "表示钟点时间"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menunjukkan harga barang",
+          "translation_text": "表示物品价格"
+        },
+        {
+          "id": "c",
+          "learning_text": "Menunjukkan bilangan orang",
+          "translation_text": "表示人数"
+        },
+        {
+          "id": "d",
+          "learning_text": "Menunjukkan arah perjalanan",
+          "translation_text": "表示行进方向"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Pukul” digunakan sebelum angka untuk menyatakan waktu pada jam.",
+      "explanation_translation": "“pukul”置于数字前，用来表达钟点。",
+      "learning_objective_id": "u37-weekday-date-use",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k005",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-food-and-ordering",
+      "topic_id": "ms-food-and-ordering",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah paling sopan untuk memesan makanan?",
+      "prompt_translation": "哪种表达最适合礼貌地点餐？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Boleh saya pesan nasi goreng?",
+          "translation_text": "我可以点炒饭吗？"
+        },
+        {
+          "id": "b",
+          "learning_text": "Bagi nasi goreng sekarang!",
+          "translation_text": "现在给我炒饭！"
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya ambil tanpa bercakap.",
+          "translation_text": "我不说话就拿走。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Nasi goreng mesti datang.",
+          "translation_text": "炒饭必须过来。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Boleh saya pesan …?” ialah permintaan yang sopan dalam situasi layanan.",
+      "explanation_translation": "“Boleh saya pesan …?”是在服务场合礼貌点餐的表达。",
+      "learning_objective_id": "u37-polite-food-order",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k006",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-food-and-ordering",
+      "topic_id": "ms-food-and-ordering",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah ungkapan yang sesuai untuk menyatakan pilihan minuman?",
+      "prompt_translation": "哪种表达适合说明饮料选择？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya ingin air kosong.",
+          "translation_text": "我想要白开水。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya kerana air kosong.",
+          "translation_text": "我因为白开水。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Air kosong saya semalam.",
+          "translation_text": "我的白开水昨天。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Air kosong tetapi berjalan.",
+          "translation_text": "白开水但是走路。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Saya ingin …” menyatakan pilihan atau permintaan dengan sopan.",
+      "explanation_translation": "“Saya ingin …”用于礼貌地表达选择或请求。",
+      "learning_objective_id": "u37-food-choice-requests",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k007",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-weather-and-clothing",
+      "topic_id": "ms-topic-weather-and-clothing",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan manakah menerangkan cuaca yang mempunyai banyak angin?",
+      "prompt_translation": "哪个词语表示风很大的天气？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Berangin",
+          "translation_text": "有风的"
+        },
+        {
+          "id": "b",
+          "learning_text": "Mendung",
+          "translation_text": "多云的"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kering",
+          "translation_text": "干燥的"
+        },
+        {
+          "id": "d",
+          "learning_text": "Gelap",
+          "translation_text": "昏暗的"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Berangin” menerangkan keadaan yang mempunyai angin.",
+      "explanation_translation": "“berangin”用于描述有风的天气。",
+      "learning_objective_id": "u37-weather-description",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k008",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-weather-and-clothing",
+      "topic_id": "ms-topic-weather-and-clothing",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pakaian manakah paling sesuai dipakai ketika hujan lebat?",
+      "prompt_translation": "下大雨时穿哪种衣物最合适？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Baju hujan",
+          "translation_text": "雨衣"
+        },
+        {
+          "id": "b",
+          "learning_text": "Baju renang",
+          "translation_text": "泳衣"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selipar rumah sahaja",
+          "translation_text": "只有家用拖鞋"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pakaian tebal untuk cuaca panas",
+          "translation_text": "适合炎热天气的厚衣服"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Baju hujan membantu melindungi badan daripada air hujan.",
+      "explanation_translation": "雨衣有助于避免身体被雨淋湿。",
+      "learning_objective_id": "u37-clothing-weather-choice",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k009",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-transport-and-travel",
+      "topic_id": "ms-topic-transport-and-travel",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menggunakan kata kerja pengangkutan dengan tepat?",
+      "prompt_translation": "哪句话正确使用了交通方式动词？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya menaiki bas ke bandar.",
+          "translation_text": "我乘巴士去市区。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya memakan bas ke bandar.",
+          "translation_text": "我吃巴士去市区。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya meminum bas ke bandar.",
+          "translation_text": "我喝巴士去市区。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya menulis bas ke bandar.",
+          "translation_text": "我写巴士去市区。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Menaiki” digunakan untuk menyatakan penggunaan pengangkutan seperti bas atau kereta api.",
+      "explanation_translation": "“menaiki”用于表示乘坐巴士或火车等交通工具。",
+      "learning_objective_id": "u37-transport-verb-choice",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k010",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-transport-and-travel",
+      "topic_id": "ms-topic-transport-and-travel",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata sendi manakah paling sesuai untuk menandakan destinasi?",
+      "prompt_translation": "哪个介词最适合表示目的地？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Ke",
+          "translation_text": "到"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dari",
+          "translation_text": "从"
+        },
+        {
+          "id": "c",
+          "learning_text": "Dengan",
+          "translation_text": "与"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pada",
+          "translation_text": "在"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Ke” menunjukkan arah atau destinasi yang dituju.",
+      "explanation_translation": "“ke”表示前往的方向或目的地。",
+      "learning_objective_id": "u37-travel-destination-duration",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k011",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-health-and-appointments",
+      "topic_id": "ms-topic-health-and-appointments",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah sesuai untuk meminta janji temu di klinik?",
+      "prompt_translation": "哪种表达适合向诊所预约？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya ingin membuat janji temu.",
+          "translation_text": "我想预约。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya ingin menutup klinik.",
+          "translation_text": "我想关闭诊所。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya sedang menjual ubat.",
+          "translation_text": "我正在卖药。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya tidak tahu nama hari.",
+          "translation_text": "我不知道星期名称。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Saya ingin membuat janji temu” menyatakan permintaan lawatan dengan sopan.",
+      "explanation_translation": "“Saya ingin membuat janji temu”是礼貌预约的表达。",
+      "learning_objective_id": "u37-appointment-request",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k012",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-health-and-appointments",
+      "topic_id": "ms-topic-health-and-appointments",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Maklumat manakah paling membantu ketika menetapkan janji temu?",
+      "prompt_translation": "预约时哪项信息最有帮助？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tarikh dan masa yang dikehendaki",
+          "translation_text": "希望预约的日期和时间"
+        },
+        {
+          "id": "b",
+          "learning_text": "Warna kasut",
+          "translation_text": "鞋子的颜色"
+        },
+        {
+          "id": "c",
+          "learning_text": "Nama filem kegemaran",
+          "translation_text": "最喜欢的电影名称"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan tingkap di rumah",
+          "translation_text": "家里的窗户数量"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Tarikh dan masa membantu pihak klinik menetapkan slot yang sesuai.",
+      "explanation_translation": "日期和时间有助于诊所安排合适的时段。",
+      "learning_objective_id": "u37-health-need-description",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k013",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-school-and-learning",
+      "topic_id": "ms-topic-school-and-learning",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Yang manakah nama mata pelajaran?",
+      "prompt_translation": "哪一个是学校科目？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sejarah",
+          "translation_text": "历史"
+        },
+        {
+          "id": "b",
+          "learning_text": "Meja",
+          "translation_text": "桌子"
+        },
+        {
+          "id": "c",
+          "learning_text": "Tingkap",
+          "translation_text": "窗户"
+        },
+        {
+          "id": "d",
+          "learning_text": "Kasut",
+          "translation_text": "鞋子"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Sejarah ialah nama mata pelajaran yang dipelajari di sekolah.",
+      "explanation_translation": "Sejarah是学校教授的一门科目。",
+      "learning_objective_id": "u37-school-subjects",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k014",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-school-and-learning",
+      "topic_id": "ms-topic-school-and-learning",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bahan manakah paling sesuai digunakan untuk mencari maksud sesuatu perkataan?",
+      "prompt_translation": "查找某个词语的意思，哪种学习材料最合适？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kamus",
+          "translation_text": "词典"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pembaris",
+          "translation_text": "尺子"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pinggan",
+          "translation_text": "盘子"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bantal",
+          "translation_text": "枕头"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Kamus memberikan makna dan maklumat penggunaan perkataan.",
+      "explanation_translation": "词典提供词语含义和用法信息。",
+      "learning_objective_id": "u37-learning-materials",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k015",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-feelings-and-opinions",
+      "topic_id": "ms-topic-feelings-and-opinions",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan manakah menunjukkan perasaan yang positif?",
+      "prompt_translation": "哪个词语表达积极的情绪？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Teruja",
+          "translation_text": "兴奋"
+        },
+        {
+          "id": "b",
+          "learning_text": "Kecewa",
+          "translation_text": "失望"
+        },
+        {
+          "id": "c",
+          "learning_text": "Risau",
+          "translation_text": "担心"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sedih",
+          "translation_text": "难过"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Teruja” menunjukkan perasaan gembira dan bersemangat.",
+      "explanation_translation": "“teruja”表示兴奋和充满热情。",
+      "learning_objective_id": "u37-emotion-vocabulary",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k016",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-feelings-and-opinions",
+      "topic_id": "ms-topic-feelings-and-opinions",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menyatakan pendapat dengan sopan?",
+      "prompt_translation": "哪句话礼貌地表达了意见？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pada pendapat saya, pilihan ini lebih sesuai.",
+          "translation_text": "我认为这个选择更合适。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pendapat kamu semuanya salah!",
+          "translation_text": "你的意见全都错了！"
+        },
+        {
+          "id": "c",
+          "learning_text": "Diam dan ikut sahaja.",
+          "translation_text": "闭嘴照做就好。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya tidak mahu mendengar sesiapa.",
+          "translation_text": "我不想听任何人的意见。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Pada pendapat saya” memperkenalkan pandangan secara berhemah.",
+      "explanation_translation": "“Pada pendapat saya”用于委婉地表达个人看法。",
+      "learning_objective_id": "u37-polite-opinion",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k017",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-weather-and-seasons",
+      "topic_id": "ms-topic-weather-and-seasons",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “mendung”?",
+      "prompt_translation": "“mendung”是什么意思？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Langit dilitupi awan",
+          "translation_text": "天空多云"
+        },
+        {
+          "id": "b",
+          "learning_text": "Angin sangat kuat",
+          "translation_text": "风很大"
+        },
+        {
+          "id": "c",
+          "learning_text": "Cuaca sangat panas",
+          "translation_text": "天气非常炎热"
+        },
+        {
+          "id": "d",
+          "learning_text": "Udara tidak lembap",
+          "translation_text": "空气干燥"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Mendung” menerangkan langit yang dilitupi awan.",
+      "explanation_translation": "“mendung”形容天空被云层覆盖。",
+      "learning_objective_id": "u37-weather-condition-vocabulary",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k018",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-weather-and-seasons",
+      "topic_id": "ms-topic-weather-and-seasons",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menyatakan keadaan cuaca pada masa sekarang?",
+      "prompt_translation": "哪句话描述当前的天气？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sekarang cuaca hujan.",
+          "translation_text": "现在正在下雨。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Semalam saya membeli buku.",
+          "translation_text": "我昨天买了书。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Esok kami ke sekolah.",
+          "translation_text": "我们明天去学校。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tahun lalu dia berpindah.",
+          "translation_text": "他去年搬家了。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Sekarang” menetapkan keadaan cuaca pada masa ini.",
+      "explanation_translation": "“sekarang”表示当前时间。",
+      "learning_objective_id": "u37-weather-time-reference",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k019",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-transport-directions",
+      "topic_id": "ms-topic-transport-directions",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud arahan “belok kiri”?",
+      "prompt_translation": "“belok kiri”是什么意思？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pusing ke arah kiri",
+          "translation_text": "向左转"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pusing ke arah kanan",
+          "translation_text": "向右转"
+        },
+        {
+          "id": "c",
+          "learning_text": "Berjalan terus",
+          "translation_text": "直走"
+        },
+        {
+          "id": "d",
+          "learning_text": "Berhenti di sini",
+          "translation_text": "在这里停下"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Kiri” bermaksud arah kiri, jadi “belok kiri” ialah arahan menukar arah ke kiri.",
+      "explanation_translation": "“kiri”表示左边，因此“belok kiri”是向左转的指示。",
+      "learning_objective_id": "u37-transport-mode",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k020",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-transport-directions",
+      "topic_id": "ms-topic-transport-directions",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Frasa manakah menerangkan lokasi kedai berbanding bank?",
+      "prompt_translation": "哪个短语说明商店相对于银行的位置？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Di hadapan bank",
+          "translation_text": "在银行前面"
+        },
+        {
+          "id": "b",
+          "learning_text": "Memasak di bank",
+          "translation_text": "在银行烹饪"
+        },
+        {
+          "id": "c",
+          "learning_text": "Berjalan kerana bank",
+          "translation_text": "因为银行而走路"
+        },
+        {
+          "id": "d",
+          "learning_text": "Membaca bank",
+          "translation_text": "阅读银行"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Di hadapan” menerangkan kedudukan sesuatu tempat.",
+      "explanation_translation": "“di hadapan”用于说明地点的位置。",
+      "learning_objective_id": "u37-direction-expression",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k021",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-shopping-quantities-prices",
+      "topic_id": "ms-topic-shopping-quantities-prices",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Soalan manakah paling tepat untuk bertanya harga sebuah beg?",
+      "prompt_translation": "询问一个包包的价格，哪句话最准确？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Berapakah harga beg ini?",
+          "translation_text": "这个包包多少钱？"
+        },
+        {
+          "id": "b",
+          "learning_text": "Di manakah beg ini tidur?",
+          "translation_text": "这个包包在哪里睡觉？"
+        },
+        {
+          "id": "c",
+          "learning_text": "Bilakah beg ini makan?",
+          "translation_text": "这个包包什么时候吃东西？"
+        },
+        {
+          "id": "d",
+          "learning_text": "Siapakah warna beg ini?",
+          "translation_text": "这个包包的颜色是谁？"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Berapakah harga …?” ialah soalan yang lazim untuk bertanya harga.",
+      "explanation_translation": "“Berapakah harga …?”是常见的询价句式。",
+      "learning_objective_id": "u37-shopping-price-question",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k022",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-shopping-quantities-prices",
+      "topic_id": "ms-topic-shopping-quantities-prices",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Frasa manakah menyatakan kuantiti epal dengan tepat?",
+      "prompt_translation": "哪个短语正确表达苹果的数量？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Dua kilogram epal",
+          "translation_text": "两公斤苹果"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dua ekor epal",
+          "translation_text": "两只苹果"
+        },
+        {
+          "id": "c",
+          "learning_text": "Dua helai epal",
+          "translation_text": "两张苹果"
+        },
+        {
+          "id": "d",
+          "learning_text": "Dua batang epal",
+          "translation_text": "两根苹果"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Kilogram” ialah unit ukuran berat yang sesuai untuk buah-buahan.",
+      "explanation_translation": "“kilogram”是适合水果的重量单位。",
+      "learning_objective_id": "u37-shopping-quantity-classifier",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k023",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-time-and-routines",
+      "topic_id": "ms-topic-time-and-routines",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud penanda urutan “akhirnya”?",
+      "prompt_translation": "顺序标记“akhirnya”是什么意思？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Akhir sekali",
+          "translation_text": "最后"
+        },
+        {
+          "id": "b",
+          "learning_text": "Sebelum itu",
+          "translation_text": "在那之前"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kadangkala",
+          "translation_text": "有时"
+        },
+        {
+          "id": "d",
+          "learning_text": "Semalam",
+          "translation_text": "昨天"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Akhirnya” menandakan langkah atau peristiwa terakhir.",
+      "explanation_translation": "“akhirnya”表示最后一个步骤或事件。",
+      "learning_objective_id": "u37-time-sequence-markers",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k024",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-time-and-routines",
+      "topic_id": "ms-topic-time-and-routines",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Urutan manakah paling logik untuk rutin sebelum tidur?",
+      "prompt_translation": "哪种睡前日常顺序最合理？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mandi, gosok gigi, kemudian tidur",
+          "translation_text": "洗澡、刷牙，然后睡觉"
+        },
+        {
+          "id": "b",
+          "learning_text": "Tidur, bangun, kemudian mandi sebelum tidur",
+          "translation_text": "先睡觉、起床，然后睡前洗澡"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sarapan, bekerja, kemudian tidur pada pagi yang sama",
+          "translation_text": "吃早餐、工作，然后在同一个早晨睡觉"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tidur sambil menyediakan sarapan esok",
+          "translation_text": "一边睡觉一边准备明天的早餐"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Urutan yang logik menyusun kegiatan persediaan sebelum tidur.",
+      "explanation_translation": "合理的顺序会把准备活动安排在睡觉之前。",
+      "learning_objective_id": "u37-routine-order",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb001",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-family-and-people",
+      "topic_id": "ms-family-and-people",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我哥哥住在柔佛。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Abang saya tinggal di Johor.",
+      "accepted_alternatives": [
+        "Abang saya tinggal di Johor"
+      ],
+      "explanation_learning": "“Abang” merujuk kepada saudara lelaki yang lebih tua; kata ganti pemilikan “saya” hadir selepas kata nama.",
+      "explanation_translation": "“abang”指哥哥；表示所属的“saya”置于名词之后。",
+      "learning_objective_id": "family-relationship",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb002",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-food-and-drink",
+      "topic_id": "ms-topic-food-and-drink",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我想要一杯水。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Saya ingin segelas air.",
+      "accepted_alternatives": [
+        "Saya ingin segelas air"
+      ],
+      "explanation_learning": "“Segelas” ialah penjodoh bilangan bagi minuman dalam gelas.",
+      "explanation_translation": "“segelas”是表示一杯饮料的量词短语。",
+      "learning_objective_id": "food-order-classifier",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb003",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-hobbies-and-free-time",
+      "topic_id": "ms-topic-hobbies-and-free-time",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我的爱好是阅读。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Hobi saya ialah membaca.",
+      "accepted_alternatives": [
+        "Hobi saya ialah membaca"
+      ],
+      "explanation_learning": "Frasa “Hobi saya” memperkenalkan kegiatan yang diminati.",
+      "explanation_translation": "“Hobi saya”用于介绍个人喜爱的活动。",
+      "learning_objective_id": "hobby-expression",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb004",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-home-and-household",
+      "topic_id": "ms-topic-home-and-household",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "厨房里有一张桌子。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Di dapur ada sebuah meja.",
+      "accepted_alternatives": [
+        "Di dapur ada sebuah meja"
+      ],
+      "explanation_learning": "“Ada” menyatakan kewujudan sesuatu di sesuatu tempat.",
+      "explanation_translation": "“ada”用于表示某个地方存在某物。",
+      "learning_objective_id": "existence-with-ada",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb005",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-places-and-directions",
+      "topic_id": "ms-places-and-directions",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "在路口左转。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Belok kiri di simpang.",
+      "accepted_alternatives": [
+        "Belok kiri di simpang"
+      ],
+      "explanation_learning": "“Belok kiri” memberikan arahan untuk menukar arah ke kiri.",
+      "explanation_translation": "“belok kiri”表示向左转。",
+      "learning_objective_id": "direction-instruction",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb006",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-shopping-and-prices",
+      "topic_id": "ms-shopping-and-prices",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "这个包包多少钱？ 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Berapakah harga beg ini?",
+      "accepted_alternatives": [
+        "Berapakah harga beg ini"
+      ],
+      "explanation_learning": "“Berapakah harga …?” digunakan untuk bertanya harga sesuatu barang.",
+      "explanation_translation": "“Berapakah harga …?”用于询问物品价格。",
+      "learning_objective_id": "asking-price",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb007",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-daily-routine",
+      "topic_id": "ms-daily-routine",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我早上六点起床。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Saya bangun pada pukul enam pagi.",
+      "accepted_alternatives": [
+        "Saya bangun pada pukul enam pagi"
+      ],
+      "explanation_learning": "Gunakan kata kerja “bangun” dan penanda waktu “pada pukul enam pagi”.",
+      "explanation_translation": "使用动词“bangun”以及时间表达“pada pukul enam pagi”。",
+      "learning_objective_id": "u37-daily-routine-sequence",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb008",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-time-and-days",
+      "topic_id": "ms-time-and-days",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "会议在星期一七点举行。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Mesyuarat itu diadakan pada hari Isnin pukul tujuh.",
+      "accepted_alternatives": [
+        "Mesyuarat itu diadakan pada hari Isnin pukul tujuh"
+      ],
+      "explanation_learning": "Nama hari ditulis dengan huruf besar dan waktu jam dinyatakan dengan “pukul”.",
+      "explanation_translation": "星期名称首字母大写，钟点时间使用“pukul”表达。",
+      "learning_objective_id": "u37-time-expression-clock",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb009",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-food-and-ordering",
+      "topic_id": "ms-food-and-ordering",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我想点一份炒饭。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Saya ingin memesan nasi goreng.",
+      "accepted_alternatives": [
+        "Saya ingin memesan nasi goreng"
+      ],
+      "explanation_learning": "“Saya ingin memesan …” ialah bentuk permintaan yang sopan.",
+      "explanation_translation": "“Saya ingin memesan …”是礼貌点餐的表达。",
+      "learning_objective_id": "u37-polite-food-order",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb010",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-weather-and-clothing",
+      "topic_id": "ms-topic-weather-and-clothing",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "正在下雨，所以我穿着雨衣。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Hujan turun, jadi saya memakai baju hujan.",
+      "accepted_alternatives": [
+        "Hujan turun jadi saya memakai baju hujan"
+      ],
+      "explanation_learning": "Kata “jadi” menghubungkan keadaan hujan dengan tindakan yang sesuai.",
+      "explanation_translation": "“jadi”连接下雨的情况与相应的行动。",
+      "learning_objective_id": "u37-weather-description",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb011",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-transport-and-travel",
+      "topic_id": "ms-topic-transport-and-travel",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我乘巴士前往市中心。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Saya menaiki bas ke pusat bandar.",
+      "accepted_alternatives": [
+        "Saya menaiki bas ke pusat bandar"
+      ],
+      "explanation_learning": "Gunakan “menaiki” untuk perjalanan dengan bas dan “ke” untuk destinasi.",
+      "explanation_translation": "使用“menaiki”表示乘坐巴士，并用“ke”表示目的地。",
+      "learning_objective_id": "u37-transport-verb-choice",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb012",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-health-and-appointments",
+      "topic_id": "ms-topic-health-and-appointments",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我想预约明天的时间。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Saya ingin membuat janji temu untuk esok.",
+      "accepted_alternatives": [
+        "Saya ingin membuat janji temu untuk esok"
+      ],
+      "explanation_learning": "Frasa “membuat janji temu” digunakan untuk meminta masa lawatan.",
+      "explanation_translation": "“membuat janji temu”用于请求安排预约时间。",
+      "learning_objective_id": "u37-appointment-request",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb013",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-school-and-learning",
+      "topic_id": "ms-topic-school-and-learning",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "历史是我最喜欢的科目。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Sejarah ialah mata pelajaran kegemaran saya.",
+      "accepted_alternatives": [
+        "Sejarah ialah mata pelajaran kegemaran saya"
+      ],
+      "explanation_learning": "Gunakan “ialah” sebelum frasa nama “mata pelajaran kegemaran saya”.",
+      "explanation_translation": "在名词短语“mata pelajaran kegemaran saya”前使用“ialah”。",
+      "learning_objective_id": "u37-school-subjects",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb014",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-feelings-and-opinions",
+      "topic_id": "ms-topic-feelings-and-opinions",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我因为通过考试而感到高兴。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Saya berasa gembira kerana lulus ujian itu.",
+      "accepted_alternatives": [
+        "Saya berasa gembira kerana lulus ujian itu"
+      ],
+      "explanation_learning": "“Berasa gembira” menyatakan emosi positif, manakala “kerana” memperkenalkan sebab.",
+      "explanation_translation": "“berasa gembira”表示积极情绪，“kerana”则引出原因。",
+      "learning_objective_id": "u37-emotion-vocabulary",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb015",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-weather-and-seasons",
+      "topic_id": "ms-topic-weather-and-seasons",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "今天下午天气多云。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Cuaca mendung pada petang ini.",
+      "accepted_alternatives": [
+        "Cuaca mendung pada petang ini"
+      ],
+      "explanation_learning": "“Mendung” menerangkan langit yang dilitupi awan.",
+      "explanation_translation": "“mendung”形容天空被云层覆盖。",
+      "learning_objective_id": "u37-weather-condition-vocabulary",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb016",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-transport-directions",
+      "topic_id": "ms-topic-transport-directions",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "过桥后右转。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Belok kanan selepas jambatan.",
+      "accepted_alternatives": [
+        "Belok kanan selepas jambatan"
+      ],
+      "explanation_learning": "“Belok kanan” menyatakan arah, manakala “selepas jambatan” menetapkan tempat tindakan.",
+      "explanation_translation": "“belok kanan”说明方向，“selepas jambatan”说明转弯地点。",
+      "learning_objective_id": "u37-direction-expression",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb017",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-shopping-quantities-prices",
+      "topic_id": "ms-topic-shopping-quantities-prices",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我想买两公斤苹果。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Saya ingin membeli dua kilogram epal.",
+      "accepted_alternatives": [
+        "Saya ingin membeli dua kilogram epal"
+      ],
+      "explanation_learning": "“Kilogram” ialah unit berat yang sesuai untuk menyatakan kuantiti buah.",
+      "explanation_translation": "“kilogram”是表示水果重量的合适单位。",
+      "learning_objective_id": "u37-shopping-quantity-classifier",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb018",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-b-time-and-routines",
+      "topic_id": "ms-topic-time-and-routines",
+      "difficulty": "beginner",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Tulis keseluruhan ayat bahasa Melayu: {{blank}}",
+      "prompt_translation": "我先完成作业，然后休息。 请用马来语写出完整句子：{{blank}}",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "Mula-mula saya menyiapkan kerja rumah, kemudian saya berehat.",
+      "accepted_alternatives": [
+        "Mula-mula saya menyiapkan kerja rumah kemudian saya berehat"
+      ],
+      "explanation_learning": "“Mula-mula” dan “kemudian” menyusun dua kegiatan mengikut urutan.",
+      "explanation_translation": "“mula-mula”和“kemudian”用于按顺序排列两项活动。",
+      "learning_objective_id": "u37-time-sequence-markers",
+      "release_approved": false
+    }
+  ]
+}
