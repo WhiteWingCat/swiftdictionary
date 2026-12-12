@@ -14,7 +14,7 @@ const families=context.window.SWIFT_MALAY_WORD_FAMILIES_U37.families;
 
 test("U3.7 adds new Malay derivational headwords as independent Dictionary entries",()=>{
   assert.equal(baseCount,650);
-  assert.equal(entries.length,3497);
+  assert.equal(entries.length,3577);
   const expected=["perniagaan","mempengerusikan","pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian","pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum","persekolahan","perumahan","penolong","pertolongan","kebolehan","kedatangan","pendatang","pemergian","berkawan","berair","pengairan","mengairi","bacaan","membolehkan","tertidur","mencantikkan","mempercepat","mencukupi","harian","seharian","menghidupkan","mengecil","membenarkan","membenci","memberatkan","membersihkan","membetulkan","mendalami","berdekatan","kedekatan","menghargai","kehijauan","menghijau","kekecilan","keberatan","berharga","berada","mengadakan","bercakap","berumah","berkeluarga","bekerja","mengerjakan","peminta","bernama","menamakan","perorangan","perseorangan","bersatu","menyatukan","kesatuan","tinggalan","membangunkan","berbaring","membasahkan","berbuah","berbunga","bercermin","bergaji","bergambar","menggambarkan","menggelapkan","bergigi","pergunungan","berbahasa","kebahasaan","bantuan","pembantu","pembesaran","makanan","minuman","bersekolah","menyekolahkan","menidurkan","menolong","secukupnya","sehari","berdua","kedua","beradik","mengamalkan","berangin","berapi","mengarahkan","terbangun","mempelajari","berbesi","kebiruan","bulanan","membulat","kebulatan","memburukkan","berdaun","mendekat","berdepan","sedunia","keempat","keenam","kebaikan","terbaik","membesar","mendatang","serumah","tercantik","tercepat","kedua-dua","berjalan","menjalankan","terkecil","meninggalkan","tertinggal","pembelajar","mendudukkan","duduk-duduk","berterima kasih","mengucapkan terima kasih","terbesar","beranak","anak-anak","keanak-anakan","jalan-jalan","hari-hari","pagi-pagi","satu-satu","rumah-rumah","buku-buku","orang-orang","ibu-ibu","mengajar","membaca","membantu","memakan","meminum","mencari","meminta","membayar","membeli","mengambil","menghantar","termakan","sebaik","menggaram","empat-empat","enam-enam","secepat"];
   for(const word of expected){
     const matches=entries.filter(entry=>entry.word===word);
@@ -36,6 +36,32 @@ test("U3.7 tranche 14 adds new household, kitchen, clothing and technology headw
     assert.ok(matches[0].definition&&matches[0].definitionEn&&matches[0].definitionZh,word+" should include ms/en/zh definitions");
     assert.ok(matches[0].examples?.length,word+" should include a Malay usage example");
     assert.equal(matches[0].provenance?.editorialStatus,"draft");
+  }
+});
+
+
+test("U3.7 adds standalone Malay roots for newly catalogued derived forms",()=>{
+  const expected=["tanam","ternak","tani","sunting","terjemah","reka","lukis","nyanyi","tari","selidik","tugas","ramu","saji","segar","labur","simpan","pinjam","ansur","janji","ancam","tumpat","getar","campur","larut","cerna","biak","tumbuh","sesuai","cambah","senyawa","perhati","cipta","selenggara","bekal","mula","sambung","maju","jaya","gagal","selesai","timbang","cadang","kritik","percaya","yakin","ragu","harap","impi","bebas","sama","padu","tenteram","sejahtera","miskin","kaya","makmur","nyata","rujuk","petik","ringkas","ulas","imbuh","awal","apit","sisip","tafsir","waris","jemput","hubung","sahabat","kahwin","tunang","lahir","mati","adil","wajib","hukum","kirim","terang"];
+  for(const word of expected){
+    const matches=entries.filter(entry=>entry.word===word);
+    assert.equal(matches.length,1,word+" should have one standalone root entry");
+    assert.equal(matches[0].morphology?.type,"kata dasar");
+    assert.ok(matches[0].definition&&matches[0].definitionEn&&matches[0].definitionZh);
+  }
+  for(const [derived,root] of [["tanaman","tanam"],["kesihatan","sihat"],["penyakit","sakit"],["pencernaan","cerna"],["pembiakan","biak"],["penyunting","sunting"],["perniagaan","niaga"]]){
+    const entry=entries.find(item=>item.word===derived);
+    assert.equal(entry?.morphology?.derivedFrom,root,derived+" should link to its base word");
+    assert.ok(families.some(family=>family.id===root&&family.members.some(member=>member[0]===derived)),derived+" should appear in its family");
+  }
+});
+
+test("U3.7 multilingual glosses keep Malay, English and Chinese in their correct fields",()=>{
+  for(const word of ["pakar oftalmologi","pakar psikologi klinikal","ahli terapi cara kerja","jurutera perisian","pustakawan","kurator"]){
+    const entry=entries.find(item=>item.word===word);
+    assert.ok(entry,word+" should exist");
+    assert.ok(!/[\\u3400-\\u9fff]/.test(entry.definition),"Malay definition should not contain Chinese text: "+word);
+    assert.ok(!/[\\u3400-\\u9fff]/.test(entry.definitionEn),"English definition should not contain Chinese text: "+word);
+    assert.ok(/[\\u3400-\\u9fff]/.test(entry.definitionZh),"Chinese definition should contain Chinese text: "+word);
   }
 });
 
@@ -61,7 +87,7 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,113);
+  assert.equal(families.length,195);
   assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
