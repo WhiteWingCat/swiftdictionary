@@ -1,6 +1,31 @@
-# SwiftDictionary — Update 3.5.0 Release Candidate
+# SwiftDictionary — Update 3.6.0 Release Candidate
 
-> **Current production release (2026-12-10):** SwiftDictionary Update 3.5.0 was squash-merged to `main` as `5f62f10e7d2f10e5211d9cf5128f520c2e0b108f` via [PR #42](https://github.com/WhiteWingCat/swiftdictionary/pull/42). The three Live Supabase migrations were applied and verified before merge; Production has 72 active Chinese permanent Lessons and the selected-translation Quiz runtime. The approved Quiz promotion added 440 new zh→en and 585 new zh→ms questions; the existing approved baseline was preserved. The 180 new EducationTile questions remain pending review and were not promoted. Cloudflare Pages reported a successful Production deployment for the merge commit. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
+> **Current production release candidate:** Update 3.6.0 English Expansion. Production Supabase migrations `u36_english_catalog_production` and `u36_multilingual_discovery_rotation` have been applied and verified before the application merge. The English catalogue now contains 72 permanent Lessons, 56 Daily Topics, 50 Daily Applications and 186 rotating Daily Discovery records. Chinese and Malay Discovery remain at 93 active records each. The application merge and Cloudflare Pages Production deployment are pending. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
+
+## Update 3.6.0 — English Expansion
+
+### Added
+- Expanded the searchable English Dictionary to **2,414 headwords**, with English, Simplified Chinese and Malaysian Standard Malay support.
+- Expanded the English Word Family catalogue to **258 curated families / 699 unique members**, with inflectional forms kept in Word Forms rather than misclassified as derivations.
+- Expanded the English permanent Lessons library to **72 lessons** across Beginner, Intermediate and Advanced.
+- Expanded English Daily Learning to **56 Topics, 50 Applications and 186 rotating Discovery records**.
+- Added clearer localized guidance for the English `-ing` present-participle and gerund forms.
+
+### Changed
+- Improved noun singular/plural handling for irregular and plural-only forms, including algae, quanta, axis and x-axis/y-axis compounds.
+- Localized Word Family morphology labels and explanations for Simplified Chinese and Malaysian Malay.
+- Kept the English course and translation selectors working for same-language and cross-language selections.
+
+### Fixed
+- Hid the global site header, navigation, course/translation selectors, account controls and Premium controls during active EducationTile and Flashcards gameplay and active Quiz tests; the header returns when the activity ends or exits.
+- Added focused desktop/browser regression coverage for the affected activity runtimes and kept Pages cache versions aligned.
+
+### Release notes
+- The 128 en→en and 134 en→ms Quiz expansion packs remain draft-only; they are not promoted to the live Quiz bank in this release.
+- The 36 English Flashcard phrase records and the English EducationTile preview packs remain draft/preview content; no unapproved question or card content is promoted.
+- AI-assisted English, Chinese and Malay content remains pending independent native-speaker/editorial certification. That review is deferred until after Production release as directed.
+
+---
 
 ## Update 3.5.0 — Chinese Expansion
 
