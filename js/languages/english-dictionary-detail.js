@@ -1,0 +1,226 @@
+/* U3.6 English Dictionary detail enrichment: verb morphology and curated word families. */
+(() => {
+  "use strict";
+  const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf1";
+  const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf1";
+  let familyDataPromise = null;
+  let stylePromise = null;
+
+  const IRREGULAR = Object.freeze({
+    be:{third:"is",past:"was / were",participle:"been",ing:"being"},
+    have:{third:"has",past:"had",participle:"had",ing:"having"},
+    do:{third:"does",past:"did",participle:"done",ing:"doing"},
+    go:{third:"goes",past:"went",participle:"gone",ing:"going"},
+    eat:{third:"eats",past:"ate",participle:"eaten",ing:"eating"},
+    see:{third:"sees",past:"saw",participle:"seen",ing:"seeing"},
+    take:{third:"takes",past:"took",participle:"taken",ing:"taking"},
+    make:{third:"makes",past:"made",participle:"made",ing:"making"},
+    get:{third:"gets",past:"got",participle:"got / gotten (US)",ing:"getting"},
+    give:{third:"gives",past:"gave",participle:"given",ing:"giving"},
+    come:{third:"comes",past:"came",participle:"come",ing:"coming"},
+    write:{third:"writes",past:"wrote",participle:"written",ing:"writing"},
+    speak:{third:"speaks",past:"spoke",participle:"spoken",ing:"speaking"},
+    know:{third:"knows",past:"knew",participle:"known",ing:"knowing"},
+    think:{third:"thinks",past:"thought",participle:"thought",ing:"thinking"},
+    buy:{third:"buys",past:"bought",participle:"bought",ing:"buying"},
+    bring:{third:"brings",past:"brought",participle:"brought",ing:"bringing"},
+    teach:{third:"teaches",past:"taught",participle:"taught",ing:"teaching"},
+    learn:{third:"learns",past:"learned / learnt",participle:"learned / learnt",ing:"learning"},
+    run:{third:"runs",past:"ran",participle:"run",ing:"running"},
+    say:{third:"says",past:"said",participle:"said",ing:"saying"},
+    find:{third:"finds",past:"found",participle:"found",ing:"finding"},
+    feel:{third:"feels",past:"felt",participle:"felt",ing:"feeling"},
+    leave:{third:"leaves",past:"left",participle:"left",ing:"leaving"},
+    meet:{third:"meets",past:"met",participle:"met",ing:"meeting"},
+    pay:{third:"pays",past:"paid",participle:"paid",ing:"paying"},
+    put:{third:"puts",past:"put",participle:"put",ing:"putting"},
+    read:{third:"reads",past:"read",participle:"read",ing:"reading"},
+    sell:{third:"sells",past:"sold",participle:"sold",ing:"selling"},
+    send:{third:"sends",past:"sent",participle:"sent",ing:"sending"},
+    sit:{third:"sits",past:"sat",participle:"sat",ing:"sitting"},
+    stand:{third:"stands",past:"stood",participle:"stood",ing:"standing"},
+    tell:{third:"tells",past:"told",participle:"told",ing:"telling"},
+    understand:{third:"understands",past:"understood",participle:"understood",ing:"understanding"},
+    win:{third:"wins",past:"won",participle:"won",ing:"winning"},
+    break:{third:"breaks",past:"broke",participle:"broken",ing:"breaking"},
+    choose:{third:"chooses",past:"chose",participle:"chosen",ing:"choosing"},
+    drive:{third:"drives",past:"drove",participle:"driven",ing:"driving"},
+    fall:{third:"falls",past:"fell",participle:"fallen",ing:"falling"},
+    fly:{third:"flies",past:"flew",participle:"flown",ing:"flying"},
+    forget:{third:"forgets",past:"forgot",participle:"forgotten",ing:"forgetting"},
+    grow:{third:"grows",past:"grew",participle:"grown",ing:"growing"},
+    hold:{third:"holds",past:"held",participle:"held",ing:"holding"},
+    keep:{third:"keeps",past:"kept",participle:"kept",ing:"keeping"},
+    lose:{third:"loses",past:"lost",participle:"lost",ing:"losing"},
+    ride:{third:"rides",past:"rode",participle:"ridden",ing:"riding"},
+    ring:{third:"rings",past:"rang",participle:"rung",ing:"ringing"},
+    rise:{third:"rises",past:"rose",participle:"risen",ing:"rising"},
+    sing:{third:"sings",past:"sang",participle:"sung",ing:"singing"},
+    sleep:{third:"sleeps",past:"slept",participle:"slept",ing:"sleeping"},
+    swim:{third:"swims",past:"swam",participle:"swum",ing:"swimming"},
+    throw:{third:"throws",past:"threw",participle:"thrown",ing:"throwing"},
+    wear:{third:"wears",past:"wore",participle:"worn",ing:"wearing"},
+    begin:{third:"begins",past:"began",participle:"begun",ing:"beginning"},
+    drink:{third:"drinks",past:"drank",participle:"drunk",ing:"drinking"},
+    forget:{third:"forgets",past:"forgot",participle:"forgotten",ing:"forgetting"},
+    freeze:{third:"freezes",past:"froze",participle:"frozen",ing:"freezing"},
+    hear:{third:"hears",past:"heard",participle:"heard",ing:"hearing"},
+    lead:{third:"leads",past:"led",participle:"led",ing:"leading"},
+    lie:{third:"lies",past:"lay",participle:"lain",ing:"lying"},
+    shake:{third:"shakes",past:"shook",participle:"shaken",ing:"shaking"},
+    steal:{third:"steals",past:"stole",participle:"stolen",ing:"stealing"},
+    stick:{third:"sticks",past:"stuck",participle:"stuck",ing:"sticking"},
+    sweep:{third:"sweeps",past:"swept",participle:"swept",ing:"sweeping"}
+  });
+  const FINAL_STRESS_DOUBLING = new Set([
+    "admit","begin","commit","control","defer","equip","excel","expel","occur","omit",
+    "permit","prefer","propel","refer","regret","submit","transfer","upset","format",
+    "recur","infer","confer","compel"
+  ]);
+  const SPELLING_VARIANTS = Object.freeze({
+    travel:{ing:"traveling (US) / travelling (UK)",past:"traveled (US) / travelled (UK)",participle:"traveled (US) / travelled (UK)"},
+    cancel:{ing:"canceling (US) / cancelling (UK)",past:"canceled (US) / cancelled (UK)",participle:"canceled (US) / cancelled (UK)"},
+    label:{ing:"labeling (US) / labelling (UK)",past:"labeled (US) / labelled (UK)",participle:"labeled (US) / labelled (UK)"},
+    model:{ing:"modeling (US) / modelling (UK)",past:"modeled (US) / modelled (UK)",participle:"modeled (US) / modelled (UK)"},
+    focus:{ing:"focusing (US) / focussing (UK)",past:"focused (US) / focussed (UK)",participle:"focused (US) / focussed (UK)"}
+  });
+
+  function isConsonant(char){return !!char && !/[aeiou]/i.test(char);}
+  function shouldDoubleFinal(base){
+    if(!/[a-z]$/i.test(base) || /[wxy]$/i.test(base))return false;
+    if(FINAL_STRESS_DOUBLING.has(base))return true;
+    if(base.length===3 && isConsonant(base[0]) && /[aeiou]/i.test(base[1]) && isConsonant(base[2]))return true;
+    return false;
+  }
+  function regularThird(base){
+    if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ies";
+    if(/(?:s|x|z|ch|sh|o)$/i.test(base))return base+"es";
+    return base+"s";
+  }
+  function regularPast(base){
+    if(/e$/i.test(base))return base+"d";
+    if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ied";
+    if(shouldDoubleFinal(base))return base+base.slice(-1)+"ed";
+    return base+"ed";
+  }
+  function regularIng(base){
+    if(/ie$/i.test(base))return base.slice(0,-2)+"ying";
+    if(/(?:ee|ye|oe)$/i.test(base))return base+"ing";
+    if(/e$/i.test(base))return base.slice(0,-1)+"ing";
+    if(shouldDoubleFinal(base))return base+base.slice(-1)+"ing";
+    return base+"ing";
+  }
+  function verbForms(word,courseCode="en"){
+    const base=String(word||"").trim().toLowerCase();
+    if(!base || courseCode!=="en")return null;
+    const irregular=IRREGULAR[base]||{};
+    const variants=SPELLING_VARIANTS[base]||{};
+    const third=irregular.third||regularThird(base);
+    const past=irregular.past||variants.past||regularPast(base);
+    const participle=irregular.participle||variants.participle||past;
+    const ing=irregular.ing||variants.ing||regularIng(base);
+    return [
+      ["Base form",base],
+      ["Third-person singular",third],
+      ["Past simple",past],
+      ["Past participle",participle],
+      ["Present participle / gerund",ing],
+      ["Future simple construction","will "+base],
+      ["Future continuous construction","will be "+ing]
+    ];
+  }
+
+  const RELATION_LABELS = Object.freeze({
+    en:{base:"Base word",negative:"Negative form",opposite:"Opposite / reversal",noun:"Noun",adjective:"Adjective",adverb:"Adverb",verb:"Verb"},
+    zh:{base:"基本词",negative:"否定形式",opposite:"相反或逆向形式",noun:"名词",adjective:"形容词",adverb:"副词",verb:"动词"},
+    ms:{base:"Kata dasar",negative:"Bentuk negatif",opposite:"Bentuk berlawanan / songsangan",noun:"Kata nama",adjective:"Kata sifat",adverb:"Kata keterangan",verb:"Kata kerja"}
+  });
+  const PART_LABELS = Object.freeze({
+    en:{noun:"noun",verb:"verb",adjective:"adjective",adverb:"adverb"},
+    zh:{noun:"名词",verb:"动词",adjective:"形容词",adverb:"副词"},
+    ms:{noun:"kata nama",verb:"kata kerja",adjective:"kata sifat",adverb:"kata keterangan"}
+  });
+
+  function loadScript(src){
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src=src;script.async=false;
+      script.onload=resolve;
+      script.onerror=()=>{script.remove();reject(new Error("English Dictionary detail data could not be loaded."));};
+      document.head.appendChild(script);
+    });
+  }
+  function ensureFamilyData(){
+    if(window.SWIFT_ENGLISH_WORD_FAMILIES_U36?.families)return Promise.resolve();
+    if(!familyDataPromise)familyDataPromise=loadScript(familyDataUrl).catch(error=>{familyDataPromise=null;throw error;});
+    return familyDataPromise;
+  }
+  function ensureStyles(){
+    if(document.querySelector('link[data-swift-english-detail="u36"]'))return Promise.resolve();
+    if(!stylePromise)stylePromise=new Promise((resolve,reject)=>{
+      const link=document.createElement("link");
+      link.rel="stylesheet";link.href=styleUrl;link.dataset.swiftEnglishDetail="u36";
+      link.onload=resolve;link.onerror=()=>{link.remove();stylePromise=null;reject(new Error("English Dictionary detail styles could not be loaded."));};
+      document.head.appendChild(link);
+    });
+    return stylePromise;
+  }
+  function localizedDefinition(entry,language){
+    if(language==="zh")return entry.definitionZh||entry.definition||"";
+    if(language==="ms")return entry.definitionMs||entry.definition||"";
+    return entry.definition||"";
+  }
+  function localizedRelation(member,language){
+    const labels=RELATION_LABELS[language]||RELATION_LABELS.en;
+    const part=String(member.entry?.part||"").toLowerCase().split(/[ /]/)[0];
+    const relation=labels[member.relation]||labels[part]||member.relation||"Related form";
+    return [member.morpheme,relation].filter(Boolean).join(" · ");
+  }
+  function renderFamilies(host,section,item,entries,language,onSelectWord){
+    host.replaceChildren();
+    const data=window.SWIFT_ENGLISH_WORD_FAMILIES_U36;
+    const entryIndex=new Map((Array.isArray(entries)?entries:[]).map(entry=>[String(entry?.word||"").toLowerCase(),entry]));
+    const matching=(data?.families||[]).filter(family=>(family.members||[]).some(member=>String(member.word).toLowerCase()===String(item.word).toLowerCase()));
+    const families=matching.map(family=>({
+      ...family,
+      members:(family.members||[]).map(member=>({
+        ...member,
+        entry:entryIndex.get(String(member.word).toLowerCase())||(
+          member.entry?{...member.entry,word:member.word,course:"en",id:"u36.en.family."+member.word}:null
+        )
+      })).filter(member=>member.entry)
+    })).filter(family=>family.members.length>1);
+    if(!families.length){section.hidden=true;return;}
+    section.hidden=false;
+    for(const family of families){
+      const group=document.createElement("section");group.className="english-word-family-group";
+      const heading=document.createElement("h4");heading.className="english-word-family-heading";heading.textContent=family.title||"Word family";group.appendChild(heading);
+      if(family.description){const description=document.createElement("p");description.className="english-word-family-description";description.textContent=family.description;group.appendChild(description);}
+      const list=document.createElement("div");list.className="english-word-family-members";
+      for(const member of family.members){
+        const entry=member.entry,button=document.createElement("button");
+        button.type="button";button.className="english-word-family-member";
+        const meaning=localizedDefinition(entry,language);
+        button.setAttribute("aria-label",[entry.word,localizedRelation(member,language),meaning].filter(Boolean).join(" — "));
+        const word=document.createElement("strong");word.textContent=entry.word;
+        const relation=document.createElement("small");relation.className="english-word-family-relation";relation.textContent=localizedRelation(member,language);
+        const definition=document.createElement("span");definition.className="english-word-family-meaning";definition.textContent=meaning;
+        button.append(word,relation,definition);
+        button.addEventListener("click",()=>onSelectWord?.(entry));
+        list.appendChild(button);
+      }
+      group.appendChild(list);host.appendChild(group);
+    }
+  }
+  async function render(options){
+    const {item,entries,translationLanguage="en",onSelectWord}=options||{};
+    if(!item||!Array.isArray(entries))return;
+    await Promise.all([ensureFamilyData(),ensureStyles()]);
+    const section=document.getElementById("englishWordFamilySection");
+    const host=document.getElementById("modalEnglishWordFamily");
+    if(!section||!host)return;
+    section.querySelector("h3").textContent=translationLanguage==="zh"?"Word Family · 词族":translationLanguage==="ms"?"Word Family · Keluarga Kata":"Word Family";
+    renderFamilies(host,section,item,entries,translationLanguage,onSelectWord);
+  }
+  window.SwiftEnglishDictionaryDetail=Object.freeze({verbForms,render,renderFamilies});
+})();
