@@ -349,3 +349,12 @@ test("curated English word families resolve to dictionary entries or complete fa
     familyOwners.set(word,family.id);
   }
 });
+
+
+test("plural-only and compound noun headwords display correct singular and plural forms",()=>{
+  assert.deepEqual(Array.from(detail.nounForms("algae"),row=>Array.from(row)),[["Singular","alga"],["Plural","algae"]]);
+  assert.deepEqual(Array.from(detail.nounForms("quanta"),row=>Array.from(row)),[["Singular","quantum"],["Plural","quanta"]]);
+  assert.equal(detail.nounForms("x-axis")[1][1],"x-axes");
+  assert.equal(detail.nounForms("y-axis")[1][1],"y-axes");
+  assert.equal(detail.nounForms("social media"),null);
+});
