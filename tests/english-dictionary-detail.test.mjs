@@ -60,7 +60,7 @@ test("curated English word families resolve to dictionary entries or complete fa
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
-    ...Array.from({length:15},(_,i)=>`data/english-expansion-u3-6-batch-${String(i+1).padStart(2,"0")}.js`)
+    ...Array.from({length:16},(_,i)=>`data/english-expansion-u3-6-batch-${String(i+1).padStart(2,"0")}.js`)
   ];
   const dictionaryWords=new Set();
   for(const source of sources){
