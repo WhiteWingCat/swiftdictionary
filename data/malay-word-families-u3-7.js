@@ -611,7 +611,7 @@
   const tranche16Added = [];
   for (const row of tranche16) {
     const {word, category} = row;
-    const reversedGloss = /[\\u3400-\\u9fff]/.test(row.en||"") && !/[\\u3400-\\u9fff]/.test(row.zh||"");
+    const reversedGloss = /[\u3400-\u9fff]/.test(row.en||"") && !/[\u3400-\u9fff]/.test(row.zh||"");
     const definition = reversedGloss ? row.zh : row.definition;
     const definitionEn = reversedGloss ? row.definition : row.en;
     const definitionZh = reversedGloss ? row.en : row.zh;
