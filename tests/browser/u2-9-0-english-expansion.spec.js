@@ -315,12 +315,12 @@ test("English Dictionary word families open full related-word details", async ({
   const family=page.locator("#modalEnglishWordFamily");
   await expect(family).toContainText("fortune");
   await expect(family).toContainText("unfortunate");
-  await family.locator(".english-word-family-member").filter({hasText:"unfortunate"}).click();
+  await family.locator(".english-word-family-member strong").filter({hasText:/^unfortunate$/i}).click();
   await expect(page.locator("#modalWord")).toHaveText("unfortunate");
   await expect(page.locator("#modalDefinition")).toContainText("Unlucky");
   await page.locator("#closeButton").click();
   await openWord("fortunately");
-  await family.locator(".english-word-family-member").filter({hasText:"fortune"}).click();
+  await family.locator(".english-word-family-member strong").filter({hasText:/^fortune$/i}).click();
   await expect(page.locator("#modalWord")).toHaveText("fortune");
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#modalDefinition")).toContainText("运气");
@@ -329,7 +329,7 @@ test("English Dictionary word families open full related-word details", async ({
   await page.locator("#closeButton").click();
   await openWord("stability");
   await expect(page.locator("#modalEnglishWordFamily")).toContainText("unstable");
-  await page.locator("#modalEnglishWordFamily .english-word-family-member").filter({hasText:"stable"}).click();
+  await page.locator("#modalEnglishWordFamily .english-word-family-member strong").filter({hasText:/^stable$/i}).click();
   await expect(page.locator("#modalWord")).toHaveText("stable");
   await expect(page.locator("#modalDefinition")).toContainText("Firm, steady");
 });
