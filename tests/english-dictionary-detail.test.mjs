@@ -22,6 +22,13 @@ test("English verb forms distinguish -ing participles from future constructions"
   assert.equal(detail.verbForms("go")[2][1],"went");
   assert.equal(detail.verbForms("go")[3][1],"gone");
   assert.equal(detail.verbForms("travel")[4][1],"traveling (US) / travelling (UK)");
+  assert.equal(detail.verbForms("stop")[2][1],"stopped");
+  assert.equal(detail.verbForms("stop")[4][1],"stopping");
+  assert.equal(detail.verbForms("plan")[4][1],"planning");
+  assert.equal(detail.verbForms("open")[4][1],"opening");
+  assert.equal(detail.verbForms("panic")[2][1],"panicked");
+  assert.equal(detail.verbForms("panic")[4][1],"panicking");
+  assert.match(detail.verbForms("lie")[2][1],/lay.*lied/);
   assert.equal(detail.verbForms("admit","ms"),null);
 });
 
