@@ -21,3 +21,5 @@ begin
  end if;
 end;
 $assert$;
+
+-- Regression also protects the original Chinese and Malay 93-word rotation pools.
