@@ -4229,3 +4229,16 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - Added a constrained mobile performance test (390×844, 2× device scale, 4× CPU throttle, 3G 150 ms / 200 KB/s). Exact-head mobile run #48924673729 passed; 82/82 browser tests passed. Under 3G/4× CPU, cold feature-ready was 2,221 ms, warm was 159 ms with zero feature-script transfer, and no horizontal overflow was detected.
 - 36 English phrase candidates and 24 UK/US variant questions each for en→en/en→ms remain pending review and draft-only. No content import or connected database change.
 - No PR, main merge, Pages preview, Staging preview, Production write or deployment. See [Games expansion batch 03 archive](conversation-archive/2026-12-12-u3-6-games-expansion-batch-03.md).
+
+
+## U3.6 Staging preview readiness — English expansion and Games (2026-12-12)
+
+- Application branch `u3.6-phase6-games-expansion`; preview commit `73d13643dc2662e925e6129eea3bb46b4e3aaf52`.
+- Cloudflare Pages check run [#150479070439](https://github.com/WhiteWingCat/swiftdictionary/runs/150479070439) reported **Deployed successfully**. Preview: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev/. Non-main Pages builds are pinned by `build.sh` to SwiftDictionary Indie Staging (`ivatvkfrtifgfheeaelj`), not Production.
+- Applied Staging migrations `20261212034002_u36_stage_english_catalog` and `20261212034318_u36_multilingual_discovery_rotation`. Verified English catalogue: 72 permanent Lessons, 56 Daily Topics, 50 Daily Applications and 186 Daily Discovery records. Chinese and Malay Daily Discovery remain at 93 records each.
+- Updated the authenticated private content-approval RPC to use language-specific Discovery pool sizes. Verified anon execute=false and authenticated execute=true. The Staging SQL assertion script passed; both migration scripts passed transaction rollback dry-runs before application.
+- Added the U3.6 186-item Discovery uniqueness/runtime-contract test and wired both Staging catalogue migrations plus per-language pool/grant assertions into disposable local Supabase CI.
+- Existing approved EducationTile banks remain preserved (240 preview rows per English pair en→en, en→ms and en→zh). U3.6 Flashcard phrase and EducationTile variant additions remain draft-only; no bank import was performed. U3.6 Quiz additions remain draft-only and were not imported or approved by this work.
+- Staging rollback scripts are recorded at `ops/staging/u36-stage-english-catalog-rollback.sql` and `ops/staging/u36-multilingual-discovery-rollback.sql`. Roll back the multilingual RPC migration first, then the catalogue migration.
+- Exact-head local Supabase Auth/RPC integration and Flashcards browser regression were still running at checkpoint time. Do not mark these checks complete until the final-head workflows conclude. Owner visual/device acceptance against the preview remains outstanding.
+- No main merge, Production migration/write or Production deployment occurred. See [U3.6 staging preview readiness archive](conversation-archive/2026-12-12-u3-6-staging-preview-readiness.md).
