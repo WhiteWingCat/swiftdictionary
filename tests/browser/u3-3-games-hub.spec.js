@@ -429,6 +429,10 @@ test("English same-language EducationTile en-to-en renders learning text once wi
  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
  await page.locator("#courseSelect").selectOption("en");
  await page.locator("#translationSelect").selectOption("en");
+ await expect.poll(()=>page.evaluate(()=>{
+  const userId=window.__swiftDictionaryMock.activeUser();
+  return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.translation_language;
+ })).toBe("en");
  await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
  await page.locator('[data-page="flashcards"]').click();

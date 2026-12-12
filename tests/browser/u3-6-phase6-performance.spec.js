@@ -66,7 +66,7 @@ test("cold and warm Games feature loads record startup and transfer metrics with
   expect(cold.featureScripts.some(entry=>entry.name.includes("games.js"))).toBe(true);
   expect(cold.featureScripts.some(entry=>entry.name.includes("flashcards.js"))).toBe(true);
 
-  await page.locator("#flashcardsBackToGames").click();
+  await page.locator(".games-flashcards-close").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#dictionaryPage")).toBeVisible();
