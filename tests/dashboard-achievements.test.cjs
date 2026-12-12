@@ -213,3 +213,21 @@ test("Practice topic bars use the latest three records and omit under-sampled to
   assert.equal(topics[0].questions,9);
   assert.equal(topics[0].accuracy,67);
 });
+
+test("course mastery descriptions disclose the preserved milestone targets",()=>{
+  const rows=dashboard.achievementRows(base());
+  const expected={en:{master:20,advanced:6},zh:{master:17,advanced:5},ms:{master:72,advanced:24}};
+  for(const [course,targets] of Object.entries(expected)){
+    const master=rows.find(row=>row.id==="master-"+course);
+    const advanced=rows.find(row=>row.id==="advanced-master-"+course);
+    assert.equal(master.target,targets.master);
+    assert.equal(advanced.target,targets.advanced);
+    assert.ok(master.description.includes(String(targets.master)));
+    assert.ok(advanced.description.includes(String(targets.advanced)));
+    assert.doesNotMatch(master.description,/every|all currently published|semua|全部/i);
+    assert.doesNotMatch(advanced.description,/every|all currently published|semua|全部/i);
+  }
+  const chinese=rows.find(row=>row.id==="educated-zh");
+  assert.match(chinese.note,/20-lesson milestone/);
+  assert.doesNotMatch(chinese.note,/17/);
+});
