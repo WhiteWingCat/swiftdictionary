@@ -1091,7 +1091,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.impatience.sense.1",
-        "definitionMs": "ketidaksabaran",
+        "definitionMs": "Keadaan atau perasaan sukar menunggu dengan tenang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1110,7 +1110,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.impatiently.sense.1",
-        "definitionMs": "dengan tidak sabar",
+        "definitionMs": "Dengan perasaan tergesa-gesa atau tidak senang kerana perlu menunggu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1129,7 +1129,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.thoughtless.sense.1",
-        "definitionMs": "tidak bertimbang rasa",
+        "definitionMs": "Tidak memikirkan bagaimana kata-kata atau tindakan boleh mempengaruhi orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1148,7 +1148,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.thoughtlessness.sense.1",
-        "definitionMs": "sikap tidak bertimbang rasa",
+        "definitionMs": "Kegagalan mempertimbangkan perasaan orang lain atau kemungkinan akibat sesuatu tindakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1167,7 +1167,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.thoughtlessly.sense.1",
-        "definitionMs": "tanpa berfikir panjang",
+        "definitionMs": "Tanpa mempertimbangkan kesan sesuatu tindakan terhadap orang lain atau perkara yang mungkin berlaku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1186,7 +1186,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.accurately.sense.1",
-        "definitionMs": "dengan tepat",
+        "definitionMs": "Dengan betul dan tanpa kesilapan atau maklumat penting yang tertinggal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1205,7 +1205,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inaccurate.sense.1",
-        "definitionMs": "tidak tepat",
+        "definitionMs": "Tidak betul atau tidak tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1224,7 +1224,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inaccuracy.sense.1",
-        "definitionMs": "ketidaktepatan",
+        "definitionMs": "Kesilapan atau kekurangan ketepatan dalam maklumat atau ukuran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1243,7 +1243,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.illegal.sense.1",
-        "definitionMs": "menyalahi undang-undang",
+        "definitionMs": "Tidak dibenarkan oleh undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1262,7 +1262,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.illegality.sense.1",
-        "definitionMs": "keadaan menyalahi undang-undang",
+        "definitionMs": "Keadaan atau sifat sesuatu yang bertentangan dengan undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1281,7 +1281,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.regular.sense.1",
-        "definitionMs": "tetap; berkala",
+        "definitionMs": "Berlaku pada masa atau sela yang tetap, atau mengikut corak biasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1300,7 +1300,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.irregular.sense.1",
-        "definitionMs": "tidak teratur",
+        "definitionMs": "Tidak mengikut corak, peraturan atau jadual tetap yang biasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1319,7 +1319,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.irregularity.sense.1",
-        "definitionMs": "ketidakteraturan",
+        "definitionMs": "Sesuatu yang berbeza daripada keadaan biasa, betul atau dijangka.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1338,7 +1338,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.informal.sense.1",
-        "definitionMs": "tidak formal",
+        "definitionMs": "Santai dan mesra, bukannya rasmi atau tersusun secara ketat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1357,7 +1357,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.informality.sense.1",
-        "definitionMs": "sifat tidak formal",
+        "definitionMs": "Gaya santai atau keadaan yang tidak formal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1376,7 +1376,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inactive.sense.1",
-        "definitionMs": "tidak aktif",
+        "definitionMs": "Tidak melakukan aktiviti atau tidak digunakan pada masa ini.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1395,7 +1395,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inactivity.sense.1",
-        "definitionMs": "ketidakaktifan",
+        "definitionMs": "Keadaan tidak bergerak, bekerja atau mengambil bahagian dalam aktiviti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1414,7 +1414,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.ineffective.sense.1",
-        "definitionMs": "tidak berkesan",
+        "definitionMs": "Tidak menghasilkan keputusan yang dimaksudkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1433,7 +1433,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.ineffectiveness.sense.1",
-        "definitionMs": "ketidakberkesanan",
+        "definitionMs": "Keadaan gagal menghasilkan keputusan yang dimaksudkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1452,7 +1452,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inefficient.sense.1",
-        "definitionMs": "tidak cekap",
+        "definitionMs": "Membazir masa, tenaga atau sumber dan tidak menggunakannya dengan baik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1471,7 +1471,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inefficiency.sense.1",
-        "definitionMs": "ketidakcekapan",
+        "definitionMs": "Sifat atau keadaan membazir masa, tenaga atau sumber.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1490,7 +1490,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.fearless.sense.1",
-        "definitionMs": "berani; tidak gentar",
+        "definitionMs": "Menunjukkan keberanian dan tidak mudah berasa takut.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1509,7 +1509,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.fearlessness.sense.1",
-        "definitionMs": "keberanian; sifat tidak gentar",
+        "definitionMs": "Sifat berani dan tidak mudah berasa takut.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1528,7 +1528,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.fearful.sense.1",
-        "definitionMs": "takut; membimbangkan",
+        "definitionMs": "Berasa takut atau menyebabkan kebimbangan dan ketakutan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -1547,7 +1547,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.fearfully.sense.1",
-        "definitionMs": "dengan ketakutan",
+        "definitionMs": "Dengan cara yang menunjukkan rasa takut atau kebimbangan yang mendalam.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
