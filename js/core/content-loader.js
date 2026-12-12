@@ -60,7 +60,7 @@
       ]),
       ms: Object.freeze([
         "data/languages/malay-dictionary.js?v=3.0.0",
-        "data/malay-word-families-u3-7.js?v=3.7.0-wf3",
+        "data/malay-word-families-u3-7.js?v=3.7.0-wf4",
         "js/languages/malay-dictionary-detail.js?v=3.7.0-wf2"
       ])
     }),
