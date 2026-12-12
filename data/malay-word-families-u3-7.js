@@ -317,6 +317,24 @@
     entry.searchForms = (Array.isArray(entry.searchForms)?entry.searchForms:[]).filter(form=>!batch07Words.has(String(form).toLocaleLowerCase("ms-MY")));
     if (Array.isArray(entry.morphology?.forms)) entry.morphology.forms=entry.morphology.forms.filter(form=>!batch07Words.has(String(form).toLocaleLowerCase("ms-MY")));
   }
+
+  const batch08 = [
+    makeEntry("perorangan","perorangan","kata nama / kata adjektif","Hal yang melibatkan individu atau seseorang secara berasingan, bukan sebagai kumpulan.","Individual or personal; relating to a person separately rather than to a group.","个人；个别的；涉及单独个人而非群体的事项。",["Penilaian perorangan dibuat berdasarkan sumbangan setiap peserta.","Maklumat perorangan perlu dikendalikan secara sulit."],["orang","perseorangan","individu"],["manusia","pentadbiran"],"peR-...-an (per-...-an; hal yang berkaitan dengan individu)","orang"),
+    makeEntry("perseorangan","perseorangan","kata nama / kata adjektif","Dilakukan atau disertai oleh seorang individu sahaja, bukan secara berkumpulan.","Individual or single-person; done or entered by one person rather than a group.","个人的；单人进行或参加的，而非团体形式。",["Pertandingan perseorangan itu berlangsung selama dua hari.","Acara perseorangan memerlukan tumpuan dan persediaan sendiri."],["orang","perorangan","individu"],["sukan","manusia"],"per-...-an (bentuk yang berkaitan dengan seorang individu)","orang"),
+    makeEntry("bersatu","bersatu","kata kerja","Menjadi satu atau bergabung; bekerjasama sebagai satu kumpulan.","To unite or come together; to cooperate as one group.","团结；联合；结合成一体或作为一个群体合作。",["Penduduk bersatu membantu mangsa kebakaran.","Mereka bersatu untuk mencapai matlamat bersama."],["satu","kesatuan","menyatukan"],["masyarakat","hubungan"],"ber- (menjadi satu atau bergabung)","satu"),
+    makeEntry("menyatukan","menyatukan","kata kerja","Menggabungkan beberapa orang, benda atau bahagian supaya menjadi satu atau bekerjasama.","To unite or combine people, things or parts into one or bring them together.","统一；联合；把不同的人、事物或部分结合起来。",["Program itu menyatukan penduduk daripada pelbagai latar belakang.","Gam digunakan untuk menyatukan dua bahagian bahan."],["satu","bersatu","kesatuan"],["masyarakat","tindakan"],"meN-...-kan (meny-...-kan; menjadikan satu)","satu"),
+    makeEntry("kesatuan","kesatuan","kata nama","Keadaan bersatu atau gabungan beberapa bahagian; juga organisasi yang mewakili sekumpulan anggota.","Unity or union; a state of being united, a combination, or an organisation representing members.","团结；联合；统一状态，也指代表一群成员的组织。",["Kesatuan masyarakat penting untuk kestabilan negara.","Kesatuan pekerja mengadakan mesyuarat tahunan."],["satu","bersatu","menyatukan"],["masyarakat","pentadbiran"],"ke-...-an (keadaan atau hasil menjadi satu)","satu"),
+    makeEntry("tinggalan","tinggalan","kata nama","Sesuatu yang masih ada atau tertinggal daripada masa lalu; baki, sisa atau warisan sesuatu keadaan.","Remains, remnants or legacy; something left from the past or remaining after an event.","遗留物；残余；过去留下或某事发生后仍然存在的东西。",["Tinggalan sejarah itu dipelihara sebagai warisan negara.","Ahli arkeologi menemui tinggalan penempatan lama."],["tinggal","tertinggal","warisan"],["sejarah","alam"],"-an (baki atau sesuatu yang ditinggalkan)","tinggal")
+  ];
+  const batch08Words = new Set(batch08.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const existingBatch08 = new Set(dictionary.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const duplicateBatch08 = batch08.filter(entry=>existingBatch08.has(entry.word.toLocaleLowerCase("ms-MY")));
+  if (duplicateBatch08.length) throw new Error("U3.7 batch 08 duplicates: "+duplicateBatch08.map(entry=>entry.word).join(", "));
+  dictionary.push(...batch08);
+  for (const entry of dictionary) {
+    entry.searchForms = (Array.isArray(entry.searchForms)?entry.searchForms:[]).filter(form=>!batch08Words.has(String(form).toLocaleLowerCase("ms-MY")));
+    if (Array.isArray(entry.morphology?.forms)) entry.morphology.forms=entry.morphology.forms.filter(form=>!batch08Words.has(String(form).toLocaleLowerCase("ms-MY")));
+  }
   const familyById07 = new Map(window.SWIFT_MALAY_WORD_FAMILIES_U37.families.map(family=>[family.id,family]));
   const addMember07=(id,member)=>{const family=familyById07.get(id);if(!family)throw new Error("Missing family "+id);if(!family.members.some(existing=>existing[0]===member[0]))family.members.push(member);};
   addMember07("cakap",["bercakap","kata kerja terbitan","ber-"]);
@@ -327,8 +345,6 @@
   addMember07("minta",["peminta","kata nama pelaku","peN- (pe- sebelum m)"]);
   addMember07("nama",["bernama","kata kerja / kata adjektif","ber-"]);
   addMember07("nama",["menamakan","kata kerja transitif","meN-...-kan (men-...-kan)"]);
-  addMember07("orang",["perorangan","kata nama / kata adjektif","peR-...-an"]);
-  addMember07("orang",["perseorangan","kata nama / kata adjektif","per-...-an"]);
   addMember07("satu",["bersatu","kata kerja terbitan","ber-"]);
   addMember07("satu",["menyatukan","kata kerja transitif","meN-...-kan (meny-...-kan)"]);
   addMember07("satu",["kesatuan","kata nama keadaan / organisasi","ke-...-an"]);
@@ -344,7 +360,8 @@
     {id:"gaji",title:"Keluarga kata: gaji",description:"Bergaji menerangkan keadaan menerima atau mempunyai gaji.",members:[["gaji","kata dasar",""],["bergaji","kata adjektif terbitan","ber-"]]},
     {id:"gambar",title:"Keluarga kata: gambar",description:"Bergambar merujuk kepada perbuatan mengambil atau keadaan mempunyai gambar; menggambarkan bermaksud menerangkan atau menunjukkan sesuatu.",members:[["gambar","kata dasar",""],["bergambar","kata kerja / kata adjektif","ber-"],["menggambarkan","kata kerja transitif","meN-...-kan (meng-...-kan)"]]},
     {id:"gigi",title:"Keluarga kata: gigi",description:"Bergigi menerangkan sesuatu yang mempunyai gigi atau bahagian berbentuk gigi.",members:[["gigi","kata dasar",""],["bergigi","kata adjektif terbitan","ber-"]]},
-    {id:"gunung",title:"Keluarga kata: gunung",description:"Pergunungan ialah kawasan yang terdiri daripada banyak gunung atau banjaran.",members:[["gunung","kata dasar",""],["pergunungan","kata nama kawasan","peR-...-an"]]}
+    {id:"gunung",title:"Keluarga kata: gunung",description:"Pergunungan ialah kawasan yang terdiri daripada banyak gunung atau banjaran.",members:[["gunung","kata dasar",""],["pergunungan","kata nama kawasan","peR-...-an"]]},
+    {id:"orang",title:"Keluarga kata: orang",description:"Perorangan merujuk kepada hal individu; perseorangan menekankan kegiatan atau penyertaan oleh seorang individu.",members:[["orang","kata dasar",""],["perorangan","kata nama / kata adjektif","peR-...-an"],["perseorangan","kata nama / kata adjektif","per-...-an"]]}
   );
   addMember07("gelap",["menggelapkan","kata kerja kausatif","meN-...-kan (meng-...-kan)"]);
 })();
