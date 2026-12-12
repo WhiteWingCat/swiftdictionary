@@ -1,3 +1,7 @@
+## 2026-12-12 — U3.6 Phase 6.5 Word Family morpheme localization
+
+- [U3.6 Phase 6.5 Word Family morpheme localization](2026-12-12-u3-6-phase6-5-word-family-morpheme-localization.md) — records Chinese and Malay localization of Word Family morpheme terms, preserved affix notation, support-language switching tests and exact-head focused Chromium pass. No dictionary data, database, Staging, main or Production change.
+
 ## 2026-12-12 — U3.6 Phase 6.5 Word Forms clarity and focused polish
 
 - [U3.6 Phase 6.5 Word Forms clarity and focused polish](2026-12-12-u3-6-phase6-5-word-forms-polish.md) — records the localized `-ing` explanation, Malay past-participle label, cache refresh, dedicated detail-only test workflow, exact-head focused Chromium pass, earlier corrected test findings, and release boundaries. No main, Staging, Production or connected database change.
