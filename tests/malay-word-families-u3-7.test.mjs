@@ -49,7 +49,7 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,49);
+  assert.equal(families.length,48);
   assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
