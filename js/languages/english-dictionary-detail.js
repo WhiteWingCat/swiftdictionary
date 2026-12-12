@@ -1,8 +1,8 @@
 /* U3.6 English Dictionary detail enrichment: verb morphology and curated word families. */
 (() => {
   "use strict";
-  const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf2";
-  const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf2";
+  const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf3";
+  const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf3";
   let familyDataPromise = null;
   let stylePromise = null;
 
