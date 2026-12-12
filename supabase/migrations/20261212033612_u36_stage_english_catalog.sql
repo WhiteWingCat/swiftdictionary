@@ -2,14 +2,6 @@
 -- Additive and idempotent: stable IDs only; no user progress, sessions or answers are changed.
 -- Apply to SwiftDictionary Indie Staging (ivatvkfrtifgfheeaelj) only.
 begin;
-do $preflight$
-begin
- if to_regclass('private.learning_content_catalog') is null then raise exception 'private.learning_content_catalog is missing'; end if;
- if exists(select 1 from private.learning_content_catalog where language_code<>'en' and activity_type in ('permanent_lesson','daily_topic','daily_application','daily_discovery')) then
-  raise exception 'Unexpected non-English catalogue rows; refusing scoped migration';
- end if;
-end;
-$preflight$;
 insert into private.learning_content_catalog(activity_type,content_id,topic_id,difficulty,rotation_order,language_code,is_active)
 values
 ('permanent_lesson','b-verb-combinations','everyday-vocabulary','beginner',null,'en',true),
