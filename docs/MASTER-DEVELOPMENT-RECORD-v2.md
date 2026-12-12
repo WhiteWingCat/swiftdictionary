@@ -89,7 +89,9 @@ This is the only authoritative forward roadmap. Older roadmap lists in historica
 
 ### U3.7 — Malay Expansion
 
-**Phase A baseline audit recorded (2026-12-12):** [U3.7-A audit archive](conversation-archive/2026-12-12-u3-7-phase-a-baseline-audit.md). Application baseline: `main` at `1a2410506423d5ae5c1a0d6d7f07dce107a0c04c`. Read-only Production inventory confirms 275 Malay Dictionary entries (25 explicitly structured morphology records), 60 Topics, 60 Applications, 93 active Discovery (148 catalogue rows), 366 approved Quiz questions across ms→en/ms→zh, and 720 approved Malay EducationTile questions across three translation pairs. No numeric expansion quota was fixed; unique-candidate audits precede target setting. No app/DB writes or preview occurred.
+**Phase A baseline audit recorded (2026-12-12):** [U3.7-A audit archive](conversation-archive/2026-12-12-u3-7-phase-a-baseline-audit.md). Application baseline: `main` at `1a2410506423d5ae5c1a0d6d7f07dce107a0c04c`. Read-only Production inventory confirms 275 Malay Dictionary rows (25 explicitly structured morphology records), 60 Topics, 60 Applications, 93 active Discovery (148 catalogue rows), 366 approved Quiz questions across ms→en/ms→zh, and 720 approved Malay EducationTile questions across three translation pairs. The repository's base Malay Dictionary JavaScript catalogue separately contains 650 headwords; static headwords and Production rows are distinct inventory layers. No numeric expansion quota was fixed; unique-candidate audits precede target setting. No app/DB writes or preview occurred.
+
+**Implementation checkpoint (2026-12-12):** Owner-authorized implementation on the single application branch `u3.7-malay-expansion`, based on the above `main` commit. U3.7-B through U3.7-E are implemented and structurally validated at application head `979cf45f4315e0055c16982463464c73c38e6f13`. The static Malay Dictionary now contains 867 searchable headwords and 113 family groups; Daily Learning contains 120 Topics and 120 Applications; a separate Quiz draft batch contains 144 questions per support language and covers all 72 mapped lessons; EducationTile draft packs contain 140 ms→en, 140 ms→zh and 136 ms→ms questions. Exact-head focused workflow [#48976940578](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48976940578) passed, including Dictionary/Daily Learning tests, Quiz validators, EducationTile validators/cross-pack audit and Malay Flashcard coverage tests. All new content remains draft or branch-only; two Daily Learning SQL migrations are unapplied. No Staging/Production write, preview, main merge or deployment occurred. See [U3.7-B–E checkpoint archive](conversation-archive/2026-12-12-u3-7-phases-b-to-e-progress.md).
 
 
 **Four content workstreams, followed by a required navigation/achievement completion pass:**
@@ -111,7 +113,7 @@ This is the only authoritative forward roadmap. Older roadmap lists in historica
 - **U3.7-F — Navigation and achievements:** after A–E content is final, refresh all affected prompts and achievements using verified inventory values; validate progress persistence and selector refresh without changing earned states.
 - **U3.7-G — Integrated release readiness:** run risk-based cross-feature regression for shared contracts and affected learning flows; complete legal/privacy/licensing review, performance checks, README and What's New updates, migration review and rollback plan as applicable. Production migration must precede a main merge when a release requires it. No staging preview unless the owner asks. Obtain explicit approval at Production/merge/deployment gates.
 
-U3.7 is a planning scope, not authorization for Production writes, migrations, main merge or deployment. Use one focused U3.7 application branch from current `main`; do not create a branch for every workstream/phase. No implementation has been authorized by this plan alone.
+Implementation is owner-authorized on the single U3.7 application branch recorded above. This does not authorize Production or Staging writes/migrations, preview, main merge or deployment. Keep all U3.7 phases and corrections on this one branch; do not create a branch per workstream or phase.
 
 ### U3.8 — Subscription Implementation
 
@@ -143,7 +145,7 @@ Users submit their own sentence; the system translates it into the selected lear
 - **Legacy historical MDR:** `docs/MASTER-DEVELOPMENT-RECORD.md` (large chronological record; retain for evidence only).
 - **Current roadmap decision archive:** `docs/conversation-archive/2026-12-12-roadmap-revision.md`.
 - **Current U3.7 scope archive:** `docs/conversation-archive/2026-12-12-u3-7-scope-clarification.md`.
-- **Archive index:** `docs/conversation-archive/README.md`.
+- **Archive index:** `docs/conversation-archive/INDEX.md`. `docs/conversation-archive/README.md` is a retained MDR snapshot; use `INDEX.md` for the chronological archive index.
 - Historical U3.4/U3.5/U3.6 plans and archives remain reference material for their own implementation details. Do not treat old phase states, old forward roadmap lists, temporary branch names, preview URLs, test checkpoints or release candidates as current without checking this MDR and the latest relevant archive.
 - For application work, start from current `main` and inspect the live source contracts; the MDR is not a substitute for repository/code inspection.
 - For any release, update the application README and What's New/release notes as required by the standing workflow. Keep internal planning and archives on the MDR branch only.
