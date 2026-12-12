@@ -561,7 +561,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"communicate",title:"Communicate family",members:[
       {word:"communicate",relation:"base",morpheme:""},
       {word:"miscommunication",relation:"noun",morpheme:"mis- prefix + -ation suffix"}
-    ]},,
+    ]},
     {id:"education",title:"Education family",members:[
       {word:"education",relation:"base",morpheme:""},
       {word:"educate",relation:"verb",morpheme:"-ate suffix"}
