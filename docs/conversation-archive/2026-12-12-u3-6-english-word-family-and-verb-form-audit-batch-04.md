@@ -8,7 +8,7 @@ The owner asked for continued large-batch auditing and additions to English Word
 
 - Repository: `WhiteWingCat/swiftdictionary`.
 - Application branch: `u3.6-phase6-games-expansion`.
-- Exact application head: `8d569478521af5f7dcb1065b421e019a0971387e`.
+- Exact application head: `702f6ad141d61ae8914cfd05c5220bd06f70c6af`.
 - Searchable English dictionary remains **2,414 headwords**.
 - Word Family catalogue now contains **205 curated families / 574 distinct member words**, up from 190 / 539 before the additions in this batch.
 - This batch adds **15 families and 35 member links**: 13 two-member families, two further two-member families from a second derivational sweep, and one UK spelling-variant member added to the existing Practice family. The family count increases by 15 and the distinct member count by 31.
@@ -41,7 +41,7 @@ The Apply family also includes applicant and applicable; the Live family include
 ## Verb-form / tense coverage
 
 - Added the irregular verb record for `sew`: third-person singular `sews`; past `sewed`; past participle `sewn / sewed`; -ing form `sewing`.
-- Added exact unit-test coverage for all five displayed forms.
+- Added exact unit-test coverage for all five displayed forms. Corrected compound-verb head selection for `ice skate`, so the second token is inflected (`ice skates / ice skated / ice skating`) while phrasal verbs such as `take off` continue to inflect the first token.
 - The Dictionary continues to show verb inflections, not future-tense constructions. The `-ing` form is a present participle/gerund form according to context, not a future tense.
 - Existing regular spelling logic and other irregular mappings remain intact.
 
@@ -51,7 +51,7 @@ The Apply family also includes applicant and applicable; the Live family include
 - Updated Dictionary detail asset cache to `wf25`.
 - Strengthened `tests/english-dictionary-detail.test.mjs` to require at least 205 families and 574 distinct member words, assert each newly added relationship and test the `sew` inflections.
 - Catalogue parser/integrity checks: **205 families / 570 distinct member words**, no duplicate family IDs or duplicate member words.
-- Exact-head Games workflow [#48945835366](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48945835366), head `8d569478521af5f7dcb1065b421e019a0971387e`: was queued/in progress at archive creation. Syntax and earlier content-validation steps had passed; focused content tests had passed by the latest checkpoint, while Flashcards Chromium regression remained in progress.
+- Exact-head Games workflow [#48946008288](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48946008288), head `8d569478521af5f7dcb1065b421e019a0971387e`: was queued/in progress at archive creation. Syntax and earlier content-validation steps had passed; focused content tests had passed by the latest checkpoint, while Flashcards Chromium regression remained in progress.
 - Previous exact-head Games workflow [#48944807193](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48944807193), head `bc4fd56e2c25d1d8c6d288b4a5a0984ed1741e9a`, completed successfully.
 
 ## Release and data boundaries
