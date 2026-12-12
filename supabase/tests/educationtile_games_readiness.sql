@@ -30,7 +30,7 @@ end $$;
 insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
  question_type,difficulty,prompt_learning,prompt_translation,options,correct_option_id,
- expected_boolean,accepted_answers,explanation_learning,source_kind,content_version,status,approved_at
+ expected_boolean,accepted_answers,explanation_learning,source_kind,content_version,status,review_status,approved_at
 )
 select
  'u33-readiness-'||q.question_type||'-'||n::text,1,'en','ms','en',
@@ -42,7 +42,7 @@ select
  case when q.question_type='Q' then 'a' else null end,
  case when q.question_type='T' then true else null end,
  case when q.question_type in ('L','B') then array['synthetic']::text[] else null end,
- 'Synthetic explanation','educationtile_original','u33-readiness-test-v1','approved',now()
+ 'Synthetic explanation','educationtile_original','u33-readiness-test-v1','approved','approved',now()
 from (values ('Q'),('T'),('L'),('B')) q(question_type)
 cross join generate_series(1,30) n;
 
