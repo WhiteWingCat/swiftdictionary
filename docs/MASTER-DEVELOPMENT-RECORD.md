@@ -4386,3 +4386,14 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - Staging rollback scripts are recorded at `ops/staging/u36-stage-english-catalog-rollback.sql` and `ops/staging/u36-multilingual-discovery-rollback.sql`. Roll back the multilingual RPC migration first, then the catalogue migration.
 - Disposable local Supabase migration and authenticated RPC SQL assertions passed, including the 186/93/93 per-language first-slot checks. The U2.7 legacy regression now runs before the Chinese 93-word Discovery seed. An earlier browser run exposed a malformed separator in the restored Malay translation overlay; this was corrected and cache-busted. Fresh exact-head database and Games browser runs are pending. Owner visual/device acceptance against the preview remains outstanding.
 - No main merge, Production migration/write or Production deployment occurred. See [U3.6 staging preview readiness archive](conversation-archive/2026-12-12-u3-6-staging-preview-readiness.md).
+
+
+## 2026-12-12 — Phase 6.5 morphology and Word Family consistency polish
+
+See [the morphology consistency polish archive](conversation-archive/2026-12-12-u3-6-phase6-5-morphology-consistency.md).
+
+- Corrected `singe` → `singeing` and `tinge` → `tingeing`, preserving the final `e` in these `-ing` forms.
+- Corrected inconsistent Word Family morphology descriptions for `waterproof`, `overcome`, `income`, `interface` and `resolve`; the latter is described as a historical Latin-root relationship rather than a modern `re-` + `solve` segmentation.
+- Fixed plural morpheme localization so Chinese/Malay no longer display malformed English plural endings (for example `后缀es` / `akhiranes`). Added unit and browser coverage.
+- Updated family-data and detail-script cache keys. Exact-head focused workflow [#48950994144](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950994144) passed at `bd70420635335a1ce9b9bdb923bdf158bebc40e7`: 5/5 Node tests and 3/3 Chromium tests.
+- No PR, main merge, Staging preview, connected Supabase operation/migration, database write or deployment. Phase 6.5 remains in progress; Phase 7 and Phase 8 have not started.
