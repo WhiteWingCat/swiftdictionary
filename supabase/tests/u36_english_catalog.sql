@@ -1,3 +1,4 @@
+begin;
 do $assert$
 declare l int; t int; a int; d int; zh int; ms int; fn text;
 begin
@@ -59,3 +60,4 @@ begin
 end;
 $runtime$;
 reset role;
+commit;
