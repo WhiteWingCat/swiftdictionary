@@ -2223,7 +2223,7 @@ window.SWIFT_ENGLISH_U36_BATCH_16 = [
     "definitionZh": "依靠；依赖；信赖",
     "examples": [
       "You can rely on the timetable for the latest departure time.",
-      "The team relies on accurate information to make decisions."
+      "The team can rely on accurate information to make decisions."
     ],
     "examplesZh": [
       "你可以根据时刻表确认最新的出发时间。",
