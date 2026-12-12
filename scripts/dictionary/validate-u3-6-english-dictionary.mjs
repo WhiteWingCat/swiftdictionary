@@ -101,7 +101,7 @@ const app = read("index.html");
 const adapters = read("js/languages/adapters.js");
 if (manifest.contentVersion !== "u3.6.0-phase6-dictionary-17" || manifest.packages?.dictionary?.knownHeadwordCount !== 2411) failures.push("English manifest version/count does not match the current package.");
 if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
-for (let n = 1; n <= 16; n += 1) {
+for (let n = 1; n <= 17; n += 1) {
   const suffix = String(n).padStart(2, "0");
   if (!manifest.packages.dictionary.files.includes(`data/english-expansion-u3-6-batch-${suffix}.js`) || !loader.includes(`SWIFT_ENGLISH_U36_BATCH_${suffix}`)) failures.push("Tranche " + n + " is not registered in the manifest and runtime loader.");
 }
@@ -112,10 +112,12 @@ if (!loader.includes("english-u3-6-malay-translations-12.js?v=3.6.0-p9")) failur
 if (!loader.includes("english-u3-6-malay-translations-13.js?v=3.6.0-p10")) failures.push("Tranche 13 Malay overlay is not cache-versioned in the runtime loader.");
 if (!loader.includes("english-u3-6-malay-translations-14.js?v=3.6.0-p11")) failures.push("Tranche 14 Malay overlay is not cache-versioned in the runtime loader.");
 if (!loader.includes("english-u3-6-malay-translations-15.js?v=3.6.0-p12")) failures.push("Tranche 15 Malay overlay is not cache-versioned in the runtime loader.");
+if (!loader.includes("english-u3-6-malay-translations-16.js?v=3.6.0-p13")) failures.push("Tranche 16 Malay overlay is not cache-versioned in the runtime loader.");
+if (!loader.includes("english-u3-6-malay-translations-17.js?v=3.6.0-p14")) failures.push("Tranche 17 Malay overlay is not cache-versioned in the runtime loader.");
 if (!loader.includes("english-u3-6-malay-translations-11.js?v=3.6.0-p7")) failures.push("Tranche 11 Malay overlay is not cache-versioned in the runtime loader.");
 if (!loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("Base English Malay overlay is not cache-versioned in the loader.");
 if (!loader.includes('data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2')) failures.push("Legacy English Malay dictionary translation slice is not cache-versioned after the audit update.");
-if (!loader.includes('en: "u3.6.0-phase6-dictionary-16"')) failures.push("English content loader cache version is stale.");
+if (!loader.includes('en: "u3.6.0-phase6-dictionary-17"')) failures.push("English content loader cache version is stale.");
 if (!adapters.includes("entry?.searchAliases") || !adapters.includes("entry?.variants?.uk?.spelling") || !adapters.includes("entry?.variants?.us?.spelling")) failures.push("English dictionary search does not index linked spelling aliases.");
 if (!app.includes("item.examplesZh?.[exampleIndex]") || !app.includes("item.examplesMs?.[exampleIndex]")) failures.push("Dictionary example translations are not rendered for the selected support language.");
 if (!app.includes("js/core/content-loader.js?v=3.6.0-p29") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.6.0-p2")) failures.push("Changed English runtime scripts are not cache-busted.");
