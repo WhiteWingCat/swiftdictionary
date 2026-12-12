@@ -59,6 +59,7 @@ async function waitForDailyLearning(page) {
       tabCount:grid?.querySelectorAll("[data-daily-tab]").length ?? -1,
       ready:grid?.dataset.dailyLearningReady || "missing",
       runtime:typeof window.SwiftDictionaryDailyLearning,
+      initializer:typeof window.SwiftDictionaryDailyLearning?.initialise,
       status:document.getElementById("dailyLearningStatus")?.textContent || "",
       featureError:document.querySelector('[data-feature-load-error="dailyLearning"]')?.textContent || "",
       pageErrors:window.__swiftBrowserErrors || [],
