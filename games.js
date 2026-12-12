@@ -195,6 +195,7 @@ async function resumePendingReplacement(session,tile,accountId){
 }
 function renderHub(){
  if(state.view!=="hub")return;
+ document.body.classList.remove("educationtile-active-game");
  hub.closest(".wrap")?.classList.remove("educationtile-wide-wrap");
  hub.classList.remove("educationtile-active","educationtile-entering","has-question","question-leaving");
  if(!state.flashcardsModalOpen&&!state.flashcardsExpanded&&app.parentElement!==page)page.appendChild(app);
@@ -442,6 +443,7 @@ function animateTileStateChanges(previousStates){
 }
 function renderGame(){
  const s=state.session;if(!s)return;
+ document.body.classList.add("educationtile-active-game");
  const preserveQuestionScroll=!!(state.question||state.feedback),preservedScrollX=window.scrollX||0,preservedScrollY=window.scrollY||0;
  const previousFrame=hub.querySelector(".educationtile-board-frame");
  const sameSession=!!previousFrame&&state.renderedSessionId===s.session_id;
