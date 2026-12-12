@@ -92,6 +92,26 @@ test("English verb Word Forms explain -ing usage and refresh with the selected t
   await expect(page.locator("#modalTenses")).toContainText("text messaging");
 });
 
+test("irregular plural and compound-axis forms render correctly in the dictionary modal", async ({ page }) => {
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("en");
+
+  for (const [word, singular, plural] of [
+    ["algae", "alga", "algae"],
+    ["quanta", "quantum", "quanta"],
+    ["x-axis", "x-axis", "x-axes"],
+    ["y-axis", "y-axis", "y-axes"]
+  ]) {
+    await page.locator("#search").fill(word);
+    const card = page.locator("#wordGrid .word-card .word-name").filter({ hasText: new RegExp("^" + word.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\test("Word Family morpheme labels follow the selected support language", async ({ page }) => {") + "$", "i") });
+    await expect(card).toBeVisible();
+    await card.click();
+    await expect(page.locator("#modalTenses")).toContainText(singular);
+    await expect(page.locator("#modalTenses")).toContainText(plural);
+    await page.locator("#closeButton").click();
+  }
+});
+
 test("Word Family morpheme labels follow the selected support language", async ({ page }) => {
   await page.locator("#courseSelect").selectOption("en");
   await page.locator("#translationSelect").selectOption("zh");
