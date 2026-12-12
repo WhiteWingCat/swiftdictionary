@@ -274,3 +274,52 @@ test("U3.6 permanent English Lessons refresh rendered lesson titles and summarie
   await expect(firstCard.locator("h3")).toHaveText(englishTitle);
   await expect(firstCard.locator("p")).toHaveText(englishSummary);
 });
+
+
+test("English Dictionary shows the correct -ing form and future constructions", async ({page}) => {
+  await page.goto("/");
+  const openWord = async word => {
+    await page.locator("#search").fill(word);
+    const card=page.locator(".word-card").filter({hasText:new RegExp("^"+word+"$","i")});
+    await expect(card).toBeVisible();
+    await card.click();
+    await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  };
+  await openWord("admit");
+  await expect(page.locator("#tenseSection")).toBeVisible();
+  await expect(page.locator("#modalTenses")).toContainText("admitting");
+  await expect(page.locator("#modalTenses")).toContainText("will admit");
+  await expect(page.locator("#modalTenses")).toContainText("will be admitting");
+  await expect(page.locator("#modalTenses")).toContainText("The -ing form is a participle or gerund");
+  await page.locator("#closeButton").click();
+  await openWord("access");
+  await expect(page.locator("#modalTenses")).toContainText("accessing");
+  await page.locator("#closeButton").click();
+  await openWord("analyze");
+  await expect(page.locator("#modalTenses")).toContainText("analyzing");
+});
+
+test("English Dictionary word families open full related-word details", async ({page}) => {
+  await page.goto("/");
+  const openWord = async word => {
+    await page.locator("#search").fill(word);
+    const card=page.locator(".word-card").filter({hasText:new RegExp("^"+word+"$","i")});
+    await expect(card).toBeVisible();
+    await card.click();
+    await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  };
+  await openWord("fortunately");
+  await expect(page.locator("#englishWordFamilySection")).toBeVisible();
+  const family=page.locator("#modalEnglishWordFamily");
+  await expect(family).toContainText("fortune");
+  await expect(family).toContainText("unfortunate");
+  await family.locator(".english-word-family-member").filter({hasText:"unfortunate"}).click();
+  await expect(page.locator("#modalWord")).toHaveText("unfortunate");
+  await expect(page.locator("#modalDefinition")).toContainText("Unlucky");
+  await page.locator("#closeButton").click();
+  await openWord("stability");
+  await expect(page.locator("#modalEnglishWordFamily")).toContainText("unstable");
+  await page.locator("#modalEnglishWordFamily .english-word-family-member").filter({hasText:"stable"}).click();
+  await expect(page.locator("#modalWord")).toHaveText("stable");
+  await expect(page.locator("#modalDefinition")).toContainText("Firm, steady");
+});
