@@ -626,7 +626,7 @@ test("learning introductions are independent per page and help controls reopen t
   expect(rows.ok()).toBeTruthy();
   const pages = (await rows.json()).map(row => row.page_key).sort();
   expect(pages).toContain("about:2026-12-05");
-  expect(pages).toContain("release:3.5.0");
+  expect(pages).toContain("release:3.6.0");
   const learningPages = pages.filter(page => ["flashcards", "lessons", "quiz"].includes(page));
   expect(learningPages).toEqual(["flashcards", "lessons", "quiz"]);
 
