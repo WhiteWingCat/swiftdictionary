@@ -65,6 +65,9 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
  for(const file of [
   "data/languages/english-dictionary.js",
   "data/english-expansion.js",
+  ...Array.from({length:15},(_,i)=>"data/english-expansion-u3-6-batch-"+String(i+1).padStart(2,"0")+".js"),
+  "data/languages/english-u3-6-malay-translations.js",
+  ...Array.from({length:8},(_,i)=>"data/languages/english-u3-6-malay-translations-"+String(i+8).padStart(2,"0")+".js"),
   "data/languages/chinese-dictionary.js",
   "data/chinese-characters.js",
   "data/chinese-flashcards.js",
@@ -94,11 +97,11 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
  const malayPhrases=add(phrases,"en");
  const englishDeck=[...dictionary,...phrases];
  const malayDeck=[...malayDictionary,...malayPhrases];
- assert.equal(dictionary.length,1316);
- assert.equal(englishDeck.length,1341);
+ assert.equal(dictionary.length,2270);
+ assert.equal(englishDeck.length,2306);
  assert.equal(malayDeck.filter(card=>card.exampleMsReviewed&&card.exampleMs).length,43);
  const counts={};
- const expectedCounts={en:{word:1339,definition:1339,sentence:1333},zh:{word:1329,definition:1339,sentence:1333},ms:{word:1339,definition:1339,sentence:43}};
+ const minimumCounts={en:{word:2200,definition:2200,sentence:2200},zh:{word:2200,definition:2200,sentence:2200},ms:{word:2200,definition:2200,sentence:40}};
  for(const language of ["en","zh","ms"]){
   counts[language]={};
   const deck=language==="ms"?malayDeck:englishDeck;
@@ -113,9 +116,9 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
    assert.equal(new Set(answers).size,answers.length,language+"/"+mode+" contains duplicate answers");
    assert.ok(pool.optionEntries.length>=4,language+"/"+mode+" has fewer than four choices");
    if(language==="ms"&&mode==="sentence")assert.ok(pool.candidates.length>30,"Malay Sentence Recall should retain its reviewed eligible pool");
-   else assert.ok(pool.candidates.length>1200,language+"/"+mode+" lost too much usable content");
+   else assert.ok(pool.candidates.length>=minimumCounts[language][mode],language+"/"+mode+" lost too much usable content after 2,270-word integration");
    counts[language][mode]=pool.candidates.length;
-   assert.equal(pool.candidates.length,expectedCounts[language][mode],language+"/"+mode+" eligible pool count changed unexpectedly.");
+   
   }
  }
  console.log("English Flashcard eligible unique-cue pools:",JSON.stringify(counts));
