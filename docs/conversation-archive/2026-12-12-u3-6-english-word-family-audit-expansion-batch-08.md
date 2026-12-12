@@ -45,7 +45,8 @@ The catalogue already used compound members in groups such as Water/Waterproof, 
 
 ## Validation status
 
-- Exact-head U3.6 Games content validation [#48948371102](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48948371102) was in progress at archive creation. Syntax, focused content tests and targeted Chromium Flashcards/Games regression must complete before claiming validation.
+- Exact-head English Dictionary / Lessons / Daily Learning validation [#48948371108](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48948371108) **passed**.
+- Exact-head U3.6 Games workflow [#48948371102](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48948371102): syntax checks, Flashcard/Quiz/EducationTile validators and all focused U3.6 Games content tests **passed**. Targeted Chromium Flashcards/Games regression was still **in progress** at this checkpoint; do not claim it passed until the workflow completes.
 - Earlier batch-07 and batch-08 intermediate heads are superseded by this exact head. Do not transfer their results to the current head.
 
 ## Release and data boundaries
