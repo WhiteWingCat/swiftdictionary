@@ -122,6 +122,15 @@ test("U3.7 distinguishes established international loan terms from productive Ma
   }
 });
 
+
+test("U3.7 Dictionary entry and sense identifiers satisfy the shared translation identity contract",()=>{
+  const stableId=/^[a-z0-9][a-z0-9._:-]{1,119}$/;
+  for(const entry of entries){
+    assert.match(String(entry.id||""),stableId,"invalid Dictionary identity for "+entry.word+": "+entry.id);
+    for(const sense of entry.senses||[])assert.match(String(sense.id||""),stableId,"invalid sense identity for "+entry.word+": "+sense.id);
+  }
+});
+
 test("new headwords are removed from former base-word aliases to prevent search collisions",()=>{
   const owner=new Map();
   for(const entry of entries){
