@@ -15,6 +15,7 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("analyze")[4][1],"analyzing");
   assert.equal(detail.verbForms("go")[2][1],"went");
   assert.equal(detail.verbForms("go")[3][1],"gone");
+  assert.deepEqual(Array.from(detail.verbForms("sew"),row=>Array.from(row)),[["Base form","sew"],["Third-person singular","sews"],["Past tense","sewed"],["Past participle","sewn / sewed"],["-ing form","sewing"]]);
   assert.equal(detail.verbForms("take off")[1][1],"takes off");
   assert.equal(detail.verbForms("take off")[2][1],"took off");
   assert.equal(detail.verbForms("take off")[4][1],"taking off");
@@ -55,8 +56,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=190);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=539);
+  assert.ok(families.length>=203);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=566);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -132,6 +133,33 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.ability.members.some(member=>member.word==="disability"));
   assert.ok(byId.art.members.some(member=>member.word==="artist"));
   assert.ok(byId.take.members.some(member=>member.word==="undertake"));
+  assert.ok(byId.advise.members.some(member=>member.word==="advise"));
+  assert.ok(byId.apply.members.some(member=>member.word==="apply"));
+  assert.ok(byId.know.members.some(member=>member.word==="know"));
+  assert.ok(byId.strong.members.some(member=>member.word==="strong"));
+  assert.ok(byId.young.members.some(member=>member.word==="young"));
+  assert.ok(byId.lose.members.some(member=>member.word==="lose"));
+  assert.ok(byId.live.members.some(member=>member.word==="live"));
+  assert.ok(byId.receive.members.some(member=>member.word==="receive"));
+  assert.ok(byId.safe.members.some(member=>member.word==="safe"));
+  assert.ok(byId.different.members.some(member=>member.word==="different"));
+  assert.ok(byId.significant.members.some(member=>member.word==="significant"));
+  assert.ok(byId.transmit.members.some(member=>member.word==="transmit"));
+  assert.ok(byId.possess.members.some(member=>member.word==="possess"));
+  assert.ok(byId.advise.members.some(member=>member.word==="advice"));
+  assert.ok(byId.apply.members.some(member=>member.word==="application"));
+  assert.ok(byId.know.members.some(member=>member.word==="knowledge"));
+  assert.ok(byId.strong.members.some(member=>member.word==="strength"));
+  assert.ok(byId.young.members.some(member=>member.word==="youth"));
+  assert.ok(byId.lose.members.some(member=>member.word==="loss"));
+  assert.ok(byId.live.members.some(member=>member.word==="life"));
+  assert.ok(byId.receive.members.some(member=>member.word==="receipt"));
+  assert.ok(byId.safe.members.some(member=>member.word==="safety"));
+  assert.ok(byId.different.members.some(member=>member.word==="difference"));
+  assert.ok(byId.significant.members.some(member=>member.word==="significance"));
+  assert.ok(byId.transmit.members.some(member=>member.word==="transmission"));
+  assert.ok(byId.possess.members.some(member=>member.word==="possession"));
+  assert.ok(byId.practice.members.some(member=>member.word==="practise"));
   const familyOwners=new Map();
   for(const family of families)for(const member of family.members){
     const word=member.word.toLowerCase();
