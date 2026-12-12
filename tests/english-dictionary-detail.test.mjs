@@ -89,6 +89,12 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
+  const untranslatedMorphologyTerms=/\\b(?:prefixes?|suffixes?|compound|derivation|root|irregular|related|form|British English|US spelling|UK spelling|uncountable|comparative|distinction|stem|spelling|past|ending|noun|adjective)\\b/i;
+  const allMorphemeLabels=[...new Set(families.flatMap(family=>family.members.map(member=>member.morpheme||"").filter(Boolean)))];
+  for(const label of allMorphemeLabels){
+    assert.doesNotMatch(detail.localizedMorpheme(label,"zh"),untranslatedMorphologyTerms,"Chinese morpheme localization: "+label);
+    assert.doesNotMatch(detail.localizedMorpheme(label,"ms"),untranslatedMorphologyTerms,"Malay morpheme localization: "+label);
+  }
   assert.ok(families.length>=258);
   assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=700);
   const sources=[
