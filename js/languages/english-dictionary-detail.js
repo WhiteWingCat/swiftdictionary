@@ -175,7 +175,7 @@
     return base+"s";
   }
   function regularPast(base){
-    if(/c$/i.test(base))return base+"ked";
+    if(/ic$/i.test(base))return base+"ked";
     if(/e$/i.test(base))return base+"d";
     if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ied";
     if(shouldDoubleFinal(base))return base+base.slice(-1)+"ed";
