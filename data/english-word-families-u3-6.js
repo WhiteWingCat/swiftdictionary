@@ -925,6 +925,18 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"view",title:"View family",members:[
       {word:"view",relation:"base",morpheme:""},
       {word:"review",relation:"verb / noun",morpheme:"re- prefix"}
+    ]},
+    {id:"ability",title:"Ability family",members:[
+      {word:"ability",relation:"base",morpheme:""},
+      {word:"disability",relation:"negative",morpheme:"dis- prefix"}
+    ]},
+    {id:"art",title:"Art family",members:[
+      {word:"art",relation:"base",morpheme:""},
+      {word:"artist",relation:"noun",morpheme:"-ist suffix"}
+    ]},
+    {id:"take",title:"Take family",members:[
+      {word:"take",relation:"base",morpheme:""},
+      {word:"undertake",relation:"verb",morpheme:"under- prefix"}
     ]}
   ]
 };
