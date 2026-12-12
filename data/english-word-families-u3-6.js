@@ -709,6 +709,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"practice",title:"Practice family",members:[
       {word:"practice",relation:"base",morpheme:""},
+      {word:"practise",relation:"UK verb spelling variant",morpheme:"British English -ce / -se distinction"},
       {word:"practical",relation:"adjective",morpheme:"-al suffix"}
     ]},
     {id:"integrate",title:"Integrate family",members:[
@@ -937,6 +938,59 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"take",title:"Take family",members:[
       {word:"take",relation:"base",morpheme:""},
       {word:"undertake",relation:"verb",morpheme:"under- prefix"}
+    ]}
+,
+    {id:"advise",title:"Advise family",members:[
+      {word:"advise",relation:"base",morpheme:""},
+      {word:"advice",relation:"noun",morpheme:"irregular spelling change (-ise to -ice); uncountable noun"}
+    ]},
+    {id:"apply",title:"Apply family",members:[
+      {word:"apply",relation:"base",morpheme:""},
+      {word:"application",relation:"noun",morpheme:"-ication derivation with y-to-i spelling change"}
+    ]},
+    {id:"know",title:"Know family",members:[
+      {word:"know",relation:"base",morpheme:""},
+      {word:"knowledge",relation:"noun",morpheme:"irregular derivation"}
+    ]},
+    {id:"strong",title:"Strong family",members:[
+      {word:"strong",relation:"base",morpheme:""},
+      {word:"strength",relation:"noun",morpheme:"-th suffix with stem change"}
+    ]},
+    {id:"young",title:"Young family",members:[
+      {word:"young",relation:"base",morpheme:""},
+      {word:"youth",relation:"noun",morpheme:"-th suffix with stem change"}
+    ]},
+    {id:"lose",title:"Lose family",members:[
+      {word:"lose",relation:"base",morpheme:""},
+      {word:"loss",relation:"noun",morpheme:"irregular spelling and stem change"}
+    ]},
+    {id:"live",title:"Live family",members:[
+      {word:"live",relation:"base",morpheme:""},
+      {word:"life",relation:"noun",morpheme:"irregular spelling and stem change"}
+    ]},
+    {id:"receive",title:"Receive family",members:[
+      {word:"receive",relation:"base",morpheme:""},
+      {word:"receipt",relation:"noun",morpheme:"irregular spelling change (-ce to -pt)"}
+    ]},
+    {id:"safe",title:"Safe family",members:[
+      {word:"safe",relation:"base",morpheme:""},
+      {word:"safety",relation:"noun",morpheme:"-ty suffix"}
+    ]},
+    {id:"different",title:"Different family",members:[
+      {word:"different",relation:"base",morpheme:""},
+      {word:"difference",relation:"noun",morpheme:"-ence suffix"}
+    ]},
+    {id:"significant",title:"Significant family",members:[
+      {word:"significant",relation:"base",morpheme:""},
+      {word:"significance",relation:"noun",morpheme:"-ance suffix"}
+    ]},
+    {id:"transmit",title:"Transmit family",members:[
+      {word:"transmit",relation:"base",morpheme:""},
+      {word:"transmission",relation:"noun",morpheme:"-sion suffix with stem change"}
+    ]},
+    {id:"possess",title:"Possess family",members:[
+      {word:"possess",relation:"base",morpheme:""},
+      {word:"possession",relation:"noun",morpheme:"-ion suffix with consonant doubling"}
     ]}
   ]
 };
