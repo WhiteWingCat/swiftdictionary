@@ -29,7 +29,7 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 
 - CC-CEDICT-derived source material retains CC BY-SA 4.0 provenance.
 - AI-assisted content is not represented as native-speaker reviewed.
-- All source records retain `contentStatus: "draft"`; the generated runtime slice also retains `status: "draft"`. These flags are authoring metadata, not a runtime approval gate: the existing Flashcards runtime consumes the generated slice. Do not assume the draft label hides cards from learners.
+- All source records retain `contentStatus: "draft"`; the phrase authoring pack is not loaded by the runtime. The shared Dictionary catalogue is already the active runtime source on the Games test branch, with human review and release approval still separate gates.
 - The generated file is regenerated from `chinese-cards.draft.json`; do not hand-edit the runtime output.
 - The Flashcard runtime slice is intentionally served to the feature; private authoring packs and Quiz/EducationTile answer-key material must not be exposed in public artifacts. Human review, model-package licence verification and release approval remain separate gates.
 
@@ -55,13 +55,13 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 
 The English Flashcards runtime now filters both the displayed prompt cue and the correct answer value for normalized uniqueness before a card can enter a round. This closes a real ambiguity gap: the previous pool builder deduplicated answer options but could still select two cards with the same definition/translation cue or the same sentence after blanking. The four-distinct-choice requirement and existing session/allowance behaviour are preserved.
 
-Read-only, source-backed eligibility after the new filter (current main baseline: 1,316 English dictionary headwords + 25 curated phrases = 1,341 raw cards):
+Read-only, source-backed eligibility after the U3.6 Dictionary integration (2,270 English dictionary headwords + 25 curated phrases = 2,295 raw cards):
 
 | Translation pair | Word Recall | Definition Recall | Sentence Recall |
 |---|---:|---:|---:|
-| en→en | 1,339 | 1,339 | 1,333 |
-| en→zh | 1,329 | 1,339 | 1,333 |
-| en→ms | 1,339 | 1,339 | 43 |
+| en→en | 2,285 | 2,285 | 1,751 |
+| en→zh | 2,234 | 2,285 | 1,751 |
+| en→ms | At least 2,200 | At least 2,200 | 43 |
 
 Counts are after unique-cue, unique-answer and four-choice filtering. The 43 English→Malay Sentence Recall cards remain exactly the reviewed-example pool; no pending Malay example was promoted. The separate Phase 2 English Dictionary branch adds 954 unique headwords (2,270 total); these counts will be remeasured after the dictionary branch is integrated with this Games branch.
 
