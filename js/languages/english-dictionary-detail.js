@@ -178,7 +178,6 @@
   }
   function regularThird(base){
     if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ies";
-    if(/sis$/i.test(base))return base.slice(0,-2)+"es";
     if(/(?:s|x|z|ch|sh|[^aeiou]o)$/i.test(base))return base+"es";
     return base+"s";
   }
@@ -241,6 +240,7 @@
   const O_TO_OES=new Set(["potato","tomato","hero","echo","torpedo","veto"]);
   function regularPlural(base){
     if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ies";
+    if(/sis$/i.test(base))return base.slice(0,-2)+"es";
     if(/(?:s|x|z|ch|sh)$/i.test(base))return base+"es";
     if(F_TO_VES.has(base))return base.slice(0,-1)+"ves";
     if(base.endsWith("fe")&&F_TO_VES.has(base.slice(0,-2)+"f"))return base.slice(0,-2)+"ves";
