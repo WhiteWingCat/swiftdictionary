@@ -1,3 +1,7 @@
+## 2026-12-12 — SwiftDictionary roadmap revision
+
+- [SwiftDictionary roadmap revision](2026-12-12-roadmap-revision.md) — records the owner's updated U3.7–U4.2 sequence, the new SwiftDictionary Application milestone, the shifted Japanese preparation milestone, Permanent Lessons unlock benefits, and the sentence-building Quiz add-on. Documentation-only; no application, database, deployment or Production changes.
+
 ## 2026-12-12 — U3.6 Phase 6.5 Word Family morpheme localization
 
 - [U3.6 Phase 6.5 Word Family morpheme localization](2026-12-12-u3-6-phase6-5-word-family-morpheme-localization.md) — records Chinese and Malay localization of Word Family morpheme terms, preserved affix notation, support-language switching tests and exact-head focused Chromium pass. No dictionary data, database, Staging, main or Production change.
