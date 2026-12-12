@@ -101,4 +101,13 @@ test("Word Family plural morpheme terms localize without English plural endings"
   await page.locator("#translationSelect").selectOption("ms");
   await expect(family).toContainText("-less + -ly akhiran");
   await expect(family).not.toContainText("akhiranes");
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("create");
+  const create = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^create$/i });
+  await expect(create).toBeVisible();
+  await create.click();
+  await expect(family).toContainText("源自相同拉丁词根的历史 -ure 派生形式");
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(family).toContainText("bentuk terbitan sejarah -ure daripada akar Latin yang sama");
 });
