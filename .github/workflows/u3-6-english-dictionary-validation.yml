@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - u3.6-phase2-english-dictionary
+      - u3.6-phase6-games-expansion
     paths:
       - "data/english-expansion-u3-6-batch-*.js"
       - "data/english-lessons-u3-6-tranche-*.js"
@@ -24,9 +25,13 @@ on:
       - "tests/u3-6-english-lessons-tranche-01.test.mjs"
       - "tests/u3-6-english-daily-learning-tranche-*.test.mjs"
       - "data/languages/english-u3-6-malay-translations.js"
+      - "data/languages/english-u3-6-malay-translations-16.js"
+      - "data/english-word-families-u3-6.js"
       - "data/languages/english-u3-6-malay-translations-08.js"
       - "data/languages/english-u3-6-malay-translations-13.js"
       - "data/languages/english-u3-6-malay-translations-14.js"
+      - "data/languages/english-u3-6-malay-translations-16.js"
+      - "data/english-word-families-u3-6.js"
       - "data/languages/english-dictionary.js"
       - "data/english-expansion.js"
       - "js/core/content-loader.js"
