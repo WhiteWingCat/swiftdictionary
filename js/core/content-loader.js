@@ -144,7 +144,7 @@
     }
     if (feature === "dailyLearning" && code === "en") return [
       "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
-      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms4"
+      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms5"
     ];
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
