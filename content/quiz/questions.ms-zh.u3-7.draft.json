@@ -140,33 +140,33 @@
       "difficulty": "beginner",
       "question_type": "knowledge",
       "answer_language_code": "ms",
-      "prompt_learning": "Apakah fungsi perkataan “pukul” dalam frasa “pukul sembilan”?",
-      "prompt_translation": "“pukul sembilan”中的“pukul”有什么作用？",
+      "prompt_learning": "Ayat manakah menyatakan hari dan tarikh dengan jelas?",
+      "prompt_translation": "哪句话清楚说明了星期和日期？",
       "options": [
         {
           "id": "a",
-          "learning_text": "Menunjukkan waktu pada jam",
-          "translation_text": "表示钟点时间"
+          "learning_text": "Mesyuarat diadakan pada hari Isnin, 12 Disember.",
+          "translation_text": "会议于12月12日星期一举行。"
         },
         {
           "id": "b",
-          "learning_text": "Menunjukkan harga barang",
-          "translation_text": "表示物品价格"
+          "learning_text": "Mesyuarat itu sangat penting.",
+          "translation_text": "这场会议非常重要。"
         },
         {
           "id": "c",
-          "learning_text": "Menunjukkan bilangan orang",
-          "translation_text": "表示人数"
+          "learning_text": "Mesyuarat itu di dalam bilik.",
+          "translation_text": "会议在房间里举行。"
         },
         {
           "id": "d",
-          "learning_text": "Menunjukkan arah perjalanan",
-          "translation_text": "表示行进方向"
+          "learning_text": "Mesyuarat itu berlangsung dengan cepat.",
+          "translation_text": "会议进行得很快。"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "“Pukul” digunakan sebelum angka untuk menyatakan waktu pada jam.",
-      "explanation_translation": "“pukul”置于数字前，用来表达钟点。",
+      "explanation_learning": "Hari dan tarikh dinyatakan secara khusus supaya masa acara tidak mengelirukan.",
+      "explanation_translation": "明确说明星期和日期，可以避免活动时间产生混淆。",
       "learning_objective_id": "u37-weekday-date-use",
       "release_approved": false
     },
@@ -452,33 +452,33 @@
       "difficulty": "beginner",
       "question_type": "knowledge",
       "answer_language_code": "ms",
-      "prompt_learning": "Maklumat manakah paling membantu ketika menetapkan janji temu?",
-      "prompt_translation": "预约时哪项信息最有帮助？",
+      "prompt_learning": "Maklumat manakah paling membantu untuk menerangkan sebab janji temu di klinik?",
+      "prompt_translation": "哪项信息最有助于说明在诊所预约的原因？",
       "options": [
         {
           "id": "a",
-          "learning_text": "Tarikh dan masa yang dikehendaki",
-          "translation_text": "希望预约的日期和时间"
+          "learning_text": "Saya mengalami sakit kepala sejak semalam.",
+          "translation_text": "我从昨天开始头痛。"
         },
         {
           "id": "b",
-          "learning_text": "Warna kasut",
-          "translation_text": "鞋子的颜色"
+          "learning_text": "Warna kasut saya biru.",
+          "translation_text": "我的鞋子是蓝色的。"
         },
         {
           "id": "c",
-          "learning_text": "Nama filem kegemaran",
-          "translation_text": "最喜欢的电影名称"
+          "learning_text": "Saya suka menonton filem.",
+          "translation_text": "我喜欢看电影。"
         },
         {
           "id": "d",
-          "learning_text": "Bilangan tingkap di rumah",
-          "translation_text": "家里的窗户数量"
+          "learning_text": "Rumah saya mempunyai dua tingkap.",
+          "translation_text": "我家有两扇窗户。"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "Tarikh dan masa membantu pihak klinik menetapkan slot yang sesuai.",
-      "explanation_translation": "日期和时间有助于诊所安排合适的时段。",
+      "explanation_learning": "Gejala dan tempohnya membantu petugas memahami keperluan janji temu.",
+      "explanation_translation": "症状及其持续时间有助于工作人员了解预约需求。",
       "learning_objective_id": "u37-health-need-description",
       "release_approved": false
     },
@@ -725,33 +725,33 @@
       "difficulty": "beginner",
       "question_type": "knowledge",
       "answer_language_code": "ms",
-      "prompt_learning": "Apakah maksud arahan “belok kiri”?",
-      "prompt_translation": "“belok kiri”是什么意思？",
+      "prompt_learning": "Perkataan manakah merujuk kepada jenis pengangkutan?",
+      "prompt_translation": "哪个词语表示一种交通工具？",
       "options": [
         {
           "id": "a",
-          "learning_text": "Pusing ke arah kiri",
-          "translation_text": "向左转"
+          "learning_text": "Bas",
+          "translation_text": "巴士"
         },
         {
           "id": "b",
-          "learning_text": "Pusing ke arah kanan",
-          "translation_text": "向右转"
+          "learning_text": "Simpang",
+          "translation_text": "路口"
         },
         {
           "id": "c",
-          "learning_text": "Berjalan terus",
-          "translation_text": "直走"
+          "learning_text": "Jambatan",
+          "translation_text": "桥"
         },
         {
           "id": "d",
-          "learning_text": "Berhenti di sini",
-          "translation_text": "在这里停下"
+          "learning_text": "Lorong",
+          "translation_text": "车道"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "“Kiri” bermaksud arah kiri, jadi “belok kiri” ialah arahan menukar arah ke kiri.",
-      "explanation_translation": "“kiri”表示左边，因此“belok kiri”是向左转的指示。",
+      "explanation_learning": "Bas ialah jenis pengangkutan; simpang, jambatan dan lorong merujuk kepada tempat atau laluan.",
+      "explanation_translation": "巴士是一种交通工具；其他词语指地点或道路。",
       "learning_objective_id": "u37-transport-mode",
       "release_approved": false
     },
@@ -2296,9 +2296,7 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "langsung",
-      "accepted_alternatives": [
-        "secara langsung"
-      ],
+      "accepted_alternatives": [],
       "explanation_learning": "Cakap pindah menyampaikan maksud penutur tanpa memetik kata-kata asal secara langsung.",
       "explanation_translation": "间接引语传达说话者的意思，而不是直接引用原话。",
       "learning_objective_id": "u37-reported-speech-shifts",
