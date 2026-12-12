@@ -701,7 +701,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"charge",title:"Charge family",members:[
       {word:"charge",relation:"base",morpheme:""},
-      {word:"charger",relation:"noun",morpheme:"-er suffix"}
+      {word:"charger",relation:"noun",morpheme:"-er suffix"},
+      {word:"discharge",relation:"verb / noun",morpheme:"dis- prefix"}
     ]},
     {id:"pay",title:"Pay family",members:[
       {word:"pay",relation:"base",morpheme:""},
@@ -934,7 +935,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"art",title:"Art family",members:[
       {word:"art",relation:"base",morpheme:""},
-      {word:"artist",relation:"noun",morpheme:"-ist suffix"}
+      {word:"artist",relation:"noun",morpheme:"-ist suffix"},
+      {word:"artistic",relation:"adjective",morpheme:"-istic suffix"}
     ]},
     {id:"take",title:"Take family",members:[
       {word:"take",relation:"base",morpheme:""},
@@ -999,12 +1001,54 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
 ,
     {id:"science",title:"Science family",members:[
       {word:"science",relation:"base",morpheme:""},
-      {word:"scientist",relation:"noun",morpheme:"-ist suffix"}
+      {word:"scientist",relation:"noun",morpheme:"-ist suffix"},
+      {word:"scientific",relation:"adjective",morpheme:"-ific suffix"}
     ]},
     {id:"politics",title:"Politics family",members:[
       {word:"politics",relation:"base",morpheme:""},
       {word:"political",relation:"adjective",morpheme:"-al suffix"},
       {word:"politician",relation:"noun",morpheme:"-ian suffix"}
+    ]}
+    {id:"prove",title:"Prove family",members:[
+      {word:"prove",relation:"base",morpheme:""},
+      {word:"proof",relation:"noun",morpheme:"irregular derivation with stem and spelling change"}
+    ]},
+    {id:"argue",title:"Argue family",members:[
+      {word:"argue",relation:"base",morpheme:""},
+      {word:"argument",relation:"noun",morpheme:"-ment suffix with spelling change"}
+    ]},
+    {id:"permit",title:"Permit family",members:[
+      {word:"permit",relation:"base",morpheme:""},
+      {word:"permission",relation:"noun",morpheme:"-sion suffix with stem change and consonant doubling"}
+    ]},
+    {id:"reduce",title:"Reduce family",members:[
+      {word:"reduce",relation:"base",morpheme:""},
+      {word:"reduction",relation:"noun",morpheme:"-tion suffix with final-e deletion"}
+    ]},
+    {id:"introduce",title:"Introduce family",members:[
+      {word:"introduce",relation:"base",morpheme:""},
+      {word:"introduction",relation:"noun",morpheme:"-tion suffix with final-e deletion"}
+    ]},
+    {id:"explain",title:"Explain family",members:[
+      {word:"explain",relation:"base",morpheme:""},
+      {word:"explanation",relation:"noun",morpheme:"-ation derivation with stem change"}
+    ]},
+    {id:"qualify",title:"Qualify family",members:[
+      {word:"qualify",relation:"base",morpheme:""},
+      {word:"qualification",relation:"noun",morpheme:"-ation suffix with y-to-i spelling change"}
+    ]},
+    {id:"profession",title:"Profession family",members:[
+      {word:"profession",relation:"base",morpheme:""},
+      {word:"professional",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"simple",title:"Simple family",members:[
+      {word:"simple",relation:"base",morpheme:""},
+      {word:"simplify",relation:"verb",morpheme:"-ify suffix with final-e deletion"}
+    ]},
+    {id:"apology",title:"Apology family",members:[
+      {word:"apology",relation:"base",morpheme:""},
+      {word:"apologize",relation:"verb",morpheme:"-ize suffix with y-to-i spelling change (US spelling)"},
+      {word:"apologise",relation:"verb",morpheme:"-ise suffix with y-to-i spelling change (UK spelling)"}
     ]}
   ]
 };
