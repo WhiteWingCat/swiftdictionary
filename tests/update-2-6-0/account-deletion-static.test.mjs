@@ -160,7 +160,7 @@ test("updated auth-sensitive scripts use fresh cache-busting versions", () => {
   assert.ok(index.includes('<script src="account-deletion.js?v=2.6.0-r4"></script>'));
   assert.match(build, /account-deletion\[\.\]js.*2\.6\.0-r5/);
   assert.ok(build.includes("(daily-learning[.]js)") && build.includes("3.2.1-p3"));
-  assert.ok(build.includes("(flashcards[.]js)") && build.includes("3.2.1-p57"));
+  assert.ok(build.includes("(flashcards[.]js)") && build.includes("3.2.1-p58"));
 });
 
 test("Flashcards auth hydration is awaitable by the main account initializer", () => {
