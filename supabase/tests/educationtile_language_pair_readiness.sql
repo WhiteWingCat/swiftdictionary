@@ -3,11 +3,11 @@
 -- Covers the three supported learning languages and all six directional pairs.
 begin;
 insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,is_sso_user,is_anonymous)
-values('11111111-1111-4111-8111-111111111111','authenticated','authenticated',
+values('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','authenticated','authenticated',
  'u33-phase2-language-pairs@example.invalid',now(),
  '{"provider":"email","providers":["email"]}'::jsonb,'{}'::jsonb,now(),now(),false,false);
 insert into public.user_preferences(user_id,learning_language,translation_language,timezone)
-values('11111111-1111-4111-8111-111111111111','en','zh','Asia/Kuala_Lumpur');
+values('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','en','zh','Asia/Kuala_Lumpur');
 
 insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
@@ -26,7 +26,7 @@ from (values ('en','zh'),('zh','en'),('ms','en'),('en','ms'),('zh','ms'),('ms','
 cross join generate_series(1,30) g(n)
 cross join (values('Q'),('T'),('L'),('B')) types(qt);
 
-select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+select set_config('request.jwt.claim.sub','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',true);
 do $$
 declare pair record; v_payload jsonb; v_overview jsonb; v_id uuid; v_count integer:=0; v_used integer;
 begin

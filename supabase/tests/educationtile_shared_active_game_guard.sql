@@ -2,12 +2,12 @@
 -- All synthetic rows are transaction-scoped and rolled back.
 begin;
 insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,is_sso_user,is_anonymous)
-values('11111111-1111-4111-8111-111111111111','authenticated','authenticated',
+values('ffffffff-ffff-4fff-8fff-ffffffffffff','authenticated','authenticated',
  'u33-phase2-guard@example.invalid',pg_catalog.now(),
  '{"provider":"email","providers":["email"]}'::jsonb,'{}'::jsonb,
  pg_catalog.now(),pg_catalog.now(),false,false);
 insert into public.user_preferences(user_id,learning_language,translation_language,timezone)
-values('11111111-1111-4111-8111-111111111111','en','zh','Asia/Kuala_Lumpur');
+values('ffffffff-ffff-4fff-8fff-ffffffffffff','en','zh','Asia/Kuala_Lumpur');
 insert into private.educationtile_question_bank(
  question_id,revision,learning_language_code,translation_language_code,answer_language_code,
  question_type,difficulty,prompt_learning,source_kind,content_version,status,approved_at,
@@ -20,7 +20,7 @@ select 'u33guard_'||types.qt||'_'||g.n,1,'en','zh','en',types.qt,'beginner',
  case when types.qt='T' then true else null end,
  case when types.qt in ('L','B') then array['answer']::text[] else null end
 from generate_series(1,30) g(n) cross join (values('Q'),('T'),('L'),('B')) types(qt);
-select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+select set_config('request.jwt.claim.sub','ffffffff-ffff-4fff-8fff-ffffffffffff',true);
 do $$
 declare v_payload jsonb; v_educationtile uuid; v_flashcard uuid; v_status text; v_used integer;
 begin
