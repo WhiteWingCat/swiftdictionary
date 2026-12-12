@@ -1,3 +1,5 @@
+begin;
+
 -- U3.7 Phase C, tranche 01: add 30 Malay Daily Topics and 30 Applications.
 -- Additive catalogue registration only. Do not apply to Staging or Production without explicit approval.
 -- Existing sessions, limits, schedules, Discovery rows and inactive catalogue entries are untouched.
@@ -149,3 +151,5 @@ begin
   end if;
 end;
 $$;
+
+commit;
