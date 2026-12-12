@@ -140,33 +140,33 @@
       "difficulty": "beginner",
       "question_type": "knowledge",
       "answer_language_code": "ms",
-      "prompt_learning": "Apakah fungsi perkataan “pukul” dalam frasa “pukul sembilan”?",
-      "prompt_translation": "What does the word “pukul” do in the phrase “pukul sembilan”?",
+      "prompt_learning": "Ayat manakah menyatakan hari dan tarikh dengan jelas?",
+      "prompt_translation": "Which sentence clearly states the day and date?",
       "options": [
         {
           "id": "a",
-          "learning_text": "Menunjukkan waktu pada jam",
-          "translation_text": "Indicates a clock time"
+          "learning_text": "Mesyuarat diadakan pada hari Isnin, 12 Disember.",
+          "translation_text": "The meeting is held on Monday, 12 December."
         },
         {
           "id": "b",
-          "learning_text": "Menunjukkan harga barang",
-          "translation_text": "Indicates an item's price"
+          "learning_text": "Mesyuarat itu sangat penting.",
+          "translation_text": "The meeting is very important."
         },
         {
           "id": "c",
-          "learning_text": "Menunjukkan bilangan orang",
-          "translation_text": "Indicates the number of people"
+          "learning_text": "Mesyuarat itu di dalam bilik.",
+          "translation_text": "The meeting is in the room."
         },
         {
           "id": "d",
-          "learning_text": "Menunjukkan arah perjalanan",
-          "translation_text": "Indicates a travel direction"
+          "learning_text": "Mesyuarat itu berlangsung dengan cepat.",
+          "translation_text": "The meeting took place quickly."
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "“Pukul” digunakan sebelum angka untuk menyatakan waktu pada jam.",
-      "explanation_translation": "“Pukul” is used before a number to state a clock time.",
+      "explanation_learning": "Hari dan tarikh dinyatakan secara khusus supaya masa acara tidak mengelirukan.",
+      "explanation_translation": "A specific weekday and date make the event time clear.",
       "learning_objective_id": "u37-weekday-date-use",
       "release_approved": false
     },
@@ -452,33 +452,33 @@
       "difficulty": "beginner",
       "question_type": "knowledge",
       "answer_language_code": "ms",
-      "prompt_learning": "Maklumat manakah paling membantu ketika menetapkan janji temu?",
-      "prompt_translation": "Which information is most helpful when arranging an appointment?",
+      "prompt_learning": "Maklumat manakah paling membantu untuk menerangkan sebab janji temu di klinik?",
+      "prompt_translation": "Which information is most helpful for explaining the reason for a clinic appointment?",
       "options": [
         {
           "id": "a",
-          "learning_text": "Tarikh dan masa yang dikehendaki",
-          "translation_text": "The preferred date and time"
+          "learning_text": "Saya mengalami sakit kepala sejak semalam.",
+          "translation_text": "I have had a headache since yesterday."
         },
         {
           "id": "b",
-          "learning_text": "Warna kasut",
-          "translation_text": "The colour of shoes"
+          "learning_text": "Warna kasut saya biru.",
+          "translation_text": "My shoes are blue."
         },
         {
           "id": "c",
-          "learning_text": "Nama filem kegemaran",
-          "translation_text": "Favourite film title"
+          "learning_text": "Saya suka menonton filem.",
+          "translation_text": "I like watching films."
         },
         {
           "id": "d",
-          "learning_text": "Bilangan tingkap di rumah",
-          "translation_text": "Number of windows at home"
+          "learning_text": "Rumah saya mempunyai dua tingkap.",
+          "translation_text": "My house has two windows."
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "Tarikh dan masa membantu pihak klinik menetapkan slot yang sesuai.",
-      "explanation_translation": "The date and time help the clinic arrange a suitable slot.",
+      "explanation_learning": "Gejala dan tempohnya membantu petugas memahami keperluan janji temu.",
+      "explanation_translation": "The symptom and its duration help staff understand the appointment need.",
       "learning_objective_id": "u37-health-need-description",
       "release_approved": false
     },
@@ -725,33 +725,33 @@
       "difficulty": "beginner",
       "question_type": "knowledge",
       "answer_language_code": "ms",
-      "prompt_learning": "Apakah maksud arahan “belok kiri”?",
-      "prompt_translation": "What does the instruction “belok kiri” mean?",
+      "prompt_learning": "Perkataan manakah merujuk kepada jenis pengangkutan?",
+      "prompt_translation": "Which word refers to a mode of transport?",
       "options": [
         {
           "id": "a",
-          "learning_text": "Pusing ke arah kiri",
-          "translation_text": "Turn left"
+          "learning_text": "Bas",
+          "translation_text": "Bus"
         },
         {
           "id": "b",
-          "learning_text": "Pusing ke arah kanan",
-          "translation_text": "Turn right"
+          "learning_text": "Simpang",
+          "translation_text": "Junction"
         },
         {
           "id": "c",
-          "learning_text": "Berjalan terus",
-          "translation_text": "Go straight"
+          "learning_text": "Jambatan",
+          "translation_text": "Bridge"
         },
         {
           "id": "d",
-          "learning_text": "Berhenti di sini",
-          "translation_text": "Stop here"
+          "learning_text": "Lorong",
+          "translation_text": "Lane"
         }
       ],
       "correct_option_id": "a",
-      "explanation_learning": "“Kiri” bermaksud arah kiri, jadi “belok kiri” ialah arahan menukar arah ke kiri.",
-      "explanation_translation": "“Kiri” means left, so “belok kiri” instructs someone to turn left.",
+      "explanation_learning": "Bas ialah jenis pengangkutan; simpang, jambatan dan lorong merujuk kepada tempat atau laluan.",
+      "explanation_translation": "A bus is a mode of transport; the other words refer to places or routes.",
       "learning_objective_id": "u37-transport-mode",
       "release_approved": false
     },
@@ -2296,9 +2296,7 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "langsung",
-      "accepted_alternatives": [
-        "secara langsung"
-      ],
+      "accepted_alternatives": [],
       "explanation_learning": "Cakap pindah menyampaikan maksud penutur tanpa memetik kata-kata asal secara langsung.",
       "explanation_translation": "Reported speech conveys the speaker's meaning without quoting the original words directly.",
       "learning_objective_id": "u37-reported-speech-shifts",
