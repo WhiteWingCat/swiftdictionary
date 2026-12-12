@@ -1,3 +1,12 @@
+## 2026-12-12 — U3.6 English word-family audit and expansion batch 07 (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `819c846c0ac97dc0df75f0675dec308a4d5c8797`.
+- Further full-catalogue sweep extended three existing families with three additional searchable headwords: appliance in Apply, management in Manage and simplification in Simple. Word Family now contains **219 families / 609 distinct member words**; the English Dictionary remains at 2,414 searchable headwords.
+- Updated `data/english-word-families-u3-6.js`, Dictionary detail cache (`wf29`) and focused tests. Structural check: 219 unique family IDs / 609 unique member words, no duplicate IDs or member words. The test floor is 219 / 609 and asserts all three extensions.
+- Exact-head Games content validation [#48947906040](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48947906040) was in progress at archive creation. Do not claim focused tests or targeted Chromium regression passed until the workflow completes.
+- No Supabase Staging/Production writes or migrations, PR, main merge, Pages preview/deployment or Production release.
+- Archive: [U3.6 English word-family audit and expansion batch 07](conversation-archive/2026-12-12-u3-6-english-word-family-audit-expansion-batch-07.md).
+
 ## 2026-12-12 — U3.6 English word-family audit and expansion batch 06 (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head: `430420ee4efdf561b4be75478e2b6566462b1f18`.
