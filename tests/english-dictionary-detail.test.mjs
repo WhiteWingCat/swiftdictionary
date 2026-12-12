@@ -31,6 +31,8 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("stop")[2][1],"stopped");
   assert.equal(detail.verbForms("stop")[4][1],"stopping");
   assert.equal(detail.verbForms("plan")[4][1],"planning");
+  assert.equal(detail.verbForms("program")[2][1],"programmed");
+  assert.equal(detail.verbForms("program")[4][1],"programming");
   assert.equal(detail.verbForms("panic")[2][1],"panicked");
   assert.equal(detail.verbForms("panic")[4][1],"panicking");
   assert.equal(detail.verbForms("arc")[2][1],"arced");
