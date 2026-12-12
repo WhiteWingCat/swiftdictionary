@@ -176,7 +176,7 @@ test("Malay word-family groups distinguish roots, derivation and semantic functi
 
 test("U3.7 family source is loaded only with the Malay Dictionary package",()=>{
   const loader=read("js/core/content-loader.js");
-  assert.match(loader,/data\/malay-word-families-u3-7\.js\?v=3\.7\.0-wf3/);
+  assert.match(loader,/data\/malay-word-families-u3-7\.js\?v=3\.7\.0-wf4/);
   assert.match(loader,/js\/languages\/malay-dictionary-detail\.js\?v=3\.7\.0-wf2/);
 });
 
