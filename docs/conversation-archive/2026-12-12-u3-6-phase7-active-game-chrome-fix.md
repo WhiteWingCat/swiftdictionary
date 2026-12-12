@@ -48,3 +48,23 @@ Once the latest affected regressions pass, Phase 7 owner bug acceptance can be c
 - Cloudflare build-routing guard [#48960281535](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48960281535) passed. Quiz frontend/static validation has passed in the latest run; the exact-head local Auth/RPC browser job, Games/Flashcards Chromium regression and U3.6 Flashcards browser regression are still running at this checkpoint.
 - Draft PR [#50](https://github.com/WhiteWingCat/swiftdictionary/pull/50) was opened for review preparation only. It remains a draft; no merge, Production migration or deployment is authorized/performed.
 - Latest application branch head: `cbfcf1ca90103049850d536270f75d6476644540`. Phase 7 remains open until the latest affected browser regressions complete successfully.
+
+
+## Final affected-regression result — Phase 7 closed (2026-12-12)
+
+Latest application head: `cbfcf1ca90103049850d536270f75d6476644540`.
+
+Passing checks on that exact head:
+- [U3.5 Phase 5 Flashcards and EducationTile Content #48960281600](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48960281600) — passed, including Chromium Games hub/EducationTile and Flashcards/Recall browser regressions. The updated account-isolation test successfully signs out through the mock auth API while the account menu is hidden, verifies header restoration, and verifies the owner's game session can be resumed.
+- [U3.6 English Games content validation #48960281603](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48960281603) — passed, including focused English content tests and Flashcards browser regression.
+- [Quiz database foundation #48960281580](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48960281580) — passed, including authenticated Chromium Quiz runtime, signed-out Flashcards/Preferences, Lessons allowance and Chinese Dictionary/course-switching regressions.
+- [Cloudflare build routing guard #48960281535](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48960281535) — passed.
+- [ACL drift regression #48960025140](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48960025140) — passed after the cache-contract update.
+
+Phase 7 Staging bug acceptance is now complete. Both requested behaviours are implemented and the affected UI/runtime regressions pass. No further Staging preview was produced.
+
+## Separate release-readiness blocker
+
+The broader [U2.9 English dictionary QA workflow #48959944988](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48959944988), on earlier head `ea25fd8`, failed its category/translation audit because `scripts/dictionary/validate-english-phase3.mjs` reported: `index.html does not load the versioned language content loader.` The dictionary baseline and U3.6 translation checks in that job passed before the final loader assertion failed. This is outside the active-game chrome change and was not modified under the owner's scope instruction; language/content review remains deferred until after Production release. Keep PR #50 as draft until this separate gate and the remaining Phase 8 release checklist are resolved.
+
+PR [#50](https://github.com/WhiteWingCat/swiftdictionary/pull/50) remains a draft review-preparation checkpoint. No Production migration, README/What's New release update, main merge or deployment was performed. Those remain part of Phase 8 and require the appropriate owner approval. No language-accuracy review was performed.
