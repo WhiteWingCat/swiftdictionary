@@ -142,6 +142,7 @@ This owner-requested polish checkpoint follows Phase 6 integration and precedes 
 - Do not rerun Lessons, Quiz, Flashcards, EducationTile, authentication, database or full-application suites unless a changed shared dependency or contract creates a real impact.
 - Keep Word Family and Word Forms linguistically distinct; `-ing` is a non-finite verb form used as a present participle or gerund, not a future tense. Do not place it under future-tense forms.
 - Retain AI-assisted content status accurately; do not claim independent native-speaker certification.
+- Localize Word Family morpheme terminology in the selected Chinese/Malay support language while preserving English affix notation; verify support-language switching in the focused Dictionary detail browser regression.
 - No Staging preview, database operation/migration, main merge or Production deployment during polishing without the applicable owner approval.
 
 **Exit gate:** finish identified polish items, pass exact-head focused regression for each changed area, record unresolved language-review items and residual risks, then prepare Phase 7 Staging acceptance.
