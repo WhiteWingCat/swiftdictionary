@@ -202,8 +202,9 @@
     const irregular=IRREGULAR[head]||{},variants=SPELLING_VARIANTS[head]||{};
     const join=form=>[prefix,form,tail].filter(Boolean).join(" ");
     const third=join(irregular.third||regularThird(head));
-    const past=join(irregular.past||variants.past||regularPast(head));
-    const participle=join(irregular.participle||variants.participle||past.split(" ")[0]);
+    const pastHead=irregular.past||variants.past||regularPast(head);
+    const past=join(pastHead);
+    const participle=join(irregular.participle||variants.participle||pastHead);
     const ing=join(irregular.ing||variants.ing||regularIng(head));
     const labels=FORM_LABELS[language]||FORM_LABELS.en;
     return [[labels[0],base],[labels[1],third],[labels[2],past],[labels[3],participle],[labels[4],ing]];
