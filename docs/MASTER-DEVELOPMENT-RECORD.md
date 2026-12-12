@@ -1,4 +1,15 @@
-## 2026-12-12 — U3.6 English word-family audit and expansion batch 02 (LATEST)
+## 2026-12-12 — U3.6 English word-family audit and expansion batch 03 (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `bc4fd56e2c25d1d8c6d288b4a5a0984ed1741e9a`.
+- Continued the complete 2,414-headword English dictionary audit for valid but uncategorised derivational relationships. Added **25 curated families / 53 family-member links**; Word Family now contains **187 families / 533 distinct member words**. Dictionary remains at 2,414 searchable headwords.
+- New coverage includes archive/archival, exact/exactly, operational/operationalize, real/realise/realize (UK/US spelling variants), conclude/conclusion, distribute/distribution, interpret/interpretation, observe/observation, sensitive/sensitivity, specific/specificity, state/statement, substitute/substitution, survive/survival/survivor, compare/comparable, announce/announcement, invite/invitation, remind/reminder, cooperate/cooperation, negotiate/negotiation, examine/examination, search/research/researcher, prior/priority, expert/expertise, turn/return and view/review.
+- Candidate filtering rejected superficial spelling matches. Two initially proposed roots (present and represent) were removed because they are not searchable headwords; verified prior/priority and expert/expertise families replaced them. All 533 family members resolve to searchable dictionary headwords or complete family detail records; no duplicate IDs or member words.
+- Updated Dictionary detail asset cache to `wf21` and raised focused test floors to 187 families / 533 distinct words.
+- Exact-head Games workflow [#48944807193](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48944807193): syntax checks, content validators and focused U3.6 tests passed; Flashcards/Dictionary Chromium regression was still running at this checkpoint. Earlier failed attempts caught and corrected a missing catalogue separator and non-searchable family roots; see archive for the full correction trail.
+- No Staging/Production Supabase writes or migrations, PR, main merge, Pages deployment or Production release.
+- Archive: [U3.6 English word-family audit and expansion batch 03](conversation-archive/2026-12-12-u3-6-english-word-family-audit-expansion-batch-03.md).
+
+## 2026-12-12 — U3.6 English word-family audit and expansion batch 02
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head: `121a480ea6b73dd9be9546e55edf4c3e198de3da`.
 - Audited the complete 2,414-headword searchable English dictionary (810 baseline + 506 legacy expansion + 17 U3.6 tranches) for valid but uncategorised derivational relationships and incomplete existing families.
