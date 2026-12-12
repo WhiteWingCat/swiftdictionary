@@ -157,7 +157,7 @@
   function verbForms(word,courseCode="en"){
     const base=String(word||"").trim().toLowerCase();
     if(!base || courseCode!=="en")return null;
-    const tokens=base.split(/\\s+/),head=tokens.shift(),tail=tokens.join(" ");
+    const tokens=base.split(/\s+/),head=tokens.shift(),tail=tokens.join(" ");
     const irregular=IRREGULAR[head]||{};
     const variants=SPELLING_VARIANTS[head]||{};
     const join=form=>[form,tail].filter(Boolean).join(" ");
