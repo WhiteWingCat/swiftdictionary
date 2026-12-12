@@ -2418,5 +2418,128 @@ window.SWIFT_ENGLISH_U36_BATCH_17 = [
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     }
+  },
+  {
+    "id": "u36.en.dictionary.pleasantly",
+    "word": "pleasantly",
+    "part": "adverb",
+    "phonetic": "/ˈplezəntli/",
+    "definition": "in a friendly, enjoyable or agreeable way",
+    "definitionZh": "愉快地；友好地",
+    "examples": [
+      "She was pleasantly surprised by the result.",
+      "The staff spoke pleasantly to every visitor."
+    ],
+    "examplesZh": [
+      "结果让她感到惊喜。",
+      "工作人员友好地与每位访客交谈。"
+    ],
+    "tip": "Notice how pleasantly connects with other words in its word family.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 17",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.harm",
+    "word": "harm",
+    "part": "noun",
+    "phonetic": "/hɑːrm/",
+    "definition": "physical injury or damage, or another negative effect",
+    "definitionZh": "伤害；损害；危害",
+    "examples": [
+      "The policy aims to prevent harm to children.",
+      "The chemical can cause harm if handled incorrectly."
+    ],
+    "examplesZh": [
+      "这项政策旨在防止儿童受到伤害。",
+      "如果处理不当，这种化学品可能造成伤害。"
+    ],
+    "tip": "Notice how harm connects with other words in its word family.",
+    "course": "en",
+    "categories": [
+      "Everyday Terms"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 17",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.respect",
+    "word": "respect",
+    "part": "noun",
+    "phonetic": "/rɪˈspekt/",
+    "definition": "a feeling of admiration or consideration for someone or something",
+    "definitionZh": "尊重；敬意",
+    "examples": [
+      "Show respect for other people's opinions.",
+      "The students have great respect for their teacher."
+    ],
+    "examplesZh": [
+      "要尊重他人的意见。",
+      "学生们非常尊敬他们的老师。"
+    ],
+    "tip": "Notice how respect connects with other words in its word family.",
+    "course": "en",
+    "categories": [
+      "People & Relationships"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 17",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
   }
 ];
