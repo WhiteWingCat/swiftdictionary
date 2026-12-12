@@ -45,6 +45,7 @@ on:
       - "data/english-word-families-u3-6.js"
       - "data/english-dictionary-detail.css"
       - "tests/english-dictionary-detail.test.mjs"
+      - "tests/feature-loader-order.test.mjs"
       - "tests/browser/u2-9-0-english-expansion.spec.js"
       - "index.html"
       - "playwright.config.js"
