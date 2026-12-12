@@ -119,7 +119,7 @@ test("U3.7 fixes legacy Malay Daily Learning duplication, localization and catal
     assert.ok(question.options.every(option=>option.ms&&option.en&&option.zh),id+" options must be localized");
   }
   const dailyPlan=data.applications.find(item=>item.id==="ms-application-daily-plan-02").questions[0];
-  assert.deepEqual(dailyPlan.options.map(option=>option.en),["After that","Even so","On the contrary","In conclusion"]);
+  assert.equal(Array.from(dailyPlan.options,option=>option.en).join("|"),"After that|Even so|On the contrary|In conclusion");
 });
 
 test("U3.7 Malay Daily Learning tranche 01 catalogue migration is additive and matches the source",()=>{
