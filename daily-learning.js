@@ -912,6 +912,7 @@
     const sequence = ++loadSequence;
     const status = byId("dailyLearningStatus");
     const grid = byId("dailyActivityGrid");
+    if(grid)grid.dataset.dailyLearningReady="false";
     if (!supabaseClient || !currentUser) {
       preferences = Object.fromEntries(preferenceKeys.map(key => [key, true]));
       clearDailyResetTimer();
@@ -1207,6 +1208,7 @@
       const entry=contentByKey.get(button.dataset.startDaily+"|"+button.dataset.contentId)||null;
       startDailyActivity(button.dataset.startDaily,button.dataset.discoveryIndex===undefined?0:Number(button.dataset.discoveryIndex),entry?.content||null,button,entry?.session||null);
     }));
+    grid.dataset.dailyLearningReady="true";
   }
   async function startDailyActivity(activityType, discoveryIndex=0, contentOverride=null, buttonElement=null, sessionOverride=null) {
     if (!currentUser || !supabaseClient) return;
@@ -1580,6 +1582,8 @@
       const message = String(error.message || "");
       const needsServerUpdate = /PGRST202|PGRST204|PGRST205|42703|42P01|does not exist|schema cache/i.test(message);
       console.error("SwiftDictionary Daily Learning initialisation failed:",error);
+      const failedGrid=byId("dailyActivityGrid");
+      if(failedGrid)failedGrid.dataset.dailyLearningReady="false";
       byId("dailyLearningStatus").textContent = needsServerUpdate
         ? "Daily Learning is temporarily unavailable because the matching server database update has not been applied yet. No activity allowance has been consumed."
         : "Daily Learning could not load: " + (message || "an unexpected error occurred") + ". Please refresh and try again.";
