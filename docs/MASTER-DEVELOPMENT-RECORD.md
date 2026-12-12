@@ -1,3 +1,15 @@
+## 2026-12-12 — U3.6 Phase 6.5 Word Forms clarity and focused polish (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact head `d4f4d5aa9c8c5306f2bf767550bca3880e2018b8`.
+- Owner requested polishing with regression limited to directly affected areas under MDR rules 15–16.
+- Improved English Dictionary Word Forms with a localized explanation of the `-ing` form (present participle / gerund; not independently future time) in English, Simplified Chinese and Malaysian Malay. The note appears for verb form sets, updates with the selected translation language, is hidden for noun-only forms, and wraps on mobile. Localized Malay “Past participle” to `Partisipel lampau`.
+- Updated `index.html` (build revision `u3.6-dictionary-p9`), `js/languages/english-dictionary-detail.js` (CSS cache `wf10`), `js/core/content-loader.js` (detail JS cache `wf12`) and `data/english-dictionary-detail.css`. Added focused Node and Chromium tests plus dedicated workflow `.github/workflows/u3-6-english-dictionary-detail-validation.yml`.
+- Exact-head focused validation [#48950169424](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950169424) passed syntax, Node tests, Chromium setup and the focused English Dictionary detail browser regression. Browser checks cover en/zh/ms note text, translation refresh, Malay form label, mobile bounds and noun-only hiding.
+- Earlier browser failures were investigated and corrected: [#48949976489](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48949976489) found the note element missing; [#48950038196](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950038196) found it remained hidden due to the initial detection expression. Later focused runs passed. Broader dictionary workflow [#48950108803](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48950108803) failed during Chromium installation after content/Node validation passed (infrastructure/setup issue).
+- Broad path-triggered Dictionary/Lessons/Daily Learning and Games workflows were also launched due shared file path filters; they are not used as the required proof for this modal-only change. Disposable local Quiz DB foundation run [#48949961962](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48949961962) completed successfully after an over-broad shared-loader path trigger; no connected Staging/Production DB access or writes occurred.
+- No PR, Staging preview, Supabase migration/write, main merge, Pages deployment or Production change. No full-app regression or native-speaker certification is claimed. AI-assisted English content remains pending independent review.
+- Detailed archive: [U3.6 Phase 6.5 Word Forms clarity and focused polish](conversation-archive/2026-12-12-u3-6-phase6-5-word-forms-polish.md).
+
 ## 2026-12-12 — U3.6 English word-family final large batch (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact implementation/test head: `d5408bd52e102ad0dcefcdf79c0a4dc06d46534d`.
