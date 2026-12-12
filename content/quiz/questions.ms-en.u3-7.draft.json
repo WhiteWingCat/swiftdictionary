@@ -3735,12 +3735,13 @@
       "prompt_translation": "Writing register and structure should be adapted to the genre and {{blank}}.",
       "options": null,
       "correct_option_id": null,
-      "expected_answer": "khalayak",
+      "expected_answer": "pembaca",
       "accepted_alternatives": [
+        "khalayak",
         "audiens"
       ],
-      "explanation_learning": "Genre dan khalayak menentukan bentuk serta nada penulisan yang sesuai.",
-      "explanation_translation": "Genre and audience determine the appropriate form and tone of writing.",
+      "explanation_learning": "Genre dan pembaca sasaran menentukan bentuk serta nada penulisan yang sesuai.",
+      "explanation_translation": "Genre and intended readers determine the appropriate form and tone of writing.",
       "learning_objective_id": "u37-audience-purpose-adaptation",
       "release_approved": false
     }
