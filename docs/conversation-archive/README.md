@@ -1,3 +1,8 @@
+## 2026-12-12 — MDR v2 consolidation and contradiction audit
+
+- [MDR v2 consolidation and contradiction audit](2026-12-12-mdr-v2-consolidation-audit.md) — records the legacy MDR duplication/stale checkpoint findings, the new concise canonical MDR v2, preserved migration/deployment follow-ups, and the finalized U3.7 sequence.
+- **Canonical current MDR:** [MASTER-DEVELOPMENT-RECORD-v2.md](../MASTER-DEVELOPMENT-RECORD-v2.md). The original `MASTER-DEVELOPMENT-RECORD.md` is retained as a superseded historical evidence archive.
+
 ## 2026-12-12 — SwiftDictionary roadmap revision
 
 
