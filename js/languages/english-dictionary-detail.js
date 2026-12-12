@@ -1,8 +1,8 @@
 /* U3.6 English Dictionary detail enrichment: verb morphology and curated word families. */
 (() => {
   "use strict";
-  const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf7";
-  const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf7";
+  const familyDataUrl = "data/english-word-families-u3-6.js?v=3.6.0-wf9";
+  const styleUrl = "data/english-dictionary-detail.css?v=3.6.0-wf9";
   let familyDataPromise = null;
   let stylePromise = null;
 
@@ -193,36 +193,54 @@
     const base=String(word||"").trim().toLowerCase();
     if(!base || courseCode!=="en")return null;
     const tokens=base.split(/\s+/),head=tokens.shift(),tail=tokens.join(" ");
-    const irregular=IRREGULAR[head]||{};
-    const variants=SPELLING_VARIANTS[head]||{};
+    const irregular=IRREGULAR[head]||{},variants=SPELLING_VARIANTS[head]||{};
     const join=form=>[form,tail].filter(Boolean).join(" ");
     const third=join(irregular.third||regularThird(head));
     const past=join(irregular.past||variants.past||regularPast(head));
     const participle=join(irregular.participle||variants.participle||past.split(" ")[0]);
     const ing=join(irregular.ing||variants.ing||regularIng(head));
     const labels=FORM_LABELS[language]||FORM_LABELS.en;
-    const forms=[
-      [labels[0],base],
-      [labels[1],third],
-      [labels[2],past],
-      [labels[3],participle],
-      [labels[4],ing]
-    ];
-    if(!STATIVE_VERBS.has(head)){
-      forms.push([labels[5],"am/is/are "+ing]);
-      forms.push([labels[6],"was/were "+ing]);
-    }
-    forms.push([labels[7],"will "+base]);
-    if(!STATIVE_VERBS.has(head))forms.push([labels[8],"will be "+ing]);
-    return forms;
+    return [[labels[0],base],[labels[1],third],[labels[2],past],[labels[3],participle],[labels[4],ing]];
   }
-
-  const FORM_LABELS = Object.freeze({
-    en:["Base form","Third-person singular","Past simple","Past participle","Present participle / gerund","Present continuous construction","Past continuous construction","Future simple construction","Future continuous construction"],
-    zh:["动词原形","第三人称单数","一般过去时","过去分词","现在分词 / 动名词","现在进行时结构","过去进行时结构","一般将来时结构","将来进行时结构"],
-    ms:["Kata dasar","Orang ketiga tunggal","Past simple","Past participle","Present participle / gerund","Binaan present continuous","Binaan past continuous","Binaan future simple","Binaan future continuous"]
+  const IRREGULAR_NOUNS=Object.freeze({
+    child:"children",person:"people",man:"men",woman:"women",mouse:"mice",louse:"lice",foot:"feet",tooth:"teeth",goose:"geese",ox:"oxen",
+    analysis:"analyses",basis:"bases",crisis:"crises",diagnosis:"diagnoses",hypothesis:"hypotheses",oasis:"oases",parenthesis:"parentheses",synopsis:"synopses",thesis:"theses",
+    phenomenon:"phenomena",criterion:"criteria",datum:"data",medium:"media",memorandum:"memoranda",curriculum:"curricula",bacterium:"bacteria",
+    index:"indexes / indices",appendix:"appendixes / appendices",matrix:"matrices",vertex:"vertices",axis:"axes",fungus:"funguses / fungi",cactus:"cactuses / cacti",
+    nucleus:"nuclei",radius:"radii",stimulus:"stimuli",syllabus:"syllabuses / syllabi",
+    leaf:"leaves",knife:"knives",life:"lives",wife:"wives",wolf:"wolves",shelf:"shelves",loaf:"loaves",half:"halves",calf:"calves",elf:"elves",self:"selves",thief:"thieves",scarf:"scarves / scarfs",hoof:"hooves / hoofs",sheaf:"sheaves"
   });
-  const STATIVE_VERBS = new Set(["be","believe","belong","consist","contain","depend","deserve","doubt","hate","hear","know","like","love","matter","mean","need","own","prefer","realize","recognize","remember","resemble","seem","suppose","understand","want","wish"]);
+  const INVARIANT_NOUNS=new Set(["sheep","deer","fish","species","series","aircraft","offspring","means","salmon","trout"]);
+  const UNCOUNTABLE_NOUNS=new Set(["advice","information","knowledge","equipment","furniture","research","traffic","luggage","money","news","progress","work","software","water","milk","rice","sugar","music","homework","evidence","assistance","awareness","courage","honesty","safety","weather","bread","coffee","tea","meat","feedback","damage","education","employment","machinery","stationery","accommodation","baggage","scenery","jewellery","jewelry","pollution","health","fun","patience","permission","behaviour","behavior"]);
+  const F_TO_VES=new Set(["leaf","knife","life","wife","wolf","shelf","loaf","half","calf","elf","self","thief","scarf","hoof","sheaf"]);
+  const O_TO_OES=new Set(["potato","tomato","hero","echo","torpedo","veto"]);
+  function regularPlural(base){
+    if(/[^aeiou]y$/i.test(base))return base.slice(0,-1)+"ies";
+    if(/(?:s|x|z|ch|sh)$/i.test(base))return base+"es";
+    if(F_TO_VES.has(base))return base.slice(0,-1)+"ves";
+    if(base.endsWith("fe")&&F_TO_VES.has(base.slice(0,-2)+"f"))return base.slice(0,-2)+"ves";
+    if(O_TO_OES.has(base))return base+"es";
+    return base+"s";
+  }
+  function nounForms(word,courseCode="en",language="en"){
+    const base=String(word||"").trim().toLowerCase();
+    if(!base||courseCode!=="en"||UNCOUNTABLE_NOUNS.has(base))return null;
+    const plural=INVARIANT_NOUNS.has(base)?base:(IRREGULAR_NOUNS[base]||regularPlural(base));
+    const labels=NOUN_FORM_LABELS[language]||NOUN_FORM_LABELS.en;
+    return [[labels[0],base],[labels[1],plural]];
+  }
+  function wordForms(word,part,courseCode="en",language="en"){
+    const p=String(part||"").toLowerCase();
+    if(/\bverb\b/.test(p))return verbForms(word,courseCode,language);
+    if(/\bnoun\b/.test(p))return nounForms(word,courseCode,language);
+    return null;
+  }
+  const FORM_LABELS=Object.freeze({
+    en:["Base form","Third-person singular","Past tense","Past participle","-ing form"],
+    zh:["基本形式","第三人称单数","过去式","过去分词","-ing 形式"],
+    ms:["Kata dasar","Orang ketiga tunggal","Bentuk lampau","Past participle","Bentuk -ing"]
+  });
+  const NOUN_FORM_LABELS=Object.freeze({en:["Singular","Plural"],zh:["单数","复数"],ms:["Tunggal","Jamak"]});
   const RELATION_LABELS = Object.freeze({
     en:{base:"Base word",negative:"Negative form",opposite:"Opposite / reversal",noun:"Noun",adjective:"Adjective",adverb:"Adverb",verb:"Verb"},
     zh:{base:"基本词",negative:"否定形式",opposite:"相反或逆向形式",noun:"名词",adjective:"形容词",adverb:"副词",verb:"动词"},
@@ -288,7 +306,6 @@
     for(const family of families){
       const group=document.createElement("section");group.className="english-word-family-group";
       const heading=document.createElement("h4");heading.className="english-word-family-heading";heading.textContent=family.title||"Word family";group.appendChild(heading);
-      if(family.description){const description=document.createElement("p");description.className="english-word-family-description";description.textContent=family.description;group.appendChild(description);}
       const list=document.createElement("div");list.className="english-word-family-members";
       for(const member of family.members){
         const entry=member.entry,button=document.createElement("button");
@@ -315,5 +332,5 @@
     section.querySelector("h3").textContent=translationLanguage==="zh"?"Word Family · 词族":translationLanguage==="ms"?"Word Family · Keluarga Kata":"Word Family";
     renderFamilies(host,section,item,entries,translationLanguage,onSelectWord);
   }
-  window.SwiftEnglishDictionaryDetail=Object.freeze({verbForms,render,renderFamilies});
+  window.SwiftEnglishDictionaryDetail=Object.freeze({verbForms,nounForms,wordForms,render,renderFamilies});
 })();
