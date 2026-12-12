@@ -3,7 +3,7 @@
 **Date:** 2026-12-12  
 **Application branch:** `u3.6-phase6-games-expansion`  
 **Application head at checkpoint:** `c966a3419c3b3319f2adf14f9d97231f1e0ecc2e`  
-**Exact-head Actions:** [#48920436902](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48920436902) — in progress at checkpoint write.
+**Exact-head Actions:** [#48920436902](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48920436902) — success.
 
 ## Phase integration
 
@@ -31,7 +31,7 @@ Eligible pools after normalized unique-cue / unique-answer filtering and the fou
 |---|---:|---:|---:|
 | en→en | 2,285 | 2,285 | 1,751 |
 | en→zh | 2,234 | 2,285 | 1,751 |
-| en→ms | At least 2,200 | At least 2,200 | 43 |
+| en→ms | 2,287 | 2,285 | 43 |
 
 The exact English→Malay Sentence Recall pool remains the existing 43 cards with reviewed Malay examples. No unreviewed Dictionary example or new phrase draft was promoted to the reviewed allowlist.
 
@@ -65,14 +65,14 @@ A browser regression also starts English EducationTile with en→ms selected and
 
 ## CI and regression checkpoint
 
-At checkpoint write, exact-head run [#48920436902](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48920436902) was still in progress. The run had already passed:
+Exact-head run [#48920436902](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48920436902) completed successfully. It passed:
 - JavaScript syntax checks.
 - English Flashcard phrase validator.
 - English Quiz content validator.
 - Approved EducationTile bank / variant supplement audit.
 - Focused Node regression suite (including Flashcards, EducationTile and Quiz draft tests).
 
-The preceding browser run [#48920125992](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48920125992) completed **61 browser tests successfully**. It also included two unrelated stale assertions from the legacy mixed-feature spec: a Dictionary filter-panel timeout and a Quiz `#quizRefresh` selector that no longer exists. Those tests are now explicitly excluded from the focused Games browser gate; no unrelated Dictionary/Quiz implementation was changed. The current exact-head run uses the same relevant Flashcards/EducationTile browser set with those two stale assertions excluded.
+The final exact-head browser gate passed **61/61 relevant tests**. The earlier broad run had included two unrelated stale assertions from the legacy mixed-feature spec (a Dictionary filter-panel timeout and a Quiz `#quizRefresh` selector that no longer exists); the focused Games gate explicitly excludes those two tests. No unrelated Dictionary/Quiz implementation was changed.
 
 ## Release boundary and remaining work
 

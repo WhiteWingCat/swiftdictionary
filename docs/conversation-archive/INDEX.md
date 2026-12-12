@@ -143,7 +143,7 @@
 
 This index lists the most recent development-session records. The Master Development Record remains the source of truth for standing rules and current project status.
 
-- [U3.6 Games English expansion — Flashcards and EducationTile batch 02](2026-12-12-u3-6-games-expansion-batch-02.md) — integrates Dictionary and Quiz phases into the Games test branch, exposes all 2,270 English headwords to Flashcards, corrects multilingual phrase drafts, expands UK/US EducationTile variants to 24 per pair, and records exact-head CI #48920436902 (browser pending at checkpoint).
+- [U3.6 Games English expansion — Flashcards and EducationTile batch 02](2026-12-12-u3-6-games-expansion-batch-02.md) — integrates Dictionary and Quiz phases into the Games test branch, exposes all 2,270 English headwords to Flashcards, corrects multilingual phrase drafts, expands UK/US EducationTile variants to 24 per pair, and records successful exact-head CI #48920436902 (47 Node tests and 61 browser tests passed).
 
 ## 2026-12-05
 
