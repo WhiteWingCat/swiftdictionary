@@ -7,6 +7,10 @@ on:
     paths:
       - ".github/workflows/u3-6-games-content-validation.yml"
       - "content/flashcards/english-phrases-u3-6.draft.json"
+      - "content/quiz/**"
+      - "scripts/quiz/validate-english-u3-6-expansion.mjs"
+      - "tests/quiz/english-u3-6-expansion.test.mjs"
+      - "supabase/migrations/20261211090906_u36_add_malay_translation_question_type.sql"
       - "content/educationtile/phase6/**"
       - "scripts/flashcards/validate-english-u3-6-phrases.mjs"
       - "scripts/educationtile/audit-english-u3-6.mjs"
@@ -40,6 +44,10 @@ on:
       - "js/core/dictionary-translation-overlay.js"
       - ".github/workflows/u3-6-games-content-validation.yml"
       - "content/flashcards/english-phrases-u3-6.draft.json"
+      - "content/quiz/**"
+      - "scripts/quiz/validate-english-u3-6-expansion.mjs"
+      - "tests/quiz/english-u3-6-expansion.test.mjs"
+      - "supabase/migrations/20261211090906_u36_add_malay_translation_question_type.sql"
       - "content/educationtile/phase6/**"
       - "scripts/flashcards/validate-english-u3-6-phrases.mjs"
       - "scripts/educationtile/audit-english-u3-6.mjs"
@@ -69,12 +77,15 @@ jobs:
           node --check games.js
           node --check scripts/flashcards/validate-english-u3-6-phrases.mjs
           node --check scripts/educationtile/audit-english-u3-6.mjs
+          node --check scripts/quiz/validate-english-u3-6-expansion.mjs
       - name: Validate English Flashcard phrase drafts
         run: node scripts/flashcards/validate-english-u3-6-phrases.mjs
+      - name: Validate completed U3.6 English Quiz drafts
+        run: node scripts/quiz/validate-english-u3-6-expansion.mjs
       - name: Audit approved English EducationTile banks and variant drafts
         run: node scripts/educationtile/audit-english-u3-6.mjs
       - name: Run focused U3.6 Games content tests
-        run: node --test tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/educationtile-english-no-repeat-contract.test.mjs
+        run: node --test tests/flashcards-english-u3-6.test.mjs tests/flashcards-english-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/flashcards-chinese-mode-coverage.test.mjs tests/educationtile-english-u3-6.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/educationtile-english-no-repeat-contract.test.mjs tests/quiz/english-u3-6-expansion.test.mjs
       - name: Install Playwright test runner
         run: |
           npm init -y
