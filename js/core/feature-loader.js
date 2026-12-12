@@ -23,11 +23,11 @@
     }),
     quiz: Object.freeze({
       styles: Object.freeze(["quiz-ui.css?v=3.4.0-p4"]),
-      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r4", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.4.0-p7"]),
+      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r4", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.4.0-p8"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
-      scripts: Object.freeze(["flashcards.js?v=3.2.1-p57", "games.js?v=3.3.0-p68"]),
+      scripts: Object.freeze(["flashcards.js?v=3.2.1-p58", "games.js?v=3.3.0-p69"]),
       contentFeature: "flashcards"
     }),
     collections: Object.freeze({
