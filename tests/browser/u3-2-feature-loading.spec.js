@@ -638,6 +638,7 @@ test("precomputed Dictionary index preserves search semantics and logs constrain
     status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
   }));
   await page.goto("/");
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
   await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_DICTIONARY_SEARCH_INDEX))).toBe(true);
   await expect(page.locator("#search")).toBeEnabled({timeout:10000});
 
