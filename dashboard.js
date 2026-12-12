@@ -5,7 +5,8 @@
   "use strict";
 
   // Preserve the original achievement eligibility milestones; these are targets, not live catalogue counts.
-  // Raising them would change previously earned states and requires separate owner approval.\n  const COURSES = Object.freeze([
+  // Raising them would change previously earned states and requires separate owner approval.
+  const COURSES = Object.freeze([
     {code:"en",name:"English",lessons:20,advancedLessons:6},
     {code:"zh",name:"简体中文",lessons:17,advancedLessons:5},
     {code:"ms",name:"Bahasa Melayu",lessons:72,advancedLessons:24}
