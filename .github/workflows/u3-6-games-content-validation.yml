@@ -19,11 +19,6 @@ on:
       - "data/english-expansion-u3-6-batch-*.js"
       - "data/languages/english-u3-6-malay-translations*.js"
       - "js/core/dictionary-translation-overlay.js"
-      - "data/languages/english-dictionary.js"
-      - "data/english-expansion.js"
-      - "data/english-expansion-u3-6-batch-*.js"
-      - "data/languages/english-u3-6-malay-translations*.js"
-      - "js/core/dictionary-translation-overlay.js"
       - "flashcards.js"
       - "tests/flashcards-english-mode-coverage.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
@@ -33,6 +28,11 @@ on:
     branches:
       - main
     paths:
+      - "data/languages/english-dictionary.js"
+      - "data/english-expansion.js"
+      - "data/english-expansion-u3-6-batch-*.js"
+      - "data/languages/english-u3-6-malay-translations*.js"
+      - "js/core/dictionary-translation-overlay.js"
       - ".github/workflows/u3-6-games-content-validation.yml"
       - "content/flashcards/english-phrases-u3-6.draft.json"
       - "content/educationtile/phase6/**"
