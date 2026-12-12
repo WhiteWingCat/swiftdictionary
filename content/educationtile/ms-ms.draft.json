@@ -3707,7 +3707,11 @@
           "translation_text": null
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-121"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-122",
@@ -3728,7 +3732,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-122"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-123",
@@ -3749,7 +3757,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-123"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-124",
@@ -3770,7 +3782,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-124"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-125",
@@ -3791,7 +3807,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-125"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-126",
@@ -3812,7 +3832,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-126"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-127",
@@ -3835,7 +3859,11 @@
       },
       "accepted_answers": [
         "jus"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-127"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-128",
@@ -3858,7 +3886,11 @@
       },
       "accepted_answers": [
         "berkebun"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-128"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-129",
@@ -3881,7 +3913,11 @@
       },
       "accepted_answers": [
         "menaiki"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-129"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-130",
@@ -3904,7 +3940,11 @@
       },
       "accepted_answers": [
         "pengajaran"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-130"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-131",
@@ -3927,7 +3967,11 @@
       },
       "accepted_answers": [
         "keberanian"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-131"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-132",
@@ -3950,7 +3994,11 @@
       },
       "accepted_answers": [
         "bersarapan"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-132"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-133",
@@ -3973,7 +4021,11 @@
       },
       "accepted_answers": [
         "sedang"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-133"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-134",
@@ -3996,7 +4048,11 @@
       },
       "accepted_answers": [
         "kerana"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-134"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-135",
@@ -4019,7 +4075,11 @@
       },
       "accepted_answers": [
         "kaedah"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-135"
+      }
     },
     {
       "question_id": "et-ms-ms-u37-136",
@@ -4042,179 +4102,11 @@
       },
       "accepted_answers": [
         "pihak"
-      ]
-    },
-    {
-      "question_id": "et-ms-ms-u37-137",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "kosa kata",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih kata yang merujuk kepada tempat mendapatkan rawatan asas.",
-      "prompt_translation": null,
-      "explanation_learning": "Klinik menyediakan pemeriksaan dan rawatan kesihatan asas.",
-      "explanation_translation": null,
-      "source_kind": "educationtile_original",
-      "source_question_id": null,
-      "source_revision": null,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "klinik",
-          "translation_text": null
-        },
-        {
-          "id": "b",
-          "learning_text": "perpustakaan",
-          "translation_text": null
-        },
-        {
-          "id": "c",
-          "learning_text": "stesen",
-          "translation_text": null
-        },
-        {
-          "id": "d",
-          "learning_text": "pasar",
-          "translation_text": null
-        }
       ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-ms-u37-138",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "penjodoh bilangan",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih frasa yang paling tepat untuk menyatakan dua orang guru.",
-      "prompt_translation": null,
-      "explanation_learning": "“Orang” ialah penjodoh bilangan yang digunakan untuk manusia.",
-      "explanation_translation": null,
-      "source_kind": "educationtile_original",
-      "source_question_id": null,
-      "source_revision": null,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "dua orang guru",
-          "translation_text": null
-        },
-        {
-          "id": "b",
-          "learning_text": "dua ekor guru",
-          "translation_text": null
-        },
-        {
-          "id": "c",
-          "learning_text": "dua helai guru",
-          "translation_text": null
-        },
-        {
-          "id": "d",
-          "learning_text": "dua batang guru",
-          "translation_text": null
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-ms-u37-139",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "kata adjektif",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih kata penguat yang sesuai untuk melengkapkan ayat “Cuaca hari ini ___ panas”.",
-      "prompt_translation": null,
-      "explanation_learning": "“Agak” menunjukkan darjah yang sederhana.",
-      "explanation_translation": null,
-      "source_kind": "educationtile_original",
-      "source_question_id": null,
-      "source_revision": null,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "agak",
-          "translation_text": null
-        },
-        {
-          "id": "b",
-          "learning_text": "kerana",
-          "translation_text": null
-        },
-        {
-          "id": "c",
-          "learning_text": "supaya",
-          "translation_text": null
-        },
-        {
-          "id": "d",
-          "learning_text": "semasa",
-          "translation_text": null
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-ms-u37-140",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "advanced",
-      "topic": "penyuntingan",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih ayat yang paling jelas dan tidak mengandungi rujukan kata ganti yang kabur.",
-      "prompt_translation": null,
-      "explanation_learning": "Pengulangan nama yang tepat menjelaskan siapa yang melakukan setiap tindakan.",
-      "explanation_translation": null,
-      "source_kind": "educationtile_original",
-      "source_question_id": null,
-      "source_revision": null,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "Aina menyerahkan laporan itu kepada Farah selepas Aina menyemaknya.",
-          "translation_text": null
-        },
-        {
-          "id": "b",
-          "learning_text": "Aina menyerahkan laporan itu kepadanya selepas dia menyemaknya.",
-          "translation_text": null
-        },
-        {
-          "id": "c",
-          "learning_text": "Dia memberitahu dia bahawa dia telah lewat.",
-          "translation_text": null
-        },
-        {
-          "id": "d",
-          "learning_text": "Mereka memaklumkan mereka tentang keputusan mereka.",
-          "translation_text": null
-        }
-      ],
-      "correct_option_id": "a"
+      "adapted_from": {
+        "pair": "ms→en",
+        "question_id": "et-ms-en-u37-136"
+      }
     }
   ]
 }
