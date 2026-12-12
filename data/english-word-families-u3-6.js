@@ -1072,5 +1072,17 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"noise",relation:"base",morpheme:""},
       {word:"noisy",relation:"adjective",morpheme:"-y suffix"}
     ]},
+    {id:"risk",title:"Risk family",members:[
+      {word:"risk",relation:"base",morpheme:""},
+      {word:"risky",relation:"adjective",morpheme:"-y suffix"}
+    ]},
+    {id:"luck",title:"Luck family",members:[
+      {word:"luck",relation:"base",morpheme:""},
+      {word:"lucky",relation:"adjective",morpheme:"-y suffix"}
+    ]},
+    {id:"emotion",title:"Emotion family",members:[
+      {word:"emotion",relation:"base",morpheme:""},
+      {word:"emotional",relation:"adjective",morpheme:"-al suffix"}
+    ]},
   ]
 };
