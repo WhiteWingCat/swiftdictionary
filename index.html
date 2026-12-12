@@ -766,7 +766,7 @@ Lessons and Quiz use one text anchor and size. */
           <h3>Common Contexts</h3>
           <div id="modalChineseContexts" class="chinese-enrichment-list"></div>
         </section>
-        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb forms</h3><div id="modalTenses" class="tense-grid"></div></section>
+        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="englishWordFamilySection" class="detail-section" hidden><h3>Word Family</h3><div id="modalEnglishWordFamily"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb Forms &amp; Future Constructions</h3><div id="modalTenses" class="tense-grid"></div></section>
         
         <div class="modal-footer">
           <span id="modalNavigationStatus" class="modal-navigation-status" aria-live="polite"></span>
@@ -1425,18 +1425,8 @@ Lessons and Quiz use one text anchor and size. */
     document.getElementById("strokePrevious").addEventListener("click",()=>stepStroke(-1));
     document.getElementById("strokeNext").addEventListener("click",()=>stepStroke(1));
     function getVerbTenses(item) {
-      if (!/\bverb\b/i.test(item.part || "")) return null;
-      const irregular={be:["am/is/are","was/were"], have:["have/has","had"], do:["do/does","did"], go:["go/goes","went"], eat:["eat/eats","ate"], see:["see/sees","saw"], take:["take/takes","took"], make:["make/makes","made"], get:["get/gets","got"], give:["give/gives","gave"], come:["come/comes","came"], write:["write/writes","wrote"], speak:["speak/speaks","spoke"], know:["know/knows","knew"], think:["think/thinks","thought"], buy:["buy/buys","bought"], bring:["bring/brings","brought"], teach:["teach/teaches","taught"], learn:["learn/learns","learned/learnt"], run:["run/runs","ran"], say:["say/says","said"], find:["find/finds","found"], feel:["feel/feels","felt"], leave:["leave/leaves","left"], meet:["meet/meets","met"], pay:["pay/pays","paid"], put:["put/puts","put"], read:["read/reads","read"], sell:["sell/sells","sold"], send:["send/sends","sent"], sit:["sit/sits","sat"], stand:["stand/stands","stood"], tell:["tell/tells","told"], understand:["understand/understands","understood"], win:["win/wins","won"]};
-      const w=item.word.toLowerCase(); let present, past;
-      if (irregular[w]) [present,past]=irregular[w];
-      else {
-        present = w.endsWith("y") && !/[aeiou]y$/.test(w) ? w.slice(0,-1)+"ies" : /(?:s|x|z|ch|sh|o)$/.test(w) ? w+"es" : w+"s";
-        if (w.endsWith("e")) past=w+"d";
-        else if (w.endsWith("y") && !/[aeiou]y$/.test(w)) past=w.slice(0,-1)+"ied";
-        else if (/[aeiou][^aeiouwxy]$/.test(w) && w.length<=6) past=w+w.slice(-1)+"ed";
-        else past=w+"ed";
-      }
-      return [["Present",`${w} / ${present}`],["Past",past],["Future",`will ${w}`]];
+      if (!/\\bverb\\b/i.test(item.part || "")) return null;
+      return window.SwiftEnglishDictionaryDetail?.verbForms(item.word,item.course || course) || null;
     }
     function openWord(item, trigger) {
       clearTimeout(modalCloseTimer);
@@ -1556,7 +1546,13 @@ Lessons and Quiz use one text anchor and size. */
         structureSection.hidden = true; relatedSection.hidden = true;
         const forms = getVerbTenses(item);
         tenseSection.hidden = !forms;
-        if (forms) { const t=document.getElementById("modalTenses"); t.innerHTML=""; forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);}); }
+        if (forms) {
+          const t=document.getElementById("modalTenses"); t.replaceChildren();
+          forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);});
+          const note=document.createElement("p");note.className="tense-note";
+          note.textContent="The -ing form is a participle or gerund, not a future tense by itself. English refers to future time with constructions such as “will admit” and “will be admitting”.";
+          t.appendChild(note);
+        }
       }
       const chineseContextsSection = document.getElementById("chineseContextsSection");
       const pinyinFamilySection = document.getElementById("pinyinFamilySection");
@@ -1575,6 +1571,17 @@ Lessons and Quiz use one text anchor and size. */
         if (pinyinFamilySection) pinyinFamilySection.hidden = true;
         const relatedSection = document.getElementById("relatedSection");
         if (relatedSection) relatedSection.querySelector("h3").textContent = "Related Words";
+      }
+      const englishWordFamilySection=document.getElementById("englishWordFamilySection");
+      if (!isChineseCourse() && !isMalayCourse() && window.SwiftEnglishDictionaryDetail?.render) {
+        void window.SwiftEnglishDictionaryDetail.render({
+          item,
+          entries:words,
+          translationLanguage,
+          onSelectWord:entry=>openWord(entry)
+        });
+      } else if (englishWordFamilySection) {
+        englishWordFamilySection.hidden=true;
       }
       updateSaveButton();
       document.getElementById("previousButton").hidden = dashboardFavoriteModal;
