@@ -992,5 +992,14 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"possess",relation:"base",morpheme:""},
       {word:"possession",relation:"noun",morpheme:"-ion suffix with consonant doubling"}
     ]}
+,
+    {id:"science",title:"Science family",members:[
+      {word:"science",relation:"base",morpheme:""},
+      {word:"scientist",relation:"noun",morpheme:"-ist suffix"}
+    ]},
+    {id:"politics",title:"Politics family",members:[
+      {word:"politics",relation:"base",morpheme:""},
+      {word:"political",relation:"adjective",morpheme:"-al suffix"}
+    ]}
   ]
 };
