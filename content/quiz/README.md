@@ -109,3 +109,51 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - Updated supabase/tests/quiz_translation_language_eligibility_fix.sql to assert selected-language filtering, explicit Malay support and authenticated-only RPC permissions. The test passed against Staging.
 - Focused GitHub Actions workflow #48284814865 passed on the migration-enabled branch head before the final test/documentation additions. A fresh exact-head run is required for the latest commit.
 - This is Staging verification, not a Production release. The 585-question banks remain drafts; the existing 63 legacy zh→ms rows remain separately approved. AI-assisted content is still owner-approved for live community review, not independently native-speaker certified.
+
+
+
+## U3.6 Phase 5 — English-learning Quiz expansion (draft only)
+
+- Curriculum source: `curriculum-map.en.json`, covering all **72 permanent English lessons** (24 Beginner / 24 Intermediate / 24 Advanced), with mapped topic IDs and learning objectives.
+- English→English U3.6 additive draft pack: `questions.en-en.u3-6.draft.json`, **69 draft records total**, including **57 new questions in batch 02** — 36 knowledge and 33 word-definition questions across the full pack. Combined with the 63-question approved fill-blank Production baseline, this pair reaches 132 candidate questions before release review.
+- English→Malaysian Standard Malay U3.6 additive draft pack: `questions.en-ms.u3-6.draft.json`, **75 draft records total**, including **57 new questions in batch 02** — 40 knowledge, 29 word-definition and 6 Malay translation-answer questions across the full pack. The pack contains 69 supported English-answer questions (40 knowledge and 29 word-definition) plus 6 Malay-answer draft-only questions. Combined with the 63-question approved fill-blank Production baseline, the currently supported candidate inventory is 132; the 6 Malay-answer records are additional and excluded until runtime support is implemented.
+- The 6 `malay_translation` records are authoring-only. Current Quiz database/runtime support does not yet include Malay as the answer language. Do not export/import these 6 records until the dedicated additive migration and authenticated RPC/session snapshot, answer redaction, server-side scoring/review and UI work is complete and tested. The remaining English-answer MCQs use the currently supported question types.
+- All additions remain `status: draft`; none have `release_approved: true`. Counts above are authoring inventory, not approved/released inventory. Existing en→zh bank is preserved unchanged.
+- New questions use original wording and are aligned to a mapped source lesson and learning objective. All options are four-way MCQ with one keyed answer; answer positions are varied. Run `node scripts/quiz/validate-english-u3-6-expansion.mjs` and `node --test tests/quiz/english-u3-6-expansion.test.mjs`.
+- Structural validation does not replace educational review. Before release, inspect factual correctness, ambiguity, distractor plausibility, difficulty calibration, topic caps, same-day no-repeat inventory and Malaysian Standard Malay naturalness.
+- Production and connected Staging remain unchanged. No generated SQL from these draft packs should be applied before the release gate.
+
+
+### U3.6 Phase 5 — English Quiz expansion batch 03
+
+- Added **24 new English→English** and **24 new English→Malaysian Standard Malay** questions (48 new records total): 12 knowledge and 12 word-definition per pair, evenly split across Beginner, Intermediate and Advanced.
+- Updated pack totals: **93 English→English** records (48 knowledge, 45 word-definition) and **99 English→Malay** records (52 knowledge, 41 word-definition, 6 Malay-answer records). The 6 Malay-answer records remain blocked from runtime import. Supported candidate inventory, including the 63 approved legacy fill-blank baseline, is now **156 per pair** (English→Malay excludes the 6 blocked records).
+- Questions cover additional permanent lesson objectives including greetings/politeness, directions, sentence structure, present simple, pronouns, there is/are, collocations, phrasal verbs, conditionals, word families, passive voice, reported speech, idioms, academic hedging and precise vocabulary. Every new record is an original four-option MCQ with a single answer key and lesson/objective mapping.
+- All 48 additions remain draft and are not release-approved. The English→Malay pack uses Malaysian Standard Malay prompts, options and explanations; it does not add Malay-answer question types.
+- Run node scripts/quiz/validate-english-u3-6-expansion.mjs and node --test tests/quiz/english-u3-6-expansion.test.mjs. Production and Staging remain unchanged; no SQL import or deployment is authorised by this content batch.
+
+
+### U3.6 Phase 5 — English Quiz expansion batch 03 (corrected totals)
+
+- Added **25 new English→English** and **25 new English→Malaysian Standard Malay** questions (50 new records total): 13 knowledge and 12 word-definition per pair, distributed across Beginner, Intermediate and Advanced.
+- Updated pack totals: **94 English→English** records (49 knowledge, 45 word-definition) and **100 English→Malay** records (53 knowledge, 41 word-definition, 6 Malay-answer records). Supported candidate inventory including the 63-question legacy fill-blank baseline is **157 English→English** and **157 English→Malay**; the six Malay-answer records remain excluded until runtime support exists.
+- All new questions are original four-option MCQs with a single answer key and valid permanent-lesson objective mapping. English→Malay additions include Malaysian Standard Malay prompts, options and explanations and do not add unsupported Malay-answer question types.
+- All additions remain draft and are not release-approved. Production and Staging remain unchanged; no SQL import or deployment is authorised by this content batch.
+
+
+### U3.6 Phase 5 — English Quiz final expansion batch 04
+
+- Added **34 new English→English** and **34 new English→Malaysian Standard Malay** questions (**68 new records**): 19 knowledge and 15 word-definition per pair, across Beginner, Intermediate and Advanced.
+- Final authoring pack totals after the compatibility pass: **128 English→English** (68 knowledge, 60 word-definition) and **134 English→Malay** (78 knowledge, 56 word-definition). All 134 English→Malay records now use supported English-answer types; six translation-focused records were rewritten as English-answer knowledge questions with Malaysian Standard Malay support text rather than introducing an unimplemented answer-language type.
+- Supported candidate inventory including the 63 approved legacy fill-blank baseline: **191 English→English** and **197 English→Malay**. All U3.6 pack records are structurally eligible for the existing Quiz runtime; none are release-approved.
+- Final batch questions extend coverage to verb combinations, articles, countability, question forms, modals, imperatives, connectors, comparatives, prepositions, future forms, relative clauses, gerunds/infinitives, perfect tenses, question tags, modal deduction, subjunctive, clefting, parallelism, concession, participle clauses, ellipsis, nominalisation, academic stance and signposting. All items map to the permanent 72-lesson curriculum and have four options with one answer key.
+- English→Malay prompts, choices and explanations are written in Malaysian Standard Malay. All U3.6 records remain draft pending educational and language review; no SQL import or Staging/Production database modification is authorised by this batch.
+
+
+### U3.6 Phase 5 Quiz compatibility completion
+
+- The six provisional `malay_translation` items were rewritten as supported `knowledge` questions with English answer keys and Malaysian Standard Malay prompt/option/explanation support. This avoids shipping an answer language that the authenticated Quiz schema, snapshots, scoring and review RPCs do not support.
+- Final en→ms pack: **134 records** (78 knowledge, 56 word-definition); all use supported answer types. Together with the 63 approved legacy fill-blank records, the candidate inventory is **197**. The en→en pack remains **128** (68 knowledge, 60 word-definition), or **191** including its 63-row legacy baseline.
+- Both pairs now exceed the 120-question Phase 5 target and include at least three meaningful question types when combined with the existing fill-blank baseline. The 72-lesson curriculum map, difficulty mapping and objective linkage remain unchanged.
+- This is a compatibility resolution, not a new Malay-answer feature. A future true Malay-answer type requires a separate approved schema/RPC/UI feature and dedicated privacy/scoring tests.
+- All U3.6 records remain draft and not release-approved. No SQL import, connected Staging/Production database write, PR, merge or deployment is performed by this completion pass.

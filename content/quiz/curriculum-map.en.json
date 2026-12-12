@@ -202,5 +202,525 @@
         "outcome": "Report statements, questions and requests with appropriate word order, tense and reference changes."
       }
     ]
+  },
+  "b-adjectives-adverbs": {
+    "topic_id": "describing-people-and-things",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-adjectives-adverbs-core",
+        "outcome": "Apply the lesson's target skill: Distinguish adjectives from adverbs and place them naturally in a sentence."
+      }
+    ]
+  },
+  "b-comparatives-superlatives": {
+    "topic_id": "describing-and-comparing",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-comparatives-superlatives-core",
+        "outcome": "Apply the lesson's target skill: Form comparisons with -er, more, -est and most, including common irregular forms."
+      }
+    ]
+  },
+  "b-prepositions-time-place": {
+    "topic_id": "everyday-grammar",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-prepositions-time-place-core",
+        "outcome": "Apply the lesson's target skill: Choose in, on and at for common time and location expressions, and use place prepositions clearly."
+      }
+    ]
+  },
+  "b-future-forms": {
+    "topic_id": "verb-tenses",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-future-forms-core",
+        "outcome": "Apply the lesson's target skill: Choose a future form to express predictions, intentions, decisions and arrangements."
+      }
+    ]
+  },
+  "i-relative-clauses": {
+    "topic_id": "complex-sentences",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-relative-clauses-core",
+        "outcome": "Apply the lesson's target skill: Use who, which, that and whose to add precise information about people and things."
+      }
+    ]
+  },
+  "i-gerunds-infinitives": {
+    "topic_id": "verb-patterns",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-gerunds-infinitives-core",
+        "outcome": "Apply the lesson's target skill: Recognise verb patterns with -ing forms and to-infinitives, and notice changes in meaning."
+      }
+    ]
+  },
+  "a-paraphrase-synthesis": {
+    "topic_id": "academic-communication",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-paraphrase-synthesis-core",
+        "outcome": "Apply the lesson's target skill: Restate ideas accurately, combine related sources and distinguish synthesis from copying."
+      }
+    ]
+  },
+  "a-argument-evidence": {
+    "topic_id": "critical-reading-and-reasoning",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-argument-evidence-core",
+        "outcome": "Apply the lesson's target skill: Develop a clear claim, connect evidence to reasoning and address limitations or counterarguments."
+      }
+    ]
+  },
+  "b-adverbs-frequency": {
+    "topic_id": "daily-routines",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-adverbs-frequency-core",
+        "outcome": "Apply the lesson's target skill: Use always, usually, often, sometimes, rarely and never in the correct position."
+      }
+    ]
+  },
+  "b-modal-can-could": {
+    "topic_id": "everyday-communication",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-modal-can-could-core",
+        "outcome": "Apply the lesson's target skill: Choose can or could according to ability, possibility, permission and level of politeness."
+      }
+    ]
+  },
+  "b-imperatives-instructions": {
+    "topic_id": "everyday-communication",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-imperatives-instructions-core",
+        "outcome": "Apply the lesson's target skill: Use the base verb, negative imperatives and sequencing words to make instructions easy to follow."
+      }
+    ]
+  },
+  "b-basic-connectors": {
+    "topic_id": "building-clear-sentences",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-basic-connectors-core",
+        "outcome": "Apply the lesson's target skill: Join related ideas and show addition, contrast, reason and result clearly."
+      }
+    ]
+  },
+  "b-countable-uncountable": {
+    "topic_id": "nouns",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-countable-uncountable-core",
+        "outcome": "Apply the lesson's target skill: Choose articles and quantity words according to whether a noun can be counted."
+      }
+    ]
+  },
+  "b-articles-a-an-the": {
+    "topic_id": "determiners",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-articles-a-an-the-core",
+        "outcome": "Apply the lesson's target skill: Use articles to show whether a noun is general, specific or mentioned for the first time."
+      }
+    ]
+  },
+  "b-past-continuous": {
+    "topic_id": "verb-tenses",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-past-continuous-core",
+        "outcome": "Apply the lesson's target skill: Use was/were + -ing for an ongoing past action and combine it with the past simple for an interruption."
+      }
+    ]
+  },
+  "b-possessives-pronouns": {
+    "topic_id": "pronouns",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-possessives-pronouns-core",
+        "outcome": "Apply the lesson's target skill: Distinguish my, your, his, her, its, our and their from mine, yours, his, hers, ours and theirs."
+      }
+    ]
+  },
+  "i-present-perfect-experience": {
+    "topic_id": "verb-tenses",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-present-perfect-experience-core",
+        "outcome": "Apply the lesson's target skill: Use have/has + past participle for experiences without a stated finished time."
+      }
+    ]
+  },
+  "i-past-perfect": {
+    "topic_id": "verb-tenses",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-past-perfect-core",
+        "outcome": "Apply the lesson's target skill: Use had + past participle to make the earlier of two past events clear."
+      }
+    ]
+  },
+  "i-conditionals-zero-first": {
+    "topic_id": "conditionals",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-conditionals-zero-first-core",
+        "outcome": "Apply the lesson's target skill: Use the zero conditional for general truths and the first conditional for realistic future possibilities."
+      }
+    ]
+  },
+  "i-passive-present-past": {
+    "topic_id": "voice",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-passive-present-past-core",
+        "outcome": "Apply the lesson's target skill: Use be + past participle when the action or result matters more than the agent."
+      }
+    ]
+  },
+  "i-reported-speech-statements": {
+    "topic_id": "reported-speech",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-reported-speech-statements-core",
+        "outcome": "Apply the lesson's target skill: Use a reporting verb and adjust pronouns, time references and tense when the reporting context is later."
+      }
+    ]
+  },
+  "i-gerund-after-prepositions": {
+    "topic_id": "verb-patterns",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-gerund-after-prepositions-core",
+        "outcome": "Apply the lesson's target skill: Follow a preposition with a noun or -ing form, not a bare infinitive."
+      }
+    ]
+  },
+  "a-inversion-emphasis": {
+    "topic_id": "advanced-syntax",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-inversion-emphasis-core",
+        "outcome": "Apply the lesson's target skill: Place an auxiliary before the subject after certain negative or restrictive expressions."
+      }
+    ]
+  },
+  "a-subjunctive-formal": {
+    "topic_id": "formal-grammar",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-subjunctive-formal-core",
+        "outcome": "Apply the lesson's target skill: Use the base form of a verb after expressions of recommendation, demand or necessity in formal that-clauses."
+      }
+    ]
+  },
+  "a-cleft-sentences": {
+    "topic_id": "information-structure",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-cleft-sentences-core",
+        "outcome": "Apply the lesson's target skill: Use it-clefts and wh-clefts to highlight a particular part of a message."
+      }
+    ]
+  },
+  "a-hedging-academic": {
+    "topic_id": "academic-writing",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-hedging-academic-core",
+        "outcome": "Apply the lesson's target skill: Use modal verbs, reporting verbs and qualifying adverbs to avoid overstating evidence."
+      }
+    ]
+  },
+  "a-parallel-structure": {
+    "topic_id": "style-and-syntax",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-parallel-structure-core",
+        "outcome": "Apply the lesson's target skill: Keep grammatical forms consistent across coordinated words, phrases and clauses."
+      }
+    ]
+  },
+  "b-subject-object-pronouns": {
+    "topic_id": "pronouns",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-subject-object-pronouns-core",
+        "outcome": "Apply the lesson's target skill: Use subject pronouns as subjects and object pronouns after verbs and prepositions."
+      }
+    ]
+  },
+  "b-there-is-are": {
+    "topic_id": "sentence-patterns",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-there-is-are-core",
+        "outcome": "Apply the lesson's target skill: Match there is/are to the noun that follows when describing existence."
+      }
+    ]
+  },
+  "i-future-perfect-continuous": {
+    "topic_id": "verb-tenses",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-future-perfect-continuous-core",
+        "outcome": "Apply the lesson's target skill: Distinguish a completed future result from an activity continuing up to a future point."
+      }
+    ]
+  },
+  "i-modal-deduction": {
+    "topic_id": "modal-verbs",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-modal-deduction-core",
+        "outcome": "Apply the lesson's target skill: Use modal verbs to show how certain you are about a present or past situation."
+      }
+    ]
+  },
+  "i-question-tags": {
+    "topic_id": "questions",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-question-tags-core",
+        "outcome": "Apply the lesson's target skill: Add short tags to check information or invite agreement."
+      }
+    ]
+  },
+  "i-relative-pronoun-omission": {
+    "topic_id": "relative-clauses",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-relative-pronoun-omission-core",
+        "outcome": "Apply the lesson's target skill: Recognise when who, which or that can be omitted in defining clauses."
+      }
+    ]
+  },
+  "i-participle-adjectives": {
+    "topic_id": "adjectives",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-participle-adjectives-core",
+        "outcome": "Apply the lesson's target skill: Use -ed adjectives for feelings and -ing adjectives for the things that cause them."
+      }
+    ]
+  },
+  "i-used-to-would": {
+    "topic_id": "past-habits",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-used-to-would-core",
+        "outcome": "Apply the lesson's target skill: Choose used to for past states and habits, and would for repeated past actions."
+      }
+    ]
+  },
+  "i-causative-have-get": {
+    "topic_id": "causative-structures",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-causative-have-get-core",
+        "outcome": "Apply the lesson's target skill: Describe services or tasks arranged for someone else to perform."
+      }
+    ]
+  },
+  "a-nominalisation": {
+    "topic_id": "academic-style",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-nominalisation-core",
+        "outcome": "Apply the lesson's target skill: Turn processes and qualities into nouns for formal prose without obscuring meaning."
+      }
+    ]
+  },
+  "a-advanced-conditionals": {
+    "topic_id": "conditionals",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-advanced-conditionals-core",
+        "outcome": "Apply the lesson's target skill: Express unreal past conditions with present results and formal conditional inversion."
+      }
+    ]
+  },
+  "a-concession-although-despite": {
+    "topic_id": "concession",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-concession-although-despite-core",
+        "outcome": "Apply the lesson's target skill: Contrast an expectation with a fact using accurate clause and phrase structures."
+      }
+    ]
+  },
+  "a-participle-clauses": {
+    "topic_id": "non-finite-clauses",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-participle-clauses-core",
+        "outcome": "Apply the lesson's target skill: Reduce some relative and adverbial clauses while keeping the logical subject clear."
+      }
+    ]
+  },
+  "a-argument-counterargument": {
+    "topic_id": "argumentation",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-argument-counterargument-core",
+        "outcome": "Apply the lesson's target skill: Represent opposing views fairly, then respond with relevant reasoning and evidence."
+      }
+    ]
+  },
+  "a-register-genre": {
+    "topic_id": "register-and-style",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-register-genre-core",
+        "outcome": "Apply the lesson's target skill: Choose vocabulary, syntax and tone appropriate to professional, academic and conversational contexts."
+      }
+    ]
+  },
+  "b-demonstratives": {
+    "topic_id": "determiners",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-demonstratives-core",
+        "outcome": "Apply the lesson's target skill: Choose demonstratives by distance and number."
+      }
+    ]
+  },
+  "b-possessive-determiners-pronouns": {
+    "topic_id": "pronouns-and-determiners",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u36-b-possessive-determiners-pronouns-core",
+        "outcome": "Apply the lesson's target skill: Use my/your/their before nouns and mine/yours/theirs without repeating the noun."
+      }
+    ]
+  },
+  "i-indirect-questions": {
+    "topic_id": "question-structures",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-indirect-questions-core",
+        "outcome": "Apply the lesson's target skill: Use statement word order after an indirect question phrase."
+      }
+    ]
+  },
+  "i-narrative-past-perfect": {
+    "topic_id": "verb-tenses",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-narrative-past-perfect-core",
+        "outcome": "Apply the lesson's target skill: Use past perfect for an event earlier than another past reference point."
+      }
+    ]
+  },
+  "i-adjective-preposition-patterns": {
+    "topic_id": "collocations",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u36-i-adjective-preposition-patterns-core",
+        "outcome": "Apply the lesson's target skill: Learn adjectives with the prepositions and complements that commonly follow them."
+      }
+    ]
+  },
+  "a-ellipsis-substitution": {
+    "topic_id": "cohesion-and-concision",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-ellipsis-substitution-core",
+        "outcome": "Apply the lesson's target skill: Replace recoverable language with do, so, one/ones or ellipsis while keeping reference clear."
+      }
+    ]
+  },
+  "a-stance-reporting-verbs": {
+    "topic_id": "academic-and-professional-writing",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-stance-reporting-verbs-core",
+        "outcome": "Apply the lesson's target skill: Choose reporting verbs that match a source's claim and evidence strength."
+      }
+    ]
+  },
+  "a-metadiscourse-signposting": {
+    "topic_id": "discourse-and-organisation",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-metadiscourse-signposting-core",
+        "outcome": "Apply the lesson's target skill: Use discourse markers to show relationships without overloading writing with formulaic transitions."
+      }
+    ]
+  },
+  "a-evidence-qualification": {
+    "topic_id": "critical-argumentation",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-evidence-qualification-core",
+        "outcome": "Apply the lesson's target skill: Limit a claim by stating conditions, uncertainty and evidence boundaries precisely."
+      }
+    ]
+  },
+  "a-lexical-precision-colligation": {
+    "topic_id": "lexical-grammar",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u36-a-lexical-precision-colligation-core",
+        "outcome": "Apply the lesson's target skill: Select vocabulary by typical partners and complement patterns, not dictionary meaning alone."
+      }
+    ]
   }
 }

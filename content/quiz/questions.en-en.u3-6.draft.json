@@ -1,0 +1,4362 @@
+{
+  "schema_version": 1,
+  "content_pack": "swift-quiz-en-en-u36-draft",
+  "learning_language_code": "en",
+  "translation_language_code": "en",
+  "status": "draft",
+  "notes": "U3.6 Phase 5 English-English draft pack: 128 original questions total (68 knowledge, 60 word-definition), including 34 added in final expansion batch 04 (19 knowledge, 15 word-definition). Aligned to the 72-lesson curriculum. Existing Production baseline: 63 approved fill-blank questions. All U3.6 additions remain draft and are not release-approved.",
+  "questions": [
+    {
+      "question_id": "u36-en-en-k-001",
+      "source_lesson_id": "b-adverbs-frequency",
+      "learning_objective_id": "u36-b-adverbs-frequency-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence places the adverb of frequency in the usual position?",
+      "prompt_translation": "Which sentence places the adverb of frequency in the usual position?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She walks usually to class.",
+          "translation_text": "She walks usually to class."
+        },
+        {
+          "id": "b",
+          "learning_text": "She usually walks to class.",
+          "translation_text": "She usually walks to class."
+        },
+        {
+          "id": "c",
+          "learning_text": "Usually she walk to class.",
+          "translation_text": "Usually she walk to class."
+        },
+        {
+          "id": "d",
+          "learning_text": "She does usually walks to class.",
+          "translation_text": "She does usually walks to class."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Frequency adverbs normally come before a main verb: “She usually walks”.",
+      "explanation_translation": "Frequency adverbs normally come before a main verb: “She usually walks”."
+    },
+    {
+      "question_id": "u36-en-en-k-002",
+      "source_lesson_id": "b-modal-can-could",
+      "learning_objective_id": "u36-b-modal-can-could-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which request is the most polite in a formal email?",
+      "prompt_translation": "Which request is the most polite in a formal email?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Send me the report now.",
+          "translation_text": "Send me the report now."
+        },
+        {
+          "id": "b",
+          "learning_text": "You send the report.",
+          "translation_text": "You send the report."
+        },
+        {
+          "id": "c",
+          "learning_text": "Could you send me the report, please?",
+          "translation_text": "Could you send me the report, please?"
+        },
+        {
+          "id": "d",
+          "learning_text": "Can you must send the report?",
+          "translation_text": "Can you must send the report?"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "“Could you…?” softens a request and is suitable for courteous professional communication.",
+      "explanation_translation": "“Could you…?” softens a request and is suitable for courteous professional communication."
+    },
+    {
+      "question_id": "u36-en-en-k-003",
+      "source_lesson_id": "i-relative-clauses",
+      "learning_objective_id": "u36-i-relative-clauses-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct non-defining relative clause.",
+      "prompt_translation": "Choose the correct non-defining relative clause.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "My laptop, that I bought last year, still works.",
+          "translation_text": "My laptop, that I bought last year, still works."
+        },
+        {
+          "id": "b",
+          "learning_text": "My laptop, which I bought last year, still works.",
+          "translation_text": "My laptop, which I bought last year, still works."
+        },
+        {
+          "id": "c",
+          "learning_text": "My laptop, which I bought last year, still work.",
+          "translation_text": "My laptop, which I bought last year, still work."
+        },
+        {
+          "id": "d",
+          "learning_text": "My laptop, what I bought last year, still works.",
+          "translation_text": "My laptop, what I bought last year, still works."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Non-defining clauses are separated by commas and use which, who or whose—not that.",
+      "explanation_translation": "Non-defining clauses are separated by commas and use which, who or whose—not that."
+    },
+    {
+      "question_id": "u36-en-en-k-004",
+      "source_lesson_id": "i-past-perfect",
+      "learning_objective_id": "u36-i-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "The film had already started when we arrived. Which event happened first?",
+      "prompt_translation": "The film had already started when we arrived. Which event happened first?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We arrived.",
+          "translation_text": "We arrived."
+        },
+        {
+          "id": "b",
+          "learning_text": "The film started.",
+          "translation_text": "The film started."
+        },
+        {
+          "id": "c",
+          "learning_text": "We bought tickets.",
+          "translation_text": "We bought tickets."
+        },
+        {
+          "id": "d",
+          "learning_text": "The film ended.",
+          "translation_text": "The film ended."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The past perfect (“had started”) marks the event earlier than the past arrival.",
+      "explanation_translation": "The past perfect (“had started”) marks the event earlier than the past arrival."
+    },
+    {
+      "question_id": "u36-en-en-k-005",
+      "source_lesson_id": "a-hedging-academic",
+      "learning_objective_id": "u36-a-hedging-academic-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence makes a suitably qualified academic claim?",
+      "prompt_translation": "Which sentence makes a suitably qualified academic claim?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "This proves that every learner benefits.",
+          "translation_text": "This proves that every learner benefits."
+        },
+        {
+          "id": "b",
+          "learning_text": "The findings may suggest a benefit for some learners.",
+          "translation_text": "The findings may suggest a benefit for some learners."
+        },
+        {
+          "id": "c",
+          "learning_text": "There is no possible alternative explanation.",
+          "translation_text": "There is no possible alternative explanation."
+        },
+        {
+          "id": "d",
+          "learning_text": "The results are certainly true in all contexts.",
+          "translation_text": "The results are certainly true in all contexts."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "“May suggest” and “some learners” limit the claim to match uncertain or context-specific evidence.",
+      "explanation_translation": "“May suggest” and “some learners” limit the claim to match uncertain or context-specific evidence."
+    },
+    {
+      "question_id": "u36-en-en-k-006",
+      "source_lesson_id": "a-paraphrase-synthesis",
+      "learning_objective_id": "u36-a-paraphrase-synthesis-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which approach best distinguishes synthesis from a simple list of source summaries?",
+      "prompt_translation": "Which approach best distinguishes synthesis from a simple list of source summaries?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Present each source separately without connecting them.",
+          "translation_text": "Present each source separately without connecting them."
+        },
+        {
+          "id": "b",
+          "learning_text": "Combine related findings and explain how they agree or differ.",
+          "translation_text": "Combine related findings and explain how they agree or differ."
+        },
+        {
+          "id": "c",
+          "learning_text": "Copy the most persuasive sentence from each source.",
+          "translation_text": "Copy the most persuasive sentence from each source."
+        },
+        {
+          "id": "d",
+          "learning_text": "Remove all qualifications to make the paragraph shorter.",
+          "translation_text": "Remove all qualifications to make the paragraph shorter."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Synthesis connects sources around a shared point and explains relationships, agreements or tensions.",
+      "explanation_translation": "Synthesis connects sources around a shared point and explains relationships, agreements or tensions."
+    },
+    {
+      "question_id": "u36-en-en-w-001",
+      "source_lesson_id": "b-comparatives-superlatives",
+      "learning_objective_id": "u36-b-comparatives-superlatives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “reliable” mean when describing information?",
+      "prompt_translation": "What does “reliable” mean when describing information?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Likely to be correct and trusted",
+          "translation_text": "Likely to be correct and trusted"
+        },
+        {
+          "id": "b",
+          "learning_text": "Difficult to understand",
+          "translation_text": "Difficult to understand"
+        },
+        {
+          "id": "c",
+          "learning_text": "Recently published",
+          "translation_text": "Recently published"
+        },
+        {
+          "id": "d",
+          "learning_text": "Written in a very short form",
+          "translation_text": "Written in a very short form"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Reliable information can be trusted because it is accurate or comes from a dependable source.",
+      "explanation_translation": "Reliable information can be trusted because it is accurate or comes from a dependable source."
+    },
+    {
+      "question_id": "u36-en-en-w-002",
+      "source_lesson_id": "b-prepositions-time-place",
+      "learning_objective_id": "u36-b-prepositions-time-place-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "Which meaning best matches “adjacent”?",
+      "prompt_translation": "Which meaning best matches “adjacent”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Located next to something",
+          "translation_text": "Located next to something"
+        },
+        {
+          "id": "b",
+          "learning_text": "Located far below something",
+          "translation_text": "Located far below something"
+        },
+        {
+          "id": "c",
+          "learning_text": "Temporarily unavailable",
+          "translation_text": "Temporarily unavailable"
+        },
+        {
+          "id": "d",
+          "learning_text": "Similar in colour only",
+          "translation_text": "Similar in colour only"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Adjacent means next to or directly beside something.",
+      "explanation_translation": "Adjacent means next to or directly beside something."
+    },
+    {
+      "question_id": "u36-en-en-w-003",
+      "source_lesson_id": "i-gerunds-infinitives",
+      "learning_objective_id": "u36-i-gerunds-infinitives-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “reluctant” mean?",
+      "prompt_translation": "What does “reluctant” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Unwilling or hesitant to do something",
+          "translation_text": "Unwilling or hesitant to do something"
+        },
+        {
+          "id": "b",
+          "learning_text": "Eager to begin immediately",
+          "translation_text": "Eager to begin immediately"
+        },
+        {
+          "id": "c",
+          "learning_text": "Unable to remember details",
+          "translation_text": "Unable to remember details"
+        },
+        {
+          "id": "d",
+          "learning_text": "Certain that something will succeed",
+          "translation_text": "Certain that something will succeed"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A reluctant person is not willing or is hesitant, often because of doubt or discomfort.",
+      "explanation_translation": "A reluctant person is not willing or is hesitant, often because of doubt or discomfort."
+    },
+    {
+      "question_id": "u36-en-en-w-004",
+      "source_lesson_id": "i-present-perfect-experience",
+      "learning_objective_id": "u36-i-present-perfect-experience-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "In project planning, what does “allocate” mean?",
+      "prompt_translation": "In project planning, what does “allocate” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Assign or distribute something for a particular purpose",
+          "translation_text": "Assign or distribute something for a particular purpose"
+        },
+        {
+          "id": "b",
+          "learning_text": "Remove something without recording it",
+          "translation_text": "Remove something without recording it"
+        },
+        {
+          "id": "c",
+          "learning_text": "Delay a decision indefinitely",
+          "translation_text": "Delay a decision indefinitely"
+        },
+        {
+          "id": "d",
+          "learning_text": "Estimate something without evidence",
+          "translation_text": "Estimate something without evidence"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To allocate is to assign resources, time or tasks to a specific purpose or person.",
+      "explanation_translation": "To allocate is to assign resources, time or tasks to a specific purpose or person."
+    },
+    {
+      "question_id": "u36-en-en-w-005",
+      "source_lesson_id": "a-argument-evidence",
+      "learning_objective_id": "u36-a-argument-evidence-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “counterargument”?",
+      "prompt_translation": "What is a “counterargument”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A reasoned point that challenges or opposes a claim",
+          "translation_text": "A reasoned point that challenges or opposes a claim"
+        },
+        {
+          "id": "b",
+          "learning_text": "A repeated statement of the main claim",
+          "translation_text": "A repeated statement of the main claim"
+        },
+        {
+          "id": "c",
+          "learning_text": "A list of unrelated examples",
+          "translation_text": "A list of unrelated examples"
+        },
+        {
+          "id": "d",
+          "learning_text": "A conclusion that introduces a new topic",
+          "translation_text": "A conclusion that introduces a new topic"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A counterargument presents a reasoned opposing view that an argument may then address.",
+      "explanation_translation": "A counterargument presents a reasoned opposing view that an argument may then address."
+    },
+    {
+      "question_id": "u36-en-en-w-006",
+      "source_lesson_id": "a-evidence-qualification",
+      "learning_objective_id": "u36-a-evidence-qualification-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “corroborate” mean in research?",
+      "prompt_translation": "What does “corroborate” mean in research?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Provide additional evidence that supports a statement",
+          "translation_text": "Provide additional evidence that supports a statement"
+        },
+        {
+          "id": "b",
+          "learning_text": "Replace a source with an unrelated opinion",
+          "translation_text": "Replace a source with an unrelated opinion"
+        },
+        {
+          "id": "c",
+          "learning_text": "Remove details that weaken a claim",
+          "translation_text": "Remove details that weaken a claim"
+        },
+        {
+          "id": "d",
+          "learning_text": "Present a possibility as a proven fact",
+          "translation_text": "Present a possibility as a proven fact"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To corroborate a claim is to support it with additional evidence or independent confirmation.",
+      "explanation_translation": "To corroborate a claim is to support it with additional evidence or independent confirmation."
+    },
+    {
+      "question_id": "u36-en-en-k-007",
+      "source_lesson_id": "b-question-forms-negatives",
+      "learning_objective_id": "question-forms-and-negatives",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which question is correctly formed in the present simple?",
+      "prompt_translation": "Which question is correctly formed in the present simple?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Where do you live?",
+          "translation_text": "Where do you live?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Where does you live?",
+          "translation_text": "Where does you live?"
+        },
+        {
+          "id": "c",
+          "learning_text": "Where are you live?",
+          "translation_text": "Where are you live?"
+        },
+        {
+          "id": "d",
+          "learning_text": "Where you live?",
+          "translation_text": "Where you live?"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Use do with the subject you to form a present-simple question.",
+      "explanation_translation": "Use do with the subject you to form a present-simple question."
+    },
+    {
+      "question_id": "u36-en-en-w-008",
+      "source_lesson_id": "b-question-forms-negatives",
+      "learning_objective_id": "question-forms-and-negatives",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “negative sentence” mean?",
+      "prompt_translation": "What does “negative sentence” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A sentence that asks for information",
+          "translation_text": "A sentence that asks for information"
+        },
+        {
+          "id": "b",
+          "learning_text": "A sentence that expresses a denial or says something is not true",
+          "translation_text": "A sentence that expresses a denial or says something is not true"
+        },
+        {
+          "id": "c",
+          "learning_text": "A sentence that gives an instruction",
+          "translation_text": "A sentence that gives an instruction"
+        },
+        {
+          "id": "d",
+          "learning_text": "A sentence that compares two things",
+          "translation_text": "A sentence that compares two things"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A negative sentence uses forms such as not or never to deny or negate something.",
+      "explanation_translation": "A negative sentence uses forms such as not or never to deny or negate something."
+    },
+    {
+      "question_id": "u36-en-en-k-009",
+      "source_lesson_id": "b-there-is-are",
+      "learning_objective_id": "u36-b-there-is-are-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct sentence for several books on a table.",
+      "prompt_translation": "Choose the correct sentence for several books on a table.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "There be three books on the table.",
+          "translation_text": "There be three books on the table."
+        },
+        {
+          "id": "b",
+          "learning_text": "There is three books on the table.",
+          "translation_text": "There is three books on the table."
+        },
+        {
+          "id": "c",
+          "learning_text": "There are three books on the table.",
+          "translation_text": "There are three books on the table."
+        },
+        {
+          "id": "d",
+          "learning_text": "There has three books on the table.",
+          "translation_text": "There has three books on the table."
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Use there are with a plural noun such as books.",
+      "explanation_translation": "Use there are with a plural noun such as books."
+    },
+    {
+      "question_id": "u36-en-en-w-010",
+      "source_lesson_id": "b-there-is-are",
+      "learning_objective_id": "u36-b-there-is-are-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “available” mean?",
+      "prompt_translation": "What does “available” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Difficult to pronounce",
+          "translation_text": "Difficult to pronounce"
+        },
+        {
+          "id": "b",
+          "learning_text": "Belonging to someone else",
+          "translation_text": "Belonging to someone else"
+        },
+        {
+          "id": "c",
+          "learning_text": "Ready to be used or obtained",
+          "translation_text": "Ready to be used or obtained"
+        },
+        {
+          "id": "d",
+          "learning_text": "Already broken beyond repair",
+          "translation_text": "Already broken beyond repair"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Available means ready for use, access or purchase.",
+      "explanation_translation": "Available means ready for use, access or purchase."
+    },
+    {
+      "question_id": "u36-en-en-k-011",
+      "source_lesson_id": "b-subject-object-pronouns",
+      "learning_objective_id": "u36-b-subject-object-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct pronoun: “Maya called Daniel and ___.”",
+      "prompt_translation": "Choose the correct pronoun: “Maya called Daniel and ___.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "me",
+          "translation_text": "me"
+        },
+        {
+          "id": "b",
+          "learning_text": "my",
+          "translation_text": "my"
+        },
+        {
+          "id": "c",
+          "learning_text": "mine",
+          "translation_text": "mine"
+        },
+        {
+          "id": "d",
+          "learning_text": "I",
+          "translation_text": "I"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The pronoun is the object of called, so use me.",
+      "explanation_translation": "The pronoun is the object of called, so use me."
+    },
+    {
+      "question_id": "u36-en-en-w-012",
+      "source_lesson_id": "b-subject-object-pronouns",
+      "learning_objective_id": "u36-b-subject-object-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What is an object pronoun used for?",
+      "prompt_translation": "What is an object pronoun used for?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To replace the subject performing an action",
+          "translation_text": "To replace the subject performing an action"
+        },
+        {
+          "id": "b",
+          "learning_text": "To replace a noun receiving an action or following a preposition",
+          "translation_text": "To replace a noun receiving an action or following a preposition"
+        },
+        {
+          "id": "c",
+          "learning_text": "To show ownership before a noun",
+          "translation_text": "To show ownership before a noun"
+        },
+        {
+          "id": "d",
+          "learning_text": "To describe how an action happens",
+          "translation_text": "To describe how an action happens"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Object pronouns include me, you, him, her, it, us and them.",
+      "explanation_translation": "Object pronouns include me, you, him, her, it, us and them."
+    },
+    {
+      "question_id": "u36-en-en-k-013",
+      "source_lesson_id": "b-possessive-determiners-pronouns",
+      "learning_objective_id": "u36-b-possessive-determiners-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct word: “This umbrella is ___; I bought it yesterday.”",
+      "prompt_translation": "Choose the correct word: “This umbrella is ___; I bought it yesterday.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I",
+          "translation_text": "I"
+        },
+        {
+          "id": "b",
+          "learning_text": "my",
+          "translation_text": "my"
+        },
+        {
+          "id": "c",
+          "learning_text": "mine",
+          "translation_text": "mine"
+        },
+        {
+          "id": "d",
+          "learning_text": "me",
+          "translation_text": "me"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Mine is a possessive pronoun and can stand without a following noun.",
+      "explanation_translation": "Mine is a possessive pronoun and can stand without a following noun."
+    },
+    {
+      "question_id": "u36-en-en-w-014",
+      "source_lesson_id": "b-possessive-determiners-pronouns",
+      "learning_objective_id": "u36-b-possessive-determiners-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “ownership” mean?",
+      "prompt_translation": "What does “ownership” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The process of repairing an object",
+          "translation_text": "The process of repairing an object"
+        },
+        {
+          "id": "b",
+          "learning_text": "The distance between two places",
+          "translation_text": "The distance between two places"
+        },
+        {
+          "id": "c",
+          "learning_text": "The state of having or possessing something",
+          "translation_text": "The state of having or possessing something"
+        },
+        {
+          "id": "d",
+          "learning_text": "The act of borrowing something briefly",
+          "translation_text": "The act of borrowing something briefly"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Ownership is the state or right of possessing something.",
+      "explanation_translation": "Ownership is the state or right of possessing something."
+    },
+    {
+      "question_id": "u36-en-en-k-015",
+      "source_lesson_id": "b-past-continuous",
+      "learning_objective_id": "u36-b-past-continuous-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Complete the sentence: “At eight last night, we ___ dinner.”",
+      "prompt_translation": "Complete the sentence: “At eight last night, we ___ dinner.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "have",
+          "translation_text": "have"
+        },
+        {
+          "id": "b",
+          "learning_text": "are having",
+          "translation_text": "are having"
+        },
+        {
+          "id": "c",
+          "learning_text": "had have",
+          "translation_text": "had have"
+        },
+        {
+          "id": "d",
+          "learning_text": "were having",
+          "translation_text": "were having"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "The past continuous describes an activity in progress at a specific time in the past.",
+      "explanation_translation": "The past continuous describes an activity in progress at a specific time in the past."
+    },
+    {
+      "question_id": "u36-en-en-w-016",
+      "source_lesson_id": "b-past-continuous",
+      "learning_objective_id": "u36-b-past-continuous-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “in progress” mean?",
+      "prompt_translation": "What does “in progress” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Finished completely",
+          "translation_text": "Finished completely"
+        },
+        {
+          "id": "b",
+          "learning_text": "Happening or being carried out",
+          "translation_text": "Happening or being carried out"
+        },
+        {
+          "id": "c",
+          "learning_text": "Planned but cancelled",
+          "translation_text": "Planned but cancelled"
+        },
+        {
+          "id": "d",
+          "learning_text": "Repeated only once",
+          "translation_text": "Repeated only once"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "An activity in progress is currently happening or was happening at a stated time.",
+      "explanation_translation": "An activity in progress is currently happening or was happening at a stated time."
+    },
+    {
+      "question_id": "u36-en-en-k-017",
+      "source_lesson_id": "b-future-forms",
+      "learning_objective_id": "u36-b-future-forms-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence expresses a spontaneous decision?",
+      "prompt_translation": "Which sentence expresses a spontaneous decision?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I answer it tomorrow yesterday.",
+          "translation_text": "I answer it tomorrow yesterday."
+        },
+        {
+          "id": "b",
+          "learning_text": "I am going to call her yesterday.",
+          "translation_text": "I am going to call her yesterday."
+        },
+        {
+          "id": "c",
+          "learning_text": "The phone is ringing; I will answer it.",
+          "translation_text": "The phone is ringing; I will answer it."
+        },
+        {
+          "id": "d",
+          "learning_text": "I will answering it.",
+          "translation_text": "I will answering it."
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Will is commonly used for a decision made at the moment of speaking.",
+      "explanation_translation": "Will is commonly used for a decision made at the moment of speaking."
+    },
+    {
+      "question_id": "u36-en-en-w-018",
+      "source_lesson_id": "b-future-forms",
+      "learning_objective_id": "u36-b-future-forms-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “intention” mean?",
+      "prompt_translation": "What does “intention” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A rule that cannot be changed",
+          "translation_text": "A rule that cannot be changed"
+        },
+        {
+          "id": "b",
+          "learning_text": "A result that happened by accident",
+          "translation_text": "A result that happened by accident"
+        },
+        {
+          "id": "c",
+          "learning_text": "A plan or decision to do something",
+          "translation_text": "A plan or decision to do something"
+        },
+        {
+          "id": "d",
+          "learning_text": "A memory of something completed",
+          "translation_text": "A memory of something completed"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "An intention is something a person plans or means to do.",
+      "explanation_translation": "An intention is something a person plans or means to do."
+    },
+    {
+      "question_id": "u36-en-en-k-019",
+      "source_lesson_id": "b-imperatives-instructions",
+      "learning_objective_id": "u36-b-imperatives-instructions-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which instruction is clearest and grammatically correct?",
+      "prompt_translation": "Which instruction is clearest and grammatically correct?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Press the green button, please.",
+          "translation_text": "Press the green button, please."
+        },
+        {
+          "id": "b",
+          "learning_text": "You pressing the green button.",
+          "translation_text": "You pressing the green button."
+        },
+        {
+          "id": "c",
+          "learning_text": "Pressed the green button please.",
+          "translation_text": "Pressed the green button please."
+        },
+        {
+          "id": "d",
+          "learning_text": "Please to press the green button.",
+          "translation_text": "Please to press the green button."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Use the base form of the verb in an imperative.",
+      "explanation_translation": "Use the base form of the verb in an imperative."
+    },
+    {
+      "question_id": "u36-en-en-w-020",
+      "source_lesson_id": "b-imperatives-instructions",
+      "learning_objective_id": "u36-b-imperatives-instructions-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What is an “instruction”?",
+      "prompt_translation": "What is an “instruction”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A direction explaining what someone should do",
+          "translation_text": "A direction explaining what someone should do"
+        },
+        {
+          "id": "b",
+          "learning_text": "A description of someone's appearance",
+          "translation_text": "A description of someone's appearance"
+        },
+        {
+          "id": "c",
+          "learning_text": "A question about the past",
+          "translation_text": "A question about the past"
+        },
+        {
+          "id": "d",
+          "learning_text": "A personal feeling about an event",
+          "translation_text": "A personal feeling about an event"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "An instruction tells someone how to do something or what action to take.",
+      "explanation_translation": "An instruction tells someone how to do something or what action to take."
+    },
+    {
+      "question_id": "u36-en-en-k-021",
+      "source_lesson_id": "b-basic-connectors",
+      "learning_objective_id": "u36-b-basic-connectors-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the connector: “It was raining, ___ we continued the match.”",
+      "prompt_translation": "Choose the connector: “It was raining, ___ we continued the match.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "so that",
+          "translation_text": "so that"
+        },
+        {
+          "id": "b",
+          "learning_text": "because",
+          "translation_text": "because"
+        },
+        {
+          "id": "c",
+          "learning_text": "although",
+          "translation_text": "although"
+        },
+        {
+          "id": "d",
+          "learning_text": "but",
+          "translation_text": "but"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "But links two contrasting ideas in this sentence.",
+      "explanation_translation": "But links two contrasting ideas in this sentence."
+    },
+    {
+      "question_id": "u36-en-en-k-022",
+      "source_lesson_id": "i-indirect-questions",
+      "learning_objective_id": "u36-i-indirect-questions-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct indirect question.",
+      "prompt_translation": "Choose the correct indirect question.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Could you tell me where does the station be?",
+          "translation_text": "Could you tell me where does the station be?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Could you tell me where station is the?",
+          "translation_text": "Could you tell me where station is the?"
+        },
+        {
+          "id": "c",
+          "learning_text": "Could you tell me where is the station?",
+          "translation_text": "Could you tell me where is the station?"
+        },
+        {
+          "id": "d",
+          "learning_text": "Could you tell me where the station is?",
+          "translation_text": "Could you tell me where the station is?"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Indirect questions use statement word order after the question phrase.",
+      "explanation_translation": "Indirect questions use statement word order after the question phrase."
+    },
+    {
+      "question_id": "u36-en-en-w-023",
+      "source_lesson_id": "i-indirect-questions",
+      "learning_objective_id": "u36-i-indirect-questions-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “enquire” mean?",
+      "prompt_translation": "What does “enquire” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To give permission",
+          "translation_text": "To give permission"
+        },
+        {
+          "id": "b",
+          "learning_text": "To make a promise",
+          "translation_text": "To make a promise"
+        },
+        {
+          "id": "c",
+          "learning_text": "To disagree silently",
+          "translation_text": "To disagree silently"
+        },
+        {
+          "id": "d",
+          "learning_text": "To ask for information",
+          "translation_text": "To ask for information"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "To enquire is to ask for information, often politely or formally.",
+      "explanation_translation": "To enquire is to ask for information, often politely or formally."
+    },
+    {
+      "question_id": "u36-en-en-k-024",
+      "source_lesson_id": "i-question-tags",
+      "learning_objective_id": "u36-i-question-tags-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Complete the tag: “They have finished, ___?”",
+      "prompt_translation": "Complete the tag: “They have finished, ___?”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "haven't they",
+          "translation_text": "haven't they"
+        },
+        {
+          "id": "b",
+          "learning_text": "don't they",
+          "translation_text": "don't they"
+        },
+        {
+          "id": "c",
+          "learning_text": "didn't they",
+          "translation_text": "didn't they"
+        },
+        {
+          "id": "d",
+          "learning_text": "aren't they",
+          "translation_text": "aren't they"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The auxiliary have is repeated in the negative question tag.",
+      "explanation_translation": "The auxiliary have is repeated in the negative question tag."
+    },
+    {
+      "question_id": "u36-en-en-w-025",
+      "source_lesson_id": "i-question-tags",
+      "learning_objective_id": "u36-i-question-tags-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “confirmation” question tag used for?",
+      "prompt_translation": "What is a “confirmation” question tag used for?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To show possession",
+          "translation_text": "To show possession"
+        },
+        {
+          "id": "b",
+          "learning_text": "To check or invite agreement about information",
+          "translation_text": "To check or invite agreement about information"
+        },
+        {
+          "id": "c",
+          "learning_text": "To introduce an unrelated topic",
+          "translation_text": "To introduce an unrelated topic"
+        },
+        {
+          "id": "d",
+          "learning_text": "To report a command",
+          "translation_text": "To report a command"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A confirmation tag checks whether the listener agrees or can confirm a statement.",
+      "explanation_translation": "A confirmation tag checks whether the listener agrees or can confirm a statement."
+    },
+    {
+      "question_id": "u36-en-en-k-026",
+      "source_lesson_id": "i-used-to-would",
+      "learning_objective_id": "u36-i-used-to-would-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence describes a past state that is no longer true?",
+      "prompt_translation": "Which sentence describes a past state that is no longer true?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I use to lived near the station.",
+          "translation_text": "I use to lived near the station."
+        },
+        {
+          "id": "b",
+          "learning_text": "I was use to live near the station.",
+          "translation_text": "I was use to live near the station."
+        },
+        {
+          "id": "c",
+          "learning_text": "I would know her when I was five.",
+          "translation_text": "I would know her when I was five."
+        },
+        {
+          "id": "d",
+          "learning_text": "I used to live near the station.",
+          "translation_text": "I used to live near the station."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Used to can describe past states and habits that are no longer true.",
+      "explanation_translation": "Used to can describe past states and habits that are no longer true."
+    },
+    {
+      "question_id": "u36-en-en-w-027",
+      "source_lesson_id": "i-used-to-would",
+      "learning_objective_id": "u36-i-used-to-would-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “habitual” mean?",
+      "prompt_translation": "What does “habitual” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Done only by accident",
+          "translation_text": "Done only by accident"
+        },
+        {
+          "id": "b",
+          "learning_text": "Impossible to repeat",
+          "translation_text": "Impossible to repeat"
+        },
+        {
+          "id": "c",
+          "learning_text": "Completed before a deadline",
+          "translation_text": "Completed before a deadline"
+        },
+        {
+          "id": "d",
+          "learning_text": "Done regularly as a habit",
+          "translation_text": "Done regularly as a habit"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Habitual describes something that happens regularly or is customary.",
+      "explanation_translation": "Habitual describes something that happens regularly or is customary."
+    },
+    {
+      "question_id": "u36-en-en-k-028",
+      "source_lesson_id": "i-causative-have-get",
+      "learning_objective_id": "u36-i-causative-have-get-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the causative sentence meaning a technician repaired the laptop for me.",
+      "prompt_translation": "Choose the causative sentence meaning a technician repaired the laptop for me.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I repaired the technician's laptop.",
+          "translation_text": "I repaired the technician's laptop."
+        },
+        {
+          "id": "b",
+          "learning_text": "I had my laptop repaired.",
+          "translation_text": "I had my laptop repaired."
+        },
+        {
+          "id": "c",
+          "learning_text": "I had repaired my laptop yesterday by myself.",
+          "translation_text": "I had repaired my laptop yesterday by myself."
+        },
+        {
+          "id": "d",
+          "learning_text": "I have my laptop repair.",
+          "translation_text": "I have my laptop repair."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Have + object + past participle describes arranging for someone else to do a service.",
+      "explanation_translation": "Have + object + past participle describes arranging for someone else to do a service."
+    },
+    {
+      "question_id": "u36-en-en-w-029",
+      "source_lesson_id": "i-causative-have-get",
+      "learning_objective_id": "u36-i-causative-have-get-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “service” mean in “I had the car serviced”?",
+      "prompt_translation": "What does “service” mean in “I had the car serviced”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A journey without a destination",
+          "translation_text": "A journey without a destination"
+        },
+        {
+          "id": "b",
+          "learning_text": "A professional check or maintenance task",
+          "translation_text": "A professional check or maintenance task"
+        },
+        {
+          "id": "c",
+          "learning_text": "A public speech",
+          "translation_text": "A public speech"
+        },
+        {
+          "id": "d",
+          "learning_text": "A payment made by mistake",
+          "translation_text": "A payment made by mistake"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A car service is a maintenance check or set of repairs.",
+      "explanation_translation": "A car service is a maintenance check or set of repairs."
+    },
+    {
+      "question_id": "u36-en-en-k-030",
+      "source_lesson_id": "i-adjective-preposition-patterns",
+      "learning_objective_id": "u36-i-adjective-preposition-patterns-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the natural adjective-preposition combination.",
+      "prompt_translation": "Choose the natural adjective-preposition combination.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "interested at science",
+          "translation_text": "interested at science"
+        },
+        {
+          "id": "b",
+          "learning_text": "interested for science",
+          "translation_text": "interested for science"
+        },
+        {
+          "id": "c",
+          "learning_text": "interested on science",
+          "translation_text": "interested on science"
+        },
+        {
+          "id": "d",
+          "learning_text": "interested in science",
+          "translation_text": "interested in science"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Interested is normally followed by in.",
+      "explanation_translation": "Interested is normally followed by in."
+    },
+    {
+      "question_id": "u36-en-en-w-031",
+      "source_lesson_id": "i-adjective-preposition-patterns",
+      "learning_objective_id": "u36-i-adjective-preposition-patterns-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “keen on” mean?",
+      "prompt_translation": "What does “keen on” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Unable to understand",
+          "translation_text": "Unable to understand"
+        },
+        {
+          "id": "b",
+          "learning_text": "Responsible for paying",
+          "translation_text": "Responsible for paying"
+        },
+        {
+          "id": "c",
+          "learning_text": "Opposed to every form of",
+          "translation_text": "Opposed to every form of"
+        },
+        {
+          "id": "d",
+          "learning_text": "Very interested in or enthusiastic about",
+          "translation_text": "Very interested in or enthusiastic about"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Keen on means interested in or enthusiastic about something.",
+      "explanation_translation": "Keen on means interested in or enthusiastic about something."
+    },
+    {
+      "question_id": "u36-en-en-k-032",
+      "source_lesson_id": "i-participle-adjectives",
+      "learning_objective_id": "u36-i-participle-adjectives-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct adjective: “The instructions were so ___ that nobody understood them.”",
+      "prompt_translation": "Choose the correct adjective: “The instructions were so ___ that nobody understood them.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "confused",
+          "translation_text": "confused"
+        },
+        {
+          "id": "b",
+          "learning_text": "confusing",
+          "translation_text": "confusing"
+        },
+        {
+          "id": "c",
+          "learning_text": "confuse",
+          "translation_text": "confuse"
+        },
+        {
+          "id": "d",
+          "learning_text": "confuses",
+          "translation_text": "confuses"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Confusing describes something that causes people to feel confused.",
+      "explanation_translation": "Confusing describes something that causes people to feel confused."
+    },
+    {
+      "question_id": "u36-en-en-w-033",
+      "source_lesson_id": "i-participle-adjectives",
+      "learning_objective_id": "u36-i-participle-adjectives-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “exhausted” mean?",
+      "prompt_translation": "What does “exhausted” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Completely certain",
+          "translation_text": "Completely certain"
+        },
+        {
+          "id": "b",
+          "learning_text": "Extremely tired",
+          "translation_text": "Extremely tired"
+        },
+        {
+          "id": "c",
+          "learning_text": "Very surprised",
+          "translation_text": "Very surprised"
+        },
+        {
+          "id": "d",
+          "learning_text": "Slightly annoyed",
+          "translation_text": "Slightly annoyed"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Exhausted means extremely tired and in need of rest.",
+      "explanation_translation": "Exhausted means extremely tired and in need of rest."
+    },
+    {
+      "question_id": "u36-en-en-k-034",
+      "source_lesson_id": "i-relative-pronoun-omission",
+      "learning_objective_id": "u36-i-relative-pronoun-omission-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "In which sentence can the relative pronoun be omitted?",
+      "prompt_translation": "In which sentence can the relative pronoun be omitted?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The woman who lives next door is a doctor.",
+          "translation_text": "The woman who lives next door is a doctor."
+        },
+        {
+          "id": "b",
+          "learning_text": "The student whose bag is missing is here.",
+          "translation_text": "The student whose bag is missing is here."
+        },
+        {
+          "id": "c",
+          "learning_text": "The person who called is waiting.",
+          "translation_text": "The person who called is waiting."
+        },
+        {
+          "id": "d",
+          "learning_text": "The book that I borrowed is useful.",
+          "translation_text": "The book that I borrowed is useful."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "The pronoun that is the object of borrowed, so it may be omitted.",
+      "explanation_translation": "The pronoun that is the object of borrowed, so it may be omitted."
+    },
+    {
+      "question_id": "u36-en-en-w-035",
+      "source_lesson_id": "i-relative-pronoun-omission",
+      "learning_objective_id": "u36-i-relative-pronoun-omission-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “omit” mean?",
+      "prompt_translation": "What does “omit” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To repeat something exactly",
+          "translation_text": "To repeat something exactly"
+        },
+        {
+          "id": "b",
+          "learning_text": "To explain something in detail",
+          "translation_text": "To explain something in detail"
+        },
+        {
+          "id": "c",
+          "learning_text": "To move something forward",
+          "translation_text": "To move something forward"
+        },
+        {
+          "id": "d",
+          "learning_text": "To leave something out",
+          "translation_text": "To leave something out"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Omit means to leave out or exclude something.",
+      "explanation_translation": "Omit means to leave out or exclude something."
+    },
+    {
+      "question_id": "u36-en-en-k-036",
+      "source_lesson_id": "i-narrative-past-perfect",
+      "learning_objective_id": "u36-i-narrative-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the best form: “By the time the guests arrived, we ___ the room.”",
+      "prompt_translation": "Choose the best form: “By the time the guests arrived, we ___ the room.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "had decorated",
+          "translation_text": "had decorated"
+        },
+        {
+          "id": "b",
+          "learning_text": "have decorate",
+          "translation_text": "have decorate"
+        },
+        {
+          "id": "c",
+          "learning_text": "were decorate",
+          "translation_text": "were decorate"
+        },
+        {
+          "id": "d",
+          "learning_text": "decorating",
+          "translation_text": "decorating"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The past perfect marks the decoration as completed before the guests arrived.",
+      "explanation_translation": "The past perfect marks the decoration as completed before the guests arrived."
+    },
+    {
+      "question_id": "u36-en-en-w-037",
+      "source_lesson_id": "i-narrative-past-perfect",
+      "learning_objective_id": "u36-i-narrative-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “sequence” mean in a story?",
+      "prompt_translation": "What does “sequence” mean in a story?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The length of each paragraph",
+          "translation_text": "The length of each paragraph"
+        },
+        {
+          "id": "b",
+          "learning_text": "The order in which events happen",
+          "translation_text": "The order in which events happen"
+        },
+        {
+          "id": "c",
+          "learning_text": "The place where a story is published",
+          "translation_text": "The place where a story is published"
+        },
+        {
+          "id": "d",
+          "learning_text": "The opinion of the narrator",
+          "translation_text": "The opinion of the narrator"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A sequence is an ordered series of events or actions.",
+      "explanation_translation": "A sequence is an ordered series of events or actions."
+    },
+    {
+      "question_id": "u36-en-en-k-038",
+      "source_lesson_id": "i-future-perfect-continuous",
+      "learning_objective_id": "u36-i-future-perfect-continuous-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct future perfect continuous form: “By June, she ___ here for ten years.”",
+      "prompt_translation": "Choose the correct future perfect continuous form: “By June, she ___ here for ten years.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "has been working",
+          "translation_text": "has been working"
+        },
+        {
+          "id": "b",
+          "learning_text": "will have working",
+          "translation_text": "will have working"
+        },
+        {
+          "id": "c",
+          "learning_text": "will have been working",
+          "translation_text": "will have been working"
+        },
+        {
+          "id": "d",
+          "learning_text": "will be work",
+          "translation_text": "will be work"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Will have been working describes duration continuing up to a future point.",
+      "explanation_translation": "Will have been working describes duration continuing up to a future point."
+    },
+    {
+      "question_id": "u36-en-en-w-039",
+      "source_lesson_id": "i-future-perfect-continuous",
+      "learning_objective_id": "u36-i-future-perfect-continuous-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “duration” refer to?",
+      "prompt_translation": "What does “duration” refer to?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The exact location of an event",
+          "translation_text": "The exact location of an event"
+        },
+        {
+          "id": "b",
+          "learning_text": "The reason an action begins",
+          "translation_text": "The reason an action begins"
+        },
+        {
+          "id": "c",
+          "learning_text": "The number of people involved",
+          "translation_text": "The number of people involved"
+        },
+        {
+          "id": "d",
+          "learning_text": "The length of time something continues",
+          "translation_text": "The length of time something continues"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Duration is the amount of time that something lasts.",
+      "explanation_translation": "Duration is the amount of time that something lasts."
+    },
+    {
+      "question_id": "u36-en-en-k-040",
+      "source_lesson_id": "i-modal-deduction",
+      "learning_objective_id": "u36-i-modal-deduction-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "The lights are off and nobody answers. They ___ be asleep.",
+      "prompt_translation": "The lights are off and nobody answers. They ___ be asleep.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "must",
+          "translation_text": "must"
+        },
+        {
+          "id": "b",
+          "learning_text": "can't",
+          "translation_text": "can't"
+        },
+        {
+          "id": "c",
+          "learning_text": "shouldn't have",
+          "translation_text": "shouldn't have"
+        },
+        {
+          "id": "d",
+          "learning_text": "would rather",
+          "translation_text": "would rather"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Must expresses a strong logical deduction based on available evidence.",
+      "explanation_translation": "Must expresses a strong logical deduction based on available evidence."
+    },
+    {
+      "question_id": "u36-en-en-w-041",
+      "source_lesson_id": "i-modal-deduction",
+      "learning_objective_id": "u36-i-modal-deduction-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “deduction”?",
+      "prompt_translation": "What is a “deduction”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A repeated instruction",
+          "translation_text": "A repeated instruction"
+        },
+        {
+          "id": "b",
+          "learning_text": "A conclusion reached from evidence or reasoning",
+          "translation_text": "A conclusion reached from evidence or reasoning"
+        },
+        {
+          "id": "c",
+          "learning_text": "A guess made without any information",
+          "translation_text": "A guess made without any information"
+        },
+        {
+          "id": "d",
+          "learning_text": "A formal request for help",
+          "translation_text": "A formal request for help"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A deduction is a conclusion drawn from evidence or reasoning.",
+      "explanation_translation": "A deduction is a conclusion drawn from evidence or reasoning."
+    },
+    {
+      "question_id": "u36-en-en-k-042",
+      "source_lesson_id": "i-passive-present-past",
+      "learning_objective_id": "u36-i-passive-present-past-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct passive form: “The bridge ___ in 1998.”",
+      "prompt_translation": "Choose the correct passive form: “The bridge ___ in 1998.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "has build",
+          "translation_text": "has build"
+        },
+        {
+          "id": "b",
+          "learning_text": "was building",
+          "translation_text": "was building"
+        },
+        {
+          "id": "c",
+          "learning_text": "built",
+          "translation_text": "built"
+        },
+        {
+          "id": "d",
+          "learning_text": "was built",
+          "translation_text": "was built"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "The past simple passive uses was or were plus a past participle.",
+      "explanation_translation": "The past simple passive uses was or were plus a past participle."
+    },
+    {
+      "question_id": "u36-en-en-w-043",
+      "source_lesson_id": "i-passive-present-past",
+      "learning_objective_id": "u36-i-passive-present-past-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “manufacture” mean?",
+      "prompt_translation": "What does “manufacture” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To advertise a service online",
+          "translation_text": "To advertise a service online"
+        },
+        {
+          "id": "b",
+          "learning_text": "To examine a written argument",
+          "translation_text": "To examine a written argument"
+        },
+        {
+          "id": "c",
+          "learning_text": "To transport people between cities",
+          "translation_text": "To transport people between cities"
+        },
+        {
+          "id": "d",
+          "learning_text": "To make goods, usually in large quantities",
+          "translation_text": "To make goods, usually in large quantities"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Manufacture means to produce goods, especially using machinery or industrial processes.",
+      "explanation_translation": "Manufacture means to produce goods, especially using machinery or industrial processes."
+    },
+    {
+      "question_id": "u36-en-en-k-044",
+      "source_lesson_id": "a-stance-reporting-verbs",
+      "learning_objective_id": "u36-a-stance-reporting-verbs-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which reporting verb most clearly signals that a writer presents evidence for a claim?",
+      "prompt_translation": "Which reporting verb most clearly signals that a writer presents evidence for a claim?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "demonstrates",
+          "translation_text": "demonstrates"
+        },
+        {
+          "id": "b",
+          "learning_text": "forgets",
+          "translation_text": "forgets"
+        },
+        {
+          "id": "c",
+          "learning_text": "imagines",
+          "translation_text": "imagines"
+        },
+        {
+          "id": "d",
+          "learning_text": "postpones",
+          "translation_text": "postpones"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Demonstrates indicates that evidence or reasoning supports the stated point.",
+      "explanation_translation": "Demonstrates indicates that evidence or reasoning supports the stated point."
+    },
+    {
+      "question_id": "u36-en-en-w-045",
+      "source_lesson_id": "a-stance-reporting-verbs",
+      "learning_objective_id": "u36-a-stance-reporting-verbs-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “contend” mean in academic writing?",
+      "prompt_translation": "What does “contend” mean in academic writing?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To copy a source word for word",
+          "translation_text": "To copy a source word for word"
+        },
+        {
+          "id": "b",
+          "learning_text": "To argue or assert a position",
+          "translation_text": "To argue or assert a position"
+        },
+        {
+          "id": "c",
+          "learning_text": "To remove a paragraph",
+          "translation_text": "To remove a paragraph"
+        },
+        {
+          "id": "d",
+          "learning_text": "To calculate an average",
+          "translation_text": "To calculate an average"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "To contend is to argue or maintain that something is true.",
+      "explanation_translation": "To contend is to argue or maintain that something is true."
+    },
+    {
+      "question_id": "u36-en-en-k-046",
+      "source_lesson_id": "a-metadiscourse-signposting",
+      "learning_objective_id": "u36-a-metadiscourse-signposting-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which phrase best signals a contrast between two sections of an argument?",
+      "prompt_translation": "Which phrase best signals a contrast between two sections of an argument?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "For instance",
+          "translation_text": "For instance"
+        },
+        {
+          "id": "b",
+          "learning_text": "To summarise",
+          "translation_text": "To summarise"
+        },
+        {
+          "id": "c",
+          "learning_text": "In a similar vein",
+          "translation_text": "In a similar vein"
+        },
+        {
+          "id": "d",
+          "learning_text": "By contrast",
+          "translation_text": "By contrast"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "By contrast explicitly signals a difference between ideas.",
+      "explanation_translation": "By contrast explicitly signals a difference between ideas."
+    },
+    {
+      "question_id": "u36-en-en-w-047",
+      "source_lesson_id": "a-metadiscourse-signposting",
+      "learning_objective_id": "u36-a-metadiscourse-signposting-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is “signposting” in a text?",
+      "prompt_translation": "What is “signposting” in a text?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A list of every source used",
+          "translation_text": "A list of every source used"
+        },
+        {
+          "id": "b",
+          "learning_text": "A method of changing verb tense",
+          "translation_text": "A method of changing verb tense"
+        },
+        {
+          "id": "c",
+          "learning_text": "A way to remove supporting evidence",
+          "translation_text": "A way to remove supporting evidence"
+        },
+        {
+          "id": "d",
+          "learning_text": "Language that guides readers through the structure and argument",
+          "translation_text": "Language that guides readers through the structure and argument"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Signposting language tells readers how ideas and sections relate.",
+      "explanation_translation": "Signposting language tells readers how ideas and sections relate."
+    },
+    {
+      "question_id": "u36-en-en-k-048",
+      "source_lesson_id": "a-nominalisation",
+      "learning_objective_id": "u36-a-nominalisation-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which phrase uses nominalisation of “analyse”?",
+      "prompt_translation": "Which phrase uses nominalisation of “analyse”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "to analyse the results",
+          "translation_text": "to analyse the results"
+        },
+        {
+          "id": "b",
+          "learning_text": "an analysis of the results",
+          "translation_text": "an analysis of the results"
+        },
+        {
+          "id": "c",
+          "learning_text": "analysing the results carefully",
+          "translation_text": "analysing the results carefully"
+        },
+        {
+          "id": "d",
+          "learning_text": "the results are analysed",
+          "translation_text": "the results are analysed"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Analysis is the noun form derived from the verb analyse.",
+      "explanation_translation": "Analysis is the noun form derived from the verb analyse."
+    },
+    {
+      "question_id": "u36-en-en-w-049",
+      "source_lesson_id": "a-nominalisation",
+      "learning_objective_id": "u36-a-nominalisation-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “conciseness” mean?",
+      "prompt_translation": "What does “conciseness” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Avoiding all supporting details",
+          "translation_text": "Avoiding all supporting details"
+        },
+        {
+          "id": "b",
+          "learning_text": "Expressing ideas clearly in few words",
+          "translation_text": "Expressing ideas clearly in few words"
+        },
+        {
+          "id": "c",
+          "learning_text": "Using as many technical terms as possible",
+          "translation_text": "Using as many technical terms as possible"
+        },
+        {
+          "id": "d",
+          "learning_text": "Repeating a point several times",
+          "translation_text": "Repeating a point several times"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Conciseness means communicating without unnecessary words.",
+      "explanation_translation": "Conciseness means communicating without unnecessary words."
+    },
+    {
+      "question_id": "u36-en-en-k-050",
+      "source_lesson_id": "a-concession-although-despite",
+      "learning_objective_id": "u36-a-concession-although-despite-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the grammatically correct sentence.",
+      "prompt_translation": "Choose the grammatically correct sentence.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Although the delay, the team completed the work.",
+          "translation_text": "Although the delay, the team completed the work."
+        },
+        {
+          "id": "b",
+          "learning_text": "Despite of the delay, the team completed the work.",
+          "translation_text": "Despite of the delay, the team completed the work."
+        },
+        {
+          "id": "c",
+          "learning_text": "Despite the delay, the team completed the work.",
+          "translation_text": "Despite the delay, the team completed the work."
+        },
+        {
+          "id": "d",
+          "learning_text": "Despite it was late, the team completed the work.",
+          "translation_text": "Despite it was late, the team completed the work."
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Despite is followed by a noun phrase or gerund, not a finite clause.",
+      "explanation_translation": "Despite is followed by a noun phrase or gerund, not a finite clause."
+    },
+    {
+      "question_id": "u36-en-en-w-051",
+      "source_lesson_id": "a-concession-although-despite",
+      "learning_objective_id": "u36-a-concession-although-despite-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “concede” mean in an argument?",
+      "prompt_translation": "What does “concede” mean in an argument?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To reject every opposing idea",
+          "translation_text": "To reject every opposing idea"
+        },
+        {
+          "id": "b",
+          "learning_text": "To change the subject completely",
+          "translation_text": "To change the subject completely"
+        },
+        {
+          "id": "c",
+          "learning_text": "To provide an unrelated example",
+          "translation_text": "To provide an unrelated example"
+        },
+        {
+          "id": "d",
+          "learning_text": "To acknowledge that a point is valid or true",
+          "translation_text": "To acknowledge that a point is valid or true"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "To concede is to admit or acknowledge a point, often while maintaining a wider position.",
+      "explanation_translation": "To concede is to admit or acknowledge a point, often while maintaining a wider position."
+    },
+    {
+      "question_id": "u36-en-en-k-052",
+      "source_lesson_id": "a-ellipsis-substitution",
+      "learning_objective_id": "u36-a-ellipsis-substitution-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence correctly uses substitution to avoid repeating a verb phrase?",
+      "prompt_translation": "Which sentence correctly uses substitution to avoid repeating a verb phrase?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I thought she would win, and she did so.",
+          "translation_text": "I thought she would win, and she did so."
+        },
+        {
+          "id": "b",
+          "learning_text": "I thought she would win, and she did it so.",
+          "translation_text": "I thought she would win, and she did it so."
+        },
+        {
+          "id": "c",
+          "learning_text": "I thought she would win, and she so did it.",
+          "translation_text": "I thought she would win, and she so did it."
+        },
+        {
+          "id": "d",
+          "learning_text": "I thought she would win, and she did winning.",
+          "translation_text": "I thought she would win, and she did winning."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Did so can substitute for a previously mentioned action or verb phrase.",
+      "explanation_translation": "Did so can substitute for a previously mentioned action or verb phrase."
+    },
+    {
+      "question_id": "u36-en-en-w-053",
+      "source_lesson_id": "a-ellipsis-substitution",
+      "learning_objective_id": "u36-a-ellipsis-substitution-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “redundant” mean in editing?",
+      "prompt_translation": "What does “redundant” mean in editing?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Written in a formal register",
+          "translation_text": "Written in a formal register"
+        },
+        {
+          "id": "b",
+          "learning_text": "Unnecessary because it repeats information",
+          "translation_text": "Unnecessary because it repeats information"
+        },
+        {
+          "id": "c",
+          "learning_text": "Essential to the main argument",
+          "translation_text": "Essential to the main argument"
+        },
+        {
+          "id": "d",
+          "learning_text": "Unclear because it lacks a subject",
+          "translation_text": "Unclear because it lacks a subject"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Redundant wording repeats information without adding value.",
+      "explanation_translation": "Redundant wording repeats information without adding value."
+    },
+    {
+      "question_id": "u36-en-en-k-054",
+      "source_lesson_id": "a-lexical-precision-colligation",
+      "learning_objective_id": "u36-a-lexical-precision-colligation-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which phrase uses “pose” in its conventional collocation?",
+      "prompt_translation": "Which phrase uses “pose” in its conventional collocation?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "pose an evidence",
+          "translation_text": "pose an evidence"
+        },
+        {
+          "id": "b",
+          "learning_text": "pose a research",
+          "translation_text": "pose a research"
+        },
+        {
+          "id": "c",
+          "learning_text": "pose a risk",
+          "translation_text": "pose a risk"
+        },
+        {
+          "id": "d",
+          "learning_text": "pose a homework",
+          "translation_text": "pose a homework"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Pose a risk is a conventional verb–noun collocation.",
+      "explanation_translation": "Pose a risk is a conventional verb–noun collocation."
+    },
+    {
+      "question_id": "u36-en-en-w-055",
+      "source_lesson_id": "a-lexical-precision-colligation",
+      "learning_objective_id": "u36-a-lexical-precision-colligation-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “colligation”?",
+      "prompt_translation": "What is a “colligation”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A word with the opposite meaning",
+          "translation_text": "A word with the opposite meaning"
+        },
+        {
+          "id": "b",
+          "learning_text": "A phrase copied from another language",
+          "translation_text": "A phrase copied from another language"
+        },
+        {
+          "id": "c",
+          "learning_text": "A punctuation mark joining clauses",
+          "translation_text": "A punctuation mark joining clauses"
+        },
+        {
+          "id": "d",
+          "learning_text": "A typical grammatical pattern associated with a word",
+          "translation_text": "A typical grammatical pattern associated with a word"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Colligation describes a word's tendency to occur with particular grammatical patterns.",
+      "explanation_translation": "Colligation describes a word's tendency to occur with particular grammatical patterns."
+    },
+    {
+      "question_id": "u36-en-en-k-056",
+      "source_lesson_id": "b-articles",
+      "learning_objective_id": "article-use-and-sound",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct article: “We saw ___ European museum.”",
+      "prompt_translation": "Choose the correct article: “We saw ___ European museum.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "a"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "an"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "the"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "no article"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Use a because European begins with the consonant sound /j/.",
+      "explanation_translation": "Use a because European begins with the consonant sound /j/."
+    },
+    {
+      "question_id": "u36-en-en-w-057",
+      "source_lesson_id": "b-countable-nouns",
+      "learning_objective_id": "countable-and-uncountable",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “a piece of equipment” mean?",
+      "prompt_translation": "What does “a piece of equipment” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A measurement of time",
+          "translation_text": "A measurement of time"
+        },
+        {
+          "id": "b",
+          "learning_text": "One item or unit of equipment",
+          "translation_text": "One item or unit of equipment"
+        },
+        {
+          "id": "c",
+          "learning_text": "A type of plural verb",
+          "translation_text": "A type of plural verb"
+        },
+        {
+          "id": "d",
+          "learning_text": "A group of people",
+          "translation_text": "A group of people"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Equipment is uncountable; a piece of equipment identifies one item.",
+      "explanation_translation": "Equipment is uncountable; a piece of equipment identifies one item."
+    },
+    {
+      "question_id": "u36-en-en-k-058",
+      "source_lesson_id": "i-relative-clauses",
+      "learning_objective_id": "u36-i-relative-clauses-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses a defining relative clause correctly?",
+      "prompt_translation": "Which sentence uses a defining relative clause correctly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The book, which won the prize is here.",
+          "translation_text": "The book, which won the prize is here."
+        },
+        {
+          "id": "b",
+          "learning_text": "The book won that the prize is here.",
+          "translation_text": "The book won that the prize is here."
+        },
+        {
+          "id": "c",
+          "learning_text": "The book who won the prize is here.",
+          "translation_text": "The book who won the prize is here."
+        },
+        {
+          "id": "d",
+          "learning_text": "The book that won the prize is here.",
+          "translation_text": "The book that won the prize is here."
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "A defining relative clause identifies which book is meant and is not separated by commas.",
+      "explanation_translation": "A defining relative clause identifies which book is meant and is not separated by commas."
+    },
+    {
+      "question_id": "u36-en-en-w-059",
+      "source_lesson_id": "i-conditionals",
+      "learning_objective_id": "conditional-meaning-and-forms",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “hypothetical” mean?",
+      "prompt_translation": "What does “hypothetical” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Guaranteed to happen",
+          "translation_text": "Guaranteed to happen"
+        },
+        {
+          "id": "b",
+          "learning_text": "Already completed and recorded",
+          "translation_text": "Already completed and recorded"
+        },
+        {
+          "id": "c",
+          "learning_text": "Required by law",
+          "translation_text": "Required by law"
+        },
+        {
+          "id": "d",
+          "learning_text": "Imagined or supposed rather than known to be real",
+          "translation_text": "Imagined or supposed rather than known to be real"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "A hypothetical situation is imagined for reasoning or discussion.",
+      "explanation_translation": "A hypothetical situation is imagined for reasoning or discussion."
+    },
+    {
+      "question_id": "u36-en-en-k-060",
+      "source_lesson_id": "i-passive-voice",
+      "learning_objective_id": "passive-voice-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct present simple passive form.",
+      "prompt_translation": "Choose the correct present simple passive form.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The forms check every morning.",
+          "translation_text": "The forms check every morning."
+        },
+        {
+          "id": "b",
+          "learning_text": "The forms are checked every morning.",
+          "translation_text": "The forms are checked every morning."
+        },
+        {
+          "id": "c",
+          "learning_text": "The forms is checked every morning.",
+          "translation_text": "The forms is checked every morning."
+        },
+        {
+          "id": "d",
+          "learning_text": "The forms are checking every morning.",
+          "translation_text": "The forms are checking every morning."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The present simple passive uses am, is or are plus a past participle.",
+      "explanation_translation": "The present simple passive uses am, is or are plus a past participle."
+    },
+    {
+      "question_id": "u36-en-en-k-061",
+      "source_lesson_id": "a-subjunctive-formal",
+      "learning_objective_id": "u36-a-subjunctive-formal-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses the mandative subjunctive correctly?",
+      "prompt_translation": "Which sentence uses the mandative subjunctive correctly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The committee recommends that he was appoint.",
+          "translation_text": "The committee recommends that he was appoint."
+        },
+        {
+          "id": "b",
+          "learning_text": "The committee recommends that he be appointed.",
+          "translation_text": "The committee recommends that he be appointed."
+        },
+        {
+          "id": "c",
+          "learning_text": "The committee recommends that he is appointed yesterday.",
+          "translation_text": "The committee recommends that he is appointed yesterday."
+        },
+        {
+          "id": "d",
+          "learning_text": "The committee recommends that he being appointed.",
+          "translation_text": "The committee recommends that he being appointed."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The mandative subjunctive uses the base form be after recommend that.",
+      "explanation_translation": "The mandative subjunctive uses the base form be after recommend that."
+    },
+    {
+      "question_id": "u36-en-en-w-062",
+      "source_lesson_id": "a-stance-reporting-verbs",
+      "learning_objective_id": "u36-a-stance-reporting-verbs-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “acknowledge” mean in academic argument?",
+      "prompt_translation": "What does “acknowledge” mean in academic argument?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To make a prediction without evidence",
+          "translation_text": "To make a prediction without evidence"
+        },
+        {
+          "id": "b",
+          "learning_text": "To change a quotation",
+          "translation_text": "To change a quotation"
+        },
+        {
+          "id": "c",
+          "learning_text": "To recognise or admit a point",
+          "translation_text": "To recognise or admit a point"
+        },
+        {
+          "id": "d",
+          "learning_text": "To erase a source",
+          "translation_text": "To erase a source"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "Acknowledge means recognise or admit that something exists or is valid.",
+      "explanation_translation": "Acknowledge means recognise or admit that something exists or is valid."
+    },
+    {
+      "question_id": "u36-en-en-k-063",
+      "source_lesson_id": "a-lexical-precision-colligation",
+      "learning_objective_id": "u36-a-lexical-precision-colligation-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which word best completes the formal collocation: “draw a ___ from the findings”?",
+      "prompt_translation": "Which word best completes the formal collocation: “draw a ___ from the findings”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "decisioning",
+          "translation_text": "decisioning"
+        },
+        {
+          "id": "b",
+          "learning_text": "resulted",
+          "translation_text": "resulted"
+        },
+        {
+          "id": "c",
+          "learning_text": "proofing",
+          "translation_text": "proofing"
+        },
+        {
+          "id": "d",
+          "learning_text": "conclusion",
+          "translation_text": "conclusion"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation_learning": "Draw a conclusion is a conventional collocation meaning to infer a result from evidence.",
+      "explanation_translation": "Draw a conclusion is a conventional collocation meaning to infer a result from evidence."
+    },
+    {
+      "question_id": "u36-en-en-k-071",
+      "source_lesson_id": "b-greetings-polite-expressions",
+      "learning_objective_id": "greetings-and-politeness",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which reply is most appropriate after someone says “Thank you for your help”?",
+      "prompt_translation": "Which reply is most appropriate after someone says “Thank you for your help”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "You're welcome.",
+          "translation_text": "You're welcome."
+        },
+        {
+          "id": "b",
+          "learning_text": "You are thanked.",
+          "translation_text": "You are thanked."
+        },
+        {
+          "id": "c",
+          "learning_text": "Never mind you.",
+          "translation_text": "Never mind you."
+        },
+        {
+          "id": "d",
+          "learning_text": "I thank.",
+          "translation_text": "I thank."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A natural response to thanks is “You're welcome.”",
+      "explanation_translation": "A natural response to thanks is “You're welcome.”"
+    },
+    {
+      "question_id": "u36-en-en-k-072",
+      "source_lesson_id": "b-places-getting-around",
+      "learning_objective_id": "places-and-directions",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "The library is opposite the bank. Where is the library?",
+      "prompt_translation": "The library is opposite the bank. Where is the library?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Across from the bank",
+          "translation_text": "Across from the bank"
+        },
+        {
+          "id": "b",
+          "learning_text": "Inside the bank",
+          "translation_text": "Inside the bank"
+        },
+        {
+          "id": "c",
+          "learning_text": "Behind the bank",
+          "translation_text": "Behind the bank"
+        },
+        {
+          "id": "d",
+          "learning_text": "Far above the bank",
+          "translation_text": "Far above the bank"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Opposite” means facing or across from a place.",
+      "explanation_translation": "“Opposite” means facing or across from a place."
+    },
+    {
+      "question_id": "u36-en-en-k-073",
+      "source_lesson_id": "b-sentence",
+      "learning_objective_id": "basic-sentence-structure",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence follows the usual subject–verb–object order?",
+      "prompt_translation": "Which sentence follows the usual subject–verb–object order?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The chef prepared dinner.",
+          "translation_text": "The chef prepared dinner."
+        },
+        {
+          "id": "b",
+          "learning_text": "Prepared the chef dinner.",
+          "translation_text": "Prepared the chef dinner."
+        },
+        {
+          "id": "c",
+          "learning_text": "Dinner the chef prepareds.",
+          "translation_text": "Dinner the chef prepareds."
+        },
+        {
+          "id": "d",
+          "learning_text": "The dinner prepared chef.",
+          "translation_text": "The dinner prepared chef."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A basic affirmative clause commonly places the subject before the verb and the object after it.",
+      "explanation_translation": "A basic affirmative clause commonly places the subject before the verb and the object after it."
+    },
+    {
+      "question_id": "u36-en-en-k-074",
+      "source_lesson_id": "b-present",
+      "learning_objective_id": "present-simple-routines",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct present simple form: “My brother ___ to work by train.”",
+      "prompt_translation": "Choose the correct present simple form: “My brother ___ to work by train.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "go",
+          "translation_text": "go"
+        },
+        {
+          "id": "b",
+          "learning_text": "goes",
+          "translation_text": "goes"
+        },
+        {
+          "id": "c",
+          "learning_text": "going",
+          "translation_text": "going"
+        },
+        {
+          "id": "d",
+          "learning_text": "is go",
+          "translation_text": "is go"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "With a third-person singular subject, the present simple verb normally takes -s or -es.",
+      "explanation_translation": "With a third-person singular subject, the present simple verb normally takes -s or -es."
+    },
+    {
+      "question_id": "u36-en-en-k-075",
+      "source_lesson_id": "b-possessives-pronouns",
+      "learning_objective_id": "u36-b-possessives-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct possessive pronoun: “That blue bag is ___.”",
+      "prompt_translation": "Choose the correct possessive pronoun: “That blue bag is ___.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "my",
+          "translation_text": "my"
+        },
+        {
+          "id": "b",
+          "learning_text": "mine",
+          "translation_text": "mine"
+        },
+        {
+          "id": "c",
+          "learning_text": "me",
+          "translation_text": "me"
+        },
+        {
+          "id": "d",
+          "learning_text": "I",
+          "translation_text": "I"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "A possessive pronoun such as “mine” stands alone and does not come before a noun.",
+      "explanation_translation": "A possessive pronoun such as “mine” stands alone and does not come before a noun."
+    },
+    {
+      "question_id": "u36-en-en-k-076",
+      "source_lesson_id": "b-there-is-are",
+      "learning_objective_id": "u36-b-there-is-are-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence correctly describes three chairs in the room?",
+      "prompt_translation": "Which sentence correctly describes three chairs in the room?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "There is three chairs in the room.",
+          "translation_text": "There is three chairs in the room."
+        },
+        {
+          "id": "b",
+          "learning_text": "There are three chairs in the room.",
+          "translation_text": "There are three chairs in the room."
+        },
+        {
+          "id": "c",
+          "learning_text": "There be three chairs in the room.",
+          "translation_text": "There be three chairs in the room."
+        },
+        {
+          "id": "d",
+          "learning_text": "There has three chairs in the room.",
+          "translation_text": "There has three chairs in the room."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Use “there are” with plural countable nouns such as “three chairs”.",
+      "explanation_translation": "Use “there are” with plural countable nouns such as “three chairs”."
+    },
+    {
+      "question_id": "u36-en-en-k-077",
+      "source_lesson_id": "i-collocations",
+      "learning_objective_id": "natural-collocations",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the natural collocation: “Please ___ a decision before Friday.”",
+      "prompt_translation": "Choose the natural collocation: “Please ___ a decision before Friday.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make",
+          "translation_text": "make"
+        },
+        {
+          "id": "b",
+          "learning_text": "do",
+          "translation_text": "do"
+        },
+        {
+          "id": "c",
+          "learning_text": "build",
+          "translation_text": "build"
+        },
+        {
+          "id": "d",
+          "learning_text": "perform",
+          "translation_text": "perform"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The conventional collocation is “make a decision”.",
+      "explanation_translation": "The conventional collocation is “make a decision”."
+    },
+    {
+      "question_id": "u36-en-en-k-078",
+      "source_lesson_id": "i-phrasal",
+      "learning_objective_id": "phrasal-verbs-in-context",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "If a meeting is put off, what happens to it?",
+      "prompt_translation": "If a meeting is put off, what happens to it?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "It is postponed.",
+          "translation_text": "It is postponed."
+        },
+        {
+          "id": "b",
+          "learning_text": "It is cancelled permanently.",
+          "translation_text": "It is cancelled permanently."
+        },
+        {
+          "id": "c",
+          "learning_text": "It starts early.",
+          "translation_text": "It starts early."
+        },
+        {
+          "id": "d",
+          "learning_text": "It is recorded.",
+          "translation_text": "It is recorded."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Put off” means to postpone something until a later time.",
+      "explanation_translation": "“Put off” means to postpone something until a later time."
+    },
+    {
+      "question_id": "u36-en-en-k-079",
+      "source_lesson_id": "i-conditionals",
+      "learning_objective_id": "conditional-meaning-and-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct form: “If I had more time, I ___ another language.”",
+      "prompt_translation": "Choose the correct form: “If I had more time, I ___ another language.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "learn",
+          "translation_text": "learn"
+        },
+        {
+          "id": "b",
+          "learning_text": "will learn",
+          "translation_text": "will learn"
+        },
+        {
+          "id": "c",
+          "learning_text": "would learn",
+          "translation_text": "would learn"
+        },
+        {
+          "id": "d",
+          "learning_text": "would have learn",
+          "translation_text": "would have learn"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation_learning": "The second conditional uses a past-form condition and “would” plus the base verb for an unreal or unlikely present situation.",
+      "explanation_translation": "The second conditional uses a past-form condition and “would” plus the base verb for an unreal or unlikely present situation."
+    },
+    {
+      "question_id": "u36-en-en-k-080",
+      "source_lesson_id": "i-word-families",
+      "learning_objective_id": "word-formation-and-confusable-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which word correctly completes the sentence: “The new evidence may ___ the outcome”?",
+      "prompt_translation": "Which word correctly completes the sentence: “The new evidence may ___ the outcome”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "effect",
+          "translation_text": "effect"
+        },
+        {
+          "id": "b",
+          "learning_text": "affect",
+          "translation_text": "affect"
+        },
+        {
+          "id": "c",
+          "learning_text": "effective",
+          "translation_text": "effective"
+        },
+        {
+          "id": "d",
+          "learning_text": "affection",
+          "translation_text": "affection"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "“Affect” is normally the verb meaning to influence; “effect” is usually a noun meaning a result.",
+      "explanation_translation": "“Affect” is normally the verb meaning to influence; “effect” is usually a noun meaning a result."
+    },
+    {
+      "question_id": "u36-en-en-k-081",
+      "source_lesson_id": "i-passive-voice",
+      "learning_objective_id": "passive-voice-forms",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct present perfect passive sentence.",
+      "prompt_translation": "Choose the correct present perfect passive sentence.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The forms have submitted.",
+          "translation_text": "The forms have submitted."
+        },
+        {
+          "id": "b",
+          "learning_text": "The forms have been submitted.",
+          "translation_text": "The forms have been submitted."
+        },
+        {
+          "id": "c",
+          "learning_text": "The forms has been submitting.",
+          "translation_text": "The forms has been submitting."
+        },
+        {
+          "id": "d",
+          "learning_text": "The forms were been submitted.",
+          "translation_text": "The forms were been submitted."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "The present perfect passive is formed with “has/have been” plus a past participle.",
+      "explanation_translation": "The present perfect passive is formed with “has/have been” plus a past participle."
+    },
+    {
+      "question_id": "u36-en-en-k-082",
+      "source_lesson_id": "a-reported-speech",
+      "learning_objective_id": "reported-speech-accuracy",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct reported question: “Where does Nina work?”",
+      "prompt_translation": "Choose the correct reported question: “Where does Nina work?”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "He asked where did Nina work.",
+          "translation_text": "He asked where did Nina work."
+        },
+        {
+          "id": "b",
+          "learning_text": "He asked where Nina worked.",
+          "translation_text": "He asked where Nina worked."
+        },
+        {
+          "id": "c",
+          "learning_text": "He asked where does Nina work.",
+          "translation_text": "He asked where does Nina work."
+        },
+        {
+          "id": "d",
+          "learning_text": "He asked where was Nina working?",
+          "translation_text": "He asked where was Nina working?"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "Reported questions use statement word order and usually backshift the tense when the reporting verb is past.",
+      "explanation_translation": "Reported questions use statement word order and usually backshift the tense when the reporting verb is past."
+    },
+    {
+      "question_id": "u36-en-en-k-083",
+      "source_lesson_id": "a-idioms",
+      "learning_objective_id": "figurative-idioms",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "If a proposal is “a long shot”, how likely is it to succeed?",
+      "prompt_translation": "If a proposal is “a long shot”, how likely is it to succeed?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "It is almost certain.",
+          "translation_text": "It is almost certain."
+        },
+        {
+          "id": "b",
+          "learning_text": "It has a low chance of success.",
+          "translation_text": "It has a low chance of success."
+        },
+        {
+          "id": "c",
+          "learning_text": "It has already succeeded.",
+          "translation_text": "It has already succeeded."
+        },
+        {
+          "id": "d",
+          "learning_text": "It requires very little effort.",
+          "translation_text": "It requires very little effort."
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation_learning": "“A long shot” describes something unlikely to succeed, though it is still possible.",
+      "explanation_translation": "“A long shot” describes something unlikely to succeed, though it is still possible."
+    },
+    {
+      "question_id": "u36-en-en-w-077",
+      "source_lesson_id": "b-greetings-polite-expressions",
+      "learning_objective_id": "greetings-and-politeness",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “apologise” mean?",
+      "prompt_translation": "What does “apologise” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To say you are sorry for something",
+          "translation_text": "To say you are sorry for something"
+        },
+        {
+          "id": "b",
+          "learning_text": "To welcome a visitor",
+          "translation_text": "To welcome a visitor"
+        },
+        {
+          "id": "c",
+          "learning_text": "To ask for directions",
+          "translation_text": "To ask for directions"
+        },
+        {
+          "id": "d",
+          "learning_text": "To offer a reward",
+          "translation_text": "To offer a reward"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To apologise is to express regret for an action or mistake.",
+      "explanation_translation": "To apologise is to express regret for an action or mistake."
+    },
+    {
+      "question_id": "u36-en-en-w-078",
+      "source_lesson_id": "b-places-getting-around",
+      "learning_objective_id": "places-and-directions",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “junction” on a road?",
+      "prompt_translation": "What is a “junction” on a road?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A place where roads meet or cross",
+          "translation_text": "A place where roads meet or cross"
+        },
+        {
+          "id": "b",
+          "learning_text": "A covered place to wait for a bus",
+          "translation_text": "A covered place to wait for a bus"
+        },
+        {
+          "id": "c",
+          "learning_text": "A path for pedestrians only",
+          "translation_text": "A path for pedestrians only"
+        },
+        {
+          "id": "d",
+          "learning_text": "A sign showing a street name",
+          "translation_text": "A sign showing a street name"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A road junction is a point where two or more roads meet or cross.",
+      "explanation_translation": "A road junction is a point where two or more roads meet or cross."
+    },
+    {
+      "question_id": "u36-en-en-w-079",
+      "source_lesson_id": "b-countable-nouns",
+      "learning_objective_id": "countable-and-uncountable",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “furniture” refer to?",
+      "prompt_translation": "What does “furniture” refer to?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Movable items such as tables and chairs",
+          "translation_text": "Movable items such as tables and chairs"
+        },
+        {
+          "id": "b",
+          "learning_text": "Clothes worn outdoors",
+          "translation_text": "Clothes worn outdoors"
+        },
+        {
+          "id": "c",
+          "learning_text": "Food stored in a fridge",
+          "translation_text": "Food stored in a fridge"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tools used for gardening",
+          "translation_text": "Tools used for gardening"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Furniture” is an uncountable noun for movable items used in a room or building.",
+      "explanation_translation": "“Furniture” is an uncountable noun for movable items used in a room or building."
+    },
+    {
+      "question_id": "u36-en-en-w-080",
+      "source_lesson_id": "b-adjectives-adverbs",
+      "learning_objective_id": "u36-b-adjectives-adverbs-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “carefully” describe?",
+      "prompt_translation": "What does “carefully” describe?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The manner in which an action is done",
+          "translation_text": "The manner in which an action is done"
+        },
+        {
+          "id": "b",
+          "learning_text": "The colour of an object",
+          "translation_text": "The colour of an object"
+        },
+        {
+          "id": "c",
+          "learning_text": "The number of people",
+          "translation_text": "The number of people"
+        },
+        {
+          "id": "d",
+          "learning_text": "The ownership of an item",
+          "translation_text": "The ownership of an item"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Carefully” is an adverb describing how an action is performed.",
+      "explanation_translation": "“Carefully” is an adverb describing how an action is performed."
+    },
+    {
+      "question_id": "u36-en-en-w-081",
+      "source_lesson_id": "i-collocations",
+      "learning_objective_id": "natural-collocations",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “take responsibility” mean?",
+      "prompt_translation": "What does “take responsibility” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Accept that you are accountable for something",
+          "translation_text": "Accept that you are accountable for something"
+        },
+        {
+          "id": "b",
+          "learning_text": "Transfer a task to a stranger",
+          "translation_text": "Transfer a task to a stranger"
+        },
+        {
+          "id": "c",
+          "learning_text": "Avoid making a decision",
+          "translation_text": "Avoid making a decision"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ask someone else to pay",
+          "translation_text": "Ask someone else to pay"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "To take responsibility is to accept accountability for an action, duty or result.",
+      "explanation_translation": "To take responsibility is to accept accountability for an action, duty or result."
+    },
+    {
+      "question_id": "u36-en-en-w-082",
+      "source_lesson_id": "i-phrasal",
+      "learning_objective_id": "phrasal-verbs-in-context",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “look after” mean?",
+      "prompt_translation": "What does “look after” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To take care of someone or something",
+          "translation_text": "To take care of someone or something"
+        },
+        {
+          "id": "b",
+          "learning_text": "To search for a missing item",
+          "translation_text": "To search for a missing item"
+        },
+        {
+          "id": "c",
+          "learning_text": "To examine something briefly",
+          "translation_text": "To examine something briefly"
+        },
+        {
+          "id": "d",
+          "learning_text": "To wait for an opportunity",
+          "translation_text": "To wait for an opportunity"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Look after” means to care for a person, animal or thing.",
+      "explanation_translation": "“Look after” means to care for a person, animal or thing."
+    },
+    {
+      "question_id": "u36-en-en-w-083",
+      "source_lesson_id": "i-perfect",
+      "learning_objective_id": "perfect-aspect",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "In grammar, what is a “reference point”?",
+      "prompt_translation": "In grammar, what is a “reference point”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A time from which another event is viewed",
+          "translation_text": "A time from which another event is viewed"
+        },
+        {
+          "id": "b",
+          "learning_text": "A list of irregular verbs",
+          "translation_text": "A list of irregular verbs"
+        },
+        {
+          "id": "c",
+          "learning_text": "The first word in a sentence",
+          "translation_text": "The first word in a sentence"
+        },
+        {
+          "id": "d",
+          "learning_text": "A phrase that gives a location",
+          "translation_text": "A phrase that gives a location"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A reference point is the time against which an event or situation is considered.",
+      "explanation_translation": "A reference point is the time against which an event or situation is considered."
+    },
+    {
+      "question_id": "u36-en-en-w-084",
+      "source_lesson_id": "i-word-families",
+      "learning_objective_id": "word-formation-and-confusable-forms",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What is a “suffix”?",
+      "prompt_translation": "What is a “suffix”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A group of letters added to the end of a word",
+          "translation_text": "A group of letters added to the end of a word"
+        },
+        {
+          "id": "b",
+          "learning_text": "A group of letters added before a word",
+          "translation_text": "A group of letters added before a word"
+        },
+        {
+          "id": "c",
+          "learning_text": "A word with the opposite meaning",
+          "translation_text": "A word with the opposite meaning"
+        },
+        {
+          "id": "d",
+          "learning_text": "A shortened form of a sentence",
+          "translation_text": "A shortened form of a sentence"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A suffix is an affix placed after a word or root, often changing its form or meaning.",
+      "explanation_translation": "A suffix is an affix placed after a word or root, often changing its form or meaning."
+    },
+    {
+      "question_id": "u36-en-en-w-085",
+      "source_lesson_id": "a-hedging",
+      "learning_objective_id": "qualified-academic-claims",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “tentative” mean in an academic conclusion?",
+      "prompt_translation": "What does “tentative” mean in an academic conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Not yet certain or final",
+          "translation_text": "Not yet certain or final"
+        },
+        {
+          "id": "b",
+          "learning_text": "Supported by every possible source",
+          "translation_text": "Supported by every possible source"
+        },
+        {
+          "id": "c",
+          "learning_text": "Written without any evidence",
+          "translation_text": "Written without any evidence"
+        },
+        {
+          "id": "d",
+          "learning_text": "Unrelated to the research question",
+          "translation_text": "Unrelated to the research question"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A tentative conclusion is cautious and may change if further evidence emerges.",
+      "explanation_translation": "A tentative conclusion is cautious and may change if further evidence emerges."
+    },
+    {
+      "question_id": "u36-en-en-w-086",
+      "source_lesson_id": "a-inversion",
+      "learning_objective_id": "formal-inversion",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is “inversion” in formal English grammar?",
+      "prompt_translation": "What is “inversion” in formal English grammar?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A change from the usual word order",
+          "translation_text": "A change from the usual word order"
+        },
+        {
+          "id": "b",
+          "learning_text": "The removal of all auxiliary verbs",
+          "translation_text": "The removal of all auxiliary verbs"
+        },
+        {
+          "id": "c",
+          "learning_text": "The use of informal vocabulary",
+          "translation_text": "The use of informal vocabulary"
+        },
+        {
+          "id": "d",
+          "learning_text": "The repetition of a noun",
+          "translation_text": "The repetition of a noun"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Inversion changes the usual subject–auxiliary order, often for emphasis or formality.",
+      "explanation_translation": "Inversion changes the usual subject–auxiliary order, often for emphasis or formality."
+    },
+    {
+      "question_id": "u36-en-en-w-087",
+      "source_lesson_id": "a-mixed-conditionals",
+      "learning_objective_id": "mixed-conditional-meaning",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does a “mixed conditional” connect?",
+      "prompt_translation": "What does a “mixed conditional” connect?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A condition and result referring to different times",
+          "translation_text": "A condition and result referring to different times"
+        },
+        {
+          "id": "b",
+          "learning_text": "Two questions in one sentence",
+          "translation_text": "Two questions in one sentence"
+        },
+        {
+          "id": "c",
+          "learning_text": "A quotation and its source",
+          "translation_text": "A quotation and its source"
+        },
+        {
+          "id": "d",
+          "learning_text": "Two unrelated present facts",
+          "translation_text": "Two unrelated present facts"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Mixed conditionals combine time references, such as an unreal past condition with a present result.",
+      "explanation_translation": "Mixed conditionals combine time references, such as an unreal past condition with a present result."
+    },
+    {
+      "question_id": "u36-en-en-w-088",
+      "source_lesson_id": "a-near-synonyms",
+      "learning_objective_id": "precise-word-choice",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “ambiguous” mean?",
+      "prompt_translation": "What does “ambiguous” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Open to more than one interpretation",
+          "translation_text": "Open to more than one interpretation"
+        },
+        {
+          "id": "b",
+          "learning_text": "Extremely detailed and precise",
+          "translation_text": "Extremely detailed and precise"
+        },
+        {
+          "id": "c",
+          "learning_text": "Clearly supported by evidence",
+          "translation_text": "Clearly supported by evidence"
+        },
+        {
+          "id": "d",
+          "learning_text": "Too informal for conversation",
+          "translation_text": "Too informal for conversation"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "An ambiguous statement can have multiple possible meanings and may need clarification.",
+      "explanation_translation": "An ambiguous statement can have multiple possible meanings and may need clarification."
+    },
+    {
+      "question_id": "u36-en-en-k-084",
+      "source_lesson_id": "b-verb-combinations",
+      "learning_objective_id": "everyday-collocations",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses the verb “make” naturally?",
+      "prompt_translation": "Which sentence uses the verb “make” naturally?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We need to make a plan.",
+          "translation_text": "We need to make a plan."
+        },
+        {
+          "id": "b",
+          "learning_text": "We need to do a plan.",
+          "translation_text": "We need to do a plan."
+        },
+        {
+          "id": "c",
+          "learning_text": "We need to build a plan.",
+          "translation_text": "We need to build a plan."
+        },
+        {
+          "id": "d",
+          "learning_text": "We need to perform a plan.",
+          "translation_text": "We need to perform a plan."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Make a plan” is the natural English collocation.",
+      "explanation_translation": "“Make a plan” is the natural English collocation."
+    },
+    {
+      "question_id": "u36-en-en-k-085",
+      "source_lesson_id": "b-articles",
+      "learning_objective_id": "article-use-and-sound",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct article: “She is ___ university student.”",
+      "prompt_translation": "Choose the correct article: “She is ___ university student.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "a"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "an"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "the"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "no article"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“University” begins with a /juː/ consonant sound, so use “a”.",
+      "explanation_translation": "“University” begins with a /juː/ consonant sound, so use “a”."
+    },
+    {
+      "question_id": "u36-en-en-k-086",
+      "source_lesson_id": "b-countable-nouns",
+      "learning_objective_id": "countable-and-uncountable",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence uses “advice” correctly?",
+      "prompt_translation": "Which sentence uses “advice” correctly?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She gave me some advice.",
+          "translation_text": "She gave me some advice."
+        },
+        {
+          "id": "b",
+          "learning_text": "She gave me an advice.",
+          "translation_text": "She gave me an advice."
+        },
+        {
+          "id": "c",
+          "learning_text": "She gave me many advices.",
+          "translation_text": "She gave me many advices."
+        },
+        {
+          "id": "d",
+          "learning_text": "She gave me adviceses.",
+          "translation_text": "She gave me adviceses."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Advice” is uncountable; use “some advice” or “a piece of advice”.",
+      "explanation_translation": "“Advice” is uncountable; use “some advice” or “a piece of advice”."
+    },
+    {
+      "question_id": "u36-en-en-k-087",
+      "source_lesson_id": "b-question-forms-negatives",
+      "learning_objective_id": "question-forms-and-negatives",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct question: “They live nearby.”",
+      "prompt_translation": "Choose the correct question: “They live nearby.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Do they live nearby?",
+          "translation_text": "Do they live nearby?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Are they live nearby?",
+          "translation_text": "Are they live nearby?"
+        },
+        {
+          "id": "c",
+          "learning_text": "Does they live nearby?",
+          "translation_text": "Does they live nearby?"
+        },
+        {
+          "id": "d",
+          "learning_text": "They do live nearby?",
+          "translation_text": "They do live nearby?"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Use “do” with the subject “they” to form a present simple question.",
+      "explanation_translation": "Use “do” with the subject “they” to form a present simple question."
+    },
+    {
+      "question_id": "u36-en-en-k-088",
+      "source_lesson_id": "b-modal-can-could",
+      "learning_objective_id": "u36-b-modal-can-could-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence makes a polite request?",
+      "prompt_translation": "Which sentence makes a polite request?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Could you open the window, please?",
+          "translation_text": "Could you open the window, please?"
+        },
+        {
+          "id": "b",
+          "learning_text": "You can open window now.",
+          "translation_text": "You can open window now."
+        },
+        {
+          "id": "c",
+          "learning_text": "Open the window for me.",
+          "translation_text": "Open the window for me."
+        },
+        {
+          "id": "d",
+          "learning_text": "You must opening the window.",
+          "translation_text": "You must opening the window."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Could you…?” is a polite way to make a request.",
+      "explanation_translation": "“Could you…?” is a polite way to make a request."
+    },
+    {
+      "question_id": "u36-en-en-k-089",
+      "source_lesson_id": "b-imperatives-instructions",
+      "learning_objective_id": "u36-b-imperatives-instructions-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Which instruction is written as a clear imperative?",
+      "prompt_translation": "Which instruction is written as a clear imperative?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Turn left at the next street.",
+          "translation_text": "Turn left at the next street."
+        },
+        {
+          "id": "b",
+          "learning_text": "You turning left next street.",
+          "translation_text": "You turning left next street."
+        },
+        {
+          "id": "c",
+          "learning_text": "You should turned left.",
+          "translation_text": "You should turned left."
+        },
+        {
+          "id": "d",
+          "learning_text": "Turned left at next street.",
+          "translation_text": "Turned left at next street."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Imperatives use the base verb, usually without an expressed subject.",
+      "explanation_translation": "Imperatives use the base verb, usually without an expressed subject."
+    },
+    {
+      "question_id": "u36-en-en-k-090",
+      "source_lesson_id": "b-basic-connectors",
+      "learning_objective_id": "u36-b-basic-connectors-core",
+      "difficulty": "beginner",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the connector showing contrast: “It was raining, ___ we continued walking.”",
+      "prompt_translation": "Choose the connector showing contrast: “It was raining, ___ we continued walking.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "but",
+          "translation_text": "but"
+        },
+        {
+          "id": "b",
+          "learning_text": "because",
+          "translation_text": "because"
+        },
+        {
+          "id": "c",
+          "learning_text": "so",
+          "translation_text": "so"
+        },
+        {
+          "id": "d",
+          "learning_text": "and",
+          "translation_text": "and"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“But” introduces a contrast between the rain and continuing to walk.",
+      "explanation_translation": "“But” introduces a contrast between the rain and continuing to walk."
+    },
+    {
+      "question_id": "u36-en-en-w-089",
+      "source_lesson_id": "b-comparatives-superlatives",
+      "learning_objective_id": "u36-b-comparatives-superlatives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “the tallest” express?",
+      "prompt_translation": "What does “the tallest” express?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The greatest height in a group",
+          "translation_text": "The greatest height in a group"
+        },
+        {
+          "id": "b",
+          "learning_text": "A height that is slightly greater than one other",
+          "translation_text": "A height that is slightly greater than one other"
+        },
+        {
+          "id": "c",
+          "learning_text": "A height that is unknown",
+          "translation_text": "A height that is unknown"
+        },
+        {
+          "id": "d",
+          "learning_text": "A height that is exactly average",
+          "translation_text": "A height that is exactly average"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A superlative compares one item with all others in a group.",
+      "explanation_translation": "A superlative compares one item with all others in a group."
+    },
+    {
+      "question_id": "u36-en-en-w-090",
+      "source_lesson_id": "b-prepositions-time-place",
+      "learning_objective_id": "u36-b-prepositions-time-place-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does the preposition “between” indicate?",
+      "prompt_translation": "What does the preposition “between” indicate?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A position in the middle of two things",
+          "translation_text": "A position in the middle of two things"
+        },
+        {
+          "id": "b",
+          "learning_text": "A position above something",
+          "translation_text": "A position above something"
+        },
+        {
+          "id": "c",
+          "learning_text": "Movement away from a place",
+          "translation_text": "Movement away from a place"
+        },
+        {
+          "id": "d",
+          "learning_text": "A time before an event",
+          "translation_text": "A time before an event"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Between” usually identifies a position separating two people or things.",
+      "explanation_translation": "“Between” usually identifies a position separating two people or things."
+    },
+    {
+      "question_id": "u36-en-en-w-091",
+      "source_lesson_id": "b-future-forms",
+      "learning_objective_id": "u36-b-future-forms-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “be going to” commonly express?",
+      "prompt_translation": "What does “be going to” commonly express?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A prior intention or a prediction based on present evidence",
+          "translation_text": "A prior intention or a prediction based on present evidence"
+        },
+        {
+          "id": "b",
+          "learning_text": "A completed past action",
+          "translation_text": "A completed past action"
+        },
+        {
+          "id": "c",
+          "learning_text": "A repeated past habit only",
+          "translation_text": "A repeated past habit only"
+        },
+        {
+          "id": "d",
+          "learning_text": "A command to another person",
+          "translation_text": "A command to another person"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Be going to” often expresses an intention or an evidence-based prediction.",
+      "explanation_translation": "“Be going to” often expresses an intention or an evidence-based prediction."
+    },
+    {
+      "question_id": "u36-en-en-w-092",
+      "source_lesson_id": "b-demonstratives",
+      "learning_objective_id": "u36-b-demonstratives-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "Which demonstrative refers to one nearby object?",
+      "prompt_translation": "Which demonstrative refers to one nearby object?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "this",
+          "translation_text": "this"
+        },
+        {
+          "id": "b",
+          "learning_text": "those",
+          "translation_text": "those"
+        },
+        {
+          "id": "c",
+          "learning_text": "these",
+          "translation_text": "these"
+        },
+        {
+          "id": "d",
+          "learning_text": "that",
+          "translation_text": "that"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“This” is singular and refers to something near the speaker.",
+      "explanation_translation": "“This” is singular and refers to something near the speaker."
+    },
+    {
+      "question_id": "u36-en-en-w-093",
+      "source_lesson_id": "b-subject-object-pronouns",
+      "learning_objective_id": "u36-b-subject-object-pronouns-core",
+      "difficulty": "beginner",
+      "question_type": "word_definition",
+      "prompt_learning": "Which pronoun can replace “Sarah and I” as the subject?",
+      "prompt_translation": "Which pronoun can replace “Sarah and I” as the subject?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "we",
+          "translation_text": "we"
+        },
+        {
+          "id": "b",
+          "learning_text": "us",
+          "translation_text": "us"
+        },
+        {
+          "id": "c",
+          "learning_text": "they",
+          "translation_text": "they"
+        },
+        {
+          "id": "d",
+          "learning_text": "them",
+          "translation_text": "them"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“We” is the subject pronoun for the speaker and at least one other person.",
+      "explanation_translation": "“We” is the subject pronoun for the speaker and at least one other person."
+    },
+    {
+      "question_id": "u36-en-en-k-091",
+      "source_lesson_id": "i-relative-clauses",
+      "learning_objective_id": "u36-i-relative-clauses-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the sentence with a correctly formed defining relative clause.",
+      "prompt_translation": "Choose the sentence with a correctly formed defining relative clause.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The book that you lent me was fascinating.",
+          "translation_text": "The book that you lent me was fascinating."
+        },
+        {
+          "id": "b",
+          "learning_text": "The book what you lent me was fascinating.",
+          "translation_text": "The book what you lent me was fascinating."
+        },
+        {
+          "id": "c",
+          "learning_text": "The book who you lent me was fascinating.",
+          "translation_text": "The book who you lent me was fascinating."
+        },
+        {
+          "id": "d",
+          "learning_text": "The book which you lent me it was fascinating.",
+          "translation_text": "The book which you lent me it was fascinating."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“That” can introduce a defining relative clause referring to a thing.",
+      "explanation_translation": "“That” can introduce a defining relative clause referring to a thing."
+    },
+    {
+      "question_id": "u36-en-en-k-092",
+      "source_lesson_id": "i-gerunds-infinitives",
+      "learning_objective_id": "u36-i-gerunds-infinitives-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct completion: “She avoided ___ about the delay.”",
+      "prompt_translation": "Choose the correct completion: “She avoided ___ about the delay.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "talking",
+          "translation_text": "talking"
+        },
+        {
+          "id": "b",
+          "learning_text": "to talk",
+          "translation_text": "to talk"
+        },
+        {
+          "id": "c",
+          "learning_text": "talk",
+          "translation_text": "talk"
+        },
+        {
+          "id": "d",
+          "learning_text": "talked",
+          "translation_text": "talked"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Avoid” is followed by a gerund, not an infinitive.",
+      "explanation_translation": "“Avoid” is followed by a gerund, not an infinitive."
+    },
+    {
+      "question_id": "u36-en-en-k-093",
+      "source_lesson_id": "i-present-perfect-experience",
+      "learning_objective_id": "u36-i-present-perfect-experience-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence describes life experience without specifying when it happened?",
+      "prompt_translation": "Which sentence describes life experience without specifying when it happened?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I have visited Japan twice.",
+          "translation_text": "I have visited Japan twice."
+        },
+        {
+          "id": "b",
+          "learning_text": "I visited Japan twice last year.",
+          "translation_text": "I visited Japan twice last year."
+        },
+        {
+          "id": "c",
+          "learning_text": "I am visiting Japan twice.",
+          "translation_text": "I am visiting Japan twice."
+        },
+        {
+          "id": "d",
+          "learning_text": "I had visit Japan twice.",
+          "translation_text": "I had visit Japan twice."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The present perfect can describe experience up to the present without a finished past-time reference.",
+      "explanation_translation": "The present perfect can describe experience up to the present without a finished past-time reference."
+    },
+    {
+      "question_id": "u36-en-en-k-094",
+      "source_lesson_id": "i-past-perfect",
+      "learning_objective_id": "u36-i-past-perfect-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the best form: “By the time we arrived, the film ___.”",
+      "prompt_translation": "Choose the best form: “By the time we arrived, the film ___.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "had started",
+          "translation_text": "had started"
+        },
+        {
+          "id": "b",
+          "learning_text": "has started",
+          "translation_text": "has started"
+        },
+        {
+          "id": "c",
+          "learning_text": "was start",
+          "translation_text": "was start"
+        },
+        {
+          "id": "d",
+          "learning_text": "would started",
+          "translation_text": "would started"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The past perfect marks the film's start as earlier than our arrival.",
+      "explanation_translation": "The past perfect marks the film's start as earlier than our arrival."
+    },
+    {
+      "question_id": "u36-en-en-k-095",
+      "source_lesson_id": "i-question-tags",
+      "learning_objective_id": "u36-i-question-tags-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the correct question tag: “You have finished, ___?”",
+      "prompt_translation": "Choose the correct question tag: “You have finished, ___?”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "haven't you",
+          "translation_text": "haven't you"
+        },
+        {
+          "id": "b",
+          "learning_text": "don't you",
+          "translation_text": "don't you"
+        },
+        {
+          "id": "c",
+          "learning_text": "didn't you",
+          "translation_text": "didn't you"
+        },
+        {
+          "id": "d",
+          "learning_text": "aren't you",
+          "translation_text": "aren't you"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "A positive present perfect statement takes the negative tag “haven't you?”.",
+      "explanation_translation": "A positive present perfect statement takes the negative tag “haven't you?”."
+    },
+    {
+      "question_id": "u36-en-en-k-096",
+      "source_lesson_id": "i-modal-deduction",
+      "learning_objective_id": "u36-i-modal-deduction-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "The lights are off and nobody answers. They ___ be at home.",
+      "prompt_translation": "The lights are off and nobody answers. They ___ be at home.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "can't",
+          "translation_text": "can't"
+        },
+        {
+          "id": "b",
+          "learning_text": "must",
+          "translation_text": "must"
+        },
+        {
+          "id": "c",
+          "learning_text": "should",
+          "translation_text": "should"
+        },
+        {
+          "id": "d",
+          "learning_text": "will",
+          "translation_text": "will"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Can't” expresses a strong negative deduction from the available evidence.",
+      "explanation_translation": "“Can't” expresses a strong negative deduction from the available evidence."
+    },
+    {
+      "question_id": "u36-en-en-k-097",
+      "source_lesson_id": "i-used-to-would",
+      "learning_objective_id": "u36-i-used-to-would-core",
+      "difficulty": "intermediate",
+      "question_type": "knowledge",
+      "prompt_learning": "Which form best describes a repeated past habit that no longer happens?",
+      "prompt_translation": "Which form best describes a repeated past habit that no longer happens?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "used to",
+          "translation_text": "used to"
+        },
+        {
+          "id": "b",
+          "learning_text": "is used to",
+          "translation_text": "is used to"
+        },
+        {
+          "id": "c",
+          "learning_text": "get used to",
+          "translation_text": "get used to"
+        },
+        {
+          "id": "d",
+          "learning_text": "use to be",
+          "translation_text": "use to be"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Used to” describes past states or habits that are no longer true.",
+      "explanation_translation": "“Used to” describes past states or habits that are no longer true."
+    },
+    {
+      "question_id": "u36-en-en-w-094",
+      "source_lesson_id": "i-relative-pronoun-omission",
+      "learning_objective_id": "u36-i-relative-pronoun-omission-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "When can a relative pronoun be omitted?",
+      "prompt_translation": "When can a relative pronoun be omitted?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "When it is the object in a defining relative clause",
+          "translation_text": "When it is the object in a defining relative clause"
+        },
+        {
+          "id": "b",
+          "learning_text": "When it is the subject of every relative clause",
+          "translation_text": "When it is the subject of every relative clause"
+        },
+        {
+          "id": "c",
+          "learning_text": "Whenever a comma appears",
+          "translation_text": "Whenever a comma appears"
+        },
+        {
+          "id": "d",
+          "learning_text": "Only in questions",
+          "translation_text": "Only in questions"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "An object relative pronoun can often be omitted in a defining clause.",
+      "explanation_translation": "An object relative pronoun can often be omitted in a defining clause."
+    },
+    {
+      "question_id": "u36-en-en-w-095",
+      "source_lesson_id": "i-participle-adjectives",
+      "learning_objective_id": "u36-i-participle-adjectives-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “boring” describe in “a boring lecture”?",
+      "prompt_translation": "What does “boring” describe in “a boring lecture”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Something that causes boredom",
+          "translation_text": "Something that causes boredom"
+        },
+        {
+          "id": "b",
+          "learning_text": "Someone who feels bored",
+          "translation_text": "Someone who feels bored"
+        },
+        {
+          "id": "c",
+          "learning_text": "An action completed in the past",
+          "translation_text": "An action completed in the past"
+        },
+        {
+          "id": "d",
+          "learning_text": "A lecture that is very short",
+          "translation_text": "A lecture that is very short"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The -ing adjective describes the thing that produces the feeling.",
+      "explanation_translation": "The -ing adjective describes the thing that produces the feeling."
+    },
+    {
+      "question_id": "u36-en-en-w-096",
+      "source_lesson_id": "i-causative-have-get",
+      "learning_objective_id": "u36-i-causative-have-get-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What does “have something repaired” mean?",
+      "prompt_translation": "What does “have something repaired” mean?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Arrange for another person to repair it",
+          "translation_text": "Arrange for another person to repair it"
+        },
+        {
+          "id": "b",
+          "learning_text": "Repair it personally",
+          "translation_text": "Repair it personally"
+        },
+        {
+          "id": "c",
+          "learning_text": "Refuse to repair it",
+          "translation_text": "Refuse to repair it"
+        },
+        {
+          "id": "d",
+          "learning_text": "Discover that it is already new",
+          "translation_text": "Discover that it is already new"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The causative structure means arranging for a service to be done by someone else.",
+      "explanation_translation": "The causative structure means arranging for a service to be done by someone else."
+    },
+    {
+      "question_id": "u36-en-en-w-097",
+      "source_lesson_id": "i-adjective-preposition-patterns",
+      "learning_objective_id": "u36-i-adjective-preposition-patterns-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "Which preposition completes the common pattern “interested ___ science”?",
+      "prompt_translation": "Which preposition completes the common pattern “interested ___ science”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "in",
+          "translation_text": "in"
+        },
+        {
+          "id": "b",
+          "learning_text": "on",
+          "translation_text": "on"
+        },
+        {
+          "id": "c",
+          "learning_text": "at",
+          "translation_text": "at"
+        },
+        {
+          "id": "d",
+          "learning_text": "for",
+          "translation_text": "for"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The standard pattern is “interested in” something.",
+      "explanation_translation": "The standard pattern is “interested in” something."
+    },
+    {
+      "question_id": "u36-en-en-w-098",
+      "source_lesson_id": "i-indirect-questions",
+      "learning_objective_id": "u36-i-indirect-questions-core",
+      "difficulty": "intermediate",
+      "question_type": "word_definition",
+      "prompt_learning": "What word order is normally used in an indirect question?",
+      "prompt_translation": "What word order is normally used in an indirect question?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Statement word order",
+          "translation_text": "Statement word order"
+        },
+        {
+          "id": "b",
+          "learning_text": "Question word order with inversion",
+          "translation_text": "Question word order with inversion"
+        },
+        {
+          "id": "c",
+          "learning_text": "Verb-first order in every clause",
+          "translation_text": "Verb-first order in every clause"
+        },
+        {
+          "id": "d",
+          "learning_text": "Adjective before subject",
+          "translation_text": "Adjective before subject"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Indirect questions normally use subject-before-verb statement order.",
+      "explanation_translation": "Indirect questions normally use subject-before-verb statement order."
+    },
+    {
+      "question_id": "u36-en-en-k-098",
+      "source_lesson_id": "a-subjunctive-formal",
+      "learning_objective_id": "u36-a-subjunctive-formal-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the formal subjunctive form: “The committee recommended that he ___ present.”",
+      "prompt_translation": "Choose the formal subjunctive form: “The committee recommended that he ___ present.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "be",
+          "translation_text": "be"
+        },
+        {
+          "id": "b",
+          "learning_text": "is",
+          "translation_text": "is"
+        },
+        {
+          "id": "c",
+          "learning_text": "was",
+          "translation_text": "was"
+        },
+        {
+          "id": "d",
+          "learning_text": "being",
+          "translation_text": "being"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The mandative subjunctive uses the base form “be” after verbs such as “recommend”.",
+      "explanation_translation": "The mandative subjunctive uses the base form “be” after verbs such as “recommend”."
+    },
+    {
+      "question_id": "u36-en-en-k-099",
+      "source_lesson_id": "a-cleft-sentences",
+      "learning_objective_id": "u36-a-cleft-sentences-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence correctly emphasises the person using an it-cleft?",
+      "prompt_translation": "Which sentence correctly emphasises the person using an it-cleft?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "It was Maya who designed the logo.",
+          "translation_text": "It was Maya who designed the logo."
+        },
+        {
+          "id": "b",
+          "learning_text": "It Maya was who designed the logo.",
+          "translation_text": "It Maya was who designed the logo."
+        },
+        {
+          "id": "c",
+          "learning_text": "Maya it was designed the logo.",
+          "translation_text": "Maya it was designed the logo."
+        },
+        {
+          "id": "d",
+          "learning_text": "It was who Maya designed the logo.",
+          "translation_text": "It was who Maya designed the logo."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "An it-cleft follows “It is/was + focused element + who/that-clause”.",
+      "explanation_translation": "An it-cleft follows “It is/was + focused element + who/that-clause”."
+    },
+    {
+      "question_id": "u36-en-en-k-100",
+      "source_lesson_id": "a-parallel-structure",
+      "learning_objective_id": "u36-a-parallel-structure-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Which sentence maintains parallel structure in its list?",
+      "prompt_translation": "Which sentence maintains parallel structure in its list?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "The role involves planning, writing and editing.",
+          "translation_text": "The role involves planning, writing and editing."
+        },
+        {
+          "id": "b",
+          "learning_text": "The role involves planning, to write and editing.",
+          "translation_text": "The role involves planning, to write and editing."
+        },
+        {
+          "id": "c",
+          "learning_text": "The role involves to plan, writing and edit.",
+          "translation_text": "The role involves to plan, writing and edit."
+        },
+        {
+          "id": "d",
+          "learning_text": "The role involves plan, writing and to edit.",
+          "translation_text": "The role involves plan, writing and to edit."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The three list items use the same -ing form, creating parallel structure.",
+      "explanation_translation": "The three list items use the same -ing form, creating parallel structure."
+    },
+    {
+      "question_id": "u36-en-en-k-101",
+      "source_lesson_id": "a-concession-although-despite",
+      "learning_objective_id": "u36-a-concession-although-despite-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the grammatically correct concessive phrase: “___ the delay, the team met its deadline.”",
+      "prompt_translation": "Choose the grammatically correct concessive phrase: “___ the delay, the team met its deadline.”",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Despite",
+          "translation_text": "Despite"
+        },
+        {
+          "id": "b",
+          "learning_text": "Although",
+          "translation_text": "Although"
+        },
+        {
+          "id": "c",
+          "learning_text": "Even",
+          "translation_text": "Even"
+        },
+        {
+          "id": "d",
+          "learning_text": "However",
+          "translation_text": "However"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Despite” is followed by a noun phrase, such as “the delay”.",
+      "explanation_translation": "“Despite” is followed by a noun phrase, such as “the delay”."
+    },
+    {
+      "question_id": "u36-en-en-k-102",
+      "source_lesson_id": "a-participle-clauses",
+      "learning_objective_id": "u36-a-participle-clauses-core",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "prompt_learning": "Choose the sentence with a correctly attached participle clause.",
+      "prompt_translation": "Choose the sentence with a correctly attached participle clause.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Having finished the report, Lina sent it to her manager.",
+          "translation_text": "Having finished the report, Lina sent it to her manager."
+        },
+        {
+          "id": "b",
+          "learning_text": "Having finished the report, the manager received it from Lina.",
+          "translation_text": "Having finished the report, the manager received it from Lina."
+        },
+        {
+          "id": "c",
+          "learning_text": "Finished the report, Lina sending it to her manager.",
+          "translation_text": "Finished the report, Lina sending it to her manager."
+        },
+        {
+          "id": "d",
+          "learning_text": "Having finish the report, Lina sent it to her manager.",
+          "translation_text": "Having finish the report, Lina sent it to her manager."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "The understood subject of the participle clause must match the subject of the main clause.",
+      "explanation_translation": "The understood subject of the participle clause must match the subject of the main clause."
+    },
+    {
+      "question_id": "u36-en-en-w-099",
+      "source_lesson_id": "a-ellipsis-substitution",
+      "learning_objective_id": "u36-a-ellipsis-substitution-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is ellipsis in grammar?",
+      "prompt_translation": "What is ellipsis in grammar?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Omitting words that are understood from context",
+          "translation_text": "Omitting words that are understood from context"
+        },
+        {
+          "id": "b",
+          "learning_text": "Repeating a phrase for emphasis",
+          "translation_text": "Repeating a phrase for emphasis"
+        },
+        {
+          "id": "c",
+          "learning_text": "Replacing every noun with a pronoun",
+          "translation_text": "Replacing every noun with a pronoun"
+        },
+        {
+          "id": "d",
+          "learning_text": "Changing a statement into a question",
+          "translation_text": "Changing a statement into a question"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ellipsis leaves out recoverable words to avoid unnecessary repetition.",
+      "explanation_translation": "Ellipsis leaves out recoverable words to avoid unnecessary repetition."
+    },
+    {
+      "question_id": "u36-en-en-w-100",
+      "source_lesson_id": "a-nominalisation",
+      "learning_objective_id": "u36-a-nominalisation-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is nominalisation?",
+      "prompt_translation": "What is nominalisation?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Turning a verb or adjective into a noun",
+          "translation_text": "Turning a verb or adjective into a noun"
+        },
+        {
+          "id": "b",
+          "learning_text": "Changing a noun into an adverb",
+          "translation_text": "Changing a noun into an adverb"
+        },
+        {
+          "id": "c",
+          "learning_text": "Removing a subject from a clause",
+          "translation_text": "Removing a subject from a clause"
+        },
+        {
+          "id": "d",
+          "learning_text": "Adding a question tag",
+          "translation_text": "Adding a question tag"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Nominalisation forms a noun from another word class, often in formal writing.",
+      "explanation_translation": "Nominalisation forms a noun from another word class, often in formal writing."
+    },
+    {
+      "question_id": "u36-en-en-w-101",
+      "source_lesson_id": "a-stance-reporting-verbs",
+      "learning_objective_id": "u36-a-stance-reporting-verbs-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "In academic writing, what does “concede” signal?",
+      "prompt_translation": "In academic writing, what does “concede” signal?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Acknowledging that an opposing point has some validity",
+          "translation_text": "Acknowledging that an opposing point has some validity"
+        },
+        {
+          "id": "b",
+          "learning_text": "Rejecting all opposing evidence without discussion",
+          "translation_text": "Rejecting all opposing evidence without discussion"
+        },
+        {
+          "id": "c",
+          "learning_text": "Introducing an unrelated example",
+          "translation_text": "Introducing an unrelated example"
+        },
+        {
+          "id": "d",
+          "learning_text": "Describing a method step by step",
+          "translation_text": "Describing a method step by step"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Concede” acknowledges a point, often before qualifying or challenging it.",
+      "explanation_translation": "“Concede” acknowledges a point, often before qualifying or challenging it."
+    },
+    {
+      "question_id": "u36-en-en-w-102",
+      "source_lesson_id": "a-metadiscourse-signposting",
+      "learning_objective_id": "u36-a-metadiscourse-signposting-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "What is the purpose of a signposting phrase such as “The next section examines…”?",
+      "prompt_translation": "What is the purpose of a signposting phrase such as “The next section examines…”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To guide readers through the structure of a text",
+          "translation_text": "To guide readers through the structure of a text"
+        },
+        {
+          "id": "b",
+          "learning_text": "To provide a dictionary definition",
+          "translation_text": "To provide a dictionary definition"
+        },
+        {
+          "id": "c",
+          "learning_text": "To report a direct quotation",
+          "translation_text": "To report a direct quotation"
+        },
+        {
+          "id": "d",
+          "learning_text": "To replace the research evidence",
+          "translation_text": "To replace the research evidence"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Signposting tells readers how the argument or discussion is organised.",
+      "explanation_translation": "Signposting tells readers how the argument or discussion is organised."
+    },
+    {
+      "question_id": "u36-en-en-w-103",
+      "source_lesson_id": "a-evidence-qualification",
+      "learning_objective_id": "u36-a-evidence-qualification-core",
+      "difficulty": "advanced",
+      "question_type": "word_definition",
+      "prompt_learning": "When researchers corroborate a finding, what do they do?",
+      "prompt_translation": "When researchers corroborate a finding, what do they do?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "To support a claim with additional evidence",
+          "translation_text": "To support a claim with additional evidence"
+        },
+        {
+          "id": "b",
+          "learning_text": "To remove all supporting data",
+          "translation_text": "To remove all supporting data"
+        },
+        {
+          "id": "c",
+          "learning_text": "To make a claim less specific",
+          "translation_text": "To make a claim less specific"
+        },
+        {
+          "id": "d",
+          "learning_text": "To contradict a source deliberately",
+          "translation_text": "To contradict a source deliberately"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Evidence corroborates a claim when it independently supports or confirms it.",
+      "explanation_translation": "Evidence corroborates a claim when it independently supports or confirms it."
+    }
+  ]
+}
