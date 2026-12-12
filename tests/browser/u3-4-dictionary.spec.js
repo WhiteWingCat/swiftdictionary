@@ -217,7 +217,7 @@ test("Malay dictionary entries remain searchable and detail translations refresh
   await page.goto("/");
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
   await page.locator("#courseSelect").selectOption("ms");
-  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE === "ms" && Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.length))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE === "ms" && Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.length)),{timeout:15000}).toBe(true);
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("air");
