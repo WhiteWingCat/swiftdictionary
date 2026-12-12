@@ -144,6 +144,7 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await page.locator('[data-action="begin-game"]').click();
   try {
     await expect(page.locator(".flash-game")).toBeVisible();
+    await expect(page.locator("body > header")).toBeHidden();
     await expect(page.locator("#flashGameModeTitle")).toHaveText(/\S/);
     await expect(page.locator("#flashcardsApp .flash-game")).toBeVisible();
     await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
@@ -218,6 +219,7 @@ test("Chinese same-language Translation Recall starts with Chinese cues and opti
   expect(options.every(value=>/[\u3400-\u9fff]/.test(value))).toBe(true);
   await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
 });
 
 // Isolated CI diagnostic for the first legacy modal interaction that timed out.
