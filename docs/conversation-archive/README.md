@@ -1,3 +1,5 @@
+> **Conversation archive index:** see [INDEX.md](INDEX.md) for the chronological archive list. This file is a retained Master Development Record snapshot.
+
 # SwiftDictionary — Master Development Record v2
 
 **Status:** Canonical, current development reference  
