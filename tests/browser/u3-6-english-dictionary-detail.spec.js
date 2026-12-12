@@ -46,6 +46,7 @@ test("English verb Word Forms explain -ing usage and refresh with the selected t
   await expect(note).toContainText("partisipel kini atau gerund");
   await expect(note).toContainText("tidak menyatakan masa hadapan");
   await expect(page.locator("#modalTenses")).toContainText("Bentuk -ing");
+  await expect(page.locator("#modalTenses")).toContainText("Partisipel lampau");
 
   await page.setViewportSize({ width: 390, height: 844 });
   const geometry = await note.evaluate(node => {
