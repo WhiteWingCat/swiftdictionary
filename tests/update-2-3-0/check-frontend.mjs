@@ -256,7 +256,7 @@ const titleMapEnd = dailyScript.indexOf("\n  };", titleMapStart);
 if (titleMapStart < 0 || titleMapEnd < 0) throw new Error("Daily Learning Chinese title map is missing.");
 const dailyChineseTitles = new Function("return (" + dailyScript.slice(dailyScript.indexOf("{", titleMapStart), titleMapEnd + 4) + ")")();
 for (const item of [...curated.topics, ...curated.applications]) {
-  if (!dailyChineseTitles[item.id]) throw new Error(`Missing Chinese activity title translation: ${item.id}`);
+  if (!(dailyChineseTitles[item.id] || item.titleZh)) throw new Error(`Missing Chinese activity title translation: ${item.id}`);
 }
 
 const accountOffsetStart = dailyScript.indexOf("  function accountContentOffset()");
