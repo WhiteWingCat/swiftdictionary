@@ -363,7 +363,8 @@
   function localizedMorpheme(value,language="en"){
     let result=String(value||"");
     for(const [source,target] of MORPHEME_TERM_TRANSLATIONS[language]||[]){
-      result=result.replace(new RegExp(source,"gi"),target);
+      const escapedSource=source.replace(/[.*+?^${}()|[\\]\\]/g,"\\\\      result=result.replace(new RegExp(source,"gi"),target);");
+      result=result.replace(new RegExp(escapedSource,"gi"),target);
     }
     return result;
   }
