@@ -226,6 +226,14 @@
     nucleus:"nuclei",radius:"radii",stimulus:"stimuli",syllabus:"syllabuses / syllabi",
     leaf:"leaves",knife:"knives",life:"lives",wife:"wives",wolf:"wolves",shelf:"shelves",loaf:"loaves",half:"halves",calf:"calves",elf:"elves",self:"selves",thief:"thieves",scarf:"scarves / scarfs",hoof:"hooves / hoofs",sheaf:"sheaves"
   });
+  const PLURAL_NOUN_TO_SINGULAR=Object.freeze({
+    children:"child",people:"person",men:"man",women:"woman",mice:"mouse",lice:"louse",feet:"foot",teeth:"tooth",geese:"goose",oxen:"ox",
+    analyses:"analysis",crises:"crisis",diagnoses:"diagnosis",hypotheses:"hypothesis",oases:"oasis",parentheses:"parenthesis",synopses:"synopsis",theses:"thesis",
+    phenomena:"phenomenon",criteria:"criterion",data:"datum",media:"medium",memoranda:"memorandum",curricula:"curriculum",bacteria:"bacterium",
+    indexes:"index",indices:"index",appendixes:"appendix",appendices:"appendix",matrices:"matrix",vertices:"vertex",funguses:"fungus",fungi:"fungus",cactuses:"cactus",cacti:"cactus",
+    nuclei:"nucleus",radii:"radius",stimuli:"stimulus",syllabuses:"syllabus",syllabi:"syllabus",
+    leaves:"leaf",knives:"knife",lives:"life",wives:"wife",wolves:"wolf",shelves:"shelf",loaves:"loaf",halves:"half",calves:"calf",elves:"elf",selves:"self",thieves:"thief",scarves:"scarf",scarfs:"scarf",hooves:"hoof",hoofs:"hoof",sheaves:"sheaf"
+  });
   const INVARIANT_NOUNS=new Set(["sheep","deer","fish","species","series","aircraft","offspring","means","salmon","trout"]);
   const UNCOUNTABLE_NOUNS=new Set(["advice","information","knowledge","equipment","furniture","research","traffic","luggage","money","news","progress","work","software","water","milk","rice","sugar","music","homework","evidence","assistance","awareness","courage","honesty","safety","weather","bread","coffee","tea","meat","feedback","damage","education","employment","machinery","stationery","accommodation","baggage","scenery","jewellery","jewelry","pollution","health","fun","patience","permission","behaviour","behavior"]);
   const F_TO_VES=new Set(["leaf","knife","life","wife","wolf","shelf","loaf","half","calf","elf","self","thief","scarf","hoof","sheaf"]);
@@ -241,8 +249,9 @@
   function nounForms(word,courseCode="en",language="en"){
     const base=String(word||"").trim().toLowerCase();
     if(!base||courseCode!=="en"||UNCOUNTABLE_NOUNS.has(base))return null;
-    const plural=INVARIANT_NOUNS.has(base)?base:(IRREGULAR_NOUNS[base]||regularPlural(base));
     const labels=NOUN_FORM_LABELS[language]||NOUN_FORM_LABELS.en;
+    if(PLURAL_NOUN_TO_SINGULAR[base])return [[labels[0],PLURAL_NOUN_TO_SINGULAR[base]],[labels[1],base]];
+    const plural=INVARIANT_NOUNS.has(base)?base:(IRREGULAR_NOUNS[base]||regularPlural(base));
     return [[labels[0],base],[labels[1],plural]];
   }
   function wordForms(word,part,courseCode="en",language="en"){
