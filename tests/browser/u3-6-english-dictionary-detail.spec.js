@@ -81,6 +81,15 @@ test("English verb Word Forms explain -ing usage and refresh with the selected t
   await media.click();
   await expect(page.locator("#modalTenses")).toContainText("medium");
   await expect(page.locator("#modalTenses")).toContainText("media");
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("text message");
+  const textMessage = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^text message$/i });
+  await expect(textMessage).toBeVisible();
+  await textMessage.click();
+  await expect(page.locator("#modalTenses")).toContainText("text messages");
+  await expect(page.locator("#modalTenses")).toContainText("text messaged");
+  await expect(page.locator("#modalTenses")).toContainText("text messaging");
 });
 
 test("Word Family morpheme labels follow the selected support language", async ({ page }) => {
