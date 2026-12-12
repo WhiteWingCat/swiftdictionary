@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "draft",
-  "content_version": "u33-et-ms-en-0.1",
+  "content_version": "u37-et-ms-en-0.2",
   "learning_language_code": "ms",
   "translation_language_code": "en",
   "notes": "First Malaysian Standard Malay→English EducationTile draft batch. 96 EducationTile-original items plus 24 source-attributed approved Quiz reuse candidates. All items remain pending language/answer review; no import or runtime use.",
@@ -3305,6 +3305,556 @@
       "accepted_answers": [
         "berpandukan"
       ]
+    },
+    {
+      "question_id": "et-ms-en-u37-121",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "penjodoh bilangan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih frasa yang menggunakan penjodoh bilangan dengan betul untuk sekeping kertas.",
+      "prompt_translation": "Choose the phrase that correctly uses a classifier for one sheet of paper.",
+      "explanation_learning": "“Helai” digunakan untuk benda nipis dan leper seperti kertas.",
+      "explanation_translation": "“Helai” is used for thin, flat items such as paper.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "sehelai kertas",
+          "translation_text": "one sheet of paper"
+        },
+        {
+          "id": "b",
+          "learning_text": "seekor kertas",
+          "translation_text": "one animal-classifier of paper"
+        },
+        {
+          "id": "c",
+          "learning_text": "sebatang kertas",
+          "translation_text": "one stick-classifier of paper"
+        },
+        {
+          "id": "d",
+          "learning_text": "sebiji kertas",
+          "translation_text": "one round-object classifier of paper"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-u37-122",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "kata sendi",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata sendi “di” boleh digunakan untuk menandakan lokasi.",
+      "prompt_translation": "The preposition “di” can be used to mark a location.",
+      "explanation_learning": "“Di” menandakan tempat, contohnya “di sekolah”.",
+      "explanation_translation": "“Di” marks a location, for example “di sekolah”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-u37-123",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "kata hubung",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung “kerana” lazimnya memperkenalkan akibat, bukan sebab.",
+      "prompt_translation": "The conjunction “kerana” commonly introduces a consequence, not a reason.",
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi sesuatu tindakan atau keadaan.",
+      "explanation_translation": "“Kerana” introduces the reason for an action or condition.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-en-u37-124",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "imbuhan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bentuk awalan meN- boleh berubah mengikut bunyi awal kata dasar.",
+      "prompt_translation": "The surface form of the meN- prefix can change according to the initial sound of the root.",
+      "explanation_learning": "Awalan meN- mempunyai bentuk permukaan yang berubah mengikut bunyi awal kata dasar.",
+      "explanation_translation": "The meN- prefix has surface forms that vary according to the initial sound of the root.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-u37-125",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "nuansa penulisan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan “mungkin” menyatakan kepastian yang mutlak dalam penulisan analitis.",
+      "prompt_translation": "The word “mungkin” expresses absolute certainty in analytical writing.",
+      "explanation_learning": "“Mungkin” menandakan kemungkinan atau tahap kepastian yang terhad.",
+      "explanation_translation": "“Mungkin” signals possibility or limited certainty.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-en-u37-126",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "penilaian sumber",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sumber primer boleh membantu mengesahkan kandungan dan tarikh pengumuman asal.",
+      "prompt_translation": "A primary source can help verify the content and date of an original announcement.",
+      "explanation_learning": "Dokumen atau pengumuman asal ialah rujukan utama untuk menyemak maklumat tersebut.",
+      "explanation_translation": "The original document or announcement is the primary reference for checking the information.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-u37-127",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "kosa kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan perkataan bagi minuman daripada buah: j_s",
+      "prompt_translation": "Complete the Malay spelling of the fruit drink: j_s",
+      "explanation_learning": "“Jus” ialah minuman yang diperoleh daripada buah.",
+      "explanation_translation": "“Jus” is a drink made from fruit.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "jus"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-128",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "kegiatan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata kerja yang bermaksud bekerja di kebun: b_rk_bun",
+      "prompt_translation": "Complete the Malay spelling of the verb meaning to work in a garden: b_rk_bun",
+      "explanation_learning": "“Berkebun” bermaksud melakukan kerja atau kegiatan di kebun.",
+      "explanation_translation": "“Berkebun” means to work or carry out activities in a garden.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "berkebun"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-129",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "kata kerja",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata kerja yang bermaksud menaiki bas: m_na_ki",
+      "prompt_translation": "Complete the Malay verb meaning to board or travel by bus: m_na_ki",
+      "explanation_learning": "“Menaiki” digunakan untuk menyatakan perbuatan menaiki kenderaan.",
+      "explanation_translation": "“Menaiki” describes boarding or travelling by a vehicle.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menaiki"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-130",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "kata terbitan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata nama bagi proses yang berkaitan dengan kata dasar “ajar”: p_ng_j_ran",
+      "prompt_translation": "Complete the Malay noun for the process related to the root “ajar” (teach): p_ng_j_ran",
+      "explanation_learning": "“Pengajaran” menamakan proses atau kaedah mengajar.",
+      "explanation_translation": "“Pengajaran” names the process or method of teaching.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pengajaran"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-131",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "kata nama abstrak",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata nama yang menamakan sifat berani: k_b_r_nian",
+      "prompt_translation": "Complete the Malay noun that names the quality of courage: k_b_r_nian",
+      "explanation_learning": "“Keberanian” ialah kata nama yang menamakan sifat atau keadaan berani.",
+      "explanation_translation": "“Keberanian” is the noun naming the quality or state of being brave.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keberanian"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-132",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "aktiviti harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Setiap pagi, saya {{blank}} sebelum pergi ke sekolah.",
+      "prompt_translation": "Every morning, I {{blank}} before going to school.",
+      "explanation_learning": "“Bersarapan” ialah kegiatan makan pada waktu pagi.",
+      "explanation_translation": "“Bersarapan” means having breakfast in the morning.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bersarapan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-133",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "aspek perbuatan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dia {{blank}} menyiapkan tugasan ketika saya tiba.",
+      "prompt_translation": "He was {{blank}} the assignment when I arrived.",
+      "explanation_learning": "“Sedang” menandakan tindakan yang masih berlangsung.",
+      "explanation_translation": "“Sedang” marks an action that is in progress.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sedang"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-134",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "kata hubung",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kami tidak keluar {{blank}} hujan turun dengan lebat.",
+      "prompt_translation": "We did not go out {{blank}} it was raining heavily.",
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi tindakan tidak keluar.",
+      "explanation_translation": "“Kerana” introduces the reason for not going out.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerana"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-135",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "penilaian data",
+      "answer_language_code": "ms",
+      "prompt_learning": "Data daripada dua kajian perlu dibandingkan berdasarkan {{blank}} yang setara.",
+      "prompt_translation": "Data from two studies should be compared using equivalent {{blank}}.",
+      "explanation_learning": "Kaedah yang setara membolehkan perbandingan dibuat dengan lebih adil.",
+      "explanation_translation": "Equivalent methods allow a fairer comparison.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kaedah"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-136",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "komunikasi rasmi",
+      "answer_language_code": "ms",
+      "prompt_learning": "Arahan rasmi perlu menyatakan tarikh akhir dan {{blank}} yang bertanggungjawab.",
+      "prompt_translation": "A formal instruction should state the deadline and the responsible {{blank}}.",
+      "explanation_learning": "Pihak yang bertanggungjawab perlu dikenal pasti dengan jelas.",
+      "explanation_translation": "The responsible party should be identified clearly.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pihak"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-u37-137",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Seseorang berkata “Terima kasih” selepas anda membantunya. Apakah balasan yang paling sesuai?",
+      "prompt_translation": "Someone says “Terima kasih” after you help them. What is the most appropriate reply?",
+      "explanation_learning": "“Sama-sama” ialah balasan lazim untuk ucapan terima kasih.",
+      "explanation_translation": "“Sama-sama” is a conventional reply to thanks.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-u37-k073",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sama-sama",
+          "translation_text": "You're welcome"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selamat tinggal",
+          "translation_text": "Goodbye"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selamat malam",
+          "translation_text": "Good evening"
+        },
+        {
+          "id": "d",
+          "learning_text": "Maafkan saya",
+          "translation_text": "Excuse me"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-u37-138",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menyatakan tempat seseorang menetap sekarang?",
+      "prompt_translation": "Which sentence states where someone currently lives?",
+      "explanation_learning": "“Saya tinggal di …” menyatakan tempat seseorang menetap sekarang.",
+      "explanation_translation": "“Saya tinggal di …” states where a person currently lives.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-u37-k074",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya tinggal di Kuching.",
+          "translation_text": "I live in Kuching."
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya berasal dari Kuching.",
+          "translation_text": "I come from Kuching."
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya melawat Kuching.",
+          "translation_text": "I am visiting Kuching."
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya menuju ke Kuching.",
+          "translation_text": "I am heading to Kuching."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-u37-139",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
+      "prompt_translation": "In “Murid itu membaca buku”, which phrase is the subject?",
+      "explanation_learning": "“Murid itu” ialah perkara yang diperkatakan, maka frasa itu subjek.",
+      "explanation_translation": "“Murid itu” is what the sentence is about, so it is the subject.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-u37-k075",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Murid itu",
+          "translation_text": "That pupil"
+        },
+        {
+          "id": "b",
+          "learning_text": "membaca",
+          "translation_text": "reads"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "book"
+        },
+        {
+          "id": "d",
+          "learning_text": "membaca buku",
+          "translation_text": "reads a book"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-u37-140",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “baca”.",
+      "prompt_translation": "Choose the correctly formed meN- verb derived from “baca” (read).",
+      "explanation_learning": "Kata dasar “baca” menerima bentuk awalan meN- menjadi “membaca”.",
+      "explanation_translation": "The root “baca” takes the meN- prefix as “membaca”.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-u37-k076",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "membaca",
+          "translation_text": "to read"
+        },
+        {
+          "id": "b",
+          "learning_text": "menbaca",
+          "translation_text": "non-standard: missing nasal assimilation"
+        },
+        {
+          "id": "c",
+          "learning_text": "mengbaca",
+          "translation_text": "non-standard: incorrect nasal allomorph"
+        },
+        {
+          "id": "d",
+          "learning_text": "mebaca",
+          "translation_text": "non-standard: nasal prefix omitted"
+        }
+      ],
+      "correct_option_id": "a"
     }
   ]
 }
