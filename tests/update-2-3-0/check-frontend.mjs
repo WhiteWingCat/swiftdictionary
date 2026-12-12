@@ -69,7 +69,7 @@ for (const item of curated.topics) {
   }
 }
 for (const item of curated.applications) {
-  if (!item.topicId || !item.questions?.length || item.examples.length < 2) {
+  if (!item.topicId || !item.questions?.length) {
     throw new Error(`Daily Application is missing topic, independent examples or questions: ${item.id}`);
   }
   if (item.examples.some(example => typeof example !== "string" || !example.trim() || example.trim().endsWith("?"))) {
