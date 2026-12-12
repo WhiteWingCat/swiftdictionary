@@ -139,6 +139,7 @@
       {id:"satu",title:"Keluarga kata: satu",description:"Persatuan ialah organisasi yang dibentuk untuk tujuan atau kepentingan bersama; jangan kelirukan dengan kesatuan yang menekankan keadaan bersatu atau gabungan.",members:[["satu","kata dasar",""],["persatuan","kata nama organisasi","peR-...-an"]]},
     ]
 
+  };
   const batch03 = [
     makeEntry("huni","huni","kata kerja","Tinggal atau menetap di sesuatu tempat; mendiami sesuatu kawasan atau bangunan.","To inhabit or occupy a place; to live in a particular area or building.","居住；栖居；在某个地区或建筑物内生活。",["Burung itu menghuni kawasan hutan paya bakau.","Beberapa keluarga menghuni rumah panjang tersebut."],["penghuni","kediaman","mendiami"],["tempat","kehidupan harian"],"kata dasar","huni"),
     makeEntry("sewa","sewa","kata nama / kata kerja","Bayaran untuk menggunakan harta milik pihak lain dalam tempoh tertentu; menggunakan sesuatu dengan membayar bayaran tersebut.","Rent; payment for using property owned by another party, or to rent something.","租金；在一定期间内使用他人财产所支付的费用；租用。",["Kadar sewa rumah itu meningkat tahun ini.","Mereka menyewa sebuah kereta untuk perjalanan tersebut."],["penyewa","menyewa","pemilik"],["perniagaan","kehidupan harian"],"kata dasar","sewa"),
@@ -193,5 +194,4 @@
     {id:"bincang",title:"Keluarga kata: bincang",description:"Perbincangan ialah pertukaran fikiran atau pendapat tentang sesuatu perkara.",members:[["bincang","kata dasar",""],["perbincangan","kata nama proses","peR-...-an"]]},
     {id:"sah",title:"Keluarga kata: sah",description:"Pengesahan ialah proses memastikan sesuatu perkara benar, tepat atau sah.",members:[["sah","kata dasar",""],["pengesahan","kata nama proses","peN-...-an (peng-...-an)"]]}
   );
-  };
 })();
