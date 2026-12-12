@@ -80,7 +80,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"analyst",relation:"noun",morpheme:"-ist suffix"}
     ]},
     {id:"compose",title:"Compose family",description:"The prefix de- can indicate taking something apart; the related noun composition already exists in the Dictionary.",members:[
-      {word:"compose",relation:"base"},
+      {word:"compose",relation:"base",entry:{part:"verb",phonetic:"/kəmˈpoʊz/",definition:"To make or form something by putting parts together; to write or create music, a text or another work.",definitionZh:"组成；构成；创作",definitionMs:"Menghasilkan atau membentuk sesuatu dengan menggabungkan bahagian-bahagian; menulis atau mencipta muzik, teks atau karya lain.",examples:["The committee is composed of five members.","She composed a short message to explain the change."],examplesZh:["委员会由五名成员组成。","她写了一条简短的信息来解释这项变化。"],examplesMs:["Jawatankuasa itu terdiri daripada lima orang ahli.","Dia mengarang mesej ringkas untuk menjelaskan perubahan itu."],course:"en"}},
       {word:"composition",relation:"noun",morpheme:"-ition suffix"},
       {word:"decompose",relation:"opposite",morpheme:"de- prefix",entry:{part:"verb",phonetic:"/ˌdiːkəmˈpoʊz/",definition:"To break down into simpler parts, especially through a natural process of decay.",definitionZh:"分解；腐烂",definitionMs:"Terurai menjadi bahagian yang lebih ringkas, khususnya melalui proses pereputan semula jadi.",examples:["Leaves decompose and return nutrients to the soil.","The chemical compound can decompose when heated."],examplesZh:["树叶分解后会把养分还给土壤。","这种化合物加热后可能会分解。"],examplesMs:["Daun mereput lalu mengembalikan nutrien kepada tanah.","Sebatian kimia itu boleh terurai apabila dipanaskan."],course:"en"}}
     ]}
