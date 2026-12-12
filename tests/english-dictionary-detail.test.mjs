@@ -60,8 +60,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=223);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=617);
+  assert.ok(families.length>=224);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=619);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -176,6 +176,7 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.simple.members.some(member=>member.word==="simplification"));
   assert.ok(byId.apply.members.some(member=>member.word==="appliance"));
   assert.ok(byId.manage.members.some(member=>member.word==="management"));
+  assert.ok(byId.worth.members.some(member=>member.word==="worthwhile"));
   assert.ok(byId.risk.members.some(member=>member.word==="risky"));
   assert.ok(byId.luck.members.some(member=>member.word==="lucky"));
   assert.ok(byId.emotion.members.some(member=>member.word==="emotional"));
