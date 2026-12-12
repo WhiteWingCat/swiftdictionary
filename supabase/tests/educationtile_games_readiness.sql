@@ -9,6 +9,13 @@ insert into public.user_preferences(user_id,learning_language,translation_langua
 values('77777777-7777-4777-8777-777777777777','en','ms','Asia/Kuala_Lumpur');
 select set_config('request.jwt.claim.sub','77777777-7777-4777-8777-777777777777',true);
 
+-- The U3.6 disposable database includes the previously approved en→ms bank.
+-- Withdraw that pair only inside this rollback-scoped test so the empty-bank
+-- readiness assertion still exercises a genuinely empty approved inventory.
+update private.educationtile_question_bank
+set status='draft',approved_at=null
+where learning_language_code='en' and translation_language_code='ms' and status='approved';
+
 do $$
 declare v_overview jsonb;
 begin
