@@ -946,7 +946,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"apply",title:"Apply family",members:[
       {word:"apply",relation:"base",morpheme:""},
-      {word:"application",relation:"noun",morpheme:"-ication derivation with y-to-i spelling change"}
+      {word:"application",relation:"noun",morpheme:"-ication derivation with y-to-i spelling change"},
+      {word:"applicant",relation:"noun",morpheme:"-ant suffix"},
+      {word:"applicable",relation:"adjective",morpheme:"-able suffix with spelling change"}
     ]},
     {id:"know",title:"Know family",members:[
       {word:"know",relation:"base",morpheme:""},
@@ -966,7 +968,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"live",title:"Live family",members:[
       {word:"live",relation:"base",morpheme:""},
-      {word:"life",relation:"noun",morpheme:"irregular spelling and stem change"}
+      {word:"life",relation:"noun",morpheme:"irregular spelling and stem change"},
+      {word:"alive",relation:"adjective",morpheme:"related adjective form"}
     ]},
     {id:"receive",title:"Receive family",members:[
       {word:"receive",relation:"base",morpheme:""},
@@ -999,7 +1002,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"politics",title:"Politics family",members:[
       {word:"politics",relation:"base",morpheme:""},
-      {word:"political",relation:"adjective",morpheme:"-al suffix"}
+      {word:"political",relation:"adjective",morpheme:"-al suffix"},
+      {word:"politician",relation:"noun",morpheme:"-ian suffix"}
     ]}
   ]
 };
