@@ -1096,11 +1096,20 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"rain",title:"Rain family",members:[
       {word:"rain",relation:"base",morpheme:""},
-      {word:"rainfall",relation:"noun",morpheme:"rain + fall compound"}
+      {word:"rainfall",relation:"noun",morpheme:"rain + fall compound"},
+      {word:"rainbow",relation:"noun",morpheme:"rain + bow compound"}
     ]},
     {id:"earth",title:"Earth family",members:[
       {word:"earth",relation:"base",morpheme:""},
       {word:"earthquake",relation:"noun",morpheme:"earth + quake compound"}
+    ]},
+    {id:"class",title:"Class family",members:[
+      {word:"class",relation:"base",morpheme:""},
+      {word:"classroom",relation:"noun",morpheme:"class + room compound"}
+    ]},
+    {id:"side",title:"Side family",members:[
+      {word:"side",relation:"base",morpheme:""},
+      {word:"sidewalk",relation:"noun",morpheme:"side + walk compound"}
     ]},
   ]
 };
