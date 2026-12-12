@@ -8,7 +8,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.helpfulness.sense.1",
-        "definitionMs": "the quality of being willing and able to help others",
+        "definitionMs": "Sikap atau sifat yang suka membantu orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -27,7 +27,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.helpless.sense.1",
-        "definitionMs": "unable to act or manage a situation without help",
+        "definitionMs": "Tidak mampu bertindak atau mengurus keadaan tanpa bantuan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -46,7 +46,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unhelpful.sense.1",
-        "definitionMs": "not giving useful help or making a situation easier",
+        "definitionMs": "Tidak memberikan bantuan yang berguna atau memudahkan sesuatu keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -65,7 +65,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.helplessness.sense.1",
-        "definitionMs": "the feeling or condition of being unable to do anything to improve a situation",
+        "definitionMs": "Perasaan atau keadaan apabila seseorang tidak mampu melakukan apa-apa untuk memperbaiki keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -84,7 +84,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unkind.sense.1",
-        "definitionMs": "not considerate or caring toward another person",
+        "definitionMs": "Tidak bertimbang rasa atau mengambil berat terhadap orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -103,7 +103,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unkindness.sense.1",
-        "definitionMs": "behaviour that is not considerate or caring",
+        "definitionMs": "Tingkah laku yang tidak bertimbang rasa atau tidak mengambil berat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -122,7 +122,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.careless.sense.1",
-        "definitionMs": "not giving enough attention to avoid mistakes or harm",
+        "definitionMs": "Tidak memberikan perhatian yang mencukupi sehingga boleh menyebabkan kesilapan atau bahaya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -141,7 +141,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.carelessness.sense.1",
-        "definitionMs": "a lack of attention or sufficient care",
+        "definitionMs": "Keadaan tidak memberikan perhatian atau penjagaan yang secukupnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -160,7 +160,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.carelessly.sense.1",
-        "definitionMs": "without enough attention or care",
+        "definitionMs": "Tanpa memberikan perhatian atau penjagaan yang mencukupi.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -179,7 +179,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reusable.sense.1",
-        "definitionMs": "designed to be used more than once",
+        "definitionMs": "Direka untuk digunakan lebih daripada sekali.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -198,7 +198,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reuse.sense.1",
-        "definitionMs": "to use something again, often for a different purpose",
+        "definitionMs": "Menggunakan sesuatu sekali lagi, selalunya untuk tujuan yang berbeza.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -217,7 +217,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unusable.sense.1",
-        "definitionMs": "not able to be used for its intended purpose",
+        "definitionMs": "Tidak boleh digunakan untuk tujuan yang sepatutnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -236,7 +236,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.usefulness.sense.1",
-        "definitionMs": "the quality of being practical or helpful for a purpose",
+        "definitionMs": "Sifat sesuatu yang praktikal atau membantu untuk tujuan tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -255,7 +255,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.useless.sense.1",
-        "definitionMs": "not useful or effective for the purpose needed",
+        "definitionMs": "Tidak berguna atau tidak berkesan untuk tujuan yang diperlukan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -274,7 +274,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.readable.sense.1",
-        "definitionMs": "clear and easy to read or understand",
+        "definitionMs": "Jelas dan mudah dibaca atau difahami.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -293,7 +293,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.readability.sense.1",
-        "definitionMs": "the quality of being easy to read and understand",
+        "definitionMs": "Sifat sesuatu bahan yang mudah dibaca dan difahami.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -312,7 +312,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unreadable.sense.1",
-        "definitionMs": "too difficult to read or understand clearly",
+        "definitionMs": "Terlalu sukar dibaca atau difahami dengan jelas.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -331,7 +331,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.enjoyment.sense.1",
-        "definitionMs": "the pleasure someone gets from an activity or experience",
+        "definitionMs": "Keseronokan yang diperoleh daripada sesuatu aktiviti atau pengalaman.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -350,7 +350,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.enjoyable.sense.1",
-        "definitionMs": "pleasant and giving a feeling of enjoyment",
+        "definitionMs": "Menyenangkan dan memberikan rasa seronok.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -369,7 +369,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.affordability.sense.1",
-        "definitionMs": "the quality of being reasonably priced and within people's budgets",
+        "definitionMs": "Keadaan harga yang berpatutan dan mampu dibayar mengikut kemampuan seseorang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -388,7 +388,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unaffordable.sense.1",
-        "definitionMs": "too expensive for someone to pay without difficulty",
+        "definitionMs": "Terlalu mahal sehingga seseorang sukar atau tidak mampu membayarnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -407,7 +407,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.washable.sense.1",
-        "definitionMs": "able to be washed without being damaged",
+        "definitionMs": "Boleh dibasuh tanpa mengalami kerosakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -426,7 +426,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.waterproof.sense.1",
-        "definitionMs": "not allowing water to pass through or cause damage",
+        "definitionMs": "Tidak membenarkan air menembusi atau menyebabkan kerosakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -445,7 +445,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.predictable.sense.1",
-        "definitionMs": "able to be expected because it follows a familiar pattern",
+        "definitionMs": "Boleh dijangka kerana mengikuti corak yang biasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -464,7 +464,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unpredictable.sense.1",
-        "definitionMs": "likely to change in a way that cannot be known in advance",
+        "definitionMs": "Mungkin berubah dengan cara yang tidak dapat diketahui lebih awal.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -483,7 +483,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.predictability.sense.1",
-        "definitionMs": "the quality of being able to be expected or forecast",
+        "definitionMs": "Sifat sesuatu yang boleh dijangka atau diramalkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -502,7 +502,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.dependence.sense.1",
-        "definitionMs": "the state of needing or relying on someone or something",
+        "definitionMs": "Keadaan memerlukan atau bergantung pada seseorang atau sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -521,7 +521,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.dependent.sense.1",
-        "definitionMs": "needing or relying on someone or something for support",
+        "definitionMs": "Memerlukan atau bergantung pada seseorang atau sesuatu untuk mendapatkan sokongan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -540,7 +540,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.independence.sense.1",
-        "definitionMs": "the ability or state of managing without relying on others",
+        "definitionMs": "Keupayaan atau keadaan menguruskan sesuatu tanpa bergantung pada orang lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -559,7 +559,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.independently.sense.1",
-        "definitionMs": "without needing help or control from another person or group",
+        "definitionMs": "Tanpa memerlukan bantuan atau kawalan daripada orang atau kumpulan lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -578,7 +578,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unreliable.sense.1",
-        "definitionMs": "not able to be trusted to work well or behave consistently",
+        "definitionMs": "Tidak boleh dipercayai untuk berfungsi dengan baik atau bertindak secara konsisten.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -597,7 +597,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.reliably.sense.1",
-        "definitionMs": "in a way that can be trusted to work or happen consistently",
+        "definitionMs": "Dengan cara yang boleh dipercayai dan konsisten.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -616,7 +616,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unreliability.sense.1",
-        "definitionMs": "the quality of not being dependable or consistent",
+        "definitionMs": "Sifat tidak boleh diharapkan atau tidak konsisten.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -635,7 +635,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inaccessible.sense.1",
-        "definitionMs": "difficult or impossible to reach, enter or use",
+        "definitionMs": "Sukar atau mustahil untuk dicapai, dimasuki atau digunakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -654,7 +654,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.accessibility.sense.1",
-        "definitionMs": "the quality of being easy for people to reach, enter or use",
+        "definitionMs": "Sifat sesuatu tempat atau perkhidmatan yang mudah dicapai, dimasuki atau digunakan oleh orang ramai.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -673,7 +673,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.inaccessibility.sense.1",
-        "definitionMs": "the state of being difficult or impossible to reach or use",
+        "definitionMs": "Keadaan sesuatu yang sukar atau mustahil dicapai atau digunakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -692,7 +692,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.availability.sense.1",
-        "definitionMs": "the state of being ready to be used, obtained or accessed",
+        "definitionMs": "Keadaan sesuatu yang sedia digunakan, diperoleh atau diakses.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -711,7 +711,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unavailable.sense.1",
-        "definitionMs": "not able to be obtained, used or reached at a particular time",
+        "definitionMs": "Tidak dapat diperoleh, digunakan atau dicapai pada waktu tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -730,7 +730,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unavailability.sense.1",
-        "definitionMs": "the state of not being available for use or access",
+        "definitionMs": "Keadaan sesuatu yang tidak tersedia untuk digunakan atau diakses.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -749,7 +749,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.hopeful.sense.1",
-        "definitionMs": "feeling or showing belief that something good may happen",
+        "definitionMs": "Berasa atau menunjukkan keyakinan bahawa sesuatu yang baik mungkin berlaku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -768,7 +768,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.hopeless.sense.1",
-        "definitionMs": "having no reasonable chance of success or improvement",
+        "definitionMs": "Tidak mempunyai peluang yang munasabah untuk berjaya atau bertambah baik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -787,7 +787,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.hopelessness.sense.1",
-        "definitionMs": "a feeling that nothing can improve or succeed",
+        "definitionMs": "Perasaan bahawa tiada apa-apa yang boleh menjadi lebih baik atau berjaya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -806,7 +806,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.meaningless.sense.1",
-        "definitionMs": "having no clear purpose, importance or meaning",
+        "definitionMs": "Tidak mempunyai tujuan, kepentingan atau makna yang jelas.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -825,7 +825,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.meaningfully.sense.1",
-        "definitionMs": "in a way that has purpose, importance or clear meaning",
+        "definitionMs": "Dengan cara yang mempunyai tujuan, kepentingan atau makna yang jelas.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -844,7 +844,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.meaninglessness.sense.1",
-        "definitionMs": "the quality or state of having no purpose or meaning",
+        "definitionMs": "Sifat atau keadaan sesuatu yang tidak mempunyai tujuan atau makna.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -863,7 +863,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unsuccessful.sense.1",
-        "definitionMs": "not achieving the result that was intended or hoped for",
+        "definitionMs": "Tidak mencapai hasil yang dimaksudkan atau diharapkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -882,7 +882,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unsuccessfully.sense.1",
-        "definitionMs": "without achieving the result that was intended",
+        "definitionMs": "Tanpa mencapai hasil yang dimaksudkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -901,7 +901,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.impossibility.sense.1",
-        "definitionMs": "the state of being impossible or something that cannot be done",
+        "definitionMs": "Keadaan sesuatu yang mustahil atau perkara yang tidak dapat dilakukan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -920,7 +920,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.impossibly.sense.1",
-        "definitionMs": "in a way that seems impossible, or to an extreme degree",
+        "definitionMs": "Dengan cara yang kelihatan mustahil atau pada tahap yang melampau.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -939,7 +939,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.uncomfortable.sense.1",
-        "definitionMs": "causing or experiencing physical discomfort or unease",
+        "definitionMs": "Menyebabkan atau mengalami ketidakselesaan fizikal atau perasaan tidak tenteram.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -958,7 +958,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.discomfort.sense.1",
-        "definitionMs": "a feeling of slight pain, physical unease or embarrassment",
+        "definitionMs": "Perasaan sakit ringan, ketidakselesaan fizikal atau rasa malu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -977,7 +977,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unfamiliar.sense.1",
-        "definitionMs": "not known or recognised from previous experience",
+        "definitionMs": "Tidak diketahui atau tidak dikenali melalui pengalaman terdahulu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
@@ -996,7 +996,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.unfamiliarity.sense.1",
-        "definitionMs": "the state of not knowing or recognising something well",
+        "definitionMs": "Keadaan tidak mengenali atau tidak memahami sesuatu dengan baik.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
