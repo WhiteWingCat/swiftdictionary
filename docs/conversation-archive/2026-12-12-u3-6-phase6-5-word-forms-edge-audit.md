@@ -17,6 +17,7 @@ The owner asked to continue Phase 6.5 polishing, complete as much as possible, a
 - Corrected an over-escaped word-boundary expression in the localization audit. The audit now genuinely checks the 159 distinct curated Word Family morpheme labels for untranslated grammatical terms in both Chinese and Malay; all labels pass.
 - Extended noun plural handling for Greek-derived `-sis` forms (for example, `autopoiesis → autopoieses`, `anastomosis → anastomoses`, and `hydrolysis → hydrolyses`) and added `locus → loci`. Marked plural-looking mass/discipline nouns such as `acoustics`, `mathematics`, `statistics`, `politics` and `debris` as not taking an ordinary count plural in this display.
 - Audited the dictionary's 538 verb headwords against a standard inventory of common irregular base verbs. No additional missing common irregular base-form entries were identified in that comparison. This was a catalogue cross-check, not a claim that every dialectal or rare verb variant has been exhaustively certified.
+- Rechecked the complete Word Family structure: **258 family IDs**, **700 member records**, **700 distinct member words**, no duplicate members, every family ID represented among its members, and no non-base member missing its morphology label.
 - Refreshed the English Dictionary detail script cache key.
 
 ## Changed files
