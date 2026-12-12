@@ -553,7 +553,7 @@
       // session that the learner has already resumed when that same account's
       // delayed auth notification arrives. Reset only when identity changes.
       if(quizPageState.userId===nextUserId)return;
-      document.body.classList.remove("quiz-focused");
+      document.body.classList.remove("quiz-focused","quiz-test-active");
       quizPageState={loaded:false,loading:false,userId:nextUserId,availability:null,session:null,sessionView:false,result:null,history:[],historyPage:0,saving:false,selectedReviewId:null,returnPage:"quiz",typedAnswersForReview:{}};
       if(location.hash==="#quiz")initialiseQuizPage();
     });
