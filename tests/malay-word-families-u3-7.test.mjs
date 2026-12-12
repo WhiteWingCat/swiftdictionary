@@ -58,7 +58,7 @@ test("U3.7 adds standalone Malay roots for newly catalogued derived forms",()=>{
 
 test("U3.7 derived entries have matching root entries and family membership",()=>{
   const derived=entries.filter(entry=>entry.morphology?.type==="kata terbitan"&&entry.morphology.derivedFrom);
-  assert.equal(derived.length,427);
+  assert.equal(derived.length,424);
   for(const entry of derived){
     const root=entries.find(candidate=>candidate.word===entry.morphology.derivedFrom);
     assert.ok(root,entry.word+" should have a searchable root");
@@ -102,12 +102,23 @@ test("U3.7 tranche 18 adds searchable Malay base vocabulary with complete multil
 });
 
 test("U3.7 tranche 19 links new affixed forms to their base words and family panels",()=>{
-  for(const [derived,root,affix] of [["kerakyatan","rakyat","ke-...-an"],["kenegaraan","negara","ke-...-an"],["pelaut","laut","peN-"],["perikanan","ikan","peR-...-an"],["pengudaraan","udara","peN-...-an"],["bayangan","bayang","-an"],["kemerahan","merah","ke-...-an"],["kekuningan","kuning","ke-...-an"],["ketajaman","tajam","ke-...-an"],["kelembutan","lembut","ke-...-an"],["kekuatan","kuat","ke-...-an"],["kelemahan","lemah","ke-...-an"],["keselamatan","selamat","ke-...-an"],["kesedaran","sedar","ke-...-an"],["kesabaran","sabar","ke-...-an"],["kebijaksanaan","bijak","ke-...-an"],["kemudahan","mudah","ke-...-an"],["kesukaran","sukar","ke-...-an"],["kepentingan","penting","ke-...-an"],["keutamaan","utama","ke-...-an"],["keperluan","perlu","ke-...-an"],["kemahiran","mahir","ke-...-an"],["kreativiti","kreatif","-iti"],["inovasi","inovatif","-asi"]]){
+  for(const [derived,root,affix] of [["kerakyatan","rakyat","ke-...-an"],["kenegaraan","negara","ke-...-an"],["pelaut","laut","peN-"],["perikanan","ikan","peR-...-an"],["pengudaraan","udara","peN-...-an"],["bayangan","bayang","-an"],["kemerahan","merah","ke-...-an"],["kekuningan","kuning","ke-...-an"],["ketajaman","tajam","ke-...-an"],["kelembutan","lembut","ke-...-an"],["kekuatan","kuat","ke-...-an"],["kelemahan","lemah","ke-...-an"],["keselamatan","selamat","ke-...-an"],["kesedaran","sedar","ke-...-an"],["kesabaran","sabar","ke-...-an"],["kebijaksanaan","bijak","ke-...-an"],["kemudahan","mudah","ke-...-an"],["kesukaran","sukar","ke-...-an"],["kepentingan","penting","ke-...-an"],["keutamaan","utama","ke-...-an"],["keperluan","perlu","ke-...-an"],["kemahiran","mahir","ke-...-an"]]){
     const entry=entries.find(item=>item.word===derived);
     assert.ok(entry,derived+" should be searchable");
     assert.equal(entry.morphology?.derivedFrom,root,derived+" should point to its base word");
     assert.equal(entry.morphology?.morpheme,affix,derived+" should retain its affix label");
     assert.ok(families.some(family=>family.id===root&&family.members.some(member=>member[0]===derived)),derived+" should appear in the root family");
+  }
+});
+
+
+test("U3.7 distinguishes established international loan terms from productive Malay affix families",()=>{
+  for(const word of ["kreativiti","inovasi","rasionalisasi"]){
+    const entry=entries.find(item=>item.word===word);
+    assert.ok(entry,word+" should remain searchable");
+    assert.equal(entry.morphology?.type,"kata pinjaman");
+    assert.equal(entry.morphology?.derivedFrom,undefined);
+    assert.ok(!families.some(family=>family.members.some(member=>member[0]===word)),word+" should not be presented as a native Malay affix formation");
   }
 });
 
@@ -124,7 +135,7 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,290);
+  assert.equal(families.length,288);
   assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
