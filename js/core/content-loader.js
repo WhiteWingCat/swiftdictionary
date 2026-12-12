@@ -95,7 +95,7 @@
         "data/english-daily-learning-u3-6-tranche-03.js?v=3.6.0-dl3",
         "data/english-daily-learning-u3-6-tranche-04.js?v=3.6.0-dl4"]),
       zh: Object.freeze(["data/chinese-daily-learning.js?v=3.2.0-p1"]),
-      ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1"])
+      ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1","data/malay-daily-learning-u3-7-tranche-01.js?v=3.7.0-dl1"])
     }),
     flashcards: Object.freeze({
       en: Object.freeze([]),
@@ -235,7 +235,7 @@
     if (!api?.mergePackage) throw new Error("The language content-package registry is unavailable.");
     const contentVersion = code === "ms"
       ? feature === "lessons" ? "u3-ms-lessons-0.5.0"
-        : feature === "dailyLearning" ? "u3-ms-daily-0.4.0"
+        : feature === "dailyLearning" ? "u3-ms-daily-0.5.0"
         : versions.ms
       : versions[code] || "legacy-u2.9.1";
     const content = {};
