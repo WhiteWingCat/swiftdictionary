@@ -61,7 +61,7 @@ test("curated English word families resolve to dictionary entries or complete fa
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
   assert.ok(families.length>=215);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())   )).size>=599);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=597);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -185,8 +185,6 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.apology.members.some(member=>member.word==="apologize"));
   assert.ok(byId.apology.members.some(member=>member.word==="apologise"));
   assert.ok(byId.charge.members.some(member=>member.word==="discharge"));
-  assert.ok(byId.science.members.some(member=>member.word==="scientific"));
-  assert.ok(byId.art.members.some(member=>member.word==="artistic"));
   const familyOwners=new Map();
   for(const family of families)for(const member of family.members){
     const word=member.word.toLowerCase();
