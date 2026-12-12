@@ -1,3 +1,16 @@
+## U3.6.0 English Expansion — final release and deployment follow-ups (LATEST)
+
+- Owner-approved PR #50 passed all required exact-head regressions and was squash-merged to `main` at `009ee170e438ff038f212f181be99e50d9a19063`.
+- Production Supabase migrations were applied before merge and verified read-only. English: 72 permanent Lessons, 56 Daily Topics, 50 Daily Applications, 186 Daily Discovery. Chinese and Malay Discovery: 93 each. All nine EducationTile language pairs retain 240 approved questions each; approved Quiz banks are preserved. No U3.6 draft packs were promoted.
+- Exact-head CI passed: U3.6 Games/Flashcards, U3.5 Games hub/EducationTile/Flashcards, authenticated Quiz/Auth/RPC integration, U2.7 Chinese Dictionary, U2.9 English Dictionary, U3.5 Chinese Dictionary, ACL drift, EducationTile content, U3.6 Dictionary detail, U3.6 Dictionary/Lessons/Daily Learning, Quiz draft validation and Cloudflare routing guard.
+- GitHub Actions `pages build and deployment` for merge commit `009ee170e438ff038f212f181be99e50d9a19063` succeeded (`48964013682`); the README release-summary commit `a5bfac81c3d98625961b76b3cb4f3bd23bf277a1` also passed that GitHub Pages workflow (`48964115169`).
+- Deployment target correction: those jobs are GitHub Pages, not Cloudflare Pages. The Cloudflare build-routing guard passed, but Cloudflare Pages Production deployment was not independently verified through available tools. Confirm with Cloudflare's own deployment status/live production version before claiming Cloudflare Pages deployment.
+- The main branch was cleaned to remove accidentally copied MDR/plan/archive files. This dedicated docs branch retains the complete record.
+- No further Staging preview was created, per owner instruction. All four learning activities remain live.
+- Follow-up before the next CLI-based migration deployment: reconcile Production Supabase generated versions `20261212100708` and `20261212100712` against repository filename prefixes `20261212034002` and `20261212034318` using Supabase migration repair. Do not reapply either migration.
+- Independent native-speaker/editorial language review remains deferred until after release, as directed; no certification is claimed.
+- Detailed archive: [U3.6 Phase 8 Production migration, final QA, merge and deployment](conversation-archive/2026-12-12-u3-6-phase8-production-migration-release-preparation.md). Roadmap: [U3.6 development plan](UPDATE-3.6.0-DEVELOPMENT-PLAN.md).
+
 ## U3.6 deployment verification clarification
 
 The successful workflow runs `48964013682` and `48964115169` are GitHub Actions' GitHub Pages build/deployment workflow, not Cloudflare Pages. The Cloudflare build-routing guard passed, but Cloudflare Pages Production deployment itself was not independently verifiable through available tools. README and the Phase 8 archive now state this accurately. Confirm Cloudflare's own deployment status or the live production version before claiming Cloudflare Pages deployment succeeded.
