@@ -378,7 +378,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"water",title:"Water family",members:[
       {word:"water",relation:"base",morpheme:""},
-      {word:"waterproof",relation:"adjective",morpheme:"water + -proof compound"}
+      {word:"waterproof",relation:"adjective",morpheme:"water + -proof compound"},
+      {word:"waterfall",relation:"noun",morpheme:"water + fall compound"}
     ]},
     {id:"predict",title:"Predict family",members:[
       {word:"predict",relation:"base",morpheme:""},
@@ -698,7 +699,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"work",title:"Work family",members:[
       {word:"work",relation:"base",morpheme:""},
-      {word:"worker",relation:"noun",morpheme:"-er suffix"}
+      {word:"worker",relation:"noun",morpheme:"-er suffix"},
+      {word:"workplace",relation:"noun",morpheme:"work + place compound"}
     ]},
     {id:"charge",title:"Charge family",members:[
       {word:"charge",relation:"base",morpheme:""},
@@ -1087,6 +1089,18 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"worth",title:"Worth family",members:[
       {word:"worth",relation:"base",morpheme:""},
       {word:"worthwhile",relation:"compound adjective",morpheme:"worth + while compound"}
+    ]},
+    {id:"home",title:"Home family",members:[
+      {word:"home",relation:"base",morpheme:""},
+      {word:"homework",relation:"noun",morpheme:"home + work compound"}
+    ]},
+    {id:"rain",title:"Rain family",members:[
+      {word:"rain",relation:"base",morpheme:""},
+      {word:"rainfall",relation:"noun",morpheme:"rain + fall compound"}
+    ]},
+    {id:"earth",title:"Earth family",members:[
+      {word:"earth",relation:"base",morpheme:""},
+      {word:"earthquake",relation:"noun",morpheme:"earth + quake compound"}
     ]},
   ]
 };
