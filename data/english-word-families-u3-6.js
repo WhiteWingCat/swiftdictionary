@@ -561,25 +561,18 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"communicate",title:"Communicate family",members:[
       {word:"communicate",relation:"base",morpheme:""},
       {word:"miscommunication",relation:"noun",morpheme:"mis- prefix + -ation suffix"}
-    ]},
+    ]},,
     {id:"education",title:"Education family",members:[
       {word:"education",relation:"base",morpheme:""},
-      {word:"educational",relation:"adjective",morpheme:"-al suffix"},
-      {word:"educator",relation:"noun",morpheme:"-or suffix"}
+      {word:"educate",relation:"verb",morpheme:"-ate suffix"}
     ]},
     {id:"decision",title:"Decision family",members:[
       {word:"decide",relation:"base",morpheme:""},
-      {word:"decision",relation:"noun",morpheme:"-sion suffix"},
-      {word:"decisive",relation:"adjective",morpheme:"-ive suffix"},
-      {word:"indecisive",relation:"negative",morpheme:"in- prefix"},
-      {word:"indecision",relation:"noun",morpheme:"in- prefix + -sion suffix"}
+      {word:"decision",relation:"noun",morpheme:"-sion suffix"}
     ]},
     {id:"development",title:"Development family",members:[
       {word:"develop",relation:"base",morpheme:""},
-      {word:"development",relation:"noun",morpheme:"-ment suffix"},
-      {word:"developer",relation:"noun",morpheme:"-er suffix"},
-      {word:"developmental",relation:"adjective",morpheme:"-al suffix"},
-      {word:"redevelopment",relation:"noun",morpheme:"re- prefix + -ment suffix"}
+      {word:"development",relation:"noun",morpheme:"-ment suffix"}
     ]},
     {id:"employment",title:"Employment family",members:[
       {word:"employment",relation:"base",morpheme:""},
