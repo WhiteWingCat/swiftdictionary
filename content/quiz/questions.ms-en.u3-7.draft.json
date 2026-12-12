@@ -2537,6 +2537,1196 @@
       "explanation_translation": "The subject field summarises the main purpose of the email.",
       "learning_objective_id": "u37-formal-email-structure",
       "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k049",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-register-and-audience",
+      "topic_id": "ms-topic-register-and-audience",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah faktor utama yang perlu dipertimbangkan ketika memilih laras bahasa?",
+      "prompt_translation": "What is the main factor to consider when choosing a language register?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tujuan, khalayak dan hubungan penulis dengan pembaca",
+          "translation_text": "Purpose, audience and the writer-reader relationship"
+        },
+        {
+          "id": "b",
+          "learning_text": "Panjang nama penulis sahaja",
+          "translation_text": "Only the length of the writer's name"
+        },
+        {
+          "id": "c",
+          "learning_text": "Warna kertas yang digunakan",
+          "translation_text": "The colour of the paper used"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan gambar tanpa mengira tujuan",
+          "translation_text": "The number of pictures regardless of purpose"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Laras bahasa perlu sepadan dengan tujuan komunikasi, khalayak dan hubungan antara pihak.",
+      "explanation_translation": "Register should fit the communication purpose, audience and relationship between the parties.",
+      "learning_objective_id": "u37-register-audience-fit",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k050",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-register-and-audience",
+      "topic_id": "ms-topic-register-and-audience",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ciri manakah paling sesuai untuk laporan rasmi?",
+      "prompt_translation": "Which feature is most suitable for a formal report?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Istilah tepat, nada neutral dan struktur tersusun",
+          "translation_text": "Precise terminology, neutral tone and organised structure"
+        },
+        {
+          "id": "b",
+          "learning_text": "Singkatan sembang dan ejekan",
+          "translation_text": "Chat abbreviations and ridicule"
+        },
+        {
+          "id": "c",
+          "learning_text": "Arahan kabur dan bahasa terlalu santai",
+          "translation_text": "Vague instructions and overly casual language"
+        },
+        {
+          "id": "d",
+          "learning_text": "Cerita peribadi yang tidak berkaitan",
+          "translation_text": "Unrelated personal stories"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Laporan rasmi memerlukan bahasa yang tepat, neutral dan tersusun.",
+      "explanation_translation": "A formal report requires precise, neutral and organised language.",
+      "learning_objective_id": "u37-formal-informal-features",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k051",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-editing-and-error-correction",
+      "topic_id": "ms-topic-editing-and-error-correction",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah perkara yang wajar disemak terlebih dahulu dalam penyuntingan menyeluruh?",
+      "prompt_translation": "What should be reviewed first during comprehensive editing?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tujuan, kelengkapan isi dan susunan hujah",
+          "translation_text": "Purpose, completeness of content and argument structure"
+        },
+        {
+          "id": "b",
+          "learning_text": "Warna setiap tanda baca",
+          "translation_text": "The colour of every punctuation mark"
+        },
+        {
+          "id": "c",
+          "learning_text": "Jenis fon tanpa membaca kandungan",
+          "translation_text": "Font type without reading the content"
+        },
+        {
+          "id": "d",
+          "learning_text": "Jumlah ruang kosong pada halaman sahaja",
+          "translation_text": "Only the amount of blank space on the page"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Penyuntingan menyeluruh bermula dengan tujuan, kelengkapan dan struktur sebelum pembetulan kecil.",
+      "explanation_translation": "Comprehensive editing begins with purpose, completeness and structure before minor corrections.",
+      "learning_objective_id": "u37-editing-content-first",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k052",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-editing-and-error-correction",
+      "topic_id": "ms-topic-editing-and-error-correction",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah masalah utama dalam ayat “Mereka memberitahu guru bahawa dia lewat” jika rujukan “dia” tidak jelas?",
+      "prompt_translation": "What is the main problem in “They told the teacher that he was late” if the reference of “he” is unclear?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Rujukan kata ganti nama yang kabur",
+          "translation_text": "An unclear pronoun reference"
+        },
+        {
+          "id": "b",
+          "learning_text": "Penggunaan unit ukuran",
+          "translation_text": "Use of a measurement unit"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kesalahan penjodoh bilangan",
+          "translation_text": "A classifier error"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ketiadaan kata hubung masa",
+          "translation_text": "Absence of a time conjunction"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Kata ganti nama perlu mempunyai rujukan yang jelas supaya pembaca tahu siapa yang dimaksudkan.",
+      "explanation_translation": "A pronoun needs a clear referent so readers know who is meant.",
+      "learning_objective_id": "u37-editing-language-level",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k053",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-proposal-and-persuasive-writing",
+      "topic_id": "ms-topic-proposal-and-persuasive-writing",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah fungsi pernyataan masalah dalam sesuatu cadangan?",
+      "prompt_translation": "What is the function of a problem statement in a proposal?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Menjelaskan isu dan skop yang hendak ditangani",
+          "translation_text": "Explain the issue and the scope to be addressed"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menyenaraikan semua nama tanpa konteks",
+          "translation_text": "List every name without context"
+        },
+        {
+          "id": "c",
+          "learning_text": "Menggantikan semua bukti dengan slogan",
+          "translation_text": "Replace all evidence with slogans"
+        },
+        {
+          "id": "d",
+          "learning_text": "Menyatakan keputusan sebelum isu dikenal pasti",
+          "translation_text": "State the decision before identifying the issue"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Pernyataan masalah menetapkan isu dan skop supaya cadangan mempunyai fokus yang jelas.",
+      "explanation_translation": "A problem statement defines the issue and scope so the proposal has a clear focus.",
+      "learning_objective_id": "u37-proposal-problem-statement",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k054",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-proposal-and-persuasive-writing",
+      "topic_id": "ms-topic-proposal-and-persuasive-writing",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Cadangan manakah paling meyakinkan?",
+      "prompt_translation": "Which proposal is the most convincing?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Cadangan dengan bukti, sasaran boleh ukur dan langkah yang boleh dilaksanakan",
+          "translation_text": "A proposal with evidence, measurable targets and feasible steps"
+        },
+        {
+          "id": "b",
+          "learning_text": "Cadangan yang hanya menyatakan harapan",
+          "translation_text": "A proposal that only states hopes"
+        },
+        {
+          "id": "c",
+          "learning_text": "Cadangan tanpa mengenal pasti masalah",
+          "translation_text": "A proposal that does not identify the problem"
+        },
+        {
+          "id": "d",
+          "learning_text": "Cadangan yang bergantung pada andaian tanpa sokongan",
+          "translation_text": "A proposal based on unsupported assumptions"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Cadangan yang kukuh menghubungkan masalah dengan bukti, sasaran dan tindakan yang boleh dilaksanakan.",
+      "explanation_translation": "A strong proposal links the problem to evidence, targets and feasible actions.",
+      "learning_objective_id": "u37-proposal-evidence-measures",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k055",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-data-and-statistical-language",
+      "topic_id": "ms-topic-data-and-statistical-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “separuh daripada responden” dalam laporan tinjauan?",
+      "prompt_translation": "What does “half of the respondents” mean in a survey report?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kira-kira 50 peratus daripada semua responden",
+          "translation_text": "About 50 per cent of all respondents"
+        },
+        {
+          "id": "b",
+          "learning_text": "Semua responden tanpa pengecualian",
+          "translation_text": "Every respondent without exception"
+        },
+        {
+          "id": "c",
+          "learning_text": "Hanya seorang responden",
+          "translation_text": "Only one respondent"
+        },
+        {
+          "id": "d",
+          "learning_text": "Dua kali jumlah responden",
+          "translation_text": "Twice the number of respondents"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Separuh” merujuk kepada satu daripada dua bahagian yang sama, iaitu 50 peratus.",
+      "explanation_translation": "“Separuh” means one of two equal parts, or 50 per cent.",
+      "learning_objective_id": "u37-quantitative-terms",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k056",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-data-and-statistical-language",
+      "topic_id": "ms-topic-data-and-statistical-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Maklumat tambahan manakah penting apabila melaporkan peratusan?",
+      "prompt_translation": "What additional information is important when reporting a percentage?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kumpulan yang diukur dan tempoh pengumpulan data",
+          "translation_text": "The group measured and the data collection period"
+        },
+        {
+          "id": "b",
+          "learning_text": "Nama warna carta sahaja",
+          "translation_text": "Only the chart's colour name"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pendapat penulis tanpa sumber",
+          "translation_text": "The writer's opinion without a source"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan tajuk dalam dokumen",
+          "translation_text": "The number of headings in the document"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Peratusan perlu ditafsir bersama kumpulan, saiz sampel dan tempoh yang diukur.",
+      "explanation_translation": "A percentage should be interpreted with the group, sample size and period measured.",
+      "learning_objective_id": "u37-data-context-limits",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k057",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-policy-and-formal-correspondence",
+      "topic_id": "ms-topic-policy-and-formal-correspondence",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah ciri utama komunikasi dasar yang berkesan?",
+      "prompt_translation": "What is a key feature of effective policy communication?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tujuan dan konteks dinyatakan dengan jelas",
+          "translation_text": "Purpose and context are stated clearly"
+        },
+        {
+          "id": "b",
+          "learning_text": "Keputusan disembunyikan daripada pembaca",
+          "translation_text": "The decision is hidden from readers"
+        },
+        {
+          "id": "c",
+          "learning_text": "Istilah berubah-ubah tanpa takrif",
+          "translation_text": "Terms change without definitions"
+        },
+        {
+          "id": "d",
+          "learning_text": "Maklumat penting diletakkan tanpa susunan",
+          "translation_text": "Important information is placed without order"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Komunikasi dasar perlu menerangkan tujuan dan konteks supaya tindakan dapat difahami.",
+      "explanation_translation": "Policy communication should explain purpose and context so the required action is understood.",
+      "learning_objective_id": "u37-formal-purpose-context",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k058",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-policy-and-formal-correspondence",
+      "topic_id": "ms-topic-policy-and-formal-correspondence",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah memberikan arahan tindakan yang paling jelas?",
+      "prompt_translation": "Which sentence gives the clearest action instruction?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Hantar borang yang lengkap kepada Unit Pentadbiran sebelum 15 Januari.",
+          "translation_text": "Submit the completed form to the Administration Unit before 15 January."
+        },
+        {
+          "id": "b",
+          "learning_text": "Uruskan perkara itu apabila sesuai.",
+          "translation_text": "Deal with it when suitable."
+        },
+        {
+          "id": "c",
+          "learning_text": "Sila buat sesuatu dengan segera.",
+          "translation_text": "Please do something soon."
+        },
+        {
+          "id": "d",
+          "learning_text": "Tindakan akan diambil kemudian.",
+          "translation_text": "Action will be taken later."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Arahan yang jelas menyatakan tindakan, pihak yang bertanggungjawab dan tarikh akhir.",
+      "explanation_translation": "A clear instruction states the action, responsible party and deadline.",
+      "learning_objective_id": "u37-action-deadline-clarity",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k059",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ethical-and-inclusive-language",
+      "topic_id": "ms-topic-ethical-and-inclusive-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah paling menghormati individu yang memerlukan kemudahan akses?",
+      "prompt_translation": "Which expression is most respectful of people who need access accommodations?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Individu yang memerlukan kemudahan akses",
+          "translation_text": "Individuals who need access accommodations"
+        },
+        {
+          "id": "b",
+          "learning_text": "Orang yang menyusahkan semua pihak",
+          "translation_text": "People who inconvenience everyone"
+        },
+        {
+          "id": "c",
+          "learning_text": "Golongan yang tidak normal",
+          "translation_text": "Abnormal people"
+        },
+        {
+          "id": "d",
+          "learning_text": "Mereka yang tidak boleh menyertai apa-apa",
+          "translation_text": "Those who cannot participate in anything"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ungkapan yang inklusif menerangkan keperluan secara khusus tanpa merendahkan individu.",
+      "explanation_translation": "Inclusive wording describes a need specifically without demeaning the individual.",
+      "learning_objective_id": "u37-inclusive-language",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k060",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ethical-and-inclusive-language",
+      "topic_id": "ms-topic-ethical-and-inclusive-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah masalah dengan dakwaan “Semua pekerja muda tidak bertanggungjawab”?",
+      "prompt_translation": "What is wrong with the claim “All young workers are irresponsible”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Generalisasi stereotaip tanpa bukti yang mencukupi",
+          "translation_text": "A stereotypical generalisation without sufficient evidence"
+        },
+        {
+          "id": "b",
+          "learning_text": "Takrif istilah yang terlalu tepat",
+          "translation_text": "An overly precise term definition"
+        },
+        {
+          "id": "c",
+          "learning_text": "Penerangan tentang satu kes khusus",
+          "translation_text": "A description of one specific case"
+        },
+        {
+          "id": "d",
+          "learning_text": "Petikan langsung yang lengkap",
+          "translation_text": "A complete direct quotation"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Dakwaan itu mengaitkan sifat negatif kepada seluruh kumpulan tanpa bukti yang mencukupi.",
+      "explanation_translation": "The claim assigns a negative trait to an entire group without sufficient evidence.",
+      "learning_objective_id": "u37-avoid-stereotyping",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k061",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-nuance-and-stance",
+      "topic_id": "ms-topic-nuance-and-stance",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah fungsi perkataan “mungkin” dalam penulisan analitis?",
+      "prompt_translation": "What is the function of “mungkin” in analytical writing?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mengehadkan tahap kepastian sesuatu dakwaan",
+          "translation_text": "Qualify the certainty of a claim"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menjadikan dakwaan sebagai fakta mutlak",
+          "translation_text": "Turn a claim into an absolute fact"
+        },
+        {
+          "id": "c",
+          "learning_text": "Menghapuskan keperluan bukti",
+          "translation_text": "Remove the need for evidence"
+        },
+        {
+          "id": "d",
+          "learning_text": "Menunjukkan masa lampau sahaja",
+          "translation_text": "Indicate only past time"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Mungkin” ialah penanda ketidakpastian atau kemungkinan, bukan kepastian mutlak.",
+      "explanation_translation": "“Mungkin” marks uncertainty or possibility rather than absolute certainty.",
+      "learning_objective_id": "u37-certainty-hedging",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k062",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-nuance-and-stance",
+      "topic_id": "ms-topic-nuance-and-stance",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan manakah paling jelas menunjukkan penilaian penulis?",
+      "prompt_translation": "Which word most clearly signals the writer's evaluation?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Membimbangkan",
+          "translation_text": "Concerning"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pada",
+          "translation_text": "At / on"
+        },
+        {
+          "id": "c",
+          "learning_text": "Serta",
+          "translation_text": "And / as well as"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ketika",
+          "translation_text": "When"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Membimbangkan” membawa penilaian bahawa sesuatu keadaan menimbulkan kebimbangan.",
+      "explanation_translation": "“Membimbangkan” evaluates a situation as causing concern.",
+      "learning_objective_id": "u37-evaluative-language",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k063",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-compare-and-synthesise-sources",
+      "topic_id": "ms-topic-compare-and-synthesise-sources",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah perkara yang patut dibandingkan apabila dua kajian memberikan dapatan berbeza?",
+      "prompt_translation": "What should be compared when two studies report different findings?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sampel, kaedah, tempoh dan definisi",
+          "translation_text": "Samples, methods, periods and definitions"
+        },
+        {
+          "id": "b",
+          "learning_text": "Warna kulit buku laporan",
+          "translation_text": "The colour of the report cover"
+        },
+        {
+          "id": "c",
+          "learning_text": "Nama pertama penulis sahaja",
+          "translation_text": "Only the authors' first names"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan halaman tanpa membaca kajian",
+          "translation_text": "Page count without reading the studies"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Perbezaan kaedah, sampel dan definisi boleh menjelaskan mengapa dapatan tidak sama.",
+      "explanation_translation": "Differences in methods, samples and definitions can explain why findings differ.",
+      "learning_objective_id": "u37-source-comparison",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k064",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-compare-and-synthesise-sources",
+      "topic_id": "ms-topic-compare-and-synthesise-sources",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud mensintesis beberapa sumber?",
+      "prompt_translation": "What does it mean to synthesize several sources?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Menggabungkan persamaan dan perbezaan untuk membina kesimpulan berasaskan bukti",
+          "translation_text": "Combine agreements and differences to build an evidence-based conclusion"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menyalin satu sumber tanpa perbandingan",
+          "translation_text": "Copy one source without comparison"
+        },
+        {
+          "id": "c",
+          "learning_text": "Memilih hanya petikan yang disukai",
+          "translation_text": "Choose only quotations one likes"
+        },
+        {
+          "id": "d",
+          "learning_text": "Mengabaikan semua dapatan yang bercanggah",
+          "translation_text": "Ignore all conflicting findings"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Sintesis menghubungkan dapatan daripada beberapa sumber dan menghasilkan pemahaman yang lebih menyeluruh.",
+      "explanation_translation": "Synthesis connects findings from several sources to produce a fuller understanding.",
+      "learning_objective_id": "u37-evidence-synthesis",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k065",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-revision-and-proofreading",
+      "topic_id": "ms-topic-revision-and-proofreading",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah yang perlu dinilai semasa semakan kandungan sebelum pruf akhir?",
+      "prompt_translation": "What should be assessed during content revision before final proofreading?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Ketepatan fakta, kelengkapan dan kesinambungan hujah",
+          "translation_text": "Factual accuracy, completeness and argument continuity"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saiz setiap tanda koma sahaja",
+          "translation_text": "Only the size of each comma"
+        },
+        {
+          "id": "c",
+          "learning_text": "Warna pautan dalam dokumen",
+          "translation_text": "The colour of links in the document"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan huruf pada tajuk",
+          "translation_text": "The number of letters in the title"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Semakan kandungan menilai sama ada fakta dan hujah lengkap serta tersusun sebelum pruf bahasa.",
+      "explanation_translation": "Content revision checks whether facts and arguments are complete and coherent before language proofreading.",
+      "learning_objective_id": "u37-content-revision",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k066",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-revision-and-proofreading",
+      "topic_id": "ms-topic-revision-and-proofreading",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah yang paling penting diperiksa semasa pruf akhir?",
+      "prompt_translation": "What is most important to check during final proofreading?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Ejaan, tanda baca, istilah dan format yang konsisten",
+          "translation_text": "Consistent spelling, punctuation, terminology and formatting"
+        },
+        {
+          "id": "b",
+          "learning_text": "Sama ada semua perenggan mempunyai panjang sama",
+          "translation_text": "Whether all paragraphs have the same length"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sama ada setiap ayat mengandungi angka",
+          "translation_text": "Whether every sentence contains a number"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sama ada tajuk ditulis dalam huruf kecil sahaja",
+          "translation_text": "Whether the title is written only in lowercase"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Pruf akhir menumpukan kesalahan bahasa dan ketekalan persembahan dokumen.",
+      "explanation_translation": "Final proofreading focuses on language errors and consistency in document presentation.",
+      "learning_objective_id": "u37-proofreading-consistency",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k067",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ethical-use-of-quotations",
+      "topic_id": "ms-topic-ethical-use-of-quotations",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah amalan yang betul apabila menggunakan petikan langsung?",
+      "prompt_translation": "What is the correct practice when using a direct quotation?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kekalkan kata-kata asal, gunakan tanda petik dan nyatakan sumber",
+          "translation_text": "Preserve the original words, use quotation marks and cite the source"
+        },
+        {
+          "id": "b",
+          "learning_text": "Ubah kata-kata tanpa memberitahu pembaca",
+          "translation_text": "Change the words without telling readers"
+        },
+        {
+          "id": "c",
+          "learning_text": "Buang nama penulis asal",
+          "translation_text": "Remove the original author's name"
+        },
+        {
+          "id": "d",
+          "learning_text": "Gabungkan petikan dengan pendapat sendiri tanpa pemisah",
+          "translation_text": "Merge the quotation with one's own opinion without distinction"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Petikan langsung mengekalkan kata-kata asal dan memerlukan atribusi yang jelas.",
+      "explanation_translation": "A direct quotation preserves the original wording and requires clear attribution.",
+      "learning_objective_id": "u37-direct-quotation",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k068",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ethical-use-of-quotations",
+      "topic_id": "ms-topic-ethical-use-of-quotations",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah yang perlu dilakukan selepas memparafrasa idea daripada sumber lain?",
+      "prompt_translation": "What should be done after paraphrasing an idea from another source?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Nyatakan sumber asal walaupun ayat ditulis semula",
+          "translation_text": "Cite the original source even when the sentence is rewritten"
+        },
+        {
+          "id": "b",
+          "learning_text": "Anggap idea itu sebagai ciptaan sendiri",
+          "translation_text": "Treat the idea as one's own creation"
+        },
+        {
+          "id": "c",
+          "learning_text": "Padam semua maklumat rujukan",
+          "translation_text": "Delete all reference information"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tukar beberapa perkataan supaya sumber tidak perlu disebut",
+          "translation_text": "Change a few words so the source need not be mentioned"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Parafrasa masih menggunakan idea sumber lain, jadi atribusi tetap diperlukan.",
+      "explanation_translation": "A paraphrase still uses another source's idea, so attribution remains necessary.",
+      "learning_objective_id": "u37-paraphrase-attribution",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k069",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ambiguity-and-precision",
+      "topic_id": "ms-topic-ambiguity-and-precision",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Mengapakah ayat “Ali memberitahu Bakar bahawa dia menang” boleh mengelirukan?",
+      "prompt_translation": "Why can the sentence “Ali told Bakar that he had won” be confusing?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kata ganti nama “dia” boleh merujuk kepada Ali atau Bakar",
+          "translation_text": "The pronoun “dia” could refer to Ali or Bakar"
+        },
+        {
+          "id": "b",
+          "learning_text": "Ayat itu tidak mempunyai kata kerja",
+          "translation_text": "The sentence has no verb"
+        },
+        {
+          "id": "c",
+          "learning_text": "Nama orang tidak boleh digunakan dalam ayat",
+          "translation_text": "Personal names cannot be used in sentences"
+        },
+        {
+          "id": "d",
+          "learning_text": "Semua kata ganti nama mesti digugurkan",
+          "translation_text": "All pronouns must be omitted"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Rujukan “dia” tidak jelas kerana terdapat dua calon yang mungkin.",
+      "explanation_translation": "The reference of “dia” is unclear because there are two possible candidates.",
+      "learning_objective_id": "u37-reference-ambiguity",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k070",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ambiguity-and-precision",
+      "topic_id": "ms-topic-ambiguity-and-precision",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah paling tepat menggantikan arahan kabur “Hantar dokumen itu segera”?",
+      "prompt_translation": "Which sentence most precisely replaces the vague instruction “Send the document immediately”?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Hantar laporan kewangan kepada Unit Akaun sebelum pukul 5 petang ini.",
+          "translation_text": "Send the financial report to the Accounts Unit before 5 p.m. today."
+        },
+        {
+          "id": "b",
+          "learning_text": "Hantar sesuatu kepada seseorang nanti.",
+          "translation_text": "Send something to someone later."
+        },
+        {
+          "id": "c",
+          "learning_text": "Uruskan dokumen itu apabila boleh.",
+          "translation_text": "Deal with the document when possible."
+        },
+        {
+          "id": "d",
+          "learning_text": "Buat perkara tersebut dengan baik.",
+          "translation_text": "Do that thing properly."
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Arahan yang tepat menyatakan dokumen, penerima dan tarikh atau masa akhir.",
+      "explanation_translation": "A precise instruction states the document, recipient and deadline.",
+      "learning_objective_id": "u37-precision-rewriting",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k071",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-register-and-genre",
+      "topic_id": "ms-topic-register-and-genre",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ciri manakah paling sesuai untuk genre laporan?",
+      "prompt_translation": "Which feature is most suitable for the report genre?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Maklumat tersusun mengikut bahagian dan disokong oleh dapatan",
+          "translation_text": "Information organised into sections and supported by findings"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dialog santai tanpa tujuan",
+          "translation_text": "Casual dialogue without a purpose"
+        },
+        {
+          "id": "c",
+          "learning_text": "Senarai slogan tanpa penerangan",
+          "translation_text": "A list of slogans without explanation"
+        },
+        {
+          "id": "d",
+          "learning_text": "Catatan peribadi tanpa struktur",
+          "translation_text": "Personal notes without structure"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Laporan lazimnya mempunyai struktur bahagian yang jelas dan menyampaikan dapatan secara tersusun.",
+      "explanation_translation": "A report commonly has clear sections and presents findings in an organised way.",
+      "learning_objective_id": "u37-genre-conventions",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-en-u37-k072",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-register-and-genre",
+      "topic_id": "ms-topic-register-and-genre",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah penyesuaian yang perlu dibuat apabila menulis e-mel rasmi kepada pihak berkuasa?",
+      "prompt_translation": "What adjustment should be made when writing a formal email to an authority?",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Gunakan sapaan hormat, tujuan jelas dan bahasa formal",
+          "translation_text": "Use a respectful salutation, clear purpose and formal language"
+        },
+        {
+          "id": "b",
+          "learning_text": "Gunakan singkatan sembang dan emoji sahaja",
+          "translation_text": "Use only chat abbreviations and emojis"
+        },
+        {
+          "id": "c",
+          "learning_text": "Mulakan dengan gurauan yang tidak berkaitan",
+          "translation_text": "Begin with an unrelated joke"
+        },
+        {
+          "id": "d",
+          "learning_text": "Elakkan menyatakan tujuan e-mel",
+          "translation_text": "Avoid stating the email's purpose"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "E-mel rasmi perlu menyesuaikan sapaan, nada dan susunan dengan penerima serta tujuannya.",
+      "explanation_translation": "A formal email should adapt its salutation, tone and structure to its recipient and purpose.",
+      "learning_objective_id": "u37-audience-purpose-adaptation",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb031",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-register-and-audience",
+      "topic_id": "ms-topic-register-and-audience",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Laras bahasa perlu disesuaikan dengan tujuan dan {{blank}}.",
+      "prompt_translation": "Language register should be adapted to the purpose and {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "khalayak",
+      "accepted_alternatives": [
+        "audiens"
+      ],
+      "explanation_learning": "Khalayak ialah kumpulan pembaca atau pendengar yang menerima komunikasi.",
+      "explanation_translation": "The audience is the group of readers or listeners receiving the communication.",
+      "learning_objective_id": "u37-register-audience-fit",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb032",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-editing-and-error-correction",
+      "topic_id": "ms-topic-editing-and-error-correction",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penyuntingan menyeluruh bermula dengan menyemak tujuan dan {{blank}} kandungan.",
+      "prompt_translation": "Comprehensive editing begins by reviewing the purpose and content {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "struktur",
+      "accepted_alternatives": [],
+      "explanation_learning": "Tujuan dan struktur perlu jelas sebelum kesalahan kecil dibetulkan.",
+      "explanation_translation": "Purpose and structure should be clear before minor errors are corrected.",
+      "learning_objective_id": "u37-editing-content-first",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb033",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-proposal-and-persuasive-writing",
+      "topic_id": "ms-topic-proposal-and-persuasive-writing",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bahagian cadangan yang menerangkan isu yang hendak diselesaikan ialah pernyataan {{blank}}.",
+      "prompt_translation": "The proposal section that explains the issue to be solved is the problem {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "masalah",
+      "accepted_alternatives": [],
+      "explanation_learning": "Pernyataan masalah menerangkan isu yang menjadi asas cadangan.",
+      "explanation_translation": "The problem statement explains the issue on which the proposal is based.",
+      "learning_objective_id": "u37-proposal-problem-statement",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb034",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-data-and-statistical-language",
+      "topic_id": "ms-topic-data-and-statistical-language",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Angka peratusan perlu ditafsir bersama kumpulan dan tempoh {{blank}}.",
+      "prompt_translation": "A percentage should be interpreted with the group and the measurement {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "pemerhatian",
+      "accepted_alternatives": [],
+      "explanation_learning": "Tempoh pemerhatian membantu pembaca memahami bila data dikumpulkan.",
+      "explanation_translation": "The observation period helps readers understand when the data was collected.",
+      "learning_objective_id": "u37-data-context-limits",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb035",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-policy-and-formal-correspondence",
+      "topic_id": "ms-topic-policy-and-formal-correspondence",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Arahan rasmi yang jelas perlu menyatakan tarikh {{blank}}.",
+      "prompt_translation": "A clear formal instruction should state the {{blank}} date.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "akhir",
+      "accepted_alternatives": [
+        "akhir tindakan"
+      ],
+      "explanation_learning": "Tarikh akhir menjelaskan bila tindakan perlu diselesaikan.",
+      "explanation_translation": "A deadline clarifies when the action must be completed.",
+      "learning_objective_id": "u37-action-deadline-clarity",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb036",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ethical-and-inclusive-language",
+      "topic_id": "ms-topic-ethical-and-inclusive-language",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bahasa yang beretika mengelakkan stereotaip dan {{blank}} umum tanpa bukti.",
+      "prompt_translation": "Ethical language avoids stereotypes and unsupported broad {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "generalisasi",
+      "accepted_alternatives": [
+        "pengitlakan"
+      ],
+      "explanation_learning": "Generalisasi umum boleh menggambarkan seluruh kumpulan secara tidak adil.",
+      "explanation_translation": "Broad generalisations can unfairly describe an entire group.",
+      "learning_objective_id": "u37-avoid-stereotyping",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb037",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-nuance-and-stance",
+      "topic_id": "ms-topic-nuance-and-stance",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata “mungkin” menunjukkan bahawa sesuatu perkara belum {{blank}}.",
+      "prompt_translation": "The word “mungkin” indicates that something is not yet {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "pasti",
+      "accepted_alternatives": [
+        "tentu"
+      ],
+      "explanation_learning": "“Mungkin” menandakan kemungkinan dan bukannya kepastian.",
+      "explanation_translation": "“Mungkin” signals possibility rather than certainty.",
+      "learning_objective_id": "u37-certainty-hedging",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb038",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-compare-and-synthesise-sources",
+      "topic_id": "ms-topic-compare-and-synthesise-sources",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sintesis sumber menggabungkan persamaan, perbezaan dan {{blank}} yang relevan.",
+      "prompt_translation": "Source synthesis combines relevant agreements, differences and {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "bukti",
+      "accepted_alternatives": [],
+      "explanation_learning": "Bukti daripada sumber yang berbeza digunakan untuk membina kesimpulan yang lebih menyeluruh.",
+      "explanation_translation": "Evidence from different sources is used to build a fuller conclusion.",
+      "learning_objective_id": "u37-evidence-synthesis",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb039",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-revision-and-proofreading",
+      "topic_id": "ms-topic-revision-and-proofreading",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Semakan kandungan menilai ketepatan fakta dan {{blank}} hujah.",
+      "prompt_translation": "Content revision assesses factual accuracy and the {{blank}} of an argument.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "kelengkapan",
+      "accepted_alternatives": [],
+      "explanation_learning": "Hujah perlu lengkap dan disokong sebelum dokumen dimuktamadkan.",
+      "explanation_translation": "An argument should be complete and supported before the document is finalised.",
+      "learning_objective_id": "u37-content-revision",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb040",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ethical-use-of-quotations",
+      "topic_id": "ms-topic-ethical-use-of-quotations",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Parafrasa perlu menggunakan ayat sendiri tetapi tetap memberikan {{blank}} kepada sumber asal.",
+      "prompt_translation": "A paraphrase should use one's own wording while still giving {{blank}} to the original source.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "pengiktirafan",
+      "accepted_alternatives": [
+        "atribusi"
+      ],
+      "explanation_learning": "Parafrasa tidak menghapuskan kewajipan untuk mengiktiraf sumber idea.",
+      "explanation_translation": "Paraphrasing does not remove the duty to acknowledge the source of an idea.",
+      "learning_objective_id": "u37-paraphrase-attribution",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb041",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-ambiguity-and-precision",
+      "topic_id": "ms-topic-ambiguity-and-precision",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Rujukan kata ganti nama yang tidak jelas boleh mewujudkan {{blank}}.",
+      "prompt_translation": "An unclear pronoun reference can create {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "ketaksaan",
+      "accepted_alternatives": [
+        "kekaburan"
+      ],
+      "explanation_learning": "Ketaksaan berlaku apabila pembaca tidak dapat menentukan rujukan yang dimaksudkan.",
+      "explanation_translation": "Ambiguity occurs when readers cannot determine the intended referent.",
+      "learning_objective_id": "u37-reference-ambiguity",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-en-fb042",
+      "learning_language_code": "ms",
+      "translation_language_code": "en",
+      "source_lesson_id": "ms-a-register-and-genre",
+      "topic_id": "ms-topic-register-and-genre",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Laras dan struktur penulisan perlu disesuaikan dengan genre serta {{blank}}.",
+      "prompt_translation": "Writing register and structure should be adapted to the genre and {{blank}}.",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "khalayak",
+      "accepted_alternatives": [
+        "audiens"
+      ],
+      "explanation_learning": "Genre dan khalayak menentukan bentuk serta nada penulisan yang sesuai.",
+      "explanation_translation": "Genre and audience determine the appropriate form and tone of writing.",
+      "learning_objective_id": "u37-audience-purpose-adaptation",
+      "release_approved": false
     }
   ]
 }
