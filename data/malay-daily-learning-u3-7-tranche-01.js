@@ -39,7 +39,6 @@
   ],answer:0}];
 
   const classifier = required(application("ms-application-classifier-01"),"ms-application-classifier-01");
-  classifier.topicId = "ms-topic-ms-kata-bilangan";
   classifier.questions = [{q:{ms:"Pilih frasa yang betul.",en:"Choose the correct phrase.",zh:"选择正确的短语。"},options:[
     {ms:"seekor kucing",en:"one cat (animal classifier)",zh:"一只猫（动物量词）"},
     {ms:"seorang kucing",en:"one cat (using the human classifier)",zh:"一位猫（误用人的量词）"},
@@ -48,7 +47,6 @@
   ],answer:0}];
 
   const register = required(application("ms-application-register-01"),"ms-application-register-01");
-  register.topicId = "ms-topic-tone-and-register";
   register.questions = [{q:{ms:"Pilih pembuka yang paling sesuai untuk e-mel rasmi.",en:"Choose the most appropriate opening for a formal email.",zh:"选择最适合正式电子邮件的开头。"},options:[
     {ms:"Tuan/Puan,",en:"Dear Sir/Madam,",zh:"尊敬的先生/女士："},
     {ms:"Oi!",en:"Hey!",zh:"喂！"},
@@ -65,28 +63,58 @@
   ];
 
   const directions = required(application("ms-application-give-directions-02"),"ms-application-give-directions-02");
-  directions.topicId = "ms-topic-ms-arah";
-  required(application("ms-application-summarise-notice-02"),"ms-application-summarise-notice-02").topicId = "ms-topic-ms-petikan-notis";
-  required(application("ms-application-evaluate-source-02"),"ms-application-evaluate-source-02").topicId = "ms-topic-ms-kritik-sumber";
-  required(application("ms-application-paraphrase-03"),"ms-application-paraphrase-03").topicId = "ms-topic-ms-parafrasa";
+  const catalogueTopicIds = {
+    "ms-application-ambiguous-edit-03":"ms-ambiguous-edit",
+    "ms-application-choose-clothing-03":"ms-choose-clothing",
+    "ms-application-classifier-01":"ms-classifiers",
+    "ms-application-compare-viewpoints-02":"ms-compare-viewpoints",
+    "ms-application-comparison-03":"ms-comparison",
+    "ms-application-condition-03":"ms-condition",
+    "ms-application-counterargument-response-03":"ms-counterargument-response",
+    "ms-application-daily-plan-02":"ms-daily-plan",
+    "ms-application-data-limits-03":"ms-data-limits",
+    "ms-application-describe-home-02":"ms-describe-home",
+    "ms-application-edit-affixes-02":"ms-edit-affixes",
+    "ms-application-evaluate-source-02":"ms-evaluate-source",
+    "ms-application-food-order-02":"ms-food-order",
+    "ms-application-formal-email-02":"ms-formal-email",
+    "ms-application-generalisation-check-03":"ms-generalisation-check",
+    "ms-application-give-directions-02":"ms-give-directions",
+    "ms-application-health-habit-03":"ms-health-habit",
+    "ms-application-introduce-01":"ms-personal-information",
+    "ms-application-paraphrase-03":"ms-paraphrase",
+    "ms-application-plan-day-03":"ms-plan-day",
+    "ms-application-public-service-03":"ms-public-service",
+    "ms-application-quantity-measure-03":"ms-quantity-measure",
+    "ms-application-recommendation-03":"ms-recommendation",
+    "ms-application-register-01":"ms-register",
+    "ms-application-register-rewrite-03":"ms-register-rewrite",
+    "ms-application-revise-argument-02":"ms-revise-argument",
+    "ms-application-school-request-03":"ms-school-request",
+    "ms-application-source-synthesis-03":"ms-source-synthesis",
+    "ms-application-summarise-notice-02":"ms-summarise-notice",
+    "ms-application-transition-03":"ms-transition"
+  };
+  for (const [id,topicId] of Object.entries(catalogueTopicIds)) required(application(id),id).topicId = topicId;
+  required(topic("ms-topic-time-duration-02"),"ms-topic-time-duration-02").difficulty = "beginner";
 
   const planRoute = required(application("ms-application-plan-day-03"),"ms-application-plan-day-03");
   Object.assign(planRoute,{
-    topicId:"ms-topic-ms-arah",
-    title:"Rancang laluan ke beberapa lokasi",
-    titleEn:"Plan a route to several places",
-    titleZh:"规划前往多个地点的路线",
-    body:"Rancang laluan untuk mengunjungi tiga lokasi dalam satu kawasan. Gunakan penanda arah seperti belok kiri, terus, di hadapan dan berhampiran.",
-    en:"Plan a route to visit three places in one area. Use direction phrases such as turn left, go straight, in front of and near.",
-    zh:"规划一条路线，在同一区域内前往三个地点。使用左转、直走、前面和附近等方向表达。",
-    example:"Dari balai raya, terus ke simpang dan belok kiri di hadapan klinik.",
-    exampleEn:"From the community hall, go straight to the junction and turn left in front of the clinic.",
-    exampleZh:"从民众会堂直走到路口，然后在诊所前面左转。",
-    questions:[{q:{ms:"Arahan manakah menunjukkan perubahan arah ke kiri?",en:"Which instruction indicates a turn to the left?",zh:"哪条指示表示向左转？"},options:[
-      {ms:"Belok kiri di simpang.",en:"Turn left at the junction.",zh:"在路口左转。"},
-      {ms:"Terus berjalan tanpa membelok.",en:"Continue straight without turning.",zh:"继续直走，不要转弯。"},
-      {ms:"Belok kanan selepas jambatan.",en:"Turn right after the bridge.",zh:"过桥后右转。"},
-      {ms:"Berhenti di hadapan kedai.",en:"Stop in front of the shop.",zh:"在商店前停下。"}
+    topicId:"ms-plan-day",
+    title:"Utamakan tugasan harian",
+    titleEn:"Prioritise daily tasks",
+    titleZh:"为日常任务排定优先顺序",
+    body:"Susun tugasan berdasarkan kepentingan dan tarikh akhir. Dahulukan perkara yang perlu diselesaikan segera sebelum melakukan aktiviti rutin atau pilihan.",
+    en:"Arrange tasks by importance and deadline. Complete urgent responsibilities before routine or optional activities.",
+    zh:"根据重要性和截止日期安排任务。应先完成紧急事项，再进行日常或可选择的活动。",
+    example:"Laporan yang perlu dihantar hari ini disiapkan sebelum mengemas meja.",
+    exampleEn:"The report due today is completed before the desk is tidied.",
+    exampleZh:"今天必须提交的报告应先完成，再整理桌面。",
+    questions:[{q:{ms:"Tugasan manakah patut didahulukan jika tarikh akhirnya hari ini?",en:"Which task should come first if its deadline is today?",zh:"如果截止日期是今天，哪项任务应优先完成？"},options:[
+      {ms:"Menyiapkan laporan yang perlu dihantar hari ini.",en:"Complete the report that must be submitted today.",zh:"完成今天必须提交的报告。"},
+      {ms:"Menyusun gambar lama tanpa tarikh akhir.",en:"Sort old photos with no deadline.",zh:"整理没有截止日期的旧照片。"},
+      {ms:"Memilih warna untuk buku nota baharu.",en:"Choose a colour for a new notebook.",zh:"为新笔记本选择颜色。"},
+      {ms:"Menonton video hiburan.",en:"Watch an entertainment video.",zh:"观看娱乐视频。"}
     ],answer:0}]
   });
 
