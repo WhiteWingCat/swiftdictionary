@@ -4404,3 +4404,14 @@ See [the morphology consistency polish archive](conversation-archive/2026-12-12-
 - Extended the verb spelling-variant coverage for `age` (US `aging` / UK `ageing`) and `queue` (`queuing` / `queueing`), with regression assertions for the past forms. Exact-head focused run [#48951597287](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48951597287) passed again: 5/5 Node tests and 3/3 Chromium tests at `39a2bcbd1fa2736ea81a8aa2c877ff94d2995aa1`.
 
 - Audited the full English headword catalogue for compound/prefixed irregular verbs and added explicit inflections for `undertake`, `overcome`, `undergo` and `misunderstand` (the already-covered `upset` was confirmed). Final exact-head focused run [#48951831114](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48951831114) passed: 5/5 Node tests and 3/3 Chromium tests at `182c711280a9e7ab5d24eab6b55e1cb3afd87034`.
+
+
+## 2026-12-12 — Phase 6.5 Word Forms edge-case audit
+
+See [the Word Forms edge-case audit archive](conversation-archive/2026-12-12-u3-6-phase6-5-word-forms-edge-audit.md).
+
+- Corrected `dyeing`, `quizzes` and `programmed / programming` forms.
+- Corrected singular/plural display for plural dictionary headwords, including `people → person / people`, `criteria → criterion / criteria` and `media → medium / media`, with broader irregular plural reverse mappings.
+- Fixed the over-escaped localization-audit regex so the test actually checks all **159 distinct morpheme labels** in Chinese and Malay. Audited the dictionary's **538 verb headwords** against a standard common-irregular inventory; no additional missing common irregular bases were found in that comparison.
+- Exact-head focused workflow [#48952892889](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48952892889) passed: **5/5 Node tests and 3/3 Chromium tests** at application head `677e67df640b80288cb0c23d93fb631421e2a05f`.
+- No PR, main merge, Staging/Production deployment, connected Supabase operation/migration or database write. Phase 6.5 remains in progress; Phase 7 and Phase 8 remain not started.
