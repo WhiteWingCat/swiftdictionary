@@ -1,4 +1,13 @@
-## 2026-12-12 — U3.6 English word-family audit and expansion batch 03 (LATEST)
+## 2026-12-12 — U3.6 English word-family and verb-form audit batch 04 (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `79f546bda11a0dc02c14411875993071f93a8047`.
+- Continued the 2,414-headword English dictionary audit. Added **15 curated families / 31 member links** and extended the existing Practice family with the UK verb spelling `practise`. Word Family now contains **205 families / 570 distinct member words**; dictionary remains at 2,414 searchable headwords.
+- New groups: advise/advice, apply/application, know/knowledge, strong/strength, young/youth, lose/loss, live/life, receive/receipt, safe/safety, different/difference, significant/significance, transmit/transmission, possess/possession, science/scientist and politics/political. The additions include irregular derivations and stem changes, not just straightforward suffixes.
+- Added the missing irregular `sew` verb forms (sews; sewed; sewn/sewed; sewing). The `-ing` form remains an inflection, not a future tense.
+- Updated `data/english-word-families-u3-6.js`, Dictionary detail cache (`wf24`) and focused tests; tests now require at least 205 families / 570 distinct members and verify the new families and `sew` inflections. Catalogue checks found no duplicate family IDs or member words.
+- Exact-head Games workflow [#48945659527](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48945659527), head `79f546bda11a0dc02c14411875993071f93a8047`, was still running at this checkpoint; syntax and earlier content-validation steps passed, while focused tests and Flashcards Chromium regression were pending.
+- No Supabase Staging/Production changes, PR, main merge, Pages deployment or release.
+- Archive: [U3.6 English word-family and verb-form audit batch 04](conversation-archive/2026-12-12-u3-6-english-word-family-and-verb-form-audit-batch-04.md).
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head: `bc4fd56e2c25d1d8c6d288b4a5a0984ed1741e9a`.
 - Continued the complete 2,414-headword English dictionary audit for valid but uncategorised derivational relationships. Added **25 curated families / 53 family-member links**; Word Family now contains **187 families / 533 distinct member words**. Dictionary remains at 2,414 searchable headwords.
