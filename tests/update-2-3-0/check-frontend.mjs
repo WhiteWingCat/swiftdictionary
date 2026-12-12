@@ -18,11 +18,15 @@ function readCuratedArray(name) {
 }
 
 function readDailyDiscoveryVocabulary() {
-  const start = dailyScript.indexOf("const dailyDiscoveryCoreVocabulary = [");
-  const end = dailyScript.indexOf("const DAILY_DISCOVERY_SCHEDULE_VERSION", start);
-  if (start < 0 || end < 0) throw new Error("Could not locate the complete Daily Discovery vocabulary source.");
-  const source = dailyScript.slice(start, end);
-  return vm.runInNewContext(`(() => { ${source}; return dailyDiscoveryVocabulary; })()`, { window: {} });
+  const core = readCuratedArray("dailyDiscoveryCoreVocabulary");
+  const additions = readCuratedArray("dailyDiscoveryAdditionalWords");
+  return [
+    ...core,
+    ...additions.map(([id,word,part,phonetic,definition,definitionZh,body,example1,example2,tip,tipZh]) => ({
+      id,word,part,phonetic,definition,definitionZh,body,examples:[example1,example2],tip,tipZh,
+      topicId:"daily-discovery-vocabulary",difficulty:"intermediate"
+    }))
+  ];
 }
 const curated = {
   topics: readCuratedArray("dailyTopics"),
