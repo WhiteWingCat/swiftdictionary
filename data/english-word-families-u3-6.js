@@ -59,6 +59,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"connection",relation:"noun",morpheme:"-ion suffix"},
       {word:"disconnect",relation:"negative",morpheme:"dis- prefix",entry:{part:"verb",phonetic:"/ˌdɪskəˈnekt/",definition:"To separate a connection or to stop a device or system from being connected.",definitionZh:"断开连接；切断联系",definitionMs:"Memutuskan sambungan atau menghentikan peranti atau sistem daripada bersambung.",examples:["Please disconnect the charger before cleaning the device.","The storm disconnected several homes from the power supply."],examplesZh:["清洁设备前请先拔掉充电器。","暴风雨导致几户人家断电。"],examplesMs:["Sila cabut pengecas sebelum membersihkan peranti.","Ribut itu memutuskan bekalan elektrik kepada beberapa rumah."],course:"en"}},
       {word:"reconnect",relation:"verb",morpheme:"re- prefix",entry:{part:"verb",phonetic:"/ˌriːkəˈnekt/",definition:"To connect something again, or to establish contact with someone after a period apart.",definitionZh:"重新连接；重新联系",definitionMs:"Menyambungkan sesuatu sekali lagi atau menghubungi seseorang semula selepas lama terpisah.",examples:["Restart the router to reconnect to the network.","They reconnected after many years apart."],examplesZh:["重新启动路由器以重新连接网络。","他们多年分离后重新取得联系。"],examplesMs:["Mulakan semula penghala untuk menyambung semula ke rangkaian.","Mereka kembali berhubung selepas bertahun-tahun terpisah."],course:"en"}}
+    ,
+      {word:"disconnected",relation:"adjective",morpheme:"dis- prefix + -ed suffix"},
+      {word:"disconnection",relation:"noun",morpheme:"dis- prefix + -ion suffix"}
     ]},
     {id:"care",title:"Care family",description:"The suffixes -ful and -less form contrasting adjectives; -ly and -ness create an adverb and noun.",members:[
       {word:"careful",relation:"adjective",morpheme:"-ful suffix"},
@@ -337,6 +340,10 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"honest",title:"Honest family",members:[
       {word:"honest",relation:"base"},
       {word:"honestly",relation:"adverb",morpheme:"-ly suffix"}
+    ,
+      {word:"dishonest",relation:"adjective",morpheme:"dis- prefix"},
+      {word:"dishonesty",relation:"noun",morpheme:"dis- prefix + -y suffix"},
+      {word:"dishonestly",relation:"adverb",morpheme:"dis- prefix + -ly suffix"}
     ]},
     {id:"productive",title:"Productive family",members:[
       {word:"productive",relation:"base"},
@@ -448,6 +455,112 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"fearlessness",relation:"noun",morpheme:"-less + -ness suffixes"},
       {word:"fearful",relation:"adjective",morpheme:"-ful suffix"},
       {word:"fearfully",relation:"adverb",morpheme:"-ful + -ly suffixes"}
+    ]}
+,
+    {id:"friendly",title:"Friendly family",members:[
+      {word:"friendly",relation:"base",morpheme:""},
+      {word:"unfriendly",relation:"adjective",morpheme:"un- prefix"},
+      {word:"friendliness",relation:"noun",morpheme:"-ness suffix"}
+    ]},
+    {id:"fair",title:"Fair family",members:[
+      {word:"fair",relation:"base",morpheme:""},
+      {word:"unfair",relation:"adjective",morpheme:"un- prefix"},
+      {word:"fairness",relation:"noun",morpheme:"-ness suffix"},
+      {word:"unfairness",relation:"noun",morpheme:"un- prefix + -ness suffix"},
+      {word:"fairly",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"usual",title:"Usual family",members:[
+      {word:"usual",relation:"base",morpheme:""},
+      {word:"unusual",relation:"adjective",morpheme:"un- prefix"},
+      {word:"unusually",relation:"adverb",morpheme:"un- prefix + -ly suffix"}
+    ]},
+    {id:"necessary",title:"Necessary family",members:[
+      {word:"necessary",relation:"base",morpheme:""},
+      {word:"unnecessary",relation:"adjective",morpheme:"un- prefix"},
+      {word:"unnecessarily",relation:"adverb",morpheme:"un- prefix + -ly suffix"},
+      {word:"necessity",relation:"noun",morpheme:"-ity suffix"}
+    ]},
+    {id:"pleasant",title:"Pleasant family",members:[
+      {word:"pleasant",relation:"base",morpheme:""},
+      {word:"unpleasant",relation:"adjective",morpheme:"un- prefix"},
+      {word:"unpleasantly",relation:"adverb",morpheme:"un- prefix + -ly suffix"},
+      {word:"unpleasantness",relation:"noun",morpheme:"un- prefix + -ness suffix"},
+      {word:"pleasantly",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"harm",title:"Harm family",members:[
+      {word:"harm",relation:"base",morpheme:""},
+      {word:"harmful",relation:"adjective",morpheme:"-ful suffix"},
+      {word:"harmless",relation:"adjective",morpheme:"-less suffix"},
+      {word:"harmfulness",relation:"noun",morpheme:"-ful + -ness suffixes"},
+      {word:"harmlessness",relation:"noun",morpheme:"-less + -ness suffixes"}
+    ]},
+    {id:"complete",title:"Complete family",members:[
+      {word:"complete",relation:"base",morpheme:""},
+      {word:"incomplete",relation:"adjective",morpheme:"in- prefix"},
+      {word:"incompletely",relation:"adverb",morpheme:"in- prefix + -ly suffix"},
+      {word:"incompleteness",relation:"noun",morpheme:"in- prefix + -ness suffix"},
+      {word:"completion",relation:"noun",morpheme:"-tion suffix"}
+    ]},
+    {id:"correct",title:"Correct family",members:[
+      {word:"correct",relation:"base",morpheme:""},
+      {word:"incorrect",relation:"adjective",morpheme:"in- prefix"},
+      {word:"incorrectly",relation:"adverb",morpheme:"in- prefix + -ly suffix"},
+      {word:"incorrectness",relation:"noun",morpheme:"in- prefix + -ness suffix"},
+      {word:"correctness",relation:"noun",morpheme:"-ness suffix"},
+      {word:"correctly",relation:"adverb",morpheme:"-ly suffix"},
+      {word:"correction",relation:"noun",morpheme:"-ion suffix"}
+    ]},
+    {id:"certain",title:"Certain family",members:[
+      {word:"certain",relation:"base",morpheme:""},
+      {word:"uncertain",relation:"adjective",morpheme:"un- prefix"},
+      {word:"uncertainty",relation:"noun",morpheme:"-ty suffix"},
+      {word:"certainly",relation:"adverb",morpheme:"-ly suffix"},
+      {word:"certainty",relation:"noun",morpheme:"-ty suffix"}
+    ]},
+    {id:"perfect",title:"Perfect family",members:[
+      {word:"perfect",relation:"base",morpheme:""},
+      {word:"imperfect",relation:"adjective",morpheme:"im- prefix"},
+      {word:"imperfection",relation:"noun",morpheme:"im- prefix + -ion suffix"},
+      {word:"perfection",relation:"noun",morpheme:"-ion suffix"},
+      {word:"perfectly",relation:"adverb",morpheme:"-ly suffix"}
+    ]},
+    {id:"approve",title:"Approve family",members:[
+      {word:"approve",relation:"base",morpheme:""},
+      {word:"disapprove",relation:"verb",morpheme:"dis- prefix"},
+      {word:"disapproval",relation:"noun",morpheme:"dis- prefix + -al suffix"},
+      {word:"approval",relation:"noun",morpheme:"-al suffix"}
+    ]},
+    {id:"prepare",title:"Prepare family",members:[
+      {word:"prepare",relation:"base",morpheme:""},
+      {word:"unprepared",relation:"adjective",morpheme:"un- prefix"},
+      {word:"preparation",relation:"noun",morpheme:"-ation suffix"},
+      {word:"prepared",relation:"adjective",morpheme:"-ed suffix"}
+    ]},
+    {id:"respect",title:"Respect family",members:[
+      {word:"respect",relation:"base",morpheme:""},
+      {word:"disrespect",relation:"noun",morpheme:"dis- prefix"},
+      {word:"disrespectful",relation:"adjective",morpheme:"dis- prefix + -ful suffix"},
+      {word:"disrespectfully",relation:"adverb",morpheme:"dis- prefix + -ful + -ly suffixes"}
+    ]},
+    {id:"estimate",title:"Estimate family",members:[
+      {word:"estimate",relation:"base",morpheme:""},
+      {word:"overestimate",relation:"verb",morpheme:"over- prefix"},
+      {word:"underestimate",relation:"verb",morpheme:"under- prefix"},
+      {word:"estimation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"understand",title:"Understand family",members:[
+      {word:"understand",relation:"base",morpheme:""},
+      {word:"misunderstand",relation:"verb",morpheme:"mis- prefix"},
+      {word:"misunderstood",relation:"verb",morpheme:"irregular past form"}
+    ]},
+    {id:"organize",title:"Organize family",members:[
+      {word:"organize",relation:"base",morpheme:""},
+      {word:"reorganize",relation:"verb",morpheme:"re- prefix"},
+      {word:"reorganization",relation:"noun",morpheme:"re- prefix + -ation suffix"}
+    ]},
+    {id:"communicate",title:"Communicate family",members:[
+      {word:"communicate",relation:"base",morpheme:""},
+      {word:"miscommunication",relation:"noun",morpheme:"mis- prefix + -ation suffix"}
     ]}
   ]
 };
