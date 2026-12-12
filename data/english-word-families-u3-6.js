@@ -822,7 +822,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"empathy",title:"Empathy family",members:[
       {word:"empathy",relation:"base",morpheme:""},
       {word:"empathetic",relation:"adjective",morpheme:"-etic suffix"}
-    ]}
+    ]},
     {id:"archive",title:"Archive family",members:[
       {word:"archive",relation:"base",morpheme:""},
       {word:"archival",relation:"adjective",morpheme:"-al suffix"}
