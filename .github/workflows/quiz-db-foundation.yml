@@ -363,7 +363,7 @@ jobs:
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
           npm --prefix "$GITHUB_WORKSPACE" install --no-save @playwright/test
-          "$GITHUB_WORKSPACE/node_modules/.bin/playwright" install --with-deps chromium
+          "$GITHUB_WORKSPACE/node_modules/.bin/playwright" install chromium
           eval "$(supabase status --output env)"
           export API_URL ANON_KEY SERVICE_ROLE_KEY
           cd "$GITHUB_WORKSPACE"
