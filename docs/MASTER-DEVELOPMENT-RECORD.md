@@ -1,3 +1,6 @@
+## U3.6 deployment verification clarification
+
+The successful workflow runs `48964013682` and `48964115169` are GitHub Actions' GitHub Pages build/deployment workflow, not Cloudflare Pages. The Cloudflare build-routing guard passed, but Cloudflare Pages Production deployment itself was not independently verifiable through available tools. README and the Phase 8 archive now state this accurately. Confirm Cloudflare's own deployment status or the live production version before claiming Cloudflare Pages deployment succeeded.
 ## U3.6 Phase 8 operational follow-up — migration history reconciliation
 
 Production Supabase records the two applied U3.6 migrations as server-generated versions `20261212100708` and `20261212100712`, while repository SQL filenames retain prefixes `20261212034002` and `20261212034318`. The SQL and live schema/data are applied and verified. Do not reapply either migration. Reconcile local/remote migration ledgers through the Supabase migration-repair workflow before the next CLI-based migration deployment; verify Staging and Production history after repair. This operational follow-up does not invalidate the current release schema. See [Phase 8 archive](conversation-archive/2026-12-12-u3-6-phase8-production-migration-release-preparation.md).
