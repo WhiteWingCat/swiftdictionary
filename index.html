@@ -379,6 +379,11 @@ Lessons and Quiz use one text anchor and size. */
   <link rel="stylesheet" href="ui-polish.css?v=3.4.0-p11">
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
+<style>
+  #flashcardsPage{position:relative}
+  #gamesHelpButton{display:block;margin:0 0 12px auto}
+  body.games-flashcards-active #gamesHelpButton,body.educationtile-active-game #gamesHelpButton{display:none!important}
+</style>
 </head>
 <body>
   <div id="swiftAuthLoading" class="swift-auth-loading" role="status" aria-live="polite" aria-label="Preparing your SwiftDictionary account">
@@ -554,6 +559,7 @@ Lessons and Quiz use one text anchor and size. */
       </section>
     </section>
     <section id="flashcardsPage" class="page-panel" hidden aria-label="Games">
+      <button type="button" id="gamesHelpButton" class="learning-help-button games-page-help" data-learning-help="flashcards" aria-label="Help and tips — Games introduction and FAQs" title="Help and tips">?</button>
       <div id="flashcardsChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Chinese Flashcards are coming soon</h2><p>There is currently no Chinese learning course available in Flashcards. Switch your learning course to English to continue when Flashcards are released.</p></div>
       <div id="flashcardsApp" class="flash-home" aria-live="polite"></div>
     </section>
@@ -3637,7 +3643,7 @@ Lessons and Quiz use one text anchor and size. */
         ["How is progress saved?","Completed lessons and supported practice progress are saved to your account when signed in."],
         ["Can I change the translation language?","Yes. Your translation preference is separate from the learning course."],
         ["Which learning courses are available?","English, Simplified Chinese and Malaysian Standard Malay have separate lesson libraries and progress. Choose your learning course with the selector at the top of the page."],
-        ["What is Daily Learning?","Daily Learning offers four activity types: Daily Topic gives a short guided explanation with examples; Daily Application lets you apply grammar and vocabulary; Daily Discovery introduces a shared daily word or Chinese character; and Daily Revision selects review from your learning history."],
+        ["What is Daily Learning?","Daily Learning offers four activity types: Daily Topic gives a short guided explanation with examples; Daily Application lets you apply grammar and vocabulary; Daily Discovery introduces a shared daily word or Chinese character; and Daily Revision selects review from your learning history. The Malay course also has an expanded library of Daily Topics and Daily Applications, with English or Chinese support text where available."],
         ["How are Daily Learning allowances shared?","Each activity has one daily allowance shared across English, Simplified Chinese and Malay. Completing that activity in any course uses its shared allowance. Switching courses does not reset it. Completed content remains available to review. Allowances reset at midnight in your allowance timezone."],
         ["What are Permanent Lessons?","Permanent Lessons are structured lessons you can explore at your own pace. Progress is saved separately for each difficulty and learning course."]
       ]},
@@ -3657,7 +3663,7 @@ Lessons and Quiz use one text anchor and size. */
         ["How long is a challenge?","Choose either a 60-second or 120-second challenge before starting. The challenge ends when its overall timer reaches zero, then your results are saved and shown for review."],
         ["How do I choose the vocabulary?","Choose a card range in the setup prompt, such as all available words, common words, parts of speech, everyday phrases or subject terms. A question is not repeated within the same challenge."],
         ["What is Weak Memory?","Questions answered incorrectly or left unanswered are recorded for review. You can revisit these items from the Weak Memory section on the Flashcards page."],
-        ["Which learning courses are available?","Flashcards supports English, Simplified Chinese and Malaysian Standard Malay. Each course uses its own card bank and available recall modes; your translation preference supplies supported meanings and prompts."]
+        ["Which learning courses are available?","Flashcards supports English, Simplified Chinese and Malaysian Standard Malay. Each course uses its own card bank and available recall modes. EducationTile uses the selected learning course and supported translation language; Malay question sets include native Malay content with English and Chinese support options."]
       ]}
     };
     let learningIntroCurrentPage = null;
@@ -3670,7 +3676,7 @@ Lessons and Quiz use one text anchor and size. */
           ["如何保存学习进度？","登录后，已完成的课程和受支持的练习进度会保存到你的账户。"],
           ["可以更改翻译语言吗？","可以。翻译语言偏好与学习课程是分开的。"],
           ["目前有哪些学习课程？","英语、简体中文和马来语都有各自的课程库和独立进度。请使用页面顶部的学习课程选择器。"],
-          ["每日学习包含哪些活动？","每日学习包含四种活动：每日主题通过简短讲解和例句介绍重点；每日应用让你在实际语境中运用语法和词汇；每日发现介绍全球共享的每日词汇或汉字；每日复习则根据你的学习记录安排复习内容。"],
+          ["每日学习包含哪些活动？","每日学习包含四种活动：每日主题通过简短讲解和例句介绍重点；每日应用让你在实际语境中运用语法和词汇；每日发现介绍全球共享的每日词汇或汉字；每日复习则根据你的学习记录安排复习内容。马来语课程也扩充了每日主题和每日应用内容，并在支持时提供英语或中文辅助文本。"],
           ["每日学习额度如何共用？","每种活动在英语、简体中文和马来语课程之间共用每日额度。在任何课程中完成该活动，都会扣除该活动的共用额度。切换课程不会重置额度；已完成的内容仍可复习。额度会在你的额度时区午夜重置。"],
           ["什么是永久课程？","永久课程是可以按照自己的节奏学习的结构化课程。不同难度和学习课程的进度会分别保存。"]
         ]},
@@ -3690,7 +3696,7 @@ Lessons and Quiz use one text anchor and size. */
           ["挑战持续多久？","开始前可以选择 60 秒或 120 秒。总计时结束后，系统会保存成绩并显示结果供你查看。"],
           ["如何选择练习词汇？","在开始设置中选择词汇范围，例如全部可用词汇、常用词、词性、日常短语或学科术语。同一场挑战中不会重复出现同一道题。"],
           ["什么是薄弱记忆？","答错或未作答的题目会被记录，供你之后复习。你可以在闪卡主页的“复习薄弱记忆”区域重新查看这些内容。"],
-          ["闪卡支持哪些学习课程？","闪卡支持英语、简体中文和马来语。每种课程都有独立的卡片内容和适用的回忆模式；翻译语言用于显示可用的辅助释义和提示。"]
+          ["闪卡支持哪些学习课程？","闪卡支持英语、简体中文和马来语，每种课程都有自己的卡片库和可用回忆模式。EducationTile 会根据所选学习课程和支持的翻译语言选择题库；马来语题库也提供原生马来语内容以及英语和中文辅助版本。"]
         ]}
       };
       const malayIntroCopy={
@@ -3699,7 +3705,7 @@ Lessons and Quiz use one text anchor and size. */
           ["Bagaimanakah kemajuan disimpan?","Pelajaran yang diselesaikan dan kemajuan latihan yang disokong akan disimpan ke akaun anda apabila anda log masuk."],
           ["Bolehkah saya menukar bahasa terjemahan?","Ya. Pilihan bahasa terjemahan adalah berasingan daripada kursus pembelajaran."],
           ["Apakah kursus pembelajaran yang tersedia?","Bahasa Inggeris, Bahasa Cina Ringkas dan Bahasa Melayu mempunyai perpustakaan pelajaran serta rekod kemajuan masing-masing. Pilih kursus di bahagian atas halaman."],
-          ["Apakah yang terkandung dalam Daily Learning?","Daily Learning mempunyai empat jenis aktiviti: Daily Topic memberikan penerangan ringkas berserta contoh; Daily Application membantu anda menggunakan tatabahasa dan kosa kata; Daily Discovery memperkenalkan perkataan harian yang dikongsi atau aksara Cina; dan Daily Revision memilih bahan ulang kaji berdasarkan rekod pembelajaran anda."],
+          ["Apakah yang terkandung dalam Daily Learning?","Daily Learning mempunyai empat jenis aktiviti: Daily Topic (Topik Harian) memberikan penerangan ringkas berserta contoh; Daily Application (Aplikasi Harian) membantu anda menggunakan tatabahasa dan kosa kata; Daily Discovery (Penemuan Harian) memperkenalkan perkataan harian yang dikongsi atau aksara Cina; dan Daily Revision (Ulang Kaji Harian) memilih bahan ulang kaji berdasarkan rekod pembelajaran anda. Kursus Bahasa Melayu kini mempunyai koleksi Topik Harian dan Aplikasi Harian yang diperluas, dengan teks bantuan Bahasa Inggeris atau Bahasa Cina apabila tersedia."],
           ["Bagaimanakah kuota Daily Learning dikongsi?","Setiap aktiviti mempunyai satu kuota harian yang dikongsi antara kursus Bahasa Inggeris, Bahasa Cina Ringkas dan Bahasa Melayu. Menyelesaikan aktiviti itu dalam mana-mana kursus akan menggunakan kuota yang sama. Menukar kursus tidak menetapkan semula kuota. Kandungan yang telah selesai masih boleh disemak. Kuota ditetapkan semula pada tengah malam mengikut zon waktu kuota anda."],
           ["Apakah itu Permanent Lessons?","Permanent Lessons ialah pelajaran berstruktur yang boleh anda ikuti mengikut rentak sendiri. Kemajuan disimpan secara berasingan bagi setiap tahap kesukaran dan kursus pembelajaran."]
         ]},
@@ -3719,7 +3725,7 @@ Lessons and Quiz use one text anchor and size. */
           ["Berapa lamakah satu cabaran?","Anda boleh memilih cabaran 60 saat atau 120 saat sebelum bermula. Apabila pemasa tamat, keputusan disimpan dan dipaparkan untuk semakan."],
           ["Bagaimanakah saya memilih kosa kata?","Pilih julat kad dalam tetapan, seperti semua perkataan yang tersedia, perkataan lazim, frasa harian atau istilah mengikut bidang. Kad yang sama tidak diulang dalam satu cabaran."],
           ["Apakah itu Weak Memory?","Soalan yang dijawab salah atau tidak dijawab akan direkodkan untuk semakan. Anda boleh menyemaknya semula melalui bahagian Weak Memory pada halaman Kad Imbas."],
-          ["Apakah kursus pembelajaran yang tersedia?","Kad Imbas menyokong Bahasa Inggeris, Bahasa Cina Ringkas dan Bahasa Melayu. Setiap kursus mempunyai bank kad serta mod imbas kembali tersendiri; bahasa terjemahan memaparkan maksud dan petunjuk sokongan yang tersedia."]
+          ["Apakah kursus pembelajaran yang tersedia?","Kad Imbas menyokong Bahasa Inggeris, Bahasa Cina Ringkas dan Bahasa Melayu. Setiap kursus mempunyai bank kad serta mod imbas kembali tersendiri. EducationTile menggunakan kursus pembelajaran dan bahasa terjemahan yang disokong; set soalan Bahasa Melayu merangkumi kandungan asli dengan pilihan sokongan Bahasa Inggeris dan Bahasa Cina."]
         ]}
       };
       const data=translationLanguage==="zh"&&chineseIntroCopy[page]?chineseIntroCopy[page]
