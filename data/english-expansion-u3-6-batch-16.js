@@ -2172,5 +2172,169 @@ window.SWIFT_ENGLISH_U36_BATCH_16 = [
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     }
+  },
+  {
+    "id": "u36.en.dictionary.predict",
+    "word": "predict",
+    "part": "verb",
+    "phonetic": "/prɪˈdɪkt/",
+    "definition": "to say or estimate that something will happen in the future",
+    "definitionZh": "预测；预言",
+    "examples": [
+      "It is difficult to predict the weather several weeks ahead.",
+      "The model can predict demand from recent sales data."
+    ],
+    "examplesZh": [
+      "很难提前几周准确预测天气。",
+      "这个模型可以根据近期销售数据预测需求。"
+    ],
+    "tip": "Notice how predict connects to other words in its word family.",
+    "course": "en",
+    "categories": [
+      "Learning & Ideas"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.rely",
+    "word": "rely",
+    "part": "verb",
+    "phonetic": "/rɪˈlaɪ/",
+    "definition": "to depend on someone or something for help, support or information",
+    "definitionZh": "依靠；依赖；信赖",
+    "examples": [
+      "You can rely on the timetable for the latest departure time.",
+      "The team relies on accurate information to make decisions."
+    ],
+    "examplesZh": [
+      "你可以根据时刻表确认最新的出发时间。",
+      "团队依靠准确的信息作出决定。"
+    ],
+    "tip": "Notice how rely connects to other words in its word family.",
+    "course": "en",
+    "categories": [
+      "Actions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.hope",
+    "word": "hope",
+    "part": "noun",
+    "phonetic": "/hoʊp/",
+    "definition": "a feeling that something good may happen or that a difficult situation can improve",
+    "definitionZh": "希望；期望",
+    "examples": [
+      "There is still hope that the missing files can be recovered.",
+      "Her message gave the family hope."
+    ],
+    "examplesZh": [
+      "丢失的文件仍有恢复的希望。",
+      "她的消息给了家人希望。"
+    ],
+    "tip": "Notice how hope connects to other words in its word family.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.fear",
+    "word": "fear",
+    "part": "noun",
+    "phonetic": "/fɪr/",
+    "definition": "an unpleasant feeling caused by the belief that someone or something may be dangerous or harmful",
+    "definitionZh": "恐惧；害怕",
+    "examples": [
+      "The child overcame her fear of speaking in front of the class.",
+      "Fear of failure should not prevent you from trying."
+    ],
+    "examplesZh": [
+      "这个孩子克服了在全班面前讲话的恐惧。",
+      "对失败的恐惧不应该阻止你尝试。"
+    ],
+    "tip": "Notice how fear connects to other words in its word family.",
+    "course": "en",
+    "categories": [
+      "Emotions & Descriptions"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 English Dictionary morphology expansion tranche 16",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
   }
 ];
