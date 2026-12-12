@@ -610,7 +610,7 @@
   const tranche16Seen = new Set(dictionary.map(entry => entry.word.normalize("NFKC").toLocaleLowerCase("ms-MY")));
   const tranche16Added = [];
   for (const row of tranche16) {
-    const [word, definition, definitionEn, definitionZh, category] = row;
+    const {word, definition, en:definitionEn, zh:definitionZh, category} = row;
     const key = word.normalize("NFKC").toLocaleLowerCase("ms-MY");
     if (tranche16Seen.has(key)) continue;
     const id = "ms.dict.u37-" + key.normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
