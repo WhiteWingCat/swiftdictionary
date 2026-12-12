@@ -1,3 +1,16 @@
+## 2026-12-12 — U3.6 English Dictionary grammar, word families and Daily Learning loader correction (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; latest preview build commit `828f36c485f9500ab02a53a0eed34815f39eddea`. Cloudflare Pages reports **Deploy successful** for the branch preview: https://u3-6-phase6-games-expansion.swiftdictionary.pages.dev.
+- Grammar research confirmed that `-ing` is a present participle/gerund form, not a future tense by itself. The English Dictionary now distinguishes the base/third-person/past/participle forms from present, past and future continuous constructions. `will admit` remains the future simple construction; `will be admitting` is future continuous. Common stative verbs do not receive normally-unused continuous constructions.
+- Added 13 curated English word families with 55 unique clickable family-member links. The groups cover fortune, stable, admit, access, analyze, happy, possible, agree, connect, care, responsible, activate and compose; selected family-only terms carry full English/Chinese/Malay definitions and examples. Prefixes and suffixes are explicitly labelled; no blanket automatic antonym generation is used.
+- Fixed the reproduced Daily Learning load failure. The feature loader previously ensured language content before loading `daily-learning.js`, but U3.6 tranche scripts register through the runtime. It now loads the Daily Learning runtime first, then loads language/translation assets. This resolves tranche-registration errors and the resulting undersized Discovery pool rejection. Added a readiness marker and browser diagnostics.
+- Corrected Cloudflare build cache rewrites that were forcing older feature-loader and Daily Learning asset versions. Current build keys: feature-loader p87, Daily Learning p20 and Lessons stylesheet p27.
+- Slightly dimmed the Lessons content, library, permanent lesson and lesson-reader panels while preserving text contrast and the existing visual palette.
+- Local disposable Supabase integration [#48931839178](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48931839178) **passed**: quiz-db-foundation 15/15 steps and local Auth/RPC integration 46/46 steps. The U3.6 English catalogue/186-item Discovery RPC and the permanent Lessons/Daily Learning browser regression passed; the Daily Learning regression reported 2/2 tests passing.
+- Focused Node tests for English verb morphology, word-family completeness and Daily Learning feature-loader ordering passed in the U3.6 Games content validation workflow. The full English Games browser regression [#48931955097](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48931955097) was still running at this checkpoint; update this line after its conclusion.
+- Archive: [2026-12-12 U3.6 English Dictionary families and Daily Learning fix](conversation-archive/2026-12-12-u3-6-english-dictionary-families-daily-learning-fix.md).
+- No Production database writes, no Staging database writes, no main merge and no Production deployment.
+
 ## 2026-12-11 — U3.6 Phase 5 Quiz compatibility completion (LATEST)
 
 - Application branch: `u3.6-phase5-quiz-expansion`; exact application head: `27b60c959388764c2fe670803e9ebd24dcdac8bf`.
