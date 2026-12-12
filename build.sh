@@ -31,7 +31,7 @@ if [[ -f index.html ]]; then
   if [[ -f js/core/feature-loader.js ]]; then
     sed -i -E 's#(dashboard-ui[.]css)([?]v=[^"]*)?#\1?v=3.4.0-p9#g' js/core/feature-loader.js
     sed -i -E 's#(dashboard[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p8#g' js/core/feature-loader.js
-    sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p14#g' js/core/feature-loader.js
+    sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.6.0-p18#g' js/core/feature-loader.js
     sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p57#g' js/core/feature-loader.js
     sed -i -E 's#(games[.]js)([?]v=[^"]*)?#\1?v=3.3.0-p68#g' js/core/feature-loader.js
     sed -i -E 's#(favorite-collections[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
