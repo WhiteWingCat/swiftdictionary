@@ -2,7 +2,7 @@
   "schema_version": 1,
   "content_pack": "swift-quiz-ms-zh-u3-7-draft-batch-01",
   "learning_language_code": "ms",
-  "translation_language_code": "en",
+  "translation_language_code": "zh",
   "status": "draft",
   "batch": 1,
   "editorial_status": "draft",
@@ -2340,7 +2340,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "orang",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "orang"
+      ],
       "explanation_learning": "“Orang” ialah penjodoh bilangan yang digunakan untuk manusia.",
       "explanation_translation": "“orang”是用于人的量词。",
       "learning_objective_id": "u37-classifier-category",
@@ -2382,7 +2384,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "pengajaran",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "pengajaran"
+      ],
       "explanation_learning": "“Pengajaran” merujuk kepada proses atau kandungan mengajar.",
       "explanation_translation": "“pengajaran”指教学过程或教学内容。",
       "learning_objective_id": "u37-derived-word-function",
@@ -2402,7 +2406,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "topik",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "topik"
+      ],
       "explanation_learning": "Ayat topik menyatakan perkara utama yang akan dihuraikan.",
       "explanation_translation": "主题句说明接下来要展开论述的主要内容。",
       "learning_objective_id": "u37-topic-sentence-function",
@@ -2422,7 +2428,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "predikat",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "predikat"
+      ],
       "explanation_learning": "Subjek diikuti predikat dalam susunan asas ayat penyata.",
       "explanation_translation": "在陈述句的基本语序中，谓语位于主语之后。",
       "learning_objective_id": "u37-basic-svo-order",
@@ -3510,7 +3518,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "struktur",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "struktur"
+      ],
       "explanation_learning": "Tujuan dan struktur perlu jelas sebelum kesalahan kecil dibetulkan.",
       "explanation_translation": "在修正细节错误之前，应先确保目的和结构清楚。",
       "learning_objective_id": "u37-editing-content-first",
@@ -3530,7 +3540,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "masalah",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "masalah"
+      ],
       "explanation_learning": "Pernyataan masalah menerangkan isu yang menjadi asas cadangan.",
       "explanation_translation": "问题陈述说明提案所依据的问题。",
       "learning_objective_id": "u37-proposal-problem-statement",
@@ -3550,7 +3562,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "pemerhatian",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "pemerhatian"
+      ],
       "explanation_learning": "Tempoh pemerhatian membantu pembaca memahami bila data dikumpulkan.",
       "explanation_translation": "观察时段有助读者了解数据是在何时收集的。",
       "learning_objective_id": "u37-data-context-limits",
@@ -3636,7 +3650,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "bukti",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "bukti"
+      ],
       "explanation_learning": "Bukti daripada sumber yang berbeza digunakan untuk membina kesimpulan yang lebih menyeluruh.",
       "explanation_translation": "综合不同来源的证据，有助于形成更全面的结论。",
       "learning_objective_id": "u37-evidence-synthesis",
@@ -3656,7 +3672,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "kelengkapan",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "kelengkapan"
+      ],
       "explanation_learning": "Hujah perlu lengkap dan disokong sebelum dokumen dimuktamadkan.",
       "explanation_translation": "文件定稿前，论证应当完整并得到支持。",
       "learning_objective_id": "u37-content-revision",
