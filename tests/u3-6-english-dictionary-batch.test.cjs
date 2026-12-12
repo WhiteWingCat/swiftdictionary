@@ -75,10 +75,10 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_14.length, 117);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_15.length, 148);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_16.length, 82);
-  assert.equal(window.SWIFT_ENGLISH_U36_BATCH_17.length, 59);
-  assert.equal(batch.length, 1095);
-  assert.equal(entries.length, 2411);
-  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 2411);
+  assert.equal(window.SWIFT_ENGLISH_U36_BATCH_17.length, 62);
+  assert.equal(batch.length, 1098);
+  assert.equal(entries.length, 2414);
+  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 2414);
   for (const item of batch) {
     assert.ok(item.id && item.word && item.part && item.definition && item.definitionZh);
     assert.ok(item.phonetic.startsWith("/") && item.phonetic.endsWith("/") && item.phonetic.length > 2, item.word + " IPA");
@@ -135,8 +135,8 @@ test("morphology tranche 17 entries have headword-specific examples and Malay ov
 
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
   const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(entries, "en");
-  assert.equal(coverage.totalEntries, 2411);
-  assert.equal(coverage.translatedEntries, 2411);
+  assert.equal(coverage.totalEntries, 2414);
+  assert.equal(coverage.translatedEntries, 2414);
   assert.equal(coverage.complete, true);
   for (const item of batch) {
     assert.ok(item.headwordMs, item.word + " Malay headword");
