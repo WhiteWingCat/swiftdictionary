@@ -100,6 +100,7 @@ jobs:
           node --check data/languages/english-daily-learning-ms-discovery.js
           node --check js/core/feature-loader.js
           node --check js/languages/english-dictionary-detail.js
+          node --check data/english-word-families-u3-6.js
           node --check scripts/flashcards/validate-english-u3-6-phrases.mjs
           node --check scripts/educationtile/audit-english-u3-6.mjs
           node --check scripts/quiz/validate-english-u3-6-expansion.mjs
