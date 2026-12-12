@@ -47,7 +47,7 @@ test("English countable nouns show singular and plural forms",()=>{
   assert.equal(detail.nounForms("information"),null);
   assert.deepEqual(Array.from(detail.wordForms("book","noun"),row=>Array.from(row)),[["Singular","book"],["Plural","books"]]);
   assert.equal(detail.wordForms("admit","verb")[4][1],"admitting");
-  assert.equal(detail.wordForms("book","noun","ms")[0][0],"Tunggal");
+  assert.equal(detail.wordForms("book","noun","en","ms")[0][0],"Tunggal");
 });
 
 
