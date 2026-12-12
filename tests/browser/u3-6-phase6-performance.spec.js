@@ -46,7 +46,7 @@ test("cold and warm Games feature loads record startup and transfer metrics with
   await page.evaluate(()=>window.__gamesColdStart=performance.now());
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible({timeout:20000});
-  await expect.poll(()=>page.evaluate(()=>window.englishWords?.length||0),{timeout:30000}).toBe(2270);
+  await expect.poll(()=>page.evaluate(()=>window.eval("typeof englishWords==='undefined'?0:englishWords.length")),{timeout:30000}).toBe(2270);
   const intro=page.locator("#learningIntroBackdrop");
   if(await intro.isVisible().catch(()=>false))await page.locator("#learningIntroDismiss").click();
   const supportLanguage=await page.locator("#translationSelect").inputValue();
