@@ -910,13 +910,13 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"research",relation:"verb / noun",morpheme:"re- prefix"},
       {word:"researcher",relation:"noun",morpheme:"-er suffix"}
     ]},
-    {id:"present",title:"Present family",members:[
-      {word:"present",relation:"base",morpheme:""},
-      {word:"presentation",relation:"noun",morpheme:"-ation suffix"}
+    {id:"prior",title:"Prior family",members:[
+      {word:"prior",relation:"base",morpheme:""},
+      {word:"priority",relation:"noun",morpheme:"-ity suffix"}
     ]},
-    {id:"represent",title:"Represent family",members:[
-      {word:"represent",relation:"base",morpheme:""},
-      {word:"representation",relation:"noun",morpheme:"-ation suffix"}
+    {id:"expert",title:"Expert family",members:[
+      {word:"expert",relation:"base",morpheme:""},
+      {word:"expertise",relation:"noun",morpheme:"derived noun (-ise ending)"}
     ]},
     {id:"turn",title:"Turn family",members:[
       {word:"turn",relation:"base",morpheme:""},
