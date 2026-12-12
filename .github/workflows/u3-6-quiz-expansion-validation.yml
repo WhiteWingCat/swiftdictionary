@@ -3,7 +3,7 @@ name: SwiftDictionary U3.6 English Quiz expansion draft validation
 on:
   workflow_dispatch:
   push:
-    branches: [u3.6-phase5-quiz-expansion]
+    branches: [u3.6-phase5-quiz-expansion, u3.6-phase6-games-expansion]
     paths:
       - "content/quiz/**"
       - "scripts/quiz/validate-english-u3-6-expansion.mjs"
