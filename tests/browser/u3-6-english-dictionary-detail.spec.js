@@ -1,0 +1,67 @@
+const { test, expect } = require("@playwright/test");
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded", start, { once: true });
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript",
+    body: 'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://*.supabase.co/**", route => route.abort());
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+});
+
+test("English verb Word Forms explain -ing usage and refresh with the selected translation", async ({ page }) => {
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("en");
+  await page.locator("#search").fill("admit");
+  const card = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^admit$/i });
+  await expect(card).toBeVisible();
+  await card.click();
+
+  const note = page.locator("#modalWordFormsNote");
+  await expect(page.locator("#tenseSection")).toBeVisible();
+  await expect(note).toBeVisible();
+  await expect(note).toHaveText("The -ing form can function as a present participle or a gerund. It does not, by itself, express future time.");
+  await expect(page.locator("#modalTenses")).toContainText("admitting");
+
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(note).toHaveText("-ing 形式可用作现在分词或动名词；它本身并不表示将来时间。");
+  await expect(page.locator("#modalTenses")).toContainText("过去式");
+
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(note).toContainText("partisipel kini atau gerund");
+  await expect(note).toContainText("tidak menyatakan masa hadapan");
+  await expect(page.locator("#modalTenses")).toContainText("Bentuk -ing");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const geometry = await note.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    return { left: rect.left, right: rect.right, width: node.clientWidth, scrollWidth: node.scrollWidth };
+  });
+  expect(geometry.left).toBeGreaterThanOrEqual(0);
+  expect(geometry.right).toBeLessThanOrEqual(390);
+  expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width + 1);
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("child");
+  const noun = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^child$/i });
+  await expect(noun).toBeVisible();
+  await noun.click();
+  await expect(page.locator("#tenseSection")).toBeVisible();
+  await expect(note).toBeHidden();
+  await expect(page.locator("#modalTenses")).toContainText("children");
+});
