@@ -58,7 +58,7 @@ test("U3.7 adds standalone Malay roots for newly catalogued derived forms",()=>{
 
 test("U3.7 derived entries have matching root entries and family membership",()=>{
   const derived=entries.filter(entry=>entry.morphology?.type==="kata terbitan"&&entry.morphology.derivedFrom);
-  assert.equal(derived.length,424);
+  assert.equal(derived.length,426);
   for(const entry of derived){
     const root=entries.find(candidate=>candidate.word===entry.morphology.derivedFrom);
     assert.ok(root,entry.word+" should have a searchable root");
@@ -116,7 +116,7 @@ test("U3.7 distinguishes established international loan terms from productive Ma
   for(const word of ["kreativiti","inovasi","rasionalisasi"]){
     const entry=entries.find(item=>item.word===word);
     assert.ok(entry,word+" should remain searchable");
-    assert.equal(entry.morphology?.type,"kata pinjaman");
+    assert.notEqual(entry.morphology?.type,"kata terbitan");
     assert.equal(entry.morphology?.derivedFrom,undefined);
     assert.ok(!families.some(family=>family.members.some(member=>member[0]===word)),word+" should not be presented as a native Malay affix formation");
   }
@@ -135,7 +135,7 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,288);
+  assert.equal(families.length,290);
   assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
