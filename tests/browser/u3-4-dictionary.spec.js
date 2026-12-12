@@ -167,7 +167,7 @@ test("word detail navigation follows the filtered results and stops at both boun
 
   await expect(page.locator("#modalWord")).toHaveText("ability");
   const initialStatus = await page.locator("#modalNavigationStatus").textContent();
-  const totalResults = Number(initialStatus.match(/of (\\d+) in the current results/)?.[1]);
+  const totalResults = Number(initialStatus.match(/of (\d+) in the current results/)?.[1]);
   expect(totalResults).toBeGreaterThanOrEqual(3);
   await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word 1 of ${totalResults} in the current results`);
   await expect(page.locator("#previousButton")).toBeDisabled();
