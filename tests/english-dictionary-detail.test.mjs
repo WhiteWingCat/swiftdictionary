@@ -39,6 +39,8 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("singe")[4][1],"singeing");
   assert.equal(detail.verbForms("tinge")[2][1],"tinged");
   assert.equal(detail.verbForms("tinge")[4][1],"tingeing");
+  assert.equal(detail.verbForms("dye")[4][1],"dyeing");
+  assert.equal(detail.verbForms("dye")[2][1],"dyed");
   assert.match(detail.verbForms("lie")[2][1],/lay.*lied/);
   assert.equal(detail.verbForms("arise")[2][1],"arose");
   assert.equal(detail.verbForms("arise")[3][1],"arisen");
@@ -87,6 +89,7 @@ test("English countable nouns show singular and plural forms",()=>{
   assert.deepEqual(Array.from(detail.nounForms("child"),row=>Array.from(row)),[["Singular","child"],["Plural","children"]]);
   assert.equal(detail.nounForms("analysis")[1][1],"analyses");
   assert.equal(detail.nounForms("box")[1][1],"boxes");
+  assert.equal(detail.nounForms("quiz")[1][1],"quizzes");
   assert.equal(detail.nounForms("book")[1][1],"books");
   assert.equal(detail.nounForms("leaf")[1][1],"leaves");
   assert.equal(detail.nounForms("sheep")[1][1],"sheep");
@@ -101,7 +104,7 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  const untranslatedMorphologyTerms=/\\b(?:prefixes?|suffixes?|compound|derivation|root|irregular|related|form|British English|US spelling|UK spelling|uncountable|comparative|distinction|stem|spelling|past|ending|noun|adjective)\\b/i;
+  const untranslatedMorphologyTerms=/\b(?:prefixes?|suffixes?|compound|derivation|root|irregular|related|form|British English|US spelling|UK spelling|uncountable|comparative|distinction|stem|spelling|past|ending|noun|adjective)\b/i;
   const allMorphemeLabels=[...new Set(families.flatMap(family=>family.members.map(member=>member.morpheme||"").filter(Boolean)))];
   for(const label of allMorphemeLabels){
     assert.doesNotMatch(detail.localizedMorpheme(label,"zh"),untranslatedMorphologyTerms,"Chinese morpheme localization: "+label);
