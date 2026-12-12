@@ -55,6 +55,20 @@ test("U3.7 adds standalone Malay roots for newly catalogued derived forms",()=>{
   }
 });
 
+
+test("U3.7 derived entries have matching root entries and family membership",()=>{
+  const derived=entries.filter(entry=>entry.morphology?.type==="kata terbitan"&&entry.morphology.derivedFrom);
+  assert.equal(derived.length,278);
+  for(const entry of derived){
+    const root=entries.find(candidate=>candidate.word===entry.morphology.derivedFrom);
+    assert.ok(root,entry.word+" should have a searchable root");
+    assert.ok(families.some(family=>family.id===root.word&&family.members.some(member=>member[0]===entry.word)),entry.word+" should be present in its root family");
+  }
+  for(const [word,affix] of [["kesihatan","ke-...-an"],["penyakit","peN-"],["pembelajaran","peN-...-an"],["tanaman","-an"],["pencernaan","peN-...-an"]]){
+    assert.equal(entries.find(entry=>entry.word===word)?.morphology?.morpheme,affix,word+" should retain its specific affix label");
+  }
+});
+
 test("U3.7 multilingual glosses keep Malay, English and Chinese in their correct fields",()=>{
   for(const word of ["pakar oftalmologi","pakar psikologi klinikal","ahli terapi cara kerja","jurutera perisian","pustakawan","kurator"]){
     const entry=entries.find(item=>item.word===word);
