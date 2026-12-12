@@ -151,8 +151,12 @@ test("Word Family derivation notes localize accurately", async ({ page }) => {
   await expect(family).toContainText("-er 后缀（表示人的名词）");
 
   await page.locator("#translationSelect").selectOption("ms");
-  await expect(family).toContainText("kata nama terbitan daripada resolve");
   await expect(family).toContainText("akhiran -er (kata nama yang merujuk kepada orang)");
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("resolution");
+  await resolution.click();
+  await expect(family).toContainText("kata nama terbitan daripada resolve");
 });
 
 test("Word Family extended morpheme terms localize without English leftovers", async ({ page }) => {
