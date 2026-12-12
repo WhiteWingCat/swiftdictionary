@@ -1,3 +1,15 @@
+## 2026-12-12 — U3.6 English word-family audit and expansion batch 02 (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `121a480ea6b73dd9be9546e55edf4c3e198de3da`.
+- Audited the complete 2,414-headword searchable English dictionary (810 baseline + 506 legacy expansion + 17 U3.6 tranches) for valid but uncategorised derivational relationships and incomplete existing families.
+- Added 53 curated families and extended 14 existing families. Word Family now contains **162 families / 480 distinct member words**; dictionary remains at 2,414 searchable headwords.
+- Corrected categorisation quality: consolidated duplicate perform/performance, inform/information, productive/productivity and active groups; removed an invalid construction grouping that combined unrelated roots. A cross-family uniqueness assertion now prevents duplicate word categorisation.
+- Added coverage for existing entries including achievable, independent/interdependent, reliability, accuracy, efficiency, understanding/misunderstanding, familiarity, respectful, reaction/interaction, and 53 new family groups including believe, collaborate, hesitate, improve, motivate, prevent, require, resent, teach, manage, work, integrate, regulate, ecology, hierarchy, confidence, curiosity, choice, expression and solution.
+- Updated `data/english-word-families-u3-6.js`, Dictionary detail cache (`wf20`) and focused family regression tests. Family entries resolve to existing searchable headwords; no dictionary headwords or family-only definition records were added.
+- Exact-head Dictionary/Lessons/Daily Learning workflow [#48940484403](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48940484403) passed, including English Dictionary Chromium regression. Exact-head Games workflow [#48940484434](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48940484434) passed focused content tests; Flashcards Chromium regression was still running at this checkpoint.
+- No Staging/Production Supabase operations, PR, main merge, Pages deployment or Production release.
+- Archive: [U3.6 English word-family audit and expansion batch 02](conversation-archive/2026-12-12-u3-6-english-word-family-audit-expansion-batch-02.md).
+
 ## 2026-12-12 — U3.6 English Dictionary morphology expansion tranches 16–17 (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact current head: `b8b7c0cec0837f5db00c94d4a417b59c13513662`.
