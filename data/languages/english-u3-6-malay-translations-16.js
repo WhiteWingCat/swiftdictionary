@@ -13,8 +13,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "她乐于助人的态度让新生感到受欢迎。",
-          "团队感谢他在项目期间给予的帮助。"
+          "Sikap suka membantunya membuat pelajar baharu berasa dialu-alukan.",
+          "Pasukan itu menghargai sikap suka membantunya sepanjang projek."
         ]
       }
     ]
@@ -32,8 +32,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "迷路的孩子身边没有成年人时感到无助。",
-          "暴风雨期间停电，居民感到无能为力。"
+          "Kanak-kanak yang sesat itu berasa tidak berdaya tanpa orang dewasa berhampiran.",
+          "Penduduk berasa tidak berdaya apabila bekalan elektrik terputus semasa ribut."
         ]
       }
     ]
@@ -51,8 +51,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "含糊的说明对首次使用者没有帮助。",
-          "团队解决问题时，互相责怪并无帮助。"
+          "Arahan yang kabur itu tidak membantu pengguna kali pertama.",
+          "Menyalahkan orang lain tidak membantu apabila pasukan sedang menyelesaikan masalah."
         ]
       }
     ]
@@ -70,8 +70,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "她描述了等待消息时感受到的无助。",
-          "清晰的信息可以减轻一个人的无助感。"
+          "Dia menceritakan perasaan tidak berdaya ketika menunggu berita.",
+          "Maklumat yang jelas dapat mengurangkan rasa tidak berdaya seseorang."
         ]
       }
     ]
@@ -89,8 +89,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "嘲笑他的错误是不友善的。",
-          "一句刻薄的话可能让人记住很多年。"
+          "Perbuatan mentertawakan kesilapannya itu tidak baik hati.",
+          "Komen yang tidak baik boleh kekal dalam ingatan seseorang selama bertahun-tahun."
         ]
       }
     ]
@@ -108,8 +108,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "她为自己先前言论中的不友善道歉。",
-          "小小的不友善行为也会破坏朋友之间的信任。"
+          "Dia meminta maaf atas sikap tidak baik dalam kata-katanya sebelum itu.",
+          "Perbuatan kecil yang tidak baik boleh merosakkan kepercayaan antara rakan."
         ]
       }
     ]
@@ -127,8 +127,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "粗心的司机可能会危及其他道路使用者。",
-          "一个粗心的错误改变了计算结果。"
+          "Pemandu yang cuai mungkin membahayakan pengguna jalan raya lain.",
+          "Satu kesilapan akibat kecuaian mengubah hasil pengiraan."
         ]
       }
     ]
@@ -146,8 +146,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这起事故是由粗心造成的，而不是天气恶劣。",
-          "不谨慎地处理密码可能会危及账户安全。"
+          "Kemalangan itu berpunca daripada kecuaian, bukannya cuaca buruk.",
+          "Kecuaian mengendalikan kata laluan boleh membahayakan akaun."
         ]
       }
     ]
@@ -165,8 +165,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "他粗心地让前门没有上锁。",
-          "玻璃杯被不小心放在桌边。"
+          "Dia meninggalkan pintu hadapan tanpa berkunci kerana cuai.",
+          "Gelas itu diletakkan dengan cuai berhampiran tepi meja."
         ]
       }
     ]
@@ -184,8 +184,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "带上可重复使用的水瓶，不必购买新的塑料瓶。",
-          "商店在收银处附近出售可重复使用的袋子。"
+          "Bawa botol yang boleh digunakan semula dan elakkan membeli botol plastik baharu.",
+          "Kedai itu menjual beg yang boleh digunakan semula berhampiran kaunter pembayaran."
         ]
       }
     ]
@@ -203,8 +203,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "你可以重复使用这个玻璃罐来存放干粮。",
-          "学校鼓励学生尽可能重复使用纸张。"
+          "Anda boleh menggunakan semula balang kaca itu untuk menyimpan makanan kering.",
+          "Sekolah menggalakkan pelajar menggunakan semula kertas apabila boleh."
         ]
       }
     ]
@@ -222,8 +222,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "损坏的电缆使显示器无法使用。",
-          "没有有效密码，账户便无法使用。"
+          "Kabel yang rosak menyebabkan monitor itu tidak boleh digunakan.",
+          "Tanpa kata laluan yang sah, akaun itu tidak boleh digunakan."
         ]
       }
     ]
@@ -241,8 +241,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这份指南的实用性在第一周就变得明显。",
-          "我们测试这个工具，以评估它对初学者的实用性。"
+          "Kegunaan panduan itu menjadi jelas pada minggu pertama.",
+          "Kami menguji alat itu untuk menilai kegunaannya kepada pemula."
         ]
       }
     ]
@@ -260,8 +260,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "没有街道名称的地图对访客几乎没有用处。",
-          "损坏的钥匙无法用来打开柜子。"
+          "Peta tanpa nama jalan hampir tidak berguna kepada pengunjung.",
+          "Kunci yang rosak itu tidak berguna untuk membuka kabinet."
         ]
       }
     ]
@@ -279,8 +279,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "说明应使用易读的字体大小。",
-          "即使是刚接触该主题的人，也能读懂这份报告。"
+          "Gunakan saiz fon yang mudah dibaca untuk arahan tersebut.",
+          "Laporan itu mudah dibaca walaupun oleh orang yang baru mengenali topik tersebut."
         ]
       }
     ]
@@ -298,8 +298,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "简短的段落可以提高文章的可读性。",
-          "编辑在发布前检查了页面的可读性。"
+          "Perenggan pendek boleh meningkatkan kebolehbacaan artikel.",
+          "Editor menyemak kebolehbacaan halaman sebelum penerbitan."
         ]
       }
     ]
@@ -317,8 +317,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "褪色的标签几乎无法辨认。",
-          "字体太小的文字在手机上会难以阅读。"
+          "Label yang pudar itu hampir tidak dapat dibaca.",
+          "Teks yang terlalu kecil sukar dibaca pada telefon."
         ]
       }
     ]
@@ -336,8 +336,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这门课程兼顾学习和乐趣。",
-          "她从绘画风景中获得很大的乐趣。"
+          "Kelas itu direka untuk menggabungkan pembelajaran dan keseronokan.",
+          "Dia mendapat banyak keseronokan daripada melukis landskap."
         ]
       }
     ]
@@ -355,8 +355,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "尽管下雨，这次导览仍然很愉快。",
-          "与互相支持的团队合作会让体验更加愉快。"
+          "Lawatan berjalan kaki berpandu itu menyeronokkan walaupun hujan.",
+          "Bekerja dengan pasukan yang menyokong menjadikan pengalaman lebih menyeronokkan."
         ]
       }
     ]
@@ -374,8 +374,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这座城市正在研究年轻家庭的住房可负担性。",
-          "选择长期服务时，价格是否负担得起十分重要。"
+          "Bandar itu sedang mengkaji kemampuan keluarga muda untuk memiliki rumah.",
+          "Kemampuan membayar penting apabila memilih perkhidmatan jangka panjang."
         ]
       }
     ]
@@ -393,8 +393,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这笔月费对许多学生来说负担不起。",
-          "租金变得无法负担后，他们开始寻找更实惠的住房。"
+          "Yuran bulanan itu tidak mampu dibayar oleh ramai pelajar.",
+          "Mereka mencari rumah yang lebih mampu milik selepas kadar sewa menjadi terlalu tinggi."
         ]
       }
     ]
@@ -412,8 +412,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "为儿童卧室选择可清洗的油漆。",
-          "标签说明这种布料可以用低温水清洗。"
+          "Pilih cat yang boleh dibasuh untuk bilik tidur kanak-kanak.",
+          "Label itu menyatakan kain tersebut boleh dibasuh pada suhu rendah."
         ]
       }
     ]
@@ -431,8 +431,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "在泳池附近时，请把手机放进防水保护套。",
-          "这件外套既防水，又足够轻便，方便收纳。"
+          "Simpan telefon dalam sarung kalis air berhampiran kolam.",
+          "Jaket itu kalis air tetapi masih cukup ringan untuk dibungkus."
         ]
       }
     ]
@@ -450,8 +450,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "工作日早晨的巴士服务很稳定，容易预料。",
-          "可预测的日常安排能让孩子更有安全感。"
+          "Perkhidmatan bas mudah dijangka pada pagi hari bekerja.",
+          "Rutin yang boleh dijangka membantu kanak-kanak berasa selamat."
         ]
       }
     ]
@@ -469,8 +469,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "即使在夏天，山区天气也可能难以预测。",
-          "公告发布后，市场变得难以预料。"
+          "Cuaca di pergunungan sukar diramalkan walaupun pada musim panas.",
+          "Pasaran menjadi sukar dijangka selepas pengumuman itu."
         ]
       }
     ]
@@ -488,8 +488,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "时间表的可预测性有助于员工安排轮班。",
-          "研究人员测量了这种季节性模式的可预测性。"
+          "Jadual yang boleh dijangka membantu kakitangan merancang syif.",
+          "Penyelidik mengukur kebolehramalan corak bermusim."
         ]
       }
     ]
@@ -507,8 +507,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这个项目减少了对纸本记录的依赖。",
-          "过度依赖单一供应商可能带来风险。"
+          "Projek itu mengurangkan kebergantungannya pada rekod kertas.",
+          "Kebergantungan berlebihan pada satu pembekal boleh menimbulkan risiko."
         ]
       }
     ]
@@ -526,8 +526,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "最终费用取决于所用材料的数量。",
-          "幼苗依赖定期浇水才能生长。"
+          "Kos akhir bergantung pada jumlah bahan yang digunakan.",
+          "Anak pokok bergantung pada penyiraman yang kerap."
         ]
       }
     ]
@@ -545,8 +545,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "离家生活帮助她培养独立能力。",
-          "该机构重视学术自主性。"
+          "Tinggal jauh dari rumah membantunya membina sifat berdikari.",
+          "Organisasi itu menghargai kebebasan akademik."
         ]
       }
     ]
@@ -564,8 +564,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "学生独立完成了研究。",
-          "这台设备可以独立运行数小时。"
+          "Pelajar menyiapkan penyelidikan itu secara berdikari.",
+          "Peranti itu boleh beroperasi secara bebas selama beberapa jam."
         ]
       }
     ]
@@ -583,8 +583,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "不稳定的网络连接可能会中断线上课程。",
-          "这份报告使用了不可靠的信息来源。"
+          "Sambungan yang tidak boleh dipercayai boleh mengganggu pelajaran dalam talian.",
+          "Laporan itu menggunakan sumber maklumat yang tidak boleh dipercayai."
         ]
       }
     ]
@@ -602,8 +602,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "备份系统每晚都会可靠地储存文件。",
-          "这种方法能可靠地识别常见拼写错误。"
+          "Sistem sandaran menyimpan fail secara konsisten setiap malam.",
+          "Kaedah ini mengenal pasti kesilapan ejaan lazim secara konsisten."
         ]
       }
     ]
@@ -621,8 +621,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "旧设备的不可靠性延误了工作。",
-          "顾客投诉这项服务不可靠。"
+          "Peralatan lama yang tidak boleh diharapkan telah melambatkan kerja.",
+          "Pelanggan mengadu tentang perkhidmatan yang tidak konsisten."
         ]
       }
     ]
@@ -640,8 +640,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "大雪期间，这个山村会变得难以到达。",
-          "某些残障用户无法访问该网站。"
+          "Kampung di pergunungan itu tidak dapat dikunjungi ketika salji lebat.",
+          "Laman web itu tidak dapat diakses oleh pengguna dengan ketidakupayaan tertentu."
         ]
       }
     ]
@@ -659,8 +659,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "重新设计提高了网站的无障碍程度。",
-          "无障碍功能可以让公共服务更容易使用。"
+          "Reka bentuk semula itu meningkatkan kebolehcapaian laman web.",
+          "Ciri kebolehcapaian boleh memudahkan penggunaan perkhidmatan awam."
         ]
       }
     ]
@@ -678,8 +678,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "建筑物难以进入，给访客带来不便。",
-          "团队正努力减少线上信息难以获取的问题。"
+          "Bangunan yang sukar diakses itu menimbulkan masalah kepada pengunjung.",
+          "Pasukan itu sedang berusaha mengurangkan kesukaran mengakses maklumat dalam talian."
         ]
       }
     ]
@@ -697,8 +697,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "预订前请先确认会议室是否可用。",
-          "该应用会显示附近服务的供应情况。"
+          "Sila semak ketersediaan bilik mesyuarat sebelum membuat tempahan.",
+          "Aplikasi itu memaparkan ketersediaan perkhidmatan berhampiran."
         ]
       }
     ]
@@ -716,8 +716,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "医生今天下午无法接诊。",
-          "部分功能在没有网络连接时无法使用。"
+          "Doktor itu tidak tersedia pada petang ini.",
+          "Sesetengah ciri tidak tersedia tanpa sambungan internet."
         ]
       }
     ]
@@ -735,8 +735,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "服务暂时无法使用的消息已在网上公布。",
-          "对于预订系统暂时无法使用，我们深表歉意。"
+          "Gangguan sementara perkhidmatan itu diumumkan dalam talian.",
+          "Kami memohon maaf atas ketidaktersediaan sistem tempahan."
         ]
       }
     ]
@@ -754,8 +754,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "第一轮结果公布后，团队仍然充满希望。",
-          "面试结束时，她露出充满期待的微笑。"
+          "Pasukan itu kekal penuh harapan selepas keputusan pusingan pertama.",
+          "Dia memberikan senyuman penuh harapan apabila temu duga berakhir."
         ]
       }
     ]
@@ -773,8 +773,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "援助到来之前，情况似乎毫无希望。",
-          "几次尝试失败后，他感到很绝望。"
+          "Keadaan itu kelihatan tiada harapan sehingga bantuan tiba.",
+          "Dia berasa putus asa selepas beberapa percubaan yang gagal."
         ]
       }
     ]
@@ -792,8 +792,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "与信任的朋友交谈帮助她减轻绝望感。",
-          "这个故事描述了角色如何走出绝望。"
+          "Berbual dengan rakan yang dipercayai membantu mengurangkan rasa putus asa.",
+          "Kisah itu menggambarkan bagaimana watak tersebut mengatasi keputusasaan."
         ]
       }
     ]
@@ -811,8 +811,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "没有正确的背景，这些数字就没有意义。",
-          "如果行为始终没有改变，道歉可能显得毫无意义。"
+          "Angka itu tidak bermakna tanpa konteks yang betul.",
+          "Permohonan maaf boleh kelihatan tidak bermakna jika tingkah laku tidak berubah."
         ]
       }
     ]
@@ -830,8 +830,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "学生为讨论作出了有意义的贡献。",
-          "这些改动实质上改善了用户体验。"
+          "Pelajar menyumbang secara bermakna kepada perbincangan.",
+          "Perubahan itu meningkatkan pengalaman pengguna dengan ketara."
         ]
       }
     ]
@@ -849,8 +849,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这首诗探讨了无休止日常所带来的无意义感。",
-          "目标被取消后，他开始质疑这项任务是否还有意义。"
+          "Puisi itu meneroka ketiadaan makna dalam rutin yang berulang tanpa henti.",
+          "Dia mempersoalkan ketiadaan makna tugas itu selepas matlamatnya dibuang."
         ]
       }
     ]
@@ -868,8 +868,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "他们第一次尝试没有成功，但后来再次尝试。",
-          "搜索不成功，并不一定代表资料不存在。"
+          "Percubaan pertama mereka tidak berjaya, tetapi mereka mencuba lagi.",
+          "Carian yang tidak berjaya tidak semestinya bermaksud maklumat itu tiada."
         ]
       }
     ]
@@ -887,8 +887,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "她去年申请该职位，但未能成功。",
-          "团队尝试恢复损坏的文件，但没有成功。"
+          "Dia memohon jawatan itu tahun lalu tetapi tidak berjaya.",
+          "Pasukan itu cuba memulihkan fail yang rosak tetapi tidak berjaya."
         ]
       }
     ]
@@ -906,8 +906,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "今天完成所有任务是不可能的，这一点已经很明显。",
-          "他们讨论了无法通过公路抵达该岛的情况。"
+          "Ketidakmungkinan menyiapkan semua tugas hari ini menjadi jelas.",
+          "Mereka membincangkan kemustahilan untuk sampai ke pulau itu melalui jalan darat."
         ]
       }
     ]
@@ -925,8 +925,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "对于如此大型的项目，这个期限短得几乎不可能完成。",
-          "这个行李箱重得一个人几乎无法抬起。"
+          "Tempoh akhir itu terlalu singkat untuk projek sebesar itu.",
+          "Beg pakaian itu terlalu berat untuk diangkat oleh seorang sahaja."
         ]
       }
     ]
@@ -944,8 +944,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "坐了一个小时后，这张椅子变得不舒服。",
-          "她在公众场合讨论私人事务时感到不自在。"
+          "Kerusi itu menjadi tidak selesa selepas sejam.",
+          "Dia berasa tidak selesa membincangkan hal peribadi di khalayak ramai."
         ]
       }
     ]
@@ -963,8 +963,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "新鞋让他步行时感到有些不适。",
-          "话题改变时，他明显表现出不自在。"
+          "Kasut baharu itu menyebabkan sedikit ketidakselesaan semasa berjalan.",
+          "Dia jelas menunjukkan rasa tidak selesa apabila topik berubah."
         ]
       }
     ]
@@ -982,8 +982,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "这条路线不熟悉，因此他们查看了两次地图。",
-          "新软件起初可能会让人感到陌生。"
+          "Laluan itu tidak dikenali, jadi mereka menyemak peta dua kali.",
+          "Perisian baharu mungkin terasa asing pada mulanya."
         ]
       }
     ]
@@ -1001,8 +1001,8 @@
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
-          "她不熟悉这款软件，因此第一次操作花了更长时间。",
-          "这份指南帮助访客熟悉该地区。"
+          "Ketidakbiasaan terhadap perisian itu menyebabkan tugas pertama mengambil masa lebih lama.",
+          "Panduan itu mengurangkan rasa asing pengunjung terhadap kawasan tersebut."
         ]
       }
     ]
@@ -1040,7 +1040,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
         "examplesMs": [
           "Anda boleh bergantung pada jadual untuk mengetahui waktu pelepasan terkini.",
-          "Pasukan itu bergantung pada maklumat yang tepat untuk membuat keputusan."
+          "Pasukan itu boleh bergantung pada maklumat yang tepat untuk membuat keputusan."
         ]
       }
     ]
