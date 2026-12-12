@@ -27,6 +27,7 @@ on:
       - "data/languages/english-u3-6-malay-translations.js"
       - "data/languages/english-u3-6-malay-translations-16.js"
       - "data/english-word-families-u3-6.js"
+      - "js/languages/english-dictionary-detail.js"
       - "data/languages/english-u3-6-malay-translations-08.js"
       - "data/languages/english-u3-6-malay-translations-13.js"
       - "data/languages/english-u3-6-malay-translations-14.js"
