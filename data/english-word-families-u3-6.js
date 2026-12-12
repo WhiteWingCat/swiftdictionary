@@ -1063,7 +1063,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"behave",title:"Behave family",members:[
       {word:"behave",relation:"base",morpheme:""},
-      {word:"behaviour",relation:"noun",morpheme:"-our suffix (British English spelling)"}
+      {word:"behaviour",relation:"noun",morpheme:"noun derived from behave; British English spelling"}
     ]},
   ]
 };
