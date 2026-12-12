@@ -1,6 +1,18 @@
-## 2026-12-12 — U3.6 English Dictionary word-family and word-form feedback remediation (LATEST)
+## 2026-12-12 — U3.6 English Dictionary morphology expansion tranches 16–17 (LATEST)
 
-- Application branch: `u3.6-phase6-games-expansion`; latest remediation head: `e54b67699543b4ba488a20b479a49522f2fe2ba4`.
+- Application branch: `u3.6-phase6-games-expansion`; exact current head: `b8b7c0cec0837f5db00c94d4a417b59c13513662`.
+- Expanded the audited English catalogue from 2,270 to **2,414 unique searchable headwords** by adding 82 entries in tranche 16 and 62 in tranche 17 (144 new entries total).
+- Expanded Word Family coverage to **102 curated families / 339 distinct family words**. New family members link to searchable dictionary entries.
+- Added Simplified Chinese definitions/examples and Malaysian Standard Malay headword/definition/example overlays for both tranches. Translation status remains `machine_assisted_draft`; human review is pending.
+- Updated runtime loader, language manifest, family-data cache (`wf11`), content-loader cache (`p29`), validators, unit tests, browser tests and active-branch workflow paths.
+- Exact-head workflow [#48938098993](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48938098993) passed Node/content validation and the targeted Chromium English Dictionary regression on the current head.
+- Separate Games/Flashcards workflow [#48938014533](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48938014533) was still in progress at this checkpoint; inspect before claiming complete.
+- No Staging/Production database writes, PR, main merge, Production deployment or new Pages preview. README/What's New remain unchanged until a main merge.
+- Archive: [U3.6 English Dictionary morphology expansion tranches 16–17](conversation-archive/2026-12-12-u3-6-english-dictionary-morphology-expansion-tranches-16-17.md).
+
+## 2026-12-12 — U3.6 English Dictionary word-family and word-form feedback remediation (baseline)
+
+- Application branch: `u3.6-phase6-games-expansion`; historical remediation head: `e54b67699543b4ba488a20b479a49522f2fe2ba4`.
 - Owner feedback implemented: Word Family rows now match the existing Dictionary detail appearance; family description paragraphs are removed from the panel.
 - Word Forms now show verb base, third-person singular, past, past participle and -ing forms only. Continuous/future constructions and the long -ing explanation have been removed.
 - Added countable noun singular/plural forms, including common irregular and invariant plurals; common uncountable nouns are suppressed.
