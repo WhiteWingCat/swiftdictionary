@@ -1547,6 +1547,8 @@ Lessons and Quiz use one text anchor and size. */
         const forms = getVerbTenses(item);
         tenseSection.hidden = !forms;
         if (forms) {
+          const tenseHeading=document.querySelector("#tenseSection h3");
+          if(tenseHeading)tenseHeading.textContent=translationLanguage==="zh"?"Verb Forms · 动词形式":translationLanguage==="ms"?"Verb Forms · Bentuk Kata Kerja":"Verb Forms & Future Constructions";
           const t=document.getElementById("modalTenses"); t.replaceChildren();
           forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);});
           const note=document.createElement("p");note.className="tense-note";
