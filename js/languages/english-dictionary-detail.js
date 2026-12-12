@@ -107,7 +107,7 @@
     freeze:{third:"freezes",past:"froze",participle:"frozen",ing:"freezing"},
     hear:{third:"hears",past:"heard",participle:"heard",ing:"hearing"},
     lead:{third:"leads",past:"led",participle:"led",ing:"leading"},
-    lie:{third:"lies",past:"lay",participle:"lain",ing:"lying"},
+    lie:{third:"lies",past:"lay (recline) / lied (untruth)",participle:"lain (recline) / lied (untruth)",ing:"lying"},
     shake:{third:"shakes",past:"shook",participle:"shaken",ing:"shaking"},
     steal:{third:"steals",past:"stole",participle:"stolen",ing:"stealing"},
     stick:{third:"sticks",past:"stuck",participle:"stuck",ing:"sticking"},
