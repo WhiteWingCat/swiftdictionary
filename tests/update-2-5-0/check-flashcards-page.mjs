@@ -31,7 +31,7 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
 new vm.Script(flashcards,{filename:"flashcards.js"});
 new vm.Script(mock,{filename:"mock-testing.js"});
 if(inlineCount<1)throw new Error("No inline application script was syntax-checked.");
-if(!featureLoader.includes('flashcards.js?v=3.2.1-p57')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
+if(!featureLoader.includes('flashcards.js?v=3.2.1-p58')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
 if(/<script\b[^>]*\bsrc=["']flashcards\.js(?:\?[^"']*)?["']/i.test(html))throw new Error("Flashcards runtime must not be eagerly loaded by index.html.");
 if(!/id=["']flashcardsApp["']/.test(html))throw new Error("Flashcards page mount is missing.");
 if(/Flashcards are being prepared|Flashcards will become available/.test(html))throw new Error("Outdated Coming Soon copy remains.");
