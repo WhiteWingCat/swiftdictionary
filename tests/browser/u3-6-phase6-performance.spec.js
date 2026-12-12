@@ -21,6 +21,7 @@ async function prepareMockApp(page){
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:15000}).toBe(true);
   await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
 }
 
 test("cold and warm Games feature loads record startup and transfer metrics without reloading feature scripts",async({page})=>{
