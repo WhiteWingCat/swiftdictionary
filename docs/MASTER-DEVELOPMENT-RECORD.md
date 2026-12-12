@@ -1,3 +1,21 @@
+## Current owner-approved roadmap — revised 2026-12-12
+
+U3.6 English Expansion is owner-confirmed live on the main website. The following is the current forward roadmap and supersedes older forward-looking roadmap sequences retained in historical sections below.
+
+1. **U3.7 — Malay Expansion** — unchanged.
+2. **U3.8 — Subscription Implementation** — unchanged.
+3. **U3.9 — SwiftDictionary Application Implementation** — new milestone. Platform, architecture, distribution and detailed scope will be planned before implementation; no platform choice is implied here.
+4. **U3.10 — Japanese Preparation & Performance Update** — moved from U3.9. Retains the Japanese readiness, multilingual architecture, performance and scalability preparation ahead of the Japanese content release.
+5. **U4.0 — Japanese Expansion** — unchanged.
+6. **U4.1 — Permanent Lessons Benefits** — Permanent Lessons become the route to the complete topic-linked knowledge lists, including terms, idioms, phrases, quotations and similar material that may not be directly exposed in Dictionary, Quiz or Games. Completing the relevant topic unlocks its associated list. Apply the same model across courses with course-appropriate content and translations. Examples include “Two birds one stone” and “Rolling on the floor”.
+7. **U4.2 — Quiz Add-on** — users submit their own sentences; the system translates each sentence into the selected learning course, then presents the translated sentence as randomized words for the user to arrange into the correct order. Planning must define translation/segmentation accuracy, punctuation and answer handling, selector refresh, privacy and retention for submitted text, and service-cost constraints.
+
+U3.7 and U3.8 retain their previously established scope. U4.0 remains Japanese Expansion. This roadmap revision does not authorize application implementation, a platform decision, external paid services, database changes, production deployment or release actions. Each milestone remains subject to the standing development rules, focused planning, legal/privacy and licensing review, and explicit owner approval at the applicable production gates.
+
+Decision archive: [SwiftDictionary roadmap revision — 2026-12-12](conversation-archive/2026-12-12-roadmap-revision.md).
+
+---
+
 ## U3.6.0 English Expansion — final release and deployment follow-ups (LATEST)
 
 - Owner-approved PR #50 passed all required exact-head regressions and was squash-merged to `main` at `009ee170e438ff038f212f181be99e50d9a19063`.
