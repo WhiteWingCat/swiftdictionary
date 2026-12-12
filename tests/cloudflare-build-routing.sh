@@ -15,6 +15,7 @@ LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p4'
 LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r4'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.4.0-p26'
+LESSONS_STYLE_BUILD='lessons-ui.css?v=3.4.0-p27'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p87"></script>'
 failed=0
 check_file() {
@@ -168,7 +169,7 @@ grep -Fq "$LESSONS_SCRIPT" js/core/feature-loader.js
 grep -Fq "$LESSON_TYPING_SCRIPT" js/core/feature-loader.js
 grep -Fq "$LESSON_CONFIRMATION_SCRIPT" js/core/feature-loader.js
 grep -Fq "$LESSON_HIGHLIGHTS_SCRIPT" js/core/feature-loader.js
-grep -Fq "$LESSONS_STYLE" js/core/feature-loader.js
+grep -Fq "$LESSONS_STYLE_BUILD" js/core/feature-loader.js
 ! grep -Fq 'lessons-ui.css' index.html
 ! grep -Fq 'premium-plan.css' index.html
 test -f lessons-ui.css
