@@ -318,6 +318,8 @@
   const MORPHEME_TERM_TRANSLATIONS=Object.freeze({
     zh:[
       ["historical -ure derivation from the same Latin root","源自相同拉丁词根的历史 -ure 派生形式"],
+      ["derived noun from resolve (stem change)","由 resolve 派生的名词（词干变化）"],
+      ["-er suffix (person noun)","-er 后缀（表示人的名词）"],
       ["historical derivation from the same Latin root","源自相同拉丁词根的历史派生"],
       ["British English -ce / -se distinction","英式英语 -ce / -se 区别"],
       ["noun derived from behave; British English spelling","由 behave 派生的名词；英式英语拼写"],
@@ -348,6 +350,8 @@
     ],
     ms:[
       ["historical -ure derivation from the same Latin root","bentuk terbitan sejarah -ure daripada akar Latin yang sama"],
+      ["derived noun from resolve (stem change)","kata nama terbitan daripada resolve (perubahan pangkal kata)"],
+      ["-er suffix (person noun)","akhiran -er (kata nama yang merujuk kepada orang)"],
       ["historical derivation from the same Latin root","terbitan sejarah daripada akar Latin yang sama"],
       ["British English -ce / -se distinction","perbezaan -ce / -se dalam Bahasa Inggeris British"],
       ["noun derived from behave; British English spelling","kata nama terbitan daripada behave; ejaan Bahasa Inggeris British"],
