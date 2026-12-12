@@ -73,6 +73,7 @@ jobs:
           node --check quiz.js
           node --check games.js
           node --check flashcards.js
+          node --check tests/browser/u3-7-games-help.spec.js
       - name: Run targeted cross-feature browser regression
         env:
           CI: "true"
