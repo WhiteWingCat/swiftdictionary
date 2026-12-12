@@ -39,6 +39,9 @@ on:
       - "games.js"
       - "flashcards.js"
       - "daily-learning.js"
+      - "data/languages/english-daily-learning-ms-discovery.js"
+      - "js/core/content-loader.js"
+      - "js/core/feature-loader.js"
   pull_request:
     branches:
       - main
