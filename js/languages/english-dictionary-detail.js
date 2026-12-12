@@ -296,11 +296,40 @@
     if(language==="ms")return entry.definitionMs||entry.definition||"";
     return entry.definition||"";
   }
+  const MORPHEME_TERM_TRANSLATIONS=Object.freeze({
+    zh:[
+      ["historical derivation from the same Latin root","源自相同拉丁词根的历史派生"],
+      ["from the same Latin root","源自相同的拉丁词根"],
+      ["y-to-i spelling change","y→i 拼写变化"],
+      ["with final-e deletion","删除词尾 e"],
+      ["final-e deletion","词尾 e 脱落"],
+      ["with spelling change","拼写变化"],
+      ["spelling change","拼写变化"],
+      ["prefix","前缀"],["suffix","后缀"],["compound","复合词"],["derivation","派生"],["root","词根"]
+    ],
+    ms:[
+      ["historical derivation from the same Latin root","terbitan sejarah daripada akar Latin yang sama"],
+      ["from the same Latin root","daripada akar Latin yang sama"],
+      ["y-to-i spelling change","perubahan ejaan y kepada i"],
+      ["with final-e deletion","pengguguran e akhir"],
+      ["final-e deletion","pengguguran e akhir"],
+      ["with spelling change","perubahan ejaan"],
+      ["spelling change","perubahan ejaan"],
+      ["prefix","awalan"],["suffix","akhiran"],["compound","kata majmuk"],["derivation","terbitan"],["root","akar kata"]
+    ]
+  });
+  function localizedMorpheme(value,language="en"){
+    let result=String(value||"");
+    for(const [source,target] of MORPHEME_TERM_TRANSLATIONS[language]||[]){
+      result=result.replace(new RegExp(source,"gi"),target);
+    }
+    return result;
+  }
   function localizedRelation(member,language){
     const labels=RELATION_LABELS[language]||RELATION_LABELS.en;
     const part=String(member.entry?.part||"").toLowerCase().split(/[ /]/)[0];
     const relation=labels[member.relation]||labels[part]||member.relation||"Related form";
-    return [member.morpheme,relation].filter(Boolean).join(" · ");
+    return [localizedMorpheme(member.morpheme,language),relation].filter(Boolean).join(" · ");
   }
   function renderFamilies(host,section,item,entries,language,onSelectWord){
     host.replaceChildren();
@@ -347,5 +376,5 @@
     section.querySelector("h3").textContent=translationLanguage==="zh"?"Word Family · 词族":translationLanguage==="ms"?"Word Family · Keluarga Kata":"Word Family";
     renderFamilies(host,section,item,entries,translationLanguage,onSelectWord);
   }
-  window.SwiftEnglishDictionaryDetail=Object.freeze({verbForms,nounForms,wordForms,wordFormNote,render,renderFamilies});
+  window.SwiftEnglishDictionaryDetail=Object.freeze({verbForms,nounForms,wordForms,wordFormNote,localizedMorpheme,render,renderFamilies});
 })();
