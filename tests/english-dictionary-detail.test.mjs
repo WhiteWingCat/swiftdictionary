@@ -42,6 +42,15 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("admit").some(row=>/future|continuous/i.test(row[0])),false);
 });
 
+test("English -ing form explanation is accurate and localized",()=>{
+  assert.match(detail.wordFormNote("en"),/present participle or a gerund/i);
+  assert.match(detail.wordFormNote("en"),/does not, by itself, express future time/i);
+  assert.equal(detail.wordFormNote("zh"),"-ing 形式可用作现在分词或动名词；它本身并不表示将来时间。");
+  assert.match(detail.wordFormNote("ms"),/partisipel kini atau gerund/);
+  assert.match(detail.wordFormNote("ms"),/tidak menyatakan masa hadapan/);
+  assert.equal(detail.wordFormNote("unknown"),detail.wordFormNote("en"));
+});
+
 test("English countable nouns show singular and plural forms",()=>{
   assert.deepEqual(Array.from(detail.nounForms("child"),row=>Array.from(row)),[["Singular","child"],["Plural","children"]]);
   assert.equal(detail.nounForms("analysis")[1][1],"analyses");
