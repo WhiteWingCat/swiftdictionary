@@ -23,3 +23,27 @@ end;
 $assert$;
 
 -- Regression also protects the original Chinese and Malay 93-word rotation pools.
+
+
+set local role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+do $runtime$
+declare v_lang record; v_pool_size integer; v_first_order integer; v_slug text; v_allowed boolean;
+begin
+ for v_lang in select * from (values ('en',186),('zh',93),('ms',93)) as pools(language_code,pool_size)
+ loop
+  v_pool_size:=v_lang.pool_size;
+  v_first_order:=pg_catalog.mod(pg_catalog.mod((((pg_catalog.now() at time zone 'UTC')::date-date '2026-11-15')*3),v_pool_size)+v_pool_size,v_pool_size)+1;
+  select c.content_id into v_slug from private.learning_content_catalog c
+   where c.activity_type='daily_discovery' and c.language_code=v_lang.language_code
+    and c.is_active and c.rotation_order=v_first_order;
+  if v_slug is null then raise exception 'Missing first scheduled % Discovery word at order %',v_lang.language_code,v_first_order; end if;
+  v_allowed:=private.is_approved_learning_content(
+   'daily_discovery',v_slug||':'||to_char((pg_catalog.now() at time zone 'UTC')::date,'YYYY-MM-DD'),
+   null,null,v_lang.language_code,'daily'
+  );
+  if not v_allowed then raise exception 'Authenticated Daily Discovery approval failed for %',v_lang.language_code; end if;
+ end loop;
+end;
+$runtime$;
+reset role;
