@@ -159,7 +159,9 @@
     cancel:{ing:"canceling (US) / cancelling (UK)",past:"canceled (US) / cancelled (UK)",participle:"canceled (US) / cancelled (UK)"},
     label:{ing:"labeling (US) / labelling (UK)",past:"labeled (US) / labelled (UK)",participle:"labeled (US) / labelled (UK)"},
     model:{ing:"modeling (US) / modelling (UK)",past:"modeled (US) / modelled (UK)",participle:"modeled (US) / modelled (UK)"},
-    focus:{ing:"focusing (US) / focussing (UK)",past:"focused (US) / focussed (UK)",participle:"focused (US) / focussed (UK)"}
+    focus:{ing:"focusing (US) / focussing (UK)",past:"focused (US) / focussed (UK)",participle:"focused (US) / focussed (UK)"},
+    age:{ing:"aging (US) / ageing (UK)",past:"aged",participle:"aged"},
+    queue:{ing:"queuing / queueing",past:"queued",participle:"queued"}
   });
 
   function isConsonant(char){return !!char && !/[aeiou]/i.test(char);}
