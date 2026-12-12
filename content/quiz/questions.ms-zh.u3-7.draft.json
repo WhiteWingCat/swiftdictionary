@@ -2292,7 +2292,7 @@
       "question_type": "fill_blank",
       "answer_language_code": "ms",
       "prompt_learning": "Cakap pindah menyampaikan semula kata-kata tanpa mengekalkan petikan secara {{blank}}.",
-      "prompt_translation": "间接引语转述他人的话，而不逐字保留引文。",
+      "prompt_translation": "间接引语转述他人的话，而不逐字保留引文：{{blank}}",
       "options": null,
       "correct_option_id": null,
       "expected_answer": "langsung",
@@ -3735,12 +3735,13 @@
       "prompt_translation": "写作语体和结构应根据体裁及{{blank}}进行调整。",
       "options": null,
       "correct_option_id": null,
-      "expected_answer": "khalayak",
+      "expected_answer": "pembaca",
       "accepted_alternatives": [
+        "khalayak",
         "audiens"
       ],
-      "explanation_learning": "Genre dan khalayak menentukan bentuk serta nada penulisan yang sesuai.",
-      "explanation_translation": "体裁和受众决定了合适的写作形式与语气。",
+      "explanation_learning": "Genre dan pembaca sasaran menentukan bentuk serta nada penulisan yang sesuai.",
+      "explanation_translation": "体裁和目标读者决定了合适的写作形式与语气。",
       "learning_objective_id": "u37-audience-purpose-adaptation",
       "release_approved": false
     }
