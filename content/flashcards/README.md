@@ -61,7 +61,7 @@ Read-only, source-backed eligibility after the U3.6 Dictionary integration (2,27
 |---|---:|---:|---:|
 | en→en | 2,285 | 2,285 | 1,751 |
 | en→zh | 2,234 | 2,285 | 1,751 |
-| en→ms | At least 2,200 | At least 2,200 | 43 |
+| en→ms | 2,287 | 2,285 | 43 |
 
 Counts are after unique-cue, unique-answer and four-choice filtering. The 43 English→Malay Sentence Recall cards remain exactly the reviewed-example pool; no pending Malay example was promoted. The Phase 2 English Dictionary branch's 954 unique additions are now integrated into the Games test branch; the counts above were remeasured against the full 2,270-headword catalogue.
 
