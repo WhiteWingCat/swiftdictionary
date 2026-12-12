@@ -27,6 +27,7 @@ on:
       - "games.js"
       - "daily-learning.js"
       - "js/core/content-loader.js"
+      - "data/languages/english-daily-learning-ms-discovery.js"
       - "js/core/feature-loader.js"
       - "build.sh"
       - "tests/flashcards-english-mode-coverage.test.mjs"
@@ -90,6 +91,7 @@ jobs:
           node --check games.js
           node --check daily-learning.js
           node --check js/core/content-loader.js
+          node --check data/languages/english-daily-learning-ms-discovery.js
           node --check js/core/feature-loader.js
           node --check scripts/flashcards/validate-english-u3-6-phrases.mjs
           node --check scripts/educationtile/audit-english-u3-6.mjs
