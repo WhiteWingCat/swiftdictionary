@@ -23,6 +23,9 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.deepEqual(Array.from(detail.verbForms("ice skate"),row=>Array.from(row)),[
     ["Base form","ice skate"],["Third-person singular","ice skates"],["Past tense","ice skated"],["Past participle","ice skated"],["-ing form","ice skating"]
   ]);
+  assert.deepEqual(Array.from(detail.verbForms("text message"),row=>Array.from(row)),[
+    ["Base form","text message"],["Third-person singular","text messages"],["Past tense","text messaged"],["Past participle","text messaged"],["-ing form","text messaging"]
+  ]);
   assert.equal(detail.verbForms("travel")[4][1],"traveling (US) / travelling (UK)");
   assert.equal(detail.verbForms("age")[4][1],"aging (US) / ageing (UK)");
   assert.equal(detail.verbForms("age")[2][1],"aged");
@@ -114,6 +117,29 @@ test("English countable nouns show singular and plural forms",()=>{
   assert.equal(detail.wordForms("book","noun","en","ms")[0][0],"Tunggal");
 });
 
+
+
+test("all English dictionary verb headwords produce complete Word Forms",()=>{
+  const sources=[
+    "data/languages/english-dictionary.js",
+    "data/english-expansion.js",
+    ...Array.from({length:17},(_,i)=>`data/english-expansion-u3-6-batch-${String(i+1).padStart(2,"0")}.js`)
+  ];
+  const verbs=new Set();
+  for(const source of sources){
+    const text=fs.readFileSync(source,"utf8");
+    for(const match of text.matchAll(/"word"\s*:\s*"([^"]+)"\s*,\s*"part"\s*:\s*"([^"]+)"/g)){
+      if(/\bverb\b/i.test(match[2]))verbs.add(match[1].toLowerCase());
+    }
+  }
+  assert.equal(verbs.size,605,"English verb headword inventory");
+  for(const word of verbs){
+    const forms=detail.verbForms(word);
+    assert.ok(forms&&forms.length===5,word+" should have five verb forms");
+    assert.equal(forms[0][1],word,word+" base form should be preserved");
+    assert.ok(forms.every(row=>row.length===2&&row[1]),word+" should have complete form rows");
+  }
+});
 
 test("curated English word families resolve to dictionary entries or complete family detail records",()=>{
   const context={window:{}};
