@@ -82,6 +82,8 @@ jobs:
           CI: "true"
         run: >-
           npx playwright test
+          tests/browser/u3-5-phase7-candidate-regression.spec.js
+          tests/browser/u3-5-phase7-candidate-responsive.spec.js
           tests/browser/u3-4-global-shell.spec.js
           tests/browser/u3-4-dashboard.spec.js
           tests/browser/u3-4-dictionary.spec.js
