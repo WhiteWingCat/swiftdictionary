@@ -9,8 +9,8 @@ test("U3.6 English EducationTile baseline and UK/US supplements pass the read-on
  assert.equal(result.approvedEnglishBanks["en->en"].total,240);
  assert.equal(result.approvedEnglishBanks["en->ms"].total,240);
  assert.equal(result.approvedEnglishBanks["en->zh"].total,240);
- assert.equal(result.variantSupplements["en-en"].total,12);
- assert.equal(result.variantSupplements["en-ms"].total,12);
+ assert.equal(result.variantSupplements["en-en"].total,24);
+ assert.equal(result.variantSupplements["en-ms"].total,24);
  assert.equal(result.status,"passed");
  assert.equal(result.unlabelledVariantAnswerFindings,0);
 });
