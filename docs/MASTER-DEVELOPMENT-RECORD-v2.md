@@ -89,6 +89,9 @@ This is the only authoritative forward roadmap. Older roadmap lists in historica
 
 ### U3.7 — Malay Expansion
 
+**Phase A baseline audit recorded (2026-12-12):** [U3.7-A audit archive](conversation-archive/2026-12-12-u3-7-phase-a-baseline-audit.md). Application baseline: `main` at `1a2410506423d5ae5c1a0d6d7f07dce107a0c04c`. Read-only Production inventory confirms 275 Malay Dictionary entries (25 explicitly structured morphology records), 60 Topics, 60 Applications, 93 active Discovery (148 catalogue rows), 366 approved Quiz questions across ms→en/ms→zh, and 720 approved Malay EducationTile questions across three translation pairs. No numeric expansion quota was fixed; unique-candidate audits precede target setting. No app/DB writes or preview occurred.
+
+
 **Four content workstreams, followed by a required navigation/achievement completion pass:**
 
 1. **Malay Dictionary morphology and word families — primary focus.** Audit the complete current Malay searchable catalogue, including entries already related but not categorized. Add meaningful, linguistically valid base-word transformations and derivational families: prefixes, suffixes, infixes, circumfixes and other relevant forms. Owner examples include `ber-`, `per-`, `men-`, `meng-` and `-nya`; these are examples, not an exhaustive or automatically applicable list. Record base form, affix/form, resulting form, part of speech/function, meaning change and usage constraints. Account for morphophonemic/allomorphic spelling changes (including nasal-prefix alternations). Distinguish derivation from inflection, clitics/particles and lookalikes. Do not mechanically attach affixes or create misleading families.
