@@ -49,7 +49,7 @@ Desktop cold/warm performance measured in the successful browser run:
 
 These are synthetic local Chromium measurements, not production network guarantees. The desktop run also verified that the warm visit did not reload either feature script.
 
-Added a separate mobile performance regression using a 390×844 viewport, 2× device scale, 4× CPU throttling and a 3G profile (150 ms latency / 200 KB/s download). It measures cold/warm feature loading and checks horizontal overflow. The exact-head CI run was still running when this archive was written; record its outcome and metrics in a follow-up checkpoint.
+Added a separate mobile performance regression using a 390×844 viewport, 2× device scale, 4× CPU throttling and a 3G profile (150 ms latency / 200 KB/s download). The exact-head run passed: initial DOMContentLoaded 3,713 ms, load event 19,474 ms, cold Games/Flashcards ready 2,221 ms with 276,147 bytes of feature scripts, warm ready 159 ms with zero feature-script transfer, and no horizontal overflow.
 
 ### Disposable database / integration regressions
 
@@ -74,7 +74,7 @@ Successful disposable database run #48924304161:
 - Both Quiz database foundation and local Supabase Auth/RPC integration jobs passed.
 - EducationTile SQL readiness, language-pair, RPC and shared-session regressions passed.
 
-Mobile constrained performance run #48924673729 was still in progress at archive creation. It is the remaining acceptance check for this checkpoint.
+Mobile constrained performance run #48924673729 passed as part of the 82/82 browser tests. At 390×844 with 4× CPU throttling and 3G (150 ms / 200 KB/s), cold feature-ready was 2,221 ms and warm feature-ready was 159 ms with zero script transfer; no horizontal overflow was detected.
 
 ## Safety and release boundary
 
