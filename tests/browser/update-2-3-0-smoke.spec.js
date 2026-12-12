@@ -57,6 +57,7 @@ async function waitForDailyLearning(page) {
     const grid=document.getElementById("dailyActivityGrid");
     const diagnostic={
       tabCount:grid?.querySelectorAll("[data-daily-tab]").length ?? -1,
+      ready:grid?.dataset.dailyLearningReady || "missing",
       runtime:typeof window.SwiftDictionaryDailyLearning,
       status:document.getElementById("dailyLearningStatus")?.textContent || "",
       featureError:document.querySelector('[data-feature-load-error="dailyLearning"]')?.textContent || "",
