@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 async function englishHeadwordCount(page) {
   await expect.poll(async () => Number.parseInt((await page.locator("#count").textContent()) || "0", 10))
-    .toBeGreaterThanOrEqual(2270);
+    .toBeGreaterThanOrEqual(2327);
   const text = await page.locator("#count").textContent();
   return Number.parseInt(text || "", 10);
 }
@@ -338,4 +338,17 @@ test("English Dictionary word families open full related-word details", async ({
   await page.locator("#modalEnglishWordFamily .english-word-family-member strong").filter({hasText:/^stable$/i}).click();
   await expect(page.locator("#modalWord")).toHaveText("stable");
   await expect(page.locator("#modalDefinition")).toContainText("Firm, steady");
+});
+
+
+test("English Dictionary tranche 16 morphology headwords are searchable and linked", async ({page}) => {
+  await page.goto("/");
+  await page.locator("#search").fill("helpfulness");
+  const card=page.locator(".word-card .word-name").filter({hasText:/^helpfulness$/i});
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await expect(page.locator("#modalWord")).toHaveText("helpfulness");
+  await expect(page.locator("#englishWordFamilySection")).toBeVisible();
+  await expect(page.locator("#modalEnglishWordFamily")).toContainText("helplessness");
 });
