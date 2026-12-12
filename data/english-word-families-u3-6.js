@@ -137,7 +137,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"successful",relation:"adjective",morpheme:"-ful suffix"}
     ,
       {word:"unsuccessful",relation:"adjective",morpheme:"un- prefix"},
-      {word:"unsuccessfully",relation:"adverb",morpheme:"un- prefix + -ly suffix"}
+      {word:"unsuccessfully",relation:"adverb",morpheme:"un- prefix + -ly suffix"},
+      {word:"successive",relation:"adjective",morpheme:"-ive suffix from the same Latin root"}
     ]},
     {id:"consider",title:"Consider family",members:[
       {word:"consider",relation:"base"},
@@ -153,7 +154,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"create",title:"Create family",members:[
       {word:"create",relation:"base"},
       {word:"creative",relation:"adjective",morpheme:"-ive suffix"},
-      {word:"creativity",relation:"noun",morpheme:"-ity suffix"}
+      {word:"creativity",relation:"noun",morpheme:"-ity suffix"},
+      {word:"creature",relation:"noun",morpheme:"historical -ure derivation from the same Latin root"}
     ]},
     {id:"arrange",title:"Arrange family",members:[
       {word:"arrange",relation:"base"},
@@ -395,7 +397,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"independence",relation:"noun",morpheme:"in- prefix + -ence suffix"},
       {word:"independently",relation:"adverb",morpheme:"in- prefix + -ly suffix"},
       {word:"independent",relation:"adjective",morpheme:"in- prefix"},
-      {word:"interdependent",relation:"adjective",morpheme:"inter- prefix"}
+      {word:"interdependent",relation:"adjective",morpheme:"inter- prefix"},
+      {word:"dependency",relation:"noun",morpheme:"-ency suffix"}
     ]},
     {id:"rely",title:"Rely family",members:[
       {word:"rely",relation:"base",morpheme:""},
@@ -722,7 +725,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"regulate",title:"Regulate family",members:[
       {word:"regulate",relation:"base",morpheme:""},
-      {word:"regulation",relation:"noun",morpheme:"-ation suffix"}
+      {word:"regulation",relation:"noun",morpheme:"-ation suffix"},
+      {word:"regulatory",relation:"adjective",morpheme:"-ory suffix"}
     ]},
     {id:"renew",title:"Renew family",members:[
       {word:"renew",relation:"base",morpheme:""},
@@ -819,11 +823,15 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"solve",title:"Solve family",members:[
       {word:"solve",relation:"base",morpheme:""},
-      {word:"solution",relation:"noun",morpheme:"-tion suffix"}
+      {word:"solution",relation:"noun",morpheme:"-tion suffix"},
+      {word:"resolve",relation:"verb",morpheme:"re- prefix + solve root (historical derivation)"},
+      {word:"resolution",relation:"noun",morpheme:"-tion suffix from resolve"}
     ]},
     {id:"come",title:"Come family",members:[
       {word:"come",relation:"base",morpheme:""},
-      {word:"outcome",relation:"noun",morpheme:"out- prefix"}
+      {word:"outcome",relation:"noun",morpheme:"out- prefix"},
+      {word:"overcome",relation:"verb",morpheme:"over- prefix + come compound"},
+      {word:"income",relation:"noun",morpheme:"in- prefix + come compound"}
     ]},
     {id:"empathy",title:"Empathy family",members:[
       {word:"empathy",relation:"base",morpheme:""},
@@ -1105,11 +1113,129 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"class",title:"Class family",members:[
       {word:"class",relation:"base",morpheme:""},
-      {word:"classroom",relation:"noun",morpheme:"class + room compound"}
+      {word:"classroom",relation:"noun",morpheme:"class + room compound"},
+      {word:"classification",relation:"noun",morpheme:"class → classify → classification (-ification derivation)"}
     ]},
     {id:"side",title:"Side family",members:[
       {word:"side",relation:"base",morpheme:""},
       {word:"sidewalk",relation:"noun",morpheme:"side + walk compound"}
+    ]},
+    {id:"intention",title:"Intention family",members:[
+      {word:"intention",relation:"base",morpheme:""},
+      {word:"intentional",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"juxtapose",title:"Juxtapose family",members:[
+      {word:"juxtapose",relation:"base",morpheme:""},
+      {word:"juxtaposition",relation:"noun",morpheme:"-ition suffix with final-e deletion"}
+    ]},
+    {id:"quantity",title:"Quantity family",members:[
+      {word:"quantity",relation:"base",morpheme:""},
+      {word:"quantitative",relation:"adjective",morpheme:"-ative suffix"}
+    ]},
+    {id:"sediment",title:"Sediment family",members:[
+      {word:"sediment",relation:"base",morpheme:""},
+      {word:"sedimentology",relation:"noun",morpheme:"-ology suffix"}
+    ]},
+    {id:"type",title:"Type family",members:[
+      {word:"type",relation:"base",morpheme:""},
+      {word:"typical",relation:"adjective",morpheme:"-ical suffix"}
+    ]},
+    {id:"bake",title:"Bake family",members:[
+      {word:"bake",relation:"base",morpheme:""},
+      {word:"bakery",relation:"noun",morpheme:"-ery suffix with final-e deletion"}
+    ]},
+    {id:"finance",title:"Finance family",members:[
+      {word:"finance",relation:"base",morpheme:""},
+      {word:"financial",relation:"adjective",morpheme:"-ial suffix"}
+    ]},
+    {id:"capable",title:"Capable family",members:[
+      {word:"capable",relation:"base",morpheme:""},
+      {word:"capability",relation:"noun",morpheme:"-ity suffix with spelling change"}
+    ]},
+    {id:"vulnerable",title:"Vulnerable family",members:[
+      {word:"vulnerable",relation:"base",morpheme:""},
+      {word:"vulnerability",relation:"noun",morpheme:"-ity suffix with spelling change"}
+    ]},
+    {id:"account",title:"Account family",members:[
+      {word:"account",relation:"base",morpheme:""},
+      {word:"accountant",relation:"noun",morpheme:"-ant suffix"},
+      {word:"accountability",relation:"noun",morpheme:"-ability derivation"}
+    ]},
+    {id:"attend",title:"Attend family",members:[
+      {word:"attend",relation:"base",morpheme:""},
+      {word:"attendee",relation:"noun",morpheme:"-ee suffix"}
+    ]},
+    {id:"coast",title:"Coast family",members:[
+      {word:"coast",relation:"base",morpheme:""},
+      {word:"coastal",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"editor",title:"Editor family",members:[
+      {word:"editor",relation:"base",morpheme:""},
+      {word:"editorial",relation:"adjective",morpheme:"-ial suffix"}
+    ]},
+    {id:"eligible",title:"Eligible family",members:[
+      {word:"eligible",relation:"base",morpheme:""},
+      {word:"eligibility",relation:"noun",morpheme:"-ity suffix with spelling adjustment"}
+    ]},
+    {id:"press",title:"Press family",members:[
+      {word:"press",relation:"base",morpheme:""},
+      {word:"pressure",relation:"noun",morpheme:"-ure derivation"}
+    ]},
+    {id:"history",title:"History family",members:[
+      {word:"history",relation:"base",morpheme:""},
+      {word:"historiography",relation:"noun",morpheme:"-graphy suffix"}
+    ]},
+    {id:"method",title:"Method family",members:[
+      {word:"method",relation:"base",morpheme:""},
+      {word:"methodology",relation:"noun",morpheme:"-ology suffix"}
+    ]},
+    {id:"unify",title:"Unify family",members:[
+      {word:"unify",relation:"base",morpheme:""},
+      {word:"unification",relation:"noun",morpheme:"-ification derivation with y-to-i spelling change"}
+    ]},
+    {id:"autonomy",title:"Autonomy family",members:[
+      {word:"autonomy",relation:"base",morpheme:""},
+      {word:"autonomous",relation:"adjective",morpheme:"-ous suffix"}
+    ]},
+    {id:"demography",title:"Demography family",members:[
+      {word:"demography",relation:"base",morpheme:""},
+      {word:"demographic",relation:"adjective",morpheme:"-ic suffix"}
+    ]},
+    {id:"supplement",title:"Supplement family",members:[
+      {word:"supplement",relation:"base",morpheme:""},
+      {word:"supplementary",relation:"adjective",morpheme:"-ary suffix"}
+    ]},
+    {id:"flexible",title:"Flexible family",members:[
+      {word:"flexible",relation:"base",morpheme:""},
+      {word:"flexibly",relation:"adverb",morpheme:"-ly suffix with final-e deletion"}
+    ]},
+    {id:"gentle",title:"Gentle family",members:[
+      {word:"gentle",relation:"base",morpheme:""},
+      {word:"gently",relation:"adverb",morpheme:"-ly suffix with final-e deletion"}
+    ]},
+    {id:"custom",title:"Custom family",members:[
+      {word:"custom",relation:"base",morpheme:""},
+      {word:"customer",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"object",title:"Object family",members:[
+      {word:"object",relation:"base",morpheme:""},
+      {word:"objective",relation:"adjective / noun",morpheme:"-ive suffix"}
+    ]},
+    {id:"define",title:"Define family",members:[
+      {word:"define",relation:"base",morpheme:""},
+      {word:"definition",relation:"noun",morpheme:"-ition derivation with spelling change"}
+    ]},
+    {id:"face",title:"Face family",members:[
+      {word:"face",relation:"base",morpheme:""},
+      {word:"interface",relation:"noun / verb",morpheme:"inter- prefix + face compound"}
+    ]},
+    {id:"town",title:"Town family",members:[
+      {word:"town",relation:"base",morpheme:""},
+      {word:"downtown",relation:"adjective / adverb / noun",morpheme:"down + town compound"}
+    ]},
+    {id:"study",title:"Study family",members:[
+      {word:"study",relation:"base",morpheme:""},
+      {word:"student",relation:"noun",morpheme:"historical derivation from the same Latin root"}
     ]},
   ]
 };
