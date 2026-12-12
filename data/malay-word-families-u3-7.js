@@ -177,7 +177,7 @@
     {id:"sewa",title:"Keluarga kata: sewa",description:"Penyewa ialah orang yang membayar sewa untuk menggunakan sesuatu harta.",members:[["sewa","kata dasar",""],["penyewa","kata nama pelaku","peN- (peny-)"]]},
     {id:"niaga",title:"Keluarga kata: niaga",description:"Peniaga ialah orang yang berniaga; perniagaan merujuk kepada kegiatan atau urusan jual beli.",members:[["niaga","kata dasar",""],["peniaga","kata nama pelaku","peN- (pe- sebelum n)"],["perniagaan","kata nama kegiatan","peR-...-an"]]},
     {id:"padam",title:"Keluarga kata: padam",description:"Pemadam ialah alat untuk memadam tulisan; kata dasar padam juga digunakan untuk api atau cahaya yang berhenti menyala.",members:[["padam","kata dasar",""],["pemadam","kata nama alat","peN- (pem-)"]]},
-    {id:"baris",title:"Keluarga kata: baris",description:"Pembaris ialah alat untuk mengukur atau membuat garisan; bentuk ini berkaitan dengan kata dasar baris.",members:[["baris","kata dasar",""],["pembaris","kata nama alat","peN- (pem-)"]]},
+    {id:"baris",title:"Keluarga kata: baris",description:"Barisan ialah susunan atau deretan; pembaris ialah alat untuk mengukur atau membuat garisan. Kedua-duanya ialah kata nama terbitan yang berbeza fungsi.",members:[["baris","kata dasar",""],["barisan","kata nama susunan / kumpulan","-an"],["pembaris","kata nama alat","peN- (pem-)"]]},
     {id:"tapis",title:"Keluarga kata: tapis",description:"Penapis ialah alat atau bahan yang digunakan untuk menapis sesuatu campuran.",members:[["tapis","kata dasar",""],["penapis","kata nama alat","peN- (pen-)"]]},
     {id:"sepit",title:"Keluarga kata: sepit",description:"Penyepit ialah alat untuk memegang atau mencengkam sesuatu.",members:[["sepit","kata dasar",""],["penyepit","kata nama alat","peN- (peny-)"]]},
     {id:"sangkut",title:"Keluarga kata: sangkut",description:"Penyangkut ialah alat untuk menggantung sesuatu; tersangkut pula menyatakan keadaan tersekat atau terlekat.",members:[["sangkut","kata dasar",""],["penyangkut","kata nama alat","peN- (peny-)"]]},
@@ -193,5 +193,14 @@
     {id:"atur",title:"Keluarga kata: atur",description:"Peraturan ialah ketetapan yang mengawal tindakan atau kelakuan; bentuk ini berkaitan dengan perbuatan mengatur.",members:[["atur","kata dasar",""],["peraturan","kata nama ketetapan","peR-...-an"]]},
     {id:"bincang",title:"Keluarga kata: bincang",description:"Perbincangan ialah pertukaran fikiran atau pendapat tentang sesuatu perkara.",members:[["bincang","kata dasar",""],["perbincangan","kata nama proses","peR-...-an"]]},
     {id:"sah",title:"Keluarga kata: sah",description:"Pengesahan ialah proses memastikan sesuatu perkara benar, tepat atau sah.",members:[["sah","kata dasar",""],["pengesahan","kata nama proses","peN-...-an (peng-...-an)"]]}
+  );
+
+  const batch04 = [
+    makeEntry("mempengerusikan","mempengerusikan","kata kerja","Memimpin atau mengendalikan sesuatu mesyuarat, persidangan atau perbincangan sebagai pengerusi.","To chair or preside over a meeting, conference or discussion.","主持；担任会议、讨论会或协商的主席并负责引导会议。",["Beliau mempengerusikan mesyuarat jawatankuasa pada pagi tadi.","Hakim itu mempengerusikan sesi pendengaran tersebut."],["kerusi","pengerusi","mesyuarat"],["pentadbiran","komunikasi"],"meN-...-kan (mem-...-kan daripada pengerusi)","kerusi")
+  ];
+  if (dictionary.some(entry=>entry.word.toLocaleLowerCase("ms-MY")==="mempengerusikan")) throw new Error("U3.7 duplicate headword: mempengerusikan");
+  dictionary.push(...batch04);
+  window.SWIFT_MALAY_WORD_FAMILIES_U37.families.push(
+    {id:"kerusi",title:"Keluarga kata: kerusi",description:"Pengerusi ialah ketua atau pengendali mesyuarat; mempengerusikan ialah perbuatan memimpin atau mengendalikan mesyuarat.",members:[["kerusi","kata dasar",""],["pengerusi","kata nama pelaku / jawatan","peN- (peng-; k digugurkan)"],["mempengerusikan","kata kerja transitif","meN-...-kan (mem-...-kan daripada pengerusi)"]]}
   );
 })();
