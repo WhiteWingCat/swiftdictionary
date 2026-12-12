@@ -292,7 +292,7 @@ test("English Dictionary shows the correct -ing form and future constructions", 
   await expect(page.locator("#modalTenses")).toContainText("was/were admitting");
   await expect(page.locator("#modalTenses")).toContainText("will admit");
   await expect(page.locator("#modalTenses")).toContainText("will be admitting");
-  await expect(page.locator("#modalTenses")).toContainText("The -ing form is a participle or gerund");
+  await expect(page.locator("#modalTenses")).toContainText("The -ing form is not a tense by itself.");
   await page.locator("#closeButton").click();
   await openWord("access");
   await expect(page.locator("#modalTenses")).toContainText("accessing");
