@@ -36,7 +36,7 @@ const entries = context.window.SWIFT_MALAY_DICTIONARY;
 const adapter = context.window.SWIFT_LANGUAGE_ADAPTERS.get("ms");
 
 test("Malay package has stable, language-owned lexical records", () => {
-  assert.equal(entries.length, 650);
+  assert.equal(entries.length, 664);
   assert.ok(entries.every(entry => entry.schemaVersion === 1 && entry.languageCode === "ms"));
   assert.ok(entries.every(entry => /^ms\.dict\.[a-z-]+$/.test(entry.id)));
   assert.ok(entries.every(entry => entry.contentVersion === "u3-ms-dict-0.8.0"));
@@ -133,7 +133,7 @@ test("Malay can be packaged without being activated or selectable", () => {
   assert.equal(pkg.languageCode, "ms");
   assert.equal(pkg.status, "planned");
   assert.equal(pkg.dictionary.entries.length, entries.length);
-  assert.equal(pkg.dictionary.translations.length, 1344);
+  assert.equal(pkg.dictionary.translations.length, 1372);
   assert.ok(pkg.dictionary.translations.every(record => record.status === "machine_assisted_draft"));
   assert.ok(pkg.dictionary.translations.every(record => record.sourceLanguageCode === "ms" && ["en","zh"].includes(record.targetLanguageCode)));
   const baca = pkg.dictionary.entries.find(entry => entry.headword === "baca");
@@ -194,7 +194,7 @@ test("Malay translation registry maps every sense to exactly en and zh draft rec
   });
   const expected = new Set(entries.flatMap(entry => entry.senses.map(sense => sense.id + "|ms|en").concat(entry.senses.map(sense => sense.id + "|ms|zh"))));
   const actual = pkg.dictionary.translations.map(record => record.contentId + "|" + record.sourceLanguageCode + "|" + record.targetLanguageCode);
-  assert.equal(pkg.dictionary.translations.length, 1344);
+  assert.equal(pkg.dictionary.translations.length, 1372);
   assert.equal(new Set(actual).size, actual.length);
   assert.deepEqual(new Set(actual), expected);
   assert.ok(pkg.dictionary.translations.every(record => record.sourceRevision === 1 && record.translationRevision === 1));
