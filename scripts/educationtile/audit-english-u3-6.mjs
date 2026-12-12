@@ -53,7 +53,7 @@ for(const pair of ["en-en","en-ms"]){
  const pack=JSON.parse(read(file)),questions=pack.questions||[];
  const expectedTranslation=pair==="en-ms"?"ms":"en";
  if(pack.status!=="draft"||pack.learning_language_code!=="en"||pack.translation_language_code!==expectedTranslation)errors.push(pair+" supplement metadata mismatch.");
- if(questions.length!==12)errors.push(pair+" expected 12 variant supplement questions; found "+questions.length);
+ if(questions.length!==24)errors.push(pair+" expected 24 variant supplement questions; found "+questions.length);
  const typeCounts={},levelCounts={};
  for(const q of questions){
   typeCounts[q.question_type]=(typeCounts[q.question_type]||0)+1;
@@ -88,8 +88,8 @@ for(const pair of ["en-en","en-ms"]){
   }
   if(pair==="en-en"&&(q.prompt_translation!==null||q.explanation_translation!==null))errors.push(pair+" same-language support fields must be null: "+q.question_id);
  }
- for(const type of types)if(typeCounts[type]!==3)errors.push(pair+" expected 3 "+type+" supplement questions.");
- for(const level of levels)if(levelCounts[level]!==4)errors.push(pair+" expected 4 "+level+" supplement questions.");
+ for(const type of types)if(typeCounts[type]!==6)errors.push(pair+" expected 6 "+type+" supplement questions.");
+ for(const level of levels)if(levelCounts[level]!==8)errors.push(pair+" expected 8 "+level+" supplement questions.");
  supplementSummary[pair]={total:questions.length,types:typeCounts,difficulty:levelCounts,status:pack.status};
 }
 if(errors.length){console.error(errors.join("\n"));process.exit(1);}

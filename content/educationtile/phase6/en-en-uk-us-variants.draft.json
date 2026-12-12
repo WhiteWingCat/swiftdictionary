@@ -396,6 +396,384 @@
       "accepted_answers": [
         "programme"
       ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-lorry",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, which word usually refers to a large road vehicle used to carry goods?",
+      "explanation_learning": "“Lorry” is the usual British term; American English commonly uses “truck”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "lorry",
+        "american_form": "truck",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "options": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        },
+        {
+          "id": "c"
+        },
+        {
+          "id": "d"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-en-variant-elevator",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In American English, what do people usually call a lift that carries passengers between floors?",
+      "explanation_learning": "“Elevator” is the usual American term; British English commonly uses “lift”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "lift",
+        "american_form": "elevator",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "options": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        },
+        {
+          "id": "c"
+        },
+        {
+          "id": "d"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-en-variant-cookie",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In American English, which word commonly names a small, sweet baked snack often called a biscuit in British English?",
+      "explanation_learning": "“Cookie” is the common American term; “biscuit” is commonly used in British English for a similar sweet snack.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "biscuit",
+        "american_form": "cookie",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "options": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        },
+        {
+          "id": "c"
+        },
+        {
+          "id": "d"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-en-variant-holiday-vacation",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, a period away from work is commonly called a holiday; American English often uses vacation.",
+      "explanation_learning": "Both varieties are correct: “holiday” is common in British English, while “vacation” is common in American English.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "holiday",
+        "american_form": "vacation",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "expected_boolean": true
+    },
+    {
+      "question_id": "u36-et-en-en-variant-maths-math",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In American English, the school subject is usually called “maths”, while British English uses “math”.",
+      "explanation_learning": "This statement reverses the usual forms: British English uses “maths”, while American English uses “math”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "maths",
+        "american_form": "math",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "expected_boolean": false
+    },
+    {
+      "question_id": "u36-et-en-en-variant-whilst-while",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, “whilst” is an established alternative to “while”, although “while” is common in both varieties.",
+      "explanation_learning": "“Whilst” is more characteristic of British usage; “while” is widely used in both British and American English.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "whilst",
+        "american_form": "while",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "expected_boolean": true
+    },
+    {
+      "question_id": "u36-et-en-en-variant-aeroplane",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the British English spelling: a＿r＿plane (an aircraft).",
+      "explanation_learning": "“Aeroplane” is the traditional British spelling; American English usually uses “airplane”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "aeroplane",
+        "american_form": "airplane",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "aeroplane"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-grey",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the American English spelling: gr＿y (the colour between black and white).",
+      "explanation_learning": "American English usually spells this word “gray”; British English usually spells it “grey”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "grey",
+        "american_form": "gray",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "gray"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-mould",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the British English spelling: m＿u＿d (a fungus or a shaped container).",
+      "explanation_learning": "British English uses “mould”; American English usually uses “mold”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "mould",
+        "american_form": "mold",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "mould"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-weekend-preposition",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, we usually visit our grandparents {{blank}}.",
+      "explanation_learning": "“At the weekend” is common in British English; American English more often uses “on the weekend”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "at the weekend",
+        "american_form": "on the weekend",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "at the weekend"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-vacation",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In American English, we plan to take a {{blank}} in August.",
+      "explanation_learning": "American English commonly uses “vacation”; British English commonly uses “holiday”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "holiday",
+        "american_form": "vacation",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "vacation"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-bank-holiday",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "British and American English vocabulary and usage",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, Monday is a {{blank}}, so many banks and offices are closed.",
+      "explanation_learning": "“Bank holiday” is a common British term; American English more often says “public holiday”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "bank holiday",
+        "american_form": "public holiday",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "bank holiday"
+      ]
     }
   ]
 }
