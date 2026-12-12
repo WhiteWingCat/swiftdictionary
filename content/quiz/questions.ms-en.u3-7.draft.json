@@ -2296,7 +2296,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "langsung",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "langsung"
+      ],
       "explanation_learning": "Cakap pindah menyampaikan maksud penutur tanpa memetik kata-kata asal secara langsung.",
       "explanation_translation": "Reported speech conveys the speaker's meaning without quoting the original words directly.",
       "learning_objective_id": "u37-reported-speech-shifts",
@@ -3882,17 +3884,17 @@
         {
           "id": "b",
           "learning_text": "menbaca",
-          "translation_text": "incorrect form"
+          "translation_text": "non-standard: missing nasal assimilation"
         },
         {
           "id": "c",
           "learning_text": "mengbaca",
-          "translation_text": "incorrect form"
+          "translation_text": "non-standard: incorrect nasal allomorph"
         },
         {
           "id": "d",
           "learning_text": "mebaca",
-          "translation_text": "incorrect form"
+          "translation_text": "non-standard: nasal prefix omitted"
         }
       ],
       "correct_option_id": "a",
