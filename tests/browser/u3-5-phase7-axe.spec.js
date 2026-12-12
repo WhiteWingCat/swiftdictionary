@@ -75,6 +75,8 @@ test("axe-core finds no critical or serious violations on core learning surfaces
     await expect(page.locator(".educationtile-announcement-backdrop")).toHaveCount(0,{timeout:5000});
   }
   await expect(page.locator(".educationtile-board")).toBeVisible();
+  await expect(page.locator(".educationtile-announcement-backdrop")).toHaveCount(0,{timeout:5000});
+  await expect(page.locator('[data-position="1"]')).toBeEnabled();
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await auditVisiblePage(page,"EducationTile question panel");
