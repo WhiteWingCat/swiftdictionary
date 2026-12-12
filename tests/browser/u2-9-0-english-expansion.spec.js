@@ -305,7 +305,7 @@ test("English Dictionary word families open full related-word details", async ({
   await page.goto("/");
   const openWord = async word => {
     await page.locator("#search").fill(word);
-    const card=page.locator(".word-card").filter({hasText:new RegExp("^"+word+"$","i")});
+    const card=page.locator(".word-card .word-name").filter({hasText:new RegExp("^"+word+"$","i")});
     await expect(card).toBeVisible();
     await card.click();
     await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
@@ -319,14 +319,19 @@ test("English Dictionary word families open full related-word details", async ({
   await expect(page.locator("#modalWord")).toHaveText("unfortunate");
   await expect(page.locator("#modalDefinition")).toContainText("Unlucky");
   await page.locator("#closeButton").click();
+  await page.locator("#translationSelect").selectOption("zh");
   await openWord("fortunately");
   await family.locator(".english-word-family-member strong").filter({hasText:/^fortune$/i}).click();
   await expect(page.locator("#modalWord")).toHaveText("fortune");
-  await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#modalDefinition")).toContainText("运气");
+  await page.locator("#closeButton").click();
   await page.locator("#translationSelect").selectOption("ms");
+  await openWord("fortunately");
+  await family.locator(".english-word-family-member strong").filter({hasText:/^fortune$/i}).click();
+  await expect(page.locator("#modalWord")).toHaveText("fortune");
   await expect(page.locator("#modalDefinition")).toContainText("Nasib");
   await page.locator("#closeButton").click();
+  await page.locator("#translationSelect").selectOption("en");
   await openWord("stability");
   await expect(page.locator("#modalEnglishWordFamily")).toContainText("unstable");
   await page.locator("#modalEnglishWordFamily .english-word-family-member strong").filter({hasText:/^stable$/i}).click();
