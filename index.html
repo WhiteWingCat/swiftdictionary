@@ -766,7 +766,7 @@ Lessons and Quiz use one text anchor and size. */
           <h3>Common Contexts</h3>
           <div id="modalChineseContexts" class="chinese-enrichment-list"></div>
         </section>
-        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="englishWordFamilySection" class="detail-section" hidden><h3>Word Family</h3><div id="modalEnglishWordFamily"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Word Forms</h3><div id="modalTenses" class="tense-grid"></div></section>
+        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="englishWordFamilySection" class="detail-section" hidden><h3>Word Family</h3><div id="modalEnglishWordFamily"></div></section><section id="malayWordFamilySection" class="detail-section" hidden><h3>Word Family</h3><div id="modalMalayWordFamily"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Word Forms</h3><div id="modalTenses" class="tense-grid"></div></section>
         
         <div class="modal-footer">
           <span id="modalNavigationStatus" class="modal-navigation-status" aria-live="polite"></span>
@@ -1592,6 +1592,17 @@ Lessons and Quiz use one text anchor and size. */
         });
       } else if (englishWordFamilySection) {
         englishWordFamilySection.hidden=true;
+      }
+      const malayWordFamilySection=document.getElementById("malayWordFamilySection");
+      if (isMalayCourse() && window.SwiftMalayDictionaryDetail?.render) {
+        void window.SwiftMalayDictionaryDetail.render({
+          item,
+          entries:words,
+          translationLanguage,
+          onSelectWord:entry=>openWord(entry)
+        });
+      } else if (malayWordFamilySection) {
+        malayWordFamilySection.hidden=true;
       }
       updateSaveButton();
       document.getElementById("previousButton").hidden = dashboardFavoriteModal;
