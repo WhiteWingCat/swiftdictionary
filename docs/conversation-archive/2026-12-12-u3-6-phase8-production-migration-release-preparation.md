@@ -61,3 +61,7 @@ Latest feature head at this checkpoint: `02547ac4fd2932347fc7994415d6e9aa94f2f47
 ## Migration history reconciliation note
 
 The Supabase migration action records applied migrations under server-generated versions `20261212100708` and `20261212100712`, while the source files retain their original repository prefixes `20261212034002` and `20261212034318`. The SQL is applied and schema/data verification passed; however, the remote/local migration-version ledger is not yet filename-aligned. Do not reapply either SQL migration. Before a future CLI-based migration deployment, reconcile the two version records using the Supabase migration-repair workflow (or an equivalent controlled migration-ledger reconciliation) and verify both Staging and Production history. This does not invalidate the applied schema or block this application merge, but it must remain visible as an operational follow-up.
+
+## Deployment target clarification
+
+The successful workflow runs `48964013682` and `48964115169` are GitHub Actions' **GitHub Pages** build/deployment workflow (the job log names `Deploy to GitHub Pages`). They are not proof that Cloudflare Pages deployed. The Cloudflare build-routing guard did pass, but Cloudflare Pages Production deployment itself could not be independently verified with the available connected tools. README was corrected to state this accurately. Do not report Cloudflare Pages deployment as confirmed until its own deployment status or live production version is checked.
