@@ -225,6 +225,14 @@ test("Malay dictionary entries remain searchable and detail translations refresh
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#modalDefinition")).toContainText("水");
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#modalBackdrop")).not.toHaveClass(/open/);
+  await page.locator("#search").fill("ajar");
+  await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^ajar$/ })).toHaveCount(1);
+  await page.locator('#wordGrid .word-card[aria-label="Learn ajar"]').click();
+  await expect(page.locator(".malay-word-family-group")).toBeVisible();
+  await expect(page.locator(".malay-word-family-group")).toContainText("pengajar");
+  await expect(page.locator(".malay-word-family-group")).toContainText("pengajaran");
 });
 
 
