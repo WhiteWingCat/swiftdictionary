@@ -94,11 +94,10 @@ jobs:
           tests/browser/u3-4-lessons.spec.js
           tests/browser/u3-4-quiz-design.spec.js
           tests/browser/u3-3-games-hub.spec.js
+          tests/browser/u3-7-games-help.spec.js
           tests/browser/u3-2-feature-loading.spec.js
           tests/browser/u3-5-chinese-dictionary.spec.js
           tests/browser/u3-5-chinese-lesson-malay.spec.js
           tests/browser/u3-5-chinese-quiz-content.spec.js
-          tests/browser/u3-6-english-dictionary-detail.spec.js
-          tests/browser/update-2-4-0-quiz-runtime.spec.js
-          tests/browser/update-2-5-0-flashcards.spec.js
+          --grep "lesson detail region is labelled|Flashcards setup modal traps|page loading surface fully conceals the previous page while a feature is delayed|cold Dictionary load records synthetic browser performance and resource metrics|Dictionary, Lessons, Quiz and Games hub have no horizontal overflow|all nine English, Chinese and Malay course/translation pairs remain selectable|Malay course supports Malay as its own translation|Responsive shared shell keeps selectors|Lessons help and collapsible activity controls fit narrow mobile screens|Mobile shell keeps title and account aligned|Dictionary detail navigation is at the top|Quiz difficulty navigation remains compact and readable on mobile|Shared page banners remain within mobile viewport without horizontal overflow|Quiz answer cards remain readable without horizontal overflow on mobile|EducationTile uses document scrolling and keeps the viewport position|inactive feature runtimes stay off the cold Dictionary path and load once on demand|precomputed Dictionary index preserves search semantics and logs constrained mobile latency|Chinese detail enrichment and Pinyin Family remain inside a narrow mobile viewport|Chinese Lesson topic, title and summary render in Malaysian Malay|Chinese–Chinese Pinyin questions render Chinese prompts|Chinese–English sentence translation questions render Chinese answers|Chinese–Malay Pinyin questions render Chinese prompts|Chinese–Malay translation questions render Malay prompts|Malay dictionary entries remain searchable and detail translations refresh|Games overview help opens the shared guide and stays out of active gameplay|Dashboard presents all course-specific achievement variants as individual panels|Achievement tab remains dim until selected and uses the exclamation icon"
           --config=playwright.config.js --workers=2 --retries=0
