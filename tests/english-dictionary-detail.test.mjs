@@ -265,6 +265,11 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.come.members.some(member=>member.word==="overcome"));
   assert.ok(byId.come.members.some(member=>member.word==="income"));
   assert.ok(byId.solve.members.some(member=>member.word==="resolve"));
+  assert.equal(byId.solve.members.find(member=>member.word==="resolve").morpheme,"historical derivation from the same Latin root");
+  assert.equal(byId.come.members.find(member=>member.word==="overcome").morpheme,"over + come compound");
+  assert.equal(byId.come.members.find(member=>member.word==="income").morpheme,"in + come compound");
+  assert.equal(byId.active.members.find(member=>member.word==="waterproof").morpheme,"water + -proof suffix");
+  assert.equal(byId.face.members.find(member=>member.word==="interface").morpheme,"inter- prefix + face root");
   assert.ok(byId.solve.members.some(member=>member.word==="resolution"));
   assert.ok(byId.depend.members.some(member=>member.word==="dependency"));
   assert.ok(byId.regulate.members.some(member=>member.word==="regulatory"));
