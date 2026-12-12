@@ -192,7 +192,8 @@
         ...(window.SWIFT_ENGLISH_U36_BATCH_12 || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_13 || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_14 || []),
-        ...(window.SWIFT_ENGLISH_U36_BATCH_15 || [])
+        ...(window.SWIFT_ENGLISH_U36_BATCH_15 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_16 || [])
       ];
     }
     if (code === "zh") {
