@@ -1,5 +1,12 @@
 const { test, expect } = require("@playwright/test");
 
+async function englishHeadwordCount(page) {
+  await expect.poll(async () => Number.parseInt((await page.locator("#count").textContent()) || "0", 10))
+    .toBeGreaterThanOrEqual(2270);
+  const text = await page.locator("#count").textContent();
+  return Number.parseInt(text || "", 10);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const dismissReleaseNotes = () => {
@@ -27,8 +34,9 @@ test.beforeEach(async ({ page }) => {
 test("English expansion loads before dictionary state and preserves headword-only search", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.locator("#count")).toHaveText("1316 words");
-  await expect(page.locator("#pageStatus")).toHaveText("Page 1 of 14");
+  const englishCount = await englishHeadwordCount(page);
+  expect(englishCount).toBeGreaterThanOrEqual(2270);
+  await expect(page.locator("#pageStatus")).toHaveText(`Page 1 of ${Math.ceil(englishCount / 100)}`);
 
   await page.locator("#search").fill("bus stop");
   await expect(page.locator("#count")).toHaveText("1 word");
@@ -38,6 +46,28 @@ test("English expansion loads before dictionary state and preserves headword-onl
   await page.locator("#search").fill("place beside a road");
   await expect(page.locator("#count")).toHaveText("0 words");
   await expect(page.locator(".word-card")).toHaveCount(0);
+});
+
+test("tranche 14 English headwords load into search and the existing detail drawer", async ({ page }) => {
+  await page.goto("/");
+  const count = await englishHeadwordCount(page);
+  expect(count).toBeGreaterThanOrEqual(2270);
+  await page.locator("#search").fill("employment");
+  await expect(page.locator("#count")).toHaveText("1 word");
+  await page.locator(".word-card .word-name").click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await expect(page.locator("#modalDefinition")).toContainText("the state of having paid work");
+});
+
+test("final tranche 15 English headwords load into search and the existing detail drawer", async ({ page }) => {
+  await page.goto("/");
+  const count = await englishHeadwordCount(page);
+  expect(count).toBeGreaterThanOrEqual(2270);
+  await page.locator("#search").fill("abacus");
+  await expect(page.locator("#count")).toHaveText("1 word");
+  await page.locator(".word-card .word-name").click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await expect(page.locator("#modalDefinition")).toContainText("counting device with movable beads");
 });
 
 test("new English entries open in the existing detail drawer", async ({ page }) => {
@@ -52,7 +82,8 @@ test("new English entries open in the existing detail drawer", async ({ page }) 
 
 test("switching to Chinese keeps the existing character-only catalogue isolated", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#count")).toHaveText("1316 words");
+  const englishCount = await englishHeadwordCount(page);
+  expect(englishCount).toBeGreaterThanOrEqual(2270);
 
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
@@ -89,11 +120,157 @@ test("English permanent lesson expansion adds three translated, practice-ready l
       })
     };
   });
-  expect(catalogue.counts).toEqual({ beginner: 8, intermediate: 6, advanced: 6 });
+  expect(catalogue.counts).toEqual({ beginner: 24, intermediate: 24, advanced: 24 });
   expect(catalogue.lessons).toEqual([
     expect.objectContaining({ id: "b-question-forms-negatives", level: "beginner", practiceCount: 5, examplesCount: 7, translationPracticeCount: 5 }),
     expect.objectContaining({ id: "i-passive-voice", level: "intermediate", practiceCount: 5, examplesCount: 6, translationPracticeCount: 5 }),
     expect.objectContaining({ id: "a-reported-speech", level: "advanced", practiceCount: 5, examplesCount: 6, translationPracticeCount: 5 })
   ]);
   expect(catalogue.lessons.every(item => item.title && item.translationTitle && item.pointsCount >= 5)).toBeTruthy();
+});
+
+test("English Daily Learning applies Malay translations when the translation language changes", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    window.SWIFT_ACTIVE_COURSE = "en";
+    window.SWIFT_ACTIVE_TRANSLATION = "en";
+    await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+    window.SWIFT_ACTIVE_TRANSLATION = "ms";
+    await window.SwiftDictionaryContentLoader.ensure("en", "dailyLearning", "ms");
+  });
+
+  const translated = await page.evaluate(() => {
+    const content = window.SWIFT_DAILY_LEARNING_CONTENT?.en;
+    return {
+      topicTitle: content?.topics?.find(item => item.id === "topic-present-perfect-01")?.titleMs,
+      applicationPrompt: content?.applications?.find(item => item.id === "application-verb-patterns-01")?.questions?.[0]?.qMs,
+      discoveryDefinition: content?.discovery?.find(item => item.id === "discovery-word-meticulous-01")?.definitionMs,
+      discoveryPart: content?.discovery?.find(item => item.id === "discovery-word-meticulous-01")?.partMs
+    };
+  });
+
+  expect(translated.topicTitle).toBe("Past simple atau present perfect?");
+  expect(translated.applicationPrompt).toContain("Pilih bentuk kata kerja yang betul");
+  expect(translated.discoveryDefinition).toContain("Sangat teliti");
+  expect(translated.discoveryPart).toBe("kata sifat");
+});
+
+test("English permanent Lessons loads Malay fields and practice support for legacy and expanded lessons", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    window.SWIFT_ACTIVE_COURSE = "en";
+    window.SWIFT_ACTIVE_TRANSLATION = "ms";
+    await window.SwiftDictionaryFeatureLoader.load("lessons");
+  });
+
+  const coverage = await page.evaluate(() => {
+    const catalogue = window.SWIFT_ENGLISH_LESSONS;
+    const records = window.SWIFT_LESSON_TRANSLATIONS_MS?.en || {};
+    const legacyPractice = window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons?.en || {};
+    const ids = ["b-question-forms-negatives", "i-passive-voice", "a-reported-speech"];
+    return {
+      lessonCount: Object.values(catalogue || {}).flat().length,
+      expanded: ids.map(id => ({
+        id,
+        title: records[id]?.title,
+        practiceCount: records[id]?.practices?.length,
+        prompt: records[id]?.practices?.[0]?.q
+      })),
+      legacyPracticeCount: legacyPractice["b-sentence"]?.length
+    };
+  });
+
+  expect(coverage.lessonCount).toBe(72);
+  expect(coverage.expanded).toEqual([
+    expect.objectContaining({ id: "b-question-forms-negatives", practiceCount: 5 }),
+    expect.objectContaining({ id: "i-passive-voice", practiceCount: 5 }),
+    expect.objectContaining({ id: "a-reported-speech", practiceCount: 5 })
+  ]);
+  expect(coverage.expanded.every(item => item.title && item.prompt)).toBeTruthy();
+  expect(coverage.legacyPracticeCount).toBeGreaterThan(0);
+});
+
+
+// U3.6: verify selected translation language in the rendered Daily Learning and
+// permanent English Lessons UI, not only in the underlying content objects.
+async function openEnglishLessonsForTranslationCheck(page) {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about = document.getElementById("swiftAboutBackdrop");
+      if (about && !about.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'}));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return { auth: { getSession: async function(){ return { data: { session: null }, error: null }; }, onAuthStateChange: function(){ return { data: { subscription: { unsubscribe: function(){} } } }; }, signOut: async function(){ return { error: null }; } } }; } };"}));
+  await page.route("https://*.supabase.co/**",route=>route.abort());
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible({timeout:10000});
+  await page.locator("#swiftMockPanel").evaluate(panel=>{panel.style.pointerEvents="none";});
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("en");
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroDismiss").click();
+  await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
+  await page.locator("#lessonsPage").evaluate(node => node.classList.remove("learning-signed-out"));
+  await expect(page.locator("#lessonLibrary")).toBeVisible();
+}
+
+test("U3.6 Daily Learning cards refresh their rendered support language between English, Chinese and Malay", async ({page}) => {
+  await openEnglishLessonsForTranslationCheck(page);
+  const topicTab = page.locator("#dailyTab-daily_topic");
+  await topicTab.click();
+  const panel = page.locator("#dailyActivityPanel");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator(".daily-activity-card").first()).toBeVisible();
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("每日主题");
+  const topicChinese = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
+  expect(/[\u3400-\u9fff]/.test(topicChinese)).toBeTruthy();
+
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Topic");
+  const topicMalay = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
+  expect(topicMalay).not.toBe(topicChinese);
+  expect(topicMalay.length).toBeGreaterThan(3);
+
+  await page.locator("#dailyTab-daily_application").click();
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
+  await expect(panel.locator(".daily-activity-card").first()).toBeVisible();
+  const applicationMalay = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("每日应用");
+  const applicationChinese = await panel.locator(".daily-activity-card").first().locator("h3").innerText();
+  expect(/[\u3400-\u9fff]/.test(applicationChinese)).toBeTruthy();
+  expect(applicationChinese).not.toBe(applicationMalay);
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
+  await expect(panel.locator(".daily-activity-card").first().locator(".daily-translation")).toHaveCount(0);
+});
+
+test("U3.6 permanent English Lessons refresh rendered lesson titles and summaries for Chinese and Malay", async ({page}) => {
+  await openEnglishLessonsForTranslationCheck(page);
+  const firstCard = page.locator("#lessonCards .lesson-card").first();
+  await expect(firstCard).toBeVisible();
+  const englishTitle = await firstCard.locator("h3").innerText();
+  const englishSummary = await firstCard.locator("p").innerText();
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect.poll(() => firstCard.locator("h3").innerText()).not.toBe(englishTitle);
+  const chineseTitle = await firstCard.locator("h3").innerText();
+  const chineseSummary = await firstCard.locator("p").innerText();
+  expect(/[\u3400-\u9fff]/.test(chineseTitle + chineseSummary)).toBeTruthy();
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect.poll(() => firstCard.locator("h3").innerText()).not.toBe(chineseTitle);
+  const malayTitle = await firstCard.locator("h3").innerText();
+  const malaySummary = await firstCard.locator("p").innerText();
+  expect(malayTitle.length).toBeGreaterThan(2);
+  expect(malaySummary.length).toBeGreaterThan(5);
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(firstCard.locator("h3")).toHaveText(englishTitle);
+  await expect(firstCard.locator("p")).toHaveText(englishSummary);
 });

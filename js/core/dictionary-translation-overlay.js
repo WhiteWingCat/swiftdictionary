@@ -21,6 +21,8 @@
         const translatedSense = record.senses?.[index];
         if (!translatedSense?.definitionMs) continue;
         sourceSense.definitionMs = translatedSense.definitionMs;
+        if (Array.isArray(translatedSense.examplesMs)) sourceSense.examplesMs = [...translatedSense.examplesMs];
+        if (translatedSense.provenance) sourceSense.translationProvenance = translatedSense.provenance;
         sourceSense.translationStatus = {
           ...(sourceSense.translationStatus || {}),
           ms: "machine_assisted_draft"
@@ -34,7 +36,7 @@
           ...(entry.translationStatus || {}),
           ms: "machine_assisted_draft"
         };
-        entry.translationProvenance = translationData().provenance || translationData().engine || "Machine-assisted draft; human review pending.";
+        entry.translationProvenance = sourceSenses[0]?.translationProvenance || translationData().provenance || translationData().engine || "Machine-assisted draft; human review pending.";
         translatedEntries++;
       }
     }

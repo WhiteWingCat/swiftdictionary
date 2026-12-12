@@ -14,7 +14,7 @@
     "Prefer common and useful vocabulary; reject weak or low-value candidates rather than padding the target."
   ],
   "summary": {
-    "candidateCount": 660,
+    "candidateCount": 790,
     "existingDuplicatesRejected": 185,
     "categoryCandidateCounts": {
       "Actions": 71,
@@ -26,11 +26,18 @@
       "People & Relationships": 69,
       "History & Culture": 38,
       "Science & Technology": 41,
-      "Emotions & Descriptions": 90
+      "Emotions & Descriptions": 90,
+      "Science & Nature": 23,
+      "Work & Society": 54,
+      "Learning & Ideas": 20,
+      "Travel & Places": 14,
+      "Technology & Systems": 7,
+      "Communication": 8,
+      "Everyday Life": 4
     },
-    "authoredCount": 506,
+    "authoredCount": 636,
     "remainingCandidateCount": 154,
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-11"
   },
   "candidates": [
     {
@@ -1124,7 +1131,7 @@
       "word": "sort",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "sound",
@@ -1154,13 +1161,13 @@
       "word": "stage",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "state",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "story",
@@ -1187,13 +1194,13 @@
       "word": "suggestion",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "system",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "task",
@@ -1211,55 +1218,55 @@
       "word": "term",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "test",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "thing",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "thought",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "time",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "tool",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "topic",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "total",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "touch",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "tradition",
@@ -1274,13 +1281,13 @@
       "word": "traffic",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "trouble",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "type",
@@ -1295,55 +1302,55 @@
       "word": "view",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "voice",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "way",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "weather",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "week",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "weight",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "whole",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "word",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "world",
       "category": "Everyday Terms",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-01"
     },
     {
       "word": "act",
@@ -1561,7 +1568,7 @@
     {
       "word": "craft",
       "priority": "core",
-      "status": "candidate",
+      "status": "u3.6-authored-batch-06",
       "categories": [
         "Activities",
         "History & Culture"
@@ -1999,7 +2006,7 @@
     {
       "word": "theatre",
       "priority": "core",
-      "status": "candidate",
+      "status": "u3.6-authored-batch-06",
       "categories": [
         "Places",
         "History & Culture"
@@ -2078,7 +2085,7 @@
       "word": "bachelor",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "boyfriend",
@@ -2204,7 +2211,7 @@
       "word": "guy",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "husband",
@@ -2222,13 +2229,13 @@
       "word": "kid",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "lady",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "leader",
@@ -2240,7 +2247,7 @@
       "word": "male",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "manager",
@@ -2294,7 +2301,7 @@
       "word": "peer",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "parent",
@@ -2312,7 +2319,7 @@
       "word": "people",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "player",
@@ -2324,24 +2331,24 @@
       "word": "police",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "officer",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "politician",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "population",
       "priority": "core",
-      "status": "candidate",
+      "status": "u3.6-authored-batch-02",
       "categories": [
         "People & Relationships",
         "History & Culture"
@@ -2369,7 +2376,7 @@
       "word": "sailor",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "scientist",
@@ -2387,13 +2394,13 @@
       "word": "sister",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "son",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "stranger",
@@ -2426,7 +2433,7 @@
       "word": "uncle",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "visitor",
@@ -2438,31 +2445,31 @@
       "word": "waiter",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "wife",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "woman",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "worker",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "youth",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "algorithm",
@@ -2720,7 +2727,7 @@
       "word": "art",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "artist",
@@ -2738,13 +2745,13 @@
       "word": "character",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "civilization",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "community",
@@ -2762,7 +2769,7 @@
       "word": "costume",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "custom",
@@ -2774,7 +2781,7 @@
       "word": "democracy",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "festival",
@@ -2786,19 +2793,19 @@
       "word": "fiction",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "folklore",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "generation",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "heritage",
@@ -2816,7 +2823,7 @@
       "word": "identity",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "language",
@@ -2846,7 +2853,7 @@
       "word": "myth",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "nation",
@@ -2858,61 +2865,61 @@
       "word": "novel",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "painting",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "poem",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "poet",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "religion",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "ritual",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "sculpture",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "symbol",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "tribe",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "war",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "animal",
@@ -2936,7 +2943,7 @@
       "word": "branch",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "breeze",
@@ -2966,7 +2973,7 @@
       "word": "creature",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "crop",
@@ -2978,7 +2985,7 @@
       "word": "daylight",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "earth",
@@ -3008,13 +3015,13 @@
       "word": "feather",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "fire",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "flower",
@@ -3026,13 +3033,13 @@
       "word": "fog",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "grass",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "habitat",
@@ -3044,13 +3051,13 @@
       "word": "harvest",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "hill",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "insect",
@@ -3074,25 +3081,25 @@
       "word": "meadow",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "metal",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "mineral",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "moon",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "mountain",
@@ -3110,7 +3117,7 @@
       "word": "organic",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "planet",
@@ -3122,7 +3129,7 @@
       "word": "plant",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "pollution",
@@ -3134,19 +3141,19 @@
       "word": "pond",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "rain",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "rainbow",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "recycle",
@@ -3158,13 +3165,13 @@
       "word": "rock",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "root",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "season",
@@ -3194,13 +3201,13 @@
       "word": "solar",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "spring",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "star",
@@ -3212,7 +3219,7 @@
       "word": "stone",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "storm",
@@ -3224,31 +3231,31 @@
       "word": "stream",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "summer",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-03"
     },
     {
       "word": "sunrise",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "sunset",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "thunder",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "tree",
@@ -3266,37 +3273,37 @@
       "word": "vegetation",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "volcano",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "water",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "wind",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "winter",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "wood",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-07"
     },
     {
       "word": "academy",
@@ -3320,7 +3327,7 @@
       "word": "blackboard",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "chapter",
@@ -3338,7 +3345,7 @@
       "word": "coach",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "curriculum",
@@ -3416,7 +3423,7 @@
       "word": "mark",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "mathematics",
@@ -3446,7 +3453,7 @@
       "word": "pen",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "pencil",
@@ -3458,13 +3465,13 @@
       "word": "presentation",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "principal",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "pupil",
@@ -3524,13 +3531,13 @@
       "word": "able",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "absent",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "afraid",
@@ -3572,7 +3579,7 @@
       "word": "bad",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "beautiful",
@@ -3632,7 +3639,7 @@
       "word": "dark",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "delighted",
@@ -3752,25 +3759,25 @@
       "word": "good",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "great",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "happy",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "hard",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "healthy",
@@ -3788,7 +3795,7 @@
       "word": "hot",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "hungry",
@@ -3830,7 +3837,7 @@
       "word": "mad",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "nice",
@@ -3842,223 +3849,1003 @@
       "word": "noisy",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "normal",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "odd",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "perfect",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "pleasant",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "poor",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "popular",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "quiet",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "ready",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "real",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "rich",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "rude",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "sad",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "safe",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "scared",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-04"
     },
     {
       "word": "shy",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-07"
     },
     {
       "word": "smart",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-07"
     },
     {
       "word": "soft",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-07"
     },
     {
       "word": "special",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "strange",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "strong",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "stupid",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "sweet",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "tall",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "terrible",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "thirsty",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "tired",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "tough",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "ugly",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "unhappy",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "unique",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "warm",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "weak",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "weird",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "wise",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "worried",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "young",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
+    },
+    {
+      "word": "acclimatisation",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "acclimatization",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "accreditation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "acquisition",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adaptation",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adherence",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adjustment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "adoption",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "advocacy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aeration",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "airfare",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aircraft",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "airfield",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aisle",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "alliance",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "allotment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "amendment",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "amplification",
+      "category": "Technology & Systems",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "analyst",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "anatomy",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "anecdote",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "anomaly",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "antibiotic",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "antibody",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "antiseptic",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "apprenticeship",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "arbitration",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "archive",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "assembly",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "assessment",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "attendee",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "audience",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "audit",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "auditor",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "autobiography",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "automation",
+      "category": "Technology & Systems",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "autonomy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "aviation",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "backpack",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "baggage",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "baseline",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "beverage",
+      "category": "Everyday Life",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "biography",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "blueprint",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "boiler",
+      "category": "Technology & Systems",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "booking",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "botanical",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "breakthrough",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "brochure",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "calibration",
+      "category": "Technology & Systems",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "campaign",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "carbohydrate",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "caretaker",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "catalogue",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "catalog",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "census",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "certificate",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "charity",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "circulation",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "citizenship",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "civilian",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "clearance",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "clerk",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "coalition",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "coastal",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "collateral",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "commute",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "commuter",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "compensation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "compliance",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "complication",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "component",
+      "category": "Technology & Systems",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "composition",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "computation",
+      "category": "Technology & Systems",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "concession",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "conservation",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consent",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consultant",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consultation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "consumption",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "contamination",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "contributor",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "convenience",
+      "category": "Everyday Life",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "conveyance",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "corporation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "correspondence",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "council",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "coverage",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "credential",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "criticism",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "currency",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "custody",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "debris",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "declaration",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "deduction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "deficit",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "delegation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "demonstration",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "departure",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "deposit",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "destruction",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "detention",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "diagnosis",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disability",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disaster",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disclosure",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "discount",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "disposal",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "distinction",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "donation",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "duration",
+      "category": "Everyday Life",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "economy",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "editorial",
+      "category": "Communication",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "electricity",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "eligibility",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "embassy",
+      "category": "Travel & Places",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "emission",
+      "category": "Science & Nature",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "enclosure",
+      "category": "Everyday Life",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "endorsement",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "enrolment",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "enrollment",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "entitlement",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "entrepreneur",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "equipment",
+      "category": "Technology & Systems",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "equivalent",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "estate",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "exemption",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "exhibition",
+      "category": "Learning & Ideas",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "expansion",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
+    },
+    {
+      "word": "expense",
+      "category": "Work & Society",
+      "priority": "core",
+      "status": "u3.6-authored-batch-13"
     }
   ]
 }

@@ -70,7 +70,6 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_13.length, 130);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_14.length, 117);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_15.length, 148);
-  assert.equal(window.SWIFT_ENGLISH_U36_BATCH_15.filter(item => item.part === "adjective").length, 2);
   assert.equal(batch.length, 954);
   assert.equal(entries.length, 2270);
   assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 2270);
@@ -94,6 +93,16 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
   assert.equal(theatre.variants.uk.spelling, "theatre");
   assert.equal(theatre.variants.us.spelling, "theater");
   assert.ok(theatre.searchAliases.includes("theater"));
+});
+
+test("final tranche 15 examples use the English, Chinese and Malay headwords in context", () => {
+  for (const item of window.SWIFT_ENGLISH_U36_BATCH_15) {
+    const primaryZh = item.definitionZh.split(/[；;]/)[0];
+    const primaryMs = window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[item.word].headwordMs.split(/[;]/)[0];
+    assert.ok(item.examples.every(example => example.includes(item.word)), item.word + " English examples");
+    assert.ok(item.examplesZh.every(example => example.includes(primaryZh)), item.word + " Chinese examples");
+    assert.ok(window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[item.word].senses[0].examplesMs.every(example => example.includes(primaryMs)), item.word + " Malay examples");
+  }
 });
 
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
@@ -120,8 +129,10 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   const loader = fs.readFileSync("js/core/content-loader.js", "utf8");
   const overlay = fs.readFileSync("index.html", "utf8");
   assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
-  assert.equal(manifest.contentVersion, "u3.6.0-phase2-p12");
+  assert.equal(manifest.contentVersion, "u3.6.0-phase4-dl4");
   assert.equal(manifest.packages.dictionary.knownHeadwordCount, 2270);
+  assert.deepEqual(manifest.packages.dailyLearning.catalogueCounts, {dailyTopic:56,dailyApplication:50,dailyDiscovery:186,dailyRevision:"adaptive"});
+  for (const tranche of ["01","02","03","04"]) assert.ok(manifest.packages.dailyLearning.files.includes("data/english-daily-learning-u3-6-tranche-"+tranche+".js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-01.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-02.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-03.js"));

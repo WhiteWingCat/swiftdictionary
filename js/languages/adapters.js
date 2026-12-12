@@ -12,7 +12,7 @@
   const english = {
     locale:"en", script:"Latn", gridMode:"word", pronunciationLabel:"IPA", morphology:"english", flashcardModes:["word","definition","mixed","sentence"], flashcardCardSets:["all","common","nouns","verbs","adjectives","adverbs","phrases","terms"],
     normaliseSearch(value) { return normalise(value).toLocaleLowerCase("en").replace(/\s+/g," "); },
-    searchFields(entry) { return [entry?.word]; },
+    searchFields(entry) { return [...new Set([entry?.word, ...(Array.isArray(entry?.searchAliases) ? entry.searchAliases : []), entry?.variants?.uk?.spelling, entry?.variants?.us?.spelling].filter(Boolean))]; },
     matchesSearch(entry, query) { const q=this.normaliseSearch(query); return !q || this.searchFields(entry).some(value=>this.normaliseSearch(value).includes(q)); },
     matchesGridEntry(entry) { return Boolean(entry && typeof entry.word === "string" && entry.word.trim()); },
     sort(a,b) { return String(a?.word||"").localeCompare(String(b?.word||""),"en"); },

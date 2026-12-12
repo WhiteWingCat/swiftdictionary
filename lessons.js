@@ -57,8 +57,8 @@
     };
 function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
 function lessonField(x,key){
-  const ms=translationLanguage==="ms"?lessonMsRecord(x):null;
-  if(isChineseCourse()&&ms&&ms[key]!==undefined)return ms[key];
+  const ms=translationLanguage==="ms"&&!isMalayCourse()?lessonMsRecord(x):null;
+  if(ms&&ms[key]!==undefined)return ms[key];
   if(isChineseCourse())return x[key];
   const z=translationLanguage==="zh"?lessonZh[x.id]:null;
   return z&&z[key]!==undefined?z[key]:x[key];
@@ -72,7 +72,7 @@ function lessonPractice(x){
   const support=translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
     ?lessonZh[x.id]?.practices
     :translationLanguage==="ms"&&!isMalayCourse()
-      ?lessonMsPractice()[isChineseCourse()?"zh":"en"]?.[x.id]
+      ?(lessonMsRecord(x)?.practices||lessonMsPractice()[isChineseCourse()?"zh":"en"]?.[x.id])
       :null;
   const orders=ls.practiceOptionOrders?.[x.id];
   const practiceValue=(source,translated)=>{

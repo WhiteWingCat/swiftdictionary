@@ -338,6 +338,31 @@
       topicId:"daily-discovery-vocabulary",difficulty:"intermediate"
     }))
   ];
+
+  function applyEnglishDailyLearningMalayTranslations() {
+    const translations=window.SWIFT_ENGLISH_DAILY_LEARNING_MS_TRANSLATIONS||{};
+    for(const item of dailyTopics) {
+      const support=translations.topics?.[item.id];
+      if(support) Object.assign(item,support);
+    }
+    for(const item of dailyApplications) {
+      const support=translations.applications?.[item.id];
+      if(!support) continue;
+      if(support.titleMs) item.titleMs=support.titleMs;
+      (support.questions||[]).forEach((translated,index)=>{
+        const question=item.questions?.[index];
+        if(!question) return;
+        if(translated.qMs) question.qMs=translated.qMs;
+        if(translated.explanationMs) question.explanationMs=translated.explanationMs;
+      });
+    }
+    for(const item of dailyDiscoveryVocabulary) {
+      const support=translations.discovery?.[item.id];
+      if(support) Object.assign(item,support);
+    }
+  }
+  window.applySwiftEnglishDailyLearningMalayTranslations=applyEnglishDailyLearningMalayTranslations;
+  applyEnglishDailyLearningMalayTranslations();
   const DAILY_DISCOVERY_SCHEDULE_VERSION = 1;
   const DAILY_DISCOVERY_SCHEDULE_EPOCH = "2026-11-15";
   const DAILY_DISCOVERY_SCHEDULE_POOL_SIZE = 93;
@@ -564,6 +589,18 @@
       :translationLanguage==="zh"?(item.titleZh||dailyChineseTitles[item.id]||item.title)
       :(isChineseLearningCourse()&&item.titleEn?item.titleEn:item.title);
     return dailyLocalizedText(candidate,translationLanguage,primary);
+  }
+
+  function dailyDiscoveryPartLabel(item,language=translationLanguage) {
+    if(language==="ms") {
+      const labels={adjective:"kata sifat",verb:"kata kerja",noun:"kata nama",adverb:"kata keterangan",preposition:"kata sendi nama",conjunction:"kata hubung",pronoun:"kata ganti nama",determiner:"kata penentu",interjection:"kata seru"};
+      return item.partMs||labels[item.part]||"golongan kata";
+    }
+    if(language==="zh") {
+      const labels={adjective:"形容词",verb:"动词",noun:"名词",adverb:"副词",preposition:"介词",conjunction:"连词",pronoun:"代词",determiner:"限定词",interjection:"感叹词"};
+      return item.partZh||labels[item.part]||"词汇";
+    }
+    return item.partEn||item.part||"";
   }
   function selectedTranslation(item) {
     const candidate=translationLanguage==="ms"?(item.bodyMs||item.ms||item.body)
@@ -1040,11 +1077,13 @@
       const disabled = !!disabledReason || (exhausted && !alreadyCompleted);
       const indexAttribute = discoveryIndex === null ? "" : ' data-discovery-index="' + discoveryIndex + '"';
       const heading = type === "daily_discovery" ? dailyLocalizedText(content.word||content.title,snapshot.learningLanguage,content.id||"") : dailyTitle(content);
-      const subheading = type === "daily_discovery" ? '<p class="muted-note">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + " · " + esc(dailyLocalizedText(content.part,snapshot.learningLanguage,"")) + "</p>" : "";
+      const discoveryPart = dailyDiscoveryPartLabel(content,translationLanguage);
+      const subheading = type === "daily_discovery" ? '<p class="muted-note">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + " · " + esc(dailyLocalizedText(discoveryPart,translationLanguage,"")) + "</p>" : "";
       const reasonText=dailyLocalizedText(content.body,snapshot.learningLanguage,"");
       const reason = type === "daily_revision" ? '<p class="daily-activity-meta"><span class="daily-activity-tag">' + esc(translationLanguage === "zh" ? "根据你的学习记录选择" : reasonText) + "</span></p>" : "";
       const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,meta.description);
-      const discoverySupport=dailyDisplaySupport(content.definitionMs||content.definition,discoveryDefinition);
+      const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
+      const discoverySupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
       const primaryPreview=dailyLocalizedText(content.body||content.description,snapshot.learningLanguage,"");
       const preview = type === "daily_discovery" ? '<p class="daily-card-preview">' + esc(discoveryDefinition) + "</p>" + (discoverySupport ? '<p class="daily-translation-line daily-card-translation">' + esc(discoverySupport) + "</p>" : "") : '<p class="daily-card-preview">' + esc(primaryPreview) + "</p>" + selectedTranslation(content);
       return '<article class="daily-activity-card" data-activity-card="' + type + '"' + (discoveryIndex === null ? "" : ' data-discovery-card="' + (discoveryIndex+1) + '"') + ">"
@@ -1266,12 +1305,15 @@
       const examples = [content.example,...(content.examples || [])].map(value=>dailyLocalizedText(value,snapshot.learningLanguage,"")).filter(Boolean);
       const discoveryWord=dailyLocalizedText(content.word||content.title,snapshot.learningLanguage,content.id||"");
       const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,"");
+      const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
+      const discoveryDefinitionSupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
       const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
+      const discoveryPart=dailyDiscoveryPartLabel(content,translationLanguage);
       const discoveryTip=dailyLocalizedText(translationLanguage==="zh"&&content.tipZh?content.tipZh:translationLanguage==="ms"&&content.tipMs?content.tipMs:content.tip,snapshot.learningLanguage,"");
-      html = '<div class="modal-head"><div><h2 class="modal-word">' + esc(discoveryWord) + '</h2><div class="modal-pronunciation">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + '</div><span class="part">' + esc(dailyUi(dailyLocalizedText(content.part,snapshot.learningLanguage,"Vocabulary"),dailyLocalizedText(content.partZh,"zh","词汇"))) + '</span></div>' + closeButton + '</div>'
+      html = '<div class="modal-head"><div><h2 class="modal-word">' + esc(discoveryWord) + '</h2><div class="modal-pronunciation">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + '</div><span class="part">' + esc(discoveryPart||dailyUi("Vocabulary","词汇")) + '</span></div>' + closeButton + '</div>'
         + '<div class="modal-content">'
-        + '<section class="detail-section"><h3>' + esc(dailyUi("Definition","释义")) + '</h3><p class="definition">' + esc(discoveryDefinition) + '</p>' + (discoveryExampleSupport ? '<p class="daily-translation-line">' + esc(discoveryExampleSupport) + '</p>' : '') + '</section>'
-        + '<section class="detail-section"><h3>' + esc(dailyUi("Examples","例句")) + '</h3><ul class="example-list">' + examples.map(example=>'<li>' + esc(example) + '</li>').join("") + '</ul></section>'
+        + '<section class="detail-section"><h3>' + esc(dailyUi("Definition","释义")) + '</h3><p class="definition">' + esc(discoveryDefinition) + '</p>' + (discoveryDefinitionSupport ? '<p class="daily-translation-line">' + esc(discoveryDefinitionSupport) + '</p>' : '') + '</section>'
+        + '<section class="detail-section"><h3>' + esc(dailyUi("Examples","例句")) + '</h3><ul class="example-list">' + examples.map(example=>'<li>' + esc(example) + '</li>').join("") + '</ul>' + (discoveryExampleSupport ? '<p class="daily-translation-line">' + esc(discoveryExampleSupport) + '</p>' : '') + '</section>'
         + (discoveryTip ? '<section class="detail-section"><h3>' + esc(dailyUi("Usage note","用法提示")) + '</h3><p class="tip">' + esc(discoveryTip) + '</p></section>' : "")
         + '<p class="daily-discovery-frequency-note">' + esc(dailyUi("A less-common word to recognise and understand. Frequency classification is curated, not a live conversational-corpus ranking.","认识并理解一个较少见的词汇。目前词频分类由编辑整理，并非实时口语语料库排名。")) + '</p>'
         + '<p class="muted-note">' + esc(completed ? dailyUi("Completed · replay is free","已完成 · 可免费重温") : dailyUi("In progress · no allowance used until completion","进行中 · 完成后才会扣除次数")) + '</p>';
@@ -1293,6 +1335,9 @@
         html += '<section class="daily-reader-example daily-examples-box"><strong>' + esc(dailyUi("Examples","例句")) + '</strong><ul>' + examples.map(example=>'<li>' + esc(example) + '</li>').join("") + '</ul>';
         if (isChineseLearningCourse() && content.examplePinyin) html += '<p class="daily-pinyin-line">' + esc(content.examplePinyin) + '</p>';
         if (isChineseLearningCourse() && translationLanguage === "en" && content.exampleEn) html += '<p class="daily-translation-line">' + esc(content.exampleEn) + '</p>';
+        const topicExampleTranslation=dailyLocalizedText(translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
+        const topicExampleSupport=dailyDisplaySupport(topicExampleTranslation,examples.join(" / "));
+        if(activityType==="daily_topic"&&topicExampleSupport) html += '<p class="daily-translation-line">' + esc(topicExampleSupport) + '</p>';
         html += '</section>';
       }
       const tipText=dailyLocalizedText(translationLanguage==="ms"?(content.tipMs||content.tip):translationLanguage==="zh"?(content.tipZh||content.tip):(content.tipEn||content.tip),translationLanguage,"");
