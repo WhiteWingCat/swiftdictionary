@@ -23,6 +23,15 @@ test("U3.6 English phrase pack is complete, distinct and remains draft-only",()=
  }
 });
 
+test("U3.6 phrase drafts do not duplicate the existing curated phrase bank",()=>{
+ const runtime=fs.readFileSync("flashcards.js","utf8");
+ const start=runtime.indexOf("const curatedEnglishPhrases = [");
+ const end=runtime.indexOf("\\n  ];",start);
+ const existing=new Set([...runtime.slice(start,end).matchAll(/word:\\s*"([^"]+)"/g)].map(match=>match[1].normalize("NFKC").trim().toLowerCase()));
+ const pack=JSON.parse(fs.readFileSync("content/flashcards/english-phrases-u3-6.draft.json","utf8"));
+ for(const phrase of pack.phrases)assert.equal(existing.has(phrase.word.normalize("NFKC").trim().toLowerCase()),false,phrase.word+" duplicates the curated bank");
+});
+
 test("U3.6 phrase drafts are not inserted into the live Flashcards runtime",()=>{
  const runtime=fs.readFileSync("flashcards.js","utf8");
  const pack=JSON.parse(fs.readFileSync("content/flashcards/english-phrases-u3-6.draft.json","utf8"));

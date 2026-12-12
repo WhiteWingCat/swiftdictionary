@@ -23,6 +23,10 @@ for(const file of optionalTranches){
 }
 const normalise=value=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase("en");
 const dictionaryWords=new Set(dictionary.map(item=>normalise(item.word)));
+const runtimeSource=read("flashcards.js");
+const curatedStart=runtimeSource.indexOf("const curatedEnglishPhrases = [");
+const curatedEnd=runtimeSource.indexOf("\\n  ];",curatedStart);
+const curatedWords=new Set([...runtimeSource.slice(curatedStart,curatedEnd).matchAll(/word:\\s*"([^"]+)"/g)].map(match=>normalise(match[1])));
 const pack=JSON.parse(read("content/flashcards/english-phrases-u3-6.draft.json"));
 const errors=[];
 if(pack.schema_version!==1||pack.status!=="draft")errors.push("Pack must remain schema v1 / draft.");
@@ -42,6 +46,7 @@ for(const [index,item] of phrases.entries()){
   if(ids.has(id))errors.push(at+" duplicates id "+id);ids.add(id);
   if(words.has(word))errors.push(at+" duplicates phrase "+word);words.add(word);
   if(dictionaryWords.has(word))errors.push(at+" duplicates an English dictionary headword: "+item.word);
+  if(curatedWords.has(word))errors.push(at+" duplicates an existing curated English phrase: "+item.word);
   if(item.source_kind!=="swift_dictionary_original"||item.authoring_method!=="ai_assisted")errors.push(at+" must retain original/AI-assisted provenance.");
   if(item.review?.status!=="pending"||item.review?.reviewer_id!==null||item.review?.reviewed_at!==null)errors.push(at+" must remain pending human review.");
   if(item.malay_sentence_recall?.eligible!==false||item.malay_sentence_recall?.example_status!=="pending_human_review")errors.push(at+" must remain excluded from Malay Sentence Recall.");
