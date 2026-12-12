@@ -2537,6 +2537,1196 @@
       "explanation_translation": "主题栏概括电子邮件的主要目的。",
       "learning_objective_id": "u37-formal-email-structure",
       "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k049",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-register-and-audience",
+      "topic_id": "ms-topic-register-and-audience",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah faktor utama yang perlu dipertimbangkan ketika memilih laras bahasa?",
+      "prompt_translation": "选择语言语体时，最主要应考虑什么因素？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tujuan, khalayak dan hubungan penulis dengan pembaca",
+          "translation_text": "目的、受众以及作者与读者之间的关系"
+        },
+        {
+          "id": "b",
+          "learning_text": "Panjang nama penulis sahaja",
+          "translation_text": "仅作者姓名的长度"
+        },
+        {
+          "id": "c",
+          "learning_text": "Warna kertas yang digunakan",
+          "translation_text": "所用纸张的颜色"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan gambar tanpa mengira tujuan",
+          "translation_text": "不考虑目的的图片数量"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Laras bahasa perlu sepadan dengan tujuan komunikasi, khalayak dan hubungan antara pihak.",
+      "explanation_translation": "语体应符合沟通目的、受众以及沟通双方的关系。",
+      "learning_objective_id": "u37-register-audience-fit",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k050",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-register-and-audience",
+      "topic_id": "ms-topic-register-and-audience",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ciri manakah paling sesuai untuk laporan rasmi?",
+      "prompt_translation": "哪项特点最适合正式报告？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Istilah tepat, nada neutral dan struktur tersusun",
+          "translation_text": "术语准确、语气中立、结构有序"
+        },
+        {
+          "id": "b",
+          "learning_text": "Singkatan sembang dan ejekan",
+          "translation_text": "聊天缩写和嘲讽"
+        },
+        {
+          "id": "c",
+          "learning_text": "Arahan kabur dan bahasa terlalu santai",
+          "translation_text": "含糊指示和过于随意的语言"
+        },
+        {
+          "id": "d",
+          "learning_text": "Cerita peribadi yang tidak berkaitan",
+          "translation_text": "无关的个人故事"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Laporan rasmi memerlukan bahasa yang tepat, neutral dan tersusun.",
+      "explanation_translation": "正式报告需要准确、中立且有条理的语言。",
+      "learning_objective_id": "u37-formal-informal-features",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k051",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-editing-and-error-correction",
+      "topic_id": "ms-topic-editing-and-error-correction",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah perkara yang wajar disemak terlebih dahulu dalam penyuntingan menyeluruh?",
+      "prompt_translation": "进行全面编辑时，首先应检查什么？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tujuan, kelengkapan isi dan susunan hujah",
+          "translation_text": "目的、内容完整性和论证结构"
+        },
+        {
+          "id": "b",
+          "learning_text": "Warna setiap tanda baca",
+          "translation_text": "每个标点符号的颜色"
+        },
+        {
+          "id": "c",
+          "learning_text": "Jenis fon tanpa membaca kandungan",
+          "translation_text": "不阅读内容，只检查字体"
+        },
+        {
+          "id": "d",
+          "learning_text": "Jumlah ruang kosong pada halaman sahaja",
+          "translation_text": "仅页面空白区域的数量"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Penyuntingan menyeluruh bermula dengan tujuan, kelengkapan dan struktur sebelum pembetulan kecil.",
+      "explanation_translation": "全面编辑应先检查目的、完整性和结构，再处理细节错误。",
+      "learning_objective_id": "u37-editing-content-first",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k052",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-editing-and-error-correction",
+      "topic_id": "ms-topic-editing-and-error-correction",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah masalah utama dalam ayat “Mereka memberitahu guru bahawa dia lewat” jika rujukan “dia” tidak jelas?",
+      "prompt_translation": "如果“他们告诉老师他迟到了”中的“他”指代不清，主要问题是什么？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Rujukan kata ganti nama yang kabur",
+          "translation_text": "代词指代不清"
+        },
+        {
+          "id": "b",
+          "learning_text": "Penggunaan unit ukuran",
+          "translation_text": "计量单位的使用"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kesalahan penjodoh bilangan",
+          "translation_text": "量词错误"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ketiadaan kata hubung masa",
+          "translation_text": "缺少时间连词"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Kata ganti nama perlu mempunyai rujukan yang jelas supaya pembaca tahu siapa yang dimaksudkan.",
+      "explanation_translation": "代词必须有明确的指代对象，让读者知道所指的是谁。",
+      "learning_objective_id": "u37-editing-language-level",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k053",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-proposal-and-persuasive-writing",
+      "topic_id": "ms-topic-proposal-and-persuasive-writing",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah fungsi pernyataan masalah dalam sesuatu cadangan?",
+      "prompt_translation": "提案中的问题陈述有什么作用？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Menjelaskan isu dan skop yang hendak ditangani",
+          "translation_text": "说明要处理的问题及其范围"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menyenaraikan semua nama tanpa konteks",
+          "translation_text": "不加背景地列出所有姓名"
+        },
+        {
+          "id": "c",
+          "learning_text": "Menggantikan semua bukti dengan slogan",
+          "translation_text": "用口号取代所有证据"
+        },
+        {
+          "id": "d",
+          "learning_text": "Menyatakan keputusan sebelum isu dikenal pasti",
+          "translation_text": "在确定问题前先宣布决定"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Pernyataan masalah menetapkan isu dan skop supaya cadangan mempunyai fokus yang jelas.",
+      "explanation_translation": "问题陈述界定问题及范围，让提案有明确重点。",
+      "learning_objective_id": "u37-proposal-problem-statement",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k054",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-proposal-and-persuasive-writing",
+      "topic_id": "ms-topic-proposal-and-persuasive-writing",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Cadangan manakah paling meyakinkan?",
+      "prompt_translation": "哪项提案最有说服力？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Cadangan dengan bukti, sasaran boleh ukur dan langkah yang boleh dilaksanakan",
+          "translation_text": "有证据、可衡量目标和可行步骤的提案"
+        },
+        {
+          "id": "b",
+          "learning_text": "Cadangan yang hanya menyatakan harapan",
+          "translation_text": "只表达愿望的提案"
+        },
+        {
+          "id": "c",
+          "learning_text": "Cadangan tanpa mengenal pasti masalah",
+          "translation_text": "没有指出问题的提案"
+        },
+        {
+          "id": "d",
+          "learning_text": "Cadangan yang bergantung pada andaian tanpa sokongan",
+          "translation_text": "依赖无依据假设的提案"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Cadangan yang kukuh menghubungkan masalah dengan bukti, sasaran dan tindakan yang boleh dilaksanakan.",
+      "explanation_translation": "有力的提案会把问题与证据、目标和可行行动联系起来。",
+      "learning_objective_id": "u37-proposal-evidence-measures",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k055",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-data-and-statistical-language",
+      "topic_id": "ms-topic-data-and-statistical-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “separuh daripada responden” dalam laporan tinjauan?",
+      "prompt_translation": "调查报告中的“半数受访者”是什么意思？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kira-kira 50 peratus daripada semua responden",
+          "translation_text": "全部受访者中约有百分之五十"
+        },
+        {
+          "id": "b",
+          "learning_text": "Semua responden tanpa pengecualian",
+          "translation_text": "所有受访者，无一例外"
+        },
+        {
+          "id": "c",
+          "learning_text": "Hanya seorang responden",
+          "translation_text": "只有一名受访者"
+        },
+        {
+          "id": "d",
+          "learning_text": "Dua kali jumlah responden",
+          "translation_text": "受访者人数的两倍"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Separuh” merujuk kepada satu daripada dua bahagian yang sama, iaitu 50 peratus.",
+      "explanation_translation": "“separuh”表示两个相等部分之一，即百分之五十。",
+      "learning_objective_id": "u37-quantitative-terms",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k056",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-data-and-statistical-language",
+      "topic_id": "ms-topic-data-and-statistical-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Maklumat tambahan manakah penting apabila melaporkan peratusan?",
+      "prompt_translation": "报告百分比时，哪项补充信息很重要？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kumpulan yang diukur dan tempoh pengumpulan data",
+          "translation_text": "被测群体和数据收集时段"
+        },
+        {
+          "id": "b",
+          "learning_text": "Nama warna carta sahaja",
+          "translation_text": "仅图表颜色名称"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pendapat penulis tanpa sumber",
+          "translation_text": "作者没有来源支持的意见"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan tajuk dalam dokumen",
+          "translation_text": "文件中的标题数量"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Peratusan perlu ditafsir bersama kumpulan, saiz sampel dan tempoh yang diukur.",
+      "explanation_translation": "解读百分比时，应同时考虑群体、样本量和测量时段。",
+      "learning_objective_id": "u37-data-context-limits",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k057",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-policy-and-formal-correspondence",
+      "topic_id": "ms-topic-policy-and-formal-correspondence",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah ciri utama komunikasi dasar yang berkesan?",
+      "prompt_translation": "有效政策沟通的主要特点是什么？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tujuan dan konteks dinyatakan dengan jelas",
+          "translation_text": "清楚说明目的和背景"
+        },
+        {
+          "id": "b",
+          "learning_text": "Keputusan disembunyikan daripada pembaca",
+          "translation_text": "向读者隐瞒决定"
+        },
+        {
+          "id": "c",
+          "learning_text": "Istilah berubah-ubah tanpa takrif",
+          "translation_text": "术语不断变化且没有定义"
+        },
+        {
+          "id": "d",
+          "learning_text": "Maklumat penting diletakkan tanpa susunan",
+          "translation_text": "重要信息排列杂乱"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Komunikasi dasar perlu menerangkan tujuan dan konteks supaya tindakan dapat difahami.",
+      "explanation_translation": "政策沟通应说明目的和背景，让读者理解所需采取的行动。",
+      "learning_objective_id": "u37-formal-purpose-context",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k058",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-policy-and-formal-correspondence",
+      "topic_id": "ms-topic-policy-and-formal-correspondence",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah memberikan arahan tindakan yang paling jelas?",
+      "prompt_translation": "哪句话提供了最清楚的行动指示？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Hantar borang yang lengkap kepada Unit Pentadbiran sebelum 15 Januari.",
+          "translation_text": "请于1月15日前将填写完整的表格提交给行政组。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Uruskan perkara itu apabila sesuai.",
+          "translation_text": "适当时处理此事。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sila buat sesuatu dengan segera.",
+          "translation_text": "请尽快做点什么。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tindakan akan diambil kemudian.",
+          "translation_text": "之后会采取行动。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Arahan yang jelas menyatakan tindakan, pihak yang bertanggungjawab dan tarikh akhir.",
+      "explanation_translation": "清楚的指示会说明行动、负责单位和截止日期。",
+      "learning_objective_id": "u37-action-deadline-clarity",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k059",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ethical-and-inclusive-language",
+      "topic_id": "ms-topic-ethical-and-inclusive-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah paling menghormati individu yang memerlukan kemudahan akses?",
+      "prompt_translation": "哪种表达最尊重需要无障碍便利措施的人？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Individu yang memerlukan kemudahan akses",
+          "translation_text": "需要无障碍便利措施的人士"
+        },
+        {
+          "id": "b",
+          "learning_text": "Orang yang menyusahkan semua pihak",
+          "translation_text": "给所有人添麻烦的人"
+        },
+        {
+          "id": "c",
+          "learning_text": "Golongan yang tidak normal",
+          "translation_text": "不正常的人"
+        },
+        {
+          "id": "d",
+          "learning_text": "Mereka yang tidak boleh menyertai apa-apa",
+          "translation_text": "什么都不能参与的人"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Ungkapan yang inklusif menerangkan keperluan secara khusus tanpa merendahkan individu.",
+      "explanation_translation": "包容性表达会具体说明需求，而不会贬低个人。",
+      "learning_objective_id": "u37-inclusive-language",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k060",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ethical-and-inclusive-language",
+      "topic_id": "ms-topic-ethical-and-inclusive-language",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah masalah dengan dakwaan “Semua pekerja muda tidak bertanggungjawab”?",
+      "prompt_translation": "“所有年轻员工都不负责任”这一说法有什么问题？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Generalisasi stereotaip tanpa bukti yang mencukupi",
+          "translation_text": "缺乏充分证据的刻板概括"
+        },
+        {
+          "id": "b",
+          "learning_text": "Takrif istilah yang terlalu tepat",
+          "translation_text": "过于精确的术语定义"
+        },
+        {
+          "id": "c",
+          "learning_text": "Penerangan tentang satu kes khusus",
+          "translation_text": "对单一具体案例的描述"
+        },
+        {
+          "id": "d",
+          "learning_text": "Petikan langsung yang lengkap",
+          "translation_text": "完整的直接引语"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Dakwaan itu mengaitkan sifat negatif kepada seluruh kumpulan tanpa bukti yang mencukupi.",
+      "explanation_translation": "该说法在缺乏充分证据的情况下，把负面特征归于整个群体。",
+      "learning_objective_id": "u37-avoid-stereotyping",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k061",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-nuance-and-stance",
+      "topic_id": "ms-topic-nuance-and-stance",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah fungsi perkataan “mungkin” dalam penulisan analitis?",
+      "prompt_translation": "在分析性写作中，“mungkin”有什么作用？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mengehadkan tahap kepastian sesuatu dakwaan",
+          "translation_text": "限定某项主张的确定程度"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menjadikan dakwaan sebagai fakta mutlak",
+          "translation_text": "把主张变成绝对事实"
+        },
+        {
+          "id": "c",
+          "learning_text": "Menghapuskan keperluan bukti",
+          "translation_text": "消除对证据的需求"
+        },
+        {
+          "id": "d",
+          "learning_text": "Menunjukkan masa lampau sahaja",
+          "translation_text": "只表示过去时间"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Mungkin” ialah penanda ketidakpastian atau kemungkinan, bukan kepastian mutlak.",
+      "explanation_translation": "“mungkin”表示不确定性或可能性，而非绝对确定。",
+      "learning_objective_id": "u37-certainty-hedging",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k062",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-nuance-and-stance",
+      "topic_id": "ms-topic-nuance-and-stance",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan manakah paling jelas menunjukkan penilaian penulis?",
+      "prompt_translation": "哪个词语最明显地表达作者的评价？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Membimbangkan",
+          "translation_text": "令人担忧的"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pada",
+          "translation_text": "在"
+        },
+        {
+          "id": "c",
+          "learning_text": "Serta",
+          "translation_text": "以及"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ketika",
+          "translation_text": "当……时"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "“Membimbangkan” membawa penilaian bahawa sesuatu keadaan menimbulkan kebimbangan.",
+      "explanation_translation": "“membimbangkan”表达作者认为某种情况令人担忧。",
+      "learning_objective_id": "u37-evaluative-language",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k063",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-compare-and-synthesise-sources",
+      "topic_id": "ms-topic-compare-and-synthesise-sources",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah perkara yang patut dibandingkan apabila dua kajian memberikan dapatan berbeza?",
+      "prompt_translation": "两项研究得出不同结果时，应该比较什么？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sampel, kaedah, tempoh dan definisi",
+          "translation_text": "样本、方法、时段和定义"
+        },
+        {
+          "id": "b",
+          "learning_text": "Warna kulit buku laporan",
+          "translation_text": "报告封面的颜色"
+        },
+        {
+          "id": "c",
+          "learning_text": "Nama pertama penulis sahaja",
+          "translation_text": "仅作者的名字"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan halaman tanpa membaca kajian",
+          "translation_text": "不阅读研究内容，只比较页数"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Perbezaan kaedah, sampel dan definisi boleh menjelaskan mengapa dapatan tidak sama.",
+      "explanation_translation": "方法、样本和定义的差异可能解释研究结果为何不同。",
+      "learning_objective_id": "u37-source-comparison",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k064",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-compare-and-synthesise-sources",
+      "topic_id": "ms-topic-compare-and-synthesise-sources",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud mensintesis beberapa sumber?",
+      "prompt_translation": "综合多个来源是什么意思？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Menggabungkan persamaan dan perbezaan untuk membina kesimpulan berasaskan bukti",
+          "translation_text": "综合共同点和差异，形成有证据支持的结论"
+        },
+        {
+          "id": "b",
+          "learning_text": "Menyalin satu sumber tanpa perbandingan",
+          "translation_text": "不作比较地复制一个来源"
+        },
+        {
+          "id": "c",
+          "learning_text": "Memilih hanya petikan yang disukai",
+          "translation_text": "只选择自己喜欢的引文"
+        },
+        {
+          "id": "d",
+          "learning_text": "Mengabaikan semua dapatan yang bercanggah",
+          "translation_text": "忽略所有相互矛盾的发现"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Sintesis menghubungkan dapatan daripada beberapa sumber dan menghasilkan pemahaman yang lebih menyeluruh.",
+      "explanation_translation": "综合分析会联系多个来源的发现，从而形成更全面的理解。",
+      "learning_objective_id": "u37-evidence-synthesis",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k065",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-revision-and-proofreading",
+      "topic_id": "ms-topic-revision-and-proofreading",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah yang perlu dinilai semasa semakan kandungan sebelum pruf akhir?",
+      "prompt_translation": "最终校对前进行内容修订时，应评估什么？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Ketepatan fakta, kelengkapan dan kesinambungan hujah",
+          "translation_text": "事实准确性、内容完整性和论证连贯性"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saiz setiap tanda koma sahaja",
+          "translation_text": "仅每个逗号的大小"
+        },
+        {
+          "id": "c",
+          "learning_text": "Warna pautan dalam dokumen",
+          "translation_text": "文件中链接的颜色"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bilangan huruf pada tajuk",
+          "translation_text": "标题中的字母数量"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Semakan kandungan menilai sama ada fakta dan hujah lengkap serta tersusun sebelum pruf bahasa.",
+      "explanation_translation": "内容修订会在语言校对前检查事实和论证是否完整、连贯。",
+      "learning_objective_id": "u37-content-revision",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k066",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-revision-and-proofreading",
+      "topic_id": "ms-topic-revision-and-proofreading",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah yang paling penting diperiksa semasa pruf akhir?",
+      "prompt_translation": "最终校对时最重要检查什么？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Ejaan, tanda baca, istilah dan format yang konsisten",
+          "translation_text": "拼写、标点、术语和格式的一致性"
+        },
+        {
+          "id": "b",
+          "learning_text": "Sama ada semua perenggan mempunyai panjang sama",
+          "translation_text": "所有段落是否长度相同"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sama ada setiap ayat mengandungi angka",
+          "translation_text": "每个句子是否都包含数字"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sama ada tajuk ditulis dalam huruf kecil sahaja",
+          "translation_text": "标题是否全部使用小写"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Pruf akhir menumpukan kesalahan bahasa dan ketekalan persembahan dokumen.",
+      "explanation_translation": "最终校对着重检查语言错误和文件呈现的一致性。",
+      "learning_objective_id": "u37-proofreading-consistency",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k067",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ethical-use-of-quotations",
+      "topic_id": "ms-topic-ethical-use-of-quotations",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah amalan yang betul apabila menggunakan petikan langsung?",
+      "prompt_translation": "使用直接引语时，正确的做法是什么？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kekalkan kata-kata asal, gunakan tanda petik dan nyatakan sumber",
+          "translation_text": "保留原话、使用引号并注明来源"
+        },
+        {
+          "id": "b",
+          "learning_text": "Ubah kata-kata tanpa memberitahu pembaca",
+          "translation_text": "擅自更改原话而不告知读者"
+        },
+        {
+          "id": "c",
+          "learning_text": "Buang nama penulis asal",
+          "translation_text": "删除原作者姓名"
+        },
+        {
+          "id": "d",
+          "learning_text": "Gabungkan petikan dengan pendapat sendiri tanpa pemisah",
+          "translation_text": "把引文和个人意见混在一起而不作区分"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Petikan langsung mengekalkan kata-kata asal dan memerlukan atribusi yang jelas.",
+      "explanation_translation": "直接引语应保留原文，并清楚注明出处。",
+      "learning_objective_id": "u37-direct-quotation",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k068",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ethical-use-of-quotations",
+      "topic_id": "ms-topic-ethical-use-of-quotations",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah yang perlu dilakukan selepas memparafrasa idea daripada sumber lain?",
+      "prompt_translation": "转述其他来源的观点后，应该怎么做？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Nyatakan sumber asal walaupun ayat ditulis semula",
+          "translation_text": "即使改写了句子，也要注明原始来源"
+        },
+        {
+          "id": "b",
+          "learning_text": "Anggap idea itu sebagai ciptaan sendiri",
+          "translation_text": "把该观点当作自己的原创"
+        },
+        {
+          "id": "c",
+          "learning_text": "Padam semua maklumat rujukan",
+          "translation_text": "删除所有参考信息"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tukar beberapa perkataan supaya sumber tidak perlu disebut",
+          "translation_text": "换几个词就不必注明来源"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Parafrasa masih menggunakan idea sumber lain, jadi atribusi tetap diperlukan.",
+      "explanation_translation": "转述仍然使用了他人来源的观点，因此仍须注明出处。",
+      "learning_objective_id": "u37-paraphrase-attribution",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k069",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ambiguity-and-precision",
+      "topic_id": "ms-topic-ambiguity-and-precision",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Mengapakah ayat “Ali memberitahu Bakar bahawa dia menang” boleh mengelirukan?",
+      "prompt_translation": "为什么“Ali告诉Bakar他赢了”这句话可能令人困惑？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kata ganti nama “dia” boleh merujuk kepada Ali atau Bakar",
+          "translation_text": "代词“dia”可能指Ali，也可能指Bakar"
+        },
+        {
+          "id": "b",
+          "learning_text": "Ayat itu tidak mempunyai kata kerja",
+          "translation_text": "句子没有动词"
+        },
+        {
+          "id": "c",
+          "learning_text": "Nama orang tidak boleh digunakan dalam ayat",
+          "translation_text": "句子中不能使用人名"
+        },
+        {
+          "id": "d",
+          "learning_text": "Semua kata ganti nama mesti digugurkan",
+          "translation_text": "所有代词都必须省略"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Rujukan “dia” tidak jelas kerana terdapat dua calon yang mungkin.",
+      "explanation_translation": "由于存在两个可能的指代对象，“dia”的指向不明确。",
+      "learning_objective_id": "u37-reference-ambiguity",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k070",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ambiguity-and-precision",
+      "topic_id": "ms-topic-ambiguity-and-precision",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah paling tepat menggantikan arahan kabur “Hantar dokumen itu segera”?",
+      "prompt_translation": "哪句话最准确地替代含糊的指示“立即发送文件”？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Hantar laporan kewangan kepada Unit Akaun sebelum pukul 5 petang ini.",
+          "translation_text": "请在今天下午五点前将财务报告发送给会计组。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Hantar sesuatu kepada seseorang nanti.",
+          "translation_text": "稍后把某样东西发给某个人。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Uruskan dokumen itu apabila boleh.",
+          "translation_text": "有空时处理该文件。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Buat perkara tersebut dengan baik.",
+          "translation_text": "把那件事做好。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Arahan yang tepat menyatakan dokumen, penerima dan tarikh atau masa akhir.",
+      "explanation_translation": "准确的指示会说明文件、接收者和截止时间。",
+      "learning_objective_id": "u37-precision-rewriting",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k071",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-register-and-genre",
+      "topic_id": "ms-topic-register-and-genre",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ciri manakah paling sesuai untuk genre laporan?",
+      "prompt_translation": "哪项特点最符合报告体裁？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Maklumat tersusun mengikut bahagian dan disokong oleh dapatan",
+          "translation_text": "信息按章节组织，并由研究发现支持"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dialog santai tanpa tujuan",
+          "translation_text": "没有目的的随意对话"
+        },
+        {
+          "id": "c",
+          "learning_text": "Senarai slogan tanpa penerangan",
+          "translation_text": "没有说明的口号清单"
+        },
+        {
+          "id": "d",
+          "learning_text": "Catatan peribadi tanpa struktur",
+          "translation_text": "没有结构的个人笔记"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "Laporan lazimnya mempunyai struktur bahagian yang jelas dan menyampaikan dapatan secara tersusun.",
+      "explanation_translation": "报告通常具有清晰的章节结构，并有条理地呈现研究发现。",
+      "learning_objective_id": "u37-genre-conventions",
+      "release_approved": false
+    },
+    {
+      "question_id": "quiz-ms-zh-u37-k072",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-register-and-genre",
+      "topic_id": "ms-topic-register-and-genre",
+      "difficulty": "advanced",
+      "question_type": "knowledge",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah penyesuaian yang perlu dibuat apabila menulis e-mel rasmi kepada pihak berkuasa?",
+      "prompt_translation": "向主管机构撰写正式电子邮件时，应作出什么调整？",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Gunakan sapaan hormat, tujuan jelas dan bahasa formal",
+          "translation_text": "使用尊称、明确目的和正式语言"
+        },
+        {
+          "id": "b",
+          "learning_text": "Gunakan singkatan sembang dan emoji sahaja",
+          "translation_text": "只使用聊天缩写和表情符号"
+        },
+        {
+          "id": "c",
+          "learning_text": "Mulakan dengan gurauan yang tidak berkaitan",
+          "translation_text": "以无关的玩笑开头"
+        },
+        {
+          "id": "d",
+          "learning_text": "Elakkan menyatakan tujuan e-mel",
+          "translation_text": "避免说明邮件目的"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_learning": "E-mel rasmi perlu menyesuaikan sapaan, nada dan susunan dengan penerima serta tujuannya.",
+      "explanation_translation": "正式邮件应根据收件人和目的调整称呼、语气和结构。",
+      "learning_objective_id": "u37-audience-purpose-adaptation",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb031",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-register-and-audience",
+      "topic_id": "ms-topic-register-and-audience",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Laras bahasa perlu disesuaikan dengan tujuan dan {{blank}}.",
+      "prompt_translation": "语言语体应根据目的和{{blank}}进行调整。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "khalayak",
+      "accepted_alternatives": [
+        "audiens"
+      ],
+      "explanation_learning": "Khalayak ialah kumpulan pembaca atau pendengar yang menerima komunikasi.",
+      "explanation_translation": "受众是接收沟通内容的读者或听众群体。",
+      "learning_objective_id": "u37-register-audience-fit",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb032",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-editing-and-error-correction",
+      "topic_id": "ms-topic-editing-and-error-correction",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penyuntingan menyeluruh bermula dengan menyemak tujuan dan {{blank}} kandungan.",
+      "prompt_translation": "全面编辑应先检查目的和内容{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "struktur",
+      "accepted_alternatives": [],
+      "explanation_learning": "Tujuan dan struktur perlu jelas sebelum kesalahan kecil dibetulkan.",
+      "explanation_translation": "在修正细节错误之前，应先确保目的和结构清楚。",
+      "learning_objective_id": "u37-editing-content-first",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb033",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-proposal-and-persuasive-writing",
+      "topic_id": "ms-topic-proposal-and-persuasive-writing",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bahagian cadangan yang menerangkan isu yang hendak diselesaikan ialah pernyataan {{blank}}.",
+      "prompt_translation": "提案中说明待解决问题的部分称为问题{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "masalah",
+      "accepted_alternatives": [],
+      "explanation_learning": "Pernyataan masalah menerangkan isu yang menjadi asas cadangan.",
+      "explanation_translation": "问题陈述说明提案所依据的问题。",
+      "learning_objective_id": "u37-proposal-problem-statement",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb034",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-data-and-statistical-language",
+      "topic_id": "ms-topic-data-and-statistical-language",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Angka peratusan perlu ditafsir bersama kumpulan dan tempoh {{blank}}.",
+      "prompt_translation": "解读百分比时，应同时考虑群体和测量{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "pemerhatian",
+      "accepted_alternatives": [],
+      "explanation_learning": "Tempoh pemerhatian membantu pembaca memahami bila data dikumpulkan.",
+      "explanation_translation": "观察时段有助读者了解数据是在何时收集的。",
+      "learning_objective_id": "u37-data-context-limits",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb035",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-policy-and-formal-correspondence",
+      "topic_id": "ms-topic-policy-and-formal-correspondence",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Arahan rasmi yang jelas perlu menyatakan tarikh {{blank}}.",
+      "prompt_translation": "清楚的正式指示应注明{{blank}}日期。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "akhir",
+      "accepted_alternatives": [
+        "akhir tindakan"
+      ],
+      "explanation_learning": "Tarikh akhir menjelaskan bila tindakan perlu diselesaikan.",
+      "explanation_translation": "截止日期明确说明行动必须何时完成。",
+      "learning_objective_id": "u37-action-deadline-clarity",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb036",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ethical-and-inclusive-language",
+      "topic_id": "ms-topic-ethical-and-inclusive-language",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bahasa yang beretika mengelakkan stereotaip dan {{blank}} umum tanpa bukti.",
+      "prompt_translation": "符合伦理的语言应避免刻板印象和缺乏证据的广泛{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "generalisasi",
+      "accepted_alternatives": [
+        "pengitlakan"
+      ],
+      "explanation_learning": "Generalisasi umum boleh menggambarkan seluruh kumpulan secara tidak adil.",
+      "explanation_translation": "广泛概括可能不公平地描述整个群体。",
+      "learning_objective_id": "u37-avoid-stereotyping",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb037",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-nuance-and-stance",
+      "topic_id": "ms-topic-nuance-and-stance",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata “mungkin” menunjukkan bahawa sesuatu perkara belum {{blank}}.",
+      "prompt_translation": "“mungkin”表示某件事尚未{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "pasti",
+      "accepted_alternatives": [
+        "tentu"
+      ],
+      "explanation_learning": "“Mungkin” menandakan kemungkinan dan bukannya kepastian.",
+      "explanation_translation": "“mungkin”表示可能性，而不是确定性。",
+      "learning_objective_id": "u37-certainty-hedging",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb038",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-compare-and-synthesise-sources",
+      "topic_id": "ms-topic-compare-and-synthesise-sources",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sintesis sumber menggabungkan persamaan, perbezaan dan {{blank}} yang relevan.",
+      "prompt_translation": "来源综合分析会整合相关的共同点、差异和{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "bukti",
+      "accepted_alternatives": [],
+      "explanation_learning": "Bukti daripada sumber yang berbeza digunakan untuk membina kesimpulan yang lebih menyeluruh.",
+      "explanation_translation": "综合不同来源的证据，有助于形成更全面的结论。",
+      "learning_objective_id": "u37-evidence-synthesis",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb039",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-revision-and-proofreading",
+      "topic_id": "ms-topic-revision-and-proofreading",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Semakan kandungan menilai ketepatan fakta dan {{blank}} hujah.",
+      "prompt_translation": "内容修订会评估事实准确性和论证的{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "kelengkapan",
+      "accepted_alternatives": [],
+      "explanation_learning": "Hujah perlu lengkap dan disokong sebelum dokumen dimuktamadkan.",
+      "explanation_translation": "文件定稿前，论证应当完整并得到支持。",
+      "learning_objective_id": "u37-content-revision",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb040",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ethical-use-of-quotations",
+      "topic_id": "ms-topic-ethical-use-of-quotations",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Parafrasa perlu menggunakan ayat sendiri tetapi tetap memberikan {{blank}} kepada sumber asal.",
+      "prompt_translation": "转述应使用自己的措辞，同时仍须向原始来源表示{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "pengiktirafan",
+      "accepted_alternatives": [
+        "atribusi"
+      ],
+      "explanation_learning": "Parafrasa tidak menghapuskan kewajipan untuk mengiktiraf sumber idea.",
+      "explanation_translation": "转述并不会免除承认观点来源的责任。",
+      "learning_objective_id": "u37-paraphrase-attribution",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb041",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-ambiguity-and-precision",
+      "topic_id": "ms-topic-ambiguity-and-precision",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Rujukan kata ganti nama yang tidak jelas boleh mewujudkan {{blank}}.",
+      "prompt_translation": "代词指代不清可能造成{{blank}}。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "ketaksaan",
+      "accepted_alternatives": [
+        "kekaburan"
+      ],
+      "explanation_learning": "Ketaksaan berlaku apabila pembaca tidak dapat menentukan rujukan yang dimaksudkan.",
+      "explanation_translation": "当读者无法确定所指对象时，就会产生歧义。",
+      "learning_objective_id": "u37-reference-ambiguity",
+      "release_approved": false
+    },
+    {
+      "question_id": "u37-ms-zh-fb042",
+      "learning_language_code": "ms",
+      "translation_language_code": "zh",
+      "source_lesson_id": "ms-a-register-and-genre",
+      "topic_id": "ms-topic-register-and-genre",
+      "difficulty": "advanced",
+      "question_type": "fill_blank",
+      "answer_language_code": "ms",
+      "prompt_learning": "Laras dan struktur penulisan perlu disesuaikan dengan genre serta {{blank}}.",
+      "prompt_translation": "写作语体和结构应根据体裁及{{blank}}进行调整。",
+      "options": null,
+      "correct_option_id": null,
+      "expected_answer": "khalayak",
+      "accepted_alternatives": [
+        "audiens"
+      ],
+      "explanation_learning": "Genre dan khalayak menentukan bentuk serta nada penulisan yang sesuai.",
+      "explanation_translation": "体裁和受众决定了合适的写作形式与语气。",
+      "learning_objective_id": "u37-audience-purpose-adaptation",
+      "release_approved": false
     }
   ]
 }
