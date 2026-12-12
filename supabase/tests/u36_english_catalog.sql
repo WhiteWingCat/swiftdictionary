@@ -25,25 +25,37 @@ $assert$;
 -- Regression also protects the original Chinese and Malay 93-word rotation pools.
 
 
+
+create temporary table u36_discovery_test_ids on commit drop as
+select c.language_code,
+       c.content_id||':'||to_char((pg_catalog.now() at time zone 'UTC')::date,'YYYY-MM-DD') as dated_content_id
+from private.learning_content_catalog c
+where c.activity_type='daily_discovery' and c.is_active
+  and c.language_code in ('en','zh','ms')
+  and c.rotation_order=(
+    pg_catalog.mod(
+      pg_catalog.mod((((pg_catalog.now() at time zone 'UTC')::date-date '2026-11-15')*3),
+        case when c.language_code='en' then 186 else 93 end)
+      + case when c.language_code='en' then 186 else 93 end,
+      case when c.language_code='en' then 186 else 93 end
+    )+1
+  );
+grant select on u36_discovery_test_ids to authenticated;
 set local role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
 do $runtime$
-declare v_lang record; v_pool_size integer; v_first_order integer; v_slug text; v_allowed boolean;
+declare v_lang record; v_allowed boolean;
 begin
- for v_lang in select * from (values ('en',186),('zh',93),('ms',93)) as pools(language_code,pool_size)
+ for v_lang in select * from pg_temp.u36_discovery_test_ids
  loop
-  v_pool_size:=v_lang.pool_size;
-  v_first_order:=pg_catalog.mod(pg_catalog.mod((((pg_catalog.now() at time zone 'UTC')::date-date '2026-11-15')*3),v_pool_size)+v_pool_size,v_pool_size)+1;
-  select c.content_id into v_slug from private.learning_content_catalog c
-   where c.activity_type='daily_discovery' and c.language_code=v_lang.language_code
-    and c.is_active and c.rotation_order=v_first_order;
-  if v_slug is null then raise exception 'Missing first scheduled % Discovery word at order %',v_lang.language_code,v_first_order; end if;
   v_allowed:=private.is_approved_learning_content(
-   'daily_discovery',v_slug||':'||to_char((pg_catalog.now() at time zone 'UTC')::date,'YYYY-MM-DD'),
-   null,null,v_lang.language_code,'daily'
+   'daily_discovery',v_lang.dated_content_id,null,null,v_lang.language_code,'daily'
   );
   if not v_allowed then raise exception 'Authenticated Daily Discovery approval failed for %',v_lang.language_code; end if;
  end loop;
+ if (select count(*) from pg_temp.u36_discovery_test_ids)<>3 then
+  raise exception 'Expected a first scheduled Discovery record for English, Chinese and Malay';
+ end if;
 end;
 $runtime$;
 reset role;
