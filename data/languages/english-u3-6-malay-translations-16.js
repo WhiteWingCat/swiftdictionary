@@ -1082,5 +1082,480 @@
         ]
       }
     ]
+  },
+  "impatience": {
+    "entryId": "u36.en.dictionary.impatience",
+    "headwordMs": "ketidaksabaran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.impatience.sense.1",
+        "definitionMs": "ketidaksabaran",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Kesabarannya semakin hilang apabila barisan bergerak dengan perlahan.",
+          "Sedikit kesabaran dapat mengelakkan ketidaksabaran daripada mempengaruhi keputusan."
+        ]
+      }
+    ]
+  },
+  "impatiently": {
+    "entryId": "u36.en.dictionary.impatiently",
+    "headwordMs": "dengan tidak sabar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.impatiently.sense.1",
+        "definitionMs": "dengan tidak sabar",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Dia menunggu dengan tidak sabar di luar pejabat.",
+          "Dia mengetuk kakinya dengan tidak sabar sementara komputer dimulakan semula."
+        ]
+      }
+    ]
+  },
+  "thoughtless": {
+    "entryId": "u36.en.dictionary.thoughtless",
+    "headwordMs": "tidak bertimbang rasa",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.thoughtless.sense.1",
+        "definitionMs": "tidak bertimbang rasa",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Tindakan membatalkan mesyuarat tanpa memaklumkan sesiapa adalah tidak bertimbang rasa.",
+          "Gurauan yang tidak bertimbang rasa boleh menyakiti perasaan seseorang."
+        ]
+      }
+    ]
+  },
+  "thoughtlessness": {
+    "entryId": "u36.en.dictionary.thoughtlessness",
+    "headwordMs": "sikap tidak bertimbang rasa",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.thoughtlessness.sense.1",
+        "definitionMs": "sikap tidak bertimbang rasa",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Dia meminta maaf atas kata-katanya yang tidak bertimbang rasa.",
+          "Sikap tidak bertimbang rasa boleh menimbulkan masalah walaupun tiada niat untuk menyakiti sesiapa."
+        ]
+      }
+    ]
+  },
+  "thoughtlessly": {
+    "entryId": "u36.en.dictionary.thoughtlessly",
+    "headwordMs": "tanpa berfikir panjang",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.thoughtlessly.sense.1",
+        "definitionMs": "tanpa berfikir panjang",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Dia berkongsi mesej peribadi itu dengan kumpulan tersebut tanpa berfikir panjang.",
+          "Peralatan itu dibiarkan di bawah hujan tanpa mengambil kira akibatnya."
+        ]
+      }
+    ]
+  },
+  "accurately": {
+    "entryId": "u36.en.dictionary.accurately",
+    "headwordMs": "dengan tepat",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.accurately.sense.1",
+        "definitionMs": "dengan tepat",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Tinjauan itu menggambarkan pandangan penduduk tempatan dengan tepat.",
+          "Sila ukur bilik itu dengan tepat sebelum memesan perabot."
+        ]
+      }
+    ]
+  },
+  "inaccurate": {
+    "entryId": "u36.en.dictionary.inaccurate",
+    "headwordMs": "tidak tepat",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inaccurate.sense.1",
+        "definitionMs": "tidak tepat",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Artikel itu mengandungi maklumat yang tidak tepat tentang peristiwa tersebut.",
+          "Ukuran yang tidak tepat boleh menghasilkan keputusan yang kurang baik."
+        ]
+      }
+    ]
+  },
+  "inaccuracy": {
+    "entryId": "u36.en.dictionary.inaccuracy",
+    "headwordMs": "ketidaktepatan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inaccuracy.sense.1",
+        "definitionMs": "ketidaktepatan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Editor itu membetulkan satu ketidaktepatan dalam laporan.",
+          "Ketidaktepatan yang kecil pun boleh mengubah pengiraan akhir."
+        ]
+      }
+    ]
+  },
+  "illegal": {
+    "entryId": "u36.en.dictionary.illegal",
+    "headwordMs": "menyalahi undang-undang",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.illegal.sense.1",
+        "definitionMs": "menyalahi undang-undang",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Menggunakan identiti orang lain tanpa kebenaran adalah menyalahi undang-undang.",
+          "Notis itu menerangkan aktiviti yang menyalahi undang-undang di kawasan tersebut."
+        ]
+      }
+    ]
+  },
+  "illegality": {
+    "entryId": "u36.en.dictionary.illegality",
+    "headwordMs": "keadaan menyalahi undang-undang",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.illegality.sense.1",
+        "definitionMs": "keadaan menyalahi undang-undang",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Mahkamah meneliti keadaan perjanjian itu yang menyalahi undang-undang.",
+          "Laporan itu membangkitkan kebimbangan tentang aktiviti yang menyalahi undang-undang tersebut."
+        ]
+      }
+    ]
+  },
+  "regular": {
+    "entryId": "u36.en.dictionary.regular",
+    "headwordMs": "tetap; berkala",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.regular.sense.1",
+        "definitionMs": "tetap; berkala",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Senaman yang kerap boleh meningkatkan tidur dan kesihatan umum.",
+          "Perpustakaan itu mengadakan sesi membaca secara berkala untuk kanak-kanak."
+        ]
+      }
+    ]
+  },
+  "irregular": {
+    "entryId": "u36.en.dictionary.irregular",
+    "headwordMs": "tidak teratur",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.irregular.sense.1",
+        "definitionMs": "tidak teratur",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Pesakit itu melaporkan degupan jantung yang tidak teratur.",
+          "Perkhidmatan bas yang tidak menentu menyukarkan perancangan perjalanan."
+        ]
+      }
+    ]
+  },
+  "irregularity": {
+    "entryId": "u36.en.dictionary.irregularity",
+    "headwordMs": "ketidakteraturan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.irregularity.sense.1",
+        "definitionMs": "ketidakteraturan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Pemeriksaan itu menemui ketidakteraturan dalam rekod pembayaran.",
+          "Ketidakteraturan kecil dalam corak itu mudah terlepas pandang."
+        ]
+      }
+    ]
+  },
+  "informal": {
+    "entryId": "u36.en.dictionary.informal",
+    "headwordMs": "tidak formal",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.informal.sense.1",
+        "definitionMs": "tidak formal",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu mengadakan mesyuarat tidak formal semasa makan tengah hari.",
+          "Anda boleh menggunakan gaya bahasa tidak formal apabila menulis kepada rakan rapat."
+        ]
+      }
+    ]
+  },
+  "informality": {
+    "entryId": "u36.en.dictionary.informality",
+    "headwordMs": "sifat tidak formal",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.informality.sense.1",
+        "definitionMs": "sifat tidak formal",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Suasana tidak formal dalam acara itu membuat tetamu berasa selesa.",
+          "Sesetengah tempat kerja menggalakkan suasana santai sambil mengekalkan peraturan yang jelas."
+        ]
+      }
+    ]
+  },
+  "inactive": {
+    "entryId": "u36.en.dictionary.inactive",
+    "headwordMs": "tidak aktif",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inactive.sense.1",
+        "definitionMs": "tidak aktif",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Akaun itu menjadi tidak aktif selepas lama tidak digunakan.",
+          "Gunung berapi yang tidak aktif itu tidak sedang meletus."
+        ]
+      }
+    ]
+  },
+  "inactivity": {
+    "entryId": "u36.en.dictionary.inactivity",
+    "headwordMs": "ketidakaktifan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inactivity.sense.1",
+        "definitionMs": "ketidakaktifan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Tempoh tidak aktif yang panjang boleh menjejaskan kecergasan fizikal.",
+          "Sistem akan melog keluar pengguna selepas tempoh tidak aktif."
+        ]
+      }
+    ]
+  },
+  "ineffective": {
+    "entryId": "u36.en.dictionary.ineffective",
+    "headwordMs": "tidak berkesan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.ineffective.sense.1",
+        "definitionMs": "tidak berkesan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Kaedah lama itu terbukti tidak berkesan untuk kelas yang lebih besar.",
+          "Amaran yang tidak berkesan mungkin gagal mencegah masalah yang sama daripada berulang."
+        ]
+      }
+    ]
+  },
+  "ineffectiveness": {
+    "entryId": "u36.en.dictionary.ineffectiveness",
+    "headwordMs": "ketidakberkesanan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.ineffectiveness.sense.1",
+        "definitionMs": "ketidakberkesanan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Semakan itu menonjolkan ketidakberkesanan proses semasa.",
+          "Mereka menggantikan sistem itu selepas berulang kali mendapati sistem tersebut tidak berkesan."
+        ]
+      }
+    ]
+  },
+  "inefficient": {
+    "entryId": "u36.en.dictionary.inefficient",
+    "headwordMs": "tidak cekap",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inefficient.sense.1",
+        "definitionMs": "tidak cekap",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Proses manual itu perlahan dan tidak cekap.",
+          "Laluan yang tidak cekap memanjangkan masa penghantaran."
+        ]
+      }
+    ]
+  },
+  "inefficiency": {
+    "entryId": "u36.en.dictionary.inefficiency",
+    "headwordMs": "ketidakcekapan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.inefficiency.sense.1",
+        "definitionMs": "ketidakcekapan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Audit itu mengenal pasti ketidakcekapan dalam proses kelulusan.",
+          "Mengurangkan ketidakcekapan dapat menjimatkan masa dan wang."
+        ]
+      }
+    ]
+  },
+  "fearless": {
+    "entryId": "u36.en.dictionary.fearless",
+    "headwordMs": "berani; tidak gentar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fearless.sense.1",
+        "definitionMs": "berani; tidak gentar",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Anggota bomba yang berani itu memasuki bangunan untuk membantu orang lain.",
+          "Dia terus berani bersuara bagi pihak pasukannya tanpa gentar."
+        ]
+      }
+    ]
+  },
+  "fearlessness": {
+    "entryId": "u36.en.dictionary.fearlessness",
+    "headwordMs": "keberanian; sifat tidak gentar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fearlessness.sense.1",
+        "definitionMs": "keberanian; sifat tidak gentar",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Keberaniannya memberikan inspirasi kepada ahli kumpulan yang lain.",
+          "Sifat tidak gentar bukan bermaksud mengabaikan setiap kemungkinan bahaya."
+        ]
+      }
+    ]
+  },
+  "fearful": {
+    "entryId": "u36.en.dictionary.fearful",
+    "headwordMs": "takut; membimbangkan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fearful.sense.1",
+        "definitionMs": "takut; membimbangkan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Kanak-kanak yang takut itu menggenggam tangan ibu bapanya dengan erat.",
+          "Mereka melalui malam yang mencemaskan ketika ribut kuat melanda."
+        ]
+      }
+    ]
+  },
+  "fearfully": {
+    "entryId": "u36.en.dictionary.fearfully",
+    "headwordMs": "dengan ketakutan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fearfully.sense.1",
+        "definitionMs": "dengan ketakutan",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay draft; language review pending.",
+        "examplesMs": [
+          "Kanak-kanak itu memandang ke arah lorong gelap dengan ketakutan.",
+          "Dia membuka surat daripada hospital itu dengan perasaan takut."
+        ]
+      }
+    ]
   }
 }); })();
