@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10141c">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
-  <meta name="swift-build-revision" content="u3.6-dictionary-p8">
+  <meta name="swift-build-revision" content="u3.6-dictionary-p9">
   <title>SwiftDictionary — Everyday English</title>
   <style>:root{
       color-scheme: dark;
@@ -1551,6 +1551,17 @@ Lessons and Quiz use one text anchor and size. */
           if(tenseHeading)tenseHeading.textContent=translationLanguage==="zh"?"Word Forms · 词形":translationLanguage==="ms"?"Word Forms · Bentuk Kata":"Word Forms";
           const t=document.getElementById("modalTenses"); t.replaceChildren();
           forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);});
+          let wordFormsNote=document.getElementById("modalWordFormsNote");
+          if(!wordFormsNote){
+            wordFormsNote=document.createElement("p");
+            wordFormsNote.id="modalWordFormsNote";
+            wordFormsNote.className="english-word-forms-note";
+            wordFormsNote.setAttribute("role","note");
+            t.insertAdjacentElement("afterend",wordFormsNote);
+          }
+          const showIngNote=/\\bverb\\b/i.test(item.part||"");
+          wordFormsNote.hidden=!showIngNote;
+          wordFormsNote.textContent=showIngNote?(window.SwiftEnglishDictionaryDetail?.wordFormNote(translationLanguage)||""):"";
         }
       }
       const chineseContextsSection = document.getElementById("chineseContextsSection");
