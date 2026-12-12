@@ -566,4 +566,21 @@
   window.SWIFT_MALAY_WORD_FAMILIES_U37.families.push(
     {id:"garam",title:"Keluarga kata: garam",description:"Menggaram ialah tindakan menambahkan garam pada makanan atau bahan.",members:[["garam","kata dasar",""],["menggaram","kata kerja terbitan","meN- (meng-)"]]}
   );
+
+  const batch13 = [
+    makeEntry("secepat","secepat","kata adverba","Dengan kelajuan yang sama atau setinggi yang mungkin; lazim digunakan dalam ungkapan secepat mungkin.","As fast as or at the greatest possible speed; commonly used in secepat mungkin (as soon as possible).","尽可能快地；以相同或尽可能高的速度，常用于“尽快”表达。",["Sila balas mesej itu secepat mungkin.","Pasukan penyelamat tiba secepat yang dapat dilakukan."],["cepat","mempercepat","tercepat"],["masa","pergerakan"],"se- (perbandingan atau kadar kelajuan)","cepat")
+  ];
+  const batch13Words = new Set(batch13.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const existingBatch13 = new Set(dictionary.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const duplicateBatch13 = batch13.filter(entry=>existingBatch13.has(entry.word.toLocaleLowerCase("ms-MY")));
+  if (duplicateBatch13.length) throw new Error("U3.7 batch 13 duplicates: "+duplicateBatch13.map(entry=>entry.word).join(", "));
+  dictionary.push(...batch13);
+  for (const entry of dictionary) {
+    entry.searchForms = (Array.isArray(entry.searchForms)?entry.searchForms:[]).filter(form=>!batch13Words.has(String(form).toLocaleLowerCase("ms-MY")));
+    if (Array.isArray(entry.morphology?.forms)) entry.morphology.forms=entry.morphology.forms.filter(form=>!batch13Words.has(String(form).toLocaleLowerCase("ms-MY")));
+  }
+  const familyById13 = new Map(window.SWIFT_MALAY_WORD_FAMILIES_U37.families.map(family=>[family.id,family]));
+  const cepatFamily=familyById13.get("cepat");
+  if(!cepatFamily)throw new Error("Missing family cepat");
+  if(!cepatFamily.members.some(member=>member[0]==="secepat"))cepatFamily.members.push(["secepat","kata adverba","se-"]);
 })();
