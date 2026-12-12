@@ -1,0 +1,74 @@
+const {test,expect}=require("@playwright/test");
+
+async function prepareMockApp(page){
+  await page.addInitScript(()=>{
+    const dismiss=()=>{
+      const release=document.getElementById("swiftReleaseBackdrop");
+      if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
+      const intro=document.getElementById("learningIntroBackdrop");
+      if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer=new MutationObserver(dismiss);
+    const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+    if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'}));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"}));
+  await page.route("https://*.supabase.co/**",route=>route.abort());
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:15000}).toBe(true);
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+}
+
+test("cold and warm Games feature loads record startup and transfer metrics without reloading feature scripts",async({page})=>{
+  await page.setViewportSize({width:1280,height:900});
+  await prepareMockApp(page);
+  const initial=await page.evaluate(()=>{
+    const nav=performance.getEntriesByType("navigation")[0];
+    const resources=performance.getEntriesByType("resource").map(entry=>entry.name);
+    return {
+      domContentLoadedMs:Math.round(nav?.domContentLoadedEventEnd||0),
+      loadEventMs:Math.round(nav?.loadEventEnd||0),
+      transferBytes:nav?.transferSize||0,
+      featureScripts:resources.filter(name=>/\/(games|flashcards)\.js(?:\?|$)/.test(name))
+    };
+  });
+  expect(initial.featureScripts).toEqual([]);
+
+  await page.evaluate(()=>performance.clearResourceTimings());
+  await page.evaluate(()=>window.__gamesColdStart=performance.now());
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible({timeout:15000});
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
+  const cold=await page.evaluate(()=>{
+    const resources=performance.getEntriesByType("resource");
+    const scripts=resources.filter(entry=>/\/(games|flashcards)\.js(?:\?|$)/.test(entry.name));
+    return {
+      featureReadyMs:Math.round(performance.now()-window.__gamesColdStart),
+      featureScripts:scripts.map(entry=>({name:entry.name,transferBytes:entry.transferSize||0,encodedBytes:entry.encodedBodySize||0,durationMs:Math.round(entry.duration||0)})),
+      featureTransferBytes:scripts.reduce((sum,entry)=>sum+(entry.transferSize||0),0)
+    };
+  });
+  expect(cold.featureScripts.some(entry=>entry.name.includes("games.js"))).toBe(true);
+  expect(cold.featureScripts.some(entry=>entry.name.includes("flashcards.js"))).toBe(true);
+
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  await page.evaluate(()=>performance.clearResourceTimings());
+  await page.evaluate(()=>window.__gamesWarmStart=performance.now());
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
+  const warm=await page.evaluate(()=>{
+    const resources=performance.getEntriesByType("resource");
+    const scripts=resources.filter(entry=>/\/(games|flashcards)\.js(?:\?|$)/.test(entry.name));
+    return {featureReadyMs:Math.round(performance.now()-window.__gamesWarmStart),featureScripts:scripts.map(entry=>entry.name),featureTransferBytes:scripts.reduce((sum,entry)=>sum+(entry.transferSize||0),0)};
+  });
+  console.log("[U3.6 Games cold/warm synthetic performance]",JSON.stringify({initial,cold,warm}));
+  expect(warm.featureScripts).toEqual([]);
+});

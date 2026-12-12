@@ -839,6 +839,47 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await page.locator('.flash-review-modal [data-action="close-review"]').first().click();
 });
 
+test("Mobile EducationTile stacks the question panel below the board without horizontal overflow",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.addInitScript(()=>{
+    const dismiss=()=>{
+      const release=document.getElementById("swiftReleaseBackdrop");
+      if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
+      const intro=document.getElementById("learningIntroBackdrop");
+      if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer=new MutationObserver(dismiss);
+    const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+    if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'}));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"}));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("en");
+  await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+  await startEducationTile(page);
+  await page.locator('[data-position="1"]').click();
+  await expect(page.locator(".educationtile-question")).toBeVisible();
+  const board=await page.locator(".educationtile-board").boundingBox();
+  const question=await page.locator(".educationtile-question").boundingBox();
+  const metrics=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+  expect(question.y).toBeGreaterThan(board.y+board.height-2);
+  expect(question.x).toBeGreaterThanOrEqual(0);
+  expect(question.x+question.width).toBeLessThanOrEqual(metrics.viewport+1);
+  expect(metrics.document).toBeLessThanOrEqual(metrics.viewport+1);
+  expect(metrics.body).toBeLessThanOrEqual(metrics.viewport+1);
+});
+
 test("Desktop EducationTile question layout moves the unchanged board left",async({page})=>{
   await page.addInitScript(() => {
     const dismiss = () => {
