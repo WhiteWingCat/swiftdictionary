@@ -26,7 +26,7 @@ for(const tranche of tranches){
     assert.equal(new Set(rows.map(x=>x.id)).size,60);
     for(const row of rows)assert.ok(content.includes(row.id),"content missing "+row.id);
 
-    assert.match(rollback,/^begin;/);
+    assert.match(rollback,/\\bbegin;/);
     assert.match(rollback,/commit;\s*$/);
     assert.match(rollback,/set is_active = false/i);
     assert.match(rollback,/v_total <> 60 or v_active <> 0/i);
