@@ -1,3 +1,13 @@
+## 2026-12-12 — U3.6 English word-family audit and expansion batch 06 (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact application head: `430420ee4efdf561b4be75478e2b6566462b1f18`.
+- Continued the 2,414-headword English Dictionary audit. Added **3 new curated families / 6 member links**: describe/description, complain/complaint and behave/behaviour (British spelling). Word Family now contains **219 families / 606 distinct member words**; Dictionary remains at 2,414 searchable headwords.
+- Updated `data/english-word-families-u3-6.js`, Dictionary detail cache (`wf28`) and focused tests. Structural check found 219 unique family IDs / 606 unique member words, with no duplicate IDs or member words. The test floor is now 219 / 606 and checks searchable-headword resolution.
+- Initial exact-head CI caught a missing separator after the Apology family; corrected. Clarified the British `behaviour` derivation label to avoid treating `-our` as a standalone suffix.
+- Exact-head U3.6 Games content validation [#48947799730](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48947799730) was in progress at archive creation; syntax, focused content tests and targeted Chromium regression are not yet claimed passed. Record final results when available.
+- No Supabase Staging/Production writes or migrations, PR, main merge, Pages preview/deployment or Production release.
+- Archive: [U3.6 English word-family audit and expansion batch 06](conversation-archive/2026-12-12-u3-6-english-word-family-audit-expansion-batch-06.md).
+
 ## 2026-12-12 — U3.6 English word-family audit and expansion batch 05 (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head: `2c993f656d151533fb6890dab1a6cc3a79ba3e51`.
