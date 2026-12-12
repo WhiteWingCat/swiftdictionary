@@ -56,6 +56,12 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"deactivate",relation:"opposite",morpheme:"de- prefix",entry:{part:"verb",phonetic:"/diˈæktɪveɪt/",definition:"To make a device, process or system stop working or become inactive.",definitionZh:"停用；使失效",definitionMs:"Menjadikan peranti, proses atau sistem berhenti berfungsi atau menjadi tidak aktif.",examples:["Deactivate the alarm before opening the door.","The administrator deactivated the unused account."],examplesZh:["开门前先关闭警报。","管理员停用了未使用的账户。"],examplesMs:["Nyahaktifkan penggera sebelum membuka pintu.","Pentadbir menyahaktifkan akaun yang tidak digunakan."],course:"en"}},
       {word:"activation",relation:"noun",morpheme:"-ation suffix",entry:{part:"noun",phonetic:"/ˌæktɪˈveɪʃən/",definition:"The process of making something active or causing it to start working.",definitionZh:"启动；激活过程",definitionMs:"Proses menjadikan sesuatu aktif atau menyebabkannya mula berfungsi.",examples:["Account activation usually takes a few minutes.","The activation of the backup system was automatic."],examplesZh:["账户激活通常需要几分钟。","备用系统的启动是自动的。"],examplesMs:["Pengaktifan akaun biasanya mengambil masa beberapa minit.","Pengaktifan sistem sandaran berlaku secara automatik."],course:"en"}}
     ]},
+    {id:"analyze",title:"Analyze family",description:"Analyze is the verb; analysis is the noun, while analytical is the adjective and analyst names a person who analyzes.",members:[
+      {word:"analyze",relation:"base",morpheme:"-ize suffix"},
+      {word:"analysis",relation:"noun",morpheme:"-sis form"},
+      {word:"analytical",relation:"adjective",morpheme:"-ical suffix"},
+      {word:"analyst",relation:"noun",morpheme:"-ist suffix"}
+    ]},
     {id:"compose",title:"Compose family",description:"The prefix de- can indicate taking something apart; the related noun composition already exists in the Dictionary.",members:[
       {word:"decompose",relation:"opposite",morpheme:"de- prefix",entry:{part:"verb",phonetic:"/ˌdiːkəmˈpoʊz/",definition:"To break down into simpler parts, especially through a natural process of decay.",definitionZh:"分解；腐烂",definitionMs:"Terurai menjadi bahagian yang lebih ringkas, khususnya melalui proses pereputan semula jadi.",examples:["Leaves decompose and return nutrients to the soil.","The chemical compound can decompose when heated."],examplesZh:["树叶分解后会把养分还给土壤。","这种化合物加热后可能会分解。"],examplesMs:["Daun mereput lalu mengembalikan nutrien kepada tanah.","Sebatian kimia itu boleh terurai apabila dipanaskan."],course:"en"}}
     ]}
