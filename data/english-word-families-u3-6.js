@@ -1068,5 +1068,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"behave",relation:"base",morpheme:""},
       {word:"behaviour",relation:"noun",morpheme:"noun derived from behave; British English spelling"}
     ]},
+    {id:"noise",title:"Noise family",members:[
+      {word:"noise",relation:"base",morpheme:""},
+      {word:"noisy",relation:"adjective",morpheme:"-y suffix"}
+    ]},
   ]
 };
