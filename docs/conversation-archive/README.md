@@ -592,3 +592,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 - [U3.6 Phase 6.5 morphology and Word Family consistency polish](2026-12-12-u3-6-phase6-5-morphology-consistency.md) — records corrected `singeing` / `tingeing`, US/UK `aging` / `ageing` and `queuing` / `queueing`, added compound irregular verb inflections, clarified historical/compound/prefix morphology labels, localization audit across 159 morpheme labels, cache refresh and exact-head 5/5 Node + 3/3 Chromium regression. No main merge, Staging/Production or connected database changes.
 - [U3.6 Phase 6.5 Word Forms edge-case audit](2026-12-12-u3-6-phase6-5-word-forms-edge-audit.md) — records `dyeing`, `quizzes`, `programmed / programming`, reverse singular/plural mapping for plural headwords, Greek `-sis` plurals, non-count discipline nouns, corrected active localization audit across 159 morpheme labels, 605-verb complete inflection audit, including compound `text message` forms and exact-head 5/5 Node + 3/3 Chromium regression, including live `criteria` / `media` modal checks. No main merge, Staging/Production or connected database changes.
+
+
+## 2026-12-12 — One application branch per update rule
+
+- [One application branch per update](2026-12-12-one-branch-per-update-rule.md) — records the owner's clarification that all phases, workstreams, feedback passes, fixes and QA for one update must remain on exactly one application feature branch; no per-phase branches.
