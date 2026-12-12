@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "draft",
-  "content_version": "u33-et-ms-zh-0.2",
+  "content_version": "u37-et-ms-zh-0.3",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
   "notes": "Complete 120-question draft pack: 96 EducationTile-original questions and 24 source-attributed reuse candidates (six each of Q/T/L/B). Quiz reuse source identities are unique across directional packs. All questions remain pending review; not approved or importable.",
@@ -3305,6 +3305,556 @@
       "accepted_answers": [
         "pertentangan"
       ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-121",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "penjodoh bilangan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih frasa yang menggunakan penjodoh bilangan dengan betul untuk sekeping kertas.",
+      "prompt_translation": "选择正确使用纸张量词的短语。",
+      "explanation_learning": "“Helai” digunakan untuk benda nipis dan leper seperti kertas.",
+      "explanation_translation": "“Helai”用于纸张等薄而扁平的物品。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "sehelai kertas",
+          "translation_text": "一张纸"
+        },
+        {
+          "id": "b",
+          "learning_text": "seekor kertas",
+          "translation_text": "一只纸"
+        },
+        {
+          "id": "c",
+          "learning_text": "sebatang kertas",
+          "translation_text": "一根纸"
+        },
+        {
+          "id": "d",
+          "learning_text": "sebiji kertas",
+          "translation_text": "一粒纸"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-u37-122",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "kata sendi",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata sendi “di” boleh digunakan untuk menandakan lokasi.",
+      "prompt_translation": "介词“di”可以用来表示地点。",
+      "explanation_learning": "“Di” menandakan tempat, contohnya “di sekolah”.",
+      "explanation_translation": "“Di”表示地点，例如“di sekolah”（在学校）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-u37-123",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "kata hubung",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung “kerana” lazimnya memperkenalkan akibat, bukan sebab.",
+      "prompt_translation": "连词“kerana”通常用于引出结果，而不是原因。",
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi sesuatu tindakan atau keadaan.",
+      "explanation_translation": "“Kerana”用于引出某个行为或状态的原因。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-u37-124",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "imbuhan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bentuk awalan meN- boleh berubah mengikut bunyi awal kata dasar.",
+      "prompt_translation": "meN- 前缀的表层形式会根据词根的首音而变化。",
+      "explanation_learning": "Awalan meN- mempunyai bentuk permukaan yang berubah mengikut bunyi awal kata dasar.",
+      "explanation_translation": "meN- 前缀会根据词根的首音产生不同的表层形式。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-u37-125",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "nuansa penulisan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan “mungkin” menyatakan kepastian yang mutlak dalam penulisan analitis.",
+      "prompt_translation": "在分析性写作中，“mungkin”表示绝对确定。",
+      "explanation_learning": "“Mungkin” menandakan kemungkinan atau tahap kepastian yang terhad.",
+      "explanation_translation": "“Mungkin”表示可能性或有限的确定程度。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-u37-126",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "penilaian sumber",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sumber primer boleh membantu mengesahkan kandungan dan tarikh pengumuman asal.",
+      "prompt_translation": "原始来源有助于核实原始公告的内容和日期。",
+      "explanation_learning": "Dokumen atau pengumuman asal ialah rujukan utama untuk menyemak maklumat tersebut.",
+      "explanation_translation": "原始文件或公告是核查相关信息的主要依据。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-u37-127",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "kosa kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan perkataan bagi minuman daripada buah: j_s",
+      "prompt_translation": "补全表示水果饮料的马来语单词拼写：j_s",
+      "explanation_learning": "“Jus” ialah minuman yang diperoleh daripada buah.",
+      "explanation_translation": "“Jus”是由水果制成的饮料。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "jus"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-128",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "kegiatan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata kerja yang bermaksud bekerja di kebun: b_rk_bun",
+      "prompt_translation": "补全表示在园地工作这一动词的马来语拼写：b_rk_bun",
+      "explanation_learning": "“Berkebun” bermaksud melakukan kerja atau kegiatan di kebun.",
+      "explanation_translation": "“Berkebun”指在园地工作或进行园艺活动。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "berkebun"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-129",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "kata kerja",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata kerja yang bermaksud menaiki bas: m_na_ki",
+      "prompt_translation": "补全表示乘坐巴士这一马来语动词的拼写：m_na_ki",
+      "explanation_learning": "“Menaiki” digunakan untuk menyatakan perbuatan menaiki kenderaan.",
+      "explanation_translation": "“Menaiki”用于表示乘坐交通工具。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menaiki"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-130",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "kata terbitan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata nama bagi proses yang berkaitan dengan kata dasar “ajar”: p_ng_j_ran",
+      "prompt_translation": "补全与词根“ajar”（教）相关的过程名词拼写：p_ng_j_ran",
+      "explanation_learning": "“Pengajaran” menamakan proses atau kaedah mengajar.",
+      "explanation_translation": "“Pengajaran”指教学的过程或方法。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pengajaran"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-131",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "kata nama abstrak",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ejaan kata nama yang menamakan sifat berani: k_b_r_nian",
+      "prompt_translation": "补全表示勇敢这一品质的马来语名词拼写：k_b_r_nian",
+      "explanation_learning": "“Keberanian” ialah kata nama yang menamakan sifat atau keadaan berani.",
+      "explanation_translation": "“Keberanian”是表示勇敢品质或状态的名词。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keberanian"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-132",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "aktiviti harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Setiap pagi, saya {{blank}} sebelum pergi ke sekolah.",
+      "prompt_translation": "每天早上，我上学前会{{blank}}。",
+      "explanation_learning": "“Bersarapan” ialah kegiatan makan pada waktu pagi.",
+      "explanation_translation": "“Bersarapan”指早上吃早餐。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bersarapan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-133",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "aspek perbuatan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dia {{blank}} menyiapkan tugasan ketika saya tiba.",
+      "prompt_translation": "我到达时，他正在{{blank}}作业。",
+      "explanation_learning": "“Sedang” menandakan tindakan yang masih berlangsung.",
+      "explanation_translation": "“Sedang”表示动作正在进行。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sedang"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-134",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "kata hubung",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kami tidak keluar {{blank}} hujan turun dengan lebat.",
+      "prompt_translation": "因为雨下得很大，我们没有外出。",
+      "explanation_learning": "“Kerana” memperkenalkan sebab bagi tindakan tidak keluar.",
+      "explanation_translation": "“Kerana”用于引出没有外出的原因。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerana"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-135",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "penilaian data",
+      "answer_language_code": "ms",
+      "prompt_learning": "Data daripada dua kajian perlu dibandingkan berdasarkan {{blank}} yang setara.",
+      "prompt_translation": "比较两项研究的数据时，应依据相同的{{blank}}。",
+      "explanation_learning": "Kaedah yang setara membolehkan perbandingan dibuat dengan lebih adil.",
+      "explanation_translation": "采用相同的方法可以进行更公平的比较。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kaedah"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-136",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "komunikasi rasmi",
+      "answer_language_code": "ms",
+      "prompt_learning": "Arahan rasmi perlu menyatakan tarikh akhir dan {{blank}} yang bertanggungjawab.",
+      "prompt_translation": "正式指示应注明截止日期和负责的{{blank}}。",
+      "explanation_learning": "Pihak yang bertanggungjawab perlu dikenal pasti dengan jelas.",
+      "explanation_translation": "应明确指出负责的一方。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pihak"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-u37-137",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penjodoh bilangan manakah sesuai untuk menyatakan tiga ekor burung?",
+      "prompt_translation": "表示三只鸟时，应该使用哪个量词？",
+      "explanation_learning": "“Ekor” digunakan sebagai penjodoh bilangan bagi haiwan seperti burung.",
+      "explanation_translation": "“ekor”用于鸟类等动物的量词。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-zh-u37-k077",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "ekor",
+          "translation_text": "动物量词"
+        },
+        {
+          "id": "b",
+          "learning_text": "orang",
+          "translation_text": "人类量词"
+        },
+        {
+          "id": "c",
+          "learning_text": "helai",
+          "translation_text": "片状物量词"
+        },
+        {
+          "id": "d",
+          "learning_text": "batang",
+          "translation_text": "长条物量词"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-u37-138",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud kata ganda “kanak-kanak” dalam penggunaan biasa?",
+      "prompt_translation": "重叠词“kanak-kanak”在日常用法中是什么意思？",
+      "explanation_learning": "“Kanak-kanak” merujuk kepada golongan anak atau beberapa orang budak.",
+      "explanation_translation": "“Kanak-kanak”指儿童群体。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-zh-u37-k078",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Children",
+          "translation_text": "儿童"
+        },
+        {
+          "id": "b",
+          "learning_text": "A single child",
+          "translation_text": "一个孩子"
+        },
+        {
+          "id": "c",
+          "learning_text": "A teacher",
+          "translation_text": "教师"
+        },
+        {
+          "id": "d",
+          "learning_text": "A classroom",
+          "translation_text": "教室"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-u37-139",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ungkapan manakah paling sesuai untuk memulakan permohonan rasmi kepada sebuah agensi?",
+      "prompt_translation": "向机构提出正式申请时，哪种表达最合适？",
+      "explanation_learning": "“Saya ingin memohon…” mengekalkan nada formal dan sopan.",
+      "explanation_translation": "“Saya ingin memohon……”保持正式且礼貌的语气。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-zh-u37-k079",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya ingin memohon…",
+          "translation_text": "我谨此申请……"
+        },
+        {
+          "id": "b",
+          "learning_text": "Aku nak…",
+          "translation_text": "我想要……（非常口语）"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kau bagi…",
+          "translation_text": "你给……（非正式命令）"
+        },
+        {
+          "id": "d",
+          "learning_text": "Wei, tolong…",
+          "translation_text": "喂，帮忙……（非常口语）"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-u37-140",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Quiz reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penanda wacana manakah paling tepat untuk memperkenalkan maklumat yang berbeza daripada kenyataan sebelumnya?",
+      "prompt_translation": "哪个篇章衔接词最适合引出与前一句不同或相反的信息？",
+      "explanation_learning": "“Walau bagaimanapun” memperkenalkan maklumat yang berbeza atau bertentangan.",
+      "explanation_translation": "“Walau bagaimanapun”用于引出不同或相反的信息。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-zh-u37-k080",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Walau bagaimanapun",
+          "translation_text": "然而／尽管如此"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selain itu",
+          "translation_text": "此外"
+        },
+        {
+          "id": "c",
+          "learning_text": "Seterusnya",
+          "translation_text": "接下来"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sebagai contoh",
+          "translation_text": "例如"
+        }
+      ],
+      "correct_option_id": "a"
     }
   ]
 }
