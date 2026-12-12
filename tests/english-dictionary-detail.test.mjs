@@ -55,12 +55,12 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=85);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()))).size>=260);
+  assert.ok(families.length>=102);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()))).size>=310);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
-    ...Array.from({length:16},(_,i)=>`data/english-expansion-u3-6-batch-${String(i+1).padStart(2,"0")}.js`)
+    ...Array.from({length:17},(_,i)=>`data/english-expansion-u3-6-batch-${String(i+1).padStart(2,"0")}.js`)
   ];
   const dictionaryWords=new Set();
   for(const source of sources){
