@@ -54,7 +54,7 @@ const entries = [
   ...(window.SWIFT_ENGLISH_U36_BATCH_14 || []),
   ...(window.SWIFT_ENGLISH_U36_BATCH_15 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_16 || [])
 ];
-const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_08 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_09 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_10 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_11 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_12 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_13 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_14 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_15 || [])];
+const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_04 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_05 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_06 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_07 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_08 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_09 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_10 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_11 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_12 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_13 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_14 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_15 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_16 || [])];
 
 test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", () => {
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_01.length, 25);
@@ -105,6 +105,17 @@ test("final tranche 15 examples use the English, Chinese and Malay headwords in 
     assert.ok(item.examples.every(example => example.includes(item.word)), item.word + " English examples");
     assert.ok(item.examplesZh.every(example => example.includes(primaryZh)), item.word + " Chinese examples");
     assert.ok(window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[item.word].senses[0].examplesMs.every(example => example.includes(primaryMs)), item.word + " Malay examples");
+  }
+});
+
+test("morphology tranche 16 entries have headword-specific examples and Malay overlay coverage",()=>{
+  for(const item of window.SWIFT_ENGLISH_U36_BATCH_16){
+    assert.ok(item.examples.every(example=>example.includes(item.word)),item.word+" English examples contain headword");
+    assert.ok(item.examplesZh.every(value=>!/[A-Za-z]/.test(value)),item.word+" Chinese examples contain no untranslated Latin text");
+    const translated=window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[item.word];
+    assert.ok(translated?.headwordMs,item.word+" Malay headword");
+    assert.ok(translated?.senses?.[0]?.definitionMs,item.word+" Malay definition");
+    assert.equal(translated.senses[0].examplesMs.length,2,item.word+" Malay examples");
   }
 });
 
