@@ -66,3 +66,22 @@ test("English verb Word Forms explain -ing usage and refresh with the selected t
   await expect(note).toBeHidden();
   await expect(page.locator("#modalTenses")).toContainText("children");
 });
+
+test("Word Family morpheme labels follow the selected support language", async ({ page }) => {
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("zh");
+  await page.locator("#search").fill("fortunately");
+  const card = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^fortunately$/i });
+  await expect(card).toBeVisible();
+  await card.click();
+  const family = page.locator("#modalEnglishWordFamily");
+  await expect(page.locator("#englishWordFamilySection")).toBeVisible();
+  await expect(family).toContainText("前缀");
+  await expect(family).toContainText("后缀");
+
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(family).toContainText("awalan");
+  await expect(family).toContainText("akhiran");
+  await expect(family).not.toContainText("prefix");
+  await expect(family).not.toContainText("suffix");
+});
