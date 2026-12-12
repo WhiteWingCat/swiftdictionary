@@ -10,8 +10,8 @@ const files=[
 const curriculum=JSON.parse(fs.readFileSync(path.join(root,"content/quiz/curriculum-map.ms.json"),"utf8"));
 const errors=[];
 const packs=[];
-const hasHan=value=>/[\\u4e00-\\u9fff]/u.test(String(value||""));
-const normalize=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("ms").replace(/[^\\p{L}\\p{N}]+/gu," ").trim();
+const hasHan=value=>/[\u4e00-\u9fff]/u.test(String(value||""));
+const normalize=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("ms").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 
 for(const [relative,target] of files){
   const pack=JSON.parse(fs.readFileSync(path.join(root,relative),"utf8"));
