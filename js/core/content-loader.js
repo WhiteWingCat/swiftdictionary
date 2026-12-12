@@ -41,7 +41,7 @@
         "data/english-expansion-u3-6-batch-16.js?v=3.6.0-p13",
         "data/english-expansion-u3-6-batch-17.js?v=3.6.0-p14",
         "data/english-baseline-categories.js?v=2.9.0-p3",
-        "js/languages/english-dictionary-detail.js?v=3.6.0-wf13"
+        "js/languages/english-dictionary-detail.js?v=3.6.0-wf14"
       ]),
       zh: Object.freeze([
         "data/languages/chinese-dictionary.js?v=3.0.0",
