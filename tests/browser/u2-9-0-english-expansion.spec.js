@@ -280,7 +280,7 @@ test("English Dictionary shows the correct -ing form and future constructions", 
   await page.goto("/");
   const openWord = async word => {
     await page.locator("#search").fill(word);
-    const card=page.locator(".word-card").filter({hasText:new RegExp("^"+word+"$","i")});
+    const card=page.locator(".word-card .word-name").filter({hasText:new RegExp("^"+word+"$","i")});
     await expect(card).toBeVisible();
     await card.click();
     await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
