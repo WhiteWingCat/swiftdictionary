@@ -35,7 +35,7 @@ test("English expansion loads before dictionary state and preserves headword-onl
   await page.goto("/");
 
   const englishCount = await englishHeadwordCount(page);
-  expect(englishCount).toBeGreaterThanOrEqual(2270);
+  expect(englishCount).toBeGreaterThanOrEqual(2327);
   await expect(page.locator("#pageStatus")).toHaveText(`Page 1 of ${Math.ceil(englishCount / 100)}`);
 
   await page.locator("#search").fill("bus stop");
@@ -51,7 +51,7 @@ test("English expansion loads before dictionary state and preserves headword-onl
 test("tranche 14 English headwords load into search and the existing detail drawer", async ({ page }) => {
   await page.goto("/");
   const count = await englishHeadwordCount(page);
-  expect(count).toBeGreaterThanOrEqual(2270);
+  expect(count).toBeGreaterThanOrEqual(2327);
   await page.locator("#search").fill("employment");
   await expect(page.locator("#count")).toHaveText("1 word");
   await page.locator(".word-card .word-name").click();
@@ -62,7 +62,7 @@ test("tranche 14 English headwords load into search and the existing detail draw
 test("final tranche 15 English headwords load into search and the existing detail drawer", async ({ page }) => {
   await page.goto("/");
   const count = await englishHeadwordCount(page);
-  expect(count).toBeGreaterThanOrEqual(2270);
+  expect(count).toBeGreaterThanOrEqual(2327);
   await page.locator("#search").fill("abacus");
   await expect(page.locator("#count")).toHaveText("1 word");
   await page.locator(".word-card .word-name").click();
@@ -83,7 +83,7 @@ test("new English entries open in the existing detail drawer", async ({ page }) 
 test("switching to Chinese keeps the existing character-only catalogue isolated", async ({ page }) => {
   await page.goto("/");
   const englishCount = await englishHeadwordCount(page);
-  expect(englishCount).toBeGreaterThanOrEqual(2270);
+  expect(englishCount).toBeGreaterThanOrEqual(2327);
 
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
