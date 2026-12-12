@@ -262,4 +262,19 @@
     {id:"harga",title:"Keluarga kata: harga",description:"Menghargai ialah mengakui nilai atau kepentingan seseorang atau sesuatu; maknanya berbeza daripada berharga.",members:[["harga","kata dasar",""],["menghargai","kata kerja terbitan","meN- (meng-)"],["berharga","kata adjektif terbitan","ber-"]]},
     {id:"hijau",title:"Keluarga kata: hijau",description:"Kehijauan menamakan warna atau keadaan yang cenderung kepada hijau; menghijau menyatakan proses menjadi hijau.",members:[["hijau","kata dasar",""],["kehijauan","kata nama / kata adjektif","ke-...-an"],["menghijau","kata kerja terbitan","meN- (meng-)"]]}
   );
+
+  const batch06 = [
+    makeEntry("kekecilan","kekecilan","kata nama / kata adjektif","Keadaan terlalu kecil atau tidak cukup besar untuk tujuan atau pemakaiannya.","Undersized or too small; the state of being smaller than needed.","过小；尺寸不足；小得不适合某种用途或穿着。",["Baju itu kekecilan selepas dibasuh.","Saiz kasut yang kekecilan boleh menyebabkan kaki tidak selesa."],["kecil","mengecil","saiz"],["ukuran","kehidupan harian"],"ke-...-an (keadaan terlalu kecil)","kecil"),
+    makeEntry("keberatan","keberatan","kata nama","Perasaan tidak bersetuju, enggan atau berat hati terhadap sesuatu; juga keadaan yang membebankan.","Objection or reluctance; unwillingness or hesitation about something, also a burden.","异议；不情愿；对某事感到抗拒或为难，也可指负担。",["Jika tiada keberatan, mesyuarat akan diteruskan.","Beliau menyatakan keberatan terhadap cadangan tersebut."],["berat","memberatkan","bantahan"],["perasaan","komunikasi"],"ke-...-an (keadaan berat hati atau bantahan)","berat"),
+    makeEntry("berharga","berharga","kata adjektif","Mempunyai nilai yang tinggi atau penting; juga bernilai dari segi kegunaan atau makna.","Valuable or precious; having high worth or importance, including practical or personal value.","有价值的；珍贵的；在价格、用途或意义上具有较高价值。",["Masa ialah sumber yang sangat berharga.","Muzium itu menyimpan artifak berharga."],["harga","menghargai","nilai"],["sifat","kewangan"],"ber- (mempunyai nilai atau harga)","harga")
+  ];
+  const batch06Words = new Set(batch06.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const existingBatch06 = new Set(dictionary.map(entry=>entry.word.toLocaleLowerCase("ms-MY")));
+  const duplicateBatch06 = batch06.filter(entry=>existingBatch06.has(entry.word.toLocaleLowerCase("ms-MY")));
+  if (duplicateBatch06.length) throw new Error("U3.7 batch 06 duplicates: "+duplicateBatch06.map(entry=>entry.word).join(", "));
+  dictionary.push(...batch06);
+  for (const entry of dictionary) {
+    entry.searchForms = (Array.isArray(entry.searchForms)?entry.searchForms:[]).filter(form=>!batch06Words.has(String(form).toLocaleLowerCase("ms-MY")));
+    if (Array.isArray(entry.morphology?.forms)) entry.morphology.forms=entry.morphology.forms.filter(form=>!batch06Words.has(String(form).toLocaleLowerCase("ms-MY")));
+  }
 })();
