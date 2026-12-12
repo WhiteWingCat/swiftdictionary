@@ -13,3 +13,6 @@
 .english-word-family-relation{color:var(--muted);font-size:.76rem;font-weight:750}
 .english-word-family-meaning{flex-basis:100%;color:var(--text);font-size:.92rem;line-height:1.55}
 @media(prefers-reduced-motion:reduce){.english-word-family-member{transition:none}}
+
+/* Clarifies the grammatical role of the -ing form without implying future tense. */
+.english-word-forms-note{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--accent-bg);color:var(--muted);font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}
