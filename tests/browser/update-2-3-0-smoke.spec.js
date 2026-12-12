@@ -5,6 +5,9 @@ async function autoDismissLearningIntro(page) {
   // Install this on every page explicitly, including pages created via
   // browser.newPage() which do not run the Playwright page fixture's beforeEach.
   await page.addInitScript(() => {
+    window.__swiftBrowserErrors=[];
+    window.addEventListener("error",event=>window.__swiftBrowserErrors.push(event.message||"Script error"));
+    window.addEventListener("unhandledrejection",event=>window.__swiftBrowserErrors.push(String(event.reason?.message||event.reason||"Unhandled rejection")));
     const startGuideObserver = () => {
       const root = document.documentElement;
       if (!root) return;
