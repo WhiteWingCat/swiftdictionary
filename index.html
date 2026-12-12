@@ -766,7 +766,7 @@ Lessons and Quiz use one text anchor and size. */
           <h3>Common Contexts</h3>
           <div id="modalChineseContexts" class="chinese-enrichment-list"></div>
         </section>
-        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="englishWordFamilySection" class="detail-section" hidden><h3>Word Family</h3><div id="modalEnglishWordFamily"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb Forms &amp; Future Constructions</h3><div id="modalTenses" class="tense-grid"></div></section>
+        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="englishWordFamilySection" class="detail-section" hidden><h3>Word Family</h3><div id="modalEnglishWordFamily"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Word Forms</h3><div id="modalTenses" class="tense-grid"></div></section>
         
         <div class="modal-footer">
           <span id="modalNavigationStatus" class="modal-navigation-status" aria-live="polite"></span>
@@ -1424,9 +1424,9 @@ Lessons and Quiz use one text anchor and size. */
     document.getElementById("strokeReplay").addEventListener("click",()=>{if(!strokeWriter)return;resetStrokeWriter();setStrokeStatus(`Ready — ${strokeCount()} strokes`);updateStrokeControls(strokeCount());playStrokeOrder();});
     document.getElementById("strokePrevious").addEventListener("click",()=>stepStroke(-1));
     document.getElementById("strokeNext").addEventListener("click",()=>stepStroke(1));
-    function getVerbTenses(item) {
-      if (!/\bverb\b/i.test(item.part || "")) return null;
-      return window.SwiftEnglishDictionaryDetail?.verbForms(item.word,item.course || course,translationLanguage) || null;
+    function getDictionaryWordForms(item) {
+      if (!/\b(?:verb|noun)\b/i.test(item.part || "")) return null;
+      return window.SwiftEnglishDictionaryDetail?.wordForms(item.word,item.part,item.course || course,translationLanguage) || null;
     }
     function openWord(item, trigger) {
       clearTimeout(modalCloseTimer);
@@ -1544,16 +1544,13 @@ Lessons and Quiz use one text anchor and size. */
         if (!relatedEl.childNodes.length) relatedEl.textContent="No related words listed yet.";
       } else {
         structureSection.hidden = true; relatedSection.hidden = true;
-        const forms = getVerbTenses(item);
+        const forms = getDictionaryWordForms(item);
         tenseSection.hidden = !forms;
         if (forms) {
           const tenseHeading=document.querySelector("#tenseSection h3");
-          if(tenseHeading)tenseHeading.textContent=translationLanguage==="zh"?"Verb Forms · 动词形式":translationLanguage==="ms"?"Verb Forms · Bentuk Kata Kerja":"Verb Forms & Future Constructions";
+          if(tenseHeading)tenseHeading.textContent=translationLanguage==="zh"?"Word Forms · 词形":translationLanguage==="ms"?"Word Forms · Bentuk Kata":"Word Forms";
           const t=document.getElementById("modalTenses"); t.replaceChildren();
           forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);});
-          const note=document.createElement("p");note.className="tense-note";
-          note.textContent=translationLanguage==="zh"?"-ing 形式本身不是时态。它与助动词结合可构成现在、过去或将来进行时，例如 “am admitting”、“was admitting” 和 “will be admitting”；一般将来时则使用 “will admit”。某些表示状态的动词通常不用于进行时。":translationLanguage==="ms"?"Bentuk -ing sahaja bukan kala. Dengan kata bantu, bentuk ini digunakan dalam binaan present, past dan future continuous, contohnya “am admitting”, “was admitting” dan “will be admitting”; future simple pula menggunakan “will admit”. Sesetengah kata kerja keadaan biasanya tidak digunakan dalam bentuk continuous.":"The -ing form is not a tense by itself. With auxiliaries it appears in present, past and future continuous constructions, such as “am admitting”, “was admitting” and “will be admitting”; the future simple uses “will admit”. Some stative verbs are not normally used in continuous forms.";
-          t.appendChild(note);
         }
       }
       const chineseContextsSection = document.getElementById("chineseContextsSection");
