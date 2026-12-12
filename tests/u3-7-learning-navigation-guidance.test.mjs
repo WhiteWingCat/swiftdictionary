@@ -22,8 +22,8 @@ test("Games guidance distinguishes Flashcards from EducationTile and describes M
   assert.match(html,/EducationTile uses the selected learning course and supported translation language; Malay question sets include native Malay content with English and Chinese support options/);
   assert.match(html,/EducationTile 会根据所选学习课程和支持的翻译语言选择题库/);
   assert.match(html,/EducationTile menggunakan kursus pembelajaran dan bahasa terjemahan yang disokong/);
-  assert.match(games,/<strong>Malay support:<\\/strong> Malaysian Standard Malay has its own card bank/);
-  assert.match(games,/<strong>Courses and translations:<\\/strong> EducationTile supports English, Simplified Chinese and Malaysian Standard Malay/);
+  assert.match(games,/<strong>Malay support:<\/strong> Malaysian Standard Malay has its own card bank/);
+  assert.match(games,/<strong>Courses and translations:<\/strong> EducationTile supports English, Simplified Chinese and Malaysian Standard Malay/);
 });
 
 test("Quiz help still identifies all supported learning courses",()=>{
