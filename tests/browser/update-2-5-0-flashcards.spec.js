@@ -1534,3 +1534,13 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
 });
+
+
+test("English Flashcards loads all 2,270 headwords with Chinese and Malay definitions",async({page})=>{
+  test.setTimeout(45000);
+  await openMockFlashcards(page);
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.filter(w=>w.definitionMs).length")),{timeout:15000}).toBe(2270);
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect.poll(()=>page.evaluate(()=>window.eval("englishWords.filter(w=>w.definitionZh).length")),{timeout:15000}).toBe(2270);
+});

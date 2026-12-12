@@ -23,7 +23,11 @@ on:
       - "tests/flashcards-english-mode-coverage.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
       - "tests/flashcards-chinese-mode-coverage.test.mjs"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "playwright.config.js"
       - "tests/educationtile-english-no-repeat-contract.test.mjs"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "playwright.config.js"
   pull_request:
     branches:
       - main
