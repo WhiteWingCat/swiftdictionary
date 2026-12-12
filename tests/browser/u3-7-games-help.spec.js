@@ -27,7 +27,7 @@ test("Games overview help opens the shared guide and stays out of active gamepla
   await page.route("https://*.supabase.co/**",route=>route.abort());
   await page.goto("/");
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
-  await page.locator('[data-page="flashcards"]').click();
+  await page.locator('[data-page="games"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#gamesHelpButton")).toBeVisible();
   await page.locator("#gamesHelpButton").click();
