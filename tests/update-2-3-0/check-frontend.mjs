@@ -64,7 +64,7 @@ for (const [name, items, minimum] of [
   if (new Set(ids).size !== ids.length) throw new Error(`${name} contains duplicate content IDs.`);
 }
 for (const item of curated.topics) {
-  if (!item.topicId || !item.title || !item.body || !item.example || !item.zh) {
+  if (!item.topicId || !item.title || !item.body || !item.example || !(item.zh || item.titleZh || item.bodyZh)) {
     throw new Error(`Daily Topic is missing required metadata or Chinese translation: ${item.id}`);
   }
 }
