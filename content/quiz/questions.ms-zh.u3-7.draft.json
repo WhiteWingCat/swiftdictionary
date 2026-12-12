@@ -2296,7 +2296,9 @@
       "options": null,
       "correct_option_id": null,
       "expected_answer": "langsung",
-      "accepted_alternatives": [],
+      "accepted_alternatives": [
+        "langsung"
+      ],
       "explanation_learning": "Cakap pindah menyampaikan maksud penutur tanpa memetik kata-kata asal secara langsung.",
       "explanation_translation": "间接引语传达说话者的意思，而不是直接引用原话。",
       "learning_objective_id": "u37-reported-speech-shifts",
@@ -3882,17 +3884,17 @@
         {
           "id": "b",
           "learning_text": "menbaca",
-          "translation_text": "错误形式"
+          "translation_text": "错误：未发生鼻音同化"
         },
         {
           "id": "c",
           "learning_text": "mengbaca",
-          "translation_text": "错误形式"
+          "translation_text": "错误：鼻音前缀异形选择不当"
         },
         {
           "id": "d",
           "learning_text": "mebaca",
-          "translation_text": "错误形式"
+          "translation_text": "错误：缺少鼻音前缀变化"
         }
       ],
       "correct_option_id": "a",
@@ -4077,12 +4079,12 @@
         {
           "id": "b",
           "learning_text": "para semua peserta-peserta",
-          "translation_text": "所有参与者们（重复）"
+          "translation_text": "所有参与者（重复使用复数标记）"
         },
         {
           "id": "c",
           "learning_text": "semua para peserta-peserta",
-          "translation_text": "所有参与者们（重复）"
+          "translation_text": "所有的参与者们（重复标记）"
         },
         {
           "id": "d",
