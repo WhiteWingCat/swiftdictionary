@@ -55,8 +55,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=102);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()))).size>=310);
+  assert.ok(families.length>=160);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()))).size>=470);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -91,4 +91,19 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.stable.members.some(member=>member.word==="unstable"&&member.morpheme==="un- prefix"));
   assert.ok(byId.activate.members.some(member=>member.word==="deactivate"&&member.morpheme==="de- prefix"));
   assert.ok(byId.analyze.members.some(member=>member.word==="analysis"));
+  assert.ok(byId.understand.members.some(member=>member.word==="misunderstanding"));
+  assert.ok(byId.depend.members.some(member=>member.word==="independent"));
+  assert.ok(byId.achieve.members.some(member=>member.word==="achievable"));
+  assert.ok(byId.efficient.members.some(member=>member.word==="efficiency"));
+  assert.ok(byId.familiar.members.some(member=>member.word==="familiarity"));
+  assert.ok(byId.active.members.some(member=>member.word==="interaction"));
+  assert.ok(byId.productive.members.some(member=>member.word==="reproduction"));
+  assert.ok(byId.believe.members.some(member=>member.word==="believable"));
+  assert.ok(byId.confidence.members.some(member=>member.word==="confident"));
+  const familyOwners=new Map();
+  for(const family of families)for(const member of family.members){
+    const word=member.word.toLowerCase();
+    assert.ok(!familyOwners.has(word),word+" appears in multiple families");
+    familyOwners.set(word,family.id);
+  }
 });
