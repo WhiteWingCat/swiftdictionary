@@ -69,6 +69,9 @@ jobs:
           node --check js/core/dictionary-search-index.js
           node --check js/core/dictionary-translation-overlay.js
           node --check js/languages/malay-dictionary-detail.js
+          node --check data/malay-word-families-u3-7.js
+          node --check data/malay-daily-learning-u3-7-tranche-01.js
+          node --check data/malay-daily-learning-u3-7-tranche-02.js
           node --check lessons.js
           node --check quiz.js
           node --check games.js
