@@ -1,3 +1,7 @@
+## U3.6 Phase 8 operational follow-up — migration history reconciliation
+
+Production Supabase records the two applied U3.6 migrations as server-generated versions `20261212100708` and `20261212100712`, while repository SQL filenames retain prefixes `20261212034002` and `20261212034318`. The SQL and live schema/data are applied and verified. Do not reapply either migration. Reconcile local/remote migration ledgers through the Supabase migration-repair workflow before the next CLI-based migration deployment; verify Staging and Production history after repair. This operational follow-up does not invalidate the current release schema. See [Phase 8 archive](conversation-archive/2026-12-12-u3-6-phase8-production-migration-release-preparation.md).
+
 ## 2026-12-12 — U3.6 Phase 8 Production migrations applied; release validation in progress (LATEST)
 
 - Owner approved merge and explicitly required live Production Supabase migration before merge completion.
