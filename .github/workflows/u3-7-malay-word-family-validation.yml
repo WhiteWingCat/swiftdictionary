@@ -10,6 +10,18 @@ on:
       - "js/core/content-loader.js"
       - "index.html"
       - "tests/malay-word-families-u3-7.test.mjs"
+      - "data/malay-daily-learning.js"
+      - "data/malay-daily-learning-u3-7-tranche-01.js"
+      - "js/core/content-loader.js"
+      - "supabase/migrations/20261212100000_u37_malay_daily_learning_tranche_01.sql"
+      - "tests/malay-daily-learning-u3-7.test.mjs"
+      - "tests/malay-daily-discovery-pool.test.mjs"
+      - "data/malay-daily-learning.js"
+      - "data/malay-daily-learning-u3-7-tranche-01.js"
+      - "js/core/content-loader.js"
+      - "supabase/migrations/20261212100000_u37_malay_daily_learning_tranche_01.sql"
+      - "tests/malay-daily-learning-u3-7.test.mjs"
+      - "tests/malay-daily-discovery-pool.test.mjs"
       - "tests/u3-phase2-malay-dictionary.test.mjs"
       - ".github/workflows/u3-7-malay-word-family-validation.yml"
   pull_request:
@@ -33,4 +45,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate Malay word families and Dictionary contracts
-        run: node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs
+        run: node --test tests/malay-word-families-u3-7.test.mjs tests/u3-phase2-malay-dictionary.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/malay-daily-learning-u3-7.test.mjs
