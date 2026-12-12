@@ -80,7 +80,7 @@ test("English dictionary-derived pools remain large and cue-unique across Englis
   "data/languages/malay-flashcard-translations.js",
   "js/core/dictionary-translation-overlay.js"
  ])load(file);
- const dictionary=[...(dataContext.window.SWIFT_ENGLISH_BASE_DICTIONARY||[]),...(dataContext.window.SWIFT_ENGLISH_EXPANSION||[])];
+ const dictionary=[...(dataContext.window.SWIFT_ENGLISH_BASE_DICTIONARY||[]),...(dataContext.window.SWIFT_ENGLISH_EXPANSION||[]),...Array.from({length:15},(_,i)=>dataContext.window["SWIFT_ENGLISH_U36_BATCH_"+String(i+1).padStart(2,"0")]||[]).flat()];
  const overlay=dataContext.window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(dictionary,"en");
  assert.equal(overlay.complete,true);
  const helperStart=flashSource.indexOf("const reviewWordIndexCache=new Map();");
