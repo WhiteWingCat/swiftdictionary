@@ -46,9 +46,9 @@ The Malay support overlay currently contains definitions for all 1,483 cards. It
 
 - Integrated runtime source on the U3.6 Games test branch: 2,270 unique English dictionary headwords plus 25 curated multiword expressions (2,295 raw Flashcard cards). Flashcards derive from the shared English Dictionary catalogue; the 954 U3.6 tranche records are not copied into a separate word bank.
 - Added a separate draft pack, `english-phrases-u3-6.draft.json`, with **36 original multiword expressions**. The phrases were checked against all 1,316 current-main headwords and the 954 U3.6 Phase 2 candidate headwords; no exact headword duplicates were found.
-- Each draft phrase has an English definition/example and Simplified Chinese/Malaysian Standard Malay support text. The pack is AI-assisted and pending review; it is not loaded by the public runtime and is not approved for import or release.
+- Each draft phrase has English, Simplified Chinese and Malaysian Standard Malay definitions and example sentences. A content QA correction replaced the initial Chinese text mistakenly stored in the Malay fields with Malaysian Standard Malay. The validator now rejects CJK characters in Malay fields and requires Chinese example text in the Chinese field. The pack remains AI-assisted and pending review; it is not loaded by the public runtime and is not approved for import or release.
 - Malay example translations are explicitly pending human review. They are **not** added to the reviewed-example allowlist and are **not eligible for Malay Sentence Recall**. The existing reviewed-example gate remains unchanged.
-- No Flashcards runtime code, review history, allowance, session, account data or database schema was changed in this authoring batch.
+- Runtime integration changes are limited to exposing all 15 U3.6 English Dictionary tranches through the existing `englishWords` handle. No review history, allowance, session, account data or database schema was changed.
 
 
 ### English Recall eligibility audit and runtime correction — U3.6

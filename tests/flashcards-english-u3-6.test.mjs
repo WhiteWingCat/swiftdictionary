@@ -15,6 +15,8 @@ test("U3.6 English phrase pack is complete, distinct and remains draft-only",()=
   for(const field of ["definition_en","definition_zh","definition_ms","example_en","example_zh","example_ms"])assert.ok(phrase[field]?.trim(),phrase.word+" missing "+field);
   assert.doesNotMatch(phrase.definition_ms,/[\u3400-\u9fff\uf900-\ufaff]/u,phrase.word+" Malay definition must not contain Chinese characters");
   assert.doesNotMatch(phrase.example_ms,/[\u3400-\u9fff\uf900-\ufaff]/u,phrase.word+" Malay example must not contain Chinese characters");
+  assert.match(phrase.definition_zh,/[\u3400-\u9fff]/u,phrase.word+" Chinese definition must contain Chinese text");
+  assert.match(phrase.example_zh,/[\u3400-\u9fff]/u,phrase.word+" Chinese example must contain Chinese text");
   assert.equal(phrase.review.status,"pending");
   assert.equal(phrase.malay_sentence_recall.eligible,false);
   assert.equal(phrase.malay_sentence_recall.example_status,"pending_human_review");
