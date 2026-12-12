@@ -874,7 +874,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"survive",title:"Survive family",members:[
       {word:"survive",relation:"base",morpheme:""},
-      {word:"survival",relation:"noun",morpheme:"-al suffix"}
+      {word:"survival",relation:"noun",morpheme:"-al suffix"},
+      {word:"survivor",relation:"noun",morpheme:"-or suffix"}
     ]},
     {id:"compare",title:"Compare family",members:[
       {word:"compare",relation:"base",morpheme:""},
@@ -906,7 +907,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"search",title:"Search family",members:[
       {word:"search",relation:"base",morpheme:""},
-      {word:"research",relation:"verb / noun",morpheme:"re- prefix"}
+      {word:"research",relation:"verb / noun",morpheme:"re- prefix"},
+      {word:"researcher",relation:"noun",morpheme:"-er suffix"}
     ]},
     {id:"present",title:"Present family",members:[
       {word:"present",relation:"base",morpheme:""},
