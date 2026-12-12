@@ -7,25 +7,13 @@ const detailContext={window:{},document:{}};
 vm.runInNewContext(fs.readFileSync("js/languages/english-dictionary-detail.js","utf8"),detailContext);
 const detail=detailContext.window.SwiftEnglishDictionaryDetail;
 
-test("English verb forms distinguish -ing participles from future constructions",()=>{
+test("English verb forms show inflections only, without tense constructions",()=>{
   assert.deepEqual(Array.from(detail.verbForms("admit"),row=>Array.from(row)),[
-    ["Base form","admit"],
-    ["Third-person singular","admits"],
-    ["Past simple","admitted"],
-    ["Past participle","admitted"],
-    ["Present participle / gerund","admitting"],
-    ["Present continuous construction","am/is/are admitting"],
-    ["Past continuous construction","was/were admitting"],
-    ["Future simple construction","will admit"],
-    ["Future continuous construction","will be admitting"]
+    ["Base form","admit"],["Third-person singular","admits"],["Past tense","admitted"],["Past participle","admitted"],["-ing form","admitting"]
   ]);
   assert.equal(detail.verbForms("access")[4][1],"accessing");
   assert.equal(detail.verbForms("analyze")[4][1],"analyzing");
   assert.equal(detail.verbForms("go")[2][1],"went");
-  assert.equal(detail.verbForms("panic")[4][1],"panicking");
-  assert.equal(detail.verbForms("arc")[2][1],"arced");
-  assert.equal(detail.verbForms("arc")[4][1],"arcing");
-  assert.equal(detail.verbForms("panic")[2][1],"panicked");
   assert.equal(detail.verbForms("go")[3][1],"gone");
   assert.equal(detail.verbForms("take off")[1][1],"takes off");
   assert.equal(detail.verbForms("take off")[2][1],"took off");
@@ -34,26 +22,40 @@ test("English verb forms distinguish -ing participles from future constructions"
   assert.equal(detail.verbForms("stop")[2][1],"stopped");
   assert.equal(detail.verbForms("stop")[4][1],"stopping");
   assert.equal(detail.verbForms("plan")[4][1],"planning");
-  assert.equal(detail.verbForms("open")[4][1],"opening");
   assert.equal(detail.verbForms("panic")[2][1],"panicked");
   assert.equal(detail.verbForms("panic")[4][1],"panicking");
+  assert.equal(detail.verbForms("arc")[2][1],"arced");
+  assert.equal(detail.verbForms("arc")[4][1],"arcing");
   assert.match(detail.verbForms("lie")[2][1],/lay.*lied/);
   assert.equal(detail.verbForms("arise")[2][1],"arose");
   assert.equal(detail.verbForms("arise")[3][1],"arisen");
   assert.equal(detail.verbForms("withdraw")[2][1],"withdrew");
   assert.equal(detail.verbForms("broadcast")[2][1],"broadcast");
-  assert.equal(detail.verbForms("know")[4][1],"knowing");
-  assert.equal(detail.verbForms("know").some(row=>row[0]==="Future continuous construction"),false);
   assert.equal(detail.verbForms("admit","ms"),null);
-  assert.equal(detail.verbForms("admit","en","zh")[0][0],"动词原形");
+  assert.equal(detail.verbForms("admit","en","zh")[0][0],"基本形式");
   assert.equal(detail.verbForms("admit","en","ms")[0][0],"Kata dasar");
+  assert.equal(detail.verbForms("admit").some(row=>/future|continuous/i.test(row[0])),false);
 });
+
+test("English countable nouns show singular and plural forms",()=>{
+  assert.deepEqual(Array.from(detail.nounForms("child"),row=>Array.from(row)),[["Singular","child"],["Plural","children"]]);
+  assert.equal(detail.nounForms("analysis")[1][1],"analyses");
+  assert.equal(detail.nounForms("box")[1][1],"boxes");
+  assert.equal(detail.nounForms("book")[1][1],"books");
+  assert.equal(detail.nounForms("leaf")[1][1],"leaves");
+  assert.equal(detail.nounForms("sheep")[1][1],"sheep");
+  assert.equal(detail.nounForms("information"),null);
+  assert.deepEqual(Array.from(detail.wordForms("book","noun"),row=>Array.from(row)),[["Singular","book"],["Plural","books"]]);
+  assert.equal(detail.wordForms("admit","verb")[4][1],"admitting");
+  assert.equal(detail.wordForms("book","noun","ms")[0][0],"Tunggal");
+});
+
 
 test("curated English word families resolve to dictionary entries or complete family detail records",()=>{
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=12);
+  assert.ok(families.length>=60);\n  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()))).size>=160);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
