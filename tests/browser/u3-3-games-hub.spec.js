@@ -1097,7 +1097,7 @@ test("Signing out clears EducationTile client state and the owner can resume wit
   // The global account menu is intentionally unavailable during gameplay.
   // Drive the mock auth event directly so this test still verifies that a
   // sign-out clears the active session without reopening global navigation.
-  await page.evaluate(()=>window.__swiftDictionaryMock.setActiveUser(null));
+  await page.evaluate(async()=>await window.eval("supabaseClient.auth.signOut()"));
   await expect(page.locator("#gamesHub")).toContainText("Sign in to play Games");
   await expect(page.locator("body > header")).toBeVisible();
   await expect(page.locator(".educationtile-board")).toHaveCount(0);
