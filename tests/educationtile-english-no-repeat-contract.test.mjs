@@ -22,3 +22,13 @@ test("The existing original/reuse preference is only a tie-breaker after exposur
  assert.ok(exposureOrder>=0&&sourcePreference>exposureOrder);
  assert.match(sql,/v_preferred_source:=case when pg_catalog\.random\(\)<0\.8 then 'educationtile_original' else 'reused' end/);
 });
+
+
+test("The U3.3 production foundation allowance trigger declares each PL/pgSQL variable once",()=>{
+ const sql=fs.readFileSync("supabase/migrations/20261204050443_u33_educationtile_games_production_foundation.sql","utf8");
+ const start=sql.indexOf("CREATE OR REPLACE FUNCTION public.enforce_learning_daily_limit()");
+ const end=sql.indexOf("$function$;",start);
+ assert.ok(start>=0&&end>start);
+ const fn=sql.slice(start,end);
+ assert.equal((fn.match(/^\s*v_bucket text;\s*$/gm)||[]).length,1);
+});
