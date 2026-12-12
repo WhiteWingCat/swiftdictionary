@@ -14,8 +14,8 @@ const families=context.window.SWIFT_MALAY_WORD_FAMILIES_U37.families;
 
 test("U3.7 adds new Malay derivational headwords as independent Dictionary entries",()=>{
   assert.equal(baseCount,650);
-  assert.equal(entries.length,730);
-  const expected=["perniagaan","mempengerusikan","pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian","pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum","persekolahan","perumahan","penolong","pertolongan","kebolehan","kedatangan","pendatang","pemergian","berkawan"];
+  assert.equal(entries.length,757);
+  const expected=["perniagaan","mempengerusikan","pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian","pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum","persekolahan","perumahan","penolong","pertolongan","kebolehan","kedatangan","pendatang","pemergian","berkawan","berair","pengairan","mengairi","bacaan","membolehkan","tertidur","mencantikkan","mempercepat","mencukupi","harian","seharian","menghidupkan","mengecil","membenarkan","membenci","memberatkan","membersihkan","membetulkan","mendalami","berdekatan","kedekatan","menghargai","kehijauan","menghijau","kekecilan","keberatan","berharga"];
   for(const word of expected){
     const matches=entries.filter(entry=>entry.word===word);
     assert.equal(matches.length,1,word+" should be one searchable headword");
@@ -49,7 +49,7 @@ test("new headwords are removed from former base-word aliases to prevent search 
 });
 
 test("Malay word-family groups distinguish roots, derivation and semantic functions",()=>{
-  assert.equal(families.length,69);
+  assert.equal(families.length,78);
   assert.equal(new Set(families.map(family=>family.id)).size,families.length,"family ids must be unique");
   const byId=new Map(families.map(family=>[family.id,family]));
   assert.ok(byId.get("baca").members.some(member=>member[0]==="pembaca"&&member[2]==="pem-"));
@@ -60,7 +60,9 @@ test("Malay word-family groups distinguish roots, derivation and semantic functi
   assert.ok(byId.get("terima").members.some(member=>member[0]==="penerimaan"));
   for (const id of ["kerja","bayar","jalan","bulat","debu","arah","hantar","simpang","lembap","duduk","satu"]) assert.ok(byId.has(id),"existing derived headwords should be categorized: "+id);
   for (const id of ["huni","sewa","niaga","padam","baris","tapis","sepit","sangkut","sidai","buka","tutup","balut","timbang","khidmat","periksa","malang","cemas","atur","bincang","sah"]) assert.ok(byId.has(id),"missing-root family should be categorized: "+id);
+  for (const id of ["air","tidur","cepat","hari","kecil","berat","dekat","harga","hijau"]) assert.ok(byId.has(id),"additional derivational family should be categorized: "+id);
   for (const word of ["pekerjaan","bayaran","perjalanan","bulatan","berdebu","arahan","penghantaran","persimpangan","kelembapan","penduduk","persatuan","barisan","pengerusi","mempengerusikan"]) assert.ok(families.some(family=>family.members.some(member=>member[0]===word)),"missing family member "+word);
+  for (const word of ["berair","pengairan","mengairi","bacaan","membolehkan","tertidur","mencantikkan","mempercepat","mencukupi","harian","seharian","menghidupkan","mengecil","membenarkan","membenci","memberatkan","membersihkan","membetulkan","mendalami","berdekatan","kedekatan","menghargai","kehijauan","menghijau","kekecilan","keberatan","berharga"]) assert.ok(families.some(family=>family.members.some(member=>member[0]===word)),"missing family member "+word);
   for(const family of families){
     for(const [word] of family.members)assert.ok(entries.some(entry=>entry.word===word),family.id+" missing member "+word);
   }
