@@ -1010,7 +1010,7 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"respond",title:"Respond family",members:[
       {word:"respond",relation:"base",morpheme:""},
-      {word:"response",relation:"noun",morpheme:"-se noun-forming derivation with stem change"}
+      {word:"response",relation:"noun",morpheme:"irregular related noun with stem change"}
     ]},
     {id:"prove",title:"Prove family",members:[
       {word:"prove",relation:"base",morpheme:""},
