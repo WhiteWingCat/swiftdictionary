@@ -56,7 +56,7 @@ test("New English Daily Discovery tranche records carry inline Malay translation
       const start = source.indexOf(`"id":"${id}"`);
       const next = source.indexOf('},{"id":"discovery-', start + 1);
       const record = source.slice(start, next < 0 ? source.length : next);
-      for (const field of ["definitionMs:", "bodyMs:", "exampleMs:", "tipMs:", "partMs:"]) {
+      for (const field of ['"definitionMs":', '"bodyMs":', '"exampleMs":', '"tipMs":', '"partMs":']) {
         assert.ok(record.includes(field), `${id} is missing ${field}`);
       }
     }
