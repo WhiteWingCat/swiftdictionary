@@ -1,12 +1,12 @@
 ## 2026-12-12 — U3.6 English Dictionary word-family and word-form feedback remediation (LATEST)
 
-- Application branch: `u3.6-phase6-games-expansion`; latest remediation head: `d7c8776256265546a7dbd8af941420073b385949`.
+- Application branch: `u3.6-phase6-games-expansion`; latest remediation head: `e54b67699543b4ba488a20b479a49522f2fe2ba4`.
 - Owner feedback implemented: Word Family rows now match the existing Dictionary detail appearance; family description paragraphs are removed from the panel.
 - Word Forms now show verb base, third-person singular, past, past participle and -ing forms only. Continuous/future constructions and the long -ing explanation have been removed.
 - Added countable noun singular/plural forms, including common irregular and invariant plurals; common uncountable nouns are suppressed.
 - Audited the active 2,270-word English dictionary and added 53 curated families / 113 distinct family-member links. Total: 66 families / 168 distinct family words, all linked to existing searchable headwords.
 - Updated focused Node and browser regression coverage, refreshed the English Dictionary detail asset cache revision to wf9, and updated the U3.6 Games workflow browser grep.
-- Earlier exact-head run #48935464207 caught two test-authoring defects (literal escaped newline and incorrect noun-form language argument). Both have been corrected at the current head. Verb form and family completeness tests passed in that run; the noun test then failed only because of its test argument. Exact-head rerun after correction is pending; do not claim final validation yet.
+- Earlier exact-head attempts caught three test-authoring defects (literal escaped newlines in the unit and browser tests, plus an incorrect noun-form language argument); all have been corrected. Exact-head workflow #48935513989 passed syntax checks, content validators and all focused Node tests; its browser test failed only because of the escaped newline in the browser test file. Exact-head workflow [#48935587578](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48935587578) is running on the corrected head: syntax/content checks and focused Node tests passed; targeted Chromium browser regression is still in progress. Do not claim final validation until it passes.
 - No Staging/Production database writes, no PR, no main merge and no Production deployment. No new Pages preview published from this head.
 - Archive: [2026-12-12 U3.6 English Dictionary word-family and word-form feedback remediation](conversation-archive/2026-12-12-u3-6-english-dictionary-word-family-feedback-remediation.md).
 
