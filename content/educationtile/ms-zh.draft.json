@@ -3507,7 +3507,7 @@
       "difficulty": "intermediate",
       "topic": "kata kerja",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan ejaan kata kerja yang bermaksud menaiki bas: m_na_ki",
+      "prompt_learning": "Lengkapkan ejaan kata kerja bagi perbuatan menggunakan bas: m_na_ki",
       "prompt_translation": "补全表示乘坐巴士这一马来语动词的拼写：m_na_ki",
       "explanation_learning": "“Menaiki” digunakan untuk menyatakan perbuatan menaiki kenderaan.",
       "explanation_translation": "“Menaiki”用于表示乘坐交通工具。",
