@@ -55,8 +55,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=162);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase()) )).size>=470);
+  assert.ok(families.length>=187);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=533);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -102,6 +102,33 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.confidence.members.some(member=>member.word==="confident"));
   assert.ok(byId.come.members.some(member=>member.word==="outcome"));
   assert.ok(byId.empathy.members.some(member=>member.word==="empathetic"));
+
+  assert.ok(byId.archive.members.some(member=>member.word==="archival"));
+  assert.ok(byId.exact.members.some(member=>member.word==="exactly"));
+  assert.ok(byId.operational.members.some(member=>member.word==="operationalize"));
+  assert.ok(byId.real.members.some(member=>member.word==="realise"));
+  assert.ok(byId.real.members.some(member=>member.word==="realize"));
+  assert.ok(byId.conclude.members.some(member=>member.word==="conclusion"));
+  assert.ok(byId.distribute.members.some(member=>member.word==="distribution"));
+  assert.ok(byId.interpret.members.some(member=>member.word==="interpretation"));
+  assert.ok(byId.observe.members.some(member=>member.word==="observation"));
+  assert.ok(byId.sensitive.members.some(member=>member.word==="sensitivity"));
+  assert.ok(byId.specific.members.some(member=>member.word==="specificity"));
+  assert.ok(byId.state.members.some(member=>member.word==="statement"));
+  assert.ok(byId.substitute.members.some(member=>member.word==="substitution"));
+  assert.ok(byId.survive.members.some(member=>member.word==="survivor"));
+  assert.ok(byId.compare.members.some(member=>member.word==="comparable"));
+  assert.ok(byId.announce.members.some(member=>member.word==="announcement"));
+  assert.ok(byId.invite.members.some(member=>member.word==="invitation"));
+  assert.ok(byId.remind.members.some(member=>member.word==="reminder"));
+  assert.ok(byId.cooperate.members.some(member=>member.word==="cooperation"));
+  assert.ok(byId.negotiate.members.some(member=>member.word==="negotiation"));
+  assert.ok(byId.examine.members.some(member=>member.word==="examination"));
+  assert.ok(byId.search.members.some(member=>member.word==="researcher"));
+  assert.ok(byId.present.members.some(member=>member.word==="presentation"));
+  assert.ok(byId.represent.members.some(member=>member.word==="representation"));
+  assert.ok(byId.turn.members.some(member=>member.word==="return"));
+  assert.ok(byId.view.members.some(member=>member.word==="review"));
   const familyOwners=new Map();
   for(const family of families)for(const member of family.members){
     const word=member.word.toLowerCase();
