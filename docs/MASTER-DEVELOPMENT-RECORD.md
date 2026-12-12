@@ -1,3 +1,15 @@
+## 2026-12-12 — U3.6 English word-family final large batch (LATEST)
+
+- Application branch: `u3.6-phase6-games-expansion`; exact implementation/test head: `d5408bd52e102ad0dcefcdf79c0a4dc06d46534d`.
+- Continued the full 2,414-headword audit. Added **29 new curated families / 59 member links** and extended seven existing families with 8 further members. Word Family now contains **258 curated families / 700 distinct member words**, up from 229 / 632. The Dictionary remains at 2,414 searchable headwords.
+- New groups: intention/intentional, juxtapose/juxtaposition, quantity/quantitative, sediment/sedimentology, type/typical, bake/bakery, finance/financial, capable/capability, vulnerable/vulnerability, account/accountant/accountability, attend/attendee, coast/coastal, editor/editorial, eligible/eligibility, press/pressure, history/historiography, method/methodology, unify/unification, autonomy/autonomous, demography/demographic, supplement/supplementary, flexible/flexibly, gentle/gently, custom/customer, object/objective, define/definition, face/interface, town/downtown and study/student. Extensions: Come/overcome/income, Solve/resolve/resolution, Regulate/regulatory, Depend/dependency, Create/creature, Success/successive and Class/classification.
+- All 68 proposed words were verified against the complete searchable catalogue before addition. No new dictionary headwords or family-only detail records were added. Inflectional -ing/-ed forms remain in Word Forms, not Word Family; false lookalikes were excluded.
+- Updated `data/english-word-families-u3-6.js`, Dictionary detail cache to `wf35`, and `tests/english-dictionary-detail.test.mjs`. Exact structural check: 258 unique IDs / 700 unique member words, no duplicate IDs or members; tests now enforce 258 / 700 and assert new relationships.
+- Exact-head Games workflow [#48949443706](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48949443706), family/cache head `e766ea551589a81a947a196040ab1eb2d4116968`: syntax, Flashcard/Quiz draft validators, EducationTile audit and focused U3.6 Games tests passed; Playwright browser regression was still in progress at archive checkpoint.
+- Exact-head Dictionary/Lessons/Daily Learning workflow [#48949443671](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48949443671), same family/cache head: focused tests, dictionary validators, translation-overlay and search-index tests passed; workflow was still running at archive checkpoint. The exact test commit is `d5408bd52e102ad0dcefcdf79c0a4dc06d46534d`; do not claim browser regression until the final exact-head workflow completes.
+- No Staging/Production database writes or migrations, PR, main merge, Pages preview/deployment or Production release. Curated content remains AI-assisted and pending language review.
+- Archive: [U3.6 English word-family final large batch](conversation-archive/2026-12-12-u3-6-english-word-family-final-large-batch.md).
+
 ## 2026-12-12 — U3.6 English word-family audit and expansion batch 08 (LATEST)
 
 - Application branch: `u3.6-phase6-games-expansion`; exact application head: `2eb0973de9eab8e95892fbfc15adea4d41d60bf9`.
