@@ -374,6 +374,75 @@ test("English EducationTile panels show Malaysian Standard Malay support for en-
  expect(translatedText).not.toMatch(/[\u3400-\u9fff\uf900-\ufaff]/u);
 });
 
+test("English EducationTile panels show Simplified Chinese support for en-to-zh",async({page})=>{
+ await page.addInitScript(()=>{
+  const dismiss=()=>{
+   const release=document.getElementById("swiftReleaseBackdrop");
+   if(release&&!release.hidden)release.querySelector(".swiftReleaseDone,.swift-release-close")?.click();
+   const about=document.getElementById("swiftAboutBackdrop");
+   if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
+   const intro=document.getElementById("learningIntroBackdrop");
+   if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+  };
+  const observer=new MutationObserver(dismiss);
+  const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+  if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+ });
+ await page.goto("/?swiftMock=1");
+ await expect(page.locator("#swiftMockPanel")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
+ await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+ await page.locator("#courseSelect").selectOption("en");
+ await page.locator("#translationSelect").selectOption("zh");
+ await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
+ await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+ await page.locator('[data-page="flashcards"]').click();
+ await expect(page.locator("#gamesHub")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>Boolean(window.SwiftDictionaryGames))).toBe(true);
+ await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+ await startEducationTile(page);
+ await page.locator('[data-position="1"]').click();
+ await expect(page.locator(".educationtile-question")).toBeVisible();
+ const support=page.locator(".educationtile-translation").first();
+ await expect(support).toBeVisible();
+ expect((await support.textContent()||"")).toMatch(/[\u3400-\u9fff\uf900-\ufaff]/u);
+ await expect(page.locator(".educationtile-option-translation").first()).toBeVisible();
+});
+
+test("English same-language EducationTile en-to-en renders learning text once without a duplicate translation panel",async({page})=>{
+ await page.addInitScript(()=>{
+  const dismiss=()=>{
+   const release=document.getElementById("swiftReleaseBackdrop");
+   if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+   const about=document.getElementById("swiftAboutBackdrop");
+   if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
+   const intro=document.getElementById("learningIntroBackdrop");
+   if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+  };
+  const observer=new MutationObserver(dismiss);
+  const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+  if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+ });
+ await page.goto("/?swiftMock=1");
+ await expect(page.locator("#swiftMockPanel")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
+ await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+ await page.locator("#courseSelect").selectOption("en");
+ await page.locator("#translationSelect").selectOption("en");
+ await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
+ await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+ await page.locator('[data-page="flashcards"]').click();
+ await expect(page.locator("#gamesHub")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>Boolean(window.SwiftDictionaryGames))).toBe(true);
+ await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+ await startEducationTile(page);
+ await page.locator('[data-position="1"]').click();
+ await expect(page.locator(".educationtile-question")).toBeVisible();
+ await expect(page.locator(".educationtile-translation")).toHaveCount(0);
+ await expect(page.locator(".educationtile-option-translation")).toHaveCount(0);
+ await expect(page.locator(".educationtile-prompt")).toBeVisible();
+});
+
 test("EducationTile renders Q, T, L, B and R questions and replaces a correct tile after five seconds", async ({ page }) => {
   test.setTimeout(120000);
   console.log("U3.3 gameplay: begin");
