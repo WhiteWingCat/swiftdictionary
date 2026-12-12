@@ -65,6 +65,22 @@ test("English verb Word Forms explain -ing usage and refresh with the selected t
   await expect(page.locator("#tenseSection")).toBeVisible();
   await expect(note).toBeHidden();
   await expect(page.locator("#modalTenses")).toContainText("children");
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("criteria");
+  const criteria = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^criteria$/i });
+  await expect(criteria).toBeVisible();
+  await criteria.click();
+  await expect(page.locator("#modalTenses")).toContainText("criterion");
+  await expect(page.locator("#modalTenses")).toContainText("criteria");
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("media");
+  const media = page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^media$/i });
+  await expect(media).toBeVisible();
+  await media.click();
+  await expect(page.locator("#modalTenses")).toContainText("medium");
+  await expect(page.locator("#modalTenses")).toContainText("media");
 });
 
 test("Word Family morpheme labels follow the selected support language", async ({ page }) => {
