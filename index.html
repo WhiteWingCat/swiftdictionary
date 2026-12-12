@@ -1426,7 +1426,7 @@ Lessons and Quiz use one text anchor and size. */
     document.getElementById("strokeNext").addEventListener("click",()=>stepStroke(1));
     function getVerbTenses(item) {
       if (!/\bverb\b/i.test(item.part || "")) return null;
-      return window.SwiftEnglishDictionaryDetail?.verbForms(item.word,item.course || course) || null;
+      return window.SwiftEnglishDictionaryDetail?.verbForms(item.word,item.course || course,translationLanguage) || null;
     }
     function openWord(item, trigger) {
       clearTimeout(modalCloseTimer);
@@ -1550,7 +1550,7 @@ Lessons and Quiz use one text anchor and size. */
           const t=document.getElementById("modalTenses"); t.replaceChildren();
           forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);});
           const note=document.createElement("p");note.className="tense-note";
-          note.textContent="The -ing form is a participle or gerund, not a future tense by itself. English refers to future time with constructions such as “will admit” and “will be admitting”.";
+          note.textContent=translationLanguage==="zh"?"-ing 形式本身不是将来时。英语通常使用助动词结构表达将来时间，例如 “will admit” 和 “will be admitting”。":translationLanguage==="ms"?"Bentuk -ing bukan bentuk masa hadapan dengan sendirinya. Bahasa Inggeris menggunakan binaan kata bantu seperti “will admit” dan “will be admitting” untuk merujuk masa hadapan.":"The -ing form is a participle or gerund, not a future tense by itself. English refers to future time with constructions such as “will admit” and “will be admitting”.";
           t.appendChild(note);
         }
       }
