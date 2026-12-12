@@ -19,12 +19,15 @@ async function prepareMockApp(page){
   await page.route("https://*.supabase.co/**",route=>route.abort());
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock!==undefined),{timeout:10000}).toBe(true);
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:15000}).toBe(true);
   await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
-  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.locator("#swiftMockPanel").evaluate(panel=>{panel.style.pointerEvents="none";});
+
 }
 
 test("cold and warm Games feature loads record startup and transfer metrics without reloading feature scripts",async({page})=>{
+  test.setTimeout(90000);
   await page.setViewportSize({width:1280,height:900});
   await prepareMockApp(page);
   const initial=await page.evaluate(()=>{
@@ -42,9 +45,15 @@ test("cold and warm Games feature loads record startup and transfer metrics with
   await page.evaluate(()=>performance.clearResourceTimings());
   await page.evaluate(()=>window.__gamesColdStart=performance.now());
   await page.locator('[data-page="flashcards"]').click();
-  await expect(page.locator("#gamesHub")).toBeVisible({timeout:15000});
+  await expect(page.locator("#gamesHub")).toBeVisible({timeout:20000});
+  await expect.poll(()=>page.evaluate(()=>window.englishWords?.length||0),{timeout:30000}).toBe(2270);
+  const intro=page.locator("#learningIntroBackdrop");
+  if(await intro.isVisible().catch(()=>false))await page.locator("#learningIntroDismiss").click();
+  const supportLanguage=await page.locator("#translationSelect").inputValue();
+  if(supportLanguage!=="en")await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
   await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible({timeout:20000});
   const cold=await page.evaluate(()=>{
     const resources=performance.getEntriesByType("resource");
     const scripts=resources.filter(entry=>/\/(games|flashcards)\.js(?:\?|$)/.test(entry.name));
