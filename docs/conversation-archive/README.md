@@ -570,3 +570,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-10 — U3.5 Phase 8 Chinese Dictionary and loading remediation
 
 - [U3.5 Phase 8 Chinese Dictionary and loading-transition remediation](2026-12-10-u3-5-chinese-dictionary-loading-remediation.md) — records the legacy Related Words resolver, opaque loading-overlay fix and pagination-test stabilization; exact-head 23/23 candidate, 30/30 Chinese Dictionary, 13/13 Games/EducationTile and 47/47 Flashcards regression evidence; synthetic cold-load/search metrics and HTML size; and the still-open catalogue data gap (2,725 related rows need verified translations, 578 lack pinyin). Cloudflare Pages preview deployed; no main/Production changes.
+
+
+## 2026-12-12 — U3.6 Phase 6.5 morphology and Word Family consistency polish
+
+- [U3.6 Phase 6.5 morphology and Word Family consistency polish](2026-12-12-u3-6-phase6-5-morphology-consistency.md) — records corrected `singeing` / `tingeing` forms, clarified historical/compound/prefix morphology labels, Chinese/Malay plural morpheme localization, cache refresh and exact-head 5/5 Node + 3/3 Chromium regression. No main merge, Staging/Production or connected database changes.
