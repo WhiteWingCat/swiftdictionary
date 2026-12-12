@@ -3,19 +3,25 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 
-function loadMalayDailyLearning() {
-  const context = { window: {} };
+function loadFiles(paths) {
+  const context={window:{}};
   vm.createContext(context);
-  vm.runInContext(fs.readFileSync("data/malay-daily-learning.js","utf8"),context);
-  vm.runInContext(fs.readFileSync("data/malay-daily-learning-u3-7-tranche-01.js","utf8"),context);
+  for(const path of paths) vm.runInContext(fs.readFileSync(path,"utf8"),context);
   return context.window.SWIFT_MALAY_DAILY_LEARNING;
 }
+function loadMalayDailyLearning() {
+  return loadFiles([
+    "data/malay-daily-learning.js",
+    "data/malay-daily-learning-u3-7-tranche-01.js",
+    "data/malay-daily-learning-u3-7-tranche-02.js"
+  ]);
+}
 
-const difficultyCounts = items => items.reduce((counts,item) => {
+const difficultyCounts=items=>items.reduce((counts,item)=>{
   counts[item.difficulty]=(counts[item.difficulty]||0)+1;
   return counts;
 },{});
-const duplicateValues = (items,key) => {
+const duplicateValues=(items,key)=>{
   const counts=new Map();
   for(const item of items){
     const value=String(item[key]||"").normalize("NFKC").toLocaleLowerCase("ms-MY").replace(/[^a-z0-9]+/g," ").trim();
@@ -24,20 +30,24 @@ const duplicateValues = (items,key) => {
   return [...counts].filter(([,count])=>count>1).map(([value])=>value);
 };
 
-test("U3.7 Malay Daily Learning tranche 01 expands balanced, unique topic and application pools",()=>{
+test("U3.7 Malay Daily Learning doubles unique topic and application pools",()=>{
   const data=loadMalayDailyLearning();
-  assert.equal(data.contentVersion,"u3-ms-daily-0.5.0");
-  assert.equal(data.topics.length,90);
-  assert.equal(data.applications.length,90);
-  assert.deepEqual(difficultyCounts(data.topics),{beginner:30,intermediate:30,advanced:30});
-  assert.deepEqual(difficultyCounts(data.applications),{beginner:30,intermediate:30,advanced:30});
+  assert.equal(data.contentVersion,"u3-ms-daily-0.6.0");
+  assert.equal(data.topics.length,120);
+  assert.equal(data.applications.length,120);
+  assert.deepEqual(difficultyCounts(data.topics),{beginner:40,intermediate:40,advanced:40});
+  assert.deepEqual(difficultyCounts(data.applications),{beginner:40,intermediate:40,advanced:40});
   for(const key of ["topics","applications"]){
     const ids=data[key].map(item=>item.id);
     assert.equal(new Set(ids).size,ids.length,key+" IDs must be unique");
     assert.deepEqual(duplicateValues(data[key],"title"),[],key+" titles must be distinct");
   }
-  assert.equal(data.topics.filter(item=>item.id.startsWith("ms-topic-u37-")).length,30);
-  assert.equal(data.applications.filter(item=>item.id.startsWith("ms-application-u37-")).length,30);
+  const newTopics=data.topics.filter(item=>item.id.startsWith("ms-topic-u37-"));
+  const newApplications=data.applications.filter(item=>item.id.startsWith("ms-application-u37-"));
+  assert.equal(newTopics.length,60);
+  assert.equal(newApplications.length,60);
+  const newTopicGroups=new Set(newTopics.map(item=>item.topicId));
+  for(const item of newApplications) assert.ok(newTopicGroups.has(item.topicId),item.id+" must reference a new tranche topic group");
 });
 
 test("Malay topics and applications have complete Malay, English and Chinese content",()=>{
@@ -112,7 +122,6 @@ test("U3.7 fixes legacy Malay Daily Learning duplication, localization and catal
   for(const [id,topicId] of Object.entries(catalogueTopicIds)){
     assert.equal(data.applications.find(item=>item.id===id)?.topicId,topicId,id+" must match its approved catalogue topic_id");
   }
-
   for(const id of ["ms-application-introduce-01","ms-application-classifier-01","ms-application-register-01"]){
     const question=data.applications.find(item=>item.id===id).questions[0];
     assert.ok(question.q.ms&&question.q.en&&question.q.zh,id+" question must be localized");
@@ -122,31 +131,46 @@ test("U3.7 fixes legacy Malay Daily Learning duplication, localization and catal
   assert.equal(Array.from(dailyPlan.options,option=>option.en).join("|"),"After that|Even so|On the contrary|In conclusion");
 });
 
-test("U3.7 Malay Daily Learning tranche 01 catalogue migration is additive and matches the source",()=>{
-  const data=loadMalayDailyLearning();
-  const migration=fs.readFileSync("supabase/migrations/20261212100000_u37_malay_daily_learning_tranche_01.sql","utf8");
-  const topics=data.topics.filter(item=>item.id.startsWith("ms-topic-u37-"));
-  const applications=data.applications.filter(item=>item.id.startsWith("ms-application-u37-"));
-  const expected=[
-    ...topics.map(item=>["daily_topic",item]),
-    ...applications.map(item=>["daily_application",item])
+test("both Malay Daily Learning catalogue migrations are additive and match their source tranches",()=>{
+  const base=loadFiles(["data/malay-daily-learning.js"]);
+  const first=loadFiles(["data/malay-daily-learning.js","data/malay-daily-learning-u3-7-tranche-01.js"]);
+  const final=loadMalayDailyLearning();
+  const baseTopicIds=new Set(base.topics.map(item=>item.id));
+  const baseApplicationIds=new Set(base.applications.map(item=>item.id));
+  const firstTopicIds=new Set(first.topics.map(item=>item.id));
+  const firstApplicationIds=new Set(first.applications.map(item=>item.id));
+  const tranche01=[
+    ...first.topics.filter(item=>!baseTopicIds.has(item.id)).map(item=>["daily_topic",item]),
+    ...first.applications.filter(item=>!baseApplicationIds.has(item.id)).map(item=>["daily_application",item])
   ];
-  assert.equal(expected.length,60);
-  const insertSection=migration.split(/on conflict do nothing/i)[0];
-  assert.equal((insertSection.match(/\('daily_(?:topic|application)'/g)||[]).length,60);
-  for(const [activityType,item] of expected){
-    const sqlQuote=value=>"'" + String(value).replace(/'/g,"''") + "'";
-    const row="("+[activityType,item.id,item.topicId,item.difficulty].map(sqlQuote).join(", ")+", 'ms', true)";
-    assert.ok(insertSection.includes(row),item.id+" catalogue row must match source metadata");
-  }
-  assert.match(migration,/insert into private\.learning_content_catalog/i);
-  assert.match(migration,/on conflict do nothing/i);
-  assert.match(migration,/v_mismatches <> 0/i);
-  assert.doesNotMatch(migration,/^\s*(?:update|delete|truncate|alter)\b/im,"tranche migration must not mutate existing catalogue or session data");
+  const tranche02=[
+    ...final.topics.filter(item=>!firstTopicIds.has(item.id)).map(item=>["daily_topic",item]),
+    ...final.applications.filter(item=>!firstApplicationIds.has(item.id)).map(item=>["daily_application",item])
+  ];
+  assert.equal(tranche01.length,60);
+  assert.equal(tranche02.length,60);
+
+  const assertMigration=(path,expected)=>{
+    const migration=fs.readFileSync(path,"utf8");
+    const insertSection=migration.split(/on conflict do nothing/i)[0];
+    assert.equal((insertSection.match(/\('daily_(?:topic|application)'/g)||[]).length,60,path+" must insert 60 catalogue rows");
+    for(const [activityType,item] of expected){
+      const sqlQuote=value=>"'" + String(value).replace(/'/g,"''") + "'";
+      const row="("+[activityType,item.id,item.topicId,item.difficulty].map(sqlQuote).join(", ")+", 'ms', true)";
+      assert.ok(insertSection.includes(row),item.id+" catalogue row must match source metadata");
+    }
+    assert.match(migration,/insert into private\.learning_content_catalog/i);
+    assert.match(migration,/on conflict do nothing/i);
+    assert.match(migration,/v_mismatches <> 0/i);
+    assert.doesNotMatch(migration,/^\s*(?:update|delete|truncate|alter)\b/im,"migration must not mutate existing catalogue or session data");
+  };
+  assertMigration("supabase/migrations/20261212100000_u37_malay_daily_learning_tranche_01.sql",tranche01);
+  assertMigration("supabase/migrations/20261212110000_u37_malay_daily_learning_tranche_02.sql",tranche02);
 
   const loader=fs.readFileSync("js/core/content-loader.js","utf8");
   const baseIndex=loader.indexOf("data/malay-daily-learning.js");
-  const trancheIndex=loader.indexOf("data/malay-daily-learning-u3-7-tranche-01.js");
-  assert.ok(baseIndex>=0&&trancheIndex>baseIndex,"tranche must load after the base Malay Daily Learning file");
-  assert.match(loader,/u3-ms-daily-0\.5\.0/);
+  const firstIndex=loader.indexOf("data/malay-daily-learning-u3-7-tranche-01.js");
+  const secondIndex=loader.indexOf("data/malay-daily-learning-u3-7-tranche-02.js");
+  assert.ok(baseIndex>=0&&firstIndex>baseIndex&&secondIndex>firstIndex,"Malay Daily Learning tranches must load in order");
+  assert.match(loader,/u3-ms-daily-0\.6\.0/);
 });
