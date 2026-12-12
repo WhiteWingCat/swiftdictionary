@@ -1425,7 +1425,7 @@ Lessons and Quiz use one text anchor and size. */
     document.getElementById("strokePrevious").addEventListener("click",()=>stepStroke(-1));
     document.getElementById("strokeNext").addEventListener("click",()=>stepStroke(1));
     function getVerbTenses(item) {
-      if (!/\\bverb\\b/i.test(item.part || "")) return null;
+      if (!/\bverb\b/i.test(item.part || "")) return null;
       return window.SwiftEnglishDictionaryDetail?.verbForms(item.word,item.course || course) || null;
     }
     function openWord(item, trigger) {
