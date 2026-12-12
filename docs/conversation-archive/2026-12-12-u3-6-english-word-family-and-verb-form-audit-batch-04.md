@@ -11,7 +11,7 @@ The owner asked for continued large-batch auditing and additions to English Word
 - Exact application head: `fbd7f1ef147793597d268e735c606116d3627eba`.
 - Searchable English dictionary remains **2,414 headwords**.
 - Word Family catalogue now contains **205 curated families / 575 distinct member words**, up from 190 / 539 before the additions in this batch.
-- This batch adds **15 families and 36 member links**: 13 two-member families, two further two-member families from a second derivational sweep, and one UK spelling-variant member added to the existing Practice family. The family count increases by 15 and the distinct member count by 31.
+- This batch adds **15 families and 36 member links**: 13 two-member families, two further two-member families from a second derivational sweep, one UK spelling-variant member added to the existing Practice family, and five further members added to existing Ability, Apply, Live and Politics families. The family count increases by 15 and the distinct member count by 36.
 - No dictionary headwords or family-only definition records were added; the new family members are existing searchable entries.
 
 ## Word-family additions
