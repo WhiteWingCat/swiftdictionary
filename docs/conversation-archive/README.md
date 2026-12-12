@@ -1,3 +1,7 @@
+## 2026-12-12 — U3.6 English word-family final large batch
+
+- [U3.6 English word-family final large batch](2026-12-12-u3-6-english-word-family-final-large-batch.md) — records the final large family sweep, 29 new groups and 8 extensions, growth from 229/632 to 258/700, catalogue/duplicate checks, exact-head CI status, and the remaining polishing/release gates. No Supabase, Staging, main or Production changes.
+
 ## 2026-12-12 — U3.6 English Dictionary and Daily Learning follow-up
 
 - [U3.6 English Dictionary grammar, word families, Daily Learning loader and Lessons UI follow-up](2026-12-12-u3-6-english-dictionary-families-daily-learning-fix.md) — documents accurate English verb morphology (`-ing` vs future-time constructions), 13 curated clickable word families, the reproduced and fixed Daily Learning content-loader ordering defect, cache-key corrections, slightly dimmer Lessons panels, and targeted regression/deployment evidence.
