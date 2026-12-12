@@ -356,7 +356,7 @@ See [the batch 02 archive](conversation-archive/2026-12-12-u3-6-games-expansion-
 - Corrected all 36 phrase draft Malay translations and added Chinese examples; validators now enforce Chinese-script fields, CJK-free Malay fields and no duplicate against Dictionary/curated phrases. Draft-only.
 - Expanded EducationTile UK/US supplements to 24 each for en→en and en→ms, balanced 6 per Q/T/L/B and 8 per difficulty; added variety-specific answer validation and Malay translation checks. Existing approved 240-question banks unchanged.
 - Added browser coverage for all English dictionary headwords, English→Malay EducationTile translations and existing Games interactions. Exact-head CI #48920436902 passed syntax/content checks, 47/47 Node tests and 61/61 relevant browser tests. Only a README pool-count update followed (993f677); no runtime/test source changed after the verified code head. Two unrelated stale legacy assertions are excluded from the focused gate.
-- No PR, main merge, preview, Supabase operation/migration or connected database write. Content review and Phase 6 acceptance remain outstanding.
+- No PR, main merge, preview, Supabase operation/migration or connected database write. Content review remains outstanding; Phase 6 technical/browser/database acceptance is recorded in batch 03.
 
 
 ## 2026-12-12 — Phase 6 Games integration and acceptance batch 03
