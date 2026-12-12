@@ -60,8 +60,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=215);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=597);
+  assert.ok(families.length>=216);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=599);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -173,6 +173,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.politics.members.some(member=>member.word==="political"));
   assert.ok(byId.politics.members.some(member=>member.word==="politician"));
 
+  assert.ok(byId.contribute.members.some(member=>member.word==="contribution"));
+  assert.ok(byId.respond.members.some(member=>member.word==="response"));
   assert.ok(byId.prove.members.some(member=>member.word==="proof"));
   assert.ok(byId.argue.members.some(member=>member.word==="argument"));
   assert.ok(byId.permit.members.some(member=>member.word==="permission"));
