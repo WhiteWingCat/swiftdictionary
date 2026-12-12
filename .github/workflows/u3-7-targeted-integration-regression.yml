@@ -1,0 +1,90 @@
+name: U3.7 Targeted Integration Regression
+
+on:
+  push:
+    branches:
+      - u3.7-malay-expansion
+    paths:
+      - "index.html"
+      - "dashboard.js"
+      - "dictionary.js"
+      - "lessons.js"
+      - "quiz.js"
+      - "games.js"
+      - "flashcards.js"
+      - "data/languages/malay-dictionary.js"
+      - "data/malay-word-families-u3-7.js"
+      - "data/malay-daily-learning-u3-7-tranche-*.js"
+      - "content/quiz/questions.ms-*.u3-7.draft.json"
+      - "content/educationtile/ms-*.draft.json"
+      - "supabase/migrations/20261212*_u37_malay_daily_learning_*.sql"
+      - "supabase/rollback/20261212_u37_malay_daily_learning_*.sql"
+      - "tests/browser/u3-*.spec.js"
+      - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - ".github/workflows/u3-7-targeted-integration-regression.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "dashboard.js"
+      - "dictionary.js"
+      - "lessons.js"
+      - "quiz.js"
+      - "games.js"
+      - "flashcards.js"
+      - "data/languages/malay-dictionary.js"
+      - "data/malay-word-families-u3-7.js"
+      - "data/malay-daily-learning-u3-7-tranche-*.js"
+      - "content/quiz/questions.ms-*.u3-7.draft.json"
+      - "content/educationtile/ms-*.draft.json"
+      - "supabase/migrations/20261212*_u37_malay_daily_learning_*.sql"
+      - "supabase/rollback/20261212_u37_malay_daily_learning_*.sql"
+      - "tests/browser/u3-*.spec.js"
+      - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+
+permissions:
+  contents: read
+
+jobs:
+  affected-browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Check affected runtime JavaScript
+        run: |
+          node --check dashboard.js
+          node --check dictionary.js
+          node --check lessons.js
+          node --check quiz.js
+          node --check games.js
+          node --check flashcards.js
+      - name: Run targeted cross-feature browser regression
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-4-global-shell.spec.js
+          tests/browser/u3-4-dashboard.spec.js
+          tests/browser/u3-4-dictionary.spec.js
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/u3-4-quiz-design.spec.js
+          tests/browser/u3-3-games-hub.spec.js
+          tests/browser/u3-2-feature-loading.spec.js
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          tests/browser/u3-5-chinese-lesson-malay.spec.js
+          tests/browser/u3-5-chinese-quiz-content.spec.js
+          tests/browser/u3-6-english-dictionary-detail.spec.js
+          tests/browser/update-2-4-0-quiz-runtime.spec.js
+          tests/browser/update-2-5-0-flashcards.spec.js
+          --config=playwright.config.js --workers=2 --retries=0
