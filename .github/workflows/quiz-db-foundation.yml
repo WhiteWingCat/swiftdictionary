@@ -293,6 +293,12 @@ jobs:
           eval "$(supabase status --output env)"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_backend_foundation.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_games_readiness.sql"
+          # These synthetic readiness/session contracts deliberately run while
+          # the approved content tables are still empty. The later import step
+          # installs the owner-approved 2,160-question baseline.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_language_pair_readiness.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_rpc_integration_transactional.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/educationtile_shared_active_game_guard.sql"
 
       - name: Apply approved English, Malay and Chinese EducationTile banks
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
@@ -302,17 +308,14 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053200_u33_educationtile_approved_content_ms.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261204053205_u33_educationtile_approved_content_zh.sql"
 
-      - name: Run EducationTile allowance, language-pair, history and authenticated RPC regressions
+      - name: Run EducationTile allowance, history and Flashcards authenticated RPC regressions
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
           eval "$(supabase status --output env)"
           for sql in \
             educationtile_games_allowance_compatibility.sql \
             educationtile_history_deletion.sql \
-            educationtile_history_deletion_transactional.sql \
-            educationtile_language_pair_readiness.sql \
-            educationtile_rpc_integration_transactional.sql \
-            educationtile_shared_active_game_guard.sql
+            educationtile_history_deletion_transactional.sql
           do
             echo "Running disposable EducationTile regression: $sql"
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/$sql"
