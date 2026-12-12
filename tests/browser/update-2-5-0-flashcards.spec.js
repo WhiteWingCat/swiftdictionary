@@ -679,6 +679,7 @@ test("60-second completion shows results and requires closing the prompt to retu
   await expect(page.locator(".flash-times-up-text")).toHaveText("Time's Up!");
   await page.clock.fastForward(2000);
   await expect(page.locator("#flashResultTitle")).toBeVisible();
+  await expect(page.locator("body > header")).toBeVisible();
   await expect(page.locator(".flash-modal")).toContainText("60-second Flash Recall summary");
   await expect(page.locator(".flash-modal")).toContainText("Accuracy");
   await expect(page.locator(".flash-accuracy-hero strong")).toHaveText(/\d+%/);
