@@ -161,7 +161,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"replace",title:"Replace family",members:[
       {word:"replace",relation:"base"},
-      {word:"replacement",relation:"noun",morpheme:"-ment suffix"}
+      {word:"replacement",relation:"noun",morpheme:"-ment suffix"},
+      {word:"place",relation:"base",morpheme:""}
     ]},
     {id:"value",title:"Value family",members:[
       {word:"value",relation:"base"},
@@ -215,7 +216,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ]},
     {id:"achieve",title:"Achieve family",members:[
       {word:"achieve",relation:"base"},
-      {word:"achievement",relation:"noun",morpheme:"-ment suffix"}
+      {word:"achievement",relation:"noun",morpheme:"-ment suffix"},
+      {word:"achievable",relation:"adjective",morpheme:"-able suffix"}
     ]},
     {id:"aware",title:"Aware family",members:[
       {word:"aware",relation:"base"},
@@ -291,7 +293,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     ,
       {word:"thoughtless",relation:"adjective",morpheme:"-less suffix"},
       {word:"thoughtlessness",relation:"noun",morpheme:"-less + -ness suffixes"},
-      {word:"thoughtlessly",relation:"adverb",morpheme:"-less + -ly suffixes"}
+      {word:"thoughtlessly",relation:"adverb",morpheme:"-less + -ly suffixes"},
+      {word:"think",relation:"verb",morpheme:"irregular related form (ablaut)"}
     ]},
     {id:"meaning",title:"Meaning family",members:[
       {word:"meaning",relation:"base"},
@@ -345,9 +348,11 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"dishonesty",relation:"noun",morpheme:"dis- prefix + -y suffix"},
       {word:"dishonestly",relation:"adverb",morpheme:"dis- prefix + -ly suffix"}
     ]},
-    {id:"productive",title:"Productive family",members:[
+    {id:"productive",title:"Product family",members:[
       {word:"productive",relation:"base"},
-      {word:"productivity",relation:"noun",morpheme:"-ity suffix"}
+      {word:"productivity",relation:"noun",morpheme:"-ity suffix"},
+      {word:"product",relation:"base",morpheme:""},
+      {word:"reproduction",relation:"noun",morpheme:"re- prefix + -tion suffix"}
     ]}
 ,
     {id:"read",title:"Read family",members:[
@@ -387,14 +392,17 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"dependence",relation:"noun",morpheme:"-ence suffix"},
       {word:"dependent",relation:"adjective",morpheme:"-ent suffix"},
       {word:"independence",relation:"noun",morpheme:"in- prefix + -ence suffix"},
-      {word:"independently",relation:"adverb",morpheme:"in- prefix + -ly suffix"}
+      {word:"independently",relation:"adverb",morpheme:"in- prefix + -ly suffix"},
+      {word:"independent",relation:"adjective",morpheme:"in- prefix"},
+      {word:"interdependent",relation:"adjective",morpheme:"inter- prefix"}
     ]},
     {id:"rely",title:"Rely family",members:[
       {word:"rely",relation:"base",morpheme:""},
       {word:"reliable",relation:"adjective",morpheme:"-able suffix"},
       {word:"unreliable",relation:"adjective",morpheme:"un- prefix + -able suffix"},
       {word:"reliably",relation:"adverb",morpheme:"-ly suffix"},
-      {word:"unreliability",relation:"noun",morpheme:"un- prefix + -ity suffix"}
+      {word:"unreliability",relation:"noun",morpheme:"un- prefix + -ity suffix"},
+      {word:"reliability",relation:"noun",morpheme:"-ity suffix"}
     ]},
     {id:"available",title:"Available family",members:[
       {word:"available",relation:"base",morpheme:""},
@@ -411,13 +419,15 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"familiar",title:"Familiar family",members:[
       {word:"familiar",relation:"base",morpheme:""},
       {word:"unfamiliar",relation:"adjective",morpheme:"un- prefix"},
-      {word:"unfamiliarity",relation:"noun",morpheme:"un- prefix + -ity suffix"}
+      {word:"unfamiliarity",relation:"noun",morpheme:"un- prefix + -ity suffix"},
+      {word:"familiarity",relation:"noun",morpheme:"-ity suffix"}
     ]},
     {id:"accurate",title:"Accurate family",members:[
       {word:"accurate",relation:"base",morpheme:""},
       {word:"accurately",relation:"adverb",morpheme:"-ly suffix"},
       {word:"inaccurate",relation:"adjective",morpheme:"in- prefix"},
-      {word:"inaccuracy",relation:"noun",morpheme:"in- prefix + -acy suffix"}
+      {word:"inaccuracy",relation:"noun",morpheme:"in- prefix + -acy suffix"},
+      {word:"accuracy",relation:"noun",morpheme:"-acy suffix"}
     ]},
     {id:"legal",title:"Legal family",members:[
       {word:"legal",relation:"base",morpheme:""},
@@ -434,20 +444,25 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"informal",relation:"adjective",morpheme:"in- prefix"},
       {word:"informality",relation:"noun",morpheme:"in- prefix + -ity suffix"}
     ]},
-    {id:"active",title:"Active family",members:[
+    {id:"active",title:"Act family",members:[
       {word:"active",relation:"base",morpheme:""},
       {word:"inactive",relation:"adjective",morpheme:"in- prefix"},
-      {word:"inactivity",relation:"noun",morpheme:"in- prefix + -ity suffix"}
+      {word:"inactivity",relation:"noun",morpheme:"in- prefix + -ity suffix"},
+      {word:"act",relation:"base",morpheme:""},
+      {word:"reaction",relation:"noun",morpheme:"re- prefix + -tion suffix"},
+      {word:"interaction",relation:"noun",morpheme:"inter- prefix + -tion suffix"}
     ]},
     {id:"effective",title:"Effective family",members:[
       {word:"effective",relation:"base",morpheme:""},
       {word:"ineffective",relation:"adjective",morpheme:"in- prefix"},
-      {word:"ineffectiveness",relation:"noun",morpheme:"in- prefix + -ness suffix"}
+      {word:"ineffectiveness",relation:"noun",morpheme:"in- prefix + -ness suffix"},
+      {word:"effect",relation:"base",morpheme:""}
     ]},
     {id:"efficient",title:"Efficient family",members:[
       {word:"efficient",relation:"base",morpheme:""},
       {word:"inefficient",relation:"adjective",morpheme:"in- prefix"},
-      {word:"inefficiency",relation:"noun",morpheme:"in- prefix + -cy suffix"}
+      {word:"inefficiency",relation:"noun",morpheme:"in- prefix + -cy suffix"},
+      {word:"efficiency",relation:"noun",morpheme:"-ency suffix"}
     ]},
     {id:"fear",title:"Fear family",members:[
       {word:"fear",relation:"base",morpheme:""},
@@ -460,7 +475,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"friendly",title:"Friendly family",members:[
       {word:"friendly",relation:"base",morpheme:""},
       {word:"unfriendly",relation:"adjective",morpheme:"un- prefix"},
-      {word:"friendliness",relation:"noun",morpheme:"-ness suffix"}
+      {word:"friendliness",relation:"noun",morpheme:"-ness suffix"},
+      {word:"friend",relation:"base",morpheme:""}
     ]},
     {id:"fair",title:"Fair family",members:[
       {word:"fair",relation:"base",morpheme:""},
@@ -540,7 +556,8 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"respect",relation:"base",morpheme:""},
       {word:"disrespect",relation:"noun",morpheme:"dis- prefix"},
       {word:"disrespectful",relation:"adjective",morpheme:"dis- prefix + -ful suffix"},
-      {word:"disrespectfully",relation:"adverb",morpheme:"dis- prefix + -ful + -ly suffixes"}
+      {word:"disrespectfully",relation:"adverb",morpheme:"dis- prefix + -ful + -ly suffixes"},
+      {word:"respectful",relation:"adjective",morpheme:"-ful suffix"}
     ]},
     {id:"estimate",title:"Estimate family",members:[
       {word:"estimate",relation:"base",morpheme:""},
@@ -551,7 +568,9 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
     {id:"understand",title:"Understand family",members:[
       {word:"understand",relation:"base",morpheme:""},
       {word:"misunderstand",relation:"verb",morpheme:"mis- prefix"},
-      {word:"misunderstood",relation:"verb",morpheme:"irregular past form"}
+      {word:"misunderstood",relation:"verb",morpheme:"irregular past form"},
+      {word:"understanding",relation:"noun",morpheme:"-ing suffix"},
+      {word:"misunderstanding",relation:"noun",morpheme:"mis- prefix + -ing suffix"}
     ]},
     {id:"organize",title:"Organize family",members:[
       {word:"organize",relation:"base",morpheme:""},
@@ -579,38 +598,222 @@ window.SWIFT_ENGLISH_WORD_FAMILIES_U36 = {
       {word:"employer",relation:"noun",morpheme:"-er suffix"},
       {word:"employee",relation:"noun",morpheme:"-ee suffix"}
     ]},
-    {id:"production",title:"Production family",members:[
-      {word:"product",relation:"base",morpheme:""},
-      {word:"productive",relation:"adjective",morpheme:"-ive suffix"},
-      {word:"productivity",relation:"noun",morpheme:"-ity suffix"},
-      {word:"reproduction",relation:"noun",morpheme:"re- prefix + -tion suffix"}
-    ]},
-    {id:"performance-forms",title:"Performance forms family",members:[
-      {word:"perform",relation:"base",morpheme:""},
-      {word:"performance",relation:"noun",morpheme:"-ance suffix"}
-    ]},
-    {id:"information-forms",title:"Information forms family",members:[
-      {word:"inform",relation:"base",morpheme:""},
-      {word:"information",relation:"noun",morpheme:"-ation suffix"}
-    ]},
     {id:"transformation",title:"Transformation family",members:[
       {word:"transformation",relation:"noun",morpheme:"-ation suffix"},
       {word:"form",relation:"base",morpheme:""},
-      {word:"formal",relation:"adjective",morpheme:"-al suffix"},
       {word:"reform",relation:"verb",morpheme:"re- prefix"}
+    ]},,
+    {id:"believe",title:"Believe family",members:[
+      {word:"believe",relation:"base",morpheme:""},
+      {word:"believable",relation:"adjective",morpheme:"-able suffix"}
     ]},
-    {id:"activity",title:"Activity family",members:[
-      {word:"act",relation:"base",morpheme:""},
-      {word:"active",relation:"adjective",morpheme:"-ive suffix"},
-      {word:"reaction",relation:"noun",morpheme:"re- prefix + -tion suffix"},
-      {word:"interaction",relation:"noun",morpheme:"inter- prefix + -tion suffix"}
+    {id:"collaborate",title:"Collaborate family",members:[
+      {word:"collaborate",relation:"base",morpheme:""},
+      {word:"collaboration",relation:"noun",morpheme:"-ation suffix"}
     ]},
-    {id:"construction",title:"Construction family",members:[
-      {word:"construct",relation:"base",morpheme:""},
-      {word:"contract",relation:"verb",morpheme:"con- prefix"},
-      {word:"destruction",relation:"noun",morpheme:"-tion suffix"},
-      {word:"instruction",relation:"noun",morpheme:"in- prefix + -tion suffix"},
-      {word:"instructor",relation:"noun",morpheme:"-or suffix"}
+    {id:"hesitate",title:"Hesitate family",members:[
+      {word:"hesitate",relation:"base",morpheme:""},
+      {word:"hesitation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"improve",title:"Improve family",members:[
+      {word:"improve",relation:"base",morpheme:""},
+      {word:"improvement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"motivate",title:"Motivate family",members:[
+      {word:"motivate",relation:"base",morpheme:""},
+      {word:"motivation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"prevent",title:"Prevent family",members:[
+      {word:"prevent",relation:"base",morpheme:""},
+      {word:"preventive",relation:"adjective",morpheme:"-ive suffix"}
+    ]},
+    {id:"require",title:"Require family",members:[
+      {word:"require",relation:"base",morpheme:""},
+      {word:"requirement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"resent",title:"Resent family",members:[
+      {word:"resent",relation:"base",morpheme:""},
+      {word:"resentful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"easy",title:"Easy family",members:[
+      {word:"easy",relation:"base",morpheme:""},
+      {word:"uneasy",relation:"adjective",morpheme:"un- prefix"}
+    ]},
+    {id:"weak",title:"Weak family",members:[
+      {word:"weak",relation:"base",morpheme:""},
+      {word:"weakness",relation:"noun",morpheme:"-ness suffix"}
+    ]},
+    {id:"wonder",title:"Wonder family",members:[
+      {word:"wonder",relation:"base",morpheme:""},
+      {word:"wonderful",relation:"adjective",morpheme:"-ful suffix"}
+    ]},
+    {id:"teach",title:"Teach family",members:[
+      {word:"teach",relation:"base",morpheme:""},
+      {word:"teacher",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"neighbour",title:"Neighbour family",members:[
+      {word:"neighbour",relation:"base",morpheme:""},
+      {word:"neighbourhood",relation:"noun",morpheme:"-hood suffix"}
+    ]},
+    {id:"market",title:"Market family",members:[
+      {word:"market",relation:"base",morpheme:""},
+      {word:"supermarket",relation:"noun",morpheme:"super- prefix"}
+    ]},
+    {id:"manage",title:"Manage family",members:[
+      {word:"manage",relation:"base",morpheme:""},
+      {word:"manager",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"play",title:"Play family",members:[
+      {word:"play",relation:"base",morpheme:""},
+      {word:"player",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"strange",title:"Strange family",members:[
+      {word:"strange",relation:"base",morpheme:""},
+      {word:"stranger",relation:"noun",morpheme:"-er suffix / comparative form"}
+    ]},
+    {id:"visit",title:"Visit family",members:[
+      {word:"visit",relation:"base",morpheme:""},
+      {word:"visitor",relation:"noun",morpheme:"-or suffix"}
+    ]},
+    {id:"cycle",title:"Cycle family",members:[
+      {word:"cycle",relation:"base",morpheme:""},
+      {word:"recycle",relation:"verb",morpheme:"re- prefix"}
+    ]},
+    {id:"speak",title:"Speak family",members:[
+      {word:"speak",relation:"base",morpheme:""},
+      {word:"speaker",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"office",title:"Office family",members:[
+      {word:"office",relation:"base",morpheme:""},
+      {word:"officer",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"sail",title:"Sail family",members:[
+      {word:"sail",relation:"base",morpheme:""},
+      {word:"sailor",relation:"noun",morpheme:"-or suffix"}
+    ]},
+    {id:"wait",title:"Wait family",members:[
+      {word:"wait",relation:"base",morpheme:""},
+      {word:"waiter",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"work",title:"Work family",members:[
+      {word:"work",relation:"base",morpheme:""},
+      {word:"worker",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"charge",title:"Charge family",members:[
+      {word:"charge",relation:"base",morpheme:""},
+      {word:"charger",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"pay",title:"Pay family",members:[
+      {word:"pay",relation:"base",morpheme:""},
+      {word:"payment",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"practice",title:"Practice family",members:[
+      {word:"practice",relation:"base",morpheme:""},
+      {word:"practical",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"integrate",title:"Integrate family",members:[
+      {word:"integrate",relation:"base",morpheme:""},
+      {word:"integration",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"regulate",title:"Regulate family",members:[
+      {word:"regulate",relation:"base",morpheme:""},
+      {word:"regulation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"renew",title:"Renew family",members:[
+      {word:"renew",relation:"base",morpheme:""},
+      {word:"renewal",relation:"noun",morpheme:"-al suffix"}
+    ]},
+    {id:"agriculture",title:"Agriculture family",members:[
+      {word:"agriculture",relation:"base",morpheme:""},
+      {word:"agricultural",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"convention",title:"Convention family",members:[
+      {word:"convention",relation:"base",morpheme:""},
+      {word:"conventional",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"desire",title:"Desire family",members:[
+      {word:"desire",relation:"base",morpheme:""},
+      {word:"desirable",relation:"adjective",morpheme:"-able suffix"}
+    ]},
+    {id:"ecology",title:"Ecology family",members:[
+      {word:"ecology",relation:"base",morpheme:""},
+      {word:"ecological",relation:"adjective",morpheme:"-ical suffix"}
+    ]},
+    {id:"hierarchy",title:"Hierarchy family",members:[
+      {word:"hierarchy",relation:"base",morpheme:""},
+      {word:"hierarchical",relation:"adjective",morpheme:"-ical suffix"}
+    ]},
+    {id:"margin",title:"Margin family",members:[
+      {word:"margin",relation:"base",morpheme:""},
+      {word:"marginal",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"organisation",title:"Organisation family",members:[
+      {word:"organisation",relation:"base",morpheme:""},
+      {word:"organisational",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"procedure",title:"Procedure family",members:[
+      {word:"procedure",relation:"base",morpheme:""},
+      {word:"procedural",relation:"adjective",morpheme:"-al suffix"}
+    ]},
+    {id:"prospect",title:"Prospect family",members:[
+      {word:"prospect",relation:"base",morpheme:""},
+      {word:"prospective",relation:"adjective",morpheme:"-ive suffix"}
+    ]},
+    {id:"acknowledge",title:"Acknowledge family",members:[
+      {word:"acknowledge",relation:"base",morpheme:""},
+      {word:"acknowledgement",relation:"noun",morpheme:"-ment suffix"}
+    ]},
+    {id:"coordinate",title:"Coordinate family",members:[
+      {word:"coordinate",relation:"base",morpheme:""},
+      {word:"coordinator",relation:"noun",morpheme:"-or suffix"}
+    ]},
+    {id:"commute",title:"Commute family",members:[
+      {word:"commute",relation:"base",morpheme:""},
+      {word:"commuter",relation:"noun",morpheme:"-er suffix"}
+    ]},
+    {id:"contribute",title:"Contribute family",members:[
+      {word:"contribute",relation:"base",morpheme:""},
+      {word:"contributor",relation:"noun",morpheme:"-or suffix"}
+    ]},
+    {id:"corporate",title:"Corporate family",members:[
+      {word:"corporate",relation:"base",morpheme:""},
+      {word:"corporation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"delegate",title:"Delegate family",members:[
+      {word:"delegate",relation:"base",morpheme:""},
+      {word:"delegation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"demonstrate",title:"Demonstrate family",members:[
+      {word:"demonstrate",relation:"base",morpheme:""},
+      {word:"demonstration",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"complex",title:"Complex family",members:[
+      {word:"complex",relation:"base",morpheme:""},
+      {word:"complexity",relation:"noun",morpheme:"-ity suffix"}
+    ]},
+    {id:"evaluate",title:"Evaluate family",members:[
+      {word:"evaluate",relation:"base",morpheme:""},
+      {word:"evaluation",relation:"noun",morpheme:"-ation suffix"}
+    ]},
+    {id:"confidence",title:"Confidence family",members:[
+      {word:"confident",relation:"adjective",morpheme:""},
+      {word:"confidence",relation:"noun",morpheme:"-ence suffix"}
+    ]},
+    {id:"curious",title:"Curious family",members:[
+      {word:"curious",relation:"base",morpheme:""},
+      {word:"curiosity",relation:"noun",morpheme:"-ity suffix"}
+    ]},
+    {id:"choose",title:"Choose family",members:[
+      {word:"choose",relation:"base",morpheme:""},
+      {word:"choice",relation:"noun",morpheme:"irregular related form"}
+    ]},
+    {id:"express",title:"Express family",members:[
+      {word:"express",relation:"base",morpheme:""},
+      {word:"expression",relation:"noun",morpheme:"-ion suffix"}
+    ]},
+    {id:"solve",title:"Solve family",members:[
+      {word:"solve",relation:"base",morpheme:""},
+      {word:"solution",relation:"noun",morpheme:"-tion suffix"}
     ]}
   ]
 };
