@@ -60,8 +60,8 @@ test("curated English word families resolve to dictionary entries or complete fa
   const context={window:{}};
   vm.runInNewContext(fs.readFileSync("data/english-word-families-u3-6.js","utf8"),context);
   const families=context.window.SWIFT_ENGLISH_WORD_FAMILIES_U36.families;
-  assert.ok(families.length>=227);
-  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=627);
+  assert.ok(families.length>=229);
+  assert.ok(new Set(families.flatMap(family=>family.members.map(member=>member.word.toLowerCase())  )).size>=632);
   const sources=[
     "data/languages/english-dictionary.js",
     "data/english-expansion.js",
@@ -176,6 +176,9 @@ test("curated English word families resolve to dictionary entries or complete fa
   assert.ok(byId.simple.members.some(member=>member.word==="simplification"));
   assert.ok(byId.apply.members.some(member=>member.word==="appliance"));
   assert.ok(byId.manage.members.some(member=>member.word==="management"));
+  assert.ok(byId.class.members.some(member=>member.word==="classroom"));
+  assert.ok(byId.side.members.some(member=>member.word==="sidewalk"));
+  assert.ok(byId.rain.members.some(member=>member.word==="rainbow"));
   assert.ok(byId.home.members.some(member=>member.word==="homework"));
   assert.ok(byId.rain.members.some(member=>member.word==="rainfall"));
   assert.ok(byId.earth.members.some(member=>member.word==="earthquake"));
