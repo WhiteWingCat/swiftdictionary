@@ -36,6 +36,7 @@ test("English verb forms show inflections only, without tense constructions",()=
   assert.equal(detail.verbForms("arise")[3][1],"arisen");
   assert.equal(detail.verbForms("withdraw")[2][1],"withdrew");
   assert.equal(detail.verbForms("broadcast")[2][1],"broadcast");
+  assert.equal(detail.verbForms("admit","en","ms")[3][0],"Partisipel lampau");
   assert.equal(detail.verbForms("admit","ms"),null);
   assert.equal(detail.verbForms("admit","en","zh")[0][0],"基本形式");
   assert.equal(detail.verbForms("admit","en","ms")[0][0],"Kata dasar");
