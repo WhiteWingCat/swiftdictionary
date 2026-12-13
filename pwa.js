@@ -137,16 +137,20 @@
     .then((value) => {
       registration = value;
       inspectWaitingWorker();
-      registration.addEventListener('updatefound', () => {
-        const installing = registration.installing;
-        if (!installing) return;
-        installing.addEventListener('statechange', () => {
-          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+      const watchInstallingWorker = (worker) => {
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
             inspectWaitingWorker();
           }
         });
+      };
+      // updatefound can fire while register() is still resolving. Observe an
+      // already-installing worker as well as any worker found afterward.
+      watchInstallingWorker(registration.installing);
+      registration.addEventListener('updatefound', () => {
+        watchInstallingWorker(registration.installing);
       });
-      registration.update().catch(() => {});
     })
     .catch(() => {
       setStatus('The website is available, but offline fallback could not be prepared.');
