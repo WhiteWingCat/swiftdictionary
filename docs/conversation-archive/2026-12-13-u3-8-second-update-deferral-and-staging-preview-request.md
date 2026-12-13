@@ -21,11 +21,11 @@ The owner also directed that this be a quiet technical release: the Premium/acco
 
 Current application branch:
 - Branch: `u3.8-premium-subscription-foundation`
-- Head: `41d5239a43ef1f828b2a54c02701baf29e80b21a`
+- Head: `8ddb2d0c0e1d4f9d34274ff53201414175446f0c`
 - Pull request: [#52 — U3.8 Premium foundation — quiet technical release](https://github.com/WhiteWingCat/swiftdictionary/pull/52), open and mergeable.
 - Updated app-code checkpoint CI: [run #49064154535](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49064154535), passed. Subsequent branch commits only updated internal documentation and removed the second-update checklist from the app branch.
 
-Production was inspected read-only. The Paddle billing tables and functions are absent, and Production has no Paddle Edge Functions. The Supabase migration-list wrapper returned U3.8 version entries, but a direct query of `supabase_migrations.schema_migrations` for the U3.8 versions returned no rows; therefore no Production migration is recorded as applied. Do not reapply or alter anything without explicit approval and a reconciled migration check.
+Production was inspected read-only. A direct query of `supabase_migrations.schema_migrations` confirms zero of the 11 U3.8 migration versions; direct schema queries confirm no Paddle billing tables or RPC functions, and Production has no Paddle Edge Functions. A direct Staging ledger query confirms all 11 U3.8 versions. No Production migration is recorded as applied.
 
 ## Remaining gate
 
