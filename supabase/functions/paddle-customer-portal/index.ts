@@ -1,6 +1,6 @@
 import {
   BILLING_ENVIRONMENT, corsHeaders, getAdminClient, getAuthenticatedUser, jsonResponse, paddleApi,
-} from "../_shared/paddle-http.ts";
+} from "./_shared/paddle-http.ts";
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
