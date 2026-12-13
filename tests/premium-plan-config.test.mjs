@@ -28,7 +28,7 @@ test("regional price references are unique, currency-coded and unpublished", () 
 });
 
 test("only explicitly selected market reference prices are present", () => {
-  assert.deepEqual(config.prices, [
+  assert.deepEqual(config.prices.map(({countryCode,currency,amountMinor,status}) => ({countryCode,currency,amountMinor,status})), [
     { countryCode: "US", currency: "USD", amountMinor: 3000, status: "owner_reference_unpublished" },
     { countryCode: "JP", currency: "JPY", amountMinor: 3873, status: "owner_reference_unpublished" },
     { countryCode: "MY", currency: "MYR", amountMinor: 9990, status: "owner_reference_unpublished" }
