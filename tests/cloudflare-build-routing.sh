@@ -177,6 +177,10 @@ test -f release-notes.js
 test -f data/premium-plan-config.json
 test -f data/release-notes.json
 grep -q '3.7.0' data/release-notes.json
+if grep -Eqi '3\\.8\\.0|Premium|Paddle' data/release-notes.json; then
+  echo "ERROR: public What's New manifest exposes unreleased Premium implementation details" >&2
+  exit 1
+fi
 grep -q "$RELEASE_NOTES_SCRIPT" index.html
 test -f js/core/feature-loader.js
 test -f quiz.js
