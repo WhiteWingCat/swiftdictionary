@@ -1,0 +1,13 @@
+#pwaInstallButton{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:10px 11px;border:1px solid #718ac7;border-radius:10px;background:linear-gradient(135deg,#344f7a,#4d3c76);color:#fff;font:inherit;font-weight:750;text-align:left;cursor:pointer}
+#pwaInstallButton:hover{filter:brightness(1.12)}
+#pwaInstallButton:focus-visible,#pwaUpdateButton:focus-visible,#pwaHelpClose:focus-visible{outline:3px solid #b7caff;outline-offset:3px}
+#pwaInstallButton[hidden],#pwaUpdateNotice[hidden],#pwaHelpDialog[hidden]{display:none!important}
+#pwaStatus{display:block;padding:7px 11px;color:#c5d0e1;font-size:.78rem;line-height:1.4}
+#pwaUpdateNotice{position:fixed;right:18px;bottom:18px;z-index:20000;width:min(390px,calc(100vw - 36px));padding:15px;border:1px solid #8aa8d8;border-radius:15px;background:linear-gradient(145deg,#263d5e,#30284f);color:#fff;box-shadow:0 14px 38px #0008}
+#pwaUpdateNotice p{margin:0 0 10px;color:#d8e3f5;font-size:.9rem}
+#pwaUpdateButton{min-height:40px;padding:8px 13px;border:1px solid #c0d5fa;border-radius:9px;background:linear-gradient(135deg,#477bb8,#55417e);color:#fff;font:inherit;font-weight:750;cursor:pointer}
+#pwaHelpDialog{position:fixed;inset:0;z-index:21000;display:grid;place-items:center;padding:18px;background:#050a13c9;backdrop-filter:blur(7px)}
+.pwa-help-card{width:min(560px,100%);max-height:min(85dvh,760px);overflow:auto;padding:24px;border:1px solid #7188b3;border-radius:19px;background:linear-gradient(145deg,#243650,#191f2b);color:#f3f5fa;box-shadow:0 24px 70px #000a}
+.pwa-help-card h2{margin:0 0 12px}.pwa-help-card h3{margin:20px 0 5px;font-size:1rem}.pwa-help-card p,.pwa-help-card li{color:#c5d0e1;line-height:1.6}.pwa-help-actions{display:flex;justify-content:flex-end;margin-top:18px}.pwa-help-actions button{min-height:42px;padding:8px 15px;border:1px solid #9bb9ed;border-radius:9px;background:linear-gradient(135deg,#426fa5,#594b83);color:#fff;font:inherit;font-weight:750;cursor:pointer}
+@media(max-width:760px){#pwaUpdateNotice{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){#pwaHelpDialog{backdrop-filter:none}}
