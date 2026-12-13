@@ -84,6 +84,8 @@ test("Staging Paddle migration keeps all billing records private and browser RPC
   const checkoutReconciliation = await readFile(new URL("../supabase/migrations/20261213032450_u38_paddle_checkout_transaction_reconciliation.sql", import.meta.url), "utf8");
   const attemptIdPatch = await readFile(new URL("../supabase/migrations/20261213032504_u38_paddle_checkout_attempt_id_reconciliation.sql", import.meta.url), "utf8");
   const checkout = await readFile(new URL("../supabase/functions/paddle-sandbox-checkout/index.ts", import.meta.url), "utf8");
+  const accessStatePolicy = await readFile(new URL("../supabase/migrations/20261213032600_u38_paddle_access_state_policy.sql", import.meta.url), "utf8");
+  const sandboxGuardRestore = await readFile(new URL("../supabase/migrations/20261213032610_u38_paddle_sandbox_guard_restore.sql", import.meta.url), "utf8");
   for (const table of ["paddle_customers", "paddle_subscriptions", "paddle_webhook_events", "paddle_checkout_attempts"]) {
     assert.match(migration, new RegExp("create table private\\." + table));
     assert.match(migration, new RegExp("alter table private\\." + table + " enable row level security"));
