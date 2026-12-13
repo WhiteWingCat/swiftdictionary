@@ -1,0 +1,138 @@
+(() => {
+  'use strict';
+
+  const installButton = document.getElementById('pwaInstallButton');
+  const installStatus = document.getElementById('pwaStatus');
+  const helpDialog = document.getElementById('pwaHelpDialog');
+  const helpClose = document.getElementById('pwaHelpClose');
+  const updateNotice = document.getElementById('pwaUpdateNotice');
+  const updateButton = document.getElementById('pwaUpdateButton');
+
+  if (!installButton || !installStatus || !helpDialog) return;
+
+  let deferredInstallPrompt = null;
+  let registration = null;
+  let waitingWorker = null;
+  let reloadAfterControllerChange = false;
+
+  const isStandalone = () =>
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+    window.navigator.standalone === true;
+
+  const setStatus = (message) => {
+    installStatus.textContent = message;
+  };
+
+  const closeHelp = () => {
+    helpDialog.hidden = true;
+    installButton.focus();
+  };
+
+  const showHelp = () => {
+    helpDialog.hidden = false;
+    helpClose?.focus();
+  };
+
+  const showUpdate = (worker) => {
+    waitingWorker = worker;
+    if (updateNotice) updateNotice.hidden = false;
+  };
+
+  const inspectWaitingWorker = () => {
+    if (registration?.waiting && navigator.serviceWorker.controller) {
+      showUpdate(registration.waiting);
+    }
+  };
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (!isStandalone()) setStatus('Installation is available in this browser.');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installButton.hidden = true;
+    setStatus('SwiftDictionary is installed on this device.');
+  });
+
+  installButton.addEventListener('click', async () => {
+    if (isStandalone()) {
+      setStatus('SwiftDictionary is already installed.');
+      installButton.hidden = true;
+      return;
+    }
+
+    if (!deferredInstallPrompt) {
+      showHelp();
+      return;
+    }
+
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice?.outcome === 'accepted') {
+        setStatus('SwiftDictionary installation was accepted.');
+      } else {
+        setStatus('Installation was cancelled. You can install later from your browser menu.');
+      }
+    } catch {
+      setStatus('The browser could not open its install prompt. Use the browser instructions instead.');
+      showHelp();
+    }
+  });
+
+  helpClose?.addEventListener('click', closeHelp);
+  helpDialog.addEventListener('click', (event) => {
+    if (event.target === helpDialog) closeHelp();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !helpDialog.hidden) closeHelp();
+  });
+
+  updateButton?.addEventListener('click', () => {
+    if (!waitingWorker) return;
+    reloadAfterControllerChange = true;
+    waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    updateButton.disabled = true;
+    updateButton.textContent = 'Updating…';
+  });
+
+  if (isStandalone()) {
+    installButton.hidden = true;
+    setStatus('Installed app mode');
+  } else {
+    setStatus('Install SwiftDictionary on Windows from Edge or Chrome.');
+  }
+
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) {
+    setStatus('App installation may be available, but offline fallback is not supported in this browser context.');
+    return;
+  }
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloadAfterControllerChange) window.location.reload();
+  });
+
+  navigator.serviceWorker.register('/service-worker.js', { scope: '/', updateViaCache: 'none' })
+    .then((value) => {
+      registration = value;
+      inspectWaitingWorker();
+      registration.addEventListener('updatefound', () => {
+        const installing = registration.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+            inspectWaitingWorker();
+          }
+        });
+      });
+      registration.update().catch(() => {});
+    })
+    .catch(() => {
+      setStatus('The website is available, but offline fallback could not be prepared.');
+    });
+})();
