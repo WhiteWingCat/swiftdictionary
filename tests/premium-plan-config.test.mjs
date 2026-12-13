@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const config = JSON.parse(await readFile(new URL("../data/premium-plan-config.json", import.meta.url), "utf8"));
+
+test("U3.8 Premium sales remain disabled until explicit launch approval", () => {
+  assert.equal(config.sales.enabled, false);
+  assert.equal(config.sales.checkoutEnabled, false);
+  assert.equal(config.sales.firstPurchaseEnabled, false);
+  assert.equal(config.sales.publicPriceDisplayEnabled, false);
+});
+
+test("billing provider remains unselected rather than silently assumed", () => {
+  assert.equal(config.billingProvider.status, "not_selected");
+  assert.equal(config.billingProvider.id, null);
+});
+
+test("regional price references are unique, currency-coded and unpublished", () => {
+  const codes = config.prices.map(row => row.countryCode);
+  assert.equal(new Set(codes).size, codes.length);
+  for (const row of config.prices) {
+    assert.match(row.countryCode, /^[A-Z]{2}$/);
+    assert.match(row.currency, /^[A-Z]{3}$/);
+    assert.ok(Number.isSafeInteger(row.amountMinor) && row.amountMinor > 0);
+    assert.equal(row.status, "owner_reference_unpublished");
+  }
+});
+
+test("only explicitly selected US and Japan reference prices are present", () => {
+  assert.deepEqual(config.prices, [
+    { countryCode: "US", currency: "USD", amountMinor: 3000, status: "owner_reference_unpublished" },
+    { countryCode: "JP", currency: "JPY", amountMinor: 3873, status: "owner_reference_unpublished" }
+  ]);
+  assert.equal(config.pricingCatalogueStatus, "incomplete_owner_review");
+  assert.equal(config.unpricedMarketPolicy, "unavailable_until_owner_approval");
+});
