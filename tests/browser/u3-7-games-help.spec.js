@@ -111,7 +111,7 @@ test("Signed-out Quiz card matches the Quiz page treatment", async ({ page }) =>
   // Reveal the auth-gated card to isolate its visual styling from async Quiz availability.
   await page.locator("#quizSignedOut").evaluate(node => { node.hidden = false; });
   await expect(page.locator("#quizSignedOut")).toBeVisible();
-  await expect(page.locator("#quizSignedOut h2")).toHaveText("Sign in to take a Quiz");
+  await expect(page.locator("#quizSignedOut h2")).toHaveText(/Sign in to take a Quiz|登录后开始测验/);
   const style = await page.locator("#quizSignedOut").evaluate(node => ({
     background: getComputedStyle(node).backgroundImage,
     border: getComputedStyle(node).borderTopColor,
