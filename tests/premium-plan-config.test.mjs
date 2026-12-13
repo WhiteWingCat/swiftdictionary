@@ -75,18 +75,19 @@ test("existing Premium prompt links to the full U3.8 plan comparison and no long
   assert.doesNotMatch(index, /once Collections launches|Proposed future benefits|Folder capacities and Premium benefits are proposals/);
 });
 
-test("Update 3.8.0 release notes describe only the first-update user-visible changes", async () => {
+test("public What's New stays on Update 3.7.0 while Premium remains a non-purchasable preview", async () => {
   const notes = JSON.parse(await readFile(new URL("../data/release-notes.json", import.meta.url), "utf8"));
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const script = await readFile(new URL("../release-notes.js", import.meta.url), "utf8");
   const build = await readFile(new URL("../build.sh", import.meta.url), "utf8");
-  assert.equal(notes.currentVersion, "3.8.0");
-  assert.match(notes.intro, /Premium remains unavailable to purchase/);
-  assert.match(notes.sections.added.join(" "), /account plan panel/);
-  assert.match(notes.sections.changed.join(" "), /unlimited/);
-  assert.equal(notes.sections.removed.length, 1);
-  assert.match(html, /release-notes\.js\?v=3\.8\.0-r1/);
-  assert.match(script, /data\/release-notes\.json\?v=3\.8\.0/);
-  assert.match(build, /release-notes\[\.\]js.*3\.8\.0-r1/);
-  assert.doesNotMatch(notes.intro + notes.sections.added.join(" "), /payment testing passed|live checkout enabled/i);
-});
+  assert.equal(notes.currentVersion, "3.7.0");
+  assert.equal(notes.title, "SwiftDictionary Update 3.7.0");
+  assert.match(notes.intro, /Malay Dictionary and Daily Learning/);
+  assert.doesNotMatch(JSON.stringify(notes), /Premium|Paddle|3\.8\.0/i);
+  assert.match(html, /release-notes\.js\?v=3\.7\.0-r1/);
+  assert.match(script, /data\/release-notes\.json\?v=3\.7\.0/);
+  assert.match(build, /release-notes\[\.\]js.*3\.7\.0-r1/);
+  const premium = await readFile(new URL("../premium-plan.html", import.meta.url), "utf8");
+  assert.match(premium, /Premium is not currently available to purchase/);
+  assert.doesNotMatch(premium, /USD 30|JPY 3,873|MYR 99\.90/);
+});;
