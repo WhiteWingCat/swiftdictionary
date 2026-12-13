@@ -44,7 +44,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.ok(worker.includes("'/pwa.js?v=3.9.0-p3'"));
   assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
-  assert.match(worker, /'\/pwa\.js\?v=3\.9\.0-p2'/);
+  assert.ok(worker.includes("'/pwa.js?v=3.9.0-p3'"));
   assert.match(html, /id="pwaInstallButton"/);
   assert.match(html, /aria-hidden="true">↓<\/span>/);
   assert.match(html, /role="region" aria-label="SwiftDictionary update available"/);
