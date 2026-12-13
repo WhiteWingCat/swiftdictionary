@@ -1,6 +1,33 @@
-# SwiftDictionary — Update 3.7.0 Release
+# SwiftDictionary — Update 3.8.0 Release Candidate
 
-> **Current main release (2026-12-13):** Update 3.7.0 was squash-merged to `main` as `238301eec3295f483fa9b5a073291039d78a65c7` via [PR #51](https://github.com/WhiteWingCat/swiftdictionary/pull/51). The two additive Production Supabase migrations were applied and verified before merge: `20261213020622` and `20261213020625`. Production now has 120 active Malay Daily Topics and 120 active Malay Daily Applications. The Cloudflare Pages Production deployment is not independently verified here; a successful GitHub merge is not evidence of deployment. AI-assisted Malay Dictionary additions await independent editorial review. This release is not linguistic certification or legal/privacy certification.
+> **Previous live release (2026-12-13):** Update 3.7.0 was squash-merged to `main` as `238301eec3295f483fa9b5a073291039d78a65c7` via [PR #51](https://github.com/WhiteWingCat/swiftdictionary/pull/51). The two additive Production Supabase migrations were applied and verified before merge: `20261213020622` and `20261213020625`. Production now has 120 active Malay Daily Topics and 120 active Malay Daily Applications. The Cloudflare Pages Production deployment is not independently verified here; a successful GitHub merge is not evidence of deployment. AI-assisted Malay Dictionary additions await independent editorial review. This release is not linguistic certification or legal/privacy certification.
+
+## Update 3.8.0 — Premium Plan Foundation
+
+> **Release candidate status:** This update is prepared on the `u3.8-premium-subscription-foundation` branch and has not been merged to `main`. Premium remains unavailable to purchase. No checkout, payment capture, subscription activation or first purchase is enabled.
+
+### Added
+- Added a full Free/Premium comparison page for English, Simplified Chinese and Malaysian Standard Malay, including daily learning allowances and Collections folder capacity.
+- Added a signed-in account plan panel that reads the entitlement recorded for the current SwiftDictionary account.
+- Added a direct link from the existing Premium plan prompt to the full comparison page.
+
+### Changed
+- Updated Premium plan information to reflect the existing 16-folder Free limit and 40-folder Premium limit, plus the shared Games allowance used by Flashcards and EducationTile.
+- Kept Dictionary word-grid search unlimited for both Free and Premium accounts.
+
+### Fixed
+- Corrected outdated Premium prompt wording that described the already-available Collections feature and folder limits as future proposals.
+
+### Removed
+- No existing learning activity, saved vocabulary, account data or user progress was removed.
+
+### Subscription availability
+- Paddle is selected for sandbox development, but the payment integration remains disabled. No regional reference price is published, and no real payment test is claimed in this update.
+- The second U3.8 update is reserved for manual Paddle Sandbox payment and subscription-lifecycle verification. Live payment activation requires separate explicit approval.
+
+---
+
+## Previous live update — Update 3.7.0
 
 > **Update 3.7.0 — Malay Expansion (2026-12-13):** The Production Daily Learning catalogue now contains 120 active Malay Topics and 120 active Malay Applications, up from 60 of each in Update 3.6.0. The two additive Production migrations were applied and verified before the application merge: `20261213020622` and `20261213020625`. The Malay Dictionary expands from 650 to 867 searchable headwords across 113 word families. AI-assisted Malay dictionary additions are awaiting independent editorial review; this is not a linguistic certification or legal/privacy certification.
 
