@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10141c">
+  <meta name="theme-color" content="#172b49">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
   <meta name="swift-build-revision" content="u3.6-dictionary-p9">
   <title>SwiftDictionary — Everyday English</title>
@@ -379,6 +379,9 @@ Lessons and Quiz use one text anchor and size. */
   <link rel="stylesheet" href="ui-polish.css?v=3.4.0-p12">
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/pwa.css?v=3.9.0-p1">
+  <script src="/pwa.js?v=3.9.0-p1" defer></script>
 <style>
   #flashcardsPage{position:relative}
   #gamesHelpButton{display:block;margin:0 0 12px auto}
@@ -412,6 +415,8 @@ Lessons and Quiz use one text anchor and size. */
           <div id="accountMenu" class="account-menu" role="group" aria-label="Account options" hidden>
             <div id="accountMenuEmail" class="menu-email">Not signed in</div>
             <button type="button" id="menuPremiumPlanOpen" class="account-menu-premium-trigger">✦ <span>Premium plan</span></button>
+            <button type="button" id="pwaInstallButton">↓ <span>Install SwiftDictionary</span></button>
+            <span id="pwaStatus" role="status" aria-live="polite">Install SwiftDictionary on this device.</span>
             <div class="menu-divider"></div>
             <div class="menu-email">Choose profile icon</div>
             <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose profile icon">
@@ -735,6 +740,21 @@ Lessons and Quiz use one text anchor and size. */
       </div>
     </section>
   </div>
+
+  <div id="pwaHelpDialog" hidden role="dialog" aria-modal="true" aria-labelledby="pwaHelpTitle">
+    <section class="pwa-help-card">
+      <h2 id="pwaHelpTitle">Install SwiftDictionary on Windows</h2>
+      <p>SwiftDictionary installs directly from this website as a browser-managed app. It is not a separate Windows installer and does not require the Microsoft Store.</p>
+      <h3>Microsoft Edge</h3>
+      <ol><li>Open the Edge menu (⋯).</li><li>Choose <strong>Apps</strong>, then <strong>Install this site as an app</strong>.</li><li>Confirm the installation. Edge can add the app to your Start menu or taskbar.</li></ol>
+      <h3>Google Chrome</h3>
+      <ol><li>Open the Chrome menu (⋮).</li><li>Choose <strong>Cast, save and share</strong>, then <strong>Install page as app</strong> when available.</li><li>Confirm the installation.</li></ol>
+      <p>Menu wording can vary by browser version. If an install option is unavailable, keep using SwiftDictionary in the browser.</p>
+      <p><strong>Offline note:</strong> only the install support files and a basic offline message are cached. Dictionary content, sign-in, saved words and learning activities still require an internet connection.</p>
+      <div class="pwa-help-actions"><button type="button" id="pwaHelpClose">Close</button></div>
+    </section>
+  </div>
+  <div id="pwaUpdateNotice" hidden role="status" aria-live="polite"><p>A SwiftDictionary update is ready. Apply it when convenient; active work is not interrupted automatically.</p><button type="button" id="pwaUpdateButton">Update app</button></div>
 
   <footer><div class="wrap">SwiftDictionary · English and Simplified Chinese vocabulary · Sign in to sync saved words across devices. <span aria-hidden="true">·</span> <a href="feedback.html">Feedback &amp; suggestions</a> <span aria-hidden="true">·</span> <a href="terms.html">Terms &amp; Conditions</a> <span aria-hidden="true">·</span> <a href="data-sources.html">Dictionary Data Sources</a> <span aria-hidden="true">·</span> <a href="#about" id="swiftAboutFooterLink">About SwiftDictionary</a></div></footer>
 
