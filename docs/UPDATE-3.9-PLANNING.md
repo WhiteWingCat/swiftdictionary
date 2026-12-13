@@ -1,6 +1,6 @@
 # U3.9 — SwiftDictionary PWA Implementation: Planning
 
-**Status:** PWA-first scope agreed; implementation not yet authorized  
+**Status:** Implementation in progress; PWA foundation and automated contract checks complete, real-Windows acceptance pending  
 **Date:** 2026-12-13  
 **Baseline:** `main` at `fce0f1f4ebeda235c430c7e3be9bcf36c4d02382`
 
@@ -19,7 +19,7 @@ Keep the existing Cloudflare Pages website fully available and treat it as the s
 - The browser uses Supabase JS for Google OAuth and account-backed functionality. Account/session handling, local preference storage and anonymous saved-word continuity already exist and must be preserved.
 - Cloudflare Pages `build.sh` routes `main` to Production Supabase and non-main branches to isolated Staging, then removes development-only sources from published artifacts.
 - U3.8 entitlement view is read-only. Billing and first-purchase runtime switches remain disabled.
-- The initial source/root audit found no PWA manifest, service-worker registration, Capacitor, Electron or React Native integration. No package-manager manifest was found at the repository root. Reconfirm on the current `main` before implementation.
+- The baseline source/root audit at main commit fce0f1f4ebeda235c430c7e3be9bcf36c4d02382 found no PWA manifest, service-worker registration, Capacitor, Electron or React Native integration. No package-manager manifest was found at the repository root. The audit was reconfirmed before the owner authorized implementation.
 
 ## U3.9 scope
 
