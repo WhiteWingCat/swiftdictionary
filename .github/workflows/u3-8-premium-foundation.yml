@@ -24,5 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check account entitlement script syntax
+        run: node --check premium-plan-account.js
       - name: Validate Premium launch gates and plan comparison
         run: node --test tests/premium-plan-config.test.mjs
