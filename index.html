@@ -538,7 +538,7 @@ Lessons and Quiz use one text anchor and size. */
       <p id="quizTranslationNotice" class="quiz-translation-notice" hidden role="status"></p>
       <p id="quizStatus" class="muted-note" role="status" aria-live="polite"></p>
       
-      <section id="quizSignedOut" class="coming-card learning-auth-card" hidden><h2>Sign in to use Quiz</h2><p>Your Quiz sessions and progress are saved securely to your account, so you can continue across devices.</p><button id="quizSignIn" class="primary-button learning-auth-button" type="button">Sign in</button></section>
+      <section id="quizSignedOut" class="coming-card learning-auth-card" hidden><h2>Sign in to take a Quiz</h2><p>Your Quiz sessions and progress are saved securely to your account, so you can continue across devices.</p><button id="quizSignIn" class="primary-button learning-auth-button" type="button">Sign in</button></section>
       <section id="quizHome" class="quiz-home" hidden>
         <article class="profile-card quiz-active-card" id="quizActiveCard" hidden aria-labelledby="quizActiveHeading">
           <div class="quiz-active-copy"><p class="quiz-active-eyebrow">SESSION IN PROGRESS</p><h2 id="quizActiveHeading">Continue your Quiz</h2><p id="quizActiveDescription">Your saved answers are ready when you are.</p></div>
@@ -3735,9 +3735,7 @@ Lessons and Quiz use one text anchor and size. */
       quizEl("learningIntroBackdrop").dataset.learningIntroPage=page;
       quizEl("learningIntroTitle").textContent=data.title;
       const faqHeading=translationLanguage==="zh"?"常见问题":translationLanguage==="ms"?"Soalan lazim":"Frequently asked questions";
-      const introContent=page==="quiz"
-        ?'<p>'+escapeHTML(data.intro)+'</p><h3>'+faqHeading+'</h3><div class="learning-intro-faq-list">'+data.faqs.map(([q,a],index)=>'<article class="learning-intro-faq"><h3><span class="learning-intro-faq-number">'+String(index+1).padStart(2,"0")+'</span>'+escapeHTML(q)+'</h3><p>'+escapeHTML(a)+'</p></article>').join("")+'</div>'
-        :'<p>'+escapeHTML(data.intro)+'</p><h3>'+faqHeading+'</h3>'+data.faqs.map(([q,a])=>'<h3>'+escapeHTML(q)+'</h3><p>'+escapeHTML(a)+'</p>').join("");
+      const introContent='<p>'+escapeHTML(data.intro)+'</p><h3>'+faqHeading+'</h3><div class="learning-intro-faq-list">'+data.faqs.map(([q,a],index)=>'<article class="learning-intro-faq"><h3><span class="learning-intro-faq-number">'+String(index+1).padStart(2,"0")+'</span>'+escapeHTML(q)+'</h3><p>'+escapeHTML(a)+'</p></article>').join("")+'</div>';
       quizEl("learningIntroContent").innerHTML=introContent;
       const guideEyebrow=quizEl("learningIntroBackdrop").querySelector(".learning-intro-dialog>.eyebrow");
       if(guideEyebrow)guideEyebrow.textContent=page==="quiz"?(translationLanguage==="zh"?"测验指南":translationLanguage==="ms"?"PANDUAN KUIZ":"QUIZ GUIDE"):(translationLanguage==="zh"?"学习指南":translationLanguage==="ms"?"PANDUAN PEMBELAJARAN":"LEARNING GUIDE");
