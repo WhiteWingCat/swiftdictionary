@@ -13,19 +13,20 @@ The canonical MDR now explicitly records:
 - No checkout, renewal, cancellation, failure, portal, refund, or other payment lifecycle testing is to be performed until the owner explicitly starts that update.
 - The previously prepared manual checklist is a dormant reference, not an active task queue.
 
-## First-update Staging preview request
+## First-update Staging preview and quiet-release decision
 
-The owner explicitly requested a Staging preview of the existing first-update candidate.
+The owner independently opened Cloudflare Pages and inspected the Staging preview, reporting that it looked fine. The owner then approved merge to main, subject to the standing Production migration-before-merge gate.
 
-Current application branch and verified head:
+The owner also directed that this be a quiet technical release: the Premium/account and billing foundation may go live, but the public What's New manifest, title, version key and cache references must remain at U3.7.0. No U3.8.0 What's New announcement should be shown. The README now states that the Premium comparison is informational only and Premium is not available to purchase.
+
+Current application branch:
 - Branch: `u3.8-premium-subscription-foundation`
-- Commit: `0d585d70bc299b4068ed7cbc5808746655b618c7`
-- Exact-head CI: [run #49062990423](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49062990423), passed.
+- Head: `41d5239a43ef1f828b2a54c02701baf29e80b21a`
+- Pull request: [#52 — U3.8 Premium foundation — quiet technical release](https://github.com/WhiteWingCat/swiftdictionary/pull/52), open and mergeable.
+- Updated app-code checkpoint CI: [run #49064154535](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49064154535), passed. Subsequent branch commits only updated internal documentation and removed the second-update checklist from the app branch.
 
-No Production action was taken. No merge or PR was created.
+Production was inspected read-only. The Paddle billing tables and functions are absent, and Production has no Paddle Edge Functions. The Supabase migration-list wrapper returned U3.8 version entries, but a direct query of `supabase_migrations.schema_migrations` for the U3.8 versions returned no rows; therefore no Production migration is recorded as applied. Do not reapply or alter anything without explicit approval and a reconciled migration check.
 
-The repository workflow is a validation workflow, not a Cloudflare Pages deployment workflow. The available GitHub integration exposes repository/CI operations but no Cloudflare Pages deployment or preview-management action. The likely branch-preview hostname cannot be treated as a working preview without a Cloudflare deployment record or successful HTTP verification; attempted public access verification did not return a usable response. Therefore a live Staging preview is **not verified or claimed** at this checkpoint.
+## Remaining gate
 
-## Next action
-
-Use the Cloudflare Pages project `swiftdictionary` to confirm whether the branch preview for the exact commit above was automatically deployed. If not, trigger the project’s supported branch-preview deployment using the isolated Staging environment configuration. Do not change Production settings, Production data, or Production deployment.
+The owner has approved the application merge, but explicit authorization to apply the eleven U3.8 migrations to Production is still required before any Production write. After that authorization, apply and verify the migrations, deploy only the required guarded Edge Functions if separately approved, then merge PR #52. Do not enable live billing or perform real payment tests.
