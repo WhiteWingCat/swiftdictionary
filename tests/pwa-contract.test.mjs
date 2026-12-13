@@ -33,6 +33,9 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
   assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
   assert.match(html, /pwa\.js\?v=3\.9\.0-p2/);
+  assert.match(client, /navigator\.serviceWorker\.register\('\/service-worker\.js'/);
+  assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
+  assert.match(worker, /'\/pwa\.js\?v=3\.9\.0-p2'/);
   assert.match(html, /id="pwaInstallButton"/);
   assert.match(html, /aria-hidden="true">↓<\/span>/);
   assert.match(html, /role="region" aria-label="SwiftDictionary update available"/);
