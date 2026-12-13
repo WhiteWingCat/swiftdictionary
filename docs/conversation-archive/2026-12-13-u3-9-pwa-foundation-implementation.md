@@ -59,3 +59,12 @@ No Supabase schema/data/settings operation, migration, credential change, billin
 - Before any Production merge, re-check migrations and require explicit Production approval. No database migration is currently indicated by this PWA foundation.
 
 This checkpoint records the implemented source and automated evidence only; it does not certify real Windows installation, OAuth compatibility in standalone mode, offline functionality beyond the fallback, or a deployment.
+
+
+## Owner-approved preview attempt — 2026-12-13
+
+The owner approved preparing the Staging preview for real Windows Edge/Chrome acceptance. A draft PR [#53](https://github.com/WhiteWingCat/swiftdictionary/pull/53) was opened solely to trigger Cloudflare's GitHub preview automation. The Cloudflare bot reported a failed **Workers** build against `swiftdictionary-testing`, status **Not deployed**, and an empty preview URL. This was the wrong deployment target: the approved architecture uses Cloudflare Pages project `swiftdictionary`; Workers Builds and `swiftdictionary-testing` are not used for this product.
+
+The draft PR was immediately closed without merging and annotated with the mismatch. Do not retry PR-triggered Workers Builds. No Worker deployment, Cloudflare Pages deployment/configuration change, Supabase operation/migration, Production write or main merge occurred. The Staging Pages preview remains uncreated and unverified. Next, arrange preview through the existing Cloudflare Pages project/deployment mechanism only; confirm the actual Pages deployment URL and Staging Supabase configuration before asking the owner to test authentication.
+
+Evidence: [PR #53 and Cloudflare bot status](https://github.com/WhiteWingCat/swiftdictionary/pull/53).
