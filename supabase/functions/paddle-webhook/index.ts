@@ -13,6 +13,9 @@ Deno.serve(async (req: Request) => {
   const declaredLength = Number(req.headers.get("content-length") ?? "0");
   if (declaredLength > 1_000_000) return response(413, { error: "payload_too_large" });
 
+  if (Deno.env.get("PADDLE_SANDBOX_WEBHOOK_ENABLED") !== "true") {
+    return response(503, { error: "sandbox_webhook_disabled" });
+  }
   const secret = Deno.env.get("PADDLE_NOTIFICATION_WEBHOOK_SECRET") ?? "";
   const priceId = Deno.env.get("PADDLE_SANDBOX_PRICE_ID") ?? "";
   const currency = Deno.env.get("PADDLE_SANDBOX_PRICE_CURRENCY") ?? "";
