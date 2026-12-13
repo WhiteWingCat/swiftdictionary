@@ -1,6 +1,6 @@
 ## 2026-12-13
 
-- [U3.8 second-update deferral and Staging preview request](2026-12-13-u3-8-second-update-deferral-and-staging-preview-request.md) — records the owner's clarification that the second update is a dormant draft until explicitly started, plus the first-update Staging preview request and the current inability to verify a Cloudflare Pages branch deployment.
+- [U3.8 second-update deferral, quiet release and preview approval](2026-12-13-u3-8-second-update-deferral-and-staging-preview-request.md) — records the second update as an MDR-only dormant draft, the owner's Cloudflare Pages preview inspection and merge approval, the decision to keep What's New at U3.7.0, PR #52, and the outstanding Production migration authorization.
 
 
 - [U3.8 first-update implementation checkpoint](2026-12-13-u3-8-first-update-implementation.md) — records the owner decision to defer real Paddle payment testing to the second U3.8 update, the Premium/account UI and Paddle sandbox foundation, 11 Staging migrations, private-table/RPC security, access-state policy, 3.8.0 release-candidate notes, unpublished-price protection, exact-head CI (14/14), Production untouched, and remaining release gates.
