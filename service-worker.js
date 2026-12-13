@@ -1,14 +1,14 @@
 'use strict';
 
-const CACHE_NAME = 'swiftdictionary-pwa-shell-v1';
+const CACHE_NAME = 'swiftdictionary-pwa-shell-v2';
 const PRECACHE_URLS = [
   '/offline.html',
   '/manifest.webmanifest',
   '/pwa.css?v=3.9.0-p1',
-  '/pwa.js?v=3.9.0-p1',
-  '/icons/swiftdictionary-192.svg',
-  '/icons/swiftdictionary-512.svg',
-  '/icons/swiftdictionary-maskable.svg'
+  '/pwa.js?v=3.9.0-p2',
+  '/icons/swiftdictionary-192.svg?v=3.9.0-p1',
+  '/icons/swiftdictionary-512.svg?v=3.9.0-p1',
+  '/icons/swiftdictionary-maskable.svg?v=3.9.0-p1'
 ];
 const ALLOWED_ASSETS = new Set(PRECACHE_URLS.map((path) => {
   const url = new URL(path, self.location.origin);
