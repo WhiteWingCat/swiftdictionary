@@ -37,12 +37,12 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   const shared = await readFile(new URL("../supabase/functions/_shared/paddle-http.ts", import.meta.url), "utf8");
   const checkoutShared = await readFile(new URL("../supabase/functions/paddle-sandbox-checkout/_shared/paddle-http.ts", import.meta.url), "utf8");
   const accountUi = await readFile(new URL("../premium-plan-account.js", import.meta.url), "utf8");
-  const retryWrapper = await readFile(new URL("../supabase/migrations/20261213031540_u38_paddle_webhook_retry_wrapper_correction.sql", import.meta.url), "utf8");
-  const restoredCore = await readFile(new URL("../supabase/migrations/20261213031550_u38_paddle_restore_subscription_event_core.sql", import.meta.url), "utf8");
-  const lifecycleMigration = await readFile(new URL("../supabase/migrations/20261213031600_u38_paddle_subscription_lifecycle_events.sql", import.meta.url), "utf8");
-  const sandboxGuard = await readFile(new URL("../supabase/migrations/20261213031610_u38_paddle_webhook_sandbox_envelope_guard.sql", import.meta.url), "utf8");
-  const checkoutReconciliation = await readFile(new URL("../supabase/migrations/20261213031620_u38_paddle_checkout_transaction_reconciliation.sql", import.meta.url), "utf8");
-  const attemptIdPatch = await readFile(new URL("../supabase/migrations/20261213031630_u38_paddle_checkout_attempt_id_reconciliation.sql", import.meta.url), "utf8");
+  const retryWrapper = await readFile(new URL("../supabase/migrations/20261213031833_u38_paddle_webhook_retry_wrapper_correction.sql", import.meta.url), "utf8");
+  const restoredCore = await readFile(new URL("../supabase/migrations/20261213031855_u38_paddle_restore_subscription_event_core.sql", import.meta.url), "utf8");
+  const lifecycleMigration = await readFile(new URL("../supabase/migrations/20261213031916_u38_paddle_subscription_lifecycle_events.sql", import.meta.url), "utf8");
+  const sandboxGuard = await readFile(new URL("../supabase/migrations/20261213032358_u38_paddle_webhook_sandbox_envelope_guard.sql", import.meta.url), "utf8");
+  const checkoutReconciliation = await readFile(new URL("../supabase/migrations/20261213032450_u38_paddle_checkout_transaction_reconciliation.sql", import.meta.url), "utf8");
+  const attemptIdPatch = await readFile(new URL("../supabase/migrations/20261213032504_u38_paddle_checkout_attempt_id_reconciliation.sql", import.meta.url), "utf8");
   assert.match(shared, /PADDLE_SANDBOX_PRICE_ID/);
   assert.match(shared, /PADDLE_SANDBOX_API_KEY/);
   assert.match(shared, /sandbox-api\.paddle\.com/);
@@ -77,10 +77,10 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
 
 test("Staging Paddle migration keeps all billing records private and browser RPC execution revoked", async () => {
   const migration = await readFile(new URL("../supabase/migrations/20261213031510_u38_paddle_sandbox_billing_foundation.sql", import.meta.url), "utf8");
-  const patch = await readFile(new URL("../supabase/migrations/20261213031520_u38_paddle_checkout_transaction_id.sql", import.meta.url), "utf8");
-  const sandboxGuard = await readFile(new URL("../supabase/migrations/20261213031610_u38_paddle_webhook_sandbox_envelope_guard.sql", import.meta.url), "utf8");
-  const checkoutReconciliation = await readFile(new URL("../supabase/migrations/20261213031620_u38_paddle_checkout_transaction_reconciliation.sql", import.meta.url), "utf8");
-  const attemptIdPatch = await readFile(new URL("../supabase/migrations/20261213031630_u38_paddle_checkout_attempt_id_reconciliation.sql", import.meta.url), "utf8");
+  const patch = await readFile(new URL("../supabase/migrations/20261213031618_u38_paddle_checkout_transaction_id.sql", import.meta.url), "utf8");
+  const sandboxGuard = await readFile(new URL("../supabase/migrations/20261213032358_u38_paddle_webhook_sandbox_envelope_guard.sql", import.meta.url), "utf8");
+  const checkoutReconciliation = await readFile(new URL("../supabase/migrations/20261213032450_u38_paddle_checkout_transaction_reconciliation.sql", import.meta.url), "utf8");
+  const attemptIdPatch = await readFile(new URL("../supabase/migrations/20261213032504_u38_paddle_checkout_attempt_id_reconciliation.sql", import.meta.url), "utf8");
   const checkout = await readFile(new URL("../supabase/functions/paddle-sandbox-checkout/index.ts", import.meta.url), "utf8");
   for (const table of ["paddle_customers", "paddle_subscriptions", "paddle_webhook_events", "paddle_checkout_attempts"]) {
     assert.match(migration, new RegExp("create table private\\." + table));
