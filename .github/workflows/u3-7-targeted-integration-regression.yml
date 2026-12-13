@@ -6,6 +6,8 @@ on:
       - u3.7-malay-expansion
     paths:
       - "index.html"
+      - "build.sh"
+      - "tests/cloudflare-build-routing.sh"
       - "dashboard.js"
       - "js/core/dictionary-search-index.js"
       - "js/core/dictionary-translation-overlay.js"
@@ -33,6 +35,8 @@ on:
       - main
     paths:
       - "index.html"
+      - "build.sh"
+      - "tests/cloudflare-build-routing.sh"
       - "dashboard.js"
       - "js/core/dictionary-search-index.js"
       - "js/core/dictionary-translation-overlay.js"
@@ -70,6 +74,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify Cloudflare Pages preview build routing
+        run: bash tests/cloudflare-build-routing.sh
       - name: Install Playwright and Chromium
         run: |
           npm init -y
