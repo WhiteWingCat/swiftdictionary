@@ -96,6 +96,23 @@ Read and apply this section before other project documents. A newer explicit own
 
 Detailed release evidence and historical checkpoints remain in the legacy MDR and dated U3.6 archives. Historical entries marked pending/in progress are checkpoints at their recorded time and must not override this current release summary.
 
+### U3.8 Subscription Implementation — first update in progress (2026-12-13)
+
+- Owner approved continued U3.8 implementation and explicitly deferred real Paddle payment testing to the second U3.8 update. First-update scope is Premium/account UI, server-side billing foundation, regional pricing controls, security, documentation, automated static/unit checks and release preparation. Do not claim real payment testing has passed.
+- Application branch: `u3.8-premium-subscription-foundation`, based on U3.7.0 Production merge `238301eec3295f483fa9b5a073291039d78a65c7`. Latest recorded head: `f3b3c649b0e370d3e44e353452033a0a4ec41b96`. No PR, merge, Production migration, Production Edge Function deployment or Staging website preview has occurred.
+- Added the full Free/Premium comparison page and linked it from the existing Premium prompt. The page shows the three live courses, unlimited Dictionary search, shared Games allowance and existing 16/40 Collections folder limits. The read-only account panel reads only the signed-in user's own server-authoritative entitlement.
+- Monthly purchasing-power pricing catalogue retains unpublished owner references: Malaysia MYR 99.90, USA USD 30.00 and Japan JPY 3,873. All other markets remain unpriced; no automatic conversion, public price display or checkout offer.
+- Paddle selected for sandbox development only. Four private billing tables exist in Staging with RLS enabled; seven Paddle RPCs deny browser roles and grant execution only to `service_role`. Checkout and portal functions require JWT authentication; webhook verifies Paddle HMAC signatures. Checkout retry reconciliation avoids duplicate pending transactions; unknown provider outcomes remain locked pending reconciliation.
+- Staging project `ivatvkfrtifgfheeaelj`: eleven U3.8 migrations applied and repository filenames exactly match the Staging ledger. Staging Edge Functions: checkout v4, portal v3, webhook v3. Database negative checks passed for live-environment rejection and malformed event envelopes; no persistent test records were created.
+- Access-state implementation currently follows Paddle guidance: active, trialing and past_due retain access only while the provider billing period is valid; paused/canceled/expired revoke access. Paddle controls payment recovery; no separate SwiftDictionary grace period is added. This policy still requires owner confirmation before Production activation.
+- Exact-head CI [#49062604290](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49062604290) passed on `f3b3c649b0e370d3e44e353452033a0a4ec41b96`: Deno Edge Function checks, Premium account JS syntax, Cloudflare Pages artifact/environment routing, and 14/14 Node tests. No real browser/payment tests were run, by owner direction.
+- Production project `pzymiesazmpyvnfvsbsc` was inspected read-only: zero Paddle tables and zero Paddle RPC functions. Production remains untouched.
+- Deferred to second U3.8 update: configure Paddle Sandbox credentials/test price/webhook destination and manually verify checkout, renewals, cancellations, failed payments, portal and other lifecycle cases. The manual test checklist is `docs/U3.8-SECOND-UPDATE-MANUAL-TEST-CHECKLIST.md` on the application branch.
+- Remaining first-update release gates: owner confirmation of benefits/access-state policy, final consumer/legal subscription wording, complete pricing decisions where desired, README/What's New delta from Update 3.7.0, explicit Production migration approval before merge, and separate merge/release approval. Live billing and first purchase require separate explicit approval.
+- Archive: [U3.8 first-update implementation checkpoint](conversation-archive/2026-12-13-u3-8-first-update-implementation.md).
+
+
+
 ## 5. Current owner-approved roadmap
 
 This is the only authoritative forward roadmap. Older roadmap lists in historical plans/archives are historical, not active scope.
