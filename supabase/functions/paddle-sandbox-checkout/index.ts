@@ -1,7 +1,7 @@
 import {
   BILLING_ENVIRONMENT, corsHeaders, getAdminClient, getAuthenticatedUser,
   getSandboxPriceConfig, jsonResponse, paddleApi, SANDBOX_PRICE_KEY, SANDBOX_PRICE_VERSION,
-} from "../_shared/paddle-http.ts";
+} from "./_shared/paddle-http.ts";
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
