@@ -376,3 +376,76 @@ body.flashcards-active-game>header,
 body.quiz-test-active>header{
   display:none!important;
 }
+
+
+/* U3.7 navigation introductions: one shared FAQ-card layout with page-specific palettes. */
+#learningIntroBackdrop .learning-intro-dialog{
+  width:min(760px,100%);max-height:min(84dvh,820px);padding:clamp(20px,3vw,34px);
+  border-radius:22px;overscroll-behavior:contain;
+}
+#learningIntroBackdrop .learning-intro-dialog>.eyebrow{
+  margin:0 0 8px;font-weight:900;letter-spacing:.16em;
+}
+#learningIntroBackdrop .learning-intro-dialog h2{
+  margin:0 0 12px;font-size:clamp(1.5rem,3vw,2rem);
+}
+#learningIntroBackdrop #learningIntroContent>p:first-child{
+  margin:0 0 22px;font-size:1rem;line-height:1.75;
+}
+#learningIntroBackdrop #learningIntroContent>h3{
+  margin:0 0 12px;font-size:1.05rem;
+}
+#learningIntroBackdrop .learning-intro-faq-list{display:grid;gap:10px}
+#learningIntroBackdrop .learning-intro-faq{
+  min-width:0;padding:14px 16px;border:1px solid #ffffff2a;border-radius:13px;
+}
+#learningIntroBackdrop .learning-intro-faq h3{
+  display:flex;align-items:flex-start;gap:9px;margin:0 0 5px;font-size:.96rem;
+}
+#learningIntroBackdrop .learning-intro-faq-number{
+  display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;
+  border:1px solid currentColor;border-radius:8px;font-size:.68rem;font-weight:900;letter-spacing:0;
+}
+#learningIntroBackdrop .learning-intro-faq p{margin:0;line-height:1.6}
+#learningIntroBackdrop .learning-intro-actions{display:flex;justify-content:flex-end;margin-top:22px}
+#learningIntroBackdrop #learningIntroDismiss{min-height:46px;min-width:130px;padding:10px 20px;border-radius:13px;font:inherit;font-weight:850}
+#learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-faq{
+  border-color:#91b5df55;background:linear-gradient(115deg,#ffffff0d,#83b8ed12);
+}
+#learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-faq-number{
+  border-color:#91b5df;background:#315f94;color:#fff;
+}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"]{
+  background:radial-gradient(circle at 88% 8%,#c084fc44,transparent 38%),rgba(7,5,18,.86);
+  backdrop-filter:blur(9px);
+}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-dialog{
+  border:1px solid #d78ac0;color:#fbf7ff;
+  background:radial-gradient(circle at 95% 0,#f472b626,transparent 36%),linear-gradient(145deg,#352044 0%,#241d39 58%,#19162d 100%);
+  box-shadow:0 26px 80px #080511bb,inset 0 1px #ffffff18;
+}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-dialog>.eyebrow,
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-dialog #learningIntroContent>h3{color:#f9c8e8}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-dialog h2,
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-faq h3{color:#fff}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-dialog #learningIntroContent>p:first-child,
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-faq p{color:#ead7f0}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-faq{
+  border-color:#d78ac055;background:linear-gradient(115deg,#ffffff0d,#d78ac015);
+}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] .learning-intro-faq-number{
+  border-color:#d78ac0;background:#59345f;color:#fff;
+}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] #learningIntroDismiss{
+  border:1px solid #f0b6e2;background:linear-gradient(120deg,#8b5cf6,#a34b92 62%,#c45c9e);
+  color:#fff;box-shadow:0 5px 0 #291d40,0 10px 18px #0004;
+}
+#learningIntroBackdrop[data-learning-intro-page="flashcards"] #learningIntroDismiss:hover{
+  filter:brightness(1.12);transform:translateY(-1px);
+}
+@media(max-width:620px){
+  #learningIntroBackdrop{padding:12px}
+  #learningIntroBackdrop .learning-intro-dialog{max-height:calc(100dvh - 24px);padding:20px 16px;border-radius:18px}
+  #learningIntroBackdrop .learning-intro-actions{display:grid}
+  #learningIntroBackdrop #learningIntroDismiss{width:100%}
+}
