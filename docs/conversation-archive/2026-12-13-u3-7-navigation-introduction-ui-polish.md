@@ -11,7 +11,7 @@ The owner reported that:
 
 - Repository: `WhiteWingCat/swiftdictionary`.
 - Existing U3.7 application branch reused: `u3.7-malay-expansion`.
-- Latest implementation checkpoint at archive creation: `7e4ff6972a7c483b89a06e6e70d004fcb8323d4a`.
+- Latest application head after test corrections: `16cfc4d082f438b2c24ca4447910defb80ffb911`.
 - No new feature branch was created. No Production migration, merge, or deployment was performed.
 
 ## Implementation
@@ -46,12 +46,14 @@ The owner reported that:
 
 - Cloudflare Pages preview build-routing guard passed on the current exact-head workflow.
 - Runtime JavaScript checks and browser regression are pending at the time of this archive update.
-- Current exact-head workflow: [#49053400618](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49053400618), head `7e4ff6972a7c483b89a06e6e70d004fcb8323d4a`.
-- Earlier intermediate workflow attempts were superseded/cancelled by later commits; they are not evidence of final regression success.
+- Initial exact-head browser run [#49053400618](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49053400618) found two test-only issues: the Lessons palette assertion used an outdated expected border RGB value, and the auth-gated Quiz card needed to be revealed to isolate its visual style. Both test assumptions were corrected.
+- Follow-up run [#49053558817](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49053558817) passed 27 tests but exposed one remaining test-only mismatch because the mock selected Chinese translation and the Quiz sign-in heading was correctly localized. The assertion was updated to accept the supported English or Chinese label.
+- Final exact-head workflow [#49053677307](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49053677307), head `16cfc4d082f438b2c24ca4447910defb80ffb911`: **success**. Cloudflare Pages build-routing guard passed; runtime JavaScript checks passed; targeted browser regression passed **28/28**, including both new introduction UI tests.
 - No live Staging deployment or HTTP preview verification is claimed.
 
 ## Recovery point
 
 - Application branch: `u3.7-malay-expansion`.
-- Application head: `7e4ff6972a7c483b89a06e6e70d004fcb8323d4a`.
+- Application head: `16cfc4d082f438b2c24ca4447910defb80ffb911`.
+- Final exact-head successful workflow: [#49053677307](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49053677307).
 - Relevant files: `index.html`, `ui-polish.css`, `quiz-ui.css`, `js/core/feature-loader.js`, `build.sh`, `tests/browser/u3-7-games-help.spec.js`, `.github/workflows/u3-7-targeted-integration-regression.yml`.
