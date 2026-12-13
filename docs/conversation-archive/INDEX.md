@@ -2,6 +2,9 @@
 
 - [U3.9 planning start and U3.8 milestone closure](2026-12-13-u3-9-planning-start.md) — records the owner's U3.8 closure-for-now decision, keeps the second U3.8 update dormant, and captures the initial read-only application architecture audit and unresolved U3.9 platform choices.
 
+- [U3.9 PWA-first planning decision](2026-12-13-u3-9-pwa-priority-decision.md) — confirms Windows PWA as the primary U3.9 deliverable, Edge/Chrome installation and lifecycle validation, conservative public-only caching, Android/iOS deferred, and implementation still awaiting explicit approval.
+
+
 - [U3.8 second-update deferral, quiet release and completed merge](2026-12-13-u3-8-second-update-deferral-and-staging-preview-request.md) — records the second update as an MDR-only dormant draft, the owner's Cloudflare Pages preview inspection, the U3.7.0 What's New decision, all 11 verified Production migrations, PR #52 merge commit, and the still-unverified Cloudflare Pages Production deployment.
 
 
