@@ -6,7 +6,6 @@ export const SANDBOX_PRICE_KEY = "sandbox-test-monthly-v1";
 export const SANDBOX_PRICE_VERSION = 1;
 
 const ALLOWED_ORIGINS = new Set([
-  "https://swiftdictionary.pages.dev",
   "http://localhost:3000",
   "http://127.0.0.1:5500",
 ]);
