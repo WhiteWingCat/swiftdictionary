@@ -14,13 +14,12 @@ Deno.serve(async (req: Request) => {
   if (declaredLength > 1_000_000) return response(413, { error: "payload_too_large" });
 
   const secret = Deno.env.get("PADDLE_NOTIFICATION_WEBHOOK_SECRET") ?? "";
-  const apiKey = Deno.env.get("PADDLE_SANDBOX_API_KEY") ?? "";
   const priceId = Deno.env.get("PADDLE_SANDBOX_PRICE_ID") ?? "";
   const currency = Deno.env.get("PADDLE_SANDBOX_PRICE_CURRENCY") ?? "";
   const amountMinor = Number(Deno.env.get("PADDLE_SANDBOX_PRICE_AMOUNT_MINOR") ?? "");
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-  if (!secret || !apiKey || !/^pri_[a-z0-9]{26}$/.test(priceId) || !/^[A-Z]{3}$/.test(currency)
+  if (!secret || !/^pri_[a-z0-9]{26}$/.test(priceId) || !/^[A-Z]{3}$/.test(currency)
       || !Number.isSafeInteger(amountMinor) || amountMinor <= 0 || !supabaseUrl || !serviceRoleKey) {
     return response(503, { error: "sandbox_webhook_not_configured" });
   }
