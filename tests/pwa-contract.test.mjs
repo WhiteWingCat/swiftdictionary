@@ -34,9 +34,12 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
   assert.match(html, /pwa\.js\?v=3\.9\.0-p2/);
   assert.match(client, /navigator\.serviceWorker\.register\('\/service-worker\.js'/);
-  assert.match(client, /watchInstallingWorker\\(registration\\.installing\\)/);
-  assert.match(client, /registration\\.addEventListener\\('updatefound'/);
-  assert.doesNotMatch(client, /registration\\.update\\(\\)/, 'avoid a duplicate forced service-worker update check on every page load');
+  assert.ok(client.includes('watchInstallingWorker(registration.installing)'));
+  assert.ok(client.includes("worker.addEventListener('statechange', inspectState)"));
+  assert.ok(client.includes('inspectState();'), 'inspect an already-installed worker after attaching the listener');
+  assert.doesNotMatch(worker, /self\\.skipWaiting\\(\\)/, 'updates must not activate without an explicit user action');
+  assert.ok(client.includes("registration.addEventListener('updatefound'"));
+  assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
   assert.match(worker, /'\/pwa\.js\?v=3\.9\.0-p2'/);
   assert.match(html, /id="pwaInstallButton"/);
@@ -50,6 +53,8 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.match(html, /Uninstall SwiftDictionary/);
   assert.match(html, /Applying it reloads this page/);
   assert.match(css, /#pwaHelpDialog\[hidden\]\{display:none!important\}/);
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers, /Referrer-Policy: strict-origin-when-cross-origin/);
   assert.match(headers, /\/service-worker\.js[\s\S]*?Cache-Control: no-cache, no-store, must-revalidate/);
   assert.match(headers, /\/manifest\.webmanifest[\s\S]*?Content-Type: application\/manifest\+json/);
   assert.doesNotMatch(build, /rm -f[^\n]*pwa\.js|rm -rf[^\n]*icons/);
