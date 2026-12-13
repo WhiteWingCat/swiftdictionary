@@ -139,11 +139,14 @@
       inspectWaitingWorker();
       const watchInstallingWorker = (worker) => {
         if (!worker) return;
-        worker.addEventListener('statechange', () => {
+        const inspectState = () => {
           if (worker.state === 'installed' && navigator.serviceWorker.controller) {
             inspectWaitingWorker();
           }
-        });
+        };
+        worker.addEventListener('statechange', inspectState);
+        // The worker may finish installing before this listener is attached.
+        inspectState();
       };
       // updatefound can fire while register() is still resolving. Observe an
       // already-installing worker as well as any worker found afterward.
