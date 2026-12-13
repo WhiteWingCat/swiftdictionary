@@ -30,7 +30,8 @@ test("regional price references are unique, currency-coded and unpublished", () 
 test("only explicitly selected US and Japan reference prices are present", () => {
   assert.deepEqual(config.prices, [
     { countryCode: "US", currency: "USD", amountMinor: 3000, status: "owner_reference_unpublished" },
-    { countryCode: "JP", currency: "JPY", amountMinor: 3873, status: "owner_reference_unpublished" }
+    { countryCode: "JP", currency: "JPY", amountMinor: 3873, status: "owner_reference_unpublished" },
+    { countryCode: "MY", currency: "MYR", amountMinor: 9990, status: "owner_reference_unpublished" }
   ]);
   assert.equal(config.pricingCatalogueStatus, "incomplete_owner_review");
   assert.equal(config.unpricedMarketPolicy, "unavailable_until_owner_approval");
