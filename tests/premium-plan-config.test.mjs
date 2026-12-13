@@ -35,3 +35,12 @@ test("only explicitly selected US and Japan reference prices are present", () =>
   assert.equal(config.pricingCatalogueStatus, "incomplete_owner_review");
   assert.equal(config.unpricedMarketPolicy, "unavailable_until_owner_approval");
 });
+
+test("Premium comparison describes all three live courses and shared Games capacity", async () => {
+  const html = await readFile(new URL("../premium-plan.html", import.meta.url), "utf8");
+  assert.match(html, /English, Chinese and Malay words/);
+  assert.match(html, /English, Simplified Chinese and Malaysian Standard Malay courses/);
+  assert.match(html, /Games Daily Allowance/);
+  assert.match(html, /Flashcards and EducationTile share the daily Games allowance/);
+  assert.doesNotMatch(html, /Flashcard Daily Allowance/);
+});
