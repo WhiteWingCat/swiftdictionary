@@ -112,12 +112,18 @@ Expected owner involvement is lower than a multi-store native release: no develo
 
 - Preserve the existing Cloudflare Pages website and Supabase contracts.
 - Prefer free, standards-based browser capabilities; no recurring paid service or certificate purchase without explicit approval.
-- Keep exactly one application feature branch for U3.9, created from the current `main` only after the owner explicitly approves implementation. All PWA phases, fixes and QA remain on that branch.
-- No source change, Staging preview, Supabase operation, Production deployment or merge is authorized by planning approval alone.
+- Exactly one application feature branch is used for U3.9. The owner explicitly authorized implementation on 2026-12-13; branch u3.9-pwa-implementation was created from then-current main. All PWA phases, fixes and QA remain on that branch.
+- The owner's implementation authorization does not authorize a Staging preview, Supabase operation, Production deployment or merge. Those remain separate approval gates.
 - Before any future Production merge, follow the MDR's migration inspection and explicit approval rules; if no database migration is needed, record that fact rather than inventing one.
 
-## Current status
+## Current implementation checkpoint — 2026-12-13
 
-Planning only. Owner has confirmed Windows-only desktop scope for now, no Mac ownership, and PWA-first delivery. Android/iOS are future considerations only. No application branch, application source, Supabase schema/data, Cloudflare configuration, preview or deployment has been changed.
+Implementation is in progress on application branch u3.9-pwa-implementation, currently at 31d93703d465bf3d078f6be6515bdb3ce02d99c6. The first PWA foundation is implemented: standalone web manifest and SVG icon variants; install affordance with browser-prompt/manual Edge and Chrome guidance; a minimal service worker with an exact public-static-asset allowlist, network-only navigation and honest offline fallback; user-confirmed service-worker updates; manifest/service-worker cache and MIME headers; and focused Node contract tests.
 
-See [PWA-priority decision archive](conversation-archive/2026-12-13-u3-9-pwa-priority-decision.md) and [initial U3.9 planning archive](conversation-archive/2026-12-13-u3-9-planning-start.md).
+Exact-head GitHub Actions workflow [#49068469375](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49068469375) passed JavaScript syntax checks, bash -n build.sh, all 4 focused contract tests, and an isolated Cloudflare Pages preview-artifact smoke test. The smoke test selected Staging Supabase and confirmed that PWA assets survive the production-artifact pruning process. It did not deploy the artifact.
+
+The service worker does not cache index.html, Supabase traffic, OAuth callbacks/tokens, account data, saved words, progress, sessions or entitlements. No Supabase schema/data/settings operation, migration, Staging preview, Production deployment, main merge or PR has occurred.
+
+**Still unverified:** real Windows Edge/Chrome installation and standalone launch, install/uninstall/reinstall, Google OAuth and account lifecycle in the installed window, actual browser update lifecycle, offline/reconnection behaviour, full responsive/accessibility/performance review and final icon installability. These require real-browser testing and, where applicable, an owner-requested Staging preview. Do not create a preview by inference.
+
+See [PWA foundation implementation checkpoint](conversation-archive/2026-12-13-u3-9-pwa-foundation-implementation.md), [PWA-priority decision archive](conversation-archive/2026-12-13-u3-9-pwa-priority-decision.md) and [initial U3.9 planning archive](conversation-archive/2026-12-13-u3-9-planning-start.md).
