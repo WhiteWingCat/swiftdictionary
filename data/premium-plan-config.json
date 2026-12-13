@@ -3,7 +3,10 @@
   "planCode": "premium",
   "billingProvider": {
     "status": "not_selected",
-    "id": null
+    "id": null,
+    "sandboxIntegrationEnabled": false,
+    "liveIntegrationEnabled": false,
+    "webhookProcessingEnabled": false
   },
   "sales": {
     "enabled": false,
