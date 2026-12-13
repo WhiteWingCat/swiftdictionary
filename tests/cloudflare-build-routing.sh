@@ -86,6 +86,9 @@ cp "$ROOT/lessons.js" "$TMP/lessons.js"
 cp "$ROOT/lessons-ui.css" "$TMP/lessons-ui.css"
 cp "$ROOT/premium-plan.css" "$TMP/premium-plan.css"
 cp "$ROOT/premium-plan.html" "$TMP/premium-plan.html"
+cp "$ROOT/premium-plan-account.js" "$TMP/premium-plan-account.js"
+mkdir -p "$TMP/data"
+cp "$ROOT/data/premium-plan-config.json" "$TMP/data/premium-plan-config.json"
 cp "$ROOT/lesson-typing-practice.js" "$TMP/lesson-typing-practice.js"
 cp "$ROOT/permanent-lesson-confirmation.js" "$TMP/permanent-lesson-confirmation.js"
 cp "$ROOT/lesson-topic-highlights.js" "$TMP/lesson-topic-highlights.js"
@@ -163,6 +166,10 @@ grep -Fq "$GAMES_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 grep -Fq "$CONTENT_LOADER_TAG" index.html
 test -f favorite-collections.js
+test -f premium-plan.html
+test -f premium-plan.css
+test -f premium-plan-account.js
+test -f data/premium-plan-config.json
 test -f js/core/feature-loader.js
 test -f quiz.js
 test -f quiz-typing-practice.js
@@ -178,6 +185,10 @@ grep -Fq "$LESSONS_STYLE_BUILD" js/core/feature-loader.js
 test -f lessons-ui.css
 test -f premium-plan.css
 test -f premium-plan.html
+test -f premium-plan-account.js
+test -f data/premium-plan-config.json
+grep -q 'premium-plan-account.js' premium-plan.html
+grep -q 'data/premium-plan-config.json' premium-plan-account.js
 test -f lessons.js
 test -f lesson-typing-practice.js
 test -f permanent-lesson-confirmation.js
