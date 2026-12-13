@@ -87,7 +87,7 @@ Latest exact application head `0d585d70bc299b4068ed7cbc5808746655b618c7`:
 
 Earlier intermediate CI failures were caused by test fixture declaration scope and migration filename references during sequential renames; those were corrected. The latest exact-head workflow passed.
 
-The branch README and in-app What's New are prepared as a 3.8.0 release candidate, with Added/Changed/Fixed/Removed sections describing only user-visible differences from Update 3.7.0. The release candidate is not merged or published. No real browser checkout or payment lifecycle test was run, by owner direction. No Staging website preview was created.
+The branch README retains U3.7.0 as the latest public release. The owner later directed that this U3.8 technical release remain hidden from What's New; the manifest, version key and cache references are kept at U3.7.0. The README clarifies that the Premium comparison is informational only and not available to purchase; checkout, payment capture and subscription activation remain disabled. No real browser checkout or payment lifecycle test was run, by owner direction. No Staging website preview was created.
 
 ## Deferred to the second U3.8 update
 
