@@ -1,5 +1,8 @@
 ## 2026-12-13
 
+- [U3.8 second-update deferral and Staging preview request](2026-12-13-u3-8-second-update-deferral-and-staging-preview-request.md) — records the owner's clarification that the second update is a dormant draft until explicitly started, plus the first-update Staging preview request and the current inability to verify a Cloudflare Pages branch deployment.
+
+
 - [U3.8 first-update implementation checkpoint](2026-12-13-u3-8-first-update-implementation.md) — records the owner decision to defer real Paddle payment testing to the second U3.8 update, the Premium/account UI and Paddle sandbox foundation, 11 Staging migrations, private-table/RPC security, access-state policy, 3.8.0 release-candidate notes, unpublished-price protection, exact-head CI (14/14), Production untouched, and remaining release gates.
 
 - [U3.7 Production release and merge](2026-12-13-u3-7-production-release-merge.md) — records owner approval, both verified Production migrations applied before PR #51 squash-merge, 120/120 live Malay Daily Learning counts, 867 Dictionary headwords/113 word families, the user-facing What's New delta from Update 3.6.0, draft-only Quiz/EducationTile boundaries and exact verification/deployment evidence limits.
