@@ -1,5 +1,7 @@
 ## 2026-12-13
 
+- [U3.9 PWA engineering pass](2026-12-13-u3-9-engineering-pass.md) — records the update-race correction, cache revision, baseline response headers, fail-closed Production build test, exact-head 4/4 CI and isolated Staging artifact verification, owner-reported Windows installation/sign-in results, source-level performance review and remaining real-browser/release gates.
+
 - [U3.9 PWA foundation implementation checkpoint](2026-12-13-u3-9-pwa-foundation-implementation.md) — records the owner-authorized single-branch PWA foundation, manifest/install UI, public-only service-worker cache strategy, honest offline fallback, Cloudflare headers, 4/4 contract tests, isolated Staging-targeted Pages artifact smoke test and remaining real-Windows acceptance gates.
 
 - [U3.9 planning start and U3.8 milestone closure](2026-12-13-u3-9-planning-start.md) — records the owner's U3.8 closure-for-now decision, keeps the second U3.8 update dormant, and captures the initial read-only application architecture audit and unresolved U3.9 platform choices.
