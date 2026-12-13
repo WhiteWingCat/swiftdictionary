@@ -6,6 +6,8 @@ on:
       - u3.7-malay-expansion
     paths:
       - "index.html"
+      - "ui-polish.css"
+      - "quiz-ui.css"
       - "build.sh"
       - "tests/cloudflare-build-routing.sh"
       - "dashboard.js"
