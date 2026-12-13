@@ -27,6 +27,18 @@ Current application branch:
 
 Production was inspected read-only. A direct query of `supabase_migrations.schema_migrations` confirms zero of the 11 U3.8 migration versions; direct schema queries confirm no Paddle billing tables or RPC functions, and Production has no Paddle Edge Functions. A direct Staging ledger query confirms all 11 U3.8 versions. No Production migration is recorded as applied.
 
-## Remaining gate
+## Production migration and main merge completed
 
-The owner has approved the application merge, but explicit authorization to apply the eleven U3.8 migrations to Production is still required before any Production write. After that authorization, apply and verify the migrations, deploy only the required guarded Edge Functions if separately approved, then merge PR #52. Do not enable live billing or perform real payment tests.
+The owner explicitly authorized applying the eleven U3.8 additive migrations to Production and merging PR #52 after verification.
+
+- Production Supabase project: `pzymiesazmpyvnfvsbsc`.
+- All eleven repository migration versions are present in `supabase_migrations.schema_migrations`: `20261213031510`, `20261213031618`, `20261213031825`, `20261213031833`, `20261213031855`, `20261213031916`, `20261213032358`, `20261213032450`, `20261213032504`, `20261213033514`, `20261213033527`.
+- Four private Paddle tables exist with RLS enabled. Seven Paddle RPCs are not executable by `anon` or `authenticated`; `service_role` alone can execute them. The subscription event core is Sandbox-only.
+- All four billing tables contain zero test rows. No Paddle Edge Functions, Paddle credentials/secrets, checkout, payment capture or subscription activation were deployed/enabled in Production. The only deployed Production Edge Function remains the pre-existing `delete-account`.
+- PR [#52](https://github.com/WhiteWingCat/swiftdictionary/pull/52) was merged successfully into `main` as `fce0f1f4ebeda235c430c7e3be9bcf36c4d02382`.
+- The public What's New manifest, title, version key and cache references remain at U3.7.0 as requested. README clarifies that Premium is informational only and unavailable to purchase.
+- Pre-merge validation: U3.8 foundation [#49064722475](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49064722475), Cloudflare artifact/routing guard [#49064722526](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49064722526), and U3.7 browser regression [#49064457691](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49064457691) all passed (28/28 targeted browser tests).
+
+Cloudflare Pages Production deployment is not independently verified in this session. GitHub confirms the merge only; no claim of a successful Pages deployment is made.
+
+The second U3.8 update remains a dormant MDR-only draft. No Sandbox payment/lifecycle tests were performed. Do not start the second update until the owner explicitly decides to begin it.
