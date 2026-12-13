@@ -47,6 +47,21 @@ jobs:
           node --check service-worker.js
       - name: Validate Cloudflare Pages build script syntax
         run: bash -n build.sh
+      - name: Verify Production build fails closed without Production configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          tar --exclude=.git -cf - . | tar -xf - -C "$temp_dir"
+          cd "$temp_dir"
+          set +e
+          output="$(env -u SWIFT_SUPABASE_URL -u SWIFT_SUPABASE_PUBLISHABLE_KEY CF_PAGES=1 CF_PAGES_BRANCH=main bash build.sh 2>&1)"
+          status=$?
+          set -e
+          test "$status" -ne 0
+          grep -q 'Set SWIFT_SUPABASE_URL' <<<"$output"
+          echo "Production build correctly refused to proceed without explicit Production configuration."
       - name: Run focused PWA contract tests
         run: node --test tests/pwa-contract.test.mjs
       - name: Smoke-test the Cloudflare Pages preview artifact
