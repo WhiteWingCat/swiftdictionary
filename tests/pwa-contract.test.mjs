@@ -15,9 +15,11 @@ test('PWA manifest declares a stable standalone app identity and required icons'
   assert.equal(manifest.prefer_related_applications, false);
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'any' && icon.sizes === 'any'));
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
+  const worker = await read('service-worker.js');
   for (const icon of manifest.icons) {
     const path = icon.src.split('?')[0].replace(/^\//, '');
     assert.match(await read(path), /<svg\b/);
+    assert.ok(worker.includes(icon.src), 'service worker must precache each exact versioned manifest icon URL');
   }
 });
 
