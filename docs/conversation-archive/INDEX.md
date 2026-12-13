@@ -1,5 +1,7 @@
 ## 2026-12-13
 
+- [U3.7 Production release and merge](2026-12-13-u3-7-production-release-merge.md) — records owner approval, both verified Production migrations applied before PR #51 squash-merge, 120/120 live Malay Daily Learning counts, 867 Dictionary headwords/113 word families, the user-facing What's New delta from Update 3.6.0, draft-only Quiz/EducationTile boundaries and exact verification/deployment evidence limits.
+
 - [U3.7 navigation introduction UI polish](2026-12-13-u3-7-navigation-introduction-ui-polish.md) — standardizes Lessons, Quiz and Games introduction prompts with numbered FAQ cards and page-specific palettes, updates signed-out Quiz styling, cache revisions and targeted browser coverage.
 - [U3.7 polishing, Staging migrations and preview readiness](2026-12-13-u3-7-polishing-staging-preview.md) — records owner approval and successful Staging-only application of both Malay Daily Learning migrations (120 Topics and 120 Applications), the U3.7 content-loader cache correction, passing Cloudflare preview build-routing guard and 26 targeted browser tests, and the still-unverified Cloudflare deployment/HTTP preview boundary.
 
