@@ -70,7 +70,7 @@ jobs:
           test -f icons/swiftdictionary-maskable.svg
           grep -q 'rel="manifest" href="/manifest.webmanifest"' index.html
           grep -q 'pwa.css?v=3.9.0-p1' index.html
-          grep -q 'pwa.js?v=3.9.0-p2' index.html
+          grep -q 'pwa.js?v=3.9.0-p3' index.html
           grep -q 'https://ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
           test ! -d .github
           test ! -d docs
