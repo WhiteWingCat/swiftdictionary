@@ -12,6 +12,11 @@ on:
       - 'premium-plan.html'
       - 'premium-plan-account.js'
       - 'premium-plan.css'
+      - 'premium-plan.html'
+      - 'premium-plan.js'
+      - 'index.html'
+      - 'build.sh'
+      - 'tests/cloudflare-build-routing.sh'
       - 'tests/premium-plan-config.test.mjs'
       - 'tests/paddle-sandbox-integration.test.mjs'
       - 'supabase/functions/**'
@@ -36,5 +41,7 @@ jobs:
         run: node --check premium-plan-account.js
       - name: Check Paddle Edge Function TypeScript
         run: deno check supabase/functions/paddle-sandbox-checkout/index.ts supabase/functions/paddle-customer-portal/index.ts supabase/functions/paddle-webhook/index.ts
+      - name: Verify Cloudflare Pages artifact and environment routing
+        run: bash tests/cloudflare-build-routing.sh
       - name: Validate Premium launch gates and Paddle sandbox security
         run: node --test tests/premium-plan-config.test.mjs tests/paddle-sandbox-integration.test.mjs
