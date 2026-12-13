@@ -35,6 +35,7 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   const portal = await readFile(new URL("../supabase/functions/paddle-customer-portal/index.ts", import.meta.url), "utf8");
   const webhook = await readFile(new URL("../supabase/functions/paddle-webhook/index.ts", import.meta.url), "utf8");
   const shared = await readFile(new URL("../supabase/functions/_shared/paddle-http.ts", import.meta.url), "utf8");
+  const checkoutShared = await readFile(new URL("../supabase/functions/paddle-sandbox-checkout/_shared/paddle-http.ts", import.meta.url), "utf8");
   const accountUi = await readFile(new URL("../premium-plan-account.js", import.meta.url), "utf8");
   const retryWrapper = await readFile(new URL("../supabase/migrations/20261213031540_u38_paddle_webhook_retry_wrapper_correction.sql", import.meta.url), "utf8");
   const restoredCore = await readFile(new URL("../supabase/migrations/20261213031550_u38_paddle_restore_subscription_event_core.sql", import.meta.url), "utf8");
@@ -42,6 +43,8 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   assert.match(shared, /PADDLE_SANDBOX_PRICE_ID/);
   assert.match(shared, /PADDLE_SANDBOX_API_KEY/);
   assert.match(shared, /sandbox-api\.paddle\.com/);
+  assert.doesNotMatch(shared, /https:\/\/swiftdictionary\.pages\.dev/);
+  assert.equal(checkoutShared, shared);
   assert.match(checkout, /paddleApi/);
   assert.match(checkout, /swift_user_id: user\.id/);
   assert.doesNotMatch(checkout, /req\.json\(\).*price_id/s);
@@ -53,6 +56,7 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   assert.match(webhook, /PADDLE_NOTIFICATION_WEBHOOK_SECRET/);
   assert.doesNotMatch(webhook, /PADDLE_API_KEY/);
   assert.match(accountUi, /sandboxIntegrationEnabled !== true/);
+  assert.match(accountUi, /ivatvkfrtifgfheeaelj\.supabase\.co/);
   assert.match(accountUi, /Paddle\.Environment\.set\("sandbox"\)/);
   assert.match(accountUi, /Paddle\.Checkout\.open\(\{ transactionId/);
   assert.match(accountUi, /client\.functions\.invoke\("paddle-sandbox-checkout"/);
