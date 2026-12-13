@@ -15,8 +15,8 @@ The owner asked to begin implementation on 2026-12-13. Exactly one application b
 
 - Baseline main: fce0f1f4ebeda235c430c7e3be9bcf36c4d02382
 - Application branch: u3.9-pwa-implementation
-- Checkpoint branch head: 31d93703d465bf3d078f6be6515bdb3ce02d99c6
-- Branch comparison: 21 commits ahead of main, 0 behind; 12 changed application/test/workflow files.
+- Checkpoint branch head: 0e2069be8c36aa4601f8f5f4b40be26ee2073076
+- Branch comparison: 22 commits ahead of main, 0 behind; 12 changed application/test/workflow files.
 - No PR was opened. No Staging preview or Production deployment was requested or created.
 
 ## Implemented foundation
@@ -38,7 +38,7 @@ Exact application head 31d93703d465bf3d078f6be6515bdb3ce02d99c6 passed GitHub Ac
 - Isolated Cloudflare Pages preview-artifact smoke test — passed. The build selected the Staging Supabase project, retained the manifest/service worker/offline page/PWA assets/icons and pruned development-only sources. The temporary artifact was not deployed.
 - Workflow conclusion: success.
 
-The test logs contain an upstream GitHub Actions Node 20 deprecation warning for the @v4 setup actions; it did not fail the job.
+The workflow uses actions/checkout@v5 and actions/setup-node@v5 to avoid the earlier Node 20 action-runtime deprecation warning. A non-failing punycode dependency deprecation warning remains in the action logs.
 
 ## Security and release boundary
 
