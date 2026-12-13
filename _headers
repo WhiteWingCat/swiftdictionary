@@ -20,3 +20,15 @@
 /supabase-config.js
   ! Cache-Control
   Cache-Control: no-store
+
+# The service worker must be revalidated so browsers can discover updates.
+/service-worker.js
+  ! Cache-Control
+  Cache-Control: no-cache, no-store, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+
+# Keep the manifest current when the application identity or icons change.
+/manifest.webmanifest
+  ! Cache-Control
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json; charset=utf-8
