@@ -43,6 +43,8 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   const sandboxGuard = await readFile(new URL("../supabase/migrations/20261213032358_u38_paddle_webhook_sandbox_envelope_guard.sql", import.meta.url), "utf8");
   const checkoutReconciliation = await readFile(new URL("../supabase/migrations/20261213032450_u38_paddle_checkout_transaction_reconciliation.sql", import.meta.url), "utf8");
   const attemptIdPatch = await readFile(new URL("../supabase/migrations/20261213032504_u38_paddle_checkout_attempt_id_reconciliation.sql", import.meta.url), "utf8");
+  const accessStatePolicy = await readFile(new URL("../supabase/migrations/20261213032600_u38_paddle_access_state_policy.sql", import.meta.url), "utf8");
+  const sandboxGuardRestore = await readFile(new URL("../supabase/migrations/20261213032610_u38_paddle_sandbox_guard_restore.sql", import.meta.url), "utf8");
   assert.match(shared, /PADDLE_SANDBOX_PRICE_ID/);
   assert.match(shared, /PADDLE_SANDBOX_API_KEY/);
   assert.match(shared, /sandbox-api\.paddle\.com/);
@@ -100,4 +102,7 @@ test("Staging Paddle migration keeps all billing records private and browser RPC
   assert.match(attemptIdPatch, /attempt_id/);
   assert.match(checkout, /transactions\//);
   assert.match(checkout, /payment_confirmation_pending/);
+  assert.ok(accessStatePolicy.includes("v_status in ('active','past_due','trialing')"));
+  assert.ok(sandboxGuardRestore.includes("p_environment <> 'sandbox'"));
+  assert.doesNotMatch(sandboxGuardRestore, /p_environment not in/);
 });
