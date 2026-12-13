@@ -34,6 +34,21 @@
     helpClose?.focus();
   };
 
+  const trapHelpFocus = (event) => {
+    if (event.key !== 'Tab' || helpDialog.hidden) return;
+    const focusable = Array.from(helpDialog.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'));
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   const showUpdate = (worker) => {
     waitingWorker = worker;
     if (updateNotice) updateNotice.hidden = false;
@@ -91,6 +106,7 @@
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !helpDialog.hidden) closeHelp();
+    trapHelpFocus(event);
   });
 
   updateButton?.addEventListener('click', () => {
