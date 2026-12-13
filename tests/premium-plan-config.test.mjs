@@ -21,28 +21,18 @@ test("Paddle is selected for sandbox development while all payment actions remai
   assert.equal(config.billingProvider.webhookProcessingEnabled, false);
 });
 
-test("regional price references are unique, currency-coded and unpublished", () => {
-  const codes = config.prices.map(row => row.countryCode);
-  assert.equal(new Set(codes).size, codes.length);
-  for (const row of config.prices) {
-    assert.match(row.countryCode, /^[A-Z]{2}$/);
-    assert.match(row.currency, /^[A-Z]{3}$/);
-    assert.ok(Number.isSafeInteger(row.amountMinor) && row.amountMinor > 0);
-    assert.equal(row.status, "owner_reference_unpublished");
-  }
-});
-
-test("only explicitly selected market reference prices are present", () => {
-  assert.deepEqual(config.prices.map(({countryCode,currency,amountMinor,status}) => ({countryCode,currency,amountMinor,status})), [
-    { countryCode: "US", currency: "USD", amountMinor: 3000, status: "owner_reference_unpublished" },
-    { countryCode: "JP", currency: "JPY", amountMinor: 3873, status: "owner_reference_unpublished" },
-    { countryCode: "MY", currency: "MYR", amountMinor: 9990, status: "owner_reference_unpublished" }
-  ]);
+test("unpublished regional price references stay in internal docs, not public static configuration", async () => {
+  const pricing = await readFile(new URL("../docs/U3.8-PRICING-CATALOGUE.md", import.meta.url), "utf8");
+  assert.equal(Object.hasOwn(config, "prices"), false);
+  assert.doesNotMatch(JSON.stringify(config), /99\.90|30\.00|3873/);
+  assert.match(pricing, /Malaysia \| MYR \| 99\.90 \| Unpublished/);
+  assert.match(pricing, /United States \| USD \| 30\.00 \| Unpublished/);
+  assert.match(pricing, /Japan \| JPY \| 3,873 \| Unpublished/);
+  assert.match(pricing, /All other markets \| Local currency \| TBD \| Unpriced/);
   assert.equal(config.pricingCatalogueStatus, "incomplete_owner_review");
   assert.equal(config.catalogueVersion, 1);
   assert.equal(config.priceProtection.automaticRepricingEnabled, false);
   assert.equal(config.priceProtection.newPriceVersionRequiredForChanges, true);
-  for (const row of config.prices) { assert.equal(row.priceVersion, 1); assert.equal(row.effectiveFrom, null); }
   assert.equal(config.unpricedMarketPolicy, "unavailable_until_owner_approval");
 });
 
