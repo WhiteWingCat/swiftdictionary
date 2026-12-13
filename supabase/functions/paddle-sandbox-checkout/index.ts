@@ -27,16 +27,56 @@ Deno.serve(async (req: Request) => {
 
   const admin = getAdminClient();
   const attemptId = crypto.randomUUID();
-  const { data: reservation, error: reserveError } = await admin.rpc("reserve_paddle_checkout", {
+  const reserveCheckout = () => admin.rpc("reserve_paddle_checkout", {
     p_attempt_id: attemptId, p_user_id: user.id, p_environment: BILLING_ENVIRONMENT, p_price_id: price.priceId,
   });
+  const { data: initialReservation, error: reserveError } = await reserveCheckout();
   if (reserveError) {
     console.error("Paddle checkout reservation failed", reserveError.code);
     return jsonResponse({ error: "checkout_reservation_failed" }, 503, cors);
   }
+  let reservation = initialReservation;
+
   if (reservation?.status === "pending" && reservation.transaction_id) {
-    return jsonResponse({ transaction_id: reservation.transaction_id, environment: "sandbox", reused: true }, 200, cors);
+    let providerStatus: string;
+    try {
+      const check = await paddleApi("/transactions/" + encodeURIComponent(reservation.transaction_id), "GET");
+      const transaction = check.payload.data as Record<string, unknown> | undefined;
+      if (!check.response.ok || typeof transaction?.status !== "string") {
+        return jsonResponse({ error: "checkout_status_unavailable_reconciliation_required" }, 503, cors);
+      }
+      providerStatus = transaction.status;
+    } catch {
+      return jsonResponse({ error: "checkout_status_unavailable_reconciliation_required" }, 503, cors);
+    }
+
+    if (providerStatus === "draft" || providerStatus === "ready") {
+      return jsonResponse({ transaction_id: reservation.transaction_id, environment: "sandbox", reused: true }, 200, cors);
+    }
+    if (providerStatus === "paid" || providerStatus === "completed") {
+      return jsonResponse({ error: "payment_confirmation_pending" }, 202, cors);
+    }
+    if (providerStatus !== "canceled") {
+      return jsonResponse({ error: "checkout_state_requires_reconciliation" }, 409, cors);
+    }
+
+    const { data: expired, error: expireError } = await admin.rpc("expire_paddle_checkout", {
+      p_attempt_id: reservation.attempt_id ?? attemptId,
+      p_user_id: user.id,
+      p_environment: BILLING_ENVIRONMENT,
+      p_transaction_id: reservation.transaction_id,
+      p_confirmed_status: "canceled",
+    });
+    if (expireError || expired?.expired !== true) {
+      return jsonResponse({ error: "checkout_cancellation_reconciliation_required" }, 409, cors);
+    }
+    const { data: nextReservation, error: nextError } = await reserveCheckout();
+    if (nextError || nextReservation?.status !== "reserved") {
+      return jsonResponse({ error: "checkout_retry_reservation_failed" }, 409, cors);
+    }
+    reservation = nextReservation;
   }
+
   if (reservation?.status !== "reserved") {
     const status = reservation?.status ?? "unknown";
     return jsonResponse({ error: status === "unknown" ? "checkout_requires_reconciliation" : status }, 409, cors);
