@@ -1,3 +1,8 @@
+# Apply safe baseline response protections to all public routes.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
 # HTML routes must revalidate after each Pages deployment.
 /
   Cache-Control: no-cache, must-revalidate
