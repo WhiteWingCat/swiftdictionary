@@ -62,7 +62,7 @@ test("account plan panel reads only the signed-in user's server-owned entitlemen
   assert.match(html, /premiumAccountStatus/);
   assert.match(html, /premium-plan-account\.js\?v=3\.8\.0-p1/);
   assert.match(script, /from\("user_entitlements"\)/);
-  assert.match(script, /select\("plan_code,status,valid_from,valid_until"\)/);
+  assert.match(script, /select\("plan_code,status,source,valid_from,valid_until"\)/);
   assert.match(script, /onAuthStateChange/);
   assert.doesNotMatch(script, /\.insert\(|\.update\(|\.upsert\(|\.rpc\(/);
 });
