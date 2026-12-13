@@ -38,6 +38,9 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.ok(client.includes("worker.addEventListener('statechange', inspectState)"));
   assert.ok(client.includes('inspectState();'), 'inspect an already-installed worker after attaching the listener');
   assert.ok(worker.includes("self.addEventListener('message'"), 'worker activation is message-driven');
+  const installHandler = worker.split("self.addEventListener('install'")[1].split("self.addEventListener('activate'")[0];
+  assert.ok(!installHandler.includes('skipWaiting'), 'a new worker must wait for user-approved activation');
+  assert.match(worker, /CACHE_NAME = 'swiftdictionary-pwa-shell-v4'/);
   assert.ok(client.includes("registration.addEventListener('updatefound'"));
   assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
