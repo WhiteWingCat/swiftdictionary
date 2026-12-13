@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { verifyPaddleSignature } from "../_shared/paddle-signature.js";
-import { BILLING_ENVIRONMENT, SANDBOX_PRICE_KEY, SANDBOX_PRICE_VERSION } from "../_shared/paddle-http.ts";
+import { verifyPaddleSignature } from "./_shared/paddle-signature.js";
+import { BILLING_ENVIRONMENT, SANDBOX_PRICE_KEY, SANDBOX_PRICE_VERSION } from "./_shared/paddle-http.ts";
 
 function response(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
