@@ -34,6 +34,9 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
   assert.match(html, /pwa\.js\?v=3\.9\.0-p2/);
   assert.match(client, /navigator\.serviceWorker\.register\('\/service-worker\.js'/);
+  assert.match(client, /watchInstallingWorker\\(registration\\.installing\\)/);
+  assert.match(client, /registration\\.addEventListener\\('updatefound'/);
+  assert.doesNotMatch(client, /registration\\.update\\(\\)/, 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
   assert.match(worker, /'\/pwa\.js\?v=3\.9\.0-p2'/);
   assert.match(html, /id="pwaInstallButton"/);
