@@ -42,9 +42,11 @@
       if (!response.ok) return;
       const plan = await response.json();
       const token = plan?.sandbox?.clientSideToken;
+      const isStagingSupabase = typeof config.url === "string" && config.url.includes("ivatvkfrtifgfheeaelj.supabase.co");
       if (plan?.billingProvider?.id !== "paddle"
           || plan?.billingProvider?.sandboxIntegrationEnabled !== true
           || plan?.sandbox?.checkoutUiEnabled !== true
+          || !isStagingSupabase
           || typeof token !== "string" || !token.startsWith("test_")
           || !isNonProductionPreview()) return;
       billingUi = { token };
