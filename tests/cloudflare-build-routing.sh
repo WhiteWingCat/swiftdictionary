@@ -18,6 +18,7 @@ LESSONS_STYLE='lessons-ui.css?v=3.4.0-p26'
 LESSONS_STYLE_BUILD='lessons-ui.css?v=3.4.0-p27'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p87"></script>'
 CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=3.7.0-p1"></script>'
+RELEASE_NOTES_SCRIPT='release-notes.js?v=3.8.0-r1'
 failed=0
 check_file() {
   if [[ ! -f "$ROOT/$1" ]]; then
@@ -43,6 +44,7 @@ check_file "quiz-typing-practice.js"
 check_file "js/core/feature-loader.js"
 check_contains "index.html" "$FEATURE_LOADER_TAG"
 check_contains "index.html" "$CONTENT_LOADER_TAG"
+check_contains "index.html" "$RELEASE_NOTES_SCRIPT"
 check_contains "js/core/feature-loader.js" "$COLLECTION_SCRIPT"
 check_contains "js/core/feature-loader.js" "$FLASHCARDS_SCRIPT"
 check_contains "js/core/feature-loader.js" "$GAMES_SCRIPT"
@@ -87,8 +89,10 @@ cp "$ROOT/lessons-ui.css" "$TMP/lessons-ui.css"
 cp "$ROOT/premium-plan.css" "$TMP/premium-plan.css"
 cp "$ROOT/premium-plan.html" "$TMP/premium-plan.html"
 cp "$ROOT/premium-plan-account.js" "$TMP/premium-plan-account.js"
+cp "$ROOT/release-notes.js" "$TMP/release-notes.js"
 mkdir -p "$TMP/data"
 cp "$ROOT/data/premium-plan-config.json" "$TMP/data/premium-plan-config.json"
+cp "$ROOT/data/release-notes.json" "$TMP/data/release-notes.json"
 cp "$ROOT/lesson-typing-practice.js" "$TMP/lesson-typing-practice.js"
 cp "$ROOT/permanent-lesson-confirmation.js" "$TMP/permanent-lesson-confirmation.js"
 cp "$ROOT/lesson-topic-highlights.js" "$TMP/lesson-topic-highlights.js"
@@ -169,7 +173,11 @@ test -f favorite-collections.js
 test -f premium-plan.html
 test -f premium-plan.css
 test -f premium-plan-account.js
+test -f release-notes.js
 test -f data/premium-plan-config.json
+test -f data/release-notes.json
+grep -q '3.8.0' data/release-notes.json
+grep -q "$RELEASE_NOTES_SCRIPT" index.html
 test -f js/core/feature-loader.js
 test -f quiz.js
 test -f quiz-typing-practice.js
@@ -186,9 +194,13 @@ test -f lessons-ui.css
 test -f premium-plan.css
 test -f premium-plan.html
 test -f premium-plan-account.js
+test -f release-notes.js
 test -f data/premium-plan-config.json
+test -f data/release-notes.json
 grep -q 'premium-plan-account.js' premium-plan.html
 grep -q 'data/premium-plan-config.json' premium-plan-account.js
+grep -q '3.8.0' data/release-notes.json
+grep -q "$RELEASE_NOTES_SCRIPT" index.html
 test -f lessons.js
 test -f lesson-typing-practice.js
 test -f permanent-lesson-confirmation.js
