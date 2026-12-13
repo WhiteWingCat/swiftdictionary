@@ -14,6 +14,9 @@ test("U3.8 Premium sales remain disabled until explicit launch approval", () => 
 test("billing provider remains unselected rather than silently assumed", () => {
   assert.equal(config.billingProvider.status, "not_selected");
   assert.equal(config.billingProvider.id, null);
+  assert.equal(config.billingProvider.sandboxIntegrationEnabled, false);
+  assert.equal(config.billingProvider.liveIntegrationEnabled, false);
+  assert.equal(config.billingProvider.webhookProcessingEnabled, false);
 });
 
 test("regional price references are unique, currency-coded and unpublished", () => {
