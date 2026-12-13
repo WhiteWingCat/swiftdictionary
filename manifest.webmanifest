@@ -1,10 +1,10 @@
 {
   "id": "/",
   "name": "SwiftDictionary",
-  "short_name": "SwiftDictionary",
+  "short_name": "SwiftDict",
   "description": "Explore English, Simplified Chinese and Malaysian Standard Malay vocabulary and language learning.",
   "lang": "en",
-  "start_url": "/?source=pwa",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "display_override": [
@@ -17,21 +17,22 @@
   "icons": [
     {
       "src": "/icons/swiftdictionary-192.svg",
-      "sizes": "192x192",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
       "src": "/icons/swiftdictionary-512.svg",
-      "sizes": "512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
       "src": "/icons/swiftdictionary-maskable.svg",
-      "sizes": "512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
