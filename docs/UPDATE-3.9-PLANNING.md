@@ -1,12 +1,12 @@
 # U3.9 — SwiftDictionary Application Implementation: Planning
 
-**Status:** Planning started; platform and implementation scope undecided  
+**Status:** Planning started; owner confirmed mobile + desktop distribution goals; technical stack and detailed scope remain under evaluation  
 **Date:** 2026-12-13  
 **Baseline:** `main` at `fce0f1f4ebeda235c430c7e3be9bcf36c4d02382`
 
 ## Purpose
 
-Plan the intended SwiftDictionary application experience as a distinct milestone. The roadmap explicitly leaves platform, architecture, distribution, account/session handling, offline behaviour, privacy, cost and release scope open. This document is discovery and decision preparation only; it does not authorize implementation or select a platform.
+Plan the intended SwiftDictionary application experience as a distinct milestone. The owner confirmed that U3.9 should target both mobile and desktop applications, retain the website, prioritize publication on mobile app stores, and make SwiftDictionary easier to access. The owner’s primary motivation is app-store availability and convenient installation. This confirms target outcomes, not a framework choice or implementation authorization.
 
 ## Verified starting point
 
@@ -16,6 +16,28 @@ Plan the intended SwiftDictionary application experience as a distinct milestone
 - Cloudflare Pages `build.sh` routes `main` to Production Supabase and non-main branches to isolated Staging, then removes development-only sources from published artifacts.
 - U3.8 added a read-only entitlement view. Billing and first-purchase runtime switches remain disabled.
 - No PWA manifest, service-worker registration, Capacitor, Electron or React Native integration was found in the initial `main` source search. No package-manager manifest was found at the repository root.
+
+## Owner-confirmed product direction
+
+- **Mobile:** Android and iOS application distribution, with Google Play and Apple App Store as the intended public channels.
+- **Desktop:** a separately installable desktop application is also desired; supported desktop operating systems and distribution channel remain to be confirmed.
+- **Web:** keep the existing Cloudflare Pages website available and maintained.
+- **Primary value:** easier access/installability and app-store discovery, not a full product rewrite.
+- **Architecture preference to investigate:** share the existing HTML/CSS/JavaScript application and backend contracts wherever practical; avoid separate feature implementations unless platform limitations require them.
+
+## Preliminary technical direction (not yet selected)
+
+Investigate a split packaging strategy around one shared web application:
+- **Mobile:** Capacitor is a strong candidate because its official documentation describes adding it to an existing modern web project and targeting iOS, Android and web. It still requires native project setup, platform-specific testing and native integration work. See [Capacitor documentation](https://capacitorjs.com/docs) and [existing-project setup](https://capacitorjs.com/docs/getting-started).
+- **Desktop:** compare Tauri and Electron for Windows/macOS (and optionally Linux) packaging. Tauri supports HTML/CSS/JS frontends and multiple desktop/mobile targets, but using it for desktop does not mean it should also replace the mobile candidate. See [Tauri documentation](https://tauri.app/start/).
+- **Shared application core:** retain the current web app as the common UI and backend-connected product. Define platform adapters for authentication redirects, secure storage, notifications, file access and lifecycle events only where required.
+- **PWA:** treat as a useful web-installation enhancement, not a substitute for the requested store-distributed native packages.
+
+A likely efficient architecture is therefore a shared web core with a mobile wrapper and a separately selected desktop shell. This is a hypothesis for feasibility testing, not a committed design.
+
+## App-store acceptance risk
+
+A thin website-in-a-WebView package may be rejected. Apple's App Review Guideline 4.2 expects functionality, content and UI that elevate an app beyond a repackaged website; Google Play also rejects apps with limited functionality or inadequate app-specific utility. SwiftDictionary's existing dictionary, lessons, quizzes, games and learning content provide substantive utility, but we must still design and demonstrate a polished, stable, app-appropriate experience. Native conveniences such as reliable deep links, platform navigation, secure session handling, share/open behaviour and carefully scoped offline access may improve the experience; no single feature guarantees approval. Sources: [Apple Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and [Google Play functionality policy](https://support.google.com/googleplay/android-developer/answer/9898783).
 
 ## Candidate approaches — not yet selected
 
@@ -31,7 +53,7 @@ Evaluate React Native, Flutter or platform-native development only if the requir
 ### 4. Desktop application
 Treat desktop packaging as a separate target only if there is a real distribution/use case beyond the current responsive website. Compare packaging and update mechanisms against simply improving browser installation.
 
-## Decisions required before implementation
+## Owner's manual involvement and likely costs\n\nMost engineering, integration, automated testing, build configuration, release packaging and documentation can be handled within the development workflow. The owner should expect a small number of essential hands-on checkpoints rather than needing to code or manage the repository. These cannot be delegated safely because they involve legal identity, account ownership, device acceptance or store decisions:\n\n1. Create/verify developer accounts and complete identity/contact/tax/banking details requested by each store. Google Play currently lists a US$25 one-time registration fee; Apple Developer Program membership is US$99 per year (regional local-currency pricing may apply). Sources: [Google Play Console enrollment](https://support.google.com/googleplay/android-developer/answer/6112435) and [Apple Developer membership](https://developer.apple.com/help/account/membership/program-enrollment/).\n2. Approve app name, seller identity, age/content rating, privacy disclosures, support contact, screenshots, descriptions, icon and store listing text. I can prepare drafts and assets for owner review.\n3. Provide access to physical devices for acceptance testing where possible, especially Android and iPhone/iPad. Report real-world defects and confirm the release candidate.\n4. Complete any store-specific verification prompts and personally submit/approve the final listings; respond to any reviewer questions or requests that require owner/legal decisions.\n5. Supply a Mac/Xcode build environment or approve a suitable Mac CI/build arrangement for iOS. Capacitor's iOS toolchain requires macOS and Xcode; a Windows-only local setup cannot independently produce the final iOS build. See [Capacitor environment setup](https://capacitorjs.com/docs/getting-started/environment-setup).\n\n**Practical estimate:** expect roughly 3–5 meaningful owner checkpoints across the milestone (account enrollment, identity/legal/store details, design/listing approval, device acceptance, final submission/review). This is a planning estimate, not a guarantee; account verification and store review may introduce extra rounds. You should not need to write code, run database migrations or manually package builds.\n\n## Decisions required before implementation
 
 - Target platform(s) and priority order.
 - Primary user problem and must-have application-specific capabilities.
@@ -67,6 +89,6 @@ Treat desktop packaging as a separate target only if there is a real distributio
 
 ## Current status
 
-Planning only. No platform decision, application branch, source change, database operation, preview or deployment has been made. The next checkpoint depends on the owner's intended target platform and primary use case.
+Planning only. The owner has confirmed mobile + desktop targets, public mobile app-store distribution, and easier installation/access as the main motivation. The mobile wrapper and desktop shell technologies remain undecided. No application branch, source change, database operation, preview or deployment has been made. Next checkpoint: confirm desktop OS/distribution priorities and complete the framework feasibility recommendation.
 
 See [U3.9 planning-start archive](conversation-archive/2026-12-13-u3-9-planning-start.md).
