@@ -78,7 +78,7 @@ Production target `pzymiesazmpyvnfvsbsc` was inspected read-only: zero Paddle ta
 
 ## Automated validation
 
-Latest exact application head `f3b3c649b0e370d3e44e353452033a0a4ec41b96`:
+Latest exact application head `0d585d70bc299b4068ed7cbc5808746655b618c7`:
 - GitHub Actions run [#49062990423](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49062990423) — **passed** on exact head `0d585d70bc299b4068ed7cbc5808746655b618c7`.
 - Deno TypeScript checks for all three Paddle Edge Functions — passed.
 - Premium account JavaScript syntax — passed.
@@ -108,7 +108,7 @@ The first update must not claim payment mechanics passed. Sandbox testing starts
 1. Finish the first-update final review and confirm the owner-approved Premium benefits and access-state policy.
 2. Finalize legal/consumer-facing subscription wording before any paid offer: renewal, cancellation, refund, tax display, support contact, retention and market-specific obligations.
 3. The regional catalogue remains incomplete; additional country prices are owner decisions. All reference prices remain unpublished.
-4. Prepare README and in-app What's New to describe only the user-visible delta from Update 3.7.0 when the first update is approved for release.
+4. Confirm the prepared README and in-app What's New 3.8.0 candidate describes only the user-visible delta from Update 3.7.0; update the release status/date when the merge is approved.
 5. Obtain explicit approval for the Production Supabase migration before application merge. No Production schema has been changed.
 6. Obtain separate approval for merge/release. No main merge or deployment is claimed.
 7. The second U3.8 update must complete manual Sandbox payment verification before any live billing proposal.
@@ -117,6 +117,6 @@ The first update must not claim payment mechanics passed. Sandbox testing starts
 ## Recovery point
 
 - Application branch: `u3.8-premium-subscription-foundation`.
-- Exact-head CI: run `49062604290`, head `f3b3c649b0e370d3e44e353452033a0a4ec41b96`.
+- Exact-head CI: run `49062990423`, head `0d585d70bc299b4068ed7cbc5808746655b618c7`.
 - Staging project: `ivatvkfrtifgfheeaelj`, 11 U3.8 migrations applied.
 - Production project: `pzymiesazmpyvnfvsbsc`, zero U3.8 Paddle tables/functions.
