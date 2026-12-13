@@ -1,3 +1,7 @@
+## 2026-12-13
+
+- [U3.7 polishing, Staging migrations and preview readiness](2026-12-13-u3-7-polishing-staging-preview.md) — records owner approval and successful Staging-only application of both Malay Daily Learning migrations (120 Topics and 120 Applications), the U3.7 content-loader cache correction, passing Cloudflare preview build-routing guard and 26 targeted browser tests, and the still-unverified Cloudflare deployment/HTTP preview boundary.
+
 ## 2026-12-12
 
 - [U3.7 navigation and achievements checkpoint](2026-12-12-u3-7-phase-f-navigation-achievements.md) — records the final consistency pass: updated Malay Daily Learning/Games guidance in three languages, added a Games help entry hidden during gameplay, corrected achievement milestone descriptions while preserving IDs/thresholds/earned states, and captured exact-head CI evidence.
