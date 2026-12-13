@@ -11,7 +11,7 @@ No real checkout, renewal, cancellation, failed-payment, refund/chargeback or cu
 - Repository: `WhiteWingCat/swiftdictionary`.
 - Baseline: U3.7.0 Production merge commit `238301eec3295f483fa9b5a073291039d78a65c7`.
 - Single application branch: `u3.8-premium-subscription-foundation`.
-- Latest recorded application head: `f3b3c649b0e370d3e44e353452033a0a4ec41b96`.
+- Latest recorded application head: `0d585d70bc299b4068ed7cbc5808746655b618c7`.
 - No phase/subtask branches were created.
 - No pull request, main merge, Production migration, Production Edge Function deployment, or Staging website preview was created.
 
@@ -20,7 +20,7 @@ No real checkout, renewal, cancellation, failed-payment, refund/chargeback or cu
 ### Premium/account interface
 
 - Added a standalone Free/Premium comparison page with accurate English, Simplified Chinese and Malaysian Standard Malay coverage.
-- The comparison reflects existing server-enforced limits: Lessons 5/15, Quiz 1/3, Daily Learning 1/3 per category, Games 3/10, and Collections folders 16/40.
+- The comparison reflects existing server-enforced limits: Lessons 5/15, Quiz 1/3, Daily Learning 1/3 per category, Games 3/10, and Collections folders 16/40. Daily allowances are correctly described as resetting at midnight Asia/Kuala_Lumpur time.
 - Dictionary word-grid search is explicitly unlimited for both plans.
 - Flashcards and EducationTile are described as sharing the Games allowance; the legacy Flashcard limit row is not presented as a separate benefit.
 - Added a read-only account panel sourced from the signed-in user's own `user_entitlements` row. It does not write or grant entitlements.
@@ -33,7 +33,7 @@ No real checkout, renewal, cancellation, failed-payment, refund/chargeback or cu
 - Owner-selected unpublished references retained: Malaysia MYR 99.90, United States USD 30.00, Japan JPY 3,873.
 - All other countries remain unpriced. No FX conversion, fallback or automatic repricing.
 - Immutable price keys/versions and grandfathering safeguards are documented.
-- No public price display or checkout offer is enabled.
+- No public price display or checkout offer is enabled. The unpublished MYR/USD/JPY reference amounts were removed from the public static config and remain only in the internal pricing catalogue; the Cloudflare Pages build prunes the internal docs directory.
 
 ### Paddle backend foundation
 
@@ -79,15 +79,15 @@ Production target `pzymiesazmpyvnfvsbsc` was inspected read-only: zero Paddle ta
 ## Automated validation
 
 Latest exact application head `f3b3c649b0e370d3e44e353452033a0a4ec41b96`:
-- GitHub Actions run [#49062604290](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49062604290) — **passed**.
+- GitHub Actions run [#49062990423](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49062990423) — **passed** on exact head `0d585d70bc299b4068ed7cbc5808746655b618c7`.
 - Deno TypeScript checks for all three Paddle Edge Functions — passed.
 - Premium account JavaScript syntax — passed.
-- Cloudflare Pages build artifact/environment-routing guard — passed, including checks that the Premium HTML, CSS, account script and public config survive artifact pruning.
-- Node test suite — **14/14 passed**: Paddle signature/timestamp tests, sandbox boundary, private schema/RPC grant checks, sales gates, unpublished pricing, course/allowance comparison, account entitlement reads, Premium prompt link and Pages artifact checks.
+- Cloudflare Pages build artifact/environment-routing guard — passed, including checks that the Premium HTML/CSS/account script/config and What's New 3.8.0 manifest survive artifact pruning, while internal docs/tests are excluded.
+- Node test suite — **14/14 passed**: Paddle signature/timestamp tests, sandbox boundary, private schema/RPC grant checks, sales gates, unpublished-price protection, course/allowance/timezone accuracy, account entitlement reads, Premium prompt link and release-note checks.
 
 Earlier intermediate CI failures were caused by test fixture declaration scope and migration filename references during sequential renames; those were corrected. The latest exact-head workflow passed.
 
-No real browser checkout or payment lifecycle test was run, by owner direction. No Staging website preview was created.
+The branch README and in-app What's New are prepared as a 3.8.0 release candidate, with Added/Changed/Fixed/Removed sections describing only user-visible differences from Update 3.7.0. The release candidate is not merged or published. No real browser checkout or payment lifecycle test was run, by owner direction. No Staging website preview was created.
 
 ## Deferred to the second U3.8 update
 
