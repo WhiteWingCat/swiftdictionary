@@ -118,9 +118,9 @@ Expected owner involvement is lower than a multi-store native release: no develo
 
 ## Current implementation checkpoint — 2026-12-13
 
-Implementation is in progress on application branch u3.9-pwa-implementation, currently at 31d93703d465bf3d078f6be6515bdb3ce02d99c6. The first PWA foundation is implemented: standalone web manifest and SVG icon variants; install affordance with browser-prompt/manual Edge and Chrome guidance; a minimal service worker with an exact public-static-asset allowlist, network-only navigation and honest offline fallback; user-confirmed service-worker updates; manifest/service-worker cache and MIME headers; and focused Node contract tests.
+Implementation is in progress on application branch u3.9-pwa-implementation, currently at 0e2069be8c36aa4601f8f5f4b40be26ee2073076. The first PWA foundation is implemented: standalone web manifest and SVG icon variants; install affordance with browser-prompt/manual Edge and Chrome guidance; a minimal service worker with an exact public-static-asset allowlist, network-only navigation and honest offline fallback; user-confirmed service-worker updates; manifest/service-worker cache and MIME headers; and focused Node contract tests.
 
-Exact-head GitHub Actions workflow [#49068469375](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49068469375) passed JavaScript syntax checks, bash -n build.sh, all 4 focused contract tests, and an isolated Cloudflare Pages preview-artifact smoke test. The smoke test selected Staging Supabase and confirmed that PWA assets survive the production-artifact pruning process. It did not deploy the artifact.
+Exact-head GitHub Actions workflow [#49068589402](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49068589402) passed JavaScript syntax checks, bash -n build.sh, all 4 focused contract tests, and an isolated Cloudflare Pages preview-artifact smoke test. The smoke test selected Staging Supabase and confirmed that PWA assets survive the production-artifact pruning process. It did not deploy the artifact.
 
 The service worker does not cache index.html, Supabase traffic, OAuth callbacks/tokens, account data, saved words, progress, sessions or entitlements. No Supabase schema/data/settings operation, migration, Staging preview, Production deployment, main merge or PR has occurred.
 
