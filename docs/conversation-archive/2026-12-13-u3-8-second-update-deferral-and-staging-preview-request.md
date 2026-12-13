@@ -21,7 +21,7 @@ The owner also directed that this be a quiet technical release: the Premium/acco
 
 Current application branch:
 - Branch: `u3.8-premium-subscription-foundation`
-- Head: `8ddb2d0c0e1d4f9d34274ff53201414175446f0c`
+- Head: `d2e6fe895349b0e481d71b0a7ef24e8e9afb7c27`
 - Pull request: [#52 — U3.8 Premium foundation — quiet technical release](https://github.com/WhiteWingCat/swiftdictionary/pull/52), open and mergeable.
 - Updated app-code checkpoint CI: [run #49064154535](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49064154535), passed. Subsequent branch commits only updated internal documentation and removed the second-update checklist from the app branch.
 
