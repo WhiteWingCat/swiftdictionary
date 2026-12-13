@@ -1,5 +1,7 @@
 ## 2026-12-13
 
+- [U3.8 first-update implementation checkpoint](2026-12-13-u3-8-first-update-implementation.md) — records the owner decision to defer real Paddle payment testing to the second U3.8 update, the Premium/account UI and Paddle sandbox foundation, 11 Staging migrations, private-table/RPC security, access-state policy, exact-head CI (14/14), Production untouched, and remaining release gates.
+
 - [U3.7 Production release and merge](2026-12-13-u3-7-production-release-merge.md) — records owner approval, both verified Production migrations applied before PR #51 squash-merge, 120/120 live Malay Daily Learning counts, 867 Dictionary headwords/113 word families, the user-facing What's New delta from Update 3.6.0, draft-only Quiz/EducationTile boundaries and exact verification/deployment evidence limits.
 
 - [U3.7 navigation introduction UI polish](2026-12-13-u3-7-navigation-introduction-ui-polish.md) — standardizes Lessons, Quiz and Games introduction prompts with numbered FAQ cards and page-specific palettes, updates signed-out Quiz styling, cache revisions and targeted browser coverage.
