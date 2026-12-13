@@ -38,7 +38,7 @@ test("only explicitly selected US and Japan reference prices are present", () =>
 
 test("Premium comparison describes all three live courses and shared Games capacity", async () => {
   const html = await readFile(new URL("../premium-plan.html", import.meta.url), "utf8");
-  assert.match(html, /English, Chinese and Malay words/);
+  assert.match(html, /English words, Chinese characters and Malay words/);
   assert.match(html, /English, Simplified Chinese and Malaysian Standard Malay courses/);
   assert.match(html, /Games Daily Allowance/);
   assert.match(html, /shared by Flashcards and EducationTile/);
