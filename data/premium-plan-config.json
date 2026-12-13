@@ -30,6 +30,12 @@
       "currency": "JPY",
       "amountMinor": 3873,
       "status": "owner_reference_unpublished"
+    },
+    {
+      "countryCode": "MY",
+      "currency": "MYR",
+      "amountMinor": 9990,
+      "status": "owner_reference_unpublished"
     }
   ],
   "notes": [
