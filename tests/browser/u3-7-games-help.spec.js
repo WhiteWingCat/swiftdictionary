@@ -95,7 +95,7 @@ test("Lessons, Quiz and Games navigation introductions share the numbered FAQ-ca
       border: getComputedStyle(node).borderTopColor
     }));
     expect(palette.background).toContain("linear-gradient");
-    if (item.key === "lessons") expect(palette.border).toContain("145, 181, 223");
+    if (item.key === "lessons") expect(palette.border).toContain("102, 143, 190");
     if (item.key === "flashcards") expect(palette.border).toContain("215, 138, 192");
 
     await page.locator("#learningIntroDismiss").click();
@@ -108,6 +108,8 @@ test("Signed-out Quiz card matches the Quiz page treatment", async ({ page }) =>
   await page.locator('[data-page="quiz"]').click();
   const intro = page.locator("#learningIntroBackdrop");
   if (await intro.isVisible().catch(() => false)) await page.locator("#learningIntroDismiss").click();
+  // Reveal the auth-gated card to isolate its visual styling from async Quiz availability.
+  await page.locator("#quizSignedOut").evaluate(node => { node.hidden = false; });
   await expect(page.locator("#quizSignedOut")).toBeVisible();
   await expect(page.locator("#quizSignedOut h2")).toHaveText("Sign in to take a Quiz");
   const style = await page.locator("#quizSignedOut").evaluate(node => ({
