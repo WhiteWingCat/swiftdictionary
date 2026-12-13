@@ -1,14 +1,16 @@
 const { test, expect } = require("@playwright/test");
 
-async function prepareGamesHub(page) {
-  await page.addInitScript(() => {
+async function prepareGamesHub(page, dismissIntros = true) {
+  await page.addInitScript((dismissIntros) => {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
       const about = document.getElementById("swiftAboutBackdrop");
       if (about && !about.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
-      const intro = document.getElementById("learningIntroBackdrop");
-      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+      if (dismissIntros) {
+        const intro = document.getElementById("learningIntroBackdrop");
+        if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+      }
     };
     const observer = new MutationObserver(dismiss);
     const start = () => {
@@ -17,7 +19,7 @@ async function prepareGamesHub(page) {
     };
     if (document.documentElement) start();
     else document.addEventListener("DOMContentLoaded", start, { once: true });
-  });
+  }, dismissIntros);
   await page.route("**/supabase-config.js", route => route.fulfill({
     status: 200,
     contentType: "application/javascript",
@@ -62,4 +64,58 @@ test("Games hub help explains both activities and remains outside active gamepla
   // help controls therefore cannot remain over the live board.
   await expect(page.locator('#gamesHub [data-help]')).toHaveCount(2);
   await expect(page.locator("#gamesHub .educationtile-shell")).toHaveCount(0);
+});
+
+
+test("Lessons, Quiz and Games navigation introductions share the numbered FAQ-card interface", async ({ page }) => {
+  await prepareGamesHub(page, false);
+
+  const cases = [
+    { nav: "lessons", key: "lessons", title: /Welcome to Lessons|欢迎使用课程学习|Selamat Datang ke Pelajaran/, guide: /LEARNING GUIDE|学习指南|PANDUAN PEMBELAJARAN/ },
+    { nav: "quiz", key: "quiz", title: /Welcome to Quiz|欢迎使用测验|Selamat Datang ke Kuiz/, guide: /QUIZ GUIDE|测验指南|PANDUAN KUIZ/ },
+    { nav: "flashcards", key: "flashcards", title: /Welcome to Games|欢迎使用游戏|Selamat Datang ke Permainan/, guide: /GAMES GUIDE|游戏指南|PANDUAN PERMAINAN/ }
+  ];
+
+  for (const item of cases) {
+    await page.locator('[data-page="' + item.nav + '"]').click();
+    const backdrop = page.locator("#learningIntroBackdrop");
+    await expect(backdrop).toBeVisible();
+    await expect(backdrop).toHaveAttribute("data-learning-intro-page", item.key);
+    await expect(page.locator("#learningIntroTitle")).toHaveText(item.title);
+    await expect(backdrop.locator(".learning-intro-dialog > .eyebrow")).toHaveText(item.guide);
+    await expect(backdrop.locator(".learning-intro-faq-list .learning-intro-faq").first()).toBeVisible();
+    const faqNumbers = await backdrop.locator(".learning-intro-faq-number").allTextContents();
+    expect(faqNumbers.length).toBeGreaterThanOrEqual(5);
+    expect(faqNumbers[0]).toBe("01");
+    expect(faqNumbers[1]).toBe("02");
+    await expect(backdrop.locator("#learningIntroDismiss")).toBeVisible();
+
+    const palette = await backdrop.locator(".learning-intro-dialog").evaluate(node => ({
+      background: getComputedStyle(node).backgroundImage,
+      border: getComputedStyle(node).borderTopColor
+    }));
+    expect(palette.background).toContain("linear-gradient");
+    if (item.key === "lessons") expect(palette.border).toContain("145, 181, 223");
+    if (item.key === "flashcards") expect(palette.border).toContain("215, 138, 192");
+
+    await page.locator("#learningIntroDismiss").click();
+    await expect(backdrop).toBeHidden();
+  }
+});
+
+test("Signed-out Quiz card matches the Quiz page treatment", async ({ page }) => {
+  await prepareGamesHub(page, false);
+  await page.locator('[data-page="quiz"]').click();
+  const intro = page.locator("#learningIntroBackdrop");
+  if (await intro.isVisible().catch(() => false)) await page.locator("#learningIntroDismiss").click();
+  await expect(page.locator("#quizSignedOut")).toBeVisible();
+  await expect(page.locator("#quizSignedOut h2")).toHaveText("Sign in to take a Quiz");
+  const style = await page.locator("#quizSignedOut").evaluate(node => ({
+    background: getComputedStyle(node).backgroundImage,
+    border: getComputedStyle(node).borderTopColor,
+    radius: getComputedStyle(node).borderTopLeftRadius
+  }));
+  expect(style.background).toContain("linear-gradient");
+  expect(style.border).toContain("156, 122, 171");
+  expect(style.radius).toBe("20px");
 });
