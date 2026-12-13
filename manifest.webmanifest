@@ -16,19 +16,19 @@
   "theme_color": "#172b49",
   "icons": [
     {
-      "src": "/icons/swiftdictionary-192.svg",
+      "src": "/icons/swiftdictionary-192.svg?v=3.9.0-p1",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icons/swiftdictionary-512.svg",
+      "src": "/icons/swiftdictionary-512.svg?v=3.9.0-p1",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icons/swiftdictionary-maskable.svg",
+      "src": "/icons/swiftdictionary-maskable.svg?v=3.9.0-p1",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
