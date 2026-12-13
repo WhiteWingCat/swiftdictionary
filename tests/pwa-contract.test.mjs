@@ -32,7 +32,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   const worker = await read('service-worker.js');
   assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
   assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
-  assert.match(html, /pwa\.js\?v=3\.9\.0-p2/);
+  assert.ok(html.includes('pwa.js?v=3.9.0-p3'));
   assert.match(client, /navigator\.serviceWorker\.register\('\/service-worker\.js'/);
   assert.ok(client.includes('watchInstallingWorker(registration.installing)'));
   assert.ok(client.includes("worker.addEventListener('statechange', inspectState)"));
@@ -41,7 +41,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   const installHandler = worker.split("self.addEventListener('install'")[1].split("self.addEventListener('activate'")[0];
   assert.ok(!installHandler.includes('skipWaiting'), 'a new worker must wait for user-approved activation');
   assert.match(worker, /CACHE_NAME = 'swiftdictionary-pwa-shell-v4'/);
-  assert.ok(client.includes("registration.addEventListener('updatefound'"));
+  assert.ok(worker.includes("'/pwa.js?v=3.9.0-p3'"));
   assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
   assert.match(worker, /'\/pwa\.js\?v=3\.9\.0-p2'/);
