@@ -19,6 +19,8 @@ async function chooseDictionaryOption(page,id,label){
 }
 
 test.beforeEach(async ({ page }) => {
+  page.on("pageerror",error=>console.log("[BROWSER PAGEERROR]",error.message,error.stack||""));
+  page.on("console",message=>{if(message.type()==="error")console.log("[BROWSER CONSOLE ERROR]",message.text());});
   await page.addInitScript(() => {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
@@ -215,7 +217,9 @@ test("applied dictionary filters remain intact when opening and closing word det
 
 test("Malay dictionary entries remain searchable and detail translations refresh", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
   await page.locator("#courseSelect").selectOption("ms");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE === "ms" && Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.length)),{timeout:15000}).toBe(true);
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("air");
@@ -225,6 +229,14 @@ test("Malay dictionary entries remain searchable and detail translations refresh
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#modalDefinition")).toContainText("水");
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#modalBackdrop")).not.toHaveClass(/open/);
+  await page.locator("#search").fill("ajar");
+  await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^ajar$/ })).toHaveCount(1);
+  await page.locator('#wordGrid .word-card[aria-label="Learn ajar"]').click();
+  await expect(page.locator(".english-word-family-group")).toBeVisible();
+  await expect(page.locator(".english-word-family-group")).toContainText("pengajar");
+  await expect(page.locator(".english-word-family-group")).toContainText("pengajaran");
 });
 
 

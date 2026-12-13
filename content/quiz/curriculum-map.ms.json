@@ -566,5 +566,509 @@
         "outcome": "Relevant evidence supports a claim and makes an argument more convincing."
       }
     ]
+  },
+  "ms-b-daily-routine": {
+    "topic_id": "ms-daily-routine",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-daily-routine-sequence",
+        "outcome": "Describe daily activities in a logical sequence using suitable time expressions."
+      },
+      {
+        "id": "u37-daily-routine-frequency",
+        "outcome": "Choose verbs and time markers that accurately describe routine activities."
+      }
+    ]
+  },
+  "ms-b-time-and-days": {
+    "topic_id": "ms-time-and-days",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-time-expression-clock",
+        "outcome": "Express clock times accurately using pukul and common time phrases."
+      },
+      {
+        "id": "u37-weekday-date-use",
+        "outcome": "State weekdays and dates clearly in everyday arrangements."
+      }
+    ]
+  },
+  "ms-b-food-and-ordering": {
+    "topic_id": "ms-food-and-ordering",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-polite-food-order",
+        "outcome": "Make polite requests when ordering food and drinks."
+      },
+      {
+        "id": "u37-food-choice-requests",
+        "outcome": "State food choices and quantities using clear everyday expressions."
+      }
+    ]
+  },
+  "ms-b-weather-and-clothing": {
+    "topic_id": "ms-topic-weather-and-clothing",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-weather-description",
+        "outcome": "Describe common weather conditions using suitable adjectives."
+      },
+      {
+        "id": "u37-clothing-weather-choice",
+        "outcome": "Relate clothing choices to the weather and situation."
+      }
+    ]
+  },
+  "ms-b-transport-and-travel": {
+    "topic_id": "ms-topic-transport-and-travel",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-transport-verb-choice",
+        "outcome": "Choose suitable verbs for travelling by different forms of transport."
+      },
+      {
+        "id": "u37-travel-destination-duration",
+        "outcome": "Describe a destination and a simple journey duration."
+      }
+    ]
+  },
+  "ms-b-health-and-appointments": {
+    "topic_id": "ms-topic-health-and-appointments",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-appointment-request",
+        "outcome": "Request and confirm a basic appointment politely."
+      },
+      {
+        "id": "u37-health-need-description",
+        "outcome": "Describe a general need or reason for an appointment clearly."
+      }
+    ]
+  },
+  "ms-b-school-and-learning": {
+    "topic_id": "ms-topic-school-and-learning",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-school-subjects",
+        "outcome": "Identify common school subjects and learning activities."
+      },
+      {
+        "id": "u37-learning-materials",
+        "outcome": "Name and describe common learning materials and their uses."
+      }
+    ]
+  },
+  "ms-b-feelings-and-opinions": {
+    "topic_id": "ms-topic-feelings-and-opinions",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-emotion-vocabulary",
+        "outcome": "Select accurate words to describe common feelings."
+      },
+      {
+        "id": "u37-polite-opinion",
+        "outcome": "Express a simple preference or opinion politely."
+      }
+    ]
+  },
+  "ms-b-weather-and-seasons": {
+    "topic_id": "ms-topic-weather-and-seasons",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-weather-condition-vocabulary",
+        "outcome": "Interpret and use vocabulary for weather conditions."
+      },
+      {
+        "id": "u37-weather-time-reference",
+        "outcome": "Describe current weather using clear time references."
+      }
+    ]
+  },
+  "ms-b-transport-directions": {
+    "topic_id": "ms-topic-transport-directions",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-transport-mode",
+        "outcome": "Identify transport modes and describe how a journey is made."
+      },
+      {
+        "id": "u37-direction-expression",
+        "outcome": "Use common direction expressions to describe a route."
+      }
+    ]
+  },
+  "ms-b-shopping-quantities-prices": {
+    "topic_id": "ms-topic-shopping-quantities-prices",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-shopping-price-question",
+        "outcome": "Ask for the price of an item using a clear question."
+      },
+      {
+        "id": "u37-shopping-quantity-classifier",
+        "outcome": "Use suitable quantity expressions and classifiers when shopping."
+      }
+    ]
+  },
+  "ms-b-time-and-routines": {
+    "topic_id": "ms-topic-time-and-routines",
+    "difficulty": "beginner",
+    "objectives": [
+      {
+        "id": "u37-time-sequence-markers",
+        "outcome": "Use time expressions to order routine activities."
+      },
+      {
+        "id": "u37-routine-order",
+        "outcome": "Describe a daily routine in a coherent sequence."
+      }
+    ]
+  },
+  "ms-i-reported-speech": {
+    "topic_id": "ms-topic-reported-speech",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-direct-speech-features",
+        "outcome": "Identify the features of direct speech and preserve the speaker's exact words."
+      },
+      {
+        "id": "u37-reported-speech-shifts",
+        "outcome": "Report another person's words with appropriate pronoun and time-reference changes."
+      }
+    ]
+  },
+  "ms-i-modality-and-obligation": {
+    "topic_id": "ms-topic-modality-and-obligation",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-ability-permission-modality",
+        "outcome": "Distinguish ability, possibility and permission expressed by modal auxiliaries."
+      },
+      {
+        "id": "u37-obligation-modality",
+        "outcome": "Choose modal auxiliaries that accurately express necessity or obligation."
+      }
+    ]
+  },
+  "ms-i-quantifiers-and-classifiers": {
+    "topic_id": "ms-topic-quantifiers-and-classifiers",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-classifier-category",
+        "outcome": "Choose classifiers that match people, animals and objects."
+      },
+      {
+        "id": "u37-quantity-expression",
+        "outcome": "Combine numerals, classifiers and nouns in the correct order."
+      }
+    ]
+  },
+  "ms-i-pronouns-and-reference": {
+    "topic_id": "ms-topic-pronouns-and-reference",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-personal-pronoun-reference",
+        "outcome": "Choose personal pronouns according to speaker, listener and referent."
+      },
+      {
+        "id": "u37-inclusive-pronoun-use",
+        "outcome": "Distinguish pronouns that include or exclude the listener."
+      }
+    ]
+  },
+  "ms-i-noun-and-verb-derivation": {
+    "topic_id": "ms-topic-noun-and-verb-derivation",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-derived-word-function",
+        "outcome": "Recognise how affixes change the grammatical function of a root."
+      },
+      {
+        "id": "u37-root-to-derived-form",
+        "outcome": "Select a correctly derived noun or verb from a Malay root."
+      }
+    ]
+  },
+  "ms-i-paragraph-development": {
+    "topic_id": "ms-topic-paragraph-development",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-topic-sentence-function",
+        "outcome": "Identify the role of a topic sentence in a paragraph."
+      },
+      {
+        "id": "u37-paragraph-support-example",
+        "outcome": "Develop a main idea with relevant explanation and examples."
+      }
+    ]
+  },
+  "ms-i-word-order-emphasis": {
+    "topic_id": "ms-topic-word-order-emphasis",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-basic-svo-order",
+        "outcome": "Recognise the common subject-predicate order in Malay sentences."
+      },
+      {
+        "id": "u37-fronting-for-emphasis",
+        "outcome": "Interpret fronted sentence elements and their emphasis without losing grammatical relationships."
+      }
+    ]
+  },
+  "ms-i-idioms-and-fixed-expressions": {
+    "topic_id": "ms-topic-idioms-and-fixed-expressions",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-idiom-figurative-meaning",
+        "outcome": "Interpret the figurative meaning of common Malay idioms."
+      },
+      {
+        "id": "u37-idiom-context",
+        "outcome": "Select an idiom that fits the context rather than its literal meaning."
+      }
+    ]
+  },
+  "ms-i-cause-concession-contrast": {
+    "topic_id": "ms-topic-cause-concession-contrast",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-cause-marker",
+        "outcome": "Choose conjunctions that accurately introduce a cause or consequence."
+      },
+      {
+        "id": "u37-concession-contrast-marker",
+        "outcome": "Distinguish concession and contrast markers in connected sentences."
+      }
+    ]
+  },
+  "ms-i-active-passive-voice": {
+    "topic_id": "ms-topic-active-passive-voice",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-active-actor-subject",
+        "outcome": "Identify the actor as the subject in an active sentence."
+      },
+      {
+        "id": "u37-passive-patient-focus",
+        "outcome": "Recognise how passive voice shifts focus to the recipient of an action."
+      }
+    ]
+  },
+  "ms-i-compound-complex-sentences": {
+    "topic_id": "ms-topic-compound-complex-sentences",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-clause-combination",
+        "outcome": "Combine clauses using conjunctions that express the intended relationship."
+      },
+      {
+        "id": "u37-condition-time-cause-clauses",
+        "outcome": "Distinguish clauses expressing condition, time and cause."
+      }
+    ]
+  },
+  "ms-i-formal-correspondence": {
+    "topic_id": "ms-topic-formal-correspondence",
+    "difficulty": "intermediate",
+    "objectives": [
+      {
+        "id": "u37-formal-email-structure",
+        "outcome": "Arrange the purpose, supporting details and closing of formal correspondence."
+      },
+      {
+        "id": "u37-formal-request-language",
+        "outcome": "Use polite and precise expressions for formal requests."
+      }
+    ]
+  },
+  "ms-a-register-and-audience": {
+    "topic_id": "ms-topic-register-and-audience",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-register-audience-fit",
+        "outcome": "Select a register that fits the purpose, audience and relationship."
+      },
+      {
+        "id": "u37-formal-informal-features",
+        "outcome": "Evaluate how vocabulary, structure and tone distinguish formal and informal registers."
+      }
+    ]
+  },
+  "ms-a-editing-and-error-correction": {
+    "topic_id": "ms-topic-editing-and-error-correction",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-editing-content-first",
+        "outcome": "Prioritise purpose, structure and completeness before sentence-level editing."
+      },
+      {
+        "id": "u37-editing-language-level",
+        "outcome": "Identify grammar, reference and punctuation issues during systematic editing."
+      }
+    ]
+  },
+  "ms-a-proposal-and-persuasive-writing": {
+    "topic_id": "ms-topic-proposal-and-persuasive-writing",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-proposal-problem-statement",
+        "outcome": "Define a proposal problem and its scope precisely."
+      },
+      {
+        "id": "u37-proposal-evidence-measures",
+        "outcome": "Support a proposal with evidence, measurable objectives and feasible actions."
+      }
+    ]
+  },
+  "ms-a-data-and-statistical-language": {
+    "topic_id": "ms-topic-data-and-statistical-language",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-quantitative-terms",
+        "outcome": "Use quantitative terms such as average, proportion and percentage accurately."
+      },
+      {
+        "id": "u37-data-context-limits",
+        "outcome": "Report the period, group and measurement needed to interpret data responsibly."
+      }
+    ]
+  },
+  "ms-a-policy-and-formal-correspondence": {
+    "topic_id": "ms-topic-policy-and-formal-correspondence",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-formal-purpose-context",
+        "outcome": "Structure formal policy communication around a clear purpose and relevant context."
+      },
+      {
+        "id": "u37-action-deadline-clarity",
+        "outcome": "State required actions, responsibilities and dates precisely."
+      }
+    ]
+  },
+  "ms-a-ethical-and-inclusive-language": {
+    "topic_id": "ms-topic-ethical-and-inclusive-language",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-inclusive-language",
+        "outcome": "Choose respectful and relevant language when describing people and groups."
+      },
+      {
+        "id": "u37-avoid-stereotyping",
+        "outcome": "Identify and remove unsupported stereotypes and generalisations."
+      }
+    ]
+  },
+  "ms-a-nuance-and-stance": {
+    "topic_id": "ms-topic-nuance-and-stance",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-certainty-hedging",
+        "outcome": "Interpret and express different degrees of certainty and qualification."
+      },
+      {
+        "id": "u37-evaluative-language",
+        "outcome": "Identify evaluative vocabulary that signals a writer's stance."
+      }
+    ]
+  },
+  "ms-a-compare-and-synthesise-sources": {
+    "topic_id": "ms-topic-compare-and-synthesise-sources",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-source-comparison",
+        "outcome": "Compare sources by their shared questions, methods and evidence."
+      },
+      {
+        "id": "u37-evidence-synthesis",
+        "outcome": "Synthesize agreements and differences into a supported conclusion."
+      }
+    ]
+  },
+  "ms-a-revision-and-proofreading": {
+    "topic_id": "ms-topic-revision-and-proofreading",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-content-revision",
+        "outcome": "Review factual accuracy and completeness of arguments before finalising a text."
+      },
+      {
+        "id": "u37-proofreading-consistency",
+        "outcome": "Proofread sentence structure, terminology and document consistency."
+      }
+    ]
+  },
+  "ms-a-ethical-use-of-quotations": {
+    "topic_id": "ms-topic-ethical-use-of-quotations",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-direct-quotation",
+        "outcome": "Use and identify direct quotations with clear source attribution."
+      },
+      {
+        "id": "u37-paraphrase-attribution",
+        "outcome": "Paraphrase source ideas accurately while acknowledging the original source."
+      }
+    ]
+  },
+  "ms-a-ambiguity-and-precision": {
+    "topic_id": "ms-topic-ambiguity-and-precision",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-reference-ambiguity",
+        "outcome": "Identify ambiguous pronoun references and unclear sentence scope."
+      },
+      {
+        "id": "u37-precision-rewriting",
+        "outcome": "Rewrite vague or ambiguous statements to make their meaning precise."
+      }
+    ]
+  },
+  "ms-a-register-and-genre": {
+    "topic_id": "ms-topic-register-and-genre",
+    "difficulty": "advanced",
+    "objectives": [
+      {
+        "id": "u37-genre-conventions",
+        "outcome": "Recognise the structural and language conventions of different genres."
+      },
+      {
+        "id": "u37-audience-purpose-adaptation",
+        "outcome": "Adapt register, structure and detail to the genre and intended audience."
+      }
+    ]
   }
 }

@@ -591,6 +591,8 @@ test("direct Games hash navigation loads the Games hub on demand", async ({ page
 
  
 test("precomputed Dictionary index preserves search semantics and logs constrained mobile latency", async ({ page }) => {
+  page.on("pageerror",error=>console.log("[BROWSER PAGEERROR]",error.message,error.stack||""));
+  page.on("console",message=>{if(message.type()==="error")console.log("[BROWSER CONSOLE ERROR]",message.text());});
   await page.setViewportSize({width:412,height:823});
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate",{rate:4});
@@ -638,6 +640,7 @@ test("precomputed Dictionary index preserves search semantics and logs constrain
     status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
   }));
   await page.goto("/");
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
   await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_DICTIONARY_SEARCH_INDEX))).toBe(true);
   await expect(page.locator("#search")).toBeEnabled({timeout:10000});
 
@@ -654,7 +657,7 @@ test("precomputed Dictionary index preserves search semantics and logs constrain
 
   if (!await page.locator("#courseSelect").isVisible()) await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("ms");
-  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms")))).toBe(true);
+  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms"))),{timeout:15000}).toBe(true);
   await page.locator("#search").fill("berjalan");
   await expect(page.locator("#wordGrid .word-card").filter({hasText:"jalan"}).first()).toBeVisible();
   await measureSearch("ms",["makan","kan","ber","per","meng","jalan","a","xyl"]);

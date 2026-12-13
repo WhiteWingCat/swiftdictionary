@@ -1,6 +1,33 @@
-# SwiftDictionary — Update 3.6.0 Release
+# SwiftDictionary — Update 3.7.0 Release
 
-> **Current production release (2026-12-12):** SwiftDictionary Update 3.6.0 was squash-merged to `main` as `009ee170e438ff038f212f181be99e50d9a19063` via [PR #50](https://github.com/WhiteWingCat/swiftdictionary/pull/50). The two Production Supabase migrations were applied and verified before merge. Production English catalogue counts are 72 permanent Lessons, 56 Daily Topics, 50 Daily Applications and 186 rotating Daily Discovery records; Chinese and Malay Discovery remain at 93 each. The GitHub Actions Pages build/deployment workflow succeeded for the merge commit and release README update; the Cloudflare build-routing guard passed. That GitHub Pages workflow is not independent confirmation of the Cloudflare Pages production deployment, which remains unverified from the available deployment access. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
+> **Update 3.7.0 — Malay Expansion (2026-12-13):** The Production Daily Learning catalogue now contains 120 active Malay Topics and 120 active Malay Applications, up from 60 of each in Update 3.6.0. The two additive Production migrations were applied and verified before the application merge: `20261213020622` and `20261213020625`. The Malay Dictionary expands from 650 to 867 searchable headwords across 113 word families. AI-assisted Malay dictionary additions are awaiting independent editorial review; this is not a linguistic certification or legal/privacy certification.
+
+## What's New in Update 3.7.0
+
+### Added
+- Expanded the searchable Malay Dictionary from **650 to 867 headwords**, organised into **113 word families**.
+- Doubled Malay Daily Learning from **60 to 120 Topics** and **60 to 120 Applications**.
+- Added clearer multilingual guidance for the expanded Malay learning activities and a Games Guide.
+
+### Changed
+- Malay Dictionary word details now show selectable related family members, their word-formation processes and meanings in a layout consistent with the English Word Family details.
+- Lessons, Quiz and Games introductions now use the same numbered FAQ-card layout while keeping each page's own colours and English, Chinese and Malay text.
+- Achievement descriptions now explain the existing milestone targets more clearly; earned progress and eligibility requirements are unchanged.
+
+### Fixed
+- Restyled the signed-out Quiz sign-in prompt to match the Quiz page and clarified its **“Sign in to take a Quiz”** heading.
+- Aligned the Games introduction colours and appearance with the Games page.
+
+### Removed
+- No previously available learning activity, approved question bank or existing user progress was removed.
+
+### Content review
+- Newly added Malay dictionary entries are AI-assisted and await independent editorial review. Learner feedback and corrections remain welcome.
+- The U3.7 Quiz and EducationTile expansion packs are not included in this live-content update; they remain unpublished pending their separate content-review/release gate.
+
+---
+
+## Previous live update — Update 3.6.0
 
 ## Update 3.6.0 — English Expansion
 

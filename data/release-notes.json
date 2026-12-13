@@ -1,28 +1,23 @@
 {
-  "currentVersion": "3.6.0",
-  "title": "SwiftDictionary Update 3.6.0",
-  "releasedAt": "2026-12-12",
-  "intro": "Update 3.6.0 expands English across Dictionary, permanent Lessons and Daily Learning, improves English morphology support, and provides a focused gameplay surface for Quiz, Flashcards and EducationTile.",
+  "currentVersion": "3.7.0",
+  "title": "SwiftDictionary Update 3.7.0",
+  "releasedAt": "2026-12-13",
+  "intro": "Update 3.7.0 expands the Malay Dictionary and Daily Learning, adds clearer word-family details, and makes the guidance across Lessons, Quiz and Games more consistent. Newly added Malay dictionary entries are AI-assisted and still await independent editorial review.",
   "sections": {
     "added": [
-      "Expanded the searchable English Dictionary to 2,414 headwords with English, Simplified Chinese and Malaysian Standard Malay support.",
-      "Expanded the English Word Family catalogue to 258 curated families and 699 unique members.",
-      "Expanded English permanent Lessons to 72 lessons across Beginner, Intermediate and Advanced.",
-      "Expanded English Daily Learning to 56 Topics, 50 Applications and 186 rotating Discovery records.",
-      "Added localized guidance explaining the -ing present-participle and gerund forms."
+      "Expanded the searchable Malay Dictionary from 650 to 867 headwords, organised into 113 word families.",
+      "Doubled Malay Daily Learning to 120 Topics and 120 Applications.",
+      "Added clearer multilingual guidance for the expanded Malay learning activities and a Games Guide."
     ],
     "changed": [
-      "Improved irregular and plural-only noun forms, and clarified derivational versus inflectional Word Family relationships.",
-      "Localized Word Family morphology labels for Simplified Chinese and Malaysian Malay.",
-      "Kept same-language and cross-language course/translation selection behaviour."
+      "Malay Dictionary word details now show selectable related family members, their word-formation processes and meanings in a layout consistent with the English Word Family details.",
+      "Lessons, Quiz and Games introductions now use the same numbered FAQ-card layout while keeping each page’s own colours and English, Chinese and Malay text.",
+      "Achievement descriptions now explain the existing milestone targets more clearly; earned progress and eligibility requirements are unchanged."
     ],
     "fixed": [
-      "Hide the global site header and navigation, language selectors, account panel and Premium controls during active EducationTile and Flashcards gameplay and active Quiz tests.",
-      "Restore the global header when an activity is exited, completed or returns to its home/results view.",
-      "Align the changed feature asset cache versions in Cloudflare Pages builds."
+      "Restyled the signed-out Quiz sign-in prompt to match the Quiz page and clarified its “Sign in to take a Quiz” heading.",
+      "Aligned the Games introduction colours and appearance with the Games page."
     ],
-    "removed": [
-      "No previously available learning activity or approved content was removed."
-    ]
+    "removed": []
   }
 }

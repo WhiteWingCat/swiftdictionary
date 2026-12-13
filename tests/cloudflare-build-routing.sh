@@ -17,6 +17,7 @@ LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.4.0-p26'
 LESSONS_STYLE_BUILD='lessons-ui.css?v=3.4.0-p27'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p87"></script>'
+CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=3.7.0-p1"></script>'
 failed=0
 check_file() {
   if [[ ! -f "$ROOT/$1" ]]; then
@@ -41,6 +42,7 @@ check_file "quiz.js"
 check_file "quiz-typing-practice.js"
 check_file "js/core/feature-loader.js"
 check_contains "index.html" "$FEATURE_LOADER_TAG"
+check_contains "index.html" "$CONTENT_LOADER_TAG"
 check_contains "js/core/feature-loader.js" "$COLLECTION_SCRIPT"
 check_contains "js/core/feature-loader.js" "$FLASHCARDS_SCRIPT"
 check_contains "js/core/feature-loader.js" "$GAMES_SCRIPT"
@@ -159,6 +161,7 @@ grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FLASHCARDS_SCRIPT" js/core/feature-loader.js
 grep -Fq "$GAMES_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
+grep -Fq "$CONTENT_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js
 test -f quiz.js
