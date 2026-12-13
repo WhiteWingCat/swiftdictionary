@@ -1,0 +1,28 @@
+name: U3.8 Premium foundation validation
+
+on:
+  push:
+    branches:
+      - u3.8-premium-subscription-foundation
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'data/premium-plan-config.json'
+      - 'premium-plan.html'
+      - 'tests/premium-plan-config.test.mjs'
+      - '.github/workflows/u3-8-premium-foundation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  premium-foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Premium launch gates and plan comparison
+        run: node --test tests/premium-plan-config.test.mjs
