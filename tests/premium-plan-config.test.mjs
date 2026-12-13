@@ -56,3 +56,10 @@ test("account plan panel reads only the signed-in user's server-owned entitlemen
   assert.match(script, /onAuthStateChange/);
   assert.doesNotMatch(script, /\.insert\(|\.update\(|\.upsert\(|\.rpc\(/);
 });
+
+test("subscription remains monthly-only and unpublished prices never appear on the public page", async () => {
+  const html = await readFile(new URL("../premium-plan.html", import.meta.url), "utf8");
+  assert.equal(config.subscription.interval, "month");
+  assert.match(html, /Premium is not currently available to purchase/);
+  assert.doesNotMatch(html, /USD 30|JPY 3,873|MYR 99\.90/);
+});
