@@ -90,4 +90,4 @@ test("public What's New stays on Update 3.7.0 while Premium remains a non-purcha
   const premium = await readFile(new URL("../premium-plan.html", import.meta.url), "utf8");
   assert.match(premium, /Premium is not currently available to purchase/);
   assert.doesNotMatch(premium, /USD 30|JPY 3,873|MYR 99\.90/);
-});;
+});
