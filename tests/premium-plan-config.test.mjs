@@ -73,3 +73,12 @@ test("subscription remains monthly-only and unpublished prices never appear on t
   assert.match(html, /Premium is not currently available to purchase/);
   assert.doesNotMatch(html, /USD 30|JPY 3,873|MYR 99\.90/);
 });
+
+test("existing Premium prompt links to the full U3.8 plan comparison and no longer describes released limits as proposals", async () => {
+  const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(index, /href="premium-plan\.html"/);
+  assert.match(index, /Up to <strong>16 collection folders<\/strong>/);
+  assert.match(index, /Up to <strong>40 collection folders<\/strong>/);
+  assert.match(index, /Not available to purchase/);
+  assert.doesNotMatch(index, /once Collections launches|Proposed future benefits|Folder capacities and Premium benefits are proposals/);
+});
