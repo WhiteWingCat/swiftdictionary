@@ -143,7 +143,7 @@
     }
 
     if (checkoutButton) checkoutButton.hidden = !billingUi || premiumActive;
-    if (portalButton) portalButton.hidden = data?.source !== "payment_provider";
+    if (portalButton) portalButton.hidden = data?.source !== "payment_provider" || !isNonProductionPreview() || !config.url.includes("ivatvkfrtifgfheeaelj.supabase.co");
   }
 
   if (checkoutButton) checkoutButton.addEventListener("click", async () => {
