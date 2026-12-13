@@ -34,6 +34,10 @@ test("only explicitly selected market reference prices are present", () => {
     { countryCode: "MY", currency: "MYR", amountMinor: 9990, status: "owner_reference_unpublished" }
   ]);
   assert.equal(config.pricingCatalogueStatus, "incomplete_owner_review");
+  assert.equal(config.catalogueVersion, 1);
+  assert.equal(config.priceProtection.automaticRepricingEnabled, false);
+  assert.equal(config.priceProtection.newPriceVersionRequiredForChanges, true);
+  for (const row of config.prices) { assert.equal(row.priceVersion, 1); assert.equal(row.effectiveFrom, null); }
   assert.equal(config.unpricedMarketPolicy, "unavailable_until_owner_approval");
 });
 
