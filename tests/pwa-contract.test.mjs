@@ -28,6 +28,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   const css = await read('pwa.css');
   const headers = await read('_headers');
   const build = await read('build.sh');
+  const client = await read('pwa.js');
   assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
   assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
   assert.match(html, /pwa\.js\?v=3\.9\.0-p2/);
@@ -94,6 +95,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   assert.ok(precached.includes('/offline.html'));
   assert.ok(precached.includes('/pwa.js?v=3.9.0-p2'));
   assert.ok(precached.includes('/manifest.webmanifest'));
+  assert.ok(!precached.includes('/index.html'), 'the HTML application shell must remain network-only');
   assert.ok(!precached.some((path) => /supabase|auth|profile|saved|progress|session|entitlement|rest\/v1/i.test(path)));
 
   let activatePromise;
@@ -116,6 +118,10 @@ test('service worker caches only explicit public assets and uses a network-only 
   const postRequest = { request: { method: 'POST', mode: 'cors', url: 'https://swiftdictionary.pages.dev/api/write' } };
   handlers.fetch(postRequest);
   assert.equal(postRequest.responsePromise, undefined);
+
+  const externalSupabaseRequest = { request: { method: 'GET', mode: 'cors', url: 'https://pzymiesazmpyvnfvsbsc.supabase.co/rest/v1/saved_words' } };
+  handlers.fetch(externalSupabaseRequest);
+  assert.equal(externalSupabaseRequest.responsePromise, undefined);
 
   const assetRequest = {
     request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/pwa.js?v=3.9.0-p2' },
