@@ -29,6 +29,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   const headers = await read('_headers');
   const build = await read('build.sh');
   const client = await read('pwa.js');
+  const worker = await read('service-worker.js');
   assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
   assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
   assert.match(html, /pwa\.js\?v=3\.9\.0-p2/);
