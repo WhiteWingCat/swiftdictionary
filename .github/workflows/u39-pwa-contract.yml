@@ -44,5 +44,7 @@ jobs:
         run: |
           node --check pwa.js
           node --check service-worker.js
+      - name: Validate Cloudflare Pages build script syntax
+        run: bash -n build.sh
       - name: Run focused PWA contract tests
         run: node --test tests/pwa-contract.test.mjs
