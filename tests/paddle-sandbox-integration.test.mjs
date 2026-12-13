@@ -35,6 +35,10 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   const portal = await readFile(new URL("../supabase/functions/paddle-customer-portal/index.ts", import.meta.url), "utf8");
   const webhook = await readFile(new URL("../supabase/functions/paddle-webhook/index.ts", import.meta.url), "utf8");
   const shared = await readFile(new URL("../supabase/functions/_shared/paddle-http.ts", import.meta.url), "utf8");
+  const accountUi = await readFile(new URL("../premium-plan-account.js", import.meta.url), "utf8");
+  const retryWrapper = await readFile(new URL("../supabase/migrations/20261213031540_u38_paddle_webhook_retry_wrapper_correction.sql", import.meta.url), "utf8");
+  const restoredCore = await readFile(new URL("../supabase/migrations/20261213031550_u38_paddle_restore_subscription_event_core.sql", import.meta.url), "utf8");
+  const lifecycleMigration = await readFile(new URL("../supabase/migrations/20261213031600_u38_paddle_subscription_lifecycle_events.sql", import.meta.url), "utf8");
   assert.match(shared, /PADDLE_SANDBOX_PRICE_ID/);
   assert.match(shared, /PADDLE_SANDBOX_API_KEY/);
   assert.match(shared, /sandbox-api\.paddle\.com/);
@@ -48,6 +52,17 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   assert.match(webhook, /apply_paddle_subscription_event/);
   assert.match(webhook, /PADDLE_NOTIFICATION_WEBHOOK_SECRET/);
   assert.doesNotMatch(webhook, /PADDLE_API_KEY/);
+  assert.match(accountUi, /sandboxIntegrationEnabled !== true/);
+  assert.match(accountUi, /Paddle\.Environment\.set\("sandbox"\)/);
+  assert.match(accountUi, /Paddle\.Checkout\.open\(\{ transactionId/);
+  assert.match(accountUi, /client\.functions\.invoke\("paddle-sandbox-checkout"/);
+  assert.match(accountUi, /client\.functions\.invoke\("paddle-customer-portal"/);
+  assert.match(retryWrapper, /apply_paddle_subscription_event_core/);
+  assert.doesNotMatch(retryWrapper, /return public\.apply_paddle_subscription_event\(/);
+  assert.match(restoredCore, /on conflict \(environment,event_id\) do nothing/);
+  for (const eventType of ["subscription.activated", "subscription.past_due", "subscription.paused", "subscription.resumed", "subscription.trialing"]) {
+    assert.ok(lifecycleMigration.includes(eventType), "missing lifecycle event " + eventType);
+  }
 });
 
 test("Staging Paddle migration keeps all billing records private and browser RPC execution revoked", async () => {
