@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "planCode": "premium",
+  "billingProvider": {
+    "status": "paddle_selected_sandbox_credentials_pending",
+    "id": "paddle",
+    "sandboxIntegrationEnabled": false,
+    "liveIntegrationEnabled": false,
+    "webhookProcessingEnabled": false
+  },
+  "sales": {
+    "enabled": false,
+    "checkoutEnabled": false,
+    "firstPurchaseEnabled": false,
+    "publicPriceDisplayEnabled": false
+  },
+  "subscription": {
+    "interval": "month",
+    "renewalModel": "provider_managed_when_approved"
+  },
+  "pricingModel": "purchasing_power_by_country",
+  "pricingCatalogueStatus": "incomplete_owner_review",
+  "unpricedMarketPolicy": "unavailable_until_owner_approval",
+  "notes": [
+    "All other country prices remain unset until explicitly decided by the owner.",
+    "Do not infer a missing market price from exchange rates or another country's price.",
+    "No checkout, subscription creation, payment capture, or first purchase is permitted while sales flags are false.",
+    "Paddle is the selected provider for sandbox development; sandbox endpoints remain disabled until owner-provided Paddle sandbox credentials and a test price are configured.",
+    "Live Paddle credentials, live webhook destinations, public checkout and first purchases remain disabled.",
+    "Owner-selected regional reference amounts are maintained only in internal U3.8 planning documentation and are intentionally excluded from public static assets."
+  ],
+  "catalogueVersion": 1,
+  "priceProtection": {
+    "automaticRepricingEnabled": false,
+    "existingSubscribers": "grandfathered_until_explicit_customer_approved_change",
+    "newPriceVersionRequiredForChanges": true
+  },
+  "sandbox": {
+    "checkoutUiEnabled": false,
+    "clientSideToken": null,
+    "priceKey": "sandbox-test-monthly-v1",
+    "priceVersion": 1
+  }
+}

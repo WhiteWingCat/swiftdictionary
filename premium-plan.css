@@ -41,3 +41,17 @@ body{margin:0;background:var(--sd-bg);color:var(--sd-text);font-family:Inter,ui-
 @media(max-width:700px){.premium-comparison-head,.premium-comparison-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.premium-comparison-head>div:first-child{display:none}.premium-comparison-row{grid-template-areas:"feature feature" "free premium"}.premium-comparison-row>div:first-child{grid-area:feature;padding-bottom:5px}.premium-comparison-row>div:nth-child(2){grid-area:free;padding-top:8px}.premium-comparison-row>div:nth-child(3){grid-area:premium;padding-top:8px}.premium-comparison-head>div:nth-child(2),.premium-comparison-head>div:nth-child(3){padding:13px 15px}.premium-comparison-row>div{padding:14px 15px}.premium-notes{grid-template-columns:1fr}}
 @media(max-width:480px){.premium-topbar{align-items:flex-start}.premium-brand{font-size:.9rem}.premium-brand-mark{width:34px;height:34px}.premium-back{padding:9px 12px;font-size:.88rem}.premium-hero{border-radius:18px}.premium-comparison-row>div:nth-child(2),.premium-comparison-row>div:nth-child(3){font-size:.9rem}.premium-value strong{font-size:.96rem}}
 @media(prefers-reduced-motion:reduce){.premium-hero{animation:none}.premium-back{transition:none}}
+
+/* U3.8 account status — read-only view of the server-owned entitlement. */
+.premium-account-card{display:grid;gap:7px;padding:18px 20px;border:1px solid #40516e;border-radius:15px;background:linear-gradient(145deg,#202a3a,#171f2c);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.premium-account-card p{margin:0;color:#c0cbe0;line-height:1.55}
+.premium-account-card #premiumAccountStatus{color:#f0f4fc;font-weight:800;font-size:1.02rem}
+.premium-account-card .premium-account-detail{font-size:.9rem}
+.premium-account-card a{width:max-content;max-width:100%;margin-top:3px;color:#b8c8ff;font-weight:700;text-underline-offset:3px}
+.premium-account-card a[hidden]{display:none}
+
+.premium-account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.premium-account-action{border:1px solid #8c9fff;border-radius:10px;padding:10px 15px;background:linear-gradient(120deg,#405bca,#7147bd);color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.premium-account-action-secondary{background:transparent;border-color:#687b9c;color:#d7e0f4}
+.premium-account-action:disabled{opacity:.6;cursor:wait}
+.premium-account-action[hidden]{display:none}

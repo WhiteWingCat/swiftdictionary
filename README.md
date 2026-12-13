@@ -2,6 +2,9 @@
 
 > **Current main release (2026-12-13):** Update 3.7.0 was squash-merged to `main` as `238301eec3295f483fa9b5a073291039d78a65c7` via [PR #51](https://github.com/WhiteWingCat/swiftdictionary/pull/51). The two additive Production Supabase migrations were applied and verified before merge: `20261213020622` and `20261213020625`. Production now has 120 active Malay Daily Topics and 120 active Malay Daily Applications. The Cloudflare Pages Production deployment is not independently verified here; a successful GitHub merge is not evidence of deployment. AI-assisted Malay Dictionary additions await independent editorial review. This release is not linguistic certification or legal/privacy certification.
 
+
+> **Current availability:** The Premium comparison page is an informational preview only. Premium is not available to purchase; checkout, payment capture and subscription activation remain disabled.
+
 > **Update 3.7.0 — Malay Expansion (2026-12-13):** The Production Daily Learning catalogue now contains 120 active Malay Topics and 120 active Malay Applications, up from 60 of each in Update 3.6.0. The two additive Production migrations were applied and verified before the application merge: `20261213020622` and `20261213020625`. The Malay Dictionary expands from 650 to 867 searchable headwords across 113 word families. AI-assisted Malay dictionary additions are awaiting independent editorial review; this is not a linguistic certification or legal/privacy certification.
 
 ## What's New in Update 3.7.0
