@@ -11,6 +11,9 @@ on:
       - 'data/premium-plan-config.json'
       - 'premium-plan.html'
       - 'tests/premium-plan-config.test.mjs'
+      - 'tests/paddle-sandbox-integration.test.mjs'
+      - 'supabase/functions/**'
+      - 'supabase/migrations/*u38_paddle*'
       - '.github/workflows/u3-8-premium-foundation.yml'
 
 permissions:
@@ -24,7 +27,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
       - name: Check account entitlement script syntax
         run: node --check premium-plan-account.js
-      - name: Validate Premium launch gates and plan comparison
-        run: node --test tests/premium-plan-config.test.mjs
+      - name: Check Paddle Edge Function TypeScript
+        run: deno check supabase/functions/paddle-sandbox-checkout/index.ts supabase/functions/paddle-customer-portal/index.ts supabase/functions/paddle-webhook/index.ts
+      - name: Validate Premium launch gates and Paddle sandbox security
+        run: node --test tests/premium-plan-config.test.mjs tests/paddle-sandbox-integration.test.mjs
