@@ -16,6 +16,10 @@ Deno.serve(async (req: Request) => {
   const { user, error: authError } = await getAuthenticatedUser(req);
   if (authError || !user) return jsonResponse({ error: authError ?? "authentication_required" }, 401, cors);
 
+  if (Deno.env.get("PADDLE_SANDBOX_CHECKOUT_ENABLED") !== "true") {
+    return jsonResponse({ error: "sandbox_checkout_disabled" }, 503, cors);
+  }
+
   let price;
   try { price = getSandboxPriceConfig(); } catch {
     return jsonResponse({ error: "sandbox_checkout_not_configured" }, 503, cors);
