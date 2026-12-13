@@ -15,6 +15,10 @@ Deno.serve(async (req: Request) => {
   const { user, error: authError } = await getAuthenticatedUser(req);
   if (authError || !user) return jsonResponse({ error: authError ?? "authentication_required" }, 401, cors);
 
+  if (Deno.env.get("PADDLE_SANDBOX_PORTAL_ENABLED") !== "true") {
+    return jsonResponse({ error: "sandbox_portal_disabled" }, 503, cors);
+  }
+
   const admin = getAdminClient();
   const { data: billing, error } = await admin.rpc("get_paddle_customer_for_billing", {
     p_user_id: user.id, p_environment: BILLING_ENVIRONMENT,
