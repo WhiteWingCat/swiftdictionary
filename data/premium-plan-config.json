@@ -21,45 +21,13 @@
   "pricingModel": "purchasing_power_by_country",
   "pricingCatalogueStatus": "incomplete_owner_review",
   "unpricedMarketPolicy": "unavailable_until_owner_approval",
-  "prices": [
-    {
-      "countryCode": "US",
-      "currency": "USD",
-      "amountMinor": 3000,
-      "status": "owner_reference_unpublished",
-      "priceVersion": 1,
-      "priceKey": "US-monthly-v1",
-      "effectiveFrom": null,
-      "effectiveUntil": null
-    },
-    {
-      "countryCode": "JP",
-      "currency": "JPY",
-      "amountMinor": 3873,
-      "status": "owner_reference_unpublished",
-      "priceVersion": 1,
-      "priceKey": "JP-monthly-v1",
-      "effectiveFrom": null,
-      "effectiveUntil": null
-    },
-    {
-      "countryCode": "MY",
-      "currency": "MYR",
-      "amountMinor": 9990,
-      "status": "owner_reference_unpublished",
-      "priceVersion": 1,
-      "priceKey": "MY-monthly-v1",
-      "effectiveFrom": null,
-      "effectiveUntil": null
-    }
-  ],
   "notes": [
-    "Reference amounts are planning data only and must not be displayed as purchasable offers.",
     "All other country prices remain unset until explicitly decided by the owner.",
     "Do not infer a missing market price from exchange rates or another country's price.",
     "No checkout, subscription creation, payment capture, or first purchase is permitted while sales flags are false.",
     "Paddle is the selected provider for sandbox development; sandbox endpoints remain disabled until owner-provided Paddle sandbox credentials and a test price are configured.",
-    "Live Paddle credentials, live webhook destinations, public checkout and first purchases remain disabled."
+    "Live Paddle credentials, live webhook destinations, public checkout and first purchases remain disabled.",
+    "Owner-selected regional reference amounts are maintained only in internal U3.8 planning documentation and are intentionally excluded from public static assets."
   ],
   "catalogueVersion": 1,
   "priceProtection": {
