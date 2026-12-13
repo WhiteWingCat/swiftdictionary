@@ -45,6 +45,9 @@ test("checkout, portal and webhook functions enforce the sandbox server boundary
   assert.match(shared, /sandbox-api\.paddle\.com/);
   assert.doesNotMatch(shared, /https:\/\/swiftdictionary\.pages\.dev/);
   assert.equal(checkoutShared, shared);
+  assert.match(checkout, /PADDLE_SANDBOX_CHECKOUT_ENABLED/);
+  assert.match(portal, /PADDLE_SANDBOX_PORTAL_ENABLED/);
+  assert.match(webhook, /PADDLE_SANDBOX_WEBHOOK_ENABLED/);
   assert.match(checkout, /paddleApi/);
   assert.match(checkout, /swift_user_id: user\.id/);
   assert.doesNotMatch(checkout, /req\.json\(\).*price_id/s);
