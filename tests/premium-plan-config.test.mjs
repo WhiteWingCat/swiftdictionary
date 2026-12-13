@@ -41,6 +41,6 @@ test("Premium comparison describes all three live courses and shared Games capac
   assert.match(html, /English, Chinese and Malay words/);
   assert.match(html, /English, Simplified Chinese and Malaysian Standard Malay courses/);
   assert.match(html, /Games Daily Allowance/);
-  assert.match(html, /Flashcards and EducationTile share the daily Games allowance/);
+  assert.match(html, /shared by Flashcards and EducationTile/);
   assert.doesNotMatch(html, /Flashcard Daily Allowance/);
 });
