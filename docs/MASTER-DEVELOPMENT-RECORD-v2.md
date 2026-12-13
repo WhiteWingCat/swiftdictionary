@@ -131,6 +131,8 @@ Detailed release evidence and historical checkpoints remain in the legacy MDR an
 - The first technical update is merged. Remaining before any real subscription launch: owner confirmation of Premium benefits/access-state policy, final consumer/legal subscription wording, any further country pricing decisions, Sandbox credentials/test price and end-to-end verification when the owner explicitly starts the deferred second update. Public What's New intentionally remains at U3.7.0. Live billing, Production Paddle Edge Functions, checkout activation and first purchase require separate explicit approval.
 - Archive: [U3.8 first-update implementation checkpoint](conversation-archive/2026-12-13-u3-8-first-update-implementation.md).
 
+**Milestone closure decision (2026-12-13):** The owner marks U3.8 complete for now and authorizes moving the roadmap to U3.9 planning. This closes the current U3.8 milestone after its first technical update was merged. The second U3.8 update remains a dormant, unstarted draft and is not part of active work. This milestone closure does not mean subscription launch is complete: Sandbox payment/lifecycle testing, final subscription/legal wording, remaining country pricing, Production Paddle Functions/secrets, checkout activation and first purchase remain deferred and separately approval-gated. Do not resume those tasks unless the owner explicitly restarts U3.8.
+
 
 
 ## 5. Current owner-approved roadmap
@@ -175,7 +177,15 @@ Owner-approved roadmap milestone. Detailed scope, entitlements, pricing, payment
 
 ### U3.9 — SwiftDictionary Application Implementation
 
-New owner-approved roadmap milestone. Platform, architecture, distribution, account/session handling, offline behaviour, privacy, cost and release scope are undecided until a dedicated planning phase. No platform choice is implied.
+**Planning started 2026-12-13; implementation not authorized or started.** The owner has closed U3.8 for now and moved the roadmap to U3.9 planning.
+
+Initial read-only repository baseline: Production `main` is at `fce0f1f4ebeda235c430c7e3be9bcf36c4d02382`. The current product is a browser-based HTML/CSS/JavaScript application hosted on Cloudflare Pages, with modular feature scripts, a feature loader, language adapters/registry and a language/feature-scoped content loader. Supabase JS is used in the browser for Google OAuth and account-backed data; local browser storage also supports selected preferences and anonymous saved-word continuity. The Cloudflare Pages build script selects Production versus Staging Supabase configuration by branch and removes development-only files from published artifacts.
+
+The initial source/root inspection found no existing PWA web manifest, service-worker registration, Capacitor, Electron or React Native integration. This is a baseline finding, not a platform decision or proof that every possible native capability has been exhaustively assessed. No package-manager manifest was present at the repository root.
+
+Platform, target devices, distribution, native capability requirements, architecture, account/session integration, offline behaviour, accessibility, privacy, cost and release scope remain open. Planning should compare reuse-oriented web/PWA and wrapper approaches against a native rewrite only after the owner's intended application target and required user experience are clear. Preserve the current website as the live product; do not replace it or change Production infrastructure by assumption.
+
+No U3.9 application branch has been created and no application source, Supabase schema/data, Cloudflare configuration, Production deployment or Staging preview has been changed. Once scope is agreed, follow the one-application-branch-per-update rule and create that single branch from the then-current `main`. See [U3.9 planning baseline](UPDATE-3.9-PLANNING.md) and [U3.9 planning-start archive](conversation-archive/2026-12-13-u3-9-planning-start.md).
 
 ### U3.10 — Japanese Preparation & Performance Update
 
