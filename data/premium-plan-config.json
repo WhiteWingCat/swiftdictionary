@@ -23,19 +23,31 @@
       "countryCode": "US",
       "currency": "USD",
       "amountMinor": 3000,
-      "status": "owner_reference_unpublished"
+      "status": "owner_reference_unpublished",
+      "priceVersion": 1,
+      "priceKey": "US-monthly-v1",
+      "effectiveFrom": null,
+      "effectiveUntil": null
     },
     {
       "countryCode": "JP",
       "currency": "JPY",
       "amountMinor": 3873,
-      "status": "owner_reference_unpublished"
+      "status": "owner_reference_unpublished",
+      "priceVersion": 1,
+      "priceKey": "JP-monthly-v1",
+      "effectiveFrom": null,
+      "effectiveUntil": null
     },
     {
       "countryCode": "MY",
       "currency": "MYR",
       "amountMinor": 9990,
-      "status": "owner_reference_unpublished"
+      "status": "owner_reference_unpublished",
+      "priceVersion": 1,
+      "priceKey": "MY-monthly-v1",
+      "effectiveFrom": null,
+      "effectiveUntil": null
     }
   ],
   "notes": [
@@ -43,5 +55,11 @@
     "All other country prices remain unset until explicitly decided by the owner.",
     "Do not infer a missing market price from exchange rates or another country's price.",
     "No checkout, subscription creation, payment capture, or first purchase is permitted while sales flags are false."
-  ]
+  ],
+  "catalogueVersion": 1,
+  "priceProtection": {
+    "automaticRepricingEnabled": false,
+    "existingSubscribers": "grandfathered_until_explicit_customer_approved_change",
+    "newPriceVersionRequiredForChanges": true
+  }
 }
