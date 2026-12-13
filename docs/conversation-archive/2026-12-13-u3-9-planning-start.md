@@ -60,3 +60,14 @@ No option is selected. A platform must not be chosen from the milestone title al
 ## Evidence boundary
 
 This is a repository/source inspection and planning record. It does not certify native-device compatibility, offline readiness, app-store compliance, current Cloudflare deployment status or a final platform recommendation.
+
+
+## Follow-up owner direction — mobile and desktop applications
+
+The owner confirmed that U3.9 should pursue both mobile and desktop applications while retaining the current website. The primary motivations are public app-store publication and easier installation/access. Intended mobile channels are Apple App Store and Google Play; desktop operating systems and desktop distribution channel remain open. The architecture should reuse the existing web application and backend where practical rather than rewrite product features.
+
+Preliminary candidate to evaluate: Capacitor for mobile packaging and Tauri or Electron for desktop packaging, sharing the existing web core. No framework is selected and no implementation is authorized yet. App-store acceptance is a material design constraint: Apple's Guideline 4.2 expects more than a repackaged website, and Google Play requires meaningful app utility and functionality. Existing Dictionary, Lessons, Quiz and Games content provide substantive product functionality, but app-specific experience and stability still need review.
+
+Owner involvement is expected to be limited to essential checkpoints: developer-account enrollment/identity, store/legal/listing approvals, access to physical devices for acceptance testing, final submission/reviewer decisions, and arranging macOS/Xcode access or an approved Mac build environment for iOS. Planning estimate: approximately 3–5 meaningful owner checkpoints, subject to store verification/review. Current published fees: Google Play US$25 one-time registration; Apple Developer Program US$99 annually (local pricing may apply). Sources and details are recorded in `docs/UPDATE-3.9-PLANNING.md`.
+
+No app framework, desktop OS target, distribution channel, app branch or implementation scope has been approved. No code, database, preview or deployment changes have occurred.
