@@ -10,6 +10,8 @@ on:
     paths:
       - 'data/premium-plan-config.json'
       - 'premium-plan.html'
+      - 'premium-plan-account.js'
+      - 'premium-plan.css'
       - 'tests/premium-plan-config.test.mjs'
       - 'tests/paddle-sandbox-integration.test.mjs'
       - 'supabase/functions/**'
