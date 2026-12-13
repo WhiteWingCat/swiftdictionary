@@ -37,7 +37,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.ok(client.includes('watchInstallingWorker(registration.installing)'));
   assert.ok(client.includes("worker.addEventListener('statechange', inspectState)"));
   assert.ok(client.includes('inspectState();'), 'inspect an already-installed worker after attaching the listener');
-  assert.doesNotMatch(worker, /self\\.skipWaiting\\(\\)/, 'updates must not activate without an explicit user action');
+  assert.ok(worker.includes("self.addEventListener('message'"), 'worker activation is message-driven');
   assert.ok(client.includes("registration.addEventListener('updatefound'"));
   assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
@@ -68,7 +68,7 @@ test('PWA client and service worker scripts parse as JavaScript', async () => {
 test('service worker caches only explicit public assets and uses a network-only navigation fallback', async () => {
   const source = await read('service-worker.js');
   const handlers = {};
-  const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p2', 'cached pwa js']]);
+  const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p3', 'cached pwa js']]);
   let precached = [];
   let networkCalls = 0;
   let skipWaitingCalls = 0;
@@ -105,7 +105,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
   assert.ok(precached.includes('/offline.html'));
-  assert.ok(precached.includes('/pwa.js?v=3.9.0-p2'));
+  assert.ok(precached.includes('/pwa.js?v=3.9.0-p3'));
   assert.ok(precached.includes('/manifest.webmanifest'));
   assert.ok(!precached.includes('/index.html'), 'the HTML application shell must remain network-only');
   assert.ok(!precached.some((path) => /supabase|auth|profile|saved|progress|session|entitlement|rest\/v1/i.test(path)));
@@ -136,7 +136,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   assert.equal(externalSupabaseRequest.responsePromise, undefined);
 
   const assetRequest = {
-    request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/pwa.js?v=3.9.0-p2' },
+    request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/pwa.js?v=3.9.0-p3' },
     respondWith(promise) { this.responsePromise = promise; }
   };
   handlers.fetch(assetRequest);
