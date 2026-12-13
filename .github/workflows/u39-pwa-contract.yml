@@ -48,3 +48,24 @@ jobs:
         run: bash -n build.sh
       - name: Run focused PWA contract tests
         run: node --test tests/pwa-contract.test.mjs
+      - name: Smoke-test the Cloudflare Pages preview artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          mkdir -p "$temp_dir/site"
+          tar --exclude=.git -cf - . | tar -xf - -C "$temp_dir/site"
+          cd "$temp_dir/site"
+          CF_PAGES=1 CF_PAGES_BRANCH=u3.9-pwa-implementation bash build.sh
+          test -f manifest.webmanifest
+          test -f service-worker.js
+          test -f offline.html
+          test -f pwa.js
+          test -f pwa.css
+          test -f icons/swiftdictionary-192.svg
+          test -f icons/swiftdictionary-512.svg
+          test -f icons/swiftdictionary-maskable.svg
+          grep -q 'pwa.js?v=3.9.0-p2' index.html
+          grep -q 'https://ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
+          echo "PWA assets retained and Staging backend selected in the isolated Pages artifact."
