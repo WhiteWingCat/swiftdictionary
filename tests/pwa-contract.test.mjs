@@ -32,6 +32,8 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
   assert.match(html, /pwa\.js\?v=3\.9\.0-p2/);
   assert.match(html, /id="pwaInstallButton"/);
+  assert.match(html, /aria-hidden="true">↓<\/span>/);
+  assert.match(html, /role="region" aria-label="SwiftDictionary update available"/);
   assert.match(html, /id="pwaHelpDialog"/);
   assert.match(html, /id="pwaUpdateButton"/);
   assert.match(html, /More tools/);
