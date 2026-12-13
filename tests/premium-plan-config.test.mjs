@@ -45,3 +45,14 @@ test("Premium comparison describes all three live courses and shared Games capac
   assert.match(html, /shared by Flashcards and EducationTile/);
   assert.doesNotMatch(html, /Flashcard Daily Allowance/);
 });
+
+test("account plan panel reads only the signed-in user's server-owned entitlement", async () => {
+  const html = await readFile(new URL("../premium-plan.html", import.meta.url), "utf8");
+  const script = await readFile(new URL("../premium-plan-account.js", import.meta.url), "utf8");
+  assert.match(html, /premiumAccountStatus/);
+  assert.match(html, /premium-plan-account\.js\?v=3\.8\.0-p1/);
+  assert.match(script, /from\("user_entitlements"\)/);
+  assert.match(script, /select\("plan_code,status,valid_from,valid_until"\)/);
+  assert.match(script, /onAuthStateChange/);
+  assert.doesNotMatch(script, /\.insert\(|\.update\(|\.upsert\(|\.rpc\(/);
+});
