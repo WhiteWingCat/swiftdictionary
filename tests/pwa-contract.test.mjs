@@ -32,6 +32,10 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.match(html, /id="pwaInstallButton"/);
   assert.match(html, /id="pwaHelpDialog"/);
   assert.match(html, /id="pwaUpdateButton"/);
+  assert.match(html, /More tools/);
+  assert.match(html, /edge:\/\/apps/);
+  assert.match(html, /Cast, save and share/);
+  assert.match(html, /Uninstall SwiftDictionary/);
   assert.match(css, /#pwaHelpDialog\[hidden\]\{display:none!important\}/);
   assert.match(headers, /\/service-worker\.js[\s\S]*?Cache-Control: no-cache, no-store, must-revalidate/);
   assert.match(headers, /\/manifest\.webmanifest[\s\S]*?Content-Type: application\/manifest\+json/);
