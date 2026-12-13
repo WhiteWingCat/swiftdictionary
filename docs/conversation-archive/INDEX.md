@@ -1,5 +1,7 @@
 ## 2026-12-13
 
+- [U3.9 PWA foundation implementation checkpoint](2026-12-13-u3-9-pwa-foundation-implementation.md) — records the owner-authorized single-branch PWA foundation, manifest/install UI, public-only service-worker cache strategy, honest offline fallback, Cloudflare headers, 4/4 contract tests, isolated Staging-targeted Pages artifact smoke test and remaining real-Windows acceptance gates.
+
 - [U3.9 planning start and U3.8 milestone closure](2026-12-13-u3-9-planning-start.md) — records the owner's U3.8 closure-for-now decision, keeps the second U3.8 update dormant, and captures the initial read-only application architecture audit and unresolved U3.9 platform choices.
 
 - [U3.9 PWA-first planning decision](2026-12-13-u3-9-pwa-priority-decision.md) — confirms Windows PWA as the primary U3.9 deliverable, Edge/Chrome installation and lifecycle validation, conservative public-only caching, Android/iOS deferred, and implementation still awaiting explicit approval.
