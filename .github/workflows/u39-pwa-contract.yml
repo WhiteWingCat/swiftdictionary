@@ -1,0 +1,48 @@
+name: U3.9 PWA contract
+on:
+  push:
+    branches:
+      - u3.9-pwa-implementation
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'service-worker.js'
+      - 'pwa.js'
+      - 'pwa.css'
+      - 'offline.html'
+      - 'icons/**'
+      - '_headers'
+      - 'build.sh'
+      - 'tests/pwa-contract.test.mjs'
+      - '.github/workflows/u39-pwa-contract.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'service-worker.js'
+      - 'pwa.js'
+      - 'pwa.css'
+      - 'offline.html'
+      - 'icons/**'
+      - '_headers'
+      - 'build.sh'
+      - 'tests/pwa-contract.test.mjs'
+      - '.github/workflows/u39-pwa-contract.yml'
+permissions:
+  contents: read
+jobs:
+  pwa-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check PWA JavaScript syntax
+        run: |
+          node --check pwa.js
+          node --check service-worker.js
+      - name: Run focused PWA contract tests
+        run: node --test tests/pwa-contract.test.mjs
