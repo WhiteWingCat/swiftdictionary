@@ -11,9 +11,11 @@ test("U3.8 Premium sales remain disabled until explicit launch approval", () => 
   assert.equal(config.sales.publicPriceDisplayEnabled, false);
 });
 
-test("billing provider remains unselected rather than silently assumed", () => {
-  assert.equal(config.billingProvider.status, "not_selected");
-  assert.equal(config.billingProvider.id, null);
+test("Paddle is selected for sandbox development while all payment actions remain disabled", () => {
+  assert.equal(config.billingProvider.status, "paddle_selected_sandbox_credentials_pending");
+  assert.equal(config.billingProvider.id, "paddle");
+  assert.equal(config.sandbox.checkoutUiEnabled, false);
+  assert.equal(config.sandbox.clientSideToken, null);
   assert.equal(config.billingProvider.sandboxIntegrationEnabled, false);
   assert.equal(config.billingProvider.liveIntegrationEnabled, false);
   assert.equal(config.billingProvider.webhookProcessingEnabled, false);
@@ -49,6 +51,7 @@ test("Premium comparison describes all three live courses and shared Games capac
   assert.match(html, /English words, Chinese characters and Malay words/);
   assert.match(html, /English, Simplified Chinese and Malaysian Standard Malay courses/);
   assert.match(html, /Games Daily Allowance/);
+  assert.match(html, /shared across English, Simplified Chinese and Malaysian Standard Malay/);
   assert.match(html, /shared by Flashcards and EducationTile/);
   assert.doesNotMatch(html, /Flashcard Daily Allowance/);
 });
