@@ -30,6 +30,15 @@
         </div>
       </header>
 
+      <section class="premium-section premium-account-section" aria-labelledby="premiumAccountHeading">
+        <h2 class="premium-section-heading" id="premiumAccountHeading">Your account plan</h2>
+        <div class="premium-account-card">
+          <p id="premiumAccountStatus" role="status" aria-live="polite">Checking your account plan…</p>
+          <p id="premiumAccountDetail" class="premium-account-detail">Your plan status is read from your SwiftDictionary account.</p>
+          <a id="premiumAccountSignIn" href="index.html">Return to SwiftDictionary to sign in</a>
+        </div>
+      </section>
+
       <section class="premium-section" aria-labelledby="comparisonTitle">
         <h2 class="premium-section-heading" id="comparisonTitle">Plan comparison</h2>
         <p class="premium-section-copy">All daily allowances reset at midnight according to each learner’s configured local timezone. Learning allowances are shared across English, Simplified Chinese and Malaysian Standard Malay courses.</p>
@@ -100,5 +109,8 @@
       });
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="premium-plan-account.js?v=3.8.0-p1"></script>
 </body>
 </html>
