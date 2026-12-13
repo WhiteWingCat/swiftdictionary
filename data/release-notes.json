@@ -1,23 +1,23 @@
 {
-  "currentVersion": "3.7.0",
-  "title": "SwiftDictionary Update 3.7.0",
+  "currentVersion": "3.8.0",
+  "title": "SwiftDictionary Update 3.8.0",
   "releasedAt": "2026-12-13",
-  "intro": "Update 3.7.0 expands the Malay Dictionary and Daily Learning, adds clearer word-family details, and makes the guidance across Lessons, Quiz and Games more consistent. Newly added Malay dictionary entries are AI-assisted and still await independent editorial review.",
+  "intro": "Update 3.8.0 introduces a clearer Premium plan comparison and an account plan view across SwiftDictionary's English, Simplified Chinese and Malaysian Standard Malay learning experience. Premium remains unavailable to purchase; this update does not activate checkout, payments or subscriptions.",
   "sections": {
     "added": [
-      "Expanded the searchable Malay Dictionary from 650 to 867 headwords, organised into 113 word families.",
-      "Doubled Malay Daily Learning to 120 Topics and 120 Applications.",
-      "Added clearer multilingual guidance for the expanded Malay learning activities and a Games Guide."
+      "Added a full Free and Premium plan comparison covering English, Simplified Chinese and Malaysian Standard Malay, including daily learning allowances and Collections folder capacity.",
+      "Added a signed-in account plan panel that displays the entitlement recorded for the current SwiftDictionary account.",
+      "Added a direct link from the existing Premium plan prompt to the full comparison page."
     ],
     "changed": [
-      "Malay Dictionary word details now show selectable related family members, their word-formation processes and meanings in a layout consistent with the English Word Family details.",
-      "Lessons, Quiz and Games introductions now use the same numbered FAQ-card layout while keeping each page’s own colours and English, Chinese and Malay text.",
-      "Achievement descriptions now explain the existing milestone targets more clearly; earned progress and eligibility requirements are unchanged."
+      "Updated Premium plan information to reflect the existing 16-folder Free limit and 40-folder Premium limit, and the shared Games allowance used by Flashcards and EducationTile.",
+      "Kept Dictionary word-grid search unlimited for both Free and Premium accounts."
     ],
     "fixed": [
-      "Restyled the signed-out Quiz sign-in prompt to match the Quiz page and clarified its “Sign in to take a Quiz” heading.",
-      "Aligned the Games introduction colours and appearance with the Games page."
+      "Corrected outdated Premium prompt wording that described the already-available Collections feature and folder limits as future proposals."
     ],
-    "removed": []
+    "removed": [
+      "No existing learning activity, saved vocabulary, account data or user progress was removed."
+    ]
   }
 }
