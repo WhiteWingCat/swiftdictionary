@@ -30,7 +30,7 @@ The owner asked to begin implementation on 2026-12-13. Exactly one application b
 
 ## Verification evidence
 
-Exact application head 31d93703d465bf3d078f6be6515bdb3ce02d99c6 passed GitHub Actions workflow [#49068469375](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49068469375):
+Exact application head 4c5bc381397251c505efe68462b9d4d32a509071 passed GitHub Actions workflow [#49068945161](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49068945161):
 
 - node --check pwa.js and node --check service-worker.js — passed.
 - bash -n build.sh — passed.
@@ -44,7 +44,7 @@ The workflow uses actions/checkout@v5 and actions/setup-node@v5. A non-failing p
 
 The current service worker does not cache the application HTML shell, authenticated responses, Supabase traffic, OAuth callback/token URLs, user profiles, saved words, learning progress, active sessions, entitlements or other private/account-specific content. Only exact same-origin static asset URLs are intercepted. Navigation is network-first without caching the response and falls back to the cached offline explanation when the network is unavailable.
 
-No Supabase schema/data/settings operation, migration, credential change, billing action, Production write, Cloudflare Pages configuration change, Staging preview, Production deployment, main merge or release has occurred. The isolated build-artifact test uses the branch's Staging build path only.
+No Supabase schema/data/settings operation, migration, credential change, billing action, Production write, Cloudflare Pages configuration change, main merge or Production deployment was initiated. No preview was intentionally requested or opened; automatic Cloudflare branch-preview status remains unverified. The isolated build-artifact test uses the branch's Staging build path only and is not a deployment.
 
 ## Remaining acceptance work
 
