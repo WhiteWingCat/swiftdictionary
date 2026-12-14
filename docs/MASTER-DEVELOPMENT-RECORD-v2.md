@@ -228,3 +228,13 @@ Users submit their own sentence; the system translates it into the selected lear
 - Historical U3.4/U3.5/U3.6 plans and archives remain reference material for their own implementation details. Do not treat old phase states, old forward roadmap lists, temporary branch names, preview URLs, test checkpoints or release candidates as current without checking this MDR and the latest relevant archive.
 - For application work, start from current `main` and inspect the live source contracts; the MDR is not a substitute for repository/code inspection.
 - For any release, update the application README and What's New/release notes as required by the standing workflow. Keep internal planning and archives on the MDR branch only.
+
+## U3.9 final acceptance and merge — 2026-12-14
+
+- Owner confirmed that offline navigation does not provide normal application use; this is intentional in the current scope because the PWA caches only allowlisted public static assets, not the app shell or private/account data. Owner also confirmed that the update notification works and that the installed app, standalone window, sign-in and internal functionality were behaving as expected.
+- Published the U3.9 release summary in README and the in-app What's New manifest as Update 3.9.0. Bumped the release-notes loader cache key and corrected the Cloudflare Pages build script so it preserves the 3.9.0 release-notes URL rather than rewriting it to the prior 3.7.0 value.
+- Updated historical release-version assertions in the Cloudflare build-routing, Malay release-history and Premium safety tests. Premium remains a non-purchasable preview and is not disclosed in What's New.
+- Final pre-merge feature-branch head: `0a12c8b1a13c1c9ffa7108cb47a695171634d8d8`. PR #54 was squash-merged to `main` as `8ac7aa4e246f88cddd02c2099e8cdc9e0d94f009`.
+- Final relevant checks passed on the release candidate: U3.9 PWA contract, Cloudflare build-routing safeguards and Premium foundation validation. Cloudflare Pages preview deployed successfully for the final pre-merge branch head at https://u3-9-pwa-implementation.swiftdictionary.pages.dev.
+- No Supabase migration, production database/configuration change or Workers Builds deployment was performed. The Cloudflare Pages Production deployment started after the merge; its completion must be verified separately.
+- Follow-up: measure cold/warm startup and navigation performance in Edge and Chrome before attributing the previously reported lag. Broader browser/device acceptance remains separate from this Windows-first release.
