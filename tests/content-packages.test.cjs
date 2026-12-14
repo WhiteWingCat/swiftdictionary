@@ -120,6 +120,11 @@ test("Japanese legacy headwords receive collision-safe Unicode IDs and directed 
  assert.equal(entry.translationProvenance.en.modelName,"GPT");
  assert.equal(entry.translationProvenance.ms.sourceType,"owner-authored");
  assert.equal(entry.humanReviewStatus,"post-release-pending");
+ assert.notEqual(entry.provenance,entry.legacySource.provenance);
+ assert.notEqual(entry.translationProvenance,entry.legacySource.translationProvenance);
+ assert.notEqual(entry.translationProvenance.en,entry.legacySource.translationProvenance.en);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.id,"ja","en").provenance.modelName,"GPT");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.senses[0].id,"ja","ms").provenance.sourceType,"owner-authored");
  assert.deepEqual(
   [...new Set(p.dictionary.translations.map(record=>record.targetLanguageCode))].sort(),
   ["en","ms","zh"]
