@@ -109,7 +109,7 @@ function lessonTypedPractice(x){
   const readiness=typing.readiness(allLessonsForTypedReadiness(),course);
   return readiness.ready?typing.approvedForLesson(x,course):[];
 }
-function lessonTypingCopy(en,zh,ms,ja){return translationLanguage==="ja"?(ja||en):course==="zh"?zh:course==="ms"?ms:en;}
+function lessonTypingCopy(en,zh,ms,ja){return translationLanguage==="ja"?(ja||window.SwiftUILocalization?.translateCopy(en)||en):course==="zh"?zh:course==="ms"?ms:en;}
 function lessonTypedText(q,field){const translations=q?.[field+"Translations"];const code=translationLanguage||course;return translations&&typeof translations[code]==="string"?translations[code]:(q?.[field]||"");}
     function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
     const chineseLessonData=()=>window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
