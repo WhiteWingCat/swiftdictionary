@@ -366,6 +366,40 @@
     let value = messages[language]?.[key] || fallback;
     return String(value).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
   };
+  const applyText = target => {
+    if(!target)return 0;
+    const language=activeLanguage(),isJapanese=language==="ja";
+    let changed=0;
+    const translateNode=node=>{
+      if(node.nodeType!==3||node.parentElement?.closest?.("[data-i18n]")||!node.parentElement?.closest?.("[data-ui-surface]"))return;
+      const original=node.__swiftUiDefaultText??node.nodeValue;
+      if(node.__swiftUiDefaultText===undefined)node.__swiftUiDefaultText=original;
+      const translated=isJapanese?translateCopy(original.trim()):"";
+      const next=isJapanese&&translated?original.replace(original.trim(),translated):node.__swiftUiDefaultText;
+      if(node.nodeValue!==next){node.nodeValue=next;changed++;}
+    };
+    if(target.nodeType===3)translateNode(target);
+    else if(target.nodeType===1||target.nodeType===9){
+      const walker=document.createTreeWalker(target,4);
+      let node;while((node=walker.nextNode()))translateNode(node);
+    }
+    const elements=[];
+    if(target.nodeType===1)elements.push(target);
+    elements.push(...(target.querySelectorAll?.("*")||[]));
+    for(const element of elements){
+      if(!element.closest?.("[data-ui-surface]")||element.hasAttribute?.("data-i18n-aria-label")||element.hasAttribute?.("data-i18n-placeholder"))continue;
+      for(const attribute of ["aria-label","title","placeholder"]){
+        const property="__swiftUiDefault_"+attribute.replace(/-/g,"_");
+        const original=element[property]??element.getAttribute(attribute);
+        if(original===null||original===undefined)continue;
+        if(element[property]===undefined)element[property]=original;
+        const translated=isJapanese?translateCopy(original):"";
+        const next=isJapanese&&translated?translated:element[property];
+        if(element.getAttribute(attribute)!==next){element.setAttribute(attribute,next);changed++;}
+      }
+    }
+    return changed;
+  };
   function apply(root = document) {
     const language = activeLanguage();
     document.documentElement.lang = language === "ja" ? "ja" : "en";
@@ -394,40 +428,6 @@
       const value = language === "ja" ? t(node.dataset.i18nAriaLabel, fallback) : fallback;
       if (node.getAttribute("aria-label") !== value) { node.setAttribute("aria-label", value); count += 1; }
     });
-    const applyText = target => {
-      if(!target)return 0;
-      const language=activeLanguage(),isJapanese=language==="ja";
-      let changed=0;
-      const translateNode=node=>{
-        if(node.nodeType!==3||node.parentElement?.closest?.("[data-i18n]")||!node.parentElement?.closest?.("[data-ui-surface]"))return;
-        const original=node.__swiftUiDefaultText??node.nodeValue;
-        if(node.__swiftUiDefaultText===undefined)node.__swiftUiDefaultText=original;
-        const translated=isJapanese?translateCopy(original.trim()):"";
-        const next=isJapanese&&translated?original.replace(original.trim(),translated):node.__swiftUiDefaultText;
-        if(node.nodeValue!==next){node.nodeValue=next;changed++;}
-      };
-      if(target.nodeType===3)translateNode(target);
-      else if(target.nodeType===1||target.nodeType===9){
-        const walker=document.createTreeWalker(target,4);
-        let node;while((node=walker.nextNode()))translateNode(node);
-      }
-      const elements=[];
-      if(target.nodeType===1)elements.push(target);
-      elements.push(...(target.querySelectorAll?.("*")||[]));
-      for(const element of elements){
-        if(!element.closest?.("[data-ui-surface]")||element.hasAttribute?.("data-i18n-aria-label")||element.hasAttribute?.("data-i18n-placeholder"))continue;
-        for(const attribute of ["aria-label","title","placeholder"]){
-          const property="__swiftUiDefault_"+attribute.replace(/-/g,"_");
-          const original=element[property]??element.getAttribute(attribute);
-          if(original===null||original===undefined)continue;
-          if(element[property]===undefined)element[property]=original;
-          const translated=isJapanese?translateCopy(original):"";
-          const next=isJapanese&&translated?translated:element[property];
-          if(element.getAttribute(attribute)!==next){element.setAttribute(attribute,next);changed++;}
-        }
-      }
-      return changed;
-    };
     applyText(root);
     return count;
   }
