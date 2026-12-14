@@ -100,7 +100,8 @@
       "katakana",
       "romaji"
     ],
-    "morphology": "explicit dictionary-form and inflection records to be designed"
+    "morphology": "explicit dictionary-form and inflection records to be designed",
+    "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading"
   },
   "provenancePolicy": "No Japanese corpus imported. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
   "notes": [
