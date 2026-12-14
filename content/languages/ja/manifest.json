@@ -101,7 +101,8 @@
       "romaji"
     ],
     "morphology": "explicit dictionary-form and inflection records to be designed",
-    "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading"
+    "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading",
+    "translationProvenance": "required per target language (en, zh, ms); each translation has independent source, licence and attribution metadata"
   },
   "provenancePolicy": "No Japanese corpus imported. Each source entry and each en/zh/ms translation requires separate provenance. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
   "notes": [
