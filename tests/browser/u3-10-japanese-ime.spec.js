@@ -40,7 +40,7 @@ test("Japanese IME composition commits exactly once across Chromium input event 
   });
   expect(japaneseFoundation.source).toBe("ｶﾞ");
   expect(japaneseFoundation.search).toBe("ガ");
-  expect(japaneseFoundation.tokens).toContain("日本語");
+  expect(japaneseFoundation.tokens.map(token => token.segment)).toContain("日本語");
   await page.waitForFunction(() => {
     const batches = Array.from({ length:17 }, (_,index) => window["SWIFT_ENGLISH_U36_BATCH_" + String(index + 1).padStart(2,"0")]);
     return Array.isArray(window.SWIFT_ENGLISH_BASE_DICTIONARY) &&
