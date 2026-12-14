@@ -125,6 +125,95 @@
       "dashboard.flashcardStatus":"統計は最近完了したフラッシュカードゲームに基づいています。"
     })
   });
+  const englishCopy = Object.freeze({
+    "YOUR GAME SPACE":"ゲームスペース",
+    "Games":"ゲーム",
+    "Build vocabulary through focused recall and interactive challenges.":"集中して思い出す練習や対話型チャレンジを通して語彙を増やしましょう。",
+    "Sign in to use Games and save your progress.":"ゲームを利用して進捗を保存するにはサインインしてください。",
+    "This difficulty is not ready for this language pair yet.":"この言語の組み合わせでは、この難易度はまだ利用できません。",
+    "EducationTile is being prepared for this language pair. It will become playable when the question bank is ready.":"この言語の組み合わせに対応するEducationTileを準備しています。問題バンクの準備ができるとプレイできます。",
+    "Loading your Games…":"ゲームを読み込んでいます…",
+    "Available games":"利用できるゲーム",
+    "How to play Flashcards — Aa 文 · 語":"フラッシュカードの遊び方",
+    "How to play EducationTile":"EducationTileの遊び方",
+    "Flashcards":"フラッシュカード",
+    "Practise word, definition, translation and sentence recall using your selected course.":"選択したコースに合わせて、単語・意味・翻訳・文を思い出す練習をしましょう。",
+    "Play Flashcards":"フラッシュカードをプレイ",
+    "Reveal question tiles, build successful rounds and avoid five mistakes. No timer.":"タイルをめくって問題に答え、正解ラウンドを重ねましょう。5回間違えると終了します。制限時間はありません。",
+    "Play EducationTile":"EducationTileをプレイ",
+    "Resume EducationTile":"EducationTileを再開",
+    "Coming soon":"準備中",
+    "Recent Games":"最近のゲーム",
+    "Completed games will appear here.":"完了したゲームがここに表示されます。",
+    "Review":"復習",
+    "Close":"閉じる",
+    "Loading your game":"ゲームを読み込んでいます",
+    "Choose your difficulty":"難易度を選択",
+    "Choose a difficulty":"難易度を選択",
+    "Select a challenge level. Click the difficulty to start.":"チャレンジの難易度を選んでください。難易度を選択すると開始します。",
+    "Beginner":"初級",
+    "Intermediate":"中級",
+    "Advanced":"上級",
+    "Endless":"エンドレス",
+    "10 rounds":"10ラウンド",
+    "15 rounds":"15ラウンド",
+    "20 rounds":"20ラウンド",
+    "Up to 100 rounds":"最大100ラウンド",
+    "Cancel":"キャンセル",
+    "Previous":"前へ",
+    "Next":"次へ",
+    "Review Weak Memory":"苦手項目を復習",
+    "Word Recall":"単語を思い出す",
+    "Definition Recall":"意味を思い出す",
+    "Translation Recall":"翻訳を思い出す",
+    "Mixed Recall":"ミックス復習",
+    "Sentence Recall":"文を完成させる",
+    "Choose one correct answer from four options.":"4つの選択肢から正しい答えを1つ選びます。",
+    "decide whether a statement is true or false.":"文が正しいか間違っているかを判断します。",
+    "type the complete word, including the letters already shown in the prompt.":"問題文に表示されている文字も含めて、単語をすべて入力します。",
+    "complete a sentence with the missing word.":"空欄に入る単語を選んで文を完成させます。",
+    "Correct!":"正解！",
+    "Not quite.":"もう少し！",
+    "Great work. Your tile is secured.":"よくできました。タイルを確保しました。",
+    "This tile is locked for the rest of the game.":"このタイルはゲーム終了までロックされます。",
+    "Correct answer":"正解",
+    "Explanation":"解説",
+    "Take a moment to review your answer before continuing.":"続ける前に、回答を確認しましょう。",
+    "MULTIPLE CHOICE":"選択問題",
+    "TRUE OR FALSE":"正誤問題",
+    "COMPLETE THE WORD":"単語を完成させる",
+    "SENTENCE BLANK":"文の空欄",
+    "Submit answer":"回答を送信",
+    "Enter the complete word":"単語をすべて入力してください",
+    "Type the complete word":"単語をすべて入力",
+    "Enter the missing word":"空欄の単語を入力",
+    "Abandon this game?":"ゲームを中断しますか？",
+    "Your current board progress will be lost. This will not use a Games allowance.":"現在のボードの進捗は失われます。ゲームの利用回数は消費されません。",
+    "Keep playing":"プレイを続ける",
+    "Abandon game":"ゲームを中断",
+    "Loading your Flashcards…":"フラッシュカードを読み込んでいます…",
+    "Choose a recall mode and a 60- or 120-second challenge. Memory and answer windows adapt to your difficulty, with a consistent two-second transition between rounds.":"復習モードと60秒または120秒のチャレンジを選択します。記憶時間と回答時間は難易度に応じて変わり、ラウンド間の切り替え時間は常に2秒です。",
+    "Weak Memory":"苦手な記憶項目",
+    "Games completed":"完了したゲーム",
+    "Cards reviewed":"確認したカード",
+    "Recall accuracy":"想起正答率",
+    "Loading weak-memory summary…":"苦手項目のサマリーを読み込んでいます…",
+    "No completed sessions match these filters.":"選択した条件に一致する完了済みセッションはありません。",
+    "Statistics are temporarily unavailable. Please try again later.":"統計を一時的に利用できません。しばらくしてからもう一度お試しください。"
+  });
+  function translateCopy(value) {
+    const source=String(value??"");
+    if(englishCopy[source])return englishCopy[source];
+    let match=source.match(/^Preparing your (.+) session\\. Please wait…$/);
+    if(match)return match[1]+"のセッションを準備しています。しばらくお待ちください…";
+    match=source.match(/^Daily Games: (\\d+) \\/ (\\d+) · (\\d+) remaining$/);
+    if(match)return "本日のゲーム："+match[1]+" / "+match[2]+" · 残り"+match[3];
+    match=source.match(/^Showing (\\d+)–(\\d+) of (\\d+)$/);
+    if(match)return match[3]+"件中"+match[1]+"–"+match[2]+"件を表示";
+    match=source.match(/^Question (\\d+) of (\\d+)$/);
+    if(match)return "全"+match[2]+"問中"+match[1]+"問目";
+    return "";
+  }
   const activeLanguage = () => String(window.SWIFT_ACTIVE_TRANSLATION || "en").toLowerCase();
   const t = (key, fallback = key, vars = {}) => {
     const language = activeLanguage();
@@ -159,16 +248,50 @@
       const value = language === "ja" ? t(node.dataset.i18nAriaLabel, fallback) : fallback;
       if (node.getAttribute("aria-label") !== value) { node.setAttribute("aria-label", value); count += 1; }
     });
+    const applyText = target => {
+      if(!target)return 0;
+      const language=activeLanguage(),isJapanese=language==="ja";
+      let changed=0;
+      const translateNode=node=>{
+        if(node.nodeType!==3)return;
+        const original=node.__swiftUiDefaultText??node.nodeValue;
+        if(node.__swiftUiDefaultText===undefined)node.__swiftUiDefaultText=original;
+        const translated=isJapanese?translateCopy(original.trim()):"";
+        const next=isJapanese&&translated?original.replace(original.trim(),translated):node.__swiftUiDefaultText;
+        if(node.nodeValue!==next){node.nodeValue=next;changed++;}
+      };
+      if(target.nodeType===3)translateNode(target);
+      else if(target.nodeType===1||target.nodeType===9){
+        const walker=document.createTreeWalker(target,4);
+        let node;while((node=walker.nextNode()))translateNode(node);
+      }
+      const elements=[];
+      if(target.nodeType===1)elements.push(target);
+      elements.push(...(target.querySelectorAll?.("*")||[]));
+      for(const element of elements){
+        for(const attribute of ["aria-label","title","placeholder"]){
+          const property="__swiftUiDefault_"+attribute.replace(/-/g,"_");
+          const original=element[property]??element.getAttribute(attribute);
+          if(original===null||original===undefined)continue;
+          if(element[property]===undefined)element[property]=original;
+          const translated=isJapanese?translateCopy(original):"";
+          const next=isJapanese&&translated?translated:element[property];
+          if(element.getAttribute(attribute)!==next){element.setAttribute(attribute,next);changed++;}
+        }
+      }
+      return changed;
+    };
+    applyText(root);
     return count;
   }
-  window.SwiftUILocalization = Object.freeze({ t, apply, get language(){ return activeLanguage(); }, supportedLanguages:Object.freeze(["ja"]) });
+  window.SwiftUILocalization = Object.freeze({ t, apply, applyText, translateCopy, get language(){ return activeLanguage(); }, supportedLanguages:Object.freeze(["ja"]) });
   window.addEventListener("swiftdictionary:translation-changed", () => apply());
   const observe = () => {
     apply();
     if (document.body && typeof MutationObserver !== "undefined") {
       const observer = new MutationObserver(records => {
         for (const record of records) {
-          for (const node of record.addedNodes) if (node.nodeType === 1) apply(node);
+          for (const node of record.addedNodes) if (node.nodeType === 1 || node.nodeType === 3) { apply(node.nodeType === 3 ? node.parentElement : node); applyText(node); }
         }
       });
       observer.observe(document.body,{childList:true,subtree:true});
