@@ -1809,7 +1809,7 @@ Lessons and Quiz use one text anchor and size. */
         : null;
       const selector=document.getElementById("translationSelect");
       const requestedLanguage=nextLanguage || selector.value || "en";
-      translationLanguage=requestedLanguage;
+      translationLanguage=requestedLanguage==="ms" && course==="ms" ? "en" : requestedLanguage;
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
