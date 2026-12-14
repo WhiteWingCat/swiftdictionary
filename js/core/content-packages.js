@@ -45,7 +45,12 @@
         conjugationClass:entry.conjugationClass || null,
         jlpt:entry.jlpt ? {...entry.jlpt} : null,
         forms:Array.isArray(entry.forms) ? entry.forms.map(form => ({...form})) : [],
-        examples:Array.isArray(entry.examples) ? entry.examples.map(example => ({...example})) : []
+        examples:Array.isArray(entry.examples) ? entry.examples.map(example => ({...example})) : [],
+        provenance:entry.provenance ? {...entry.provenance} : null,
+        translationProvenance:Object.fromEntries(
+          Object.entries(entry.translationProvenance || {}).map(([target, provenance]) => [target,{...provenance}])
+        ),
+        humanReviewStatus:entry.humanReviewStatus || null
       } : {}),
       senses, categories:Array.isArray(entry.categories) ? entry.categories : [],
       searchForms:Array.isArray(entry.searchForms) ? entry.searchForms.slice() : [],
