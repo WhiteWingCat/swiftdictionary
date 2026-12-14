@@ -34,7 +34,7 @@
       mistakes:["誤：He work here. 正：He works here.","誤：She usually drinks tea usually in the evening. 正：She usually drinks tea in the evening.","does の後は動詞の原形を使います：Does he work?（Does he works? ではありません）"],
       practices:[
         {q:"正しい文を選びましょう。",options:["She play tennis on Sundays.","She plays tennis on Sundays.","She playing tennis on Sundays."],answer:1},
-        {q:"My brother ___ to work by train every day.",options:["travel","travels","is travel"],answer:1},
+        {q:"弟は毎日、電車で仕事に行きます。空欄に入る動詞の形を選びましょう。 My brother ___ to work by train every day.",options:["travel","travels","is travel"],answer:1},
         {q:"一般的な事実を表す文はどれですか？",options:["Water boiled at 100°C at sea level.","Water boils at 100°C at sea level.","Water is boil at 100°C at sea level."],answer:1},
         {q:"正しい否定文を選びましょう。",options:["They doesn't like coffee.","They don't like coffee.","They not like coffee."],answer:1},
         {q:"usually の自然な位置を選びましょう。",options:["She drinks usually tea.","She usually drinks tea.","Usually she drinks usually tea."],answer:1}
