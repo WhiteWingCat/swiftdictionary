@@ -227,7 +227,12 @@ Owner-approved roadmap milestone. Detailed scope, entitlements, pricing, payment
 - Performance targets must follow measured baselines; do not claim gains from source-size estimates alone.
 - Preserve existing courses, account isolation, saved words, progress, allowances, active sessions and PWA public-only cache boundaries.
 - No Staging/Production writes or migrations, preview, Production merge or deployment without the applicable explicit owner approval. No paid recurring service or new personal-data collection/retention without approval.
-- Implementation, tests, performance measurements, migrations, preview, merge and deployment remain **Not started / Not performed** at this planning checkpoint.
+- Implementation authorization was subsequently given on 2026-12-14. The first implementation checkpoint is recorded in [U3.10 implementation kickoff](conversation-archive/2026-12-14-u3-10-implementation-kickoff.md).
+- A single cumulative application branch, `u3.10-japanese-preparation-performance`, was created from main head `626328436fb761da271a4dce11d0f78a7bd4840d`; latest checkpoint head: `f1dc844f78c904e40eed0416d9f6e46eca22ca9d`. No phase branches.
+- Phase 1 repository and read-only Supabase dependency audit is underway. It confirms that language registration is generic but selectors, adapters, content loaders/packages and several database constraints/functions remain hard-coded to `en`, `zh`, `ms`. Japanese must remain inactive and hidden.
+- A Windows Edge/Chrome cold/warm baseline collector and manual workflow were added. Initial Actions run [#49243921358](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49243921358) was cancelled during checkout after an immediate follow-up commit; no measurements or tests were produced. Installed-PWA measurement is still separate and uncollected.
+- Production and Staging Supabase were inspected read-only and are healthy. Staging's `public.languages` table is older/different from Production (only `code` and `is_active`, versus Production's additional `name` and `native_name`), so schema reconciliation is required before any future Staging migration.
+- No Japanese runtime/content implementation, test run, Supabase write/migration, Staging preview, Production merge or deployment has been performed. These remain pending their respective work and approval gates.
 
 ### U4.0 — Japanese Expansion
 
