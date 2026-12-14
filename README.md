@@ -13,6 +13,7 @@
 - Kept private account data, authentication, Supabase traffic and learning progress outside the service-worker cache.
 
 ### Fixed
+- Fixed Chinese and Malay Daily Learning so each course schedules Discovery activities from its own approved content pool instead of requiring the English course's larger pool.
 - Closed a service-worker installation-state race so update notices are not missed when a worker reaches its installed state before the listener is attached.
 - Removed duplicate forced service-worker update polling on every page load.
 - Added baseline response security headers and regression checks for the production build's required Supabase configuration.
