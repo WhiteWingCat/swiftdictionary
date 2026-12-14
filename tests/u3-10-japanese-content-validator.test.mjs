@@ -73,6 +73,13 @@ test("human review is recorded only as post-release follow-up and never required
  assert.ok(result.errors.some(error=>error.includes("not a pre-release gate")));
 });
 
+test("Japanese sense identifiers must be unique across the whole package",()=>{
+ const entries=clone();
+ entries[1].senses[0].id=entries[0].senses[0].id;
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("senses[0].id is duplicated")));
+});
+
 test("Japanese entry identifiers must be unique",()=>{
  const entries=clone();
  entries[1].id=entries[0].id;
