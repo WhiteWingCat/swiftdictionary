@@ -25,6 +25,13 @@ test("Japanese source text must be NFC while kana readings remain searchable",()
  assert.ok(result.errors.some(error=>error.includes("word must be stored in NFC")));
 });
 
+test("furigana segments must align exactly with the headword and full reading",()=>{
+ const entries=clone();
+ entries[0].furigana[0].reading="し";
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("furigana readings must concatenate")));
+});
+
 test("JLPT bands are estimated N5-N1 classifications with rationale",()=>{
  const entries=clone();
  entries[0].jlpt.band="N6";
