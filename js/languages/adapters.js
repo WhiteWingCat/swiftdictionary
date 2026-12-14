@@ -69,7 +69,7 @@
     searchFields(entry) {
       return [...new Set([
         entry?.word, entry?.reading, entry?.kana, entry?.hiragana,
-        entry?.katakana, entry?.romaji,
+        entry?.katakana, entry?.pronunciation, entry?.romaji,
         ...(Array.isArray(entry?.searchAliases) ? entry.searchAliases : [])
       ].filter(value => typeof value === "string" && value.trim()))];
     },
