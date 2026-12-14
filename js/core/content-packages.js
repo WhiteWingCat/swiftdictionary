@@ -39,13 +39,13 @@
         system:entry.pronunciationSystem || (code === "zh" ? "pinyin" : code === "en" ? "ipa" : code === "ja" ? "kana-reading" : "unspecified"),
         value:code === "ja" ? entry.reading || entry.pronunciation || entry.phonetic || "" : entry.pronunciation || entry.phonetic || ""
       },
+      examples:Array.isArray(entry.examples) ? entry.examples.map(example => example && typeof example === "object" ? {...example} : example) : [],
       ...(code === "ja" ? {
         reading:entry.reading || "",
         furigana:Array.isArray(entry.furigana) ? entry.furigana.map(segment => ({...segment})) : [],
         conjugationClass:entry.conjugationClass || null,
         jlpt:entry.jlpt ? {...entry.jlpt} : null,
         forms:Array.isArray(entry.forms) ? entry.forms.map(form => ({...form})) : [],
-        examples:Array.isArray(entry.examples) ? entry.examples.map(example => ({...example})) : [],
         humanReviewStatus:entry.humanReviewStatus || null
       } : {}),
       senses, categories:Array.isArray(entry.categories) ? entry.categories : [],
@@ -97,7 +97,12 @@
             content:{headword:translatedHeadword}
           });
         }
-        for (const example of entry.examples || []) {
+        const examples = [
+          ...(entry.examples || []),
+          ...(entry.senses || []).flatMap(sense => Array.isArray(sense.examples) ? sense.examples : [])
+        ];
+        for (const example of examples) {
+          if (!example || typeof example !== "object" || Array.isArray(example)) continue;
           const translatedSentence = example?.translations?.[targetLanguageCode];
           if (!translatedSentence) continue;
           const japanesePair = sourceLanguageCode === "ja" || targetLanguageCode === "ja";
