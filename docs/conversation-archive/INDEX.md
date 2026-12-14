@@ -216,5 +216,6 @@ Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retai
 
 ## 2026-12-14
 
+- [U3.10 implementation kickoff and baseline audit](2026-12-14-u3-10-implementation-kickoff.md) — establishes the cumulative application branch, maps the current three-language frontend/backend dependencies, records Production/Staging schema drift, and adds Windows Edge/Chrome performance instrumentation (initial run cancelled before measurement).
 - [U3.10 finalized plan](2026-12-14-u3-10-finalized-plan.md) — finalizes the six-phase U3.10 scope, acceptance criteria, Japanese/JLPT and cross-language requirements, AI-led development QA, post-release-only expert feedback, performance baselines and approval gates.
 - [U3.10 planning kickoff](2026-12-14-u3-10-japanese-preparation-planning.md) — preserves the initial read-only repository/database audit, Japanese research findings and owner decision history.
