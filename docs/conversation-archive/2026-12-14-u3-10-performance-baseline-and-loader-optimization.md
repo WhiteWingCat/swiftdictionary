@@ -121,3 +121,22 @@ Production measurement [#49253802396](https://github.com/WhiteWingCat/swiftdicti
 The Chrome cold sample included a 1,683 ms long task with no script URL attribution and a long-animation-frame entry whose script attribution was empty. Edge did not show a comparable task. This reinforces the need for a separate CPU-profile diagnostic before attributing the Chrome delay to a specific application script. The largest decoded resources remained the English base Dictionary (768 KB), English expansion (489 KB), U3.6 tranche 10 (267 KB) and Supabase JS (223 KB). Warm reloads were substantially faster in both browsers.
 
 The large cold Chrome/Edge difference is a hosted-runner result, not a claim about the owner's physical PC. This baseline is **not** an installed-PWA measurement. The installed-app path needs its own valid test and must not be inferred from these normal-browser figures.
+
+
+## Schema-v2 anonymous Production baseline
+
+Windows Production run [#49253802396](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49253802396) completed successfully. Artifact: `u3-10-windows-production-baseline` (artifact ID `16733614116`). It visited the public Production hostname without signing in or using account data.
+
+| Browser | Search control ready | Full Dictionary ready | Search input-to-paint | Cold long-task total |
+|---|---:|---:|---:|---:|
+| Chrome | 4,802 ms | 5,796 ms | 180 ms | 1,800 ms |
+| Edge | 776 ms | 1,580 ms | 80.6 ms | 50 ms |
+
+- Cold resource totals were 44–45 resources, 40 JavaScript resources, 2 stylesheets, about 556 KB transferred and 3.20 MB decoded. Chrome's cold CLS was 0.0119.
+- Largest decoded assets were the English base Dictionary (768 KB / 159 KB transferred), English expansion (489 KB / 113 KB transferred), U3.6 tranche 10 (267 KB / 21 KB transferred), and Supabase JS (223 KB / 49 KB transferred).
+- Chrome resource timings show the Dictionary base request beginning around 4,645 ms, English expansion around 4,770 ms, tranche 10 around 5,335 ms and tranche 17 around 5,589 ms. This confirms the current Production main branch still has the sequential asset-insertion waterfall that U3.10 is addressing.
+- Chrome's Supabase JS resource started around 2,865 ms and completed around 2,967 ms. A long task began around 2,930 ms and lasted about 1,683 ms; Long Animation Frame script attribution was empty, so its exact source cannot be assigned from this run.
+- Warm full-Dictionary readiness medians were 256 ms in Chrome and 346 ms in Edge. The warm runs transferred only about 909 bytes of resource metadata/cache traffic; decoded resources remained around 3.20 MB.
+- The single cold sample per browser shows substantial browser/runner variance. These figures are a reproducible baseline snapshot, not an estimate of the owner's physical PC performance.
+
+The Production baseline is separate from the local main-vs-U3.10 A/B. Production remains on main and has not received the U3.10 optimization.
