@@ -21,6 +21,7 @@ LESSONS_STYLE_BUILD='lessons-ui.css?v=3.4.0-p27'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p87"></script>'
 CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=3.7.0-p1"></script>'
 RELEASE_NOTES_SCRIPT='release-notes.js?v=3.9.0-r1'
+DAILY_LEARNING_SCRIPT='daily-learning.js?v=3.6.0-p21'
 failed=0
 check_file() {
   if [[ ! -f "$ROOT/$1" ]]; then
@@ -47,6 +48,8 @@ check_file "js/core/feature-loader.js"
 check_contains "index.html" "$FEATURE_LOADER_TAG"
 check_contains "index.html" "$CONTENT_LOADER_TAG"
 check_contains "index.html" "$RELEASE_NOTES_SCRIPT"
+check_contains "build.sh" "$DAILY_LEARNING_SCRIPT"
+check_absent "build.sh" "daily-learning.js?v=3.6.0-p20"
 check_contains "js/core/feature-loader.js" "$COLLECTION_SCRIPT"
 check_contains "js/core/feature-loader.js" "$FLASHCARDS_SCRIPT"
 check_contains "js/core/feature-loader.js" "$GAMES_SCRIPT"
@@ -147,6 +150,7 @@ env CF_PAGES=1 CF_PAGES_BRANCH=feature/test \
   SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_preview_test bash build-test.sh >/dev/null
 grep -q 'ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
 grep -q 'sb_publishable_preview_test' supabase-config.js
+grep -Fq "$DAILY_LEARNING_SCRIPT" js/core/feature-loader.js
 if grep -q '<script[^>]*src="lesson-typing-practice\.js' index.html || grep -q '<script[^>]*src="permanent-lesson-confirmation\.js' index.html || grep -q '<script[^>]*src="lessons\.js' index.html || grep -q '<script[^>]*src="lesson-topic-highlights\.js' index.html; then
   echo "ERROR: preview build reintroduced an eager Lessons runtime" >&2
   exit 1
@@ -224,6 +228,7 @@ env CF_PAGES=1 CF_PAGES_BRANCH=main \
   SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_production_test bash build-test.sh >/dev/null
 grep -q 'pzymiesazmpyvnfvsbsc.supabase.co' supabase-config.js
 grep -q 'sb_publishable_production_test' supabase-config.js
+grep -Fq "$DAILY_LEARNING_SCRIPT" js/core/feature-loader.js
 if grep -q 'mock-testing.js' index.html; then
   echo "ERROR: production HTML still loads the local mock adapter" >&2
   exit 1
