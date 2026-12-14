@@ -93,6 +93,13 @@ test("Japanese legacy headwords receive collision-safe Unicode IDs and directed 
    forms:[{surface:"食べます",reading:"たべます",formType:"polite"}],
    examples:[{sentence:"りんごを食べます。",reading:"りんごをたべます。",translations:{en:"I eat an apple.",zh:"我吃苹果。",ms:"Saya makan epal."}}],
    headwordTranslations:{en:"to eat",zh:"吃",ms:"makan"},
+   provenance:{sourceType:"owner-authored",sourceName:"Owner source",license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"},
+   translationProvenance:{
+    en:{sourceType:"model-assisted",sourceName:"Model output",modelName:"GPT",modelVersion:"test",generatedAt:"2026-12-14",license:"verified-output",licenseStatus:"verified"},
+    zh:{sourceType:"owner-authored",sourceName:"Owner translation",license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"},
+    ms:{sourceType:"owner-authored",sourceName:"Owner translation",license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"}
+   },
+   humanReviewStatus:"post-release-pending",
    senses:[{definition:"To eat.",translations:{en:"To eat.",zh:"吃",ms:"Makan."}}]
   }]}}
  });
@@ -109,6 +116,10 @@ test("Japanese legacy headwords receive collision-safe Unicode IDs and directed 
  assert.equal(entry.forms[0].surface,"食べます");
  assert.equal(entry.examples[0].translations.ms,"Saya makan epal.");
  assert.equal(entry.jlpt.band,"N5");
+ assert.equal(entry.provenance.sourceName,"Owner source");
+ assert.equal(entry.translationProvenance.en.modelName,"GPT");
+ assert.equal(entry.translationProvenance.ms.sourceType,"owner-authored");
+ assert.equal(entry.humanReviewStatus,"post-release-pending");
  assert.deepEqual(
   [...new Set(p.dictionary.translations.map(record=>record.targetLanguageCode))].sort(),
   ["en","ms","zh"]
