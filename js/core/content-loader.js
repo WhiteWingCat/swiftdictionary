@@ -196,12 +196,15 @@
       ])
     }),
     "en|ja": Object.freeze({
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja1"]),
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja1"])
     }),
     "zh|ja": Object.freeze({
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja1"]),
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja1"])
     }),
     "ms|ja": Object.freeze({
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja1"]),
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja1"])
     }),
     "zh|ms": Object.freeze({
@@ -310,6 +313,11 @@
         window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE ||= {};
         window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE[code] =
           window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(entries, code) || { complete:false };
+      }
+      if (translationCode === "ja") {
+        window.SWIFT_DICTIONARY_JAPANESE_TARGET_COVERAGE ||= {};
+        window.SWIFT_DICTIONARY_JAPANESE_TARGET_COVERAGE[code] =
+          window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.applyJapanese(entries, code) || { complete:false };
       }
       content.dictionary = { entries };
     } else if (feature === "lessons") {
