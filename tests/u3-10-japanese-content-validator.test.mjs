@@ -43,6 +43,13 @@ test("verbs and adjectives require an explicit conjugation class",()=>{
  assert.ok(result.errors.some(error=>error.includes("conjugationClass is required")));
 });
 
+test("adjective conjugation class must match its part of speech",()=>{
+ const entries=clone();
+ entries[1].conjugationClass="godan";
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("na-adjective for na-adjectives")));
+});
+
 test("unverified third-party or model-assisted material cannot enter a content package",()=>{
  const entries=clone();
  entries[0].provenance={
