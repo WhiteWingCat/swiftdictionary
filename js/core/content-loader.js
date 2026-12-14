@@ -265,16 +265,15 @@
     return Array.isArray(window.SWIFT_MALAY_DICTIONARY) ? window.SWIFT_MALAY_DICTIONARY : [];
   }
 
+  const lessonTranslationSourcesByPair = Object.freeze({
+    "en|zh": () => window.SWIFT_ENGLISH_LESSON_TRANSLATIONS,
+    "en|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.en,
+    "zh|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.zh
+  });
+
   function lessonTranslations(code, translationCode) {
-    if (code === translationCode) return {};
-    if (code === "en" && translationCode === "zh") {
-      return window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
-    }
-    if ((code === "en" || code === "zh") && translationCode === "ms") {
-      return window.SWIFT_LESSON_TRANSLATIONS_MS?.[code] || {};
-    }
-    // Chinese and Malay lesson records carry their own embedded en/zh fields.
-    return {};
+    const source = lessonTranslationSourcesByPair[code + "|" + translationCode];
+    return source ? source() || {} : {};
   }
 
   function mergePackage(code, feature, translationCode) {
