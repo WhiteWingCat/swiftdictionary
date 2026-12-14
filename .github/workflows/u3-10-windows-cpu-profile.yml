@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   profile:
-    name: Anonymous Production Chrome and Edge CPU profile
+    name: Anonymous Production Google Chrome stable and Edge CPU profile
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -34,7 +34,7 @@ jobs:
         shell: pwsh
         run: |
           npm install --no-save playwright@1.56.1
-          npx playwright install chromium msedge
+          npx playwright install chrome msedge
 
       - name: Record Windows and browser versions
         shell: pwsh
