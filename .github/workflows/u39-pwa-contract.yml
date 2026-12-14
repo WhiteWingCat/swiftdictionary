@@ -72,19 +72,7 @@ jobs:
         run: node --test tests/pwa-contract.test.mjs
       - name: Validate U3.9 release notes and cache version
         run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const notes = JSON.parse(fs.readFileSync('data/release-notes.json', 'utf8'));
-          const loader = fs.readFileSync('release-notes.js', 'utf8');
-          const readme = fs.readFileSync('README.md', 'utf8');
-          if (notes.currentVersion !== '3.9.0') throw new Error('What's New version must be 3.9.0');
-          for (const section of ['added', 'changed', 'fixed', 'removed']) {
-            if (!Array.isArray(notes.sections?.[section])) throw new Error('Missing release section: ' + section);
-          }
-          if (!loader.includes('data/release-notes.json?v=3.9.0')) throw new Error('Release notes cache key is stale');
-          if (!readme.startsWith('# SwiftDictionary — Update 3.9.0 Release')) throw new Error('README release section is missing or not current');
-          console.log('README and in-app What's New are aligned to Update 3.9.0.');
-          NODE
+          node -e 'const fs=require("node:fs"); const n=JSON.parse(fs.readFileSync("data/release-notes.json","utf8")); const l=fs.readFileSync("release-notes.js","utf8"); const r=fs.readFileSync("README.md","utf8"); if(n.currentVersion!=="3.9.0") throw Error("What's New version must be 3.9.0"); for(const s of ["added","changed","fixed","removed"]) if(!Array.isArray(n.sections?.[s])) throw Error("Missing release section: "+s); if(!l.includes("data/release-notes.json?v=3.9.0")) throw Error("Release notes cache key is stale"); if(!r.startsWith("# SwiftDictionary — Update 3.9.0 Release")) throw Error("README release section is missing or not current"); console.log("README and in-app What's New are aligned to Update 3.9.0.");'
       - name: Smoke-test the Cloudflare Pages preview artifact
         shell: bash
         run: |
