@@ -46,18 +46,19 @@
         jlpt:entry.jlpt ? {...entry.jlpt} : null,
         forms:Array.isArray(entry.forms) ? entry.forms.map(form => ({...form})) : [],
         examples:Array.isArray(entry.examples) ? entry.examples.map(example => ({...example})) : [],
-        provenance:entry.provenance ? {...entry.provenance} : null,
-        translationProvenance:Object.fromEntries(
-          Object.entries(entry.translationProvenance || {}).map(([target, provenance]) => [target,{...provenance}])
-        ),
         humanReviewStatus:entry.humanReviewStatus || null
       } : {}),
       senses, categories:Array.isArray(entry.categories) ? entry.categories : [],
       searchForms:Array.isArray(entry.searchForms) ? entry.searchForms.slice() : [],
       headwordTranslations:{...(entry.headwordTranslations || {}), ...(entry.headwordMs ? {ms:entry.headwordMs} : {})},
       headwordTranslationStatus:entry.headwordTranslationStatus || entry.translationStatus || null,
-      translationProvenance:entry.translationProvenance || null,
-      morphology:entry.morphology || null, provenance:entry.provenance || null,
+      translationProvenance:entry.translationProvenance && typeof entry.translationProvenance === "object" && !Array.isArray(entry.translationProvenance)
+        ? Object.fromEntries(Object.entries(entry.translationProvenance).map(([target, provenance]) => [
+            target, provenance && typeof provenance === "object" ? {...provenance} : provenance
+          ]))
+        : entry.translationProvenance || null,
+      morphology:entry.morphology || null,
+      provenance:entry.provenance && typeof entry.provenance === "object" ? {...entry.provenance} : entry.provenance || null,
       editorialStatus:entry.provenance?.editorialStatus || "legacy-unverified",
       legacySource:entry
     };
