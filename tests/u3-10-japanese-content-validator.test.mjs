@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { validateJapaneseEntries } from "../scripts/japanese/validate-japanese-content.mjs";
+
+const fixture=JSON.parse(fs.readFileSync("tests/fixtures/japanese-content-valid.json","utf8"));
+const clone=()=>structuredClone(fixture.entries);
+
+test("Japanese content fixture satisfies the preparation contract",()=>{
+ const result=validateJapaneseEntries(fixture.entries);
+ assert.deepEqual(result,{valid:true,entriesChecked:2,errors:[]});
+});
+
+test("Japanese senses and examples require English, Chinese and Malay translations",()=>{
+ const entries=clone();
+ delete entries[0].senses[0].translations.ms;
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("senses[0].translations.ms")));
+});
+
+test("Japanese source text must be NFC while kana readings remain searchable",()=>{
+ const entries=clone();
+ entries[0].word="か"+String.fromCharCode(0x3099);
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("word must be stored in NFC")));
+});
+
+test("JLPT bands are estimated N5-N1 classifications with rationale",()=>{
+ const entries=clone();
+ entries[0].jlpt.band="N6";
+ entries[0].jlpt.classification="official";
+ entries[0].jlpt.rationale="TODO";
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("jlpt.band")));
+ assert.ok(result.errors.some(error=>error.includes("classification must be estimated")));
+ assert.ok(result.errors.some(error=>error.includes("jlpt.rationale")));
+});
+
+test("verbs and adjectives require an explicit conjugation class",()=>{
+ const entries=clone();
+ delete entries[0].conjugationClass;
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("conjugationClass is required")));
+});
+
+test("unverified third-party or model-assisted material cannot enter a content package",()=>{
+ const entries=clone();
+ entries[0].provenance={
+  sourceType:"third-party",
+  sourceName:"Unverified corpus",
+  sourceUrl:"https://example.invalid/source",
+  license:"CC BY-SA",
+  licenseStatus:"pending_verification",
+  attribution:"Required source attribution"
+ };
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("licenseStatus must be verified")));
+});
+
+test("human review is recorded only as post-release follow-up and never required",()=>{
+ const entries=clone();
+ delete entries[0].humanReviewStatus;
+ assert.equal(validateJapaneseEntries(entries).valid,true);
+ entries[0].humanReviewStatus="pre-release-required";
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("not a pre-release gate")));
+});
+
+test("Japanese entry identifiers must be unique",()=>{
+ const entries=clone();
+ entries[1].id=entries[0].id;
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("duplicates")));
+});
