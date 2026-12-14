@@ -137,6 +137,13 @@
     for (const src of sources || []) await loadScript(src);
   }
 
+  async function loadConcurrent(sources) {
+    // loadScript marks dynamic scripts async=false before insertion, so the
+    // browser may fetch this independent group concurrently while preserving
+    // the requested execution order.
+    await Promise.all((sources || []).map(src => loadScript(src)));
+  }
+
   function translationAssets(code, feature, translationCode) {
     if (translationCode !== "ms" || code === "ms") return [];
     if (feature === "dictionary") {
@@ -332,6 +339,10 @@
       if (feature === "lessons" && code === "en") {
         await loadSequential(assets.lessons.en.slice(0,1));
         await loadSequential([...assets.lessons.en.slice(1), ...typingAssets, ...translationAssets(code, feature, translationCode)]);
+      } else if (feature === "dictionary" && code === "en") {
+        const sources = assetsFor(code, feature, translationCode);
+        await loadSequential(sources.slice(0,1));
+        await loadConcurrent(sources.slice(1));
       } else {
         await loadSequential(assetsFor(code, feature, translationCode));
       }
