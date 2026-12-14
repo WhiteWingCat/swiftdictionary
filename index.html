@@ -838,7 +838,7 @@ Lessons and Quiz use one text anchor and size. */
       </div>
     </article>
   </div>
-<div id="accountDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><article class="modal" style="padding:24px;max-width:520px;min-width:min(440px,100%);height:auto;max-height:90dvh;border-radius:18px;margin:auto;transform:none;animation:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="accountTitle" data-i18n="account.title">Your SwiftDictionary account</h2><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog" data-i18n-aria-label="account.close">×</button></div><p data-i18n="account.description">Sign in with Google to keep saved words and learning activity linked to your account across devices.</p><button id="googleSignIn" class="primary-button" type="button" data-i18n="account.continueGoogle">Continue with Google</button> <button id="signOutButton" class="secondary-button" type="button" hidden data-i18n="account.signOut">Sign out</button><p id="accountStatus" class="account-status" aria-live="polite" data-i18n="account.setupStatus">Account sync needs setup by the site owner. Local saved words still work on this device.</p><p class="tip" data-i18n="account.setupTip">Your account feature uses Supabase authentication. Follow the README setup steps before enabling it publicly.</p></article></div>
+<div id="accountDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><article class="modal" style="padding:24px;max-width:520px;min-width:min(440px,100%);height:auto;max-height:90dvh;border-radius:18px;margin:auto;transform:none;animation:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="accountTitle" data-i18n="account.title">Your SwiftDictionary account</h2><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog" data-i18n-aria-label="account.close">×</button></div><p data-i18n="account.description">Sign in with Google to keep saved words and learning activity linked to your account across devices.</p><button id="googleSignIn" class="primary-button" type="button" data-i18n="account.continueGoogle">Continue with Google</button> <button id="signOutButton" class="secondary-button" type="button" hidden data-i18n="account.signOut">Sign out</button><p id="accountStatus" class="account-status" aria-live="polite">Account sync needs setup by the site owner. Local saved words still work on this device.</p><p class="tip" data-i18n="account.setupTip">Your account feature uses Supabase authentication. Follow the README setup steps before enabling it publicly.</p></article></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <div id="learningIntroBackdrop" class="learning-intro-backdrop" hidden>
     <section class="learning-intro-dialog" role="dialog" aria-modal="true" aria-labelledby="learningIntroTitle">
@@ -2539,18 +2539,21 @@ Lessons and Quiz use one text anchor and size. */
     // Keep the short debounce only for subsequent user-initiated navigation.
     let hasActivatedInitialPage = false;
     function pageLoadingCopy(page) {
-      const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
+      const language = ["zh","ms","ja"].includes(translationLanguage) ? translationLanguage : "en";
       const pageNames = {
         en: { dictionary:"Dictionary", lessons:"Lessons", lessonDetail:"Lesson", quiz:"Quiz", flashcards:"Games", profile:"Dashboard", preferences:"Preferences" },
         zh: { dictionary:"词典", lessons:"课程", lessonDetail:"课程", quiz:"测验", flashcards:"游戏", profile:"个人中心", preferences:"偏好设置" },
-        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Permainan", profile:"Papan pemuka", preferences:"Tetapan" }
+        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Permainan", profile:"Papan pemuka", preferences:"Tetapan" },
+        ja: { dictionary:"辞書", lessons:"レッスン", lessonDetail:"レッスン", quiz:"クイズ", flashcards:"ゲーム", profile:"ダッシュボード", preferences:"設定" }
       };
-      const name = pageNames[language][page] || (language === "zh" ? "内容" : language === "ms" ? "kandungan" : "content");
+      const name = pageNames[language][page] || (language === "zh" ? "内容" : language === "ms" ? "kandungan" : language === "ja" ? "コンテンツ" : "content");
       return language === "zh"
         ? { title:"正在加载" + name + "…", message:"请稍候，正在准备所需内容。" }
         : language === "ms"
           ? { title:"Memuatkan " + name + "…", message:"Sila tunggu sementara kandungan disediakan." }
-          : { title:"Loading " + name + "…", message:"Please wait while the required content is prepared." };
+          : language === "ja"
+            ? { title:name + "を読み込んでいます…", message:"必要なコンテンツを準備しています。しばらくお待ちください。" }
+            : { title:"Loading " + name + "…", message:"Please wait while the required content is prepared." };
     }
     function hidePageLoading(token = pageLoadingState) {
       if (!token || pageLoadingState !== token) return;
