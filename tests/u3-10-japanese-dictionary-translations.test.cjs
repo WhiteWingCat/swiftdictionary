@@ -1,0 +1,51 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
+const path=require("node:path");
+const read=relative=>fs.readFileSync(path.resolve(__dirname,"..",relative),"utf8");
+
+function loadDictionaryOverlay(){
+  const window={};
+  const sandbox={window};
+  for(const file of [
+    "data/languages/english-dictionary.js",
+    "data/languages/chinese-dictionary.js",
+    "data/languages/malay-dictionary.js",
+    "data/languages/japanese-dictionary-translations.js",
+    "js/core/dictionary-translation-overlay.js"
+  ])vm.runInNewContext(read(file),sandbox,{filename:file});
+  return window;
+}
+
+test("Japanese Dictionary overlay maps headwords, definitions and examples for all existing courses",()=>{
+  const window=loadDictionaryOverlay();
+  const samples=[
+    {code:"en",entries:window.SWIFT_ENGLISH_BASE_DICTIONARY,word:"aberration",headword:"異常・逸脱"},
+    {code:"zh",entries:window.SWIFT_CHINESE_BASE_DICTIONARY,word:"一",headword:"一（いち・ひとつ）"},
+    {code:"ms",entries:window.SWIFT_MALAY_DICTIONARY,word:"ada",headword:"ある・存在する・持っている"}
+  ];
+  for(const sample of samples){
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(sample.entries,sample.code);
+    const entry=sample.entries.find(item=>item.word===sample.word);
+    assert.equal(entry.headwordTranslations.ja,sample.headword);
+    assert.ok(entry.definitionJa);
+    assert.ok(entry.examplesJa?.length);
+    assert.equal(entry.translationStatus.ja,"machine_assisted_draft");
+    assert.equal(coverage.translatedEntries,1);
+    assert.equal(coverage.complete,false,"partial tranche must never claim full course coverage");
+  }
+  const malay=window.SWIFT_MALAY_DICTIONARY.find(item=>item.word==="ada");
+  assert.equal(malay.senses.filter(sense=>sense.definitionJa).length,2);
+});
+
+test("Japanese Dictionary assets are routed lazily for all three source courses",()=>{
+  const loader=read("js/core/content-loader.js");
+  for(const pair of ["en|ja","zh|ja","ms|ja"]){
+    const match=loader.match(new RegExp('"' + pair.replace("|","\\|") + '"\\s*:\\s*Object\\.freeze\\(\\{([\\s\\S]*?)\\}\\)'));
+    assert.ok(match,pair+" pair is registered");
+    assert.match(match[1],/dictionary:/);
+    assert.match(match[1],/japanese-dictionary-translations\.js/);
+  }
+  assert.match(loader,/applyJapanese\(entries, code\)/);
+});
