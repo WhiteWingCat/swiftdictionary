@@ -58,7 +58,9 @@
       "files": [
         "data/malay-daily-learning.js"
       ],
-      "sourceDependencies": ["dictionary"],
+      "sourceDependencies": [
+        "dictionary"
+      ],
       "runtimeDiscoveryPool": "93 dictionary-derived items with IDs aligned to approved catalogue rotation_order 1–93",
       "contentVersion": "u3-ms-daily-0.4.0",
       "catalogueCounts": {
@@ -111,7 +113,9 @@
         "totalQuestions": 240,
         "approvedInProduction": true,
         "humanReview": "post-release follow-up; not a release blocker"
-      }
+      },
+      "modelLicensingStatus": "pending_verification",
+      "modelLicensingNote": "The existing Argos Translate model package and upstream corpus/component licences require exact-version verification; do not infer clearance from the library licence. See the U3.10 source-licensing research archive."
     },
     "flashcards": {
       "status": "production-active",
@@ -159,4 +163,5 @@
     "The Production Malay Quiz bank contains 240 approved questions: 120 with English support and 120 with Simplified Chinese support.",
     "AI-assisted Malay content remains eligible for gradual independent human editorial review after release; this is not a development, merge or deployment gate.",
     "Record authorship, source and licence for any future imported or adapted content; no third-party dictionary text should be copied without rights verification."
-  ]}
+  ]
+}
