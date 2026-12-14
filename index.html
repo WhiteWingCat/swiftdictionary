@@ -1856,7 +1856,17 @@ Lessons and Quiz use one text anchor and size. */
       rememberCoursePreferences();
       showPreferenceRefreshToast("translation");
     });
-    search.addEventListener("input", () => { currentPage = 1; render(); updateDictionaryFilterSummary(); });
+    let dictionarySearchComposing = false;
+    search.addEventListener("compositionstart", () => { dictionarySearchComposing = true; });
+    search.addEventListener("compositionend", () => { dictionarySearchComposing = false; });
+    search.addEventListener("input", event => {
+      // Japanese IMEs emit intermediate input while a candidate is still being
+      // composed. Wait for composition to finish before filtering the catalogue.
+      if (dictionarySearchComposing || event.isComposing) return;
+      currentPage = 1;
+      render();
+      updateDictionaryFilterSummary();
+    });
     categoryButtons.forEach(button => button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
       categoryButtons.forEach(item => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
