@@ -167,9 +167,11 @@ async function measureSample(browser,config,sampleIndex,browserVersion) {
   for(let index=1;index<=warmReloadCount;index+=1){
     const warmStart=Date.now();
     const warmResponse=await page.reload({waitUntil:"domcontentloaded",timeout:90000});
+    await page.locator("#search").waitFor({state:"visible",timeout:90000});
+    const warmControlReadyMs=Date.now()-warmStart;
     await waitForDictionary(page);
     const warm=await capture(page,"warm-reload-"+index,config,sampleIndex,browserVersion);
-    warm.firstUsefulControlReadyMs=Date.now()-warmStart;
+    warm.firstUsefulControlReadyMs=warmControlReadyMs;
     warm.firstDictionaryReadyMs=Date.now()-warmStart;
     warm.loadStateComplete=await page.evaluate(()=>document.readyState==="complete");
     warm.httpStatus=warmResponse?.status() ?? null;
