@@ -33,7 +33,7 @@ Each future entry requires:
 
 The validator permits human review to be absent or marked only as post-release pending/completed. It does not create a pre-release human-review gate. Rights/provenance checks remain deterministic prerequisites for third-party/model-assisted material.
 
-The shared package layer also has focused tests for en→ja, zh→ja and ms→ja headword and sense registration. Each source package must carry entry-level `headwordTranslations.ja` / `translationProvenance.ja` and per-sense `translations.ja` / `translationProvenance.ja`. A preflight test confirms incomplete provenance is rejected before any headword or sense pair is partially registered.
+The shared package layer also has focused tests for en→ja, zh→ja and ms→ja headword and sense registration. Each source package must carry entry-level `headwordTranslations.ja` / `translationProvenance.ja` and per-sense `translations.ja` / `translationProvenance.ja`. A preflight test confirms incomplete provenance is rejected before any headword or sense pair is partially registered. A generic provenance object without the `ja` target key is also rejected; source-language provenance cannot be reused as target-language translation provenance.
 
 ## Linguistic safeguards
 
