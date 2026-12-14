@@ -32,7 +32,7 @@ jobs:
           node --check js/core/content-loader.js
           node --check scripts/japanese/validate-japanese-content.mjs
       - name: Run focused language and Japanese foundation regression
-        run: node --test tests/multilingual-architecture.test.cjs tests/language-adapters.test.cjs tests/translation-registry.test.cjs tests/content-packages.test.cjs tests/u3-10-japanese-input-foundation.test.cjs tests/u3-10-content-loader-concurrency.test.cjs tests/u3-10-language-manifest.test.cjs tests/dictionary-search-index.test.cjs tests/u3-10-japanese-content-validator.test.mjs
+        run: node --test tests/multilingual-architecture.test.cjs tests/language-adapters.test.cjs tests/translation-registry.test.cjs tests/content-packages.test.cjs tests/u3-10-japanese-input-foundation.test.cjs tests/u3-10-content-loader-concurrency.test.cjs tests/content-loader.test.cjs tests/u3-10-language-manifest.test.cjs tests/dictionary-search-index.test.cjs tests/u3-10-japanese-content-validator.test.mjs
       - name: Confirm Japanese content validator is ready without a live corpus
         run: node scripts/japanese/validate-japanese-content.mjs
       - name: Validate the Japanese contract fixture (test-only, not shipped content)
