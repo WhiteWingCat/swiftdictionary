@@ -19,6 +19,20 @@ for (const config of browsers) {
       serviceWorkers: "allow"
     });
     const page = await context.newPage();
+    const networkLatencyMs = Number(process.env.NETWORK_LATENCY_MS || 0);
+    if (networkLatencyMs > 0) {
+      const downloadMbps = Number(process.env.DOWNLOAD_MBPS || 10);
+      const uploadMbps = Number(process.env.UPLOAD_MBPS || 5);
+      const client = await context.newCDPSession(page);
+      await client.send("Network.enable");
+      await client.send("Network.emulateNetworkConditions", {
+        offline:false,
+        latency:networkLatencyMs,
+        downloadThroughput:downloadMbps * 1024 * 1024 / 8,
+        uploadThroughput:uploadMbps * 1024 * 1024 / 8,
+        connectionType:"wifi"
+      });
+    }
     await page.addInitScript(() => {
       window.__swiftPerf = { cls: 0, longTaskCount: 0, longTaskDuration: 0 };
       try {
@@ -52,6 +66,10 @@ for (const config of browsers) {
             initiatorType: item.initiatorType,
             transferBytes: item.transferSize || 0,
             decodedBodyBytes: item.decodedBodySize || 0,
+            startTimeMs: Math.round(item.startTime * 100) / 100,
+            requestStartMs: Math.round(item.requestStart * 100) / 100,
+            responseStartMs: Math.round(item.responseStart * 100) / 100,
+            responseEndMs: Math.round(item.responseEnd * 100) / 100,
             durationMs: Math.round(item.duration * 100) / 100
           }));
         return {
@@ -133,10 +151,20 @@ for (const config of browsers) {
   }
 }
 
+function networkProfile() {
+  const latency = Number(process.env.NETWORK_LATENCY_MS || 0);
+  return latency > 0 ? {
+    latencyMs:latency,
+    downloadMbps:Number(process.env.DOWNLOAD_MBPS || 10),
+    uploadMbps:Number(process.env.UPLOAD_MBPS || 5)
+  } : { mode:"unthrottled" };
+}
+
 const report = {
   schemaVersion: 1,
   target,
   targetLabel: process.env.TARGET_LABEL || "unspecified",
+  networkProfile: networkProfile(),
   collectedAt: new Date().toISOString(),
   runner: { platform: process.platform, arch: process.arch, node: process.version },
   methodology: {
