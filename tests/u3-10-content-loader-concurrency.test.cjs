@@ -40,8 +40,13 @@ test("English Dictionary fetches independent assets concurrently while preservin
  assert.ok(h.scripts.slice(1).every(script=>script.async===false),
   "dynamic scripts must retain ordered execution while downloading concurrently");
  assert.equal(h.packages.length,0,"the package must not merge before all assets finish");
- for(const script of h.scripts.slice(1).reverse()) script.onload();
+ const group=h.scripts.slice(1);
+ for(const script of group.reverse()) script.onload();
+ await tick();
+ assert.equal(h.packages.length,1,"the package merges after every data asset has loaded");
+ const categoryFilter=h.scripts.at(-1);
+ assert.equal(categoryFilter.src,"english-category-filters.js?v=2.9.0-p3");
+ categoryFilter.onload();
  await pending;
- assert.equal(h.packages.length,1);
  assert.equal(h.packages[0].languageCode,"en");
 });
