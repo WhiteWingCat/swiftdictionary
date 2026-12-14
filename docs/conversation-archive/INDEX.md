@@ -1,6 +1,6 @@
 ## 2026-12-14
 
-- [U3.9 Daily Learning language-pool follow-up](2026-12-14-u3-9-daily-learning-pool-follow-up.md) — diagnoses incomplete Chinese/Malay Discovery package snapshots, records the runtime resolver and Malay dictionary-backed pool rebuild, cache bust, exact-head regression results, PR #56 merge and Production deployment checkpoint.
+- [U3.9 Daily Learning language-pool follow-up](2026-12-14-u3-9-daily-learning-pool-follow-up.md) — records the partial-pool resolver fix, Malay dictionary-derived catalogue rebuild, runtime cache invalidation, Cloudflare build rewrite, the later feature-loader `p88` cache-chain correction, and outstanding deployment/browser verification.
 
 ## 2026-12-13
 
