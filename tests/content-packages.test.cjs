@@ -87,13 +87,28 @@ test("Japanese legacy headwords receive collision-safe Unicode IDs and directed 
  const p=packages.createPackage({
   languageCode:"ja",translationLanguageCode:"en",contentVersion:"u3.10-preparation-fixture",
   content:{dictionary:{entries:[{
-   word:"食べる",headwordTranslations:{en:"to eat",zh:"吃",ms:"makan"},
+   word:"食べる",reading:"たべる",partOfSpeech:["verb"],conjugationClass:"ichidan",
+   furigana:[{surface:"食",reading:"た"},{surface:"べる",reading:"べる"}],
+   jlpt:{band:"N5",classification:"estimated",confidence:"medium",rationale:"Common foundational verb."},
+   forms:[{surface:"食べます",reading:"たべます",formType:"polite"}],
+   examples:[{sentence:"りんごを食べます。",reading:"りんごをたべます。",translations:{en:"I eat an apple.",zh:"我吃苹果。",ms:"Saya makan epal."}}],
+   headwordTranslations:{en:"to eat",zh:"吃",ms:"makan"},
    senses:[{definition:"To eat.",translations:{en:"To eat.",zh:"吃",ms:"Makan."}}]
   }]}}
  });
  const entry=p.dictionary.entries[0];
  assert.equal(entry.id,"legacy.ja.dictionary.98df-3079-308b.entry");
  assert.equal(entry.headwordTranslations.en,"to eat");
+ assert.equal(entry.word,"食べる");
+ assert.equal(entry.reading,"たべる");
+ assert.equal(entry.pronunciation.system,"kana-reading");
+ assert.equal(entry.pronunciation.value,"たべる");
+ assert.deepEqual(entry.partOfSpeech,["verb"]);
+ assert.equal(entry.conjugationClass,"ichidan");
+ assert.equal(entry.furigana.map(segment=>segment.surface).join(""),"食べる");
+ assert.equal(entry.forms[0].surface,"食べます");
+ assert.equal(entry.examples[0].translations.ms,"Saya makan epal.");
+ assert.equal(entry.jlpt.band,"N5");
  assert.deepEqual(
   [...new Set(p.dictionary.translations.map(record=>record.targetLanguageCode))].sort(),
   ["en","ms","zh"]
