@@ -1468,7 +1468,7 @@ Lessons and Quiz use one text anchor and size. */
       document.getElementById("modalWord").textContent = item.word;
       document.getElementById("modalWord").style.lineHeight = "1.35";
       const wordTranslation = document.getElementById("modalWordTranslation");
-      const translatedHeadword = !isMalayCourse() && translationLanguage === "ms" ? (item.headwordMs || "") : "";
+      const translatedHeadword = translationLanguage === "ja" ? (item.headwordTranslations?.ja || item.headwordJa || "") : !isMalayCourse() && translationLanguage === "ms" ? (item.headwordMs || "") : "";
       wordTranslation.textContent = translatedHeadword;
       wordTranslation.hidden = !translatedHeadword;
       document.getElementById("modalPart").textContent = item.part;
@@ -1484,7 +1484,9 @@ Lessons and Quiz use one text anchor and size. */
           block.appendChild(heading);
           const text = document.createElement("p");
           text.className = "definition-sense-text";
-          const senseText = isMalayCourse()
+          const senseText = translationLanguage === "ja"
+            ? (sense.translations?.ja || sense.definitionJa || item.definitionJa || "")
+            : isMalayCourse()
             ? translationLanguage === "zh"
               ? (sense.definitionZh || item.definitionZh || "Terjemahan bahasa Cina belum tersedia untuk maksud ini.")
               : translationLanguage === "en"
@@ -1495,16 +1497,17 @@ Lessons and Quiz use one text anchor and size. */
               : translationLanguage === "zh"
                 ? (sense.definitionZh || item.definitionZh || "")
                 : sense.definition;
-          text.textContent = senseText || item.definition;
+          text.textContent = senseText || (translationLanguage === "ja" ? "この意味の日本語訳はまだありません。" : item.definition);
           block.appendChild(text);
           if (Array.isArray(sense.examples) && sense.examples.length) {
             const senseExamples = document.createElement("ul"); senseExamples.className = "sense-examples";
             sense.examples.forEach((example, exampleIndex) => {
               const li = document.createElement("li");
               li.appendChild(renderChineseLine(example,pinyinForSenseExample(example,item.word,sense.part)));
-              const translated = translationLanguage === "zh" ? sense.examplesZh?.[exampleIndex]
+              const translated = translationLanguage === "ja" ? (sense.examplesJa?.[exampleIndex] || sense.examples?.[exampleIndex]?.translations?.ja)
+                : translationLanguage === "zh" ? sense.examplesZh?.[exampleIndex]
                 : translationLanguage === "ms" ? sense.examplesMs?.[exampleIndex] : "";
-              if (translated && !isMalayCourse() && !isChineseCourse()) {
+              if (translated && (translationLanguage === "ja" || (!isMalayCourse() && !isChineseCourse()))) {
                 const translation = document.createElement("div");
                 translation.className = "dictionary-example-translation";
                 if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
@@ -1523,7 +1526,9 @@ Lessons and Quiz use one text anchor and size. */
           definitionEl.appendChild(block);
         });
       } else {
-        const definitionText = isMalayCourse()
+        const definitionText = translationLanguage === "ja"
+          ? (item.definitionJa || item.definitionTranslations?.ja || "")
+          : isMalayCourse()
           ? translationLanguage === "zh"
             ? (item.definitionZh || "该词条的中文翻译尚未提供。")
             : translationLanguage === "en"
@@ -1543,20 +1548,20 @@ Lessons and Quiz use one text anchor and size. */
       examples.innerHTML = "";
       item.examples.forEach((sentence, exampleIndex) => {
         const li = document.createElement("li");
-        if (isChineseCourse()) { li.appendChild(renderChineseLine(sentence)); }
-        else {
-          li.textContent = sentence;
-          const translated = !isMalayCourse() && !isChineseCourse()
+        if (isChineseCourse()) li.appendChild(renderChineseLine(sentence));
+        else li.textContent = sentence;
+        const translated = translationLanguage === "ja"
+          ? (item.examplesJa?.[exampleIndex] || item.examples?.[exampleIndex]?.translations?.ja)
+          : !isMalayCourse() && !isChineseCourse()
             ? translationLanguage === "zh" ? item.examplesZh?.[exampleIndex]
               : translationLanguage === "ms" ? item.examplesMs?.[exampleIndex] : ""
             : "";
-          if (translated) {
-            const translation = document.createElement("div");
-            translation.className = "dictionary-example-translation";
-            if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
-            else translation.textContent = translated;
-            li.appendChild(translation);
-          }
+        if (translated) {
+          const translation = document.createElement("div");
+          translation.className = "dictionary-example-translation";
+          if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
+          else translation.textContent = translated;
+          li.appendChild(translation);
         }
         examples.appendChild(li);
       });
