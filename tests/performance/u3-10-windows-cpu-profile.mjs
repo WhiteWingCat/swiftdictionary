@@ -100,7 +100,7 @@ for (const config of browserConfigs) {
           startLine:details.startLine ?? null,
           endLine:details.endLine ?? null,
           sourceLength:sourceText.length,
-          lineCount:sourceText ? sourceText.split("\\n").length : 0,
+          lineCount:sourceText ? sourceText.split("\n").length : 0,
           sampledMilliseconds:script.sampledMilliseconds
         });
       } catch (error) {
