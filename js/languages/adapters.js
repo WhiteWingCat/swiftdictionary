@@ -81,7 +81,7 @@
     displayPronunciation(entry) { return entry?.reading || entry?.kana || entry?.pronunciation || ""; },
     getLabel() { return "日本語"; }
   };
-  register("ja", japanese);
+  if (registry()?.has("ja")) register("ja", japanese);
   const api = Object.freeze({
     get(code) { return adapters[registry()?.normaliseCode(code)] || null; },
     has(code) { return Boolean(this.get(code)); },
