@@ -35,7 +35,7 @@ Official references:
 - Store kana readings explicitly. Romaji is optional support metadata, not a replacement for kana.
 - Record conjugation class for verbs and adjectives; do not infer full morphology from word segmentation.
 - The current `Intl.Segmenter("ja-JP", { granularity: "word" })` adapter provides word segmentation only. It does not provide POS tagging, lemmatization, conjugation analysis or authoritative readings. Furigana must be supplied as explicit segments; the validator checks surface/readings alignment but does not generate it.
-- Keep all six directed pairs explicit: ja→en, en→ja, ja→zh, zh→ja, ja→ms and ms→ja. Coverage in one direction never implies coverage in the reverse direction. For en/zh/ms→ja, the source-language package must carry `headwordTranslations.ja`, `senses[].translations.ja` and matching `translationProvenance.ja` records; registering ja→source does not create the reverse records.
+- Keep all six directed pairs explicit: ja→en, en→ja, ja→zh, zh→ja, ja→ms and ms→ja. Coverage in one direction never implies coverage in the reverse direction. For en/zh/ms→ja, the source-language package must carry entry-level `headwordTranslations.ja` plus `translationProvenance.ja`, and per-sense `senses[].translations.ja` plus `senses[].translationProvenance.ja`; registering ja→source does not create the reverse records.
 
 ## AI-led linguistic screening checklist
 
