@@ -195,6 +195,15 @@
         "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
       ])
     }),
+    "en|ja": Object.freeze({
+      lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja1"])
+    }),
+    "zh|ja": Object.freeze({
+      lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja1"])
+    }),
+    "ms|ja": Object.freeze({
+      lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja1"])
+    }),
     "zh|ms": Object.freeze({
       dictionary: Object.freeze([
         "data/languages/malay-dictionary-translations-zh.js?v=3.2.0-p2",
@@ -274,7 +283,10 @@
   const lessonTranslationSourcesByPair = Object.freeze({
     "en|zh": () => window.SWIFT_ENGLISH_LESSON_TRANSLATIONS,
     "en|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.en,
-    "zh|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.zh
+    "zh|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.zh,
+    "en|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.en,
+    "zh|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.zh,
+    "ms|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.ms
   });
 
   function lessonTranslations(code, translationCode) {
