@@ -21,6 +21,7 @@ Added `scripts/japanese/validate-japanese-content.mjs` and a non-shipped test fi
 
 Each future entry requires:
 - Stable `ja.`-prefixed identifier, NFC-preserved headword and kana reading.
+- Headword translations into en/zh/ms, with independent target-language provenance. Sense and example translations require all three targets; the entry-level translation provenance applies unless a field-specific override is provided.
 - Part-of-speech tags; verbs require a valid conjugation class (godan, ichidan, irregular, suru or kuru), and i-/na-adjectives require the matching class.
 - JLPT N5–N1 estimated band, confidence and rationale. The validator rejects unsupported bands and any claim that a band is an official classification.
 - Optional furigana segments whose surfaces concatenate exactly to the headword and whose readings concatenate to the full kana reading.
@@ -31,6 +32,8 @@ Each future entry requires:
 - Globally unique entry and sense IDs.
 
 The validator permits human review to be absent or marked only as post-release pending/completed. It does not create a pre-release human-review gate. Rights/provenance checks remain deterministic prerequisites for third-party/model-assisted material.
+
+The shared package layer also has focused tests for en→ja, zh→ja and ms→ja headword and sense registration. Each source package must carry entry-level `headwordTranslations.ja` / `translationProvenance.ja` and per-sense `translations.ja` / `translationProvenance.ja`. A preflight test confirms incomplete provenance is rejected before any headword or sense pair is partially registered.
 
 ## Linguistic safeguards
 
