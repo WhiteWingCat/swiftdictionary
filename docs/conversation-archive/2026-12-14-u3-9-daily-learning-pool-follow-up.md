@@ -50,7 +50,7 @@ PR #56 was squash-merged to `main` as `6b6e33ee78823583df56badbe11cecff9c6c187f`
 
 README and `data/release-notes.json` were updated to clarify that the fix resolves partially initialized language packages and rebuilds Malay's approved dictionary-derived pool.
 
-The latest main head after those documentation commits is `f82f350dbd84b1325c853160d25e965be0e14f39`. Cloudflare Pages Production workflow #49235008729 was still in progress when this archive entry was written. A merge or queued build is not evidence of a completed Production deployment; update this record only after the run's final result is inspected.
+The latest main head after those documentation commits is `f82f350dbd84b1325c853160d25e965be0e14f39`. GitHub Actions dynamic workflow #49235008729 completed successfully, but inspection showed it is the GitHub Pages Jekyll build/deploy workflow (`dynamic/pages/pages-build-deployment`), not the configured Cloudflare Pages deployment. The Cloudflare Pages Production deployment was not independently verified in this session. A successful GitHub Pages run or merge is not evidence that the Cloudflare production hostname is serving the fix.
 
 ## Recovery point
 
