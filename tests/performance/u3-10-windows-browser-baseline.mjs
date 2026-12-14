@@ -248,7 +248,7 @@ function networkProfile() {
 }
 
 const report = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   target,
   targetLabel: process.env.TARGET_LABEL || "unspecified",
   networkProfile: networkProfile(),
@@ -257,13 +257,16 @@ const report = {
   methodology: {
     viewport: "1365x900",
     browserModes: ["normal-browser"],
-    cold: "fresh browser context, first navigation",
-    warm: "three reloads reusing the same browser context",
-    interaction: "fill the Dictionary search field with 'water'; record result-card count",
+    cold: "fresh browser context; record search-control readiness and wait until the base Dictionary, expansion and all 17 English batches are populated",
+    warm: "three reloads reusing the same browser context; record control and full Dictionary readiness",
+    interaction: "fill Dictionary search with 'water'; measure from input to the first result-grid mutation and two animation frames; no fixed sleep",
+    runtimeDiagnostics: "collect Long Task entries and Long Animation Frame script attribution when supported by the browser",
     caveats: [
       "GitHub-hosted Windows runner is a synthetic lab environment, not the owner's physical PC.",
       "Standalone installed-PWA measurements are intentionally not inferred from normal browser runs.",
       "Resource counts use PerformanceResourceTiming initiatorType plus URL fallback; transferSize can be zero for cached or cross-origin resources.",
+      "Long Animation Frame attribution is browser-dependent and is omitted when unsupported.",
+      "The controlled main-vs-branch run uses the same local static server and synthetic network throttle; its transfer sizes are not Cloudflare Production compression measurements.",
       "No authenticated account state or user data is loaded."
     ]
   },
