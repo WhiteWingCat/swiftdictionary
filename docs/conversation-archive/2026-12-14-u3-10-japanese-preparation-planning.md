@@ -72,10 +72,25 @@ The schema therefore has both extensible language-catalogue relationships and ex
 - No paid tokenizer/translation service, new recurring cost, Production/Staging database write, migration, feature branch, preview, main merge or deployment is authorized by this planning kickoff.
 - When implementation is authorized, use one U3.10 application feature branch based on then-current `main`; do not create branches per phase. The current branch inventory contains multiple historical U3.5–U3.9/fix branches, so inspect merged/unmerged status and clean only confirmed obsolete branches before creating the new one.
 
-## Owner decisions still required
+## Owner decisions confirmed
 
-1. Should U4.0 Japanese be structured primarily around JLPT N5–N1 progression, general everyday Japanese, or a combination? This affects the dictionary taxonomy, permanent Lessons sequence and learning-content coverage.
-2. Proposed translation coverage is Japanese→English, Japanese→Simplified Chinese and Japanese→Malaysian Standard Malay, with Japanese→Japanese considered for same-language immersion. Confirm or revise this before finalizing the language-pair contract.
+- **Curriculum:** The owner selected a combined approach: everyday Japanese organized around JLPT proficiency levels (N5 through N1). JLPT progression is the organizing framework, while practical everyday vocabulary, expressions and situations remain integral to the learning sequence.
+- **Translation/integration:** The owner directed that all existing languages support Japanese translation and integration. The target language-pair matrix must therefore cover Japanese in relation to English, Simplified Chinese and Malaysian Standard Malay, in both directions where the learning experience requires it. Japanese should not be isolated as a standalone fourth course or limited to translating Japanese content into English only. Same-language Japanese immersion can be considered as an additional mode, not a substitute for the requested cross-language support.
+
+## Scalable translation quality strategy
+
+The owner raised the concern that manually checking every translation across all existing and future course content would not scale. U3.10 should design a repeatable quality pipeline rather than require exhaustive manual review:
+
+1. **Automated structural validation for every record/batch:** required fields, language tags, pair direction, empty/malformed values, schema/version, duplicate IDs, broken references, Unicode normalization checks that preserve display text, and terminology consistency.
+2. **AI-assisted risk screening:** flag likely mistranslations, wrong sense/context, unnatural phrasing, grammar/register issues, inconsistent terminology and Japanese reading/conjugation mismatches. Use confidence/risk signals and independent checks where feasible; AI approval is not linguistic certification.
+3. **Risk-based human review:** prioritize ambiguous/high-impact items, grammar explanations, culturally dependent expressions, conflicting automated assessments, low-confidence translations, and sampled records from otherwise low-risk batches. Do not require human review of every straightforward entry.
+4. **Versioned record-level provenance and status:** store source/version, translation direction, content revision, validation rules/model version, timestamps, issue flags and review state. Suggested states: pending, structurally valid, AI-screened, human-verified, needs correction. A status must describe exactly which checks occurred.
+5. **Incremental revalidation:** validate new/changed records and recheck old records only when a relevant source, content revision, validation rule, model, terminology policy or language-pair contract changes. Do not repeatedly rescan the entire corpus without a trigger.
+6. **Batch publication gate and feedback loop:** prevent structurally invalid or unresolved high-risk content from promotion; collect learner/editor feedback and feed confirmed corrections into terminology and regression fixtures.
+
+The design should be cost-aware and avoid sending the complete corpus to an external AI service on every release. Evaluate local deterministic checks, bounded batch processing, caching of unchanged assessments, deduplication and selective escalation. Human-verified status must remain distinct from AI-screened status.
+
+This strategy applies to all language pairs and future content growth, not only Japanese. It is a design requirement for U3.10; no external AI service, recurring cost, automatic content promotion or human-review policy change is authorized yet.
 
 ## Verification and change boundary
 
