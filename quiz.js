@@ -56,11 +56,11 @@
     function japaneseQuizText(value) {
       const source=String(value??"");
       if(japaneseQuizUi[source])return japaneseQuizUi[source];
-      let match=source.match(/^Question (\\d+) of (\\d+)$/);
+      let match=source.match(/^Question (\d+) of (\d+)$/);
       if(match)return "全"+match[2]+"問中"+match[1]+"問目";
-      match=source.match(/^(\\d+) answered$/);
+      match=source.match(/^(\d+) answered$/);
       if(match)return match[1]+"問回答済み";
-      match=source.match(/^(\\d+) of (\\d+) remaining$/);
+      match=source.match(/^(\d+) of (\d+) remaining$/);
       if(match)return "残り"+match[1]+" / "+match[2];
       match=source.match(/^Plan: (.+)$/);
       if(match)return "プラン："+match[1];
