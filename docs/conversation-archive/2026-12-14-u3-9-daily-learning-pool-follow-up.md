@@ -68,3 +68,18 @@ The owner reported that Cloudflare Pages was live but the Chinese/Malay Daily Le
 - PR #57: [Fix Cloudflare Pages Daily Learning cache version](https://github.com/WhiteWingCat/swiftdictionary/pull/57), squash-merged as `39a82f2ce58bbf93115589776dfe034d14cb60ac`.
 - Cloudflare build-routing regression passed on the final PR head (run #49236190271). Cloudflare Pages preview check passed on that PR head (Cloudflare Pages check details were available in the PR commit checks). PWA contract and Premium foundation validations also passed.
 - The Cloudflare Pages Production check for merge commit `39a82f2ce58bbf93115589776dfe034d14cb60ac` completed successfully (Cloudflare Pages check conclusion: `success`). The separate GitHub Pages Jekyll build/deploy workflow is not the production hosting signal and is not used as evidence for Cloudflare.
+
+
+## Second cache-layer correction — feature-loader URL
+
+The owner reported that Daily Learning still failed after the earlier `p21` runtime fix and the Cloudflare `p21` build rewrite. A further source trace found that the HTML shell continued requesting `js/core/feature-loader.js?v=3.2.1-p87`, and `build.sh` explicitly rewrote that URL back to `p87`. A browser retaining the older feature-loader response could therefore continue loading the stale Daily Learning runtime URL even while the current source contained `p21`.
+
+Correction applied directly to `main` under the owner's existing explicit bugfix direction:
+- `index.html` now references `feature-loader.js?v=3.2.1-p88`.
+- `build.sh` now rewrites the shell reference to `p88`.
+- `tests/cloudflare-build-routing.sh` now asserts the `p88` shell reference.
+- The feature-loader's Daily Learning script reference remains `daily-learning.js?v=3.6.0-p21`.
+
+Commits created on `main`: `0fd73215f1c1712999cef22e61a8a7769ec7d011` (HTML shell), `c660372951437211c2feac68737aa58e5de88e80` (routing regression expectation), and `626328436fb761da271a4dce11d0f78a7bd4840d` (Cloudflare build rewrite). Read-back confirmed `p88` is present in the HTML, build rewrite and routing test, with no remaining `p87` reference in those three files.
+
+Verification boundary: GitHub Actions push-run lookup and combined commit status returned no runs/statuses for the final direct-main commit at the time of inspection. No Cloudflare deployment status or live HTTP response was independently returned during this pass. The cache chain is corrected in source; deployment and authenticated browser regression remain unverified. No Supabase writes, migrations or approval changes were made.
