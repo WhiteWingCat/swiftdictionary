@@ -39,13 +39,13 @@ for (const config of browsers) {
     });
 
     const capture = async (label, navigationStart) => {
-      return page.evaluate(({ label, navigationStart }) => {
+      return page.evaluate(({ label, navigationStart, browserName }) => {
         const nav = performance.getEntriesByType("navigation")[0];
         const resources = performance.getEntriesByType("resource");
         const js = resources.filter(item => /\\.js(?:\\?|$)/i.test(item.name));
         const css = resources.filter(item => /\\.css(?:\\?|$)/i.test(item.name));
         return {
-          browser: label,
+          browser: browserName,
           mode: "normal-browser",
           run: label,
           measuredAt: new Date().toISOString(),
@@ -74,7 +74,7 @@ for (const config of browsers) {
             jsHeapUsedBytes: performance.memory?.usedJSHeapSize ?? null
           }
         };
-      }, { label, navigationStart });
+      }, { label, navigationStart, browserName: config.name });
     };
 
     const start = Date.now();
