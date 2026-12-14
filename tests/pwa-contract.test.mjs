@@ -154,3 +154,16 @@ test('service worker caches only explicit public assets and uses a network-only 
   assert.equal(await navigationRequest.responsePromise, 'offline fallback');
   assert.equal(networkCalls, 1);
 });
+
+test('README and in-app release notes describe the same U3.9 release', async () => {
+  const notes = JSON.parse(await read('data/release-notes.json'));
+  const loader = await read('release-notes.js');
+  const readme = await read('README.md');
+  assert.equal(notes.currentVersion, '3.9.0');
+  for (const section of ['added', 'changed', 'fixed', 'removed']) {
+    assert.ok(Array.isArray(notes.sections?.[section]), 'release notes must include the ' + section + ' section');
+  }
+  assert.ok(loader.includes('data/release-notes.json?v=3.9.0'), 'release notes loader cache key must match current version');
+  assert.ok(readme.startsWith('# SwiftDictionary — Update 3.9.0 Release'), 'README must lead with the current release');
+  assert.match(notes.intro, /offline application use is not supported/i);
+});
