@@ -3692,7 +3692,7 @@ Lessons and Quiz use one text anchor and size. */
     let quizHomeRequestId=0;
     let quizCourseSwitchRequestId=0;
     const quizEl = id => document.getElementById(id);
-    function quizT(en,zh){return translationLanguage==="zh"?zh:en;}
+    function quizT(en,zh){return translationLanguage==="ja"?(window.SWIFT_JAPANESE_QUIZ_UI?.translate?.(en)||window.SwiftUILocalization?.t("quiz."+en,en)||en):translationLanguage==="zh"?zh:en;}
     quizEl("lessonsSignIn").addEventListener("click",()=>{quizEl("menuSignIn").click();});
 
     // Update 2.4.0: persistent introductions, contextual FAQs and explicit
