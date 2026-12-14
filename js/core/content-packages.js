@@ -83,13 +83,13 @@
           contentId:entry.id, sourceLanguageCode, targetLanguageCode,
           sourceRevision:1, translationRevision:1,
           status:entry.headwordTranslationStatus?.[targetLanguageCode] || (typeof entry.headwordTranslationStatus === "string" ? entry.headwordTranslationStatus : null) || (targetLanguageCode==="ms" ? "machine_assisted_draft" : "draft"),
-          provenance:entry.translationProvenance || entry.provenance?.authoringNote || "Dictionary headword translation source record",
+          provenance:entry.translationProvenance?.[targetLanguageCode] || entry.translationProvenance || entry.provenance?.authoringNote || "Dictionary headword translation source record",
           reviewerId:null,
           content:{headword:translatedHeadword}
         }));
       }
       for (const sense of entry.senses || []) {
-        for (const targetLanguageCode of ["en","zh","ms"]) {
+        for (const targetLanguageCode of translationTargetCodes()) {
           if (targetLanguageCode === sourceLanguageCode) continue;
           const translatedText = sense.translations?.[targetLanguageCode];
           if (!translatedText) continue;
@@ -100,7 +100,7 @@
             contentId, sourceLanguageCode, targetLanguageCode,
             sourceRevision:1, translationRevision:1,
             status:sense.translationStatus?.[targetLanguageCode] || entry.translationStatus?.[targetLanguageCode] || (targetLanguageCode==="ms" ? "machine_assisted_draft" : "draft"),
-            provenance:entry.translationProvenance || entry.provenance?.authoringNote || "Dictionary translation source record",
+            provenance:sense.translationProvenance?.[targetLanguageCode] || entry.translationProvenance?.[targetLanguageCode] || entry.translationProvenance || entry.provenance?.authoringNote || "Dictionary translation source record",
             reviewerId:null,
             content:{ definition:translatedText }
           }));
