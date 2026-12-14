@@ -260,3 +260,13 @@ Users submit their own sentence; the system translates it into the selected lear
 - PR #57 [Fix Cloudflare Pages Daily Learning cache version](https://github.com/WhiteWingCat/swiftdictionary/pull/57) passed the Cloudflare build-routing regression (run [#49236190271](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49236190271)) and Cloudflare Pages preview check; it was squash-merged to main as `39a82f2ce58bbf93115589776dfe034d14cb60ac`.
 - The Cloudflare Pages Production check for that merge commit subsequently completed successfully (`Cloudflare Pages: success`). This is the deployment confirmation; the separate GitHub Pages Jekyll workflow is not used as evidence for Cloudflare hosting.
 - No Supabase migration or production database/configuration change was needed. Full details are appended to the [U3.9 Daily Learning follow-up archive](conversation-archive/2026-12-14-u3-9-daily-learning-pool-follow-up.md).
+
+
+### U3.9 Daily Learning cache-chain follow-up — 2026-12-14
+
+- After the `p21` runtime fix and Cloudflare rewrite, the owner reported that the browser still showed the original Daily Discovery pool error.
+- Source inspection found a second stale cache layer: `index.html` and the Cloudflare build rewrite still pinned `js/core/feature-loader.js?v=3.2.1-p87`. A cached old feature loader could therefore continue requesting the old Daily Learning runtime.
+- Direct-main bugfix commits (under the owner's prior explicit authorization): `0fd73215f1c1712999cef22e61a8a7769ec7d011` updates the HTML shell to `p88`; `c660372951437211c2feac68737aa58e5de88e80` updates the Cloudflare routing regression expectation; `626328436fb761da271a4dce11d0f78a7bd4840d` updates the Cloudflare build rewrite to preserve `p88`. Daily Learning itself remains `p21` in the feature-loader source.
+- Read-back confirms no `p87` reference remains in `index.html`, `build.sh` or `tests/cloudflare-build-routing.sh`, and each now uses `p88` where applicable.
+- GitHub push-run lookup and combined commit status returned no runs/statuses for the final direct-main commit at inspection time. Cloudflare Production deployment and authenticated browser regression remain **unverified**; do not claim the user's live-site failure is resolved until the new shell and runtime are confirmed in the live browser.
+- No Supabase migration, data write, approval change or service-worker cache-policy change was made. Detailed evidence: [U3.9 Daily Learning language-pool follow-up archive](conversation-archive/2026-12-14-u3-9-daily-learning-pool-follow-up.md).
