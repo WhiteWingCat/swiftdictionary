@@ -163,8 +163,9 @@ export function validateJapaneseEntries(entries) {
           continue;
         }
         checkNfc(example.sentence, exampleField + ".sentence", errors);
-        if (example.reading !== undefined && (!nonEmpty(example.reading) || !KANA.test(example.reading))) {
-          errors.push(exampleField + ".reading must contain a kana reading when supplied.");
+        if (example.reading !== undefined) {
+          if (!nonEmpty(example.reading) || !KANA.test(example.reading)) errors.push(exampleField + ".reading must contain a kana reading when supplied.");
+          else checkNfc(example.reading, exampleField + ".reading", errors);
         }
         checkTranslations(example.translations, exampleField + ".translations", errors);
       }
@@ -180,6 +181,7 @@ export function validateJapaneseEntries(entries) {
         }
         checkNfc(form.surface, formField + ".surface", errors);
         if (!nonEmpty(form.reading) || !KANA.test(form.reading)) errors.push(formField + ".reading must contain a kana reading.");
+        else checkNfc(form.reading, formField + ".reading", errors);
         if (!nonEmpty(form.formType)) errors.push(formField + ".formType is required.");
       }
     }
