@@ -43,7 +43,7 @@ jobs:
           (Get-CimInstance Win32_OperatingSystem).Caption
           npx playwright --version
 
-      - name: Measure live Production without signing in
+      # Anonymous public-site measurement only; this workflow never uses account credentials.\n      - name: Measure live Production without signing in
         shell: pwsh
         env:
           TARGET_URL: https://swiftdictionary.pages.dev/
