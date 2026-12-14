@@ -204,7 +204,22 @@ Owner-approved roadmap milestone. Detailed scope, entitlements, pricing, payment
 
 ### U3.10 — Japanese Preparation & Performance Update
 
-Moved from the former U3.9 position. Retains Japanese readiness, multilingual architecture, performance and scalability preparation ahead of Japanese content expansion.
+**Planning kickoff recorded 2026-12-14; implementation not yet authorized.** The owner requested planning for U3.10 ahead of U4.0 Japanese Expansion. The detailed read-only audit and proposed workstreams are recorded in [U3.10 Japanese Preparation & Performance Update — planning kickoff](conversation-archive/2026-12-14-u3-10-japanese-preparation-planning.md).
+
+Verified baseline:
+- Current `main` registry and content loader support only `en`, `zh`, and `ms`. The content loader has language-specific branches and currently falls back to Malay for unknown dictionary codes; adding `ja` to the registry alone would be unsafe.
+- Course/translation selectors and app/PWA descriptions are hard-coded to the three current languages.
+- Production and Staging `public.languages` catalogues both contain only active `en`, `ms`, and `zh`.
+- Production saved-word course checks and permanent Lesson progress/practice language checks are limited to those three codes. Other FK-linked language fields and RPC/trigger allowlists require a complete inventory before migration design.
+- Japanese needs explicit handling for hiragana, katakana, kanji, readings, okurigana, furigana alignment, conjugation, particles, counters and IME/search behaviour. Japanese search cannot rely on whitespace tokenization.
+- JMdict/EDICT redistribution is CC BY-SA 4.0; tokenizer/dictionary components have distinct licence choices. Exact datasets and derived translations require source-specific provenance/licensing review.
+- The U3.9 owner-reported PWA lag remains unclassified. U3.10 should measure browser and installed-PWA cold/warm performance rather than attributing it to the PWA from source sizes.
+
+Draft workstreams: (A) dependency/baseline inventory; (B) measured performance investigation; (C) data-driven multilingual architecture readiness; (D) Japanese lexical/data contract; (E) Japanese IME, Unicode normalization, search and tokenizer prototype; (F) source provenance/licensing/privacy; (G) persistence/RPC/migration readiness; (H) focused cross-language regression and release readiness.
+
+**Owner decisions still required:** confirm whether U4.0 Japanese should be JLPT N5–N1-led, everyday-Japanese-led, or combined; confirm the translation coverage (proposed Japanese→English, Simplified Chinese and Malaysian Standard Malay, with Japanese→Japanese as an optional immersion mode).
+
+No application code, feature branch, Japanese course activation, Staging/Production data, migration, preview, merge or deployment was changed or authorized by this planning kickoff.
 
 ### U4.0 — Japanese Expansion
 
