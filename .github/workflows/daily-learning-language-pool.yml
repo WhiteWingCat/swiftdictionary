@@ -8,6 +8,7 @@ on:
       - "data/chinese-daily-learning.js"
       - "data/languages/malay-dictionary.js"
       - "tests/u3-6-daily-discovery-pool.test.mjs"
+      - "tests/daily-discovery-runtime-pool-resolution.test.mjs"
       - "tests/malay-daily-discovery-pool.test.mjs"
       - ".github/workflows/daily-learning-language-pool.yml"
   workflow_dispatch:
@@ -26,4 +27,4 @@ jobs:
         with:
           node-version: 22
       - name: Test English, Chinese and Malay Discovery pools
-        run: node --test tests/u3-6-daily-discovery-pool.test.mjs tests/malay-daily-discovery-pool.test.mjs
+        run: node --test tests/u3-6-daily-discovery-pool.test.mjs tests/malay-daily-discovery-pool.test.mjs tests/daily-discovery-runtime-pool-resolution.test.mjs
