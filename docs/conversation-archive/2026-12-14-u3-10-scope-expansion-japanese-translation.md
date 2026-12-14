@@ -63,11 +63,14 @@ The English base Dictionary source file identifies 1,316 headwords and 1,931 sen
 
 ## First implementation checkpoint
 
-The application branch has begun implementing:
-- Japanese Dashboard achievement and analytics copy;
-- a reusable keyed Japanese UI localization runtime for the shell and marked interface surfaces;
-- initial Japanese permanent Lesson content for three English lessons, including translated practice prompts and preserved answer indexes;
+The application branch has implemented:
+- Japanese Dashboard achievement, analytics, history, EducationTile and Practice Insights copy;
+- a reusable keyed Japanese UI localization runtime for the shell and marked interface surfaces, including safe restoration of original copy and scoped exact-copy translation for dynamic UI;
+- initial Japanese permanent Lesson content for three English lessons, including translated practice prompts and preserved answer indexes/options;
 - Japanese Dictionary translation overlay support and an initial sample tranche across English, Chinese and Malay;
-- initial Japanese Quiz interface glossary and Games/Flashcards localization hooks.
+- Japanese Quiz interface glossary and Games/Flashcards localization hooks;
+- initial Japanese Daily Learning field-selection support for titles, body text, prompts, options and explanations.
 
-This is an initial tranche, not completion of the full coverage target. Automated regression results must be read from the exact latest application commit before reporting a pass. No staging or production database was modified.
+**Verified checkpoint:** GitHub Actions run 49282422969 completed successfully against application commit 14573109ae381ee54939d7ab65004807877de339: 94 tests passed, 0 failed, 0 skipped. That run included the Dashboard, UI localization, Lesson and Dictionary changes. Daily Learning support code and its additional test were added after that verified commit; their exact-head regression is still pending and must not be described as passed.
+
+This is an initial tranche, not completion of the full coverage target. No staging or production database was modified.
