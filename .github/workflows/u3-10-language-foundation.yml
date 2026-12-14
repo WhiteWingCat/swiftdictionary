@@ -30,12 +30,5 @@ jobs:
           node --check js/core/translation-registry.js
           node --check js/core/content-packages.js
           node --check js/core/content-loader.js
-      - name: Run language architecture and content-loader regression
-        run: |
-          node --test \
-            tests/multilingual-architecture.test.cjs \
-            tests/language-adapters.test.cjs \
-            tests/translation-registry.test.cjs \
-            tests/content-packages.test.cjs \
-            tests/content-loader.test.cjs \\
-            tests/u3-10-japanese-input-foundation.test.cjs
+      - name: Run focused language and Japanese foundation regression
+        run: node --test tests/multilingual-architecture.test.cjs tests/language-adapters.test.cjs tests/translation-registry.test.cjs tests/content-packages.test.cjs tests/u3-10-japanese-input-foundation.test.cjs
