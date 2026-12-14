@@ -509,7 +509,7 @@ Lessons and Quiz use one text anchor and size. */
     </section>
     </div>
 
-    <section id="lessonsPage" class="page-panel lessons-page-shell" hidden aria-labelledby="lessonsHeading">
+    <section id="lessonsPage" data-ui-surface="lessons" class="page-panel lessons-page-shell" hidden aria-labelledby="lessonsHeading">
       <section class="learning-banner lessons-banner section-banner" aria-labelledby="lessonsHeading">
         <div class="lessons-banner-copy section-banner-copy"><p class="eyebrow">LEARNING</p><h1 id="lessonsHeading">Lessons</h1><p class="page-intro" id="lessonsBannerDescription">Build language skills through guided explanations, examples and short practice.</p></div>
         <div class="learning-banner-actions"><button type="button" class="lessons-help-tip-button" data-learning-help="lessons" aria-label="Help &amp; tips — Lessons introduction and FAQs" title="Help &amp; tips">?</button></div>
@@ -537,7 +537,7 @@ Lessons and Quiz use one text anchor and size. */
       <article id="lessonReader" class="lesson-detail-reader"><button id="lessonBack" class="secondary-button">← Back to lessons</button><div id="lessonReaderContent"></div></article>
       <p id="lessonStatus" role="status" aria-live="polite"></p>
     </section>
-    <section id="quizPage" class="page-panel" hidden aria-labelledby="quizHeading">
+    <section id="quizPage" data-ui-surface="quiz" class="page-panel" hidden aria-labelledby="quizHeading">
       <section class="learning-banner section-banner quiz-banner" aria-labelledby="quizHeading"><div class="section-banner-copy"><p class="eyebrow">KNOWLEDGE CHECK</p><h1 id="quizHeading">Quiz</h1><p class="page-intro">Test your understanding with mixed-topic questions. There is no timer and no pass or fail.</p></div><div class="learning-banner-actions"><button type="button" class="learning-help-button" data-learning-help="quiz" aria-label="Quiz introduction and FAQs" title="Help &amp; tips">?</button></div></section>
       <div id="quizChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Quiz is unavailable for this learning language</h2><p>Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.</p></div>
       <p id="quizTranslationNotice" class="quiz-translation-notice" hidden role="status"></p>
@@ -563,12 +563,12 @@ Lessons and Quiz use one text anchor and size. */
         <div id="quizResultsContent"></div><div class="quiz-results-actions"><button id="quizResultsHome" class="primary-button" type="button">Back to Quiz</button></div>
       </section>
     </section>
-    <section id="flashcardsPage" class="page-panel" hidden aria-label="Games">
+    <section id="flashcardsPage" data-ui-surface="flashcards" class="page-panel" hidden aria-label="Games">
       <button type="button" id="gamesHelpButton" class="learning-help-button games-page-help" data-learning-help="flashcards" aria-label="Help and tips — Games introduction and FAQs" title="Help and tips">?</button>
       <div id="flashcardsChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Chinese Flashcards are coming soon</h2><p>There is currently no Chinese learning course available in Flashcards. Switch your learning course to English to continue when Flashcards are released.</p></div>
       <div id="flashcardsApp" class="flash-home" aria-live="polite"></div>
     </section>
-    <section id="profilePage" class="page-panel" hidden aria-labelledby="profileHeading">
+    <section id="profilePage" data-ui-surface="profile" class="page-panel" hidden aria-labelledby="profileHeading">
       <section class="dashboard-hero-banner"><div class="dashboard-hero-content"><span id="dashboardAvatar" class="dashboard-avatar" aria-hidden="true">🐦</span><div><p class="dashboard-hero-kicker" data-i18n="dashboard.kicker">YOUR LEARNING SPACE</p><h1 id="profileHeading" data-i18n="dashboard.title">Your Dashboard</h1><p id="profileWelcome" class="page-intro" data-i18n="dashboard.intro">Your learning progress and account overview.</p></div></div></section>
       <div id="profileSignedOut" class="coming-card" hidden><h2 data-i18n="dashboard.signInTitle">Sign in to view your Dashboard</h2><p class="page-intro" style="margin:0 auto 16px" data-i18n="dashboard.signInDescription">Your dashboard and learning progress are available after signing in.</p><button type="button" class="primary-button" id="profileSignIn" data-i18n="shell.signIn">Sign in</button></div>
       <div id="profileContent" hidden>
