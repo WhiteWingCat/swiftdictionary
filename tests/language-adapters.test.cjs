@@ -29,3 +29,19 @@ test("Malay adapter has independent Malay locale and affix-aware search forms",(
  assert.equal(a.matchesSearch({word:"berjalan",searchForms:["jalan","berjalan"]},"jalan"),true);
  assert.equal(a.matchesGridEntry({word:"berjalan"}),true);
 });
+
+test("Japanese adapter preserves authored NFC text and applies compatibility folding only to search",()=>{
+ const a=adapters.get("ja");
+ assert.equal(a.locale,"ja-JP");
+ assert.equal(a.gridMode,"word");
+ assert.equal(a.morphology,"japanese-inflection");
+ assert.equal(a.normaliseSource("か\\u3099"),"が");
+ assert.equal(a.normaliseSearch("ｶﾀｶﾅ"),a.normaliseSearch("カタカナ"));
+ assert.equal(a.normaliseSearch("日本 語"),a.normaliseSearch("日本語"));
+ assert.equal(a.matchesSearch({word:"日本語",reading:"にほんご",romaji:"nihongo"},"にほん"),true);
+ assert.equal(a.matchesSearch({word:"食べる",reading:"たべる"},"たべ"),true);
+ assert.equal(a.matchesGridEntry({word:"食べる"}),true);
+ assert.equal(a.displayPronunciation({reading:"たべる"}),"たべる");
+ assert.equal(a.getLabel(),"日本語");
+ assert.equal(a.normaliseSource("ｶﾀｶﾅ"),"ｶﾀｶﾅ","source text must not be compatibility-folded");
+});
