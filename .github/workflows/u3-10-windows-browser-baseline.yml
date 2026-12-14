@@ -1,0 +1,61 @@
+name: U3.10 Windows browser performance baseline
+
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - tests/performance/u3-10-windows-browser-baseline.mjs
+      - .github/workflows/u3-10-windows-browser-baseline.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-10-windows-browser-baseline
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    name: Chrome and Edge cold/warm production baseline
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out current branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pinned browser automation
+        shell: pwsh
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium msedge
+
+      - name: Record Windows and browser versions
+        shell: pwsh
+        run: |
+          node --version
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          npx playwright --version
+
+      - name: Measure live Production without signing in
+        shell: pwsh
+        env:
+          TARGET_URL: https://swiftdictionary.pages.dev/
+          OUTPUT_PATH: u3-10-windows-browser-baseline.json
+        run: |
+          node tests/performance/u3-10-windows-browser-baseline.mjs
+
+      - name: Upload raw baseline measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-10-windows-browser-baseline
+          path: u3-10-windows-browser-baseline.json
+          if-no-files-found: warn
+          retention-days: 30
