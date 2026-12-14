@@ -309,7 +309,7 @@
       const language=activeLanguage(),isJapanese=language==="ja";
       let changed=0;
       const translateNode=node=>{
-        if(node.nodeType!==3||node.parentElement?.closest?.("[data-i18n]"))return;
+        if(node.nodeType!==3||node.parentElement?.closest?.("[data-i18n]")||!node.parentElement?.closest?.("[data-ui-surface]"))return;
         const original=node.__swiftUiDefaultText??node.nodeValue;
         if(node.__swiftUiDefaultText===undefined)node.__swiftUiDefaultText=original;
         const translated=isJapanese?translateCopy(original.trim()):"";
@@ -325,7 +325,7 @@
       if(target.nodeType===1)elements.push(target);
       elements.push(...(target.querySelectorAll?.("*")||[]));
       for(const element of elements){
-        if(element.hasAttribute?.("data-i18n-aria-label")||element.hasAttribute?.("data-i18n-placeholder"))continue;
+        if(!element.closest?.("[data-ui-surface]")||element.hasAttribute?.("data-i18n-aria-label")||element.hasAttribute?.("data-i18n-placeholder"))continue;
         for(const attribute of ["aria-label","title","placeholder"]){
           const property="__swiftUiDefault_"+attribute.replace(/-/g,"_");
           const original=element[property]??element.getAttribute(attribute);
