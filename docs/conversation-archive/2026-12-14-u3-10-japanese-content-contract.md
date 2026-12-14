@@ -59,3 +59,17 @@ The fixture is not referenced by the Japanese manifest and is not included in an
 ## Guardrails
 
 No Supabase writes/migrations, Staging or Production changes, public preview, merge or deployment occurred. Human linguistic review remains post-release and is not a development gate.
+
+
+## Field-level translation provenance follow-up
+
+A further QA review found that entry-level source provenance alone was insufficient: a Japanese headword/source dictionary licence must not be assumed to cover independently sourced or generated English, Chinese and Malay translations. The contract now requires:
+
+- Non-placeholder headword translations in all three support languages.
+- A separate `translationProvenance` record for each of `en`, `zh` and `ms`, validated using the same owner-authored / third-party / model-assisted rules as source provenance.
+- NFC normalization for translated strings as well as Japanese source/headword/reading fields.
+- The package adapter preserves source provenance, per-language translation provenance and optional post-release human-review status alongside Japanese reading, furigana, conjugation, JLPT, forms and examples.
+
+The entry-level `provenance` describes the Japanese source record. The three `translationProvenance` records apply to headword, sense and example translations unless a future field-specific override is explicitly introduced. This is particularly important where a third-party dictionary's non-English glosses have separate copyright conditions.
+
+The test-only fixture now includes headword translations and explicit owner-authored translation provenance. New deterministic tests reject missing headword translations, missing per-language provenance, unverified third-party translation provenance and non-NFC support-language text. This is a licensing/data-quality control, not a human-review gate.
