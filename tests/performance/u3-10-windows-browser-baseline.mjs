@@ -161,7 +161,7 @@ for (const config of browsers) {
         window.SWIFT_ENGLISH_BASE_DICTIONARY.length > 0 &&
         Array.isArray(window.SWIFT_ENGLISH_EXPANSION) &&
         window.SWIFT_ENGLISH_EXPANSION.length > 0 &&
-        batches.every(batch => Array.isArray(batch));
+        batches.every(batch => Array.isArray(batch) && batch.length > 0);
     }, { timeout:90000 });
     const cold = await capture("cold-first-navigation", start);
     cold.httpStatus = response?.status() ?? null;
@@ -183,7 +183,7 @@ for (const config of browsers) {
           window.SWIFT_ENGLISH_BASE_DICTIONARY.length > 0 &&
           Array.isArray(window.SWIFT_ENGLISH_EXPANSION) &&
           window.SWIFT_ENGLISH_EXPANSION.length > 0 &&
-          batches.every(batch => Array.isArray(batch));
+          batches.every(batch => Array.isArray(batch) && batch.length > 0);
       }, { timeout:90000 });
       const warm = await capture("warm-reload-" + index, warmStart);
       warm.firstUsefulControlReadyMs = warmControlReadyMs;
