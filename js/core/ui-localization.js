@@ -204,13 +204,13 @@
   function translateCopy(value) {
     const source=String(value??"");
     if(englishCopy[source])return englishCopy[source];
-    let match=source.match(/^Preparing your (.+) session\\. Please wait…$/);
+    let match=source.match(/^Preparing your (.+) session\. Please wait…$/);
     if(match)return match[1]+"のセッションを準備しています。しばらくお待ちください…";
-    match=source.match(/^Daily Games: (\\d+) \\/ (\\d+) · (\\d+) remaining$/);
+    match=source.match(/^Daily Games: (\d+) \/ (\d+) · (\d+) remaining$/);
     if(match)return "本日のゲーム："+match[1]+" / "+match[2]+" · 残り"+match[3];
-    match=source.match(/^Showing (\\d+)–(\\d+) of (\\d+)$/);
+    match=source.match(/^Showing (\d+)–(\d+) of (\d+)$/);
     if(match)return match[3]+"件中"+match[1]+"–"+match[2]+"件を表示";
-    match=source.match(/^Question (\\d+) of (\\d+)$/);
+    match=source.match(/^Question (\d+) of (\d+)$/);
     if(match)return "全"+match[2]+"問中"+match[1]+"問目";
     return "";
   }
