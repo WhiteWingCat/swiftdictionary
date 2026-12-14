@@ -1,0 +1,29 @@
+name: Daily Learning language-pool regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "daily-learning.js"
+      - "data/chinese-daily-learning.js"
+      - "data/languages/malay-dictionary.js"
+      - "tests/u3-6-daily-discovery-pool.test.mjs"
+      - "tests/malay-daily-discovery-pool.test.mjs"
+      - ".github/workflows/daily-learning-language-pool.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-learning-language-pool:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test English, Chinese and Malay Discovery pools
+        run: node --test tests/u3-6-daily-discovery-pool.test.mjs tests/malay-daily-discovery-pool.test.mjs
