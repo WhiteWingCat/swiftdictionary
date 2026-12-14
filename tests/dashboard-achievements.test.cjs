@@ -231,3 +231,28 @@ test("course mastery descriptions disclose the preserved milestone targets",()=>
   assert.match(chinese.note,/20-lesson milestone/);
   assert.doesNotMatch(chinese.note,/17/);
 });
+
+
+test("Japanese translation language localizes Dashboard achievements and course names",()=>{
+  const data=base();data.translationLanguage="ja";
+  const rows=dashboard.achievementRows(data);
+  assert.equal(rows.length,30);
+  assert.ok(rows.find(row=>row.id==="rookie-en").title.includes("英語"));
+  assert.ok(rows.find(row=>row.id==="rookie-zh").title.includes("中国語"));
+  assert.ok(rows.find(row=>row.id==="rookie-ms").title.includes("マレー語"));
+  assert.ok(rows.find(row=>row.id==="daily-10").title.includes("学習"));
+  assert.ok(rows.find(row=>row.id==="daily-10").description.includes("毎日の学習"));
+});
+
+test("Japanese Dashboard analytics localizes labels and bounded-history messages",()=>{
+  const host={innerHTML:""};
+  dashboard.renderAnalytics(host,{
+    translationLanguage:"ja",timezone:"Asia/Kuala_Lumpur",lessonRows:[],
+    quizActivityRows:[{language_code:"zh",created_at:new Date().toISOString()}],
+    quizActivityTotal:1001,lessonAvailable:true,quizActivityAvailable:true
+  },{course:"all",range:"all"});
+  assert.ok(host.innerHTML.includes("コース"));
+  assert.ok(host.innerHTML.includes("レッスン"));
+  assert.ok(host.innerHTML.includes("クイズ"));
+  assert.ok(host.innerHTML.includes("最新の完了済みクイズ活動"));
+});
