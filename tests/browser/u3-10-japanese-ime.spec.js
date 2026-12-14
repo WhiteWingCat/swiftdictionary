@@ -30,6 +30,17 @@ test("Japanese IME composition commits exactly once across Chromium input event 
   const search = page.locator("#search");
   await expect(search).toBeEnabled({ timeout:30000 });
   await expect(page.locator("#count")).toBeVisible();
+  const japaneseFoundation = await page.evaluate(() => {
+    const adapter = window.SWIFT_LANGUAGE_ADAPTERS?.get("ja");
+    return {
+      source:adapter?.normaliseSource("ｶﾞ"),
+      search:adapter?.normaliseSearch("ｶﾞ"),
+      tokens:adapter?.tokenize("私 は 日本語を勉強します。")
+    };
+  });
+  expect(japaneseFoundation.source).toBe("ｶﾞ");
+  expect(japaneseFoundation.search).toBe("ガ");
+  expect(japaneseFoundation.tokens).toContain("日本語");
   await page.waitForFunction(() => {
     const batches = Array.from({ length:17 }, (_,index) => window["SWIFT_ENGLISH_U36_BATCH_" + String(index + 1).padStart(2,"0")]);
     return Array.isArray(window.SWIFT_ENGLISH_BASE_DICTIONARY) &&
