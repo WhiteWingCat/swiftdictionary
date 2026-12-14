@@ -45,3 +45,13 @@ test("Japanese adapter preserves authored NFC text and applies compatibility fol
  assert.equal(a.getLabel(),"日本語");
  assert.equal(a.normaliseSource("ｶﾀｶﾅ"),"ｶﾀｶﾅ","source text must not be compatibility-folded");
 });
+
+test("Japanese adapter exposes Unicode-aware word segmentation without external dictionaries",()=>{
+ const a=adapters.get("ja");
+ const tokens=a.tokenize("私は日本語を勉強します。");
+ assert.ok(Array.isArray(tokens),"the current runtime should provide Intl.Segmenter");
+ assert.deepEqual(tokens.filter(token=>token.isWordLike).map(token=>token.segment),
+  ["私","は","日本語","を","勉強","し","ます"]);
+ assert.equal(tokens.find(token=>token.segment==="日本語").index,2);
+ assert.equal(tokens.at(-1).segment,"。");
+});
