@@ -59,7 +59,7 @@
   register("ms", malay);
   const japanese = {
     locale:"ja-JP", script:"Jpan", gridMode:"word", pronunciationLabel:"読み方",
-    morphology:"japanese-inflection",
+    morphology:"japanese-inflection", tokenisation:"intl-segmenter",
     // Keep authored/display text in NFC. Search-only NFKC makes compatibility
     // forms such as half-width katakana discoverable without rewriting data.
     normaliseSource(value) { return String(value ?? "").normalize("NFC"); },
