@@ -17,6 +17,9 @@ on:
       - tests/content-packages.test.cjs
       - tests/content-loader.test.cjs
       - .github/workflows/u3-10-language-foundation.yml
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
