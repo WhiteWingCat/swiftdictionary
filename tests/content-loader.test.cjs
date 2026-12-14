@@ -333,6 +333,26 @@ test("English Lessons with English support skips Chinese self-target translation
  assert.equal(Object.keys(h.packageCalls[0].content.lessons.translations).length,0);
 });
 
+test("English to Chinese Lessons translations use the explicit directed pair map",async()=>{
+ const h=createHarness();
+ h.window.SWIFT_ENGLISH_LESSONS={beginner:[{id:"en-b-zh-1"}]};
+ h.window.SWIFT_ENGLISH_LESSON_TRANSLATIONS={"en-b-zh-1":{title:"Chinese lesson title"}};
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("en","lessons","zh");
+ await finishScripts(h,[...ENGLISH_LESSON_ASSETS,...TYPING_ASSETS]);
+ const result=await pending;
+ assert.equal(result.content.lessons.translations["en-b-zh-1"].title,"Chinese lesson title");
+});
+
+test("Chinese to English Lessons does not reverse an English to Chinese translation map",async()=>{
+ const h=createHarness();
+ h.window.SWIFT_CHINESE_LESSONS={beginner:[{id:"zh-b-en-1"}]};
+ h.window.SWIFT_ENGLISH_LESSON_TRANSLATIONS={"zh-b-en-1":{title:"Must not be reversed"}};
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("zh","lessons","en");
+ await finishScripts(h,[...CHINESE_LESSON_ASSETS,...TYPING_ASSETS]);
+ const result=await pending;
+ assert.equal(Object.keys(result.content.lessons.translations).length,0);
+});
+
 test("Malay Daily Learning loads the Malay dictionary before constructing its catalogue",async()=>{
  const h=createHarness();
  h.window.SWIFT_MALAY_DICTIONARY=[{word:"air",definition:"Water"}];
