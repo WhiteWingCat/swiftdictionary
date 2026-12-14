@@ -42,8 +42,8 @@ for (const config of browsers) {
       return page.evaluate(({ label, navigationStart, browserName }) => {
         const nav = performance.getEntriesByType("navigation")[0];
         const resources = performance.getEntriesByType("resource");
-        const js = resources.filter(item => /\.js(?:\?|$)/i.test(item.name));
-        const css = resources.filter(item => /\.css(?:\?|$)/i.test(item.name));
+        const js = resources.filter(item => item.initiatorType === "script" || /\.js(?:\?|$)/i.test(item.name));
+        const css = resources.filter(item => item.initiatorType === "link" && /\.css(?:\?|$)/i.test(item.name));
         return {
           browser: browserName,
           mode: "normal-browser",
@@ -80,19 +80,25 @@ for (const config of browsers) {
     const start = Date.now();
     const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.locator("#search").waitFor({ state: "visible", timeout: 90000 });
+    const coldReadyMs = Date.now() - start;
+    await page.waitForLoadState("load", { timeout: 30000 }).catch(() => {});
     const cold = await capture("cold-first-navigation", start);
     cold.httpStatus = response?.status() ?? null;
-    cold.firstUsefulControlReadyMs = Date.now() - start;
+    cold.firstUsefulControlReadyMs = coldReadyMs;
+    cold.loadStateComplete = await page.evaluate(() => document.readyState === "complete");
     results.push(cold);
 
     // The warm sample reuses the same browser context and its HTTP cache/service-worker state.
     for (let index = 1; index <= 3; index += 1) {
       const warmStart = Date.now();
-      await page.reload({ waitUntil: "domcontentloaded", timeout: 90000 });
+      const warmResponse = await page.reload({ waitUntil: "domcontentloaded", timeout: 90000 });
       await page.locator("#search").waitFor({ state: "visible", timeout: 90000 });
+      const warmReadyMs = Date.now() - warmStart;
+      await page.waitForLoadState("load", { timeout: 30000 }).catch(() => {});
       const warm = await capture("warm-reload-" + index, warmStart);
-      warm.firstUsefulControlReadyMs = Date.now() - warmStart;
-      warm.httpStatus = response?.status() ?? null;
+      warm.firstUsefulControlReadyMs = warmReadyMs;
+      warm.loadStateComplete = await page.evaluate(() => document.readyState === "complete");
+      warm.httpStatus = warmResponse?.status() ?? null;
       results.push(warm);
     }
 
@@ -130,6 +136,7 @@ const report = {
     caveats: [
       "GitHub-hosted Windows runner is a synthetic lab environment, not the owner's physical PC.",
       "Standalone installed-PWA measurements are intentionally not inferred from normal browser runs.",
+      "Resource counts use PerformanceResourceTiming initiatorType plus URL fallback; transferSize can be zero for cached or cross-origin resources.",
       "No authenticated account state or user data is loaded."
     ]
   },
