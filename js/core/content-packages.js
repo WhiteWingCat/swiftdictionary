@@ -43,12 +43,18 @@
       legacySource:entry
     };
   }
+  function translationTargetCodes() {
+    const registered = registry()?.list?.({ includeInactive:true });
+    return Array.isArray(registered) && registered.length
+      ? registered.map(language => language.code)
+      : ["en","zh","ms"];
+  }
   function registerDictionaryTranslations(entries, sourceLanguageCode) {
     const registry = window.SWIFT_TRANSLATION_REGISTRY;
     if (!registry) return [];
     const output = [];
     for (const entry of entries) {
-      for (const targetLanguageCode of (registry()?.list({ includeInactive:true }) || []).map(language => language.code)) {
+      for (const targetLanguageCode of translationTargetCodes()) {
         if (targetLanguageCode === sourceLanguageCode) continue;
         const translatedHeadword = entry.headwordTranslations?.[targetLanguageCode];
         if (!translatedHeadword) continue;
