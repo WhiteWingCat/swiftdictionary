@@ -18,6 +18,29 @@ test("Japanese senses and examples require English, Chinese and Malay translatio
  assert.ok(result.errors.some(error=>error.includes("senses[0].translations.ms")));
 });
 
+test("Japanese headwords require English, Chinese and Malay translations plus separate provenance",()=>{
+ const entries=clone();
+ delete entries[0].headwordTranslations.zh;
+ delete entries[0].translationProvenance.ms;
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("headwordTranslations.zh")));
+ assert.ok(result.errors.some(error=>error.includes("translationProvenance.ms")));
+});
+
+test("unverified third-party translation provenance is rejected independently of source provenance",()=>{
+ const entries=clone();
+ entries[0].translationProvenance.ms={
+  sourceType:"third-party",
+  sourceName:"Unverified Malay translation",
+  sourceUrl:"https://example.invalid/translation",
+  license:"CC BY-SA 4.0",
+  licenseStatus:"pending_verification",
+  attribution:"Required translation attribution"
+ };
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("translationProvenance.ms.licenseStatus must be verified")));
+});
+
 test("Japanese source text must be NFC while kana readings remain searchable",()=>{
  const entries=clone();
  entries[0].word="か"+String.fromCharCode(0x3099);
