@@ -78,3 +78,21 @@ The optimization is therefore validated at the network request scheduling layer,
 ## Guardrails
 
 No Supabase writes/migrations, Staging/Production changes, public preview, merge or deployment occurred. Japanese remains inactive and hidden. No third-party Japanese corpus or tokenizer dependency was added.
+
+
+## Schema-v2 controlled A/B — full Dictionary readiness
+
+Windows comparison [#49252716968](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49252716968) completed successfully. Artifact: `u3-10-windows-browser-ab-comparison` (artifact ID `16735330417`). This run used the exact main base and U3.10 branch with identical local static servers, mock mode and a 50 ms / 10 Mbps down / 5 Mbps up profile. The v2 collector waits for the base dictionary, expansion and all 17 English batches, and measures search input-to-result mutation plus two animation frames without a fixed sleep.
+
+| Browser | Version | Search control ready | Full Dictionary ready | Search first-result paint |
+|---|---|---:|---:|---:|
+| Chrome | main | 3,380 ms | 7,082 ms | 498.3 ms |
+| Chrome | U3.10 | 735 ms | 3,208 ms | 342.1 ms |
+| Edge | main | 1,066 ms | 4,522 ms | 285.5 ms |
+| Edge | U3.10 | 1,416 ms | 3,759 ms | 372.6 ms |
+
+In this single cold sample per browser, full Dictionary readiness improved by approximately **54.7% in Chrome** and **16.9% in Edge**. This is useful evidence that the English Dictionary asset-loading waterfall is reduced, but it is not enough to claim a general startup-speedup: Edge's search-control readiness and first-search paint were slower on the U3.10 sample, while Chrome improved. Three warm reloads were collected per browser/version; they remain in the raw artifact for later median comparison.
+
+Both versions loaded 45 resources (41 JavaScript resources and 2 stylesheets), with approximately 3.18 MB transferred and 3.34 MB decoded. CLS was 0.0094 in all four cold samples. Chrome long-task duration was 2,272 ms on main and 105 ms on U3.10; Edge recorded no long tasks in either sample. These runtime values are also sensitive to hosted-runner scheduling and should be repeated before attribution.
+
+**Interpretation:** the strongest evidence is the measured earlier completion of the complete English Dictionary data set in both browsers under the controlled local profile. Search latency is mixed, resource bytes are essentially unchanged, and installed-PWA performance remains unmeasured. Do not describe this as a verified improvement to all startup or navigation performance, and do not generalize the synthetic runner results to the owner's physical Windows device.
