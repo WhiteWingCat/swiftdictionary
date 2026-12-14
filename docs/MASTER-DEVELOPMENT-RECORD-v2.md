@@ -204,25 +204,30 @@ Owner-approved roadmap milestone. Detailed scope, entitlements, pricing, payment
 
 ### U3.10 — Japanese Preparation & Performance Update
 
-**Planning kickoff recorded 2026-12-14; implementation not yet authorized.** The owner requested planning for U3.10 ahead of U4.0 Japanese Expansion. The detailed read-only audit and proposed workstreams are recorded in [U3.10 Japanese Preparation & Performance Update — planning kickoff](conversation-archive/2026-12-14-u3-10-japanese-preparation-planning.md).
+**Finalized plan recorded 2026-12-14; application implementation is not yet authorized.** The owner confirmed the curriculum, multilingual integration and post-release-only human review policy. The finalized scope, six-phase sequence, acceptance criteria, non-goals and approval gates are recorded in [U3.10 finalized plan](conversation-archive/2026-12-14-u3-10-finalized-plan.md). The earlier read-only baseline and research remain in [U3.10 planning kickoff](conversation-archive/2026-12-14-u3-10-japanese-preparation-planning.md).
 
-Verified baseline:
-- Current `main` registry and content loader support only `en`, `zh`, and `ms`. The content loader has language-specific branches and currently falls back to Malay for unknown dictionary codes; adding `ja` to the registry alone would be unsafe.
-- Course/translation selectors and app/PWA descriptions are hard-coded to the three current languages.
-- Production and Staging `public.languages` catalogues both contain only active `en`, `ms`, and `zh`.
-- Production saved-word course checks and permanent Lesson progress/practice language checks are limited to those three codes. Other FK-linked language fields and RPC/trigger allowlists require a complete inventory before migration design.
-- Japanese needs explicit handling for hiragana, katakana, kanji, readings, okurigana, furigana alignment, conjugation, particles, counters and IME/search behaviour. Japanese search cannot rely on whitespace tokenization.
-- JMdict/EDICT redistribution is CC BY-SA 4.0; tokenizer/dictionary components have distinct licence choices. Exact datasets and derived translations require source-specific provenance/licensing review.
-- The U3.9 owner-reported PWA lag remains unclassified. U3.10 should measure browser and installed-PWA cold/warm performance rather than attributing it to the PWA from source sizes.
+**Confirmed owner direction:**
+- Everyday Japanese organized around JLPT N5–N1.
+- Japanese integration with English, Simplified Chinese and Malaysian Standard Malay in all relevant learning/translation directions.
+- ChatGPT is responsible for maximizing practical content accuracy during development using reliable research, deterministic validation and AI-assisted screening. Human expert review occurs gradually after the update is live and is never a development, merge or deployment blocker.
+- No new paid/recurring service, pre-release human-review gate, or implied Japanese course launch.
 
-Draft workstreams: (A) dependency/baseline inventory; (B) measured performance investigation; (C) data-driven multilingual architecture readiness; (D) Japanese lexical/data contract; (E) Japanese IME, Unicode normalization, search and tokenizer prototype; (F) source provenance/licensing/privacy; (G) persistence/RPC/migration readiness; (H) focused cross-language regression and release readiness.
+**Finalized six phases:**
+1. Reconfirm code/backend dependencies and establish comparable Windows Edge/Chrome browser and installed-PWA performance baselines.
+2. Improve only measured performance bottlenecks and verify like-for-like results.
+3. Generalize multilingual architecture and the Japanese-connected language-pair integration while preserving existing en/zh/ms behaviour.
+4. Define and validate Japanese linguistic data, Unicode, IME, search and tokenizer foundations.
+5. Implement development-stage content QA/provenance design, source licensing review and complete backend migration impact/rollback design.
+6. Run focused cross-language/Japanese fixture regression, PWA/cache/artifact checks and release readiness.
 
-**Owner decisions confirmed:**
-- Curriculum: combined everyday Japanese organized around JLPT proficiency levels N5–N1.
-- Integration: all existing languages (English, Simplified Chinese and Malaysian Standard Malay) must support Japanese translation and integration. Design the language-pair matrix to support Japanese↔English, Japanese↔Simplified Chinese and Japanese↔Malaysian Standard Malay in the relevant learning and translation directions. Japanese must not be isolated as a standalone course or limited to English translation. Same-language Japanese immersion may be an additional mode, not a replacement for cross-language support.
-- Translation accuracy and review responsibility: during development, ChatGPT is responsible for maximizing content accuracy through research, reliable source selection, contextual linguistic checks, all-record automated structural validation, AI-assisted quality screening, versioned assessments and incremental revalidation of changed/affected records. **Human linguistic review is explicitly post-release only and must never be a development, merge or deployment blocker.** Expert language users will inspect content gradually through the live website and provide corrections/feedback over time. Do not create a pre-release human-review queue, human-approval status, or human-review publication gate. AI checks are not native-speaker certification; the live feedback loop is how expert corrections are incorporated after release. Avoid repeatedly resending the entire corpus or introducing unapproved recurring paid services. Detailed workflow is in the U3.10 planning archive.
-
-No application code, feature branch, Japanese course activation, Staging/Production data, migration, preview, merge or deployment was changed or authorized by this planning kickoff.
+**Key safeguards and acceptance boundaries:**
+- Japanese remains hidden/inactive during U3.10; full Japanese content launch belongs to U4.0.
+- Use one cumulative U3.10 application branch from then-current `main`, only after explicit implementation authorization. No phase branches.
+- No pre-release human-review queue or human-approval status. Deterministic validation applies to every new/changed record; AI screening is not expert certification.
+- Performance targets must follow measured baselines; do not claim gains from source-size estimates alone.
+- Preserve existing courses, account isolation, saved words, progress, allowances, active sessions and PWA public-only cache boundaries.
+- No Staging/Production writes or migrations, preview, Production merge or deployment without the applicable explicit owner approval. No paid recurring service or new personal-data collection/retention without approval.
+- Implementation, tests, performance measurements, migrations, preview, merge and deployment remain **Not started / Not performed** at this planning checkpoint.
 
 ### U4.0 — Japanese Expansion
 
