@@ -154,3 +154,13 @@ Verification after correction:
 - Cloudflare Pages' external deployment state for those commits was not independently available from this session; do not claim that no external build/deployment occurred. The published application source/output was not changed by the temporary test-only file.
 
 This was an operator error, corrected by restoring the main branch tree immediately. No force-push or history rewrite was performed.
+
+
+## First CPU-profile findings
+
+The first diagnostic profile [#49255835020](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49255835020) completed successfully and produced artifact `u3-10-windows-cpu-profile` (ID `16734589986`). It sampled Chrome and Edge from navigation start until the complete English Dictionary catalogue was loaded.
+
+- Chrome reached full Dictionary readiness in 5,992 ms; the top-level `(program)` node accounted for approximately 1,849 ms of sampled CPU time. `openNotes` in `release-notes.js` accounted for approximately 91 ms. Supabase JS and other attributed external scripts were comparatively small.
+- Edge reached full Dictionary readiness in 1,475 ms; its top-level `(program)` node accounted for approximately 264 ms and `openNotes` approximately 57 ms.
+- The first profile grouped all inline/native script samples together and did not expose a useful inline script URL/line. It supports focusing the next diagnostic on HTML inline-script execution, but it does not yet identify a specific function or line.
+- A second diagnostic revision now records CDP script IDs, parsed-script metadata and inline source lengths for the highest sampled scripts. Run [#49256589546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49256589546) is collecting that profile. Profiling adds overhead and must not be compared with the unprofiled timing baseline.
