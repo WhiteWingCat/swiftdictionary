@@ -41,9 +41,9 @@ function loadLocalization() {
 
 test("Japanese UI localization translates keyed shell copy and restores original copy",()=>{
   const env=loadLocalization();
-  const nav=new env.Element("[data-i18n]","Dictionary");
-  const search=new env.Element("[data-i18n-placeholder]","",{"placeholder":"Search a word..."});
-  const label=new env.Element("[data-i18n-aria-label]","",{"aria-label":"Learning course"});
+  const nav=new env.Element("[data-i18n]","Dictionary");nav.dataset.i18n="nav.dictionary";
+  const search=new env.Element("[data-i18n-placeholder]","",{"placeholder":"Search a word..."});search.dataset.i18nPlaceholder="dictionary.searchPlaceholder";
+  const label=new env.Element("[data-i18n-aria-label]","",{"aria-label":"Learning course"});label.dataset.i18nAriaLabel="shell.learningCourse";
   env.nodes.push(nav,search,label);
   env.window.SwiftUILocalization.apply();
   assert.equal(nav.textContent,"辞書");
@@ -60,7 +60,7 @@ test("Japanese UI localization translates keyed shell copy and restores original
 
 test("Japanese UI localization handles newly rendered keyed elements",()=>{
   const env=loadLocalization();
-  const button=new env.Element("[data-i18n]","Sign in");
+  const button=new env.Element("[data-i18n]","Sign in");button.dataset.i18n="shell.signIn";
   env.mutate([{addedNodes:[button]}]);
   assert.equal(button.textContent,"サインイン");
 });
