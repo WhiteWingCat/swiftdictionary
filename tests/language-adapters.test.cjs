@@ -40,6 +40,7 @@ test("Japanese adapter preserves authored NFC text and applies compatibility fol
  assert.equal(a.normaliseSearch("日本 語"),a.normaliseSearch("日本語"));
  assert.equal(a.matchesSearch({word:"日本語",reading:"にほんご",romaji:"nihongo"},"にほん"),true);
  assert.equal(a.matchesSearch({word:"食べる",reading:"たべる"},"たべ"),true);
+ assert.equal(a.matchesSearch({word:"今日",pronunciation:"きょう"},"きょう"),true);
  assert.equal(a.matchesGridEntry({word:"食べる"}),true);
  assert.equal(a.displayPronunciation({reading:"たべる"}),"たべる");
  assert.equal(a.getLabel(),"日本語");
