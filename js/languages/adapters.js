@@ -67,10 +67,16 @@
       return String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase("ja-JP").replace(/\s+/gu,"");
     },
     searchFields(entry) {
+      const forms = [
+        ...(Array.isArray(entry?.forms) ? entry.forms : []),
+        ...(Array.isArray(entry?.morphology?.forms) ? entry.morphology.forms : [])
+      ].flatMap(form => typeof form === "string" ? [form] : [form?.surface, form?.reading]);
       return [...new Set([
         entry?.word, entry?.reading, entry?.kana, entry?.hiragana,
-        entry?.katakana, entry?.pronunciation, entry?.romaji,
-        ...(Array.isArray(entry?.searchAliases) ? entry.searchAliases : [])
+        entry?.katakana, entry?.pronunciation, entry?.phonetic, entry?.romaji,
+        ...(Array.isArray(entry?.searchAliases) ? entry.searchAliases : []),
+        ...(Array.isArray(entry?.searchForms) ? entry.searchForms : []),
+        ...forms
       ].filter(value => typeof value === "string" && value.trim()))];
     },
     matchesSearch(entry, query) {
