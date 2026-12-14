@@ -205,7 +205,10 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   assert.ok(loader.includes("english-u3-6-malay-translations-10.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations-11.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations.js"));
-  assert.ok(loader.includes('data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2'));
+  assert.ok(loader.includes('"en|ms": Object.freeze({'));
+  assert.ok(loader.includes('"zh|ms": Object.freeze({'));
+  assert.ok(loader.includes("data/languages/malay-dictionary-translations-en.js?v=3.2.0-p2"));
+  assert.ok(loader.includes("data/languages/malay-dictionary-translations-zh.js?v=3.2.0-p2"));
   assert.ok(overlay.includes("item.examplesZh?.[exampleIndex]"));
   assert.ok(overlay.includes("item.examplesMs?.[exampleIndex]"));
 });
