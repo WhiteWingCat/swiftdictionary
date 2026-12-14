@@ -84,6 +84,32 @@ export function validateJapaneseEntries(entries) {
     }
     if (entry.romaji !== undefined && !nonEmpty(entry.romaji)) errors.push(field + ".romaji must not be an empty placeholder when supplied.");
 
+    if (entry.furigana !== undefined) {
+      if (!Array.isArray(entry.furigana) || !entry.furigana.length) {
+        errors.push(field + ".furigana must be a non-empty aligned segment array when supplied.");
+      } else {
+        let furiganaSurface = "";
+        let furiganaReading = "";
+        for (const [segmentIndex, segment] of entry.furigana.entries()) {
+          const segmentField = field + ".furigana[" + segmentIndex + "]";
+          if (!segment || typeof segment !== "object" || !nonEmpty(segment.surface)) {
+            errors.push(segmentField + ".surface is required.");
+            continue;
+          }
+          if (!nonEmpty(segment.reading) || !KANA.test(segment.reading)) {
+            errors.push(segmentField + ".reading must contain kana.");
+            continue;
+          }
+          checkNfc(segment.surface, segmentField + ".surface", errors);
+          checkNfc(segment.reading, segmentField + ".reading", errors);
+          furiganaSurface += segment.surface;
+          furiganaReading += segment.reading;
+        }
+        if (furiganaSurface !== entry.word) errors.push(field + ".furigana surfaces must concatenate to the exact headword.");
+        if (furiganaReading !== entry.reading) errors.push(field + ".furigana readings must concatenate to the full kana reading.");
+      }
+    }
+
     if (!Array.isArray(entry.partOfSpeech) || !entry.partOfSpeech.length || entry.partOfSpeech.some(item => !nonEmpty(item))) {
       errors.push(field + ".partOfSpeech must contain at least one non-empty tag.");
     } else if (entry.partOfSpeech.some(item => POS_WITH_CONJUGATION.has(item))) {
