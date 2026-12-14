@@ -1,5 +1,6 @@
 ## 2026-12-14
 
+- [U3.10 backend language-expansion migration impact and rollback design](2026-12-14-u3-10-backend-language-migration-impact.md) — records read-only Production/Staging constraints, foreign keys, function routing, RLS/triggers, inactive-language preference-write gap, staging schema drift, additive migration sequencing and data-preserving deactivation rollback.
 - [U3.10 Japanese Preparation & Performance Update — planning kickoff](2026-12-14-u3-10-japanese-preparation-planning.md) — records the canonical MDR/archives reviewed, current-main multilingual loader and selector audit, read-only Production/Staging schema findings, Japanese IME/Unicode/tokenization and licensing requirements, owner-confirmed combined everyday/JLPT curriculum, all-language Japanese translation integration, scalable translation QA pipeline, draft performance/architecture workstreams and no-write authorization boundary.
 
 - [U3.9 Daily Learning language-pool follow-up](2026-12-14-u3-9-daily-learning-pool-follow-up.md) — records the partial-pool resolver fix, Malay dictionary-derived catalogue rebuild, runtime cache invalidation, Cloudflare build rewrite, the later feature-loader `p88` cache-chain correction, and outstanding deployment/browser verification.
