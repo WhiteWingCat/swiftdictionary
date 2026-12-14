@@ -54,6 +54,34 @@
   register("en", english);
   register("zh", chinese);
   register("ms", malay);
+  const japanese = {
+    locale:"ja-JP", script:"Jpan", gridMode:"word", pronunciationLabel:"読み方",
+    morphology:"japanese-inflection",
+    // Keep authored/display text in NFC. Search-only NFKC makes compatibility
+    // forms such as half-width katakana discoverable without rewriting data.
+    normaliseSource(value) { return String(value ?? "").normalize("NFC"); },
+    normaliseSearch(value) {
+      return String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase("ja-JP").replace(/\\s+/gu,"");
+    },
+    searchFields(entry) {
+      return [...new Set([
+        entry?.word, entry?.reading, entry?.kana, entry?.hiragana,
+        entry?.katakana, entry?.romaji,
+        ...(Array.isArray(entry?.searchAliases) ? entry.searchAliases : [])
+      ].filter(value => typeof value === "string" && value.trim()))];
+    },
+    matchesSearch(entry, query) {
+      const q=this.normaliseSearch(query);
+      return !q || this.searchFields(entry).some(value=>this.normaliseSearch(value).includes(q));
+    },
+    matchesGridEntry(entry) {
+      return Boolean(entry && typeof entry.word === "string" && entry.word.trim());
+    },
+    sort(a,b) { return String(a?.word||"").localeCompare(String(b?.word||""),"ja-JP"); },
+    displayPronunciation(entry) { return entry?.reading || entry?.kana || entry?.pronunciation || ""; },
+    getLabel() { return "日本語"; }
+  };
+  register("ja", japanese);
   const api = Object.freeze({
     get(code) { return adapters[registry()?.normaliseCode(code)] || null; },
     has(code) { return Boolean(this.get(code)); },
