@@ -1,0 +1,169 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8');
+
+test('PWA manifest declares a stable standalone app identity and required icons', async () => {
+  const manifest = JSON.parse(await read('manifest.webmanifest'));
+  assert.equal(manifest.id, '/');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.scope, '/');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.name, 'SwiftDictionary');
+  assert.equal(manifest.prefer_related_applications, false);
+  assert.ok(manifest.icons.some((icon) => icon.purpose === 'any' && icon.sizes === 'any'));
+  assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
+  const worker = await read('service-worker.js');
+  for (const icon of manifest.icons) {
+    const path = icon.src.split('?')[0].replace(/^\//, '');
+    assert.match(await read(path), /<svg\b/);
+    assert.ok(worker.includes(icon.src), 'service worker must precache each exact versioned manifest icon URL');
+  }
+});
+
+test('application shell links the manifest, install UI and versioned PWA assets', async () => {
+  const html = await read('index.html');
+  const css = await read('pwa.css');
+  const headers = await read('_headers');
+  const build = await read('build.sh');
+  const client = await read('pwa.js');
+  const worker = await read('service-worker.js');
+  assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
+  assert.match(html, /pwa\.css\?v=3\.9\.0-p1/);
+  assert.ok(html.includes('pwa.js?v=3.9.0-p3'));
+  assert.match(client, /navigator\.serviceWorker\.register\('\/service-worker\.js'/);
+  assert.ok(client.includes('watchInstallingWorker(registration.installing)'));
+  assert.ok(client.includes("worker.addEventListener('statechange', inspectState)"));
+  assert.ok(client.includes('inspectState();'), 'inspect an already-installed worker after attaching the listener');
+  assert.ok(worker.includes("self.addEventListener('message'"), 'worker activation is message-driven');
+  const installHandler = worker.split("self.addEventListener('install'")[1].split("self.addEventListener('activate'")[0];
+  assert.ok(!installHandler.includes('skipWaiting'), 'a new worker must wait for user-approved activation');
+  assert.match(worker, /CACHE_NAME = 'swiftdictionary-pwa-shell-v4'/);
+  assert.ok(worker.includes("'/pwa.js?v=3.9.0-p3'"));
+  assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
+  assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
+  assert.ok(worker.includes("'/pwa.js?v=3.9.0-p3'"));
+  assert.match(html, /id="pwaInstallButton"/);
+  assert.match(html, /aria-hidden="true">↓<\/span>/);
+  assert.match(html, /role="region" aria-label="SwiftDictionary update available"/);
+  assert.match(html, /id="pwaHelpDialog"/);
+  assert.match(html, /id="pwaUpdateButton"/);
+  assert.match(html, /More tools/);
+  assert.match(html, /edge:\/\/apps/);
+  assert.match(html, /Cast, save and share/);
+  assert.match(html, /Uninstall SwiftDictionary/);
+  assert.match(html, /Applying it reloads this page/);
+  assert.match(css, /#pwaHelpDialog\[hidden\]\{display:none!important\}/);
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers, /Referrer-Policy: strict-origin-when-cross-origin/);
+  assert.match(headers, /\/service-worker\.js[\s\S]*?Cache-Control: no-cache, no-store, must-revalidate/);
+  assert.match(headers, /\/manifest\.webmanifest[\s\S]*?Content-Type: application\/manifest\+json/);
+  assert.doesNotMatch(build, /rm -f[^\n]*pwa\.js|rm -rf[^\n]*icons/);
+});
+
+test('PWA client and service worker scripts parse as JavaScript', async () => {
+  new vm.Script(await read('pwa.js'));
+  new vm.Script(await read('service-worker.js'));
+});
+
+test('service worker caches only explicit public assets and uses a network-only navigation fallback', async () => {
+  const source = await read('service-worker.js');
+  const handlers = {};
+  const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p3', 'cached pwa js']]);
+  let precached = [];
+  let networkCalls = 0;
+  let skipWaitingCalls = 0;
+  let claimed = false;
+  const cache = {
+    addAll: async (urls) => { precached = [...urls]; },
+    match: async (key) => cacheEntries.get(typeof key === 'string' ? key : new URL(key.url).pathname + new URL(key.url).search),
+    put: async (key, value) => cacheEntries.set(new URL(key.url).pathname + new URL(key.url).search, value)
+  };
+  const cacheNames = ['swiftdictionary-pwa-shell-v1', 'other-app-cache'];
+  const cachesApi = {
+    open: async () => cache,
+    keys: async () => cacheNames,
+    delete: async (name) => { cacheNames.splice(cacheNames.indexOf(name), 1); return true; }
+  };
+  const self = {
+    location: { origin: 'https://swiftdictionary.pages.dev' },
+    clients: { claim: async () => { claimed = true; } },
+    skipWaiting: () => { skipWaitingCalls += 1; },
+    addEventListener: (name, callback) => { handlers[name] = callback; }
+  };
+  const context = vm.createContext({
+    self,
+    caches: cachesApi,
+    URL,
+    Set,
+    Promise,
+    fetch: async () => { networkCalls += 1; throw new Error('offline'); },
+    Response: { error: () => 'network error response' }
+  });
+  vm.runInContext(source, context);
+
+  let installPromise;
+  handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
+  await installPromise;
+  assert.ok(precached.includes('/offline.html'));
+  assert.ok(precached.includes('/pwa.js?v=3.9.0-p3'));
+  assert.ok(precached.includes('/manifest.webmanifest'));
+  assert.ok(!precached.includes('/index.html'), 'the HTML application shell must remain network-only');
+  assert.ok(!precached.some((path) => /supabase|auth|profile|saved|progress|session|entitlement|rest\/v1/i.test(path)));
+
+  let activatePromise;
+  handlers.activate({ waitUntil: (promise) => { activatePromise = promise; } });
+  await activatePromise;
+  assert.equal(claimed, true);
+  assert.deepEqual(cacheNames, ['other-app-cache']);
+
+  handlers.message({ data: { type: 'SKIP_WAITING' } });
+  assert.equal(skipWaitingCalls, 1);
+
+  const privateRequest = { request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/supabase-config.js' } };
+  handlers.fetch(privateRequest);
+  assert.equal(privateRequest.responsePromise, undefined);
+
+  const alteredVersionRequest = { request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/pwa.js?v=untrusted' } };
+  handlers.fetch(alteredVersionRequest);
+  assert.equal(alteredVersionRequest.responsePromise, undefined);
+
+  const postRequest = { request: { method: 'POST', mode: 'cors', url: 'https://swiftdictionary.pages.dev/api/write' } };
+  handlers.fetch(postRequest);
+  assert.equal(postRequest.responsePromise, undefined);
+
+  const externalSupabaseRequest = { request: { method: 'GET', mode: 'cors', url: 'https://pzymiesazmpyvnfvsbsc.supabase.co/rest/v1/saved_words' } };
+  handlers.fetch(externalSupabaseRequest);
+  assert.equal(externalSupabaseRequest.responsePromise, undefined);
+
+  const assetRequest = {
+    request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/pwa.js?v=3.9.0-p3' },
+    respondWith(promise) { this.responsePromise = promise; }
+  };
+  handlers.fetch(assetRequest);
+  assert.equal(await assetRequest.responsePromise, 'cached pwa js');
+  assert.equal(networkCalls, 0);
+
+  const navigationRequest = {
+    request: { method: 'GET', mode: 'navigate', url: 'https://swiftdictionary.pages.dev/' },
+    respondWith(promise) { this.responsePromise = promise; }
+  };
+  handlers.fetch(navigationRequest);
+  assert.equal(await navigationRequest.responsePromise, 'offline fallback');
+  assert.equal(networkCalls, 1);
+});
+
+test('README and in-app release notes describe the same U3.9 release', async () => {
+  const notes = JSON.parse(await read('data/release-notes.json'));
+  const loader = await read('release-notes.js');
+  const readme = await read('README.md');
+  assert.equal(notes.currentVersion, '3.9.0');
+  for (const section of ['added', 'changed', 'fixed', 'removed']) {
+    assert.ok(Array.isArray(notes.sections?.[section]), 'release notes must include the ' + section + ' section');
+  }
+  assert.ok(loader.includes('data/release-notes.json?v=3.9.0'), 'release notes loader cache key must match current version');
+  assert.ok(readme.startsWith('# SwiftDictionary — Update 3.9.0 Release'), 'README must lead with the current release');
+  assert.match(notes.intro, /offline application use is not supported/i);
+});

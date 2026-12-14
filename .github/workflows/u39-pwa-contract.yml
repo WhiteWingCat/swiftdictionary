@@ -1,0 +1,99 @@
+name: U3.9 PWA contract
+on:
+  push:
+    branches:
+      - u3.9-pwa-implementation
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'service-worker.js'
+      - 'pwa.js'
+      - 'pwa.css'
+      - 'offline.html'
+      - 'icons/**'
+      - '_headers'
+      - 'build.sh'
+      - 'tests/pwa-contract.test.mjs'
+      - 'README.md'
+      - 'data/release-notes.json'
+      - 'release-notes.js'
+      - '.github/workflows/u39-pwa-contract.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'service-worker.js'
+      - 'pwa.js'
+      - 'pwa.css'
+      - 'offline.html'
+      - 'icons/**'
+      - '_headers'
+      - 'build.sh'
+      - 'tests/pwa-contract.test.mjs'
+      - 'README.md'
+      - 'data/release-notes.json'
+      - 'release-notes.js'
+      - '.github/workflows/u39-pwa-contract.yml'
+permissions:
+  contents: read
+jobs:
+  pwa-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check PWA JavaScript syntax
+        run: |
+          node --check pwa.js
+          node --check service-worker.js
+      - name: Validate Cloudflare Pages build script syntax
+        run: bash -n build.sh
+      - name: Verify Production build fails closed without Production configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          tar --exclude=.git -cf - . | tar -xf - -C "$temp_dir"
+          cd "$temp_dir"
+          set +e
+          output="$(env -u SWIFT_SUPABASE_URL -u SWIFT_SUPABASE_PUBLISHABLE_KEY CF_PAGES=1 CF_PAGES_BRANCH=main bash build.sh 2>&1)"
+          status=$?
+          set -e
+          test "$status" -ne 0
+          grep -q 'Set SWIFT_SUPABASE_URL' <<<"$output"
+          echo "Production build correctly refused to proceed without explicit Production configuration."
+      - name: Run focused PWA contract tests
+        run: node --test tests/pwa-contract.test.mjs
+      - name: Smoke-test the Cloudflare Pages preview artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          mkdir -p "$temp_dir/site"
+          tar --exclude=.git -cf - . | tar -xf - -C "$temp_dir/site"
+          cd "$temp_dir/site"
+          CF_PAGES=1 CF_PAGES_BRANCH=u3.9-pwa-implementation bash build.sh
+          test -f manifest.webmanifest
+          test -f service-worker.js
+          test -f offline.html
+          test -f pwa.js
+          test -f pwa.css
+          test -f _headers
+          test -f icons/swiftdictionary-192.svg
+          test -f icons/swiftdictionary-512.svg
+          test -f icons/swiftdictionary-maskable.svg
+          grep -q 'rel="manifest" href="/manifest.webmanifest"' index.html
+          grep -q 'pwa.css?v=3.9.0-p1' index.html
+          grep -q 'pwa.js?v=3.9.0-p3' index.html
+          grep -q 'https://ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
+          test ! -d .github
+          test ! -d docs
+          test ! -d tests
+          echo "PWA assets retained and Staging backend selected in the isolated Pages artifact."

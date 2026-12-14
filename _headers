@@ -1,3 +1,8 @@
+# Apply safe baseline response protections to all public routes.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
 # HTML routes must revalidate after each Pages deployment.
 /
   Cache-Control: no-cache, must-revalidate
@@ -20,3 +25,15 @@
 /supabase-config.js
   ! Cache-Control
   Cache-Control: no-store
+
+# The service worker must be revalidated so browsers can discover updates.
+/service-worker.js
+  ! Cache-Control
+  Cache-Control: no-cache, no-store, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+
+# Keep the manifest current when the application identity or icons change.
+/manifest.webmanifest
+  ! Cache-Control
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json; charset=utf-8

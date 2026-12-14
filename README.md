@@ -1,3 +1,31 @@
+# SwiftDictionary — Update 3.9.0 Release
+
+> **Update 3.9.0 — Windows PWA:** Adds installable Progressive Web App support for Windows through the SwiftDictionary website. Users can install SwiftDictionary as a standalone app window without Microsoft Store distribution. The service worker caches a limited set of public static assets; offline use of the application and private/account data is not supported. Updates are detected and presented for user-confirmed application. No Supabase migration or database change is required.
+
+## What's New in Update 3.9.0
+
+### Added
+- Added Windows-installable Progressive Web App support with a web app manifest, application icons and standalone window presentation.
+- Added a limited service-worker cache for allowlisted public static assets and a basic offline fallback page.
+
+### Changed
+- Added update discovery with a visible notification and explicit user confirmation before activating an update and reloading the app.
+- Kept private account data, authentication, Supabase traffic and learning progress outside the service-worker cache.
+
+### Fixed
+- Closed a service-worker installation-state race so update notices are not missed when a worker reaches its installed state before the listener is attached.
+- Removed duplicate forced service-worker update polling on every page load.
+- Added baseline response security headers and regression checks for the production build's required Supabase configuration.
+
+### Removed
+- No existing learning feature, account data, or user progress was removed.
+
+### Offline and compatibility note
+- This release does **not** provide offline application use. When disconnected, normal SwiftDictionary functionality is unavailable; only the limited cached static assets and offline fallback can be served.
+- Windows PWA installation was manually confirmed by the owner. Broader browser/device compatibility and real-user performance measurements remain separate follow-up checks.
+
+---
+
 # SwiftDictionary — Update 3.7.0 Release
 
 > **Current main release (2026-12-13):** Update 3.7.0 was squash-merged to `main` as `238301eec3295f483fa9b5a073291039d78a65c7` via [PR #51](https://github.com/WhiteWingCat/swiftdictionary/pull/51). The two additive Production Supabase migrations were applied and verified before merge: `20261213020622` and `20261213020625`. Production now has 120 active Malay Daily Topics and 120 active Malay Daily Applications. The Cloudflare Pages Production deployment is not independently verified here; a successful GitHub merge is not evidence of deployment. AI-assisted Malay Dictionary additions await independent editorial review. This release is not linguistic certification or legal/privacy certification.

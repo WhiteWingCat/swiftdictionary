@@ -1,22 +1,21 @@
 {
-  "currentVersion": "3.7.0",
-  "title": "SwiftDictionary Update 3.7.0",
-  "releasedAt": "2026-12-13",
-  "intro": "Update 3.7.0 expands the Malay Dictionary and Daily Learning, adds clearer word-family details, and makes the guidance across Lessons, Quiz and Games more consistent. Newly added Malay dictionary entries are AI-assisted and still await independent editorial review.",
+  "currentVersion": "3.9.0",
+  "title": "SwiftDictionary Update 3.9.0",
+  "releasedAt": "2026-12-14",
+  "intro": "Update 3.9.0 makes SwiftDictionary installable as a Windows app directly from the website, with a standalone window and user-confirmed app updates. Offline application use is not supported in this release.",
   "sections": {
     "added": [
-      "Expanded the searchable Malay Dictionary from 650 to 867 headwords, organised into 113 word families.",
-      "Doubled Malay Daily Learning to 120 Topics and 120 Applications.",
-      "Added clearer multilingual guidance for the expanded Malay learning activities and a Games Guide."
+      "Added Windows-installable Progressive Web App support with a web app manifest, application icons and standalone window presentation.",
+      "Added a limited service-worker cache for allowlisted public static assets and a basic offline fallback page."
     ],
     "changed": [
-      "Malay Dictionary word details now show selectable related family members, their word-formation processes and meanings in a layout consistent with the English Word Family details.",
-      "Lessons, Quiz and Games introductions now use the same numbered FAQ-card layout while keeping each page’s own colours and English, Chinese and Malay text.",
-      "Achievement descriptions now explain the existing milestone targets more clearly; earned progress and eligibility requirements are unchanged."
+      "Added update discovery with a visible notification and explicit user confirmation before activating an update and reloading the app.",
+      "Kept private account data, authentication, Supabase traffic and learning progress outside the service-worker cache."
     ],
     "fixed": [
-      "Restyled the signed-out Quiz sign-in prompt to match the Quiz page and clarified its “Sign in to take a Quiz” heading.",
-      "Aligned the Games introduction colours and appearance with the Games page."
+      "Closed a service-worker installation-state race so update notices are not missed when a worker reaches its installed state before the listener is attached.",
+      "Removed duplicate forced service-worker update polling on every page load.",
+      "Added baseline response security headers and regression checks for the production build's required Supabase configuration."
     ],
     "removed": []
   }
