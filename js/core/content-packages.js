@@ -101,7 +101,7 @@
           const translatedSentence = example?.translations?.[targetLanguageCode];
           if (!translatedSentence) continue;
           const japanesePair = sourceLanguageCode === "ja" || targetLanguageCode === "ja";
-          const exampleProvenance = targetTranslationProvenance(example.translationProvenance,targetLanguageCode,!japanesePair);
+          const exampleProvenance = targetTranslationProvenance(example?.translationProvenance,targetLanguageCode,!japanesePair);
           const entryProvenance = targetTranslationProvenance(entry.translationProvenance,targetLanguageCode,!japanesePair);
           const provenance = exampleProvenance || entryProvenance;
           if (japanesePair && (!provenance || typeof provenance !== "object" || Array.isArray(provenance))) {
