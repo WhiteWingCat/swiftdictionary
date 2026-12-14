@@ -1,0 +1,59 @@
+# U3.10 Japanese content contract and deterministic QA foundation
+
+**Date:** 2026-12-14  
+**Application branch:** `u3.10-japanese-preparation-performance`  
+**Checkpoint:** `e4ef3bf094975fd59189c49b5ceae5e4382743c9`
+
+## Scope and availability
+
+Japanese remains inactive and hidden throughout U3.10. The `content/languages/ja` directory contains only a preparation manifest and a content-contract README; there is no Japanese course content file, production dictionary, lesson, Daily Learning item, Quiz question or Flashcard deck.
+
+The manifest declares all six directed language pairs as planned for U4.0:
+- ja→en and en→ja
+- ja→zh and zh→ja
+- ja→ms and ms→ja
+
+No pair is considered supported until its own content assets and feature-specific regression exist. A→B never implies B→A.
+
+## Deterministic content validator
+
+Added `scripts/japanese/validate-japanese-content.mjs` and a non-shipped test fixture at `tests/fixtures/japanese-content-valid.json`.
+
+Each future entry requires:
+- Stable `ja.`-prefixed identifier, NFC-preserved headword and kana reading.
+- Part-of-speech tags; verbs require a valid conjugation class (godan, ichidan, irregular, suru or kuru), and i-/na-adjectives require the matching class.
+- JLPT N5–N1 estimated band, confidence and rationale. The validator rejects unsupported bands and any claim that a band is an official classification.
+- At least one sense with non-placeholder English, Simplified Chinese and Malaysian Standard Malay translations.
+- Optional examples and inflected forms, with NFC text, kana readings and complete support-language translations for examples.
+- Provenance source type, source name, licence and licence status. Third-party material requires verified rights, URL and attribution; model-assisted material requires verified rights plus model name/version and generation timestamp.
+- Globally unique entry and sense IDs.
+
+The validator permits human review to be absent or marked only as post-release pending/completed. It does not create a pre-release human-review gate. Rights/provenance checks remain deterministic prerequisites for third-party/model-assisted material.
+
+## Linguistic safeguards
+
+- Store source/display text in NFC; apply NFKC compatibility folding only to search queries/matching, never to stored source text.
+- Readings are explicit kana fields; romaji is optional support metadata.
+- Browser-native `Intl.Segmenter("ja-JP", { granularity:"word" })` is only a word segmenter. It does not provide POS tagging, lemmatization, conjugation analysis, furigana alignment or authoritative readings.
+- JLPT levels are estimated curriculum bands. The official JLPT FAQ says the post-2010 vocabulary/kanji/grammar Test Content Specifications are not published; use the official level-competence summaries and sample-question formats for calibration, not an invented “official word list”.
+- Do not reproduce official practice-workbook questions or third-party passages without checking copyright and permission requirements.
+
+## Existing translation-model provenance issue
+
+The existing Malay support Quiz translation source still records Argos model licensing as `pending_verification`. The Argos library and model archives are separate; an upstream maintainer statement about model-binary licences does not itself settle the training-corpus or bundled-component rights. No new Argos model or Japanese corpus was imported. See [Japanese data and tokenizer research](2026-12-14-u3-10-japanese-data-and-tokenization-research.md).
+
+## Validation evidence
+
+Latest U3.10 language foundation run [#49251274633](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49251274633) passed:
+- **37 tests passed, 0 failed, 0 cancelled.**
+- Syntax checks for shared language modules and the Japanese validator.
+- Japanese registry inactivity, Unicode/search, word segmentation, package translation, IME composition, inactive-loader rejection.
+- Explicit en→ms / zh→ms supplemental asset routing and English Dictionary concurrent loading.
+- Live language manifest consistency, six planned Japanese translation pairs, Chinese-to-Malay Quiz translation metadata and Malay Production package counts.
+- Japanese validator valid/invalid fixture tests, CLI readiness without a corpus, and CLI validation of the test-only fixture.
+
+The fixture is not referenced by the Japanese manifest and is not included in any production asset list.
+
+## Guardrails
+
+No Supabase writes/migrations, Staging or Production changes, public preview, merge or deployment occurred. Human linguistic review remains post-release and is not a development gate.
