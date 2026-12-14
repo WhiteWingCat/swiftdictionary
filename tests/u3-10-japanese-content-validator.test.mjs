@@ -41,6 +41,13 @@ test("unverified third-party translation provenance is rejected independently of
  assert.ok(result.errors.some(error=>error.includes("translationProvenance.ms.licenseStatus must be verified")));
 });
 
+test("support-language translations are also normalized to NFC",()=>{
+ const entries=clone();
+ entries[0].headwordTranslations.en="cafe"+String.fromCharCode(0x301);
+ const result=validateJapaneseEntries(entries);
+ assert.ok(result.errors.some(error=>error.includes("headwordTranslations.en must be stored in NFC")));
+});
+
 test("Japanese source text must be NFC while kana readings remain searchable",()=>{
  const entries=clone();
  entries[0].word="か"+String.fromCharCode(0x3099);
