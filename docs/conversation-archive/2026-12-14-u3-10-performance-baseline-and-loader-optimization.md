@@ -164,3 +164,13 @@ The first diagnostic profile [#49255835020](https://github.com/WhiteWingCat/swif
 - Edge reached full Dictionary readiness in 1,475 ms; its top-level `(program)` node accounted for approximately 264 ms and `openNotes` approximately 57 ms.
 - The first profile grouped all inline/native script samples together and did not expose a useful inline script URL/line. It supports focusing the next diagnostic on HTML inline-script execution, but it does not yet identify a specific function or line.
 - A second diagnostic revision now records CDP script IDs, parsed-script metadata and inline source lengths for the highest sampled scripts. Run [#49256589546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49256589546) is collecting that profile. Profiling adds overhead and must not be compared with the unprofiled timing baseline.
+
+
+## CPU-profile v2 attribution result
+
+The script-ID/source-size profile [#49256589546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49256589546) completed successfully; artifact ID `16735233291`.
+
+- Chrome profiled full Dictionary readiness at 5,121 ms; Edge at 1,402 ms. These are profiled diagnostic timings, not baseline timings.
+- The unattributed top-level V8 `(program)` frame accounted for about 1,552 ms Chrome / 323 ms Edge. `openNotes` in `release-notes.js` accounted for about 90 ms / 41 ms.
+- The main inline application script at the page URL was identified as 251,750 characters / 3,153 lines, but only about 7–8 ms of sampled self-time was attributed to that script. The large `(program)` sample has script ID `0` and could not be mapped to that inline script. Therefore the profile **does not support attributing the long Chrome task to the large inline application script**.
+- The trace is still inconclusive about the Chrome long task's exact source. A Chrome main-thread trace with `devtools.timeline` / parser / layout events is the next diagnostic if further performance work is pursued. Do not refactor the inline application script on the basis of this profile alone.
