@@ -6,6 +6,7 @@ on:
       - u3.10-japanese-preparation-performance
     paths:
       - tests/performance/u3-10-windows-browser-baseline.mjs
+      - js/core/content-loader.js
       - .github/workflows/u3-10-windows-browser-baseline.yml
   workflow_dispatch:
 
