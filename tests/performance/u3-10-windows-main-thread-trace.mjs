@@ -4,7 +4,7 @@ import fs from "node:fs";
 const target = process.env.TARGET_URL || "https://swiftdictionary.pages.dev/";
 const output = process.env.OUTPUT_PATH || "u3-10-windows-main-thread-trace.json";
 const browserConfigs = [
-  { name:"Chrome", channel:undefined },
+  { name:"Google Chrome stable", channel:"chrome" },
   { name:"Microsoft Edge", channel:"msedge" }
 ];
 const results = [];
@@ -207,7 +207,7 @@ const report = {
   runner:{ platform:process.platform,arch:process.arch,node:process.version },
   methodology:{
     mode:"normal-browser",
-    browsers:["Chrome","Microsoft Edge"],
+    browsers:["Google Chrome stable","Microsoft Edge"],
     categories:"devtools.timeline,blink.user_timing,loading,v8.execute,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.invalidationTracking",
     captureWindow:"Navigation start through completion of all 17 English Dictionary batches",
     caveats:[
