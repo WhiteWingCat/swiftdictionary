@@ -40,7 +40,7 @@ The validator permits human review to be absent or marked only as post-release p
 
 ## Existing translation-model provenance issue
 
-The existing Malay support Quiz translation source still records Argos model licensing as `pending_verification`. The Argos library and model archives are separate; an upstream maintainer statement about model-binary licences does not itself settle the training-corpus or bundled-component rights. No new Argos model or Japanese corpus was imported. See [Japanese data and tokenizer research](2026-12-14-u3-10-japanese-data-and-tokenization-research.md).
+The existing Malay support Quiz translation source uses Argos en-ms 1.9 and zh-en 1.9. The Argos maintainer's model-origin breakdown identifies both exact packages as OPUS-MT CC BY 4.0, distinct from Argos Open Tech-trained MIT/CC0 models. The source/manifest now record `CC-BY-4.0` with attribution review pending; the exact package README/NOTICE and upstream OPUS corpus terms still require verification. No new Argos model or Japanese corpus was imported. See [Japanese data and tokenizer research](2026-12-14-u3-10-japanese-data-and-tokenization-research.md).
 
 ## Validation evidence
 
