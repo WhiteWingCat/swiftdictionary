@@ -98,3 +98,26 @@ Three warm reloads were collected per browser/version. Median full Dictionary re
 Both versions loaded 45 resources (41 JavaScript resources and 2 stylesheets), with approximately 3.18 MB transferred and 3.34 MB decoded. CLS was 0.0094 in all four cold samples. Chrome long-task duration was 2,272 ms on main and 105 ms on U3.10; Edge recorded no long tasks in either sample. These runtime values are also sensitive to hosted-runner scheduling and should be repeated before attribution.
 
 **Interpretation:** the strongest evidence is the measured earlier completion of the complete English Dictionary data set in both browsers under the controlled local profile. Search latency is mixed, resource bytes are essentially unchanged, and installed-PWA performance remains unmeasured. Do not describe this as a verified improvement to all startup or navigation performance, and do not generalize the synthetic runner results to the owner's physical Windows device.
+
+
+## Anonymous Windows Production baseline — schema v2
+
+Production measurement [#49253802396](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49253802396) completed successfully against `https://swiftdictionary.pages.dev/`, with no sign-in or account data. Artifact ID `16733614116`; normal browser mode, unthrottled network, a fresh context for the cold sample and three warm reloads per browser.
+
+| Metric | Chrome | Microsoft Edge |
+|---|---:|---:|
+| Cold search-control readiness | 4,802 ms | 776 ms |
+| Cold full Dictionary readiness | 5,796 ms | 1,580 ms |
+| Warm search-control readiness | 222–283 ms | 302–403 ms |
+| Warm full Dictionary readiness | 248–325 ms | 325–428 ms |
+| Search input-to-paint | 180.0 ms | 80.6 ms |
+| Cold transfer | 556,187 bytes | 556,741 bytes |
+| Decoded resource bodies | 3,199,400 bytes | 3,200,035 bytes |
+| Resources / JavaScript / stylesheets | 44 / 40 / 2 | 45 / 40 / 2 |
+| CLS | 0.0119 | 0.0119 |
+| Long-task duration | 1,800 ms | 50 ms |
+| DOM elements | 1,262 | 1,262 |
+
+The Chrome cold sample included a 1,683 ms long task with no script URL attribution and a long-animation-frame entry whose script attribution was empty. Edge did not show a comparable task. This reinforces the need for a separate CPU-profile diagnostic before attributing the Chrome delay to a specific application script. The largest decoded resources remained the English base Dictionary (768 KB), English expansion (489 KB), U3.6 tranche 10 (267 KB) and Supabase JS (223 KB). Warm reloads were substantially faster in both browsers.
+
+The large cold Chrome/Edge difference is a hosted-runner result, not a claim about the owner's physical PC. This baseline is **not** an installed-PWA measurement. The installed-app path needs its own valid test and must not be inferred from these normal-browser figures.
