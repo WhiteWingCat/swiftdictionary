@@ -166,3 +166,37 @@ test("English Chinese and Malay packages register their directed Japanese headwo
   assert.equal(sense.provenance.modelVersion,"test",sourceLanguageCode+" target-specific sense provenance");
  }
 });
+
+
+test("Japanese-connected translations reject missing field-level provenance before registering any pair",()=>{
+ const senseProvenance={
+  sourceType:"owner-authored",sourceName:"Owner translation",
+  license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+ };
+ const missingSenseId="u3.10.en.ja.missing-sense-provenance";
+ assert.throws(()=>packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-missing-sense-provenance",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.ja.missing-sense-headword",
+   word:"eat",headwordTranslations:{ja:"食べる"},
+   translationProvenance:{ja:senseProvenance},
+   senses:[{id:missingSenseId,definition:"To eat.",translations:{ja:"食べる"}}]
+  }]}}
+ }),/Japanese-connected sense translations require target-specific provenance/);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.ja.missing-sense-headword","en","ja"),null,
+  "preflight must not leave a headword translation registered when a sense fails");
+
+ assert.throws(()=>packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-missing-headword-provenance",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.ja.missing-headword-provenance",
+   word:"eat",headwordTranslations:{ja:"食べる"},
+   senses:[{
+    id:"u3.10.en.ja.sense-provenance",
+    definition:"To eat.",translations:{ja:"食べる"},
+    translationProvenance:{ja:senseProvenance}
+   }]
+  }]}}
+ }),/Japanese-connected headword translations require target-specific provenance/);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.ja.missing-headword-provenance","en","ja"),null);
+});
