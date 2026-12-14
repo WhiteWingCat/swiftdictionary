@@ -24,10 +24,9 @@ test("Dictionary search ignores intermediate Japanese IME composition input",()=
 test("IME composition renders only the committed Japanese query across browser event orders",()=>{
  const listeners=Object.create(null);
  const search={value:"",addEventListener(type,callback){listeners[type]=callback;}};
- const state={search,currentPage:8,renders:0,summaries:0,
-  render(){this.renders+=1;},
-  updateDictionaryFilterSummary(){this.summaries+=1;}
- };
+ const state={search,currentPage:8,renders:0,summaries:0};
+ state.render=()=>{state.renders+=1;};
+ state.updateDictionaryFilterSummary=()=>{state.summaries+=1;};
  vm.runInNewContext(handler,state);
 
  listeners.compositionstart();
