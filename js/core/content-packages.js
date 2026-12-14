@@ -36,7 +36,7 @@
       senses, categories:Array.isArray(entry.categories) ? entry.categories : [],
       searchForms:Array.isArray(entry.searchForms) ? entry.searchForms.slice() : [],
       headwordTranslations:{...(entry.headwordTranslations || {}), ...(entry.headwordMs ? {ms:entry.headwordMs} : {})},
-      headwordTranslationStatus:entry.translationStatus?.ms || null,
+      headwordTranslationStatus:entry.headwordTranslationStatus || entry.translationStatus || null,
       translationProvenance:entry.translationProvenance || null,
       morphology:entry.morphology || null, provenance:entry.provenance || null,
       editorialStatus:entry.provenance?.editorialStatus || "legacy-unverified",
