@@ -10,7 +10,7 @@ The deterministic validator is `scripts/japanese/validate-japanese-content.mjs`.
 - One or more part-of-speech tags. Verbs and adjectives require an explicit conjugation class.
 - A JLPT band N5–N1 marked `estimated`, with confidence and rationale. These bands are curriculum estimates, not official JLPT vocabulary lists.
 - At least one sense with non-placeholder English, Simplified Chinese and Malaysian Standard Malay translations.
-- Optional example sentences and inflected forms; when present, they require NFC text, readings and all three support-language translations for examples.
+- Optional furigana segments must concatenate exactly to the headword and full kana reading. Example sentences and inflected forms, when present, require NFC text, readings and all three support-language translations for examples.
 - Provenance: source type, source name, licence and licence status. Third-party/model-assisted material requires verified rights and source/attribution or model-version metadata before it can enter a content package.
 
 ## JLPT alignment
