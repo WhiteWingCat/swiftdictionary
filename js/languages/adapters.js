@@ -2,6 +2,9 @@
 (() => {
   "use strict";
   const adapters = Object.create(null);
+  const japaneseSegmenter = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter("ja-JP", { granularity:"word" })
+    : null;
   const registry = () => window.SWIFT_LANGUAGE_REGISTRY;
   function register(code, adapter) {
     if (!registry()?.has(code)) throw new Error("Register language metadata before its adapter: " + code);
@@ -73,6 +76,12 @@
     matchesSearch(entry, query) {
       const q=this.normaliseSearch(query);
       return !q || this.searchFields(entry).some(value=>this.normaliseSearch(value).includes(q));
+    },
+    tokenize(value) {
+      if (!japaneseSegmenter) return null;
+      return [...japaneseSegmenter.segment(String(value ?? ""))].map(part => ({
+        segment:part.segment, index:part.index, isWordLike:Boolean(part.isWordLike)
+      }));
     },
     matchesGridEntry(entry) {
       return Boolean(entry && typeof entry.word === "string" && entry.word.trim());
