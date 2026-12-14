@@ -694,10 +694,10 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
     };
     Object.entries(labels).forEach(([id,value]) => { const node=byId(id); if(node) node.textContent=value; });
     const names = {
-      daily_topic: zh ? "每日主题" : "Daily Topic",
-      daily_application: zh ? "每日应用" : "Daily Application",
-      daily_discovery: zh ? "每日发现" : "Daily Discovery",
-      daily_revision: zh ? "每日复习" : "Daily Revision"
+      daily_topic: ja ? "今日のトピック" : zh ? "每日主题" : "Daily Topic",
+      daily_application: ja ? "今日の応用" : zh ? "每日应用" : "Daily Application",
+      daily_discovery: ja ? "今日の発見" : zh ? "每日发现" : "Daily Discovery",
+      daily_revision: ja ? "復習" : zh ? "每日复习" : "Daily Revision"
     };
     document.querySelectorAll("[data-daily-pref-label]").forEach(node => {
       if(names[node.dataset.dailyPrefLabel]) node.textContent=names[node.dataset.dailyPrefLabel];
@@ -710,18 +710,25 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
     if (!status) return;
     const timezone = snapshot.timezone || "UTC";
     const plan = snapshot.plan === "premium" ? "Premium" : "Free";
-    status.textContent = dailyUi(
-      "Your daily activities reset at midnight (" + timezone + "). Plan: " + plan + ". Learning course: " + (snapshot.learningLanguage === "zh" ? "Simplified Chinese" : snapshot.learningLanguage === "ms" ? "Malay" : "English") + ".",
-      "每日活动于午夜重置（" + timezone + "）。方案：" + plan + "。学习课程：" + (snapshot.learningLanguage === "zh" ? "简体中文" : snapshot.learningLanguage === "ms" ? "马来语" : "英语") + "。"
-    );
-    if (snapshot.timezoneChangePending) status.textContent += dailyUi(
-      " Your preferred timezone (" + snapshot.preferredTimezone + ") will take effect after this allowance day ends.",
-      " 你偏好的时区（" + snapshot.preferredTimezone + "）将在当前额度日结束后生效。"
-    );
-    if (snapshot.courseNeedsEnglish) status.textContent += dailyUi(
-      " Select English as your Learning course to start these activities. Your saved Chinese course preference is not changed by this message.",
-      "请将学习课程切换为 English 后开始这些活动。此提示不会更改你已保存的中文课程偏好。"
-    );
+    const courseNameJa=snapshot.learningLanguage==="zh"?"簡体字中国語":snapshot.learningLanguage==="ms"?"マレー語":"英語";
+    status.textContent = translationLanguage==="ja"
+      ? "毎日のアクティビティは午前0時（"+timezone+"）にリセットされます。プラン："+(snapshot.plan==="premium"?"プレミアム":"無料")+"。学習コース："+courseNameJa+"。"
+      : dailyUi(
+        "Your daily activities reset at midnight (" + timezone + "). Plan: " + plan + ". Learning course: " + (snapshot.learningLanguage === "zh" ? "Simplified Chinese" : snapshot.learningLanguage === "ms" ? "Malay" : "English") + ".",
+        "每日活动于午夜重置（" + timezone + "）。方案：" + plan + "。学习课程：" + (snapshot.learningLanguage === "zh" ? "简体中文" : snapshot.learningLanguage === "ms" ? "马来语" : "英语") + "。"
+      );
+    if (snapshot.timezoneChangePending) status.textContent += translationLanguage==="ja"
+      ? " 希望するタイムゾーン（"+snapshot.preferredTimezone+"）は、現在の利用日が終了した後に適用されます。"
+      : dailyUi(
+        " Your preferred timezone (" + snapshot.preferredTimezone + ") will take effect after this allowance day ends.",
+        " 你偏好的时区（" + snapshot.preferredTimezone + "）将在当前额度日结束后生效。"
+      );
+    if (snapshot.courseNeedsEnglish) status.textContent += translationLanguage==="ja"
+      ? " これらのアクティビティを開始するには、学習コースとして英語を選択してください。このメッセージによって保存済みの中国語コース設定が変更されることはありません。"
+      : dailyUi(
+        " Select English as your Learning course to start these activities. Your saved Chinese course preference is not changed by this message.",
+        "请将学习课程切换为 English 后开始这些活动。此提示不会更改你已保存的中文课程偏好。"
+      );
   }
 
   function makeRevisionContent(topicId, contentId, reason) {
