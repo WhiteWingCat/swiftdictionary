@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14  
 **Application branch:** `u3.10-japanese-preparation-performance`  
-**Current implementation checkpoint:** focused language foundation regression passed on the current candidate; production/branch-local performance comparison is still running.
+**Current implementation checkpoint:** focused language foundation regression passed; controlled main-vs-branch browser A/B completed.
 
 ## Corrected Production baseline
 
@@ -61,7 +61,18 @@ A focused test verifies that the base loads first, the independent group is appe
 - U3.10 focused language/Japanese regression run [#49247475124](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49247475124): **24 passed, 0 failed, 0 cancelled**. This includes Japanese registry inactive gate, Unicode normalization, kana/reading/romaji search, Intl.Segmenter segmentation, Japanese package translation IDs, IME composition handling, inactive content-loader rejection and concurrent Dictionary asset loading.
 - U3.7 Malay content validation [#49247474971](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49247474971): passed after making the Japanese adapter conditional on registry availability and preserving the legacy three-language fallback.
 - An old `tests/content-loader.test.cjs` suite was intentionally excluded from the focused U3.10 run: its expectations still reference obsolete asset versions and the pre-U3.7 loader asset list (11 stale assertions failed, while 23 other tests passed in that exploratory run). The new U3.10 concurrency test covers the current English Dictionary loading path. The stale suite remains technical debt and should be refreshed before it is used as a release gate.
-- The local branch comparison workflow [#49247308504](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49247308504) is still in progress at this checkpoint. It measures the same browser harness against live Production and an isolated local branch server with `swiftMock=1`; the local mode avoids Supabase API calls and does not create a public preview. No branch-vs-Production performance improvement is claimed until the artifact is collected and compared.
+- The first local branch-vs-Production run [#49247308504](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49247308504) completed, but was not an apples-to-apples comparison because the local Python server and mock mode differed from Cloudflare Production compression. It was not used to claim a performance gain.
+
+A controlled A/B run [#49247930987](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49247930987) compared the exact main base `626328436fb761da271a4dce11d0f78a7bd4840d` with the U3.10 branch, each served locally with the same `swiftMock=1` mode and synthetic network profile (50 ms latency, 10 Mbps down, 5 Mbps up). No public preview or Supabase API calls were used.
+
+The strongest verified result is request scheduling, not a definitive whole-page speedup:
+- Main Chrome inserted the English base dictionary at about 3,307 ms, the expansion at 3,983 ms, tranche 10 at 5,302 ms and tranche 15 at 6,302 ms.
+- U3.10 Chrome inserted the base at about 617 ms; expansion and its independent batch assets were inserted together around 1,333–1,336 ms. This confirms that the sequential asset-insertion waterfall was removed after the base dependency.
+- Warm readiness remained similar: Chrome main 125–176 ms vs branch 177–199 ms; Edge main 147–255 ms vs branch 161–213 ms. First search interaction was 420 ms vs 415 ms in Chrome and 437 ms vs 423 ms in Edge.
+- Cold whole-page timings varied in opposite directions by browser (Chrome main 3,407 ms vs branch 784 ms; Edge main 751 ms vs branch 1,231 ms). The runner/browser variance and shared external CDN conditions make these cold totals unsuitable for a general speedup claim. No overall startup improvement is claimed.
+- Transfer and decoded sizes were nearly identical; branch adds only a few KB of preparation code. Both versions rendered three result cards for the test query.
+
+The optimization is therefore validated at the network request scheduling layer, with no measured warm-search regression, but broader physical-device and installed-PWA measurements remain outstanding.
 - Installed-PWA performance remains a distinct, unmeasured mode.
 
 ## Guardrails
