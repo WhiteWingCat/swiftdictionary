@@ -135,7 +135,7 @@
     for(let i=5;i>=0;i--){
       const finish=new Date(end);finish.setUTCDate(finish.getUTCDate()-i*span);
       const start=new Date(finish);start.setUTCDate(start.getUTCDate()-(span-1));
-      buckets.push({start:start.toISOString().slice(0,10),end:finish.toISOString().slice(0,10),label:new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":"en-US",{month:"short",day:"numeric",timeZone:"UTC"}).format(start)+"–"+new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":"en-US",{month:"short",day:"numeric",timeZone:"UTC"}).format(finish),count:0});
+      buckets.push({start:start.toISOString().slice(0,10),end:finish.toISOString().slice(0,10),label:new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":lang==="ja"?"ja-JP":"en-US",{month:"short",day:"numeric",timeZone:"UTC"}).format(start)+"–"+new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":lang==="ja"?"ja-JP":"en-US",{month:"short",day:"numeric",timeZone:"UTC"}).format(finish),count:0});
     }
     return buckets;
   }
@@ -147,7 +147,7 @@
   }
   function formatDate(value,lang,timezone){
     if(!value)return "—";
-    try{return new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":"en-US",{dateStyle:"medium",timeZone:timezone||"UTC"}).format(new Date(value));}
+    try{return new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":lang==="ja"?"ja-JP":"en-US",{dateStyle:"medium",timeZone:timezone||"UTC"}).format(new Date(value));}
     catch{return "—";}
   }
   function renderBarChart(host,rows,filters,data){
