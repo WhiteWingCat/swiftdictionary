@@ -46,6 +46,20 @@
   register({ code:"zh", name:"Simplified Chinese", nativeName:"简体中文", locale:"zh-Hans", script:"Hans", adapter:"chinese", capabilities:{ dictionary:true, lessons:true, dailyLearning:true, quiz:true, flashcards:true, morphology:"chinese", pronunciation:"pinyin", tokenisation:"character-aware", strokeOrder:true, singleCharacterGrid:true } });
   register({ code:"ms", name:"Malay", nativeName:"Bahasa Melayu", locale:"ms-MY", script:"Latn", adapter:"malay", status:"active", capabilities:{ dictionary:true, lessons:true, dailyLearning:true, quiz:true, flashcards:true, morphology:"malay-affixation", pronunciation:"optional", tokenisation:"whitespace" } });
 
+  // Japanese is registered as an internal preparation profile only. It is
+  // intentionally excluded from selectors and cannot load learning features
+  // until the U4.0 launch explicitly activates it.
+  register({
+    code:"ja", name:"Japanese", nativeName:"日本語", locale:"ja-JP", script:"Jpan",
+    adapter:"japanese", status:"inactive",
+    capabilities:{
+      dictionary:false, lessons:false, dailyLearning:false, quiz:false, flashcards:false,
+      morphology:"japanese-inflection", pronunciation:"kana-reading",
+      tokenisation:"mixed-script"
+    },
+    metadata:{ launchMilestone:"U4.0", preparationOnly:true }
+  });
+
   const api = Object.freeze({ register, get, has, list, supports, assertSupported, normaliseCode:normalise });
   if (typeof window !== "undefined") window.SWIFT_LANGUAGE_REGISTRY = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
