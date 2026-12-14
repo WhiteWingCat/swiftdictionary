@@ -112,6 +112,7 @@ jobs:
           tests/browser/u3-4-quiz-design.spec.js
           tests/browser/u3-3-games-hub.spec.js
           tests/browser/u3-7-games-help.spec.js
+          tests/browser/u3-10-japanese-ime.spec.js
           tests/browser/u3-2-feature-loading.spec.js
           tests/browser/u3-5-chinese-dictionary.spec.js
           tests/browser/u3-5-chinese-lesson-malay.spec.js
