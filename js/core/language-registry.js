@@ -55,7 +55,7 @@
     capabilities:{
       dictionary:false, lessons:false, dailyLearning:false, quiz:false, flashcards:false,
       morphology:"japanese-inflection", pronunciation:"kana-reading",
-      tokenisation:"mixed-script"
+      tokenisation:"intl-segmenter-mixed-script"
     },
     metadata:{ launchMilestone:"U4.0", preparationOnly:true }
   });
