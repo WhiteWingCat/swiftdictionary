@@ -1,0 +1,59 @@
+# U3.9 Daily Learning language-pool follow-up — 2026-12-14
+
+## Owner report and scope
+
+After the first U3.9 Daily Learning pool fix reached Production, the owner reported that Chinese still displayed:
+
+> Daily Learning could not load: Daily Discovery requires an approved language-specific pool of 90 or more entries.
+
+Malay briefly displayed activity content but returned the same error after refresh. The owner explicitly authorized this as a bugfix and directed that the resolved change be applied to `main` without a separate merge approval.
+
+## Root cause
+
+The previous change removed the English-specific fixed pool size, but the runtime still trusted a language content-package snapshot that could be incomplete during feature/content initialization.
+
+Two additional lifecycle defects were identified:
+
+- Chinese Daily Learning captured `window.SWIFT_CHINESE_DAILY_LEARNING` at runtime evaluation. When the runtime loaded before the Chinese content asset, that constant retained an empty fallback even after the live global catalogue loaded.
+- Malay Discovery is derived from the approved 93-word list and the Malay Dictionary. A package could retain an early partial Discovery array; rebuilding only on a content-ready event was not a sufficiently reliable guarantee at the point of scheduling.
+
+The scheduler's 90-entry and divisible-by-three validation was retained. It was not lowered.
+
+## Implementation
+
+Application branch: `fix/daily-discovery-runtime-pool-resolution`, created from main `9352e4e4dbadd45efd7234b022168f695c3a20f2`.
+
+PR: [#56 — Fix incomplete Chinese and Malay Daily Discovery pools](https://github.com/WhiteWingCat/swiftdictionary/pull/56).
+
+Changes:
+- Daily Discovery now resolves a complete language-owned pool independently of partial package snapshots.
+- Chinese scheduling reads the live `window.SWIFT_CHINESE_DAILY_LEARNING.discovery` catalogue instead of relying on the early captured fallback.
+- Malay scheduling rebuilds the approved 93-entry dictionary-derived catalogue at the point of use.
+- The scheduler now explicitly rejects a non-array pool as well as pools below 90 or not divisible by three.
+- Bumped the lazy-loaded Daily Learning runtime URL from `daily-learning.js?v=3.6.0-p20` to `p21` so existing browsers do not retain the old runtime.
+- Added `tests/daily-discovery-runtime-pool-resolution.test.mjs` for partial Chinese/Malay package snapshots and complete catalogues; expanded the language-pool workflow; updated the older Lessons UI assertion to match the new resolver contract.
+
+No Supabase migration, production database write, RPC change, account-data change or service-worker cache-policy change was required.
+
+## Verification
+
+Successful checks on the final PR head `cc978e0bb7a46751103000bacab3a4a0f6b3057c`:
+- Daily Learning language-pool regression: [run #49234743857](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49234743857) — passed.
+- Chinese dictionary/Lessons UI and PostgreSQL allowance regression: [run #49234743861](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49234743861) — passed.
+- U3.6 English Dictionary, Lessons and Daily Learning validation: [run #49234743787](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49234743787) — passed.
+
+An unrelated Quiz database-foundation workflow also ran on the PR. Its frontend validator failed on the existing `index.html` inline-stylesheet-boundary assertion; this change did not modify `index.html` or Quiz. The Daily Learning, Chinese Lessons and U3.6 validation jobs passed. The separate local Supabase Auth/RPC job was still running at the time of this record.
+
+## Merge and deployment
+
+PR #56 was squash-merged to `main` as `6b6e33ee78823583df56badbe11cecff9c6c187f`.
+
+README and `data/release-notes.json` were updated to clarify that the fix resolves partially initialized language packages and rebuilds Malay's approved dictionary-derived pool.
+
+The latest main head after those documentation commits is `f82f350dbd84b1325c853160d25e965be0e14f39`. Cloudflare Pages Production workflow #49235008729 was still in progress when this archive entry was written. A merge or queued build is not evidence of a completed Production deployment; update this record only after the run's final result is inspected.
+
+## Recovery point
+
+- Application fix: PR #56 merge commit `6b6e33ee78823583df56badbe11cecff9c6c187f`.
+- Latest main head including release documentation: `f82f350dbd84b1325c853160d25e965be0e14f39`.
+- No database rollback or migration is involved.
