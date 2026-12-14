@@ -231,7 +231,31 @@
     "Recall accuracy":"想起正答率",
     "Loading weak-memory summary…":"苦手項目のサマリーを読み込んでいます…",
     "No completed sessions match these filters.":"選択した条件に一致する完了済みセッションはありません。",
-    "Statistics are temporarily unavailable. Please try again later.":"統計を一時的に利用できません。しばらくしてからもう一度お試しください。"
+    "Statistics are temporarily unavailable. Please try again later.":"統計を一時的に利用できません。しばらくしてからもう一度お試しください。",
+    "Course":"コース",
+    "Date":"期間",
+    "All courses":"すべてのコース",
+    "30 days":"30日間",
+    "90 days":"90日間",
+    "365 days":"365日間",
+    "All time":"全期間",
+    "English":"英語",
+    "Simplified Chinese":"簡体字中国語",
+    "Bahasa Melayu":"マレー語",
+    "Favorite words":"お気に入りの単語",
+    "Favourites":"お気に入り",
+    "Learning Progress":"学習の進捗",
+    "Achievements":"実績",
+    "Daily History":"学習履歴",
+    "Analytics":"分析",
+    "Daily allowance":"毎日の利用回数",
+    "All":"すべて",
+    "In progress":"進行中",
+    "Unlocked":"達成済み",
+    "Locked":"未達成",
+    "Loading course analytics…":"コースの分析を読み込んでいます…",
+    "Loading today's learning history…":"今日の学習履歴を読み込んでいます…",
+    "Achievement progress will appear after your records load.":"記録の読み込み後に実績の進捗が表示されます。"
   });
   function translateCopy(value) {
     const source=String(value??"");
