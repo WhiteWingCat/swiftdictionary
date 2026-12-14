@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+trap 'echo "ERROR: cloudflare-build-routing assertion failed at line ${LINENO}: ${BASH_COMMAND}" >&2' ERR
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # U2.9.1/U3.2 regression: Collections remains a production runtime, but is
