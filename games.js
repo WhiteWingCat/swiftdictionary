@@ -9,9 +9,9 @@ let hubLoadSequence=0,preferenceRevision=0,activeDifficultyOverlay=null;
 const activeUserId=()=>((typeof currentUser!=="undefined"?currentUser:window.currentUser)?.id)||null;
 const educationtileReady=mode=>{const readiness=state.overview?.educationtile;if(readiness?.available!==true)return false;return mode==="endless"||readiness?.difficulty_ready?.[mode]===true;};
 const esc=v=>String(v??"").replace(/\{\{\s*blank\s*\}\}/gi,"_______").replace(/＿/g,"_______").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"}[v]||v);
-const languageLabel=v=>({en:"English",zh:"Simplified Chinese",ms:"Malay"}[v]||v||"—");
-const formatRecentTimestamp=value=>{if(!value)return "Date unavailable";const date=new Date(value);return Number.isNaN(date.getTime())?String(value):new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(date);};
+const modeLabel=v=>({beginner:translationLanguage==="ja"?"初級":"Beginner",intermediate:translationLanguage==="ja"?"中級":"Intermediate",advanced:translationLanguage==="ja"?"上級":"Advanced",endless:translationLanguage==="ja"?"エンドレス":"Endless"}[v]||v);
+const languageLabel=v=>({en:translationLanguage==="ja"?"英語":"English",zh:translationLanguage==="ja"?"簡体字中国語":"Simplified Chinese",ms:translationLanguage==="ja"?"マレー語":"Malay",ja:"日本語"}[v]||v||"—");
+const formatRecentTimestamp=value=>{if(!value)return "Date unavailable";const date=new Date(value);return Number.isNaN(date.getTime())?String(value):new Intl.DateTimeFormat(translationLanguage==="ja"?"ja-JP":translationLanguage==="zh"?"zh-CN":translationLanguage==="ms"?"ms-MY":undefined,{dateStyle:"medium",timeStyle:"short"}).format(date);};
 const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function focusDialog(overlay,onEscape){
@@ -47,7 +47,7 @@ function questionTranslationMarkup(q){
  if(!hasDistinctTranslation(q))return "";
  const selected=state.session?.translation_language_code||state.session?.learning_language_code||"en";
  const translation=String(q.translation_prompt||q.prompt_translation||"").trim();
- return translation?'<p class="educationtile-translation"><strong>'+esc(languageLabel(selected))+' translation:</strong> '+esc(translation)+'</p>':"";
+ return translation?'<p class="educationtile-translation"><strong>'+esc(selected==="ja"?"日本語訳：":languageLabel(selected)+" translation:")+'</strong> '+esc(translation)+'</p>':"";
 }
 function optionTranslationMarkup(option){
  if(!hasDistinctTranslation())return "";
@@ -535,10 +535,10 @@ function questionMarkup(q,entering=false){
  const prompt=promptText(q),pinyin=questionPinyinMarkup(prompt),translation=questionTranslationMarkup(q);
  const hint=String(q.hint||"").trim(),translatedHint=String(q.translation_hint||"").trim();
  const hintMarkup=hint?'<p class="educationtile-hint">'+esc(hint)+'</p>':"";
- const hintTranslationMarkup=translatedHint&&hasDistinctTranslation(q)?'<p class="educationtile-translation"><strong>'+esc(languageLabel(state.session?.translation_language_code))+' translation:</strong> '+esc(translatedHint)+'</p>':"";
+ const hintTranslationMarkup=translatedHint&&hasDistinctTranslation(q)?'<p class="educationtile-translation"><strong>'+esc(state.session?.translation_language_code==="ja"?"日本語訳：":languageLabel(state.session?.translation_language_code)+" translation:")+'</strong> '+esc(translatedHint)+'</p>':"";
  if(state.feedback){
   const explanation=String(state.feedback.explanation||"").trim(),translationExplanation=String(state.feedback.translationExplanation||"").trim();
-  return '<section class="educationtile-question educationtile-feedback-panel '+motionClass+'" role="status" aria-live="polite" tabindex="-1"><h3 class="educationtile-prompt">'+esc(prompt)+'</h3>'+pinyin+translation+'<div class="educationtile-feedback '+(state.feedback.is_correct?"correct":"incorrect")+'"><strong>'+(state.feedback.is_correct?"✓ Correct!":"✕ Not quite.")+'</strong><span>'+(state.feedback.is_correct?"Great work. Your tile is secured.":"This tile is locked for the rest of the game.")+'</span></div>'+(!state.feedback.is_correct&&state.feedback.correct_answer?'<div class="educationtile-feedback-answer"><strong>Correct answer</strong><p>'+esc(state.feedback.correct_answer)+'</p>'+(state.feedback.correctAnswerTranslation&&hasDistinctTranslation(q)?'<p class="educationtile-translation">'+esc(state.feedback.correctAnswerTranslation)+'</p>':'')+'</div>':'')+(explanation?'<div class="educationtile-hint"><strong>Explanation</strong><p>'+esc(explanation)+'</p></div>':'<p class="educationtile-hint">Take a moment to review your answer before continuing.</p>')+(translationExplanation&&hasDistinctTranslation(q)?'<p class="educationtile-translation"><strong>'+esc(languageLabel(state.session?.translation_language_code))+' explanation:</strong> '+esc(translationExplanation)+'</p>':'')+'<p class="educationtile-status">You can continue in a moment…</p></section>';
+  return '<section class="educationtile-question educationtile-feedback-panel '+motionClass+'" role="status" aria-live="polite" tabindex="-1"><h3 class="educationtile-prompt">'+esc(prompt)+'</h3>'+pinyin+translation+'<div class="educationtile-feedback '+(state.feedback.is_correct?"correct":"incorrect")+'"><strong>'+(state.feedback.is_correct?"✓ Correct!":"✕ Not quite.")+'</strong><span>'+(state.feedback.is_correct?"Great work. Your tile is secured.":"This tile is locked for the rest of the game.")+'</span></div>'+(!state.feedback.is_correct&&state.feedback.correct_answer?'<div class="educationtile-feedback-answer"><strong>Correct answer</strong><p>'+esc(state.feedback.correct_answer)+'</p>'+(state.feedback.correctAnswerTranslation&&hasDistinctTranslation(q)?'<p class="educationtile-translation">'+esc(state.feedback.correctAnswerTranslation)+'</p>':'')+'</div>':'')+(explanation?'<div class="educationtile-hint"><strong>Explanation</strong><p>'+esc(explanation)+'</p></div>':'<p class="educationtile-hint">Take a moment to review your answer before continuing.</p>')+(translationExplanation&&hasDistinctTranslation(q)?'<p class="educationtile-translation"><strong>'+esc(state.session?.translation_language_code==="ja"?"日本語の解説：":languageLabel(state.session?.translation_language_code)+" explanation:")+'</strong> '+esc(translationExplanation)+'</p>':'')+'<p class="educationtile-status">You can continue in a moment…</p></section>';
  }
  const previewQuestionId=state.overview?.educationtile?.preview_only===true?'<p class="educationtile-preview-question-id">Preview question ID: <code>'+esc(q.question_id)+'</code></p>':"";
  let controls="";
