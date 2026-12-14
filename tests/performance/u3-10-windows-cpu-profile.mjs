@@ -4,7 +4,7 @@ import fs from "node:fs";
 const target = process.env.TARGET_URL || "https://swiftdictionary.pages.dev/";
 const output = process.env.OUTPUT_PATH || "u3-10-windows-cpu-profile.json";
 const browserConfigs = [
-  { name:"Chrome", channel:undefined },
+  { name:"Google Chrome stable", channel:"chrome" },
   { name:"Microsoft Edge", channel:"msedge" }
 ];
 const results = [];
@@ -151,7 +151,7 @@ const report = {
   runner:{ platform:process.platform,arch:process.arch,node:process.version },
   methodology:{
     mode:"normal-browser",
-    browsers:["Chrome","Microsoft Edge"],
+    browsers:["Google Chrome stable","Microsoft Edge"],
     profile:"Chrome DevTools Profiler at 1 ms sampling interval from navigation start until all 17 English Dictionary batches are present",
     intent:"Identify the source of the long Chrome main-thread task observed in the unprofiled Production baseline.",
     caveats:[
