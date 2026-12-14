@@ -92,7 +92,8 @@
     }
   },
   "translationTargets": [
-    "en"
+    "en",
+    "ms"
   ],
   "linguisticRules": [
     "One Han character per Dictionary grid card.",
