@@ -83,19 +83,25 @@
     const language = activeLanguage();
     document.documentElement.lang = language === "ja" ? "ja" : "en";
     let count = 0;
-    root.querySelectorAll?.("[data-i18n]").forEach(node => {
+    const selectNodes = selector => {
+      const nodes = [];
+      if (root.matches?.(selector)) nodes.push(root);
+      nodes.push(...(root.querySelectorAll?.(selector) || []));
+      return nodes;
+    };
+    selectNodes("[data-i18n]").forEach(node => {
       if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nDefault")) node.dataset.i18nDefault = node.textContent;
       const fallback = node.dataset.i18nDefault;
       const value = language === "ja" ? t(node.dataset.i18n, fallback) : fallback;
       if (node.textContent !== value) { node.textContent = value; count += 1; }
     });
-    root.querySelectorAll?.("[data-i18n-placeholder]").forEach(node => {
+    selectNodes("[data-i18n-placeholder]").forEach(node => {
       if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nPlaceholderDefault")) node.dataset.i18nPlaceholderDefault = node.getAttribute("placeholder") || "";
       const fallback = node.dataset.i18nPlaceholderDefault;
       const value = language === "ja" ? t(node.dataset.i18nPlaceholder, fallback) : fallback;
       if (node.getAttribute("placeholder") !== value) { node.setAttribute("placeholder", value); count += 1; }
     });
-    root.querySelectorAll?.("[data-i18n-aria-label]").forEach(node => {
+    selectNodes("[data-i18n-aria-label]").forEach(node => {
       if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nAriaLabelDefault")) node.dataset.i18nAriaLabelDefault = node.getAttribute("aria-label") || "";
       const fallback = node.dataset.i18nAriaLabelDefault;
       const value = language === "ja" ? t(node.dataset.i18nAriaLabel, fallback) : fallback;
@@ -108,7 +114,11 @@
   const observe = () => {
     apply();
     if (document.body && typeof MutationObserver !== "undefined") {
-      const observer = new MutationObserver(() => apply());
+      const observer = new MutationObserver(records => {
+        for (const record of records) {
+          for (const node of record.addedNodes) if (node.nodeType === 1) apply(node);
+        }
+      });
       observer.observe(document.body,{childList:true,subtree:true});
     }
   };
