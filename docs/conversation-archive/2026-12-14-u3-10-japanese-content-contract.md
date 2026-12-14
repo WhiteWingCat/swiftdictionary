@@ -23,6 +23,7 @@ Each future entry requires:
 - Stable `ja.`-prefixed identifier, NFC-preserved headword and kana reading.
 - Part-of-speech tags; verbs require a valid conjugation class (godan, ichidan, irregular, suru or kuru), and i-/na-adjectives require the matching class.
 - JLPT N5–N1 estimated band, confidence and rationale. The validator rejects unsupported bands and any claim that a band is an official classification.
+- Optional furigana segments whose surfaces concatenate exactly to the headword and whose readings concatenate to the full kana reading.
 - At least one sense with non-placeholder English, Simplified Chinese and Malaysian Standard Malay translations.
 - Optional examples and inflected forms, with NFC text, kana readings and complete support-language translations for examples.
 - Provenance source type, source name, licence and licence status. Third-party material requires verified rights, URL and attribution; model-assisted material requires verified rights plus model name/version and generation timestamp.
@@ -36,6 +37,7 @@ The validator permits human review to be absent or marked only as post-release p
 - Readings are explicit kana fields; romaji is optional support metadata.
 - Browser-native `Intl.Segmenter("ja-JP", { granularity:"word" })` is only a word segmenter. It does not provide POS tagging, lemmatization, conjugation analysis, furigana alignment or authoritative readings.
 - JLPT levels are estimated curriculum bands. The official JLPT FAQ says the post-2010 vocabulary/kanji/grammar Test Content Specifications are not published; use the official level-competence summaries and sample-question formats for calibration, not an invented “official word list”.
+- The Japanese package README includes an AI-led screening checklist for readings, okurigana, conjugation, transitivity, particles, register, false friends, Malay/Chinese translation quality and JLPT rationale. This is a development screening aid, not expert certification.
 - Do not reproduce official practice-workbook questions or third-party passages without checking copyright and permission requirements.
 
 ## Existing translation-model provenance issue
