@@ -74,6 +74,46 @@ for (const config of browserConfigs) {
       serviceWorkers:"allow"
     });
     const page = await context.newPage();
+    await page.addInitScript(() => {
+      window.__swiftTraceLongTasks = [];
+      window.__swiftTraceLoAF = [];
+      try {
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            window.__swiftTraceLongTasks.push({
+              startTime:entry.startTime,
+              duration:entry.duration,
+              attribution:Array.from(entry.attribution || [],item => ({
+                name:item.name || null,
+                entryType:item.entryType || null,
+                containerType:item.containerType || null,
+                containerName:item.containerName || null,
+                containerId:item.containerId || null
+              }))
+            });
+          }
+        }).observe({ type:"longtask",buffered:true });
+      } catch {}
+      try {
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            window.__swiftTraceLoAF.push({
+              startTime:entry.startTime,
+              duration:entry.duration,
+              blockingDuration:entry.blockingDuration || 0,
+              scripts:Array.from(entry.scripts || [],item => ({
+                sourceURL:item.sourceURL || null,
+                sourceFunctionName:item.sourceFunctionName || null,
+                sourceCharPosition:item.sourceCharPosition ?? null,
+                duration:item.duration || 0,
+                invokerType:item.invokerType || null,
+                invoker:item.invoker || null
+              }))
+            });
+          }
+        }).observe({ type:"long-animation-frame",buffered:true });
+      } catch {}
+    });
     const cdp = await context.newCDPSession(page);
     const completed = new Promise(resolve => cdp.once("Tracing.tracingComplete",resolve));
     await cdp.send("Tracing.start",{
@@ -114,7 +154,9 @@ for (const config of browserConfigs) {
         responseStartMs:nav ? Math.round(nav.responseStart*100)/100 : null,
         domContentLoadedMs:nav ? Math.round(nav.domContentLoadedEventEnd*100)/100 : null,
         resourceCount:performance.getEntriesByType("resource").length,
-        domElementCount:document.getElementsByTagName("*").length
+        domElementCount:document.getElementsByTagName("*").length,
+        longTasks:window.__swiftTraceLongTasks || [],
+        longAnimationFrames:window.__swiftTraceLoAF || []
       };
     });
     results.push({
