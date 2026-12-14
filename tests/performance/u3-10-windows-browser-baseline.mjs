@@ -44,6 +44,16 @@ for (const config of browsers) {
         const resources = performance.getEntriesByType("resource");
         const js = resources.filter(item => item.initiatorType === "script" || /\.js(?:\?|$)/i.test(item.name));
         const css = resources.filter(item => item.initiatorType === "link" && /\.css(?:\?|$)/i.test(item.name));
+        const largestResources = [...resources]
+          .sort((a, b) => (b.decodedBodySize || 0) - (a.decodedBodySize || 0))
+          .slice(0, 12)
+          .map(item => ({
+            resource: new URL(item.name).pathname + new URL(item.name).search,
+            initiatorType: item.initiatorType,
+            transferBytes: item.transferSize || 0,
+            decodedBodyBytes: item.decodedBodySize || 0,
+            durationMs: Math.round(item.duration * 100) / 100
+          }));
         return {
           browser: browserName,
           mode: "normal-browser",
@@ -57,6 +67,7 @@ for (const config of browsers) {
             loadEventMs: Math.round(nav.loadEventEnd * 100) / 100,
             durationMs: Math.round(nav.duration * 100) / 100
           } : null,
+          largestResources,
           resources: {
             count: resources.length,
             transferBytes: resources.reduce((sum, item) => sum + (item.transferSize || 0), 0),
