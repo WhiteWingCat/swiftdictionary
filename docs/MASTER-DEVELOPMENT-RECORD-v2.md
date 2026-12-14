@@ -208,6 +208,8 @@ Owner-approved roadmap milestone. Detailed scope, entitlements, pricing, payment
 
 **Owner scope clarification (2026-12-14):** U3.10 must implement Japanese translation throughout the existing English, Simplified Chinese and Malaysian Standard Malay courses, not stop at architecture preparation. Coverage includes Dictionary, permanent Lessons, Daily Learning, Quiz, Flashcards, EducationTile, Dashboard, navigation, prompts, account/preferences, loading/error/confirmation messages, help/onboarding and informational interfaces. Japanese remains hidden as a translation target until the U3.10 release gate; Japanese as a learning course remains inactive for U4.0. The scope clarification, read-only Production content inventory, migration constraints and first implementation checkpoint are recorded in [U3.10 scope expansion — Japanese translation integration](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md).
 
+**Verified application checkpoint:** GitHub Actions run 49282422969 passed 94/94 tests (0 failed, 0 skipped) on commit 14573109ae381ee54939d7ab65004807877de339. This run included the Dashboard, UI localization, initial Lesson and Dictionary work. Later Daily Learning changes are not covered by that result and remain pending exact-head regression.
+
 **Confirmed owner direction:**
 - Everyday Japanese organized around JLPT N5–N1.
 - Japanese integration with English, Simplified Chinese and Malaysian Standard Malay in all relevant learning/translation directions.
