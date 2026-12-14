@@ -112,5 +112,20 @@
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists."
   ],
   "contentContract": "content/languages/ja/README.md",
-  "contentValidator": "scripts/japanese/validate-japanese-content.mjs"
+  "contentValidator": "scripts/japanese/validate-japanese-content.mjs",
+  "translationPairRequirements": {
+    "ja-to-en-zh-ms": {
+      "headword": "headwordTranslations.{targetLanguageCode}",
+      "sense": "senses[].translations.{targetLanguageCode}",
+      "provenance": "translationProvenance.{targetLanguageCode}",
+      "status": "planned"
+    },
+    "en-zh-ms-to-ja": {
+      "headword": "headwordTranslations.ja",
+      "headwordProvenance": "translationProvenance.ja",
+      "sense": "senses[].translations.ja",
+      "senseProvenance": "senses[].translationProvenance.ja",
+      "status": "planned"
+    }
+  }
 }
