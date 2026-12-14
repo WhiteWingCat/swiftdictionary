@@ -82,3 +82,23 @@ test("same-language lesson targets skip self-translation registration",()=>{
  assert.equal(changed.lessons.translations.length,1);
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("en.lesson.one","en","zh").content.title,"Translated title");
 });
+
+test("Japanese legacy headwords receive collision-safe Unicode IDs and directed translation records",()=>{
+ const p=packages.createPackage({
+  languageCode:"ja",translationLanguageCode:"en",contentVersion:"u3.10-preparation-fixture",
+  content:{dictionary:{entries:[{
+   word:"食べる",headwordTranslations:{en:"to eat",zh:"吃",ms:"makan"},
+   senses:[{definition:"To eat.",translations:{en:"To eat.",zh:"吃",ms:"Makan."}}]
+  }]}}
+ });
+ const entry=p.dictionary.entries[0];
+ assert.match(entry.id,/^legacy\\.ja\\.dictionary\\.98df-3079-308b$/);
+ assert.equal(entry.headwordTranslations.en,"to eat");
+ assert.deepEqual(
+  p.dictionary.translations.map(record=>record.targetLanguageCode).sort(),
+  ["en","ms","zh"]
+ );
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.id,"ja","en").content.headword,"to eat");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.senses[0].id,"ja","ms").content.definition,"Makan.");
+ assert.equal(window.SWIFT_LANGUAGE_REGISTRY.get("ja").status,"inactive");
+});
