@@ -66,7 +66,35 @@
           "surface": "べる",
           "reading": "べる"
         }
-      ]
+      ],
+      "headwordTranslations": {
+        "en": "to eat",
+        "zh": "吃",
+        "ms": "makan"
+      },
+      "translationProvenance": {
+        "en": {
+          "sourceType": "owner-authored",
+          "sourceName": "SwiftDictionary original translation fixture",
+          "license": "owner-original",
+          "licenseStatus": "owner-original",
+          "attribution": "SwiftDictionary"
+        },
+        "zh": {
+          "sourceType": "owner-authored",
+          "sourceName": "SwiftDictionary original translation fixture",
+          "license": "owner-original",
+          "licenseStatus": "owner-original",
+          "attribution": "SwiftDictionary"
+        },
+        "ms": {
+          "sourceType": "owner-authored",
+          "sourceName": "SwiftDictionary original translation fixture",
+          "license": "owner-original",
+          "licenseStatus": "owner-original",
+          "attribution": "SwiftDictionary"
+        }
+      }
     },
     {
       "id": "ja.test.shizuka",
@@ -121,7 +149,35 @@
           "surface": "か",
           "reading": "か"
         }
-      ]
+      ],
+      "headwordTranslations": {
+        "en": "quiet",
+        "zh": "安静",
+        "ms": "tenang"
+      },
+      "translationProvenance": {
+        "en": {
+          "sourceType": "owner-authored",
+          "sourceName": "SwiftDictionary original translation fixture",
+          "license": "owner-original",
+          "licenseStatus": "owner-original",
+          "attribution": "SwiftDictionary"
+        },
+        "zh": {
+          "sourceType": "owner-authored",
+          "sourceName": "SwiftDictionary original translation fixture",
+          "license": "owner-original",
+          "licenseStatus": "owner-original",
+          "attribution": "SwiftDictionary"
+        },
+        "ms": {
+          "sourceType": "owner-authored",
+          "sourceName": "SwiftDictionary original translation fixture",
+          "license": "owner-original",
+          "licenseStatus": "owner-original",
+          "attribution": "SwiftDictionary"
+        }
+      }
     }
   ]
 }
