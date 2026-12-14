@@ -75,7 +75,7 @@ test("existing Premium prompt links to the full U3.8 plan comparison and no long
   assert.doesNotMatch(index, /once Collections launches|Proposed future benefits|Folder capacities and Premium benefits are proposals/);
 });
 
-test("public What's New stays on Update 3.7.0 while Premium remains a non-purchasable preview", async () => {
+test("public What's New advances to Update 3.9.0 while Premium remains a non-purchasable preview", async () => {
   const notes = JSON.parse(await readFile(new URL("../data/release-notes.json", import.meta.url), "utf8"));
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const script = await readFile(new URL("../release-notes.js", import.meta.url), "utf8");
