@@ -114,8 +114,9 @@
         "approvedInProduction": true,
         "humanReview": "post-release follow-up; not a release blocker"
       },
-      "modelLicensingStatus": "pending_verification",
-      "modelLicensingNote": "The existing Argos Translate model package and upstream corpus/component licences require exact-version verification; do not infer clearance from the library licence. See the U3.10 source-licensing research archive."
+      "modelLicensingStatus": "identified_cc_by_4.0_attribution_review_pending",
+      "modelLicensingNote": "The exact en_ms-1_9 and zh_en-1_9 packages are identified in the Argos model audit as OPUS-MT CC-BY 4.0. Verify package README/NOTICE attribution and upstream OPUS corpus dataset terms before redistribution; the Argos library MIT/CC0 licence does not replace model-package terms.",
+      "modelLicense": "CC-BY-4.0"
     },
     "flashcards": {
       "status": "production-active",
