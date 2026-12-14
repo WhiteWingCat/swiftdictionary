@@ -136,6 +136,7 @@ for (const config of browsers) {
 const report = {
   schemaVersion: 1,
   target,
+  targetLabel: process.env.TARGET_LABEL || "unspecified",
   collectedAt: new Date().toISOString(),
   runner: { platform: process.platform, arch: process.arch, node: process.version },
   methodology: {
