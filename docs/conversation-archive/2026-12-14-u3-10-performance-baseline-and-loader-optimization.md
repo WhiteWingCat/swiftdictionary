@@ -174,3 +174,16 @@ The script-ID/source-size profile [#49256589546](https://github.com/WhiteWingCat
 - The unattributed top-level V8 `(program)` frame accounted for about 1,552 ms Chrome / 323 ms Edge. `openNotes` in `release-notes.js` accounted for about 90 ms / 41 ms.
 - The main inline application script at the page URL was identified as 251,750 characters / 3,153 lines, but only about 7–8 ms of sampled self-time was attributed to that script. The large `(program)` sample has script ID `0` and could not be mapped to that inline script. Therefore the profile **does not support attributing the long Chrome task to the large inline application script**.
 - The trace is still inconclusive about the Chrome long task's exact source. A Chrome main-thread trace with `devtools.timeline` / parser / layout events is the next diagnostic if further performance work is pursued. Do not refactor the inline application script on the basis of this profile alone.
+
+
+## Chrome main-thread trace — layout identified as the dominant event
+
+Main-thread trace [#49257537579](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49257537579) completed successfully; artifact ID `16736726624`. It traced anonymous Production navigation through all 17 English Dictionary batches.
+
+- **Chrome:** one 1,220 ms main-thread long task; its nested `Layout` event lasted approximately **1,155 ms**, with `UpdateLayoutTree` approximately 56 ms and the largest attributed `EvaluateScript` event approximately 42 ms. The Long Animation Frame lasted about 1,316 ms and reported no script attribution.
+- **Edge:** no comparable 1-second task. Its longest main-thread task was about 231 ms, with `UpdateLayoutTree` about 112 ms and `Layout` about 113 ms. The largest long-animation frame was about 261 ms.
+- The Chrome sample had 939 DOM elements and Edge 1,262; this difference and the single-run browser variance require a repeat before attributing the discrepancy to application code.
+- This trace changes the performance hypothesis: the dominant Chrome event is **layout**, not the 251 KB inline script or the release-notes callback. Do not optimize JavaScript or rewrite the inline script based on the earlier CPU profile.
+- The trace summary currently does not retain enough layout-root/invalidation metadata to explain why the Chrome layout is so expensive. The next diagnostic should capture layout event arguments and style/layout invalidation tracking, then repeat before selecting a code/CSS fix.
+
+Trace timings include instrumentation overhead and are diagnostic only; they are not comparable to the untraced Production baseline or the owner's physical Windows PC.
