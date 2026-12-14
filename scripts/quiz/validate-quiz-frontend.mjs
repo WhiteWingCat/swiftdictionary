@@ -14,8 +14,10 @@ const confirmationScript = fs.readFileSync(new URL("../../permanent-lesson-confi
 const lessonsCss = fs.readFileSync(new URL("../../lessons-ui.css", import.meta.url), "utf8");
 const quizTranslationMigration = fs.readFileSync(new URL("../../supabase/migrations/20261117132100_swiftdictionary_update_2_4_1_quiz_translation_language_fix.sql", import.meta.url), "utf8");
 const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)];
-if (inlineStyles.length !== 1) {
-  throw new Error("The main page must contain one complete inline stylesheet; malformed style boundaries can expose CSS as visible page text.");
+const styleOpenCount = (html.match(/<style\b/gi) || []).length;
+const styleCloseCount = (html.match(/<\/style\s*>/gi) || []).length;
+if (styleOpenCount < 1 || styleOpenCount !== styleCloseCount || inlineStyles.length !== styleOpenCount) {
+  throw new Error("Every main-page inline stylesheet must have a matching closing tag; malformed style boundaries can expose CSS as visible page text.");
 }
 const pageCss = inlineStyles.map(match => match[1]).join("\n");
 for (const selector of [
