@@ -92,7 +92,7 @@ test("Japanese legacy headwords receive collision-safe Unicode IDs and directed 
   }]}}
  });
  const entry=p.dictionary.entries[0];
- assert.match(entry.id,/^legacy\\.ja\\.dictionary\\.98df-3079-308b\\.entry$/);
+ assert.equal(entry.id,"legacy.ja.dictionary.98df-3079-308b.entry");
  assert.equal(entry.headwordTranslations.en,"to eat");
  assert.deepEqual(
   [...new Set(p.dictionary.translations.map(record=>record.targetLanguageCode))].sort(),
