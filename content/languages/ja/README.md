@@ -9,6 +9,7 @@ The deterministic validator is `scripts/japanese/validate-japanese-content.mjs`.
 - A stable `ja.`-prefixed ID, NFC-preserved Japanese `word`, and a kana `reading`.
 - One or more part-of-speech tags. Verbs and adjectives require an explicit conjugation class.
 - A JLPT band N5–N1 marked `estimated`, with confidence and rationale. These bands are curriculum estimates, not official JLPT vocabulary lists.
+- Explicit headword translations into English, Simplified Chinese and Malaysian Standard Malay, each with its own translation provenance/licence record.
 - At least one sense with non-placeholder English, Simplified Chinese and Malaysian Standard Malay translations.
 - Non-placeholder headword translations in English, Simplified Chinese and Malaysian Standard Malay. Every translated text value is stored in NFC.
 - A separate `translationProvenance` record for each of `en`, `zh` and `ms`. This metadata applies to headword, sense and example translations unless a future field-specific override is introduced; it must not be inferred from the Japanese source entry's licence.
