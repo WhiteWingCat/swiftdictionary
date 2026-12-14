@@ -1,24 +1,6 @@
 name: U3.10 language foundation regression
 
 on:
-  push:
-    branches:
-      - u3.10-japanese-preparation-performance
-    paths:
-      - js/core/language-registry.js
-      - js/languages/adapters.js
-      - js/core/content-contracts.js
-      - js/core/translation-registry.js
-      - js/core/content-packages.js
-      - js/core/content-loader.js
-      - index.html
-      - tests/multilingual-architecture.test.cjs
-      - tests/language-adapters.test.cjs
-      - tests/translation-registry.test.cjs
-      - tests/content-packages.test.cjs
-            tests/content-loader.test.cjs \
-      - tests/u3-10-japanese-input-foundation.test.cjs
-      - .github/workflows/u3-10-language-foundation.yml
   pull_request:
     branches:
       - main
@@ -28,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-10-language-foundation
+  group: u3-10-language-foundation-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
