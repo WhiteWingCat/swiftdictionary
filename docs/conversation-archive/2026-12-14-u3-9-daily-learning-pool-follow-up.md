@@ -57,3 +57,14 @@ The latest main head after those documentation commits is `f82f350dbd84b1325c853
 - Application fix: PR #56 merge commit `6b6e33ee78823583df56badbe11cecff9c6c187f`.
 - Latest main head including release documentation: `f82f350dbd84b1325c853160d25e965be0e14f39`.
 - No database rollback or migration is involved.
+
+
+## Production cache-version follow-up
+
+The owner reported that Cloudflare Pages was live but the Chinese/Malay Daily Learning fix still did not appear. Inspection found the final deployment blocker: `js/core/feature-loader.js` correctly referenced `daily-learning.js?v=3.6.0-p21`, but Cloudflare's `build.sh` rewrote that URL back to `p20` for every build. Thus the deployed app continued requesting the old runtime despite the source fix being present on main.
+
+- Corrected the build-time rewrite to `3.6.0-p21`.
+- Extended `tests/cloudflare-build-routing.sh` to reject the stale `p20` rewrite and verify that both preview and production build outputs retain the `p21` runtime URL.
+- PR #57: [Fix Cloudflare Pages Daily Learning cache version](https://github.com/WhiteWingCat/swiftdictionary/pull/57), squash-merged as `39a82f2ce58bbf93115589776dfe034d14cb60ac`.
+- Cloudflare build-routing regression passed on the final PR head (run #49236190271). Cloudflare Pages preview check passed on that PR head (Cloudflare Pages check details were available in the PR commit checks). PWA contract and Premium foundation validations also passed.
+- The Cloudflare Pages Production check for merge commit `39a82f2ce58bbf93115589776dfe034d14cb60ac` was still in progress at this record update. Do not claim production deployment complete until that specific Cloudflare Pages check concludes successfully.
