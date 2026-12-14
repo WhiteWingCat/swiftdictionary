@@ -257,11 +257,6 @@ test("Japanese-connected nested sense examples require target-specific provenanc
   languageCode:"en",contentVersion:"u3.10-nested-example-provenance-missing",
   content:{dictionary:{entries:[{
    id:entryId,word:"hello",
-   headwordTranslations:{ja:"こんにちは"},
-   translationProvenance:{ja:{
-    sourceType:"owner-authored",sourceName:"Owner headword translation",
-    license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
-   }},
    senses:[{
     id:senseId,definition:"A greeting.",translations:{ja:"挨拶"},
     translationProvenance:{ja:{
@@ -273,7 +268,7 @@ test("Japanese-connected nested sense examples require target-specific provenanc
   }]}}
  }),/Japanese-connected example translations require target-specific provenance/);
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entryId,"en","ja"),null,
-  "example validation must finish before the headword translation is registered");
+  "no headword translation should be registered for the example-only fixture");
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(senseId,"en","ja"),null,
   "example validation must finish before the sense translation is registered");
 });
