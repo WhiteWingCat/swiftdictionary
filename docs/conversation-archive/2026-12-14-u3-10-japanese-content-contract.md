@@ -44,7 +44,7 @@ The existing Malay support Quiz translation source uses Argos en-ms 1.9 and zh-e
 
 ## Validation evidence
 
-Latest U3.10 language foundation run [#49251274633](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49251274633) passed:
+Latest U3.10 language foundation run [#49251662734](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49251662734) passed:
 - **37 tests passed, 0 failed, 0 cancelled.**
 - Syntax checks for shared language modules and the Japanese validator.
 - Japanese registry inactivity, Unicode/search, word segmentation, package translation, IME composition, inactive-loader rejection.
