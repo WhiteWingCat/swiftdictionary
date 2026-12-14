@@ -67,3 +67,14 @@ Still requiring real browser/owner acceptance:
 ## Release boundary
 
 No PR was opened for release, no merge to `main` was performed, no Cloudflare Pages Production deployment/configuration change was made, and no Supabase schema/data/settings operation or migration was run. The simulated Production build check does not access Production. Before a future merge, inspect migration needs again and obtain the owner's explicit approval for the Production merge/deployment. No database migration is indicated by the current PWA changes.
+
+
+## U3.9 final acceptance and merge — 2026-12-14
+
+- Owner confirmed that offline navigation does not provide normal application use; this is intentional in the current scope because the PWA caches only allowlisted public static assets, not the app shell or private/account data. Owner also confirmed that the update notification works and that the installed app, standalone window, sign-in and internal functionality were behaving as expected.
+- Published the U3.9 release summary in README and the in-app What's New manifest as Update 3.9.0. Bumped the release-notes loader cache key and corrected the Cloudflare Pages build script so it preserves the 3.9.0 release-notes URL rather than rewriting it to the prior 3.7.0 value.
+- Updated historical release-version assertions in the Cloudflare build-routing, Malay release-history and Premium safety tests. Premium remains a non-purchasable preview and is not disclosed in What's New.
+- Final pre-merge feature-branch head: `0a12c8b1a13c1c9ffa7108cb47a695171634d8d8`. PR #54 was squash-merged to `main` as `8ac7aa4e246f88cddd02c2099e8cdc9e0d94f009`.
+- Final relevant checks passed on the release candidate: U3.9 PWA contract, Cloudflare build-routing safeguards and Premium foundation validation. Cloudflare Pages preview deployed successfully for the final pre-merge branch head at https://u3-9-pwa-implementation.swiftdictionary.pages.dev.
+- No Supabase migration, production database/configuration change or Workers Builds deployment was performed. The Cloudflare Pages Production deployment started after the merge; its completion must be verified separately.
+- Follow-up: measure cold/warm startup and navigation performance in Edge and Chrome before attributing the previously reported lag. Broader browser/device acceptance remains separate from this Windows-first release.
