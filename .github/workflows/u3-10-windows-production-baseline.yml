@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: Anonymous Production cold/warm baseline in Chrome and Edge
+    name: Anonymous Production cold/warm baseline in Google Chrome stable and Edge
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -34,7 +34,7 @@ jobs:
         shell: pwsh
         run: |
           npm install --no-save playwright@1.56.1
-          npx playwright install chromium msedge
+          npx playwright install chrome msedge
 
       - name: Record Windows and browser versions
         shell: pwsh
