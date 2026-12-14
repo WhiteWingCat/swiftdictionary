@@ -46,6 +46,23 @@ References:
 - https://www.edrdg.org/edrdg/licence.html
 - https://www.edrdg.org/wiki/KANJIDIC_Project.html
 
+## Existing Argos translation-model provenance follow-up
+
+A separate audit of the existing Malay support Quiz translation source found that `data/languages/malay-learning-support-quiz.js` still records `modelLicensingStatus: pending_verification` and asks for verification of the exact Argos package and upstream corpus licences before redistribution.
+
+The Argos Translate project describes model packages as separate `.argosmodel` archives, distinct from the Python library. In a recent maintainer discussion, an Argos maintainer stated that the model binaries are released under MIT/CC0, but the same discussion raises unresolved questions about training-corpus rights and bundled model components; the package index/metadata does not itself expose a licence field. Therefore do not treat the library's open-source licence or a short maintainer comment as complete proof of every model's training-data rights.
+
+Implications:
+- Keep the existing Malay support model licensing status as `pending_verification`; do not mark it cleared by assumption.
+- Before redistributing new model-generated translation datasets, inspect the exact package README, training-corpus sources, bundled components and required attributions for the exact model version.
+- Do not introduce an Argos model package as the Japanese translation source until this review is complete. U3.10 does not download or import any model.
+- This licensing audit is distinct from linguistic human review. Human linguistic review remains post-release; rights/provenance must still be accurately recorded.
+
+References:
+- Argos Translate package architecture: https://github.com/argosopentech/argos-translate
+- Argos maintainer discussion on model-package licensing: https://github.com/argosopentech/argos-translate/issues/533
+- Argos model package index: https://github.com/argosopentech/argospm-index/blob/main/index.json
+
 ## Japanese text normalization
 
 Unicode's normalization guidance distinguishes canonical normalization from compatibility normalization:
