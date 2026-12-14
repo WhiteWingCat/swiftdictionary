@@ -217,6 +217,7 @@ Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retai
 
 ## 2026-12-14
 
+- [U3.10 follow-up batch 02 — measured baseline, concurrency trade-off and provenance regression](2026-12-14-u3-10-follow-up-batch-02.md) — records branded Chrome/Edge Production baseline, six-request cold-readiness gain and heap/warm-load trade-offs, the four-request experiment, 65/65 Japanese foundation regression and automatic Cloudflare PR-check boundary.
 - [U3.10 Japanese content contract and deterministic QA foundation](2026-12-14-u3-10-japanese-content-contract.md) — defines NFC-preserved Japanese records, kana readings, estimated JLPT bands, verb/adjective conjugation classes, required en/zh/ms headword and sense translations, separate per-language provenance, and non-blocking post-release human feedback.
 - [U3.10 Windows performance baseline and Dictionary asset-loading optimization](2026-12-14-u3-10-performance-baseline-and-loader-optimization.md) — records preliminary Playwright Chromium/Edge measurements, concurrent ordered Dictionary asset loading, CPU/layout diagnostics, the browser-channel correction and branded Chrome Stable remeasurement.
 - [U3.10 Japanese data, tokenizer and source-licensing research](2026-12-14-u3-10-japanese-data-and-tokenization-research.md) — records official JLPT level-list limitations, JMdict/KANJIDIC2 licence constraints, Unicode normalization guidance and the no-dependency Intl.Segmenter tokenizer decision.
