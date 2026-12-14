@@ -153,11 +153,14 @@ test("bounded histories never turn missing older achievements into locked zeroes
 test("Dashboard chart date buckets follow the selected translation language",()=>{
   const zh=dashboard.aggregateActivity([],{course:"all",range:"30",timezone:"UTC",lang:"zh"});
   const ms=dashboard.aggregateActivity([],{course:"all",range:"30",timezone:"UTC",lang:"ms"});
+  const ja=dashboard.aggregateActivity([],{course:"all",range:"30",timezone:"UTC",lang:"ja"});
   const date=new Date(zh.buckets[0].start+"T00:00:00Z");
   const zhLabel=new Intl.DateTimeFormat("zh-CN",{month:"short",day:"numeric",timeZone:"UTC"}).format(date);
   const msLabel=new Intl.DateTimeFormat("ms-MY",{month:"short",day:"numeric",timeZone:"UTC"}).format(date);
   assert.ok(zh.buckets[0].label.startsWith(zhLabel));
   assert.ok(ms.buckets[0].label.startsWith(msLabel));
+  const jaLabel=new Intl.DateTimeFormat("ja-JP",{month:"short",day:"numeric",timeZone:"UTC"}).format(date);
+  assert.ok(ja.buckets[0].label.startsWith(jaLabel));
 });
 
 test("Dashboard course analytics localizes its table and bounded-history note",()=>{
