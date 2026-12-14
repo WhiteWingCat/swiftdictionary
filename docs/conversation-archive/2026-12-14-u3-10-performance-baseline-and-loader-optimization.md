@@ -6,11 +6,11 @@
 
 ## Corrected Production baseline
 
-Windows GitHub Actions run [#49246157464](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49246157464) completed successfully with the corrected Chrome/Edge collector. It measured the public Production site anonymously, without signing in or loading account data.
+Windows GitHub Actions run [#49246157464](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49246157464) completed successfully with the corrected Playwright Chromium/Edge collector. It measured the public Production site anonymously, without signing in or loading account data.
 
 Runner: Windows x64, Node 22.23.5, viewport 1365×900.
 
-| Metric | Chrome | Microsoft Edge |
+| Metric | Playwright Chromium | Microsoft Edge |
 |---|---:|---:|
 | Cold useful-control readiness | 4,993 ms | 811 ms |
 | Cold navigation load event | 5,785 ms | 1,324 ms |
@@ -22,7 +22,7 @@ Runner: Windows x64, Node 22.23.5, viewport 1365×900.
 | Stylesheets | 2 | 2 |
 | DOM elements | 1,262 | 1,262 |
 
-Chrome's cold sample recorded approximately 1,967 ms of long-task duration, while Edge recorded none. The very large cold Chrome/Edge difference is not yet attributed to application code: these are hosted-runner measurements and browser startup/network variance needs repeated sampling. Warm reloads were much closer.
+Playwright Chromium's cold sample recorded approximately 1,967 ms of long-task duration, while Edge recorded none. The very large cold Playwright Chromium/Edge difference is not yet attributed to application code: these are hosted-runner measurements and browser startup/network variance needs repeated sampling. Warm reloads were much closer.
 
 The search interaction returned three result cards for the test query `water` in both browsers. It includes Playwright automation overhead and should not be interpreted as a pure keystroke-to-paint latency.
 
@@ -66,10 +66,10 @@ A focused test verifies that the base loads first, the independent group is appe
 A controlled A/B run [#49247930987](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49247930987) compared the exact main base `626328436fb761da271a4dce11d0f78a7bd4840d` with the U3.10 branch, each served locally with the same `swiftMock=1` mode and synthetic network profile (50 ms latency, 10 Mbps down, 5 Mbps up). No public preview or Supabase API calls were used.
 
 The strongest verified result is request scheduling, not a definitive whole-page speedup:
-- Main Chrome inserted the English base dictionary at about 3,307 ms, the expansion at 3,983 ms, tranche 10 at 5,302 ms and tranche 15 at 6,302 ms.
-- U3.10 Chrome inserted the base at about 617 ms; expansion and its independent batch assets were inserted together around 1,333–1,336 ms. This confirms that the sequential asset-insertion waterfall was removed after the base dependency.
-- Warm readiness remained similar: Chrome main 125–176 ms vs branch 177–199 ms; Edge main 147–255 ms vs branch 161–213 ms. First search interaction was 420 ms vs 415 ms in Chrome and 437 ms vs 423 ms in Edge.
-- Cold whole-page timings varied in opposite directions by browser (Chrome main 3,407 ms vs branch 784 ms; Edge main 751 ms vs branch 1,231 ms). The runner/browser variance and shared external CDN conditions make these cold totals unsuitable for a general speedup claim. No overall startup improvement is claimed.
+- Main Playwright Chromium inserted the English base dictionary at about 3,307 ms, the expansion at 3,983 ms, tranche 10 at 5,302 ms and tranche 15 at 6,302 ms.
+- U3.10 Playwright Chromium inserted the base at about 617 ms; expansion and its independent batch assets were inserted together around 1,333–1,336 ms. This confirms that the sequential asset-insertion waterfall was removed after the base dependency.
+- Warm readiness remained similar: Playwright Chromium main 125–176 ms vs branch 177–199 ms; Edge main 147–255 ms vs branch 161–213 ms. First search interaction was 420 ms vs 415 ms in Playwright Chromium and 437 ms vs 423 ms in Edge.
+- Cold whole-page timings varied in opposite directions by browser (Playwright Chromium main 3,407 ms vs branch 784 ms; Edge main 751 ms vs branch 1,231 ms). The runner/browser variance and shared external CDN conditions make these cold totals unsuitable for a general speedup claim. No overall startup improvement is claimed.
 - Transfer and decoded sizes were nearly identical; branch adds only a few KB of preparation code. Both versions rendered three result cards for the test query.
 
 The optimization is therefore validated at the network request scheduling layer, with no measured warm-search regression, but broader physical-device and installed-PWA measurements remain outstanding.
@@ -86,16 +86,16 @@ Windows comparison [#49252716968](https://github.com/WhiteWingCat/swiftdictionar
 
 | Browser | Version | Search control ready | Full Dictionary ready | Result paint since navigation | Input-to-paint |
 |---|---|---:|---:|---:|---:|
-| Chrome | main | 3,380 ms | 7,082 ms | 498.3 ms | 173.0 ms |
-| Chrome | U3.10 | 735 ms | 3,208 ms | 342.1 ms | 96.4 ms |
+| Playwright Chromium | main | 3,380 ms | 7,082 ms | 498.3 ms | 173.0 ms |
+| Playwright Chromium | U3.10 | 735 ms | 3,208 ms | 342.1 ms | 96.4 ms |
 | Edge | main | 1,066 ms | 4,522 ms | 285.5 ms | 111.4 ms |
 | Edge | U3.10 | 1,416 ms | 3,759 ms | 372.6 ms | 146.5 ms |
 
-In this single cold sample per browser, full Dictionary readiness improved by approximately **54.7% in Chrome** and **16.9% in Edge**. This is useful evidence that the English Dictionary asset-loading waterfall is reduced, but it is not enough to claim a general startup-speedup. The actual search input-to-paint time improved in Chrome (173.0→96.4 ms) but regressed in Edge (111.4→146.5 ms). The absolute result-paint time since navigation also reflects the different control/dictionary readiness points, so it should not be confused with input latency.
+In this single cold sample per browser, full Dictionary readiness improved by approximately **54.7% in Playwright Chromium** and **16.9% in Edge**. This is useful evidence that the English Dictionary asset-loading waterfall is reduced, but it is not enough to claim a general startup-speedup. The actual search input-to-paint time improved in Playwright Chromium (173.0→96.4 ms) but regressed in Edge (111.4→146.5 ms). The absolute result-paint time since navigation also reflects the different control/dictionary readiness points, so it should not be confused with input latency.
 
-Three warm reloads were collected per browser/version. Median full Dictionary readiness was 323 ms on main vs 245 ms on U3.10 in Chrome, but 196 ms on main vs 237 ms on U3.10 in Edge; warm results are therefore mixed, not a consistent cross-browser improvement.
+Three warm reloads were collected per browser/version. Median full Dictionary readiness was 323 ms on main vs 245 ms on U3.10 in Playwright Chromium, but 196 ms on main vs 237 ms on U3.10 in Edge; warm results are therefore mixed, not a consistent cross-browser improvement.
 
-Both versions loaded 45 resources (41 JavaScript resources and 2 stylesheets), with approximately 3.18 MB transferred and 3.34 MB decoded. CLS was 0.0094 in all four cold samples. Chrome long-task duration was 2,272 ms on main and 105 ms on U3.10; Edge recorded no long tasks in either sample. These runtime values are also sensitive to hosted-runner scheduling and should be repeated before attribution.
+Both versions loaded 45 resources (41 JavaScript resources and 2 stylesheets), with approximately 3.18 MB transferred and 3.34 MB decoded. CLS was 0.0094 in all four cold samples. Playwright Chromium long-task duration was 2,272 ms on main and 105 ms on U3.10; Edge recorded no long tasks in either sample. These runtime values are also sensitive to hosted-runner scheduling and should be repeated before attribution.
 
 **Interpretation:** the strongest evidence is the measured earlier completion of the complete English Dictionary data set in both browsers under the controlled local profile. Search latency is mixed, resource bytes are essentially unchanged, and installed-PWA performance remains unmeasured. Do not describe this as a verified improvement to all startup or navigation performance, and do not generalize the synthetic runner results to the owner's physical Windows device.
 
@@ -104,7 +104,7 @@ Both versions loaded 45 resources (41 JavaScript resources and 2 stylesheets), w
 
 Production measurement [#49253802396](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49253802396) completed successfully against `https://swiftdictionary.pages.dev/`, with no sign-in or account data. Artifact ID `16733614116`; normal browser mode, unthrottled network, a fresh context for the cold sample and three warm reloads per browser.
 
-| Metric | Chrome | Microsoft Edge |
+| Metric | Playwright Chromium | Microsoft Edge |
 |---|---:|---:|
 | Cold search-control readiness | 4,802 ms | 776 ms |
 | Cold full Dictionary readiness | 5,796 ms | 1,580 ms |
@@ -118,9 +118,9 @@ Production measurement [#49253802396](https://github.com/WhiteWingCat/swiftdicti
 | Long-task duration | 1,800 ms | 50 ms |
 | DOM elements | 1,262 | 1,262 |
 
-The Chrome cold sample included a 1,683 ms long task with no script URL attribution and a long-animation-frame entry whose script attribution was empty. Edge did not show a comparable task. This reinforces the need for a separate CPU-profile diagnostic before attributing the Chrome delay to a specific application script. The largest decoded resources remained the English base Dictionary (768 KB), English expansion (489 KB), U3.6 tranche 10 (267 KB) and Supabase JS (223 KB). Warm reloads were substantially faster in both browsers.
+The Playwright Chromium cold sample included a 1,683 ms long task with no script URL attribution and a long-animation-frame entry whose script attribution was empty. Edge did not show a comparable task. This reinforces the need for a separate CPU-profile diagnostic before attributing the Playwright Chromium delay to a specific application script. The largest decoded resources remained the English base Dictionary (768 KB), English expansion (489 KB), U3.6 tranche 10 (267 KB) and Supabase JS (223 KB). Warm reloads were substantially faster in both browsers.
 
-The large cold Chrome/Edge difference is a hosted-runner result, not a claim about the owner's physical PC. This baseline is **not** an installed-PWA measurement. The installed-app path needs its own valid test and must not be inferred from these normal-browser figures.
+The large cold Playwright Chromium/Edge difference is a hosted-runner result, not a claim about the owner's physical PC. This baseline is **not** an installed-PWA measurement. The installed-app path needs its own valid test and must not be inferred from these normal-browser figures.
 
 
 ## Schema-v2 anonymous Production baseline
@@ -129,14 +129,14 @@ Windows Production run [#49253802396](https://github.com/WhiteWingCat/swiftdicti
 
 | Browser | Search control ready | Full Dictionary ready | Search input-to-paint | Cold long-task total |
 |---|---:|---:|---:|---:|
-| Chrome | 4,802 ms | 5,796 ms | 180 ms | 1,800 ms |
+| Playwright Chromium | 4,802 ms | 5,796 ms | 180 ms | 1,800 ms |
 | Edge | 776 ms | 1,580 ms | 80.6 ms | 50 ms |
 
-- Cold resource totals were 44–45 resources, 40 JavaScript resources, 2 stylesheets, about 556 KB transferred and 3.20 MB decoded. Chrome's cold CLS was 0.0119.
+- Cold resource totals were 44–45 resources, 40 JavaScript resources, 2 stylesheets, about 556 KB transferred and 3.20 MB decoded. Playwright Chromium's cold CLS was 0.0119.
 - Largest decoded assets were the English base Dictionary (768 KB / 159 KB transferred), English expansion (489 KB / 113 KB transferred), U3.6 tranche 10 (267 KB / 21 KB transferred), and Supabase JS (223 KB / 49 KB transferred).
-- Chrome resource timings show the Dictionary base request beginning around 4,645 ms, English expansion around 4,770 ms, tranche 10 around 5,335 ms and tranche 17 around 5,589 ms. This confirms the current Production main branch still has the sequential asset-insertion waterfall that U3.10 is addressing.
-- Chrome's Supabase JS resource started around 2,865 ms and completed around 2,967 ms. A long task began around 2,930 ms and lasted about 1,683 ms; Long Animation Frame script attribution was empty, so its exact source cannot be assigned from this run.
-- Warm full-Dictionary readiness medians were 256 ms in Chrome and 346 ms in Edge. The warm runs transferred only about 909 bytes of resource metadata/cache traffic; decoded resources remained around 3.20 MB.
+- Playwright Chromium resource timings show the Dictionary base request beginning around 4,645 ms, English expansion around 4,770 ms, tranche 10 around 5,335 ms and tranche 17 around 5,589 ms. This confirms the current Production main branch still has the sequential asset-insertion waterfall that U3.10 is addressing.
+- Playwright Chromium's Supabase JS resource started around 2,865 ms and completed around 2,967 ms. A long task began around 2,930 ms and lasted about 1,683 ms; Long Animation Frame script attribution was empty, so its exact source cannot be assigned from this run.
+- Warm full-Dictionary readiness medians were 256 ms in Playwright Chromium and 346 ms in Edge. The warm runs transferred only about 909 bytes of resource metadata/cache traffic; decoded resources remained around 3.20 MB.
 - The single cold sample per browser shows substantial browser/runner variance. These figures are a reproducible baseline snapshot, not an estimate of the owner's physical PC performance.
 
 The Production baseline is separate from the local main-vs-U3.10 A/B. Production remains on main and has not received the U3.10 optimization.
@@ -158,9 +158,9 @@ This was an operator error, corrected by restoring the main branch tree immediat
 
 ## First CPU-profile findings
 
-The first diagnostic profile [#49255835020](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49255835020) completed successfully and produced artifact `u3-10-windows-cpu-profile` (ID `16734589986`). It sampled Chrome and Edge from navigation start until the complete English Dictionary catalogue was loaded.
+The first diagnostic profile [#49255835020](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49255835020) completed successfully and produced artifact `u3-10-windows-cpu-profile` (ID `16734589986`). It sampled Playwright Chromium and Edge from navigation start until the complete English Dictionary catalogue was loaded.
 
-- Chrome reached full Dictionary readiness in 5,992 ms; the top-level `(program)` node accounted for approximately 1,849 ms of sampled CPU time. `openNotes` in `release-notes.js` accounted for approximately 91 ms. Supabase JS and other attributed external scripts were comparatively small.
+- Playwright Chromium reached full Dictionary readiness in 5,992 ms; the top-level `(program)` node accounted for approximately 1,849 ms of sampled CPU time. `openNotes` in `release-notes.js` accounted for approximately 91 ms. Supabase JS and other attributed external scripts were comparatively small.
 - Edge reached full Dictionary readiness in 1,475 ms; its top-level `(program)` node accounted for approximately 264 ms and `openNotes` approximately 57 ms.
 - The first profile grouped all inline/native script samples together and did not expose a useful inline script URL/line. It supports focusing the next diagnostic on HTML inline-script execution, but it does not yet identify a specific function or line.
 - A second diagnostic revision now records CDP script IDs, parsed-script metadata and inline source lengths for the highest sampled scripts. Run [#49256589546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49256589546) is collecting that profile. Profiling adds overhead and must not be compared with the unprofiled timing baseline.
@@ -170,21 +170,21 @@ The first diagnostic profile [#49255835020](https://github.com/WhiteWingCat/swif
 
 The script-ID/source-size profile [#49256589546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49256589546) completed successfully; artifact ID `16735233291`.
 
-- Chrome profiled full Dictionary readiness at 5,121 ms; Edge at 1,402 ms. These are profiled diagnostic timings, not baseline timings.
-- The unattributed top-level V8 `(program)` frame accounted for about 1,552 ms Chrome / 323 ms Edge. `openNotes` in `release-notes.js` accounted for about 90 ms / 41 ms.
-- The main inline application script at the page URL was identified as 251,750 characters / 3,153 lines, but only about 7–8 ms of sampled self-time was attributed to that script. The large `(program)` sample has script ID `0` and could not be mapped to that inline script. Therefore the profile **does not support attributing the long Chrome task to the large inline application script**.
-- The trace is still inconclusive about the Chrome long task's exact source. A Chrome main-thread trace with `devtools.timeline` / parser / layout events is the next diagnostic if further performance work is pursued. Do not refactor the inline application script on the basis of this profile alone.
+- Playwright Chromium profiled full Dictionary readiness at 5,121 ms; Edge at 1,402 ms. These are profiled diagnostic timings, not baseline timings.
+- The unattributed top-level V8 `(program)` frame accounted for about 1,552 ms Playwright Chromium / 323 ms Edge. `openNotes` in `release-notes.js` accounted for about 90 ms / 41 ms.
+- The main inline application script at the page URL was identified as 251,750 characters / 3,153 lines, but only about 7–8 ms of sampled self-time was attributed to that script. The large `(program)` sample has script ID `0` and could not be mapped to that inline script. Therefore the profile **does not support attributing the long Playwright Chromium task to the large inline application script**.
+- The trace is still inconclusive about the Playwright Chromium long task's exact source. A Playwright Chromium main-thread trace with `devtools.timeline` / parser / layout events is the next diagnostic if further performance work is pursued. Do not refactor the inline application script on the basis of this profile alone.
 
 
-## Chrome main-thread trace — layout identified as the dominant event
+## Playwright Chromium main-thread trace — layout identified as the dominant event
 
 Main-thread trace [#49257537579](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49257537579) completed successfully; artifact ID `16736726624`. It traced anonymous Production navigation through all 17 English Dictionary batches.
 
-- **Chrome:** one 1,220 ms main-thread long task; its nested `Layout` event lasted approximately **1,155 ms**, with `UpdateLayoutTree` approximately 56 ms and the largest attributed `EvaluateScript` event approximately 42 ms. The Long Animation Frame lasted about 1,316 ms and reported no script attribution.
+- **Playwright Chromium:** one 1,220 ms main-thread long task; its nested `Layout` event lasted approximately **1,155 ms**, with `UpdateLayoutTree` approximately 56 ms and the largest attributed `EvaluateScript` event approximately 42 ms. The Long Animation Frame lasted about 1,316 ms and reported no script attribution.
 - **Edge:** no comparable 1-second task. Its longest main-thread task was about 231 ms, with `UpdateLayoutTree` about 112 ms and `Layout` about 113 ms. The largest long-animation frame was about 261 ms.
-- The Chrome sample had 939 DOM elements and Edge 1,262; this difference and the single-run browser variance require a repeat before attributing the discrepancy to application code.
-- This trace changes the performance hypothesis: the dominant Chrome event is **layout**, not the 251 KB inline script or the release-notes callback. Do not optimize JavaScript or rewrite the inline script based on the earlier CPU profile.
-- The trace summary currently does not retain enough layout-root/invalidation metadata to explain why the Chrome layout is so expensive. The next diagnostic should capture layout event arguments and style/layout invalidation tracking, then repeat before selecting a code/CSS fix.
+- The Playwright Chromium sample had 939 DOM elements and Edge 1,262; this difference and the single-run browser variance require a repeat before attributing the discrepancy to application code.
+- This trace changes the performance hypothesis: the dominant Playwright Chromium event is **layout**, not the 251 KB inline script or the release-notes callback. Do not optimize JavaScript or rewrite the inline script based on the earlier CPU profile.
+- The trace summary currently does not retain enough layout-root/invalidation metadata to explain why the Playwright Chromium layout is so expensive. The next diagnostic should capture layout event arguments and style/layout invalidation tracking, then repeat before selecting a code/CSS fix.
 
 Trace timings include instrumentation overhead and are diagnostic only; they are not comparable to the untraced Production baseline or the owner's physical Windows PC.
 
