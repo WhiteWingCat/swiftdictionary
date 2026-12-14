@@ -5,7 +5,7 @@
   const registry = () => window.SWIFT_LANGUAGE_REGISTRY;
   function stableLegacySlug(value, code) {
     const text = String(value || "").trim();
-    if (code === "zh") return [...text].map(character => character.codePointAt(0).toString(16)).join("-");
+    if (code === "zh" || code === "ja") return [...text].map(character => character.codePointAt(0).toString(16)).join("-");
     return text.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "entry";
   }
   function adaptLegacyDictionaryEntry(entry, code, contentVersion) {
@@ -35,7 +35,7 @@
       pronunciation:{ system:entry.pronunciationSystem || (code === "zh" ? "pinyin" : code === "en" ? "ipa" : "unspecified"), value:entry.pronunciation || entry.phonetic || "" },
       senses, categories:Array.isArray(entry.categories) ? entry.categories : [],
       searchForms:Array.isArray(entry.searchForms) ? entry.searchForms.slice() : [],
-      headwordTranslations:{...(entry.headwordMs ? {ms:entry.headwordMs} : {})},
+      headwordTranslations:{...(entry.headwordTranslations || {}), ...(entry.headwordMs ? {ms:entry.headwordMs} : {})},
       headwordTranslationStatus:entry.translationStatus?.ms || null,
       translationProvenance:entry.translationProvenance || null,
       morphology:entry.morphology || null, provenance:entry.provenance || null,
@@ -48,7 +48,7 @@
     if (!registry) return [];
     const output = [];
     for (const entry of entries) {
-      for (const targetLanguageCode of ["en","zh","ms"]) {
+      for (const targetLanguageCode of (registry()?.list({ includeInactive:true }) || []).map(language => language.code)) {
         if (targetLanguageCode === sourceLanguageCode) continue;
         const translatedHeadword = entry.headwordTranslations?.[targetLanguageCode];
         if (!translatedHeadword) continue;
@@ -57,7 +57,7 @@
         output.push(registry.register({
           contentId:entry.id, sourceLanguageCode, targetLanguageCode,
           sourceRevision:1, translationRevision:1,
-          status:entry.headwordTranslationStatus || (targetLanguageCode==="ms" ? "machine_assisted_draft" : "draft"),
+          status:entry.headwordTranslationStatus?.[targetLanguageCode] || (typeof entry.headwordTranslationStatus === "string" ? entry.headwordTranslationStatus : null) || (targetLanguageCode==="ms" ? "machine_assisted_draft" : "draft"),
           provenance:entry.translationProvenance || entry.provenance?.authoringNote || "Dictionary headword translation source record",
           reviewerId:null,
           content:{headword:translatedHeadword}
