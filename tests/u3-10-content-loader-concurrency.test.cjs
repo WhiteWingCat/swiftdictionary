@@ -35,14 +35,21 @@ test("English Dictionary fetches independent assets concurrently while preservin
  assert.equal(h.scripts[0].src,"data/languages/english-dictionary.js?v=3.0.1");
  h.scripts[0].onload();
  await tick();
- assert.ok(h.scripts.length>=20,"the independent expansion, category and detail assets should be appended as one group");
+ assert.equal(h.scripts.length,7,"only the first six independent assets should be in flight");
  assert.equal(h.scripts[1].src,"data/english-expansion.js?v=2.9.0-u2");
  assert.ok(h.scripts.slice(1).every(script=>script.async===false),
   "dynamic scripts must retain ordered execution while downloading concurrently");
  assert.equal(h.packages.length,0,"the package must not merge before all assets finish");
- const group=h.scripts.slice(1);
- for(const script of group.reverse()) script.onload();
- await tick();
+ let cursor=1;
+ while(h.packages.length===0){
+  await tick();
+  const batch=h.scripts.slice(cursor);
+  assert.ok(batch.length>0,"the next bounded batch should be appended after the prior batch completes");
+  assert.ok(batch.length<=6,"no more than six independent assets may be in flight");
+  assert.ok(batch.every(script=>script.async===false),"every batch must preserve ordered script execution");
+  for(const script of batch.reverse()) script.onload();
+  cursor+=batch.length;
+ }
  assert.equal(h.packages.length,1,"the package merges after every data asset has loaded");
  const categoryFilter=h.scripts.at(-1);
  assert.equal(categoryFilter.src,"english-category-filters.js?v=2.9.0-p3");
