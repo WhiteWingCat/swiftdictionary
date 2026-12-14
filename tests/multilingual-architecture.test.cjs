@@ -34,3 +34,17 @@ test("package contract rejects duplicate IDs and mixed authored languages", () =
   assert.deepEqual(contracts.validatePack({schemaVersion:1,languageCode:"en",contentVersion:"1.0.0",items:[item]}, contracts.validateDictionaryEntry), []);
   assert.ok(contracts.validatePack({schemaVersion:1,languageCode:"en",contentVersion:"1.0.0",items:[item,item]}, contracts.validateDictionaryEntry).length > 0);
 });
+
+test("Japanese is registered for preparation but remains unavailable to users", () => {
+  const japanese = languages.get("ja");
+  assert.equal(japanese.status, "inactive");
+  assert.equal(japanese.locale, "ja-JP");
+  assert.equal(japanese.script, "Jpan");
+  assert.equal(japanese.metadata.launchMilestone, "U4.0");
+  assert.deepEqual(languages.list().map(x => x.code).sort(), ["en", "ms", "zh"]);
+  assert.ok(languages.list({ includeInactive:true }).some(x => x.code === "ja"));
+  for (const feature of ["dictionary", "lessons", "dailyLearning", "quiz", "flashcards"]) {
+    assert.equal(languages.supports("ja", feature), false);
+    assert.throws(() => languages.assertSupported("ja", feature), /not active/);
+  }
+});
