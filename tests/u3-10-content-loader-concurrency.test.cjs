@@ -1,0 +1,47 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
+
+const source=fs.readFileSync("js/core/content-loader.js","utf8");
+const tick=()=>new Promise(resolve=>setImmediate(resolve));
+
+function createHarness(){
+ const scripts=[];
+ const packages=[];
+ const window={
+  SWIFT_LANGUAGE_REGISTRY:{
+   normaliseCode:value=>String(value||"").trim().toLowerCase(),
+   get:code=>code==="en"?{code,status:"active"}:null,
+   assertSupported(code){if(code!=="en")throw new RangeError("unsupported");}
+  },
+  SWIFT_CONTENT_PACKAGES:{mergePackage(input){packages.push(input);return input;}},
+  dispatchEvent(){}
+ };
+ const document={
+  head:{appendChild(script){scripts.push(script);}},
+  createElement(){return {dataset:{},remove(){this.removed=true;}};}
+ };
+ class CustomEvent{constructor(type,init={}){this.type=type;this.detail=init.detail;}}
+ vm.runInNewContext(source,{window,document,CustomEvent});
+ return {window,scripts,packages};
+}
+
+test("English Dictionary fetches independent assets concurrently while preserving script order",async()=>{
+ const h=createHarness();
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("en","dictionary","en");
+ await tick();
+ assert.equal(h.scripts.length,1,"the base dictionary remains the first dependency");
+ assert.equal(h.scripts[0].src,"data/languages/english-dictionary.js?v=3.0.1");
+ h.scripts[0].onload();
+ await tick();
+ assert.ok(h.scripts.length>=20,"the independent expansion, category and detail assets should be appended as one group");
+ assert.equal(h.scripts[1].src,"data/english-expansion.js?v=2.9.0-u2");
+ assert.ok(h.scripts.slice(1).every(script=>script.async===false),
+  "dynamic scripts must retain ordered execution while downloading concurrently");
+ assert.equal(h.packages.length,0,"the package must not merge before all assets finish");
+ for(const script of h.scripts.slice(1).reverse()) script.onload();
+ await pending;
+ assert.equal(h.packages.length,1);
+ assert.equal(h.packages[0].languageCode,"en");
+});
