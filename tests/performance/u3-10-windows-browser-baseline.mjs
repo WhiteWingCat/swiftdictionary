@@ -34,21 +34,63 @@ for (const config of browsers) {
       });
     }
     await page.addInitScript(() => {
-      window.__swiftPerf = { cls: 0, longTaskCount: 0, longTaskDuration: 0 };
+      window.__swiftPerf = {
+        cls:0,
+        longTaskCount:0,
+        longTaskDuration:0,
+        longTasks:[],
+        longAnimationFrames:[],
+        searchStartedAt:null,
+        searchRenderedAt:null,
+        searchPaintedAt:null,
+        searchObserver:null
+      };
+      const round = value => Math.round(value * 100) / 100;
       try {
         new PerformanceObserver(list => {
           for (const entry of list.getEntries()) {
             if (!entry.hadRecentInput) window.__swiftPerf.cls += entry.value;
           }
-        }).observe({ type: "layout-shift", buffered: true });
+        }).observe({ type:"layout-shift", buffered:true });
       } catch {}
       try {
         new PerformanceObserver(list => {
           for (const entry of list.getEntries()) {
             window.__swiftPerf.longTaskCount += 1;
             window.__swiftPerf.longTaskDuration += entry.duration;
+            window.__swiftPerf.longTasks.push({
+              startTimeMs:round(entry.startTime),
+              durationMs:round(entry.duration),
+              attribution:Array.from(entry.attribution || []).map(item => ({
+                containerType:item.containerType || "",
+                containerName:item.containerName || "",
+                containerId:item.containerId || "",
+                containerSrc:item.containerSrc || ""
+              }))
+            });
           }
-        }).observe({ type: "longtask", buffered: true });
+        }).observe({ type:"longtask", buffered:true });
+      } catch {}
+      try {
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            const scripts = Array.from(entry.scripts || [])
+              .sort((a,b) => (b.duration || 0) - (a.duration || 0))
+              .slice(0,5)
+              .map(item => ({
+                sourceURL:item.sourceURL || "",
+                sourceFunctionName:item.sourceFunctionName || "",
+                invoker:item.invoker || "",
+                durationMs:round(item.duration || 0),
+                executionStartMs:round(item.executionStart || 0)
+              }));
+            window.__swiftPerf.longAnimationFrames.push({
+              startTimeMs:round(entry.startTime),
+              durationMs:round(entry.duration),
+              scripts
+            });
+          }
+        }).observe({ type:"long-animation-frame", buffered:true });
       } catch {}
     });
 
@@ -99,6 +141,8 @@ for (const config of browsers) {
             cls: Math.round((window.__swiftPerf?.cls || 0) * 10000) / 10000,
             longTaskCount: window.__swiftPerf?.longTaskCount || 0,
             longTaskDurationMs: Math.round((window.__swiftPerf?.longTaskDuration || 0) * 100) / 100,
+            longTasks: (window.__swiftPerf?.longTasks || []).slice(0,20),
+            longAnimationFrames: (window.__swiftPerf?.longAnimationFrames || []).slice(0,10),
             domElementCount: document.getElementsByTagName("*").length,
             jsHeapUsedBytes: performance.memory?.usedJSHeapSize ?? null
           }
@@ -131,17 +175,42 @@ for (const config of browsers) {
       results.push(warm);
     }
 
-    const interactionStart = Date.now();
+    await page.evaluate(() => {
+      const grid = document.querySelector("#wordGrid");
+      if (!grid) throw new Error("Dictionary result grid is unavailable for interaction timing.");
+      window.__swiftPerf.searchStartedAt = performance.now();
+      window.__swiftPerf.searchRenderedAt = null;
+      window.__swiftPerf.searchPaintedAt = null;
+      window.__swiftPerf.searchObserver?.disconnect();
+      window.__swiftPerf.searchObserver = new MutationObserver(() => {
+        if (window.__swiftPerf.searchRenderedAt === null) {
+          window.__swiftPerf.searchRenderedAt = performance.now();
+        }
+      });
+      window.__swiftPerf.searchObserver.observe(grid, {
+        childList:true,
+        subtree:true,
+        characterData:true,
+        attributes:true
+      });
+    });
     await page.locator("#search").fill("water");
-    await page.waitForTimeout(400);
-    const interaction = await page.evaluate(() => ({
-      elapsedMs: 0,
-      searchValue: document.querySelector("#search")?.value || "",
-      resultCardCount: document.querySelectorAll("#wordGrid .word-card").length,
-      searchControlEnabled: !document.querySelector("#search")?.disabled
+    await page.waitForFunction(() => window.__swiftPerf?.searchRenderedAt !== null, { timeout:5000 });
+    await page.evaluate(() => new Promise(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.__swiftPerf.searchPaintedAt = performance.now();
+        window.__swiftPerf.searchObserver?.disconnect();
+        resolve();
+      }));
     }));
-    interaction.elapsedMs = Date.now() - interactionStart;
-    results.push({ browser: config.name, mode: "normal-browser", run: "first-search-interaction", interaction });
+    const interaction = await page.evaluate(() => ({
+      elapsedMs:Math.round((window.__swiftPerf.searchPaintedAt - window.__swiftPerf.searchStartedAt) * 100) / 100,
+      firstDictionaryResultsReadyMs:Math.round(window.__swiftPerf.searchPaintedAt * 100) / 100,
+      searchValue:document.querySelector("#search")?.value || "",
+      resultCardCount:document.querySelectorAll("#wordGrid .word-card").length,
+      searchControlEnabled:!document.querySelector("#search")?.disabled
+    }));
+    results.push({ browser:config.name, mode:"normal-browser", run:"first-search-interaction", interaction });
 
     await context.close();
   } catch (error) {
