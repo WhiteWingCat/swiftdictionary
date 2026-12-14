@@ -47,6 +47,27 @@ function summarizeTrace(trace) {
     /renderer.?main|crrenderer.?main|mainthread/i.test(event.threadName)
   );
   const selected = mainThreadEvents.length ? mainThreadEvents : longEvents;
+  const diagnosticEvents = events
+    .filter(event => /Invalidation|RecalculateStyles|StyleRecalc|Layout|UpdateLayoutTree/i.test(event.name || ""))
+    .map(event => ({
+      name:event.name,
+      phase:event.ph || "",
+      timestampMs:Math.round(Number(event.ts || 0)/1000*100)/100,
+      durationMs:Number.isFinite(Number(event.dur)) ? Math.round(Number(event.dur)/1000*100)/100 : null,
+      processName:processNames.get(String(event.pid)) || "",
+      threadName:threadNames.get(String(event.pid) + ":" + String(event.tid)) || "",
+      category:event.cat || "",
+      args:event.args || {}
+    }))
+    .slice(0,300);
+  const diagnosticEventSummary = new Map();
+  for (const event of diagnosticEvents) {
+    const current = diagnosticEventSummary.get(event.name) || { name:event.name,count:0,totalDurationMs:0 };
+    current.count += 1;
+    current.totalDurationMs = Math.round((current.totalDurationMs + (event.durationMs || 0))*100)/100;
+    diagnosticEventSummary.set(event.name,current);
+  }
+
   const byName = new Map();
   for (const event of selected) {
     const current = byName.get(event.name) || { name:event.name,count:0,totalDurationMs:0,maxDurationMs:0 };
@@ -60,7 +81,10 @@ function summarizeTrace(trace) {
     longEventCount:longEvents.length,
     mainThreadLongEventCount:mainThreadEvents.length,
     longestEvents:selected.sort((a,b)=>b.durationMs-a.durationMs).slice(0,40),
-    eventTypeSummary:[...byName.values()].sort((a,b)=>b.totalDurationMs-a.totalDurationMs)
+    eventTypeSummary:[...byName.values()].sort((a,b)=>b.totalDurationMs-a.totalDurationMs),
+    diagnosticEventCount:diagnosticEvents.length,
+    diagnosticEventSummary:[...diagnosticEventSummary.values()].sort((a,b)=>b.count-a.count),
+    diagnosticEvents
   };
 }
 
@@ -117,7 +141,7 @@ for (const config of browserConfigs) {
     const cdp = await context.newCDPSession(page);
     const completed = new Promise(resolve => cdp.once("Tracing.tracingComplete",resolve));
     await cdp.send("Tracing.start",{
-      categories:"devtools.timeline,blink.user_timing,loading,v8.execute,disabled-by-default-devtools.timeline",
+      categories:"devtools.timeline,blink.user_timing,loading,v8.execute,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.invalidationTracking",
       transferMode:"ReturnAsStream",
       options:"record-until-full"
     });
@@ -184,7 +208,7 @@ const report = {
   methodology:{
     mode:"normal-browser",
     browsers:["Chrome","Microsoft Edge"],
-    categories:"devtools.timeline,blink.user_timing,loading,v8.execute,disabled-by-default-devtools.timeline",
+    categories:"devtools.timeline,blink.user_timing,loading,v8.execute,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.invalidationTracking",
     captureWindow:"Navigation start through completion of all 17 English Dictionary batches",
     caveats:[
       "Tracing overhead means these timings must not be compared with the untraced baseline.",
