@@ -28,7 +28,7 @@ test("English Daily Discovery rotation contains 186 unique stable IDs", () => {
   assert.equal(original.length, 93);
   assert.equal(additions.length, 93);
   assert.equal(new Set(all).size, 186);
-  assert.match(base, /const poolSize = pool\\.length/);
+  assert.match(base, /const poolSize = pool\.length/);
   assert.doesNotMatch(base, /DAILY_DISCOVERY_SCHEDULE_POOL_SIZE/);
 });
 
@@ -55,7 +55,7 @@ test("Daily Discovery schedules use each active language pool and preserve three
     const daily = schedule("2026-12-14");
     assert.equal(daily.length, 3);
     assert.equal(new Set(daily.map((item) => item.id)).size, 3);
-    assert.deepEqual(daily.map((item) => item.scheduleSlot), [1, 2, 3]);
+    assert.deepEqual(Array.from(daily, (item) => item.scheduleSlot), [1, 2, 3]);
   }
 
   activePool = Array.from({ length: 89 }, (_, index) => ({ id: "short-" + index, word: "short" }));
