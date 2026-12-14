@@ -45,9 +45,9 @@ test("Japanese IME composition commits exactly once across Chromium input event 
   await page.evaluate(() => {
     const input = document.querySelector("#search");
     input.dispatchEvent(new CompositionEvent("compositionstart", { bubbles:true }));
-    input.value = "wat";
+    input.value = "に";
     input.dispatchEvent(new InputEvent("input", {
-      bubbles:true, inputType:"insertCompositionText", data:"wat", isComposing:true
+      bubbles:true, inputType:"insertCompositionText", data:"に", isComposing:true
     }));
   });
   await expect(page.locator("#count")).toHaveText(initialCount);
@@ -55,45 +55,50 @@ test("Japanese IME composition commits exactly once across Chromium input event 
 
   await page.evaluate(() => {
     const input = document.querySelector("#search");
-    input.value = "water";
-    input.dispatchEvent(new CompositionEvent("compositionend", { bubbles:true, data:"water" }));
+    input.value = "日本語";
+    input.dispatchEvent(new CompositionEvent("compositionend", { bubbles:true, data:"日本語" }));
   });
-  await expect(page.locator("#count")).toHaveText("3 words");
+  await expect(page.locator("#count")).toHaveText("0 words");
   await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBeGreaterThan(0);
   const committedMutationCount = await page.evaluate(() => window.__swiftImeMutationCount);
 
   await page.evaluate(() => {
     const input = document.querySelector("#search");
     input.dispatchEvent(new InputEvent("input", {
-      bubbles:true, inputType:"insertText", data:"water", isComposing:false
+      bubbles:true, inputType:"insertText", data:"日本語", isComposing:false
     }));
   });
   await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBe(committedMutationCount);
+
+  // Reset to the full Dictionary before checking the reverse browser event order.
+  await search.fill("");
+  await expect(page.locator("#count")).toHaveText(initialCount);
+  const resetMutationCount = await page.evaluate(() => window.__swiftImeMutationCount);
 
   // Second event order: a final input event arrives before compositionend.
   await page.evaluate(() => {
     const input = document.querySelector("#search");
     input.dispatchEvent(new CompositionEvent("compositionstart", { bubbles:true }));
-    input.value = "waterfall";
+    input.value = "日本語辞書";
     input.dispatchEvent(new InputEvent("input", {
-      bubbles:true, inputType:"insertText", data:"waterfall", isComposing:false
+      bubbles:true, inputType:"insertText", data:"日本語辞書", isComposing:false
     }));
   });
-  await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBe(committedMutationCount);
-  await expect(page.locator("#count")).toHaveText("3 words");
+  await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBe(resetMutationCount);
+  await expect(page.locator("#count")).toHaveText(initialCount);
 
   await page.evaluate(() => {
     const input = document.querySelector("#search");
-    input.dispatchEvent(new CompositionEvent("compositionend", { bubbles:true, data:"waterfall" }));
+    input.dispatchEvent(new CompositionEvent("compositionend", { bubbles:true, data:"日本語辞書" }));
   });
-  await expect(page.locator("#count")).toHaveText("1 word");
+  await expect(page.locator("#count")).toHaveText("0 words");
   await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBeGreaterThan(committedMutationCount);
   const finalMutationCount = await page.evaluate(() => window.__swiftImeMutationCount);
 
   await page.evaluate(() => {
     const input = document.querySelector("#search");
     input.dispatchEvent(new InputEvent("input", {
-      bubbles:true, inputType:"insertText", data:"waterfall", isComposing:false
+      bubbles:true, inputType:"insertText", data:"日本語辞書", isComposing:false
     }));
   });
   await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBe(finalMutationCount);
