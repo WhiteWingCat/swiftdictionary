@@ -72,14 +72,14 @@
         sourceSense.translations={...(sourceSense.translations||{}),ja:translatedSense.definition};
         if(Array.isArray(translatedSense.examples))sourceSense.examplesJa=[...translatedSense.examples];
         sourceSense.translationStatus={...(sourceSense.translationStatus||{}),ja:"machine_assisted_draft"};
-        sourceSense.translationProvenance={...(sourceSense.translationProvenance||{}),ja:translatedSense.provenance||japaneseTranslationData().provenance};
+        sourceSense.translationProvenanceJa=translatedSense.provenance||japaneseTranslationData().provenance;
         translatedSenses++;entryTranslated=true;
       }
       if(entryTranslated){
         entry.definitionJa=sourceSenses[0]?.definitionJa||entry.definitionJa||"";
         if(Array.isArray(sourceSenses[0]?.examplesJa))entry.examplesJa=[...sourceSenses[0].examplesJa];
         entry.translationStatus={...(entry.translationStatus||{}),ja:"machine_assisted_draft"};
-        entry.translationProvenance={...(entry.translationProvenance||{}),ja:japaneseTranslationData().provenance||"Machine-assisted Japanese translation draft."};
+        entry.translationProvenanceJa=japaneseTranslationData().provenance||"Machine-assisted Japanese translation draft.";
         translatedEntries++;
       }
     }
