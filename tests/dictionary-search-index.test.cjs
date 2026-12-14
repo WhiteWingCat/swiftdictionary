@@ -92,3 +92,24 @@ test("English search accepts linked British and American spelling variants", () 
     assert.deepEqual(Array.from(found, row => row.entry.word), ["civilization"]);
   }
 });
+
+
+test("Japanese precomputed Dictionary index searches kana readings and explicit inflected forms without mutating source",()=>{
+ const window=loadSearchModules();
+ const adapter=window.SWIFT_LANGUAGE_ADAPTERS.get("ja");
+ const entries=[
+  {word:"食べる",reading:"たべる",partOfSpeech:["verb"],forms:[{surface:"食べます",reading:"たべます",formType:"polite"}]},
+  {word:"日本語",reading:"にほんご",romaji:"nihongo",searchForms:["にっぽんご"]}
+ ];
+ const original=JSON.stringify(entries);
+ const index=window.SWIFT_DICTIONARY_SEARCH_INDEX.build("ja",entries,adapter);
+ assert.equal(index.source,entries);
+ assert.equal(JSON.stringify(entries),original,"Japanese authored records must not be mutated");
+ for(const query of ["食べる","たべる","食べます","たべます","日本語","にほんご","nihongo","にっぽんご"]){
+  const expected=entries.filter(entry=>adapter.matchesGridEntry(entry)&&adapter.matchesSearch(entry,query))
+   .sort((a,b)=>adapter.sort(a,b)).map(entry=>entry.word);
+  const normalized=adapter.normaliseSearch(query);
+  const actual=Array.from(index.rows.filter(row=>!normalized||row.searchFields.some(field=>field.includes(normalized))),row=>row.entry.word);
+  assert.deepEqual(actual,expected,"Japanese index results must match adapter semantics for "+query);
+ }
+});
