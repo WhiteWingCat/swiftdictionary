@@ -153,11 +153,20 @@ for (const config of browsers) {
     const start = Date.now();
     const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.locator("#search").waitFor({ state: "visible", timeout: 90000 });
-    const coldReadyMs = Date.now() - start;
-    await page.waitForLoadState("load", { timeout: 30000 }).catch(() => {});
+    const coldControlReadyMs = Date.now() - start;
+    await page.waitForLoadState("load", { timeout:30000 }).catch(() => {});
+    await page.waitForFunction(() => {
+      const batches = Array.from({ length:17 }, (_,index) => window["SWIFT_ENGLISH_U36_BATCH_" + String(index + 1).padStart(2,"0")]);
+      return Array.isArray(window.SWIFT_ENGLISH_BASE_DICTIONARY) &&
+        window.SWIFT_ENGLISH_BASE_DICTIONARY.length > 0 &&
+        Array.isArray(window.SWIFT_ENGLISH_EXPANSION) &&
+        window.SWIFT_ENGLISH_EXPANSION.length > 0 &&
+        batches.every(batch => Array.isArray(batch));
+    }, { timeout:90000 });
     const cold = await capture("cold-first-navigation", start);
     cold.httpStatus = response?.status() ?? null;
-    cold.firstUsefulControlReadyMs = coldReadyMs;
+    cold.firstUsefulControlReadyMs = coldControlReadyMs;
+    cold.firstDictionaryReadyMs = Date.now() - start;
     cold.loadStateComplete = await page.evaluate(() => document.readyState === "complete");
     results.push(cold);
 
@@ -166,10 +175,19 @@ for (const config of browsers) {
       const warmStart = Date.now();
       const warmResponse = await page.reload({ waitUntil: "domcontentloaded", timeout: 90000 });
       await page.locator("#search").waitFor({ state: "visible", timeout: 90000 });
-      const warmReadyMs = Date.now() - warmStart;
-      await page.waitForLoadState("load", { timeout: 30000 }).catch(() => {});
+      const warmControlReadyMs = Date.now() - warmStart;
+      await page.waitForLoadState("load", { timeout:30000 }).catch(() => {});
+      await page.waitForFunction(() => {
+        const batches = Array.from({ length:17 }, (_,batchIndex) => window["SWIFT_ENGLISH_U36_BATCH_" + String(batchIndex + 1).padStart(2,"0")]);
+        return Array.isArray(window.SWIFT_ENGLISH_BASE_DICTIONARY) &&
+          window.SWIFT_ENGLISH_BASE_DICTIONARY.length > 0 &&
+          Array.isArray(window.SWIFT_ENGLISH_EXPANSION) &&
+          window.SWIFT_ENGLISH_EXPANSION.length > 0 &&
+          batches.every(batch => Array.isArray(batch));
+      }, { timeout:90000 });
       const warm = await capture("warm-reload-" + index, warmStart);
-      warm.firstUsefulControlReadyMs = warmReadyMs;
+      warm.firstUsefulControlReadyMs = warmControlReadyMs;
+      warm.firstDictionaryReadyMs = Date.now() - warmStart;
       warm.loadStateComplete = await page.evaluate(() => document.readyState === "complete");
       warm.httpStatus = warmResponse?.status() ?? null;
       results.push(warm);
