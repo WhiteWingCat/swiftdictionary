@@ -463,7 +463,35 @@
   }
   const dailyTopicPool = () => dailyContentFor(snapshot.learningLanguage).topics || [];
   const dailyApplicationPool = () => dailyContentFor(snapshot.learningLanguage).applications || [];
-  const dailyDiscoveryPool = () => dailyContentFor(snapshot.learningLanguage).discovery || [];
+  const dailyDiscoveryPool = (language = snapshot.learningLanguage) => {
+    // Daily Discovery must not inherit a partial package snapshot. The runtime
+    // can be loaded before its language assets, and package records may be
+    // created while those assets are still being assembled.
+    const unwrap = items => (Array.isArray(items) ? items : []).map(item => item?.legacySource || item);
+    const packageContent = window.SWIFT_CONTENT_PACKAGES?.get?.(language)?.dailyLearning;
+    const featureContent = window.SWIFT_DAILY_LEARNING_CONTENT?.[language];
+    const candidates = [];
+
+    if (language === "ms") {
+      // Malay Discovery is derived from the approved 93-word catalogue and the
+      // dictionary. Rebuild it at the point of use so an early/partial package
+      // cannot freeze an incomplete list into the active scheduler.
+      const rebuilt = buildMalayDailyDiscoveryPool();
+      if (rebuilt.length) candidates.push(rebuilt);
+    } else if (language === "zh" && Array.isArray(window.SWIFT_CHINESE_DAILY_LEARNING?.discovery)) {
+      // Read the live global, not the early runtime snapshot captured before
+      // chinese-daily-learning.js is loaded.
+      candidates.push(window.SWIFT_CHINESE_DAILY_LEARNING.discovery);
+    }
+
+    if (packageContent) candidates.push(unwrap(packageContent.discovery));
+    if (featureContent) candidates.push(unwrap(featureContent.discovery));
+    if (language === "zh") candidates.push(unwrap(chineseDailyLearning.discovery));
+    if (language === "ms") candidates.push(unwrap(window.SWIFT_MALAY_DAILY_LEARNING?.discovery));
+
+    const valid = candidates.find(pool => pool.length >= 90 && pool.length % 3 === 0);
+    return valid || candidates.sort((a,b) => b.length-a.length)[0] || [];
+  };
   window.SWIFT_DAILY_LEARNING_CONTENT = {
     en:{topics:dailyTopics,applications:dailyApplications,discovery:dailyDiscoveryVocabulary},
     zh:chineseDailyLearning,
@@ -812,7 +840,7 @@
   function dailyDiscoverySchedule(globalDay) {
     const pool = typeof dailyDiscoveryPool === "function" ? dailyDiscoveryPool() : dailyDiscoveryVocabulary;
     const poolSize = pool.length;
-    if (pool.length !== poolSize || poolSize < 90 || poolSize % 3 !== 0) throw new Error("Daily Discovery requires an approved language-specific pool of 90 or more entries.");
+    if (!Array.isArray(pool) || poolSize < 90 || poolSize % 3 !== 0) throw new Error("Daily Discovery requires an approved language-specific pool of 90 or more entries.");
     const dayOffset = dayOrdinal(globalDay) - dayOrdinal(DAILY_DISCOVERY_SCHEDULE_EPOCH);
     const firstIndex = ((dayOffset * 3) % poolSize + poolSize) % poolSize;
     return [0,1,2].map(slot => {
