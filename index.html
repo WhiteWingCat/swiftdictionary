@@ -389,66 +389,66 @@ Lessons and Quiz use one text anchor and size. */
 </style>
 </head>
 <body>
-  <div id="swiftAuthLoading" class="swift-auth-loading" role="status" aria-live="polite" aria-label="Preparing your SwiftDictionary account">
+  <div id="swiftAuthLoading" class="swift-auth-loading" role="status" aria-live="polite" aria-label="Preparing your SwiftDictionary account" data-i18n-aria-label="loading.account.title">
     <section class="swift-auth-loading-card">
       <span class="swift-auth-spinner" aria-hidden="true"></span>
-      <h2 id="swiftAuthLoadingTitle">Preparing SwiftDictionary</h2>
-      <p id="swiftAuthLoadingMessage">Checking your sign-in and loading your account…</p>
+      <h2 id="swiftAuthLoadingTitle" data-i18n="loading.account.title">Preparing SwiftDictionary</h2>
+      <p id="swiftAuthLoadingMessage" data-i18n="loading.account.message">Checking your sign-in and loading your account…</p>
     </section>
   </div>
   <div id="swiftPageLoading" class="swift-page-loading" hidden aria-hidden="true">
     <section class="swift-auth-loading-card" role="status" aria-live="polite" aria-atomic="true">
       <span class="swift-auth-spinner" aria-hidden="true"></span>
-      <h2 id="swiftPageLoadingTitle">Loading content…</h2>
-      <p id="swiftPageLoadingMessage">Please wait while this section is prepared.</p>
+      <h2 id="swiftPageLoadingTitle" data-i18n="loading.page.title">Loading content…</h2>
+      <p id="swiftPageLoadingMessage" data-i18n="loading.page.message">Please wait while this section is prepared.</p>
     </section>
   </div>
   <header>
     <div class="wrap topbar">
       <div class="brand"><div class="brand-icon">S</div><span>SwiftDictionary</span></div>
-      <div class="top-actions"><div class="course-controls" id="globalCourseControls" aria-label="Learning language settings">
-          <label class="course-selector-wrap course-selector-pill" for="courseSelect"><span class="course-control-icon" aria-hidden="true">📘</span><select id="courseSelect" aria-label="Learning course"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
-          <label class="course-selector-wrap course-selector-pill" for="translationSelect"><span class="course-control-icon" aria-hidden="true">🌐</span><select id="translationSelect" aria-label="Translation language"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
+      <div class="top-actions"><div class="course-controls" id="globalCourseControls" aria-label="Learning language settings" data-i18n-aria-label="shell.learningSettings">
+          <label class="course-selector-wrap course-selector-pill" for="courseSelect"><span class="course-control-icon" aria-hidden="true">📘</span><select id="courseSelect" aria-label="Learning course" data-i18n-aria-label="shell.learningCourse"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
+          <label class="course-selector-wrap course-selector-pill" for="translationSelect"><span class="course-control-icon" aria-hidden="true">🌐</span><select id="translationSelect" aria-label="Translation language" data-i18n-aria-label="shell.translationLanguage"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
         </div>
-        <button id="premiumPlanOpen" class="secondary-button premium-plan-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="premiumPlanDialog">Premium plan</button>
-        <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel">Account</span><span aria-hidden="true">⌄</span></button>
-          <div id="accountMenu" class="account-menu" role="group" aria-label="Account options" hidden>
-            <div id="accountMenuEmail" class="menu-email">Not signed in</div>
-            <button type="button" id="menuPremiumPlanOpen" class="account-menu-premium-trigger">✦ <span>Premium plan</span></button>
-            <button type="button" id="pwaInstallButton"><span aria-hidden="true">↓</span> <span>Install SwiftDictionary</span></button>
-            <span id="pwaStatus" role="status" aria-live="polite">Install SwiftDictionary on this device.</span>
+        <button id="premiumPlanOpen" data-i18n="shell.premiumPlan" class="secondary-button premium-plan-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="premiumPlanDialog">Premium plan</button>
+        <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel" data-i18n="shell.account">Account</span><span aria-hidden="true">⌄</span></button>
+          <div id="accountMenu" class="account-menu" role="group" aria-label="Account options" data-i18n-aria-label="shell.accountOptions" hidden>
+            <div id="accountMenuEmail" class="menu-email" data-i18n="shell.notSignedIn">Not signed in</div>
+            <button type="button" id="menuPremiumPlanOpen" class="account-menu-premium-trigger">✦ <span data-i18n="shell.premiumPlan">Premium plan</span></button>
+            <button type="button" id="pwaInstallButton"><span aria-hidden="true">↓</span> <span data-i18n="shell.install">Install SwiftDictionary</span></button>
+            <span id="pwaStatus" role="status" aria-live="polite" data-i18n="shell.installStatus">Install SwiftDictionary on this device.</span>
             <div class="menu-divider"></div>
             <div class="menu-email">Choose profile icon</div>
-            <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose profile icon">
+            <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose profile icon" data-i18n-aria-label="shell.chooseAvatar">
               <button type="button" class="avatar-choice" data-avatar="🐦" aria-label="Bird icon" aria-pressed="true">🐦</button><button type="button" class="avatar-choice" data-avatar="🐱" aria-label="Cat icon" aria-pressed="false">🐱</button><button type="button" class="avatar-choice" data-avatar="🦊" aria-label="Fox icon" aria-pressed="false">🦊</button><button type="button" class="avatar-choice" data-avatar="🐼" aria-label="Panda icon" aria-pressed="false">🐼</button><button type="button" class="avatar-choice" data-avatar="🐸" aria-label="Frog icon" aria-pressed="false">🐸</button><button type="button" class="avatar-choice" data-avatar="🦉" aria-label="Owl icon" aria-pressed="false">🦉</button><button type="button" class="avatar-choice" data-avatar="🐢" aria-label="Turtle icon" aria-pressed="false">🐢</button><button type="button" class="avatar-choice" data-avatar="🦋" aria-label="Butterfly icon" aria-pressed="false">🦋</button><button type="button" class="avatar-choice" data-avatar="🌿" aria-label="Leaf icon" aria-pressed="false">🌿</button><button type="button" class="avatar-choice" data-avatar="⭐" aria-label="Star icon" aria-pressed="false">⭐</button><button type="button" class="avatar-choice" data-avatar="🌙" aria-label="Moon icon" aria-pressed="false">🌙</button><button type="button" class="avatar-choice" data-avatar="🌸" aria-label="Flower icon" aria-pressed="false">🌸</button>
             </div>
             <div class="menu-divider"></div>
-            <button type="button" id="menuSignIn">↗ <span>Sign in</span></button>
-            <button type="button" id="menuProfile">◉ <span>Dashboard</span></button>
-            <button type="button" id="menuPreferences">⚙ <span>Preferences</span></button>
-            <button type="button" id="menuSwitchAccount">⇄ <span>Switch account</span></button>
-            <button type="button" id="menuSignOut">↪ <span>Sign out</span></button>
+            <button type="button" id="menuSignIn">↗ <span data-i18n="shell.signIn">Sign in</span></button>
+            <button type="button" id="menuProfile">◉ <span data-i18n="shell.dashboard">Dashboard</span></button>
+            <button type="button" id="menuPreferences">⚙ <span data-i18n="shell.preferences">Preferences</span></button>
+            <button type="button" id="menuSwitchAccount">⇄ <span data-i18n="shell.switchAccount">Switch account</span></button>
+            <button type="button" id="menuSignOut">↪ <span data-i18n="shell.signOut">Sign out</span></button>
           </div>
         </div></div>
     </div>
     <nav class="wrap primary-nav" aria-label="Main navigation">
-      <button type="button" data-page="dictionary" aria-current="page"><span class="nav-icon" aria-hidden="true">🔎</span><span>Dictionary</span></button>
-      <button type="button" data-page="lessons"><span class="nav-icon" aria-hidden="true">📖</span><span>Lessons</span></button>
-      <button type="button" data-page="quiz"><span class="nav-icon" aria-hidden="true">🧠</span><span>Quiz</span></button>
-      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🎮</span><span>Games</span></button>
+      <button type="button" data-page="dictionary" aria-current="page"><span class="nav-icon" aria-hidden="true">🔎</span><span data-i18n="nav.dictionary">Dictionary</span></button>
+      <button type="button" data-page="lessons"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="nav.lessons">Lessons</span></button>
+      <button type="button" data-page="quiz"><span class="nav-icon" aria-hidden="true">🧠</span><span data-i18n="nav.quiz">Quiz</span></button>
+      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="nav.games">Games</span></button>
     </nav>
   </header>
 
   <main class="wrap">
     <div id="dictionaryPage" aria-busy="true">
     <section class="hero-banner section-banner" aria-label="Dictionary introduction">
-      <div class="hero-banner-content section-banner-copy"><div class="eyebrow">WORD EXPLORER</div><h1>Dictionary</h1><p>Explore words, discover meanings and examples, and build your vocabulary.</p></div>
+      <div class="hero-banner-content section-banner-copy"><div class="eyebrow" data-i18n="dictionary.eyebrow">WORD EXPLORER</div><h1 data-i18n="dictionary.title">Dictionary</h1><p data-i18n="dictionary.intro">Explore words, discover meanings and examples, and build your vocabulary.</p></div>
     </section>
     <section class="hero">
       <div class="search-row">
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="search" type="search" placeholder="Search a word..." autocomplete="off" aria-label="Search words" disabled>
+          <input id="search" type="search" placeholder="Search a word..." data-i18n-placeholder="dictionary.searchPlaceholder" autocomplete="off" aria-label="Search words" data-i18n-aria-label="dictionary.searchLabel" disabled>
         </label>
         <button id="openDictionaryFilters" class="filter-button" type="button" aria-expanded="false" aria-controls="dictionaryFiltersPanel" disabled>☷ Filters</button>
       </div>
@@ -838,14 +838,14 @@ Lessons and Quiz use one text anchor and size. */
       </div>
     </article>
   </div>
-<div id="accountDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><article class="modal" style="padding:24px;max-width:520px;min-width:min(440px,100%);height:auto;max-height:90dvh;border-radius:18px;margin:auto;transform:none;animation:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="accountTitle">Your SwiftDictionary account</h2><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog">×</button></div><p>Sign in with Google to keep saved words and learning activity linked to your account across devices.</p><button id="googleSignIn" class="primary-button" type="button">Continue with Google</button> <button id="signOutButton" class="secondary-button" type="button" hidden>Sign out</button><p id="accountStatus" class="account-status" aria-live="polite">Account sync needs setup by the site owner. Local saved words still work on this device.</p><p class="tip">Your account feature uses Supabase authentication. Follow the README setup steps before enabling it publicly.</p></article></div>
+<div id="accountDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><article class="modal" style="padding:24px;max-width:520px;min-width:min(440px,100%);height:auto;max-height:90dvh;border-radius:18px;margin:auto;transform:none;animation:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="accountTitle" data-i18n="account.title">Your SwiftDictionary account</h2><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog" data-i18n-aria-label="account.close">×</button></div><p data-i18n="account.description">Sign in with Google to keep saved words and learning activity linked to your account across devices.</p><button id="googleSignIn" class="primary-button" type="button" data-i18n="account.continueGoogle">Continue with Google</button> <button id="signOutButton" class="secondary-button" type="button" hidden data-i18n="account.signOut">Sign out</button><p id="accountStatus" class="account-status" aria-live="polite" data-i18n="account.setupStatus">Account sync needs setup by the site owner. Local saved words still work on this device.</p><p class="tip" data-i18n="account.setupTip">Your account feature uses Supabase authentication. Follow the README setup steps before enabling it publicly.</p></article></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <div id="learningIntroBackdrop" class="learning-intro-backdrop" hidden>
     <section class="learning-intro-dialog" role="dialog" aria-modal="true" aria-labelledby="learningIntroTitle">
-      <p class="eyebrow">LEARNING GUIDE</p>
-      <h2 id="learningIntroTitle">Welcome</h2>
+      <p class="eyebrow" data-i18n="intro.eyebrow">LEARNING GUIDE</p>
+      <h2 id="learningIntroTitle" data-i18n="intro.welcome">Welcome</h2>
       <div id="learningIntroContent"></div>
-      <div class="learning-intro-actions"><button type="button" class="primary-button" id="learningIntroDismiss">Dismiss</button></div>
+      <div class="learning-intro-actions"><button type="button" class="primary-button" id="learningIntroDismiss" data-i18n="intro.dismiss">Dismiss</button></div>
     </section>
   </div>
 
@@ -860,6 +860,7 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/core/content-loader.js?v=3.7.0-p1"></script>
   <script src="js/core/feature-loader.js?v=3.2.1-p88"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p2"></script>
+  <script src="js/core/ui-localization.js?v=3.10.0-ja1"></script>
   <script>
     // Load the isolated mock adapter only for explicit preview test sessions.
     // Normal signed-in Dictionary visits never download this test-only script.
@@ -892,6 +893,7 @@ Lessons and Quiz use one text anchor and size. */
     let translationLanguage = activeLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
     window.SWIFT_ACTIVE_COURSE = course;
     window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
     let words = dictionaryEntriesFor(course);
     let dictionarySearchIndex = null;
     function ensureDictionarySearchIndex() {
@@ -1724,6 +1726,7 @@ Lessons and Quiz use one text anchor and size. */
     function rememberCoursePreferences() {
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
       coursePreferenceSelectionVersion++;
       updateGlobalCourseControlLabels();
       const value = { learning_language: course, translation_language: translationLanguage };
@@ -1755,6 +1758,7 @@ Lessons and Quiz use one text anchor and size. */
       course=e.target.value;
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
       syncMalayTargetOptionAvailability();
       updateGlobalCourseControlLabels();
       rememberCoursePreferences();
@@ -1803,6 +1807,7 @@ Lessons and Quiz use one text anchor and size. */
       translationLanguage=requestedLanguage;
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
       syncMalayTargetOptionAvailability();
       selector.value=translationLanguage;
       document.getElementById("preferenceTranslation").value=translationLanguage;
@@ -3319,6 +3324,7 @@ Lessons and Quiz use one text anchor and size. */
           // hydrated preferences, not only the initial localStorage defaults.
           window.SWIFT_ACTIVE_COURSE = course;
           window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
           try { localStorage.setItem(preferenceStorageKey, JSON.stringify({learning_language:course,translation_language:translationLanguage})); } catch {}
           words = dictionaryEntriesFor(course);
           document.getElementById("categoryRow").hidden = isChineseCourse();
