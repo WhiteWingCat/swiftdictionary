@@ -24,6 +24,8 @@ test("live language manifests agree with current translation and Production avai
  const en=manifest("en"),zh=manifest("zh"),ms=manifest("ms");
  assert.deepEqual(en.translationTargets,["en","zh","ms"]);
  assert.ok(zh.translationTargets.includes("ms"),"Chinese-to-Malay package support is present");
+ assert.equal(zh.packages.quiz.malaySupportTranslations.status,"available-for-live-community-review");
+ assert.equal(zh.packages.quiz.malaySupportTranslations.translationRecordCount,208);
  assert.equal(ms.status,"active");
  assert.equal(ms.packages.dictionary.knownHeadwordCount,867);
  assert.equal(ms.packages.dailyLearning.catalogueCounts.dailyTopic,120);
