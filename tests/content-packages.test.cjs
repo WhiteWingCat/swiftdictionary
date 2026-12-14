@@ -200,3 +200,20 @@ test("Japanese-connected translations reject missing field-level provenance befo
  }),/Japanese-connected headword translations require target-specific provenance/);
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.ja.missing-headword-provenance","en","ja"),null);
 });
+
+
+test("legacy single-record provenance remains compatible for non-Japanese translations",()=>{
+ const p=packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-legacy-provenance-fixture",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.zh.legacy-provenance",word:"hello",
+   headwordTranslations:{zh:"你好"},
+   translationProvenance:{
+    sourceType:"owner-authored",sourceName:"Legacy shared translation provenance",
+    license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+   }
+  }]}}
+ });
+ const record=window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.zh.legacy-provenance","en","zh");
+ assert.equal(record.provenance.sourceName,"Legacy shared translation provenance");
+});
