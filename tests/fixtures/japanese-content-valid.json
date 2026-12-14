@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "ja.test.taberu",
+      "word": "食べる",
+      "reading": "たべる",
+      "romaji": "taberu",
+      "partOfSpeech": ["verb"],
+      "conjugationClass": "ichidan",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "A common everyday verb taught in beginner Japanese study."
+      },
+      "senses": [
+        {
+          "id": "ja.test.taberu.sense.1",
+          "translations": {
+            "en": "to eat",
+            "zh": "吃",
+            "ms": "makan"
+          }
+        }
+      ],
+      "forms": [
+        { "surface": "食べない", "reading": "たべない", "formType": "negative" },
+        { "surface": "食べた", "reading": "たべた", "formType": "past" }
+      ],
+      "examples": [
+        {
+          "sentence": "私はりんごを食べます。",
+          "reading": "わたしはりんごをたべます。",
+          "translations": {
+            "en": "I eat an apple.",
+            "zh": "我吃苹果。",
+            "ms": "Saya makan sebiji epal."
+          }
+        }
+      ],
+      "provenance": {
+        "sourceType": "owner-authored",
+        "sourceName": "SwiftDictionary original fixture",
+        "license": "owner-original",
+        "licenseStatus": "owner-original",
+        "attribution": "SwiftDictionary"
+      },
+      "humanReviewStatus": "post-release-pending"
+    },
+    {
+      "id": "ja.test.shizuka",
+      "word": "静か",
+      "reading": "しずか",
+      "romaji": "shizuka",
+      "partOfSpeech": ["na-adjective"],
+      "conjugationClass": "na-adjective",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "A common adjective used in beginner descriptions of places."
+      },
+      "senses": [
+        {
+          "id": "ja.test.shizuka.sense.1",
+          "translations": {
+            "en": "quiet",
+            "zh": "安静",
+            "ms": "tenang"
+          }
+        }
+      ],
+      "forms": [
+        { "surface": "静かだ", "reading": "しずかだ", "formType": "predicative" },
+        { "surface": "静かではない", "reading": "しずかではない", "formType": "negative" }
+      ],
+      "provenance": {
+        "sourceType": "owner-authored",
+        "sourceName": "SwiftDictionary original fixture",
+        "license": "owner-original",
+        "licenseStatus": "owner-original",
+        "attribution": "SwiftDictionary"
+      }
+    }
+  ]
+}
