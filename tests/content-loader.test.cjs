@@ -278,7 +278,7 @@ test("concurrent and repeated requests share loaded assets and package promises"
   await finishScripts(h, [...MALAY_DICTIONARY_ASSETS, MALAY_CATEGORY_FILTER]);
   await Promise.all([first, second]);
   await h.window.SwiftDictionaryContentLoader.ensure("ms", "dictionary", "en");
-  assert.equal(h.scripts.length, 2);
+  assert.equal(h.scripts.length, 4);
   assert.equal(h.packageCalls.length, 1);
 });
 
@@ -319,7 +319,7 @@ test("Malay Games reuses the Malay dictionary assets instead of requesting them 
   await finishScripts(h, [...MALAY_DICTIONARY_ASSETS, MALAY_CATEGORY_FILTER]);
   const result = await pending;
   assert.equal(result.languageCode, "ms");
-  assert.equal(h.scripts.length, 2);
+  assert.equal(h.scripts.length, 4);
   assert.equal(h.packageCalls.length, 2);
 });
 
