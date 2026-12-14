@@ -137,11 +137,17 @@
     for (const src of sources || []) await loadScript(src);
   }
 
+  const MAX_CONCURRENT_ASSET_LOADS = 6;
+
   async function loadConcurrent(sources) {
-    // loadScript marks dynamic scripts async=false before insertion, so the
-    // browser may fetch this independent group concurrently while preserving
-    // the requested execution order.
-    await Promise.all((sources || []).map(src => loadScript(src)));
+    // Fetch independent assets in bounded batches. Every batch is appended in
+    // source order with async=false, and the next batch waits for the previous
+    // one to finish so global data scripts retain deterministic execution order.
+    const list = (sources || []).filter(Boolean);
+    for (let offset = 0; offset < list.length; offset += MAX_CONCURRENT_ASSET_LOADS) {
+      const batch = list.slice(offset, offset + MAX_CONCURRENT_ASSET_LOADS);
+      await Promise.all(batch.map(src => loadScript(src)));
+    }
   }
 
   // Only directed pairs with shipped supplemental assets belong here; never derive a filename from an arbitrary language code.
