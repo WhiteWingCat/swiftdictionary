@@ -69,8 +69,11 @@
       ? registered.map(language => language.code)
       : ["en","zh","ms"];
   }
-  function targetTranslationProvenance(value, targetLanguageCode) {
-    if (value && typeof value === "object" && !Array.isArray(value)) return value[targetLanguageCode] || null;
+  function targetTranslationProvenance(value, targetLanguageCode, allowSingleRecord = true) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      if (allowSingleRecord && (value.sourceType || value.sourceName || value.license)) return value;
+      return value[targetLanguageCode] || null;
+    }
     return value || null;
   }
   function registerDictionaryTranslations(entries, sourceLanguageCode) {
@@ -82,7 +85,8 @@
         if (targetLanguageCode === sourceLanguageCode) continue;
         const translatedHeadword = entry.headwordTranslations?.[targetLanguageCode];
         if (translatedHeadword) {
-          const provenance = targetTranslationProvenance(entry.translationProvenance,targetLanguageCode);
+          const japanesePair = sourceLanguageCode === "ja" || targetLanguageCode === "ja";
+          const provenance = targetTranslationProvenance(entry.translationProvenance,targetLanguageCode,!japanesePair);
           if ((sourceLanguageCode === "ja" || targetLanguageCode === "ja") && (!provenance || typeof provenance !== "object" || Array.isArray(provenance))) {
             throw new TypeError("Japanese-connected headword translations require target-specific provenance for " + sourceLanguageCode + "→" + targetLanguageCode + ".");
           }
@@ -96,8 +100,9 @@
         for (const sense of entry.senses || []) {
           const translatedText = sense.translations?.[targetLanguageCode];
           if (!translatedText) continue;
-          const senseProvenance = targetTranslationProvenance(sense.translationProvenance,targetLanguageCode);
-          const entryProvenance = targetTranslationProvenance(entry.translationProvenance,targetLanguageCode);
+          const japanesePair = sourceLanguageCode === "ja" || targetLanguageCode === "ja";
+          const senseProvenance = targetTranslationProvenance(sense.translationProvenance,targetLanguageCode,!japanesePair);
+          const entryProvenance = targetTranslationProvenance(entry.translationProvenance,targetLanguageCode,!japanesePair);
           const provenance = sourceLanguageCode === "ja"
             ? (senseProvenance || entryProvenance)
             : targetLanguageCode === "ja"
