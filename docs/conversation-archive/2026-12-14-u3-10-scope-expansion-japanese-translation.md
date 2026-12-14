@@ -1,0 +1,73 @@
+# U3.10 Scope Expansion — Japanese Translation Integration
+
+Date: 2026-12-14
+
+## Owner clarification
+
+The owner clarified that U3.10 is not only an architecture-preparation milestone for a future Japanese learning course. The immediate purpose is to implement Japanese as a translation language throughout the existing SwiftDictionary learning ecosystem.
+
+The existing learning courses remain:
+- English
+- Simplified Chinese
+- Malaysian Standard Malay
+
+Japanese is an additional target translation language for those courses. The Japanese learning course itself remains inactive and hidden; this scope does not authorize launching Japanese as a learning course.
+
+## Required translation coverage
+
+1. **Dictionary:** headwords, meanings, senses, examples, usage/context notes and related explanatory information.
+2. **Lessons:** permanent lessons, instructions, topics, summaries, explanations, examples, practice prompts, answer choices and feedback.
+3. **Daily Learning:** Daily Topics, Applications, Discovery and Revision content where present in each existing course.
+4. **Quiz:** question prompts, answer options, supporting translations, explanations, result/review messages and relevant instructions.
+5. **Games:** Flashcards and EducationTile prompts, choices, hints, explanations, feedback and game instructions.
+6. **Application interface:** navigation, selectors, loading states, prompts, confirmations, errors, notifications, account and preference controls, Dashboard, achievements, history, analytics, help, onboarding and informational pages/panels.
+
+Translations must preserve source-learning content where it is pedagogically required (for example, English sentence-completion questions must retain the English sentence while Japanese instructions explain the task). Japanese text must not overwrite the source language or answer identity.
+
+## Operational decisions
+
+- Japanese remains hidden from normal selection until the appropriate release approval.
+- No staging preview is required for this translation-focused work unless an implementation defect genuinely requires owner testing.
+- Human linguistic review is post-release follow-up and is not a development blocker.
+- Automated linguistic/structural validation, source accuracy research, contextual consistency, content completeness, and technical regression remain development responsibilities.
+- No production or staging database writes/migrations, merge, or deployment are authorized by this scope clarification alone. Prepare and validate migration changes separately, then follow the MDR approval gates.
+
+## Read-only Production inventory snapshot
+
+The following counts were retrieved with read-only SQL on 2026-12-14 to establish the active content target. They are a snapshot, not a permanent quota.
+
+| Learning course | Permanent lessons | Daily Topics | Daily Applications | Daily Discovery |
+|---|---:|---:|---:|---:|
+| English | 72 | 56 | 50 | 186 |
+| Simplified Chinese | 72 | 6 | 7 | 93 |
+| Malaysian Standard Malay | 72 | 120 | 120 | 93 |
+
+Production Quiz bank currently contains approved question records for these existing course/translation combinations:
+- English: en (63), ms (63), zh (262)
+- Malay: en (183), zh (183)
+- Chinese: en (648), ms (648)
+- 88 Chinese/en questions are retired and are not part of the active translation target.
+
+Production EducationTile bank currently contains 240 approved questions for each of the nine existing learning/translation combinations (en, zh, ms × en, zh, ms). Japanese target translations therefore need a separate Japanese translation path for each of the three learning courses; the source bank must not be mutated or exposed prematurely.
+
+The English base Dictionary source file identifies 1,316 headwords and 1,931 senses; English expansion batches are additional. Full per-course Dictionary totals and all supplemental content totals still require a repository inventory before final completeness can be claimed.
+
+## Implementation direction
+
+- Keep the current cumulative U3.10 application branch.
+- Add Japanese support as explicit en→ja, zh→ja and ms→ja target pairs without activating Japanese in the language selector.
+- Reuse the existing content-package/translation overlay architecture where safe; do not force every feature into one incompatible data shape.
+- Quiz and EducationTile source/answer records are private database content. Japanese target translations must be added through reviewed migration/seed design and existing server-side RPC contracts, not by exposing answer keys in public static assets.
+- Flashcards should reuse the Japanese Dictionary translation data where its card type is dictionary-derived; custom/curated card sets require their own explicit translations.
+- Keep a per-feature/per-course coverage report. Missing translations must be visible in validation and must never be counted as complete.
+
+## First implementation checkpoint
+
+The application branch has begun implementing:
+- Japanese Dashboard achievement and analytics copy;
+- a reusable keyed Japanese UI localization runtime for the shell and marked interface surfaces;
+- initial Japanese permanent Lesson content for three English lessons, including translated practice prompts and preserved answer indexes;
+- Japanese Dictionary translation overlay support and an initial sample tranche across English, Chinese and Malay;
+- initial Japanese Quiz interface glossary and Games/Flashcards localization hooks.
+
+This is an initial tranche, not completion of the full coverage target. Automated regression results must be read from the exact latest application commit before reporting a pass. No staging or production database was modified.
