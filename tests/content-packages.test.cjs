@@ -191,6 +191,10 @@ test("Japanese-connected translations reject missing field-level provenance befo
   content:{dictionary:{entries:[{
    id:"u3.10.en.ja.missing-headword-provenance",
    word:"eat",headwordTranslations:{ja:"食べる"},
+   translationProvenance:{
+    sourceType:"owner-authored",sourceName:"Generic but not target-specific",
+    license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+   },
    senses:[{
     id:"u3.10.en.ja.sense-provenance",
     definition:"To eat.",translations:{ja:"食べる"},
