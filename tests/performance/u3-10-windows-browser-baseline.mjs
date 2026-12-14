@@ -4,7 +4,7 @@ import fs from "node:fs";
 const target = process.env.TARGET_URL || "https://swiftdictionary.pages.dev/";
 const output = process.env.OUTPUT_PATH || "u3-10-windows-browser-baseline.json";
 const browsers = [
-  { name: "Chrome", channel: undefined },
+  { name: "Google Chrome stable", channel: "chrome" },
   { name: "Microsoft Edge", channel: "msedge" }
 ];
 const results = [];
@@ -256,7 +256,7 @@ const report = {
   runner: { platform: process.platform, arch: process.arch, node: process.version },
   methodology: {
     viewport: "1365x900",
-    browserModes: ["normal-browser"],
+    browserModes: ["Google Chrome stable", "Microsoft Edge"],
     cold: "fresh browser context; record search-control readiness and wait until the base Dictionary, expansion and all 17 English batches are populated",
     warm: "three reloads reusing the same browser context; record control and full Dictionary readiness",
     interaction: "fill Dictionary search with 'water'; measure from input to the first result-grid mutation and two animation frames; no fixed sleep",
