@@ -7,8 +7,10 @@
 
 // Update 2.2.0 Lessons Foundation
     const lessonMs=()=>window.SWIFT_LESSON_TRANSLATIONS_MS||{en:{},zh:{}};
+    const lessonJa=()=>window.SWIFT_LESSON_TRANSLATIONS_JA||{en:{},zh:{},ms:{}};
     const lessonMsPractice=()=>window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons||{};
     const lessonMsRecord=x=>lessonMs()[isChineseCourse()?"zh":"en"]?.[x.id]||null;
+    const lessonJaRecord=x=>lessonJa()[course]?.[x.id]||null;
     const lessonMsTextLookup=new Map();
     function indexLessonSupportText(source,support){
       if(source===null||source===undefined||support===null||support===undefined)return;
@@ -57,6 +59,8 @@
     };
 function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
 function lessonField(x,key){
+  const ja=translationLanguage==="ja"?lessonJaRecord(x):null;
+  if(ja&&ja[key]!==undefined)return ja[key];
   const ms=translationLanguage==="ms"&&!isMalayCourse()?lessonMsRecord(x):null;
   if(ms&&ms[key]!==undefined)return ms[key];
   if(isChineseCourse())return x[key];
@@ -69,11 +73,13 @@ function lessonPractice(x){
   // prompt/options aligned by source index while applying the shuffled order.
   // Malay target practice is selected only when an explicit per-question
   // translation pack exists; otherwise retain the source-language prompt.
-  const support=translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
-    ?lessonZh[x.id]?.practices
-    :translationLanguage==="ms"&&!isMalayCourse()
-      ?(lessonMsRecord(x)?.practices||lessonMsPractice()[isChineseCourse()?"zh":"en"]?.[x.id])
-      :null;
+  const support=translationLanguage==="ja"
+    ? lessonJaRecord(x)?.practices
+    :translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
+      ?lessonZh[x.id]?.practices
+      :translationLanguage==="ms"&&!isMalayCourse()
+        ?(lessonMsRecord(x)?.practices||lessonMsPractice()[isChineseCourse()?"zh":"en"]?.[x.id])
+        :null;
   const orders=ls.practiceOptionOrders?.[x.id];
   const practiceValue=(source,translated)=>{
     if(translationLanguage==="ms"&&isChineseCourse()&&source&&typeof source==="object"&&typeof source.zh==="string"&&typeof translated==="string"){
@@ -103,7 +109,7 @@ function lessonTypedPractice(x){
   const readiness=typing.readiness(allLessonsForTypedReadiness(),course);
   return readiness.ready?typing.approvedForLesson(x,course):[];
 }
-function lessonTypingCopy(en,zh,ms){return course==="zh"?zh:course==="ms"?ms:en;}
+function lessonTypingCopy(en,zh,ms,ja){return translationLanguage==="ja"?(ja||en):course==="zh"?zh:course==="ms"?ms:en;}
 function lessonTypedText(q,field){const translations=q?.[field+"Translations"];const code=translationLanguage||course;return translations&&typeof translations[code]==="string"?translations[code]:(q?.[field]||"");}
     function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
     const chineseLessonData=()=>window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
@@ -139,6 +145,7 @@ function lessonRenderText(value){
       return escapeHTML(value??"");
     }
 function lessonTopicText(x){
+  if(translationLanguage==="ja")return lessonRenderText(lessonField(x,"topic"));
   if(isChineseCourse()){
     const topic=x.topicDisplay||x.topic;
     const ms=translationLanguage==="ms"?lessonMsRecord(x)?.topic:"";
