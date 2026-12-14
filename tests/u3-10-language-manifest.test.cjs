@@ -15,6 +15,8 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.equal(ja.contentValidator,"scripts/japanese/validate-japanese-content.mjs");
  assert.match(ja.linguisticFoundations.furiganaAlignment,/concatenate/);
  assert.match(ja.linguisticFoundations.translationProvenance,/per target language/);
+ assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].headwordProvenance,"translationProvenance.ja");
+ assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].senseProvenance,"senses[].translationProvenance.ja");
  assert.deepEqual(ja.translationTargets,["en","zh","ms"]);
  assert.deepEqual(ja.translationPairs.map(pair=>pair.sourceLanguageCode+"->"+pair.targetLanguageCode).sort(),
   ["en->ja","ja->en","ja->ms","ja->zh","ms->ja","zh->ja"]);
