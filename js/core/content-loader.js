@@ -144,7 +144,8 @@
     await Promise.all((sources || []).map(src => loadScript(src)));
   }
 
-  // Only directed pairs with shipped supplemental assets belong here; never derive a filename from an arbitrary language code.\n  const translationAssetsByPair = Object.freeze({
+  // Only directed pairs with shipped supplemental assets belong here; never derive a filename from an arbitrary language code.
+  const translationAssetsByPair = Object.freeze({
     "en|ms": Object.freeze({
       dictionary: Object.freeze([
         "data/languages/malay-dictionary-translations-en.js?v=3.2.0-p2",
