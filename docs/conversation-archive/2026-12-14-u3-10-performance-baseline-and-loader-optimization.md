@@ -84,14 +84,16 @@ No Supabase writes/migrations, Staging/Production changes, public preview, merge
 
 Windows comparison [#49252716968](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49252716968) completed successfully. Artifact: `u3-10-windows-browser-ab-comparison` (artifact ID `16735330417`). This run used the exact main base and U3.10 branch with identical local static servers, mock mode and a 50 ms / 10 Mbps down / 5 Mbps up profile. The v2 collector waits for the base dictionary, expansion and all 17 English batches, and measures search input-to-result mutation plus two animation frames without a fixed sleep.
 
-| Browser | Version | Search control ready | Full Dictionary ready | Search first-result paint |
-|---|---|---:|---:|---:|
-| Chrome | main | 3,380 ms | 7,082 ms | 498.3 ms |
-| Chrome | U3.10 | 735 ms | 3,208 ms | 342.1 ms |
-| Edge | main | 1,066 ms | 4,522 ms | 285.5 ms |
-| Edge | U3.10 | 1,416 ms | 3,759 ms | 372.6 ms |
+| Browser | Version | Search control ready | Full Dictionary ready | Result paint since navigation | Input-to-paint |
+|---|---|---:|---:|---:|---:|
+| Chrome | main | 3,380 ms | 7,082 ms | 498.3 ms | 173.0 ms |
+| Chrome | U3.10 | 735 ms | 3,208 ms | 342.1 ms | 96.4 ms |
+| Edge | main | 1,066 ms | 4,522 ms | 285.5 ms | 111.4 ms |
+| Edge | U3.10 | 1,416 ms | 3,759 ms | 372.6 ms | 146.5 ms |
 
-In this single cold sample per browser, full Dictionary readiness improved by approximately **54.7% in Chrome** and **16.9% in Edge**. This is useful evidence that the English Dictionary asset-loading waterfall is reduced, but it is not enough to claim a general startup-speedup: Edge's search-control readiness and first-search paint were slower on the U3.10 sample, while Chrome improved. Three warm reloads were collected per browser/version; they remain in the raw artifact for later median comparison.
+In this single cold sample per browser, full Dictionary readiness improved by approximately **54.7% in Chrome** and **16.9% in Edge**. This is useful evidence that the English Dictionary asset-loading waterfall is reduced, but it is not enough to claim a general startup-speedup. The actual search input-to-paint time improved in Chrome (173.0→96.4 ms) but regressed in Edge (111.4→146.5 ms). The absolute result-paint time since navigation also reflects the different control/dictionary readiness points, so it should not be confused with input latency.
+
+Three warm reloads were collected per browser/version. Median full Dictionary readiness was 323 ms on main vs 245 ms on U3.10 in Chrome, but 196 ms on main vs 237 ms on U3.10 in Edge; warm results are therefore mixed, not a consistent cross-browser improvement.
 
 Both versions loaded 45 resources (41 JavaScript resources and 2 stylesheets), with approximately 3.18 MB transferred and 3.34 MB decoded. CLS was 0.0094 in all four cold samples. Chrome long-task duration was 2,272 ms on main and 105 ms on U3.10; Edge recorded no long tasks in either sample. These runtime values are also sensitive to hosted-runner scheduling and should be repeated before attribution.
 
