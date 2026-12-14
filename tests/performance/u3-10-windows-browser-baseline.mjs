@@ -256,7 +256,8 @@ const report = {
   runner: { platform: process.platform, arch: process.arch, node: process.version },
   methodology: {
     viewport: "1365x900",
-    browserModes: ["Google Chrome stable", "Microsoft Edge"],
+    browserModes: ["normal-browser"],
+    browsers: ["Google Chrome stable","Microsoft Edge"],
     cold: "fresh browser context; record search-control readiness and wait until the base Dictionary, expansion and all 17 English batches are populated",
     warm: "three reloads reusing the same browser context; record control and full Dictionary readiness",
     interaction: "fill Dictionary search with 'water'; measure from input to the first result-grid mutation and two animation frames; no fixed sleep",
