@@ -1857,15 +1857,28 @@ Lessons and Quiz use one text anchor and size. */
       showPreferenceRefreshToast("translation");
     });
     let dictionarySearchComposing = false;
-    search.addEventListener("compositionstart", () => { dictionarySearchComposing = true; });
-    search.addEventListener("compositionend", () => { dictionarySearchComposing = false; });
-    search.addEventListener("input", event => {
-      // Japanese IMEs emit intermediate input while a candidate is still being
-      // composed. Wait for composition to finish before filtering the catalogue.
-      if (dictionarySearchComposing || event.isComposing) return;
+    let dictionarySearchFinalValue = null;
+    function renderDictionarySearchInput() {
       currentPage = 1;
       render();
       updateDictionaryFilterSummary();
+    }
+    search.addEventListener("compositionstart", () => { dictionarySearchComposing = true; });
+    search.addEventListener("compositionend", () => {
+      dictionarySearchComposing = false;
+      dictionarySearchFinalValue = search.value;
+      renderDictionarySearchInput();
+    });
+    search.addEventListener("input", event => {
+      // Japanese IMEs emit intermediate input while a candidate is still being
+      // composed. Render once at compositionend, regardless of browser event order.
+      if (dictionarySearchComposing || event.isComposing) return;
+      if (dictionarySearchFinalValue === search.value) {
+        dictionarySearchFinalValue = null;
+        return;
+      }
+      dictionarySearchFinalValue = null;
+      renderDictionarySearchInput();
     });
     categoryButtons.forEach(button => button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
