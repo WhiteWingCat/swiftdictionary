@@ -578,14 +578,15 @@
     "application-phrasal-meaning-02":"理解语境中的短语动词","application-word-family-02":"识别后缀的含义","application-prefix-02":"选择否定前缀","application-first-conditional-02":"表达真实的未来可能性","application-second-conditional-02":"想象不同的情境",
     "application-modals-02":"用情态动词表达确定性","application-inversion-02":"识别主语与助动词倒装","application-idioms-02":"理解常见表达","application-academic-02":"使用谨慎的学术表达","application-precise-02":"选择准确的表达动词"
   };
-  const dailyUi = (english, chinese) => translationLanguage === "zh" ? chinese : english;
+  const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.SwiftUILocalization?.translateCopy(english)||english) : translationLanguage === "zh" ? chinese : english;
   function dailyLocalizedText(value, language=snapshot.learningLanguage, fallback="") {
     const safeFallback=typeof fallback==="string"||typeof fallback==="number"?String(fallback):"";
     if (value === null || value === undefined) return safeFallback;
     if (typeof value === "string" || typeof value === "number") return String(value);
     if (Array.isArray(value)) return value.map(item=>dailyLocalizedText(item,language,"")).filter(Boolean).join(" ");
     if (typeof value === "object") {
-      const order=language==="ms"?["ms","malay","translation","learning","en","zh"]
+      const order=language==="ja"?["ja","japanese","translation","learning","en","zh","ms"]
+        :language==="ms"?["ms","malay","translation","learning","en","zh"]
         :language==="zh"?["zh","zh-CN","zh-Hans","chinese","translation","learning","en","ms"]
         :["en","english","translation","learning","ms","zh"];
       for (const code of order) {
@@ -612,7 +613,8 @@
   }
   function dailyTitle(item) {
     const primary=dailyLocalizedText(item.title,snapshot.learningLanguage,item.id||"");
-    const candidate=translationLanguage==="ms"?(item.titleMs||item.title)
+    const candidate=translationLanguage==="ja"?(item.titleJa||item.titleTranslations?.ja||dailySupportText(item.title,"ja"))
+      :translationLanguage==="ms"?(item.titleMs||item.title)
       :translationLanguage==="zh"?(item.titleZh||dailyChineseTitles[item.id]||item.title)
       :(isChineseLearningCourse()&&item.titleEn?item.titleEn:item.title);
     return dailyLocalizedText(candidate,translationLanguage,primary);
@@ -627,22 +629,28 @@
       const labels={adjective:"形容词",verb:"动词",noun:"名词",adverb:"副词",preposition:"介词",conjunction:"连词",pronoun:"代词",determiner:"限定词",interjection:"感叹词"};
       return item.partZh||labels[item.part]||"词汇";
     }
+    if(language==="ja"){
+      const labels={adjective:"形容詞",verb:"動詞",noun:"名詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞",pronoun:"代名詞",determiner:"限定詞",interjection:"間投詞"};
+      return item.partJa||labels[item.part]||"語彙";
+    }
     return item.partEn||item.part||"";
   }
   function selectedTranslation(item) {
-    const candidate=translationLanguage==="ms"?(item.bodyMs||item.ms||item.body)
+    const candidate=translationLanguage==="ja"?(item.bodyJa||item.ja||item.bodyTranslations?.ja||dailySupportText(item.body,"ja"))
+      :translationLanguage==="ms"?(item.bodyMs||item.ms||item.body)
       :translationLanguage==="zh"?(item.zh||item.bodyZh||item.body)
       :(item.en||item.bodyEn||item.body);
     const primary=dailyLocalizedText(item.body,snapshot.learningLanguage,"");
     const support=dailyLocalizedText(candidate,translationLanguage,"");
     if (!support || support===primary || translationLanguage===snapshot.learningLanguage) return "";
-    const label=translationLanguage==="ms"?"Bahasa Melayu":translationLanguage==="zh"?"中文说明：":"English support:";
+    const label=translationLanguage==="ja"?"日本語訳：":translationLanguage==="ms"?"Bahasa Melayu":translationLanguage==="zh"?"中文说明：":"English support:";
     return '<p class="daily-translation"><strong>'+esc(label)+'</strong> '+esc(support)+'</p>';
   }
   function dailyQuestionPrompt(question) {
     const source=question?.q??question?.prompt??question?.question??question?.stem??question?.title??"";
     const primary=dailyLocalizedText(source,snapshot.learningLanguage,question?.qMs||question?.qEn||question?.qZh||"");
-    const candidate=translationLanguage==="ms"?(question?.qMs||dailySupportText(source,"ms"))
+    const candidate=translationLanguage==="ja"?(question?.qJa||question?.translations?.ja||dailySupportText(source,"ja"))
+      :translationLanguage==="ms"?(question?.qMs||dailySupportText(source,"ms"))
       :translationLanguage==="zh"?(question?.qZh||dailySupportText(source,"zh"))
       :(question?.qEn||dailySupportText(source,"en"));
     const support=dailyLocalizedText(candidate,translationLanguage,"");
@@ -653,7 +661,8 @@
   }
   function dailyQuestionOption(option) {
     const primary=dailyLocalizedText(option,snapshot.learningLanguage,option&&typeof option==="object"?dailyLocalizedText(option.text,snapshot.learningLanguage,""):"");
-    const candidate=translationLanguage==="ms"?(option?.ms||dailySupportText(option,"ms"))
+    const candidate=translationLanguage==="ja"?(option?.ja||option?.translations?.ja||dailySupportText(option,"ja"))
+      :translationLanguage==="ms"?(option?.ms||dailySupportText(option,"ms"))
       :translationLanguage==="zh"?(option?.zh||dailySupportText(option,"zh"))
       :(option?.en||dailySupportText(option,"en"));
     const support=dailyLocalizedText(candidate,translationLanguage,"");
@@ -666,7 +675,8 @@
   function dailyQuestionExplanation(question) {
     const source=question?.explanation??question?.explanationLearning??question?.explanation_learning??question?.rationale??question?.feedback??"";
     const primary=dailyLocalizedText(source,snapshot.learningLanguage,"");
-    const candidate=translationLanguage==="ms"?(question?.explanationMs||question?.explanation_ms||dailySupportText(source,"ms"))
+    const candidate=translationLanguage==="ja"?(question?.explanationJa||question?.explanation?.ja||question?.translations?.ja||dailySupportText(source,"ja"))
+      :translationLanguage==="ms"?(question?.explanationMs||question?.explanation_ms||dailySupportText(source,"ms"))
       :translationLanguage==="zh"?(question?.zh||question?.explanationZh||dailySupportText(source,"zh"))
       :(question?.explanationEn||question?.explanation_en||dailySupportText(source,"en"));
     const support=dailyLocalizedText(candidate,translationLanguage,"");
@@ -674,12 +684,12 @@
       ?[primary,support].filter(Boolean).join(" "):primary;
   }
   function renderDailyStaticLabels() {
-    const zh = translationLanguage === "zh";
+    const zh = translationLanguage === "zh", ja=translationLanguage==="ja";
     const labels = {
-      dailyLearningEyebrow: zh ? "每日练习" : "DAILY PRACTICE",
-      dailyLearningHeading: zh ? "每日学习" : "Daily Learning",
-      dailyPreferencesLegend: zh ? "我的每日活动" : "My daily activities",
-      dailyPreferencesHeading: zh ? "我的每日活动" : "My daily activities"
+      dailyLearningEyebrow: ja?"毎日の学習":zh ? "每日练习" : "DAILY PRACTICE",
+      dailyLearningHeading: ja?"毎日の学習":zh ? "每日学习" : "Daily Learning",
+      dailyPreferencesLegend: ja?"毎日のアクティビティ":zh ? "我的每日活动" : "My daily activities",
+      dailyPreferencesHeading: ja?"毎日のアクティビティ":zh ? "我的每日活动" : "My daily activities"
     };
     Object.entries(labels).forEach(([id,value]) => { const node=byId(id); if(node) node.textContent=value; });
     const names = {
