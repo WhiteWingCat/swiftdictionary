@@ -25,6 +25,7 @@ function checkTranslations(value, field, errors) {
   }
   for (const target of JAPANESE_TRANSLATION_TARGETS) {
     if (!nonEmpty(value[target])) errors.push(field + "." + target + " must contain a non-placeholder translation.");
+    else checkNfc(value[target], field + "." + target, errors);
   }
 }
 
@@ -51,6 +52,16 @@ function validateProvenance(provenance, field, errors) {
     if (!nonEmpty(provenance.modelName)) errors.push(field + ".modelName is required for model-assisted material.");
     if (!nonEmpty(provenance.modelVersion)) errors.push(field + ".modelVersion is required for model-assisted material.");
     if (!nonEmpty(provenance.generatedAt)) errors.push(field + ".generatedAt is required for model-assisted material.");
+  }
+}
+
+function validateTranslationProvenance(value, field, errors) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    errors.push(field + " must declare provenance separately for en, zh and ms translations.");
+    return;
+  }
+  for (const target of JAPANESE_TRANSLATION_TARGETS) {
+    validateProvenance(value[target], field + "." + target, errors);
   }
 }
 
@@ -83,6 +94,7 @@ export function validateJapaneseEntries(entries) {
       if (!KANA.test(entry.reading)) errors.push(field + ".reading must include a kana reading.");
     }
     if (entry.romaji !== undefined && !nonEmpty(entry.romaji)) errors.push(field + ".romaji must not be an empty placeholder when supplied.");
+    checkTranslations(entry.headwordTranslations, field + ".headwordTranslations", errors);
 
     if (entry.furigana !== undefined) {
       if (!Array.isArray(entry.furigana) || !entry.furigana.length) {
@@ -187,6 +199,7 @@ export function validateJapaneseEntries(entries) {
     }
 
     validateProvenance(entry.provenance, field + ".provenance", errors);
+    validateTranslationProvenance(entry.translationProvenance, field + ".translationProvenance", errors);
     if (entry.humanReviewStatus !== undefined &&
         !["post-release-pending","post-release-complete"].includes(entry.humanReviewStatus)) {
       errors.push(field + ".humanReviewStatus may only describe post-release follow-up; it is not a pre-release gate.");
