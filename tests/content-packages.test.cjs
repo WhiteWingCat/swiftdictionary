@@ -249,3 +249,31 @@ test("Japanese-connected example translations require target-specific provenance
   }]}}
  });
 });
+
+test("Japanese-connected nested sense examples require target-specific provenance before any pair is registered",()=>{
+ const entryId="u3.10.en.ja.nested-example-headword";
+ const senseId="u3.10.en.ja.nested-example-sense";
+ assert.throws(()=>packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-nested-example-provenance-missing",
+  content:{dictionary:{entries:[{
+   id:entryId,word:"hello",
+   headwordTranslations:{ja:"こんにちは"},
+   translationProvenance:{ja:{
+    sourceType:"owner-authored",sourceName:"Owner headword translation",
+    license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+   }},
+   senses:[{
+    id:senseId,definition:"A greeting.",translations:{ja:"挨拶"},
+    translationProvenance:{ja:{
+     sourceType:"owner-authored",sourceName:"Owner sense translation",
+     license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+    }},
+    examples:[{sentence:"Hello.",translations:{ja:"こんにちは。"}}]
+   }]
+  }]}}
+ }),/Japanese-connected example translations require target-specific provenance/);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entryId,"en","ja"),null,
+  "example validation must finish before the headword translation is registered");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(senseId,"en","ja"),null,
+  "example validation must finish before the sense translation is registered");
+});
