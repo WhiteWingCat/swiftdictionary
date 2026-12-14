@@ -251,3 +251,12 @@ Users submit their own sentence; the system translates it into the selected lear
 - No Supabase migration, Production database/RPC/configuration change or service-worker cache-policy change was needed. README and in-app release notes now describe the more precise fix.
 - Latest main head including release-note documentation: `f82f350dbd84b1325c853160d25e965be0e14f39`. GitHub Actions dynamic workflow [#49235008729](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49235008729) completed successfully, but it is the GitHub Pages Jekyll build/deploy workflow, not the configured Cloudflare Pages deployment. Cloudflare Pages Production deployment was not independently verified; do not claim that the canonical Cloudflare hostname is serving the fix.
 - Detailed chronology: [U3.9 Daily Learning language-pool follow-up archive](conversation-archive/2026-12-14-u3-9-daily-learning-pool-follow-up.md).
+
+
+### U3.9 Cloudflare build-time Daily Learning cache override — 2026-12-14
+
+- Owner reported that Cloudflare Pages was live but the Chinese/Malay Daily Learning fix was still absent. Root cause was confirmed in `build.sh`: its Cloudflare build rewrite changed the corrected `daily-learning.js?v=3.6.0-p21` URL back to `p20`, so production kept loading the old runtime.
+- Updated the build rewrite to `p21`. Extended `tests/cloudflare-build-routing.sh` to reject the stale `p20` rewrite and verify the final feature-loader URL after both preview and production build execution.
+- PR #57 [Fix Cloudflare Pages Daily Learning cache version](https://github.com/WhiteWingCat/swiftdictionary/pull/57) passed the Cloudflare build-routing regression (run [#49236190271](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49236190271)) and Cloudflare Pages preview check; it was squash-merged to main as `39a82f2ce58bbf93115589776dfe034d14cb60ac`.
+- The Cloudflare Pages Production check for that merge commit was still in progress at this MDR update. Production deployment must be confirmed from that Cloudflare-specific check, not the separate GitHub Pages Jekyll workflow.
+- No Supabase migration or production database/configuration change was needed. Full details are appended to the [U3.9 Daily Learning follow-up archive](conversation-archive/2026-12-14-u3-9-daily-learning-pool-follow-up.md).
