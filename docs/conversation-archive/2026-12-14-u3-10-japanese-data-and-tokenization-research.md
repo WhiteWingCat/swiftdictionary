@@ -48,20 +48,24 @@ References:
 
 ## Existing Argos translation-model provenance follow-up
 
-A separate audit of the existing Malay support Quiz translation source found that `data/languages/malay-learning-support-quiz.js` still records `modelLicensingStatus: pending_verification` and asks for verification of the exact Argos package and upstream corpus licences before redistribution.
+The existing Malay support Quiz translation source `data/languages/malay-learning-support-quiz.js` declares the exact model chain as `en-ms 1.9` and `zh-en 1.9` followed by `en-ms 1.9`.
 
-The Argos Translate project describes model packages as separate `.argosmodel` archives, distinct from the Python library. In a recent maintainer discussion, an Argos maintainer stated that the model binaries are released under MIT/CC0, but the same discussion raises unresolved questions about training-corpus rights and bundled model components; the package index/metadata does not itself expose a licence field. Therefore do not treat the library's open-source licence or a short maintainer comment as complete proof of every model's training-data rights.
+A recent Argos maintainer community post categorizes both `en_ms-1_9` and `zh_en-1_9` under OPUS-MT models licensed CC BY 4.0. The same post distinguishes Argos Open Tech-trained models (MIT/CC0) from OPUS-MT models (CC BY 4.0). Therefore the general Argos library licence and the MIT/CC0 statement for Argos-trained binaries must not be applied to these two OPUS-MT packages.
+
+The Argos package index lists package versions/download links but does not expose a licence field. The exact model README/NOTICE attribution and the relevant upstream OPUS corpus dataset terms still need an exact-version audit. The manifest and source metadata now record `CC-BY-4.0` with status `identified_cc_by_4.0_attribution_review_pending`; this is not yet a completed attribution clearance.
 
 Implications:
-- Keep the existing Malay support model licensing status as `pending_verification`; do not mark it cleared by assumption.
-- Before redistributing new model-generated translation datasets, inspect the exact package README, training-corpus sources, bundled components and required attributions for the exact model version.
-- Do not introduce an Argos model package as the Japanese translation source until this review is complete. U3.10 does not download or import any model.
-- This licensing audit is distinct from linguistic human review. Human linguistic review remains post-release; rights/provenance must still be accurately recorded.
+- Preserve CC BY 4.0 attribution for both identified OPUS-MT models and complete the package/corpus attribution audit before any further redistribution or model-package bundling.
+- Do not mark these model terms as MIT/CC0 merely because the Argos Translate library itself is MIT/CC0.
+- Do not introduce an Argos model package as the Japanese translation source until the exact package provenance and licence are verified.
+- No Argos model was downloaded or imported during U3.10. This licensing audit is distinct from linguistic human review, which remains post-release.
 
 References:
-- Argos Translate package architecture: https://github.com/argosopentech/argos-translate
-- Argos maintainer discussion on model-package licensing: https://github.com/argosopentech/argos-translate/issues/533
+- Argos maintainer model-origin/licence breakdown: https://community.libretranslate.com/t/model-licenses-for-argos-translate/2442
 - Argos model package index: https://github.com/argosopentech/argospm-index/blob/main/index.json
+- Argos Translate library/package architecture and library licence: https://github.com/argosopentech/argos-translate
+- The package index itself does not currently declare a per-model licence field: https://github.com/argosopentech/argos-translate/issues/533
+
 
 ## Japanese text normalization
 
