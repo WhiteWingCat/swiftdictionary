@@ -11,11 +11,13 @@ on:
       - js/core/translation-registry.js
       - js/core/content-packages.js
       - js/core/content-loader.js
+      - index.html
       - tests/multilingual-architecture.test.cjs
       - tests/language-adapters.test.cjs
       - tests/translation-registry.test.cjs
       - tests/content-packages.test.cjs
       - tests/content-loader.test.cjs
+      - tests/u3-10-japanese-input-foundation.test.cjs
       - .github/workflows/u3-10-language-foundation.yml
   pull_request:
     branches:
@@ -53,4 +55,5 @@ jobs:
             tests/language-adapters.test.cjs \
             tests/translation-registry.test.cjs \
             tests/content-packages.test.cjs \
-            tests/content-loader.test.cjs
+            tests/content-loader.test.cjs \\
+            tests/u3-10-japanese-input-foundation.test.cjs
