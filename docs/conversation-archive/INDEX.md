@@ -213,3 +213,7 @@ Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retai
 ## 2026-12-13
 
 - [U3.9 PWA-first planning decision](2026-12-13-u3-9-pwa-priority-decision.md) — confirms Windows PWA as the primary U3.9 deliverable, Edge/Chrome installation and lifecycle validation, conservative public-only caching, Android/iOS deferred, and implementation still awaiting explicit approval.
+
+## 2026-12-14
+
+- [U3.10 Japanese Preparation planning](2026-12-14-u3-10-japanese-preparation-planning.md) — records the Japanese/JLPT curriculum direction, multilingual Japanese integration, repository/database baseline, Japanese data/search/licensing considerations, AI-led development accuracy checks, and the explicit post-release-only expert feedback policy (human review is not a release blocker).
