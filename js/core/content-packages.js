@@ -31,8 +31,22 @@
     }));
     return {
       id, schemaVersion:1, languageCode:code, contentVersion:String(contentVersion),
-      headword, partOfSpeech:entry.part || null,
-      pronunciation:{ system:entry.pronunciationSystem || (code === "zh" ? "pinyin" : code === "en" ? "ipa" : "unspecified"), value:entry.pronunciation || entry.phonetic || "" },
+      headword, ...(code === "ja" ? { word:headword } : {}),
+      partOfSpeech:code === "ja"
+        ? (Array.isArray(entry.partOfSpeech) ? entry.partOfSpeech.slice() : [])
+        : entry.part || null,
+      pronunciation:{
+        system:entry.pronunciationSystem || (code === "zh" ? "pinyin" : code === "en" ? "ipa" : code === "ja" ? "kana-reading" : "unspecified"),
+        value:code === "ja" ? entry.reading || entry.pronunciation || entry.phonetic || "" : entry.pronunciation || entry.phonetic || ""
+      },
+      ...(code === "ja" ? {
+        reading:entry.reading || "",
+        furigana:Array.isArray(entry.furigana) ? entry.furigana.map(segment => ({...segment})) : [],
+        conjugationClass:entry.conjugationClass || null,
+        jlpt:entry.jlpt ? {...entry.jlpt} : null,
+        forms:Array.isArray(entry.forms) ? entry.forms.map(form => ({...form})) : [],
+        examples:Array.isArray(entry.examples) ? entry.examples.map(example => ({...example})) : []
+      } : {}),
       senses, categories:Array.isArray(entry.categories) ? entry.categories : [],
       searchForms:Array.isArray(entry.searchForms) ? entry.searchForms.slice() : [],
       headwordTranslations:{...(entry.headwordTranslations || {}), ...(entry.headwordMs ? {ms:entry.headwordMs} : {})},
