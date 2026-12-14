@@ -61,7 +61,7 @@
     // forms such as half-width katakana discoverable without rewriting data.
     normaliseSource(value) { return String(value ?? "").normalize("NFC"); },
     normaliseSearch(value) {
-      return String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase("ja-JP").replace(/\\s+/gu,"");
+      return String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase("ja-JP").replace(/\s+/gu,"");
     },
     searchFields(entry) {
       return [...new Set([
