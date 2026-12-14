@@ -60,6 +60,7 @@ export function validateJapaneseEntries(entries) {
     return { valid:false, entriesChecked:0, errors:["Japanese content must be an array of entries."] };
   }
   const ids = new Set();
+  const senseIds = new Set();
   for (const [index, entry] of entries.entries()) {
     const field = "entries[" + index + "]";
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
@@ -114,7 +115,6 @@ export function validateJapaneseEntries(entries) {
     if (!Array.isArray(entry.senses) || !entry.senses.length) {
       errors.push(field + ".senses must contain at least one sense.");
     } else {
-      const senseIds = new Set();
       for (const [senseIndex, sense] of entry.senses.entries()) {
         const senseField = field + ".senses[" + senseIndex + "]";
         if (!sense || typeof sense !== "object") {
