@@ -92,7 +92,7 @@ test("Japanese IME composition commits exactly once across Chromium input event 
     input.dispatchEvent(new CompositionEvent("compositionend", { bubbles:true, data:"日本語辞書" }));
   });
   await expect(page.locator("#count")).toHaveText("0 words");
-  await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBeGreaterThan(committedMutationCount);
+  await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBeGreaterThan(resetMutationCount);
   const finalMutationCount = await page.evaluate(() => window.__swiftImeMutationCount);
 
   await page.evaluate(() => {
