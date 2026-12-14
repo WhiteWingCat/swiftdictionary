@@ -59,19 +59,47 @@
     "ms"
   ],
   "translationPairs": [
-    { "sourceLanguageCode": "ja", "targetLanguageCode": "en", "status": "planned" },
-    { "sourceLanguageCode": "en", "targetLanguageCode": "ja", "status": "planned" },
-    { "sourceLanguageCode": "ja", "targetLanguageCode": "zh", "status": "planned" },
-    { "sourceLanguageCode": "zh", "targetLanguageCode": "ja", "status": "planned" },
-    { "sourceLanguageCode": "ja", "targetLanguageCode": "ms", "status": "planned" },
-    { "sourceLanguageCode": "ms", "targetLanguageCode": "ja", "status": "planned" }
+    {
+      "sourceLanguageCode": "ja",
+      "targetLanguageCode": "en",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "en",
+      "targetLanguageCode": "ja",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "ja",
+      "targetLanguageCode": "zh",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "zh",
+      "targetLanguageCode": "ja",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "ja",
+      "targetLanguageCode": "ms",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "ms",
+      "targetLanguageCode": "ja",
+      "status": "planned"
+    }
   ],
   "linguisticFoundations": {
     "sourceNormalization": "NFC",
     "searchNormalization": "NFKC-only-for-search",
     "tokenisation": "Intl.Segmenter ja-JP word segmentation; no POS, lemma or conjugation analysis",
     "ime": "composition-aware Dictionary search",
-    "readingFields": ["hiragana", "katakana", "romaji"],
+    "readingFields": [
+      "hiragana",
+      "katakana",
+      "romaji"
+    ],
     "morphology": "explicit dictionary-form and inflection records to be designed"
   },
   "provenancePolicy": "No Japanese corpus imported. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
@@ -80,5 +108,7 @@
     "No Japanese content files, vocabulary, lessons, questions or flashcards are included.",
     "All six directed language pairs are planned; no direction is considered supported until its content and feature-specific regression are complete.",
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists."
-  ]
+  ],
+  "contentContract": "content/languages/ja/README.md",
+  "contentValidator": "scripts/japanese/validate-japanese-content.mjs"
 }
