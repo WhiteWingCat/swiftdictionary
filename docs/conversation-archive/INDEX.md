@@ -216,6 +216,7 @@ Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retai
 
 ## 2026-12-14
 
+- [U3.10 Windows performance baseline and Dictionary asset-loading optimization](2026-12-14-u3-10-performance-baseline-and-loader-optimization.md) — records corrected Edge/Chrome Production measurements, identifies the largest English Dictionary payloads, and documents concurrent ordered asset fetching with 24 focused tests passing.
 - [U3.10 Japanese data, tokenizer and source-licensing research](2026-12-14-u3-10-japanese-data-and-tokenization-research.md) — records official JLPT level-list limitations, JMdict/KANJIDIC2 licence constraints, Unicode normalization guidance and the no-dependency Intl.Segmenter tokenizer decision.
 - [U3.10 implementation kickoff and baseline audit](2026-12-14-u3-10-implementation-kickoff.md) — establishes the cumulative application branch, maps the current three-language frontend/backend dependencies, records Production/Staging schema drift, and adds Windows Edge/Chrome performance instrumentation (initial run cancelled before measurement).
 - [U3.10 finalized plan](2026-12-14-u3-10-finalized-plan.md) — finalizes the six-phase U3.10 scope, acceptance criteria, Japanese/JLPT and cross-language requirements, AI-led development QA, post-release-only expert feedback, performance baselines and approval gates.
