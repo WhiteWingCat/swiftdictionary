@@ -34,7 +34,8 @@ test("live language manifests agree with current translation and Production avai
  assert.equal(ms.packages.dailyLearning.catalogueCounts.dailyApplication,120);
  assert.equal(ms.packages.dailyLearning.catalogueCounts.dailyDiscovery,93);
  assert.equal(ms.packages.quiz.productionRelease.approvedInProduction,true);
- assert.equal(ms.packages.quiz.modelLicensingStatus,"pending_verification");
+ assert.equal(ms.packages.quiz.modelLicense,"CC-BY-4.0");
+ assert.equal(ms.packages.quiz.modelLicensingStatus,"identified_cc_by_4.0_attribution_review_pending");
  assert.equal(ms.packages.flashcards.status,"production-active");
  assert.match(ms.packages.dictionary.editorialStatus,/post-release/);
  assert.match(ms.packages.quiz.editorialStatus,/post-release/);
