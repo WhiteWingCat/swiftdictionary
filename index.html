@@ -569,53 +569,53 @@ Lessons and Quiz use one text anchor and size. */
       <div id="flashcardsApp" class="flash-home" aria-live="polite"></div>
     </section>
     <section id="profilePage" class="page-panel" hidden aria-labelledby="profileHeading">
-      <section class="dashboard-hero-banner"><div class="dashboard-hero-content"><span id="dashboardAvatar" class="dashboard-avatar" aria-hidden="true">🐦</span><div><p class="dashboard-hero-kicker">YOUR LEARNING SPACE</p><h1 id="profileHeading">Your Dashboard</h1><p id="profileWelcome" class="page-intro">Your learning progress and account overview.</p></div></div></section>
-      <div id="profileSignedOut" class="coming-card" hidden><h2>Sign in to view your Dashboard</h2><p class="page-intro" style="margin:0 auto 16px">Your dashboard and learning progress are available after signing in.</p><button type="button" class="primary-button" id="profileSignIn">Sign in</button></div>
+      <section class="dashboard-hero-banner"><div class="dashboard-hero-content"><span id="dashboardAvatar" class="dashboard-avatar" aria-hidden="true">🐦</span><div><p class="dashboard-hero-kicker" data-i18n="dashboard.kicker">YOUR LEARNING SPACE</p><h1 id="profileHeading" data-i18n="dashboard.title">Your Dashboard</h1><p id="profileWelcome" class="page-intro" data-i18n="dashboard.intro">Your learning progress and account overview.</p></div></div></section>
+      <div id="profileSignedOut" class="coming-card" hidden><h2 data-i18n="dashboard.signInTitle">Sign in to view your Dashboard</h2><p class="page-intro" style="margin:0 auto 16px" data-i18n="dashboard.signInDescription">Your dashboard and learning progress are available after signing in.</p><button type="button" class="primary-button" id="profileSignIn" data-i18n="shell.signIn">Sign in</button></div>
       <div id="profileContent" hidden>
-        <nav class="dashboard-tab-bar" role="tablist" aria-label="Dashboard sections">
-          <button type="button" class="dashboard-tab is-active" role="tab" aria-selected="true" aria-controls="dashboardTabFavourites" data-dashboard-tab="favourites"><span class="dashboard-tab-icon" aria-hidden="true">★</span><span>Favourites</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabProgress" data-dashboard-tab="progress"><span class="dashboard-tab-icon" aria-hidden="true">↗</span><span>Learning Progress</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAchievements" data-dashboard-tab="achievements"><span class="dashboard-tab-icon" aria-hidden="true">!</span><span>Achievements</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabHistory" data-dashboard-tab="history"><span class="dashboard-tab-icon" aria-hidden="true">◷</span><span>Daily History</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAnalytics" data-dashboard-tab="analytics"><span class="dashboard-tab-icon" aria-hidden="true">▥</span><span>Analytics</span></button>
+        <nav class="dashboard-tab-bar" role="tablist" aria-label="Dashboard sections" data-i18n-aria-label="dashboard.tabsLabel">
+          <button type="button" class="dashboard-tab is-active" role="tab" aria-selected="true" aria-controls="dashboardTabFavourites" data-dashboard-tab="favourites"><span class="dashboard-tab-icon" aria-hidden="true">★</span><span data-i18n="dashboard.favourites">Favourites</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabProgress" data-dashboard-tab="progress"><span class="dashboard-tab-icon" aria-hidden="true">↗</span><span data-i18n="dashboard.learningProgress">Learning Progress</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAchievements" data-dashboard-tab="achievements"><span class="dashboard-tab-icon" aria-hidden="true">!</span><span data-i18n="dashboard.achievements">Achievements</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabHistory" data-dashboard-tab="history"><span class="dashboard-tab-icon" aria-hidden="true">◷</span><span data-i18n="dashboard.dailyHistory">Daily History</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAnalytics" data-dashboard-tab="analytics"><span class="dashboard-tab-icon" aria-hidden="true">▥</span><span data-i18n="dashboard.analytics">Analytics</span></button>
         </nav>
         <section id="dashboardTabFavourites" class="dashboard-tab-panel" role="tabpanel">
-          <section class="profile-card"><h3>Favorite words</h3><p class="muted-note">Words you have saved from the Dictionary, organised by learning course.</p><details><summary>English</summary><div id="favoriteEnglishGrid" class="word-grid favorite-word-grid"></div></details><details><summary>简体中文</summary><div id="favoriteChineseGrid" class="word-grid character-grid favorite-word-grid"></div></details><details><summary>Bahasa Melayu</summary><div id="favoriteMalayGrid" class="word-grid favorite-word-grid"></div></details></section>
+          <section class="profile-card"><h3 data-i18n="dashboard.favoriteWords">Favorite words</h3><p class="muted-note" data-i18n="dashboard.favoriteDescription">Words you have saved from the Dictionary, organised by learning course.</p><details><summary>English</summary><div id="favoriteEnglishGrid" class="word-grid favorite-word-grid"></div></details><details><summary>简体中文</summary><div id="favoriteChineseGrid" class="word-grid character-grid favorite-word-grid"></div></details><details><summary>Bahasa Melayu</summary><div id="favoriteMalayGrid" class="word-grid favorite-word-grid"></div></details></section>
         </section>
         <section id="dashboardTabProgress" class="dashboard-tab-panel" role="tabpanel" hidden>
           <section class="dashboard-progress-shell">
-            <div class="dashboard-section-heading"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h3>Learning Progress</h3><p>Track completed learning activities by course and date. Searches and saved words are not counted as completed learning. Dates follow your profile timezone.</p></div></div>
-            <div class="dashboard-filter-row" role="group" aria-label="Learning progress course filter"><span class="dashboard-filter-label">Course</span>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
+            <div class="dashboard-section-heading"><div><p class="eyebrow" data-i18n="dashboard.learningJourney">YOUR LEARNING JOURNEY</p><h3 data-i18n="dashboard.learningProgress">Learning Progress</h3><p data-i18n="dashboard.progressDescription">Track completed learning activities by course and date. Searches and saved words are not counted as completed learning. Dates follow your profile timezone.</p></div></div>
+            <div class="dashboard-filter-row" role="group" aria-label="Learning progress course filter"><span class="dashboard-filter-label" data-i18n="dashboard.course">Course</span>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="all" aria-pressed="true" data-i18n="dashboard.allCourses">All courses</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">简体中文</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="ms" aria-pressed="false">Bahasa Melayu</button>
             </div>
-            <div class="dashboard-filter-row" role="group" aria-label="Learning progress date filter"><span class="dashboard-filter-label">Date</span>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="90" aria-pressed="false">90 days</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="365" aria-pressed="true">365 days</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="all" aria-pressed="false">All time</button>
+            <div class="dashboard-filter-row" role="group" aria-label="Learning progress date filter"><span class="dashboard-filter-label" data-i18n="dashboard.date">Date</span>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="30" aria-pressed="false" data-i18n="dashboard.days30">30 days</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="90" aria-pressed="false" data-i18n="dashboard.days90">90 days</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="365" aria-pressed="true" data-i18n="dashboard.days365">365 days</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="all" aria-pressed="false" data-i18n="dashboard.allTime">All time</button>
             </div>
-            <div id="dashboardLearningProgress"><p class="muted-note">Loading learning progress…</p></div>
+            <div id="dashboardLearningProgress"><p class="muted-note" data-i18n="dashboard.progressLoading">Loading learning progress…</p></div>
           </section>
-          <section class="profile-card"><h3>Daily allowance</h3><div id="dashboardAllowanceBars" class="dashboard-allowance-grid"></div><p id="allowanceDetails" class="muted-note">Daily allowances will appear here.</p></section>
+          <section class="profile-card"><h3 data-i18n="dashboard.dailyAllowance">Daily allowance</h3><div id="dashboardAllowanceBars" class="dashboard-allowance-grid"></div><p id="allowanceDetails" class="muted-note" data-i18n="dashboard.allowanceLoading">Daily allowances will appear here.</p></section>
         </section>
         <section id="dashboardTabAchievements" class="dashboard-tab-panel" role="tabpanel" hidden>
           <section class="dashboard-achievements-shell">
             <div class="dashboard-section-heading"><div><p class="eyebrow">MILESTONES & MASTERY</p><h3>Achievements</h3><p>Every milestone is measured against completed learning records, not starts or abandoned sessions.</p></div></div>
             <div class="dashboard-filter-row" role="group" aria-label="Achievement filter">
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true">All</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="progress" aria-pressed="false">In progress</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false">Unlocked</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="locked" aria-pressed="false">Locked</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true" data-i18n="dashboard.all">All</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="progress" aria-pressed="false" data-i18n="dashboard.inProgress">In progress</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false" data-i18n="dashboard.unlocked">Unlocked</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="locked" aria-pressed="false" data-i18n="dashboard.locked">Locked</button>
             </div>
-            <div id="dashboardAchievementsGrid" class="dashboard-achievement-grid" aria-live="polite"><p class="muted-note">Achievement progress will appear after your records load.</p></div>
-            <p class="dashboard-data-note">Achievement progress is currently derived from existing account records. No separate achievement ledger or new activity tracking is written.</p>
+            <div id="dashboardAchievementsGrid" class="dashboard-achievement-grid" aria-live="polite"><p class="muted-note" data-i18n="dashboard.achievementLoading">Achievement progress will appear after your records load.</p></div>
+            <p class="dashboard-data-note" data-i18n="dashboard.dataNote">Achievement progress is currently derived from existing account records. No separate achievement ledger or new activity tracking is written.</p>
           </section>
         </section>
         <section id="dashboardTabHistory" class="dashboard-tab-panel" role="tabpanel" hidden>
-          <section class="profile-card dashboard-history-shell"><div class="dashboard-history-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Daily History</h3><p class="muted-note">Your completed learning sessions, grouped by activity.</p></div></div><div id="dashboardDailyHistory" class="dashboard-daily-history"><p class="muted-note">Loading today's learning history…</p></div></section>
+          <section class="profile-card dashboard-history-shell"><div class="dashboard-history-heading"><div><p class="eyebrow" data-i18n="dashboard.yourActivity">YOUR ACTIVITY</p><h3 data-i18n="dashboard.dailyHistory">Daily History</h3><p class="muted-note" data-i18n="dashboard.historyDescription">Your completed learning sessions, grouped by activity.</p></div></div><div id="dashboardDailyHistory" class="dashboard-daily-history"><p class="muted-note" data-i18n="dashboard.historyLoading">Loading today's learning history…</p></div></section>
         </section>
         <section id="dashboardTabAnalytics" class="dashboard-tab-panel" role="tabpanel" hidden>
           <section class="dashboard-analytics-shell">
@@ -632,20 +632,20 @@ Lessons and Quiz use one text anchor and size. */
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="range" data-filter-value="365" aria-pressed="false">365 days</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="range" data-filter-value="all" aria-pressed="false">All time</button>
             </div>
-            <div id="dashboardLessonsQuizAnalytics"><p class="muted-note">Loading course analytics…</p></div>
+            <div id="dashboardLessonsQuizAnalytics"><p class="muted-note" data-i18n="dashboard.analyticsLoading">Loading course analytics…</p></div>
           </section>
           <section class="profile-card dashboard-flashcard-shell" id="dashboardFlashcardSection">
-            <div class="dashboard-section-heading"><div><p class="eyebrow">RECALL PERFORMANCE</p><h3>Flashcards Insights</h3><p>Review recent recall accuracy and the areas that need another pass.</p></div></div>
+            <div class="dashboard-section-heading"><div><p class="eyebrow" data-i18n="dashboard.recallPerformance">RECALL PERFORMANCE</p><h3 data-i18n="dashboard.flashcardsInsights">Flashcards Insights</h3><p data-i18n="dashboard.flashcardsDescription">Review recent recall accuracy and the areas that need another pass.</p></div></div>
             <div class="dashboard-filter-row" role="group" aria-label="Flashcards course filter"><span class="dashboard-filter-label">Course</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">简体中文</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="ms" aria-pressed="false">Bahasa Melayu</button>
             </div>
             <div class="dashboard-filter-row" role="group" aria-label="Flashcards date filter"><span class="dashboard-filter-label">Date</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="365" aria-pressed="false">365 days</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="all" aria-pressed="false">All time</button>
             </div>
-            <div class="profile-grid"><div class="stat-card"><strong id="dashboardFlashcardGames">—</strong><span>Games completed</span></div><div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span>Cards reviewed</span></div><div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span>Recall accuracy</span></div></div>
-            <div id="dashboardFlashcardTrend" class="dashboard-mini-chart" aria-live="polite"><p class="muted-note">Loading Flashcards performance…</p></div>
-            <div class="dashboard-flashcard-weak-card"><div class="dashboard-weak-memory-heading"><div><p class="eyebrow">PERSONALISED REVIEW</p><h4>Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review>Review Weak Memory</button></div></div>
-            <p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p>
+            <div class="profile-grid"><div class="stat-card"><strong id="dashboardFlashcardGames">—</strong><span data-i18n="dashboard.gamesCompleted">Games completed</span></div><div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span data-i18n="dashboard.cardsReviewed">Cards reviewed</span></div><div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span data-i18n="dashboard.recallAccuracy">Recall accuracy</span></div></div>
+            <div id="dashboardFlashcardTrend" class="dashboard-mini-chart" aria-live="polite"><p class="muted-note" data-i18n="dashboard.flashcardsLoading">Loading Flashcards performance…</p></div>
+            <div class="dashboard-flashcard-weak-card"><div class="dashboard-weak-memory-heading"><div><p class="eyebrow" data-i18n="dashboard.personalizedReview">PERSONALISED REVIEW</p><h4 data-i18n="dashboard.weakMemory">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review data-i18n="dashboard.reviewWeakMemory">Review Weak Memory</button></div></div>
+            <p id="dashboardFlashcardStatus" class="muted-note" data-i18n="dashboard.flashcardStatus">Statistics are based on your recent completed Flashcard games.</p>
           </section>
           <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection">
             <div class="dashboard-section-heading"><div><p class="eyebrow">TILE CHALLENGE PERFORMANCE</p><h3>EducationTile Insights</h3><p>Track successful rounds, accuracy and outcomes across your completed challenges.</p></div></div>
