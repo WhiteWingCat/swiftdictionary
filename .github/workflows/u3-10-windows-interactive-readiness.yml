@@ -1,0 +1,93 @@
+name: U3.10 Windows interactive Dictionary readiness
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - tests/performance/u3-10-windows-interactive-readiness.mjs
+      - index.html
+      - js/core/content-loader.js
+      - .github/workflows/u3-10-windows-interactive-readiness.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: u3-10-windows-interactive-readiness
+  cancel-in-progress: true
+jobs:
+  compare:
+    name: Chrome Stable and Edge UI-ready A/B
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out U3.10 branch
+        uses: actions/checkout@v4
+      - name: Check out current main baseline
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: baseline-main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned browser automation and browsers
+        shell: pwsh
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chrome msedge
+      - name: Start isolated main and branch servers
+        shell: pwsh
+        run: |
+          $branchRoot = $env:GITHUB_WORKSPACE
+          $mainRoot = Join-Path $env:GITHUB_WORKSPACE "baseline-main"
+          $branchServer = Start-Process -FilePath python -ArgumentList @("-m", "http.server", "4173", "--bind", "127.0.0.1", "--directory", $branchRoot) -PassThru -WindowStyle Hidden -WorkingDirectory $branchRoot
+          $mainServer = Start-Process -FilePath python -ArgumentList @("-m", "http.server", "4174", "--bind", "127.0.0.1", "--directory", $mainRoot) -PassThru -WindowStyle Hidden -WorkingDirectory $mainRoot
+          "SWIFT_BRANCH_SERVER_PID=$($branchServer.Id)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "SWIFT_MAIN_SERVER_PID=$($mainServer.Id)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          foreach ($url in @("http://127.0.0.1:4173/?swiftMock=1", "http://127.0.0.1:4174/?swiftMock=1")) {
+            $ready = $false
+            for ($attempt = 0; $attempt -lt 30; $attempt++) {
+              try {
+                $response = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 2
+                if ($response.StatusCode -eq 200) { $ready = $true; break }
+              } catch { Start-Sleep -Seconds 1 }
+            }
+            if (-not $ready) { throw "Local server did not become ready: $url" }
+          }
+      - name: Measure current main
+        shell: pwsh
+        env:
+          TARGET_URL: http://127.0.0.1:4174/?swiftMock=1
+          TARGET_LABEL: current-main-local-mock
+          NETWORK_LATENCY_MS: "50"
+          DOWNLOAD_MBPS: "10"
+          UPLOAD_MBPS: "5"
+          OUTPUT_PATH: u3-10-interactive-readiness-main.json
+        run: node tests/performance/u3-10-windows-interactive-readiness.mjs
+      - name: Measure U3.10 branch
+        shell: pwsh
+        env:
+          TARGET_URL: http://127.0.0.1:4173/?swiftMock=1
+          TARGET_LABEL: u3-10-local-mock
+          NETWORK_LATENCY_MS: "50"
+          DOWNLOAD_MBPS: "10"
+          UPLOAD_MBPS: "5"
+          OUTPUT_PATH: u3-10-interactive-readiness-branch.json
+        run: node tests/performance/u3-10-windows-interactive-readiness.mjs
+      - name: Stop isolated servers
+        if: always()
+        shell: pwsh
+        run: |
+          if ($env:SWIFT_BRANCH_SERVER_PID) { Stop-Process -Id ([int]$env:SWIFT_BRANCH_SERVER_PID) -Force -ErrorAction SilentlyContinue }
+          if ($env:SWIFT_MAIN_SERVER_PID) { Stop-Process -Id ([int]$env:SWIFT_MAIN_SERVER_PID) -Force -ErrorAction SilentlyContinue }
+      - name: Upload UI-ready measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-10-windows-interactive-readiness
+          path: |
+            u3-10-interactive-readiness-main.json
+            u3-10-interactive-readiness-branch.json
+          if-no-files-found: warn
+          retention-days: 30
