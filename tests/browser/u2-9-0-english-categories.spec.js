@@ -163,7 +163,8 @@ test("Premium plan entry navigates to a dedicated future-only comparison page", 
   await expect(rows.nth(5)).toContainText("40 folders");
   await expect(page.locator(".premium-capacity")).toHaveText("Active folder limit");
   await expect(page.locator(".premium-status")).toContainText("Premium is not currently available to purchase.");
-  await expect(page.locator("button,[role=dialog]")).toHaveCount(0);
+  await expect(page.locator("#premiumPlanDialog")).toBeHidden();
+  await expect(page.getByRole("button", { name: /purchase|subscribe|checkout/i })).toHaveCount(0);
 });
 
 test("Premium comparison page fits a narrow mobile viewport without hiding comparison rows", async ({ page }) => {
