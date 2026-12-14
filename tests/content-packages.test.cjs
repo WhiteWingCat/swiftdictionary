@@ -221,3 +221,31 @@ test("legacy single-record provenance remains compatible for non-Japanese transl
  const record=window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.zh.legacy-provenance","en","zh");
  assert.equal(record.provenance.sourceName,"Legacy shared translation provenance");
 });
+
+
+test("Japanese-connected example translations require target-specific provenance",()=>{
+ const exampleId="u3.10.en.ja.example-provenance";
+ const missing=packages.createPackage.bind(packages);
+ assert.throws(()=>missing({
+  languageCode:"en",contentVersion:"u3.10-example-provenance-missing",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.example-provenance-missing",word:"hello",
+   examples:[{sentence:"Hello.",translations:{ja:"こんにちは。"}}]
+  }]}}
+ }),/Japanese-connected example translations require target-specific provenance/);
+
+ const entryProvenance={
+  ja:{
+   sourceType:"owner-authored",sourceName:"Owner example translation",
+   license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+  }
+ };
+ packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-example-provenance-valid",
+  content:{dictionary:{entries:[{
+   id:exampleId,word:"hello",
+   translationProvenance:entryProvenance,
+   examples:[{sentence:"Hello.",translations:{ja:"こんにちは。"}}]
+  }]}}
+ });
+});
