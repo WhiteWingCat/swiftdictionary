@@ -49,5 +49,48 @@
       complete: Array.isArray(entries) && entries.length > 0 && translatedEntries === entries.length && totalSenses === translatedSenses
     });
   }
-  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY = Object.freeze({ apply });
+  const japaneseTranslationData=()=>window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  function applyJapanese(entries,languageCode){
+    const code=String(languageCode||"");
+    const records=japaneseTranslationData().languages?.[code]||{};
+    let translatedEntries=0,translatedSenses=0,totalSenses=0;
+    for(const entry of Array.isArray(entries)?entries:[]){
+      const key=String(entry.word||"").trim();
+      const record=records[key]||(code==="en"?records[key.toLowerCase()]:null);
+      const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+      totalSenses+=sourceSenses.length;
+      if(!record)continue;
+      if(record.headword){
+        entry.headwordJa=record.headword;
+        entry.headwordTranslations={...(entry.headwordTranslations||{}),ja:record.headword};
+      }
+      let entryTranslated=false;
+      for(let index=0;index<sourceSenses.length;index++){
+        const sourceSense=sourceSenses[index],translatedSense=record.senses?.[index];
+        if(!translatedSense?.definition)continue;
+        sourceSense.definitionJa=translatedSense.definition;
+        sourceSense.translations={...(sourceSense.translations||{}),ja:translatedSense.definition};
+        if(Array.isArray(translatedSense.examples))sourceSense.examplesJa=[...translatedSense.examples];
+        sourceSense.translationStatus={...(sourceSense.translationStatus||{}),ja:"machine_assisted_draft"};
+        sourceSense.translationProvenance={...(sourceSense.translationProvenance||{}),ja:translatedSense.provenance||japaneseTranslationData().provenance};
+        translatedSenses++;entryTranslated=true;
+      }
+      if(entryTranslated){
+        entry.definitionJa=sourceSenses[0]?.definitionJa||entry.definitionJa||"";
+        if(Array.isArray(sourceSenses[0]?.examplesJa))entry.examplesJa=[...sourceSenses[0].examplesJa];
+        entry.translationStatus={...(entry.translationStatus||{}),ja:"machine_assisted_draft"};
+        entry.translationProvenance={...(entry.translationProvenance||{}),ja:japaneseTranslationData().provenance||"Machine-assisted Japanese translation draft."};
+        translatedEntries++;
+      }
+    }
+    return Object.freeze({
+      languageCode:code,targetLanguageCode:"ja",
+      totalEntries:Array.isArray(entries)?entries.length:0,
+      translatedEntries,totalSenses,translatedSenses,
+      missingEntries:(Array.isArray(entries)?entries.length:0)-translatedEntries,
+      missingSenses:totalSenses-translatedSenses,
+      complete:Array.isArray(entries)&&entries.length>0&&translatedEntries===entries.length&&totalSenses===translatedSenses
+    });
+  }
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY = Object.freeze({ apply, applyJapanese });
 })();
