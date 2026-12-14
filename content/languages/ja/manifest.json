@@ -103,7 +103,7 @@
     "morphology": "explicit dictionary-form and inflection records to be designed",
     "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading"
   },
-  "provenancePolicy": "No Japanese corpus imported. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
+  "provenancePolicy": "No Japanese corpus imported. Each source entry and each en/zh/ms translation requires separate provenance. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
   "notes": [
     "Preparation metadata only. Japanese remains hidden and inactive throughout U3.10.",
     "No Japanese content files, vocabulary, lessons, questions or flashcards are included.",
