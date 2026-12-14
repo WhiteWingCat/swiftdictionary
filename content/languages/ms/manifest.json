@@ -139,12 +139,12 @@
     "AI-assisted content may be released after deterministic structure and accuracy screening; independent human linguistic review is post-release follow-up, not a development gate.",
     "Keep the live Malay package active; future content changes must pass deterministic QA and provenance checks before release, with human review handled after release.",
     "Malay Dictionary batch 01 is independently authored; DBP/PRPM/Kamus Dewan text has not been copied. Independent linguistic and rights review is post-release follow-up; there is no pre-release human-review gate.",
-    "Malay Dictionary batches 01–03 contain original-authored draft entries; all definitions, examples and support translations remain eligible for gradual human review after release; this does not block updates.",
-    "Malay Dictionary batch 04 adds 54 additional unique draft headwords; definitions, examples and support translations remain eligible for gradual post-release human review.",
-    "Malay Dictionary batch 05 adds 49 additional unique draft headwords; definitions, examples and support translations remain subject to human review.",
+    "Malay Dictionary batches 01–03 contain original-authored entries; all definitions, examples and support translations remain eligible for gradual human review after release; this does not block updates.",
+    "Malay Dictionary batch 04 adds 54 additional unique headwords; definitions, examples and support translations remain eligible for gradual post-release human review.",
+    "Malay Dictionary batch 05 adds 49 additional unique draft headwords; definitions, examples and support translations remain eligible for gradual post-release human review.",
     "Malay Dictionary batch 06 adds 110 additional unique draft headwords across family, education, food, qualities, grammar, home, public services and everyday actions; all content remains eligible for gradual post-release human review.",
     "Malay Dictionary batch 07 adds 110 additional unique draft headwords across agriculture, household tools and materials, clothing, public facilities, transport infrastructure, environmental care, personal qualities, communication and learning vocabulary; content remains eligible for post-release linguistic and translation review; provenance and rights checks remain required for future imported material.",
-    "Malay Dictionary batch 08 adds 204 new unique draft headwords, bringing the pre-U3.7 catalogue to 650 unique headwords and 672 contextual senses; U3.7 later expanded the live catalogue to 867 headwords. Definitions, examples and support translations remain eligible for post-release human review.",
+    "Malay Dictionary batch 08 adds 204 new unique headwords, bringing the pre-U3.7 catalogue to 650 unique headwords and 672 contextual senses; U3.7 later expanded the live catalogue to 867 headwords. Definitions, examples and support translations remain eligible for post-release human review.",
     "Malay Lessons expansion batch 05 adds nine original-authored draft lessons; Malay content and EN/ZH support remain eligible for gradual post-release review."
   ],
   "legalReview": {
