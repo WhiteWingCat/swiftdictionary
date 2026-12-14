@@ -26,15 +26,17 @@ function summarizeProfile(profile) {
     const url = frame.url || "(inline-or-native)";
     const functionName = frame.functionName || "(anonymous)";
     const lineNumber = Number.isInteger(frame.lineNumber) ? frame.lineNumber + 1 : null;
-    const key = [url,functionName,lineNumber].join("|");
-    const current = frames.get(key) || { url,functionName,lineNumber,sampledMicroseconds:0,sampleCount:0 };
+    const scriptId = String(frame.scriptId || "0");
+    const key = [scriptId,url,functionName,lineNumber].join("|");
+    const current = frames.get(key) || { scriptId,url,functionName,lineNumber,sampledMicroseconds:0,sampleCount:0 };
     current.sampledMicroseconds += delta;
     current.sampleCount += 1;
     frames.set(key,current);
-    const script = scripts.get(url) || { url,sampledMicroseconds:0,sampleCount:0 };
+    const scriptKey = [scriptId,url].join("|");
+    const script = scripts.get(scriptKey) || { scriptId,url,sampledMicroseconds:0,sampleCount:0 };
     script.sampledMicroseconds += delta;
     script.sampleCount += 1;
-    scripts.set(url,script);
+    scripts.set(scriptKey,script);
   }
 
   const sort = values => values
@@ -60,6 +62,10 @@ for (const config of browserConfigs) {
     });
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
+    const debug = await context.newCDPSession(page);
+    const parsedScripts = new Map();
+    debug.on("Debugger.scriptParsed", details => parsedScripts.set(String(details.scriptId),details));
+    await debug.send("Debugger.enable");
     await cdp.send("Profiler.enable");
     await cdp.send("Profiler.setSamplingInterval",{ interval:1000 });
     await cdp.send("Profiler.start");
@@ -80,6 +86,27 @@ for (const config of browserConfigs) {
     const readyAt = Date.now();
     const stopped = await cdp.send("Profiler.stop");
     const summary = summarizeProfile(stopped.profile);
+    const scriptSources = [];
+    for (const script of summary.topScripts.slice(0,20)) {
+      if (!script.scriptId || script.scriptId === "0") continue;
+      try {
+        const details = parsedScripts.get(String(script.scriptId)) || {};
+        const source = await debug.send("Debugger.getScriptSource",{ scriptId:String(script.scriptId) });
+        const sourceText = source.scriptSource || "";
+        scriptSources.push({
+          scriptId:String(script.scriptId),
+          url:details.url || script.url,
+          hash:details.hash || null,
+          startLine:details.startLine ?? null,
+          endLine:details.endLine ?? null,
+          sourceLength:sourceText.length,
+          lineCount:sourceText ? sourceText.split("\\n").length : 0,
+          sampledMilliseconds:script.sampledMilliseconds
+        });
+      } catch (error) {
+        scriptSources.push({ scriptId:String(script.scriptId),url:script.url,sourceError:String(error) });
+      }
+    }
     const browserMetrics = await page.evaluate(() => {
       const nav = performance.getEntriesByType("navigation")[0];
       const resources = performance.getEntriesByType("resource");
@@ -103,9 +130,11 @@ for (const config of browserConfigs) {
       measuredAt:new Date().toISOString(),
       elapsedToFullDictionaryMs:readyAt-startedAt,
       cpuProfile:summary,
+      scriptSources,
       browserMetrics,
       caveat:"CDP sampling adds overhead. This is a diagnostic profile, not a performance timing baseline. Anonymous public Production only; no account credentials or private data."
     });
+    await debug.detach();
     await cdp.detach();
     await context.close();
   } catch (error) {
