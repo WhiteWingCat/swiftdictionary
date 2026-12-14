@@ -26,7 +26,10 @@
       ],
       "contentVersion": "u3-ms-dict-0.8.0",
       "knownHeadwordCount": 867,
-      "knownSenseCount": 672,
+      "baselineKnownSenseCount": 672,
+      "senseCountStatus": "Recount required after the U3.7 headword expansion",
+      "sourceComposition": "650 prior headwords plus 217 U3.7 additions; 867 searchable headwords total",
+      "latestExpansion": "U3.7; 217 additional headwords across 113 word families",
       "initialBatch": "01–08",
       "editorialStatus": "AI-assisted content is live; independent human editorial review is post-release follow-up",
       "provenancePolicy": "item-level original-authored; source and rights provenance retained"
@@ -59,8 +62,8 @@
       "runtimeDiscoveryPool": "93 dictionary-derived items with IDs aligned to approved catalogue rotation_order 1–93",
       "contentVersion": "u3-ms-daily-0.4.0",
       "catalogueCounts": {
-        "dailyTopic": 60,
-        "dailyApplication": 60,
+        "dailyTopic": 120,
+        "dailyApplication": 120,
         "dailyDiscovery": 93,
         "dailyRevision": "adaptive"
       },
@@ -80,7 +83,7 @@
         "advanced": 48
       },
       "totalQuestionsPerSupportLanguage": 120,
-      "editorialStatus": "automated-check-passed; independent human review deferred",
+      "editorialStatus": "automated-check-passed; human linguistic review is post-release follow-up, not a release blocker",
       "translationStatus": "machine_assisted_draft",
       "releaseGate": "Production release is active. Deterministic structural and answer-key checks apply to future changes; independent human linguistic review is post-release follow-up, not a development gate.",
       "batch02": {
@@ -103,11 +106,10 @@
           "advanced": 16
         }
       },
-      "stagingRelease": {
+      "productionRelease": {
         "questionCountPerSupportLanguage": 120,
         "totalQuestions": 240,
-        "approvedInStaging": true,
-        "productionApproved": true,
+        "approvedInProduction": true,
         "humanReview": "post-release follow-up; not a release blocker"
       }
     },
@@ -146,18 +148,15 @@
     "Malay Lessons expansion batch 05 adds nine original-authored draft lessons; Malay content and EN/ZH support remain subject to staging review."
   ],
   "legalReview": {
-    "malaysiaPDPA": "required before public launch",
+    "malaysiaPDPA": "ongoing compliance review for the live service and future changes",
     "internationalPrivacy": "ongoing compliance review for the global audience",
     "crossBorderTransfers": "review production Tokyo and staging Singapore data flows"
   },
   "notes": [
-    "Malay is active in Production across its released learning features; this manifest records post-release content review and provenance follow-up, not an activation gate.",
-    "Phase 3 initial content pack contains 9 draft lessons and draft Daily Learning content; owner linguistic/translation review is scheduled during staging review.",
-    "Malay Lessons expansion batch 04 adds nine original-authored draft lessons (three per difficulty); all Malay content and EN/ZH support translations remain subject to staging review.",
-    "Malay Quiz draft batch 01 adds 12 independently authored questions per support-language pair (4 per difficulty); content remains draft and the Quiz capability stays disabled until the secure backend and approved inventory are complete.",
-    "Malay Quiz draft batch 03 adds 36 original questions per support-language pair (10 Beginner, 10 Intermediate, 16 Advanced), bringing each pair to 84 questions: 26 Beginner, 26 Intermediate and 32 Advanced. All remain draft; Quiz capability stays disabled until the preferred bank target and review gates are met.",
-    "Malay Quiz draft batch 04 adds 36 original questions per support-language pair (10 Beginner, 10 Intermediate, 16 Advanced), bringing each pair to the preferred inventory target of 36 Beginner, 36 Intermediate and 48 Advanced (120 total). All remain draft; Quiz capability stays disabled pending linguistic approval and staging acceptance.",
-    "Malay Quiz is active in Production with 240 approved questions (120 with English support and 120 with Simplified Chinese support). Deterministic structural, language-field, curriculum-link, unique-option and answer-key checks remain required for future changes; human linguistic review is post-release follow-up.",
-    "Malay Flashcards use the 650-entry Malay Dictionary as a source bank; each card includes existing English and Simplified Chinese support definitions. The feature is enabled in staging only."
-  ]
-}
+    "Malay is active in Production across Dictionary, Lessons, Daily Learning, Quiz and Flashcards.",
+    "U3.7 expanded the Malay Dictionary from 650 to 867 searchable headwords across 113 word families.",
+    "Production Daily Learning contains 120 active Malay Topics, 120 active Malay Applications and 93 Daily Discovery entries.",
+    "The Production Malay Quiz bank contains 240 approved questions: 120 with English support and 120 with Simplified Chinese support.",
+    "AI-assisted Malay content remains eligible for gradual independent human editorial review after release; this is not a development, merge or deployment gate.",
+    "Record authorship, source and licence for any future imported or adapted content; no third-party dictionary text should be copied without rights verification."
+  ]}
