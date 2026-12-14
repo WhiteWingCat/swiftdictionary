@@ -10,7 +10,7 @@ function loadLocalization() {
   let observerCallback = null;
   class Element {
     constructor(selector,text,attrs={}) {
-      this.selector=selector;this.textContent=text;this.attrs={...attrs};this.dataset={};
+      this.selector=selector;this.textContent=text;this.attrs={...attrs};this.dataset={};this.nodeType=1;
     }
     matches(selector) { return this.selector===selector; }
     querySelectorAll(selector) { return nodes.filter(node=>node.selector===selector); }
@@ -22,6 +22,7 @@ function loadLocalization() {
     documentElement:{lang:"en"},
     body:{},
     querySelectorAll(selector){return nodes.filter(node=>node.selector===selector);},
+    createTreeWalker(){return {nextNode(){return null;}}},
     addEventListener(){}
   };
   class MutationObserver {
