@@ -24,6 +24,7 @@ Each future entry requires:
 - Part-of-speech tags; verbs require a valid conjugation class (godan, ichidan, irregular, suru or kuru), and i-/na-adjectives require the matching class.
 - JLPT N5–N1 estimated band, confidence and rationale. The validator rejects unsupported bands and any claim that a band is an official classification.
 - Optional furigana segments whose surfaces concatenate exactly to the headword and whose readings concatenate to the full kana reading.
+- Explicit headword translations into English, Simplified Chinese and Malaysian Standard Malay, with separate per-target translation provenance. This translation provenance applies to headword, sense and example translations unless a field-specific override is introduced.
 - At least one sense with non-placeholder English, Simplified Chinese and Malaysian Standard Malay translations.
 - Optional examples and inflected forms, with NFC text, kana readings and complete support-language translations for examples.
 - Provenance source type, source name, licence and licence status. Third-party material requires verified rights, URL and attribution; model-assisted material requires verified rights plus model name/version and generation timestamp.
