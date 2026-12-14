@@ -14,7 +14,14 @@
       points:["基本的な平叙文は、主語＋動詞＋目的語の語順になることがよくあります。","主語は、文が誰または何について述べているかを示します。","there is は単数名詞または不可算名詞と使い、there are は複数名詞と使います。","you を使う疑問文では Do you…?、he を使う疑問文では Does he…? とします。does の後の主要動詞は原形にします。","説明を表す形容詞は、a red bag のように通常名詞の前に置きます。"],
       examples:["Maya reads a book every evening.","The small dog follows its owner.","There is a book on the table.","There are three chairs in the room.","Do you like music? Does he work here?","She has a red bag."],
       breakdown:{title:"文の各要素を確認する",intro:"次のラベルは、例文の各部分がどのような役割を果たすかを示しています。",sentence:[{text:"Maya",role:"subject"},{text:"reads",role:"verb"},{text:"a book every evening.",role:"object"}],parts:[{text:"Maya",label:"主語 · 動作をする人"},{text:"reads",label:"動詞 · 動作"},{text:"a book",label:"目的語 · 読まれるもの"}]},
-      mistakes:["誤：Reads Maya a book. 正：Maya reads a book."]
+      mistakes:["誤：Reads Maya a book. 正：Maya reads a book."],
+      practices:[
+        {q:"基本的な平叙文の一般的な語順を選びましょう。",options:["Verb + subject + object","Subject + verb + object","Object + subject + verb"],answer:1},
+        {q:"「The young artist painted a mural.」の主語はどの部分ですか？",options:["The young artist","painted","a mural"],answer:0},
+        {q:"主語・動詞・目的語の一般的な語順になっている文を選びましょう。",options:["The children planted flowers.","Planted the children flowers.","Flowers the children planted."],answer:0},
+        {q:"正しい文を選びましょう。",options:["There is three chairs.","There are three chairs.","There be three chairs."],answer:1},
+        {q:"正しい疑問文を選びましょう。",options:["Does he works here?","Does he work here?","Do he work here?"],answer:1}
+      ]
     },
     "b-present": {
       topic:"動詞の時制",
@@ -24,7 +31,14 @@
       points:["I・you・we・they には動詞の原形を使います。","he・she・it には動詞の末尾に -s または -es を付けます。","否定文：They do not like coffee; he does not work here.","疑問文：Do you like music? Does she walk to work?","usually は通常、一般動詞の前に置きます：She usually drinks tea in the evening."],
       examples:["I walk to work every day.","She walks to work every day.","They do not like coffee.","Does your brother go to school by bus?","She usually drinks tea in the evening.","The shop opens at nine every morning."],
       breakdown:{title:"現在形の文の構造",intro:"頻度を表す副詞は通常、主要動詞の前に置きます。主語・動詞・目的語は文の中心的な構造を保ちます。",sentence:[{text:"She",role:"subject"},{text:"usually",role:"adverbial"},{text:"drinks",role:"verb"},{text:"tea",role:"object"},{text:"in the evening.",role:"adverbial"}],parts:[{text:"She",label:"主語 · 動作をする人"},{text:"usually",label:"副詞 · 頻度"},{text:"drinks",label:"動詞 · 動作"},{text:"tea",label:"目的語 · 飲むもの"},{text:"in the evening",label:"時を表す句"}]},
-      mistakes:["誤：He work here. 正：He works here.","誤：She usually drinks tea usually in the evening. 正：She usually drinks tea in the evening.","does の後は動詞の原形を使います：Does he work?（Does he works? ではありません）"]
+      mistakes:["誤：He work here. 正：He works here.","誤：She usually drinks tea usually in the evening. 正：She usually drinks tea in the evening.","does の後は動詞の原形を使います：Does he work?（Does he works? ではありません）"],
+      practices:[
+        {q:"正しい文を選びましょう。",options:["She play tennis on Sundays.","She plays tennis on Sundays.","She playing tennis on Sundays."],answer:1},
+        {q:"My brother ___ to work by train every day.",options:["travel","travels","is travel"],answer:1},
+        {q:"一般的な事実を表す文はどれですか？",options:["Water boiled at 100°C at sea level.","Water boils at 100°C at sea level.","Water is boil at 100°C at sea level."],answer:1},
+        {q:"正しい否定文を選びましょう。",options:["They doesn't like coffee.","They don't like coffee.","They not like coffee."],answer:1},
+        {q:"usually の自然な位置を選びましょう。",options:["She drinks usually tea.","She usually drinks tea.","Usually she drinks usually tea."],answer:1}
+      ]
     },
     "b-articles": {
       topic:"名詞と冠詞",
