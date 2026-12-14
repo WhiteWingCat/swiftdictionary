@@ -187,3 +187,14 @@ Main-thread trace [#49257537579](https://github.com/WhiteWingCat/swiftdictionary
 - The trace summary currently does not retain enough layout-root/invalidation metadata to explain why the Chrome layout is so expensive. The next diagnostic should capture layout event arguments and style/layout invalidation tracking, then repeat before selecting a code/CSS fix.
 
 Trace timings include instrumentation overhead and are diagnostic only; they are not comparable to the untraced Production baseline or the owner's physical Windows PC.
+
+
+## Browser-channel methodology correction — 2026-12-14
+
+A final audit of the measurement harness found that its original `Chrome` entry used Playwright's bundled Chromium (`chromium.launch()` with no channel), not branded Google Chrome Stable. The earlier reports therefore compared **Playwright Chromium** with installed Microsoft Edge, despite labelling the first browser Chrome.
+
+Consequences:
+- The initial Production baseline, local main-vs-U3.10 A/B comparison, CPU profiles and main-thread traces are valid observations for the exact Playwright Chromium build used, but they are **not Google Chrome Stable measurements**.
+- In particular, the 1.62-second Chromium layout event versus Edge's ~72 ms event cannot be treated as a Chrome-vs-Edge difference or used to justify an application CSS change. The trace showed 162 dirty/total layout objects and a document-root layout; the recorded invalidations were mostly initial DOM insertion. No specific costly selector or layout root has been established.
+- Updated all three measurement scripts to launch branded Google Chrome Stable via Playwright `channel: "chrome"`, while retaining installed Edge via `channel: "msedge"`. Updated the A/B, Production baseline, CPU-profile and trace workflows to install branded `chrome` and `msedge`.
+- Fresh branded Chrome Stable + Edge measurements are now required before drawing cross-browser performance conclusions or selecting another performance fix. The earlier ordered asset-loading improvement remains functionally tested, but its timing comparison must also be repeated with the correct browser channel.
