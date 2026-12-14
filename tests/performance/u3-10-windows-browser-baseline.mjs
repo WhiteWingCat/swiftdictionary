@@ -42,8 +42,8 @@ for (const config of browsers) {
       return page.evaluate(({ label, navigationStart, browserName }) => {
         const nav = performance.getEntriesByType("navigation")[0];
         const resources = performance.getEntriesByType("resource");
-        const js = resources.filter(item => /\.js(?:\\?|$)/i.test(item.name));
-        const css = resources.filter(item => /\.css(?:\\?|$)/i.test(item.name));
+        const js = resources.filter(item => /\.js(?:\?|$)/i.test(item.name));
+        const css = resources.filter(item => /\.css(?:\?|$)/i.test(item.name));
         return {
           browser: browserName,
           mode: "normal-browser",
