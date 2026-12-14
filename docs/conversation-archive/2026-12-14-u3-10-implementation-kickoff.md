@@ -66,7 +66,7 @@ The existing U3.2 Lighthouse workflows are pinned to an obsolete performance bra
 
 It is designed to collect one cold navigation, three warm reloads and a first Dictionary search interaction in Chrome and Microsoft Edge on a Windows GitHub runner. It records navigation timing, request/resource counts, transfer and decoded bytes, JavaScript/CSS bytes, CLS, long tasks, DOM element count and Chromium heap where available. It uses no account credentials or saved browser state.
 
-The first Actions run, [#49243921358](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49243921358), was **cancelled during checkout** when the workflow was superseded by an immediate follow-up commit. The later commits did not return a new run in the available run lookup. Therefore **no performance measurements have been collected yet**. Do not infer baseline values or performance gains from this harness existing.
+The first Actions run, [#49243921358](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49243921358), was **cancelled during checkout** when the workflow was superseded by an immediate follow-up commit. The follow-up commits corrected the browser identity, asset-matching expressions and workflow YAML comment formatting. The latest branch head is `30ed2f5f4475e21842a182bf4aa20c2ec58744ab`. No new run was returned by the available run lookup. Therefore **no performance measurements have been collected yet**. Do not infer baseline values or performance gains from this harness existing.
 
 The workflow currently measures normal browser mode only. A real installed-PWA baseline must be measured separately; an app-window launch or browser emulation must not be mislabeled as an installed PWA.
 
