@@ -42,7 +42,7 @@ Successful checks on the final PR head `cc978e0bb7a46751103000bacab3a4a0f6b3057c
 - Chinese dictionary/Lessons UI and PostgreSQL allowance regression: [run #49234743861](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49234743861) — passed.
 - U3.6 English Dictionary, Lessons and Daily Learning validation: [run #49234743787](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49234743787) — passed.
 
-An unrelated Quiz database-foundation workflow also ran on the PR. Its frontend validator failed on the existing `index.html` inline-stylesheet-boundary assertion; this change did not modify `index.html` or Quiz. The Daily Learning, Chinese Lessons and U3.6 validation jobs passed. The separate local Supabase Auth/RPC job was still running at the time of this record.
+An unrelated Quiz database-foundation workflow also ran on the PR. Its frontend validator failed on the existing `index.html` inline-stylesheet-boundary assertion; this change did not modify `index.html` or Quiz. The Daily Learning, Chinese Lessons and U3.6 validation jobs passed. The separate local Supabase Auth/RPC workflow later completed with an unrelated stale release-acknowledgement assertion expecting `release:3.6.0` after the live code had moved to `release:3.9.0`. A separate U2.9.0 English dictionary QA workflow also failed two existing Premium browser assertions (unexpected dialog/button count); 30 other tests in that job passed. These broad legacy failures did not touch the Daily Learning pool paths. The focused language-pool, Chinese Lessons and U3.6 English Daily Learning checks on the final PR head all passed.
 
 ## Merge and deployment
 
