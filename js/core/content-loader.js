@@ -144,45 +144,84 @@
     await Promise.all((sources || []).map(src => loadScript(src)));
   }
 
-  function translationAssets(code, feature, translationCode) {
-    if (translationCode !== "ms" || code === "ms") return [];
-    if (feature === "dictionary") {
-      const sources = [
-        "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2",
+  const translationAssetsByPair = Object.freeze({
+    "en|ms": Object.freeze({
+      dictionary: Object.freeze([
+        "data/languages/malay-dictionary-translations-en.js?v=3.2.0-p2",
+        "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2",
+        "data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2",
+        "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3",
+        "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4",
+        "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5",
+        "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7",
+        "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9",
+        "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10",
+        "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11",
+        "data/languages/english-u3-6-malay-translations-15.js?v=3.6.0-p12",
+        "data/languages/english-u3-6-malay-translations-16.js?v=3.6.0-p13",
+        "data/languages/english-u3-6-malay-translations-17.js?v=3.6.0-p14"
+      ]),
+      dailyLearning: Object.freeze([
+        "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
+        "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms5"
+      ]),
+      lessons: Object.freeze([
+        "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+        "data/languages/english-lessons-ms-legacy-detail.js?v=3.6.0-ms-legacy1",
+        "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
+        "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
+        "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
+        "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
+        "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
+        "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
+        "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
+        "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      quiz: Object.freeze([
+        "data/languages/malay-learning-support-quiz.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      flashcards: Object.freeze([
+        "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p2",
+        "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ])
+    }),
+    "zh|ms": Object.freeze({
+      dictionary: Object.freeze([
+        "data/languages/malay-dictionary-translations-zh.js?v=3.2.0-p2",
         "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
-      ];
-      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5", "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7", "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9", "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10", "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11", "data/languages/english-u3-6-malay-translations-15.js?v=3.6.0-p12", "data/languages/english-u3-6-malay-translations-16.js?v=3.6.0-p13", "data/languages/english-u3-6-malay-translations-17.js?v=3.6.0-p14");
-      return sources;
-    }
-    if (feature === "dailyLearning" && code === "en") return [
-      "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
-      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms5"
-    ];
-    if (feature === "lessons") return [
-      "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
-      "data/languages/english-lessons-ms-legacy-detail.js?v=3.6.0-ms-legacy1",
-      "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
-      "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
-      "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
-      "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
-      "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
-      "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
-      "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
-      "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
-    ];
-    if (feature === "quiz") return [
-      "data/languages/malay-learning-support-quiz.js?v=3.2.0-p2",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
-    ];
-    if (feature === "flashcards") return [
-      "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p2",
-      "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
-    ];
-    return [];
-  }
+      ]),
+      lessons: Object.freeze([
+        "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+        "data/languages/english-lessons-ms-legacy-detail.js?v=3.6.0-ms-legacy1",
+        "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
+        "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
+        "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
+        "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
+        "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
+        "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
+        "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
+        "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      quiz: Object.freeze([
+        "data/languages/malay-learning-support-quiz.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      flashcards: Object.freeze([
+        "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p2",
+        "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ])
+    })
+  });
 
+  function translationAssets(code, feature, translationCode) {
+    const pair = translationAssetsByPair[code + "|" + translationCode];
+    return pair?.[feature] ? [...pair[feature]] : [];
+  }
   function dictionaryEntries(code) {
     if (code === "en") {
       return [
