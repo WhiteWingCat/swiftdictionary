@@ -1,3 +1,7 @@
+## 2026-12-14
+
+- [U3.9 Daily Learning language-pool follow-up](2026-12-14-u3-9-daily-learning-pool-follow-up.md) — diagnoses incomplete Chinese/Malay Discovery package snapshots, records the runtime resolver and Malay dictionary-backed pool rebuild, cache bust, exact-head regression results, PR #56 merge and Production deployment checkpoint.
+
 ## 2026-12-13
 
 - [U3.9 PWA engineering pass](2026-12-13-u3-9-engineering-pass.md) — records the update-race correction, cache revision, baseline response headers, fail-closed Production build test, exact-head 4/4 CI and isolated Staging artifact verification, owner-reported Windows installation/sign-in results, source-level performance review and remaining real-browser/release gates.
