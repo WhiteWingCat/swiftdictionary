@@ -1,0 +1,61 @@
+name: U3.10 Windows CPU profile diagnostic
+
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - tests/performance/u3-10-windows-cpu-profile.mjs
+      - .github/workflows/u3-10-windows-cpu-profile.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-10-windows-cpu-profile
+  cancel-in-progress: true
+
+jobs:
+  profile:
+    name: Anonymous Production Chrome and Edge CPU profile
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out U3.10 instrumentation
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pinned browser automation
+        shell: pwsh
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium msedge
+
+      - name: Record Windows and browser versions
+        shell: pwsh
+        run: |
+          node --version
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          npx playwright --version
+
+      - name: Profile anonymous Production startup
+        shell: pwsh
+        env:
+          TARGET_URL: https://swiftdictionary.pages.dev/
+          OUTPUT_PATH: u3-10-windows-cpu-profile.json
+        run: |
+          node tests/performance/u3-10-windows-cpu-profile.mjs
+
+      - name: Upload raw CPU profile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-10-windows-cpu-profile
+          path: u3-10-windows-cpu-profile.json
+          if-no-files-found: warn
+          retention-days: 30
