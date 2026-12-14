@@ -2,6 +2,71 @@
    Shared shell state and helpers (quizPageState, quizHomeRequestId, quizCourseSwitchRequestId, quizEl, quizT) remain classic-script globals. */
 // Update 2.4.0 Quiz frontend. All question data and answer keys are served
     // by authenticated RPCs; the browser never queries the private Quiz tables.
+    const japaneseQuizUi = Object.freeze({
+      "Knowledge check":"理解度チェック","IN PROGRESS":"進行中","Quiz":"クイズ",
+      "Test your understanding with mixed-topic questions. There is no timer and no pass or fail.":"さまざまなトピックの問題で理解度を確認しましょう。制限時間や合否判定はありません。",
+      "Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended. There is no timer.":"さまざまなトピックの問題で中国語を練習しましょう。中国語キーボードの使用をおすすめします。制限時間はありません。",
+      "Quiz is unavailable for this learning language":"この学習コースではクイズを利用できません",
+      "Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.":"選択した学習コースのクイズは、このバージョンではまだ利用できません。翻訳言語の設定は別に保存され、そのまま維持されます。",
+      "Sign in to take a Quiz":"サインインしてクイズを始めましょう",
+      "Your sessions and progress are saved to your account so you can continue later.":"セッションと進捗はアカウントに保存され、後から続けることができます。",
+      "Sign in":"サインイン","Quiz introduction and FAQs":"クイズの紹介とよくある質問","Introduction and FAQs":"紹介とよくある質問",
+      "SESSION IN PROGRESS":"セッション進行中","Continue your Quiz":"クイズを再開",
+      "Pick up where you left off. Your saved answers are ready.":"前回中断したところから再開できます。保存済みの回答を利用できます。",
+      "Continue Quiz":"クイズを続ける","Choose a difficulty":"難易度を選択",
+      "Each session contains a fixed set of mixed-topic questions.":"各セッションには、複数のトピックから選ばれた固定数の問題が含まれます。",
+      "Daily Quiz allowance":"1日のクイズ利用回数","← Quiz overview":"← クイズ一覧",
+      "Previous":"前へ","Next":"次へ",
+      "Your answers are saved as you go. You can change them until you submit.":"回答は入力中に保存されます。提出するまでは変更できます。",
+      "Abandon Quiz":"クイズを中断","← Back to Quiz":"← クイズに戻る",
+      "Quiz history":"クイズ履歴","Your completed sessions and scores.":"完了したセッションとスコアを確認できます。",
+      "Allowance resets at midnight in your configured timezone.":"利用回数は設定したタイムゾーンの午前0時にリセットされます。",
+      "Beginner":"初級","Intermediate":"中級","Advanced":"上級",
+      "SELECTED CHALLENGE":"選択中の難易度","Your Quiz history starts here":"ここからクイズ履歴が始まります",
+      "Complete your first session to see your scores and review your answers.":"最初のセッションを完了すると、スコアを確認して回答を復習できます。",
+      "Completed":"完了","questions":"問","Quiz history pages":"クイズ履歴のページ",
+      "Previous page":"前のページ","Next page":"次のページ",
+      "Your Quiz history is empty.":"クイズ履歴はまだありません。",
+      "Sign in to access your account's Quiz sessions.":"サインインすると、アカウントに保存されたクイズセッションを利用できます。",
+      "Loading Quiz availability…":"クイズの利用状況を確認しています…",
+      "Your account changed while the Quiz was loading. Please try again.":"クイズの読み込み中にアカウントが切り替わりました。もう一度お試しください。",
+      "Mixed-topic question":"複数トピックの問題","Answer options":"解答の選択肢",
+      "Question and typed answer":"問題と入力した回答","Question and answer options":"問題と解答の選択肢",
+      "Submit Quiz":"クイズを提出","Answer all questions to submit":"すべての問題に回答してから提出してください",
+      "A response is saved, but its text is not restored. Re-enter an answer only if you want to replace it.":"回答は保存されていますが、入力した文章は復元されません。変更する場合のみ、回答を再入力してください。",
+      "Your response is saved only after you select Save answer. Correctness stays hidden until final submission.":"「回答を保存」を選択した後に回答が保存されます。正誤は最終提出まで表示されません。",
+      "Type the complete Chinese sentence":"中国語の文をすべて入力してください",
+      "Type the complete Malay sentence":"マレー語の文をすべて入力してください",
+      "Type the complete English sentence":"英語の文をすべて入力してください",
+      "Your answer":"あなたの回答","QUESTION":"問題",
+      "Question and answer":"問題と回答","Answer has been saved. You can type again to change the answer.":"回答を保存しました。入力し直して変更できます。",
+      "The confirmation dialog could not be loaded. Please reopen Quiz and try again.":"確認ダイアログを読み込めませんでした。クイズを開き直して、もう一度お試しください。",
+      "Ready to begin?":"開始しますか？","Start Quiz":"クイズを開始","Not now":"今はやめておく",
+      "Your account changed while the Quiz was waiting for confirmation. Please try again.":"確認を待っている間にアカウントが切り替わりました。もう一度お試しください。",
+      "Preparing your Quiz…":"クイズを準備しています…","Your daily Quiz allowance is exhausted.":"本日のクイズ利用回数を使い切りました。",
+      "Submit this Quiz and finish your attempt? You can review your answers afterwards, but you cannot change them.":"クイズを提出して終了しますか？提出後に回答を確認できますが、変更はできません。",
+      "Submit your Quiz?":"クイズを提出しますか？","Keep answering":"回答を続ける",
+      "Loading answer review…":"回答の復習を読み込んでいます…","Quiz review":"クイズの復習",
+      "Abandon this unfinished Quiz? Your answers will not be scored. The questions will remain unavailable for reuse today.":"未完了のクイズを中断しますか？回答は採点されず、これらの問題は本日再利用できません。",
+      "Leave this Quiz?":"クイズを終了しますか？","Keep Quiz":"クイズを続ける",
+      "This Quiz is showing its learning-language text, which is already included in this session.":"このクイズでは、セッションに含まれている学習言語の文章を表示しています。",
+      "This Quiz is using your selected translation, which is included in this session.":"このクイズでは、セッションに含まれている選択中の翻訳を使用しています。",
+      "English":"英語","Simplified Chinese":"簡体字中国語","Malay":"マレー語","Japanese":"日本語"
+    });
+    function japaneseQuizText(value) {
+      const source=String(value??"");
+      if(japaneseQuizUi[source])return japaneseQuizUi[source];
+      let match=source.match(/^Question (\\d+) of (\\d+)$/);
+      if(match)return "全"+match[2]+"問中"+match[1]+"問目";
+      match=source.match(/^(\\d+) answered$/);
+      if(match)return match[1]+"問回答済み";
+      match=source.match(/^(\\d+) of (\\d+) remaining$/);
+      if(match)return "残り"+match[1]+" / "+match[2];
+      match=source.match(/^Plan: (.+)$/);
+      if(match)return "プラン："+match[1];
+      return "";
+    }
+    window.SWIFT_JAPANESE_QUIZ_UI=Object.freeze({ ...japaneseQuizUi, translate:japaneseQuizText });
     const quizDifficultyLabels = {beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"};
     const quizMalaySupport=()=>window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.quiz||{};
     function quizMalayQuestion(q,learningCode){
@@ -22,7 +87,7 @@
     }
     function quizMalayOption(q,option,learningCode){const row=quizMalayQuestion(q,learningCode)?.options?.[option?.id];return q?.question_type==="chinese_translation"?(row?.translation||""):(row?.learning||"");}
     function quizEscape(value){return escapeHTML(value == null ? "" : String(value));}
-    function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}
+    function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms" || code === "ja";}
     function quizEffectiveTranslationCode(snapshot){
       const learningCode=snapshot?.learning_language_code||"en";
       const savedTranslation=snapshot?.translation_language_code||"en";
@@ -52,7 +117,7 @@
       notice.hidden=false;
     }
 
-    function quizTypingT(en,zh,ms){return translationLanguage==="zh"?zh:(translationLanguage==="ms"||course==="ms"?ms:en);}
+    function quizTypingT(en,zh,ms){return translationLanguage==="ja"?(japaneseQuizText(en)||en):translationLanguage==="zh"?zh:(translationLanguage==="ms"||course==="ms"?ms:en);}
     function quizApplyPageTranslation(){
       const page=quizEl("quizPage");if(!page)return;
       const set=(selector,en,zh)=>{const node=page.querySelector(selector);if(node)node.textContent=quizT(en,zh);};
