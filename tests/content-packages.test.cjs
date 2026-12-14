@@ -128,3 +128,36 @@ test("Japanese legacy headwords receive collision-safe Unicode IDs and directed 
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.senses[0].id,"ja","ms").content.definition,"Makan.");
  assert.equal(window.SWIFT_LANGUAGE_REGISTRY.get("ja").status,"inactive");
 });
+
+
+test("English Chinese and Malay packages register their directed Japanese headword and sense translations",()=>{
+ const provenance={
+  sourceType:"model-assisted",sourceName:"Japanese translation fixture",
+  modelName:"GPT",modelVersion:"test",generatedAt:"2026-12-14",
+  license:"verified-output",licenseStatus:"verified"
+ };
+ for(const sourceLanguageCode of ["en","zh","ms"]){
+  const p=packages.createPackage({
+   languageCode:sourceLanguageCode,contentVersion:"u3.10-directed-ja-fixture",
+   content:{dictionary:{entries:[{
+    id:"u3.10."+sourceLanguageCode+".ja.headword",
+    word:sourceLanguageCode==="zh"?"吃":sourceLanguageCode==="ms"?"makan":"eat",
+    headwordTranslations:{ja:"食べる"},
+    translationProvenance:{ja:provenance},
+    senses:[{
+     id:"u3.10."+sourceLanguageCode+".ja.sense",
+     definition:"Source-language meaning.",
+     translations:{ja:"食べる"},
+     translationProvenance:{ja:provenance}
+    }]
+   }]}}
+  });
+  const entry=p.dictionary.entries[0];
+  const headword=window.SWIFT_TRANSLATION_REGISTRY.get(entry.id,sourceLanguageCode,"ja");
+  const sense=window.SWIFT_TRANSLATION_REGISTRY.get(entry.senses[0].id,sourceLanguageCode,"ja");
+  assert.equal(headword.content.headword,"食べる",sourceLanguageCode+" headword translation");
+  assert.equal(sense.content.definition,"食べる",sourceLanguageCode+" sense translation");
+  assert.equal(headword.provenance.modelName,"GPT",sourceLanguageCode+" target-specific headword provenance");
+  assert.equal(sense.provenance.modelVersion,"test",sourceLanguageCode+" target-specific sense provenance");
+ }
+});
