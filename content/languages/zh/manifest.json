@@ -66,8 +66,12 @@
       "productionApprovedCount": 145,
       "provenanceReconciliationRequired": true,
       "malaySupportTranslations": {
-        "status": "not-yet-available",
-        "note": "Chinese-to-Malay question pack is pending; Quiz UI blocks unsupported combinations."
+        "file": "data/languages/malay-learning-support-quiz.js",
+        "status": "available-for-live-community-review",
+        "translationRecordCount": 208,
+        "ownerApprovalStatus": "approved_for_live_community_review",
+        "humanReview": "post-release follow-up; not a release blocker",
+        "note": "Chinese-course Quiz includes machine-assisted Malay support records. These are not represented as human-certified; review remains post-release."
       }
     },
     "flashcards": {
