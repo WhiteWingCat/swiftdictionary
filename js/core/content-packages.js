@@ -69,44 +69,61 @@
       ? registered.map(language => language.code)
       : ["en","zh","ms"];
   }
+  function targetTranslationProvenance(value, targetLanguageCode) {
+    if (value && typeof value === "object" && !Array.isArray(value)) return value[targetLanguageCode] || null;
+    return value || null;
+  }
   function registerDictionaryTranslations(entries, sourceLanguageCode) {
     const registry = window.SWIFT_TRANSLATION_REGISTRY;
     if (!registry) return [];
-    const output = [];
+    const plans = [];
     for (const entry of entries) {
       for (const targetLanguageCode of translationTargetCodes()) {
         if (targetLanguageCode === sourceLanguageCode) continue;
         const translatedHeadword = entry.headwordTranslations?.[targetLanguageCode];
-        if (!translatedHeadword) continue;
-        const existing = registry.get(entry.id,sourceLanguageCode,targetLanguageCode);
-        if (existing) { output.push(existing); continue; }
-        output.push(registry.register({
-          contentId:entry.id, sourceLanguageCode, targetLanguageCode,
-          sourceRevision:1, translationRevision:1,
-          status:entry.headwordTranslationStatus?.[targetLanguageCode] || (typeof entry.headwordTranslationStatus === "string" ? entry.headwordTranslationStatus : null) || (targetLanguageCode==="ms" ? "machine_assisted_draft" : "draft"),
-          provenance:entry.translationProvenance?.[targetLanguageCode] || entry.translationProvenance || entry.provenance?.authoringNote || "Dictionary headword translation source record",
-          reviewerId:null,
-          content:{headword:translatedHeadword}
-        }));
-      }
-      for (const sense of entry.senses || []) {
-        for (const targetLanguageCode of translationTargetCodes()) {
-          if (targetLanguageCode === sourceLanguageCode) continue;
+        if (translatedHeadword) {
+          const provenance = targetTranslationProvenance(entry.translationProvenance,targetLanguageCode);
+          if ((sourceLanguageCode === "ja" || targetLanguageCode === "ja") && (!provenance || typeof provenance !== "object" || Array.isArray(provenance))) {
+            throw new TypeError("Japanese-connected headword translations require target-specific provenance for " + sourceLanguageCode + "→" + targetLanguageCode + ".");
+          }
+          plans.push({
+            contentId:entry.id, targetLanguageCode,
+            status:entry.headwordTranslationStatus?.[targetLanguageCode] || (typeof entry.headwordTranslationStatus === "string" ? entry.headwordTranslationStatus : null) || (targetLanguageCode==="ms" ? "machine_assisted_draft" : "draft"),
+            provenance:provenance || entry.provenance?.authoringNote || "Dictionary headword translation source record",
+            content:{headword:translatedHeadword}
+          });
+        }
+        for (const sense of entry.senses || []) {
           const translatedText = sense.translations?.[targetLanguageCode];
           if (!translatedText) continue;
-          const contentId = sense.id;
-          const existing = registry.get(contentId, sourceLanguageCode, targetLanguageCode);
-          if (existing) { output.push(existing); continue; }
-          output.push(registry.register({
-            contentId, sourceLanguageCode, targetLanguageCode,
-            sourceRevision:1, translationRevision:1,
+          const senseProvenance = targetTranslationProvenance(sense.translationProvenance,targetLanguageCode);
+          const entryProvenance = targetTranslationProvenance(entry.translationProvenance,targetLanguageCode);
+          const provenance = sourceLanguageCode === "ja"
+            ? (senseProvenance || entryProvenance)
+            : targetLanguageCode === "ja"
+              ? senseProvenance
+              : (senseProvenance || entryProvenance);
+          if ((sourceLanguageCode === "ja" || targetLanguageCode === "ja") && (!provenance || typeof provenance !== "object" || Array.isArray(provenance))) {
+            throw new TypeError("Japanese-connected sense translations require target-specific provenance for " + sourceLanguageCode + "→" + targetLanguageCode + ".");
+          }
+          plans.push({
+            contentId:sense.id, targetLanguageCode,
             status:sense.translationStatus?.[targetLanguageCode] || entry.translationStatus?.[targetLanguageCode] || (targetLanguageCode==="ms" ? "machine_assisted_draft" : "draft"),
-            provenance:sense.translationProvenance?.[targetLanguageCode] || entry.translationProvenance?.[targetLanguageCode] || entry.translationProvenance || entry.provenance?.authoringNote || "Dictionary translation source record",
-            reviewerId:null,
-            content:{ definition:translatedText }
-          }));
+            provenance:provenance || entry.provenance?.authoringNote || "Dictionary translation source record",
+            content:{definition:translatedText}
+          });
         }
       }
+    }
+    const output = [];
+    for (const plan of plans) {
+      const existing = registry.get(plan.contentId,sourceLanguageCode,plan.targetLanguageCode);
+      if (existing) { output.push(existing); continue; }
+      output.push(registry.register({
+        contentId:plan.contentId, sourceLanguageCode, targetLanguageCode:plan.targetLanguageCode,
+        sourceRevision:1, translationRevision:1, status:plan.status,
+        provenance:plan.provenance, reviewerId:null, content:plan.content
+      }));
     }
     return output;
   }
