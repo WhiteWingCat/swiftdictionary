@@ -31,7 +31,7 @@ Official references:
 - Preserve display/source text in NFC. NFKC compatibility folding is search-only; never overwrite source text with folded text.
 - Store kana readings explicitly. Romaji is optional support metadata, not a replacement for kana.
 - Record conjugation class for verbs and adjectives; do not infer full morphology from word segmentation.
-- The current `Intl.Segmenter("ja-JP", { granularity: "word" })` adapter provides word segmentation only. It does not provide POS tagging, lemmatization, conjugation analysis, furigana alignment or authoritative readings.
+- The current `Intl.Segmenter("ja-JP", { granularity: "word" })` adapter provides word segmentation only. It does not provide POS tagging, lemmatization, conjugation analysis or authoritative readings. Furigana must be supplied as explicit segments; the validator checks surface/readings alignment but does not generate it.
 - Keep all six directed pairs explicit: ja→en, en→ja, ja→zh, zh→ja, ja→ms and ms→ja. Coverage in one direction never implies coverage in the reverse direction.
 
 ## QA and review
