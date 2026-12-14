@@ -140,3 +140,17 @@ Windows Production run [#49253802396](https://github.com/WhiteWingCat/swiftdicti
 - The single cold sample per browser shows substantial browser/runner variance. These figures are a reproducible baseline snapshot, not an estimate of the owner's physical PC performance.
 
 The Production baseline is separate from the local main-vs-U3.10 A/B. Production remains on main and has not received the U3.10 optimization.
+
+
+## Operational correction — diagnostic branch target
+
+During creation of the CPU-profile diagnostic, the first GitHub file-create call omitted its branch argument and briefly committed only `tests/performance/u3-10-windows-cpu-profile.mjs` to `main` as `e63c776b53fadc43fd941afa97bf9765921a5e52`. The file was immediately copied to the U3.10 feature branch and deleted from `main` as `54291ec731aabacec05dd4bbf42e6699d17987dc`.
+
+Verification after correction:
+- `main` points to `54291ec731aabacec05dd4bbf42e6699d17987dc`.
+- The diagnostic script path is absent from `main` and present only on `u3.10-japanese-preparation-performance`.
+- The two temporary main commits changed only that test/diagnostic script; no application source, release notes, build configuration, Supabase migration or deployment configuration was changed.
+- GitHub Actions workflow-run lookup and combined commit-status lookup returned no runs/statuses for either temporary main commit.
+- Cloudflare Pages' external deployment state for those commits was not independently available from this session; do not claim that no external build/deployment occurred. The published application source/output was not changed by the temporary test-only file.
+
+This was an operator error, corrected by restoring the main branch tree immediately. No force-push or history rewrite was performed.
