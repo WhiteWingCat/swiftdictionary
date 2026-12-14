@@ -1,0 +1,106 @@
+/* SwiftDictionary U3.10 — translation-language driven interface localization.
+ * Japanese remains unavailable while its translation profile is inactive. This module
+ * only localizes explicitly keyed UI copy; learning content remains feature-owned.
+ */
+(() => {
+  "use strict";
+  const messages = Object.freeze({
+    ja:Object.freeze({
+      "loading.account.title":"SwiftDictionaryを準備しています",
+      "loading.account.message":"サインイン状態を確認し、アカウントを読み込んでいます…",
+      "loading.page.title":"コンテンツを読み込んでいます…",
+      "loading.page.message":"このセクションを準備しています。しばらくお待ちください。",
+      "shell.learningSettings":"学習言語の設定",
+      "shell.learningCourse":"学習コース",
+      "shell.translationLanguage":"翻訳言語",
+      "shell.premiumPlan":"プレミアムプラン",
+      "shell.account":"アカウント",
+      "shell.accountOptions":"アカウントの操作",
+      "shell.notSignedIn":"サインインしていません",
+      "shell.install":"SwiftDictionaryをインストール",
+      "shell.installStatus":"このデバイスにSwiftDictionaryをインストールします。",
+      "shell.chooseAvatar":"プロフィールアイコンを選択",
+      "shell.signIn":"サインイン",
+      "shell.dashboard":"ダッシュボード",
+      "shell.preferences":"設定",
+      "shell.switchAccount":"アカウントを切り替える",
+      "shell.signOut":"サインアウト",
+      "nav.dictionary":"辞書",
+      "nav.lessons":"レッスン",
+      "nav.quiz":"クイズ",
+      "nav.games":"ゲーム",
+      "dictionary.eyebrow":"単語を探す",
+      "dictionary.title":"辞書",
+      "dictionary.intro":"単語を調べ、意味や用例を確認して、語彙を増やしましょう。",
+      "dictionary.searchPlaceholder":"単語を検索…",
+      "dictionary.searchLabel":"単語を検索",
+      "dictionary.filters":"絞り込み",
+      "account.title":"SwiftDictionaryアカウント",
+      "account.close":"アカウント画面を閉じる",
+      "account.description":"Googleでサインインすると、保存した単語や学習履歴をデバイス間で同期できます。",
+      "account.continueGoogle":"Googleで続行",
+      "account.signOut":"サインアウト",
+      "account.setupStatus":"アカウント同期は現在、サイト所有者による設定が必要です。保存した単語はこのデバイスで引き続き利用できます。",
+      "account.setupTip":"アカウント機能はSupabase認証を使用します。公開前にREADMEの設定手順を確認してください。",
+      "intro.eyebrow":"学習ガイド",
+      "intro.welcome":"ようこそ",
+      "intro.dismiss":"閉じる",
+      "intro.gotIt":"わかりました",
+      "premium.notForSale":"購入できません。",
+      "premium.close":"閉じる",
+      "premium.compare":"プランの詳細を比較",
+      "common.loading":"読み込み中…",
+      "common.retry":"再試行",
+      "common.cancel":"キャンセル",
+      "common.confirm":"確認",
+      "common.save":"保存",
+      "common.close":"閉じる",
+      "common.back":"戻る",
+      "common.next":"次へ",
+      "common.previous":"前へ",
+      "common.search":"検索",
+      "common.noResults":"該当する項目はありません。",
+      "common.error":"問題が発生しました。もう一度お試しください。",
+      "common.signInRequired":"続行するにはサインインしてください。",
+      "common.saving":"保存しています…",
+      "common.saved":"保存しました。",
+      "common.loadingFailed":"読み込みに失敗しました。ページを更新してもう一度お試しください。",
+      "lessons.title":"レッスン",
+      "quiz.title":"クイズ",
+      "games.title":"ゲーム",
+      "dashboard.title":"ダッシュボード",
+      "preferences.title":"設定",
+      "premium.title":"プレミアムプラン"
+    })
+  });
+  const activeLanguage = () => String(window.SWIFT_ACTIVE_TRANSLATION || "en").toLowerCase();
+  const t = (key, fallback = key, vars = {}) => {
+    const language = activeLanguage();
+    let value = messages[language]?.[key] || fallback;
+    return String(value).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
+  };
+  function apply(root = document) {
+    const language = activeLanguage();
+    if (language === "ja") document.documentElement.lang = "ja";
+    else if (document.documentElement.lang === "ja") document.documentElement.lang = "en";
+    if (language !== "ja") return 0;
+    let count = 0;
+    root.querySelectorAll?.("[data-i18n]").forEach(node => {
+      const value = t(node.dataset.i18n, node.textContent);
+      if (node.textContent !== value) { node.textContent = value; count += 1; }
+    });
+    root.querySelectorAll?.("[data-i18n-placeholder]").forEach(node => {
+      const value = t(node.dataset.i18nPlaceholder, node.getAttribute("placeholder") || "");
+      if (node.getAttribute("placeholder") !== value) { node.setAttribute("placeholder", value); count += 1; }
+    });
+    root.querySelectorAll?.("[data-i18n-aria-label]").forEach(node => {
+      const value = t(node.dataset.i18nAriaLabel, node.getAttribute("aria-label") || "");
+      if (node.getAttribute("aria-label") !== value) { node.setAttribute("aria-label", value); count += 1; }
+    });
+    return count;
+  }
+  window.SwiftUILocalization = Object.freeze({ t, apply, get language(){ return activeLanguage(); }, supportedLanguages:Object.freeze(["ja"]) });
+  window.addEventListener("swiftdictionary:translation-changed", () => apply());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => apply(), { once:true });
+  else apply();
+})();
