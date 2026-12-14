@@ -578,7 +578,8 @@
     "application-phrasal-meaning-02":"理解语境中的短语动词","application-word-family-02":"识别后缀的含义","application-prefix-02":"选择否定前缀","application-first-conditional-02":"表达真实的未来可能性","application-second-conditional-02":"想象不同的情境",
     "application-modals-02":"用情态动词表达确定性","application-inversion-02":"识别主语与助动词倒装","application-idioms-02":"理解常见表达","application-academic-02":"使用谨慎的学术表达","application-precise-02":"选择准确的表达动词"
   };
-  const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.SwiftUILocalization?.translateCopy(english)||english) : translationLanguage === "zh" ? chinese : english;
+  // Japanese is a hidden support-language target; missing Japanese content falls back without changing the source learning text.
+const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.SwiftUILocalization?.translateCopy(english)||english) : translationLanguage === "zh" ? chinese : english;
   function dailyLocalizedText(value, language=snapshot.learningLanguage, fallback="") {
     const safeFallback=typeof fallback==="string"||typeof fallback==="number"?String(fallback):"";
     if (value === null || value === undefined) return safeFallback;
