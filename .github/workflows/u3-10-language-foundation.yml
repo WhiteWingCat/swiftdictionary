@@ -16,7 +16,7 @@ on:
       - tests/language-adapters.test.cjs
       - tests/translation-registry.test.cjs
       - tests/content-packages.test.cjs
-      - tests/content-loader.test.cjs
+            tests/content-loader.test.cjs \
       - tests/u3-10-japanese-input-foundation.test.cjs
       - .github/workflows/u3-10-language-foundation.yml
   pull_request:
