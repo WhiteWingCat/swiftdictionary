@@ -7,7 +7,7 @@ const runtime = readFileSync("daily-learning.js","utf8");
 
 function createResolver(language, {packagePool=[],featurePool=[],livePool=[],rebuiltPool=[]}={}) {
   const start=runtime.indexOf("const dailyDiscoveryPool = ");
-  const end=runtime.indexOf("\\n  };",start);
+  const end=runtime.indexOf("\n  };",start);
   assert.ok(start>=0&&end>start,"Daily Discovery resolver must exist");
   const expression=runtime.slice(start,end+5).trim()
     .replace(/^const dailyDiscoveryPool = /,"")
