@@ -81,26 +81,37 @@
   };
   function apply(root = document) {
     const language = activeLanguage();
-    if (language === "ja") document.documentElement.lang = "ja";
-    else if (document.documentElement.lang === "ja") document.documentElement.lang = "en";
-    if (language !== "ja") return 0;
+    document.documentElement.lang = language === "ja" ? "ja" : "en";
     let count = 0;
     root.querySelectorAll?.("[data-i18n]").forEach(node => {
-      const value = t(node.dataset.i18n, node.textContent);
+      if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nDefault")) node.dataset.i18nDefault = node.textContent;
+      const fallback = node.dataset.i18nDefault;
+      const value = language === "ja" ? t(node.dataset.i18n, fallback) : fallback;
       if (node.textContent !== value) { node.textContent = value; count += 1; }
     });
     root.querySelectorAll?.("[data-i18n-placeholder]").forEach(node => {
-      const value = t(node.dataset.i18nPlaceholder, node.getAttribute("placeholder") || "");
+      if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nPlaceholderDefault")) node.dataset.i18nPlaceholderDefault = node.getAttribute("placeholder") || "";
+      const fallback = node.dataset.i18nPlaceholderDefault;
+      const value = language === "ja" ? t(node.dataset.i18nPlaceholder, fallback) : fallback;
       if (node.getAttribute("placeholder") !== value) { node.setAttribute("placeholder", value); count += 1; }
     });
     root.querySelectorAll?.("[data-i18n-aria-label]").forEach(node => {
-      const value = t(node.dataset.i18nAriaLabel, node.getAttribute("aria-label") || "");
+      if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nAriaLabelDefault")) node.dataset.i18nAriaLabelDefault = node.getAttribute("aria-label") || "";
+      const fallback = node.dataset.i18nAriaLabelDefault;
+      const value = language === "ja" ? t(node.dataset.i18nAriaLabel, fallback) : fallback;
       if (node.getAttribute("aria-label") !== value) { node.setAttribute("aria-label", value); count += 1; }
     });
     return count;
   }
   window.SwiftUILocalization = Object.freeze({ t, apply, get language(){ return activeLanguage(); }, supportedLanguages:Object.freeze(["ja"]) });
   window.addEventListener("swiftdictionary:translation-changed", () => apply());
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => apply(), { once:true });
-  else apply();
+  const observe = () => {
+    apply();
+    if (document.body && typeof MutationObserver !== "undefined") {
+      const observer = new MutationObserver(() => apply());
+      observer.observe(document.body,{childList:true,subtree:true});
+    }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observe, { once:true });
+  else observe();
 })();
