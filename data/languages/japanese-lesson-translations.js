@@ -1,0 +1,53 @@
+/* U3.10 Japanese support-language translations for existing permanent Lessons.
+ * Source lesson IDs and practice answer indexes are preserved. Machine-assisted draft;
+ * human linguistic review is post-release follow-up, not a development gate.
+ */
+(() => {
+  const current = window.SWIFT_LESSON_TRANSLATIONS_JA || {};
+  const en = current.en || {};
+  Object.assign(en, {
+    "b-sentence": {
+      topic:"文の基本",
+      title:"わかりやすい基本文を作る",
+      summary:"英語の基本的な文で一般的な語順を学びます。",
+      explanation:"英語の平叙文では、通常、動詞の前に主語を置きます。動詞が目的語を取る場合、目的語は通常その後に続きます。この語順によって、誰が動作を行い、何がその動作の対象なのかが分かります。基本的な文では、there is / there are を使って、何かが存在することや、ある場所にあることも表します。there is は単数名詞または不可算名詞と使い、there are は複数名詞と使います。現在形の疑問文では、I・you・we・they を主語にすると通常 do で始まり、he・she・it を主語にすると does で始め、その後に動詞の原形を置きます。形容詞は通常、説明する名詞の前に置きます。",
+      points:["基本的な平叙文は、主語＋動詞＋目的語の語順になることがよくあります。","主語は、文が誰または何について述べているかを示します。","there is は単数名詞または不可算名詞と使い、there are は複数名詞と使います。","you を使う疑問文では Do you…?、he を使う疑問文では Does he…? とします。does の後の主要動詞は原形にします。","説明を表す形容詞は、a red bag のように通常名詞の前に置きます。"],
+      examples:["Maya reads a book every evening.","The small dog follows its owner.","There is a book on the table.","There are three chairs in the room.","Do you like music? Does he work here?","She has a red bag."],
+      breakdown:{title:"文の各要素を確認する",intro:"次のラベルは、例文の各部分がどのような役割を果たすかを示しています。",sentence:[{text:"Maya",role:"subject"},{text:"reads",role:"verb"},{text:"a book every evening.",role:"object"}],parts:[{text:"Maya",label:"主語 · 動作をする人"},{text:"reads",label:"動詞 · 動作"},{text:"a book",label:"目的語 · 読まれるもの"}]},
+      mistakes:["誤：Reads Maya a book. 正：Maya reads a book."]
+    },
+    "b-present": {
+      topic:"動詞の時制",
+      title:"現在形を使う",
+      summary:"習慣、事実、規則的に起こることを表します。",
+      explanation:"現在形は、習慣、繰り返される動作、一般的な事実を表します。肯定文では、三人称単数の主語に対して、通常、動詞に -s または -es を付けます。現在形の否定文と疑問文は do または does を使って作ります。I・you・we・they には do not / don't を使い、he・she・it には does not / doesn't を使います。疑問文では do または does を主語の前に置き、主要動詞は原形にします。usually のような頻度を表す副詞は、通常、一般動詞の前に置きますが、be 動詞の後に置きます。",
+      points:["I・you・we・they には動詞の原形を使います。","he・she・it には動詞の末尾に -s または -es を付けます。","否定文：They do not like coffee; he does not work here.","疑問文：Do you like music? Does she walk to work?","usually は通常、一般動詞の前に置きます：She usually drinks tea in the evening."],
+      examples:["I walk to work every day.","She walks to work every day.","They do not like coffee.","Does your brother go to school by bus?","She usually drinks tea in the evening.","The shop opens at nine every morning."],
+      breakdown:{title:"現在形の文の構造",intro:"頻度を表す副詞は通常、主要動詞の前に置きます。主語・動詞・目的語は文の中心的な構造を保ちます。",sentence:[{text:"She",role:"subject"},{text:"usually",role:"adverbial"},{text:"drinks",role:"verb"},{text:"tea",role:"object"},{text:"in the evening.",role:"adverbial"}],parts:[{text:"She",label:"主語 · 動作をする人"},{text:"usually",label:"副詞 · 頻度"},{text:"drinks",label:"動詞 · 動作"},{text:"tea",label:"目的語 · 飲むもの"},{text:"in the evening",label:"時を表す句"}]},
+      mistakes:["誤：He work here. 正：He works here.","誤：She usually drinks tea usually in the evening. 正：She usually drinks tea in the evening.","does の後は動詞の原形を使います：Does he work?（Does he works? ではありません）"]
+    },
+    "b-articles": {
+      topic:"名詞と冠詞",
+      title:"a・an・the を使い分ける",
+      summary:"英語の名詞に冠詞が必要となる場合を理解します。",
+      explanation:"a と an は、まだ特定されていない単数の可算名詞を初めて話題にするときに使います。どちらを使うかは、最初の文字ではなく最初の音で決めます。the は、状況や前後の文脈から聞き手が特定できる名詞に使います。身近な物を使った例も確認しましょう。umbrella は /ʌ/ という母音で始まるため、初めて紹介するときは an umbrella と言います。つづりは u で始まりますが、冠詞の選択は発音に基づきます。",
+      points:["子音の音で始まる名詞の前には a、母音の音で始まる名詞の前には an を使います。","聞き手が特定のものを識別できる場合は the を使います。","umbrella は母音の音で始まるため an umbrella と言います。"],
+      examples:["I saw an owl near the tree.","Please close the door.","She took an umbrella because it looked like rain."],
+      mistakes:["hour は母音の音で始まるため an hour と言います。","特定できる名詞を指す場合に the を使います。すべての名詞に自動的に the を付けるわけではありません。"],
+      breakdown:{title:"冠詞を選ぶ手がかり",intro:"名詞が初めて登場するのか、文脈から特定できるのか、母音の音で始まるのかを確認しましょう。",parts:[{text:"an owl",label:"初めて登場する名詞 · 母音の音"},{text:"the tree",label:"文脈から特定できる名詞"},{text:"an hour",label:"h で始まるが、最初の音は母音"}]},
+      practices:[
+        {q:"初めて話題にする場合、正しい表現を選びましょう。",options:["a apple","an apple","the apple in every context"],answer:1},
+        {q:"冠詞を選びましょう：She waited for ___ bus we had booked.",options:["a","an","the"],answer:2},
+        {q:"自然な表現を選びましょう。",options:["a honest answer","an honest answer","the honest answer in every context"],answer:1},
+        {q:"なぜ an hour と言うのでしょうか。",options:["h は母音字だから","最初の音が母音だから","h で始まる単語はすべて an を使うから"],answer:1},
+        {q:"正しい表現を選びましょう：“She packed ___ umbrella.”",options:["a","an","the"],answer:1}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA = Object.freeze({
+    ...current,
+    en:Object.freeze(en),
+    zh:Object.freeze(current.zh || {}),
+    ms:Object.freeze(current.ms || {})
+  });
+})();
