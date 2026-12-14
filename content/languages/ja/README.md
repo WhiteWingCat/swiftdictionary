@@ -13,6 +13,19 @@ The deterministic validator is `scripts/japanese/validate-japanese-content.mjs`.
 - Optional example sentences and inflected forms; when present, they require NFC text, readings and all three support-language translations for examples.
 - Provenance: source type, source name, licence and licence status. Third-party/model-assisted material requires verified rights and source/attribution or model-version metadata before it can enter a content package.
 
+## JLPT alignment
+
+The JLPT has five levels (N5–N1), but the official FAQ explains that the vocabulary/kanji/grammar `Test Content Specifications` lists are no longer published after the 2010 revision. Therefore:
+- Treat N5–N1 as estimated curriculum bands, never as an official exhaustive vocabulary list.
+- Calibrate bands against the official summary of linguistic competence required at each level and official sample-question formats.
+- Design for communicative competence, not vocabulary memorisation alone; the JLPT assesses language knowledge alongside reading and listening.
+- Do not reproduce official practice-workbook questions or third-party passages without checking the relevant copyright and permission requirements.
+
+Official references:
+- JLPT FAQ on the discontinued Test Content Specifications: https://www.jlpt.jp/e/faq/
+- JLPT levels and communicative competence: https://www.jlpt.jp/e/about/points.html
+- Official practice workbooks and copyright notes: https://www.jlpt.jp/e/samples/sampleindex.html
+
 ## Linguistic and storage rules
 
 - Preserve display/source text in NFC. NFKC compatibility folding is search-only; never overwrite source text with folded text.
