@@ -127,7 +127,7 @@
       for(let i=11;i>=0;i--){
         const start=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-i,1));
         const finish=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,0));
-        buckets.push({start:start.toISOString().slice(0,10),end:finish.toISOString().slice(0,10),label:new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":"en-US",{month:"short",timeZone:"UTC"}).format(start),count:0});
+        buckets.push({start:start.toISOString().slice(0,10),end:finish.toISOString().slice(0,10),label:new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":lang==="ja"?"ja-JP":"en-US",{month:"short",timeZone:"UTC"}).format(start),count:0});
       }
       return buckets;
     }
