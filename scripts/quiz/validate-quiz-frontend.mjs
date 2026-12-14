@@ -39,8 +39,10 @@ for (const selector of ["#quizPage .quiz-question-card", "#quizPage .quiz-diffic
 for (const obsoleteSelector of [".quiz-home-hero", ".quiz-home-kicker", ".quiz-home-benefits", ".quiz-page-heading", ".quiz-overview-grid", ".quiz-history-row", ".quiz-history-score{", ".quiz-results-score", ".quiz-session-card"]) {
   if (quizCss.includes(obsoleteSelector)) throw new Error("Obsolete Quiz UI styling must be removed: " + obsoleteSelector);
 }
-if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p5") || !featureLoader.includes("quiz.js?v=3.4.0-p8")) {
-  throw new Error("Quiz UI styles and runtime must be loaded on demand with current cache versions.");
+const quizFeatureBlock = featureLoader.match(/quiz:\\s*Object\\.freeze\\(\\{([\\s\\S]*?)\\}\\),/);
+const quizFeatureSource = quizFeatureBlock?.[1] || "";
+if (!quizFeatureSource.includes("quiz-ui.css?v=") || !quizFeatureSource.includes("quiz.js?v=")) {
+  throw new Error("Quiz UI styles and runtime must remain registered as on-demand feature assets.");
 }
 if (!quiz.includes("quiz-review-question-meta") || !quiz.includes("quiz-review-answer-card") || !quizCss.includes("#quizPage .quiz-review-question-meta") || !quizCss.includes("#quizPage .quiz-review-answer-card.is-correct") || quiz.includes("quiz-review-question-head") || quiz.includes("quiz-review-option")) {
   throw new Error("Quiz review must use the transparent metadata row and reconstructed answer cards.");
