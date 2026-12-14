@@ -69,8 +69,8 @@ The application branch has implemented:
 - initial Japanese permanent Lesson content for three English lessons, including translated practice prompts and preserved answer indexes/options;
 - Japanese Dictionary translation overlay support and an initial sample tranche across English, Chinese and Malay;
 - Japanese Quiz interface glossary and Games/Flashcards localization hooks;
-- initial Japanese Daily Learning field-selection support for titles, body text, prompts, options and explanations.
+- initial Japanese Daily Learning field-selection support for titles, body text, prompts, options and explanations, plus Japanese activity labels and status messages.
 
-**Verified checkpoint:** GitHub Actions run 49282422969 completed successfully against application commit 14573109ae381ee54939d7ab65004807877de339: 94 tests passed, 0 failed, 0 skipped. That run included the Dashboard, UI localization, Lesson and Dictionary changes. Daily Learning support code and its additional test were added after that verified commit; their exact-head regression is still pending and must not be described as passed.
+**Verified checkpoint:** GitHub Actions run 49282422969 completed successfully against application commit 14573109ae381ee54939d7ab65004807877de339: 94 tests passed, 0 failed, 0 skipped. That run included the Dashboard, UI localization, Lesson and Dictionary changes. Daily Learning support code, its additional test, and further Japanese activity/status copy were added after that verified commit. The latest application head is bab776556df23770462f45ff2473cf588ad5b928; U3.10 language foundation regression run 49283075414 is queued for that exact head. These later changes must not be described as passed until that run completes.
 
 This is an initial tranche, not completion of the full coverage target. No staging or production database was modified.
