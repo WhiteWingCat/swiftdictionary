@@ -20,19 +20,19 @@
   },
   "packages": {
     "dictionary": {
-      "status": "draft",
+      "status": "production-active",
       "files": [
         "data/languages/malay-dictionary.js"
       ],
       "contentVersion": "u3-ms-dict-0.8.0",
-      "knownHeadwordCount": 650,
+      "knownHeadwordCount": 867,
       "knownSenseCount": 672,
       "initialBatch": "01–08",
-      "editorialStatus": "draft",
-      "provenancePolicy": "item-level original-authored; rights review pending"
+      "editorialStatus": "AI-assisted content is live; independent human editorial review is post-release follow-up",
+      "provenancePolicy": "item-level original-authored; source and rights provenance retained"
     },
     "lessons": {
-      "status": "draft",
+      "status": "production-active",
       "files": [
         "data/malay-lessons.js",
         "data/malay-lessons-expansion-02.js",
@@ -46,12 +46,12 @@
         "intermediate": 15,
         "advanced": 15
       },
-      "editorialStatus": "draft",
+      "editorialStatus": "Production-active; gradual independent human review of AI-assisted content is post-release follow-up",
       "totalLessons": 45,
       "expansionBatches": 5
     },
     "dailyLearning": {
-      "status": "draft",
+      "status": "production-active",
       "files": [
         "data/malay-daily-learning.js"
       ],
@@ -64,10 +64,10 @@
         "dailyDiscovery": 93,
         "dailyRevision": "adaptive"
       },
-      "editorialStatus": "draft"
+      "editorialStatus": "Production-active; post-release quality review is ongoing"
     },
     "quiz": {
-      "status": "staging-release",
+      "status": "production-active",
       "files": [
         "content/quiz/questions.ms-en.draft.json",
         "content/quiz/questions.ms-zh.draft.json",
@@ -82,7 +82,7 @@
       "totalQuestionsPerSupportLanguage": 120,
       "editorialStatus": "automated-check-passed; independent human review deferred",
       "translationStatus": "machine_assisted_draft",
-      "releaseGate": "Owner-authorized staging-only release after automated accuracy and structure checks; human linguistic review is deferred; production release remains disabled pending separate approval.",
+      "releaseGate": "Production release is active. Deterministic structural and answer-key checks apply to future changes; independent human linguistic review is post-release follow-up, not a development gate.",
       "batch02": {
         "questionsPerSupportLanguage": 36,
         "questionsPerDifficulty": 12
@@ -107,25 +107,25 @@
         "questionCountPerSupportLanguage": 120,
         "totalQuestions": 240,
         "approvedInStaging": true,
-        "productionApproved": false,
-        "humanReview": "deferred"
+        "productionApproved": true,
+        "humanReview": "post-release follow-up; not a release blocker"
       }
     },
     "flashcards": {
-      "status": "staging-ready",
+      "status": "production-active",
       "files": [
         "data/languages/malay-dictionary.js"
       ],
       "contentVersion": "u3-ms-flashcards-0.1.0",
       "cardSource": "dictionary-derived",
-      "sourceEntryCount": 650,
+      "sourceEntryCount": 867,
       "recallModes": [
         "word",
         "definition",
         "mixed",
         "sentence"
       ],
-      "editorialStatus": "dictionary content remains draft pending human linguistic review"
+      "editorialStatus": "Production-active; gradual independent human review is post-release follow-up"
     }
   },
   "translationTargets": [
@@ -134,8 +134,8 @@
   ],
   "contentPolicy": [
     "Record authorship/source and licence for every imported or adapted content set.",
-    "Do not use machine translation output as approved content without human linguistic review.",
-    "Do not activate this package until all U3.0 content and application QA gates pass.",
+    "AI-assisted content may be released after deterministic structure and accuracy screening; independent human linguistic review is post-release follow-up, not a development gate.",
+    "Keep the live Malay package active; future content changes must pass deterministic QA and provenance checks before release, with human review handled after release.",
     "Malay Dictionary batch 01 is independently authored; DBP/PRPM/Kamus Dewan text has not been copied. Human linguistic and rights review remains pending.",
     "Malay Dictionary batches 01–03 contain original-authored draft entries; all definitions, examples and support translations require human linguistic review before approval.",
     "Malay Dictionary batch 04 adds 54 additional unique draft headwords; definitions, examples and support translations remain subject to human review.",
@@ -147,17 +147,17 @@
   ],
   "legalReview": {
     "malaysiaPDPA": "required before public launch",
-    "internationalPrivacy": "required for global audience",
+    "internationalPrivacy": "ongoing compliance review for the global audience",
     "crossBorderTransfers": "review production Tokyo and staging Singapore data flows"
   },
   "notes": [
-    "Malay is selectable only in the isolated U3.0 feature/staging build; do not enable it in production before owner review and release gates.",
+    "Malay is active in Production across its released learning features; this manifest records post-release content review and provenance follow-up, not an activation gate.",
     "Phase 3 initial content pack contains 9 draft lessons and draft Daily Learning content; owner linguistic/translation review is scheduled during staging review.",
     "Malay Lessons expansion batch 04 adds nine original-authored draft lessons (three per difficulty); all Malay content and EN/ZH support translations remain subject to staging review.",
     "Malay Quiz draft batch 01 adds 12 independently authored questions per support-language pair (4 per difficulty); content remains draft and the Quiz capability stays disabled until the secure backend and approved inventory are complete.",
     "Malay Quiz draft batch 03 adds 36 original questions per support-language pair (10 Beginner, 10 Intermediate, 16 Advanced), bringing each pair to 84 questions: 26 Beginner, 26 Intermediate and 32 Advanced. All remain draft; Quiz capability stays disabled until the preferred bank target and review gates are met.",
     "Malay Quiz draft batch 04 adds 36 original questions per support-language pair (10 Beginner, 10 Intermediate, 16 Advanced), bringing each pair to the preferred inventory target of 36 Beginner, 36 Intermediate and 48 Advanced (120 total). All remain draft; Quiz capability stays disabled pending linguistic approval and staging acceptance.",
-    "Malay Quiz is enabled in the isolated U3.0 staging build only. Its 240 questions passed automated structural, language-field, curriculum-link, unique-option and answer-key consistency checks after targeted corrections. Independent human Malay/translation review is deferred for staging feedback; production remains disabled.",
+    "Malay Quiz is active in Production with 240 approved questions (120 with English support and 120 with Simplified Chinese support). Deterministic structural, language-field, curriculum-link, unique-option and answer-key checks remain required for future changes; human linguistic review is post-release follow-up.",
     "Malay Flashcards use the 650-entry Malay Dictionary as a source bank; each card includes existing English and Simplified Chinese support definitions. The feature is enabled in staging only."
   ]
 }
