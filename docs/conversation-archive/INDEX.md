@@ -1,5 +1,7 @@
 ## 2026-12-14
 
+- [U3.10 Japanese Preparation & Performance Update — planning kickoff](2026-12-14-u3-10-japanese-preparation-planning.md) — records the canonical MDR/archives reviewed, current-main multilingual loader and selector audit, read-only Production/Staging language/schema findings, Japanese IME/Unicode/tokenization and licensing requirements, draft performance/architecture workstreams, owner decisions and no-write authorization boundary.
+
 - [U3.9 Daily Learning language-pool follow-up](2026-12-14-u3-9-daily-learning-pool-follow-up.md) — records the partial-pool resolver fix, Malay dictionary-derived catalogue rebuild, runtime cache invalidation, Cloudflare build rewrite, the later feature-loader `p88` cache-chain correction, and outstanding deployment/browser verification.
 
 ## 2026-12-13
