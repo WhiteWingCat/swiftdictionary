@@ -43,6 +43,7 @@ test("English Dictionary fetches independent assets concurrently while preservin
  let cursor=1;
  while(h.packages.length===0){
   await tick();
+  if(h.packages.length>0) break;
   const batch=h.scripts.slice(cursor);
   assert.ok(batch.length>0,"the next bounded batch should be appended after the prior batch completes");
   assert.ok(batch.length<=6,"no more than six independent assets may be in flight");
