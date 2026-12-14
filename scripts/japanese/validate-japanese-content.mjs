@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 export const JAPANESE_TRANSLATION_TARGETS = Object.freeze(["en","zh","ms"]);
 const JLPT_BANDS = new Set(["N5","N4","N3","N2","N1"]);
 const POS_WITH_CONJUGATION = new Set(["verb","i-adjective","na-adjective"]);
+const VERB_CONJUGATION_CLASSES = new Set(["godan","ichidan","irregular","suru","kuru"]);
 const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const PLACEHOLDER = /^(?:todo|tbd|n\/a|pending|placeholder)$/i;
 
@@ -84,8 +85,20 @@ export function validateJapaneseEntries(entries) {
 
     if (!Array.isArray(entry.partOfSpeech) || !entry.partOfSpeech.length || entry.partOfSpeech.some(item => !nonEmpty(item))) {
       errors.push(field + ".partOfSpeech must contain at least one non-empty tag.");
-    } else if (entry.partOfSpeech.some(item => POS_WITH_CONJUGATION.has(item)) && !nonEmpty(entry.conjugationClass)) {
-      errors.push(field + ".conjugationClass is required for verbs and adjectives.");
+    } else if (entry.partOfSpeech.some(item => POS_WITH_CONJUGATION.has(item))) {
+      if (!nonEmpty(entry.conjugationClass)) {
+        errors.push(field + ".conjugationClass is required for verbs and adjectives.");
+      } else {
+        if (entry.partOfSpeech.includes("verb") && !VERB_CONJUGATION_CLASSES.has(entry.conjugationClass)) {
+          errors.push(field + ".conjugationClass must be godan, ichidan, irregular, suru or kuru for verbs.");
+        }
+        if (entry.partOfSpeech.includes("i-adjective") && entry.conjugationClass !== "i-adjective") {
+          errors.push(field + ".conjugationClass must be i-adjective for i-adjectives.");
+        }
+        if (entry.partOfSpeech.includes("na-adjective") && entry.conjugationClass !== "na-adjective") {
+          errors.push(field + ".conjugationClass must be na-adjective for na-adjectives.");
+        }
+      }
     }
 
     const jlpt = entry.jlpt;
