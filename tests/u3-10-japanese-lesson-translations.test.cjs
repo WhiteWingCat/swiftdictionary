@@ -42,6 +42,6 @@ test("Japanese Lesson translations are explicitly routed for all three existing 
   assert.match(loader,/SWIFT_LESSON_TRANSLATIONS_JA\?\.en/);
   assert.match(loader,/SWIFT_LESSON_TRANSLATIONS_JA\?\.zh/);
   assert.match(loader,/SWIFT_LESSON_TRANSLATIONS_JA\?\.ms/);
-  assert.match(lessons,/function lessonJaRecord\(x\)/);
+  assert.match(lessons,/const lessonJaRecord=x=>/);
   assert.match(lessons,/translationLanguage==="ja"\s*\?\s*lessonJaRecord\(x\)/);
 });
