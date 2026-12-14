@@ -35,7 +35,7 @@ test("English Daily Discovery rotation contains 186 unique stable IDs", () => {
 
 test("Daily Discovery schedules use each active language pool and preserve three daily slots", () => {
   const start = base.indexOf("function dailyDiscoverySchedule(");
-  const end = base.indexOf("\\n  function chooseContent", start);
+  const end = base.indexOf("function chooseContent", start);
   assert.ok(start >= 0 && end > start, "Daily Discovery scheduler must exist");
   const scheduleSource = base.slice(start, end).trim();
   let activePool = [];
@@ -61,7 +61,8 @@ test("Daily Discovery schedules use each active language pool and preserve three
   activePool = Array.from({ length: 89 }, (_, index) => ({ id: "short-" + index, word: "short" }));
   assert.throws(() => schedule("2026-12-14"), /90 or more entries/);
 
-  const chinese = JSON.parse(chineseDailyLearning.replace(/^window\\.SWIFT_CHINESE_DAILY_LEARNING\\s*=\\s*/, "").replace(/;\\s*$/, ""));
+  const assignment = chineseDailyLearning.slice(chineseDailyLearning.indexOf("=") + 1).trim();
+  const chinese = JSON.parse(assignment.endsWith(";") ? assignment.slice(0, -1) : assignment);
   assert.equal(chinese.discovery.length, 93, "Chinese Discovery should retain its approved 93-entry pool");
 });
 
