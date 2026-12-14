@@ -6,7 +6,9 @@
       "word": "食べる",
       "reading": "たべる",
       "romaji": "taberu",
-      "partOfSpeech": ["verb"],
+      "partOfSpeech": [
+        "verb"
+      ],
       "conjugationClass": "ichidan",
       "jlpt": {
         "band": "N5",
@@ -25,8 +27,16 @@
         }
       ],
       "forms": [
-        { "surface": "食べない", "reading": "たべない", "formType": "negative" },
-        { "surface": "食べた", "reading": "たべた", "formType": "past" }
+        {
+          "surface": "食べない",
+          "reading": "たべない",
+          "formType": "negative"
+        },
+        {
+          "surface": "食べた",
+          "reading": "たべた",
+          "formType": "past"
+        }
       ],
       "examples": [
         {
@@ -46,14 +56,26 @@
         "licenseStatus": "owner-original",
         "attribution": "SwiftDictionary"
       },
-      "humanReviewStatus": "post-release-pending"
+      "humanReviewStatus": "post-release-pending",
+      "furigana": [
+        {
+          "surface": "食",
+          "reading": "た"
+        },
+        {
+          "surface": "べる",
+          "reading": "べる"
+        }
+      ]
     },
     {
       "id": "ja.test.shizuka",
       "word": "静か",
       "reading": "しずか",
       "romaji": "shizuka",
-      "partOfSpeech": ["na-adjective"],
+      "partOfSpeech": [
+        "na-adjective"
+      ],
       "conjugationClass": "na-adjective",
       "jlpt": {
         "band": "N5",
@@ -72,8 +94,16 @@
         }
       ],
       "forms": [
-        { "surface": "静かだ", "reading": "しずかだ", "formType": "predicative" },
-        { "surface": "静かではない", "reading": "しずかではない", "formType": "negative" }
+        {
+          "surface": "静かだ",
+          "reading": "しずかだ",
+          "formType": "predicative"
+        },
+        {
+          "surface": "静かではない",
+          "reading": "しずかではない",
+          "formType": "negative"
+        }
       ],
       "provenance": {
         "sourceType": "owner-authored",
@@ -81,7 +111,17 @@
         "license": "owner-original",
         "licenseStatus": "owner-original",
         "attribution": "SwiftDictionary"
-      }
+      },
+      "furigana": [
+        {
+          "surface": "静",
+          "reading": "しず"
+        },
+        {
+          "surface": "か",
+          "reading": "か"
+        }
+      ]
     }
   ]
 }
