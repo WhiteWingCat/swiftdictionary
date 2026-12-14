@@ -1,0 +1,53 @@
+name: U3.10 language foundation regression
+
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - js/core/language-registry.js
+      - js/languages/adapters.js
+      - js/core/content-contracts.js
+      - js/core/translation-registry.js
+      - js/core/content-packages.js
+      - js/core/content-loader.js
+      - tests/multilingual-architecture.test.cjs
+      - tests/language-adapters.test.cjs
+      - tests/translation-registry.test.cjs
+      - tests/content-packages.test.cjs
+      - tests/content-loader.test.cjs
+      - .github/workflows/u3-10-language-foundation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-10-language-foundation
+  cancel-in-progress: true
+
+jobs:
+  focused-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse shared language modules
+        run: |
+          node --check js/core/language-registry.js
+          node --check js/languages/adapters.js
+          node --check js/core/content-contracts.js
+          node --check js/core/translation-registry.js
+          node --check js/core/content-packages.js
+          node --check js/core/content-loader.js
+      - name: Run language architecture and content-loader regression
+        run: |
+          node --test \
+            tests/multilingual-architecture.test.cjs \
+            tests/language-adapters.test.cjs \
+            tests/translation-registry.test.cjs \
+            tests/content-packages.test.cjs \
+            tests/content-loader.test.cjs
