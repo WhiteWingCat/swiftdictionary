@@ -39,7 +39,7 @@ for (const selector of ["#quizPage .quiz-question-card", "#quizPage .quiz-diffic
 for (const obsoleteSelector of [".quiz-home-hero", ".quiz-home-kicker", ".quiz-home-benefits", ".quiz-page-heading", ".quiz-overview-grid", ".quiz-history-row", ".quiz-history-score{", ".quiz-results-score", ".quiz-session-card"]) {
   if (quizCss.includes(obsoleteSelector)) throw new Error("Obsolete Quiz UI styling must be removed: " + obsoleteSelector);
 }
-const quizFeatureBlock = featureLoader.match(/quiz:\\s*Object\\.freeze\\(\\{([\\s\\S]*?)\\}\\),/);
+const quizFeatureBlock = featureLoader.match(/quiz:\s*Object\.freeze\(\{([\s\S]*?)\}\),/);
 const quizFeatureSource = quizFeatureBlock?.[1] || "";
 if (!quizFeatureSource.includes("quiz-ui.css?v=") || !quizFeatureSource.includes("quiz.js?v=")) {
   throw new Error("Quiz UI styles and runtime must remain registered as on-demand feature assets.");
