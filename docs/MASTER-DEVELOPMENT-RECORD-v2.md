@@ -736,3 +736,14 @@ Read and apply this section before other project documents. A newer explicit own
 - PR #58 remains draft; no Production/Staging writes or migrations, preview, Japanese activation, merge or deployment occurred.
 - Details: [Fifty-first implementation checkpoint — Quiz batch 03, EducationTile batch 05 and English Dictionary refinement](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifty-first-implementation-checkpoint--quiz-batch-03-educationtile-batch-05-and-english-dictionary-refinement-2026-12-15).
 
+
+### U3.10 Japanese translation checkpoint — EducationTile batch 06 and coverage correction
+
+- EducationTile now has **216 unique Japanese overlays** (72 per existing course), with 18 per Q/T/L/B type per course against a 30-per-type readiness threshold. Six-batch regression checks all 216 canonical question IDs are unique.
+- Quiz remains at **72 unique overlays** (English 27, Chinese 27, Malay 18), below the availability thresholds.
+- Corrected runtime-backed Dictionary unique coverage: **128/810 English, 121/206 Chinese, 103/103 Malay**. English tranche 02's ten headwords are refinements of existing entries; tranche 07's 20 records include 17 overrides and three net-new unique headwords (colleague, comfort, communicate). No duplicate overrides are counted as new coverage.
+- Japanese breakdown/related fields were completed for all ten tranche 02 refinements after regression identified missing detail fields.
+- Exact-head run **49473765552** passed **258/258 tests** on feature head 61426682117825915b69cdeaae03f1366fe779ec.
+- PR #58 remains draft. No Production/Staging writes or migrations, preview, Japanese activation, merge or deployment occurred.
+- Details: [Fifty-second implementation checkpoint — EducationTile batch 06 and corrected Dictionary coverage](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifty-second-implementation-checkpoint--educationtile-batch-06-and-corrected-dictionary-coverage-2026-12-15).
+
