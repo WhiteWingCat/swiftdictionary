@@ -530,3 +530,125 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Malay Daily Learning tranche 03: ten more topics and ten applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const ms={
+    "ms-topic-school-items-03":{
+      title:"学校で使う物の名前",
+      body:"教科書、ノート、鉛筆、定規、かばんなど、学校で使う物の語彙を学びましょう。これらの語は、持ち物や学習活動を説明するときに役立ちます。",
+      example:"私はノートと鉛筆をかばんに入れました。"
+    },
+    "ms-topic-weather-03":{
+      title:"天気と気象の状態",
+      body:"晴れ、曇り、雨、風、暑さ、寒さなどの表現を使って天気を説明できます。天候の説明では、現在の状態と予報を区別しましょう。",
+      example:"午後は雨が降る可能性があるので、傘を持っていきます。"
+    },
+    "ms-topic-clothing-03":{
+      title:"衣服と身につける物",
+      body:"シャツ、ズボン、靴、上着などの衣服の語彙を学びましょう。色、サイズ、用途を表す形容詞と組み合わせると、服装をより具体的に説明できます。",
+      example:"彼女は式典に青い上着を着ていきます。"
+    },
+    "ms-topic-health-routine-03":{
+      title:"健康的な習慣を説明する",
+      body:"運動、休息、食事、水分補給などの習慣を説明する表現を学びましょう。頻度を表す語を使うと、どのくらい定期的に行うかを伝えられます。",
+      example:"私は健康を保つため、毎朝歩きます。"
+    },
+    "ms-topic-public-places-03":{
+      title:"公共の場所とその役割",
+      body:"図書館、診療所、郵便局、駅、市役所などの公共施設の名称と役割を学びましょう。場所を尋ねたり、サービスを説明したりするときに使います。",
+      example:"郵便局は市場の向かいにあります。"
+    },
+    "ms-topic-measure-quantities-03":{
+      title:"数量と単位を表す",
+      body:"数詞、類別詞、測定単位を組み合わせて、数量を正確に表しましょう。数える対象に合う類別詞を選ぶことが重要です。",
+      example:"彼女は小麦粉を二キログラム買いました。"
+    },
+    "ms-topic-comparatives-03":{
+      title:"比較表現を作る",
+      body:"lebih、paling、kurang などを使って、性質や程度を比較できます。比較対象を明確にし、文の意味に合った表現を選びましょう。",
+      example:"この道はあの道より短いです。"
+    },
+    "ms-topic-conditional-sentences-03":{
+      title:"条件を表す文を作る",
+      body:"jika や sekiranya は条件を導きます。条件節と結果節を組み合わせ、条件が満たされた場合に何が起こるかを説明しましょう。",
+      example:"雨が降ったら、私たちは家にいます。"
+    },
+    "ms-topic-reported-speech-03":{
+      title:"発言や情報を間接的に伝える",
+      body:"間接話法では、誰かの発言内容をそのまま引用せずに伝えます。話し手、時制、指示語が文脈に合っているか確認しましょう。",
+      example:"先生は、試験が翌週に始まると伝えました。"
+    },
+    "ms-topic-paragraph-transitions-03":{
+      title:"段落内の考えをつなぐ",
+      body:"さらに、しかし、そのため、例えば、結論として、などの接続表現を使うと、段落の論理的な流れが分かりやすくなります。",
+      example:"さらに、調査結果は同じ傾向を示しています。"
+    },
+    "ms-application-plan-day-03":{
+      title:"一日の予定を整理する",
+      questions:[
+        {q:"一日の予定の最初の活動を紹介する表現はどれですか？",explanation:"Pada waktu pagi は「朝に」を意味し、予定の時間帯を明確にします。",options:["Pada waktu pagi（朝に）","Sebaliknya（その反対に）","Walau bagaimanapun（それにもかかわらず）","Kesimpulannya（結論として）"]}
+      ]
+    },
+    "ms-application-choose-clothing-03":{
+      title:"状況に合う服装を選ぶ",
+      questions:[
+        {q:"正式な式典に最も適した服装の説明はどれですか？",explanation:"Pakaian yang kemas dan sesuai bermaksud、整っていて場面にふさわしい服装です。",options:["Pakaian yang kemas dan sesuai（整っていて場面に合う服）","Pakaian tidur（寝間着）","Pakaian yang kotor（汚れた服）","Pakaian sukan untuk semua majlis（すべての式典にスポーツウェア）"]}
+      ]
+    },
+    "ms-application-school-request-03":{
+      title:"学校で丁寧に依頼する",
+      questions:[
+        {q:"教師に課題の説明をお願いする丁寧な表現はどれですか？",explanation:"Bolehkah cikgu menerangkan semula? は、教師にもう一度説明してもらう丁寧な依頼です。",options:["Bolehkah cikgu menerangkan semula?（もう一度説明していただけますか？）","Kamu mesti jawab sekarang!（今すぐ答えなさい！）","Saya tidak peduli.（気にしません。）","Pergi dari sini.（ここから出ていって。）"]}
+      ]
+    },
+    "ms-application-public-service-03":{
+      title:"公共サービスを利用する",
+      questions:[
+        {q:"手紙や小包を送るには、通常どこへ行きますか？",explanation:"Pejabat pos は郵便局を意味し、郵便物や小包を扱います。",options:["Pejabat pos（郵便局）","Perpustakaan（図書館）","Klinik（診療所）","Stesen minyak（ガソリンスタンド）"]}
+      ]
+    },
+    "ms-application-health-habit-03":{
+      title:"健康的な習慣を選ぶ",
+      questions:[
+        {q:"健康的な日課を表す文はどれですか？",explanation:"毎日の運動は健康的な習慣の一例です。",options:["Saya berjalan kaki setiap pagi.（私は毎朝歩きます。）","Saya tidak pernah tidur.（私は決して眠りません。）","Saya hanya minum minuman manis.（甘い飲み物しか飲みません。）","Saya mengabaikan waktu makan.（食事の時間を無視します。）"]}
+      ]
+    },
+    "ms-application-quantity-measure-03":{
+      title:"数量と測定単位を選ぶ",
+      questions:[
+        {q:"小麦粉の量を表す適切な単位はどれですか？",explanation:"Kilogram は質量を表す単位で、小麦粉などの材料の量を示せます。",options:["kilometer（キロメートル）","kilogram（キログラム）","liter（リットル）","jam（時間）"]}
+      ]
+    },
+    "ms-application-comparison-03":{
+      title:"二つの物を比較する",
+      questions:[
+        {q:"「この建物はあの建物より高い」を表す語はどれですか？",explanation:"lebih tinggi は「より高い」という比較表現です。",options:["lebih tinggi（より高い）","paling rendah（最も低い）","kurang jauh（それほど遠くない）","sama besar（同じ大きさ）"]}
+      ]
+    },
+    "ms-application-condition-03":{
+      title:"条件文を完成させる",
+      questions:[
+        {q:"条件を導く接続詞はどれですか？",explanation:"Jika は「もし〜なら」を意味し、条件節を導きます。",options:["Jika（もし〜なら）","Kerana（なぜなら）","Walaupun（〜だけれども）","Sementara（〜する間）"]}
+      ]
+    },
+    "ms-application-paraphrase-03":{
+      title:"発言を間接的に伝える",
+      questions:[
+        {q:"誰かの発言を間接的に伝えるとき、適切な表現はどれですか？",explanation:"Beliau berkata bahawa は「その方は〜と述べた」という間接的な伝達に使えます。",options:["Beliau berkata bahawa（その方は〜と述べた）","Saya melihat bahawa（私は〜を見た）","Mereka membeli bahawa（彼らは〜を買った）","Kami berjalan bahawa（私たちは〜を歩いた）"]}
+      ]
+    },
+    "ms-application-transition-03":{
+      title:"段落の考えをつなぐ",
+      questions:[
+        {q:"前の内容と対照的な考えを導く表現はどれですか？",explanation:"Namun は「しかし」を意味し、対照的な考えを導きます。",options:["Namun（しかし）","Selain itu（そのほかに）","Contohnya（例えば）","Akhir sekali（最後に）"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
