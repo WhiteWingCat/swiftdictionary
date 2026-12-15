@@ -142,6 +142,168 @@
         {q:"現在完了進行形を選びましょう。",options:["has studied","has been studying","had study"],answer:1},
         {q:"どちらの出来事が先に起きましたか？映画が始まったこと、それとも私たちが到着したこと？",options:["映画が先に始まっていました。","私たちが先に到着しました。","二つの出来事は同時に起きました。"],answer:0}
       ]
+    },
+    "i-phrasal": {
+      topic:"句動詞",
+      title:"句動詞を文脈の中で理解する",
+      summary:"動詞と小辞が組み合わさることで生まれる意味を理解しましょう。",
+      explanation:"句動詞は、動詞と小辞が組み合わさった表現として、文脈の中で覚えましょう。give up は「あきらめる」という意味で、物を上方向へ渡すという文字どおりの意味ではありません。句動詞には、目的語を間に置ける分離型と、分離できない型があります。look after は「世話をする」、run into は「偶然出会う」、put off は「延期する」という意味です。put off は postpone と言い換えられます。表現全体と目的語の位置を一緒に覚えましょう。",
+      points:["句動詞は動詞と小辞を組み合わせた表現です。","組み合わせた意味は、動詞の文字どおりの意味と異なる場合があります。","look after は「世話をする」という意味です。","run into は「偶然出会う」という意味です。","put off は予定や活動を延期することを表します。"],
+      examples:["何度か試した後も、彼はあきらめませんでした。（After several attempts, he did not give up.）","出かける前に電気を消してください。（Please turn off the lights before leaving.）","今週末、私の犬の世話をしてもらえますか？（Could you look after my dog this weekend?）","駅で昔の友人に偶然会いました。（I ran into an old friend at the station.）","彼らは会議を金曜日まで延期しました。（They put off the meeting until Friday.）"],
+      mistakes:["分離できる句動詞で代名詞を目的語にするときは turn it off とします。turn off it とはしません。"],
+      practices:[
+        {q:"「She refused to give up.」の give up はどの意味ですか？",options:["努力を続ける","あきらめる","他の人に何かを渡す"],answer:1},
+        {q:"「The meeting was put off until Friday.」の put off はどの意味ですか？",options:["永久に中止する","延期する","早めに始める"],answer:1},
+        {q:"代名詞を目的語にするとき、正しい文を選びましょう。",options:["Please turn off it.","Please turn it off.","Please it turn off."],answer:1},
+        {q:"look after の意味はどれですか？",options:["世話をする","偶然出会う","延期する"],answer:0},
+        {q:"昔の友人に run into した場合、何が起きましたか？",options:["偶然出会った","その人の世話をした","会議を延期した"],answer:0},
+        {q:"put off に最も近い意味の単一動詞はどれですか？",options:["postpone（延期する）","discover（発見する）","continue（続ける）"],answer:0}
+      ]
+    },
+    "i-collocations": {
+      topic:"語のコロケーション",
+      title:"自然な語の組み合わせを使う",
+      summary:"特定の単語同士が自然に組み合わされる理由を学びましょう。",
+      explanation:"英語では、特定の単語同士が慣用的に組み合わされます。たとえば make a decision（決定する）、heavy rain（大雨）と言います。ほかの組み合わせも論理的には可能に見えるかもしれませんが、自然な表現は決まっています。make a decision は選択肢を検討して決めること、take responsibility は責任を引き受けることです。make progress（進歩する）、meet a deadline（期限を守る）、raise an issue（問題を提起する）、pose a problem（問題を引き起こす）、highly unlikely（可能性が非常に低い）、deeply concerned（深く懸念している）なども覚えましょう。heavy rain は自然な組み合わせで、strong rain とは通常言いません。",
+      points:["コロケーションとは、よく一緒に使われる単語の組み合わせです。","文法的に可能かどうかだけでなく、自然に聞こえる組み合わせを選びましょう。","make a decision は選択肢を検討して決めることです。","take responsibility は責任を引き受けることです。","make progress は前進する、または改善することです。","heavy rain は自然な組み合わせで、meet a deadline は期限までに終えることです。","raise an issue は話題を提起し、pose a problem は困難を生み出すことです。","highly unlikely は可能性が非常に低いこと、deeply concerned は強く心配していることです。"],
+      examples:["今日は決定する必要があります。（We need to make a decision today.）","大雨のため試合が延期されました。（Heavy rain delayed the match.）","選択肢を比較した後、彼女は決断しました。（After comparing the options, she made a decision.）","チームの各メンバーは、自分の作業を確認する責任を持つべきです。（Every team member should take responsibility for checking their work.）","そのプログラムは従業員の進歩を助けました。（The programme helped employees make progress.）","大雨のためイベントは中止されました。（The event was cancelled because of heavy rain.）","期限を守り、深刻な問題は早めに提起しなければなりません。（We must meet the deadline and raise any serious issue early.）","遅延は問題を引き起こす可能性があり、管理者は深く懸念していました。中止の可能性は非常に低いものでした。"],
+      mistakes:["「間違いをする」は make a mistake と言います。この意味で do a mistake は自然ではありません。"],
+      practices:[
+        {q:"自然なコロケーションを選びましょう。",options:["do a decision","make a decision","build a decision"],answer:1},
+        {q:"自然な組み合わせを選びましょう。",options:["strong rain","heavy rain","powerful rain"],answer:1},
+        {q:"「間違った番号を写したとき、私は ___ をしました。」",options:["a mistake（間違い）","a decision（決定）","an effort（努力）"],answer:0},
+        {q:"自然なコロケーションを選びましょう。",options:["do a decision","make a decision","take a decisioning"],answer:1},
+        {q:"take ___ for your actions. に入る語はどれですか？",options:["responsibility（責任）","decision（決定）","progress（進歩）"],answer:0},
+        {q:"自然なコロケーションを選びましょう。",options:["strong rain","heavy rain","tall rain"],answer:1},
+        {q:"必要な日付までに仕事を終えるという意味の表現はどれですか？",options:["meet a deadline（期限を守る）","raise a deadline","pose a deadline"],answer:0}
+      ]
+    },
+    "i-word-families": {
+      topic:"語形成",
+      title:"語族と接辞を見分ける",
+      summary:"接頭辞や接尾辞を使って、関連する単語を理解しましょう。",
+      explanation:"語族には、同じ語幹から作られた単語が含まれます。たとえば decide（決める）、decision（決定）、decisive（決断力のある）です。接頭辞は語幹の前に付いて意味を変え、接尾辞は語幹の後ろに付いて品詞を変えることがよくあります。ただし、文中で適切な形かどうかを確認しましょう。affect は通常「影響を与える」という動詞、effect は「結果」という名詞です。convince は「納得させる」という動詞、convincing は「説得力のある」という形容詞です。clarification は「明確にするための説明」という名詞、unclear は「不明瞭な」という形容詞です。decide → decision、rely → reliable、succeed → successful、create → creativity、danger → dangerous、accurate → accuracy など、接辞による品詞の変化にも注意しましょう。",
+      points:["接頭辞は語幹の前に付きます。例：un- + certain = uncertain。","接尾辞は語幹の後ろに付きます。例：care + -ful = careful。","接尾辞は品詞を変えることがあります。decide は動詞、decision は名詞です。","affect は「影響を与える」という動詞、effect は「結果」という名詞です。","convince は動詞、convincing は「説得力のある」という形容詞です。","clarification は明確にするための説明、unclear は不明瞭なことです。","decide（動詞）から decision（名詞）が作られます。","rely（動詞）から reliable（形容詞）、succeed（動詞）から successful（形容詞）が作られます。","create（動詞）から creativity（名詞）、accurate（形容詞）から accuracy（名詞）が作られます。","danger（名詞）から dangerous（形容詞）が作られます。persuade は「説得する」という動詞です。"],
+      examples:["説明が不明瞭だったので、私は詳しい説明を求めました。（The instructions were unclear, so I asked for clarification.）","彼女の決定は慎重で、よく考えられたものでした。（Her decision was careful and well considered.）","新しい方針は全職員に影響する可能性があります。（The new policy may affect all staff.）","説得力のある説明によって問題が明確になりました。（The convincing explanation helped clarify the issue.）","変更の結果は明らかでした。（The effect of the change was clear.）","彼女の決断は皆を驚かせました。（Her decision surprised everyone.）","信頼できる情報源が必要です。（We need a reliable source.）","目標を達成したため、そのプロジェクトは成功しました。（The project was successful because it met its goals.）","その芸術家は創造性で知られています。（The artist is known for her creativity.）","話し手は聴衆を説得しようとしました。（The speaker tried to persuade the audience.）","その道路は夜になると危険になります。（The road becomes dangerous at night.）","測定の正確さは重要です。（The accuracy of the measurements is important.）"],
+      mistakes:["すべての単語に、どの接頭辞や接尾辞でも付けられるわけではありません。確立された語形を使いましょう。","文中の品詞を確認しましょう。名詞、動詞、形容詞は常に置き換えられるわけではありません。"],
+      practices:[
+        {q:"「確かではない」という意味の単語はどれですか？",options:["certainly","uncertain","certainty"],answer:1},
+        {q:"decide の語族で名詞なのはどれですか？",options:["decisive","decide","decision"],answer:2},
+        {q:"「注意深い」という意味の正しい形容詞を選びましょう。",options:["careful","carement","carely"],answer:0},
+        {q:"「指示が ___ だったため、誰も何をすべきか分かりませんでした。」",options:["clarity","clarify","unclear"],answer:2},
+        {q:"「新しい規則は皆に ___ 可能性があります。」に入る語を選びましょう。",options:["affect","effect","effective"],answer:0},
+        {q:"何かを信じる強い理由を与える説明を表す語はどれですか？",options:["convincing","convincedly","convince"],answer:0},
+        {q:"accurate の名詞形はどれですか？",options:["accurate","accuracy","accurately"],answer:1},
+        {q:"rely から作られる形容詞はどれですか？",options:["reliance","reliable","relying"],answer:1}
+      ]
+    },
+    "i-conditionals": {
+      topic:"条件文",
+      title:"第一条件文と第二条件文を使い分ける",
+      summary:"現実的な未来の可能性と、仮定上の状況を区別しましょう。",
+      explanation:"第一条件文は、現実的または起こり得る未来を表します。形は if + 現在形、will + 動詞の原形です。第二条件文は、現実とは異なる想像上の状況や可能性の低い状況を表します。形は if + 過去形、would + 動詞の原形です。第二条件文の過去形は、必ずしも過去の時間ではなく、現実からの距離を示します。unless は「〜でなければ」、even if は「たとえ〜でも」という意味です。ゼロ条件文は一般的な事実を表し、第三条件文は過去の現実とは異なる条件と結果を表します。provided that は「〜という条件で」という意味です。混合条件文では、条件と結果が異なる時間を指します。",
+      points:["第一条件文：If it rains, we will stay inside.（雨が降れば、屋内にいます。）","第二条件文：If I had more time, I would learn another language.（もっと時間があれば、別の言語を学ぶのに。）","これらの形では、通常 if 節に will を直接置きません。","unless は「〜でなければ」という意味で、結果を妨げる条件を導きます。","even if は「たとえ〜でも」という意味で、条件にかかわらず結果が変わらないことを示します。","hypothetical は想像上の、realistic は現実的なという意味です。","ゼロ条件文：If you heat ice, it melts.（氷を熱すると溶けます。）","第三条件文：If they had booked earlier, they would have paid less.（もっと早く予約していれば、支払いは少なかったでしょう。）","provided that は「〜という条件で」という意味です。","混合条件文は、条件と結果が異なる時間を指す形です。"],
+      examples:["列車が遅れたら、タクシーを呼びます。（If the train is late, we will call a taxi.）","海の近くに住んでいたら、毎朝泳ぐでしょう。（If I lived near the sea, I would swim every morning.）","今出発しなければ、列車に乗り遅れます。（Unless we leave now, we will miss the train.）","たとえ雨が降っても、イベントは続きます。（Even if it rains, the event will continue.）","仮定上の例は想像した状況で、現実的な計画は実際の制約を考慮します。","海面で水を100度まで熱すると沸騰します。（If water reaches 100°C at sea level, it boils.）","もっと早く予約していれば、支払いは少なかったでしょう。（If they had booked earlier, they would have paid less.）","部屋をきれいにしておくという条件で、その部屋を使えます。（You may use the room provided that you leave it clean.）","もしその申し出を受けていたら、今ごろシンガポールに住んでいたでしょう。（If I had accepted the offer, I would be living in Singapore now.）"],
+      mistakes:["誤：If it will rain, we will stay inside. 正：If it rains, we will stay inside.","第二条件文の過去形は、必ずしも過去の出来事を表すのではなく、仮定上の状況を示します。"],
+      practices:[
+        {q:"現実的な未来の条件を完成させましょう。「If she ___ early, we will have time for coffee.」",options:["arrives","will arrive","would arrive"],answer:0},
+        {q:"第二条件文を選びましょう。",options:["If I see him, I will tell him.","If I saw him, I would tell him.","If I had seen him, I would have told him."],answer:1},
+        {q:"「If we had a bigger kitchen, we ___ more often.」に入る語を選びましょう。",options:["cook","will cook","would cook"],answer:2},
+        {q:"起こり得る未来の結果を表す文はどれですか？",options:["If the weather improves, we will go hiking.","If I were taller, I would play basketball.","If she had called, I would have answered."],answer:0},
+        {q:"unless you hurry はどの意味ですか？",options:["急がなければ","急いでも","急いだから"],answer:0},
+        {q:"条件にかかわらず結果が変わらないことを表す語句はどれですか？",options:["even if","only if","as soon as"],answer:0},
+        {q:"一般的な事実を表す文はどれですか？",options:["If you heat ice, it melts.","If you heated ice, it would melt.","If you had heated ice, it would have melted."],answer:0},
+        {q:"第三条件文を完成させましょう。「If we had left earlier, we ___ the train.」",options:["would catch","would have caught","will catch"],answer:1}
+      ]
+    },
+    "a-inversion": {
+      topic:"上級文法",
+      title:"強調のための倒置を使う",
+      summary:"否定的または限定的な表現の後に続く、形式的な倒置を理解しましょう。",
+      explanation:"never、rarely、not only などの表現を強調のために文頭へ置くと、助動詞が主語の前に来ることがよくあります。助動詞がない場合は do を使います。not until + 節 + did + 主語 + 動詞の原形、only after + 節 + did + 主語 + 動詞の原形、under no circumstances + should + 主語 + 動詞の原形、no sooner had + 主語 + 過去分詞 + than、little did + 主語 + 動詞の原形、at no point + 助動詞 + 主語などの固定パターンもあります。第三条件文の倒置では if を取り除き、had を主語の前に置きます。例：Had I known…, I would have…。",
+      points:["否定表現を文頭に置くと、主語と助動詞の倒置が起こることがあります。","この構文は強調を表し、形式的な文章でよく使われます。","not until と only after は主節の倒置を引き起こすことがあります。","under no circumstances と at no point は強い否定や制限を導きます。","no sooner…than は、短い間隔で続けて起きた二つの過去の出来事をつなぎます。","Had I known… は if を省略した第三条件文の倒置です。"],
+      examples:["これほど慎重な分析を見たことはめったにありません。（Rarely have we seen such a careful analysis.）","彼女はチームを率いただけでなく、新しいメンバーも育成しました。（Not only did she lead the team, but she also trained new members.）","報告書が公開されて初めて、一般の人々は問題を理解しました。（Not until the report was published did the public understand the problem.）","いかなる状況でも、職員は機密ファイルを共有してはなりません。（Under no circumstances should staff share confidential files.）","私たちが座った途端、電気が消えました。（No sooner had we sat down than the lights went out.）","遅延について知っていれば、もっと早い列車に乗っていたでしょう。（Had I known about the delay, I would have taken an earlier train.）","顧客には変更について一度も通知されませんでした。（At no point was the client informed of the change.）"],
+      mistakes:["誤：Rarely we have seen… 正：Rarely have we seen…"],
+      practices:[
+        {q:"「Never ___ such a result.」に入る語句を選びましょう。",options:["we have seen","have we seen","we saw have"],answer:1},
+        {q:"Rarely の後に続く正しい倒置文を選びましょう。",options:["Rarely we witness such care.","Rarely do we witness such care.","Rarely witness we such care."],answer:1},
+        {q:"「Not only ___ the proposal, but she also improved it.」に入る語句を選びましょう。",options:["she approved","did she approve","approved she"],answer:1},
+        {q:"正しい倒置文を選びましょう。",options:["Not until the end we understood.","Not until the end did we understand.","Not until did we understood the end."],answer:1},
+        {q:"第三条件文の倒置を完成させましょう。「Had I known, I ___ earlier.」",options:["would leave","would have left","will leave"],answer:1}
+      ]
+    },
+    "a-idioms": {
+      topic:"慣用句と定型表現",
+      title:"文字どおりではない慣用句の意味を理解する",
+      summary:"文脈を使って比喩的な表現を理解しましょう。",
+      explanation:"慣用句は、意味が個々の単語からは予測できないことが多い、定着した表現です。単語を一つずつ訳すのではなく、表現全体の意味、文法的な形、丁寧さやくだけた度合いを覚えましょう。break the ice は初対面の緊張をほぐすこと、scratch the surface は表面的な部分だけを扱うこと、take the plunge は大胆な決断をして始めること、jump to conclusions は十分な情報なしに早まって結論を出すことです。get the ball rolling（物事を始める）、the tip of the iceberg（大きな問題の一部にすぎないもの）、cut corners（質を犠牲にして手を抜く）、back to square one（最初に戻る）、on the fence（決めかねている）、a blessing in disguise（一見悪いことが後に良い結果をもたらす）、under the weather（少し体調が悪い）、in the long run（長期的には）も覚えましょう。",
+      points:["慣用句は、単語を文字どおりに解釈しても分からない慣用的な意味を持ちます。","どの慣用句が適切かは、文脈と表現の丁寧さによって決まります。","break the ice は緊張をほぐし、会話を始めやすくすることです。","scratch the surface は表面的な部分だけを調べることです。","take the plunge は大胆な一歩を踏み出すことです。","jump to conclusions は十分な証拠なしに早まって判断することです。","get the ball rolling は物事を始めること、the tip of the iceberg は大きな問題の見えている一部です。","cut corners は質を落として手を抜くこと、back to square one は最初からやり直すことです。","on the fence は決めかねていること、a blessing in disguise は思いがけない良い結果をもたらす一見悪い出来事です。","under the weather は少し体調が悪いこと、in the long run は長期的にはという意味です。"],
+      examples:["私たちはそのプロジェクトについて認識を共有しています。（We are on the same page about the project.）","新しい証拠は状況を大きく変えました。（The new evidence was a game changer.）","司会者は軽い話をして、その場の緊張をほぐしました。（The host told a light-hearted story to break the ice.）","その報告書は問題の表面的な部分しか扱っていません。（The report only scratched the surface of the issue.）","彼女は思い切って自分の会社を始めました。（She took the plunge and started her own business.）","双方の話を聞く前に、早まって結論を出してはいけません。（Do not jump to conclusions before hearing both sides.）","短い紹介から始めましょう。（Let's get the ball rolling with a short introduction.）","その苦情は大きな問題のほんの一部にすぎませんでした。（The complaint was only the tip of the iceberg.）","請負業者は費用を節約するために手を抜きました。（The contractor cut corners to save money.）","更新に失敗した後、私たちは最初からやり直すことになりました。（After the failed update, we were back to square one.）","彼女はその申し出を受けるかどうか決めかねています。（She is on the fence about the offer.）","その遅延は結果的に良いことになりました。（The delay was a blessing in disguise.）","私は少し体調が悪いです。（I am feeling under the weather.）","その投資は長期的にはお金を節約するでしょう。（The investment will save money in the long run.）"],
+      mistakes:["正式な報告書では、文体が許す場合を除き、くだけた慣用句を避けましょう。"],
+      practices:[
+        {q:"職場の話し合いで on the same page とはどういう意味ですか？",options:["同じページの文書を読んでいる","同じ理解や合意を持っている","異なる部署で働いている"],answer:1},
+        {q:"会議で誰かが break the ice すると、何をしますか？",options:["人々の緊張をほぐして会話を始める","会議を突然終わらせる","すべての提案に反対する"],answer:0},
+        {q:"hit the nail on the head の意味はどれですか？",options:["小さな間違いをする","物事を正確に言い当てる","質問への回答を避ける"],answer:1},
+        {q:"scratch the surface の意味はどれですか？",options:["表面的な部分だけを調べる","すべての詳細を理解する","大胆な決断をする"],answer:0},
+        {q:"take the plunge した人は何をしますか？",options:["大胆な一歩を踏み出す","決断を避ける","会話を終える"],answer:0},
+        {q:"双方の話を聞く前に避けるべきことはどれですか？",options:["jumping to conclusions（早まって結論を出すこと）","breaking the ice（緊張をほぐすこと）","getting the ball rolling（物事を始めること）"],answer:0},
+        {q:"on the fence とはどういう意味ですか？",options:["決めかねている","体調が悪い","プロジェクトを始めた"],answer:0},
+        {q:"cut corners の意味はどれですか？",options:["時間や費用を節約するために質を落とす","慎重に改善する","最初に戻る"],answer:0}
+      ]
+    },
+    "a-hedging": {
+      topic:"学術・ビジネス英語",
+      title:"正確な表現で主張の確実性を調整する",
+      summary:"ヘッジ表現を使って、適切な確実性の度合いを示しましょう。",
+      explanation:"学術的または専門的な文章では、不確かな解釈を絶対的な事実として述べないことがよくあります。may、might、appears to、is likely to などは、主張を慎重に示します。ヘッジ表現は、本当に不確実な場合に使いましょう。tentative は暫定的な、cautious は慎重な、effective は意図した結果を生み出すという意味です。attribute a result to a cause は結果を原因に帰すること、consistent はほかの証拠と一致すること、compelling は説得力があること、causal relationship は原因が結果を生み出す、または影響する関係を表します。",
+      points:["ヘッジ表現は、主張に制限や慎重さがあること、または証拠に依存することを示します。","証拠の強さに合った確実性の度合いを選びましょう。","tentative は暫定的な、cautious は慎重なという意味です。","effective は意図した結果を生み出すことです。","attribute an outcome to something は結果の原因を何かに帰することです。","consistent はほかの情報と一致すること、compelling は強い説得力があることです。","causal relationship は原因と結果を結びつける関係です。"],
+      examples:["結果は、睡眠が集中力に影響する可能性を示しています。（The results suggest that sleep may affect concentration.）","この方法は処理時間を短縮する可能性が高いです。（This approach is likely to reduce processing time.）","調査結果は暫定的なものであり、慎重に解釈する必要があります。（The findings are tentative and should be interpreted cautiously.）","この対策は効果的かもしれませんが、さらなる研究が必要です。（The measure may be effective, but further research is needed.）","減少は需要の低下に起因する可能性があります。（The decline may be attributed to reduced demand.）","数値は以前の推定値とおおむね一致しています。（The figures are broadly consistent with earlier estimates.）","証拠には説得力がありますが、因果関係を証明するものではありません。（The evidence is compelling, but it does not prove a causal relationship.）"],
+      mistakes:["may、might、definitely など、確実性の度合いが矛盾する表現を一緒に使わないでください。"],
+      practices:[
+        {q:"慎重な解釈を示す表現はどれですか？",options:["This proves beyond all doubt…","The findings may indicate…","It is certainly impossible…"],answer:1},
+        {q:"「標本数が少ないため、結果は慎重に解釈 ___。」",options:["may（〜かもしれない）","definitely must（絶対に〜しなければならない）","cannot possibly（絶対に〜できない）"],answer:0},
+        {q:"適切に限定された主張を選びましょう。",options:["The treatment always causes improvement.","The treatment appears to be associated with improvement.","The treatment proves every case."],answer:1},
+        {q:"暫定的、または最終決定ではないという意味の語はどれですか？",options:["tentative","permanent","certain"],answer:0},
+        {q:"意図した結果を生み出すという意味の語はどれですか？",options:["effective","incidental","reluctant"],answer:0},
+        {q:"因果関係はどの二つを結びつけますか？",options:["原因と結果","似たつづりと音","無関係な二つの出来事"],answer:0}
+      ]
+    },
+    "a-near-synonyms": {
+      topic:"正確な語彙",
+      title:"似た意味の単語を正確に使い分ける",
+      summary:"意味や文脈に基づいて、似た単語の中から適切な語を選びましょう。",
+      explanation:"類義語に近い単語は意味の一部を共有しますが、常に置き換えられるわけではありません。imply は何かを間接的に示唆すること、infer は証拠から結論を導くことです。economic は経済に関する、economical はお金や資源を節約するという意味です。tactful は相手を傷つけないよう配慮する、candid は率直で正直な、harsh は厳しい、reluctant は気が進まない、disclose は情報を明らかにするという意味です。historic は歴史的に重要な、historical は過去に関する、ensure は確実にする、assure は相手に請け合う、eminent は著名な、imminent は差し迫った、adopt は採用する、adapt は適応させる、complement は補完する、compliment は褒める、discreet は慎重な、discrete は別々の、credible は信頼できる、credulous は信じやすいという意味です。",
+      points:["似た単語の辞書上の重なりだけでなく、正確な意味の関係を確認しましょう。","imply は話し手や文章が示唆すること、infer は聞き手や読者が結論を導くことです。","意図した意味と文法的な文脈に合う単語を選びましょう。","tactful は配慮深い、candid は率直な、harsh は厳しい、または不親切なという意味です。","incidental は副次的な、または主目的ではないことです。","reluctant は気が進まない、disclose は情報を明らかにすることです。","historic は歴史的に重要な、historical は過去に関係するという意味です。","ensure は確実にする、assure は相手に請け合うことです。","eminent は著名な、imminent は差し迫ったという意味です。","adopt は採用する、adapt は適応させるという意味です。","complement は補完する、compliment は褒めるという意味です。","discreet は慎重な、discrete は別々のという意味です。","credible は信頼できる、credulous は何でも信じやすいという意味です。"],
+      examples:["その報告書は、来年費用が上がる可能性を示唆しています。（The report implies that costs may rise next year.）","不足しているデータから、分析担当者は調査が不完全だったと推測しました。（From the missing data, the analyst inferred that the survey was incomplete.）","この車は維持費が安いです。（This car is economical to run.）","彼女の配慮深い返答は、話し手を恥ずかしい思いにさせませんでした。（Her tactful response avoided embarrassing the speaker.）","彼はリスクについて率直に話しましたが、厳しい言い方はしませんでした。（He was candid about the risks without being harsh.）","何気ない一言が有益な議論につながりました。（An incidental remark led to a useful discussion.）","彼女は詳細を明らかにすることに気が進みませんでした。（She was reluctant to disclose the details.）","その合意は歴史的な出来事でした。博物館には歴史的な品々が展示されています。","ファイルがバックアップされていることを確認してください。手順は安全だと保証します。","著名な学者が、嵐が差し迫っていると警告しました。","その組織は方針を採用し、地域に合わせて調整しました。","カーテンは部屋を引き立て、司会者はデザイナーを褒めました。","機密情報は慎重に扱ってください。データは別々のグループに保存されています。","その証人は信頼できる説明をしました。何でも信じる読者なら、すべてを受け入れるかもしれません。"],
+      mistakes:["imply と infer を取り違えないでください。書き手は imply（示唆）し、読み手は infer（推論）します。","economic growth（経済成長）と an economical design（節約になる設計）は意味が異なります。"],
+      practices:[
+        {q:"話し手が考えを直接言わず、間接的に示すとき、その行為を表す動詞はどれですか？",options:["infer","imply","assume"],answer:1},
+        {q:"読者が証拠から結論を導くとき、その行為を表す動詞はどれですか？",options:["imply","infer","announce"],answer:1},
+        {q:"燃料をあまり使わない車を表す自然な表現はどれですか？",options:["an economic car","an economical car","an economy car"],answer:1},
+        {q:"国の雇用やインフレに関する政策には、どの形容詞が適切ですか？",options:["economical policy","economic policy","economy policy"],answer:1},
+        {q:"正直で率直という意味の語はどれですか？",options:["candid","tactful","reluctant"],answer:0},
+        {q:"気が進まない、ためらっているという意味の語はどれですか？",options:["reluctant","incidental","precise"],answer:0},
+        {q:"disclose の意味はどれですか？",options:["情報を明らかにする","情報を隠す","決定を延期する"],answer:0},
+        {q:"「まもなく起こる」という意味の語はどれですか？",options:["eminent","imminent","historic"],answer:1},
+        {q:"「特に個人情報を慎重に扱う」という意味の語はどれですか？",options:["discreet","discrete","credible"],answer:0},
+        {q:"「新しい状況に合わせて変更する」という意味の語はどれですか？",options:["adopt","adapt","assure"],answer:1}
+      ]
+    },
+    "a-mixed-conditionals": {
+      topic:"上級文法",
+      title:"混合条件文を理解する",
+      summary:"過去の仮定と現在の結果、または現在の条件と過去の結果を結びつけましょう。",
+      explanation:"混合条件文は、異なる時間を指す条件と結果を組み合わせます。よく使われる形の一つは、if + 過去完了形で現実とは異なる過去の条件を示し、would + 動詞の原形で現在の結果を示します。例：If I had studied medicine, I would be a doctor now.（医学を学んでいたら、今ごろ医師だったでしょう。）もう一つの形は、if + 過去形で現在の一般的な条件を示し、would have + 過去分詞で過去の結果を示します。意味する時間関係に応じて形を選びましょう。形式的な文では倒置も使えます。if を省き、had を主語の前に置きます。Had the data been checked, the error would not now be affecting the results. は、過去にデータを確認していれば、現在その誤りが結果に影響していないだろうという意味です。",
+      points:["過去の条件から現在の結果：If I had taken the job, I would live abroad now.（その仕事を引き受けていたら、今ごろ海外に住んでいるでしょう。）","現在の条件から過去の結果：If she were more careful, she would not have made that mistake.（もっと注意深い人なら、その間違いをしなかったでしょう。）","条件節と結果節の動詞形は、それぞれ異なる時間を示します。","倒置された混合条件文：Had + 主語 + 過去分詞, would + 動詞の原形 / would be + -ing now.","条件と結果が異なる時間を指すか確認しましょう。倒置は語順を変えますが、時間関係は変えません。"],
+      examples:["もっと貯金していたら、今ごろ家を持っていたでしょう。（If he had saved more money, he would own a house now.）","もっと自信があれば、昨日の会議で発言していたでしょう。（If I were more confident, I would have spoken at the meeting yesterday.）","データが確認されていれば、その誤りは今ごろ結果に影響していなかったでしょう。（Had the data been checked, the error would not now be affecting the results.）"],
+      mistakes:["結果が現在を指す場合、第三条件文の形だけを使わないでください。","動詞形を選ぶ前に、それぞれの節が過去と現在のどちらを指すか確認しましょう。"],
+      practices:[
+        {q:"過去の条件と現在の結果を完成させましょう。「If I had accepted the offer, I ___ in London now.」",options:["would live","would have lived","will live"],answer:0},
+        {q:"混合条件文はどれですか？",options:["If I had left earlier, I would have caught the train.","If I leave now, I will catch the train.","If she were more organised, she would not have missed the deadline."],answer:2},
+        {q:"「If he had taken the medicine, he ___ better now.」に入る語句を選びましょう。",options:["would feel","would have felt","will feel"],answer:0},
+        {q:"「If she were more patient, she would have handled the call better.」では、条件はいつに当てはまりますか？",options:["過去だけ","現在の性質や一般的な状態","未来だけ"],answer:1},
+        {q:"現在の結果を表す倒置条件文はどれですか？",options:["Had the data been checked, the error would not now be affecting the results.","If the data is checked, the error disappeared yesterday.","Had the data checked, the error would not now affect."],answer:0}
+      ]
     }
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA = Object.freeze({
