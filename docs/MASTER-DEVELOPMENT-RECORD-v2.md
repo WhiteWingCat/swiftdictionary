@@ -398,3 +398,10 @@ Users submit their own sentence; the system translates it into the selected lear
 - Read-back syntax and targeted runtime checks passed. Latest-head U3.10 Actions run 49447890108 is queued on application commit 2e0fd43280a91f2b953e16d1a098bee25c56a02c; no full latest-head pass is claimed yet.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#eleventh-implementation-checkpoint--malay-dictionary--daily-discovery-bridge-2026-12-15).
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment.
+
+
+### U3.10 Japanese translation checkpoint — Malay source-sense parity correction (2026-12-15)
+
+- U3.10 Actions run 49447890108 reported two source-sense parity failures: Malay `bahasa` and `boleh` each had two source senses but only one Japanese translation. Both entries were corrected against the actual source definitions/examples.
+- Correction commit: 6a8ac0d6f84a67bb58a3bba31d8e59d163377c8d. Exact-head U3.10 Actions run 49448088419 is in progress; no latest-head pass is claimed until it completes.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twelfth-implementation-checkpoint--source-sense-parity-correction-2026-12-15).
