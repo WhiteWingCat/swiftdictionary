@@ -419,3 +419,11 @@ No schema or data writes were made. The additive migration sequence must install
 - Read-back syntax checks passed; in-memory coverage audit found 95/95 records with no missing IDs.
 - Latest exact-head U3.10 Actions run **49450719518** is queued on application commit `a1926b18b7ff371c45cdda00ecfe488f4460bada`. The previous full pass remains 141/141 on the 80-record English checkpoint; await the new run for this complete-catalogue test.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Twenty-seventh implementation checkpoint — all three Daily Discovery catalogues regression green (2026-12-15)
+
+- Exact-head U3.10 Actions run **49450719518** passed **143/143 tests** (0 failed, 0 skipped) on application commit `a1926b18b7ff371c45cdda00ecfe488f4460bada`.
+- The run includes the full English Daily Discovery Japanese catalogue test (95/95), the full Chinese character catalogue test (93/93), and the full Malay dictionary-backed catalogue test (93/93).
+- All three existing-course Daily Discovery catalogues now have complete Japanese translation coverage. This does not imply that all Dictionary headwords, permanent Lessons, Quiz banks, EducationTile banks, or UI surfaces are complete.
+- No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
