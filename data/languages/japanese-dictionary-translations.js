@@ -5662,7 +5662,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
 })();
 
 
-/* U3.10 Japanese Dictionary tranche 23 — science, reasoning, everyday English and Malay. */
+/* U3.10 Japanese Dictionary tranche 24 — science, reasoning, everyday English and Malay. */
 (() => {
  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
  const en={
