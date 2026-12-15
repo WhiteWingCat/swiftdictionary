@@ -855,3 +855,33 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+/* Complete the remaining Malaysian Standard Malay Dictionary headwords. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const ms={
+    "pasar raya":{headword:"スーパーマーケット",senses:[{definition:"食品や日用品など、さまざまな商品を販売する大型のセルフサービス式店舗。",examples:["私たちはスーパーマーケットで食料品を買いました。","そのスーパーマーケットには駐車場があります。"]}]},
+    "balai polis":{headword:"警察署",senses:[{definition:"警察官が勤務し、市民が事件や事故などを届け出る建物または事務所。",examples:["彼らは届け出をするために警察署へ行きました。","その警察署は消防署の近くにあります。"]}]},
+    "pejabat pos":{headword:"郵便局",senses:[{definition:"手紙や小包を送り、郵便サービスを利用するための施設。",examples:["私は郵便局で小包を送りました。","その郵便局では切手を販売しています。"]}]},
+    "e-mel":{headword:"電子メール・メール",senses:[{definition:"電子メールシステムを通じて送受信されるメッセージ。",examples:["その用紙を電子メールで送ってください。","私はまだ講師からのメールを読んでいません。"]}]},
+    "lapangan terbang":{headword:"空港",senses:[{definition:"航空機が離着陸するための滑走路や施設を備えた区域。",examples:["彼らは予定より二時間早く空港に到着しました。","その空港は休暇シーズンに混雑します。"]}]},
+    meja:{headword:"テーブル・机",senses:[{definition:"物を置いたり作業をしたりするための平らな面を持つ家具。",examples:["その本はテーブルの上にあります。","彼らは食卓で話し合いました。"]}]},
+    kerusi:{headword:"椅子",senses:[{definition:"通常は脚と背もたれがあり、一人が座るための家具。",examples:["この椅子に座ってください。","その木製の椅子はかなり重いです。"]}]},
+    lampu:{headword:"ランプ・照明・電灯",senses:[{definition:"部屋や場所を照らすために光を発する器具。",examples:["寝る前に電気を消してください。","その街灯は点灯していません。"]}]},
+    kipas:{headword:"扇風機・ファン",senses:[{definition:"空気を動かして風を起こし、空間を涼しくする器具。",examples:["その天井扇はゆっくり回っています。","この部屋は暑いので、扇風機をつけてください。"]}]},
+    "peti sejuk":{headword:"冷蔵庫",senses:[{definition:"食品や飲料を低温で保存するための電気機器。",examples:["牛乳を冷蔵庫に入れてください。","その冷蔵庫は掃除する必要があります。"]}]},
+    "mesin basuh":{headword:"洗濯機",senses:[{definition:"衣類を自動的に洗うために使う電気機器。",examples:["その洗濯機は作動中です。","私は汚れた衣類を洗濯機に入れました。"]}]},
+    pakaian:{headword:"衣服・衣類",senses:[{definition:"身体を覆い、保護するために身に着ける布や衣類。",examples:["学校の制服はきちんと着用してください。","その衣類は収納する前に洗ってください。"]}]},
+    kasut:{headword:"靴",senses:[{definition:"足の裏や足を保護するために履く履物。",examples:["その運動靴はランニングに適しています。","中に入る前に靴を脱いでください。"]}]},
+    payung:{headword:"傘",senses:[{definition:"雨や日差しから人を守るために使う、折りたたみ式の道具。",examples:["雨が降るかもしれないので、傘を持っていってください。","彼女は歩きながら傘を開きました。"]}]},
+    sabun:{headword:"石けん・せっけん",senses:[{definition:"水と一緒に使い、汚れや油分を落とすための洗浄剤。",examples:["石けんで手を洗ってください。","その石けんはよい香りがします。"]}]},
+    tuala:{headword:"タオル",senses:[{definition:"水に濡れた身体や表面を拭いて乾かすための吸水性の布。",examples:["使った後はタオルを掛けてください。","私はプールにタオルを持っていきました。"]}]},
+    mandi:{headword:"入浴する・シャワーを浴びる",senses:[{definition:"通常は石けんを使い、水で身体を洗って清潔にすること。",examples:["弟は学校へ行く前に入浴します。","私は運動した後にシャワーを浴びます。"]}]},
+    senyum:{headword:"微笑む・笑顔",senses:[{definition:"特に唇などの顔の表情を変えて、喜び・親しみ・満足を示すこと。",examples:["彼女は友人を見て微笑みました。","お客様には礼儀正しく笑顔で接してください。"]}]},
+    ketawa:{headword:"笑う",senses:[{definition:"面白さや喜びを示す声や顔の動きを表すこと。",examples:["彼らはその面白い話を聞いて笑いました。","ほかの人が話しているときに笑わないでください。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...current.languages,ms:Object.freeze({...current.languages?.ms,...ms})})
+  });
+})();
