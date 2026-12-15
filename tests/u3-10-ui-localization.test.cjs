@@ -237,7 +237,7 @@ test("Japanese Games help, EducationTile result and dynamic status copy are tran
   assert.equal(copy("Round 2 · Incorrect"),"第2ラウンド · 不正解");
   assert.equal(copy("12 rounds · 3 mistakes"),"12ラウンド · 3回のミス");
   assert.equal(copy("Course: English · Translation: Japanese · Dec 15, 2026, 3:00 PM · 10 rounds · completed"),"コース：English · 翻訳：Japanese · Dec 15, 2026, 3:00 PM · 10ラウンド · completed");
-  assert.equal(copy("Tile 5, Q, correct"),"タイル 5、Q、correct");
+  assert.equal(copy("Tile 5, Q, correct"),"タイル 5、Q、正解");
 });
 
 
