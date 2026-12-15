@@ -443,6 +443,22 @@
         }
       }
     }
+    for(const [topicId,record] of Object.entries(records.revision||{})){
+      const material=dailyRevisionMaterials[topicId];
+      if(!material)continue;
+      if(record.title)material.titleJa=record.title;
+      if(Array.isArray(record.examples))material.examplesJa=[...record.examples];
+      if(Array.isArray(record.questions))material.questions.forEach((question,index)=>{
+        const translated=record.questions[index];
+        if(!translated)return;
+        if(translated.q)question.qJa=translated.q;
+        if(translated.explanation)question.explanationJa=translated.explanation;
+        if(Array.isArray(translated.options))question.options=question.options.map((option,optionIndex)=>{
+          const ja=translated.options[optionIndex];
+          return ja===undefined?option:{text:option,ja};
+        });
+      });
+    }
     return content;
   }
   const dailyContentFor = language => {
@@ -769,29 +785,31 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
 
   function makeRevisionContent(topicId, contentId, reason) {
     const chineseCourse = typeof isChineseLearningCourse === "function" && isChineseLearningCourse();
+    const revisionLanguage=isChineseLearningCourse()?"zh":isMalayLearningCourse()?"ms":"en";
+    if(translationLanguage==="ja")applyJapaneseDailyLearningTranslations(revisionLanguage,{topics:[],applications:[],discovery:[]});
     if (isMalayLearningCourse()) {
       const applications = dailyApplicationPool();
       const source = applications.find(item => item.id === String(contentId || "").split(":")[2] && item.topicId === topicId)
         || applications.find(item => item.topicId === topicId) || applications[0];
       if (!source) return null;
-      return {...source,id:contentId,title:"Ulang kaji: "+source.title,titleEn:"Review: "+(source.titleEn || source.title),titleZh:"复习："+(source.titleZh || source.title),
-        body:reason || source.body,questions:(source.questions || []).map(question=>({...question,options:(question.options || []).slice()}))};
+      return {...source,id:contentId,title:"Ulang kaji: "+source.title,titleEn:"Review: "+(source.titleEn || source.title),titleZh:"复习："+(source.titleZh || source.title),titleJa:"復習："+(source.titleJa||source.title),
+        body:reason || source.body,bodyJa:"学習履歴に基づいて選ばれた短い復習です。",examplesJa:source.examplesJa||[],questions:(source.questions || []).map(question=>({...question,options:(question.options || []).slice()}))};
     }
     if (chineseCourse) {
       const applications = typeof dailyApplicationPool === "function" ? dailyApplicationPool() : dailyApplications;
       const sourceId = String(contentId || "").split(":")[2] || null;
       const source = applications.find(item => item.id === sourceId && item.topicId === topicId) || applications.find(item => item.topicId === topicId) || applications[0];
       if (!source) return null;
-      return {...source,id:contentId,topicId:topicId || source.topicId,title:"复习："+source.title,titleZh:"复习："+source.title,titleEn:"Review: "+(source.titleEn || source.title),
-        body:"根据你的学习记录安排的简短复习。",
+      return {...source,id:contentId,topicId:topicId || source.topicId,title:"复习："+source.title,titleZh:"复习："+source.title,titleEn:"Review: "+(source.titleEn || source.title),titleJa:"復習："+(source.titleJa||source.title),
+        body:"根据你的学习记录安排的简短复习。",bodyJa:"学習履歴に基づいて選ばれた短い復習です。",examplesJa:source.examplesJa||[],
         en:reason || source.en || "An adaptive Chinese review selected from your learning history.",
         questions:(source.questions || []).map(question=>({...question,options:(question.options || []).map(option=>({...option}))}))};
     }
     const material = dailyRevisionMaterials[topicId] || dailyRevisionMaterials["sentence-basics"];
     const source = dailyApplications.find(item => item.topicId === topicId) || dailyApplications[0];
-    return {id:contentId,topicId:topicId || source.topicId,difficulty:source.difficulty,title:"Review: "+material.title,titleZh:"复习："+material.titleZh,
-      body:reason || "A short adaptive review selected from your learning history.",zh:"根据你的学习记录安排的简短复习。",
-      examples:material.examples.slice(),questions:material.questions.map(question=>({...question,options:question.options.slice()}))};
+    return {id:contentId,topicId:topicId || source.topicId,difficulty:source.difficulty,title:"Review: "+material.title,titleZh:"复习："+material.titleZh,titleJa:"復習："+(material.titleJa||material.title),
+      body:reason || "A short adaptive review selected from your learning history.",bodyJa:"学習履歴に基づいて選ばれた短い復習です。",zh:"根据你的学习记录安排的简短复习。",
+      examples:material.examples.slice(),examplesJa:material.examplesJa||[],questions:material.questions.map(question=>({...question,options:question.options.slice()}))};
   }
 
   function revisionCandidates(lessonResults, dailyResults, completedToday) {
