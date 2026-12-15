@@ -747,3 +747,14 @@ Read and apply this section before other project documents. A newer explicit own
 - PR #58 remains draft. No Production/Staging writes or migrations, preview, Japanese activation, merge or deployment occurred.
 - Details: [Fifty-second implementation checkpoint — EducationTile batch 06 and corrected Dictionary coverage](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifty-second-implementation-checkpoint--educationtile-batch-06-and-corrected-dictionary-coverage-2026-12-15).
 
+
+
+### U3.10 Japanese translation checkpoint — complete Simplified Chinese Dictionary coverage (2026-12-15)
+
+- Completed all remaining Simplified Chinese Dictionary translations in four source-backed tranches (85 additional unique headwords). Runtime-backed coverage is now **206/206 Chinese**, with zero missing records. All added records preserve source sense counts and sense-level example counts, include Japanese headwords/structure/related-word details, and separately preserve entry-level examples. The polyphonic character 背 has two reading-specific senses.
+- Current unique Japanese Dictionary coverage: **148/810 English**, **206/206 Chinese**, **147/650 Malaysian Standard Malay**. Remaining source headwords: 662 English and 503 Malay.
+- Private content overlay validation covers 19 migration files and 705 rows: 345 Quiz overlays and 360 EducationTile overlays. The 360 EducationTile overlays comprise 120 per course and 30 per Q/T/L/B type per course, meeting the prepared numerical readiness threshold. Quiz has 345 unique overlays (117 English, 120 Chinese, 108 Malay); per-difficulty availability still requires separate verification.
+- Exact-head U3.10 run **49480443814** passed **299/299 tests**, 0 failed, 0 skipped, on application head 73cef626e729f35a4d8a8759bff307a0ab83842c. The run includes all four Chinese Dictionary tranche tests, 206/206 coverage, sense/example parity, migration validation, and existing UI, Lessons, Daily Learning, Quiz, EducationTile, Flashcards and inactive-language safeguards.
+- Earlier failure on this batch caught two stale test assumptions (Chinese coverage was no longer partial; entry-level examples were not separately populated). Both were corrected and included in the passing exact-head run.
+- No Production/Staging writes or migrations, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains draft and is not a release candidate. Continue English/Malay Dictionary coverage, content/UI audit, Quiz availability analysis and final performance/PWA checks.
+- Details: [Fifty-third implementation checkpoint — full Chinese Dictionary Japanese coverage and expanded private question banks](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifty-third-implementation-checkpoint--full-chinese-dictionary-japanese-coverage-and-expanded-private-question-banks-2026-12-15).
