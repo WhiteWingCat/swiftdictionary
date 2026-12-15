@@ -154,3 +154,10 @@ Unique-content figures are deduplicated by source learning content and relevant 
 
 - Dictionary translation records can now provide an explicit Japanese part label; the overlay uses it when present and falls back to a source-language-specific mapping otherwise. This allows Chinese entries such as 也/买 to identify their actual grammatical role instead of receiving only the broad “Chinese vocabulary” label. The renderer localizes entry and sense labels without modifying the source labels used by search/category filters.
 - The regression was re-run after this refinement. GitHub Actions run **49441856168** passed **103/103 tests** (0 failed, 0 skipped) on exact application head `68a52e5b1ea022a93f4fcda0da7e6ede557aedf8`.
+
+
+### Chinese Dictionary contextual detail localization — 2026-12-15
+
+- Extended the Japanese Dictionary overlay and detail renderer for Chinese-course entries: Japanese translations now cover character-structure explanations and related-word/context lists. Related Japanese terms are rendered as Japanese text rather than being incorrectly passed through the Chinese pinyin renderer. The modal also localizes the pinyin label, character-structure heading/note, related-word heading, pinyin-family heading and word-form/word-family headings when Japanese is the selected target.
+- These additions are additive: source Chinese breakdown/related strings remain intact, and Japanese fields are used only when the Japanese translation target is selected.
+- GitHub Actions run **49442158770** passed **105/105 tests** (0 failed, 0 skipped) on exact application head `667d1c095d513bfa5c69635356f025e5b9972844`.
