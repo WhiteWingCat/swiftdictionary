@@ -1400,3 +1400,85 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* English Daily Discovery tranche 02: ten additional vocabulary records. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const en={
+    "discovery-word-articulate-01":{
+      title:"articulate — 明確に表現する",
+      body:"articulate は、考え、意見、懸念などを分かりやすく効果的に言葉で表すことを意味します。",
+      definition:"考えや気持ちを明確かつ効果的に表現すること。",
+      examples:["彼女は会議で懸念を明確に述べました。","その報告書は改善のための明確な計画を示しています。"],
+      tip:"よく使う形：考え、懸念、議論を明確に表現する。"
+    },
+    "discovery-word-astute-01":{
+      title:"astute — 洞察力のある",
+      body:"astute は、重要な細部にすばやく気付き、賢明な判断を下す能力を表します。",
+      definition:"重要な点をすばやく見抜き、賢明な判断をすること。",
+      examples:["洞察力のある観察者は、報告書の矛盾に気付きました。","彼女は状況を鋭く分析しました。"],
+      tip:"よく使う組み合わせ：鋭い観察；賢明な判断；洞察力のある分析。"
+    },
+    "discovery-word-candid-01":{
+      title:"candid — 率直な",
+      body:"candid は、特に難しい話題について、隠さず正直かつ率直に話すことを表します。",
+      definition:"特に難しいことについて、正直で率直であること。",
+      examples:["彼は計画について率直な意見を述べました。","率直な話し合いによって問題が明らかになりました。"],
+      tip:"よく使う組み合わせ：率直な意見；率直な会話；率直な評価。"
+    },
+    "discovery-word-coherent-01":{
+      title:"coherent — 筋の通った",
+      body:"coherent は、考えや文章の各部分が論理的につながり、理解しやすいことを表します。",
+      definition:"各部分が論理的につながり、明確で理解しやすいこと。",
+      examples:["彼女は筋の通った説明をしました。","その提案は一貫した議論に基づいています。"],
+      tip:"よく使う組み合わせ：筋の通った説明；一貫した議論；論理的な構成。"
+    },
+    "discovery-word-concise-01":{
+      title:"concise — 簡潔な",
+      body:"concise は、必要な情報を保ちながら、余分な言葉を使わず短く明確に表現することを意味します。",
+      definition:"必要な言葉だけを使い、短く明確であること。",
+      examples:["報告書は簡潔で読みやすかったです。","簡潔な回答は時間を節約できます。"],
+      tip:"よく使う組み合わせ：簡潔な要約；短く明確な回答；簡潔な説明。"
+    },
+    "discovery-word-diligent-01":{
+      title:"diligent — 勤勉な・熱心な",
+      body:"diligent は、仕事や学習に対して継続的かつ注意深く努力する姿勢を表します。",
+      definition:"着実で注意深い努力を続けること。",
+      examples:["勤勉な学生は毎週復習します。","彼女は研究を丁寧に進めました。"],
+      tip:"よく使う組み合わせ：勤勉な学生；熱心な努力；注意深く取り組む。"
+    },
+    "discovery-word-elusive-01":{
+      title:"elusive — つかみどころのない",
+      body:"elusive は、見つける、捕まえる、理解する、達成することが難しいものを表します。",
+      definition:"見つけたり、理解したり、達成したりするのが難しいこと。",
+      examples:["研究者たちは長い間、その答えを探していました。","完璧な解決策はまだ見つかっていません。"],
+      tip:"よく使う組み合わせ：つかみどころのない答え；達成しにくい目標；見つけにくい機会。"
+    },
+    "discovery-word-empathetic-01":{
+      title:"empathetic — 共感力のある",
+      body:"empathetic は、他人の感情や立場を理解し、その気持ちに寄り添う能力を表します。",
+      definition:"他人の感情を理解し、共有できること。",
+      examples:["共感力のある教師は、生徒の不安に耳を傾けます。","彼女は友人の状況に理解を示しました。"],
+      tip:"よく使う組み合わせ：共感力のある対応；相手の気持ちを理解する；共感を示す。"
+    },
+    "discovery-word-feasible-01":{
+      title:"feasible — 実行可能な",
+      body:"feasible は、実際の条件や利用できる資源を考えたときに、実行できる現実的な計画や方法を表します。",
+      definition:"実行することが可能で、現実的であること。",
+      examples:["チームは実行可能な日程を提案しました。","費用を考えると、その計画は現実的ではありません。"],
+      tip:"よく使う組み合わせ：実行可能な計画；現実的な選択肢；実現可能性を評価する。"
+    },
+    "discovery-word-frugal-01":{
+      title:"frugal — 倹約的な",
+      body:"frugal は、お金や資源を無駄にせず、必要なものを慎重に使う姿勢を表します。",
+      definition:"お金や資源を使う際に無駄を避け、慎重であること。",
+      examples:["倹約的な家庭は、毎月の支出を記録します。","彼らは費用を抑えるために簡素な食事を選びました。"],
+      tip:"よく使う組み合わせ：倹約的な生活；無駄のない支出；資源を節約する。"
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
