@@ -118,3 +118,33 @@ The cumulative application branch has progressed beyond the initial foundation:
 - The application translations retain source-language grammar/character/classifier material as the tested content and provide Japanese prompts, glosses and explanations alongside it. Original question counts, source option identities and answer indexes remain unchanged.
 - GitHub Actions run **49440804936** passed **101/101 tests** (0 failed, 0 skipped) on current application head `1fd3352e9d8b90ddb71d8515b767d43971c157a4`. This exact-head run includes the second tranche and all prior Japanese foundation tests.
 - Remaining Daily Learning gaps: most of the English, Chinese and Malay topic/application/discovery pools remain untranslated, and adaptive Revision content still needs a Japanese support path.
+
+
+## Fourth implementation checkpoint — Dictionary tranche and backend content inventory (2026-12-15)
+
+### Dictionary implementation
+
+- Added ten further Japanese Dictionary records per existing course: English (abundant, accept, access, accretion, accurate, achievable, achieve, acoustics, active, actually), Simplified Chinese (也, 买, 了, 二, 人, 从, 他, 会, 住, 你), and Malay (baik, baca, bahasa, bantu, besar, boleh, buku, datang, dengan, kawan).
+- Cumulative Japanese Dictionary sample coverage is now **16 English, 16 Chinese and 14 Malay headwords**. Multi-sense entries preserve source sense order/count and each translated sense has Japanese definitions and examples. The detail view now localizes part-of-speech/sense labels while retaining original source `part` values for filtering and sorting.
+- GitHub Actions run **49441627568** passed **103/103 tests** (0 failed, 0 skipped) on exact application head `cd159989ec335862481657d129e082d782f9e396`.
+
+### Read-only private question-bank inventory
+
+The following was inspected against Production project `pzymiesazmpyvnfvsbsc` using SELECT-only queries. No rows or schema were changed.
+
+| Learning course | Quiz approved rows | Quiz unique source content | EducationTile approved rows | EducationTile unique source content |
+|---|---:|---:|---:|---:|
+| English | 388 | 262 | 720 | 468 |
+| Malay | 366 | 303 | 720 | 487 |
+| Simplified Chinese | 1,296 | 1,234 | 720 | 488 |
+| **Total** | **2,050** | **1,799** | **2,160** | **1,443** |
+
+Unique-content figures are deduplicated by source learning content and relevant metadata, not simply by row ID. Quiz fingerprints include source lesson/topic/difficulty, question type, answer language, learning prompt, options, correct option ID and learning explanation. EducationTile fingerprints include topic metadata, difficulty/type, answer language, source kind, learning prompt/hint, options, answer metadata and learning explanation.
+
+### Backend constraints discovered
+
+- Quiz question IDs are target-pair-specific (for example, English source rows have distinct `...-en-...`, `...-ms-...` and legacy `quiz-...` IDs). `private.quiz_question_bank` uses `(question_id, revision)` as its primary key and references `public.languages(code)` for language codes. A Japanese target cannot safely be added by overwriting an existing pair row; the migration design must preserve existing pairs and maintain unique question/session identity.
+- Quiz session snapshots already store target prompt/options/explanation text. The payload intentionally withholds correct-option IDs and explanations until completed review; Japanese support must preserve that server-side answer-key boundary.
+- EducationTile uses pair-specific question IDs and `(question_id, revision)` identity. Its question-bank checks constrain learning, translation and answer language codes to `en`/`zh`/`ms`; its session table also constrains learning and translation codes. A Japanese translation target should expand only the target-language checks; learning-language and answer-language checks must remain limited to the three existing courses.
+- The Quiz language foreign key requires an inactive `ja` registry row before Japanese-target bank rows can be stored. This remains behind the release gate and must be coordinated with the existing preference-write guard so Japanese cannot be selected as a learning course.
+- No migration was created or applied, no Production/Staging writes were made, and no answer keys were placed in public static assets. The Quiz/EducationTile migration and RPC work remains pending; the next safe step is to prepare the full additive design and private translation data batches for explicit release approval.
