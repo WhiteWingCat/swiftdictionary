@@ -1482,3 +1482,85 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* English Daily Discovery tranche 03: ten more vocabulary records. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const en={
+    "discovery-word-genuine-01":{
+      title:"genuine — 本物の・心からの",
+      body:"genuine は、偽物ではなく本物である物や、見せかけではなく心からの感情・関心を表します。",
+      definition:"偽物や見せかけではなく、本物または真実であること。",
+      examples:["彼女の謝罪は心からのものに聞こえました。","その絵が本物であることを美術館が確認しました。"],
+      tip:"よく使う形：本物の品；心からの関心；真摯な懸念。"
+    },
+    "discovery-word-impartial-01":{
+      title:"impartial — 公平な・不偏の",
+      body:"impartial は、個人的な意見や好みに左右されず、関係する事実を公平に考慮することを表します。",
+      definition:"個人的な意見や好みに影響されず、公平であること。",
+      examples:["私たちはその提案について公平な審査を必要としています。","裁判官は審理の間、終始公平でした。"],
+      tip:"よく使う形：公平な判断；中立的な観察者；公平な立場を保つ。"
+    },
+    "discovery-word-inevitable-01":{
+      title:"inevitable — 避けられない・必然の",
+      body:"inevitable は、現実的に防ぐことができず、必ず起こる結果や変化を表します。",
+      definition:"必ず起こり、避けることができないこと。",
+      examples:["大規模な修理では、ある程度の遅れは避けられません。","プロジェクトが成長するにつれて、変化は避けられません。"],
+      tip:"よく使う形：避けられない結果；必然に思える；避けられないこと。"
+    },
+    "discovery-word-innovative-01":{
+      title:"innovative — 革新的な・創意に富む",
+      body:"innovative は、新しい考えや方法を取り入れ、物事の進め方を改善する姿勢や手法を表します。",
+      definition:"新しい考え、方法、やり方を導入すること。",
+      examples:["そのスタジオは革新的な作業工程を開発しました。","彼らは語彙を教える革新的な方法を探しています。"],
+      tip:"よく使う形：革新的な方法；独創的な設計；新しい発想。"
+    },
+    "discovery-word-intuitive-01":{
+      title:"intuitive — 直感的な・直観的に分かる",
+      body:"intuitive は、詳しい説明がなくても自然に理解・操作できることや、分析より直感に基づく判断を表します。",
+      definition:"詳しい説明なしに理解・使用しやすいこと、または直感に基づくこと。",
+      examples:["新しいメニューは以前より直感的に使えます。","彼女は何かがおかしいと直感しました。"],
+      tip:"よく使う形：直感的な画面；直感的な判断；自然に使える。"
+    },
+    "discovery-word-versatile-01":{
+      title:"versatile — 多用途の・多才な",
+      body:"versatile は、さまざまな目的や仕事に対応できる道具や、人の多様な能力を表します。",
+      definition:"多くの異なる目的に使える、または多くの仕事をこなせること。",
+      examples:["多用途のジャケットは複数の季節に使えます。","彼は多くの役を演じられる多才な俳優です。"],
+      tip:"よく使う形：多用途の道具；多才な演者；幅広く活用できる。"
+    },
+    "discovery-word-ambiguous-01":{
+      title:"ambiguous — 曖昧な・複数の意味に取れる",
+      body:"ambiguous は、文脈や情報が足りず、二つ以上の意味に解釈できる表現を表します。",
+      definition:"複数の意味が考えられ、意図した意味が明確でないこと。",
+      examples:["最後の指示は曖昧でした。","フォームでは曖昧な言い回しを避けてください。"],
+      tip:"よく使う形：曖昧な発言；多義的な表現；意味がはっきりしない。"
+    },
+    "discovery-word-arbitrary-01":{
+      title:"arbitrary — 恣意的な・根拠のない",
+      body:"arbitrary は、明確な理由や一貫した規則ではなく、個人的な選択や偶然に基づく決定を表します。",
+      definition:"明確な理由や規則ではなく、個人的な選択や偶然に基づくこと。",
+      examples:["その期限はチームにとって恣意的に感じられました。","標本には任意の番号が割り当てられました。"],
+      tip:"よく使う形：恣意的な決定；根拠のない規則；一貫性のない選択。"
+    },
+    "discovery-word-assertive-01":{
+      title:"assertive — 自信を持って主張する",
+      body:"assertive は、他人を尊重しながら、自分の必要や意見を明確かつ自信を持って伝える態度を表します。",
+      definition:"他人を尊重しながら、自分の意見や必要を自信を持って表現すること。",
+      examples:["彼女は自信を持って話しましたが、相手への敬意を失いませんでした。","説明を求めるときも、はっきりと伝えることができます。"],
+      tip:"よく使う形：自信のある態度；率直な意思表示；自信を持って伝える。"
+    },
+    "discovery-word-authentic-01":{
+      title:"authentic — 本物の・本格的な",
+      body:"authentic は、起源や性質に忠実で、本物であることや、独自の特徴を正しく保っていることを表します。",
+      definition:"起源、性質、特徴に照らして本物であること。",
+      examples:["そのレストランは本格的な郷土料理を提供します。","彼女の文章には本物らしい声があります。"],
+      tip:"よく使う形：本格的な体験；本場の料理；自分らしい表現。"
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
