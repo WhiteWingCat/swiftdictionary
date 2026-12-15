@@ -13,11 +13,21 @@
     h1{margin:0 0 10px;font-size:1.6rem}p{color:#c5d0e1;line-height:1.65}.retry-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #a9c4f2;border-radius:11px;background:linear-gradient(135deg,#426fa5,#594b83);color:#fff;font-weight:750;text-decoration:none}
   </style>
 </head>
-<body><main>
+<body data-ui-surface="standalone"><main>
   <div class="mark" aria-hidden="true">S</div>
   <h1>You're currently offline</h1>
   <p>SwiftDictionary needs an internet connection for Dictionary content, sign-in, cloud-synced saved words and learning activities. Your account data and learning progress have not been copied into an offline cache.</p>
   <p>Reconnect to the internet, then try again.</p>
   <a href="/" class="retry-link">Try again</a>
-</main></body>
+</main>
+  <script>
+    // Standalone information pages follow the saved translation preference without
+    // registering Japanese as a learning course.
+    try {
+      const preferences=JSON.parse(localStorage.getItem("swiftdictionary-course-preferences")||"{}");
+      if(preferences.translation_language==="ja") window.SWIFT_ACTIVE_TRANSLATION="ja";
+    } catch {}
+  </script>
+  <script src="js/core/ui-localization.js?v=3.10.0-ja2"></script>
+</body>
 </html>
