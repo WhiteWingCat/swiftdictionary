@@ -612,11 +612,11 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
  const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
  assert.equal(english.totalEntries,810);
- assert.equal(english.translatedEntries,128);
+ assert.equal(english.translatedEntries,148);
  assert.equal(chinese.totalEntries,206);
- assert.equal(chinese.translatedEntries,121);
- assert.equal(english.missingEntries,682);
- assert.equal(chinese.missingEntries,85);
+ assert.equal(chinese.translatedEntries,141);
+ assert.equal(english.missingEntries,662);
+ assert.equal(chinese.missingEntries,65);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
@@ -744,4 +744,35 @@ test("Japanese Chinese Dictionary expansion tranche 07 adds twenty source-comple
   });
  }
  assert.ok(coverage.translatedEntries>=20,"Japanese Chinese Dictionary coverage includes all twenty new records");
+});
+
+
+test("Japanese Dictionary expansion tranche 08 covers 20 English, 20 Chinese and 20 Malay entries",()=>{
+ const window=loadDictionaryOverlay();
+ const cases=[
+  ["en",["commensalism","compare","compassionate","complain","complete","composed","compromise","concentrate","concomitant","confidence","confident","confirm","confound","confounding","confuse","conjugation","consider","considerate","consistent","console"],window.SWIFT_ENGLISH_BASE_DICTIONARY,148],
+  ["zh",["前","后","东","西","南","北","爸","妈","哥","姐","走","坐","站","写","读","问","答","睡","起","床"],window.SWIFT_CHINESE_BASE_DICTIONARY,141],
+  ["ms",["cari","cakap","cantik","cepat","cukup","dari","daripada","dia","dua","hari","hidup","ibu","jalan","jangan","juga","kecil","keluarga","kerja","kita","mereka"],window.SWIFT_MALAY_DICTIONARY,147]
+ ];
+ for(const [code,words,entries,expectedCoverage] of cases){
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+  for(const word of words){
+   const source=entries.find(entry=>entry.word===word);
+   const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+   assert.ok(source,code+":"+word+" exists in the source Dictionary");
+   assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese headword and detail copy");
+   assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" headword is Japanese");
+   assert.equal(record.examples.length,source.examples.length,code+":"+word+" preserves entry-level example count");
+   const sourceSenses=source.senses?.length?source.senses:[source];
+   assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves source sense count");
+   record.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" entry example is Japanese"));
+   sourceSenses.forEach((sense,index)=>{
+    const translated=record.senses[index];
+    assert.ok(translated.definition,code+":"+word+" sense "+index+" has a Japanese definition");
+    assert.equal(translated.examples.length,sense.examples.length,code+":"+word+" sense "+index+" preserves source example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" sense "+index+" example is Japanese"));
+   });
+  }
+  assert.equal(coverage.translatedEntries,expectedCoverage,code+" Japanese coverage count is exact");
+ }
 });
