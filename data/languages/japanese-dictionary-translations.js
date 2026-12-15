@@ -4142,3 +4142,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   });
   window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({ ...current, languages });
 })();
+
+
+/* U3.10 Japanese Malaysian Standard Malay Dictionary expansion tranche 06 — twenty further source headwords. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+  "antara":{headword:"〜の間・〜の中で",breakdown:"二つ以上のものの間の位置関係や、集団の中での選択・関係を表す前置詞です。",related:"di tengah（真ん中に）；dalam kalangan（〜の間で）；sesama（互いに）",examples:["その店は銀行と診療所の間にあります。","すべての選択肢の中で、私はこれを選びます。"],senses:[{definition:"二つ以上の物事の間にある位置、または集団内の関係を示す。",examples:["その店は銀行と診療所の間にあります。","すべての選択肢の中で、私はこれを選びます。"]}]},
+  "api":{headword:"火・炎",breakdown:"燃焼によって生じる熱と光を表す名詞です。",related:"nyalaan（炎）；asap（煙）；kebakaran（火災）",examples:["火で遊んではいけません。","彼らが帰る前に、たき火は消されました。"],senses:[{definition:"燃焼の過程で生じる熱と光。",examples:["火で遊んではいけません。","彼らが帰る前に、たき火は消されました。"]}]},
+  "apabila":{headword:"〜するとき・〜の場合",breakdown:"出来事が起こる時点や状況を示す節を導く接続詞です。",related:"ketika（〜のとき）；semasa（〜の間）；tatkala（〜のとき）",examples:["到着したら私に連絡してください。","雨が降ると、道路は滑りやすくなります。"],senses:[{definition:"出来事が起きる時間や状況を示す節をつなぐ語。",examples:["到着したら私に連絡してください。","雨が降ると、道路は滑りやすくなります。"]}]},
+  "arah":{headword:"方向・方角・進路",breakdown:"動き、位置、視線などが向かう先を表す名詞です。",related:"hala（方向）；tuju（向かう先）；panduan（案内）",examples:["駅への案内標識の方向に進んでください。","彼は正面玄関の方へ歩いていきました。"],senses:[{definition:"移動、位置、または注意が向かう方角や進路。",examples:["駅への案内標識の方向に進んでください。","彼は正面玄関の方へ歩いていきました。"]}]},
+  "atas":{headword:"上・上部・〜の上に",breakdown:"高い位置や物の表面上にある状態を示します。「di atas」「ke atas」などの形でよく使われます。",related:"bawah（下）；puncak（頂上）；permukaan（表面）",examples:["鍵はテーブルの上にあります。","オフィスの部屋は上の階にあります。"],senses:[{definition:"物の上部、または別の物の表面より上にある位置。",examples:["鍵はテーブルの上にあります。","オフィスの部屋は上の階にあります。"]}]},
+  "awan":{headword:"雲",breakdown:"大気中に浮かぶ小さな水滴や氷の結晶の集まりを表す名詞です。",related:"langit（空）；mendung（曇り）；hujan（雨）",examples:["雨が降る前に、暗い雲が集まりました。","その子どもは空に浮かぶ雲の形を眺めていました。"],senses:[{definition:"大気中に浮かぶ微小な水滴や氷晶の集まり。",examples:["雨が降る前に、暗い雲が集まりました。","その子どもは空に浮かぶ雲の形を眺めていました。"]}]},
+  "ayah":{headword:"父・お父さん",breakdown:"父親を指す標準的な家族語です。「bapa」とも言い、地域や家庭の習慣によって選び方が異なります。",related:"bapa（父）；ibu（母）；anak（子ども）",examples:["父は私を学校まで送ってくれました。","父は家の柵を修理しています。"],senses:[{definition:"子どもの父親、または父親に対する家族内の呼び方。",examples:["父は私を学校まで送ってくれました。","父は家の柵を修理しています。"]}]},
+  "ayam":{headword:"鶏・ニワトリ",breakdown:"肉や卵を得るために飼育される家禽を表す名詞です。",related:"itik（アヒル）；telur（卵）；unggas（家禽）",examples:["母は市場で鶏を一羽買いました。","その鶏は毎朝卵を産みます。"],senses:[{definition:"肉や卵を得るために飼育される鳥。",examples:["母は市場で鶏を一羽買いました。","その鶏は毎朝卵を産みます。"]}]},
+  "bandar":{headword:"町・都市",breakdown:"住民、建物、公共施設などが集まる大きな居住地域を指します。",related:"kota（都市）；pekan（町）；bandar raya（大都市）",examples:["その町には公共交通機関があります。","彼らは村から町へ引っ越しました。"],senses:[{definition:"多くの住民や建物、公共施設を持つ大きな居住地域。",examples:["その町には公共交通機関があります。","彼らは村から町へ引っ越しました。"]}]},
+  "bangun":{headword:"起きる・立ち上がる・目覚める",breakdown:"座位や横になった状態から立ち上がる動作と、睡眠から目覚めることを表す動詞です。",related:"berdiri（立つ）；jaga（起きている）；terjaga（目が覚める）",examples:["私は朝6時に起きます。","彼は客を迎えるために椅子から立ち上がりました。"],senses:[{definition:"座った姿勢や横になった姿勢から立ち上がること。また、眠りから目覚めること。",examples:["私は朝6時に起きます。","彼は客を迎えるために椅子から立ち上がりました。"]}]},
+  "baring":{headword:"横になる・横たわる",breakdown:"体を水平な姿勢にして休ませる動作を表す動詞です。「berbaring」は横になっている状態を表す一般的な形です。",related:"berbaring（横になっている）；rebah（倒れる）；duduk（座る）",examples:["弟（妹）は熱があるためベッドで横になっています。","彼は仕事の後、しばらく横になりました。"],senses:[{definition:"体を水平にして横たわったり、休んだりすること。",examples:["弟（妹）は熱があるためベッドで横になっています。","彼は仕事の後、しばらく横になりました。"]}]},
+  "bas":{headword:"バス・乗合バス",breakdown:"決まった路線を走り、多くの乗客を運ぶ大型の公共交通機関です。",related:"bas sekolah（スクールバス）；bas ekspres（高速バス）；pengangkutan（交通）",examples:["私はバスで市の中心部へ行きます。","スクールバスは門の前で停車しました。"],senses:[{definition:"決まった路線に沿って、多数の乗客を運ぶ大型車両。",examples:["私はバスで市の中心部へ行きます。","スクールバスは門の前で停車しました。"]}]},
+  "basah":{headword:"濡れた・湿った",breakdown:"水やほかの液体を含んでいる、または表面に付着していて乾いていない状態を表します。",related:"lembap（湿った）；kering（乾いた）；berair（水っぽい）",examples:["雨の後、私の靴は濡れていました。","表面がまだ濡れているので、そのテーブルを拭いてください。"],senses:[{definition:"水や液体が付着したり含まれたりして、乾いていない状態。",examples:["雨の後、私の靴は濡れていました。","表面がまだ濡れているので、そのテーブルを拭いてください。"]}]},
+  "bawah":{headword:"下・下部・〜の下に",breakdown:"物より低い部分や、その下側にある位置を示します。「di bawah」「ke bawah」などの形で使われます。",related:"atas（上）；dasar（底）；permukaan（表面）",examples:["その猫はテーブルの下に隠れています。","下の階でお待ちください。"],senses:[{definition:"物の低い部分、または別の物の下側にある位置。",examples:["その猫はテーブルの下に隠れています。","下の階でお待ちください。"]}]},
+  "bayar":{headword:"支払う・払う",breakdown:"商品、サービス、または借金の返済として金銭を渡すことを表す動詞です。",related:"membayar（支払う）；bayaran（支払い）；pembayaran（決済）；harga（価格）",examples:["今日は電気料金を支払いたいです。","その客はカードで支払いました。"],senses:[{definition:"商品やサービスの対価、または借金の返済としてお金を渡すこと。",examples:["今日は電気料金を支払いたいです。","その客はカードで支払いました。"]}]},
+  "belajar":{headword:"学ぶ・勉強する",breakdown:"読書、練習、指導、経験などを通じて知識や技能を身につける動詞です。「mempelajari」は対象を直接学ぶ意味を明確にします。",related:"mempelajari（〜を学ぶ）；pelajaran（授業）；pembelajaran（学習）；mengajar（教える）",examples:["私は毎晩マレー語を勉強します。","彼らは母から料理を学びます。"],senses:[{definition:"読書、練習、指導、または経験を通じて知識や技能を身につけること。",examples:["私は毎晩マレー語を勉強します。","彼らは母から料理を学びます。"]}]},
+  "beli":{headword:"買う・購入する",breakdown:"お金や代金を支払って商品やサービスを手に入れる動詞です。",related:"membeli（購入する）；dibeli（購入される）；pembeli（買い手）；pembelian（購入）",examples:["母は市場で野菜を買いました。","私は明日のバスの切符を買いたいです。"],senses:[{definition:"代金を支払って商品やサービスを手に入れること。",examples:["母は市場で野菜を買いました。","私は明日のバスの切符を買いたいです。"]}]},
+  "belum":{headword:"まだ〜していない・未だに",breakdown:"ある時点までに動作や状態が起きていない、または完了していないことを示す語です。「sudah」「telah」と対照的です。",related:"sudah（すでに）；telah（すでに）；masih（まだ・依然として）",examples:["私は朝からまだ何も食べていません。","その仕事はまだ終わっていません。"],senses:[{definition:"基準となる時点までに、動作や状態がまだ起きていない、または完了していないことを示す。",examples:["私は朝からまだ何も食べていません。","その仕事はまだ終わっていません。"]}]},
+  "benar":{headword:"正しい・真実の・本当に",breakdown:"事実に合っていることを表す形容詞で、会話では同意や強調を示す副詞的な使い方もあります。",related:"betul（正しい）；tepat（正確な）；palsu（偽の）",examples:["記録によれば、その情報は正しいです。","練習には時間が必要だというのは確かにそのとおりです。"],senses:[{definition:"事実に照らして正確または正しいこと。また、同意や強調を示すこと。",examples:["記録によれば、その情報は正しいです。","練習には時間が必要だというのは確かにそのとおりです。"]}]},
+  "benda":{headword:"物・物体・事柄",breakdown:"見たり、触れたり、話題にしたりできる物体や事柄を広く指す一般的な名詞です。",related:"objek（物体）；barang（品物）；perkara（事柄）",examples:["その棚の上に重い物を置かないでください。","お伝えしたいことが一つあります。"],senses:[{definition:"見たり触れたりできる物体、または話し合う対象となる事柄。",examples:["その棚の上に重い物を置かないでください。","お伝えしたいことが一つあります。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
