@@ -382,3 +382,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Added targeted tests for lesson source/practice identity and Discovery field coverage. The latest files were read back and syntax-compiled; targeted in-memory checks passed. The last full Actions pass (121/121) predates these commits; no full CI pass is claimed for the latest application head.
 - Detailed files, commits and evidence: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#ninth-implementation-checkpoint--english-permanent-lessons-and-discovery-expansion-2026-12-15).
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment.
+
+
+### U3.10 Japanese translation checkpoint — English Discovery expanded to 50 records (2026-12-15)
+
+- Added ten Japanese English Daily Discovery vocabulary records, bringing direct English Discovery coverage to 50. The new entries include definitions, explanations, examples and usage notes, with dedicated regression assertions.
+- Read-back syntax and targeted field checks passed. Latest-head U3.10 Actions run 49447658870 was queued on application commit d47087185d455e1b29b111e648c824bc81407cc1; await its result before claiming full regression for this head.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#tenth-implementation-checkpoint--english-daily-discovery-expansion-2026-12-15).
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment.
