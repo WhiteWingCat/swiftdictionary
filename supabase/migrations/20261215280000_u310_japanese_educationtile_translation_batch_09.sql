@@ -38,7 +38,7 @@ insert into private.educationtile_question_translation_overlays(
 -- Malaysian Standard Malay course
 ('et-exp-ms-ms-b-advanced-10',1,'ja',1,'事実と意見を{{blank}}ことが重要です。',null,'空欄に入るマレー語は「membezakan」（区別する）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-b-beginner-09',1,'ja',1,'その子どもは遊んだ後、{{blank}}でした。',null,'空欄に入るマレー語は「lapar」（空腹の）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-exp-ms-ms-b-intermediate-10',1,'ja',1,'手洗いは病気を{{blank}}ことができます。',null,'空欄に入るマレー語は「mencegah」（防ぐ）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-ms-ms-native-en-b-08',1,'ja',1,'彼は熱があった{{blank}}、練習に参加しませんでした。',null,'空欄に入るマレー語は「kerana」（〜なので）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-advanced-10',1,'ja',1,'マレー語の単語を完成させてください：membe＿akan（違いを見分けたり説明したりすること）。',null,'完成する単語は「membezakan」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-beginner-09',1,'ja',1,'マレー語の単語を完成させてください：la＿ar（食べ物を必要とする、または食べたいと感じること）。',null,'完成する単語は「lapar」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-intermediate-10',1,'ja',1,'マレー語の単語を完成させてください：menc＿gah（何かが起こるのを防ぐこと）。',null,'完成する単語は「mencegah」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
