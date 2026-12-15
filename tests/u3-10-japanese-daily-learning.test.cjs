@@ -262,3 +262,28 @@ test("Japanese English Daily Learning final tranche completes all source topics 
     }
   }
 });
+
+
+test("Japanese Chinese Daily Discovery tranche covers the first 25 approved entries",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/chinese-daily-learning.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const source=window.SWIFT_CHINESE_DAILY_LEARNING.discovery;
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.zh;
+  const ids=[
+    "zh-character-516b","zh-character-5e2e","zh-character-5305","zh-character-5907","zh-character-6bd4",
+    "zh-character-8fb9","zh-character-5e38","zh-character-573a","zh-character-5531","zh-character-6b21",
+    "zh-character-6253","zh-character-5927","zh-character-5730","zh-character-5f1f","zh-character-7b2c",
+    "zh-character-70b9","zh-character-52a8","zh-character-90fd","zh-character-997f","zh-character-513f",
+    "zh-character-653e","zh-character-98de","zh-character-975e","zh-character-5206","zh-character-5e72"
+  ];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id);
+    const translated=pack[id];
+    assert.ok(original,id+" source discovery item exists");
+    assert.ok(translated,id+" Japanese translation exists");
+    for(const field of ["title","body","definition"])assert.match(translated[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.equal(translated.examples.length,original.examples.length,id+" preserves example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
+  }
+});
