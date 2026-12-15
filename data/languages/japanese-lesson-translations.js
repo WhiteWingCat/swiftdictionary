@@ -1936,3 +1936,139 @@
   };
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze({...current.ms,...ms})});
 })();
+
+
+/* Malaysian Standard Malay expansion batch 08 — final nine permanent Lessons. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const ms={...(current.ms||{})};
+  Object.assign(ms,{
+    "ms-b-transport-directions":{
+      topic:"交通と方向",
+      title:"移動手段と道順を説明する",
+      summary:"交通手段の語彙と方向表現を使って、簡単な移動経路を説明します。",
+      explanation:["交通手段にはバス、列車、タクシー、オートバイ、フェリーなどがあります。移動方法に応じて「menaiki」「memandu」「berjalan kaki」などの動詞を使いましょう。","「belok kiri」（左折）、「belok kanan」（右折）、「terus」（直進）、「di sebelah」（隣に）などの方向表現は、聞き手が道順をたどるのに役立ちます。必要に応じて目印も伝えましょう。"],
+      points:["交通手段に合った動詞を選びましょう。","移動順序に沿って方向指示を並べましょう。"],
+      examples:["私は市内中心部までバスに乗り、その後図書館まで歩きます。（Saya menaiki bas ke pusat bandar, kemudian berjalan kaki ke perpustakaan.）"],
+      mistakes:["乗客としてバスを利用する意味なら「memandu bas」を使わず、「menaiki bas」を使いましょう。"],
+      practices:[
+        {q:"「belok kiri」はどのような意味ですか？",options:["左に曲がる","右に曲がる","まっすぐ進む","ここで止まる"],answer:0},
+        {q:"バスの乗客として移動する場合に適した動詞はどれですか？",options:["menaiki（乗る）","memandu（運転する）","membaiki（修理する）","membina（建てる）"],answer:0},
+        {q:"交差点に着いた後の、最も明確な指示はどれですか？",options:["その交差点で右に曲がってください。","その交差点はとても面白いです。","私はバスに乗るのが好きです。","Jalan itu semalam。"],answer:0}
+      ]
+    },
+    "ms-b-shopping-quantities-prices":{
+      topic:"買い物と価格",
+      title:"価格と数量を尋ねる",
+      summary:"丁寧な表現を使って価格を尋ね、数量を示し、簡単な選択を伝えます。",
+      explanation:["「Berapakah harga …?」は価格を尋ねる表現です。「Saya mahu …」や「Saya ingin …」は希望を伝えます。","量詞は「sekilo beras」（米一キログラム）、「dua botol air」（水二本）、「tiga helai baju」（服三着）のように数量を表します。必要な場合は通貨単位も明確にしましょう。"],
+      points:["価格情報を得るために適切な質問を使いましょう。","数える物に合った量詞を選びましょう。"],
+      examples:["このミネラルウォーター二本はいくらですか？（Berapakah harga dua botol air mineral ini?）"],
+      mistakes:["量詞を無作為に選ばず、物の種類や形に合ったものを使いましょう。"],
+      practices:[
+        {q:"価格を尋ねる質問はどれですか？",options:["Berapakah harga barang ini?（この商品はいくらですか？）","Di manakah kamu tidur?（どこで寝ますか？）","Bilakah kamu pulang?（いつ帰りますか？）","Mengapakah pintu terbuka?（なぜドアが開いていますか？）"],answer:0},
+        {q:"瓶入りのミネラルウォーターに適した量詞はどれですか？",options:["botol（瓶）","ekor（匹）","orang（人）","batang（本）"],answer:0},
+        {q:"丁寧な依頼文はどれですか？",options:["一キログラムの米を買いたいです。","今すぐそれをよこせ！","安く売らなければならない。","私は話したくありません。"],answer:0}
+      ]
+    },
+    "ms-b-time-and-routines":{
+      topic:"時間と日課",
+      title:"時間に沿って日課を説明する",
+      summary:"時間表現と日課を表す動詞を使い、活動を順序立てて説明します。",
+      explanation:["「pada waktu pagi」（朝）、「pada tengah hari」（正午）、「pada waktu petang」（午後・夕方）、「pada waktu malam」（夜）などの表現は活動の時間を示します。","「mula-mula」（最初に）、「kemudian」（次に）、「selepas itu」（その後）、「akhirnya」（最後に）などの順序標識を使うと、日課を明確に整理できます。"],
+      points:["正確な時間表現で時刻や時間帯を示しましょう。","活動を合理的な順序に並べましょう。"],
+      examples:["最初に朝食を取ります。その後、朝七時に学校へ行きます。（Mula-mula, saya bersarapan. Selepas itu, saya pergi ke sekolah pada pukul tujuh pagi.）"],
+      mistakes:["時間の流れが分かりにくくなるような、矛盾する順序標識を使わないでください。"],
+      practices:[
+        {q:"「akhirnya」はどのような意味ですか？",options:["最後に","昨日","通常","近くに"],answer:0},
+        {q:"正午の後から夜になる前の時間帯を表す語句はどれですか？",options:["pada waktu petang（午後・夕方）","pada waktu pagi（朝）","pada tengah malam（真夜中）","pada awal pagi sahaja（早朝だけ）"],answer:0},
+        {q:"二番目の活動を示すのに適した語はどれですか？",options:["kemudian（次に）","semalam（昨日）","mungkin（おそらく）","walaupun（〜だけれども）"],answer:0}
+      ]
+    },
+    "ms-i-active-passive-voice":{
+      topic:"能動文と受動文",
+      title:"能動文と受動文を区別して作る",
+      summary:"動作主と動作の対象を特定し、適切な能動・受動構文を選びます。",
+      explanation:["能動文は「Pekerja itu membaiki mesin」のように、主語として動作主を前面に出します。受動文は「Mesin itu dibaiki oleh pekerja」のように、動作を受ける対象を前面に出します。","マレー語の受動形は代名詞の種類や文構造によって異なります。動作主と動作の関係を正確に表しましょう。"],
+      points:["文を変換する前に、動作主・動詞・目的語を特定しましょう。","構造と代名詞に合った受動形を選びましょう。"],
+      examples:["会議が始まる前に、その報告書は研究チームによって作成されました。（Laporan itu disediakan oleh pasukan penyelidik sebelum mesyuarat bermula.）"],
+      mistakes:["元の語順を機械的に保ったまま能動文を受動文に変えないでください。構造と文の焦点を見直しましょう。"],
+      practices:[
+        {q:"能動文では通常、どの要素が主語になりますか？",options:["動作主","句読点","接続詞だけ","時間表現だけ"],answer:0},
+        {q:"受動文の主な焦点は何ですか？",options:["動作の対象・受け手","物の色","話し手の場所","段落の数"],answer:0},
+        {q:"文法的に正しい受動文はどれですか？",options:["その書類は担当官によって確認されました。","Pegawai itu oleh menyemak dokumen。","Dokumen itu menyemak pegawai。","Disemak dokumen pegawai itu oleh。"],answer:0}
+      ]
+    },
+    "ms-i-compound-complex-sentences":{
+      topic:"複文と分句の関係",
+      title:"分句を正確につなぐ",
+      summary:"並列・原因・条件・時間の関係を表す接続詞を使って複文を作ります。",
+      explanation:["複文は二つ以上の分句を結びます。「dan」「tetapi」「kerana」「jika」「apabila」などの接続詞は、それぞれ異なる関係を表します。","各分句の意味関係が論理的であることを確認しましょう。読者に役立つ句読点や順序を使わずに、多くの考えを一文へ詰め込みすぎないでください。"],
+      points:["分句間の関係に基づいて接続詞を選びましょう。","分句の完全性と句読点を確認しましょう。"],
+      examples:["決定が承認されれば、学校は来週新しい日程を発表します。（Jika keputusan diterima, pihak sekolah akan mengumumkan jadual baharu pada minggu hadapan.）"],
+      mistakes:["分句間の実際の関係が条件である場合に、原因を示す接続詞を使わないでください。"],
+      practices:[
+        {q:"条件を導くことが多い接続詞はどれですか？",options:["jika（もし〜なら）","kerana（なぜなら）","tetapi（しかし）","dan（そして）"],answer:0},
+        {q:"複文で「tetapi」はどのような働きをしますか？",options:["対比を示す","原因を示す","目的だけを示す","数量を示す"],answer:0},
+        {q:"接続詞を正しく使っている文はどれですか？",options:["手続きが終われば、私は出席します。","Saya hadir kerana jika hujan。","Dia membaca tetapi kerana buku。","Mereka dan apabila ke sekolah。"],answer:0}
+      ]
+    },
+    "ms-i-formal-correspondence":{
+      topic:"正式な手紙と電子メール",
+      title:"正式な手紙やメールを構成する",
+      summary:"礼儀正しい言葉を使い、正式な連絡の目的・補足情報・結びを整理します。",
+      explanation:["正式な連絡には通常、件名、挨拶、目的、関連する詳細、結びが含まれます。この構成は受信者が依頼内容を理解するのに役立ちます。","受信者に合った代名詞や呼びかけを使いましょう。非公式な略語、口語、強すぎる命令表現は避けてください。"],
+      points:["冒頭で目的を明確に述べましょう。","用件に合った丁寧な結びを使いましょう。"],
+      examples:["提出した書類が受領されたことを確認していただきたく存じます。（Saya ingin memohon pengesahan bahawa dokumen yang dihantar telah diterima oleh pihak tuan/puan.）"],
+      mistakes:["公的な相手に送るメールで、チャット用の略語や過度にくだけた呼びかけを使わないでください。"],
+      practices:[
+        {q:"メールの目的を受信者が把握するのに役立つ要素はどれですか？",options:["明確な件名","色の装飾","無作為なファイル名","絵文字だけ"],answer:0},
+        {q:"正式な連絡に適した表現はどれですか？",options:["追加情報をご提供いただきたく存じます。","Weh, cepat balas。（おい、早く返事して）","Kau kena buat sekarang。（今すぐやれ）","Apa hal dengan kamu?（どうしたんだ）"],answer:0},
+        {q:"丁寧な結びの目的は何ですか？",options:["礼儀正しく連絡を終える","元の目的を変える","重要な情報を削除する","理由なくメールを長くする"],answer:0}
+      ]
+    },
+    "ms-a-source-credibility":{
+      topic:"情報源の信頼性評価",
+      title:"情報源と証拠を批判的に評価する",
+      summary:"著者、証拠、日付、目的、相互確認に基づいて情報源の信頼性を評価します。",
+      explanation:["信頼できる情報源は通常、著者または組織、公開日、情報収集の方法、検証可能な参考資料を明示します。","主張・意見・証拠を区別しましょう。特に重要または異例の主張については、独立した権威ある情報源と比較します。"],
+      points:["著者または組織の身元と専門性を確認しましょう。","証拠と独立した情報源を使って主張を検証しましょう。"],
+      examples:["その統計を引用する前に、研究者は報告書の方法を確認し、数値を別機関のデータと比較しました。"],
+      mistakes:["多くのウェブサイトが同じ主張を繰り返しているというだけで、正しいと判断しないでください。すべてが同じ元情報に依存しているか確認しましょう。"],
+      practices:[
+        {q:"情報源の信頼性を評価するのに役立つ要素はどれですか？",options:["検証可能な方法と証拠","ページ上の色の数","タイトルの長さだけ","文脈のない共有回数"],answer:0},
+        {q:"相互確認が重要なのはなぜですか？",options:["主張を独立した情報源と比較するため","すべての情報源が同じ文章をコピーしていると確認するため","証拠を読まないため","研究方法を置き換えるため"],answer:0},
+        {q:"複数のウェブサイトが同じ主張を繰り返すとき、何をすべきですか？",options:["元の情報源を追跡し、その証拠を評価する","その主張は必ず正しいとみなす","公開日を無視する","最もカラフルなサイトを選ぶ"],answer:0}
+      ]
+    },
+    "ms-a-register-and-genre":{
+      topic:"語域と文体の調整",
+      title:"目的と受け手に合わせて語域を調整する",
+      summary:"コミュニケーションの目的・受け手・文体に応じて、語域・構成・正式さを選びます。",
+      explanation:["報告書、正式な手紙、記事、個人的なメッセージは、それぞれ異なる目的と慣習を持ちます。書き手は語彙、情報の順序、語調を調整する必要があります。","正式な語域では正確さと礼儀が求められます。関係や状況が許せば、非公式な連絡はよりくだけたものにできます。正式さは、文章を曖昧または回りくどくすることではありません。"],
+      points:["書く前に受け手と目的を特定しましょう。","一つの文書内で語域を一貫させましょう。"],
+      examples:["管理者向けの報告書では、筆者は中立的で整理された言葉を使って、調査結果・証拠・提案を示します。"],
+      mistakes:["適切な理由なく、正式な報告書にくだけた挨拶やチャット用の略語を混ぜないでください。"],
+      practices:[
+        {q:"語域を選ぶ際の重要な要素は何ですか？",options:["目的と受け手","紙の色","名前の文字数","キーボードの種類"],answer:0},
+        {q:"正式な報告書の言葉遣いの特徴はどれですか？",options:["中立的で正確、かつ整理されている","チャット用略語が多い","目的がない","無作為な挨拶を使う"],answer:0},
+        {q:"文書内で語域を一貫させるのはなぜですか？",options:["語調と読者の期待を保つため","すべての文を同じ長さにするため","証拠を削除できるようにするため","タイトルを変えるため"],answer:0}
+      ]
+    },
+    "ms-a-argument-structure":{
+      topic:"一貫した論証構成",
+      title:"論点・理由・証拠を一貫して整理する",
+      summary:"明確な立場、順序立てた理由、関連する証拠、適切な結論で論証を構成します。",
+      explanation:["論旨の中心となる主張は、主要な立場を説明します。本文の各段落は一つの焦点を持ち、それを支える理由と関連する証拠や例を含めるとよいでしょう。","文章の目的に応じて、理由を適切さや強さの順に並べます。結論は論証をまとめ、議論されていない新しい主張を持ち込まないようにします。"],
+      points:["すべての段落が中心的な主張に貢献していることを確認しましょう。","関連性があり評価可能な証拠で主張を支えましょう。"],
+      examples:["その提案は廃棄物を減らせるため検討に値します。監査結果と費用見積もりは、その利点を測定できることを示しています。"],
+      mistakes:["中心的な主張を支えない興味深い例を入れないでください。論証の一貫性が弱まります。"],
+      practices:[
+        {q:"論旨の中心となる主張の役割は何ですか？",options:["主要な立場を示す","すべての証拠を置き換える","句読点を列挙する","タイトルだけを繰り返す"],answer:0},
+        {q:"本文の段落における主張を支えるべきものは何ですか？",options:["関連する理由と証拠","無関係な例","説明のない意見","タイトルの繰り返し"],answer:0},
+        {q:"効果的な結論の特徴は何ですか？",options:["すでに論じた内容をまとめる","新しい主張を多数導入する","中心的な主張を無視する","最初の段落を完全にコピーする"],answer:0}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
+})();
