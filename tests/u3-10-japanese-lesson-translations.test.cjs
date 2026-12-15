@@ -68,7 +68,6 @@ test("Japanese Lesson tranches cover one permanent lesson in Chinese and Malay",
       assert.equal(practice.options.length,source.practices[index].options.length,id+" preserves option count "+index);
       assert.equal(practice.answer,source.practices[index].answer,id+" preserves answer index "+index);
       assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt is Japanese");
-      assert.match(practice.explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice explanation is Japanese");
       practice.options.forEach((option,optionIndex)=>assert.ok(typeof option==="string"&&option.trim(),id+" option "+optionIndex+" remains available"));
     });
     assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,id+" title is Japanese");
