@@ -464,7 +464,7 @@
       else if(language==="ms")content=window.SWIFT_MALAY_DAILY_LEARNING||{topics:[],applications:[],discovery:[]};
       else throw new Error("Daily Learning content is not available for language: "+language);
     }
-    return translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,content):content;
+    return snapshot.translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,content):content;
   };
   const MALAY_DAILY_DISCOVERY_APPROVED_WORDS = ["ada", "air", "ajar", "anak", "baik", "baca", "bahasa", "bantu", "besar", "boleh", "buku", "datang", "dengan", "kawan", "makan", "minum", "pergi", "rumah", "sekolah", "saya", "tidur", "tolong", "terima-kasih", "untuk", "pejabat", "pekerja", "majikan", "pekerjaan", "wang", "murah", "mahal", "bayaran", "jual", "kedai", "pasar", "pasar-raya", "resit", "bil", "bank", "akaun", "tunai", "pelanggan", "perkhidmatan", "hospital", "klinik", "ubat", "doktor", "jururawat", "polis", "balai-polis", "bomba", "pejabat-pos", "perpustakaan", "universiti", "kolej", "peperiksaan", "soalan", "jawapan", "latihan", "komputer", "telefon", "internet", "surat", "e-mel", "mesyuarat", "cuti", "ribut", "banjir", "kemalangan", "kecemasan", "selamat", "bahaya", "peluang", "tujuan", "sebab", "akibat", "berjaya", "gagal", "kereta", "motosikal", "basikal", "teksi", "tren", "stesen", "lapangan-terbang", "pesawat", "tiket", "perjalanan", "peta", "hotel", "jiran", "kampung", "taman"];
   const malayDailyDiscoverySlug = value => String(value || "")
@@ -526,7 +526,7 @@
 
     const valid = candidates.find(pool => pool.length >= 90 && pool.length % 3 === 0);
     const selected = valid || candidates.sort((a,b) => b.length-a.length)[0] || [];
-    return translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,{discovery:selected}).discovery:selected;
+    return snapshot.translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,{discovery:selected}).discovery:selected;
   };
   window.SWIFT_DAILY_LEARNING_CONTENT = {
     en:{topics:dailyTopics,applications:dailyApplications,discovery:dailyDiscoveryVocabulary},
