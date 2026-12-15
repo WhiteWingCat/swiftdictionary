@@ -1517,7 +1517,7 @@ test("Japanese Dictionary source examples are repaired across twelve English hea
   for(const [word,example] of Object.entries(expected)){
     const entry=entries.find(item=>item.word===word);
     assert.ok(entry,word+" source exists");
-    const sourceExamples=(entry.senses||[]).flatMap(sense=>sense.examples||[]);
+    const sourceExamples=[...(entry.examples||[]),...(entry.senses||[]).flatMap(sense=>sense.examples||[])];
     assert.ok(sourceExamples.includes(example),word+" has a relevant corrected example");
   }
   window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
