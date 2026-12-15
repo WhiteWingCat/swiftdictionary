@@ -1734,7 +1734,7 @@
       practices:[
         {q:"本を借りられる場所はどこですか？",options:["図書館（perpustakaan）","市場（pasar）","診療所（klinik）","警察署（balai polis）"],answer:0},
         {q:"診療所へ行く主な目的は何ですか？",options:["診察や治療を受ける","手紙を送る","バスの切符を買う","小説を借りる"],answer:0},
-        {q:"前置詞の使い方が正しい文はどれですか？",options:["Saya pergi ke pasar.（私は市場へ行きます）","Saya pergi di pasar.","Saya tinggal ke rumah.","Buku itu ke meja."],answer:0}
+        {q:"前置詞の使い方が正しい文はどれですか？",options:["Saya pergi ke pasar.（私は市場へ行きます）","市場へ行くという意味ですが、前置詞の使い方が誤っています。","家に住んでいるという意味ですが、前置詞の使い方が誤っています。","その本は机へ、という意味の不完全な文です。"],answer:0}
       ]
     },
     "ms-b-hobbies-and-free-time":{
@@ -1745,7 +1745,7 @@
       practices:[
         {q:"「jarang」はどのような意味ですか？",options:["めったに〜ない","いつも","すぐに","一緒に"],answer:0},
         {q:"絵を描く趣味に合う動詞はどれですか？",options:["melukis（描く）","memasak（料理する）","memandu（運転する）","menyiram（水をやる）"],answer:0},
-        {q:"頻度が明確に表されている文はどれですか？",options:["Saya selalu membaca sebelum tidur.（私は寝る前によく読みます）","Saya membaca kerana biru.","Buku itu berenang.","Hobi saya di atas meja."],answer:0}
+        {q:"頻度が明確に表されている文はどれですか？",options:["Saya selalu membaca sebelum tidur.（私は寝る前によく読みます）","「私は青いので読む」という意味になり、文意が不自然です。","「その本が泳ぐ」という意味になり、文意が不自然です。","「私の趣味は机の上にある」という意味で、趣味の頻度を表していません。"],answer:0}
       ]
     },
     "ms-b-asking-for-help":{
@@ -1754,9 +1754,9 @@
       points:["会話の目的に合った依頼・申し出の表現を選びましょう。","助けを求めたり断ったりするときは、丁寧な語調を保ちましょう。"],
       examples:["すみません、この箱を部屋の中まで運ぶのを手伝っていただけますか？"],mistakes:["助けを求めているのに、強い命令表現を使わないでください。"],
       practices:[
-        {q:"丁寧に助けを求める表現はどれですか？",options:["Boleh tolong saya?（手伝っていただけますか）","Buat sekarang!（今すぐやれ）","Diam dan ikut.（黙って従え）","Jangan tanya.（聞くな）"],answer:0},
-        {q:"手助けを申し出る表現はどれですか？",options:["Boleh saya bantu?（お手伝いしましょうか）","Siapa nama kamu?（お名前は何ですか）","Pukul berapa?（何時ですか）","Di mana kedai?（店はどこですか）"],answer:0},
-        {q:"援助の申し出を丁寧に断る返答はどれですか？",options:["Terima kasih, saya boleh uruskan sendiri.（ありがとう、自分で対応できます）","Pergi dari sini!（ここから出て行け）","Jangan ganggu saya.（邪魔しないで）","Itu bukan urusan kamu.（あなたには関係ない）"],answer:0}
+        {q:"丁寧に助けを求める表現はどれですか？",options:["Boleh tolong saya?（手伝っていただけますか）","「今すぐ実行しろ」という強い命令表現です。（今すぐやれ）","「黙って従え」という失礼な命令表現です。（黙って従え）","「質問するな」という拒絶的な表現です。（聞くな）"],answer:0},
+        {q:"手助けを申し出る表現はどれですか？",options:["Boleh saya bantu?（お手伝いしましょうか）","「あなたの名前は何ですか」という質問です。（お名前は何ですか）","「何時ですか」という質問です。（何時ですか）","「店はどこですか」という質問です。（店はどこですか）"],answer:0},
+        {q:"援助の申し出を丁寧に断る返答はどれですか？",options:["Terima kasih, saya boleh uruskan sendiri.（ありがとう、自分で対応できます）","「ここから出て行け」という失礼な表現です。（ここから出て行け）","「私の邪魔をしないで」という拒絶的な表現です。（邪魔しないで）","「それはあなたには関係ない」という失礼な表現です。（あなたには関係ない）"],answer:0}
       ]
     },
     "ms-i-word-order-emphasis":{
