@@ -561,3 +561,10 @@ Read and apply this section before other project documents. A newer explicit own
 - A successful exact-head run for the corrected fixture is still outstanding; do not claim regression green.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-first-implementation-checkpoint--chinese-lesson-regression-fixture-corrected-2026-12-15).
 
+### U3.10 Japanese translation checkpoint — Simplified Chinese permanent Lessons 18/72
+
+- Added five Japanese Chinese beginner Lesson translations with source-linked tests; Chinese permanent Lesson coverage is now 18/72.
+- The latest exact-head regression run 49453952362 is queued on application commit `8f40da9b691c9f89d2564ea4658374ba706e4238`; await its conclusion before claiming a pass.
+- English permanent Lessons remain 17/17; Malay permanent Lessons remain 5/72.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-second-implementation-checkpoint--simplified-chinese-permanent-lessons-1872-2026-12-15).
+
