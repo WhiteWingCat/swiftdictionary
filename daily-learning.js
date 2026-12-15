@@ -420,14 +420,16 @@
       for(const item of Array.isArray(content[category])?content[category]:[]){
         const record=records[item?.id];
         if(!record){
-          if(language==="ms"&&category==="discovery"&&item?.word){
-            const dictionaryRecord=window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.[item.word];
+          if(category==="discovery"&&item?.word){
+            const dictionaryRecord=window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.[language]?.[item.word];
             if(dictionaryRecord){
               const firstSense=dictionaryRecord.senses?.[0];
               item.titleJa=dictionaryRecord.headword||item.word;
               if(firstSense?.definition)item.definitionJa=firstSense.definition;
               if(Array.isArray(firstSense?.examples))item.examplesJa=[...firstSense.examples];
               if(dictionaryRecord.part)item.partJa=dictionaryRecord.part;
+              if(dictionaryRecord.breakdown)item.breakdownJa=dictionaryRecord.breakdown;
+              if(dictionaryRecord.related)item.relatedJa=dictionaryRecord.related;
             }
           }
           continue;
