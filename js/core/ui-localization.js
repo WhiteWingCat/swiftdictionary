@@ -618,6 +618,48 @@
     ,"You're offline — SwiftDictionary":"オフラインです — SwiftDictionary"
     ,"SwiftDictionary — Everyday English":"SwiftDictionary — 毎日の英語"
 
+
+    ,"Pinyin:":"ピンイン："
+    ,"Course:":"コース："
+    ,"Translation:":"翻訳："
+    ,"EDUCATIONTILE":"EDUCATIONTILE"
+    ,"STAGING PREVIEW · PENDING HUMAN REVIEW":"ステージングプレビュー · 人による確認待ち"
+    ,"Not available for this language pair":"この言語の組み合わせでは利用できません"
+    ,"Sign in to play Games":"ゲームをプレイするにはサインインしてください"
+    ,"Date unavailable":"日付を取得できません"
+    ,"Round breakdown":"ラウンドの内訳"
+    ,"Success rate":"成功率"
+    ,"Mistakes":"ミス"
+    ,"Time played":"プレイ時間"
+    ,"EDUCATIONTILE REVIEW":"EDUCATIONTILEの振り返り"
+    ,"EDUCATIONTILE · SESSION SUMMARY":"EDUCATIONTILE · セッション結果"
+    ,"Brilliant work!":"素晴らしい出来です！"
+    ,"Keep learning!":"学習を続けましょう！"
+    ,"You cleared the board. Every successful round brought you closer to victory.":"ボードをクリアしました。正解を重ねるたびに勝利へ近づきました。"
+    ,"Five mistakes ended this round. Your progress is still worth celebrating.":"5回のミスでこのゲームは終了しました。それでも、ここまでの努力は立派な成果です。"
+    ,"Victory":"勝利"
+    ,"Defeat":"敗北"
+    ,"Return to Games":"ゲームに戻る"
+    ,"Flashcards are not available for this course yet.":"このコースではフラッシュカードをまだ利用できません。"
+    ,"The approved question pool ran out. This session ended without a win/loss or allowance charge.":"承認済みの問題がなくなったため、セッションを終了しました。勝敗は記録されず、利用回数も消費されません。"
+    ,"Choose an answer first.":"先に回答を選択してください。"
+    ,"Choose True or False first.":"先に「正しい」または「誤り」を選択してください。"
+    ,"You can continue in a moment…":"まもなく続行できます…"
+    ,"Preview question ID:":"プレビュー問題ID："
+    ,"Enter the entire word, including the letters already shown in the question.":"問題にすでに表示されている文字も含めて、単語全体を入力してください。"
+    ,"True":"正しい"
+    ,"False":"誤り"
+    ,"Answer:":"解答："
+    ,"Incorrect":"不正解"
+    ,"Round":"ラウンド"
+    ,"EducationTile board":"EducationTileのボード"
+    ,"Return to Games":"ゲームに戻る"
+    ,"Flashcards are not available for this course yet.":"このコースではフラッシュカードをまだ利用できません。"
+    ,"This game is not available for this language pair yet.":"この言語の組み合わせでは、このゲームをまだ利用できません。"
+    ,"The current question pool is not ready for this difficulty.":"現在の問題バンクは、この難易度に対応していません。"
+    ,"Your game could not be loaded. Please try again.":"ゲームを読み込めませんでした。もう一度お試しください。"
+    ,"The game could not be started. Please try again.":"ゲームを開始できませんでした。もう一度お試しください。"
+
   });
   function translateCopy(value) {
     const source=String(value??"");
@@ -630,6 +672,18 @@
     if(match)return match[3]+"件中"+match[1]+"–"+match[2]+"件を表示";
     match=source.match(/^Question (\d+) of (\d+)$/);
     if(match)return "全"+match[2]+"問中"+match[1]+"問目";
+    match=source.match(/^Round (\d+) · (Correct|Incorrect)$/);
+    if(match)return "第"+match[1]+"ラウンド · "+(match[2]==="Correct"?"正解":"不正解");
+    match=source.match(/^(\d+) rounds · (\d+) mistakes$/);
+    if(match)return match[1]+"ラウンド · "+match[2]+"回のミス";
+    match=source.match(/^(\d+) rounds$/);
+    if(match)return match[1]+"ラウンド";
+    match=source.match(/^(\d+) mistakes$/);
+    if(match)return match[1]+"回のミス";
+    match=source.match(/^Course: (.+) · Translation: (.+) · (.+) · (\d+) rounds · (.+)$/);
+    if(match)return "コース："+match[1]+" · 翻訳："+match[2]+" · "+match[3]+" · "+match[4]+"ラウンド · "+match[5];
+    match=source.match(/^Tile (\d+), ([A-Z]), (.+)$/);
+    if(match)return "タイル "+match[1]+"、"+match[2]+"、"+match[3];
     return "";
   }
   const activeLanguage = () => String(window.SWIFT_ACTIVE_TRANSLATION || "en").toLowerCase();
