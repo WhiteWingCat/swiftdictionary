@@ -1471,7 +1471,7 @@ Lessons and Quiz use one text anchor and size. */
       const translatedHeadword = translationLanguage === "ja" ? (item.headwordTranslations?.ja || item.headwordJa || "") : !isMalayCourse() && translationLanguage === "ms" ? (item.headwordMs || "") : "";
       wordTranslation.textContent = translatedHeadword;
       wordTranslation.hidden = !translatedHeadword;
-      document.getElementById("modalPart").textContent = item.part;
+      document.getElementById("modalPart").textContent = translationLanguage === "ja" ? (item.partJa || item.part) : item.part;
       document.getElementById("modalPhonetic").textContent = isChineseCourse() ? `Pinyin: ${item.phonetic}` : item.phonetic;
       document.getElementById("modalPhonetic").style.display = item.phonetic ? "block" : "none";
       const definitionEl = document.getElementById("modalDefinition");
@@ -1480,7 +1480,7 @@ Lessons and Quiz use one text anchor and size. */
         item.senses.forEach((sense, index) => {
           const block = document.createElement("div"); block.className = "definition-sense";
           const heading = document.createElement("strong");
-          heading.textContent = `${index + 1}. ${sense.part || item.part}`;
+          heading.textContent = `${index + 1}. ${translationLanguage === "ja" ? (sense.partJa || item.partJa || sense.part || item.part) : (sense.part || item.part)}`;
           block.appendChild(heading);
           const text = document.createElement("p");
           text.className = "definition-sense-text";
