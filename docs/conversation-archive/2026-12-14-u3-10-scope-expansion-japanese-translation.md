@@ -551,3 +551,13 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head run **49456310520** passed **154/154 tests**, 0 failed, 0 skipped, on application commit `4765d1e520c36aa26aec29c6216488f957453a20`. It validates expansion batches 06 and 07 as well as all earlier Japanese lesson tranches.
 - The earlier run 49456103169 failed on untranslated malformed distractors in batch 07; those distractors are now rendered with Japanese explanations, and the current exact-head run is green.
 - Only expansion batch 08's final nine Malay permanent Lessons remain. No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Thirty-ninth implementation checkpoint — all Malay permanent Lessons translated (72/72) (2026-12-15)
+
+- Added Japanese translations for all nine final lessons in `data/malay-lessons-expansion-08.js`: transport/directions, shopping/quantities/prices, time/routines, active/passive voice, compound/complex sentences, formal correspondence, source credibility, register/genre and argument structure.
+- Japanese translations now cover **all 72/72 Malaysian Standard Malay permanent Lessons** across the foundation asset and expansion batches 02–08.
+- Added source-linked regression coverage for the final batch, including field counts, Japanese script, practice counts, option counts and answer-index parity.
+- The first final-batch run identified untranslated malformed Malay distractors; these are now shown as Japanese explanations of the malformed wording. No untranslated malformed distractor is intentionally left in the final test corpus.
+- Exact-head run **49456614645** passed **155/155 tests**, 0 failed, 0 skipped, on application commit `431ae3cb30021c818e4e85bf98ed8743fe007803`.
+- No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
