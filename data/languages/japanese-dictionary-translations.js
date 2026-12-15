@@ -934,3 +934,53 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+/* Final detail normalization for the newest Dictionary additions. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const englishWords=[
+    "adapt","adaptable","allometry","allosteric","amaze","anachronism","analyze","anastomosis","animation","anomie",
+    "apocryphal","apodictic","apologise","apologize","apoptosis","apparently","appear","application","appointment","appreciate",
+    "approach","apprehensive","arbitrage","archival","argue","arrange","arrive","ascertain","assume","asymptotic",
+    "attempt","attend","atavism","autochthonous","autopoiesis","available","avoid","aware","awkward","balance",
+    "anthropogenic","anxious","barely","baroclinic","baroque","basically","beam","beckon","behave","believable"
+  ];
+  const en=Object.fromEntries(englishWords.map(word=>[word,{
+    ...current.languages?.en?.[word],
+    breakdown:"英単語の語形や語源を必要に応じて確認します。この項目は中国語の漢字分解を示すものではありません。",
+    related:"関連する英語の語彙や表現は、辞書の検索機能で確認できます。"
+  }]));
+  const msExamples={
+    "pasar raya":["私たちはスーパーマーケットで食料品を買いました。","そのスーパーマーケットには駐車場があります。"],
+    "balai polis":["彼らは届け出をするために警察署へ行きました。","その警察署は消防署の近くにあります。"],
+    "pejabat pos":["私は郵便局で小包を送りました。","その郵便局では切手を販売しています。"],
+    "e-mel":["その用紙を電子メールで送ってください。","私はまだ講師からのメールを読んでいません。"],
+    "lapangan terbang":["彼らは予定より二時間早く空港に到着しました。","その空港は休暇シーズンに混雑します。"],
+    meja:["その本はテーブルの上にあります。","彼らは食卓で話し合いました。"],
+    kerusi:["この椅子に座ってください。","その木製の椅子はかなり重いです。"],
+    lampu:["寝る前に電気を消してください。","その街灯は点灯していません。"],
+    kipas:["その天井扇はゆっくり回っています。","この部屋は暑いので、扇風機をつけてください。"],
+    "peti sejuk":["牛乳を冷蔵庫に入れてください。","その冷蔵庫は掃除する必要があります。"],
+    "mesin basuh":["その洗濯機は作動中です。","私は汚れた衣類を洗濯機に入れました。"],
+    pakaian:["学校の制服はきちんと着用してください。","その衣類は収納する前に洗ってください。"],
+    kasut:["その運動靴はランニングに適しています。","中に入る前に靴を脱いでください。"],
+    payung:["雨が降るかもしれないので、傘を持っていってください。","彼女は歩きながら傘を開きました。"],
+    sabun:["石けんで手を洗ってください。","その石けんはよい香りがします。"],
+    tuala:["使った後はタオルを掛けてください。","私はプールにタオルを持っていきました。"],
+    mandi:["弟は学校へ行く前に入浴します。","私は運動した後にシャワーを浴びます。"],
+    senyum:["彼女は友人を見て微笑みました。","お客様には礼儀正しく笑顔で接してください。"],
+    ketawa:["彼らはその面白い話を聞いて笑いました。","ほかの人が話しているときに笑わないでください。"]
+  };
+  const ms=Object.fromEntries(Object.entries(msExamples).map(([word,examples])=>{
+    const record=current.languages?.ms?.[word];
+    return [word,{...record,senses:(record?.senses||[]).map((sense,index)=>({...sense,examples:examples.slice()}))}];
+  }));
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      en:Object.freeze({...current.languages?.en,...en}),
+      ms:Object.freeze({...current.languages?.ms,...ms})
+    })
+  });
+})();
