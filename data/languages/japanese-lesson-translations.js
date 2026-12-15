@@ -3765,3 +3765,143 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 14. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "i-passive-present-past":{
+      topic:"態",
+      title:"現在形と過去形の受動文を作る",
+      summary:"動作主よりも動作や結果が重要な場合は be + 過去分詞を使います。",
+      explanation:"受動態は適切な形の be 動詞 + 過去分詞で作ります。規則的または現在の工程には現在形の受動態を使います：Coffee is grown in many countries。過去に完了した動作には過去形の受動態を使います：The bridge was built in 1998。動作を行った人や物が重要な場合に限り、by + 動作主を加えます。受動態は、工程や影響を受ける対象に焦点を置く報告書、指示、正式な文章で役立ちます。",
+      points:["be + 過去分詞で受動態を作ります。","be 動詞を時制と主語に一致させます。","有用な場合にのみ by + 動作主を使います。"],
+      examples:["Passive voice highlights the action or affected subject.","The forms are checked every morning.","The road was repaired last week."],
+      mistakes:["そのメールはマネージャーによって送信されました：The email was sent by the manager。","誤：The room cleaned yesterday. 正：The room was cleaned yesterday。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["The report was completed yesterday.","The report completed yesterday.","The report is complete yesterday."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "i-reported-speech-statements":{
+      topic:"間接話法",
+      title:"適切な時制変化を使って発言を伝える",
+      summary:"伝達動詞を使い、伝える状況が後の時点になる場合は代名詞、時間表現、時制を調整します。",
+      explanation:"直接話法は話し手の言葉をそのまま示します。間接話法は引用符を使わずに意味を伝えます：「I am tired」は She said (that) she was tired になります。伝達動詞が過去形の場合、現在形が過去形に、will が would に、can が could に一段階後退することがよくあります。新しい視点に合わせて代名詞や時間表現を調整します。発言が今も真実である場合や、伝達動詞が現在形の場合は、時制を後退させないこともあります。",
+      points:["said または正しい目的語の形を伴う told を使います。","過去の伝達動詞の後では、一般的な現在形を一段階過去にします。","新しい視点に合わせて代名詞と時間表現を調整します。"],
+      examples:["Do not backshift automatically when the statement remains true.","“I am busy.” → He said he was busy.","“We will return.” → They said they would return."],
+      mistakes:["「I can swim」は She said she could swim になります。","誤：She said me she was tired. 正：She told me she was tired。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["She said she was ready.","She said she is ready yesterday.","She told that she ready."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "i-gerund-after-prepositions":{
+      topic:"動詞のパターン",
+      title:"前置詞の後に動名詞を使う",
+      summary:"前置詞の後には動詞の原形や不定詞ではなく、名詞または -ing 形を置きます。",
+      explanation:"動詞が前置詞の後に続く場合は -ing 形を使います：interested in learning、good at drawing、before leaving。look forward to meeting you のように前置詞で終わる複合表現も含まれます。この場合の to は不定詞の印ではなく前置詞です。前置詞の後には名詞や代名詞を置くこともできます。形容詞＋前置詞、動詞＋前置詞のよく使われる組み合わせをまとまりで覚えましょう。",
+      points:["前置詞の後には動詞-ing を使います。","look forward to の to は前置詞です。","前置詞の後には名詞や代名詞も置けます。"],
+      examples:["Learn common preposition patterns as chunks.","She is interested in learning Japanese.","Thank you for helping us."],
+      mistakes:["ご連絡をお待ちしています：I look forward to hearing from you。","誤：interested in learn. 正：interested in learning。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["She is good at drawing.","She is good at draw.","She is good at to draw."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "a-inversion-emphasis":{
+      topic:"上級構文",
+      title:"正式な英語で倒置を使って強調する",
+      summary:"否定や制限を表す表現の後では、助動詞を主語の前に置きます。",
+      explanation:"正式で強調的な英語では、節の冒頭に否定または制限表現を置くと、主語と助動詞を倒置することがあります：Rarely have I seen such care。Never did the team give up。助動詞がない場合は do/does/did を補います。Not only、Under no circumstances、Only after などの後にも同様の形を使います。倒置は強調された構文なので、通常の中立的な文ではなく、正式な文章や意図的な修辞表現で選択的に使います。",
+      points:["否定表現を文頭に置いた後は助動詞と主語を倒置します。","節に助動詞がない場合は do-support を使います。","did の後には動詞の原形を使います。"],
+      examples:["Use inversion selectively for emphasis and formality.","Rarely have we encountered such a problem.","Under no circumstances should the files be shared."],
+      mistakes:["審査の後で初めて、チームは報告書を公開しました：Only after the review did the team publish the report。","誤：Never I have seen this. 正：Never have I seen this。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["Rarely have I seen such skill.","Rarely I have seen such skill.","Rarely did I saw such skill."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "a-subjunctive-formal":{
+      topic:"正式な文法",
+      title:"正式な提案で要求・提案を表す仮定法現在を使う",
+      summary:"正式な that 節で、提案、要求、必要性を表す語の後には動詞の原形を使います。",
+      explanation:"仮定法現在は recommend、insist、essential、important などの動詞や表現の後に続く正式な that 節で使われます：They recommended that he attend。三人称単数の主語の後でも動詞は原形のままです。イギリス英語では should + 動詞の原形もよく使われます：They recommended that he should attend。このパターンでは動詞に -s を付けません。正式な方針、提案書、専門的な文章でよく使われます。",
+      points:["仮定法のパターンでは recommend/insist that の後に動詞の原形を使います。","he/she/it の場合も動詞に -s を付けません。","イギリス英語では should + 動詞の原形もよく使われます。"],
+      examples:["Recognise this structure in formal documents.","The committee recommended that she apply.","It is essential that every member be informed."],
+      mistakes:["彼らは規則を変更せずに維持するよう強く求めました：They insisted that the rule remain unchanged。","誤：They suggested that he attends. 正：They suggested that he attend。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["They requested that he be present.","They requested that he is present.","They requested that he was present."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "a-cleft-sentences":{
+      topic:"情報構造",
+      title:"分裂文で重要な情報に焦点を当てる",
+      summary:"it 分裂文と wh 分裂文を使って、メッセージの特定の部分を強調します。",
+      explanation:"分裂文は一つのメッセージを二つの節に分け、強調したい部分を目立たせます。it 分裂文は It is/was + 焦点となる要素 + that/who の形です：It was Maya who found the error。wh 分裂文は What で始まる節を使います：What we need is a clearer plan。強調する要素を慎重に選び、主語と動詞の一致、時制を保ちましょう。分裂文は対比、訂正、意図的な強調に役立ちます。",
+      points:["it 分裂文で人、時間、場所、物に焦点を当てます。","wh 分裂文で重要なことや必要なことを示します。","関係詞節の文法構造を完全に保ちます。"],
+      examples:["Use clefts for purposeful emphasis, not every sentence.","It was the final paragraph that confused readers.","What the team needs is more time."],
+      mistakes:["違いを生むのはタイミングです：It is the timing that makes the difference。","誤：It was Maya which found it. 正：It was Maya who found it。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["It was the editor who noticed the error.","It was the editor which noticed the error.","It the editor was who noticed the error."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "a-hedging-academic":{
+      topic:"学術的な文章",
+      title:"適切な確実性を表すために主張を控えめにする",
+      summary:"助動詞、報告動詞、副詞を使って、証拠を誇張せずに示します。",
+      explanation:"学術的・専門的な文章では、証拠と解釈を区別することがよくあります。may、might、appears to、suggests、possibly などの表現は、確実性が限られていることを示します。The results prove the theory と The results suggest that the theory may be valid を比べてみましょう。主張の強さを証拠に合わせて選びます。直接確認されている事柄まで弱める必要はありません。曖昧な表現ではなく、慎重な言葉遣いを正確な出典と明確な理由付けに組み合わせます。",
+      points:["確実性ではなく可能性を示すために may/might を使います。","証拠が主張を支持するものの証明には至らない場合、suggest/indicate を使います。","必要に応じて調査結果の適用範囲を限定します。"],
+      examples:["Match the strength of wording to the quality of evidence.","The findings may indicate a link between the variables.","This pattern appears to be more common in larger samples."],
+      mistakes:["証拠は改善の可能性を示唆しています：The evidence suggests a possible improvement。","誇張：This proves all users behave alike。より適切：This may suggest a broader pattern。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["The findings may suggest a relationship.","The findings prove every possible cause.","The findings definitely explain all cases."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "a-parallel-structure":{
+      topic:"文体と構文",
+      title:"複雑な列挙で並列構造を保つ",
+      summary:"接続される語、句、節の文法形式をそろえます。",
+      explanation:"並列構造は複雑な文を読みやすくします。and、or、または対になる接続表現で結ばれた要素は、同じ文法形式にします：She enjoys reading, writing and editing。both...and、either...or、neither...nor、not only...but also の後でも構造をそろえます。文章を見直すときは、意味だけでなく各要素の文法的な形を比べましょう。並列構造は報告書、発表、説得的な文章の明確さを高めます。",
+      points:["接続する要素の文法形式をそろえます。","列挙する動詞の形を並列に保ちます。","対になる接続詞の後でもバランスを保ちます。"],
+      examples:["Check each item’s grammatical shape when editing.","The role requires planning, organising and reporting.","She is not only skilled but also patient."],
+      mistakes:["その提案は明確で、実用的で、費用も手頃です：The proposal is clear, practical and affordable。","誤：He likes reading, to swim and cycling。すべての形式をそろえましょう。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["The role involves planning, writing and presenting.","The role involves planning, to write and presenting.","The role involves to plan, writing and present."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
