@@ -708,7 +708,7 @@ test("Japanese English permanent Lesson coverage is counted against all 72 repos
   const sourceIds=new Set();
   for(const file of files){
     const source=read(file);
-    for(const match of source.matchAll(/["']?id["']?\\s*:\\s*["']([^"']+)["']/g))sourceIds.add(match[1]);
+        for(const match of source.matchAll(/["']?id["']?\s*:\s*["']([^"']+)["']/g))sourceIds.add(match[1]);
   }
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en||{};
   const covered=[...sourceIds].filter(id=>translated[id]);
