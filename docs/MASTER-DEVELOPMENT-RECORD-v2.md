@@ -649,6 +649,15 @@ Read and apply this section before other project documents. A newer explicit own
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-second-implementation-checkpoint--simplified-chinese-permanent-lessons-4572-verified-2026-12-15).
 
 
+
+### U3.10 Japanese translation checkpoint — Flashcards and EducationTile integration
+
+- Added Flashcards resolver tests for Japanese Dictionary support across English, Chinese and Malay learning courses, including custom-card translation fallback; verified EducationTile Japanese labels and translation markup.
+- Exact-head U3.10 run 49464147275 passed **176/176 tests**, 0 failed, 0 skipped, on application commit `83999671039f364c3876e53f230dac28ddb3ac79`.
+- This verifies Flashcards translation plumbing, not Japanese EducationTile/Quiz question-bank content; those content snapshots remain outstanding.
+- No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-fifth-implementation-checkpoint--flashcards-and-educationtile-japanese-integration-regression-2026-12-15).
+
 ### U3.10 Japanese translation checkpoint — Dictionary tranche 03 and Quiz interface
 
 - Added 13 English and 18 Simplified Chinese Japanese Dictionary records with source-linked sense/example parity tests.
