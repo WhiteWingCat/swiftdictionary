@@ -612,11 +612,11 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
  const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
  assert.equal(english.totalEntries,810);
- assert.equal(english.translatedEntries,105);
+ assert.equal(english.translatedEntries,125);
  assert.equal(chinese.totalEntries,206);
- assert.equal(chinese.translatedEntries,101);
- assert.equal(english.missingEntries,705);
- assert.equal(chinese.missingEntries,105);
+ assert.equal(chinese.translatedEntries,121);
+ assert.equal(english.missingEntries,685);
+ assert.equal(chinese.missingEntries,85);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
@@ -642,5 +642,31 @@ test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 
    });
   }
   assert.ok(coverage.translatedEntries>=words.length,code+" covers the complete tranche");
+ }
+});
+
+test("Japanese Dictionary expansion tranche 06 covers 20 further English and 20 Chinese entries",()=>{
+ const window=loadDictionaryOverlay();
+ const cases=[
+  ["en",["catabolism","catalysis","certain","challenge","chelation","cherish","choice","chronometry","chronotope","chuckle","circadian","cladistics","clarify","clathrate","clearly","clutch","coercivity","cohort","collaborate","collaboration"]],
+  ["zh",["错","长","门","零","饭","个","们","吗","吧","啊","早","晚","天","月","书","友","店","下","外","里"]]
+ ];
+ for(const [code,words] of cases){
+  const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:window.SWIFT_CHINESE_BASE_DICTIONARY;
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+  for(const word of words){
+   const entry=entries.find(item=>item.word===word),record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+   assert.ok(entry,code+":"+word+" exists in source");
+   assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese detail copy");
+   const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+   assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves source senses");
+   sourceSenses.forEach((sense,index)=>{
+    assert.ok(record.senses[index].definition,code+":"+word+" has a Japanese definition");
+    assert.equal(record.senses[index].examples.length,sense.examples.length,code+":"+word+" preserves example counts");
+    assert.ok(sense.definitionJa&&sense.examplesJa?.length,code+":"+word+" is applied by the overlay");
+    record.senses[index].examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+   });
+  }
+  assert.ok(coverage.translatedEntries>=words.length,code+" covers all tranche entries");
  }
 });
