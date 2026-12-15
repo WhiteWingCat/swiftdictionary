@@ -465,3 +465,37 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
   });
 })();
+
+
+/* Malay Dictionary tranche 07: education, communication, safety and abstract vocabulary. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    kolej:{headword:"カレッジ・短期大学",part:"名詞",senses:[{definition:"中等教育修了後の学習や専門的な訓練を提供する教育機関。",examples:["彼女はカレッジで学び続けました。","そのカレッジはデザイン課程を提供しています。"]}]},
+    peperiksaan:{headword:"試験",part:"名詞",senses:[{definition:"特定の分野における知識や能力を評価するための正式なテスト。",examples:["期末試験は来週始まります。","その生徒は試験の準備をしています。"]}]},
+    soalan:{headword:"質問・設問",part:"名詞",senses:[{definition:"答えや説明を得るために提示される問いや内容。",examples:["この欄のすべての設問に答えてください。","その質問は少し理解しにくいです。"]}]},
+    jawapan:{headword:"答え・回答",part:"名詞",senses:[{definition:"質問や問題に対して示される返答や説明。",examples:["あなたの答えはほぼ正解です。","先生は正しい答えを説明しました。"]}]},
+    latihan:{headword:"練習・訓練",part:"名詞",senses:[{definition:"技能を高めたり、特定の課題に備えたりするために繰り返し行う活動。",examples:["その練習は生徒が文法を理解する助けになります。","そのチームは毎夕練習をしています。"]}]},
+    komputer:{headword:"コンピューター",part:"名詞",senses:[{definition:"指示に従って情報を処理、保存、表示する電子機器。",examples:["そのノートパソコンは課題を仕上げるために使われています。","使用後はコンピューターの電源を切ってください。"]}]},
+    telefon:{headword:"電話・携帯電話",part:"名詞",senses:[{definition:"音声通話や他者との通信に使う機器。",examples:["私の携帯電話は充電が切れています。","彼は電話で私に連絡しました。"]}]},
+    internet:{headword:"インターネット",part:"名詞",senses:[{definition:"コンピューターや機器を世界規模で接続し、情報を交換するネットワーク。",examples:["その情報はインターネットで検索できます。","家のインターネット接続は少し遅いです。"]}]},
+    surat:{headword:"手紙・書簡",part:"名詞",senses:[{definition:"個人や組織に送る、通常は文書形式の書かれたメッセージ。",examples:["私は学校から手紙を受け取りました。","彼女は地区事務所に手紙を書きました。"]}]},
+    "e-mel":{headword:"電子メール・メール",part:"名詞",senses:[{definition:"電子メールシステムを通じて送受信されるメッセージ。",examples:["その用紙を電子メールで送ってください。","私はまだ講師からのメールを読んでいません。"]}]},
+    mesyuarat:{headword:"会議・打ち合わせ",part:"名詞",senses:[{definition:"特定の問題を話し合い、決定するために複数の人が集まること。",examples:["その会議は月曜日の朝に予定されています。","全員が会議に出席するよう求められています。"]}]},
+    cuti:{headword:"休暇・休み",part:"名詞",senses:[{definition:"通常の仕事や学習を行わずに過ごす期間。",examples:["私たちは3日間休暇を取ります。","彼女は家庭の事情で休みを取りました。"]}]},
+    ribut:{headword:"嵐・暴風雨",part:"名詞",senses:[{definition:"強風を伴い、激しい雨や雷をもたらすこともある悪天候。",examples:["昨夜、強い嵐が沿岸地域を襲いました。","嵐のため、その便は遅れました。"]}]},
+    banjir:{headword:"洪水・浸水",part:"名詞",senses:[{definition:"通常は乾いている土地があふれた水に覆われる状態。",examples:["長雨によっていくつかの村で洪水が発生しました。","住民は洪水避難センターへ移されました。"]}]},
+    kemalangan:{headword:"事故",part:"名詞",senses:[{definition:"けが、損害、損失を引き起こす意図しない出来事。",examples:["その交通事故で渋滞が発生しました。","その運転手は事故でけがをしました。"]}]},
+    kecemasan:{headword:"緊急事態",part:"名詞",senses:[{definition:"危険や損害を避けるため、直ちに対応する必要がある差し迫った状況。",examples:["火災が発生した場合は緊急番号に電話してください。","医療チームが緊急事態の被害者を助けるために到着しました。"]}]},
+    selamat:{headword:"安全な・無事な",part:"形容詞",senses:[{definition:"危険、けが、脅威となる危険要因がない状態。",examples:["乗客全員が無事に到着するようにしてください。","その物質は安全な場所に保管してください。"]}]},
+    bahaya:{headword:"危険",part:"名詞",senses:[{definition:"けが、損害、害を引き起こす可能性のある状態や物事。",examples:["その場所は危険なので、近くに立たないでください。","その標識は危険を警告しています。"]}]},
+    peluang:{headword:"機会・チャンス",part:"名詞",senses:[{definition:"何かを行ったり、目標を達成したりするのに適した状況や時期。",examples:["彼女は海外で学ぶ機会を得ました。","この機会を使って技能を高めましょう。"]}]},
+    tujuan:{headword:"目的・目標",part:"名詞",senses:[{definition:"行動や努力を通じて達成しようとする結果や事柄。",examples:["あなたがその事務所を訪れた目的は何ですか？","私たちは共通の目的を持って集まりました。"]}]},
+    sebab:{headword:"理由・原因",part:"名詞",senses:[{definition:"何かが起きたり、行われたりした理由を説明する事柄。",examples:["彼女は健康上の理由で欠席しました。","その決定が下された主な理由は何ですか？"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
