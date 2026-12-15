@@ -148,3 +148,24 @@ test("Japanese Malay Daily Learning second tranche covers ten topics and ten app
     assert.equal(q.options.length,4,id+" preserves four options");
   }
 });
+
+
+test("Japanese adaptive Revision translates English review topics and preserves question shape",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const revision=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en.revision;
+  for(const id of ["verb-tenses","sentence-basics","nouns-and-articles","nouns-and-quantity","collocations"]){
+    const item=revision[id];
+    assert.ok(item,id+" Japanese Revision material exists");
+    assert.match(item.title,/[ぁ-ゖァ-ヺ一-龯]/u);
+    assert.equal(item.questions.length,2,id+" retains both source questions");
+    for(const question of item.questions){
+      assert.match(question.q,/[ぁ-ゖァ-ヺ一-龯]/u);
+      assert.equal(question.options.length,3);
+      assert.match(question.explanation,/[ぁ-ゖァ-ヺ一-龯]/u);
+    }
+  }
+  const runtime=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
+  for(const token of ["records.revision","material.titleJa","material.examplesJa","titleJa:\"復習：\"","bodyJa:\"学習履歴に基づいて選ばれた短い復習です。\""])
+    assert.ok(runtime.includes(token),token+" is applied to adaptive Revision");
+});
