@@ -974,3 +974,69 @@
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,zh:Object.freeze(zh)});
 })();
+
+
+/* Malaysian Standard Malay permanent Lesson tranche — all remaining local source records. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const ms={...(current.ms||{})};
+  Object.assign(ms,{
+    "ms-i-kata-ganda":{
+      topic:"語の重複形",
+      title:"マレー語の重複形を理解する",
+      summary:"完全重複形と、その文中での意味や働きを学びます。",
+      explanation:["完全重複形は、rumah-rumah や buku-buku のように語根全体を繰り返して作ります。","この形は複数や多様性を表すことがありますが、具体的な意味は文脈によって決まります。"],
+      points:["標準的な完全重複形の綴りでは、ハイフンを使います。"],
+      examples:["子どもたちは棚の本を並べています。（Kanak-kanak itu menyusun buku-buku di rak.）"],
+      mistakes:["標準的な完全重複形では、ハイフンを省略しないでください。"],
+      practices:[
+        {q:"完全重複形の正しい綴りを選んでください。",options:["buku-buku","bukubuku","buku buku","buku2"],answer:0},
+        {q:"完全重複形はどのように作りますか？",options:["語根全体を繰り返す","すべての母音を削除する","前置詞を加える","文字の順序を入れ替える"],answer:0},
+        {q:"「rumah-rumah」の一般的な意味はどれですか？",options:["たくさんの家","小さな家が一軒","新しい家","家の所有者"],answer:0}
+      ]
+    },
+    "ms-a-ragam-bahasa":{
+      topic:"言語の語体",
+      title:"状況に応じて適切な語体を選ぶ",
+      summary:"目的や話し手同士の関係に応じて、正式・中立・非公式な表現を区別します。",
+      explanation:["語体は、受け手、目的、コミュニケーションの手段によって変わります。公的な手紙では、友人との会話よりも正式な表現が必要です。","丁寧さは代名詞の選択だけでは決まりません。文の構造、語調、明確さも重要です。"],
+      points:["書いたり話したりする前に、受け手と目的を確認しましょう。","コミュニケーション全体を通して、一貫性があり状況に合った語体を使いましょう。"],
+      examples:["正式な表現：「12月15日までに申請書をご提出ください。」（Sila kemukakan borang sebelum 15 Disember.）"],
+      mistakes:["公的な文書では、省略形やくだけすぎた表現を避けましょう。"],
+      practices:[
+        {q:"どの場面で最も正式な語体が適切ですか？",options:["政府機関に手紙を書く","弟や妹と話す","親しい友人に短いメッセージを送る","家族とゲームをする"],answer:0},
+        {q:"語体を選ぶ際の主な要素は何ですか？",options:["受け手・目的・状況","単語の長さだけ","母音の数","文書の色"],answer:0},
+        {q:"公的な通知に最も適した文はどれですか？",options:["指定された時間にお越しください。","いつでも好きなときに来て。","都合がよければ来てね。","みんな、来るのを忘れないで。"],answer:0}
+      ]
+    },
+    "ms-a-wacana-penanda":{
+      topic:"談話標識",
+      title:"談話標識を正確に使う",
+      summary:"原因・結果・対比・追加の関係を示す談話標識を使います。",
+      explanation:["談話標識は、考えと考えの関係を読者に伝えます。「Selain itu」は情報の追加を示し、「walau bagaimanapun」は対比を示します。","論理関係に合った標識を選びましょう。明確なつながりがないのに、原因を示す標識で結論を導かないようにします。"],
+      points:["「Oleh itu」は通常、結果や結論を導きます。","「Namun」と「walau bagaimanapun」は対比を示します。"],
+      examples:["雨が激しく降りました。そのため、試合は延期されました。（Hujan turun dengan lebat. Oleh itu, perlawanan ditangguhkan.）"],
+      mistakes:["考え同士の関係が異なる場合、すべての文で同じ談話標識を繰り返さないでください。"],
+      practices:[
+        {q:"結果を示す標識を選んでください：道路が閉鎖されました。___、バスは別の道を使いました。",options:["Oleh itu（そのため）","Namun（しかし）","Selain itu（さらに）","Contohnya（例えば）"],answer:0},
+        {q:"対比を示す標識はどれですか？",options:["Walau bagaimanapun（それにもかかわらず）","Seterusnya（次に）","Misalnya（例えば）","Akhir sekali（最後に）"],answer:0},
+        {q:"「Selain itu」の働きは何ですか？",options:["情報を追加する","過去の時間を示す","文を否定する","疑問を示す"],answer:0}
+      ]
+    },
+    "ms-a-penyuntingan":{
+      topic:"文章の編集と校正",
+      title:"正確さと明確さを高めるために文章を校正する",
+      summary:"文章を仕上げる前に、綴り、接辞、句読点、考えのつながりを確認します。",
+      explanation:["校正は、文章の目的と読者を確認することから始めます。その後、綴り、語形、文の構造、句読点を確認します。","文法的に正しい文でも、意味が曖昧な場合があります。指示語の対象を明確にし、各文が中心的な考えを支えているか確認しましょう。"],
+      points:["綴りと接辞を一貫して確認しましょう。","文章を読み直し、長すぎる文や曖昧な文を見つけましょう。"],
+      examples:["修正前：「彼らは会議に行き、それは終わった。」修正後：「彼らは会議に出席し、その会議は正午に終了しました。」（Mereka menghadiri mesyuarat itu, yang selesai pada tengah hari.）"],
+      mistakes:["元の意味が変わるほど、書き手の文体を変更しないでください。"],
+      practices:[
+        {q:"文章を校正するとき、何を確認するべきですか？",options:["綴り・語形・文の構造","背景色だけ","ページ数だけ","ファイル名だけ"],answer:0},
+        {q:"指示語の対象を明確にする必要があるのはなぜですか？",options:["読者が何を指しているか分かるようにするため","文を長くするため","すべての語を繰り返すため","句読点を削除するため"],answer:0},
+        {q:"校正の主な目的は何ですか？",options:["正確さと明確さを高める","すべての単語を変更する","すべての段落を長くする","例をすべて削除する"],answer:0}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
+})();
