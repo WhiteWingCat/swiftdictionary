@@ -1128,7 +1128,7 @@
       practices:[
         {q:"対比を示す接続詞を選んでください：Dia rajin, ___ adiknya kurang tekun.",options:["tetapi（しかし）","kerana（なぜなら）","dan（そして）","supaya（〜するために）"],answer:0},
         {q:"理由を導く接続詞はどれですか？",options:["kerana（なぜなら）","tetapi（しかし）","atau（または）","lalu（それから）"],answer:0},
-        {q:"「walaupun」を正しく使っている文はどれですか？",options:["疲れていたにもかかわらず、彼は仕事を続けました。","Walaupun kerana dia tidur。","Dia walaupun buku dan meja。","Walaupun ke sekolah kepada。"],answer:0}
+        {q:"「walaupun」を正しく使っている文はどれですか？",options:["疲れていたにもかかわらず、彼は仕事を続けました。","「Walaupun kerana dia tidur」という不自然な語順","「Dia walaupun buku dan meja」という不自然な語順","「Walaupun ke sekolah kepada」という不自然な語順"],answer:0}
       ]
     },
     "ms-a-ayat-pasif":{
@@ -1140,7 +1140,7 @@
       examples:["能動：技術者がそのコンピューターを修理します。受動：そのコンピューターは技術者によって修理されます。","受動：その報告書は私が昨日仕上げました。"],
       mistakes:["「Komputer itu oleh juruteknik membaiki」と書かないでください。この語順は意図する標準的な受動文になりません。"],
       practices:[
-        {q:"「Mira menutup pintu itu」の正しい三人称受動文はどれですか？",options:["そのドアはMiraによって閉められます。","Pintu itu Mira menutup oleh。","Ditutup Mira pintu oleh itu。","Mira oleh pintu itu ditutup。"],answer:0},
+        {q:"「Mira menutup pintu itu」の正しい三人称受動文はどれですか？",options:["そのドアはMiraによって閉められます。","「Pintu itu Mira menutup oleh」という不自然な語順","「Ditutup Mira pintu oleh itu」という不自然な語順","「Mira oleh pintu itu ditutup」という不自然な語順"],answer:0},
         {q:"一人称代名詞を使う適切な受動構文はどれですか？",options:["その仕事は私が仕上げました。","Kerja itu disiapkan saya oleh。","Saya oleh kerja itu siapkan。","Kerja itu menyiapkan saya。"],answer:0},
         {q:"「Surat itu ditulis oleh Hana」という受動文の焦点は何ですか？",options:["その手紙（Surat itu）","Hanaだけ","oleh（〜によって）","ditulis（書かれた）だけ"],answer:0}
       ]
