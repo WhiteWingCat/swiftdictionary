@@ -421,3 +421,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Simplified the test helper to the runtime's actual ASCII slug normalization. Correction commit: c864796eb43b4dd15502776c6e3013be634c16a5.
 - The independent source-to-pack audit remains 93/93 with exact sense parity. Await the new exact-head Actions run before marking the test complete.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fourteenth-implementation-checkpoint--full-catalogue-test-harness-correction-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — exact-head regression passed (2026-12-15)
+
+- Exact-head U3.10 Actions run 49448663961 passed **133/133 tests**, 0 failed, 0 skipped, on application commit c864796eb43b4dd15502776c6e3013be634c16a5.
+- The run includes the full 93-word Malay Daily Discovery Japanese Dictionary bridge and exact source-sense parity assertions. The Japanese content validator's empty-corpus readiness and test fixture checks also passed; no shipped corpus was validated by that validator.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifteenth-implementation-checkpoint--exact-head-regression-green-2026-12-15).
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment.
