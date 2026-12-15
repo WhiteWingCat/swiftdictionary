@@ -4065,10 +4065,10 @@
       mistakes:["名詞化を重ねすぎず、明確な動詞を選びましょう。","名詞化によって動作主や責任が不明確にならないようにします。","analysis、accuracy などの名詞形を正しく使います。"],
       practices:[
         {q:"Our ___ of the data revealed a pattern.",options:["analyse","analytical","analysis"],answer:2},
-        {q:"The team made a quick ___.",options:["decide","deciding","decision"],answer:2},
+        {q:"The team made a quick ___.",options:["decide","decision","deciding"],answer:1},
         {q:"The policy was revised after ___.",options:["consult","consulting","consultation"],answer:2},
-        {q:"___ improved after the review.",options:["Accurately","Accurate","Accuracy"],answer:2},
-        {q:"The company expanded ___.",options:["rapid","rapidness","rapidly"],answer:2}
+        {q:"___ improved after the review.",options:["Accuracy","Accurately","Accurate"],answer:0},
+        {q:"The company expanded ___.",options:["rapid","rapidly","rapidness"],answer:1}
       ]
     },
     "a-advanced-conditionals":{
@@ -4081,10 +4081,10 @@
       mistakes:["倒置では Had we known のように if を省略します。","過去の条件と現在の結果を混同しないでください。","主節の時制を条件の時間関係に合わせます。"],
       practices:[
         {q:"If I had saved more, I ___ a car now.",options:["would have owned","will own","would own"],answer:2},
-        {q:"___ we known, we would have acted sooner.",options:["Have","If","Had"],answer:2},
-        {q:"___ he available, he would join us.",options:["Was","Had","Were"],answer:2},
-        {q:"___ any issue arise, call the office.",options:["Would","Did","Should"],answer:2},
-        {q:"If she were more confident, she ___ last year.",options:["will apply","would apply","would have applied"],answer:2}
+        {q:"___ we known, we would have acted sooner.",options:["Have","Had","If"],answer:1},
+        {q:"___ he available, he would join us.",options:["Were","Was","Had"],answer:0},
+        {q:"___ any issue arise, call the office.",options:["Would","Should","Did"],answer:1},
+        {q:"If she were more confident, she ___ last year.",options:["would have applied","will apply","would apply"],answer:0}
       ]
     },
     "a-concession-although-despite":{
@@ -4097,10 +4097,10 @@
       mistakes:["despite の後には名詞句または -ing 形を使います。","although の後には主語と動詞を含む節を使います。","although と but を同じ節で重ねないでください。"],
       practices:[
         {q:"___ the route was longer, it was safer.",options:["Despite","Whereas","Although"],answer:2},
-        {q:"___ feeling tired, she continued.",options:["Although","Whereas","Despite"],answer:2},
-        {q:"___ my brother prefers tea, I prefer coffee.",options:["Despite","Although","Whereas"],answer:2},
-        {q:"___ the delay, the event began.",options:["Although","Whereas","In spite of"],answer:2},
-        {q:"___ it was late, they stayed.",options:["Despite","Whereas","Despite the fact that"],answer:2}
+        {q:"___ feeling tired, she continued.",options:["Although","Despite","Whereas"],answer:1},
+        {q:"___ my brother prefers tea, I prefer coffee.",options:["Whereas","Despite","Although"],answer:0},
+        {q:"___ the delay, the event began.",options:["Although","In spite of","Whereas"],answer:1},
+        {q:"___ it was late, they stayed.",options:["Despite the fact that","Despite","Whereas"],answer:0}
       ]
     },
     "a-participle-clauses":{
@@ -4113,10 +4113,10 @@
       mistakes:["分詞構文の省略主語は主節の主語と一致させます。","Having checked は主節の動作より前に完了したことを示します。","受動的な意味には過去分詞を使います。"],
       practices:[
         {q:"___ along the beach, we found shells.",options:["Walked","Having walk","Walking"],answer:2},
-        {q:"___ by a local architect, the centre won an award.",options:["Designing","Having design","Designed"],answer:2},
-        {q:"___ the figures, the analyst submitted the report.",options:["Checking","Checked","Having checked"],answer:2},
-        {q:"The students ___ outside are in my class.",options:["waited","to wait","waiting"],answer:2},
-        {q:"___ by the result, he remained silent.",options:["Surprising","Surprise","Surprised"],answer:2}
+        {q:"___ by a local architect, the centre won an award.",options:["Designing","Designed","Having design"],answer:1},
+        {q:"___ the figures, the analyst submitted the report.",options:["Having checked","Checking","Checked"],answer:0},
+        {q:"The students ___ outside are in my class.",options:["waited","waiting","to wait"],answer:1},
+        {q:"___ by the result, he remained silent.",options:["Surprised","Surprising","Surprise"],answer:0}
       ]
     },
     "a-argument-counterargument":{
@@ -4129,10 +4129,10 @@
       mistakes:["反対意見を誇張せず、公平に説明します。","Admittedly は譲歩、nevertheless は反駁を導入します。","証拠が支えられる範囲を超えて結論を広げないでください。"],
       practices:[
         {q:"___, the proposal is expensive; however, it reduces long-term costs.",options:["Moreover","Consequently","Admittedly"],answer:2},
-        {q:"反対意見に応答する表現を選びましょう。",options:["For example","Similarly","Nevertheless"],answer:2},
-        {q:"A counterargument should be ___ accurately.",options:["representing","represent","represented"],answer:2},
-        {q:"反対意見を公平に示す文を選びましょう。",options:["Critics are foolish and always wrong.","No one could disagree with the policy.","Critics argue that the policy may increase costs."],answer:2},
-        {q:"根拠を示して反論する文を選びましょう。",options:["The opposing view is stupid.","There is no need to examine the evidence.","However, the evaluation also identifies long-term savings."],answer:2}
+        {q:"反対意見に応答する表現を選びましょう。",options:["For example","Nevertheless","Similarly"],answer:1},
+        {q:"A counterargument should be ___ accurately.",options:["represented","representing","represent"],answer:0},
+        {q:"反対意見を公平に示す文を選びましょう。",options:["No one could disagree with the policy.","Critics argue that the policy may increase costs.","Critics are foolish and always wrong."],answer:1},
+        {q:"根拠を示して反論する文を選びましょう。",options:["However, the evaluation also identifies long-term savings.","The opposing view is stupid.","There is no need to examine the evidence."],answer:0}
       ]
     },
     "a-register-genre":{
@@ -4145,10 +4145,10 @@
       mistakes:["複雑な語彙を使うこと自体が正式さを意味するわけではありません。","読み手と目的に合わない口語表現を避けます。","メール、報告書、会話で同じ口調を機械的に使わないでください。"],
       practices:[
         {q:"マネージャーへの正式なメールに適した表現を選びましょう。",options:["Yo, send it now.","What's up?","Could you please confirm receipt?"],answer:2},
-        {q:"より正式な表現を選びましょう。",options:["I'll check it out.","What do you think?","I am writing to express my interest."],answer:2},
-        {q:"文体を決める際に最も重要な要素はどれですか？",options:["Word length only","Use of complex words","Audience and purpose"],answer:2},
-        {q:"明確で専門的な表現を選びましょう。",options:["The findings are super big.","Stuff went up.","The findings indicate a moderate increase."],answer:2},
-        {q:"会話的な表現を選びましょう。",options:["I hereby request confirmation.","The findings indicate","I'll check and get back to you."],answer:2}
+        {q:"より正式な表現を選びましょう。",options:["I'll check it out.","I am writing to express my interest.","What do you think?"],answer:1},
+        {q:"文体を決める際に最も重要な要素はどれですか？",options:["Audience and purpose","Word length only","Use of complex words"],answer:0},
+        {q:"明確で専門的な表現を選びましょう。",options:["The findings are super big.","The findings indicate a moderate increase.","Stuff went up."],answer:1},
+        {q:"会話的な表現を選びましょう。",options:["I'll check and get back to you.","I hereby request confirmation.","The findings indicate"],answer:0}
       ]
     }
   };
