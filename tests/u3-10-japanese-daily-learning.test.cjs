@@ -44,6 +44,6 @@ test("Daily Learning applies Japanese title, body, question, option and explanat
     const match=loader.match(new RegExp('"'+pair.replace("|","\\|")+'"\\s*:\\s*Object\\.freeze\\(\\{([\\s\\S]*?)\\}\\)'));
     assert.ok(match,pair+" pair is registered");
     assert.match(match[1],/dailyLearning:/);
-    assert.match(match[1],/japanese-daily-learning-translations\\.js/);
+    assert.ok(match[1].includes("japanese-daily-learning-translations.js"));
   }
 });
