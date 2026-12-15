@@ -27,7 +27,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       abscission:{
         headword:"離層・器官の脱落",
         senses:[{definition:"葉、果実、花など、植物の一部が自然に切り離されて落ちること。",examples:["離層の形成によって、葉が枝から離れた。","葉の脱落が始まる直前に、植物ホルモンの濃度が変化した。"]}]
-      }
+      },
       aberration:{
         headword:"異常・逸脱",
         senses:[{
