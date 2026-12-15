@@ -490,3 +490,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head U3.10 run **49453952362** passed **147/147 tests**, 0 failed, 0 skipped, on application commit `8f40da9b691c9f89d2564ea4658374ba706e4238`.
 - This run includes the frozen-registry extension, corrected initial Chinese source-ID fixture, both new five-lesson tranches, and the Japanese content validator fixture.
 - Chinese permanent Lesson Japanese coverage is 18/72; English is 17/17 and Malay is 5/72.
+
+
+## Thirty-third implementation checkpoint — all local Malay permanent Lesson assets translated (2026-12-15)
+
+- Added Japanese translations for the four remaining lessons in `data/malay-lessons.js`: `ms-i-kata-ganda`, `ms-a-ragam-bahasa`, `ms-a-wacana-penanda` and `ms-a-penyuntingan`.
+- The local Malay permanent Lesson asset now has Japanese translations for **9/9 source records**. Each translation covers the available topic/title/summary/explanation/points/examples/mistakes and practice content, preserving source field counts, practice counts, option counts and answer indexes.
+- Exact-head U3.10 Actions run **49454228105** passed **148/148 tests**, 0 failed, 0 skipped, on application commit `309d64b0c343dd02e9ccc5ae52465f419daa2456`.
+- Important inventory distinction: the read-only Production `private.learning_content_catalog` has 72 active Malay permanent-lesson IDs, while the local `data/malay-lessons.js` asset contains only these nine full lesson objects. The catalog stores IDs/topic mappings, not lesson bodies. The remaining 63 registered content IDs still need their actual source content located before they can be translated; no text has been fabricated from IDs alone.
+- No Supabase writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
