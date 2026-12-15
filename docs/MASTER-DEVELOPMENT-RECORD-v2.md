@@ -607,3 +607,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Expansion batch 05's next nine Malay translations are implemented; run 49455597732 is queued.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#regression-result--malay-permanent-lessons-3672).
 
+### U3.10 Japanese translation checkpoint — Malay permanent Lessons 45/72
+
+- Added Japanese translations for all nine Malay permanent Lessons in expansion batch 05; coverage is 45/72.
+- Exact-head run 49455741190 passed **152/152 tests**, 0 failed, 0 skipped, on application commit `fcf89b24fa4c72a646d50957938b2293a1d5ef0f`.
+- Expansion batch 06's next nine translations are implemented; run 49455859517 is in progress.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-seventh-implementation-checkpoint--malay-permanent-lessons-4572-verified-2026-12-15).
+
