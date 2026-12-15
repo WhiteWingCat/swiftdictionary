@@ -3169,3 +3169,95 @@
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,zh:Object.freeze(zh)});
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 07. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-demonstratives":{
+      topic:"限定詞",
+      title:"this・that・these・thoseを使い分ける",
+      summary:"距離と数に応じて指示詞を選びます。",
+      explanation:"this と that は単数名詞を、these と those は複数名詞を指します。this / these は通常、近いものを示し、that / those は離れたものを示します。指示詞は名詞の前に置くことも、名詞句の代わりに単独で使うこともできます。距離は物理的な距離だけでなく、会話の中での心理的・文脈的な距離を表すこともあります。",
+      points:["名詞が単数か複数かを確認します。","近くのものには this / these、離れたものには that / those を使います。","指示詞は名詞の前に置くことも、既知の名詞句を置き換えることもできます。","会話の中で前に述べた考えを指すときにも使えます。","指示詞と名詞の数を一致させます。"],
+      examples:["This cup is mine.","That road leads to the coast.","These keys are new.","Those buildings are historic.","I prefer this one."],
+      mistakes:["誤：These book. 正：This book / These books.","複数名詞に単数の指示詞を使わないでください。","指示詞だけで名詞を指せる場合、同じ名詞を不必要に繰り返さないようにしましょう。"],
+      practices:[
+        {q:"___ のりんごは新鮮です。",options:["These","This","That"],answer:0},
+        {q:"あなたのそばにあるノートを渡してください。Pass me ___ notebook beside you.",options:["those","that","these"],answer:1},
+        {q:"どの靴？ — ___ は私のものです。",options:["This","That","Those"],answer:2},
+        {q:"正しい英文を選びましょう。",options:["These chairs are comfortable.","This chairs are comfortable.","Those chair are comfortable."],answer:0},
+        {q:"博物館は遠くにあります。___ building is old.",options:["These","This","That"],answer:2}
+      ]
+    },
+    "b-possessive-determiners-pronouns":{
+      topic:"代名詞と限定詞",
+      title:"所有限定詞と所有代名詞を区別する",
+      summary:"my・your・their は名詞の前に置き、mine・yours・theirs は名詞を繰り返さずに使います。",
+      explanation:"所有限定詞（my, your, his, her, its, our, their）は名詞の前に置きます。所有代名詞（mine, yours, his, hers, ours, theirs）は「所有限定詞＋名詞」の代わりに使います。所有限定詞の前に冠詞を置いてはいけません。its は所有を表し、it's は it is または it has の短縮形です。",
+      points:["所有限定詞は名詞の前に置きます。","所有代名詞は所有限定詞と名詞をまとめて置き換えます。","所有限定詞の前に冠詞を付けません。","his は所有限定詞にも所有代名詞にもなります。","its は所有を表し、it's は it is または it has を表します。"],
+      examples:["Our train leaves at six.","Is this your umbrella? Mine is here.","The company changed its policy.","Their apartment is larger than ours.","That seat is hers, not his."],
+      mistakes:["誤：the my bag. 正：my bag.","誤：The bag is her. 正：The bag is hers.","「その犬のしっぽ」と言う場合、it's tail ではなく its tail と書きます。"],
+      practices:[
+        {q:"This is ___ classroom.（これは私たちの教室です。）",options:["ours","our","we"],answer:1},
+        {q:"Where are my keys? — ___ are here.",options:["your","yours","you"],answer:1},
+        {q:"その犬は ___ tail を振りました。",options:["it's","its","it"],answer:1},
+        {q:"正しい英文を選びましょう。",options:["That phone is mine.","That phone is my.","That phone is the mine."],answer:0},
+        {q:"They brought ___ own food.",options:["theirs","their","them"],answer:1}
+      ]
+    },
+    "i-indirect-questions":{
+      topic:"疑問文の構造",
+      title:"丁寧な間接疑問文を作る",
+      summary:"間接疑問の表現の後では、平叙文と同じ語順を使います。",
+      explanation:"間接疑問文は、質問や依頼をより丁寧で柔らかい表現にします。Could you tell me、Do you know、I wonder などの後では、where the station is のように平叙文の語順を使います。主語と動詞をもう一度倒置してはいけません。間接的な yes/no 疑問文には if または whether を使い、情報を尋ねる疑問文では疑問詞を残します。",
+      points:["埋め込まれた疑問文の中では平叙文の語順を使います。","主語と動詞を二度倒置しないでください。","間接的な yes/no 疑問文には if または whether を使います。","情報を尋ねる場合は適切な疑問詞を残します。","間接疑問文は依頼や質問を柔らかくすることがよくあります。"],
+      examples:["Could you tell me where the bank is?","Do you know whether the shop is open?","I wonder why the meeting was cancelled.","Tell me how this machine works.","Can you explain what the figure includes?"],
+      mistakes:["誤：where is the hotel. 正：where the hotel is.","疑問詞の前に if を置かないでください。","間接疑問文の中に do を追加しないでください。"],
+      practices:[
+        {q:"正しい間接疑問文を選びましょう。",options:["where is the library","where the library is","where does the library"],answer:1},
+        {q:"Do you know ___ the train has arrived?",options:["that","whether","what"],answer:1},
+        {q:"I wonder why ___ so quiet.",options:["is he","he is","does he"],answer:1},
+        {q:"正しい表現を選びましょう。",options:["Can you explain how this works?","Can you explain how does this work?","Can you explain how works this?"],answer:0},
+        {q:"She asked me what time ___.",options:["did the film start","the film started","started the film"],answer:1}
+      ]
+    },
+    "i-narrative-past-perfect":{
+      topic:"動詞の時制",
+      title:"過去完了形で過去の出来事の順序を示す",
+      summary:"別の過去の時点より前に起きた出来事には過去完了形を使います。",
+      explanation:"過去完了形は had ＋ 過去分詞で作ります。別の過去の出来事や過去の基準時点より前に起きたことを示します。出来事の順序が明らかな場合、物語の主な流れには過去形を使います。すべての過去の出来事に自動的に過去完了形を使う必要はありません。",
+      points:["過去完了形は had ＋ 過去分詞で作ります。","過去の基準時点より前に起きた出来事に使います。","順序が明らかな主な出来事には過去形を使います。","過去完了形は、過去の結果や原因を説明することもできます。","already、before、by the time は出来事の順序を示す手がかりになります。"],
+      examples:["The train had left before we arrived.","He recognised the street because he had been there.","I had never tried sushi before that trip.","After they had checked the figures, they sent the report.","The ground was wet because it had rained."],
+      mistakes:["had went ではなく had gone を使います。","物語のすべての出来事に過去完了形を使わないでください。","出来事の順序が明確な場合は過去形を使いましょう。"],
+      practices:[
+        {q:"By the time guests arrived, we ___ dinner.",options:["had prepared","have prepared","prepare"],answer:0},
+        {q:"正しい形を選びましょう。",options:["had went","had gone","had go"],answer:1},
+        {q:"She knew the answer because she ___ the chapter.",options:["had read","has read tomorrow","read tomorrow"],answer:0},
+        {q:"先に起きた出来事を示す文を選びましょう。",options:["The film started after we had sat down.","The film had start after we sat down.","The film starts after we had sat down."],answer:0},
+        {q:"When I got home, he ___ already ___.",options:["has / left","had / left","did / left"],answer:1}
+      ]
+    },
+    "i-adjective-preposition-patterns":{
+      topic:"コロケーション",
+      title:"形容詞と前置詞のよく使われる組み合わせ",
+      summary:"形容詞の後に続く、一般的な前置詞と補語のパターンを学びます。",
+      explanation:"多くの形容詞には、慣用的に結び付く前置詞があります。たとえば interested in、responsible for、aware of、similar to です。前置詞は自由に入れ替えられるものではなく、語彙ごとに決まることが多いため、組み合わせ全体を覚えましょう。補語が名詞、代名詞、または -ing 形のどれになるかも確認してください。",
+      points:["形容詞と、それに続く一般的な前置詞をセットで覚えます。","interested in や responsible for などのパターンがあります。","形容詞によっては複数の補語パターンを取ります。","類義語でも同じ前置詞を使うとは限りません。","新しいパターンは自然な例文と一緒に記録しましょう。"],
+      examples:["She is interested in marine biology.","He is responsible for the final report.","Are you aware of the new deadline?","This design is similar to the earlier version.","They are proud of their team's progress."],
+      mistakes:["interested on ではなく interested in と言います。","responsible of ではなく responsible for と言います。","直訳せず、形容詞に続く補語のパターンを確認しましょう。"],
+      practices:[
+        {q:"She is interested ___ science.",options:["on","in","at"],answer:1},
+        {q:"He is responsible ___ the schedule.",options:["of","for","to"],answer:1},
+        {q:"Are you aware ___ the change?",options:["of","for","with"],answer:0},
+        {q:"正しい表現を選びましょう。",options:["proud of their work","proud for their work","proud at their work"],answer:0},
+        {q:"This model is similar ___ ours.",options:["with","to","for"],answer:1}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
