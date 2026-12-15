@@ -3895,3 +3895,38 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,zh:Object.freeze({...languages.zh,...zh})})
   });
 })();
+
+
+/* U3.10 Japanese Dictionary expansion tranche 09 — twenty-five further Simplified Chinese headwords. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const zh={
+  "房":{headword:"家・部屋",breakdown:"戸偏は住居や戸口に関係し、「方」は発音の手掛かりです。",related:"房子（家）；房间（部屋）",senses:[{definition:"建物としての家、または建物の中の部屋。",examples:["私の家には部屋が三つあります。"]}]},
+  "校":{headword:"学校・校正する",breakdown:"木偏と「交」から成ります。「学校」では xiào、「校对」では jiào と読みます。",related:"学校（学校）；校门（校門）",senses:[{definition:"学校。また、文章などの誤りを確認して直すこと。",examples:["子どもたちは朝、学校へ行きます。"]}]},
+  "医":{headword:"医療・医学",breakdown:"簡体字「医」は、医療や医学に関係する字として全体で覚えます。",related:"医生（医師）；医院（病院）",senses:[{definition:"医学や医療に関係すること。",examples:["彼女は医師になりたいと思っています。"]}]},
+  "院":{headword:"院・施設・機関",breakdown:"阝は場所や区域を表す字に見られる部品です。",related:"医院（病院）；院子（中庭）",senses:[{definition:"中庭や、特定の活動を行う施設・機関を表す。",examples:["病院はこの道の突き当たりにあります。"]}]},
+  "药":{headword:"薬・医薬品",breakdown:"草冠「艹」は植物に関係する字に多く見られます。「药」は簡体字です。",related:"药店（薬局）；吃药（薬を飲む）",senses:[{definition:"病気の治療や症状の緩和などに使う薬。",examples:["説明書に従って薬を飲むのを忘れないでください。"]}]},
+  "蛋":{headword:"卵",breakdown:"現代の字形は複数の部品から成りますが、意味を部品の足し算として説明せず全体で覚えます。",related:"鸡蛋（鶏卵）；蛋糕（ケーキ）",senses:[{definition:"鳥などが産み、食用にもなる卵。",examples:["朝食に卵を一つ食べました。"]}]},
+  "牛":{headword:"牛・ウシ",breakdown:"牛の頭や角をかたどった象形文字です。",related:"牛奶（牛乳）；牛肉（牛肉）",senses:[{definition:"家畜として飼育される大型の反芻動物。",examples:["農場には牛が数頭います。"]}]},
+  "羊":{headword:"羊・ヒツジ／ヤギ",breakdown:"羊の頭や角をかたどった象形文字です。",related:"山羊（ヤギ）；羊肉（羊肉）",senses:[{definition:"羊やヤギなど、角を持つ家畜を指す。",examples:["丘の斜面に羊の群れがいます。"]}]},
+  "猪":{headword:"豚",breakdown:"犭は動物名に多く見られる反犬偏です。",related:"猪肉（豚肉）；小猪（子豚）",senses:[{definition:"家畜として飼育される豚。",examples:["彼らは農場で豚を数頭飼っています。"]}]},
+  "鸡":{headword:"鶏",breakdown:"鳥を表す部品を含み、鳥類に関係する字です。",related:"鸡蛋（鶏卵）；公鸡（雄鶏）",senses:[{definition:"卵や肉を得るために飼育される家禽。",examples:["庭に鶏が一羽います。"]}]},
+  "关":{headword:"閉める・関所・関門",breakdown:"閉じる意味を表すほか、通行を管理する関門や関所も指します。",related:"关门（ドアを閉める）；关心（気にかける）",senses:[{definition:"戸や物を閉じること。また、通行を管理する関門。",examples:["ドアを閉めてください。"]}]},
+  "灯":{headword:"灯り・ランプ",breakdown:"火偏は火や光に関係する字に見られます。",related:"灯光（灯り）；台灯（デスクライト）",senses:[{definition:"照明のために使うランプや灯り。",examples:["明かりをつけてください。"]}]},
+  "纸":{headword:"紙",breakdown:"糸偏「纟」は繊維材料との歴史的なつながりを示す形旁です。",related:"纸张（紙）；白纸（白紙）",senses:[{definition:"書く、印刷する、包むなどの用途に使う薄い材料。",examples:["机の上に紙が一枚あります。"]}]},
+  "笔":{headword:"筆・ペン・筆記具",breakdown:"竹冠は伝統的な竹製の筆軸との関係を示し、下部は筆毛を連想させます。",related:"铅笔（鉛筆）；毛笔（筆）",senses:[{definition:"文字や絵を書くための道具。",examples:["私はペンで字を書きます。"]}]},
+  "桌":{headword:"テーブル・机",breakdown:"木偏は木製の道具との関係を示す形旁です。",related:"桌子（テーブル）；书桌（勉強机）",senses:[{definition:"物を置いたり作業したりするための家具。",examples:["本はテーブルの上にあります。"]}]},
+  "椅":{headword:"椅子",breakdown:"木偏は家具の種類を示し、「奇」は発音の手掛かりです。",related:"椅子（椅子）；座椅（座席）",senses:[{definition:"人が座るための家具。",examples:["部屋には椅子が一脚あります。"]}]},
+  "杯":{headword:"杯・コップ",breakdown:"木偏を含む字で、飲み物を入れる器を表します。量詞としても使われます。",related:"杯子（コップ）；茶杯（茶碗・ティーカップ）",senses:[{definition:"飲み物を入れる器。また、コップ一杯分を数える量詞。",examples:["水を一杯ください。"]}]},
+  "面":{headword:"顔・表面・側面・麺",breakdown:"独体字で、顔のほか物の表面や麺類など複数の意味があります。",related:"面条（麺）；见面（会う）",senses:[{definition:"顔、物の表面や側面、または小麦粉などから作る麺を表す。",examples:["彼女の顔には笑顔が浮かんでいます。"]}]},
+  "脚":{headword:"足・脚部・底の部分",breakdown:"月は肉月旁として身体部位に関係し、「却」は発音の手掛かりです。",related:"脚步（足取り）；手脚（手足）",senses:[{definition:"人や動物の足。また、物の下部や土台の部分。",examples:["私の足は少し疲れています。"]}]},
+  "头":{headword:"頭・先端・始まり",breakdown:"人体の頭部のほか、物の上部や始まりを表し、量詞にも使われます。",related:"头发（髪）；木头（木材）",senses:[{definition:"人体の頭。また、物の上端や始まりを表すことがある。",examples:["彼は軽くうなずきました。"]}]},
+  "眼":{headword:"目・穴・小さな開口部",breakdown:"目偏「目」は視覚や眼に関係し、「艮」は発音の手掛かりです。",related:"眼睛（目）；眼镜（眼鏡）",senses:[{definition:"視覚を担う器官である目。また、小さな穴や開口部。",examples:["私の目は少し疲れています。"]}]},
+  "鼻":{headword:"鼻",breakdown:"現代の字形は複雑な由来を持つため、根拠のない部品ごとの意味付けを避けて全体で覚えます。",related:"鼻子（鼻）；鼻音（鼻音）",senses:[{definition:"呼吸や嗅覚に関わる顔の器官。",examples:["彼は鼻で花の香りをかぎます。"]}]},
+  "身":{headword:"身体・自分自身",breakdown:"身体や本人を表す基本的な漢字です。",related:"身体（身体）；身边（身近）",senses:[{definition:"人や動物の体。また、自分自身を表すこともある。",examples:["運動の前に少し体を動かしましょう。"]}]},
+  "耳":{headword:"耳",breakdown:"耳の形に由来する象形文字で、聴覚に関係する語にも使われます。",related:"耳朵（耳）；耳机（ヘッドホン）",senses:[{definition:"音を聞くための器官。",examples:["彼は耳がよく聞こえます。"]}]},
+  "牙":{headword:"歯・牙",breakdown:"歯を表す基本的な漢字で、動物の牙を指すこともあります。",related:"牙齿（歯）；牙刷（歯ブラシ）",senses:[{definition:"食べ物をかむための歯、または動物の鋭い牙。",examples:["毎朝と毎晩、歯を磨かなければなりません。"]}]},
+  "皮":{headword:"皮膚・皮・革",breakdown:"皮膚や物の外側を覆う層を表し、複合語では材料の革も指します。",related:"皮肤（皮膚）；皮鞋（革靴）",senses:[{definition:"体の表面を覆う皮膚、または物の外側を覆う皮や革。",examples:["冬は皮膚を大切に保護しましょう。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,zh:Object.freeze({...languages.zh,...zh})})});
+})();
