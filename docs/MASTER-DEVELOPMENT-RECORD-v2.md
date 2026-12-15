@@ -725,3 +725,14 @@ Read and apply this section before other project documents. A newer explicit own
 - Thirteen additive migration files are prepared on the feature branch only; no Production/Staging migration or write, staging preview, Japanese activation, merge or deployment occurred.
 - Details: [Fiftieth implementation checkpoint — private Quiz, EducationTile and Flashcards Japanese integration](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fiftieth-implementation-checkpoint--private-quiz-educationtile-and-flashcards-japanese-integration-2026-12-15).
 
+
+### U3.10 Japanese translation checkpoint — Quiz and EducationTile content tranches
+
+- Added the third private Quiz translation batch: **72 unique Japanese overlays** total (English 27, Chinese 27, Malay 18). Content remains below the existing availability thresholds.
+- Added the fifth EducationTile translation batch: **180 unique Japanese overlays** total (60 per existing course), with 15 translations per Q/T/L/B type per course against the 30-per-type readiness threshold.
+- Cross-batch tests verify unique canonical source question IDs and preserve source option IDs. Quiz/EducationTile translation-revision snapshots preserve the selected translation for existing sessions.
+- English Dictionary tranche 02 refines ten existing Japanese translations (abundant, accept, access, accurate, achieve, active, actually, adapt, add, advice); all ten were already covered by earlier tranches, so unique coverage remains **125/810 English, 121/206 Chinese, 103/103 Malay**. Required Japanese breakdown/related fields were completed after regression caught their absence.
+- Exact-head regression run **49473215583** passed **253/253 tests** on feature head 0b17ecfea4e0ebca8189d04551f8a94cc6f2f31f.
+- PR #58 remains draft; no Production/Staging writes or migrations, preview, Japanese activation, merge or deployment occurred.
+- Details: [Fifty-first implementation checkpoint — Quiz batch 03, EducationTile batch 05 and English Dictionary refinement](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifty-first-implementation-checkpoint--quiz-batch-03-educationtile-batch-05-and-english-dictionary-refinement-2026-12-15).
+
