@@ -26,6 +26,13 @@ test("multiple-choice overlays preserve the exact canonical option IDs",()=>{
   assert.match(migration,/Typed Quiz translations must not add option choices/i);
 });
 
+test("Japanese translations carry automated QA provenance without claiming human review",()=>{
+  assert.equal((migration.match(/translation_method text not null default 'ai_generated'/g)||[]).length,2);
+  assert.equal((migration.match(/automated_qa_status text not null default 'pending'/g)||[]).length,2);
+  assert.equal((migration.match(/status<>'approved' or automated_qa_status='passed'/g)||[]).length,2);
+  assert.equal((migration.match(/new\.automated_qa_status is distinct from old\.automated_qa_status/g)||[]).length,2);
+});
+
 test("only approved canonical questions can receive Japanese translations",()=>{
   assert.match(migration,/v_source\.status<>'approved'/i);
   assert.match(migration,/v_source\.review_status<>'approved'/i);
