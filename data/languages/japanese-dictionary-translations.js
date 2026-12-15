@@ -6231,3 +6231,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,en:Object.freeze({...languages.en,...en}),ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Dictionary tranche 37 — Malay news, messaging and digital-device vocabulary. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ stabil:{headword:"安定した・安定している",breakdown:"均衡が保たれ、急激に変化しにくい状態を表します。",related:"安定した；安定している；均衡の取れた；変動しにくい",examples:["その機械は安定して動作しています。","市場の状況はここ数週間、比較的安定しています。"],senses:[{definition:"均衡が保たれ、急激に変化しにくい状態。",examples:["その機械は安定して動作しています。","市場の状況はここ数週間、比較的安定しています。"]}]},
+ berita:{headword:"ニュース・知らせ・報道",breakdown:"現在の出来事や事柄について、人々に伝えられる情報です。",related:"ニュース；知らせ；報道；時事；情報",examples:["仕事に行く前に地元のニュースを読みました。"],senses:[{definition:"現在の出来事について一般の人々に伝えられる情報。",examples:["仕事に行く前に地元のニュースを読みました。"]}]},
+ akhbar:{headword:"新聞",breakdown:"ニュース、記事、広告などを掲載する定期刊行物です。",related:"新聞；新聞紙；定期刊行物；記事；報道",examples:["父はバスターミナルの近くの店で新聞を買いました。"],senses:[{definition:"ニュース、記事、広告を掲載する定期刊行物。",examples:["父はバスターミナルの近くの店で新聞を買いました。"]}]},
+ majalah:{headword:"雑誌",breakdown:"記事、写真、特定の分野に関する読み物などを掲載する定期刊行物です。",related:"雑誌；定期刊行物；記事；特集；出版物",examples:["姉はデザインに関する雑誌を定期購読しています。"],senses:[{definition:"記事、写真、専門的な読み物などを含む定期刊行物。",examples:["姉はデザインに関する雑誌を定期購読しています。"]}]},
+ siaran:{headword:"放送・番組放送",breakdown:"ラジオ、テレビ、またはネットワークを通じて情報や番組を伝送することです。",related:"放送；番組；放映；配信；送信",examples:["ニュース番組は夜8時に始まります。"],senses:[{definition:"ラジオ、テレビ、またはネットワークを通じた情報や番組の伝送。",examples:["ニュース番組は夜8時に始まります。"]}]},
+ pengumuman:{headword:"発表・公告・お知らせ",breakdown:"一般の人々や特定の集団に向けて行われる公式な通知です。",related:"発表；公告；お知らせ；告知；通知",examples:["時間割の変更に関するお知らせが掲示板に貼られました。"],senses:[{definition:"一般の人々または特定の集団に向けた公式な通知。",examples:["時間割の変更に関するお知らせが掲示板に貼られました。"]}]},
+ mesej:{headword:"メッセージ・伝言",breakdown:"口頭、書面、または電子的な方法で伝えられる短い情報です。",related:"メッセージ；伝言；通知；連絡；電子メッセージ",examples:["同僚に伝言を残しました。"],senses:[{definition:"口頭、書面、または電子的に伝えられる短い情報。",examples:["同僚に伝言を残しました。"]}]},
+ panggilan:{headword:"電話・通話・呼びかけ",breakdown:"電話を通じた連絡、または誰かを呼ぶ行為を表します。",related:"電話；通話；着信；呼び出し；呼びかけ",examples:["職場の番号からの着信に気付きませんでした。"],senses:[{definition:"電話による連絡、または誰かを呼ぶ行為。",examples:["職場の番号からの着信に気付きませんでした。"]}]},
+ "telefon bimbit":{headword:"携帯電話・スマートフォン",breakdown:"持ち運びができ、さまざまな場所で使える電話です。",related:"携帯電話；スマートフォン；モバイル端末；電池；通話",examples:["移動中に携帯電話の電池が切れました。"],senses:[{definition:"持ち運んでさまざまな場所で使える電話。",examples:["移動中に携帯電話の電池が切れました。"]}]},
+ "papan kekunci":{headword:"キーボード",breakdown:"文字、数字、指示などを入力するためのキーを備えた入力装置です。",related:"キーボード；入力装置；キー；文字入力；コンピューター",examples:["そのキーボードではいくつかのキーが動きません。"],senses:[{definition:"文字、数字、指示を入力するためのキーを備えた装置。",examples:["そのキーボードではいくつかのキーが動きません。"]}]},
+ tetikus:{headword:"マウス",breakdown:"コンピューター画面上のカーソルの動きを操作するポインティングデバイスです。",related:"マウス；ポインティングデバイス；カーソル；コンピューター；無線マウス",examples:["そのワイヤレスマウスは充電し直す必要があります。"],senses:[{definition:"コンピューター画面上のカーソルを操作するポインティングデバイス。",examples:["そのワイヤレスマウスは充電し直す必要があります。"]}]},
+ skrin:{headword:"画面・スクリーン・ディスプレイ",breakdown:"画像、文字、または電子情報を表示する表面や装置です。",related:"画面；スクリーン；ディスプレイ；表示装置；モニター",examples:["携帯電話の画面に小さなひびが入りました。"],senses:[{definition:"画像、文字、または電子情報を表示する表面。",examples:["携帯電話の画面に小さなひびが入りました。"]}]},
+ pencetak:{headword:"プリンター・印刷機",breakdown:"文字や画像を紙に印刷して複製する機械です。",related:"プリンター；印刷機；印刷；インク；用紙",examples:["オフィスのプリンターは黒インクが切れています。"],senses:[{definition:"文字や画像を紙に複製する機械。",examples:["オフィスのプリンターは黒インクが切れています。"]}]},
+ fail:{headword:"ファイル・書類一式",breakdown:"紙またはデジタル形式で一緒に保管される文書や記録の集まりです。",related:"ファイル；書類；記録；文書；データファイル",examples:["そのファイルを正しいプロジェクトフォルダーに保存してください。"],senses:[{definition:"紙またはデジタル形式でまとめて保存される文書や記録。",examples:["そのファイルを正しいプロジェクトフォルダーに保存してください。"]}]},
+ folder:{headword:"フォルダー・ファイル用フォルダー",breakdown:"ファイルをまとめ、整理するための場所またはディレクトリです。",related:"フォルダー；ディレクトリ；ファイル；整理；保存先",examples:["科目ごとに別のフォルダーを作りました。"],senses:[{definition:"ファイルをまとめて整理するための場所またはディレクトリ。",examples:["科目ごとに別のフォルダーを作りました。"]}]},
+ "kata laluan":{headword:"パスワード・合言葉",breakdown:"本人確認やアクセス許可のために使われる、秘密の文字列です。",related:"パスワード；暗証語；認証；ログイン；アクセス制御",examples:["推測されにくいパスワードを使ってください。"],senses:[{definition:"本人確認またはアクセス許可のために使う秘密の文字列。",examples:["推測されにくいパスワードを使ってください。"]}]},
+ "laman web":{headword:"ウェブサイト・ウェブページ群",breakdown:"インターネットを通じてアクセスできる、関連するデジタルページの集まりです。",related:"ウェブサイト；ホームページ；ウェブページ；インターネット；オンライン",examples:["学校のウェブサイトには学事日程が掲載されています。"],senses:[{definition:"インターネットからアクセスできるデジタルページの集まり。",examples:["学校のウェブサイトには学事日程が掲載されています。"]}]},
+ pautan:{headword:"リンク・接続先",breakdown:"あるデジタルページや情報源を別のページや情報源につなぐ要素です。",related:"リンク；ハイパーリンク；接続先；URL；ウェブページ",examples:["登録ページを開くには、メール内のリンクをクリックしてください。"],senses:[{definition:"あるデジタルページまたは情報源を別のものにつなぐ要素。",examples:["登録ページを開くには、メール内のリンクをクリックしてください。"]}]},
+ rangkaian:{headword:"ネットワーク・通信網",breakdown:"情報を共有するために複数の機器、場所、または組織を接続するシステムです。",related:"ネットワーク；通信網；接続；データ共有；コンピューターネットワーク",examples:["停電後、オフィスのネットワークが停止しました。"],senses:[{definition:"情報共有のために複数の機器、場所、または関係者をつなぐシステム。",examples:["停電後、オフィスのネットワークが停止しました。"]}]},
+ isyarat:{headword:"信号・合図・サイン",breakdown:"情報や指示を伝えるための標識、表示、または手掛かりです。",related:"信号；合図；サイン；表示；指示",examples:["その建物の中では携帯電話の電波が弱いです。"],senses:[{definition:"情報や指示を伝える標識または手掛かり。",examples:["その建物の中では携帯電話の電波が弱いです。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
