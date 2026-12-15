@@ -372,3 +372,27 @@ test("Japanese Malay Daily Learning beginner tranche covers ten topics and prese
     assert.equal(item.questions[0].options.length,sourceItem.questions[0].options.length,id+" preserves option count");
   }
 });
+
+
+test("Malay Daily Learning advanced tranche 03 preserves correct source answer keys",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/malay-daily-learning.js"),"utf8"),{window});
+  const source=window.SWIFT_MALAY_DAILY_LEARNING;
+  const expected={
+    "ms-application-plan-day-03":0,
+    "ms-application-choose-clothing-03":0,
+    "ms-application-school-request-03":0,
+    "ms-application-public-service-03":0,
+    "ms-application-health-habit-03":0,
+    "ms-application-quantity-measure-03":1,
+    "ms-application-comparison-03":0,
+    "ms-application-condition-03":0,
+    "ms-application-paraphrase-03":0,
+    "ms-application-transition-03":0
+  };
+  for(const [id,index] of Object.entries(expected)){
+    const item=source.applications.find(entry=>entry.id===id);
+    assert.ok(item,id+" exists");
+    assert.equal(item.questions[0].answer,index,id+" has the semantically correct answer index");
+  }
+});
