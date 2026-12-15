@@ -518,3 +518,12 @@ Users submit their own sentence; the system translates it into the selected lear
 - Exact-head U3.10 Actions run 49450719518 passed **143/143 tests**, 0 failed, 0 skipped, on application commit a1926b18b7ff371c45cdda00ecfe488f4460bada.
 - This milestone covers Daily Discovery only; full Dictionary headword, permanent Lesson, Quiz, EducationTile and UI localization coverage remain open.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-seventh-implementation-checkpoint--all-three-daily-discovery-catalogues-regression-green-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — English permanent Lessons complete (2026-12-15)
+
+- Added Japanese translations for the remaining nine English permanent Lessons. English permanent Lesson coverage is now **17/17**.
+- The new source-linked regression checks all lesson fields and every practice prompt/option, preserving source practice counts, option counts and answer indexes.
+- Exact-head U3.10 Actions run 49451272743 passed **144/144 tests**, 0 failed, 0 skipped, on application commit 0dc107ee0edf8aeb83168f40aea0dd5295ac4d3f.
+- Daily Discovery remains complete across English (95/95), Chinese (93/93) and Malay (93/93).
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-eighth-implementation-checkpoint--english-permanent-lessons-completed-2026-12-15).
