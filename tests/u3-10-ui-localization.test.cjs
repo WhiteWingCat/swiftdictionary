@@ -239,3 +239,29 @@ test("Japanese Games help, EducationTile result and dynamic status copy are tran
   assert.equal(copy("Course: English · Translation: Japanese · Dec 15, 2026, 3:00 PM · 10 rounds · completed"),"コース：English · 翻訳：Japanese · Dec 15, 2026, 3:00 PM · 10ラウンド · completed");
   assert.equal(copy("Tile 5, Q, correct"),"タイル 5、Q、correct");
 });
+
+
+test("Japanese Games help translates Flashcards and EducationTile instructions",()=>{
+ const env=loadLocalization();
+ const copy=env.window.SwiftUILocalization.translateCopy;
+ const cases=[
+  ["Choose one of the recall modes available for your learning course, select a card range and difficulty, then start a 60- or 120-second challenge.","学習コースで利用できる想起モードを選び、カードの範囲と難易度を設定して、60秒または120秒のチャレンジを開始します。"],
+  ["Word Recall:","単語の想起："],
+  ["Definition Recall:","意味の想起："],
+  ["Translation Recall:","翻訳の想起："],
+  ["Sentence Recall:","文の想起："],
+  ["Mixed Recall:","ミックス復習："],
+  ["Available modes:","利用できるモード："],
+  ["Malay support:","マレー語のサポート："],
+  ["Timers and difficulty:","タイマーと難易度："],
+  ["Choose your cards:","カードを選択："],
+  ["Weak Memory:","苦手な記憶項目："],
+  ["Daily Games allowance:","1日のゲーム利用回数："],
+  ["Courses and translations:","コースと言語："],
+  ["Correct answers secure and replace a tile. Incorrect answers lock the tile. Five mistakes end the game. Beginner, Intermediate and Advanced require 10, 15 and 20 successful rounds; Endless continues up to 100. There is no timer.","正解するとタイルを確保し、新しいタイルに置き換えます。不正解の場合、そのタイルはロックされます。5回間違えるとゲーム終了です。初級・中級・上級では、それぞれ10・15・20ラウンドの成功が必要です。エンドレスでは最大100ラウンドまで続けられます。制限時間はありません。"],
+  ["EducationTile supports English, Simplified Chinese and Malaysian Standard Malay. The learning course selects the question bank; the translation language controls available support text. Malay includes native Malay questions with English and Chinese support sets where available. The same-language pair is valid when that question set is available.","EducationTileは英語、簡体字中国語、マレーシア標準マレー語に対応しています。学習コースによって問題バンクが選ばれ、翻訳言語によって利用できる補助テキストが決まります。マレー語では、利用可能な場合、英語と中国語の補助情報を備えたマレー語の問題が出題されます。問題セットが用意されていれば、学習コースと言語を同じにすることもできます。"]
+ ];
+ for(const [english,japanese] of cases)assert.equal(copy(english),japanese,english);
+ assert.equal(copy("12 rounds"),"12ラウンド");
+ assert.equal(copy("3 mistakes"),"3回のミス");
+});
