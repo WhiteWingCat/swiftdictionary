@@ -1059,3 +1059,29 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,ms:Object.freeze({...existing,...ms})})
   });
 })();
+
+/* Preserve entry-level examples for the earlier Malay Dictionary tranche as well. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const examples={
+    jambatan:["その橋は二つの村を結んでいます。","車両は橋の上をゆっくり進んでいます。"],
+    sungai:["彼らは川辺で釣りをしています。","雨の後、川の水は勢いよく流れています。"],
+    pantai:["私たちは夕暮れ時に浜辺を散歩しました。","その浜辺は観光客に人気があります。"],
+    laut:["その漁船は海から戻ってきました。","その朝、海は穏やかに見えました。"],
+    pulau:["彼らは熱帯の島で休暇を過ごしました。","その島へはフェリーで行くことができます。"],
+    hutan:["その森は象の生息地になっています。","彼らは保護林で調査を行いました。"],
+    pokok:["そのマンゴーの木にはたくさん実がなっています。","彼らは家の庭に木を植えました。"],
+    nasi:["私は魚と野菜と一緒にご飯を食べます。","そのご飯はまだ熱いです。"],
+    roti:["私は朝食用にパンを買いました。","そのパンにはバターが塗られています。"],
+    ikan:["母は市場で新鮮な魚を買いました。","その魚は岩の近くを泳いでいます。"]
+  };
+  const existing=current.languages?.ms||{};
+  const ms=Object.fromEntries(Object.entries(examples).map(([word,items])=>{
+    const record=existing[word];
+    return [word,{...record,examples:items.slice(),senses:(record?.senses||[]).map(sense=>({...sense,examples:items.slice(0,1)}))}];
+  }));
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...current.languages,ms:Object.freeze({...existing,...ms})})
+  });
+})();
