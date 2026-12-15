@@ -614,9 +614,9 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  assert.equal(english.totalEntries,810);
  assert.equal(english.translatedEntries,148);
  assert.equal(chinese.totalEntries,206);
- assert.equal(chinese.translatedEntries,186);
+ assert.equal(chinese.translatedEntries,206);
  assert.equal(english.missingEntries,662);
- assert.equal(chinese.missingEntries,20);
+ assert.equal(chinese.missingEntries,0);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
  assert.equal(malay.translatedEntries,147);
@@ -828,4 +828,32 @@ test("Japanese Chinese Dictionary expansion tranche 09 adds twenty-five source-c
   });
  }
  assert.ok(coverage.translatedEntries>=words.length,"coverage includes tranche 09");
+});
+
+
+test("Japanese Chinese Dictionary expansion tranche 10 completes the remaining source headwords",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["毛","血","骨","胃","合","卖","果","甜","盐","糖","苹","香","苦","酸","辣","肥","瘦","肚","背"];
+ const entries=window.SWIFT_CHINESE_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh[word];
+  assert.ok(source,"zh:"+word+" source exists");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"zh:"+word+" has Japanese headword and detail guidance");
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"zh:"+word+" preserves source sense count");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"zh:"+word+" sense "+index+" has Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"zh:"+word+" preserves source example count");
+   assert.ok(sense.definitionJa&&sense.examplesJa?.length,"zh:"+word+" sense "+index+" is applied");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ const back=window.SWIFT_CHINESE_BASE_DICTIONARY.find(entry=>entry.word==="背");
+ assert.equal(window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh["背"].senses.length,2);
+ assert.equal(back.examplesJa.length,back.examples.length,"polyphonic 背 keeps its separate entry-level example");
+ assert.equal(coverage.translatedEntries,206,"all 206 Chinese Dictionary headwords now have Japanese translations");
+ assert.equal(coverage.missingEntries,0);
 });
