@@ -345,3 +345,35 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,zh:Object.freeze(zh)})
   });
 })();
+
+
+/* Malay Dictionary tranche 04: common pronouns, actions and workplace vocabulary. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    saya:{headword:"私",part:"人称代名詞",senses:[{definition:"話し手自身を指す、一人称の代名詞。丁寧または中立的な場面でよく使われます。",examples:["私はセランゴール州に住んでいます。","私の名前はアイナです。"]}]},
+    tidur:{headword:"眠る・睡眠",part:"動詞",senses:[
+      {definition:"睡眠状態で休むこと。",examples:["彼女は毎晩8時間眠ります。"]},
+      {definition:"特定の表現で、一時的に使用されていない、または活動していない状態を表す。",examples:["休憩中、そのコンピューターはスリープモードになっています。"]}
+    ]},
+    tolong:{headword:"助ける・どうか",part:"動詞・依頼表現",senses:[
+      {definition:"助けを必要としている人に援助を与えること。",examples:["近所の人たちは洪水の後、その家族を助けました。"]},
+      {definition:"依頼を柔らかく、または丁寧に伝えるために使う語。",examples:["どうか少しお待ちください。"]}
+    ]},
+    "terima kasih":{headword:"ありがとう・感謝",part:"感謝の表現",senses:[{definition:"他人の援助、贈り物、配慮などに対して感謝を伝える丁寧な表現。",examples:["ご招待いただき、ありがとうございます。"]}]},
+    untuk:{headword:"〜のために・〜に",part:"前置詞",senses:[
+      {definition:"何かを受け取る人や対象を示す。",examples:["その手紙は新しい管理者宛てです。"]},
+      {definition:"行動の目的や意図を示す。",examples:["彼らは話し合うために集まりました。"]}
+    ]},
+    pejabat:{headword:"事務所・官公庁",part:"名詞",senses:[{definition:"行政手続きや公的な業務、その他の仕事を行う場所。",examples:["私の母は政府機関の事務所で働いています。","その事務所は午前8時に開きます。"]}]},
+    pekerja:{headword:"労働者・従業員",part:"名詞",senses:[{definition:"賃金や給与を得るために仕事をする人。",examples:["その労働者は安全服を着ています。","その会社はさらに多くの従業員を必要としています。"]}]},
+    majikan:{headword:"雇用主",part:"名詞",senses:[{definition:"人を雇い、仕事を任せる個人または組織。",examples:["雇用主は新入社員に研修を提供します。","その従業員は雇用主と話し合いました。"]}]},
+    pekerjaan:{headword:"仕事・職業",part:"名詞",senses:[{definition:"収入を得る、または特定の目的を達成するために行う仕事や活動。",examples:["彼女は卒業後、仕事を探しています。","その仕事にはコミュニケーション能力が必要です。"]}]},
+    wang:{headword:"お金・金銭",part:"名詞",senses:[{definition:"商品を購入したり、サービスの代金を支払ったりするために使われる交換手段。",examples:["そのお金を安全な場所に保管してください。","私は運賃を払うのに十分なお金を持っています。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
