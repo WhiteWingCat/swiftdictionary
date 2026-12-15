@@ -1077,3 +1077,105 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Malay Daily Learning tranche 05: ten intermediate topics and applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const ms={
+    "ms-topic-ms-masa-04":{
+      title:"時刻、時間の長さ、頻度を区別する",
+      body:"特定の時刻、継続時間、頻度はそれぞれ異なる意味を表します。pada pukul tujuh は七時に、selama dua jam は二時間、tiga kali seminggu は週に三回を意味します。",
+      example:"会議は一時間続きました。"
+    },
+    "ms-topic-ms-imbuhan-ber-04":{
+      title:"ber- 接頭辞の働きを理解する",
+      body:"ber- 接頭辞は、所有、活動、または特定の状態を表す動詞や語を作ることがあります。語根に接頭辞を付けたときの標準的な形を覚えましょう。",
+      example:"彼らはグループ課題について話し合っています。"
+    },
+    "ms-topic-ms-ayat-majmuk-04":{
+      title:"複文と節の関係",
+      body:"複文は二つ以上の節を組み合わせます。接続詞は、追加、原因、条件、対比などの関係を示します。",
+      example:"彼は熱があったため、欠席しました。"
+    },
+    "ms-topic-ms-kata-sendinama-04":{
+      title:"文中の前置詞を使い分ける",
+      body:"di、ke、dari、daripada、kepada などの前置詞には異なる機能があります。場所、方向、出所、受け手の関係を見極めましょう。",
+      example:"その手紙は校長に送られました。"
+    },
+    "ms-topic-ms-kata-bilangan-04":{
+      title:"数詞と類別詞を使う",
+      body:"数詞は数量や順序を示し、類別詞は特定の名詞と組み合わせます。sehelai kertas は紙一枚、sekeping roti はパン一切れを表します。",
+      example:"三枚の衣服が物干しに掛けられています。"
+    },
+    "ms-topic-ms-kata-penguat-04":{
+      title:"程度を表す語を選ぶ",
+      body:"sangat、amat、paling、terlalu などの程度表現は、性質の強さを変えます。文の構造と意図する意味に合うものを選びましょう。",
+      example:"今日の天気はとても暑いです。"
+    },
+    "ms-topic-ms-petikan-04":{
+      title:"文章の主旨を見つける",
+      body:"主旨は文章で論じられている最も重要な点をまとめます。主旨と、例、説明、補足的な詳細を区別しましょう。",
+      example:"その文章は公共交通機関の利点について論じています。"
+    },
+    "ms-topic-ms-penanda-wacana-04":{
+      title:"考えの関係を示す接続表現",
+      body:"談話標識は、文章の中で順序、原因、結果、対比、追加などの関係を示し、読者が論理の流れを追う助けになります。",
+      example:"しかし、その提案はまだ評価する必要があります。"
+    },
+    "ms-topic-ms-petikan-notis-04":{
+      title:"通知を読み、必要な情報を見つける",
+      body:"通知は、日付、時刻、場所、必要な行動などの情報を簡潔に伝えます。通知の目的に関係する詳細を見つけましょう。",
+      example:"登録受付は六月十五日に終了します。"
+    },
+    "ms-topic-ms-peribahasa-04":{
+      title:"文脈に応じてことわざを理解する",
+      body:"ことわざは、表面上の語の意味だけでなく、含意や価値観を伝えます。一語ずつ直訳せず、文脈に基づいて意味を解釈しましょう。",
+      example:"「Bagai aur dengan tebing」は、互いに助け合うことを表します。"
+    },
+    "ms-application-ms-masa-04":{
+      title:"時刻と時間の長さを区別する",
+      questions:[{q:"時間の長さを表す句はどれですか？",explanation:"selama tiga jam は「三時間にわたって」という継続時間を表します。",options:["pada pukul lapan（八時に）","setiap hari Isnin（毎週月曜日）","selama tiga jam（三時間にわたって）","pada waktu pagi（朝に）"]}]
+    },
+    "ms-application-ms-imbuhan-ber-04":{
+      title:"ber- 接頭辞で動詞を作る",
+      questions:[{q:"jalan という語根から作られる ber- の派生形はどれですか？",explanation:"jalan に ber- を付けると berjalan（歩く）になります。",options:["berjalan（歩く）","menjalan（誤った形）","jalanan（道路）","perjalan（誤った形）"]}]
+    },
+    "ms-application-ms-ayat-majmuk-04":{
+      title:"原因を示す接続詞を選ぶ",
+      questions:[{q:"原因を最も明確に示す接続詞はどれですか？",explanation:"kerana は「なぜなら」「〜なので」を意味し、原因を導きます。",options:["tetapi（しかし）","atau（または）","sambil（〜しながら）","kerana（〜なので）"]}]
+    },
+    "ms-application-ms-kata-sendinama-04":{
+      title:"受け手を示す前置詞を選ぶ",
+      questions:[{q:"手紙の受け手を示すのに適した前置詞はどれですか？",explanation:"kepada は手紙の受け手など、人に向ける対象を示します。",options:["di（〜で）","kepada（〜へ・〜に）","dari（〜から）","ke（〜へ）"]}]
+    },
+    "ms-application-ms-kata-bilangan-04":{
+      title:"紙に合う類別詞を選ぶ",
+      questions:[{q:"紙を数えるときに適した類別詞はどれですか？",explanation:"helai は紙のような薄く平らな物を数えるときに使います。",options:["helai（枚）","ekor（匹）","batang（本）","orang（人）"]}]
+    },
+    "ms-application-ms-kata-penguat-04":{
+      title:"最上級の程度を表す語を選ぶ",
+      questions:[{q:"比較で最も高い程度を表す語はどれですか？",explanation:"paling は「最も」を意味し、最上級を表します。",options:["agak（やや）","kurang（より少なく）","paling（最も）","sedikit（少し）"]}]
+    },
+    "ms-application-ms-petikan-04":{
+      title:"文章の主旨の役割を理解する",
+      questions:[{q:"文章の主旨が果たす役割はどれですか？",explanation:"主旨は、文章全体の中心となる論点をまとめます。",options:["小さな例だけを示す","議論の焦点をまとめる","すべての単語を繰り返す","題名を数字に置き換える"]}]
+    },
+    "ms-application-ms-penanda-wacana-04":{
+      title:"対比を示す談話標識を選ぶ",
+      questions:[{q:"対比を示す接続表現はどれですか？",explanation:"Namun は「しかし」を意味し、対照的な内容を導きます。",options:["Selain itu（そのほかに）","Seterusnya（次に）","Oleh itu（そのため）","Namun（しかし）"]}]
+    },
+    "ms-application-ms-petikan-notis-04":{
+      title:"通知から締切日を読み取る",
+      questions:[{q:"登録の締切日を知るために最も重要な情報はどれですか？",explanation:"Tarikh tutup は受付の終了日を示します。",options:["Tarikh tutup（締切日）","紙の色","印刷担当者の名前","段落の数"]}]
+    },
+    "ms-application-ms-peribahasa-04":{
+      title:"ことわざの意味を文脈から判断する",
+      questions:[{q:"「bagai aur dengan tebing」はどのような意味ですか？",explanation:"このことわざは、互いに支え合い、協力する関係を表します。",options:["一人で働く","速く競争する","互いに助け合う","別の場所へ移る"]}]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
