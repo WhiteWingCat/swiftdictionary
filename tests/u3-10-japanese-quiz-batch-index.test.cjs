@@ -21,6 +21,6 @@ test("All five Quiz batches contain 153 unique canonical question overlays",()=>
 
 test("The four initial Quiz migrations have 24 rows each and batch 05 has 57",()=>{
   for(const sql of files.slice(0,4))
-    assert.equal((sql.match(/^\\('([^']+)',\\d+,'ja',1,/gm)||[]).length,24);
-  assert.equal((files[4].match(/^\\('([^']+)',\\d+,'ja',1,/gm)||[]).length,57);
+    assert.equal((sql.match(/^\('([^']+)',\d+,'ja',1,/gm)||[]).length,24);
+  assert.equal((files[4].match(/^\('([^']+)',\d+,'ja',1,/gm)||[]).length,57);
 });
