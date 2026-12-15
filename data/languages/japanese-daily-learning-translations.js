@@ -1179,3 +1179,105 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Malay Daily Learning tranche 06: final ten topics and applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const ms={
+    "ms-topic-ms-kohesi-04":{
+      title:"段落の結束性と一貫性",
+      body:"結束性は言語形式同士のつながりを指し、一貫性は意味の連続性を指します。どちらも読みやすく理解しやすい文章を作るために重要です。",
+      example:"各段落は全体の論証に貢献しています。"
+    },
+    "ms-topic-ms-hujah-04":{
+      title:"論証の構造と証拠",
+      body:"強い論証は、主張、理由、証拠を結び付けます。証拠が関連性を持ち、実際にその主張を裏付けていることを確認しましょう。",
+      example:"その主張は三つの研究から得られたデータによって裏付けられています。"
+    },
+    "ms-topic-ms-bahasa-kiasan-04":{
+      title:"字義的表現と比喩表現",
+      body:"比喩表現は、文字どおりの意味を超えた意味を持つ言い回しを使います。作者の意図と文脈を考慮して解釈しましょう。",
+      example:"「重荷を背負う人の苦労は、見ている人よりも大きい」という意味のことわざがあります。"
+    },
+    "ms-topic-ms-kritik-sumber-04":{
+      title:"情報源の信頼性を評価する",
+      body:"作者の専門性、公開日、証拠、方法、目的を評価しましょう。確認済みの事実と、まだ証明されていない主張を区別します。",
+      example:"その情報は最新の公式報告書と比較されました。"
+    },
+    "ms-topic-ms-gaya-bahasa-04":{
+      title:"読み手に合わせて語体を調整する",
+      body:"正式、中立、くだけた語体は、目的、媒体、読み手との関係に応じて選びます。正確さと礼儀正しさを保ちましょう。",
+      example:"公式報告書では、標準的で明確な言葉遣いを使います。"
+    },
+    "ms-topic-ms-andaian-04":{
+      title:"仮定、推論、事実を区別する",
+      body:"事実は検証でき、推論は手掛かりから導かれます。一方、仮定は十分な証拠なしに受け入れられることがあります。結論を出す前に三者を区別しましょう。",
+      example:"その結論は、観察されたデータの傾向に基づいています。"
+    },
+    "ms-topic-ms-parafrasa-04":{
+      title:"意味を変えずに言い換える",
+      body:"言い換えでは、元の情報源の考えを自分の構成と言葉で表します。意味、ニュアンス、重要な情報を保ち、必要に応じて出典を示しましょう。",
+      example:"筆者は研究結果を自分の言葉で言い換えました。"
+    },
+    "ms-topic-ms-penulisan-rumusan-04":{
+      title:"簡潔で偏りのない要約を書く",
+      body:"要約では、関連する主要点を選び、関係する情報をまとめ、不要な細部や周辺的な例を避けます。",
+      example:"その要約は報告書の主要な発見を三つ残しています。"
+    },
+    "ms-topic-ms-analisis-data-04":{
+      title:"データを説明するための表現",
+      body:"データの説明では、傾向、比較、限界を正確に述べましょう。相関関係だけで因果関係を結論付けないようにします。",
+      example:"参加率は徐々に上昇しました。"
+    },
+    "ms-topic-ms-penilaian-dasar-04":{
+      title:"提案と政策の影響を評価する",
+      body:"提案は、目標、費用、利益、影響を受ける人々、実現可能性、長期的な影響に基づいて評価しましょう。代替案も検討します。",
+      example:"その評価では、地域住民への影響も考慮されています。"
+    },
+    "ms-application-ms-kohesi-04":{
+      title:"段落の一貫性を理解する",
+      questions:[{q:"一貫性を最もよく説明しているものはどれですか？",explanation:"一貫性とは、考え同士の意味が連続し、論理的につながっていることです。",options:["音の繰り返し","考えの間の意味の連続性","大文字の使用","題名の文の数"]}]
+    },
+    "ms-application-ms-hujah-04":{
+      title:"論証における証拠の役割",
+      questions:[{q:"論証における証拠の役割は何ですか？",explanation:"証拠は、関連する情報を用いて主張を裏付けます。",options:["関連する情報で主張を裏付ける","すべての理由を置き換える","読者を混乱させる","題名を繰り返す"]}]
+    },
+    "ms-application-ms-bahasa-kiasan-04":{
+      title:"比喩表現の意味を判断する",
+      questions:[{q:"「buah tangan」の比喩的な意味は何ですか？",explanation:"buah tangan は訪問時に持参する贈り物を意味します。",options:["熟した果物","強い手","農作物","訪問時に持参する贈り物"]}]
+    },
+    "ms-application-ms-kritik-sumber-04":{
+      title:"矛盾する情報源を検証する",
+      questions:[{q:"二つの情報源が異なる数値を示す場合、最善の対応はどれですか？",explanation:"方法、日付、元の情報源を確認してから数値を比較しましょう。",options:["大きい数値を選ぶ","確認せず両方を無視する","方法、日付、元の情報源を確認する","両方とも正しいと決めつける"]}]
+    },
+    "ms-application-ms-gaya-bahasa-04":{
+      title:"公式報告書に適した語体を選ぶ",
+      questions:[{q:"公式報告書にふさわしい特徴はどれですか？",explanation:"公式報告書では、標準的で正確な言葉遣いを使います。",options:["説明のない俗語","標準的で正確な言葉遣い","無作為な略語","個人的すぎる表現"]}]
+    },
+    "ms-application-ms-andaian-04":{
+      title:"推論に当たる記述を選ぶ",
+      questions:[{q:"どの記述が推論ですか？",explanation:"濡れた道路から雨が止んだばかりだと推測するのは、観察から導かれた推論です。",options:["道路が濡れているので、雨が止んだばかりかもしれない","気温は28度と記録された","報告書は月曜日に公開された","部屋には椅子が五脚ある"]}]
+    },
+    "ms-application-ms-parafrasa-04":{
+      title:"意味を保った言い換えを選ぶ",
+      questions:[{q:"良い言い換えに必要なことは何ですか？",explanation:"良い言い換えは、自分の表現を使いながら元の意味を保ちます。",options:["数字を変える","元の意味を取り除く","文をそのままコピーする","自分の言葉で意味を保つ"]}]
+    },
+    "ms-application-ms-penulisan-rumusan-04":{
+      title:"要約に残す情報を選ぶ",
+      questions:[{q:"要約で優先すべきものはどれですか？",explanation:"要約には、関連性のある主要な内容を残します。",options:["すべての小さな例","筆者の個人的な意見","関連する主要点","繰り返される説明"]}]
+    },
+    "ms-application-ms-analisis-data-04":{
+      title:"相関関係と因果関係を区別する",
+      questions:[{q:"相関関係と因果関係の主な違いは何ですか？",explanation:"相関関係が見られても、それだけで一方が他方の原因だとは証明できません。",options:["両者は常に同じ","相関関係だけでは因果関係を証明できない","因果関係に証拠は必要ない","相関関係は一つのデータだけを扱う"]}]
+    },
+    "ms-application-ms-penilaian-dasar-04":{
+      title:"政策提案を評価する",
+      questions:[{q:"初期費用以外に評価すべき要素はどれですか？",explanation:"利益、実現可能性、長期的な影響は、提案の全体的な価値を判断するために重要です。",options:["利益、実現可能性、長期的な影響","文書の題名の色","ページ数だけ","筆者の言葉遣いだけ"]}]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
