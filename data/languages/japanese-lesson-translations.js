@@ -3905,3 +3905,255 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 15; practice prompts localised with source-language target forms retained. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-subject-object-pronouns":{
+      topic:"代名詞",
+      title:"主格代名詞と目的格代名詞を使い分ける",
+      summary:"主語には主格代名詞を、動詞や前置詞の後には目的格代名詞を使います。",
+      explanation:"主格（I、he、she、we、they）は通常、動作を行う主語になります。目的格（me、him、her、us、them）は動作を受ける目的語になったり、前置詞の後に置かれたりします。丁寧さだけでなく、文法上の役割に基づいて選びましょう。複数の人を並べた表現では、ほかの名詞を一度取り除いて代名詞だけで文を確認すると判断しやすくなります。",
+      points:["形を選ぶ前に文法上の役割を特定します。","文全体で同じパターンを一貫して使います。","代名詞が意味や強調に与える影響を確認します。","文脈と伝えたい内容に合う形を選びます。","文全体を見直し、明確で正確か確認します。"],
+      examples:["She called me after class.","Between you and me, the plan is risky.","My brother and I are ready.","The teacher spoke to them.","They invited him and us."],
+      mistakes:["音だけで形を選ばず、文法上の役割を確認しましょう。","似た構造のパターンを確認せずに当てはめないでください。","意図した意味が不明確な文は修正しましょう。"],
+      practices:[
+        {q:"___ called me after class.（彼女は授業の後、私に電話しました。）",options:["She","Her","Hers"],answer:0},
+        {q:"The teacher spoke to ___.（先生は彼らに話しかけました。）",options:["they","them","their"],answer:1},
+        {q:"Between you and ___, the plan is risky.",options:["I","me","mine"],answer:1},
+        {q:"My brother and ___ are ready.",options:["I","me","mine"],answer:0},
+        {q:"They invited ___ and us.（彼らは彼と私たちを招待しました。）",options:["he","him","his"],answer:1}
+      ]
+    },
+    "b-there-is-are":{
+      topic:"文型",
+      title:"there is と there are を使う",
+      summary:"存在を表すとき、後に続く名詞に there is / there are を一致させます。",
+      explanation:"単数名詞または不可算名詞には there is、複数名詞には there are を使います。疑問文では is/are を前に出します：Are there any seats? 否定文には isn't/aren't を使います。近くにある別の語句ではなく、後に続く名詞に動詞を一致させましょう。",
+      points:["文法上の機能を特定してから形を選びます。","文全体でパターンを一貫して使います。","構造が意味や強調に与える影響を確認します。","文脈と伝えたい内容に合う形を選びます。","文全体を見直し、明確で正確か確認します。"],
+      examples:["There is a book on the desk.","There is some milk in the fridge.","There are three windows in the room.","Are there any seats left?","There aren't enough chairs."],
+      mistakes:["be 動詞の形を近くの語ではなく、後に続く名詞に一致させます。","疑問文では Are there...? の語順を使います。","不可算名詞には there is を使います。"],
+      practices:[
+        {q:"___ a book on the desk.（机の上に本が一冊あります。）",options:["There is","There are","There be"],answer:0},
+        {q:"___ three windows in the room.（部屋には窓が三つあります。）",options:["There is","There are","It is"],answer:1},
+        {q:"___ any seats left?（まだ席は残っていますか？）",options:["Is there","Are there","There are"],answer:1},
+        {q:"There ___ enough chairs.（椅子が十分にありません。）",options:["isn't","aren't","doesn't"],answer:1},
+        {q:"There ___ some milk in the fridge.",options:["are","is","be"],answer:1}
+      ]
+    },
+    "i-future-perfect-continuous":{
+      topic:"動詞の時制",
+      title:"未来完了形と未来完了進行形を使い分ける",
+      summary:"未来のある時点までに完了する結果と、その時点まで続く活動を区別します。",
+      explanation:"未来の時点より前に完了することには will have + 過去分詞を使います。未来の時点までの継続時間を強調するには will have been + -ing を使います。by は基準となる未来の時点を導入することがよくあります。完了を示すのか、継続時間を示すのかに応じて選びましょう。",
+      points:["未来の基準時点より前の完了には will have + 過去分詞を使います。","継続時間を強調するには will have been + -ing を使います。","by は未来の基準時点を示すことがよくあります。","完了と継続時間のどちらを強調するかで形式を選びます。","未来の基準時点と動作の関係を確認します。"],
+      examples:["By Friday, I will have finished the draft.","They will have moved by next month.","By noon, she will have been driving for six hours.","Will you have completed the course by then?","In May, we will have been living here for a decade."],
+      mistakes:["完了には will have finished、継続時間には will have been working を使います。","will have been の後には動詞-ing を置きます。","by が示す未来の時点を確認しましょう。"],
+      practices:[
+        {q:"By Friday, I ___ the draft.（金曜日までに草稿を書き終えています。）",options:["will have finished","will have been finishing","will finish"],answer:0},
+        {q:"By noon, she ___ for six hours.（正午までに彼女は6時間運転し続けていることになります。）",options:["will have driven","will have been driving","will be driving"],answer:1},
+        {q:"By next month, they ___ to a new house.",options:["will have moved","will have been moving","will move"],answer:0},
+        {q:"Will you ___ the course by then?",options:["have completed","have been completing","completed"],answer:0},
+        {q:"In May, we ___ here for ten years.",options:["will have lived","will have been living","will be living"],answer:1}
+      ]
+    },
+    "i-modal-deduction":{
+      topic:"助動詞",
+      title:"must・might・can't で推量を表す",
+      summary:"現在または過去の状況について、確信の度合いを助動詞で示します。",
+      explanation:"must は強い肯定的推量、might/may/could は可能性、can't は強い否定的推量を表します。現在の推量は modal + 動詞の原形、過去の推量は modal + have + 過去分詞で作ります。これらは義務ではなく、話し手の判断を表します。",
+      points:["確信度の高い肯定的推量には must を使います。","可能性には might/may/could を使います。","強い否定的推量には can't を使います。","過去の推量には modal + have + 過去分詞を使います。","推量と義務を表す用法を区別します。"],
+      examples:["The lights are on; they must be home.","She might know the answer.","That can't be the correct address.","He must have forgotten the meeting.","They may have taken the earlier train."],
+      mistakes:["must は常に義務を表すわけではなく、強い推量にも使います。","過去の推量では must have forgotten の形を使います。","可能性を示す might と確信を示す must を混同しないでください。"],
+      practices:[
+        {q:"電気がついています。They ___ be home.",options:["must","might","can't"],answer:0},
+        {q:"答えを知っている可能性を表す語を選びましょう。",options:["must","might","can't"],answer:1},
+        {q:"住所が違います。その住所は正しいはずがありません。That ___ be the correct address.",options:["must","might","can't"],answer:2},
+        {q:"彼は会議を忘れたに違いありません。He ___ have forgotten the meeting.",options:["must","might","can't"],answer:0},
+        {q:"以前の電車に乗った可能性を表す表現を選びましょう。",options:["must have taken","may have taken","can't have taken"],answer:1}
+      ]
+    },
+    "i-question-tags":{
+      topic:"疑問文",
+      title:"付加疑問文を正確に作る",
+      summary:"短い付加疑問文を加えて、情報を確認したり同意を求めたりします。",
+      explanation:"肯定文には通常、否定の付加疑問文を付け、否定文には肯定の付加疑問文を付けます。助動詞または情態動詞を繰り返し、代名詞を使います。助動詞がない場合は do/does/did を使います。I'm late, aren't I? や Let's begin, shall we? のような特別な形も覚えましょう。",
+      points:["肯定文には通常、否定の付加疑問文を付けます。","否定文には肯定の付加疑問文を付けます。","元の文の助動詞や情態動詞を繰り返します。","助動詞がない場合は do/does/did を使います。","I'm... や Let's... の特別な形を覚えます。"],
+      examples:["You are coming, aren't you?","She doesn't drive, does she?","They finished early, didn't they?","I'm next, aren't I?","Let's take a break, shall we?"],
+      mistakes:["肯定文と否定文の極性を逆にします。","一般動詞の過去形には did を使います。","Let's の付加疑問文には shall we? を使います。"],
+      practices:[
+        {q:"You are coming, ___?",options:["aren't you","are you","don't you"],answer:0},
+        {q:"She doesn't drive, ___?",options:["does she","doesn't she","is she"],answer:0},
+        {q:"They finished early, ___?",options:["didn't they","did they","don't they"],answer:0},
+        {q:"I'm next, ___?",options:["amn't I","aren't I","am I"],answer:1},
+        {q:"Let's take a break, ___?",options:["will we","shall we","do we"],answer:1}
+      ]
+    },
+    "i-relative-pronoun-omission":{
+      topic:"関係詞節",
+      title:"文法上可能な場合に関係代名詞を省略する",
+      summary:"限定用法の関係詞節で who、which、that を省略できる場合を理解します。",
+      explanation:"関係代名詞が目的語の場合は省略できることがよくあります：The film (that) we watched。主語の場合は通常、省略しません：The person who called。コンマで区切られた非限定用法では関係代名詞を省略しないでください。まず関係代名詞の文法上の役割を特定しましょう。",
+      points:["目的語の関係代名詞は省略できることがよくあります。","主語の関係代名詞は通常、省略できません。","コンマを使う非限定用法では省略しません。","省略する前に関係代名詞の役割を確認します。","文全体の意味が明確か確認します。"],
+      examples:["The book I borrowed is overdue.","The student who won is my cousin.","The laptop that she bought is lightweight.","Mr Tan, who teaches chemistry, is retiring.","The song we heard was unfamiliar."],
+      mistakes:["主語である関係代名詞は省略しないでください。","コンマで区切られた非限定用法では関係代名詞を残します。","目的語の関係代名詞を省略しても意味が明確か確認します。"],
+      practices:[
+        {q:"The film ___ we watched was funny.",options:["that","who","whose"],answer:0},
+        {q:"The woman ___ called is waiting.",options:["who","which","whose"],answer:0},
+        {q:"コンマを使う非限定用法の正しい形を選びましょう。",options:["My car, that is ten years old, still runs.","My car, which is ten years old, still runs.","My car, what is ten years old, still runs."],answer:1},
+        {q:"The person ___ I met yesterday was friendly.",options:["who","which","whose"],answer:0},
+        {q:"The dog ___ lives next door is friendly.",options:["that","who","whom"],answer:0}
+      ]
+    },
+    "i-participle-adjectives":{
+      topic:"形容詞",
+      title:"-ed 形容詞と -ing 形容詞を区別する",
+      summary:"感情を感じる人には -ed 形容詞、その感情を引き起こす物事には -ing 形容詞を使います。",
+      explanation:"多くの -ed 形容詞は、bored、interested、confused のように人が感じる状態を表します。-ing 形容詞は boring、interesting、confusing のように、その感情を引き起こす原因を表すことがよくあります。誰が感情を経験し、何がそれを引き起こすのかを確認しましょう。この違いは語形だけでなく意味に基づきます。",
+      points:["感情を感じている人には -ed 形容詞を使います。","感情を引き起こす物事には -ing 形容詞を使います。","主語が感情を経験しているのか、原因なのかを確認します。","語形だけでなく文脈で選びます。","文全体の意味が自然か確認します。"],
+      examples:["I was bored during the lecture.","The lecture was boring.","She is interested in astronomy.","The documentary is fascinating.","We felt confused by the instructions."],
+      mistakes:["人の感情には bored、退屈さを引き起こす物事には boring を使います。","interested と interesting を混同しないでください。","文脈の中で感情を感じる人と原因を区別します。"],
+      practices:[
+        {q:"I was ___ during the lecture.",options:["bored","boring","bore"],answer:0},
+        {q:"The lecture was ___.",options:["bored","boring","bore"],answer:1},
+        {q:"She is ___ in astronomy.",options:["interested","interesting","interest"],answer:0},
+        {q:"The documentary is ___.",options:["fascinated","fascinating","fascinate"],answer:1},
+        {q:"We felt ___ by the instructions.",options:["confusing","confused","confuse"],answer:1}
+      ]
+    },
+    "i-used-to-would":{
+      topic:"過去の習慣",
+      title:"used to と would で過去の習慣を表す",
+      summary:"過去の状態や習慣には used to、繰り返された過去の動作には would を使います。",
+      explanation:"used to + 動詞の原形は、現在は続いていない過去の習慣や状態を表します。would + 動詞の原形は、特に物語の中で繰り返された過去の動作を表しますが、know や own などの状態には通常使いません。be used to + 名詞/-ing は「慣れている」という別の構造です。",
+      points:["過去の習慣や状態には used to を使います。","would は繰り返された過去の動作を表します。","状態動詞には通常 would を使いません。","be used to + 名詞/-ing は「慣れている」を表します。","文脈と意味に応じて構造を選びます。"],
+      examples:["I used to be shy.","We would play outside after school.","She used to own a small shop.","He is used to working nights.","Every winter, they would travel north."],
+      mistakes:["過去の状態には used to を使い、would を通常使いません。","be used to working は「夜勤に慣れている」という意味です。","used to と be used to を混同しないでください。"],
+      practices:[
+        {q:"I ___ be shy.（私は以前、内気でした。）",options:["used to","would","am used to"],answer:0},
+        {q:"We ___ play outside after school.（私たちは放課後によく外で遊んだものです。）",options:["would","are used to","will"],answer:0},
+        {q:"She ___ own a small shop.（彼女は以前、小さな店を所有していました。）",options:["used to","would","is used to"],answer:0},
+        {q:"He is ___ working nights.（彼は夜勤に慣れています。）",options:["used to","use to","would"],answer:0},
+        {q:"Every winter, they ___ travel north.",options:["would","used","are used to"],answer:0}
+      ]
+    },
+    "i-causative-have-get":{
+      topic:"使役構文",
+      title:"have と get で人に何かをしてもらうことを表す",
+      summary:"自分以外の人に手配して作業やサービスを行ってもらうことを説明します。",
+      explanation:"have + 目的語 + 過去分詞は、サービスを手配することを表します：I had my phone repaired。get + 目的語 + 過去分詞も同様で、やや口語的です。have + 人 + 動詞の原形は、人に指示して何かをしてもらうことを表します。主語自身が必ずしも動作を行うわけではありません。",
+      points:["have + 目的語 + 過去分詞でサービスを手配します。","get + 目的語 + 過去分詞も同様の意味で使います。","have + 人 + 動詞の原形で人に作業を依頼します。","主語自身が動作を行うとは限りません。","過去分詞と動詞の原形の違いを確認します。"],
+      examples:["We had the air conditioner serviced.","He got his passport renewed.","I had the mechanic inspect the brakes.","She got the assistant to print the forms.","They are having the roof repaired."],
+      mistakes:["have my suit tailored はスーツを仕立ててもらうという意味です。","have + 人 + 動詞の原形と have + 物 + 過去分詞を区別します。","get + 人 + to 不定詞の形も覚えましょう。"],
+      practices:[
+        {q:"We ___ the air conditioner serviced.",options:["had","did","made"],answer:0},
+        {q:"He got his passport ___.",options:["renewed","renew","to renew"],answer:0},
+        {q:"I had the mechanic ___ the brakes.",options:["inspect","inspected","to inspect"],answer:0},
+        {q:"She got the assistant ___ the forms.",options:["to print","print","printed"],answer:0},
+        {q:"They are having the roof ___.",options:["repaired","repair","to repair"],answer:0}
+      ]
+    },
+    "a-nominalisation":{
+      topic:"学術的な文体",
+      title:"名詞化を効果的に使う",
+      summary:"動詞や形容詞を名詞に変え、意味を曖昧にせずに正式な文章で使います。",
+      explanation:"名詞化は動詞や形容詞を名詞に変えることです：decide → decision、accurate → accuracy。概念を前面に出すのに役立ちますが、使いすぎると文章が抽象的で重くなります。明確さが増す場合は直接的な動詞を使いましょう。動作主や責任の所在を見えにくくしないことも大切です。",
+      points:["動詞や形容詞から名詞への変化を理解します。","概念を強調する場合に名詞化を使います。","名詞化を使いすぎて文章を重くしないようにします。","明確さが増す場合は直接的な動詞を使います。","動作主と責任の所在を明確に保ちます。"],
+      examples:["The team made a quick decision.","Our analysis of the data revealed a pattern.","The policy was revised after consultation.","Accuracy improved after the review.","The company expanded rapidly."],
+      mistakes:["名詞化を重ねすぎず、明確な動詞を選びましょう。","名詞化によって動作主や責任が不明確にならないようにします。","analysis、accuracy などの名詞形を正しく使います。"],
+      practices:[
+        {q:"Our ___ of the data revealed a pattern.",options:["analysis","analyse","analytical"],answer:0},
+        {q:"The team made a quick ___.",options:["decision","decide","deciding"],answer:0},
+        {q:"The policy was revised after ___.",options:["consultation","consult","consulting"],answer:0},
+        {q:"___ improved after the review.",options:["Accuracy","Accurate","Accurately"],answer:0},
+        {q:"The company expanded ___.",options:["rapidly","rapid","rapidness"],answer:0}
+      ]
+    },
+    "a-advanced-conditionals":{
+      topic:"条件文",
+      title:"混合条件文と倒置条件文を使う",
+      summary:"過去の非現実的な条件と現在の結果、または正式な条件文の倒置を表します。",
+      explanation:"混合条件文は異なる時間を結び付けます：If I had studied, I would be qualified now。正式な倒置では if を省略できます：Had I known；Were she here；Should you need help。倒置の後に if を加えないでください。各節が示す時間関係を明確に保ちましょう。",
+      points:["過去の条件と現在の結果を結び付ける混合条件文を理解します。","Had、Were、Should で始まる正式な倒置条件文を使います。","倒置の後に if を重ねません。","各節の時間関係を明確にします。","条件と結果の意味が一致するか確認します。"],
+      examples:["If I had saved more, I would own a car now.","Had we known, we would have acted sooner.","Were he available, he would join us.","Should any issue arise, call the office.","If she were more confident, she would have applied last year."],
+      mistakes:["倒置では Had we known のように if を省略します。","過去の条件と現在の結果を混同しないでください。","主節の時制を条件の時間関係に合わせます。"],
+      practices:[
+        {q:"If I had saved more, I ___ a car now.",options:["would own","would have owned","will own"],answer:0},
+        {q:"___ we known, we would have acted sooner.",options:["Had","Have","If"],answer:0},
+        {q:"___ he available, he would join us.",options:["Were","Was","Had"],answer:0},
+        {q:"___ any issue arise, call the office.",options:["Should","Would","Did"],answer:0},
+        {q:"If she were more confident, she ___ last year.",options:["would have applied","will apply","would apply"],answer:0}
+      ]
+    },
+    "a-concession-although-despite":{
+      topic:"譲歩表現",
+      title:"although・despite・whereas で譲歩や対比を表す",
+      summary:"節と句の構造を正しく使い、予想と事実の対比を示します。",
+      explanation:"although/even though の後には有限節を置きます。despite/in spite of の後には名詞句または -ing 形を置きます。whereas/while は二つの事実を対比します。一つの節で although...but を重ねないでください。有限節の前には despite the fact that を使えます。",
+      points:["although/even though の後には節を置きます。","despite/in spite of の後には名詞句または -ing 形を置きます。","whereas/while で二つの事実を対比します。","although...but を同じ構造で重ねません。","despite the fact that の後には節を置けます。"],
+      examples:["Although the route was longer, it was safer.","Despite feeling tired, she continued.","Whereas my brother prefers tea, I prefer coffee.","In spite of the delay, the event began.","Despite the fact that it was late, they stayed."],
+      mistakes:["despite の後には名詞句または -ing 形を使います。","although の後には主語と動詞を含む節を使います。","although と but を同じ節で重ねないでください。"],
+      practices:[
+        {q:"___ the route was longer, it was safer.",options:["Although","Despite","Whereas"],answer:0},
+        {q:"___ feeling tired, she continued.",options:["Despite","Although","Whereas"],answer:0},
+        {q:"___ my brother prefers tea, I prefer coffee.",options:["Whereas","Despite","Although"],answer:0},
+        {q:"___ the delay, the event began.",options:["In spite of","Although","Whereas"],answer:0},
+        {q:"___ it was late, they stayed.",options:["Despite the fact that","Despite","Whereas"],answer:0}
+      ]
+    },
+    "a-participle-clauses":{
+      topic:"非定形節",
+      title:"分詞構文で情報を簡潔にまとめる",
+      summary:"論理的な主語を明確に保ちながら、関係詞節や副詞節を短くします。",
+      explanation:"現在分詞の節は、能動的な動作や同時進行の動作を表すことがよくあります。過去分詞の節は受動的な意味を持つことがよくあります。Having + 過去分詞は、先に完了した動作を示します。省略された主語は主節の主語と一致させ、懸垂分詞を避けましょう。",
+      points:["現在分詞の節で能動的または同時進行の動作を示します。","過去分詞の節で受動的な意味を表すことがよくあります。","Having + 過去分詞で先に完了した動作を示します。","省略された主語を主節の主語と一致させます。","懸垂分詞によって意味が曖昧にならないようにします。"],
+      examples:["Walking along the beach, we found shells.","Designed by a local architect, the centre won an award.","Having checked the figures, the analyst submitted the report.","The students waiting outside are in my class.","Surprised by the result, he remained silent."],
+      mistakes:["分詞構文の省略主語は主節の主語と一致させます。","Having checked は主節の動作より前に完了したことを示します。","受動的な意味には過去分詞を使います。"],
+      practices:[
+        {q:"___ along the beach, we found shells.",options:["Walking","Walked","Having walk"],answer:0},
+        {q:"___ by a local architect, the centre won an award.",options:["Designed","Designing","Having design"],answer:0},
+        {q:"___ the figures, the analyst submitted the report.",options:["Having checked","Checking","Checked"],answer:0},
+        {q:"The students ___ outside are in my class.",options:["waiting","waited","to wait"],answer:0},
+        {q:"___ by the result, he remained silent.",options:["Surprised","Surprising","Surprise"],answer:0}
+      ]
+    },
+    "a-argument-counterargument":{
+      topic:"論証",
+      title:"反論と反駁を議論に組み込む",
+      summary:"反対意見を公平に示し、関連する理由と証拠で応答します。",
+      explanation:"強い議論では、もっともらしい反対意見を認めたうえで、その限界を説明します。Admittedly/granted は譲歩を導入し、however/nevertheless は反駁を導入できます。反対意見をわざと弱く表現する straw man を避けましょう。証拠と仮定を区別し、証拠が結論をどのように支えるかを説明します。",
+      points:["もっともらしい反対意見を正確に示します。","譲歩には admittedly/granted を使います。","反駁には however/nevertheless を使えます。","相手の立場を誇張したり歪めたりしません。","証拠と仮定を区別し、結論との関係を説明します。"],
+      examples:["Admittedly, the proposal is expensive; however, it reduces long-term costs.","While remote work offers flexibility, it can weaken informal mentoring.","Granted, the sample is small; nevertheless, the pattern deserves study.","This argument overlooks implementation costs.","The evidence supports a limited conclusion."],
+      mistakes:["反対意見を誇張せず、公平に説明します。","Admittedly は譲歩、nevertheless は反駁を導入します。","証拠が支えられる範囲を超えて結論を広げないでください。"],
+      practices:[
+        {q:"___, the proposal is expensive; however, it reduces long-term costs.",options:["Admittedly","Moreover","Consequently"],answer:0},
+        {q:"反対意見に応答する表現を選びましょう。",options:["Nevertheless","For example","Similarly"],answer:0},
+        {q:"A counterargument should be ___ accurately.",options:["represented","representing","represent"],answer:0},
+        {q:"反対意見を公平に示す文を選びましょう。",options:["Critics argue that the policy may increase costs.","Critics are foolish and always wrong.","No one could disagree with the policy."],answer:0},
+        {q:"根拠を示して反論する文を選びましょう。",options:["However, the evaluation also identifies long-term savings.","The opposing view is stupid.","There is no need to examine the evidence."],answer:0}
+      ]
+    },
+    "a-register-genre":{
+      topic:"文体とジャンル",
+      title:"読み手とジャンルに合わせて文体を調整する",
+      summary:"専門的、学術的、会話的な場面に適した語彙、構文、口調を選びます。",
+      explanation:"レジスターは読み手、目的、状況を反映します。正式な文章では正確な語彙や控えめな短縮形がよく使われ、会話では短縮形や句動詞が使われることがあります。ジャンルによって慣習も異なり、報告書、メール、応募書類では形式が違います。形式ばっていることは複雑であることではありません。明確さを常に優先しましょう。",
+      points:["読み手と目的を特定してから表現を選びます。","正式な文章では正確で落ち着いた語彙を使います。","会話では短縮形や句動詞が自然な場合があります。","報告書、メール、応募書類などのジャンルの慣習を確認します。","複雑さより明確さを優先します。"],
+      examples:["The findings indicate a moderate increase.","Could you please confirm receipt?","I'll check and get back to you.","I am writing to express my interest.","What do others think about this approach?"],
+      mistakes:["複雑な語彙を使うこと自体が正式さを意味するわけではありません。","読み手と目的に合わない口語表現を避けます。","メール、報告書、会話で同じ口調を機械的に使わないでください。"],
+      practices:[
+        {q:"マネージャーへの正式なメールに適した表現を選びましょう。",options:["Could you please confirm receipt?","Yo, send it now.","What's up?"],answer:0},
+        {q:"より正式な表現を選びましょう。",options:["I am writing to express my interest.","I'll check it out.","What do you think?"],answer:0},
+        {q:"文体を決める際に最も重要な要素はどれですか？",options:["Audience and purpose","Word length only","Use of complex words"],answer:0},
+        {q:"明確で専門的な表現を選びましょう。",options:["The findings indicate a moderate increase.","The findings are super big.","Stuff went up."],answer:0},
+        {q:"会話的な表現を選びましょう。",options:["I'll check and get back to you.","I hereby request confirmation.","The findings indicate"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
