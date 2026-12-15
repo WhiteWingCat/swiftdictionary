@@ -12777,7 +12777,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "For that reason; as a result.",
     "examples": [
       "The road was closed; therefore, we took another route.",
-      "The second law of thermodynamics concerns the direction of energy transfer."
+      "The road was closed; therefore, we took another route."
     ],
     "tip": "Connects a reason to a result.",
     "course": "en",
@@ -12857,7 +12857,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Shy, nervous, or lacking confidence, especially around others.",
     "examples": [
       "The timid child stayed close to her father.",
-      "Signal transduction allows a cell to respond to chemical messages."
+      "The timid child stayed close to her father."
     ],
     "tip": "Often describes a cautious manner, voice, smile, or person.",
     "course": "en",
@@ -12872,7 +12872,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "The choice or measurement of when something happens.",
     "examples": [
       "The timing of the joke was perfect.",
-      "The research team took a transdisciplinary approach to urban planning."
+      "The timing of the announcement surprised everyone."
     ],
     "tip": "Timing is crucial in performance, animation, and coordination.",
     "course": "en",
@@ -12887,7 +12887,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Willing to accept differences or endure something unpleasant.",
     "examples": [
       "Our team is tolerant of different working styles.",
-      "Local toponymy preserves clues about the area's history and language."
+      "Our team is tolerant of different working styles."
     ],
     "tip": "“Tolerant of” is the common pattern.",
     "course": "en",
@@ -12974,7 +12974,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "颤抖；震颤",
         "examples": [
           "There was a tremble in her voice.",
-          "The loss of a predator can affect the entire trophic structure of an ecosystem."
+          "A slight tremble in her voice revealed her nervousness."
         ]
       }
     ]
@@ -13039,7 +13039,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "信任；相信；放心交给",
         "examples": [
           "I trust her to finish the task.",
-          "Heavy rainfall increased the river's turbidity."
+          "I trust her to finish the task."
         ]
       }
     ]
@@ -13066,7 +13066,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Having the usual qualities of a person, thing, or situation.",
     "examples": [
       "That is a typical response from him.",
-      "Ubiquitination marks some proteins for breakdown inside the cell."
+      "That is a typical response from him."
     ],
     "tip": "“Typically” is the adverb form.",
     "course": "en",
@@ -13329,7 +13329,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "平常的事物；惯常的选择",
         "examples": [
           "I'll have my usual, please.",
-          "The agreement granted the family usufruct over the farmland."
+          "I'll have my usual, please."
         ]
       }
     ]
@@ -13424,7 +13424,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "重视；珍视；估价",
         "examples": [
           "We value clear communication in our team.",
-          "The novel's realistic dialogue gives the story a sense of verisimilitude."
+          "We value clear communication in our team."
         ]
       }
     ]
@@ -13451,7 +13451,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Several different types of something.",
     "examples": [
       "The course covers various topics.",
-      "Vectorization allowed the software to process many data points at once."
+      "The course covers various topics."
     ],
     "tip": "Similar to “different”, often used in formal descriptions.",
     "course": "en",
@@ -13496,7 +13496,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "A particular form of something that differs from others.",
     "examples": [
       "Please send me the latest version of the file.",
-      "The scanner produces a volumetric model of the object."
+      "Please send me the latest version of the file."
     ],
     "tip": "Version control helps track changes.",
     "course": "en",
@@ -13871,7 +13871,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Worth the time, effort, or money spent.",
     "examples": [
       "The course was challenging but worthwhile.",
-      "Time is plotted along the x-axis of the graph."
+      "The course was challenging but worthwhile."
     ],
     "tip": "Often used to describe effort that brings value.",
     "course": "en",
