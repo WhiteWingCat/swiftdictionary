@@ -377,3 +377,41 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
   });
 })();
+
+
+/* Discovery-linked dictionary tranche: ten Chinese characters and ten Malay headwords. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const zh={
+    "八":{headword:"八（はち）",part:"数詞",senses:[{definition:"数字の8。数量、日付、時刻などを表します。",examples:["私たちは八時に出発します。"]}],breakdown:"二本の横線を重ねた数字の漢字です。",related:"八点（八時）；八月"},
+    "帮":{headword:"助ける",part:"動詞",senses:[{definition:"人を助ける、支援する、または手伝うことを表します。",examples:["この荷物を運ぶのを手伝ってくれますか？"]}],breakdown:"左側の「巾」と右側の「邦」から成る簡体字です。",related:"手伝う；援助；支援"},
+    "包":{headword:"包む・包み",part:"名詞・動詞",senses:[{definition:"物を入れる袋や包みを表すほか、物を包む動作や範囲に含めることも表します。",examples:["本をかばんの中に入れてください。"]}],breakdown:"「勹」が外側から包み込む形を示します。",related:"かばん；包む；肉まん"},
+    "备":{headword:"備える・準備する",part:"動詞",senses:[{definition:"必要な物や準備を整えること、または必要なものを備えていることを表します。",examples:["私たちは明日の試験の準備をしなければなりません。"]}],breakdown:"「備」の簡体字です。日本語では通常「備」と書きます。",related:"準備；設備；備え"},
+    "比":{headword:"比べる",part:"動詞・前置詞",senses:[{definition:"二つ以上の物事を比較すること、または比較対象を示すことを表します。",examples:["今日は昨日より寒いです。"]}],breakdown:"二つのものを並べて比べる意味を持つ漢字です。",related:"比較；例えば；比率"},
+    "边":{headword:"端・側",part:"名詞",senses:[{definition:"物の端、境界、または場所の片側を表します。",examples:["私のこちら側に座ってください。"]}],breakdown:"「辺」の簡体字です。日本語では通常「辺」と書きます。",related:"左側；右側；そば"},
+    "常":{headword:"いつも・通常",part:"副詞・形容詞",senses:[{definition:"頻繁に起こること、普段の状態、または一般的であることを表します。",examples:["私はよくここで勉強します。"]}],breakdown:"日常的な状態や頻度を表す漢字です。",related:"通常；常に；一般的"},
+    "场":{headword:"場所・会場",part:"名詞・量詞",senses:[{definition:"活動を行う場所や会場を表します。また、試合や行事などを数える量詞としても使います。",examples:["この試合はとても見応えがあります。"]}],breakdown:"「場」の簡体字です。日本語では通常「場」と書きます。",related:"広場；会場；試合"},
+    "唱":{headword:"歌う",part:"動詞",senses:[{definition:"歌や旋律を声に出して歌うことを表します。",examples:["彼女は歌うことが好きです。"]}],breakdown:"口偏を含み、声を出す行為を表します。",related:"歌う；合唱；歌"},
+    "次":{headword:"回・次",part:"量詞・名詞",senses:[{definition:"出来事が起きた回数や順序を表します。次の機会や二番目を表すこともあります。",examples:["ここに来るのは初めてです。"]}],breakdown:"回数や順序を表す漢字です。",related:"一回；次回；順序"}
+  };
+  const ms={
+    murah:{headword:"安い",part:"形容詞",senses:[{definition:"値段が低く、購入に多くのお金を必要としないこと。",examples:["その店では安い野菜を売っています。","バスの切符は早めに買うと安くなります。"]}],related:"高い；手頃な価格"},
+    mahal:{headword:"高い・値段が高い",part:"形容詞",senses:[{definition:"値段が高く、購入に多くのお金が必要であること。",examples:["その電話は私には高すぎます。","その地域の食料品の値段はかなり高いです。"]}],related:"安い；高価"},
+    bayaran:{headword:"支払い",part:"名詞",senses:[{definition:"商品やサービスを得るため、または義務を果たすために支払うお金。",examples:["支払いは銀行振込で行えます。","支払いの証明を保管してください。"]}],related:"支払う；料金；決済"},
+    jual:{headword:"売る",part:"動詞",senses:[{definition:"代金を受け取る代わりに、商品を他の人へ提供すること。",examples:["彼らは家の前で菓子を売っています。","その店は学校用品を販売しています。"]}],related:"販売する；売り物"},
+    kedai:{headword:"店・商店",part:"名詞",senses:[{definition:"商品を販売したり、顧客にサービスを提供したりする商業施設。",examples:["その食料品店は道路の端にあります。","私はパンを買うために店へ立ち寄りました。"]}],related:"市場；商人；商店"},
+    pasar:{headword:"市場",part:"名詞",senses:[{definition:"人々が商品を売買する場所。特に食品や日用品を扱います。",examples:["母は早朝に市場へ行きます。","その市場では新鮮な魚を売っています。"]}],related:"商人；露店"},
+    "pasar raya":{headword:"スーパーマーケット",part:"名詞",senses:[{definition:"食品や幅広い日用品を販売する大型のセルフサービス式店舗。",examples:["私たちはスーパーマーケットで食料品を買います。","そのスーパーマーケットには駐車場があります。"]}],related:"店；商品；買い物"},
+    resit:{headword:"領収書",part:"名詞",senses:[{definition:"支払いを受け取ったことを証明する書類。",examples:["確認のため、その領収書を保管してください。","レジ係は支払い後に領収書を渡しました。"]}],related:"請求書；支払い証明"},
+    bil:{headword:"請求書・料金明細",part:"名詞",senses:[{definition:"商品やサービスに対して支払うべき金額を示す書類。",examples:["電気料金の請求書は期限前に支払う必要があります。","レストランは私たちのテーブルに請求書を持ってきました。"]}],related:"請求；領収書；料金"},
+    bank:{headword:"銀行",part:"名詞",senses:[{definition:"預金を受け入れ、口座を管理し、金融サービスを提供する機関。",examples:["私は口座を開くために銀行へ行きます。","その銀行は市内に支店があります。"]}],related:"口座；預金；金融"}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      zh:Object.freeze({...current.languages?.zh,...zh}),
+      ms:Object.freeze({...current.languages?.ms,...ms})
+    })
+  });
+})();
