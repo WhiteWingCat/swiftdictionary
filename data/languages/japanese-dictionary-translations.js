@@ -627,3 +627,55 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+/* Japanese Dictionary expansion: ten further English and Chinese entries. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const en={
+    apocryphal:{headword:"真偽が疑わしい・偽作とされる",senses:[{definition:"しばしば真実であるかのように語られるが、信頼性や真正性に疑いがあること。",examples:["その有名な引用は、おそらく出典が不確かなものです。","発明家にまつわる話は面白いものの、真偽は疑わしいようです。"]}]},
+    apodictic:{headword:"必然的に真である・論証上確実な",senses:[{definition:"必然的、または証明可能な真理であると断定すること。",examples:["その哲学者は、結論が本当に必然的に確実なのかを問い直しました。","話し手は疑いの余地がないかのように、その主張を確実なものとして提示しました。"]}]},
+    apologise:{headword:"謝る・謝罪する",senses:[{definition:"自分がしたことについて、申し訳ないと伝えること。",examples:["遅れて到着したことを謝るべきです。","彼は誤解について友人に謝りました。"]}]},
+    apologize:{headword:"謝る・謝罪する",senses:[{definition:"自分がしたことについて、申し訳ないと伝えること。",examples:["遅れたことをお詫びします。","彼はその間違いについて同僚に謝罪しました。"]}]},
+    apoptosis:{headword:"アポトーシス・プログラム細胞死",senses:[{definition:"細胞が制御された仕組みによって自ら死滅する過程。",examples:["その実験では、損傷した細胞におけるアポトーシスを追跡しました。","アポトーシスは、正常な発生過程で損傷した細胞を取り除くのに役立ちます。"]}]},
+    apparently:{headword:"どうやら・見たところ",senses:[{definition:"知られている情報や目に見える状況から判断すると、そうであるように思われることを示す副詞。",examples:["どうやら会議は金曜日に変更されたようです。","彼はその変更に気付いていなかったようです。"]}]},
+    appear:{headword:"現れる・〜のように見える",senses:[
+      {definition:"見えるようになる、または視界に現れること。",examples:["私の画面にメッセージが表示されました。","太陽が雲の後ろから現れました。"]},
+      {definition:"ある状態であるように見える、または特定の印象を与えること。",examples:["彼は落ち着いているように見えますが、内心は緊張しています。","その課題は最初は難しく見えるかもしれません。"]}
+    ]},
+    application:{headword:"申請・応募／アプリケーション",senses:[
+      {definition:"仕事・場所・サービスなどを求めて正式に申し込むこと、またはその申請書。",examples:["私はデザイン講座への申請書を提出しました。","その会社には何百件もの求人応募が届きました。"]},
+      {definition:"特定の作業を実行するために設計されたコンピューターや携帯電話のプログラム。",examples:["このアプリケーションは利用者がメモを整理するのに役立ちます。","公式ストアからアプリケーションをダウンロードできます。"]}
+    ]},
+    appointment:{headword:"予約・約束／任命",senses:[
+      {definition:"特定の時刻に人と会う、またはサービスを受けるための取り決め。",examples:["私は明日の朝、歯科の予約があります。"]},
+      {definition:"人を仕事や役職に正式に選び、任命すること。",examples:["彼女が部長に任命されたことは月曜日に発表されました。"]}
+    ]},
+    appreciate:{headword:"価値を認める・感謝する",senses:[
+      {definition:"何かの価値や重要性を理解し、正当に評価すること。",examples:["彼女はそのプロジェクトに注がれた努力を高く評価しています。"]},
+      {definition:"誰かがしてくれたことに対して、ありがたいと感じること。",examples:["助けていただき、本当にありがとうございます。"]}
+    ]}
+  };
+  const zh={
+    "回":{headword:"戻る・回・回数",part:"中国語の語彙",breakdown:"囲いのある形を持ち、回転や戻る動きと結び付けて覚えられます。",related:"回来；回去；回家",senses:[{definition:"元の場所へ戻ることを表します。また、回数を数える量詞としても使われます。",examples:["私は夜、家に帰ります。"]}]},
+    "在":{headword:"〜にいる・〜で／進行を表す",part:"中国語の語彙",breakdown:"場所を示すほか、進行中の動作を表す構文にも使われます。これらの文法機能を現代の字形部品だけから推測することはできません。",related:"现在；正在；在家",senses:[{definition:"場所や位置を示します。また、「正在」などとともに動作の進行を表します。",examples:["私は家で勉強しています。"]}]},
+    "多":{headword:"多い・たくさん・さらに",part:"中国語の語彙",breakdown:"独体字です。「少」と対比して覚えることができます。",related:"多少；多谢；很多",senses:[{definition:"数量や程度が大きいことを表します。",examples:["今日はたくさんの人が来ました。"]}]},
+    "女":{headword:"女性・女",part:"漢字",breakdown:"象形文字です。伝統的な字形は女性の姿を表し、部品として使われる場合は女性や呼称に関係することがよくあります。",related:"女人；女儿；女士",senses:[{definition:"女性を表し、女偏として他の漢字の部品にも使われます。",examples:["彼女は女性医師です。"]}]},
+    "她":{headword:"彼女",part:"中国語の語彙",breakdown:"女偏が女性を示します。",related:"她们；他；它",senses:[{definition:"女性を指す三人称代名詞です。",examples:["彼女は中国語を勉強しています。"]}]},
+    "好":{headword:"良い・元気な／好む",part:"中国語の語彙",breakdown:"「女」と「子」から成ります。伝統的な字源の説明には複数の説があります。",related:"好吃；你好；爱好",senses:[
+      {definition:"品質や状態が良いこと、満足できることを表します。",examples:["この方法はとても良いです。"]},
+      {definition:"何かを好む、または熱心に取り組むことを表します。「爱好」「好学」などに使われます。",examples:["私は音楽が好きです。"]}
+    ]},
+    "字":{headword:"文字・漢字",part:"中国語の語彙",breakdown:"「宀」と「子」から成ります。漢字の構造は部品ごとに学ぶと理解しやすくなります。",related:"名字；汉字；字体",senses:[{definition:"書記体系で使われる記号、特に漢字を表します。",examples:["この漢字はどう書きますか？"]}]},
+    "学":{headword:"学ぶ・勉強する・学問",part:"漢字",breakdown:"「學」の簡体字です。伝統的な字形の構成要素と関連付けられますが、初学者は語彙と現代の字形を優先して覚えるとよいでしょう。",related:"学生；学校；学习",senses:[{definition:"知識や技能を身に付けること、または学問や学科を表します。",examples:["私は毎日漢字を一つ学びます。"]}]},
+    "它":{headword:"それ",part:"中国語の語彙",breakdown:"人以外の物や、性別を強調しない対象を指す三人称代名詞です。",related:"它们；其他；它的",senses:[{definition:"人ではない物や、性別を特に示さない対象を指します。",examples:["それはとてもかわいい猫です。"]}]},
+    "安":{headword:"安全な・穏やかな・安定させる",part:"漢字",breakdown:"宀（うかんむり）は家や覆われた空間に関係します。伝統的な字形は宀と女から成ります。",related:"安全；安心；安静",senses:[{definition:"安全である、穏やかである、安定していることを表します。また、安定させる意味にも使われます。",examples:["ここはとても安全です。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      en:Object.freeze({...current.languages?.en,...en}),
+      zh:Object.freeze({...current.languages?.zh,...zh})
+    })
+  });
+})();
