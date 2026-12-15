@@ -3630,7 +3630,7 @@
       practices:[
         {q:"最も明確で議論可能な主張を選びましょう。",options:["This topic is interesting.","The city should extend bus services because current routes leave several districts underserved.","Buses are vehicles."],answer:1},
         {q:"調査で二つの変数が同時に増えました。何が結論できますか？",options:["One definitely causes the other.","They are associated; causation needs further evidence.","The result is meaningless."],answer:1},
-        {q:"論理的な段落では、証拠の後に何を加えるべきですか？",options:["証拠が主張をどのように支えるかの説明。","関係のない個人的な話。","つながりのない新しい主張。"],answer:0},
+        {q:"論理的な段落では、証拠の後に何を加えるべきですか？",options:["An explanation of how it supports the claim.","An unrelated personal story.","A new claim with no link."],answer:0},
         {q:"限界を認める理由は何ですか？",options:["議論を不明確にするため。","証拠の範囲と強さを正確に示すため。","証拠を使わないため。"],answer:1},
         {q:"慎重で適切な結論を選びましょう。",options:["This small trial proves the policy works everywhere.","The trial suggests benefits in this setting, but broader testing is needed.","The policy has no possible drawbacks."],answer:1}
       ]
