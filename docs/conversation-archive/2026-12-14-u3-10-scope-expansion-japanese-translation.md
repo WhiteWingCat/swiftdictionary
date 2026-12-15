@@ -290,3 +290,11 @@ No schema or data writes were made. The additive migration sequence must install
 - Latest application commits: `ce0e9ea281b6af7fc946a0d4eb8d482808b045e1` (dictionary entries) and `2e0fd43280a91f2b953e16d1a098bee25c56a02c` (regression test).
 - Latest-head U3.10 Actions run **49447890108** was queued on commit `2e0fd43280a91f2b953e16d1a098bee25c56a02c`. The prior 121/121 pass is not evidence for this latest head; wait for the new run.
 - No Supabase writes/migrations, Production or Staging changes, Japanese activation, staging preview, merge or deployment occurred.
+
+
+## Twelfth implementation checkpoint — source-sense parity correction (2026-12-15)
+
+- The U3.10 Actions run **49447890108** completed with 132/134 passing and two failures in existing Japanese Malay Dictionary source-sense parity assertions: `bahasa` and `boleh` each had two source senses but only one Japanese sense.
+- Inspected the actual Malaysian Standard Malay source records and corrected both Japanese entries to preserve both senses, including separate definitions and examples for language/style and ability/permission respectively.
+- Correction commit: `6a8ac0d6f84a67bb58a3bba31d8e59d163377c8d`. A new exact-head U3.10 Actions run **49448088419** is in progress on that commit. Do not treat the earlier failed run as a pass; await this rerun.
+- No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
