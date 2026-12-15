@@ -1529,11 +1529,11 @@ test("Japanese Dictionary source examples are repaired across twelve English hea
 });
 
 
-test("Japanese Dictionary tranche 21 adds twenty complete English and twenty Malay translations",()=>{
+test("Japanese Dictionary tranche 22 adds twenty complete English and twenty Malay translations",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
   ["en",["hello","goodbye","thank","please","sorry","welcome","yes","no","right","light","book","home","watch","play","get","take","make","run","set","change"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
-  ["ms",["makan-tengah-hari","makan-malam","teh","limau","pisang","epal","sup","pedas","masam","pahit","masin","lembut","keras","ringan","tinggi","rendah","luas","sempit","panjang","pendek"],window.SWIFT_MALAY_DICTIONARY,267]
+  ["ms",["makan tengah hari","makan malam","teh","limau","pisang","epal","sup","pedas","masam","pahit","masin","lembut","keras","ringan","tinggi","rendah","luas","sempit","panjang","pendek"],window.SWIFT_MALAY_DICTIONARY,267]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
