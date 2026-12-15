@@ -7,14 +7,15 @@ const files=[
   "20261215190000_u310_japanese_educationtile_translation_batch_02.sql",
   "20261215200000_u310_japanese_educationtile_translation_batch_03.sql",
   "20261215220000_u310_japanese_educationtile_translation_batch_04.sql",
-  "20261215230000_u310_japanese_educationtile_translation_batch_05.sql"
+  "20261215230000_u310_japanese_educationtile_translation_batch_05.sql",
+  "20261215250000_u310_japanese_educationtile_translation_batch_06.sql"
 ].map(file=>fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/"+file),"utf8"));
 
 test("All five EducationTile batches contain 180 unique canonical question overlays",()=>{
   const ids=files.flatMap(sql=>[...sql.matchAll(/^\('(et-[^']+)',1,'ja',1,/gm)].map(m=>m[1]));
-  assert.equal(ids.length,180);
-  assert.equal(new Set(ids).size,180);
-  assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,60);
+  assert.equal(ids.length,216);
+  assert.equal(new Set(ids).size,216);
+  assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,72);
   assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,60);
   assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,60);
 });
