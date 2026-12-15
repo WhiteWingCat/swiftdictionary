@@ -259,3 +259,19 @@ test("Japanese Dashboard analytics localizes labels and bounded-history messages
   assert.ok(host.innerHTML.includes("クイズ"));
   assert.ok(host.innerHTML.includes("最新の完了済みクイズ活動"));
 });
+
+
+test("Dashboard dynamic chart labels and practice trend messages are localized in every supported language",()=>{
+ const source=require("node:fs").readFileSync(require("node:path").resolve(__dirname,"../dashboard.js"),"utf8");
+ for(const key of ["completedActivitiesCount","completedCourseActivities","percentCorrect","accuracyImproving","accuracyDipped","accuracySteady"]){
+  assert.equal((source.match(new RegExp(key+":","g"))||[]).length,4,key+" is defined for en/zh/ms/ja");
+  assert.ok(source.includes('text(lang,"'+key+'"'),key+" is selected through the active translation language");
+ }
+ assert.ok(source.includes("esc(copy.lessons)"),"course chart uses translated lesson label");
+ assert.ok(source.includes("esc(copy.quizzes)"),"course chart uses translated Quiz label");
+ assert.ok(source.includes("完了した学習アクティビティ {count} 件"));
+ assert.ok(source.includes("最近の正答率は安定しています。"));
+ assert.ok(!source.includes("Recent accuracy is improving."));
+ assert.ok(!source.includes("Recent accuracy has dipped; use the review recommendations below."));
+ assert.ok(!source.includes("Recent accuracy is holding steady."));
+});
