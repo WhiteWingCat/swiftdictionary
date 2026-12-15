@@ -606,3 +606,15 @@ test("Japanese Dictionary expansion tranche 04 covers 20 English and 20 Chinese 
   assert.ok(coverage.translatedEntries>=words.length,code+" reports the complete tranche");
  }
 });
+
+test("Japanese Dictionary source coverage reports unique source-backed entries without double-counting overrides",()=>{
+ const window=loadDictionaryOverlay();
+ const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
+ const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
+ assert.equal(english.totalEntries,810);
+ assert.equal(english.translatedEntries,85);
+ assert.equal(chinese.totalEntries,206);
+ assert.equal(chinese.translatedEntries,81);
+ assert.equal(english.missingEntries,725);
+ assert.equal(chinese.missingEntries,125);
+});
