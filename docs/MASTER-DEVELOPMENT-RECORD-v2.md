@@ -641,3 +641,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Malay permanent Lessons remain complete at 72/72; English permanent Lessons remain 17/17.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-first-implementation-checkpoint--simplified-chinese-permanent-lessons-3672-verified-2026-12-15).
 
+### U3.10 Japanese translation checkpoint — Simplified Chinese permanent Lessons 45/72
+
+- Added nine further intermediate Chinese permanent Lesson Japanese translations; coverage is now 45/72.
+- Exact-head run 49457553627 passed **159/159 tests**, 0 failed, 0 skipped, on application commit `5ddc1a230aa13b0debcb8709f59d654c959f3067`.
+- Malay permanent Lessons remain complete at 72/72; English permanent Lessons remain 17/17.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-second-implementation-checkpoint--simplified-chinese-permanent-lessons-4572-verified-2026-12-15).
+
