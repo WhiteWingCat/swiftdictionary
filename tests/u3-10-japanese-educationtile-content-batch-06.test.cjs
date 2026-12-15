@@ -13,6 +13,8 @@ test("EducationTile Japanese batch 06 adds 36 distinct existing source questions
   assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,12);
   assert.ok(ids.includes("et-exp-zh-zh-b-advanced-07"));
   assert.ok(ids.includes("et-exp-ms-ms-b-intermediate-09"));
+  assert.ok(ids.includes("et-exp-ms-ms-b-beginner-07"));
+  assert.ok(!ids.includes("et-exp-ms-ms-b-beginner-06"));
 });
 
 test("Each course has three more Q, T, L and B translations",()=>{
