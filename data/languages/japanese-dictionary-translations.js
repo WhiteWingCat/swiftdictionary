@@ -5525,7 +5525,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
 })();
 
 
-/* U3.10 Japanese Dictionary tranche 21 — high-frequency English and Malay vocabulary. */
+/* U3.10 Japanese Dictionary tranche 22 — high-frequency English and Malay vocabulary. */
 (() => {
   const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
   const languages=current.languages||{};
@@ -5630,8 +5630,8 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     ]}
   };
   const ms={
-    "makan-tengah-hari":{headword:"昼食・ランチ",breakdown:"通常、正午ごろに食べる食事を指すマレー語の名詞句です。",related:"sarapan（朝食）；makan malam（夕食）；hidangan（食事）",examples:["彼らは食堂で昼食を食べました。","私は昼食用に弁当を持って行きました。"],senses:[{definition:"通常、正午ごろに食べる食事。",examples:["彼らは食堂で昼食を食べました。","私は昼食用に弁当を持って行きました。"]}]},
-    "makan-malam":{headword:"夕食・晩ご飯",breakdown:"通常、夕方または夜に食べる食事を指す名詞句です。",related:"sarapan（朝食）；makan tengah hari（昼食）；hidangan malam（夕食）",examples:["私たちは家族と一緒に夕食を食べました。","夕食はもうテーブルに用意されています。"],senses:[{definition:"通常、夕方または夜に食べる食事。",examples:["私たちは家族と一緒に夕食を食べました。","夕食はもうテーブルに用意されています。"]}]},
+    "makan tengah hari":{headword:"昼食・ランチ",breakdown:"通常、正午ごろに食べる食事を指すマレー語の名詞句です。",related:"sarapan（朝食）；makan malam（夕食）；hidangan（食事）",examples:["彼らは食堂で昼食を食べました。","私は昼食用に弁当を持って行きました。"],senses:[{definition:"通常、正午ごろに食べる食事。",examples:["彼らは食堂で昼食を食べました。","私は昼食用に弁当を持って行きました。"]}]},
+    "makan malam":{headword:"夕食・晩ご飯",breakdown:"通常、夕方または夜に食べる食事を指す名詞句です。",related:"sarapan（朝食）；makan tengah hari（昼食）；hidangan malam（夕食）",examples:["私たちは家族と一緒に夕食を食べました。","夕食はもうテーブルに用意されています。"],senses:[{definition:"通常、夕方または夜に食べる食事。",examples:["私たちは家族と一緒に夕食を食べました。","夕食はもうテーブルに用意されています。"]}]},
     "teh":{headword:"茶・紅茶",breakdown:"茶葉を熱水または冷水に浸して作る飲み物を指す名詞です。",related:"daun teh（茶葉）；kopi（コーヒー）；teh ais（アイスティー）",examples:["私はアイスティーを注文しました。","温かいお茶がテーブルに置かれました。"],senses:[{definition:"茶葉を熱水または冷水に浸して作る飲み物。",examples:["私はアイスティーを注文しました。","温かいお茶がテーブルに置かれました。"]}]},
     "limau":{headword:"柑橘類・ライム",breakdown:"酸味、または酸味と甘味を持つことが多い柑橘類の果実を指します。具体的な種類は文脈で判断します。",related:"oren（オレンジ）；lemon（レモン）；buah sitrus（柑橘類）",examples:["そのライムジュースはさわやかです。","彼女は料理にライムを絞りました。"],senses:[{definition:"酸味、または酸味と甘味を持つことが多い柑橘類の果実。",examples:["そのライムジュースはさわやかです。","彼女は料理にライムを絞りました。"]}]},
     "pisang":{headword:"バナナ",breakdown:"熱帯の草本植物に房状に実る、細長い果実を指します。",related:"buah（果物）；pokok pisang（バナナの木）；tandan（房）",examples:["そのバナナはもう熟しています。","弟は学校にバナナを持って行きました。"],senses:[{definition:"熱帯の草本植物に房状に実る、細長い果実。",examples:["そのバナナはもう熟しています。","弟は学校にバナナを持って行きました。"]}]},
