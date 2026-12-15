@@ -396,3 +396,46 @@ test("Malay Daily Learning advanced tranche 03 preserves correct source answer k
     assert.equal(item.questions[0].answer,index,id+" has the semantically correct answer index");
   }
 });
+
+
+test("Japanese Malay Daily Learning intermediate tranche covers ten topics and preserves answer indexes",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/malay-daily-learning.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.ms;
+  const source=window.SWIFT_MALAY_DAILY_LEARNING;
+  const topics=[
+    "ms-topic-ms-masa-04","ms-topic-ms-imbuhan-ber-04","ms-topic-ms-ayat-majmuk-04",
+    "ms-topic-ms-kata-sendinama-04","ms-topic-ms-kata-bilangan-04","ms-topic-ms-kata-penguat-04",
+    "ms-topic-ms-petikan-04","ms-topic-ms-penanda-wacana-04","ms-topic-ms-petikan-notis-04",
+    "ms-topic-ms-peribahasa-04"
+  ];
+  const applications={
+    "ms-application-ms-masa-04":2,
+    "ms-application-ms-imbuhan-ber-04":0,
+    "ms-application-ms-ayat-majmuk-04":3,
+    "ms-application-ms-kata-sendinama-04":1,
+    "ms-application-ms-kata-bilangan-04":0,
+    "ms-application-ms-kata-penguat-04":2,
+    "ms-application-ms-petikan-04":1,
+    "ms-application-ms-penanda-wacana-04":3,
+    "ms-application-ms-petikan-notis-04":0,
+    "ms-application-ms-peribahasa-04":2
+  };
+  for(const id of topics){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    for(const field of ["title","body","example"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  }
+  for(const [id,answer] of Object.entries(applications)){
+    const item=pack[id];
+    const sourceItem=source.applications.find(entry=>entry.id===id);
+    assert.ok(item,id+" Japanese translation exists");
+    assert.ok(sourceItem,id+" source item exists");
+    assert.equal(item.questions.length,sourceItem.questions.length,id+" preserves question count");
+    assert.equal(item.questions[0].options.length,sourceItem.questions[0].options.length,id+" preserves option count");
+    assert.equal(sourceItem.questions[0].answer,answer,id+" preserves the semantically correct source answer index");
+    assert.match(item.questions[0].q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" question is Japanese");
+    assert.match(item.questions[0].explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
+  }
+});
