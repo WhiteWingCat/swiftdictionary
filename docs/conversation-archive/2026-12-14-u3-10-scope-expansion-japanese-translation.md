@@ -437,3 +437,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head U3.10 Actions run **49451272743** passed **144/144 tests** (0 failed, 0 skipped) on application commit `0dc107ee0edf8aeb83168f40aea0dd5295ac4d3f`.
 - Daily Discovery remains complete: English 95/95, Chinese 93/93 and Malay 93/93.
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+## Twenty-ninth implementation checkpoint — Simplified Chinese permanent Lessons 8/72 (2026-12-15)
+
+- Added Japanese translations for five more Simplified Chinese permanent Lessons: `zh-b-numbers-dates-time`, `zh-b-common-actions`, `zh-b-places-getting-around`, `zh-b-questions-negation` and `zh-b-family-relationships`.
+- Simplified Chinese permanent Lesson coverage increased from 3 to **8 of 72**. The entries include Japanese topic/title/summary/explanation, learning points, examples, common mistakes and all practice prompts/options.
+- All five lessons retain their original six practice questions, four options per question and correct-answer indexes. Source-linked checks and syntax validation passed.
+- Latest exact-head U3.10 Actions run **49451660694** is pending on application commit `ec4f81a4d35e89df7ba523c5754b4f3b20a09e09`. The last completed pass remains 144/144 on the earlier English Lesson-complete checkpoint.
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
