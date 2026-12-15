@@ -413,3 +413,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Removed a temporary duplicate override block that would have replaced existing multi-sense records. Expanded the regression to resolve all 93 source slugs against the real Malay Dictionary and verify Japanese headwords, exact sense counts, definitions and examples.
 - Targeted in-memory audit: 93/93 source matches and Japanese records, zero missing and zero sense-count mismatches. Latest exact-head U3.10 Actions run 49448404165 is in progress on application commit 4fff3eec43c7304d925f555d6ef04205656802df.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirteenth-implementation-checkpoint--full-malay-discovery-coverage-verified-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — Malay Discovery test normalizer correction (2026-12-15)
+
+- The first all-93 Malay Discovery Actions test failed because its test-only Unicode normalization regex was over-escaped and removed the letter `u` from ASCII words such as `bantu`. This was a test harness defect, not a missing dictionary record.
+- Simplified the test helper to the runtime's actual ASCII slug normalization. Correction commit: c864796eb43b4dd15502776c6e3013be634c16a5.
+- The independent source-to-pack audit remains 93/93 with exact sense parity. Await the new exact-head Actions run before marking the test complete.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fourteenth-implementation-checkpoint--full-catalogue-test-harness-correction-2026-12-15).
