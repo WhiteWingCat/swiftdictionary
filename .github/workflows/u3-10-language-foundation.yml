@@ -1,6 +1,9 @@
 name: U3.10 language foundation regression
 
 on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
   pull_request:
     branches:
       - main
