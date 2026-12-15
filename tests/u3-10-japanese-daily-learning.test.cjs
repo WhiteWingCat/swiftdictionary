@@ -559,3 +559,16 @@ test("Japanese English Daily Discovery translates the first ten vocabulary recor
     item.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
   }
 });
+
+
+test("Japanese Malay Daily Learning covers every approved topic and application source record",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/malay-daily-learning.js"),"utf8"),{window});
+  const source=window.SWIFT_MALAY_DAILY_LEARNING;
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.ms;
+  assert.equal(source.topics.length,60,"source Malay topic inventory");
+  assert.equal(source.applications.length,60,"source Malay application inventory");
+  for(const item of source.topics)assert.ok(pack[item.id],item.id+" has Japanese topic coverage");
+  for(const item of source.applications)assert.ok(pack[item.id],item.id+" has Japanese application coverage");
+});
