@@ -612,10 +612,10 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
  const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
  assert.equal(english.totalEntries,810);
- assert.equal(english.translatedEntries,168);
+ assert.equal(english.translatedEntries,188);
  assert.equal(chinese.totalEntries,206);
  assert.equal(chinese.translatedEntries,206);
- assert.equal(english.missingEntries,642);
+ assert.equal(english.missingEntries,622);
  assert.equal(chinese.missingEntries,0);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
@@ -915,4 +915,29 @@ test("Japanese English Dictionary expansion tranche 09 adds twenty source-comple
   });
  }
  assert.ok(coverage.translatedEntries>=words.length,"coverage includes the complete tranche");
+});
+
+
+test("Japanese English Dictionary expansion tranche 10 adds twenty source-complete headwords",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["decide","decision","decolonization","defiant","definitely","delay","demography","deontology","depend","dependable","describe","deserve","despite","despondent","detail","develop","diagenesis","diapause","diaspora","dichotomy"];
+ const entries=window.SWIFT_ENGLISH_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en[word];
+  assert.ok(source,"en:"+word+" exists in the source Dictionary");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"en:"+word+" has Japanese headword and detail guidance");
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u);
+  assert.equal(record.examples.length,source.examples.length,"en:"+word+" preserves entry-level examples");
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"en:"+word+" preserves every source sense");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"en:"+word+" sense "+index+" has Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"en:"+word+" preserves source example count");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ assert.ok(coverage.translatedEntries>=words.length,"coverage includes all twenty tranche entries");
 });
