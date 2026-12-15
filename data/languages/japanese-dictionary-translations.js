@@ -578,3 +578,26 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,zh:Object.freeze({...current.languages?.zh,...zh})})
   });
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche — ten common Daily Discovery headwords. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    baik:{"headword":"良い・善良な","part":"形容詞","senses":[{"definition":"性質や状態が優れており、適切または満足できること。悪くないこと。","examples":["今日は散歩に適した天気です。","彼は親切で良い友人です。"]},{"definition":"人の性格や行動が親切で思いやりがあること。","examples":["彼女はいつも近所の人を助ける善良な人です。"]}]},
+    baca:{"headword":"読む","part":"動詞","senses":[{"definition":"書かれた文字や文章を見て、その内容を理解すること。","examples":["私は寝る前に本を読むのが好きです。","その生徒は指示を注意深く読みました。"]}]},
+    bahasa:{"headword":"言語","part":"名詞","senses":[{"definition":"人々が意思を伝えるために使う、音声・語彙・文法の体系。","examples":["マレー語はマレーシアの国語です。","彼らは分かりやすい言葉を使います。"]}]},
+    bantu:{"headword":"助ける・支援する","part":"動詞","senses":[{"definition":"人に援助や支えを与えること。","examples":["この箱を運ぶのを手伝っていただけますか。","彼らは洪水の被災者を支援しました。"]}]},
+    besar:{"headword":"大きい・重大な","part":"形容詞","senses":[{"definition":"大きさ、広さ、または量が通常より大きいこと。","examples":["彼らは大きな家に住んでいます。","彼は大きな夢を持っています。"]},{"definition":"重要性や影響の程度が大きいこと。","examples":["その決定は地域社会に大きな影響を与えました。"]}]},
+    boleh:{"headword":"できる・してもよい","part":"助動詞","senses":[{"definition":"何かを行う能力、可能性、または許可があることを示す。","examples":["ここに座ってもかまいません。","私はマレー語を話すことができます。"]}]},
+    buku:{"headword":"本","part":"名詞","senses":[{"definition":"読む、または参照するために、印刷または筆記されたページをまとめて綴じたもの。","examples":["私は図書館から本を借りました。","そのノートは机の上にあります。"]}]},
+    datang:{"headword":"来る・到着する","part":"動詞","senses":[{"definition":"別の場所から、話題となっている場所へ移動または到着すること。","examples":["私の友人は今日の午後、家に来ます。","登録のため、早めにお越しください。"]}]},
+    dengan:{"headword":"〜と一緒に・〜で","part":"前置詞","senses":[{"definition":"人や物との同伴、方法、道具、または関係を示す。","examples":["私は母と一緒に市場へ行きます。","彼は鉛筆で書きます。"]}]},
+    kawan:{"headword":"友人・仲間","part":"名詞","senses":[{"definition":"友情関係にある人、または一緒に何かをする人。","examples":["私の親友はシャー・アラムに住んでいます。","私はクラスメートと一緒に勉強します。"]},{"definition":"親しい関係を持ち、互いに付き合う人。","examples":["彼女は学校で多くの友人を作りました。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
