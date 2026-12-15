@@ -561,3 +561,12 @@ No schema or data writes were made. The additive migration sequence must install
 - The first final-batch run identified untranslated malformed Malay distractors; these are now shown as Japanese explanations of the malformed wording. No untranslated malformed distractor is intentionally left in the final test corpus.
 - Exact-head run **49456614645** passed **155/155 tests**, 0 failed, 0 skipped, on application commit `431ae3cb30021c818e4e85bf98ed8743fe007803`.
 - No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Fortieth implementation checkpoint — Simplified Chinese permanent Lessons 27/72 verified (2026-12-15)
+
+- Added Japanese translations for nine further Chinese permanent Lessons: weather/seasons, directions/location, asking for help, describing people, town places, phone/messages, measure words, grammar particles and time expressions.
+- Simplified Chinese permanent Lesson Japanese coverage is now **27/72**. Malaysian Standard Malay permanent Lessons are complete at **72/72**; English remains 17/17.
+- The new tranche preserves all source field counts, six or seven practice questions per lesson, four options per question and original answer indexes. Chinese examples and target terms remain visible alongside Japanese explanations.
+- Exact-head run **49456901504** passed **156/156 tests**, 0 failed, 0 skipped, on application commit `3eea3c1daab81e0454576e87c5f4c10ee7e4115b`.
+- No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
