@@ -683,10 +683,10 @@ test("Japanese English Lesson batch 07 covers five U3.6 source lessons without c
     for(const field of ["topic","title","summary","explanation"])
       assert.match(String(target[field]),/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
     assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
-    assert.deepEqual(target.examples,original.examples,id+" preserves English learning examples");
+    assert.equal(JSON.stringify(target.examples),JSON.stringify(original.examples),id+" preserves English learning examples");
     target.practices.forEach((practice,index)=>{
       assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
-      assert.deepEqual(practice.options,original.practices[index].options,id+" preserves English target options "+index);
+      assert.equal(JSON.stringify(practice.options),JSON.stringify(original.practices[index].options),id+" preserves English target options "+index);
       assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
     });
   }
