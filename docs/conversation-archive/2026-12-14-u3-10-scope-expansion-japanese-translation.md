@@ -170,3 +170,9 @@ Unique-content figures are deduplicated by source learning content and relevant 
 - Added Japanese adaptive Revision support for five common English review topics: verb tenses, sentence basics, nouns/articles, nouns/quantity and collocations. The runtime applies Japanese titles, examples, question prompts, option support and explanations to revision material while retaining the original answer indexes. Malay and Chinese revision items inherit Japanese support from their source application records when those records are translated.
 - The current application head is `72d57061a9eeb0a639aea847fae78d14673c5d6b`. Exact-head regression run **49442727182** is queued; do not claim these latest additions passed until that run completes. Earlier verified head remains `667d1c095d513bfa5c69635356f025e5b9972844` at 105/105.
 - No database writes/migrations, language activation, staging preview, merge or deployment occurred.
+
+
+### Adaptive Revision and Lesson answer-choice regression correction — 2026-12-15
+
+- Exact-head run **49442727182** on `72d57061a9eeb0a639aea847fae78d14673c5d6b` failed one Lesson test because it incorrectly required every answer option to contain Japanese script. For language-learning questions, source-language forms such as Malay `membaca` are the material being tested and must remain unchanged; only the instruction/prompt and explanation are translated. The test now checks Japanese prompts/explanations, non-empty source answer choices, unchanged option counts and unchanged answer indexes.
+- Current application head is `23877c8ad9a0ea9f74aa15901fbb4551b668d645`. Exact-head regression run **49443100798** is pending; no pass is claimed for this head yet.
