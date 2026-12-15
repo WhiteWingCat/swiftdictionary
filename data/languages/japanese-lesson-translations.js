@@ -3353,3 +3353,79 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 09. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-adjectives-adverbs":{
+      topic:"人や物の特徴を表す",
+      title:"形容詞と副詞を正しく使い分ける",
+      summary:"形容詞と副詞の違いを理解し、文中で自然な位置に置きます。",
+      explanation:"形容詞は名詞や代名詞を説明します：a careful driver、the soup is hot。名詞の前や、be・seem・become などの連結動詞の後によく置かれます。副詞は動詞、形容詞、別の副詞を修飾します：drive carefully、extremely hot、quite slowly。多くの副詞は -ly で終わりますが、fast、hard、well、late のようにそうでない語もあります。friendly や lovely のように -ly で終わる形容詞もあります。good は通常形容詞で、動作の様子を表す副詞には通常 well を使います。語尾だけでなく、その語が文中で果たす役割に合わせて形を選びましょう。",
+      points:["形容詞は名詞や代名詞を説明します：a quiet room、the room is quiet。","副詞は動作の様子を説明できます：speak clearly、work carefully。","seem や feel などの連結動詞の後には形容詞がよく続きます。","多くの副詞は -ly で終わりますが、fast や hard は副詞にもなります。","good は形容詞、well は動作の様子を表す一般的な副詞です。"],
+      examples:["The careful student checked every answer.","Please speak clearly during the presentation.","This fabric feels soft.","The train travels fast.","She plays the piano well.","It was an unusually difficult question."],
+      mistakes:["誤：She sings beautiful. 正：She sings beautifully。副詞は sings を修飾します。","誤：The soup tastes deliciously. 正：The soup tastes delicious。ここで taste は連結動詞です。","friendly は形容詞であり副詞ではありません。副詞的に表す場合は in a friendly way とします。"],
+      practices:[
+        {q:"正しい英文を選びましょう。",options:["He drives carefully.","He drives careful.","He careful drives."],answer:0},
+        {q:"The flowers smell ___.",options:["sweetly","sweet","sweetness"],answer:1},
+        {q:"「They worked quietly」の副詞はどれですか？",options:["They","worked","quietly"],answer:2},
+        {q:"She speaks English ___.",options:["good","well","goodly"],answer:1},
+        {q:"-ly で終わらなくても副詞になれる語はどれですか？",options:["friendly","fast","lovely"],answer:1}
+      ]
+    },
+    "b-comparatives-superlatives":{
+      topic:"特徴を説明し比較する",
+      title:"比較級と最上級で人や物を比べる",
+      summary:"-er、more、-est、most を使った比較表現と不規則変化を学びます。",
+      explanation:"二つの人や物を比べるときは比較級を使い、通常 than を続けます：This route is shorter than the other one。集団の中で最も高い、または低い程度を示すときは最上級を使い、通常 the を付けます：It is the shortest route。多くの短い形容詞には -er / -est を付けます。子音字＋y で終わる形容詞は通常 y を i に変えます。長い形容詞には more / most を使うことが多いです。more と -er、most と -est を通常は重ねません。good / bad は better / best、worse / worst という不規則変化をします。同じ程度は as + 形容詞 + as、程度が低いことは not as / so ... as で表します。",
+      points:["多くの短い形容詞は -er + than を使います。","長い形容詞の比較級には more + 形容詞 + than を使います。","集団内の最上級には the + -est または the most + 形容詞を使います。","子音字＋y は -ier / -iest に変化します：happy、happier、happiest。","good / better / best、bad / worse / worst などの不規則変化を覚えます。","同じ程度を比べるときは as ... as を使います。"],
+      examples:["This bag is lighter than mine.","The blue building is more modern than the old library.","June was the hottest month of the year.","That was the most useful explanation in the lesson.","Her second result was better than her first.","The two rooms are as bright as each other."],
+      mistakes:["誤：more easier. 正：easier。比較を表す語を二重に使わないでください。","誤：the most fastest. 正：the fastest。","二つ目の対象を示す場合は比較級の後に than を使います：taller than me。"],
+      practices:[
+        {q:"This road is ___ than the highway.",options:["narrow","narrower","narrowest"],answer:1},
+        {q:"正しい表現を選びましょう。",options:["more useful","usefuller","most useful than"],answer:0},
+        {q:"It is ___ building in the town.",options:["the taller","the most tall","the tallest"],answer:2},
+        {q:"The weather is ___ today than yesterday.",options:["good","better","best"],answer:1},
+        {q:"My desk is as ___ as yours.",options:["wide","wider","widest"],answer:0}
+      ]
+    },
+    "b-prepositions-time-place":{
+      topic:"日常で使う文法",
+      title:"時間と場所を表す前置詞を正確に使う",
+      summary:"時間や場所を表す in、on、at などの前置詞を適切に選びます。",
+      explanation:"前置詞は名詞句と文のほかの部分を結び付け、時間、場所、方向などの関係を示します。時間には、時計の時刻や特定の時点に at（at 7.30、at noon）、曜日や日付に on（on Friday、on 12 May）、月・年・季節・より長い期間に in（in July、in 2026、in the morning）を使います。場所には、地点や活動場所に at（at the entrance、at work）、囲まれた空間や広い地域に in（in the room、in Malaysia）、表面に on（on the table、on the wall）を使います。これらは便利な基本パターンですが、すべての用法を網羅する規則ではありません。at home、in bed、on the bus などの定型表現はまとまりで覚えましょう。",
+      points:["時計の時刻には at を使います：at 8.15、at midnight。","曜日や日付には on を使います：on Monday、on 3 August。","月、年、季節、長い期間には in を使います：in October、in 2025。","囲まれた空間や地域には in、表面には on、地点や活動場所には at を使います。","at home、in bed、on the bus などの定型表現を覚えましょう。"],
+      examples:["The meeting starts at 9.00.","Our exam is on Thursday.","My sister was born in November.","The keys are on the kitchen table.","They live in Penang, in Malaysia.","I usually read on the train."],
+      mistakes:["誤：in Monday. 正：on Monday。曜日には on を使います。","誤：at 2026. 正：in 2026。年には in を使います。","通常は at home と言います。機械的に at を in に置き換えないでください。"],
+      practices:[
+        {q:"The class begins ___ 10.30.",options:["in","on","at"],answer:2},
+        {q:"We are travelling ___ December.",options:["in","on","at"],answer:0},
+        {q:"Her appointment is ___ Tuesday.",options:["in","on","at"],answer:1},
+        {q:"The photograph is ___ the wall.",options:["at","on","in"],answer:1},
+        {q:"一般的に自然な表現を選びましょう。",options:["in home","at home","on home"],answer:1}
+      ]
+    },
+    "b-future-forms":{
+      topic:"動詞の時制",
+      title:"will・going to・現在進行形で未来を表す",
+      summary:"予測、意図、その場での決定、予定に応じて未来表現を選びます。",
+      explanation:"英語では未来のことを表す形式が複数あり、意味によって使い分けます。will は話している時点での決定、申し出、意見に基づく予測に使います：I’ll answer the phone；I think it will rain。be going to は以前からの意図や、現在の証拠に基づく予測に使います：We’re going to move；Look at those clouds。現在進行形は、日時や場所が決まっている個人的な予定によく使います：I’m meeting Ana at six。現在形は時刻表や固定された予定に使われます：The train leaves at eight。これらの形式は意味が重なる場合もあります。話し手が今決めたのか、前からの意図なのか、手配済みの予定なのか、時刻表なのかを考えて選びましょう。",
+      points:["will はその場での決定、申し出、意見に基づく予測に使います。","be going to は以前からの意図や現在の証拠に基づく予測に使います。","現在進行形は手配済みの未来の予定に使います。","現在形は時刻表や固定された予定に使います。","時間を表す語だけでなく、話し手の意図に応じて形式を選びます。"],
+      examples:["I’ll carry that box for you.","I think our team will win.","Look at the sky; it’s going to storm.","We’re having dinner with the neighbours on Saturday.","The bus leaves at 6.20 tomorrow morning.","She’s going to apply for the design course."],
+      mistakes:["すでに決めている意図を表す場合、その場での決定を示す will より going to のほうが明確なことがあります。","手配済みの予定すべてに will を使わず、現在進行形も使いましょう。","when、before、as soon as などの未来を表す時間節では、通常現在形を使います：Call me when you arrive。"],
+      practices:[
+        {q:"電話が鳴っています。I ___ answer it.",options:["will","am going","am"],answer:0},
+        {q:"Look at that dark sky! It ___.",options:["will raining","is going to rain","rains yesterday"],answer:1},
+        {q:"We ___ the dentist at 3 p.m.; the appointment is booked.",options:["see","are seeing","will seeing"],answer:1},
+        {q:"The flight ___ at 7.45 tomorrow.",options:["leaves","is leave","will leaving"],answer:0},
+        {q:"Call me when you ___ home.",options:["will arrive","arrive","arriving"],answer:1}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
