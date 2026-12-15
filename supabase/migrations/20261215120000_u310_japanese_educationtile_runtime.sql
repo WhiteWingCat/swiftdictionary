@@ -121,6 +121,7 @@ as $function$
 declare
   v_result jsonb:=p_payload;
   v_session_id uuid;
+  v_session_translation text;
   v_tile jsonb;
   v_question jsonb;
   v_position integer;
@@ -131,9 +132,6 @@ declare
   v_options jsonb;
 begin
   if p_payload is null then return null; end if;
-  if p_payload->>'translation_language_code' is distinct from 'ja' then
-    return p_payload;
-  end if;
   if auth.uid() is null then
     raise exception 'Authentication required' using errcode='42501';
   end if;
@@ -141,6 +139,14 @@ begin
   if v_session_id is null then
     raise exception 'Japanese EducationTile payload is missing its session identity'
       using errcode='22023';
+  end if;
+
+  select s.translation_language_code into v_session_translation
+  from private.educationtile_sessions s
+  where s.id=v_session_id and s.user_id=auth.uid();
+  if not found then raise exception 'EducationTile session not found' using errcode='P0002'; end if;
+  if coalesce(p_payload->>'translation_language_code',v_session_translation)<>'ja' then
+    return p_payload;
   end if;
 
   if pg_catalog.jsonb_typeof(p_payload->'tiles')='array' then
@@ -220,6 +226,7 @@ begin
   return v_result;
 end;
 $function$;
+
 
 create or replace function public.get_my_active_educationtile_game()
 returns jsonb
