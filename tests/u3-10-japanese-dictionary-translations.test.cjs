@@ -1281,3 +1281,28 @@ test("Japanese English Dictionary expansion tranche 21 adds twenty-five source-c
  }
  assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
 });
+
+
+test("Japanese English Dictionary expansion tranche 22 adds twenty-five source-complete headwords",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["ontology","operationalize","opinion","opportunity","option","ordinary","organize","otherwise","outcome","overwhelm","overwhelmed","pace","paleoclimatology","paleoecology","paleography","palimpsest","paradigm","parsimony","participate","pat","path dependence","patient","patiently","pattern","perform"];
+ const entries=window.SWIFT_ENGLISH_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en[word];
+  assert.ok(source,"en:"+word+" source exists");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"en:"+word+" has Japanese headword and detail guidance");
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u);
+  assert.equal(record.examples.length,source.examples.length,"en:"+word+" preserves entry-level example count");
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"en:"+word+" preserves source sense count");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"en:"+word+" sense "+index+" has Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"en:"+word+" preserves sense example count");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
+});
