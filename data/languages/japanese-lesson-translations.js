@@ -3429,3 +3429,79 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 10. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-adverbs-frequency":{
+      topic:"日常の習慣",
+      title:"頻度を表す副詞を自然な位置に置く",
+      summary:"always、usually、often、sometimes、rarely、never を適切な位置で使います。",
+      explanation:"頻度を表す副詞は、動作がどのくらいの頻度で起こるかを示します。always、usually、often、sometimes、rarely、never は通常、主要動詞の前に置きます：She usually walks to work。be 動詞の後には通常その後に置きます：He is often late。助動詞や情態動詞がある場合は、最初の助動詞の後に置きます：You can always ask for help；I have never visited that island。every day、once a week、twice a month などの表現は通常、節の最後に置きます。強調のために位置を変えることもありますが、基本パターンを使うと自然な文になります。never はそれ自体が否定の意味を持つため、don't や doesn't を重ねないでください。",
+      points:["頻度を表す副詞は通常、主要動詞の前に置きます。","be 動詞の後に置きます：She is often busy。","助動詞や情態動詞がある場合、最初の助動詞の後に置きます。","once a week などの頻度表現は通常、文末に置きます。","never はすでに否定を表すため、別の否定語を加えません。"],
+      examples:["I usually check my messages after breakfast.","They sometimes study together at the library.","Our teacher is always patient.","You can often find fresh fruit at this market.","We visit our grandparents twice a month."],
+      mistakes:["誤：I go usually by bus. 正：I usually go by bus。","誤：She doesn't never eat meat. 正：She never eats meat。","be 動詞を使う通常の文では She is often tired とし、She often is tired とはしません。"],
+      practices:[
+        {q:"I ___ drink tea in the morning.",options:["usually","am usually","usually am"],answer:0},
+        {q:"He is ___ late for class.",options:["often","often is","does often"],answer:0},
+        {q:"We have ___ seen snow.",options:["never","don't never","never don't"],answer:0},
+        {q:"文末によく置かれる表現はどれですか？",options:["usually","twice a week","always"],answer:1},
+        {q:"自然な英文を選びましょう。",options:["She always is kind.","She is always kind.","She is kind alwaysly."],answer:1}
+      ]
+    },
+    "b-modal-can-could":{
+      topic:"日常のコミュニケーション",
+      title:"能力・許可・丁寧な依頼に can と could を使う",
+      summary:"能力、可能性、許可、丁寧さに応じて can と could を選びます。",
+      explanation:"can は現在の能力、可能性、くだけた許可を表します：I can swim；Can I sit here? could は過去の一般的な能力を表すことがあります：When I was six, I could read。また、依頼や許可をより丁寧に尋ねる表現にも使います：Could you help me? Could I borrow this? could は可能性や控えめな提案を表すこともあります。過去の特定の場面で実際に成功した行動を述べる場合、多くの肯定文では could より was/were able to または managed to が自然です：We managed to catch the last bus。助動詞の後には to を付けず、動詞の原形を置きます。he や she の後でも -s は付けません。",
+      points:["現在の能力や可能性には can + 動詞の原形を使います。","過去の一般的な能力には could を使います。","could は依頼や許可の質問をより丁寧にします。","過去の特定の成功には was able to や managed to がよく使われます。","can / could の後に to や -s を付けません：She can drive。"],
+      examples:["My brother can speak three languages.","Could you open the window, please?","When she was younger, she could run very quickly.","We managed to find the address before dark.","Can I use your charger for a moment?"],
+      mistakes:["誤：She can to swim. 正：She can swim。","誤：He cans drive. 正：He can drive。","過去の一度の成功には We managed to catch the train のほうが We could catch the train より自然なことが多いです。"],
+      practices:[
+        {q:"My sister ___ play the violin.",options:["can","cans","can to"],answer:0},
+        {q:"最も丁寧な依頼を選びましょう。",options:["Open the door.","Could you open the door, please?","You open door."],answer:1},
+        {q:"When I was five, I ___ read simple stories.",options:["can","could","am able"],answer:1},
+        {q:"We ___ reach the station just before the doors closed.",options:["managed to","could to","can"],answer:0},
+        {q:"___ I leave a little earlier today?",options:["Could","Could to","Do could"],answer:0}
+      ]
+    },
+    "b-imperatives-instructions":{
+      topic:"日常のコミュニケーション",
+      title:"命令文で分かりやすい指示を出す",
+      summary:"動詞の原形、否定命令、順序を示す語を使い、指示を分かりやすくします。",
+      explanation:"命令文は指示、道案内、警告、招待などに使います。肯定の命令文は動詞の原形から始めます：Turn left；Read the label。主語の you は通常、文中に書かずに省略します。否定命令文は do not または don't + 動詞の原形で作ります：Don't touch the wet paint。please を付けると依頼が柔らかくなります。話し手も含めた提案には let's + 動詞の原形を使います：Let's begin。複数の手順を説明する場合、first、next、then、finally などの語で順序を示します。命令文は直接的に響くことがあるため、特に職場や接客では丁寧さと状況に注意しましょう。",
+      points:["肯定の命令文は動詞の原形から始めます。","否定命令文は don't + 動詞の原形で作ります。","主語の you は通常、省略します。","please を使うと指示や依頼が丁寧になります。","first、next、then、finally で手順の順番を示します。","話し手も含む提案には let's + 動詞の原形を使います。"],
+      examples:["Please wait here for a moment.","Turn right at the traffic lights.","Don't enter the room while the floor is wet.","First, wash the vegetables; then cut them into small pieces.","Let's check the instructions before we start."],
+      mistakes:["誤：To turn left at the junction. 正：Turn left at the junction。","誤：Don't to touch the switch. 正：Don't touch the switch。","命令文を丁寧な依頼として使う場合は please と適切な口調を選びましょう。"],
+      practices:[
+        {q:"正しい指示文を選びましょう。",options:["Turn off the lights.","To turn off the lights.","Turning off the lights."],answer:0},
+        {q:"___ touch the hot surface.",options:["Not","Don't","Doesn't"],answer:1},
+        {q:"依頼をより丁寧にする語はどれですか？",options:["Please","Never you","Must to"],answer:0},
+        {q:"最後の手順を導入する語はどれですか？",options:["Finally","Because","Although"],answer:0},
+        {q:"話し手も含む提案を選びましょう。",options:["Let's begin.","Begins now.","To begin."],answer:0}
+      ]
+    },
+    "b-basic-connectors":{
+      topic:"明確な文を作る",
+      title:"and・but・because・so で考えをつなぐ",
+      summary:"追加、対比、理由、結果を明確に示しながら関連する考えをつなぎます。",
+      explanation:"接続詞は考え同士の関係を示します。and は情報の追加、but は対比、because は理由、so は結果を示します。because の後の節は理由を説明します：We stayed inside because it was raining。so の後の節は結果を示します：It was raining, so we stayed inside。二つの完全な文をカンマだけでつなぐことは避け、適切な接続詞や句読点を使いましょう。同じ二つの節を単純につなぐとき、because と so を通常は同時に使いません。毎回同じ接続詞を使うのではなく、意図した関係を表す語を選びましょう。",
+      points:["関連する情報を追加するときは and を使います。","対比を示すときは but を使います。","理由や原因の前には because を使います。","結果や帰結の前には so を使います。","完全な二文をカンマだけでつなぐ comma splice を避けます。","同じ関係を示すために because と so を通常は重ねません。"],
+      examples:["Lina bought bread and milk.","The room is small, but it is comfortable.","We took an umbrella because the forecast predicted rain.","The road was closed, so we took another route.","He was tired, but he finished the assignment."],
+      mistakes:["誤：I was hungry, I made a sandwich. 正：I was hungry, so I made a sandwich。","誤：Because it was late, so we went home. 正：Because it was late, we went home。","because は理由、so は結果を示します。役割を逆にしないでください。"],
+      practices:[
+        {q:"I stayed home ___ I was unwell.",options:["because","so","but"],answer:0},
+        {q:"The shop was closed, ___ we returned later.",options:["because","so","and"],answer:1},
+        {q:"The phone is old, ___ it still works well.",options:["because","but","so"],answer:1},
+        {q:"情報を追加する接続詞はどれですか？",options:["and","but","because"],answer:0},
+        {q:"正しく接続された文を選びましょう。",options:["It was raining, we stayed inside.","It was raining, so we stayed inside.","Because it was raining, so we stayed inside."],answer:1}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
