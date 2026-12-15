@@ -502,3 +502,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Exact-head U3.10 Actions run 49450361863 passed **141/141 tests**, 0 failed, 0 skipped, on application commit f164d63f47a7aaa37567809c87b898d0a445a6dc.
 - Direct English Daily Discovery Japanese coverage is 80 records; Chinese and Malay Discovery each remain at 93/93.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-fifth-implementation-checkpoint--english-discovery-80-record-regression-passed-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — English Daily Discovery complete at 95/95 (2026-12-15)
+
+- Added the final five Japanese English Daily Discovery records, including the suffix and collocation usage insights. Direct English coverage is now 95/95; Chinese and Malay remain 93/93 each.
+- Added an all-95 source-linked regression for Japanese titles, bodies, definitions/examples/tips and usage-insight examples. Read-back syntax and targeted coverage checks passed.
+- Exact-head U3.10 Actions run 49450719518 is queued on application commit a1926b18b7ff371c45cdda00ecfe488f4460bada; await completion before claiming full regression.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-sixth-implementation-checkpoint--english-daily-discovery-completed-at-9595-2026-12-15).
