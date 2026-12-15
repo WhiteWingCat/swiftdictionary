@@ -113,3 +113,38 @@ test("Japanese Chinese Daily Learning translates all six topics and seven applic
     }
   }
 });
+
+
+test("Japanese Malay Daily Learning second tranche covers ten topics and ten applications",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.ms;
+  const topics=[
+    "ms-topic-family-roles-02","ms-topic-home-spaces-02","ms-topic-food-meals-02",
+    "ms-topic-time-duration-02","ms-topic-meN-prefix-02","ms-topic-voice-forms-02",
+    "ms-topic-prepositions-02","ms-topic-paragraph-cohesion-02","ms-topic-argument-evidence-02",
+    "ms-topic-home-chores-03"
+  ];
+  const applications=[
+    "ms-application-describe-home-02","ms-application-daily-plan-02","ms-application-food-order-02",
+    "ms-application-give-directions-02","ms-application-edit-affixes-02",
+    "ms-application-summarise-notice-02","ms-application-compare-viewpoints-02",
+    "ms-application-formal-email-02","ms-application-evaluate-source-02","ms-application-revise-argument-02"
+  ];
+  for(const id of topics){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    assert.match(item.title,/[ぁ-ゖァ-ヺ一-龯]/u);
+    assert.match(item.body,/[ぁ-ゖァ-ヺ一-龯]/u);
+    assert.match(item.example,/[ぁ-ゖァ-ヺ一-龯]/u);
+  }
+  for(const id of applications){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    assert.equal(item.questions.length,1,id+" preserves its source question count");
+    const q=item.questions[0];
+    assert.match(q.q,/[ぁ-ゖァ-ヺ一-龯]/u);
+    assert.match(q.explanation,/[ぁ-ゖァ-ヺ一-龯]/u);
+    assert.equal(q.options.length,4,id+" preserves four options");
+  }
+});
