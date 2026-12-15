@@ -79,7 +79,7 @@ test("Japanese Dictionary content tranche adds sense-complete records for all th
 test("Japanese Dictionary second tranche preserves all source senses for common vocabulary",()=>{
   const window=loadDictionaryOverlay();
   const cases=[
-    ["en",["ability","abiotic","ablation","abrogate","abscission","aberration","abundant","accept","access","accurate","achieve","stumble","subtle","successful","suggest","sulk","summary","support","supportive","surge","syncretism","synecdoche","tap","taphonomy","taxonomy","telemetry","teleology","temporary","tense","tessellation","thanatology"]],
+    ["en",["ability","abiotic","ablation","abrogate","abscission","aberration","abundant","accept","access","accurate","achieve","stumble","subtle","successful","suggest","sulk","summary","support","supportive","surge","syncretism","synecdoche","tap","taphonomy","taxonomy","telemetry","teleology","temporary","tense","tessellation","thanatology","therefore","timid","timing","tolerant","tremble","trust","typical","usual","value","various","version","worthwhile"]],
     ["zh",["一","三","上","不","两","中","也","买","了","二","人"]],
     ["ms",["ada","air","ajar","anak","baik","baca","bahasa","bantu","besar","kakak","nenek","datuk","suami","isteri","bayi","rakan","guru","murid","pelajar","pensyarah","kelas","pen","pensel","kertas","sosej","sarapan","makan tengah hari","makan malam","kopi"]]
   ];
@@ -612,7 +612,7 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
  const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
  assert.equal(english.totalEntries,810);
- assert.equal(english.translatedEntries,613);
+ assert.equal(english.translatedEntries,625);
  assert.equal(chinese.totalEntries,206);
  assert.equal(chinese.translatedEntries,206);
  assert.equal(english.missingEntries,227);
@@ -754,7 +754,7 @@ test("Japanese Chinese Dictionary expansion tranche 07 adds twenty source-comple
 test("Japanese Dictionary expansion tranche 08 covers 20 English, 20 Chinese and 20 Malay entries",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["commensalism","compare","compassionate","complain","complete","composed","compromise","concentrate","concomitant","confidence","confident","confirm","confound","confounding","confuse","conjugation","consider","considerate","consistent","console"],window.SWIFT_ENGLISH_BASE_DICTIONARY,613],
+  ["en",["commensalism","compare","compassionate","complain","complete","composed","compromise","concentrate","concomitant","confidence","confident","confirm","confound","confounding","confuse","conjugation","consider","considerate","consistent","console"],window.SWIFT_ENGLISH_BASE_DICTIONARY,625],
   ["zh",["前","后","东","西","南","北","爸","妈","哥","姐","走","坐","站","写","读","问","答","睡","起","床"],window.SWIFT_CHINESE_BASE_DICTIONARY,206],
   ["ms",["cari","cakap","cantik","cepat","cukup","dari","daripada","dia","dua","hari","hidup","ibu","jalan","jangan","juga","kecil","keluarga","kerja","kita","mereka"],window.SWIFT_MALAY_DICTIONARY,227]
  ];
@@ -864,7 +864,7 @@ test("Japanese Chinese Dictionary expansion tranche 10 completes the remaining s
 test("Japanese Dictionary expansion tranche 09 covers 20 further English and 20 Malay entries",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["contemplate","context","contingency","convenient","cooperate","counterfactual","crave","create","creative","criticise","crouch","cryosphere","cryptography","curiosity","curious","currently","cytokinesis","deadline","deamination","decarbonization"],window.SWIFT_ENGLISH_BASE_DICTIONARY,613],
+  ["en",["contemplate","context","contingency","convenient","cooperate","counterfactual","crave","create","creative","criticise","crouch","cryosphere","cryptography","curiosity","curious","currently","cytokinesis","deadline","deamination","decarbonization"],window.SWIFT_ENGLISH_BASE_DICTIONARY,625],
   ["ms",["minta","nama","orang","pagi","sangat","satu","sudah","tidak","tinggal","yang","abang","abjad","adat","adik","alamat","alat","aman","ambil","amalan","angin"],window.SWIFT_MALAY_DICTIONARY,227]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
@@ -946,7 +946,7 @@ test("Japanese English Dictionary expansion tranche 10 adds twenty source-comple
 test("Japanese Dictionary expansion tranche 10 covers 20 further English and 20 Malay entries",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["decide","decision","decolonization","defiant","definitely","delay","demography","deontology","depend","dependable","describe","deserve","despite","despondent","detail","develop","diagenesis","diapause","diaspora","dichotomy"],window.SWIFT_ENGLISH_BASE_DICTIONARY,613],
+  ["en",["decide","decision","decolonization","defiant","definitely","delay","demography","deontology","depend","dependable","describe","deserve","despite","despondent","detail","develop","diagenesis","diapause","diaspora","dichotomy"],window.SWIFT_ENGLISH_BASE_DICTIONARY,625],
   ["ms",["antara","api","apabila","arah","atas","awan","ayah","ayam","bandar","bangun","baring","bas","basah","bawah","bayar","belajar","beli","belum","benar","benda"],window.SWIFT_MALAY_DICTIONARY,227]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
@@ -1003,7 +1003,7 @@ test("Japanese Malay Dictionary expansion tranche 07 adds twenty source-complete
 test("Japanese Dictionary expansion tranche 11 adds twenty further English and Malay source records",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["difference","differentiation","dihedral","dilution","directly","disambiguation","disappoint","disappointed","discipline","discover","discuss","dismayed","dissonance","draft","dread","eager","ecotone","effective","efficacy","efficient"],window.SWIFT_ENGLISH_BASE_DICTIONARY,613],
+  ["en",["difference","differentiation","dihedral","dilution","directly","disambiguation","disappoint","disappointed","discipline","discover","discuss","dismayed","dissonance","draft","dread","eager","ecotone","effective","efficacy","efficient"],window.SWIFT_ENGLISH_BASE_DICTIONARY,625],
   ["ms",["benci","berani","berat","bersih","besi","betul","bilik","binatang","bintang","biru","buah","bulan","bulat","bunga","buruk","cermin","cuaca","daging","dalam","dapur"],window.SWIFT_MALAY_DICTIONARY,227]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
@@ -1032,7 +1032,7 @@ test("Japanese Dictionary expansion tranche 11 adds twenty further English and M
 test("Japanese Dictionary expansion tranche 12 adds twenty English and twenty Malay source records",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["effort","either","elated","embarrassed","embrace","emergency","emotion","empathetic","empathy","encounter","encourage","endemic","endogeneity","enough","environment","envy","epistasis","epistemic","epistemology","equifinality"],window.SWIFT_ENGLISH_BASE_DICTIONARY,613],
+  ["en",["effort","either","elated","embarrassed","embrace","emergency","emotion","empathetic","empathy","encounter","encourage","endemic","endogeneity","enough","environment","envy","epistasis","epistemic","epistemology","equifinality"],window.SWIFT_ENGLISH_BASE_DICTIONARY,625],
   ["ms",["darah","daun","dekat","depan","duduk","dunia","emas","empat","enam","esok","gaji","gambar","garam","gelap","gigi","gunung","hantar","harga","hijau","bapa"],window.SWIFT_MALAY_DICTIONARY,227]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
@@ -1494,4 +1494,36 @@ test("Japanese Dictionary tap and tense examples are repaired and translated in 
   assert.match(tapJa.senses[1].examples[1],/蛇口/u);
   assert.equal(tenseJa.senses.length,tense.senses.length);
   assert.match(tenseJa.senses[1].examples[1],/首.*筋肉/u);
+});
+
+
+test("Japanese Dictionary source examples are repaired across twelve English headwords",()=>{
+  const window=loadDictionaryOverlay();
+  const entries=window.SWIFT_ENGLISH_BASE_DICTIONARY;
+  const expected={
+    therefore:"The evidence was incomplete; therefore, the team delayed its decision.",
+    timid:"He was too timid to speak in front of the group.",
+    tolerant:"The teacher was tolerant of occasional mistakes.",
+    tremble:"A slight tremble in her voice revealed her nervousness.",
+    trust:"You can trust this information because it comes from a reliable source.",
+    typical:"A typical working day begins at nine.",
+    usual:"She ordered her usual drink at the café.",
+    value:"Our team values open discussion and honest feedback.",
+    various:"Various students joined the discussion.",
+    version:"This version includes the corrected figures.",
+    worthwhile:"It is worthwhile to review your notes before the exam.",
+    tap:"Turn off the tap when you finish washing your hands."
+  };
+  for(const [word,example] of Object.entries(expected)){
+    const entry=entries.find(item=>item.word===word);
+    assert.ok(entry,word+" source exists");
+    const sourceExamples=(entry.senses||[]).flatMap(sense=>sense.examples||[]);
+    assert.ok(sourceExamples.includes(example),word+" has a relevant corrected example");
+  }
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
+  for(const word of Object.keys(expected)){
+    const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en[word];
+    assert.ok(record,word+" has Japanese translation");
+    assert.ok(record.senses.every(sense=>sense.examples?.length),word+" sense examples are translated");
+  }
 });
