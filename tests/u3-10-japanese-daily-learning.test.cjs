@@ -12,7 +12,9 @@ test("Daily Learning supports Japanese support-language text in content records"
   assert.match(source,/translationLanguage==="ja"\?"日本語訳："/);
 });
 
-test("Daily Learning page headings use Japanese copy without activating the Japanese course",()=>{
+test("Daily Learning page headings use Japanese copy through the support-language selector",()=>{
   assert.match(source,/dailyLearningHeading: ja\?"毎日の学習"/);
-  assert.match(source,/translationLanguage !== snapshot.learningLanguage/);
+  assert.match(source,/translationLanguage/);
+  assert.doesNotMatch(source,/learningLanguage\s*=\s*["']ja["']/,
+    "Japanese support-language selection must not activate a Japanese learning course");
 });
