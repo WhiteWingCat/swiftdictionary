@@ -3201,10 +3201,10 @@
       mistakes:["誤：the my bag. 正：my bag.","誤：The bag is her. 正：The bag is hers.","「その犬のしっぽ」と言う場合、it's tail ではなく its tail と書きます。"],
       practices:[
         {q:"This is ___ classroom.（これは私たちの教室です。）",options:["ours","our","we"],answer:1},
-        {q:"Where are my keys? — ___ are here.",options:["your","yours","you"],answer:1},
+        {q:"Where are my keys? — ___ are here.（鍵はどこにありますか？）",options:["your","yours","you"],answer:1},
         {q:"その犬は ___ tail を振りました。",options:["it's","its","it"],answer:1},
         {q:"正しい英文を選びましょう。",options:["That phone is mine.","That phone is my.","That phone is the mine."],answer:0},
-        {q:"They brought ___ own food.",options:["theirs","their","them"],answer:1}
+        {q:"They brought ___ own food.（彼らは自分たちの食べ物を持参しました。）",options:["theirs","their","them"],answer:1}
       ]
     },
     "i-indirect-questions":{
@@ -3217,10 +3217,10 @@
       mistakes:["誤：where is the hotel. 正：where the hotel is.","疑問詞の前に if を置かないでください。","間接疑問文の中に do を追加しないでください。"],
       practices:[
         {q:"正しい間接疑問文を選びましょう。",options:["where is the library","where the library is","where does the library"],answer:1},
-        {q:"Do you know ___ the train has arrived?",options:["that","whether","what"],answer:1},
-        {q:"I wonder why ___ so quiet.",options:["is he","he is","does he"],answer:1},
+        {q:"Do you know ___ the train has arrived?（電車が到着したかどうか知っていますか？）",options:["that","whether","what"],answer:1},
+        {q:"I wonder why ___ so quiet.（なぜ彼がこんなに静かなのか不思議です。）",options:["is he","he is","does he"],answer:1},
         {q:"正しい表現を選びましょう。",options:["Can you explain how this works?","Can you explain how does this work?","Can you explain how works this?"],answer:0},
-        {q:"She asked me what time ___.",options:["did the film start","the film started","started the film"],answer:1}
+        {q:"She asked me what time ___.（彼女は何時に始まるのか私に尋ねました。）",options:["did the film start","the film started","started the film"],answer:1}
       ]
     },
     "i-narrative-past-perfect":{
@@ -3232,11 +3232,11 @@
       examples:["The train had left before we arrived.","He recognised the street because he had been there.","I had never tried sushi before that trip.","After they had checked the figures, they sent the report.","The ground was wet because it had rained."],
       mistakes:["had went ではなく had gone を使います。","物語のすべての出来事に過去完了形を使わないでください。","出来事の順序が明確な場合は過去形を使いましょう。"],
       practices:[
-        {q:"By the time guests arrived, we ___ dinner.",options:["had prepared","have prepared","prepare"],answer:0},
+        {q:"By the time guests arrived, we ___ dinner.（客が到着するまでに、私たちは夕食を用意していました。）",options:["had prepared","have prepared","prepare"],answer:0},
         {q:"正しい形を選びましょう。",options:["had went","had gone","had go"],answer:1},
-        {q:"She knew the answer because she ___ the chapter.",options:["had read","has read tomorrow","read tomorrow"],answer:0},
+        {q:"She knew the answer because she ___ the chapter.（彼女はその章を読んでいたので答えが分かりました。）",options:["had read","has read tomorrow","read tomorrow"],answer:0},
         {q:"先に起きた出来事を示す文を選びましょう。",options:["The film started after we had sat down.","The film had start after we sat down.","The film starts after we had sat down."],answer:0},
-        {q:"When I got home, he ___ already ___.",options:["has / left","had / left","did / left"],answer:1}
+        {q:"When I got home, he ___ already ___.（私が帰宅したとき、彼はすでに出発していました。）",options:["has / left","had / left","did / left"],answer:1}
       ]
     },
     "i-adjective-preposition-patterns":{
@@ -3248,11 +3248,11 @@
       examples:["She is interested in marine biology.","He is responsible for the final report.","Are you aware of the new deadline?","This design is similar to the earlier version.","They are proud of their team's progress."],
       mistakes:["interested on ではなく interested in と言います。","responsible of ではなく responsible for と言います。","直訳せず、形容詞に続く補語のパターンを確認しましょう。"],
       practices:[
-        {q:"She is interested ___ science.",options:["on","in","at"],answer:1},
-        {q:"He is responsible ___ the schedule.",options:["of","for","to"],answer:1},
-        {q:"Are you aware ___ the change?",options:["of","for","with"],answer:0},
+        {q:"She is interested ___ science.（彼女は科学に興味があります。）",options:["on","in","at"],answer:1},
+        {q:"He is responsible ___ the schedule.（彼はスケジュールを担当しています。）",options:["of","for","to"],answer:1},
+        {q:"Are you aware ___ the change?（その変更を知っていますか？）",options:["of","for","with"],answer:0},
         {q:"正しい表現を選びましょう。",options:["proud of their work","proud for their work","proud at their work"],answer:0},
-        {q:"This model is similar ___ ours.",options:["with","to","for"],answer:1}
+        {q:"This model is similar ___ ours.（このモデルは私たちのものと似ています。）",options:["with","to","for"],answer:1}
       ]
     }
   };
@@ -3276,11 +3276,11 @@
       examples:["Mina speaks French better than I do.","Will it work? I hope so.","I need a larger folder; this one is small.","Some chose tea, and others coffee.","He said he would call, and he did."],
       mistakes:["one を不可算名詞の代わりに使わないでください。","否定的な予想には I don't think so を使います。","指す内容が曖昧になる場合は語句を省略しないでください。"],
       practices:[
-        {q:"She can swim, and I can ___.",options:["too","so","one"],answer:0},
-        {q:"Will they agree? I think ___.",options:["one","so","do"],answer:1},
+        {q:"She can swim, and I can ___.（彼女は泳げます。私も泳げます。）",options:["too","so","one"],answer:0},
+        {q:"Will they agree? I think ___.（彼らは賛成するでしょうか？そう思います。）",options:["one","so","do"],answer:1},
         {q:"one の正しい使い方を選びましょう。",options:["I prefer the blue one.","I prefer the blue ones water.","I prefer one information."],answer:0},
         {q:"省略が明確に使われている文を選びましょう。",options:["Some chose tea; others coffee.","Some chose tea; others chose coffee it.","Some chose tea; others choosing coffee."],answer:0},
-        {q:"He studies more consistently than I ___.",options:["am","do","so"],answer:1}
+        {q:"He studies more consistently than I ___.（彼は私よりも継続して勉強しています。）",options:["am","do","so"],answer:1}
       ]
     },
     "a-stance-reporting-verbs":{
@@ -3340,10 +3340,10 @@
       examples:["The outcome depends on several factors.","They insisted on seeing the document.","The delay prevented us from arriving on time.","There is strong evidence for the proposal.","She is deeply concerned about the changes."],
       mistakes:["depend of ではなく depend on と言います。","insist to see ではなく insist on seeing と言います。","powerful rain より heavy rain のほうが自然です。"],
       practices:[
-        {q:"The result depends ___ the sample.",options:["of","on","at"],answer:1},
-        {q:"They insisted ___ the original receipt.",options:["to see","on seeing","for see"],answer:1},
+        {q:"The result depends ___ the sample.（結果は標本に左右されます。）",options:["of","on","at"],answer:1},
+        {q:"They insisted ___ the original receipt.（彼らは原本の領収書を求めました。）",options:["to see","on seeing","for see"],answer:1},
         {q:"自然なコロケーションを選びましょう。",options:["strong evidence","powerful evidence","hard evidence of a feeling"],answer:0},
-        {q:"The roadworks prevented us ___ the station.",options:["to reach","from reaching","for reach"],answer:1},
+        {q:"The roadworks prevented us ___ the station.（道路工事のため、私たちは駅にたどり着けませんでした。）",options:["to reach","from reaching","for reach"],answer:1},
         {q:"自然な表現を選びましょう。",options:["deeply concerned","strongly worriedly","highly concern"],answer:0}
       ]
     }
@@ -3369,9 +3369,9 @@
       mistakes:["誤：She sings beautiful. 正：She sings beautifully。副詞は sings を修飾します。","誤：The soup tastes deliciously. 正：The soup tastes delicious。ここで taste は連結動詞です。","friendly は形容詞であり副詞ではありません。副詞的に表す場合は in a friendly way とします。"],
       practices:[
         {q:"正しい英文を選びましょう。",options:["He drives carefully.","He drives careful.","He careful drives."],answer:0},
-        {q:"The flowers smell ___.",options:["sweetly","sweet","sweetness"],answer:1},
+        {q:"The flowers smell ___.（その花はよい香りがします。）",options:["sweetly","sweet","sweetness"],answer:1},
         {q:"「They worked quietly」の副詞はどれですか？",options:["They","worked","quietly"],answer:2},
-        {q:"She speaks English ___.",options:["good","well","goodly"],answer:1},
+        {q:"She speaks English ___.（彼女は英語を上手に話します。）",options:["good","well","goodly"],answer:1},
         {q:"-ly で終わらなくても副詞になれる語はどれですか？",options:["friendly","fast","lovely"],answer:1}
       ]
     },
@@ -3384,11 +3384,11 @@
       examples:["This bag is lighter than mine.","The blue building is more modern than the old library.","June was the hottest month of the year.","That was the most useful explanation in the lesson.","Her second result was better than her first.","The two rooms are as bright as each other."],
       mistakes:["誤：more easier. 正：easier。比較を表す語を二重に使わないでください。","誤：the most fastest. 正：the fastest。","二つ目の対象を示す場合は比較級の後に than を使います：taller than me。"],
       practices:[
-        {q:"This road is ___ than the highway.",options:["narrow","narrower","narrowest"],answer:1},
+        {q:"This road is ___ than the highway.（この道は高速道路より狭いです。）",options:["narrow","narrower","narrowest"],answer:1},
         {q:"正しい表現を選びましょう。",options:["more useful","usefuller","most useful than"],answer:0},
-        {q:"It is ___ building in the town.",options:["the taller","the most tall","the tallest"],answer:2},
-        {q:"The weather is ___ today than yesterday.",options:["good","better","best"],answer:1},
-        {q:"My desk is as ___ as yours.",options:["wide","wider","widest"],answer:0}
+        {q:"It is ___ building in the town.（それは町で最も高い建物です。）",options:["the taller","the most tall","the tallest"],answer:2},
+        {q:"The weather is ___ today than yesterday.（今日は昨日より天気がよいです。）",options:["good","better","best"],answer:1},
+        {q:"My desk is as ___ as yours.（私の机はあなたの机と同じ幅です。）",options:["wide","wider","widest"],answer:0}
       ]
     },
     "b-prepositions-time-place":{
@@ -3400,10 +3400,10 @@
       examples:["The meeting starts at 9.00.","Our exam is on Thursday.","My sister was born in November.","The keys are on the kitchen table.","They live in Penang, in Malaysia.","I usually read on the train."],
       mistakes:["誤：in Monday. 正：on Monday。曜日には on を使います。","誤：at 2026. 正：in 2026。年には in を使います。","通常は at home と言います。機械的に at を in に置き換えないでください。"],
       practices:[
-        {q:"The class begins ___ 10.30.",options:["in","on","at"],answer:2},
-        {q:"We are travelling ___ December.",options:["in","on","at"],answer:0},
-        {q:"Her appointment is ___ Tuesday.",options:["in","on","at"],answer:1},
-        {q:"The photograph is ___ the wall.",options:["at","on","in"],answer:1},
+        {q:"The class begins ___ 10.30.（授業は10時30分に始まります。）",options:["in","on","at"],answer:2},
+        {q:"We are travelling ___ December.（私たちは12月に旅行します。）",options:["in","on","at"],answer:0},
+        {q:"Her appointment is ___ Tuesday.（彼女の予約は火曜日です。）",options:["in","on","at"],answer:1},
+        {q:"The photograph is ___ the wall.（写真は壁に掛かっています。）",options:["at","on","in"],answer:1},
         {q:"一般的に自然な表現を選びましょう。",options:["in home","at home","on home"],answer:1}
       ]
     },
@@ -3417,10 +3417,10 @@
       mistakes:["すでに決めている意図を表す場合、その場での決定を示す will より going to のほうが明確なことがあります。","手配済みの予定すべてに will を使わず、現在進行形も使いましょう。","when、before、as soon as などの未来を表す時間節では、通常現在形を使います：Call me when you arrive。"],
       practices:[
         {q:"電話が鳴っています。I ___ answer it.",options:["will","am going","am"],answer:0},
-        {q:"Look at that dark sky! It ___.",options:["will raining","is going to rain","rains yesterday"],answer:1},
-        {q:"We ___ the dentist at 3 p.m.; the appointment is booked.",options:["see","are seeing","will seeing"],answer:1},
-        {q:"The flight ___ at 7.45 tomorrow.",options:["leaves","is leave","will leaving"],answer:0},
-        {q:"Call me when you ___ home.",options:["will arrive","arrive","arriving"],answer:1}
+        {q:"Look at that dark sky! It ___.（あの暗い空を見てください。雨が降りそうです。）",options:["will raining","is going to rain","rains yesterday"],answer:1},
+        {q:"We ___ the dentist at 3 p.m.; the appointment is booked.（午後3時に歯医者の予約があります。）",options:["see","are seeing","will seeing"],answer:1},
+        {q:"The flight ___ at 7.45 tomorrow.（その便は明日7時45分に出発します。）",options:["leaves","is leave","will leaving"],answer:0},
+        {q:"Call me when you ___ home.（家に着いたら電話してください。）",options:["will arrive","arrive","arriving"],answer:1}
       ]
     }
   };
@@ -3444,9 +3444,9 @@
       examples:["I usually check my messages after breakfast.","They sometimes study together at the library.","Our teacher is always patient.","You can often find fresh fruit at this market.","We visit our grandparents twice a month."],
       mistakes:["誤：I go usually by bus. 正：I usually go by bus。","誤：She doesn't never eat meat. 正：She never eats meat。","be 動詞を使う通常の文では She is often tired とし、She often is tired とはしません。"],
       practices:[
-        {q:"I ___ drink tea in the morning.",options:["usually","am usually","usually am"],answer:0},
-        {q:"He is ___ late for class.",options:["often","often is","does often"],answer:0},
-        {q:"We have ___ seen snow.",options:["never","don't never","never don't"],answer:0},
+        {q:"I ___ drink tea in the morning.（私は朝、たいていお茶を飲みます。）",options:["usually","am usually","usually am"],answer:0},
+        {q:"He is ___ late for class.（彼は授業によく遅れます。）",options:["often","often is","does often"],answer:0},
+        {q:"We have ___ seen snow.（私たちは雪を見たことがありません。）",options:["never","don't never","never don't"],answer:0},
         {q:"文末によく置かれる表現はどれですか？",options:["usually","twice a week","always"],answer:1},
         {q:"自然な英文を選びましょう。",options:["She always is kind.","She is always kind.","She is kind alwaysly."],answer:1}
       ]
@@ -3460,11 +3460,11 @@
       examples:["My brother can speak three languages.","Could you open the window, please?","When she was younger, she could run very quickly.","We managed to find the address before dark.","Can I use your charger for a moment?"],
       mistakes:["誤：She can to swim. 正：She can swim。","誤：He cans drive. 正：He can drive。","過去の一度の成功には We managed to catch the train のほうが We could catch the train より自然なことが多いです。"],
       practices:[
-        {q:"My sister ___ play the violin.",options:["can","cans","can to"],answer:0},
+        {q:"My sister ___ play the violin.（私の姉はバイオリンを弾けます。）",options:["can","cans","can to"],answer:0},
         {q:"最も丁寧な依頼を選びましょう。",options:["Open the door.","Could you open the door, please?","You open door."],answer:1},
-        {q:"When I was five, I ___ read simple stories.",options:["can","could","am able"],answer:1},
-        {q:"We ___ reach the station just before the doors closed.",options:["managed to","could to","can"],answer:0},
-        {q:"___ I leave a little earlier today?",options:["Could","Could to","Do could"],answer:0}
+        {q:"When I was five, I ___ read simple stories.（5歳のとき、私は簡単な物語を読むことができました。）",options:["can","could","am able"],answer:1},
+        {q:"We ___ reach the station just before the doors closed.（ドアが閉まる直前に駅へ着くことができました。）",options:["managed to","could to","can"],answer:0},
+        {q:"___ I leave a little earlier today?（今日は少し早く帰ってもよいですか？）",options:["Could","Could to","Do could"],answer:0}
       ]
     },
     "b-imperatives-instructions":{
@@ -3477,7 +3477,7 @@
       mistakes:["誤：To turn left at the junction. 正：Turn left at the junction。","誤：Don't to touch the switch. 正：Don't touch the switch。","命令文を丁寧な依頼として使う場合は please と適切な口調を選びましょう。"],
       practices:[
         {q:"正しい指示文を選びましょう。",options:["Turn off the lights.","To turn off the lights.","Turning off the lights."],answer:0},
-        {q:"___ touch the hot surface.",options:["Not","Don't","Doesn't"],answer:1},
+        {q:"___ touch the hot surface.（熱い表面に触らないでください。）",options:["Not","Don't","Doesn't"],answer:1},
         {q:"依頼をより丁寧にする語はどれですか？",options:["Please","Never you","Must to"],answer:0},
         {q:"最後の手順を導入する語はどれですか？",options:["Finally","Because","Although"],answer:0},
         {q:"話し手も含む提案を選びましょう。",options:["Let's begin.","Begins now.","To begin."],answer:0}
@@ -3492,9 +3492,9 @@
       examples:["Lina bought bread and milk.","The room is small, but it is comfortable.","We took an umbrella because the forecast predicted rain.","The road was closed, so we took another route.","He was tired, but he finished the assignment."],
       mistakes:["誤：I was hungry, I made a sandwich. 正：I was hungry, so I made a sandwich。","誤：Because it was late, so we went home. 正：Because it was late, we went home。","because は理由、so は結果を示します。役割を逆にしないでください。"],
       practices:[
-        {q:"I stayed home ___ I was unwell.",options:["because","so","but"],answer:0},
-        {q:"The shop was closed, ___ we returned later.",options:["because","so","and"],answer:1},
-        {q:"The phone is old, ___ it still works well.",options:["because","but","so"],answer:1},
+        {q:"I stayed home ___ I was unwell.（体調が悪かったので家にいました。）",options:["because","so","but"],answer:0},
+        {q:"The shop was closed, ___ we returned later.（店が閉まっていたので、後でもう一度来ました。）",options:["because","so","and"],answer:1},
+        {q:"The phone is old, ___ it still works well.（その電話は古いですが、まだよく動きます。）",options:["because","but","so"],answer:1},
         {q:"情報を追加する接続詞はどれですか？",options:["and","but","because"],answer:0},
         {q:"正しく接続された文を選びましょう。",options:["It was raining, we stayed inside.","It was raining, so we stayed inside.","Because it was raining, so we stayed inside."],answer:1}
       ]
@@ -3580,10 +3580,10 @@
       examples:["The neighbour who helped us is a teacher.","The laptop that I bought last year still works well.","Mira, whose brother studies medicine, speaks three languages.","The museum, which opened in 1920, attracts many visitors.","The recipe (that) you shared was easy to follow."],
       mistakes:["誤：My aunt, that lives in Ipoh, is visiting. 正：My aunt, who lives in Ipoh, is visiting。非限定用法では that を使いません。","主語である関係代名詞を省略しないでください：The person who called left a message。","所有には whose を使います。who's は who is または who has の短縮形です。"],
       practices:[
-        {q:"The artist ___ painted this picture is from Sabah.",options:["who","which","whose"],answer:0},
-        {q:"The phone ___ I ordered arrived today.",options:["who","that","whose"],answer:1},
+        {q:"The artist ___ painted this picture is from Sabah.（この絵を描いた芸術家はサバ州出身です。）",options:["who","which","whose"],answer:0},
+        {q:"The phone ___ I ordered arrived today.（私が注文した電話が今日届きました。）",options:["who","that","whose"],answer:1},
         {q:"正しい非限定用法の関係詞節を選びましょう。",options:["My car, that is ten years old, still runs.","My car, which is ten years old, still runs.","My car which, is ten years old, still runs."],answer:1},
-        {q:"The student ___ project won is absent today.",options:["who","whose","which"],answer:1},
+        {q:"The student ___ project won is absent today.（プロジェクトが受賞した学生は今日欠席しています。）",options:["who","whose","which"],answer:1},
         {q:"関係代名詞を省略できる文はどれですか？",options:["The woman who called is waiting.","The film that we watched was funny.","The dog that lives next door is friendly."],answer:1}
       ]
     },
@@ -3596,11 +3596,11 @@
       examples:["I enjoy learning new languages.","They decided to take the earlier train.","She is interested in studying architecture.","He avoided answering the difficult question.","Remember to bring your student card.","I remember meeting your teacher last year."],
       mistakes:["誤：I enjoy to swim. 正：I enjoy swimming。","誤：We discussed to change the plan. 正：We discussed changing the plan。","remember to do（作業を忘れない）と remember doing（過去の記憶）を混同しないでください。"],
       practices:[
-        {q:"I enjoy ___ before breakfast.",options:["to walk","walking","walk"],answer:1},
-        {q:"They hope ___ the project next week.",options:["finishing","finish","to finish"],answer:2},
-        {q:"She is interested in ___ Japanese.",options:["learn","learning","to learning"],answer:1},
-        {q:"Please remember ___ the lights before leaving.",options:["turning off","to turn off","turn off"],answer:1},
-        {q:"I remember ___ him at the conference last year.",options:["meeting","to meet","meet"],answer:0}
+        {q:"I enjoy ___ before breakfast.（私は朝食前に歩くのが好きです。）",options:["to walk","walking","walk"],answer:1},
+        {q:"They hope ___ the project next week.（彼らは来週そのプロジェクトを終えることを望んでいます。）",options:["finishing","finish","to finish"],answer:2},
+        {q:"She is interested in ___ Japanese.（彼女は日本語を学ぶことに興味があります。）",options:["learn","learning","to learning"],answer:1},
+        {q:"Please remember ___ the lights before leaving.（出かける前に電気を消すのを忘れないでください。）",options:["turning off","to turn off","turn off"],answer:1},
+        {q:"I remember ___ him at the conference last year.（昨年の会議で彼に会ったことを覚えています。）",options:["meeting","to meet","meet"],answer:0}
       ]
     },
     "a-paraphrase-synthesis":{
