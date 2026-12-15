@@ -6434,3 +6434,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 44 — weather, land processes, waste and community. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ embun:{headword:"露・朝露",breakdown:"水蒸気が冷たい表面で凝結してできる、小さな水滴です。",related:"露；朝露；結露；水滴；凝結",examples:["朝の露が草の葉にまだ残っていました。"],senses:[{definition:"水蒸気が冷たい表面で凝結してできる細かな水滴。",examples:["朝の露が草の葉にまだ残っていました。"]}]},
+ kabut:{headword:"霧",breakdown:"地表近くに浮かぶ細かな水滴の集まりで、視界を悪くします。",related:"霧；濃霧；靄；視界；水滴",examples:["濃い霧が高地の道路を覆いました。"],senses:[{definition:"地表近くの細かな水滴で、視界を低下させるもの。",examples:["濃い霧が高地の道路を覆いました。"]}]},
+ kelembapan:{headword:"湿度・水分量",breakdown:"空気または物質に含まれる水蒸気や水分の量です。",related:"湿度；水分；湿気；水蒸気；相対湿度",examples:["午後の雨の後、空気の湿度が上がりました。"],senses:[{definition:"空気や物質に含まれる水蒸気または水分の量。",examples:["午後の雨の後、空気の湿度が上がりました。"]}]},
+ suhu:{headword:"温度",breakdown:"物体や周囲の環境がどれほど熱いか、または冷たいかを示す尺度です。",related:"温度；気温；体温；熱；摂氏",examples:["子どもの具合が悪そうなときは体温を測ってください。"],senses:[{definition:"物体や環境の温かさまたは冷たさを示す尺度。",examples:["子どもの具合が悪そうなときは体温を測ってください。"]}]},
+ "ramalan cuaca":{headword:"天気予報",breakdown:"特定の地域について、一定期間の大気の状態を予測したものです。",related:"天気予報；気象予報；天候；気象情報；降水確率",examples:["屋外活動を計画する前に天気予報を確認してください。"],senses:[{definition:"特定の地域と期間における大気の状態の予測。",examples:["屋外活動を計画する前に天気予報を確認してください。"]}]},
+ "musim tengkujuh":{headword:"雨季・モンスーン期",breakdown:"特定の地域で大雨が長く続くことが多い季節です。",related:"雨季；モンスーン期；季節風；豪雨；降雨期",examples:["沿岸部の住民は雨季に備えています。"],senses:[{definition:"特定の地域で長期間の大雨がよく見られる季節。",examples:["沿岸部の住民は雨季に備えています。"]}]},
+ hakisan:{headword:"侵食・浸食",breakdown:"水、風、またはその他の力によって土壌や岩石が徐々に削られる過程です。",related:"侵食；浸食；土壌流出；風化；地形変化",examples:["植樹は土壌侵食を減らすのに役立ちます。"],senses:[{definition:"水、風、またはその他の作用によって土や岩が削られる過程。",examples:["植樹は土壌侵食を減らすのに役立ちます。"]}]},
+ "tanah runtuh":{headword:"地滑り・土砂崩れ",breakdown:"土、岩、または斜面の物質が高い場所から斜面を下って移動する現象です。",related:"地滑り；土砂崩れ；斜面崩壊；土砂；斜面災害",examples:["地滑りでその村へ続く道路がふさがれました。"],senses:[{definition:"土や岩などの斜面の物質が斜面を下って移動する現象。",examples:["地滑りでその村へ続く道路がふさがれました。"]}]},
+ sisa:{headword:"残留物・廃棄物・残り",breakdown:"使用、加工、または生産の後に残る材料です。",related:"残留物；廃棄物；残り；くず；副産物",examples:["食品の残りはリサイクル可能な材料と分けてください。"],senses:[{definition:"使用や加工、生産の後に残る材料。",examples:["食品の残りはリサイクル可能な材料と分けてください。"]}]},
+ "sisa makanan":{headword:"食品廃棄物・食べ残し",breakdown:"食べられずに残った食品、または調理の過程で生じる食品の余りです。",related:"食品廃棄物；食べ残し；生ごみ；食品ロス；残飯",examples:["食品ロスを減らすため、必要な量だけ料理を取り分けてください。"],senses:[{definition:"食べられずに残った食品、または調理過程の余り。",examples:["食品ロスを減らすため、必要な量だけ料理を取り分けてください。"]}]},
+ "tong kitar semula":{headword:"リサイクルボックス・資源回収箱",breakdown:"リサイクル可能な材料を集めるために指定された容器です。",related:"リサイクルボックス；資源回収箱；分別容器；資源ごみ；回収",examples:["プラスチックボトルは指定のリサイクルボックスに入れてください。"],senses:[{definition:"リサイクル可能な材料を集めるための専用容器。",examples:["プラスチックボトルは指定のリサイクルボックスに入れてください。"]}]},
+ "pusat kitar semula":{headword:"リサイクルセンター・資源回収施設",breakdown:"使用済み材料を集め、分別し、再資源化のために処理する場所です。",related:"リサイクルセンター；資源回収施設；分別；再資源化；廃棄物管理",examples:["住民は古新聞をリサイクルセンターへ持ち込みました。"],senses:[{definition:"使用済み材料を集め、分別し、再資源化のために処理する場所。",examples:["住民は古新聞をリサイクルセンターへ持ち込みました。"]}]},
+ "tapak pelupusan":{headword:"廃棄物処分場・埋立処分場",breakdown:"廃棄物を管理された方法で処分するために指定された区域です。",related:"廃棄物処分場；埋立処分場；最終処分場；ごみ処理；廃棄物管理",examples:["固形廃棄物は認可された処分場へ運ばれます。"],senses:[{definition:"廃棄物を管理された方法で処分するための指定区域。",examples:["固形廃棄物は認可された処分場へ運ばれます。"]}]},
+ sukarelawan:{headword:"ボランティア・志願者",breakdown:"強制されることなく、自発的に時間や労力、サービスを提供する人です。",related:"ボランティア；志願者；奉仕活動；自発的な支援；地域活動",examples:["ボランティアは洪水被災者へ食料を配りました。"],senses:[{definition:"自発的に時間や労力、サービスを提供する人。",examples:["ボランティアは洪水被災者へ食料を配りました。"]}]},
+ derma:{headword:"寄付・寄贈",breakdown:"特定の目的のために提供されるお金、物品、または支援です。",related:"寄付；寄贈；募金；支援；寄付金",examples:["人々は家を失った家族に寄付をしました。"],senses:[{definition:"特定の目的のために提供される金銭、物品、または援助。",examples:["人々は家を失った家族に寄付をしました。"]}]},
+ sumbangan:{headword:"貢献・寄付・協力",breakdown:"目的の達成を助けるために提供される贈り物や努力です。",related:"貢献；寄付；協力；支援；寄与",examples:["住民からの寄付によって地域ホールを修理できました。"],senses:[{definition:"目的の達成を助けるために提供される物や努力。",examples:["住民からの寄付によって地域ホールを修理できました。"]}]},
+ kebajikan:{headword:"福祉・福利・生活支援",breakdown:"人々の良好な生活状態と、社会の必要や利益を守るための取り組みです。",related:"福祉；福利；生活支援；社会保障；公共サービス",examples:["福祉プログラムは低所得世帯を支援します。"],senses:[{definition:"良好な生活状態、および人々の必要や利益を守る取り組み。",examples:["福祉プログラムは低所得世帯を支援します。"]}]},
+ penduduk:{headword:"住民・居住者",breakdown:"特定の地域に恒久的または一定期間住んでいる人です。",related:"住民；居住者；住人；地域住民；人口",examples:["村の住民は週末に共同清掃を行いました。"],senses:[{definition:"ある地域に恒久的または一定期間住んでいる人。",examples:["村の住民は週末に共同清掃を行いました。"]}]},
+ komuniti:{headword:"コミュニティ・地域社会",breakdown:"同じ地域に住む人々、または共通の関心を持つ人々の集まりです。",related:"コミュニティ；地域社会；共同体；住民；共通の関心",examples:["その地域社会は協力して遊び場を清掃しました。"],senses:[{definition:"同じ地域に住む、または共通の関心を持つ人々の集まり。",examples:["その地域社会は協力して遊び場を清掃しました。"]}]},
+ persatuan:{headword:"協会・団体・組合",breakdown:"共通の目的や関心のために人々が結成した組織です。",related:"協会；団体；組合；サークル；組織",examples:["彼女は大学の写真協会に参加しました。"],senses:[{definition:"共通の目的や関心のために人々が結成した組織。",examples:["彼女は大学の写真協会に参加しました。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
