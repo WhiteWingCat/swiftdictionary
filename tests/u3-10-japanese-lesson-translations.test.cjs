@@ -80,7 +80,7 @@ test("Japanese Lesson tranches cover one permanent lesson in Chinese and Malay",
 });
 
 
-test("Japanese translations cover every current English permanent Lesson",()=>{
+test("Japanese translations cover every English base-catalogue Lesson",()=>{
   const window=loadLessonSources();
   const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
@@ -690,4 +690,30 @@ test("Japanese English Lesson batches 07–08 cover ten U3.6 source lessons with
       assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
     });
   }
+});
+
+
+test("Japanese English permanent Lesson coverage is counted against all 72 repository source lessons",()=>{
+  const window=loadLessonSources();
+  const files=[
+    "data/languages/english-lessons.js",
+    "data/english-lessons-expansion.js",
+    "data/english-lessons-u3-6-tranche-01.js",
+    "data/english-lessons-u3-6-tranche-02.js",
+    "data/english-lessons-u3-6-tranche-03.js",
+    "data/english-lessons-u3-6-tranche-04.js",
+    "data/english-lessons-u3-6-tranche-05.js",
+    "data/english-lessons-u3-6-tranche-06.js"
+  ];
+  const sourceIds=new Set();
+  for(const file of files){
+    const source=read(file);
+    for(const match of source.matchAll(/["']?id["']?\\s*:\\s*["']([^"']+)["']/g))sourceIds.add(match[1]);
+  }
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en||{};
+  const covered=[...sourceIds].filter(id=>translated[id]);
+  const missing=[...sourceIds].filter(id=>!translated[id]);
+  assert.equal(sourceIds.size,72,"English source inventory includes all 72 permanent Lessons");
+  assert.equal(covered.length,27,"Japanese coverage count includes base lessons and U3.6 batches 07–08");
+  assert.equal(missing.length,45,"45 English Lessons remain explicitly identified for translation");
 });
