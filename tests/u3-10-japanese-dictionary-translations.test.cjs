@@ -101,3 +101,22 @@ test("Japanese Dictionary second tranche preserves all source senses for common 
     assert.ok(coverage.translatedEntries>=words.length);
   }
 });
+
+
+test("Japanese Dictionary details translate part-of-speech labels without changing source filters",()=>{
+  const window=loadDictionaryOverlay();
+  const en=window.SWIFT_ENGLISH_BASE_DICTIONARY.find(item=>item.word==="accept");
+  const zh=window.SWIFT_CHINESE_BASE_DICTIONARY.find(item=>item.word==="了");
+  const ms=window.SWIFT_MALAY_DICTIONARY.find(item=>item.word==="baik");
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
+  assert.equal(en.part,"verb");
+  assert.equal(en.partJa,"動詞");
+  assert.equal(zh.partJa,"中国語の語彙");
+  assert.equal(ms.partJa,"形容詞");
+  assert.ok(en.senses.every(sense=>sense.partJa==="動詞"));
+  const html=fs.readFileSync(path.resolve(__dirname,"../index.html"),"utf8");
+  assert.match(html,/item\.partJa \|\| item\.part/);
+  assert.match(html,/sense\.partJa \|\| item\.partJa/);
+});
