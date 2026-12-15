@@ -73,3 +73,89 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   })
 });
+
+/* Additional headword tranche: common English, Chinese and Malaysian Standard Malay vocabulary. */
+(() => {
+  const current=window.SWIFT_JAPANESE_DICTIONARY_TRANSLATIONS||{};
+  const en={
+    abundant:{headword:"豊富な",senses:[{definition:"大量に存在する、または十分以上にあること。",examples:["夏の市場には新鮮な果物が豊富にあります。","その地域には豊富な天然資源があります。"]}]},
+    accept:{headword:"受け入れる・承諾する",senses:[
+      {definition:"申し出られたものを受け取る、引き受ける、または検討することに同意する。",examples:["彼女は夕食への招待を受けました。","その会社は私たちの提案を受け入れました。"]},
+      {definition:"ある事柄が真実、有効、または避けられないと認める。",examples:["彼が真実を受け入れるまでには時間がかかりました。","彼女はその間違いの責任を認めました。"]}
+    ]},
+    access:{headword:"アクセス・利用権／アクセスする",senses:[
+      {definition:"場所や情報に入る、使用する、または取得する能力・権利・機会。",examples:["学生は授業の後に図書館を利用できます。","新しいスロープによって、車いす利用者は建物に入りやすくなりました。"]},
+      {definition:"特にコンピューターやアカウントを使って、情報や場所に入る、開く、または取得すること。",examples:["パスワードを忘れたため、自分のアカウントにアクセスできません。","プロフィールからレッスン教材にアクセスできます。"]}
+    ]},
+    accretion:{headword:"付着・堆積による増加",senses:[{definition:"物質が加わることによって、物体や構造が徐々に成長すること。",examples:["惑星は塵や岩石が集積することで形成されました。","堆積物がゆっくりと蓄積し、新しい砂州が形成されました。"]}]},
+    accurate:{headword:"正確な",senses:[{definition:"間違いがなく、事実や基準に合っていること。",examples:["情報が正確であることを確認してください。","その地図は目的地を見つけるのに十分正確です。"]}]},
+    achievable:{headword:"達成可能な",senses:[{definition:"努力すれば実現したり到達したりできること。",examples:["今週は達成可能な目標を設定しましょう。","その目標は難しいですが、達成可能です。"]}]},
+    achieve:{headword:"達成する・成し遂げる",senses:[{definition:"努力によって何かを成功させたり、完了させたりすること。",examples:["彼女は目標を達成するために一生懸命努力しました。","継続的な練習によって多くのことを成し遂げられます。"]}]},
+    acoustics:{headword:"音響学・音響特性",senses:[{definition:"音がどのように発生し、伝わり、知覚されるかを扱う科学。または部屋などの音の響き方。",examples:["スタジオの音響特性のおかげで、小さな声の会話も録音しやすくなりました。","録音機材を選ぶ前に、部屋の音響をテストしました。"]}]},
+    active:{headword:"活動的な・稼働中の",senses:[
+      {definition:"活動に参加したり、何かを行ったりしていて、活動していない状態ではないこと。",examples:["彼女は毎日歩き、活動的な生活を送っています。"]},
+      {definition:"作動している、機能している、または現在使用されていること。",examples:["建物が閉まっている間、警報装置は作動しています。"]}
+    ]},
+    actually:{headword:"実際には・本当は",senses:[{definition:"事実を強調したり、思い込みを訂正したりするときに使う副詞。",examples:["店は閉まっていると思いましたが、実際には開いています。","実は、報告書はもう完成しています。"]}]}
+  };
+  const zh={
+    "也":{headword:"〜も・また",senses:[{definition:"前に述べたことに、同じような事柄を付け加える助詞。",examples:["私も行きたいです。"]}]},
+    "买":{headword:"買う",senses:[{definition:"お金を払って商品やサービスを手に入れること。",examples:["コーヒーを一杯買いたいです。"]}]},
+    "了":{headword:"完了・変化を示す助詞／終える・理解する",senses:[
+      {definition:"動作の完了や状況の変化を示す助詞。",examples:["私は食事をしました。"]},
+      {definition:"終える、決着をつける、または理解するという意味を表す。",examples:["この問題はついに決着がつきました。"]}
+    ]},
+    "二":{headword:"二・第二",senses:[{definition:"数の2、または順序を表す漢字。",examples:["私は二階に住んでいます。"]}]},
+    "人":{headword:"人・人々",senses:[{definition:"人間、または複数の人々を表す。",examples:["ここにはたくさんの人がいます。"]}]},
+    "从":{headword:"〜から・従う",senses:[{definition:"出発点や起点を示す。また、誰かに従うという意味にもなる。",examples:["私はマレーシアから来ました。"]}]},
+    "他":{headword:"彼",senses:[{definition:"男性または文脈上の人物を指す三人称代名詞。",examples:["彼は近くに住んでいます。"]}]},
+    "会":{headword:"できる・知っている／会合・会計",senses:[
+      {definition:"能力や習得した技能を表す。また、会議や集まりを意味する。",examples:["私は中国語を少し話せます。"]},
+      {definition:"「会計」という語では、会計業務や簿記を表す。",examples:["彼女は大学で会計を学んでいます。"]}
+    ]},
+    "住":{headword:"住む・滞在する",senses:[{definition:"ある場所を生活の拠点にする、または一時的にその場所にいること。",examples:["あなたはどこに住んでいますか？"]}]},
+    "你":{headword:"あなた",senses:[{definition:"話し相手を指す二人称代名詞。",examples:["今日はお元気ですか？"]}]}
+  };
+  const ms={
+    baik:{headword:"良い・親切な",senses:[
+      {definition:"品質や状態が良く、適切または満足できること。",examples:["その道路の状態はかなり良くなりました。"]},
+      {definition:"親しみやすく、思いやりがあり、人を助ける性質があること。",examples:["私たちの隣人はとても親切です。"]}
+    ]},
+    baca:{headword:"読む",senses:[{definition:"書かれた言葉や文章を見て、その意味を理解すること。",examples:["弟は絵本を読んでいます。"]}]},
+    bahasa:{headword:"言語・言葉遣い",senses:[
+      {definition:"人々が意思疎通に使う音声、単語、文法の体系。",examples:["子どもは人とのやり取りを通して言語を学びます。"]},
+      {definition:"人が言葉を選び、使う際の文体や表現方法。",examples:["正式なメールを書くときは丁寧な言葉遣いをしてください。"]}
+    ]},
+    bantu:{headword:"助ける・手伝う",senses:[{definition:"誰かに援助や支援を提供すること。",examples:["クラスメートは私の課題の完成を手伝ってくれました。"]}]},
+    besar:{headword:"大きい・重要な",senses:[
+      {definition:"通常よりもサイズ、面積、または数量が大きいこと。",examples:["その大きな建物は遠くからでもよく見えます。"]},
+      {definition:"重要で、主要な、または強い影響力を持つこと。",examples:["その決定はチームに大きな変化をもたらしました。"]}
+    ]},
+    boleh:{headword:"できる・してよい",senses:[
+      {definition:"何かを行う能力や可能性があること。",examples:["彼女は上手に泳ぐことができます。"]},
+      {definition:"何かを行う許可が与えられていること。",examples:["訪問者は登録した後に入ることができます。"]}
+    ]},
+    buku:{headword:"本・記録帳",senses:[
+      {definition:"読書や参照のために、印刷または筆記されたページをまとめて綴じたもの。",examples:["その本にはたくさんの写真が載っています。"]},
+      {definition:"情報を記録するために使う帳簿や記録簿。",examples:["来訪者名簿にあなたの名前を記入してください。"]}
+    ]},
+    datang:{headword:"来る・到着する",senses:[
+      {definition:"別の場所から目的の場所へ移動し、到着すること。",examples:["そのバスは時間どおりに到着しました。"]},
+      {definition:"特に時間や機会などが現れたり、訪れたりすること。",examples:["このような機会は二度と訪れないかもしれません。"]}
+    ]},
+    dengan:{headword:"〜と一緒に・〜で",senses:[
+      {definition:"人や物が他の人や物と一緒にいることを示す。",examples:["彼らは同僚と昼食を食べました。"]},
+      {definition:"何かを行うための道具や方法を示す。",examples:["はさみでその包みを開けてください。"]}
+    ]},
+    kawan:{headword:"友達・仲間",senses:[
+      {definition:"親しい友人関係にある人。",examples:["彼は小学校の頃からの友達です。"]},
+      {definition:"活動に参加したり、誰かに同行したりする人。",examples:["私たちはバドミントンをする仲間を探しています。"]}
+    ]}
+  };
+  window.SWIFT_JAPANESE_DICTIONARY_TRANSLATIONS=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en}),
+    zh:Object.freeze({...current.zh,...zh}),
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
