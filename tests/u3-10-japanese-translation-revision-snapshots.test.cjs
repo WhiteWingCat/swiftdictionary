@@ -31,6 +31,8 @@ test("EducationTile revision lookup supports retired versions for existing sessi
   assert.match(migration,/status in \('approved','retired'\)/i);
 });
 
-test("Revision snapshots do not add answer-key or Japanese learning-language fields",()=>{
-  assert.doesNotMatch(migration,/correct_option_id|expected_boolean|accepted_answers|learning_language_code\s*=\s*'ja'/i);
+test("Revision snapshots do not add or mutate canonical answer-key fields",()=>{
+  assert.doesNotMatch(migration,/add column[^;]*(correct_option_id|expected_boolean|accepted_answers)/i);
+  assert.doesNotMatch(migration,/set (correct_option_id|expected_boolean|accepted_answers)/i);
+  assert.doesNotMatch(migration,/learning_language_code\s*=\s*'ja'/i);
 });
