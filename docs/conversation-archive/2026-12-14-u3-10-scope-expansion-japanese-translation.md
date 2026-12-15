@@ -579,3 +579,12 @@ No schema or data writes were made. The additive migration sequence must install
 - All source explanation/points/example/mistake counts, practice counts, four-option counts and answer indexes are preserved.
 - Exact-head run **49457155310** passed **157/157 tests**, 0 failed, 0 skipped, on application commit `b89c1f87f281ad5feccdd98b84e857c619d5db35`.
 - No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Forty-second implementation checkpoint — Simplified Chinese permanent Lessons 45/72 verified (2026-12-15)
+
+- Added Japanese translations for nine more intermediate Chinese permanent Lessons: 把 construction, 被 passive, conditionals, concession/contrast, simultaneous actions, comparison degree, duration/frequency, modal particles and topic-comment structure.
+- Simplified Chinese permanent Lesson Japanese coverage is now **45/72**. Malay remains complete at 72/72; English remains 17/17.
+- All lesson field counts, practice counts, option counts and answer indexes are preserved.
+- Exact-head run **49457553627** passed **159/159 tests**, 0 failed, 0 skipped, on application commit `5ddc1a230aa13b0debcb8709f59d654c959f3067`.
+- No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
