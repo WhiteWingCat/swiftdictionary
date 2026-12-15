@@ -11102,7 +11102,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "To change something in order to improve or correct it.",
     "examples": [
       "I revised my resume before applying.",
-      "Rheology helps scientists measure how a gel flows under pressure."
+      "The editor asked me to revise the introduction."
     ],
     "tip": "Revise a document, plan, or understanding.",
     "course": "en",
