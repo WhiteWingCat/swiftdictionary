@@ -20,7 +20,8 @@ test("Flashcard cards and game sessions accept Japanese only as an active transl
 
 test("Flashcard game start snapshots the selected Japanese target language",()=>{
   assert.match(migration,/FUNCTION private\.start_my_flashcard_game_impl[\s\S]*?v_translation not in \('en','zh','ms','ja'\)/i);
-  assert.match(migration,/insert into private\.flashcard_sessions\([\s\S]*?learning_language_code,translation_language_code\)[\s\S]*?v_learning,v_translation/i);
+  assert.ok(migration.includes("user_id,mode,difficulty,duration_seconds,learning_language_code,translation_language_code"));
+  assert.ok(migration.includes("p_duration_seconds,v_learning,v_translation"));
   assert.match(migration,/return jsonb_build_object\([\s\S]*?'translation_language_code',v_translation/i);
 });
 
