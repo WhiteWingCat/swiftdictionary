@@ -3420,7 +3420,7 @@
         {q:"Look at that dark sky! It ___.（あの暗い空を見てください。雨が降りそうです。）",options:["will raining","is going to rain","rains yesterday"],answer:1},
         {q:"We ___ the dentist at 3 p.m.; the appointment is booked.（午後3時に歯医者の予約があります。）",options:["see","are seeing","will seeing"],answer:1},
         {q:"The flight ___ at 7.45 tomorrow.（その便は明日7時45分に出発します。）",options:["leaves","is leave","will leaving"],answer:0},
-        {q:"Call me when you ___ home.（家に着いたら電話してください。）",options:["will arrive","arrive","arriving"],answer:1}
+        {q:"I have already decided. I ___ learn to drive.（もう決めました。運転を習うつもりです。）",options:["am going to","will to","going"],answer:0}
       ]
     }
   };
@@ -3922,8 +3922,8 @@
       practices:[
         {q:"___ called me after class.（彼女は授業の後、私に電話しました。）",options:["She","Her","Hers"],answer:0},
         {q:"The teacher spoke to ___.（先生は彼らに話しかけました。）",options:["they","them","their"],answer:1},
-        {q:"Between you and ___, the plan is risky.",options:["I","me","mine"],answer:1},
-        {q:"My brother and ___ are ready.",options:["I","me","mine"],answer:0},
+        {q:"Between you and ___, the plan is risky.（あなたと私の間だけの話ですが、この計画は危険です。）",options:["I","me","mine"],answer:1},
+        {q:"My brother and ___ are ready.（兄と私は準備ができています。）",options:["I","me","mine"],answer:0},
         {q:"They invited ___ and us.（彼らは彼と私たちを招待しました。）",options:["he","him","his"],answer:1}
       ]
     },
@@ -3954,9 +3954,9 @@
       practices:[
         {q:"By Friday, I ___ the draft.（金曜日までに草稿を書き終えています。）",options:["will have finished","will have been finishing","will finish"],answer:0},
         {q:"By noon, she ___ for six hours.（正午までに彼女は6時間運転し続けていることになります。）",options:["will have driven","will have been driving","will be driving"],answer:1},
-        {q:"By next month, they ___ to a new house.",options:["will have moved","will have been moving","will move"],answer:0},
-        {q:"Will you ___ the course by then?",options:["have completed","have been completing","completed"],answer:0},
-        {q:"In May, we ___ here for ten years.",options:["will have lived","will have been living","will be living"],answer:1}
+        {q:"By next month, they ___ to a new house.（来月までに、彼らは新しい家へ引っ越しているでしょう。）",options:["will have moved","will have been moving","will move"],answer:0},
+        {q:"Will you ___ the course by then?（その時までにコースを修了していますか？）",options:["have completed","have been completing","completed"],answer:0},
+        {q:"In May, we ___ here for ten years.（5月で、ここに住み始めて10年になります。）",options:["will have lived","will have been living","will be living"],answer:1}
       ]
     },
     "i-modal-deduction":{
@@ -3984,11 +3984,11 @@
       examples:["You are coming, aren't you?","She doesn't drive, does she?","They finished early, didn't they?","I'm next, aren't I?","Let's take a break, shall we?"],
       mistakes:["肯定文と否定文の極性を逆にします。","一般動詞の過去形には did を使います。","Let's の付加疑問文には shall we? を使います。"],
       practices:[
-        {q:"You are coming, ___?",options:["aren't you","are you","don't you"],answer:0},
-        {q:"She doesn't drive, ___?",options:["does she","doesn't she","is she"],answer:0},
-        {q:"They finished early, ___?",options:["didn't they","did they","don't they"],answer:0},
-        {q:"I'm next, ___?",options:["amn't I","aren't I","am I"],answer:1},
-        {q:"Let's take a break, ___?",options:["will we","shall we","do we"],answer:1}
+        {q:"You are coming, ___?（来ますよね？）",options:["aren't you","are you","don't you"],answer:0},
+        {q:"She doesn't drive, ___?（彼女は運転しませんよね？）",options:["does she","doesn't she","is she"],answer:0},
+        {q:"They finished early, ___?（彼らは早く終えましたよね？）",options:["didn't they","did they","don't they"],answer:0},
+        {q:"I'm next, ___?（次は私ですよね？）",options:["amn't I","aren't I","am I"],answer:1},
+        {q:"Let's take a break, ___?（休憩しましょうか？）",options:["will we","shall we","do we"],answer:1}
       ]
     },
     "i-relative-pronoun-omission":{
@@ -4000,11 +4000,11 @@
       examples:["The book I borrowed is overdue.","The student who won is my cousin.","The laptop that she bought is lightweight.","Mr Tan, who teaches chemistry, is retiring.","The song we heard was unfamiliar."],
       mistakes:["主語である関係代名詞は省略しないでください。","コンマで区切られた非限定用法では関係代名詞を残します。","目的語の関係代名詞を省略しても意味が明確か確認します。"],
       practices:[
-        {q:"The film ___ we watched was funny.",options:["that","who","whose"],answer:0},
-        {q:"The woman ___ called is waiting.",options:["who","which","whose"],answer:0},
+        {q:"The film ___ we watched was funny.（私たちが見た映画は面白かったです。）",options:["that","who","whose"],answer:0},
+        {q:"The woman ___ called is waiting.（電話をくれた女性が待っています。）",options:["who","which","whose"],answer:0},
         {q:"コンマを使う非限定用法の正しい形を選びましょう。",options:["My car, that is ten years old, still runs.","My car, which is ten years old, still runs.","My car, what is ten years old, still runs."],answer:1},
-        {q:"The person ___ I met yesterday was friendly.",options:["who","which","whose"],answer:0},
-        {q:"The dog ___ lives next door is friendly.",options:["that","who","whom"],answer:0}
+        {q:"The person ___ I met yesterday was friendly.（昨日会った人は親切でした。）",options:["who","which","whose"],answer:0},
+        {q:"The dog ___ lives next door is friendly.（隣に住む犬は人懐こいです。）",options:["that","who","whom"],answer:0}
       ]
     },
     "i-participle-adjectives":{
@@ -4016,11 +4016,11 @@
       examples:["I was bored during the lecture.","The lecture was boring.","She is interested in astronomy.","The documentary is fascinating.","We felt confused by the instructions."],
       mistakes:["人の感情には bored、退屈さを引き起こす物事には boring を使います。","interested と interesting を混同しないでください。","文脈の中で感情を感じる人と原因を区別します。"],
       practices:[
-        {q:"I was ___ during the lecture.",options:["bored","boring","bore"],answer:0},
-        {q:"The lecture was ___.",options:["bored","boring","bore"],answer:1},
-        {q:"She is ___ in astronomy.",options:["interested","interesting","interest"],answer:0},
-        {q:"The documentary is ___.",options:["fascinated","fascinating","fascinate"],answer:1},
-        {q:"We felt ___ by the instructions.",options:["confusing","confused","confuse"],answer:1}
+        {q:"I was ___ during the lecture.（講義中、私は退屈していました。）",options:["bored","boring","bore"],answer:0},
+        {q:"The lecture was ___.（その講義は退屈でした。）",options:["bored","boring","bore"],answer:1},
+        {q:"She is ___ in astronomy.（彼女は天文学に興味があります。）",options:["interested","interesting","interest"],answer:0},
+        {q:"The documentary is ___.（そのドキュメンタリーはとても魅力的です。）",options:["fascinated","fascinating","fascinate"],answer:1},
+        {q:"We felt ___ by the instructions.（私たちは説明に混乱しました。）",options:["confusing","confused","confuse"],answer:1}
       ]
     },
     "i-used-to-would":{
@@ -4036,7 +4036,7 @@
         {q:"We ___ play outside after school.（私たちは放課後によく外で遊んだものです。）",options:["are used to","would","will"],answer:1},
         {q:"She ___ own a small shop.（彼女は以前、小さな店を所有していました。）",options:["would","used to","is used to"],answer:1},
         {q:"He is ___ working nights.（彼は夜勤に慣れています。）",options:["use to","would","used to"],answer:2},
-        {q:"Every winter, they ___ travel north.",options:["used","are used to","would"],answer:2}
+        {q:"Every winter, they ___ travel north.（毎冬、彼らは北へ旅行したものです。）",options:["used","are used to","would"],answer:2}
       ]
     },
     "i-causative-have-get":{
@@ -4048,11 +4048,11 @@
       examples:["We had the air conditioner serviced.","He got his passport renewed.","I had the mechanic inspect the brakes.","She got the assistant to print the forms.","They are having the roof repaired."],
       mistakes:["have my suit tailored はスーツを仕立ててもらうという意味です。","have + 人 + 動詞の原形と have + 物 + 過去分詞を区別します。","get + 人 + to 不定詞の形も覚えましょう。"],
       practices:[
-        {q:"We ___ the air conditioner serviced.",options:["did","had","made"],answer:1},
-        {q:"He got his passport ___.",options:["renew","to renew","renewed"],answer:2},
-        {q:"I had the mechanic ___ the brakes.",options:["inspected","to inspect","inspect"],answer:2},
-        {q:"She got the assistant ___ the forms.",options:["print","printed","to print"],answer:2},
-        {q:"They are having the roof ___.",options:["repair","to repair","repaired"],answer:2}
+        {q:"We ___ the air conditioner serviced.（私たちはエアコンの整備を依頼しました。）",options:["did","had","made"],answer:1},
+        {q:"He got his passport ___.（彼はパスポートを更新してもらいました。）",options:["renew","to renew","renewed"],answer:2},
+        {q:"I had the mechanic ___ the brakes.（整備士にブレーキを点検してもらいました。）",options:["inspected","to inspect","inspect"],answer:2},
+        {q:"She got the assistant ___ the forms.（彼女は助手に書類を印刷してもらいました。）",options:["print","printed","to print"],answer:2},
+        {q:"They are having the roof ___.（彼らは屋根を修理してもらっています。）",options:["repair","to repair","repaired"],answer:2}
       ]
     },
     "a-nominalisation":{
@@ -4064,11 +4064,11 @@
       examples:["The team made a quick decision.","Our analysis of the data revealed a pattern.","The policy was revised after consultation.","Accuracy improved after the review.","The company expanded rapidly."],
       mistakes:["名詞化を重ねすぎず、明確な動詞を選びましょう。","名詞化によって動作主や責任が不明確にならないようにします。","analysis、accuracy などの名詞形を正しく使います。"],
       practices:[
-        {q:"Our ___ of the data revealed a pattern.",options:["analyse","analytical","analysis"],answer:2},
-        {q:"The team made a quick ___.",options:["decide","decision","deciding"],answer:1},
-        {q:"The policy was revised after ___.",options:["consult","consulting","consultation"],answer:2},
-        {q:"___ improved after the review.",options:["Accuracy","Accurately","Accurate"],answer:0},
-        {q:"The company expanded ___.",options:["rapid","rapidly","rapidness"],answer:1}
+        {q:"Our ___ of the data revealed a pattern.（データの分析から傾向が明らかになりました。）",options:["analyse","analytical","analysis"],answer:2},
+        {q:"The team made a quick ___.（チームはすぐに決定を下しました。）",options:["decide","decision","deciding"],answer:1},
+        {q:"The policy was revised after ___.（協議の後、その方針は改訂されました。）",options:["consult","consulting","consultation"],answer:2},
+        {q:"___ improved after the review.（見直しの後、正確さが向上しました。）",options:["Accuracy","Accurately","Accurate"],answer:0},
+        {q:"The company expanded ___.（その会社は急速に事業を拡大しました。）",options:["rapid","rapidly","rapidness"],answer:1}
       ]
     },
     "a-advanced-conditionals":{
@@ -4080,11 +4080,11 @@
       examples:["If I had saved more, I would own a car now.","Had we known, we would have acted sooner.","Were he available, he would join us.","Should any issue arise, call the office.","If she were more confident, she would have applied last year."],
       mistakes:["倒置では Had we known のように if を省略します。","過去の条件と現在の結果を混同しないでください。","主節の時制を条件の時間関係に合わせます。"],
       practices:[
-        {q:"If I had saved more, I ___ a car now.",options:["would have owned","will own","would own"],answer:2},
-        {q:"___ we known, we would have acted sooner.",options:["Have","Had","If"],answer:1},
-        {q:"___ he available, he would join us.",options:["Were","Was","Had"],answer:0},
-        {q:"___ any issue arise, call the office.",options:["Would","Should","Did"],answer:1},
-        {q:"If she were more confident, she ___ last year.",options:["would have applied","will apply","would apply"],answer:0}
+        {q:"If I had saved more, I ___ a car now.（もっと貯金していたら、今ごろ車を持っていたでしょう。）",options:["would have owned","will own","would own"],answer:2},
+        {q:"___ we known, we would have acted sooner.（知っていれば、もっと早く行動したでしょう。）",options:["Have","Had","If"],answer:1},
+        {q:"___ he available, he would join us.（彼に都合がつけば、参加するでしょう。）",options:["Were","Was","Had"],answer:0},
+        {q:"___ any issue arise, call the office.（何か問題が起きた場合は、事務所に電話してください。）",options:["Would","Should","Did"],answer:1},
+        {q:"If she were more confident, she ___ last year.（もっと自信があれば、彼女は昨年応募していたでしょう。）",options:["would have applied","will apply","would apply"],answer:0}
       ]
     },
     "a-concession-although-despite":{
@@ -4096,11 +4096,11 @@
       examples:["Although the route was longer, it was safer.","Despite feeling tired, she continued.","Whereas my brother prefers tea, I prefer coffee.","In spite of the delay, the event began.","Despite the fact that it was late, they stayed."],
       mistakes:["despite の後には名詞句または -ing 形を使います。","although の後には主語と動詞を含む節を使います。","although と but を同じ節で重ねないでください。"],
       practices:[
-        {q:"___ the route was longer, it was safer.",options:["Despite","Whereas","Although"],answer:2},
-        {q:"___ feeling tired, she continued.",options:["Although","Despite","Whereas"],answer:1},
-        {q:"___ my brother prefers tea, I prefer coffee.",options:["Whereas","Despite","Although"],answer:0},
-        {q:"___ the delay, the event began.",options:["Although","In spite of","Whereas"],answer:1},
-        {q:"___ it was late, they stayed.",options:["Despite the fact that","Despite","Whereas"],answer:0}
+        {q:"___ the route was longer, it was safer.（道のりは長かったものの、より安全でした。）",options:["Despite","Whereas","Although"],answer:2},
+        {q:"___ feeling tired, she continued.（疲れていたにもかかわらず、彼女は続けました。）",options:["Although","Despite","Whereas"],answer:1},
+        {q:"___ my brother prefers tea, I prefer coffee.（兄は紅茶が好きですが、私はコーヒーが好きです。）",options:["Whereas","Despite","Although"],answer:0},
+        {q:"___ the delay, the event began.（遅れがあったにもかかわらず、イベントは始まりました。）",options:["Although","In spite of","Whereas"],answer:1},
+        {q:"___ it was late, they stayed.（遅い時間だったにもかかわらず、彼らは残りました。）",options:["Despite the fact that","Despite","Whereas"],answer:0}
       ]
     },
     "a-participle-clauses":{
@@ -4112,11 +4112,11 @@
       examples:["Walking along the beach, we found shells.","Designed by a local architect, the centre won an award.","Having checked the figures, the analyst submitted the report.","The students waiting outside are in my class.","Surprised by the result, he remained silent."],
       mistakes:["分詞構文の省略主語は主節の主語と一致させます。","Having checked は主節の動作より前に完了したことを示します。","受動的な意味には過去分詞を使います。"],
       practices:[
-        {q:"___ along the beach, we found shells.",options:["Walked","Having walk","Walking"],answer:2},
-        {q:"___ by a local architect, the centre won an award.",options:["Designing","Designed","Having design"],answer:1},
-        {q:"___ the figures, the analyst submitted the report.",options:["Having checked","Checking","Checked"],answer:0},
-        {q:"The students ___ outside are in my class.",options:["waited","waiting","to wait"],answer:1},
-        {q:"___ by the result, he remained silent.",options:["Surprised","Surprising","Surprise"],answer:0}
+        {q:"___ along the beach, we found shells.（浜辺を歩いていると、貝殻を見つけました。）",options:["Walked","Having walk","Walking"],answer:2},
+        {q:"___ by a local architect, the centre won an award.（地元の建築家が設計したその施設は賞を受けました。）",options:["Designing","Designed","Having design"],answer:1},
+        {q:"___ the figures, the analyst submitted the report.（数値を確認した後、分析担当者は報告書を提出しました。）",options:["Having checked","Checking","Checked"],answer:0},
+        {q:"The students ___ outside are in my class.（外で待っている学生たちは私のクラスの生徒です。）",options:["waited","waiting","to wait"],answer:1},
+        {q:"___ by the result, he remained silent.（その結果に驚いて、彼は黙っていました。）",options:["Surprised","Surprising","Surprise"],answer:0}
       ]
     },
     "a-argument-counterargument":{
@@ -4128,9 +4128,9 @@
       examples:["Admittedly, the proposal is expensive; however, it reduces long-term costs.","While remote work offers flexibility, it can weaken informal mentoring.","Granted, the sample is small; nevertheless, the pattern deserves study.","This argument overlooks implementation costs.","The evidence supports a limited conclusion."],
       mistakes:["反対意見を誇張せず、公平に説明します。","Admittedly は譲歩、nevertheless は反駁を導入します。","証拠が支えられる範囲を超えて結論を広げないでください。"],
       practices:[
-        {q:"___, the proposal is expensive; however, it reduces long-term costs.",options:["Moreover","Consequently","Admittedly"],answer:2},
+        {q:"___, the proposal is expensive; however, it reduces long-term costs.（確かに提案には費用がかかりますが、長期的なコストを削減します。）",options:["Moreover","Consequently","Admittedly"],answer:2},
         {q:"反対意見に応答する表現を選びましょう。",options:["For example","Nevertheless","Similarly"],answer:1},
-        {q:"A counterargument should be ___ accurately.",options:["represented","representing","represent"],answer:0},
+        {q:"A counterargument should be ___ accurately.（反対意見は正確に示すべきです。）",options:["represented","representing","represent"],answer:0},
         {q:"反対意見を公平に示す文を選びましょう。",options:["No one could disagree with the policy.","Critics argue that the policy may increase costs.","Critics are foolish and always wrong."],answer:1},
         {q:"根拠を示して反論する文を選びましょう。",options:["However, the evaluation also identifies long-term savings.","The opposing view is stupid.","There is no need to examine the evidence."],answer:0}
       ]
