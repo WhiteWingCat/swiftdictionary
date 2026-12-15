@@ -653,6 +653,6 @@ Read and apply this section before other project documents. A newer explicit own
 - Japanese coverage is complete for permanent Lessons: English 17/17, Simplified Chinese 72/72, Malaysian Standard Malay 72/72.
 - Current Japanese Dictionary source-headword coverage: English 76/810, Chinese 71/206, Malay 103/103. Malay headword coverage is complete; sense-level and entry-level example parity remains separately tested.
 - Expanded the dictionary overlay to map entry-level Japanese examples independently from sense-level examples.
-- The exact-head regression for application commit 9f2c64a5094bb87caf21714f02995ab4d783d71d is pending as run 49461242903. The last fully passing checkpoint before this expansion was run 49459535907 at 166/166 tests.
+- Exact-head regression for application commit 9f2c64a5094bb87caf21714f02995ab4d783d71d passed as run 49461242903: 169/169 tests, 0 failed, 0 skipped. It includes the final 72/72 Chinese permanent Lessons and the latest Dictionary overlay/example-parity changes.
 - No Supabase migration/write, staging preview, Japanese activation, merge or deployment has occurred.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-third-implementation-checkpoint--japanese-dictionary-expansion-and-all-permanent-lessons-translated-2026-12-15).
