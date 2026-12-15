@@ -34,7 +34,6 @@ test("Japanese Lesson tranche covers its declared English source lessons",()=>{
     });
     assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,id+" title is Japanese");
     assert.match(String(Array.isArray(target.explanation)?target.explanation.join(" "):target.explanation),/[ぁ-ゖァ-ヺ一-龯]/u,id+" lesson explanation is Japanese");
-    assert.match(target.explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
   }
 });
 
