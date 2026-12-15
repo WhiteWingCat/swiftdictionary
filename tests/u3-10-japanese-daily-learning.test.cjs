@@ -38,6 +38,7 @@ test("Japanese Daily Learning translation packs cover all existing courses and p
 test("Daily Learning applies Japanese title, body, question, option and explanation fields",()=>{
   const runtime=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
   const loader=fs.readFileSync(path.resolve(__dirname,"../js/core/content-loader.js"),"utf8");
+  assert.ok(runtime.includes("applyJapaneseDailyLearningTranslations(language,{discovery:selected})"),"Daily Discovery pool receives Japanese overlays");
   for(const token of ["applyJapaneseDailyLearningTranslations","item.titleJa","item.bodyJa","question.qJa","question.explanationJa","ja}:{text:option,ja}","content.exampleJa","content.definitionJa","content.tipJa"])
     assert.ok(runtime.includes(token),token+" is wired");
   for(const pair of ["en|ja","zh|ja","ms|ja"]){
