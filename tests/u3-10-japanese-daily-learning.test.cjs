@@ -736,3 +736,44 @@ test("Japanese Chinese Daily Discovery adds the next ten character translations"
     translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
   }
 });
+
+
+test("Japanese Chinese Daily Discovery completes the final thirteen character records",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/chinese-daily-learning.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const source=window.SWIFT_CHINESE_DAILY_LEARNING.discovery;
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.zh;
+  const ids=[
+    "zh-character-671f","zh-character-6c14","zh-character-6c7d","zh-character-7403",
+    "zh-character-70ed","zh-character-8ba4","zh-character-5546","zh-character-7ecd",
+    "zh-character-4ec0","zh-character-5e08","zh-character-5341","zh-character-65f6","zh-character-8bc6"
+  ];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id);
+    const translated=pack[id];
+    assert.ok(original,id+" source character exists");
+    assert.ok(translated,id+" Japanese translation exists");
+    for(const field of ["title","body","definition","tip","related"])
+      assert.match(translated[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.equal(translated.examples.length,original.examples.length,id+" preserves example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
+  }
+});
+
+test("Japanese Chinese Daily Discovery covers all 93 approved source entries",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/chinese-daily-learning.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const source=window.SWIFT_CHINESE_DAILY_LEARNING.discovery;
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.zh;
+  assert.equal(source.length,93,"Chinese Daily Discovery source catalogue remains 93 entries");
+  for(const original of source){
+    const translated=pack[original.id];
+    assert.ok(translated,original.id+" has Japanese support");
+    for(const field of ["title","body","definition"])
+      assert.match(translated[field],/[ぁ-ゖァ-ヺ一-龯]/u,original.id+" "+field+" is Japanese");
+    assert.equal(translated.examples.length,original.examples.length,original.id+" preserves example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,original.id+" example is Japanese"));
+  }
+});
