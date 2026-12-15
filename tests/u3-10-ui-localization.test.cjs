@@ -211,3 +211,31 @@ test("all standalone-page placeholders and accessibility labels have Japanese co
     for(const value of attributes)assert.notEqual(copy(value),"",page+" accessibility/placeholder copy: "+value);
   }
 });
+
+
+test("Japanese Games help, EducationTile result and dynamic status copy are translated",()=>{
+  const env=loadLocalization();
+  const copy=env.window.SwiftUILocalization.translateCopy;
+  const cases=[
+    ["Pinyin:","ピンイン："],
+    ["Course:","コース："],
+    ["Translation:","翻訳："],
+    ["Round breakdown","ラウンドの内訳"],
+    ["Success rate","成功率"],
+    ["Mistakes","ミス"],
+    ["Time played","プレイ時間"],
+    ["Victory","勝利"],
+    ["Defeat","敗北"],
+    ["Return to Games","ゲームに戻る"],
+    ["Choose an answer first.","先に回答を選択してください。"],
+    ["Choose True or False first.","先に「正しい」または「誤り」を選択してください。"],
+    ["Enter the entire word, including the letters already shown in the question.","問題にすでに表示されている文字も含めて、単語全体を入力してください。"],
+    ["The approved question pool ran out. This session ended without a win/loss or allowance charge.","承認済みの問題がなくなったため、セッションを終了しました。勝敗は記録されず、利用回数も消費されません。"]
+  ];
+  for(const [english,japanese] of cases)assert.equal(copy(english),japanese,english);
+  assert.equal(copy("Round 4 · Correct"),"第4ラウンド · 正解");
+  assert.equal(copy("Round 2 · Incorrect"),"第2ラウンド · 不正解");
+  assert.equal(copy("12 rounds · 3 mistakes"),"12ラウンド · 3回のミス");
+  assert.equal(copy("Course: English · Translation: Japanese · Dec 15, 2026, 3:00 PM · 10 rounds · completed"),"コース：English · 翻訳：Japanese · Dec 15, 2026, 3:00 PM · 10ラウンド · completed");
+  assert.equal(copy("Tile 5, Q, correct"),"タイル 5、Q、correct");
+});
