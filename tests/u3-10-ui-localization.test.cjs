@@ -86,3 +86,27 @@ test("Japanese UI copy covers Dashboard, account settings, and learning prompts"
   ];
   for(const [english,japanese] of cases)assert.equal(copy(english),japanese,english);
 });
+
+
+test("Japanese localization is wired to standalone Terms, Sources, Feedback, Premium and Offline pages",()=>{
+  const env=loadLocalization();
+  const copy=env.window.SwiftUILocalization.translateCopy;
+  const pages=["terms.html","data-sources.html","feedback.html","premium-plan.html","offline.html"];
+  for(const page of pages){
+    const html=fs.readFileSync(path.resolve(__dirname,"..",page),"utf8");
+    assert.match(html,/<body[^>]*data-ui-surface="standalone"/i,page+" is in the UI localization surface");
+    assert.match(html,/swiftdictionary-course-preferences/,page+" reads the saved translation preference");
+    assert.match(html,/js\/core\/ui-localization\.js\?v=3\.10\.0-ja2/,page+" loads the shared localization module");
+  }
+  const cases=[
+    ["Terms & Conditions","利用規約"],
+    ["This page is a publication placeholder, not a contract or a binding set of Terms. No acceptance of Terms is being requested or recorded. A complete version is deferred while the service operator, contact details and data-handling disclosures are confirmed. This page does not claim that legal or privacy review has been completed or that SwiftDictionary is legally approved.","このページは公開準備中であることを示す案内であり、契約または拘束力のある利用規約ではありません。利用規約への同意を求めたり、同意を記録したりすることはありません。サービス運営者、連絡先、データの取扱いに関する開示内容を確認するまで、完全版の公開を延期しています。このページは、法務・プライバシー審査が完了したことや、SwiftDictionaryが法的な承認を受けたことを示すものではありません。"],
+    ["Dictionary Data Sources","辞書データの出典"],
+    ["Help us improve","改善にご協力ください"],
+    ["Found a typo, a pronunciation issue, a confusing definition, or an idea for a new feature? Tell us about it.","誤字、発音の問題、分かりにくい定義、新機能のアイデアなどがあればお知らせください。"],
+    ["Premium is not currently available to purchase.","プレミアムプランは現在購入できません。"],
+    ["You're currently offline","現在オフラインです"],
+    ["Reconnect to the internet, then try again.","インターネットに再接続してから、もう一度お試しください。"]
+  ];
+  for(const [english,japanese] of cases)assert.equal(copy(english),japanese,english);
+});
