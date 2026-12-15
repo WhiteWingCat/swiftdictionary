@@ -615,12 +615,12 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  assert.equal(english.translatedEntries,675);
  assert.equal(chinese.totalEntries,206);
  assert.equal(chinese.translatedEntries,206);
- assert.equal(english.missingEntries,155);
+ assert.equal(english.missingEntries,135);
  assert.equal(chinese.missingEntries,0);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
  assert.equal(malay.translatedEntries,305);
- assert.equal(malay.missingEntries,365);
+ assert.equal(malay.missingEntries,345);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
