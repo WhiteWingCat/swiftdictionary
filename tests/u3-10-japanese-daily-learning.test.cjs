@@ -287,3 +287,46 @@ test("Japanese Chinese Daily Discovery tranche covers the first 25 approved entr
     translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
   }
 });
+
+
+test("Japanese English Daily Learning covers every source topic and application",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const source=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
+  const ids=[...new Set([...source.matchAll(/(?:id|"id")\s*:\s*"((?:topic|application)-[^"]+)"/g)].map(match=>match[1]))];
+  const topics=ids.filter(id=>id.startsWith("topic-"));
+  const applications=ids.filter(id=>id.startsWith("application-"));
+  assert.equal(topics.length,28,"source English topic inventory remains stable");
+  assert.equal(applications.length,25,"source English application inventory remains stable");
+  for(const id of ids)assert.ok(window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en[id],id+" has Japanese support");
+});
+
+test("Japanese Malay Daily Learning third tranche completes the advanced tranche 03 items",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.ms;
+  const topics=[
+    "ms-topic-tone-and-register-03","ms-topic-evaluating-generalisation-03","ms-topic-synthesis-03",
+    "ms-topic-counterargument-03","ms-topic-data-interpretation-03","ms-topic-editing-ambiguity-03",
+    "ms-topic-policy-recommendations-03"
+  ];
+  const applications=[
+    "ms-application-register-rewrite-03","ms-application-generalisation-check-03",
+    "ms-application-source-synthesis-03","ms-application-counterargument-response-03",
+    "ms-application-data-limits-03","ms-application-ambiguous-edit-03","ms-application-recommendation-03"
+  ];
+  for(const id of topics){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    for(const field of ["title","body","example"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  }
+  for(const id of applications){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    assert.equal(item.questions.length,1,id+" preserves one source question");
+    const q=item.questions[0];
+    assert.match(q.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" question is Japanese");
+    assert.match(q.explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
+    assert.equal(q.options.length,4,id+" preserves four options");
+  }
+});
