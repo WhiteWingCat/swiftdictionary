@@ -6463,3 +6463,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 45 — governance, time and logical connectors. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ jawatankuasa:{headword:"委員会",breakdown:"特定の事柄を管理したり、決定を行ったりするために任命された人々の集まりです。",related:"委員会；委員；運営；意思決定；組織",examples:["プログラム委員会は各メンバーに役割を割り当てました。"],senses:[{definition:"特定の事柄を管理または決定するために任命された人々の集まり。",examples:["プログラム委員会は各メンバーに役割を割り当てました。"]}]},
+ pengerusi:{headword:"議長・委員長",breakdown:"会議や委員会を主導する人です。",related:"議長；委員長；座長；会議；委員会",examples:["議長は全ての委員に意見を述べるよう求めました。"],senses:[{definition:"会議または委員会を主導する人。",examples:["議長は全ての委員に意見を述べるよう求めました。"]}]},
+ setiausaha:{headword:"書記・事務局長・秘書",breakdown:"組織の記録、通信、および事務を管理する人です。",related:"書記；事務局長；秘書；記録管理；事務",examples:["書記は会議で決まった事項を記録しました。"],senses:[{definition:"組織の記録、通信、事務を管理する人。",examples:["書記は会議で決まった事項を記録しました。"]}]},
+ bendahari:{headword:"会計担当・財務担当",breakdown:"組織のお金と財務記録を管理する責任者です。",related:"会計担当；財務担当；会計係；資金管理；財務記録",examples:["会計担当は年度末に財務報告を提出しました。"],senses:[{definition:"組織の資金と財務記録を管理する責任者。",examples:["会計担当は年度末に財務報告を提出しました。"]}]},
+ keahlian:{headword:"会員資格・会員であること",breakdown:"ある集団や組織の一員であるという資格または状態です。",related:"会員資格；会員；会員登録；所属；メンバーシップ",examples:["その図書館の会員資格はすべての住民に開かれています。"],senses:[{definition:"集団や組織の一員であるという資格または状態。",examples:["その図書館の会員資格はすべての住民に開かれています。"]}]},
+ berkala:{headword:"定期的な・周期的な",breakdown:"一定または指定された間隔で起こる、または行われることを表します。",related:"定期的な；周期的な；定例の；定期点検；周期",examples:["定期点検は故障を早期に発見するのに役立ちます。"],senses:[{definition:"一定または指定された間隔で起こる、または行われること。",examples:["定期点検は故障を早期に発見するのに役立ちます。"]}]},
+ sementara:{headword:"一時的な・仮の",breakdown:"恒久的ではなく、限られた期間だけ存在または使用されることを表します。",related:"一時的な；仮の；臨時の；暫定的な；短期間の",examples:["建設現場の近くに仮設事務所が開設されました。"],senses:[{definition:"恒久的ではなく、限られた期間だけ続くこと。",examples:["建設現場の近くに仮設事務所が開設されました。"]}]},
+ kekal:{headword:"永久の・永続する・変わらない",breakdown:"一時的ではなく、長く続いたり変わらずに存在したりする状態です。",related:"永久の；永続する；恒久的な；変わらない；持続する",examples:["その色は何度洗っても長持ちします。"],senses:[{definition:"一時的ではなく、継続し、または変わらずに存在すること。",examples:["その色は何度洗っても長持ちします。"]}]},
+ terkini:{headword:"最新の・現在の",breakdown:"最も新しい、または最新情報を含んでいる状態です。",related:"最新の；現在の；最新情報；最新版；最近の",examples:["アプリが最新バージョンになっていることを確認してください。"],senses:[{definition:"最も新しい、または最新情報を含むこと。",examples:["アプリが最新バージョンになっていることを確認してください。"]}]},
+ terdahulu:{headword:"以前の・先行する・前の",breakdown:"現在話題になっている時点や事柄より前に起こった、または存在したことです。",related:"以前の；先行する；前の；過去の；前回の",examples:["変更点を確認するには以前の報告書を参照してください。"],senses:[{definition:"現在の事柄より前に起こった、または存在したこと。",examples:["変更点を確認するには以前の報告書を参照してください。"]}]},
+ serentak:{headword:"同時に・一斉に",breakdown:"二つ以上の行動や出来事が同じ時刻に起こることを表します。",related:"同時に；一斉に；同時進行；同時発生；一度に",examples:["二つのクラスは同時に試験を開始しました。"],senses:[{definition:"同じ時刻に起こる、または行われること。",examples:["二つのクラスは同時に試験を開始しました。"]}]},
+ "beransur-ansur":{headword:"徐々に・少しずつ",breakdown:"一定の期間をかけて、段階的に少しずつ進むことを表します。",related:"徐々に；少しずつ；段階的に；次第に；ゆっくりと",examples:["雨が止んだ後、川の水位は徐々に下がりました。"],senses:[{definition:"一定の期間をかけて少しずつ進むこと。",examples:["雨が止んだ後、川の水位は徐々に下がりました。"]}]},
+ sepenuhnya:{headword:"完全に・全面的に",breakdown:"欠けている部分がなく、全てを含んでいる状態を表します。",related:"完全に；全面的に；すっかり；余すところなく；全体として",examples:["提出する前に、用紙の全項目が完全に記入されているか確認してください。"],senses:[{definition:"欠けている部分がなく、全体を含むこと。",examples:["提出する前に、用紙の全項目が完全に記入されているか確認してください。"]}]},
+ "sekurang-kurangnya":{headword:"少なくとも・最低でも",breakdown:"指定された最低限の数や程度を示します。",related:"少なくとも；最低でも；最低限；以上；下限",examples:["各グループは少なくとも三つの例を用意する必要があります。"],senses:[{definition:"指定された最低限の数または程度。",examples:["各グループは少なくとも三つの例を用意する必要があります。"]}]},
+ terutamanya:{headword:"特に・とりわけ",breakdown:"最も重要な事柄や特定の対象を強調して述べるときに使います。",related:"特に；とりわけ；なかでも；主として；殊に",examples:["その地域は特にラッシュアワーに混雑します。"],senses:[{definition:"特定の事柄を強調するために使う語。",examples:["その地域は特にラッシュアワーに混雑します。"]}]},
+ walaupun:{headword:"〜だけれども・〜にもかかわらず",breakdown:"対照的な状況や、結果を妨げない事情を導入する接続詞です。",related:"〜だけれども；〜にもかかわらず；たとえ〜でも；しかし",examples:["大雨でしたが、競技場を点検した後に試合は続行されました。"],senses:[{definition:"対照や、何かを妨げない事情を示す接続詞。",examples:["大雨でしたが、競技場を点検した後に試合は続行されました。"]}]},
+ manakala:{headword:"一方・〜する一方で・〜している間",breakdown:"二つの事柄の違い、または同時に起きる出来事を示す接続詞です。",related:"一方；〜する一方で；〜している間；対照；同時",examples:["アリは紅茶を選び、一方、弟はコーヒーを注文しました。"],senses:[{definition:"対照または同時に起きる出来事を示す接続詞。",examples:["アリは紅茶を選び、一方、弟はコーヒーを注文しました。"]}]},
+ sekiranya:{headword:"もし〜なら・万一〜の場合",breakdown:"条件や状況が成立した場合を導入する接続詞です。",related:"もし〜なら；万一；〜の場合；条件；仮定",examples:["遅れる場合は、監督者に知らせてください。"],senses:[{definition:"条件または状況を導入する接続詞。",examples:["遅れる場合は、監督者に知らせてください。"]}]},
+ melainkan:{headword:"〜でない限り・〜を除いて",breakdown:"例外や条件を示し、特定の状況を除外する接続詞です。",related:"〜でない限り；〜を除いて；ただし；例外；条件",examples:["書面による許可を得ていない限り、すべての参加者は出席する必要があります。"],senses:[{definition:"例外または条件を導入する接続詞。",examples:["書面による許可を得ていない限り、すべての参加者は出席する必要があります。"]}]},
+ "selain itu":{headword:"さらに・そのほかに・加えて",breakdown:"すでに述べた内容に別の情報や事項を付け加えるときに使います。",related:"さらに；そのほかに；加えて；また；なお",examples:["さらに、参加者は各自で筆記用具を持参する必要があります。"],senses:[{definition:"すでに述べた内容に別の情報を付け加える表現。",examples:["さらに、参加者は各自で筆記用具を持参する必要があります。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
