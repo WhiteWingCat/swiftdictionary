@@ -1584,3 +1584,139 @@
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
 })();
+
+
+/* Malaysian Standard Malay expansion batch 06 — nine permanent Lessons. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const ms={...(current.ms||{})};
+  Object.assign(ms,{
+    "ms-b-food-and-drink":{
+      topic:"食べ物と飲み物",
+      title:"食べ物や飲み物の好みを伝える",
+      summary:"食べ物の名詞、味を表す形容詞、簡単な表現で好みや必要を伝えます。",
+      explanation:["nasi（ご飯）、mi（麺）、sayur（野菜）、buah（果物）、air（水）などは食べ物や飲み物を表します。manis（甘い）、masam（酸っぱい）、pedas（辛い）、tawar（味が薄い）などの形容詞は味を説明します。","「Saya suka …」は好みを表し、「Saya tidak makan …」は食事制限や選択を伝えます。「Boleh saya minta air kosong?」のように丁寧に依頼しましょう。"],
+      points:["食べ物と飲み物の名前を正確に使いましょう。","好みや依頼を伝えるときは丁寧な表現を使いましょう。"],
+      examples:["私は甘い果物が好きですが、とても辛い食べ物はあまり好きではありません。（Saya suka buah yang manis, tetapi saya kurang gemar makanan yang terlalu pedas.）"],
+      mistakes:["味を表す形容詞を同じ意味として扱わないでください。pedasは唐辛子の辛さ、masamはライムのような酸っぱさを表します。"],
+      practices:[
+        {q:"「masam」はどのような意味ですか？",options:["manis（甘い）","masam（酸っぱい）","pedas（辛い）","tawar（味が薄い）"],answer:1},
+        {q:"好みを表す文はどれですか？",options:["私は牛乳を飲むのが好きです。","私は机の下にいます。","彼は昨日学校へ行きました。","その本はとても遠いです。"],answer:0},
+        {q:"最も丁寧な依頼はどれですか？",options:["Boleh saya minta air kosong?（お水をいただけますか？）","今すぐ水をよこせ！","その水を早く私に。","あなたは水をくれなければならない。"],answer:0}
+      ]
+    },
+    "ms-b-daily-activities":{
+      topic:"日常の活動",
+      title:"日々の活動を順序立てて説明する",
+      summary:"動詞と時間の順序を示す語を使って、日課について簡単な文を作ります。",
+      explanation:["bangun（起きる）、mandi（入浴する）、bersarapan（朝食を取る）、belajar（学ぶ）、berehat（休む）などの動詞は活動を表します。「pada waktu pagi」（朝に）や「selepas sekolah」（放課後に）などの時間表現を加えましょう。","mula-mula（最初に）、kemudian（次に）、selepas itu（その後）、akhirnya（最後に）などの語は出来事の順序を示します。日課を説明するときは、文の形を一貫させましょう。"],
+      points:["それぞれの活動に適した動詞を使いましょう。","明確な順序表現で活動を並べましょう。"],
+      examples:["最初に朝食を取り、その後学校へ行って友人と一緒に勉強します。（Mula-mula, saya bersarapan. Kemudian, saya pergi ke sekolah dan belajar bersama rakan.）"],
+      mistakes:["出来事の順序が重要な場合、時間を示す語を使わずに活動を並べないでください。"],
+      practices:[
+        {q:"「bersarapan」はどのような意味ですか？",options:["昼食を取る","朝食を取る","夕食を取る","眠る"],answer:1},
+        {q:"通常、最初の段階を示す語はどれですか？",options:["Akhirnya（最後に）","Mula-mula（最初に）","Walaupun（〜だけれども）","Namun（しかし）"],answer:1},
+        {q:"日課を明確に説明している文はどれですか？",options:["毎朝、私は六時に起きます。","Pagi meja kerana buku。","Saya sekolah semalam esok。","Selepas itu kerana biru。"],answer:0}
+      ]
+    },
+    "ms-b-weather-and-seasons":{
+      topic:"天気と自然の状態",
+      title:"天気の状態を説明する",
+      summary:"天気に関する語彙を学び、屋外の状況について短い文を作ります。",
+      explanation:["panas（暑い）、sejuk（寒い）、mendung（曇り）、hujan（雨）、berangin（風が強い）などの語は天気を説明します。「hari ini」（今日）や「sekarang」（今）で時間を示しましょう。","「Cuaca hari ini mendung」は天気の状態を説明します。「Bawa payung kerana hujan」は天気と適切な行動を結び付けます。"],
+      points:["天気に合った形容詞を選びましょう。","天気の状態と合理的な行動を結び付けましょう。"],
+      examples:["今日の午後は雨なので、私たちは傘を持っていきます。（Cuaca petang ini hujan, jadi kami membawa payung.）"],
+      mistakes:["hujanは文脈に応じて名詞または動詞になります。雲の状態を表すだけのmendungと置き換えないでください。"],
+      practices:[
+        {q:"「berangin」はどのような意味ですか？",options:["風が強い","雪が降っている","ほこりっぽい","静かな"],answer:0},
+        {q:"雨が降るときに持っていくのに適した物はどれですか？",options:["Payung（傘）","Cermin（鏡）","Bantal（枕）","Pinggan（皿）"],answer:0},
+        {q:"天気を正しく説明している文はどれですか？",options:["雨が降る前に空が曇っています。","Langit memasak nasi。","Hujan memakai kasut。","Angin membaca buku。"],answer:0}
+      ]
+    },
+    "ms-i-pronouns-and-reference":{
+      topic:"代名詞と指示対象",
+      title:"代名詞を明確に使う",
+      summary:"繰り返しを避けるために代名詞を使いながら、指示対象を明確に保ちます。",
+      explanation:["saya、kami、kita、dia、merekaなどの人称代名詞は人名の代わりに使います。どの代名詞を選ぶかは、誰が話しているか、誰を含めるかによって決まります。","「kami」は通常、話しかけられている相手を含みませんが、「kita」は相手を含みます。代名詞が前に示された人物や集団を指すことを確認しましょう。"],
+      points:["含まれる相手に基づいて「kami」と「kita」を区別しましょう。","代名詞の指示対象が読者を混乱させないようにしましょう。"],
+      examples:["私たちは授業の後で、この課題について一緒に話し合います。（Kita akan membincangkan tugasan ini bersama-sama selepas kelas.）"],
+      mistakes:["説明がないまま、二人以上の異なる人物や集団を指し得る代名詞を使わないでください。"],
+      practices:[
+        {q:"通常、聞き手を含む代名詞はどれですか？",options:["Kami（聞き手を含まない私たち）","Kita（聞き手を含む私たち）","Mereka（彼ら）","Dia（彼／彼女）"],answer:1},
+        {q:"指示対象が明確な文はどれですか？",options:["Ainaはその本を借り、明日返します。","Dia memberitahunya bahawa dia melihatnya。","Mereka berkata mereka kepada mereka。","Ia itu mereka punya dia。"],answer:0},
+        {q:"代名詞を使う主な目的は何ですか？",options:["人名の過度な繰り返しを避ける","すべての動詞を変える","句読点を削除する","段落数を増やす"],answer:0}
+      ]
+    },
+    "ms-i-noun-and-verb-derivation":{
+      topic:"派生名詞と派生動詞",
+      title:"派生語の形成を理解する",
+      summary:"語根と、品詞や意味を変える接辞によって作られる派生語の関係を見分けます。",
+      explanation:["接辞は名詞や動詞を作ることができます。例えば「ajar」は「mengajar」や「pengajaran」と関係し、派生形は異なる文法的役割を持ちます。","接辞一つだけで意味を決めないでください。語根、完全な形、文脈を合わせて派生語の意味を理解しましょう。"],
+      points:["派生語の中の語根を特定しましょう。","文法的な働きと文脈を使って意味を解釈しましょう。"],
+      examples:["その教師の指導は、生徒が効果的な教え方を理解するのに役立ちます。（Pengajaran guru itu membantu murid memahami cara mengajar yang berkesan.）"],
+      mistakes:["同じ語根を共有するすべての語が、同じ意味や品詞を持つと考えないでください。"],
+      practices:[
+        {q:"「pengajaran」の語根は何ですか？",options:["ajar（教える）","ajarannya","ajaranan","mengajarkan"],answer:0},
+        {q:"「pengajaran」は通常どの品詞として働きますか？",options:["名詞","前置詞","感嘆詞","数詞"],answer:0},
+        {q:"派生語の意味を判断する最善の方法は何ですか？",options:["語根・形・文脈を確認する","最初の文字だけを見る","文を読まずに推測する","接辞を無視する"],answer:0}
+      ]
+    },
+    "ms-i-paragraph-development":{
+      topic:"段落の展開",
+      title:"整理された段落を作る",
+      summary:"一つの中心的な考えを、説明・例・関連する結びの文で展開します。",
+      explanation:["主題文は中心的な考えを紹介します。説明文はその考えを明らかにし、例は具体的な証拠や説明を提供します。","各文が中心的な考えに貢献していることを確認しましょう。意味関係に応じて「selain itu」「contohnya」「oleh itu」などの接続表現を使います。"],
+      points:["明確な中心的な考えで段落を始めましょう。","その考えを本当に支える説明と例を含めましょう。"],
+      examples:["読書は知識を広げます。例えば、読者は読書資料を通じて、他の社会の文化や経験を学ぶことができます。"],
+      mistakes:["興味深くても、段落の中心的な考えと関係のない例を入れないでください。"],
+      practices:[
+        {q:"主題文の働きは何ですか？",options:["中心的な考えを紹介する","すべての情報源を列挙する","文書のタイトルを置き換える","エッセイ全体を終わらせる"],answer:0},
+        {q:"読書の利点という考えを支える例はどれですか？",options:["読書は新しい情報を得るのに役立ちます。","そのバスは赤色です。","私はオレンジを二つ買いました。","そのドアは木でできています。"],answer:0},
+        {q:"一つの段落で避けるべきものは何ですか？",options:["中心的な考えと関係のない文","説明を支える例","明確な主題文","適切な談話標識"],answer:0}
+      ]
+    },
+    "ms-a-nuance-and-stance":{
+      topic:"意味の細かな違いと筆者の立場",
+      title:"文章のニュアンスと立場を評価する",
+      summary:"確実性、評価、筆者の立場を示す語句を見分けます。",
+      explanation:["「mungkin」「barangkali」「pasti」などの語は異なる確実性の程度を示します。「wajar」「membimbangkan」「menguntungkan」などは評価を含みます。","証拠で裏付けられた事実と、意見や評価を区別しましょう。筆者が中立的・慎重・説得的な言葉を使っているかに注意してください。"],
+      points:["確実性や可能性を示す語を見つけましょう。","事実の記述と筆者の評価を区別しましょう。"],
+      examples:["筆者は、その措置が効果的かもしれないと述べていますが、結論を出す前に追加の証拠が必要です。（Penulis menyatakan bahawa langkah itu mungkin berkesan, tetapi bukti tambahan masih diperlukan sebelum kesimpulan dibuat.）"],
+      mistakes:["「mungkin」を確実性として解釈しないでください。この語は可能性を示し、確認済みであることを意味しません。"],
+      practices:[
+        {q:"確実性を最も明確に示す語はどれですか？",options:["Mungkin（おそらく）","Barangkali（たぶん）","Pasti（確かに）","Sekiranya（もし〜なら）"],answer:2},
+        {q:"評価に当たる文はどれですか？",options:["その計画は継続する価値があります。","会議は九時に始まります。","その報告書は十ページあります。","その建物は学校の隣にあります。"],answer:0},
+        {q:"議論の中で「mungkin berkesan」は何を意味しますか？",options:["有効性はまだ可能性の段階である","有効性が完全に証明された","その措置は必ず失敗する","証拠は必要ない"],answer:0}
+      ]
+    },
+    "ms-a-compare-and-synthesise-sources":{
+      topic:"情報源の比較と統合",
+      title:"複数の情報源から情報を統合する",
+      summary:"自分の総合的な結論を作る前に、情報源の共通点・相違点・強みを比較します。",
+      explanation:["すべての情報源に共通する問いを特定することから始めます。一致する点、異なる点、各筆者が使っている証拠を記録しましょう。","統合とは引用を順番に並べるだけではありません。調査結果を関連付け、矛盾を説明し、証拠の限界を示したうえで、バランスの取れた結論を導きます。"],
+      points:["関連する問いと証拠に基づいて情報源を比較しましょう。","一致点と矛盾点の両方を認識した総合的な結論を作りましょう。"],
+      examples:["二つの研究は参加率の上昇を示していますが、長期的な影響を測定したのは一つだけです。そのため、継続的な有効性については慎重に結論を出す必要があります。"],
+      mistakes:["意見が一致する二つの情報源が必ず独立しているとは限りません。両方が同じ元データに依存しているか確認しましょう。"],
+      practices:[
+        {q:"情報源を統合する前に適した最初の手順は何ですか？",options:["共通する問いを特定する","すべての引用をコピーする","最も長い情報源を選ぶ","相違点を無視する"],answer:0},
+        {q:"情報源間の矛盾を説明する必要があるのはなぜですか？",options:["総合的な結論が証拠を正確に反映するようにするため","理由なく一つの情報源を捨てるため","すべての結果を同じに見せるため","結論を長くするため"],answer:0},
+        {q:"二つの情報源が一致するとき、何を確認すべきですか？",options:["同じ元データに依存していないか","本の表紙の色","タイトルの文字数","使用されたフォント名"],answer:0}
+      ]
+    },
+    "ms-a-revision-and-proofreading":{
+      topic:"編集と最終校正",
+      title:"体系的に文章を編集する",
+      summary:"複数回の確認を通じて、言語の正確さ、考えの構成、文書の一貫性を改善します。",
+      explanation:["内容の確認では事実の正確さと論証の完全性を評価します。構成の確認では考えの順序と段落間の関係を調べます。","最終校正では綴り、句読点、書式、数字、用語の一貫性に集中します。修正後に文章を読み直し、修正によって新しい誤りが生じていないことを確認しましょう。"],
+      points:["内容・構成・言語の確認を分けて行いましょう。","重要な変更を行うたびに文章を再確認しましょう。"],
+      examples:["事実と論証の構成を確認した後、編集者は綴り、句読点、用語の一貫性を確認します。"],
+      mistakes:["自動スペルチェックだけに頼らないでください。意味の誤りや、綴りは正しくても文脈に合わない用語を見落とすことがあります。"],
+      practices:[
+        {q:"内容の確認では何を評価しますか？",options:["事実の正確さと論証の完全性","ページの背景色","キーボードの種類","入力速度だけ"],answer:0},
+        {q:"最終校正の主な焦点は何ですか？",options:["綴り・句読点・一貫性","すべての考えを変更する","確認せず情報源を追加する","すべての例を削除する"],answer:0},
+        {q:"修正後に文章を読み直すのはなぜですか？",options:["修正が新しい誤りを生んでいないことを確認するため","すべての文を長くするため","タイトルを無作為に変えるため","すべての句読点を削除するため"],answer:0}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
+})();
