@@ -12560,7 +12560,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "激增；浪潮；强烈感受",
         "examples": [
           "A surge of relief washed over her.",
-          "Calling a car “a set of wheels” is an example of synecdoche."
+          "A sudden surge in demand surprised the company."
         ]
       }
     ]
