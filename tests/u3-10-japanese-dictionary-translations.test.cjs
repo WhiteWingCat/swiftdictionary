@@ -612,9 +612,35 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
  const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
  assert.equal(english.totalEntries,810);
- assert.equal(english.translatedEntries,85);
+ assert.equal(english.translatedEntries,105);
  assert.equal(chinese.totalEntries,206);
- assert.equal(chinese.translatedEntries,81);
- assert.equal(english.missingEntries,725);
- assert.equal(chinese.missingEntries,125);
+ assert.equal(chinese.translatedEntries,101);
+ assert.equal(english.missingEntries,705);
+ assert.equal(chinese.missingEntries,105);
+});
+
+test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
+ const window=loadDictionaryOverlay();
+ const cases=[
+  ["en",["believe","belong","benefit","blink","blush","bold","borrow","bother","boundary","brave","brief","bristle","brood","calm","candidate","capable","career","carefully","caress","cartography"]],
+  ["zh",["的","看","等","给","能","茶","菜","要","言","说","请","谁","跟","路","车","还","这","道","那","钱"]]
+ ];
+ for(const [code,words] of cases){
+  const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:window.SWIFT_CHINESE_BASE_DICTIONARY;
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+  for(const word of words){
+   const entry=entries.find(item=>item.word===word),record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+   assert.ok(entry,code+":"+word+" exists in source");
+   assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese headword and detail copy");
+   const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+   assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves source sense count");
+   sourceSenses.forEach((sense,index)=>{
+    assert.ok(record.senses[index].definition,code+":"+word+" has a Japanese definition");
+    assert.equal(record.senses[index].examples.length,sense.examples.length,code+":"+word+" preserves example count");
+    assert.ok(sense.definitionJa&&sense.examplesJa?.length,code+":"+word+" is applied by the overlay");
+    record.senses[index].examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+   });
+  }
+  assert.ok(coverage.translatedEntries>=words.length,code+" covers the complete tranche");
+ }
 });
