@@ -76,7 +76,8 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
 
 /* Additional headword tranche: common English, Chinese and Malaysian Standard Malay vocabulary. */
 (() => {
-  const current=window.SWIFT_JAPANESE_DICTIONARY_TRANSLATIONS||{};
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
   const en={
     abundant:{headword:"豊富な",senses:[{definition:"大量に存在する、または十分以上にあること。",examples:["夏の市場には新鮮な果物が豊富にあります。","その地域には豊富な天然資源があります。"]}]},
     accept:{headword:"受け入れる・承諾する",senses:[
@@ -152,10 +153,13 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       {definition:"活動に参加したり、誰かに同行したりする人。",examples:["私たちはバドミントンをする仲間を探しています。"]}
     ]}
   };
-  window.SWIFT_JAPANESE_DICTIONARY_TRANSLATIONS=Object.freeze({
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
     ...current,
-    en:Object.freeze({...current.en,...en}),
-    zh:Object.freeze({...current.zh,...zh}),
-    ms:Object.freeze({...current.ms,...ms})
+    languages:Object.freeze({
+      ...languages,
+      en:Object.freeze({...languages.en,...en}),
+      zh:Object.freeze({...languages.zh,...zh}),
+      ms:Object.freeze({...languages.ms,...ms})
+    })
   });
 })();
