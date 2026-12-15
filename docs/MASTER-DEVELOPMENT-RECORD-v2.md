@@ -495,3 +495,10 @@ Users submit their own sentence; the system translates it into the selected lear
 - Exact-head U3.10 Actions run 49450114474 passed **140/140 tests**, 0 failed, 0 skipped, on application commit eb4d061779eed71c5a4733b4ffb26810b868e2c9.
 - Direct English Daily Discovery Japanese coverage is 70 records; Chinese and Malay Discovery each remain at 93/93.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-fourth-implementation-checkpoint--english-discovery-70-record-regression-passed-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — English Discovery 80-record regression passed (2026-12-15)
+
+- Exact-head U3.10 Actions run 49450361863 passed **141/141 tests**, 0 failed, 0 skipped, on application commit f164d63f47a7aaa37567809c87b898d0a445a6dc.
+- Direct English Daily Discovery Japanese coverage is 80 records; Chinese and Malay Discovery each remain at 93/93.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-fifth-implementation-checkpoint--english-discovery-80-record-regression-passed-2026-12-15).
