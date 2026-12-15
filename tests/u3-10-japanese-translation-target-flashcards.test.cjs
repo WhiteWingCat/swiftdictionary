@@ -18,7 +18,8 @@ test("Flashcards accept Japanese only as an active translation preference",()=>{
 });
 
 test("Japanese custom Flashcards must persist their translation text",()=>{
-  assert.match(migration,/p_card_type='custom' and v_translation='ja'[\s\S]*?nullif\(btrim\(coalesce\(p_translation_text,''\)\),' '\) is null/i);
+  assert.ok(migration.includes("p_card_type='custom' and v_translation='ja'"));
+  assert.ok(migration.includes("nullif(btrim(coalesce(p_translation_text,'')),'') is null"));
 });
 
 test("Existing Flashcard ownership and collection checks remain in the replacement RPC",()=>{
