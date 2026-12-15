@@ -374,3 +374,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Read-back confirms no `p87` reference remains in `index.html`, `build.sh` or `tests/cloudflare-build-routing.sh`, and each now uses `p88` where applicable.
 - GitHub push-run lookup and combined commit status returned no runs/statuses for the final direct-main commit at inspection time. Cloudflare Production deployment and authenticated browser regression remain **unverified**; do not claim the user's live-site failure is resolved until the new shell and runtime are confirmed in the live browser.
 - No Supabase migration, data write, approval change or service-worker cache-policy change was made. Detailed evidence: [U3.9 Daily Learning language-pool follow-up archive](conversation-archive/2026-12-14-u3-9-daily-learning-pool-follow-up.md).
+
+
+### U3.10 Japanese translation checkpoint — English Lessons and Daily Discovery (2026-12-15)
+
+- Added Japanese translations for two further English permanent Lessons (`b-verb-combinations`, `i-perfect`) and ten English Daily Discovery vocabulary records. The direct English Discovery tranche is now 40 records.
+- Added targeted tests for lesson source/practice identity and Discovery field coverage. The latest files were read back and syntax-compiled; targeted in-memory checks passed. The last full Actions pass (121/121) predates these commits; no full CI pass is claimed for the latest application head.
+- Detailed files, commits and evidence: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#ninth-implementation-checkpoint--english-permanent-lessons-and-discovery-expansion-2026-12-15).
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment.
