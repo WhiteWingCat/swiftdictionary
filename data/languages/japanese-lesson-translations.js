@@ -1176,3 +1176,139 @@
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
 })();
+
+
+/* Malaysian Standard Malay expansion batch 03 — nine permanent Lessons. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const ms={...(current.ms||{})};
+  Object.assign(ms,{
+    "ms-b-family-and-people":{
+      topic:"家族と人間関係",
+      title:"家族の関係を説明する",
+      summary:"名詞と所有表現を使って家族のメンバーを紹介します。",
+      explanation:["ibu（母）、bapa（父）、abang（兄）、kakak（姉）、adik（弟・妹）などの名詞は家族を表します。会話では代名詞や人名を使い、関係を明確にしましょう。","「ini ibu saya」は人を紹介し、「beliau bekerja sebagai guru」はその人について情報を加えます。「ibu saya」のような所有表現では「saya」は名詞の後に置かれます。"],
+      points:["所有代名詞は名詞の後に置きます：rumah saya、adik mereka。","関係に合った家族の呼び方を使いましょう。"],
+      examples:["こちらは私の姉です。彼女は大学で学んでいます。（Ini kakak saya. Beliau belajar di universiti.）"],
+      mistakes:["英語の所有語順をそのまま当てはめないでください。中立的な表現では「saya punya buku」より「buku saya」が一般的です。"],
+      practices:[
+        {q:"正しい所有表現を選んでください。",options:["rumah saya（私の家）","saya rumah（私 家）","rumah kepada saya（私に家）","saya punya kepada rumah（私 所有する に 家）"],answer:0},
+        {q:"兄より年下の男の子を指す一般的な呼び方はどれですか？",options:["adik（弟・妹）","datuk（祖父）","bapa saudara（叔父）","cucu（孫）"],answer:0},
+        {q:"家族のメンバーを明確に紹介している文はどれですか？",options:["こちらは私の兄、Amirです。","Abang kepada ini saya Amir。","Saya ini abang kepada Amir。","Amir saya abang ini kepada。"],answer:0}
+      ]
+    },
+    "ms-b-places-and-directions":{
+      topic:"場所と方向",
+      title:"道を尋ね、方向を説明する",
+      summary:"方位語と前置詞を使って、場所や道順を説明します。",
+      explanation:["kiri（左）、kanan（右）、hadapan（前）、belakang（後ろ）などの方位語は位置を説明します。「di sebelah kiri」「di hadapan bank」のように適切な前置詞と組み合わせます。","助けを求めるときは「Maaf, boleh tunjukkan jalan ke …?」のような丁寧な表現を使いましょう。相手が分かりやすいように順番に道順を説明します。"],
+      points:["位置と移動を区別しましょう：「di hadapan」と「ke hadapan」。","道順に沿って指示を並べましょう。"],
+      examples:["まっすぐ進み、その後右に曲がってください。図書館は左側にあります。（Terus berjalan, kemudian belok ke kanan. Perpustakaan terletak di sebelah kiri.）"],
+      mistakes:["位置を示す「di sebelah kanan」と、移動方向を示す「ke kanan」を混同しないでください。"],
+      practices:[
+        {q:"場所を示す語句はどれですか？",options:["di hadapan kedai（店の前に）","ke hadapan（前方へ）","belok ke kiri（左に曲がる）","terus berjalan（まっすぐ進む）"],answer:0},
+        {q:"道を尋ねる丁寧な表現はどれですか？",options:["すみません、駅への道を教えていただけますか？","今すぐ教えろ！","あなたはどこへ行くの？","Jalan itu saya。"],answer:0},
+        {q:"右に曲がることを示す指示はどれですか？",options:["Belok ke kanan（右に曲がる）","Berhenti di hadapan（前で止まる）","Terus ke belakang（後ろへ進む）","Belok ke kiri（左に曲がる）"],answer:0}
+      ]
+    },
+    "ms-b-shopping-and-prices":{
+      topic:"買い物と価格",
+      title:"価格と数量を尋ねる",
+      summary:"買い物で価格の質問、量詞、数量表現を使います。",
+      explanation:["価格を尋ねるには「Berapakah harga …?」または「Berapa harga …?」を使います。答えでは「Harganya dua puluh ringgit」のように金額を伝えます。","量詞は「dua helai baju」「tiga biji epal」「sekilogram beras」のように数量を表します。数える物に合った量詞を選びましょう。"],
+      points:["ringgitやsenなど正しい単位で価格を伝えましょう。","数量には適切な量詞を使いましょう。"],
+      examples:["このマンゴーは1キログラムいくらですか？8リンギットです。（Berapakah harga sekilogram mangga ini? Harganya lapan ringgit.）"],
+      mistakes:["「seekor baju」のように、対象と合わない量詞を使わないでください。"],
+      practices:[
+        {q:"価格を尋ねる正しい質問はどれですか？",options:["Berapakah harga beg ini?（このバッグはいくらですか？）","Di manakah harga beg ini?（このバッグの価格はどこですか？）","Siapakah harga beg ini?（このバッグの価格は誰ですか？）","Bilakah beg ini harga?（このバッグはいつ価格ですか？）"],answer:0},
+        {q:"シャツ一枚に適した量詞表現はどれですか？",options:["sehelai kemeja（シャツ一枚）","seekor kemeja（シャツ一匹）","sebatang kemeja（シャツ一本）","seorang kemeja（シャツ一人）"],answer:0},
+        {q:"商品が一つRM5で、二つ買うと合計はいくらですか？",options:["10リンギット","5リンギット","2リンギット","15リンギット"],answer:0}
+      ]
+    },
+    "ms-i-perbandingan":{
+      topic:"形容詞と比較",
+      title:"正確に比較する",
+      summary:"lebih、paling、kurang、sama … denganを使って性質を比較します。",
+      explanation:["形容詞はtinggi（高い）、cepat（速い）、mahal（高価な）、menarik（興味深い）などの性質を説明します。「lebih … daripada」は二つを比較し、「paling」は集団で最も高い程度を示します。","「sama … dengan」は同じ程度であることを示します。比較する対象が適切に比べられるものであることを確認しましょう。"],
+      points:["比較表現「lebih」の後には「daripada」を使います。","集団の中で最も高い程度を示すときは「paling」を使います。"],
+      examples:["この道路は古い道路より広いですが、幹線道路が最も広いです。（Jalan ini lebih lebar daripada jalan lama, tetapi jalan utama ialah yang paling lebar.）"],
+      mistakes:["標準的な用法では「paling tertinggi」のような重複表現を避け、「paling tinggi」または「tertinggi」を使いましょう。"],
+      practices:[
+        {q:"文を完成させてください：Bas ini lebih besar ___ van itu.",options:["daripada（〜より）","kepada（〜宛てに）","kerana（なぜなら）","supaya（〜するために）"],answer:0},
+        {q:"最上級を示す形はどれですか？",options:["paling tinggi（最も高い）","agak tinggi（やや高い）","kurang tinggi（あまり高くない）","sama tinggi（同じ高さ）"],answer:0},
+        {q:"文法的に正しい比較文はどれですか？",options:["この本の価格はあの本の価格と同じです。","Harga buku ini sama daripada harga itu。","Harga buku ini paling daripada buku itu。","Harga buku ini lebih sama buku itu。"],answer:0}
+      ]
+    },
+    "ms-i-kata-penguat":{
+      topic:"程度を強める語",
+      title:"程度副詞を使う",
+      summary:"形容詞句における前置・後置・自由型の程度副詞を見分けます。",
+      explanation:["程度副詞は形容詞の意味を強めます。例：「amat menarik」（とても興味深い）、「cantik sekali」（非常に美しい）、「sangat besar」（とても大きい）。","程度副詞の位置は種類と用法によって異なります。一般的な形を覚え、文法的でない過剰な組み合わせを避けましょう。"],
+      points:["前置型の程度副詞は形容詞の前に置かれます。例：「terlalu panas」。","後置型の程度副詞は形容詞の後に置かれます。例：「indah sekali」。"],
+      examples:["高原地域の景色はとても美しいです。（Pemandangan di kawasan tanah tinggi itu amat indah.）"],
+      mistakes:["「sangat amat indah sekali」のように、認められた用法でない複数の程度副詞を連続して使わないでください。"],
+      practices:[
+        {q:"前置型の程度副詞を使っている語句はどれですか？",options:["terlalu panas（暑すぎる）","panas sekali（非常に暑い）","indah nian（この上なく美しい）","besar benar（本当に大きい）"],answer:0},
+        {q:"「cantik sekali」では、程度副詞はどこにありますか？",options:["形容詞の後","形容詞の前","主語の前","目的語の後"],answer:0},
+        {q:"程度副詞を過剰に使っていない語句はどれですか？",options:["sangat menarik（とても興味深い）","sangat amat menarik sekali（非常に非常に興味深い）","terlalu paling menarik（過度に最も興味深い）","amat sekali sangat besar（極めて非常に大きい）"],answer:0}
+      ]
+    },
+    "ms-i-ayat-majmuk":{
+      topic:"複文",
+      title:"文を正確に結合する",
+      summary:"並列または従属関係を示す接続詞を使って節を結びます。",
+      explanation:["並列複文は「dan」や「tetapi」などで同等の節を結びます。主従複文は、主節とそれに依存する従属節を含みます。","節の働きに応じて接続詞を選びましょう。「Apabila」は時間、「kerana」は理由、「supaya」は目的を示します。"],
+      points:["それぞれの節の意味関係を明確にしましょう。","文を長くするだけのために、無関係な節を結び付けないでください。"],
+      examples:["大雨が降ったため、私たちは旅行を延期しました。（Kami menangguhkan perjalanan kerana hujan turun dengan lebat.）","請求手続きが簡単になるように、彼女は領収書を保管しました。（Dia menyimpan resit itu supaya urusan tuntutan lebih mudah.）"],
+      mistakes:["原因を導くために「supaya」を使わないでください。理由を述べる場合は「kerana」を使います。"],
+      practices:[
+        {q:"目的を示す接続詞はどれですか？",options:["supaya（〜するために）","kerana（なぜなら）","tetapi（しかし）","atau（または）"],answer:0},
+        {q:"原因関係を示す文はどれですか？",options:["球場が水浸しになったため、試合は中止されました。","Perlawanan dibatalkan supaya padang banjir。","Perlawanan dibatalkan tetapi padang kerana。","Perlawanan apabila padang atau。"],answer:0},
+        {q:"主従複文の特徴は何ですか？",options:["主節と、それに依存する従属節がある。","動詞がない。","すべての節が独立している。","一語だけで構成される。"],answer:0}
+      ]
+    },
+    "ms-a-variasi-struktur":{
+      topic:"文構造の変化",
+      title:"効果的に多様な文構造を使う",
+      summary:"文章の目的に応じて能動文・受動文・倒置文や長短の文を使い分けます。",
+      explanation:["文構造の変化は、文章の焦点とリズムを調整するのに役立ちます。能動文は動作主を目立たせ、受動文は動作を受ける対象を前面に出せます。","倒置文は強調のために特定の要素を前に置きます。使いすぎず、主語と述語の関係を明確に保ちましょう。"],
+      points:["強調したい情報に合わせて文構造を選びましょう。","明確さを損なわずに文構造を変化させましょう。"],
+      examples:["通常：研究者たちはその研究を二年間行いました。期間を強調：その研究は研究者たちによって二年間行われました。"],
+      mistakes:["語順を変えることで、動作主・動作・動作の受け手が曖昧にならないようにしてください。"],
+      practices:[
+        {q:"特定の状況で受動文を使う主な目的は何ですか？",options:["動作を受ける対象に焦点を当てる","すべての情報を削除する","文法的でない文にする","理由なく出来事の時制を変える"],answer:0},
+        {q:"倒置文で明確に保つべきものは何ですか？",options:["主語と述語の関係","すべての語の繰り返し","動詞の省略","句読点を使わないこと"],answer:0},
+        {q:"文構造の変化が最も効果的なのはいつですか？",options:["文章の焦点・流れ・明確さを高めるとき","すべての文をできるだけ長くするとき","考え同士の関係を混乱させるとき","すべての文を同じ型にするとき"],answer:0}
+      ]
+    },
+    "ms-a-parafrasa":{
+      topic:"言い換えと要約",
+      title:"意味を変えずに情報を言い換える",
+      summary:"正確さと出典の明示を保ちながら、自分の構成で考えを表現し直します。",
+      explanation:["言い換えは、元の意味を変えずに異なる語句や文構造で情報を表現し直すことです。数語を置き換えるだけでは、良い言い換えにならない場合があります。","要約は主要な点を選び、補足的な詳細を省きます。情報源から考えや情報を使う場合は、出典を明示する必要があります。"],
+      points:["書き直す前に、情報源の意味を理解しましょう。","元の情報源にない主張を言い換えに追加していないか確認しましょう。"],
+      examples:["原文：「都市の木々は周囲の気温を下げるのに役立つ。」言い換え：「樹木があることで、都市部の気温を下げることができる。」"],
+      mistakes:["同義語を数語置き換えるだけで、情報源の文構造をそのまま写さないでください。"],
+      practices:[
+        {q:"良い言い換えの特徴は何ですか？",options:["自分の構成や表現を使いながら意味を保つ","原文を完全にコピーする","未確認の事実を追加する","元の意味を変える"],answer:0},
+        {q:"言い換えと要約の主な違いは何ですか？",options:["要約は主要な点を選び、言い換えは情報を表現し直す","言い換えは必ず原文より長い","要約はすべての文をコピーする","どちらも理解を必要としない"],answer:0},
+        {q:"情報源の考えを使うとき、何をすべきですか？",options:["使用する引用方法に従って出典を明示する","出典を隠す","自分の考えだと主張する","著者名を変更する"],answer:0}
+      ]
+    },
+    "ms-a-bacaan-kritis":{
+      topic:"批判的読解",
+      title:"主張と情報源の信頼性を評価する",
+      summary:"主張を受け入れる前に、証拠、著者の目的、日付、情報源の権威性を評価します。",
+      explanation:["批判的な読者は主張と証拠を区別します。データに明確な出典・方法・文脈があるか、証拠が結論を本当に裏付けているかを確認しましょう。","情報源の信頼性は、専門性、透明性、検証可能性、情報の新しさによって決まります。文脈のない引用や数値だけでは、主張を証明できるとは限りません。"],
+      points:["公開日と、情報源がテーマに適しているかを確認しましょう。","重要な主張は複数の信頼できる情報源と照合しましょう。"],
+      examples:["公共交通の利用率に関する主張を受け入れる前に、元の報告書、データ収集年、計算方法を確認しましょう。"],
+      mistakes:["ソーシャルメディアで広く共有されている情報が、必ず正確または検証済みだと考えないでください。"],
+      practices:[
+        {q:"統計を評価するとき、何を確認すべきですか？",options:["データの出典・日付・方法・文脈","グラフの色だけ","感嘆符の数","タイトルが面白いかどうか"],answer:0},
+        {q:"重要な主張を他の情報源と比較するのはなぜですか？",options:["一貫性を確認し、矛盾を見つけるため","すべての情報源が同じ文を使うようにするため","追加の読書を避けるため","最も長い情報源だけを選ぶため"],answer:0},
+        {q:"文脈のない数値の引用にはどのような弱点がありますか？",options:["読者が意味や関連性を評価できない","その数値は必ず偽りである","数値に出典は必要ない","統計は一切使えない"],answer:0}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
+})();
