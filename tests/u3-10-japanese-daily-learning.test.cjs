@@ -513,3 +513,28 @@ test("Daily Discovery reuses Japanese Dictionary translations for all three sour
   assert.match(source,/item\.relatedJa=dictionaryRecord\.related/);
   assert.doesNotMatch(source,/language==="ms"&&category==="discovery"/);
 });
+
+
+test("Japanese Chinese Daily Discovery tranche covers entries 26 through 50",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/chinese-daily-learning.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const source=window.SWIFT_CHINESE_DAILY_LEARNING.discovery;
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.zh;
+  const ids=[
+    "zh-character-9ad8","zh-character-544a","zh-character-6b4c","zh-character-9986","zh-character-8d35",
+    "zh-character-56fd","zh-character-8fc7","zh-character-5b69","zh-character-6c49","zh-character-53f7",
+    "zh-character-5019","zh-character-8bdd","zh-character-574f","zh-character-6b22","zh-character-673a",
+    "zh-character-51e0","zh-character-8bb0","zh-character-5047","zh-character-95f4","zh-character-89c1",
+    "zh-character-6559","zh-character-53eb","zh-character-89c9","zh-character-4ecb","zh-character-4eca"
+  ];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id);
+    const translated=pack[id];
+    assert.ok(original,id+" source discovery item exists");
+    assert.ok(translated,id+" Japanese translation exists");
+    for(const field of ["title","body","definition"])assert.match(translated[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.equal(translated.examples.length,original.examples.length,id+" preserves example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
+  }
+});
