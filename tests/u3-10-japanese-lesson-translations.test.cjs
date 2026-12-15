@@ -107,8 +107,8 @@ test("Japanese translations cover the first eight Simplified Chinese permanent L
   const source=Object.values(window.SWIFT_CHINESE_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.zh;
   const ids=[
-    "zh-b-pinyin-foundations","zh-b-tones-pronunciation","zh-b-character-basics",
-    "zh-b-numbers-dates-time","zh-b-common-actions","zh-b-places-getting-around",
+    "zh-b-pinyin-foundations","zh-b-greetings-introductions","zh-b-numbers-dates-time",
+    "zh-b-pronouns-basic-sentences","zh-b-common-actions","zh-b-places-getting-around",
     "zh-b-questions-negation","zh-b-family-relationships"
   ];
   for(const id of ids){
