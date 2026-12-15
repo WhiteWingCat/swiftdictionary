@@ -1,6 +1,6 @@
 # U3.10 — Private Japanese translation path design
 
-Status: read-only architecture audit and implementation design. No database objects or rows have been changed.
+Status: implementation is prepared on draft PR #58. No Production or Staging database objects or rows have been changed; the additive migration files remain unapplied and Japanese remains inactive.
 
 ## Scope
 
@@ -60,3 +60,20 @@ Production project `pzymiesazmpyvnfvsbsc` is active and runs PostgreSQL 17.11. T
 ## Approval boundary
 
 This document is a design artifact only. No Production or Staging SQL was executed for changes, no migration was applied, no question content was inserted, and no Japanese target was activated. Implementation migrations and any data promotion remain subject to the MDR approval gates.
+
+
+## Implementation status — 2026-12-15
+
+The recommended architecture above is now implemented in the U3.10 feature branch as additive, reviewable migrations and application code. This is preparation only; none of these migrations has been executed in Production or Staging.
+
+- **Target-only language model:** Japanese is registered as an inactive translation target. Learning-course eligibility and source-content catalogues remain restricted to English, Simplified Chinese and Malaysian Standard Malay. Japanese cannot be selected as a learning course.
+- **Quiz:** private translation overlays are keyed to the canonical question ID, source revision and target language. Existing option IDs and answer-language rules are retained; correct-option identifiers and accepted answers remain in the canonical private question bank.
+- **EducationTile:** private translation overlays preserve canonical question identity and stable option IDs. The runtime continues to withhold answer keys from active-play payloads.
+- **Flashcards:** dictionary-derived cards use the Japanese Dictionary overlay; custom-card Japanese text is persisted and snapshotted through the target-only preference path. Existing ownership, collection, allowance and session checks are retained.
+- **Interface localization:** a shared translation-preference bridge and keyed Japanese UI catalogue cover the main application and standalone information pages. The current catalogue contains 148 unique keyed messages and 343 unique exact-copy translations; the focused regression also audits keyed UI attributes across application HTML and JavaScript.
+- **Lessons and Daily Learning:** Japanese support text is present for the existing English, Chinese and Malay source inventories. Daily Learning source coverage is English 28 topics / 25 applications, Chinese 6 / 7, and Malay 60 / 60; Daily Discovery source catalogues are 95 English, 93 Chinese and 93 Malay records.
+- **Question content prepared:** 345 Quiz overlays (117 English, 120 Chinese, 108 Malay) and 360 EducationTile overlays (120 per course; 30 per Q/T/L/B type per course). The prepared EducationTile set meets its numerical readiness threshold.
+- **Dictionary coverage at this checkpoint:** English 188/810, Chinese 206/206, and Malaysian Standard Malay 187/650. Chinese is complete; English and Malay expansion remains active.
+- **Migration content validation:** the repository validator checks 19 Quiz/EducationTile batch migration files and 705 rows, including Japanese text, Unicode NFC, provenance/QA metadata, option-array shape and duplicate keys. A read-only source audit also checked current approved source revisions, active Quiz lesson-catalogue rows and stable option IDs.
+
+The exact-head focused regression is still required after the latest content batch. The implementation does not authorize applying migrations, activating Japanese, staging a preview, merging or deploying. PR #58 remains a draft pending the remaining Dictionary work, UI/content audit, final regression and explicit release approvals.
