@@ -651,6 +651,15 @@ Read and apply this section before other project documents. A newer explicit own
 
 
 
+
+### U3.10 Japanese translation checkpoint — Dictionary expansion tranche 05 and coverage accounting
+
+- Added 20 source-missing English and 20 source-missing Simplified Chinese Japanese Dictionary records, preserving multi-sense and example counts. Dictionary cache token advanced to `3.10.0-ja5`.
+- De-duplicated source inventory now reports **105/810 English** and **101/206 Simplified Chinese** Japanese Dictionary headwords; Malay remains **103/103**. This accounting does not count duplicate record overrides as new source coverage.
+- Exact-head U3.10 run 49465050116 passed **179/179 tests**, 0 failed, 0 skipped, on application commit `59361f8eb6fb4182b847096596f1ee4810c0bc8a`.
+- No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-seventh-implementation-checkpoint--englishchinese-dictionary-tranche-05-and-coverage-accounting-2026-12-15).
+
 ### U3.10 Japanese translation checkpoint — Dictionary expansion tranche 04
 
 - Added 20 English and 20 Simplified Chinese Japanese Dictionary entries, preserving multi-sense/example parity. Across tranches 02–04 after checkpoint 43, 43 additional English and 48 additional Chinese records were added.
