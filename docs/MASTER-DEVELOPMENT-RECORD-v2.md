@@ -1,3 +1,12 @@
+
+
+### U3.10 Japanese translation checkpoint — Simplified Chinese permanent Lessons 13/72
+
+- Added five Japanese Chinese beginner Lesson translations and source-linked regression coverage; coverage is 13/72.
+- The first run exposed an immutable-registry extension bug. The implementation now clones the existing frozen Chinese map and publishes a new frozen registry; an explicit immutability assertion was added.
+- Corrective application commits: `805c01f68a5d88e1a9c811f7b3164509c8d10212` and `b65af88fca541f57c4938a7610fd144af7f5423d`. Exact-head regression is still required; do not claim the failed run 49453258988 as a pass.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirtieth-implementation-checkpoint--five-more-chinese-permanent-lessons-added-2026-12-15).
+
 # SwiftDictionary — Master Development Record v2
 
 **Status:** Canonical, current development reference  
