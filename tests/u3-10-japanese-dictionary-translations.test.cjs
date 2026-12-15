@@ -580,3 +580,29 @@ test("Japanese Dictionary expansion tranche 03 covers 13 English and 18 Chinese 
   assert.ok(coverage.translatedEntries>=words.length,code+" reports all tranche entries");
  }
 });
+
+test("Japanese Dictionary expansion tranche 04 covers 20 English and 20 Chinese entries",()=>{
+ const window=loadDictionaryOverlay();
+ const cases=[
+  ["en",["allow","although","amaze","analyze","animation","anomie","anthropogenic","anxious","appear","application","appointment","appreciate","apprehensive","approach","archival","ascertain","assume","attempt","available","avoid"]],
+  ["zh",["呢","和","哪","喝","回","在","多","女","她","好","字","学","它","安","家","对","小","少","岁","工"]]
+ ];
+ for(const [code,words] of cases){
+  const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:window.SWIFT_CHINESE_BASE_DICTIONARY;
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+  for(const word of words){
+   const entry=entries.find(item=>item.word===word),record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+   assert.ok(entry,code+":"+word+" exists in source");
+   assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese detail fields");
+   const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+   assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves sense count");
+   sourceSenses.forEach((sense,index)=>{
+    assert.ok(record.senses[index].definition,code+":"+word+" has a Japanese sense definition");
+    assert.equal(record.senses[index].examples.length,sense.examples.length,code+":"+word+" preserves example count");
+    assert.ok(sense.definitionJa&&sense.examplesJa?.length,code+":"+word+" is applied to runtime source");
+    record.senses[index].examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+   });
+  }
+  assert.ok(coverage.translatedEntries>=words.length,code+" reports the complete tranche");
+ }
+});
