@@ -8,6 +8,26 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   provenance:"Machine-assisted Japanese translation draft; contextual and linguistic review follows release.",
   languages:Object.freeze({
     en:Object.freeze({
+      ability:{
+        headword:"能力",
+        senses:[{definition:"何かを行う、理解する、または達成するための技能や力。",examples:["彼女には難しい考えを分かりやすく説明する能力がある。","練習によって、自信を持って話す能力を高められる。"]}]
+      },
+      abiotic:{
+        headword:"非生物的な",
+        senses:[{definition:"環境を構成する、生物ではない物理的・化学的要素に関する。",examples:["その研究では、非生物的要因が植物の成長に与える影響を測定した。","温度と土壌のpHは、生態系に影響を与える非生物的条件である。"]}]
+      },
+      ablation:{
+        headword:"除去・融解・切除",
+        senses:[{definition:"融解、侵食、または外科的処置などによって、表面から物質が取り除かれたり失われたりすること。",examples:["科学者たちは暖かい季節の氷河の消耗量を測定した。","異常に暑い夏には、融解による氷の損失が増加した。"]}]
+      },
+      abrogate:{
+        headword:"正式に廃止する",
+        senses:[{definition:"法律、協定、または既存の取り決めを正式に撤廃する。",examples:["新しい法令によって、以前の条約が自動的に廃止されたわけではない。","一方が契約を気に入らないという理由だけで、裁判所がその契約を廃止することはできない。"]}]
+      },
+      abscission:{
+        headword:"離層・器官の脱落",
+        senses:[{definition:"葉、果実、花など、植物の一部が自然に切り離されて落ちること。",examples:["離層の形成によって、葉が枝から離れた。","葉の脱落が始まる直前に、植物ホルモンの濃度が変化した。"]}]
+      }
       aberration:{
         headword:"異常・逸脱",
         senses:[{
@@ -17,6 +37,14 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       }
     }),
     zh:Object.freeze({
+      "三":{headword:"三（さん・みっつ）",senses:[{definition:"数の3を表す漢字。",examples:["三時に会いましょう。"]}]},
+      "上":{headword:"上（うえ・じょう）",senses:[{definition:"位置が高いこと、または基準となる場所より高い側を表す。",examples:["本は机の上にあります。"]}]},
+      "不":{headword:"不（ふ）・否定を表す接頭辞",senses:[{definition:"語の前に付いて、否定や反対の意味を表す。",examples:["不可能という言葉は、可能ではないことを表します。"]}]},
+      "两":{headword:"二（に・ふたつ）",senses:[{definition:"数量の2を表す。中国語では量詞の前などで使われるが、日本語では通常「二」を使う。",examples:["私は本を二冊買いました。"]}]},
+      "中":{headword:"中（なか・ちゅう）／命中する",senses:[
+        {definition:"内部、中央、またはある範囲の中にあること。中国という国名の一部にも使われる。",examples:["彼は教室の真ん中に座っています。"]},
+        {definition:"目標に当たること、または予想や条件に合うこと。",examples:["彼は答えを言い当てました。"]}
+      ]},
       "一":{
         headword:"一（いち・ひとつ）",
         senses:[{
@@ -26,6 +54,15 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       }
     }),
     ms:Object.freeze({
+      air:{headword:"水",senses:[
+        {definition:"飲用や日常生活に使われる水という液体。",examples:["このボトルに水を入れてください。"]},
+        {definition:"物質や場所の中に含まれている、または流れている液体。",examples:["雨の後、川の水は濁って見えました。"]}
+      ]},
+      ajar:{headword:"教える・指導する",senses:[{definition:"知識や技能を他の人に伝える。",examples:["彼は中学校でマレー語を教えています。"]}]},
+      anak:{headword:"子ども・子・子孫",senses:[
+        {definition:"まだ幼い人、または成人していない人。",examples:["隣人の子どもは学校に入学したばかりです。"]},
+        {definition:"年齢にかかわらず、ある人の直接の子孫である息子または娘。",examples:["彼らの長子はクアラルンプールで働いています。"]}
+      ]},
       ada:{
         headword:"ある・存在する・持っている",
         senses:[
