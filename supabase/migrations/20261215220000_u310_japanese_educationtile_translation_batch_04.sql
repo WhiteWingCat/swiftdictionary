@@ -23,7 +23,7 @@ insert into private.educationtile_question_translation_overlays(
 
 -- Simplified Chinese course
 ('et-exp-zh-zh-b-advanced-05',1,'ja',1,'マネージャーは予算を公平に{{blank}}します。',null,'空欄に入る語は「分配」（割り当てる）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-exp-zh-zh-b-beginner-04',1,'ja',1,'私たちは{{blank}}で静かに勉強します。',null,'空欄に入る語は「图书馆」（図書館）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-exp-zh-zh-b-beginner-04',1,'ja',1,'少しの間、あなたの鉛筆を{{blank}}してもいいですか。',null,'空欄に入る語は「图书馆」（図書館）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-b-intermediate-04',1,'ja',1,'彼女の{{blank}}はチーム全員を驚かせました。',null,'空欄に入る語は「决定」（決定）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-l-advanced-04',1,'ja',1,'語句を完成させてください：一丝＿苟（細部まで非常に注意深く物事を行うこと）。',null,'完成した語句は「一丝不苟」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-l-beginner-04',1,'ja',1,'語句を完成させてください：图＿馆（人々が本を読んだり借りたりできる場所）。',null,'完成した語句は「图书馆」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -37,7 +37,7 @@ insert into private.educationtile_question_translation_overlays(
 
 -- Malaysian Standard Malay course
 ('et-exp-ms-ms-b-advanced-04',1,'ja',1,'細部まで注意深い編集者は、すべての行を確認しました。',null,'空欄に入る語は「teliti」（細部まで注意深い）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-exp-ms-ms-b-beginner-04',1,'ja',1,'私たちは{{blank}}で静かに勉強します。',null,'空欄に入る語は「perpustakaan」（図書館）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-exp-ms-ms-b-beginner-06',1,'ja',1,'私たちは{{blank}}で静かに勉強します。',null,'空欄に入る語は「meminjam」（借りる）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-b-intermediate-07',1,'ja',1,'その報告書には明確な{{blank}}が含まれています。',null,'空欄に入る語は「bukti」（証拠）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-advanced-04',1,'ja',1,'単語を完成させてください：tel＿ti（非常に注意深く、細部に気を配ること）。',null,'完成した単語は「teliti」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-beginner-04',1,'ja',1,'単語を完成させてください：perpus＿akaan（人々が本を読んだり借りたりできる場所）。',null,'完成した単語は「perpustakaan」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
