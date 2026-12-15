@@ -427,3 +427,13 @@ No schema or data writes were made. The additive migration sequence must install
 - The run includes the full English Daily Discovery Japanese catalogue test (95/95), the full Chinese character catalogue test (93/93), and the full Malay dictionary-backed catalogue test (93/93).
 - All three existing-course Daily Discovery catalogues now have complete Japanese translation coverage. This does not imply that all Dictionary headwords, permanent Lessons, Quiz banks, EducationTile banks, or UI surfaces are complete.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+## Twenty-eighth implementation checkpoint — English permanent Lessons completed (2026-12-15)
+
+- Added Japanese translations for the remaining nine English permanent Lessons: `i-phrasal`, `i-collocations`, `i-word-families`, `i-conditionals`, `a-inversion`, `a-idioms`, `a-hedging`, `a-near-synonyms` and `a-mixed-conditionals`.
+- English permanent Lesson Japanese coverage is now **17/17**. The new entries translate lesson topic/title/summary/explanation, all learning points, examples, common mistakes and every practice prompt/option while preserving source practice counts, option counts and answer indexes.
+- Added an all-17 source-linked regression. Targeted read-back checks confirmed 17/17 source IDs, no practice-count mismatches, and valid syntax.
+- Exact-head U3.10 Actions run **49451272743** passed **144/144 tests** (0 failed, 0 skipped) on application commit `0dc107ee0edf8aeb83168f40aea0dd5295ac4d3f`.
+- Daily Discovery remains complete: English 95/95, Chinese 93/93 and Malay 93/93.
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
