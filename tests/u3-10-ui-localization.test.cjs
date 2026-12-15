@@ -69,3 +69,20 @@ test("Japanese UI localization preserves fallback copy for unknown keys",()=>{
   const env=loadLocalization();
   assert.equal(env.window.SwiftUILocalization.t("not.in.catalogue","Fallback copy"),"Fallback copy");
 });
+
+
+test("Japanese UI copy covers Dashboard, account settings, and learning prompts",()=>{
+  const env=loadLocalization();
+  const copy=env.window.SwiftUILocalization.translateCopy;
+  const cases=[
+    ["WORD EXPLORER","単語を探す"],
+    ["Sign in to use Lessons","レッスンを利用するにはサインインしてください"],
+    ["Test your understanding with mixed-topic questions. There is no timer and no pass or fail.","複数のトピックから出題される問題で理解度を確認しましょう。制限時間や合否判定はありません。"],
+    ["Your learning progress and account overview.","学習の進捗とアカウントの概要を確認できます。"],
+    ["Manage your account details, learning preferences, privacy and data.","アカウント情報、学習設定、プライバシー、データを管理します。"],
+    ["Save preferences","設定を保存"],
+    ["Delete learning history","学習履歴を削除"],
+    ["Loading EducationTile performance…","EducationTileの成績を読み込んでいます…"]
+  ];
+  for(const [english,japanese] of cases)assert.equal(copy(english),japanese,english);
+});
