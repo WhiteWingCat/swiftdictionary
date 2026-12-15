@@ -454,3 +454,32 @@ test("Japanese Dictionary expansion adds another ten English, Chinese and Malay 
     assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes the full tranche");
   }
 });
+
+test("Japanese Dictionary completes all remaining Malaysian Standard Malay headwords",()=>{
+  const window=loadDictionaryOverlay();
+  const words=["pasar raya","balai polis","pejabat pos","e-mel","lapangan terbang","meja","kerusi","lampu","kipas","peti sejuk","mesin basuh","pakaian","kasut","payung","sabun","tuala","mandi","senyum","ketawa"];
+  const entries=window.SWIFT_MALAY_DICTIONARY;
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"ms");
+  for(const word of words){
+    const entry=entries.find(item=>item.word===word);
+    const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms[word];
+    const sourceSenses=Array.isArray(entry?.senses)&&entry.senses.length?entry.senses:[entry];
+    assert.ok(entry,"ms:"+word+" source exists");
+    assert.ok(record?.headword,"ms:"+word+" Japanese headword exists");
+    assert.equal(record.senses.length,sourceSenses.length,"ms:"+word+" preserves every source sense");
+    assert.ok(entry.headwordTranslations?.ja,"ms:"+word+" overlay writes Japanese headword");
+    assert.ok(entry.definitionJa,"ms:"+word+" overlay writes Japanese definition");
+    assert.ok(entry.examplesJa?.length,"ms:"+word+" overlay writes Japanese examples");
+    assert.ok(entry.translationStatus?.ja,"ms:"+word+" is marked as a Japanese draft");
+    assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" headword is Japanese");
+    sourceSenses.forEach((sense,index)=>{
+      const translated=record.senses[index];
+      assert.ok(translated.definition,"ms:"+word+" sense "+index+" has Japanese definition");
+      assert.ok(translated.examples?.length,"ms:"+word+" sense "+index+" has Japanese examples");
+      assert.equal(sense.examples?.length,translated.examples.length,"ms:"+word+" sense "+index+" preserves example count");
+      assert.match(sense.definitionJa,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" sense "+index+" overlays Japanese definition");
+      translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" sense "+index+" example is Japanese"));
+    });
+  }
+  assert.ok(coverage.translatedEntries>=words.length,"Malay Dictionary coverage includes the final tranche");
+});
