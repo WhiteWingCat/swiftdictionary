@@ -21,7 +21,7 @@ test("Batch 06 preserves Japanese prompts, source scripts and automated QA prove
   assert.equal((sql.split("'approved','passed','ai_generated','u3.10-ja-1'").length-1),54);
   assert.match(sql,/「把」構文/);
   assert.match(sql,/mereka/);
-  assert.match(sql,/関係/);
+  assert.match(sql,/比較/);
   assert.doesNotMatch(sql,/correct_option_id|expected_boolean|accepted_answers|answer_language_code/i);
 });
 
