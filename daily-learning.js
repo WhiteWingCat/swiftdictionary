@@ -1389,7 +1389,7 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
       const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,"");
       const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
       const discoveryDefinitionSupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
-      const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ja"?content.exampleJa:translationLanguage==="ja"?content.exampleJa:translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
+      const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ja"?(content.exampleJa||(content.examplesJa||[]).join(" / ")):translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
       const discoveryPart=dailyDiscoveryPartLabel(content,translationLanguage);
       const discoveryTip=dailyLocalizedText(translationLanguage==="ja"&&content.tipJa?content.tipJa:translationLanguage==="zh"&&content.tipZh?content.tipZh:translationLanguage==="ms"&&content.tipMs?content.tipMs:content.tip,snapshot.learningLanguage,"");
       html = '<div class="modal-head"><div><h2 class="modal-word">' + esc(discoveryWord) + '</h2><div class="modal-pronunciation">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + '</div><span class="part">' + esc(discoveryPart||dailyUi("Vocabulary","词汇")) + '</span></div>' + closeButton + '</div>'
@@ -1417,7 +1417,7 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
         html += '<section class="daily-reader-example daily-examples-box"><strong>' + esc(dailyUi("Examples","例句")) + '</strong><ul>' + examples.map(example=>'<li>' + esc(example) + '</li>').join("") + '</ul>';
         if (isChineseLearningCourse() && content.examplePinyin) html += '<p class="daily-pinyin-line">' + esc(content.examplePinyin) + '</p>';
         if (isChineseLearningCourse() && translationLanguage === "en" && content.exampleEn) html += '<p class="daily-translation-line">' + esc(content.exampleEn) + '</p>';
-        const topicExampleTranslation=dailyLocalizedText(translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
+        const topicExampleTranslation=dailyLocalizedText(translationLanguage==="ja"?content.exampleJa:translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
         const topicExampleSupport=dailyDisplaySupport(topicExampleTranslation,examples.join(" / "));
         if(activityType==="daily_topic"&&topicExampleSupport) html += '<p class="daily-translation-line">' + esc(topicExampleSupport) + '</p>';
         html += '</section>';
