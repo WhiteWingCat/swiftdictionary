@@ -3831,3 +3831,35 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   });
   window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({ ...current, languages });
 })();
+
+
+/* U3.10 Japanese Dictionary expansion tranche 07 — twenty further Simplified Chinese headwords. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+  const zh={
+    "前":{headword:"前・前方・以前",breakdown:"空間上の前方と、時間上の先行を表します。文脈によって位置・順序・過去の時点を示します。",related:"前面（前）；以前（以前）；前天（おととい）；前进（前進する）",senses:[{definition:"空間で前にあること、または時間的に先に起きたことを表す。",examples:["学校の前にカフェがあります。"]}]},
+    "后":{headword:"後ろ・後・以後",breakdown:"「前」と対になる字で、空間上の後方や時間上の後を表します。",related:"后面（後ろ）；以后（これから・以後）；后来（その後）；最后（最後）",senses:[{definition:"空間で後ろにあること、または時間的に後に起きることを表す。",examples:["私たちは食事の後で散歩に行きます。"]}]},
+    "东":{headword:"東・東方",breakdown:"方角を表す独立した漢字です。「南・西・北」とともに基本の四方位を構成します。",related:"东方（東方）；东边（東側）；东南（南東）",senses:[{definition:"東の方角、または東側を表す。",examples:["太陽は東から昇ります。"]}]},
+    "西":{headword:"西・西方",breakdown:"方角を表す独立した漢字です。「东西」は文脈により東西または物を意味します。",related:"西方（西方）；西边（西側）；东西（東西・物）",senses:[{definition:"西の方角、または西側を表す。",examples:["図書館は学校の西側にあります。"]}]},
+    "南":{headword:"南・南方",breakdown:"方角を表す漢字で、「东・西・北」と並ぶ基本方位の一つです。",related:"南方（南方）；南边（南側）；东南（南東）",senses:[{definition:"南の方角、または南側を表す。",examples:["彼らは町の南側に住んでいます。"]}]},
+    "北":{headword:"北・北方",breakdown:"現代の日常中国語では主に方角を表します。「败北」などには古い用法が残ります。",related:"北方（北方）；北边（北側）；北京（北京）",senses:[{definition:"北の方角、または北側を表す。",examples:["冬の北風はとても冷たいです。"]}]},
+    "爸":{headword:"父・お父さん",breakdown:"「父」が意味の手掛かり、「巴」が発音の手掛かりとなる形声字です。日常会話では「爸爸」がよく使われます。",related:"爸爸（お父さん）；爸妈（両親）",senses:[{definition:"父親を指す口語的な呼び方。",examples:["私の父は今日仕事に行きます。"]}]},
+    "妈":{headword:"母・お母さん",breakdown:"女偏は女性に関係する意味を示し、「马」が発音の手掛かりになります。",related:"妈妈（お母さん）；爸妈（両親）",senses:[{definition:"母親を指す日常的な呼び方。",examples:["母は家で料理をしています。"]}]},
+    "哥":{headword:"兄・お兄さん",breakdown:"兄を表す字です。「哥哥」や親しい男性への呼びかけに使われます。",related:"哥哥（お兄さん）；大哥（長兄・兄貴）；哥们儿（仲間）",senses:[{definition:"自分より年上の男きょうだい。口語では親しい男性への呼びかけにも使う。",examples:["兄は私より三歳年上です。"]}]},
+    "姐":{headword:"姉・お姉さん",breakdown:"女偏は女性に関係する意味を示します。「姐姐」「姐妹」などで使われます。",related:"姐姐（お姉さん）；姐妹（姉妹）；大姐（年上の女性への呼びかけ）",senses:[{definition:"自分より年上の女きょうだい。口語では親しい年上の女性への呼びかけにも使う。",examples:["姉は読書が好きです。"]}]},
+    "走":{headword:"歩く・行く・立ち去る",breakdown:"現代中国語では歩行のほか、出発・移動・立ち去る意味でも広く使われます。",related:"走路（歩く）；走开（立ち去る）；走进（中へ入る）",senses:[{definition:"歩いて移動すること。また、ある場所へ行く、またはそこから離れること。",examples:["私は毎日歩いて通勤します。"]}]},
+    "坐":{headword:"座る・乗る",breakdown:"座る動作のほか、乗り物を利用する意味でも使われます。",related:"坐下（座る）；坐车（車に乗る）；请坐（どうぞお掛けください）",senses:[{definition:"腰を下ろして座ること。また、交通機関などに乗ること。",examples:["ここに座ってください。"]}]},
+    "站":{headword:"立つ・駅・停留所",breakdown:"立偏「立」は立つ意味に関係し、「占」は発音の手掛かりです。駅や停留所の意味もあります。",related:"站起来（立ち上がる）；车站（駅）；站台（ホーム）",senses:[{definition:"立った姿勢を取ること。また、駅や停留所など人が乗降・利用する場所。",examples:["彼はドアの前に立って私を待っています。"]}]},
+    "写":{headword:"書く・書き記す",breakdown:"簡体字で、文字や記号を記録する動作を表します。",related:"写字（字を書く）；写信（手紙を書く）；写作（文章を書く）",senses:[{definition:"文字や記号を使って内容を記録すること。",examples:["あなたの名前を書いてください。"]}]},
+    "读":{headword:"読む・学ぶ・音読する",breakdown:"言偏「讠」は言語に関係し、「卖」は字形・発音の手掛かりです。",related:"读书（読書・勉強する）；读音（読み方）；读出来（声に出して読む）",senses:[{definition:"文字を読むこと。文脈によって学ぶことや音読することも表す。",examples:["妹は物語の本を読むのが好きです。"]}]},
+    "问":{headword:"尋ねる・質問する",breakdown:"門構えの中に口がある字形で、質問や問い合わせを表します。",related:"问题（問題）；问路（道を尋ねる）；请问（お尋ねします）",senses:[{definition:"情報や答えを得るために質問すること。",examples:["あなたに一つ質問したいです。"]}]},
+    "答":{headword:"答える・返事をする",breakdown:"通常は「dá」と読み、回答する意味です。「答应」では「dā」と読み、承諾する意味になります。",related:"回答（回答する）；答案（答え）；答应（承諾する）",senses:[{definition:"質問や呼びかけに対して返答すること。",examples:["この質問に答えてください。"]}]},
+    "睡":{headword:"眠る・寝る",breakdown:"目偏「目」は目に関係し、「垂」は字形・発音の手掛かりです。",related:"睡觉（眠る）；睡着（眠りにつく）；午睡（昼寝）",senses:[{definition:"眠りに入ること、または睡眠を取ること。",examples:["子どもはもう眠っています。"]}]},
+    "起":{headword:"起きる・立ち上がる・始まる",breakdown:"動作や移動に関係する字形を持ち、「起床」「起来」「开始」などの語で使われます。",related:"起来（起き上がる）；起床（起床する）；开始（始める）",senses:[{definition:"低い位置から上がること、寝床から起きること、または物事が始まること。",examples:["私は毎朝七時に起きます。"]}]},
+    "床":{headword:"ベッド・寝台",breakdown:"広がりを表す「广」と「木」を含む字形です。現代語では主に寝具を指します。",related:"床上（ベッドの上）；床单（シーツ）；起床（起床する）",senses:[{definition:"人が横になって眠るための家具。",examples:["私のベッドは窓のそばにあります。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,zh:Object.freeze({...languages.zh,...zh})})
+  });
+})();
