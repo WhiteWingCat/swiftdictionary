@@ -635,3 +635,24 @@ test("Japanese English Daily Discovery expands coverage with ten additional voca
     item.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
   }
 });
+
+
+test("Japanese English Daily Discovery covers the next ten vocabulary records",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en;
+  const ids=[
+    "discovery-word-exceptional-01","discovery-word-flexible-01","discovery-word-hesitant-01",
+    "discovery-word-humble-01","discovery-word-immense-01","discovery-word-intricate-01",
+    "discovery-word-logical-01","discovery-word-modest-01","discovery-word-obscure-01",
+    "discovery-word-optimistic-01"
+  ];
+  for(const id of ids){
+    const item=pack[id];
+    assert.ok(item,id+" has Japanese support");
+    for(const field of ["title","body","definition","tip"])
+      assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.ok(item.examples?.length,id+" has translated examples");
+    item.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
+  }
+});
