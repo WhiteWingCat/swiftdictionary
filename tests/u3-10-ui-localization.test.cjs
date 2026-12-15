@@ -194,7 +194,7 @@ test("every keyed static interface element in index.html has a Japanese translat
   const start=source.indexOf("const messages");
   const end=source.indexOf("const englishCopy",start);
   assert.ok(start>=0&&end>start,"Japanese keyed message catalogue exists");
-  const catalogue=new Set([...source.slice(start,end).matchAll(/"([^"]+)"\\s*:/g)].map(match=>match[1]));
+  const catalogue=new Set([...source.slice(start,end).matchAll(/"([^"]+)"\s*:/g)].map(match=>match[1]));
   const used=new Set([...html.matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"]+)"/g)].map(match=>match[1]));
   const missing=[...used].filter(key=>!catalogue.has(key));
   assert.deepEqual(missing,[],"all "+used.size+" unique keyed UI references have Japanese translations");
