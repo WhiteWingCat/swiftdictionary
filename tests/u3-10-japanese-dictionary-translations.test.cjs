@@ -393,6 +393,7 @@ test("Japanese Dictionary expansion adds ten more Malaysian Standard Malay headw
   for(const word of words){
     const entry=entries.find(item=>item.word===word);
     const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms[word];
+    if(word==="pasar raya")console.log("DEBUG_MALAY_RECORD",JSON.stringify(record),JSON.stringify(entry?.senses));
     const sourceSenses=Array.isArray(entry?.senses)&&entry.senses.length?entry.senses:[entry];
     assert.ok(entry,"ms:"+word+" source exists");
     assert.ok(record?.headword,"ms:"+word+" Japanese headword exists");
