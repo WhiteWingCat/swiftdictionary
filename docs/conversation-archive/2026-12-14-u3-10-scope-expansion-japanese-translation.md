@@ -597,3 +597,15 @@ No schema or data writes were made. The additive migration sequence must install
 - Added source-linked tests for every new dictionary tranche and for all 72 Chinese permanent Lessons. Lesson regression checks cover source IDs, field counts, Japanese-script presence, practice counts, option counts and answer-index parity.
 - Exact-head U3.10 regression for application commit 9f2c64a5094bb87caf21714f02995ab4d783d71d passed as run **49461242903**: **169/169 tests**, 0 failed, 0 skipped. The run includes the 72/72 Chinese permanent Lesson checks, expanded English/Chinese/Malay Dictionary tranches, entry-level and sense-level Malay example parity, and Japanese Dashboard/account/prompt UI-copy checks. An earlier intermediate run exposed an entry-level versus sense-level example-count mismatch; the overlay and fixtures were corrected and the exact-head rerun passed.
 - No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a development draft; no production release is authorized by this checkpoint.
+
+
+## Forty-fourth implementation checkpoint — Dictionary tranche 03 and Quiz interface localization (2026-12-15)
+
+- Added a further **13 English headword translations** and **18 Simplified Chinese character translations** to `data/languages/japanese-dictionary-translations.js`. Each entry includes Japanese headword, definition, contextual example(s), related vocabulary and a contextual breakdown; the source-linked regression verifies source entry presence, sense parity, example-count parity and Japanese-script output.
+- Updated the Japanese Dictionary asset cache token to `3.10.0-ja3`.
+- Expanded Japanese Quiz interface coverage for history, difficulty descriptions, answer entry/saving, start confirmation, allowance warnings and navigation. Corrected the unavailable-snapshot notice so a Japanese request is explicitly identified as Japanese rather than incorrectly labelled English.
+- Added `tests/u3-10-japanese-quiz-ui.test.cjs` and included it in the U3.10 language foundation workflow.
+- Exact-head U3.10 regression run **49463911829** passed on application commit **fee131e94674e9bf8cb1d61758a1369250359c08**: **173/173 tests**, 0 failed, 0 skipped. The job also passed JavaScript syntax checks and the Japanese content validator/contract fixture.
+- Quiz question/answer content itself is **not yet Japanese-translated in the authenticated Quiz snapshot**. The UI now explains this limitation accurately and preserves the existing session; a Japanese question-content snapshot/import path remains outstanding.
+- No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
+
