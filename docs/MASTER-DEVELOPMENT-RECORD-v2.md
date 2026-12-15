@@ -429,3 +429,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - The run includes the full 93-word Malay Daily Discovery Japanese Dictionary bridge and exact source-sense parity assertions. The Japanese content validator's empty-corpus readiness and test fixture checks also passed; no shipped corpus was validated by that validator.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifteenth-implementation-checkpoint--exact-head-regression-green-2026-12-15).
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment.
+
+
+### U3.10 Japanese translation checkpoint — Chinese Daily Discovery 60/93 (2026-12-15)
+
+- Added ten Japanese Chinese Daily Discovery character translations, increasing coverage from 50/93 to 60/93. The new records include Japanese meanings, examples, tips and related-word notes.
+- Exact-head U3.10 Actions run 49448911905 passed **134/134 tests**, 0 failed, 0 skipped, on application commit 1c86f75f7fceef70d5e142ab45776ddaf33051a0.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#sixteenth-implementation-checkpoint--chinese-daily-discovery-expanded-to-6093-2026-12-15).
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment.
