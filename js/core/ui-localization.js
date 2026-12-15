@@ -661,6 +661,7 @@
     ,"The game could not be started. Please try again.":"ゲームを開始できませんでした。もう一度お試しください。"
 
 
+    ,"Choose one of the recall modes available for your learning course, select a card range and difficulty, then start a 60- or 120-second challenge.":"学習コースで利用できる想起モードを選び、カードの範囲と難易度を設定して、60秒または120秒のチャレンジを開始します。"
     ,"Word Recall:":"単語の想起："
     ,"recall the word, meaning or pronunciation from the cue shown.":"表示された手がかりから、単語・意味・発音を思い出します。"
     ,"Definition Recall:":"意味の想起："
@@ -734,7 +735,7 @@
     match=source.match(/^Course: (.+) · Translation: (.+) · (.+) · (\d+) rounds · (.+)$/);
     if(match)return "コース："+match[1]+" · 翻訳："+match[2]+" · "+match[3]+" · "+match[4]+"ラウンド · "+match[5];
     match=source.match(/^Tile (\d+), ([A-Z]), (.+)$/);
-    if(match)return "タイル "+match[1]+"、"+match[2]+"、"+match[3];
+    if(match){const stateLabel=({correct:"正解",incorrect:"不正解",locked:"ロック中",revealed:"表示中"})[match[3].toLowerCase()]||match[3];return "タイル "+match[1]+"、"+match[2]+"、"+stateLabel;}
     return "";
   }
   const activeLanguage = () => String(window.SWIFT_ACTIVE_TRANSLATION || "en").toLowerCase();
