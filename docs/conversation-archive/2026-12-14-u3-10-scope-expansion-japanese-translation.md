@@ -198,3 +198,12 @@ Read-only Production inspection expanded the private content migration scope bey
 - Source-course checks on `private.learning_content_catalog.language_code`, `public.lesson_progress.learning_language`, `public.lesson_practice_results.learning_language`, Quiz answer-language snapshots and EducationTile learning/answer fields must not be expanded to `ja` as part of U3.10.
 
 No schema or data writes were made. The additive migration sequence must install preference/write guards first, add the inactive language row only when approved, then add target-only checks and private Japanese content. Release activation remains a separate explicit gate.
+
+
+### English Daily Learning advanced tranche and exact-head verification — 2026-12-15
+
+- Added ten further English Daily Topics covering frequency adverbs, separable phrasal verbs, word formation, negative prefixes, first/second conditionals, inversion, modal certainty and idioms.
+- Added ten English Daily Applications for quantity expressions, collocations, frequency adverb position, phrasal-verb placement/meaning, word families, prefixes, conditionals and modal certainty.
+- Current Japanese Daily Learning sample coverage is now **27 topics, 21 applications and 4 discovery entries** across English, Chinese and Malay, plus five English adaptive Revision topics.
+- GitHub Actions run **49443785809** passed **111/111 tests** (0 failed, 0 skipped) on exact application head `849c08cc74ff434b6349470a242b164cbd830c34`. This includes all current Japanese Dictionary, Lessons, Daily Learning, UI and contract-validator tests.
+- No Production/Staging database writes or migrations, Japanese activation, staging preview, merge or deployment occurred.
