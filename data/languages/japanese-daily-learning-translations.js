@@ -1281,3 +1281,40 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Simplified Chinese Daily Discovery tranche 02: next 25 approved character entries. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const zh={
+    "zh-character-9ad8":{title:"高 — 高い・背が高い",body:"高は高さや程度が大きいことを表します。声や音量が大きいことを示す場合もあります。",definition:"高い、背が高い、程度が高い、音が大きい。",examples:["この建物はとても高いです。"]},
+    "zh-character-544a":{title:"告 — 告げる・知らせる",body:"告は、情報を伝える、知らせる、発表する、報告するという意味を持ちます。",definition:"告げる、知らせる、発表する、報告する。",examples:["先生は私たちに良い知らせを伝えました。"]},
+    "zh-character-6b4c":{title:"歌 — 歌・歌う",body:"歌は歌や曲を表す名詞であり、歌うという動作を表すこともあります。",definition:"歌、曲。歌う。",examples:["この歌はとてもきれいです。"]},
+    "zh-character-9986":{title:"馆 — 館・施設",body:"馆は、図書館や飲食店など、特定のサービスや活動を提供する建物・施設を表します。",definition:"館、施設、店舗、活動の会場。",examples:["私たちは本を読むために図書館へ行きます。"]},
+    "zh-character-8d35":{title:"贵 — 高価な・貴重な",body:"贵は価格が高いことや、価値が高く尊いことを表します。敬意を込めた呼びかけにも使われます。",definition:"高価な、貴重な、尊い。敬称としての「貴〜」。",examples:["この服は高すぎます。"]},
+    "zh-character-56fd":{title:"国 — 国・国家",body:"国は、国、国家、または政治的な共同体を表します。",definition:"国、国家。",examples:["中国は大きな国です。"]},
+    "zh-character-8fc7":{title:"过 — 通過する・経験したことがある",body:"过は、通過する・越えるという動詞のほか、過去の経験を示す助詞としても使われます。",definition:"通過する、越える、経験したことがある。過度に。",examples:["私は北京に行ったことがあります。"]},
+    "zh-character-5b69":{title:"孩 — 子ども",body:"孩は子どもを表す語の一部として使われる漢字で、通常は他の漢字と組み合わせます。",definition:"子ども、児童を表す語の構成要素。",examples:["あの子どもは笑っています。"]},
+    "zh-character-6c49":{title:"汉 — 漢族・中国語",body:"汉は漢族や漢語を表し、歴史上の漢王朝を指すこともあります。複合語では男性を表す場合もあります。",definition:"漢族、漢語、漢王朝。語によっては男性。",examples:["私は中国語を勉強しています。"]},
+    "zh-character-53f7":{title:"号 — 番号・記号・日付",body:"号は番号、記号、名称、日付や合図を表します。文脈によっては叫ぶことも意味します。",definition:"番号、記号、名称、日付、合図。叫ぶ。",examples:["部屋の番号を覚えておいてください。"]},
+    "zh-character-5019":{title:"候 — 待つ・季節・気候",body:"候は待つ、様子をうかがう、安否を尋ねるという意味のほか、季節や気候を表す語にも使われます。",definition:"待つ、伺う、問う。季節、気候。",examples:["私は入口でお待ちしています。"]},
+    "zh-character-8bdd":{title:"话 — 言葉・会話",body:"话は、話された言葉、発言、言語や会話の内容を表します。",definition:"言葉、発言、言語、会話。",examples:["私たちは中国語で話します。"]},
+    "zh-character-574f":{title:"坏 — 悪い・壊れた",body:"坏は品質や状態が悪いこと、物が傷んだり正常に動かなくなったりすることを表します。",definition:"悪い、傷んだ、壊れた、故障する。",examples:["私の携帯電話が壊れました。"]},
+    "zh-character-6b22":{title:"欢 — 喜び・歓迎する",body:"欢は喜びや楽しさを表し、歓迎する、好むという表現にも使われます。",definition:"喜び、楽しい、うれしい。歓迎する。",examples:["私の家へようこそ。"]},
+    "zh-character-673a":{title:"机 — 機械・機会",body:"机は機械や装置、航空機を表すほか、機会や物事の重要な要点を意味することもあります。",definition:"機械、装置、航空機、機会、要点。",examples:["この機械はとても新しいです。"]},
+    "zh-character-51e0":{title:"几 — いくつ・いくら",body:"几は数や量を尋ねるときに使い、文脈によってはいくつか、少しという意味にもなります。",definition:"いくつ、いくら、何人。いくつか、少数。",examples:["友達は何人いますか？"]},
+    "zh-character-8bb0":{title:"记 — 記録する・覚える",body:"记は、情報を書き留める、記録する、記憶する、印を付けるという意味を表します。",definition:"記録する、書き留める、覚える、記憶する、印を付ける。",examples:["この名前を覚えておいてください。"]},
+    "zh-character-5047":{title:"假 — 偽の・借りる・休暇",body:"假は、偽物や事実でないことを表すほか、借りる、仮定、休暇などの意味にもなります。",definition:"偽の、事実でない。借りる。仮定。休暇。",examples:["明日は一日休みを取ります。"]},
+    "zh-character-95f4":{title:"间 — 間・部屋",body:"间は二つのものの間や空間、部屋、隔たりを表します。",definition:"間、間隔、部屋、分ける。",examples:["私たちは部屋で勉強しています。"]},
+    "zh-character-89c1":{title:"见 — 見る・会う",body:"见は、目で見る、誰かに会う、現れるという意味を表します。見解や意見を示す語にも使われます。",definition:"見る、見かける、会う、現れる、意見。",examples:["また明日会いましょう！"]},
+    "zh-character-6559":{title:"教 — 教える",body:"教は知識や技能を教えることを表します。文脈によっては宗教や、誰かに何かをするよう伝える意味にもなります。",definition:"教える、指導する、宗教。〜するように教える。",examples:["先生は私たちに中国語を教えています。"]},
+    "zh-character-53eb":{title:"叫 — 呼ぶ・〜と呼ばれる",body:"叫は声を上げる、誰かを呼ぶ、命じる、または名前を表すときに使います。",definition:"叫ぶ、呼ぶ、命じる、頼む、〜と呼ばれる。",examples:["あなたの名前は何ですか？"]},
+    "zh-character-89c9":{title:"觉 — 感じる・目覚める",body:"觉は感じる、気づく、目覚めるという意味を持ち、jiào と読むと睡眠や昼寝を表します。",definition:"感じる、察知する、目覚める。jiào と読むと眠りや昼寝。",examples:["私はこの方法がとても良いと思います。"]},
+    "zh-character-4ecb":{title:"介 — 紹介する・間に入る",body:"介は紹介することや、二つのものの間に位置すること、何かに介入することを表します。",definition:"紹介する、間にある、介入する。",examples:["私の友達を紹介します。"]},
+    "zh-character-4eca":{title:"今 — 今・現在",body:"今は現在や今この時を表し、今日や今年などの語にも使われます。",definition:"今、現在、今日、今年。",examples:["今日の天気はとても良いです。"]}
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    zh:Object.freeze({...current.zh,...zh})
+  });
+})();
