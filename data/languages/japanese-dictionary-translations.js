@@ -163,3 +163,57 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+
+/* Dictionary tranche 02: five additional entries for each existing source course. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const en={
+    abundant:{headword:"豊富な・十分にある",part:"形容詞",senses:[{definition:"大量に存在し、十分すぎるほどあること。",examples:["夏の市場には新鮮な果物が豊富に並びます。","その地域には豊富な天然資源があります。"]}]},
+    accept:{headword:"受け入れる・承諾する",part:"動詞",senses:[
+      {definition:"申し出られたものを受け取る、引き受ける、または検討することに同意する。",examples:["彼女は夕食への招待を受け入れました。","その会社は私たちの提案を受け入れました。"]},
+      {definition:"何かが真実、有効、または避けられないと認める。",examples:["彼が真実を受け入れるまでには時間がかかりました。","彼女はその間違いについて責任を認めました。"]}
+    ]},
+    access:{headword:"利用・アクセス・接近する",part:"名詞・動詞",senses:[
+      {definition:"ある場所に入る、何かを利用する、または入手する能力・権利・機会。",examples:["学生は授業の後に図書館を利用できます。","新しいスロープによって、車いす利用者は建物に入りやすくなりました。"]},
+      {definition:"特にコンピューターやアカウントを使って、情報や場所に入る、開く、または取得すること。",examples:["パスワードを忘れたため、自分のアカウントにアクセスできません。","プロフィールからレッスン教材にアクセスできます。"]}
+    ]},
+    accurate:{headword:"正確な・的確な",part:"形容詞",senses:[{definition:"間違いがなく、事実や基準と一致していること。",examples:["情報が正確であることを必ず確認してください。","その地図は目的地を見つけるのに十分な精度があります。"]}]},
+    achieve:{headword:"達成する・成し遂げる",part:"動詞",senses:[{definition:"努力によって、何かを成功させたり完了したりすること。",examples:["彼女は目標を達成するために一生懸命取り組みました。","継続して練習すれば、多くのことを達成できます。"]}]}
+  };
+  const zh={
+    "也":{headword:"も・また",part:"副詞",senses:[{definition:"同じことが当てはまることや、情報を付け加えることを表す。",examples:["私も行きたいです。"]}]},
+    "买":{headword:"買う",part:"動詞",senses:[{definition:"お金を支払って商品やサービスを手に入れる。",examples:["コーヒーを一杯買いたいです。"]}]},
+    "了":{headword:"了（完了・変化を表す助詞／終える）",part:"助詞・動詞",senses:[
+      {definition:"動作の完了や状況の変化を表す助詞。",examples:["私は食事をしました。"]},
+      {definition:"物事を終える、決着をつける、または理解すること。liǎo と発音する。",examples:["その問題はついに解決しました。"]}
+    ]},
+    "二":{headword:"二（に）",part:"数詞",senses:[{definition:"数字の2、または順序を表す二番目。",examples:["私は二階に住んでいます。"]}]},
+    "人":{headword:"人・人々",part:"名詞",senses:[{definition:"人間の個人、または人々全体を指す。",examples:["ここにはたくさんの人がいます。"]}]}
+  };
+  const ms={
+    baik:{headword:"良い・親切な",part:"形容詞",senses:[
+      {definition:"品質が良く、状態が満足できること。",examples:["その道路の状態は以前より良くなりました。"]},
+      {definition:"親しみやすく、思いやりがあり、人を助けようとする性質。",examples:["私たちの隣人はとても親切です。"]}
+    ]},
+    baca:{headword:"読む",part:"動詞",senses:[{definition:"書かれた文字を見て、その意味を理解する。",examples:["弟／妹は絵本を読んでいます。"]}]},
+    bahasa:{headword:"言語・話し方",part:"名詞",senses:[
+      {definition:"語彙と文法規則を備えたコミュニケーションの体系。",examples:["子どもは人との交流を通して言語を学びます。"]},
+      {definition:"人が言葉を使う際の様式や表現の仕方。",examples:["正式なメールを書くときは丁寧な言葉遣いをしてください。"]}
+    ]},
+    bantu:{headword:"助ける・支援する",part:"動詞",senses:[{definition:"作業や状況をより容易にするために、助力を提供する。",examples:["クラスメートは私が課題を終えるのを手伝ってくれました。"]}]},
+    besar:{headword:"大きい・重要な",part:"形容詞",senses:[
+      {definition:"物理的な寸法、広さ、または高さが大きい。",examples:["その大きな建物は遠くからでもよく見えます。"]},
+      {definition:"重要で、主要な、または強い影響力を持つ。",examples:["その決定はチームに大きな変化をもたらしました。"]}
+    ]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      en:Object.freeze({...current.languages?.en,...en}),
+      zh:Object.freeze({...current.languages?.zh,...zh}),
+      ms:Object.freeze({...current.languages?.ms,...ms})
+    })
+  });
+})();
