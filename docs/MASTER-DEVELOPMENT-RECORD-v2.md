@@ -510,3 +510,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Added an all-95 source-linked regression for Japanese titles, bodies, definitions/examples/tips and usage-insight examples. Read-back syntax and targeted coverage checks passed.
 - Exact-head U3.10 Actions run 49450719518 is queued on application commit a1926b18b7ff371c45cdda00ecfe488f4460bada; await completion before claiming full regression.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-sixth-implementation-checkpoint--english-daily-discovery-completed-at-9595-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — all Daily Discovery catalogues complete
+
+- English 95/95, Simplified Chinese 93/93 and Malaysian Standard Malay 93/93 Daily Discovery catalogues now have Japanese translation coverage.
+- Exact-head U3.10 Actions run 49450719518 passed **143/143 tests**, 0 failed, 0 skipped, on application commit a1926b18b7ff371c45cdda00ecfe488f4460bada.
+- This milestone covers Daily Discovery only; full Dictionary headword, permanent Lesson, Quiz, EducationTile and UI localization coverage remain open.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-seventh-implementation-checkpoint--all-three-daily-discovery-catalogues-regression-green-2026-12-15).
