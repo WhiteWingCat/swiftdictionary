@@ -270,3 +270,22 @@ test("Japanese Chinese Daily Discovery tranche three covers ten more characters"
     assert.ok(record.related,word+" has Japanese related words");
   }
 });
+
+
+test("Japanese Malay Dictionary adds ten more Daily Discovery headwords",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-dictionary-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms;
+  const words=["baik","baca","bahasa","bantu","besar","boleh","buku","datang","dengan","kawan"];
+  for(const word of words){
+    const item=pack[word];
+    assert.ok(item,word+" has a Japanese headword");
+    assert.match(item.headword,/[ぁ-ゖァ-ヺ一-龯]/u,word+" headword is Japanese");
+    assert.ok(item.senses?.length,word+" has translated senses");
+    for(const sense of item.senses){
+      assert.match(sense.definition,/[ぁ-ゖァ-ヺ一-龯]/u,word+" definition is Japanese");
+      assert.ok(sense.examples?.length,word+" has Japanese examples");
+      sense.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,word+" example is Japanese"));
+    }
+  }
+});
