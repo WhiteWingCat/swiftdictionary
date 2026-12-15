@@ -1,4 +1,4 @@
-name: U3.10 language foundation regression
+name: U3.10 language foundation regression # branch-push and PR regression
 
 on:
   push:
