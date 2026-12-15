@@ -6376,3 +6376,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 42 — food groups, seafood, appliances and electronics. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ "sayur-sayuran":{headword:"野菜",breakdown:"食べ物として食べられる植物、または植物の一部です。",related:"野菜；青果；葉物野菜；根菜；食材",examples:["母はチキンスープに野菜を加えました。"],senses:[{definition:"食べ物として利用される植物または植物の一部。",examples:["母はチキンスープに野菜を加えました。"]}]},
+ "buah-buahan":{headword:"果物・フルーツ",breakdown:"一般に食べ物として食べられる植物の果実です。",related:"果物；フルーツ；果実；食材；植物",examples:["子どもたちは毎日果物を食べるよう勧められています。"],senses:[{definition:"通常は食べ物として食べられる植物の果実。",examples:["子どもたちは毎日果物を食べるよう勧められています。"]}]},
+ bijirin:{headword:"穀物・穀類",breakdown:"米、小麦、トウモロコシなど、食料として使われる作物の種子です。",related:"穀物；穀類；米；小麦；トウモロコシ；全粒穀物",examples:["全粒穀物は毎日の食事で食物繊維を補給してくれます。"],senses:[{definition:"米、小麦、トウモロコシなど、食料として利用される作物の種子。",examples:["全粒穀物は毎日の食事で食物繊維を補給してくれます。"]}]},
+ udang:{headword:"エビ",breakdown:"細長い体と小さな脚を持つ、水生の甲殻類です。",related:"エビ；甲殻類；海産物；魚介類；食材",examples:["エビはカレーに加える前にきれいに洗います。"],senses:[{definition:"細長い体と小さな脚を持つ水生の甲殻類。",examples:["エビはカレーに加える前にきれいに洗います。"]}]},
+ sotong:{headword:"イカ",breakdown:"触腕を持ち、食用にもされる柔らかな体の海洋動物です。",related:"イカ；軟体動物；海産物；触腕；魚介類",examples:["イカの天ぷらはチリソースを添えて出されました。"],senses:[{definition:"触腕を持つ、食用の柔らかな体の海洋動物。",examples:["イカの天ぷらはチリソースを添えて出されました。"]}]},
+ keju:{headword:"チーズ",breakdown:"牛乳などを凝固させ、加工・熟成して作る食品です。",related:"チーズ；乳製品；凝乳；熟成；牛乳",examples:["焼く前にピザの上へ粉チーズを振りかけました。"],senses:[{definition:"牛乳などを凝固させ、加工して作る食品。",examples:["焼く前にピザの上へ粉チーズを振りかけました。"]}]},
+ mentega:{headword:"バター",breakdown:"牛乳のクリームから作られる食用脂肪で、調理やパンに塗る用途に使われます。",related:"バター；乳脂肪；乳製品；スプレッド；調理油脂",examples:["トーストに少量のバターを塗ってください。"],senses:[{definition:"牛乳のクリームから作られ、調理や塗り物に使われる食用脂肪。",examples:["トーストに少量のバターを塗ってください。"]}]},
+ yogurt:{headword:"ヨーグルト",breakdown:"細菌の培養物を使って牛乳を発酵させて作る、柔らかな食品です。",related:"ヨーグルト；発酵乳；乳製品；乳酸菌；発酵",examples:["私は朝食に果物を切ってヨーグルトと一緒に食べます。"],senses:[{definition:"細菌の培養物で牛乳を発酵させて作る食品。",examples:["私は朝食に果物を切ってヨーグルトと一緒に食べます。"]}]},
+ jus:{headword:"ジュース",breakdown:"果物や野菜を搾ったり加工したりして得られる液体です。",related:"ジュース；果汁；野菜ジュース；飲料；搾汁",examples:["そのオレンジジュースは搾りたての果物から作られています。"],senses:[{definition:"搾った果物や野菜から得られる液体。",examples:["そのオレンジジュースは搾りたての果物から作られています。"]}]},
+ "bekas makanan":{headword:"食品容器・弁当箱・保存容器",breakdown:"食品を保管したり持ち運んだりするために使う容器です。",related:"食品容器；弁当箱；保存容器；ランチボックス；食品保存",examples:["使用後は食品容器を洗ってください。"],senses:[{definition:"食品の保管や持ち運びに使う容器。",examples:["使用後は食品容器を洗ってください。"]}]},
+ "tudung saji":{headword:"食卓カバー・フードカバー",breakdown:"虫やほこりから食べ物を守るため、料理の上にかぶせる覆いです。",related:"食卓カバー；フードカバー；料理の覆い；食品保護；食卓用品",examples:["祖母は料理に食卓カバーをかけました。"],senses:[{definition:"虫やほこりから食品を守るために上からかぶせる覆い。",examples:["祖母は料理に食卓カバーをかけました。"]}]},
+ "peti beku":{headword:"冷凍庫・フリーザー",breakdown:"食品を凍らせるため、非常に低い温度を保つ収納部または家電製品です。",related:"冷凍庫；フリーザー；冷凍保存；冷蔵庫；食品保存",examples:["魚は冷凍庫に保管されています。"],senses:[{definition:"食品を凍らせるために非常に低い温度を保つ設備。",examples:["魚は冷凍庫に保管されています。"]}]},
+ "pendingin hawa":{headword:"エアコン・空調機",breakdown:"室内空間の空気の温度や湿度を調整する機器です。",related:"エアコン；空調機；冷房；温度調節；湿度調節",examples:["エアコンを使っている間は窓を閉めてください。"],senses:[{definition:"室内の空気の温度と湿度を調整する機器。",examples:["エアコンを使っている間は窓を閉めてください。"]}]},
+ suis:{headword:"スイッチ・電気スイッチ",breakdown:"電気回路の電流を接続したり遮断したりするための装置です。",related:"スイッチ；電気スイッチ；回路；電流；電源",examples:["濡れた手で電気スイッチに触れないでください。"],senses:[{definition:"電気回路の電流を接続または遮断する装置。",examples:["濡れた手で電気スイッチに触れないでください。"]}]},
+ soket:{headword:"コンセント・電源ソケット",breakdown:"電気機器のプラグを差し込んで電源に接続するための差し込み口です。",related:"コンセント；電源ソケット；差し込み口；プラグ；電源",examples:["壁のコンセントが緩んでいるので修理が必要です。"],senses:[{definition:"電気機器のプラグを受け入れ、電源につなぐ差し込み口。",examples:["壁のコンセントが緩んでいるので修理が必要です。"]}]},
+ palam:{headword:"プラグ・電源プラグ",breakdown:"電気機器を電源に接続するため、ケーブルの端に取り付けられた部品です。",related:"プラグ；電源プラグ；差し込み；ケーブル；コンセント",examples:["アイロンを使い終わったらプラグを抜いてください。"],senses:[{definition:"電気機器を電源に接続するため、ケーブルの端に付いた部品。",examples:["アイロンを使い終わったらプラグを抜いてください。"]}]},
+ kabel:{headword:"ケーブル・電線",breakdown:"電気や信号を送るために使う一本または複数本の導線です。",related:"ケーブル；電線；配線；信号線；電力線",examples:["人がつまずかないように、ケーブルを通路から離してください。"],senses:[{definition:"電気または信号を伝えるために使う導線または導線の束。",examples:["人がつまずかないように、ケーブルを通路から離してください。"]}]},
+ pengecas:{headword:"充電器",breakdown:"機器のバッテリーに電気エネルギーを供給する装置です。",related:"充電器；充電；電源アダプター；バッテリー；電池",examples:["携帯電話の充電器を家に忘れました。"],senses:[{definition:"機器のバッテリーに電気エネルギーを供給する装置。",examples:["携帯電話の充電器を家に忘れました。"]}]},
+ bateri:{headword:"バッテリー・電池",breakdown:"化学エネルギーを蓄え、電力として供給する装置です。",related:"バッテリー；電池；蓄電；電力；充電",examples:["リモコンの電池を交換する必要があります。"],senses:[{definition:"化学エネルギーを蓄え、電力を供給する装置。",examples:["リモコンの電池を交換する必要があります。"]}]},
+ kamera:{headword:"カメラ",breakdown:"写真や動画を撮影・記録するための装置です。",related:"カメラ；写真；動画；撮影；レンズ",examples:["彼女は携帯電話のカメラで景色を撮影しました。"],senses:[{definition:"写真や動画を記録するために使う装置。",examples:["彼女は携帯電話のカメラで景色を撮影しました。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
