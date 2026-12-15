@@ -739,3 +739,24 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+/* Japanese Dictionary expansion: ten further Malaysian Standard Malay headwords. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const ms={
+    jambatan:{headword:"橋",senses:[{definition:"人や車両が川・道路・その他の障害物を越えて通行できるようにする構造物。",examples:["その橋は二つの村を結んでいます。"]}]},
+    sungai:{headword:"川・河川",senses:[{definition:"陸地を流れ、湖・海・別の川などへ向かう自然の水流。",examples:["彼らは川辺で釣りをしています。"]}]},
+    pantai:{headword:"海岸・浜辺",senses:[{definition:"海や湖に沿って広がる、砂地または岩場の岸辺。",examples:["私たちは夕暮れ時に浜辺を散歩しました。"]}]},
+    laut:{headword:"海",senses:[{definition:"海洋の一部を成す、広大な塩水の水域。",examples:["その漁船は海から戻ってきました。"]}]},
+    pulau:{headword:"島",senses:[{definition:"周囲を完全に水域に囲まれた陸地。",examples:["彼らは熱帯の島で休暇を過ごしました。"]}]},
+    hutan:{headword:"森林・森",senses:[{definition:"樹木や野生植物に覆われ、多様な生物の生息地となる広い地域。",examples:["その森は象の生息地になっています。"]}]},
+    pokok:{headword:"木・樹木",senses:[{definition:"主となる幹を持ち、通常は上向きに成長する木質植物。",examples:["そのマンゴーの木にはたくさん実がなっています。"]}]},
+    nasi:{headword:"炊いた米・ご飯",senses:[{definition:"米を水で炊いた、主食として食べられる食品。",examples:["私は魚と野菜と一緒にご飯を食べます。"]}]},
+    roti:{headword:"パン",senses:[{definition:"小麦粉などの生地を作り、通常は焼いて作る食品。",examples:["私は朝食用にパンを買いました。"]}]},
+    ikan:{headword:"魚",senses:[{definition:"水中に生息し、通常はえらで呼吸する脊椎動物。",examples:["母は市場で新鮮な魚を買いました。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...current.languages,ms:Object.freeze({...current.languages?.ms,...ms})})
+  });
+})();
