@@ -3565,3 +3565,79 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 12. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "i-relative-clauses":{
+      topic:"複文",
+      title:"限定用法と非限定用法の関係詞節で情報をつなぐ",
+      summary:"who、which、that、whose を使い、人や物について正確な情報を加えます。",
+      explanation:"関係詞節は名詞について情報を加えます。限定用法の関係詞節は、どの人や物を指すのかを特定し、通常コンマを使いません：The student who won the prize is my cousin。限定用法では、人に who、物に which をよく使い、that は人にも物にも使えます。whose は所有関係を示します。関係代名詞は目的語の場合には省略できますが、主語の場合には省略できません：The book (that) I borrowed was useful と The book that explains the topic is useful。非限定用法は追加情報を示し、コンマで区切ります。who、which、whose を使い、that は使いません。関係代名詞の役割と情報の種類に応じて選びましょう。",
+      points:["限定用法は名詞を特定し、コンマを使いません。","非限定用法は追加情報を示し、コンマで区切ります。","人には who、物には which、所有には whose を使います。","that は多くの限定用法で使えますが、非限定用法では使いません。","目的語の関係代名詞は省略できますが、主語の関係代名詞は省略できません。"],
+      examples:["The neighbour who helped us is a teacher.","The laptop that I bought last year still works well.","Mira, whose brother studies medicine, speaks three languages.","The museum, which opened in 1920, attracts many visitors.","The recipe (that) you shared was easy to follow."],
+      mistakes:["誤：My aunt, that lives in Ipoh, is visiting. 正：My aunt, who lives in Ipoh, is visiting。非限定用法では that を使いません。","主語である関係代名詞を省略しないでください：The person who called left a message。","所有には whose を使います。who's は who is または who has の短縮形です。"],
+      practices:[
+        {q:"The artist ___ painted this picture is from Sabah.",options:["who","which","whose"],answer:0},
+        {q:"The phone ___ I ordered arrived today.",options:["who","that","whose"],answer:1},
+        {q:"正しい非限定用法の関係詞節を選びましょう。",options:["My car, that is ten years old, still runs.","My car, which is ten years old, still runs.","My car which, is ten years old, still runs."],answer:1},
+        {q:"The student ___ project won is absent today.",options:["who","whose","which"],answer:1},
+        {q:"関係代名詞を省略できる文はどれですか？",options:["The woman who called is waiting.","The film that we watched was funny.","The dog that lives next door is friendly."],answer:1}
+      ]
+    },
+    "i-gerunds-infinitives":{
+      topic:"動詞のパターン",
+      title:"一般的な動詞の後に動名詞と不定詞を使い分ける",
+      summary:"-ing 形と to 不定詞を取る動詞のパターンを理解し、意味の違いにも注意します。",
+      explanation:"動名詞は名詞のように使われる -ing 形で、不定詞は to + 動詞の原形です。enjoy reading、avoid making、suggest leaving のように、動名詞が続く動詞があります。decide to go、hope to improve、plan to study のように to 不定詞が続く動詞もあります。start や begin のように、意味をほとんど変えずに両方を使える動詞もあります。一方、remember to lock the door は「鍵をかけることを忘れない」、remember locking the door は「鍵をかけたことを覚えている」という違いがあります。前置詞の後には動名詞を使います：interested in learning。構造を一語ずつ直訳するのではなく、動詞と後続パターンを一緒に覚えましょう。",
+      points:["enjoy、avoid、suggest の後には動名詞がよく続きます。","decide、hope、plan の後には to 不定詞がよく続きます。","前置詞の後には -ing 形を使います：interested in learning。","start to rain / start raining のように、意味をほとんど変えず両方を使える動詞もあります。","remember doing は過去の記憶、remember to do は忘れてはいけない作業を表します。"],
+      examples:["I enjoy learning new languages.","They decided to take the earlier train.","She is interested in studying architecture.","He avoided answering the difficult question.","Remember to bring your student card.","I remember meeting your teacher last year."],
+      mistakes:["誤：I enjoy to swim. 正：I enjoy swimming。","誤：We discussed to change the plan. 正：We discussed changing the plan。","remember to do（作業を忘れない）と remember doing（過去の記憶）を混同しないでください。"],
+      practices:[
+        {q:"I enjoy ___ before breakfast.",options:["to walk","walking","walk"],answer:1},
+        {q:"They hope ___ the project next week.",options:["finishing","finish","to finish"],answer:2},
+        {q:"She is interested in ___ Japanese.",options:["learn","learning","to learning"],answer:1},
+        {q:"Please remember ___ the lights before leaving.",options:["turning off","to turn off","turn off"],answer:1},
+        {q:"I remember ___ him at the conference last year.",options:["meeting","to meet","meet"],answer:0}
+      ]
+    },
+    "a-paraphrase-synthesis":{
+      topic:"学術的なコミュニケーション",
+      title:"意味を変えずに情報を言い換え、統合する",
+      summary:"考えを正確に言い換え、関連する情報源を組み合わせ、統合と複写を区別します。",
+      explanation:"パラフレーズは、情報源の考えを意味を保ったまま、新しい語句と文構造で表現することです。単語をいくつか類義語に置き換えるだけでは不十分です。まず中心的な主張とその条件を理解し、元の文章を見ずに自分の構造で書き直し、最後に意味が正確か原文と比較します。統合（シンセシス）は、複数の情報源の考えを結び付け、一致、対比、発展、または研究上の空白を示します。情報源を一つずつ要約するのではなく、考えごとに整理しましょう。必要な限定、数値、出典表示を残し、自分の表現に変えても原典を引用します。情報源が実際には支持していない内容を支持しているかのように結び付けないでください。",
+      points:["書き直す前に中心的な考えとその限定条件を特定します。","語句だけでなく文構造も変えます。類義語への置き換えだけでは不十分です。","情報源の確実性、条件、事実の詳細を保ちます。","統合では複数の情報源を共通点や相違点に沿って結び付けます。","完全に言い換えた場合も、情報源の考えには出典を示します。"],
+      examples:["Source idea: The survey had a small sample. Paraphrase: Because relatively few people took part, the findings may not represent the wider population.","Two reports identify cost as a barrier, while a third emphasises access to reliable transport.","Although the studies use different methods, both suggest that feedback improves revision.","The evidence supports a cautious conclusion rather than a universal rule.","Taken together, the sources point to a need for longer-term research."],
+      mistakes:["名詞を数語置き換えただけで文構造を残すのは、適切な言い換えではなく patchwriting です。","may、some、under these conditions など、元の主張を限定する語を削除しないでください。","表現を変えても他者の考えには出典表示が必要です。"],
+      practices:[
+        {q:"効果的なパラフレーズとは何ですか？",options:["二つおきに単語を類義語に置き換える。","意味を保ちながら、新しい語句と文構造で言い直す。","情報源の限定条件を削除する。"],answer:1},
+        {q:"統合（シンセシス）とは何ですか？",options:["複数の引用を順番に並べる。","情報源の考えを結び付け、関係性を示す。","出典をアルファベット順に並べる。"],answer:1},
+        {q:"情報源が結果は「may indicate」すると述べています。確実性を保つ言い換えはどれですか？",options:["The results prove the trend.","The results might suggest a trend.","The results always cause the trend."],answer:1},
+        {q:"言い換えた考えにも出典表示は必要ですか？",options:["はい。元の考えを示した情報源を明記します。","いいえ。表現を変えたから不要です。","書籍の場合だけ必要です。"],answer:0},
+        {q:"統合では、情報源をどのように整理すべきですか？",options:["話題に関係なく、一つの情報源につき一段落にする。","共通の考え、対比、関係性に沿って整理する。","情報源の長さ順に並べる。"],answer:1}
+      ]
+    },
+    "a-argument-evidence":{
+      topic:"批判的読解と論理的思考",
+      title:"関連する証拠で筋道の通った議論を組み立てる",
+      summary:"明確な主張を立て、証拠と理由付けを結び付け、限界や反論にも対応します。",
+      explanation:"強い議論は、検討や反証が可能な焦点の定まった主張から始まります。信頼できるデータ、例、専門家の分析など、関連性のある証拠で主張を支え、その証拠がなぜ主張を裏付けるのか説明します。証拠を示すだけでは理由付けは明確になりません。観察と解釈、相関関係と因果関係を区別します。情報源の信頼性、方法、日付、標本、潜在的な偏りを検討しましょう。重要な反論を公平に取り上げたうえで、自分の立場がなぜ説得力を保つのか、またはどこに限定が必要なのかを説明します。結論は証拠から導き、証拠が支えられる範囲を超えないようにします。",
+      points:["質問に直接答える、焦点の定まった主張を述べます。","根拠のない断言ではなく、関連性と信頼性のある証拠を使います。","各証拠と主張のつながりを説明します。","相関関係と因果関係、事実と解釈を区別します。","重要な限界や反論を認めます。","結論を証拠の範囲内に保ちます。"],
+      examples:["Claim: Flexible start times may reduce commuting pressure. Evidence: The trial recorded fewer peak-hour arrivals. Reasoning: Staggered schedules shifted some journeys outside the busiest period.","The study supports an association, but its design does not establish that one factor caused the other.","A small sample limits how confidently the findings can be applied to other groups.","Critics argue that the policy costs too much; however, the evaluation also measures long-term savings.","The available evidence supports a local improvement, not a universal guarantee."],
+      mistakes:["統計は文脈がなければ誤解を招くことがあります。必要に応じて出典、標本、調査期間を示します。","相関関係を因果関係の証明として扱わないでください。","反論を誇張して退けず、相手の立場を正確に示します。"],
+      practices:[
+        {q:"最も明確で議論可能な主張を選びましょう。",options:["This topic is interesting.","The city should extend bus services because current routes leave several districts underserved.","Buses are vehicles."],answer:1},
+        {q:"調査で二つの変数が同時に増えました。何が結論できますか？",options:["一方が必ず他方の原因である。","両者には関連があるが、因果関係には追加の証拠が必要である。","調査結果には意味がない。"],answer:1},
+        {q:"論理的な段落では、証拠の後に何を加えるべきですか？",options:["証拠が主張をどのように支えるかの説明。","関係のない個人的な話。","つながりのない新しい主張。"],answer:0},
+        {q:"限界を認める理由は何ですか？",options:["議論を不明確にするため。","証拠の範囲と強さを正確に示すため。","証拠を使わないため。"],answer:1},
+        {q:"慎重で適切な結論を選びましょう。",options:["This small trial proves the policy works everywhere.","The trial suggests benefits in this setting, but broader testing is needed.","The policy has no possible drawbacks."],answer:1}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
