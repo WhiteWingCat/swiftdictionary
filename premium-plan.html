@@ -117,14 +117,7 @@
   <script src="supabase-config.js"></script>
   <script src="premium-plan-account.js?v=3.8.0-p1"></script>
 
-  <script>
-    // Standalone information pages follow the saved translation preference without
-    // registering Japanese as a learning course.
-    try {
-      const preferences=JSON.parse(localStorage.getItem("swiftdictionary-course-preferences")||"{}");
-      if(preferences.translation_language==="ja") window.SWIFT_ACTIVE_TRANSLATION="ja";
-    } catch {}
-  </script>
+  <script src="js/core/standalone-language-preference.js?v=3.10.0-ja1"></script>
   <script src="js/core/ui-localization.js?v=3.10.0-ja2"></script>
 </body>
 </html>
