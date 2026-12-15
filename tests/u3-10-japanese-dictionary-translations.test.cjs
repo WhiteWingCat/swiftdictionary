@@ -612,15 +612,15 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
  const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
  assert.equal(english.totalEntries,810);
- assert.equal(english.translatedEntries,208);
+ assert.equal(english.translatedEntries,228);
  assert.equal(chinese.totalEntries,206);
  assert.equal(chinese.translatedEntries,206);
- assert.equal(english.missingEntries,602);
+ assert.equal(english.missingEntries,582);
  assert.equal(chinese.missingEntries,0);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
- assert.equal(malay.translatedEntries,207);
- assert.equal(malay.missingEntries,443);
+ assert.equal(malay.translatedEntries,227);
+ assert.equal(malay.missingEntries,423);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
@@ -1021,6 +1021,35 @@ test("Japanese Dictionary expansion tranche 11 adds twenty further English and M
     const translated=record.senses[index];
     assert.ok(translated.definition,code+":"+word+" sense "+index+" has a Japanese definition");
     assert.equal(translated.examples.length,sense.examples.length,code+":"+word+" preserves sense-level example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+   });
+  }
+  assert.equal(coverage.translatedEntries,expectedCoverage,code+" exact Japanese Dictionary coverage");
+ }
+});
+
+
+test("Japanese Dictionary expansion tranche 12 adds twenty English and twenty Malay source records",()=>{
+ const window=loadDictionaryOverlay();
+ const cases=[
+  ["en",["effort","either","elated","embarrassed","embrace","emergency","emotion","empathetic","empathy","encounter","encourage","endemic","endogeneity","enough","environment","envy","epistasis","epistemic","epistemology","equifinality"],window.SWIFT_ENGLISH_BASE_DICTIONARY,228],
+  ["ms",["darah","daun","dekat","depan","duduk","dunia","emas","empat","enam","esok","gaji","gambar","garam","gelap","gigi","gunung","hantar","harga","hijau","bapa"],window.SWIFT_MALAY_DICTIONARY,227]
+ ];
+ for(const [code,words,entries,expectedCoverage] of cases){
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+  for(const word of words){
+   const source=entries.find(entry=>entry.word===word);
+   const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+   assert.ok(source,code+":"+word+" source exists");
+   assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese headword and details");
+   assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u);
+   assert.equal(record.examples.length,source.examples.length,code+":"+word+" preserves entry-level example count");
+   const sourceSenses=source.senses?.length?source.senses:[source];
+   assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves all source senses");
+   sourceSenses.forEach((sense,index)=>{
+    const translated=record.senses[index];
+    assert.ok(translated.definition,code+":"+word+" sense "+index+" has Japanese definition");
+    assert.equal(translated.examples.length,sense.examples.length,code+":"+word+" preserves sense example count");
     translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
    });
   }
