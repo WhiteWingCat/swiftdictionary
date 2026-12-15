@@ -3261,3 +3261,95 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 08. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "a-ellipsis-substitution":{
+      topic:"文章の結束性と簡潔さ",
+      title:"省略と代用で繰り返しを避ける",
+      summary:"do・so・one / ones や省略を使い、指す内容を明確に保ちながら表現を置き換えます。",
+      explanation:"do / does / did は動詞句の代わりに使えます。so は think や hope などの後で肯定的な節を表すことがあります。one / ones は可算名詞を置き換えます。省略は、意味が明確に伝わる場合に繰り返しの部分を省く方法です。何を指しているのか曖昧になる場合は使わないでください。",
+      points:["do / does / did を使って動詞句を置き換えます。","適切な動詞の後では so を使って肯定的な節を表せます。","one / ones は可算名詞を置き換えます。","意味が明確な場合、繰り返される語句を省略できます。","省略された内容が一つに特定できるか確認します。"],
+      examples:["Mina speaks French better than I do.","Will it work? I hope so.","I need a larger folder; this one is small.","Some chose tea, and others coffee.","He said he would call, and he did."],
+      mistakes:["one を不可算名詞の代わりに使わないでください。","否定的な予想には I don't think so を使います。","指す内容が曖昧になる場合は語句を省略しないでください。"],
+      practices:[
+        {q:"She can swim, and I can ___.",options:["too","so","one"],answer:0},
+        {q:"Will they agree? I think ___.",options:["one","so","do"],answer:1},
+        {q:"one の正しい使い方を選びましょう。",options:["I prefer the blue one.","I prefer the blue ones water.","I prefer one information."],answer:0},
+        {q:"省略が明確に使われている文を選びましょう。",options:["Some chose tea; others coffee.","Some chose tea; others chose coffee it.","Some chose tea; others choosing coffee."],answer:0},
+        {q:"He studies more consistently than I ___.",options:["am","do","so"],answer:1}
+      ]
+    },
+    "a-stance-reporting-verbs":{
+      topic:"学術的・専門的な文章",
+      title:"報告動詞で立場を正確に示す",
+      summary:"情報源の主張と証拠の強さに合った報告動詞を選びます。",
+      explanation:"報告動詞は、書き手が情報源の内容をどのように捉えているかを示します。claim / argue は立場や主張を提示し、suggest / indicate はより慎重な示唆を表します。demonstrate / establish は強い裏付けを示し、challenge / dispute は異議を示します。情報源の証拠の強さと文法パターンに合う動詞を選びましょう。",
+      points:["情報源の証拠の強さを反映する報告動詞を選びます。","claim と argue は立場や主張を提示します。","suggest と indicate はより慎重な表現です。","demonstrate と establish は、より強い裏付けを示します。","各動詞の後に続く文法パターンを確認します。"],
+      examples:["The survey indicates a rise in travel time.","Lee argues that the policy overlooks rural areas.","The test demonstrates a link under these conditions.","Researchers challenge the assumption.","The report warns that the sample is small."],
+      mistakes:["研究が関連性を示唆するだけなら proves と書かないでください。","argue that とし、argue to that とはしません。","情報源が実際には述べていない主張を、その情報源に帰属させないでください。"],
+      practices:[
+        {q:"証拠は予備的なものです。慎重な動詞を選びましょう。",options:["proves","suggests","establishes"],answer:1},
+        {q:"正しい文型を選びましょう。",options:["The author argues that access matters.","The author argues access matters to be.","The author argues to access matters."],answer:0},
+        {q:"ある情報源が以前の解釈に異議を唱えています。適切な動詞は？",options:["repeats","challenges","demonstrates"],answer:1},
+        {q:"強い証拠を示す動詞はどれですか？",options:["speculates","demonstrates","wonders"],answer:1},
+        {q:"報告書は中立的な説明をしています。適切な動詞は？",options:["reports","condemns","exaggerates"],answer:0}
+      ]
+    },
+    "a-metadiscourse-signposting":{
+      topic:"談話と文章構成",
+      title:"正確な道しるべ表現で読み手を導く",
+      summary:"定型的な接続表現を多用せず、談話標識で論理関係を明確に示します。",
+      explanation:"道しるべとなる表現は、文章の構成や論理を読み手が追いやすくします。first、by contrast、for example、in summary などは、順序、対比、例示、要約を示します。実際の関係を正確に表す表現を選びましょう。接続表現だけで論理的な説明の代わりにはなりません。必要な箇所に絞って使います。",
+      points:["実際の論理関係を表す接続表現を選びます。","本当に対比がある場合にのみ対比表現を使います。","例は説明を補強するために使い、論証の代わりにしません。","複雑な議論では、予告や要約が読み手の助けになります。","論理的な役割を加えない接続表現は削除します。"],
+      examples:["The first account concerns cost; the second concerns access.","By contrast, the rural sample changed little.","For example, two districts introduced the service.","However, the evidence does not settle the question.","In summary, further testing is needed."],
+      mistakes:["例を導入するときに however を使わないでください。","すべての段落を moreover で始めないでください。","議論を締めくくる場合にのみ in conclusion を使います。"],
+      practices:[
+        {q:"反対の結果を導入する表現を選びましょう。",options:["For example","By contrast","In summary"],answer:1},
+        {q:"具体例を導入する表現を選びましょう。",options:["For instance","Nevertheless","Consequently"],answer:0},
+        {q:"調査結果を要約する表現を選びましょう。",options:["In summary","Meanwhile","Specifically"],answer:0},
+        {q:"however が論理的に使われている文を選びましょう。",options:["The sample was small; however, the pattern was consistent.","The sample was small; however, for example, two replied.","The sample was small; however, firstly."],answer:0},
+        {q:"最も適切な編集方法を選びましょう。",options:["すべての接続表現を残す。","論理的なつながりのない接続表現を削除する。","すべての段落に moreover を追加する。"],answer:1}
+      ]
+    },
+    "a-evidence-qualification":{
+      topic:"批判的な論証",
+      title:"証拠の強さに合わせて主張の範囲を限定する",
+      summary:"条件、不確実性、証拠の限界を正確に示し、主張の範囲を調整します。",
+      explanation:"説得力のある議論では、証拠が支えられる範囲を超えて主張しません。in this sample、under these conditions、is consistent with などの表現は、適用範囲や限界を明確にします。相関関係と因果関係を区別し、特定の状況で得られた結果を普遍的な傾向と混同しないでください。限定表現は主張を曖昧にするのではなく、正確にします。",
+      points:["表現の強さを証拠の質と範囲に合わせます。","対象、状況、期間などの限界を明示します。","相関関係だけから因果関係を推論しないでください。","観察された結果と、その解釈を区別します。","すべての文を弱めるのではなく、正確な限定表現を使います。"],
+      examples:["In this sample, confidence increased after training.","The results are consistent with the explanation.","Under the tested conditions, the material remained stable.","The association may reflect age differences.","These findings suggest a local trend."],
+      mistakes:["一つの集団だけを調査した場合に all users と書かないでください。","may、possibly、perhaps を重ねて使わないようにしましょう。","証拠がないのに関連性を原因として説明しないでください。"],
+      practices:[
+        {q:"ある学校だけを対象に調査しました。最も適切な主張を選びましょう。",options:["All students prefer it.","In this school, many surveyed students preferred it.","It is universally best."],answer:1},
+        {q:"因果関係を検証せず、二つの変数が同時に変化しています。適切な表現は？",options:["causes","is guaranteed to cause","is associated with"],answer:2},
+        {q:"調査した状況に結果を限定する表現を選びましょう。",options:["Under the conditions tested","In every possible case","Without exception"],answer:0},
+        {q:"予備データから導く、妥当な結論を選びましょう。",options:["The results prove the theory.","The results are consistent with the theory.","The theory is unquestionably true."],answer:1},
+        {q:"証拠の範囲が狭い場合、書き手は何をすべきですか？",options:["主張の範囲を広げる。","証拠が及ぶ範囲を明示する。","調査対象の詳細を隠す。"],answer:1}
+      ]
+    },
+    "a-lexical-precision-colligation":{
+      topic:"語彙文法",
+      title:"コロケーションと文法パターンで語を正確に選ぶ",
+      summary:"辞書的な意味だけでなく、よく共起する語や補語のパターンに基づいて語彙を選びます。",
+      explanation:"語には意味だけでなく、文法的な好みもあります。depend on、insist on doing、prevent someone from doing のようなパターンや、strong evidence、heavy rain のようなコロケーションを一緒に覚えましょう。類義語でも同じ文型を取るとは限りません。自然な例文とともに語彙を学ぶことが大切です。",
+      points:["語彙を学ぶときは、よく一緒に使われる語も記録します。","動詞の後に目的語、前置詞、動名詞、不定詞のどれが続くか確認します。","類義語でも補語のパターンが異なることがあります。","不慣れな組み合わせは信頼できる辞書やコーパスで確認します。","直訳より自然なコロケーションを優先します。"],
+      examples:["The outcome depends on several factors.","They insisted on seeing the document.","The delay prevented us from arriving on time.","There is strong evidence for the proposal.","She is deeply concerned about the changes."],
+      mistakes:["depend of ではなく depend on と言います。","insist to see ではなく insist on seeing と言います。","powerful rain より heavy rain のほうが自然です。"],
+      practices:[
+        {q:"The result depends ___ the sample.",options:["of","on","at"],answer:1},
+        {q:"They insisted ___ the original receipt.",options:["to see","on seeing","for see"],answer:1},
+        {q:"自然なコロケーションを選びましょう。",options:["strong evidence","powerful evidence","hard evidence of a feeling"],answer:0},
+        {q:"The roadworks prevented us ___ the station.",options:["to reach","from reaching","for reach"],answer:1},
+        {q:"自然な表現を選びましょう。",options:["deeply concerned","strongly worriedly","highly concern"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
