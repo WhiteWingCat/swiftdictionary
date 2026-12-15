@@ -177,3 +177,31 @@ test("Japanese Chinese Dictionary entries translate structure notes and related 
     assert.ok(entry.relatedJa,word+" has Japanese related-word guidance");
   }
 });
+
+
+test("Japanese Dictionary Discovery tranche translates ten Chinese characters and ten Malay words",()=>{
+  const window=loadDictionaryOverlay();
+  const cases=[
+    ["zh",["八","帮","包","备","比","边","常","场","唱","次"]],
+    ["ms",["murah","mahal","bayaran","jual","kedai","pasar","pasar raya","resit","bil","bank"]]
+  ];
+  for(const [code,words] of cases){
+    const entries=code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+    for(const word of words){
+      const entry=entries.find(item=>item.word===word);
+      const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+      assert.ok(entry,code+":"+word+" exists in source Dictionary");
+      assert.ok(record?.headword,code+":"+word+" has Japanese headword translation");
+      assert.equal(record.senses.length,1,code+":"+word+" has one source sense");
+      assert.ok(entry.headwordTranslations?.ja,code+":"+word+" overlay writes Japanese headword");
+      assert.ok(entry.definitionJa,code+":"+word+" overlay writes Japanese definition");
+      assert.ok(entry.examplesJa?.length,code+":"+word+" overlay writes Japanese examples");
+      if(code==="zh"){
+        assert.ok(entry.breakdownJa,word+" has Japanese structure guidance");
+        assert.ok(entry.relatedJa,word+" has Japanese related-word guidance");
+      }
+    }
+    assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes all ten Discovery records");
+  }
+});
