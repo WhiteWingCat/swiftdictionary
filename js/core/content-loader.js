@@ -331,7 +331,8 @@
         (Array.isArray(source?.[difficulty]) ? source[difficulty] : []).map(item => ({
           ...item,
           difficulty: item?.difficulty || difficulty
-        }))
+          dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"]),
+      }))
       );
       content.lessons = {
         permanent,
