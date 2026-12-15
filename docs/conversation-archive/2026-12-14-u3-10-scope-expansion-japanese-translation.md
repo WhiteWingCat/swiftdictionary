@@ -473,3 +473,13 @@ No schema or data writes were made. The additive migration sequence must install
 - The workflow now also includes a push trigger for `u3.10-japanese-preparation-performance` so branch updates can run the exact-head regression. The corrected test commit is `31e1a097d6b223413d636367fb145f67d2d80efd`; a subsequent workflow metadata refresh is `3e5f99f8546beeeaab184886873de92053b202d9`.
 - **The corrected fixture has not yet received a successful exact-head Actions result.** Run 49453682795 remains a failure and must not be counted as a pass.
 - Current Chinese permanent Lesson coverage remains **13/72**. No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Thirty-second implementation checkpoint — Simplified Chinese permanent Lessons 18/72 (2026-12-15)
+
+- Added Japanese translations for five more Simplified Chinese beginner Lessons: `zh-b-calendar-appointments`, `zh-b-school-study`, `zh-b-home-rooms`, `zh-b-hobbies-free-time` and `zh-b-body-health`.
+- Each includes Japanese topic/title/summary, explanations, learning points, examples, common mistakes and all six practice prompts with four options. Source field counts and every answer index are preserved.
+- Simplified Chinese permanent Lesson Japanese coverage is now **18/72**. English remains 17/17 and Malay remains 5/72.
+- Added a source-linked regression for all five records, Japanese-script checks, item-count parity, option-count parity and answer-index parity. Read-back confirmed all ten newly added Chinese Lesson IDs (tranches 02 and 03) exist in both the Japanese pack and test file and in the real 72-item source catalogue.
+- Exact-head U3.10 regression run **49453952362** is queued on application commit `8f40da9b691c9f89d2564ea4658374ba706e4238`. Await completion before claiming regression success.
+- No Supabase writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
