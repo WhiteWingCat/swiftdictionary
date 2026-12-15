@@ -634,3 +634,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Exact-head run 49456901504 passed **156/156 tests**, 0 failed, 0 skipped, on application commit `3eea3c1daab81e0454576e87c5f4c10ee7e4115b`.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fortieth-implementation-checkpoint--simplified-chinese-permanent-lessons-2772-verified-2026-12-15).
 
+### U3.10 Japanese translation checkpoint — Simplified Chinese permanent Lessons 36/72
+
+- Added nine intermediate Chinese permanent Lesson Japanese translations; coverage is now 36/72.
+- Exact-head run 49457155310 passed **157/157 tests**, 0 failed, 0 skipped, on application commit `b89c1f87f281ad5feccdd98b84e857c619d5db35`.
+- Malay permanent Lessons remain complete at 72/72; English permanent Lessons remain 17/17.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-first-implementation-checkpoint--simplified-chinese-permanent-lessons-3672-verified-2026-12-15).
+
