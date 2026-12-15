@@ -240,3 +240,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Dictionary and permanent Lesson sample coverage remains 26 English / 21 Chinese / 19 Malay headwords and six English / three Chinese / five Malay lesson IDs. This is not complete Dictionary or Lessons coverage.
 - Chinese and Malay Discovery still need full coverage of their 93-entry active pools. Quiz/EducationTile question-bank translations and RPC support remain unimplemented.
 - No Production or Staging writes/migrations, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains draft; Japanese remains hidden and no Japanese learning course is being launched.
+
+
+## Sixth implementation checkpoint — broader course pools and Malay Discovery fallback (2026-12-15)
+
+- Added Japanese support for the complete current English Daily Learning source inventory: **28 topics and 25 applications**. The regression enumerates every English topic/application ID in `daily-learning.js` and requires a Japanese translation record for each.
+- Added the final Malay advanced Daily Learning tranche, bringing the current Malay pool to **60 topics and 60 applications**. Its regression verifies Japanese titles/bodies/examples, Japanese application prompts/explanations, source question counts/options and the semantically correct answer indexes.
+- The current Chinese Daily Learning pack contains **6 topics and 7 applications**; Chinese Daily Discovery has an initial Japanese tranche for **25 of 93** approved character entries.
+- Added a Dictionary-to-Discovery fallback for Malay dictionary-derived Daily Discovery entries. The Japanese Daily Learning overlay now reuses `SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms` for a matching dictionary word, including Japanese headword, definition, examples and part label. The current Japanese Malay Dictionary sample has **29 headwords**, so 29 of the 93 dictionary-derived Discovery words are covered through this path; the remaining words still need translation records.
+- GitHub Actions run **49444828850** passed **121/121 tests** (0 failed, 0 skipped) on exact application head `7a69a07eed2cfe39a995808196e953b3cd077789`.
