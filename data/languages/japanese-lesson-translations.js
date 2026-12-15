@@ -1465,7 +1465,7 @@
       mistakes:["場所を示す前置詞「di」と、受動動詞の接頭辞「di-」を混同しないでください。機能によって綴りが異なります。"],
       practices:[
         {q:"家の中で通常食事を準備する場所はどこですか？",options:["dapur（台所）","bilik tidur（寝室）","ruang tamu（居間）","garaj（車庫）"],answer:0},
-        {q:"場所を正しく説明している文はどれですか？",options:["本は机の上にあります。","Buku itu atas kepada meja。","Buku itu meja di atas kepada。","Buku itu di meja atas kepada。"],answer:0},
+        {q:"場所を正しく説明している文はどれですか？",options:["本は机の上にあります。","「Buku itu atas kepada meja」という不自然な語順","「Buku itu meja di atas kepada」という不自然な語順","「Buku itu di meja atas kepada」という不自然な語順"],answer:0},
         {q:"「Ada sebuah lampu di bilik」で「ada」はどのような働きをしますか？",options:["存在を表す","禁止を表す","比較を表す","過去の時間を表す"],answer:0}
       ]
     },
@@ -1508,7 +1508,7 @@
       practices:[
         {q:"条件を導く語はどれですか？",options:["sekiranya（もし〜なら）","walaupun（〜だけれども）","sementara（〜の間）","malah（さらに）"],answer:0},
         {q:"条件文では、条件の後の節は何を表しますか？",options:["関連する結果や行動","色の名前","タイトルの繰り返し","文字の一覧"],answer:0},
-        {q:"文法的に正しい条件文はどれですか？",options:["バスが早く到着すれば、私たちは遅刻しません。","Jika bas awal kepada kami tidak。","Kami jika tidak bas tiba awal akan。","Bas tiba awal kerana jika。"],answer:0}
+        {q:"文法的に正しい条件文はどれですか？",options:["バスが早く到着すれば、私たちは遅刻しません。","「Jika bas awal kepada kami tidak」という不自然な語順","「Kami jika tidak bas tiba awal akan」という不自然な語順","「Bas tiba awal kerana jika」という不自然な語順"],answer:0}
       ]
     },
     "ms-i-quantifiers-and-classifiers":{
