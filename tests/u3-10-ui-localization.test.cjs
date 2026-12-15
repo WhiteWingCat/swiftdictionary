@@ -98,7 +98,7 @@ test("Japanese localization is wired to standalone Terms, Sources, Feedback, Pre
   for(const page of pages){
     const html=fs.readFileSync(path.resolve(__dirname,"..",page),"utf8");
     assert.match(html,/<body[^>]*data-ui-surface="standalone"/i,page+" is in the UI localization surface");
-    assert.match(html,/swiftdictionary-course-preferences/,page+" reads the saved translation preference");
+    assert.match(html,/standalone-language-preference\.js\?v=3\.10\.0-ja1/,page+" loads the shared saved-preference bridge");
     assert.match(html,/js\/core\/ui-localization\.js\?v=3\.10\.0-ja2/,page+" loads the shared localization module");
   }
   const cases=[
@@ -165,4 +165,24 @@ test("Every keyed UI attribute in HTML and application JavaScript has a Japanese
   const missing=[...keys].filter(key=>env.window.SwiftUILocalization.t(key,"__MISSING_JA_MESSAGE__")==="__MISSING_JA_MESSAGE__");
   assert.deepEqual(missing,[],"all keyed UI attributes must resolve in Japanese");
   assert.ok(keys.size>=40,"the audit covers the shared application UI, not only a single sample");
+});
+
+
+test("standalone preference bridge reads only the saved translation language and never activates a learning course",()=>{
+  const source=fs.readFileSync(path.resolve(__dirname,"../js/core/standalone-language-preference.js"),"utf8");
+  const load=stored=>{
+    const window={};
+    const localStorage={getItem:()=>stored};
+    vm.runInNewContext(source,{window,localStorage},{filename:"standalone-language-preference.js"});
+    return window;
+  };
+  const japanese=load(JSON.stringify({learning_language:"en",translation_language:"ja"}));
+  assert.equal(japanese.SWIFT_ACTIVE_TRANSLATION,"ja");
+  assert.equal(japanese.SWIFT_ACTIVE_COURSE,undefined);
+  const other=load(JSON.stringify({learning_language:"ja",translation_language:"zh"}));
+  assert.equal(other.SWIFT_ACTIVE_TRANSLATION,"en");
+  assert.equal(other.SWIFT_ACTIVE_COURSE,undefined);
+  const malformed=load("{invalid");
+  assert.equal(malformed.SWIFT_ACTIVE_TRANSLATION,"en");
+  assert.equal(malformed.SWIFT_ACTIVE_COURSE,undefined);
 });
