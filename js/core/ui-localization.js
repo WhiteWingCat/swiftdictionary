@@ -172,8 +172,6 @@
     "Practise word, definition, translation and sentence recall using your selected course.":"選択したコースに合わせて、単語・意味・翻訳・文を思い出す練習をしましょう。",
     "Play Flashcards":"フラッシュカードをプレイ",
     "Reveal question tiles, build successful rounds and avoid five mistakes. No timer.":"タイルをめくって問題に答え、正解ラウンドを重ねましょう。5回間違えると終了します。制限時間はありません。",
-    "Play EducationTile":"EducationTileをプレイ",
-    "Resume EducationTile":"EducationTileを再開",
     "Coming soon":"準備中",
     "Recent Games":"最近のゲーム",
     "Completed games will appear here.":"完了したゲームがここに表示されます。",
@@ -193,7 +191,6 @@
     "Up to 100 rounds":"最大100ラウンド",
     "Cancel":"キャンセル",
     "Previous":"前へ",
-    "Next":"次へ",
     "Review Weak Memory":"苦手項目を復習",
     "Word Recall":"単語を思い出す",
     "Definition Recall":"意味を思い出す",
@@ -201,10 +198,6 @@
     "Mixed Recall":"ミックス復習",
     "Sentence Recall":"文を完成させる",
     "Choose one correct answer from four options.":"4つの選択肢から正しい答えを1つ選びます。",
-    "decide whether a statement is true or false.":"文が正しいか間違っているかを判断します。",
-    "type the complete word, including the letters already shown in the prompt.":"問題文に表示されている文字も含めて、単語をすべて入力します。",
-    "complete a sentence with the missing word.":"空欄に入る単語を選んで文を完成させます。",
-    "Correct!":"正解！",
     "Not quite.":"もう少し！",
     "Great work. Your tile is secured.":"よくできました。タイルを確保しました。",
     "This tile is locked for the rest of the game.":"このタイルはゲーム終了までロックされます。",
@@ -297,26 +290,21 @@
     "Which word completes the sentence?":"文を完成させる単語はどれですか？",
     "Get ready":"準備してください",
     "Pick your answers":"回答を選択",
-    "Answer now":"今すぐ回答",
     "Memorise the card":"カードを覚えましょう",
     "Hidden answer":"答えを隠しています",
     "Round feedback":"ラウンドの結果",
     "Attempted":"回答済み",
-    "Correct":"正解",
-    "Incorrect":"不正解",
     "Leave Game":"ゲームを終了",
     "Next round":"次のラウンド",
     "All unique questions completed":"すべての問題に回答しました",
     "You have completed every unique question in this card set. Your results will appear when the challenge ends.":"このカードセットのすべての問題に回答しました。チャレンジ終了時に結果が表示されます。",
     "Time expired":"時間切れ",
     "Correct!":"正解！",
-    "Not quite":"不正解",
     "Correct answer:":"正解：",
     "Time's Up!":"時間終了！",
     "Your results could not be saved":"結果を保存できませんでした",
     "Please retry saving this game.":"ゲーム結果の保存をもう一度お試しください。",
     "Retry saving":"保存を再試行",
-    "Return to Games":"ゲームに戻る",
     "Your game results":"ゲーム結果",
     "Accuracy":"正答率",
     "Unanswered:":"未回答：",
@@ -352,7 +340,6 @@
     "Correct":"正解",
     "Not quite":"不正解",
     "Show answer":"答えを表示",
-    "Try again":"もう一度",
     "Your answer":"あなたの回答",
     "Practice":"練習",
     "Question":"問題",
@@ -376,7 +363,6 @@
     "Daily Application":"今日の応用",
     "Daily Discovery":"今日の発見",
     "Revision":"復習",
-    "SwiftDictionary — Everyday English":"SwiftDictionary — 日常英語",
     "Preparing SwiftDictionary":"SwiftDictionaryを準備しています",
     "Checking your sign-in and loading your account…":"サインイン状態を確認し、アカウントを読み込んでいます…",
     "Loading content…":"コンテンツを読み込んでいます…",
@@ -513,7 +499,6 @@
     ,"SwiftDictionary · English and Simplified Chinese vocabulary ·":"SwiftDictionary · 英語・簡体字中国語の語彙学習 ·"
     ,"Feedback & suggestions":"フィードバック・ご提案"
     ,"Dictionary Data Sources":"辞書データの出典"
-    ,"Dictionary Data Sources — SwiftDictionary":"辞書データの出典 — SwiftDictionary"
     ,"This page identifies third-party data used to support the Chinese single-character dictionary. Individual records may combine source reference data with SwiftDictionary-authored categories, examples, explanations and learning notes. The page is an attribution notice, not a legal compliance certification.":"このページでは、中国語の単漢字辞書を支えるために使用した第三者データを示します。各項目には、出典の参照データと、SwiftDictionaryが作成した分類、例文、説明、学習メモが組み合わされている場合があります。このページは出典表示であり、法令遵守を認証するものではありません。"
     ,"CC-CEDICT Chinese–English dictionary":"CC-CEDICT中国語–英語辞書"
     ,"Selected single-character entries and adapted English glosses are based on CC-CEDICT, a community-maintained Chinese–English dictionary originally made available through MDBG. SwiftDictionary has selected, curated and modified entries and adapted some glosses into concise Simplified Chinese explanations. This content is not endorsed by CC-CEDICT or MDBG.":"一部の単漢字項目と英語語義の調整版は、MDBGを通じて公開されたコミュニティ管理の中国語–英語辞書CC-CEDICTに基づいています。SwiftDictionaryは項目を選定・編集し、一部の語義を簡潔な簡体字中国語の説明に調整しています。このコンテンツはCC-CEDICTまたはMDBGによる推奨・承認を受けたものではありません。"
@@ -538,7 +523,6 @@
     ,"Continue to GitHub":"GitHubに進む"
     ,"Copy feedback":"フィードバックをコピー"
     ,"Please avoid including passwords or other sensitive personal information.":"パスワードやその他の機密性の高い個人情報は入力しないでください。"
-    ,"Premium Plan | SwiftDictionary":"プレミアムプラン | SwiftDictionary"
     ,"Back to Dictionary":"辞書に戻る"
     ,"Your learning, your pace":"自分のペースで学ぶ"
     ,"Free vs Premium":"無料プランとプレミアムプラン"
@@ -599,7 +583,6 @@
     ,"Collections folder limits":"コレクションのフォルダー上限"
     ,"Folder creation is limited to 16 for Free accounts and 40 for Premium accounts. Existing folders are preserved if an account plan changes; folders are never automatically deleted.":"フォルダーの作成上限は、無料アカウントで16、プレミアムアカウントで40です。アカウントのプランが変更されても既存のフォルダーは保持され、自動削除されることはありません。"
     ,"SwiftDictionary is an independent vocabulary-learning project. Premium is not currently available to purchase. Folder limits follow the plan assigned to the account. Flashcards and EducationTile share one Games allowance.":"SwiftDictionaryは独立した語彙学習プロジェクトです。プレミアムプランは現在購入できません。フォルダー上限はアカウントに割り当てられたプランに従います。フラッシュカードとEducationTileは、1つのゲーム利用回数を共有します。"
-    ,"You're offline — SwiftDictionary":"オフラインです — SwiftDictionary"
     ,"You're currently offline":"現在オフラインです"
     ,"SwiftDictionary needs an internet connection for Dictionary content, sign-in, cloud-synced saved words and learning activities. Your account data and learning progress have not been copied into an offline cache.":"辞書コンテンツ、サインイン、クラウド同期された保存単語、学習アクティビティを利用するにはインターネット接続が必要です。アカウントデータや学習進捗はオフラインキャッシュにコピーされていません。"
     ,"Reconnect to the internet, then try again.":"インターネットに再接続してから、もう一度お試しください。"
@@ -624,7 +607,6 @@
     ,"Translation:":"翻訳："
     ,"EDUCATIONTILE":"EDUCATIONTILE"
     ,"STAGING PREVIEW · PENDING HUMAN REVIEW":"ステージングプレビュー · 人による確認待ち"
-    ,"Not available for this language pair":"この言語の組み合わせでは利用できません"
     ,"Sign in to play Games":"ゲームをプレイするにはサインインしてください"
     ,"Date unavailable":"日付を取得できません"
     ,"Round breakdown":"ラウンドの内訳"
@@ -639,8 +621,6 @@
     ,"Five mistakes ended this round. Your progress is still worth celebrating.":"5回のミスでこのゲームは終了しました。それでも、ここまでの努力は立派な成果です。"
     ,"Victory":"勝利"
     ,"Defeat":"敗北"
-    ,"Return to Games":"ゲームに戻る"
-    ,"Flashcards are not available for this course yet.":"このコースではフラッシュカードをまだ利用できません。"
     ,"The approved question pool ran out. This session ended without a win/loss or allowance charge.":"承認済みの問題がなくなったため、セッションを終了しました。勝敗は記録されず、利用回数も消費されません。"
     ,"Choose an answer first.":"先に回答を選択してください。"
     ,"Choose True or False first.":"先に「正しい」または「誤り」を選択してください。"
@@ -688,7 +668,6 @@
     ,"Depending on the recall mode, your translation preference changes the language of support cues, meanings or answer choices. Modes that require translation data exclude cards that do not have the selected language available. The course and translation pair is fixed when a game starts, so a later preference change applies to your next game. Choosing the same course and translation language is valid too.":"想起モードに応じて、翻訳言語の設定が補助的な手がかり、意味、または選択肢の言語に反映されます。翻訳データが必要なモードでは、選択した言語が用意されていないカードは除外されます。ゲーム開始時にコースと言語の組み合わせが固定されるため、その後に設定を変更した場合は次のゲームから適用されます。学習コースと言語を同じにする設定も利用できます。"
     ,"Daily Games allowance:":"1日のゲーム利用回数："
     ,"Flashcards and EducationTile share the daily Games allowance. Only completed games count toward it.":"フラッシュカードとEducationTileは、1日のゲーム利用回数を共有します。完了したゲームのみが利用回数に数えられます。"
-    ,"Choose a difficulty, then reveal tiles on the 3 × 3 board. Each tile opens one vocabulary question.":"難易度を選び、3×3のボードでタイルをめくります。各タイルから語彙の問題が1問出題されます。"
     ,"Q:":"Q："
     ,"choose one correct answer from four options.":"4つの選択肢から正しい答えを1つ選びます。"
     ,"T:":"T："
