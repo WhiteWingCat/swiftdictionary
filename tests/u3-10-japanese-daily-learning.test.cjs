@@ -572,3 +572,24 @@ test("Japanese Malay Daily Learning covers every approved topic and application 
   for(const item of source.topics)assert.ok(pack[item.id],item.id+" has Japanese topic coverage");
   for(const item of source.applications)assert.ok(pack[item.id],item.id+" has Japanese application coverage");
 });
+
+
+test("Japanese English Daily Discovery translates ten additional vocabulary records",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const source=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
+  const ids=[
+    "discovery-word-articulate-01","discovery-word-astute-01","discovery-word-candid-01",
+    "discovery-word-coherent-01","discovery-word-concise-01","discovery-word-diligent-01",
+    "discovery-word-elusive-01","discovery-word-empathetic-01","discovery-word-feasible-01",
+    "discovery-word-frugal-01"
+  ];
+  for(const id of ids){
+    assert.ok(source.includes(id),id+" exists in the source Discovery pool");
+    const item=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en[id];
+    assert.ok(item,id+" has Japanese support");
+    for(const field of ["title","body","definition","tip"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.ok(item.examples?.length,id+" has translated examples");
+    item.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
+  }
+});
