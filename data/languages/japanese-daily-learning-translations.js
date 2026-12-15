@@ -408,3 +408,125 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     zh:Object.freeze({...current.zh,...zh})
   });
 })();
+
+
+/* Malay Daily Learning tranche 02: ten topics and ten applications across levels. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const ms={
+    "ms-topic-family-roles-02":{
+      title:"家族の関係を表す",
+      body:"母、父、兄弟姉妹、祖父、祖母などの語は家族内の関係を表します。ibu saya（私の母）や abang Ali（アリの兄）のように、所有を表す形を使って関係を明確にしましょう。",
+      example:"私の弟／妹は部屋で勉強しています。"
+    },
+    "ms-topic-home-spaces-02":{
+      title:"家の中の場所を表す",
+      body:"台所、居間、寝室、庭などの空間には、それぞれ異なる役割があります。物や活動の場所を表すときは、前置詞 di を使います。",
+      example:"私たちはダイニングエリアで夕食を食べます。"
+    },
+    "ms-topic-food-meals-02":{
+      title:"食べ物と食事の時間",
+      body:"Sarapan、makan tengah hari、makan malam は、それぞれ朝食、昼食、夕食を表します。nasi、roti、sayur、buah などの食べ物の語彙を使うと、食事の好みを説明できます。",
+      example:"私は通常、仕事に行く前に朝食を食べます。"
+    },
+    "ms-topic-time-duration-02":{
+      title:"時刻と時間の長さ",
+      body:"pukul は時計の時刻を示し、selama は継続する時間の長さを示します。pukul lapan（八時）と selama dua jam（二時間）の違いを覚えましょう。",
+      example:"会議は九時に始まり、一時間続きます。"
+    },
+    "ms-topic-meN-prefix-02":{
+      title:"meN- 接頭辞と語根の変化",
+      body:"meN- 接頭辞は、語根の最初の音に応じて形が変わります。membaca、menulis、menyapu、mengira などが例です。正しい形を語根と一緒に覚えましょう。",
+      example:"彼らは本を整理する前に冊数を数えます。"
+    },
+    "ms-topic-voice-forms-02":{
+      title:"能動文と受動文",
+      body:"能動文は動作を行う人や物に焦点を当てます。受動文は動作を受ける対象に焦点を当てます。何を強調したいかに応じて文の形を選びましょう。",
+      example:"作業員がコンピューターを修理します。／コンピューターはその作業員によって修理されます。"
+    },
+    "ms-topic-prepositions-02":{
+      title:"文脈に応じた前置詞",
+      body:"di、ke、dari、daripada、kepada などの前置詞には異なる役割があります。di は通常場所、ke は方向や目的地、kepada は受け手を示します。",
+      example:"その手紙は事務所にいる部長へ送られました。"
+    },
+    "ms-topic-paragraph-cohesion-02":{
+      title:"段落の統一性とつながり",
+      body:"効果的な段落は、一つの中心的な考えを関連する説明や証拠で展開します。談話標識は文同士をつなぐ助けになりますが、論理的な流れそのものの代わりにはなりません。",
+      example:"各段落は同じ内容を繰り返さず、全体の論点に貢献する必要があります。"
+    },
+    "ms-topic-argument-evidence-02":{
+      title:"論点、証拠、推論",
+      body:"論点は証拠によって裏付けるべき立場を示します。推論とは、未検証の思い込みではなく、証拠と論理的な考察から導かれる結論です。",
+      example:"出席データは増加を示しています。これはプログラムの効果を反映している可能性がありますが、ほかの要因も調べる必要があります。"
+    },
+    "ms-topic-home-chores-03":{
+      title:"家事を表す動詞",
+      body:"掃く、片付ける、洗う、水をやるなど、日常の家事を表す動詞を学びましょう。これらの動詞を使って、家で行う作業を説明できます。",
+      example:"私は毎晩、自分の部屋を片付けます。"
+    },
+    "ms-application-describe-home-02":{
+      title:"家の中の場所を説明する",
+      questions:[
+        {q:"下にある場所を示す表現はどれですか？",explanation:"di bawah は「下に」または「〜の下」を意味します。",options:["di bawah（下に）","di atas（上に）","di hadapan（前に）","di luar（外に）"]}
+      ]
+    },
+    "ms-application-daily-plan-02":{
+      title:"一日の予定を並べる",
+      questions:[
+        {q:"次の活動を紹介するのに最も適した表現はどれですか？",explanation:"Selepas itu は「その後」を意味し、次の活動へ自然につなぎます。",options:["Selepas itu（その後）","Walaupun begitu（それでも）","Sebaliknya（その反対に）","Kesimpulannya（結論として）"]}
+      ]
+    },
+    "ms-application-food-order-02":{
+      title:"食べ物を注文する",
+      questions:[
+        {q:"最も丁寧な注文の表現を選びましょう。",explanation:"Boleh saya pesan ...? は、注文してよいかを丁寧に尋ねる表現です。",options:["Boleh saya pesan satu hidangan ini?（これを一品注文できますか？）","Bagi cepat!（早く渡して！）","Aku mahu itu sekarang!（今すぐそれが欲しい！）","Oi, ambil pesanan!（おい、注文を取って！）"]}
+      ]
+    },
+    "ms-application-give-directions-02":{
+      title:"訪問者に道順を説明する",
+      questions:[
+        {q:"最初に伝えるべき指示はどれですか？",explanation:"道順では、まず入口から入るよう案内し、その後の移動を説明します。",options:["Masuk melalui pintu utama.（正面入口から入ってください。）","Belok selepas tiba.（着いた後で曲がってください。）","Keluar dari bangunan.（建物から出てください。）","Pulang ke rumah.（家に帰ってください。）"]}
+      ]
+    },
+    "ms-application-edit-affixes-02":{
+      title:"接辞の使い方を修正する",
+      questions:[
+        {q:"語根 tulis から作られる正しい派生動詞を選びましょう。",explanation:"tulis に meN- 接頭辞を付けると menulis になります。",options:["menulis","memtulis","mengtulis","penulisnya"]}
+      ]
+    },
+    "ms-application-summarise-notice-02":{
+      title:"通知の内容を要約する",
+      questions:[
+        {q:"要約に必ず残すべき情報はどれですか？",explanation:"要約では、通知の目的、時刻、場所、参加者が行うべきことを保ちます。",options:["時刻、場所、参加者に必要なこと","講演者の服の色","会場についての筆者の意見","通知に書かれていない話"]}
+      ]
+    },
+    "ms-application-compare-viewpoints-02":{
+      title:"二つの見解を比較する",
+      questions:[
+        {q:"対比を示すのに適した接続表現はどれですか？",explanation:"Namun は「しかし」「それでも」を意味し、対比を示します。",options:["Namun（しかし）","Selain itu（そのほかに）","Seterusnya（次に）","Contohnya（例えば）"]}
+      ]
+    },
+    "ms-application-formal-email-02":{
+      title:"正式なメールを書く",
+      questions:[
+        {q:"良いメールの件名の特徴はどれですか？",explanation:"件名は簡潔で、メールの目的が分かる内容にします。",options:["簡潔で目的が明確","焦点がなく長い","非公式な略語を使う","本文と関係がない"]}
+      ]
+    },
+    "ms-application-evaluate-source-02":{
+      title:"情報源の信頼性を評価する",
+      questions:[
+        {q:"二つの情報源で数値が食い違っている場合、最善の対応はどれですか？",explanation:"両方の方法、日付、元の情報源を確認し、独立した証拠と照合しましょう。",options:["両方の方法、日付、元の情報源を確認する","最も大きい数値を選ぶ","最も人気のある情報源を信じる","すべての証拠を無視する"]}
+      ]
+    },
+    "ms-application-revise-argument-02":{
+      title:"論証の強さを見直す",
+      questions:[
+        {q:"相関関係だけでは因果関係を証明できないのはなぜですか？",explanation:"観察された関係は、ほかの要因の影響を受けている可能性があります。",options:["その関係はほかの要因に影響されている可能性がある","すべての相関は偶然である","データは役に立たない","因果関係は研究できない"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
