@@ -788,7 +788,7 @@
 /* Chinese beginner Lesson tranche 02 — five complete source-linked records. */
 (() => {
   const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
-  const zh=current.zh||{};
+  const zh={...(current.zh||{})};
   Object.assign(zh,{
     "zh-b-daily-routines":{
       topic:"毎日の生活と習慣",
