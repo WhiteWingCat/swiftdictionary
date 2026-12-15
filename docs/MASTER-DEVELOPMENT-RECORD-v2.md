@@ -488,3 +488,10 @@ Users submit their own sentence; the system translates it into the selected lear
 - Added ten Japanese English Daily Discovery records, increasing direct English coverage to 70.
 - Syntax and targeted content checks passed. Exact-head U3.10 Actions run 49450114474 is pending on application commit eb4d061779eed71c5a4733b4ffb26810b868e2c9; await completion before claiming full regression for this checkpoint.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-third-implementation-checkpoint--english-daily-discovery-expanded-to-70-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — English Discovery 70-record regression passed (2026-12-15)
+
+- Exact-head U3.10 Actions run 49450114474 passed **140/140 tests**, 0 failed, 0 skipped, on application commit eb4d061779eed71c5a4733b4ffb26810b868e2c9.
+- Direct English Daily Discovery Japanese coverage is 70 records; Chinese and Malay Discovery each remain at 93/93.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-fourth-implementation-checkpoint--english-discovery-70-record-regression-passed-2026-12-15).
