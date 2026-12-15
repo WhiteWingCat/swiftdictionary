@@ -605,7 +605,7 @@
     ,"Pinyin:":"ピンイン："
     ,"Course:":"コース："
     ,"Translation:":"翻訳："
-    ,"EDUCATIONTILE":"EDUCATIONTILE"
+    ,"EDUCATIONTILE":"EducationTile（学習タイル）"
     ,"STAGING PREVIEW · PENDING HUMAN REVIEW":"ステージングプレビュー · 人による確認待ち"
     ,"Sign in to play Games":"ゲームをプレイするにはサインインしてください"
     ,"Date unavailable":"日付を取得できません"
