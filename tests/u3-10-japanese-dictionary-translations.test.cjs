@@ -1430,7 +1430,7 @@ test("Japanese English Dictionary expansion tranche 27 adds twenty-five source-c
    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
   });
  }
- assert.equal(entries.find(entry=>entry.word==="routine").examples[1],"The clinic follows a routine procedure for every new patient.");
+ assert.equal(entries.find(entry=>entry.word==="routine").examples[1],"The check is a routine part of the process.");
  assert.equal(entries.find(entry=>entry.word==="secure").senses[1].examples[1],"He secured a place on the team after the trial.");
  assert.equal(entries.find(entry=>entry.word==="self-aware").examples[1],"She became more self-aware after reflecting on her reactions.");
  assert.equal(entries.find(entry=>entry.word==="sequence").examples[1],"The final sequence shows the character returning home.");
