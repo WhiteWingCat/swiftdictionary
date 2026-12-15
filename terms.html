@@ -37,14 +37,7 @@
   </main>
   <footer><div class="wrap">SwiftDictionary · English and Simplified Chinese vocabulary · <a href="feedback.html">Feedback &amp; suggestions</a> <span aria-hidden="true">·</span> <a href="data-sources.html">Dictionary Data Sources</a></div></footer>
 
-  <script>
-    // Standalone information pages follow the saved translation preference without
-    // registering Japanese as a learning course.
-    try {
-      const preferences=JSON.parse(localStorage.getItem("swiftdictionary-course-preferences")||"{}");
-      if(preferences.translation_language==="ja") window.SWIFT_ACTIVE_TRANSLATION="ja";
-    } catch {}
-  </script>
+  <script src="js/core/standalone-language-preference.js?v=3.10.0-ja1"></script>
   <script src="js/core/ui-localization.js?v=3.10.0-ja2"></script>
 </body>
 </html>
