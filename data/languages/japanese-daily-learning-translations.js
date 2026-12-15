@@ -784,3 +784,68 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* English Daily Learning tranche 05: final five topics and four applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const en={
+    "topic-idioms-02":{
+      title:"状況に合う決まり文句を選ぶ",
+      body:"定型表現は、特定の状況で自然に聞こえることがよくあります。辞書的な意味だけでなく、どの場面で使うのが適切かを学ぶことも大切です。",
+      example:"手を貸してくれませんか？／それは聞き覚えがあります。"
+    },
+    "topic-academic-01":{
+      title:"主張を慎重に表現する",
+      body:"学術的・専門的な文章では、不確かな解釈を事実として断定しないことがよくあります。may、suggests、appears to などの語は、適切な慎重さを示します。",
+      example:"その結果は、変更によって利用しやすさが改善する可能性を示しています。"
+    },
+    "topic-academic-02":{
+      title:"正確な接続表現で考えをつなぐ",
+      body:"考え同士の関係を表す接続表現を選びましょう。however は対比、therefore は結果、furthermore は追加の論点を示します。",
+      example:"標本数は少なかった。そのため、結果は予備的なものです。"
+    },
+    "topic-precise-vocabulary-01":{
+      title:"say、tell、mention の違いを理解する",
+      body:"say は話された言葉に焦点を当て、tell は通常、聞き手を目的語に取り、mention は何かを簡潔に話題にすることを表します。",
+      example:"彼女はあいさつをし、私に知らせを伝え、会議について触れました。"
+    },
+    "topic-precise-vocabulary-02":{
+      title:"曖昧な語を具体的な語に置き換える",
+      body:"good、bad、big、nice などは便利ですが、意味が広い語です。説明したい内容が明確な場合は、より具体的な語を選びましょう。",
+      example:"信頼できる情報源／広々とした部屋／説得力のある主張"
+    },
+    "application-inversion-02":{
+      title:"主語と助動詞の倒置を見分ける",
+      questions:[
+        {q:"正式な表現として正しい文を選びましょう。",explanation:"Rarely を文頭に置くと、助動詞が主語の前に来ます。",options:["Rarely I have seen this.","Rarely have I seen this.","Rarely I seen have this."]},
+        {q:"Never _____ such a view. を完成させる表現を選びましょう。",explanation:"Never を文頭に置くと、主語と助動詞の倒置が起こります。",options:["I have seen","have I seen","I saw have"]}
+      ]
+    },
+    "application-idioms-02":{
+      title:"よく使う表現の意味を判断する",
+      questions:[
+        {q:"誰かが「Could you give me a hand?」と言った場合、何を頼んでいますか？",explanation:"give someone a hand は、手伝うという意味のくだけた表現です。",options:["手伝ってほしい","握手だけしてほしい","一人にしてほしい"]},
+        {q:"ある作業が「a piece of cake」なら、どのような意味ですか？",explanation:"a piece of cake は、何かがとても簡単だという意味の習語です。",options:["とても難しい","とても簡単","まだ終わっていない"]}
+      ]
+    },
+    "application-academic-02":{
+      title:"慎重な学術表現を使う",
+      questions:[
+        {q:"慎重な主張を表す文はどれですか？",explanation:"suggest と may は、断定ではなく慎重な解釈を示します。",options:["This proves the method always works.","The results suggest the method may help.","Everyone knows the method works."]},
+        {q:"The sample was small; _____, the results are preliminary. に入る接続語を選びましょう。",explanation:"therefore は結果や結論を導きます。",options:["therefore","although","meanwhile"]}
+      ]
+    },
+    "application-precise-02":{
+      title:"正確な伝達動詞を選ぶ",
+      questions:[
+        {q:"The speaker _____ that the event would begin at six. に入る語を選びましょう。",explanation:"say は発言内容を導けますが、tell は通常、聞き手を目的語に取ります。",options:["said","told","mentioned to"]},
+        {q:"The report _____ three possible causes but does not explain them in detail. に入る語を選びましょう。",explanation:"mention は何かを簡潔に話題にすることを意味します。",options:["mentions","tells","says to"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
