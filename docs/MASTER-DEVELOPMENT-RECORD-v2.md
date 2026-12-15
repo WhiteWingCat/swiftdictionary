@@ -554,3 +554,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Exact-head regression is still outstanding; no pass is claimed.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#follow-up-correction-to-the-chinese-lesson-registry-extension).
 
+### U3.10 regression correction — Chinese Lesson source IDs
+
+- Exact-head run 49453682795 confirmed the new five-lesson test passed, but the older eight-lesson test used two IDs absent from the actual Chinese Lesson source catalogue.
+- Replaced the stale IDs with `zh-b-greetings-introductions` and `zh-b-pronouns-basic-sentences`. The corrected test is in application commit `31e1a097d6b223413d636367fb145f67d2d80efd`.
+- A successful exact-head run for the corrected fixture is still outstanding; do not claim regression green.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-first-implementation-checkpoint--chinese-lesson-regression-fixture-corrected-2026-12-15).
+
