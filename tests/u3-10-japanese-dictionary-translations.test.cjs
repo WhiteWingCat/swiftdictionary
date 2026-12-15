@@ -614,9 +614,9 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  assert.equal(english.totalEntries,810);
  assert.equal(english.translatedEntries,148);
  assert.equal(chinese.totalEntries,206);
- assert.equal(chinese.translatedEntries,161);
+ assert.equal(chinese.translatedEntries,186);
  assert.equal(english.missingEntries,662);
- assert.equal(chinese.missingEntries,45);
+ assert.equal(chinese.missingEntries,20);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
  assert.equal(malay.translatedEntries,147);
@@ -804,4 +804,28 @@ test("Japanese Chinese Dictionary expansion tranche 08 adds twenty further sourc
   });
  }
  assert.ok(coverage.translatedEntries>=20,"coverage includes all tranche 08 entries");
+});
+
+
+test("Japanese Chinese Dictionary expansion tranche 09 adds twenty-five source-complete home, body and daily-life entries",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["房","校","医","院","药","蛋","牛","羊","猪","鸡","关","灯","纸","笔","桌","椅","杯","面","脚","头","眼","鼻","身","耳","牙","皮"];
+ const entries=window.SWIFT_CHINESE_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh[word];
+  assert.ok(source,"zh:"+word+" source exists");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"zh:"+word+" has Japanese headword and detail guidance");
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"zh:"+word+" preserves every source sense");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"zh:"+word+" sense "+index+" has Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"zh:"+word+" preserves source example count");
+   assert.ok(sense.definitionJa&&sense.examplesJa?.length,"zh:"+word+" sense "+index+" is applied");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ assert.ok(coverage.translatedEntries>=words.length,"coverage includes tranche 09");
 });
