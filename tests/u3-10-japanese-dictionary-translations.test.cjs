@@ -670,3 +670,26 @@ test("Japanese Dictionary expansion tranche 06 covers 20 further English and 20 
   assert.ok(coverage.translatedEntries>=words.length,code+" covers all tranche entries");
  }
 });
+
+
+test("Japanese English Dictionary tranche 02 preserves every source sense and example count",()=>{
+  const window=loadDictionaryOverlay();
+  const entries=window.SWIFT_ENGLISH_BASE_DICTIONARY;
+  const words=["abundant","accept","access","accurate","achieve","active","actually","adapt","add","advice"];
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
+  for(const word of words){
+    const source=entries.find(entry=>entry.word===word);
+    const translated=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en[word];
+    assert.ok(source,word+" exists in the existing English source catalogue");
+    assert.ok(translated?.headword,word+" has a Japanese headword translation");
+    const sourceSenses=Array.isArray(source.senses)&&source.senses.length?source.senses:[source];
+    assert.equal(translated.senses.length,sourceSenses.length,word+" preserves the complete source sense count");
+    sourceSenses.forEach((sense,index)=>{
+      const examples=Array.isArray(sense.examples)&&sense.examples.length?sense.examples:source.examples||[];
+      assert.equal(translated.senses[index].examples.length,examples.length,word+" sense "+index+" preserves source example count");
+      assert.ok(translated.senses[index].definition,word+" sense "+index+" has a Japanese definition");
+      assert.ok(translated.senses[index].examples.every(Boolean),word+" sense "+index+" has no empty Japanese examples");
+    });
+  }
+  assert.ok(coverage.translatedEntries>=words.length,"coverage includes all tranche 02 entries");
+});
