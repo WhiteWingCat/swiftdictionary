@@ -8,6 +8,8 @@ const ids=[...sql.matchAll(/^\('(et-[^']+)',1,'ja',1,/gm)].map(m=>m[1]);
 test("EducationTile Japanese batch 09 adds 36 unique source-backed translations",()=>{
   assert.equal(ids.length,36);
   assert.equal(new Set(ids).size,36);
+  assert.ok(ids.includes("et-ms-ms-native-en-b-08"));
+  assert.ok(!ids.includes("et-exp-ms-ms-b-intermediate-10"));
   assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,12);
   assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,12);
   assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,12);
