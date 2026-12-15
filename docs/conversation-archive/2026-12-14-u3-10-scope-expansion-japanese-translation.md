@@ -642,3 +642,15 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head U3.10 run **49465050116** passed on application commit **59361f8eb6fb4182b847096596f1ee4810c0bc8a**: **179/179 tests**, 0 failed, 0 skipped. This includes exact source coverage counts, tranche-05 sense/example parity, JavaScript syntax checks and the Japanese content validator/contract fixture.
 - No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
 
+
+
+## Forty-eighth implementation checkpoint — English/Chinese Dictionary tranche 06 and Windows browser checks (2026-12-15)
+
+- Added **20 further English headwords** and **20 further Simplified Chinese characters** with Japanese definitions, contextual examples, related terms and detailed explanations. Multi-sense English entries such as *certain*, *challenge*, *choice*, *chuckle*, *clarify* and *clutch* preserve source sense/example structure. Chinese 长 preserves its two readings and senses.
+- Updated the Dictionary cache token to `3.10.0-ja6`.
+- De-duplicated source inventory now reports **125/810 English** and **121/206 Simplified Chinese** Japanese Dictionary headwords, with **685 English** and **85 Chinese** source entries still missing. Malay remains **103/103** headwords.
+- An intermediate run on the content-only commit failed because the coverage test still expected the prior 105/101 totals after the 20+20 tranche. The source coverage expectations were updated to 125/121 and the exact-head rerun passed.
+- Exact-head U3.10 run **49465297325** passed on application commit **f5b1cbc8c4709461c561ef5881d1b2c178cdea9f**: **180/180 tests**, 0 failed, 0 skipped. Syntax checks and the Japanese content validator/contract fixture passed.
+- Windows Chrome/Edge UI-readiness run **49464432082** and main-vs-branch browser comparison **49464432123** both completed successfully with no interaction failures on earlier application commit **eed46d198cd9f09eab1e07d7afbdaa3288a8f041**. The tests used isolated local servers and a 50 ms simulated network delay; they are browser smoke/readiness evidence, not production performance claims and do not include the later tranche-05/06 dictionary content.
+- No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
+
