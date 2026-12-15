@@ -57,6 +57,60 @@
         {q:"正しい表現を選びましょう：“She packed ___ umbrella.”",options:["a","an","the"],answer:1}
       ]
     }
+,
+    "b-verb-combinations": {
+      topic:"日常で使う語彙",
+      title:"日常でよく使う語彙を身につける",
+      summary:"日常の場面で使う動詞と名詞の自然な組み合わせや、様子を表す形容詞を学びます。",
+      explanation:"日常の動作は、よく使われる動詞と名詞の組み合わせで表すことが多くあります。英語では do homework（宿題をする）、make breakfast（朝食を作る）、take a break（休憩する）、catch a bus（バスに乗る）のように言います。自然な動詞の選択は名詞によって決まるため、単語を一つずつ訳すのではなく、組み合わせ全体を覚えましょう。日常語彙には、物事の特徴を説明する形容詞も含まれます。exciting は強い関心や熱意を引き起こす様子、beautiful は見た目がとても美しい様子を表します。crowded は人が多く空間に余裕がない場所、comfortable は気持ちよくくつろげる状態、delicious はとてもおいしい食べ物を表します。boring は興味を引かない様子で、exciting の反対の意味です。friendly は親切で親しみやすい人や態度、quiet は静かな様子、useful は目的に役立つこと、expensive は値段が高いことを表します。make a mistake、take a break、have breakfast、do homework、pay attention、keep a promise は慣用的な動詞と名詞の組み合わせです。単語を別々に訳すのではなく、表現全体を覚えましょう。",
+      points:[
+        "よく使われる動詞と名詞の組み合わせは、ひとまとまりの表現として覚えましょう。",
+        "似た意味でも、名詞によって自然に使われる動詞は異なります。",
+        "自然な組み合わせを選ぶときは、前後の状況を手がかりにしましょう。",
+        "形容詞は、人、場所、食べ物、経験などの特徴や状態を説明します。",
+        "exciting は強い関心や熱意を引き起こすこと、beautiful は見た目がとても美しいことを表します。",
+        "crowded は人が多い場所、comfortable は気持ちよくくつろげる状態を表します。",
+        "delicious は食べ物や飲み物がとてもおいしいことを表します。",
+        "boring は興味を引かないこと、exciting は興味や熱意を引き起こすことを表します。",
+        "friendly は親切で親しみやすいこと、quiet は音が少なく静かなことを表します。",
+        "useful は目的に役立つこと、expensive は値段が高いことを表します。",
+        "make a mistake は間違えること、take a break は短い休憩を取ることです。",
+        "have breakfast は朝食を食べること、do homework は宿題や学習課題を行うことです。",
+        "pay attention は注意を払うこと、keep a promise は約束を守ることです。"
+      ],
+      examples:[
+        "夕食の前に宿題をしなければなりません。（I need to do my homework before dinner.）",
+        "私たちはたいてい次の停留所でバスに乗ります。（We usually catch the bus at the next stop.）",
+        "少し休憩しましょう。（Let's take a short break.）",
+        "その科学番組はわくわくする内容でした。（The science show was exciting.）",
+        "駅の近くで美しい庭を見ました。（We saw a beautiful garden near the station.）",
+        "カフェは混んでいましたが、座席は快適でした。（The café was crowded, but the seats were comfortable.）",
+        "スープはおいしく、スタッフは親切でした。（The soup was delicious, and the staff were friendly.）",
+        "講義は退屈でしたが、実習はわくわくする内容でした。（The lecture was boring, but the practical activity was exciting.）",
+        "スタッフは親切で、図書館は静かでした。（The staff were friendly, and the library was quiet.）",
+        "この便利なガイドは高価ではありません。（This useful guide is not expensive.）",
+        "疲れているときは誰でも間違えることがあります。（Everyone can make a mistake when they are tired.）",
+        "この練習の後で休憩しましょう。（Let's take a break after this exercise.）",
+        "私は家で朝食を食べ、夕食の後に宿題をします。（I have breakfast at home and do my homework after dinner.）",
+        "道路に注意を払い、約束を守ってください。（Please pay attention to the road and keep your promise.）"
+      ],
+      mistakes:["誤：make homework。正：do homework（宿題をする）。","誤：do a break。正：take a break（休憩する）。"],
+      practices:[
+        {q:"自然な英語の表現を選びましょう。",options:["make homework（宿題を作る）","do homework（宿題をする）","take homework（宿題を取る）"],answer:1},
+        {q:"私たちは通常、午前8時にバスに ___。",options:["catch（乗る）","make（作る）","do（する）"],answer:0},
+        {q:"2時間勉強したので、少し休憩を ___。",options:["do（する）","make（作る）","take（取る）"],answer:2},
+        {q:"朝食を準備する自然な表現を選びましょう。",options:["make breakfast（朝食を作る）","catch breakfast","do breakfast"],answer:0},
+        {q:"exciting の意味として最も適切なものはどれですか？",options:["強い関心や熱意を引き起こす","人を眠くさせる","人が多く、空間が狭い"],answer:0},
+        {q:"「We saw a ___ garden.」に最も適切な形容詞はどれですか？",options:["beautiful（美しい）","crowded（混雑した）","delicious（おいしい）"],answer:0},
+        {q:"人が多く、空間に余裕がない場所を表す語はどれですか？",options:["quiet（静かな）","crowded（混雑した）","comfortable（快適な）"],answer:1},
+        {q:"とてもおいしい食べ物を表す語はどれですか？",options:["delicious（おいしい）","expensive（高価な）","exciting（わくわくする）"],answer:0},
+        {q:"興味を引かないものを表す語はどれですか？",options:["boring（退屈な）","exciting（わくわくする）","delicious（おいしい）"],answer:0},
+        {q:"「親切で親しみやすいスタッフ」を表す語はどれですか？",options:["friendly（親切な）","crowded（混雑した）","expensive（高価な）"],answer:0},
+        {q:"「目的に役立つ」という意味の語はどれですか？",options:["useful（役に立つ）","quiet（静かな）","boring（退屈な）"],answer:0},
+        {q:"「Please ___ attention to the road.」に入る語を選びましょう。",options:["pay（払う・向ける）","make（作る）","do（する）"],answer:0},
+        {q:"約束したことを実行する、という意味の表現はどれですか？",options:["keep a promise（約束を守る）","take a break（休憩する）","make a mistake（間違える）"],answer:0}
+      ]
+    }
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA = Object.freeze({
     ...current,
