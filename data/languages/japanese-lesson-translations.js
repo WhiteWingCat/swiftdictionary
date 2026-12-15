@@ -3641,3 +3641,127 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 13. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-countable-uncountable":{
+      topic:"名詞",
+      title:"可算名詞と不可算名詞を正しく使う",
+      summary:"名詞を数えられるかどうかに応じて、冠詞や数量を表す語を選びます。",
+      explanation:"可算名詞には単数形と複数形があります：one apple、two apples。単数可算名詞には a/an、複数可算名詞には many/few を使います。不可算名詞には通常複数形がなく、a/an も付けません：water、advice、information。不可算名詞には much/little を使い、some/any は可算・不可算の両方に使えます。不可算名詞を数える場合は a piece of advice、two bottles of water のような単位表現を使います。",
+      points:["単数可算名詞には a/an を使います。","複数可算名詞には many/few を使います。","不可算名詞には much/little を使います。"],
+      examples:["Use a unit phrase to count uncountable items.","Apples are countable; rice is uncountable.","She gave me a useful piece of advice."],
+      mistakes:["水を2本ください：two bottles of water。","誤：an information. 正：some information。"],
+      practices:[
+        {q:"このレッスンのポイントに合う表現を選びましょう。",options:["many books","much books","a books"],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "b-articles-a-an-the":{
+      topic:"限定詞",
+      title:"a・an・the を正確に選ぶ",
+      summary:"名詞が一般的なものか、特定のものか、初めて話題にするものかを冠詞で示します。",
+      explanation:"子音の音で始まる単数可算名詞の前には a、母音の音で始まる場合は an を使います：a university、an hour。聞き手が特定の人や物を識別できる場合や、文脈上唯一のものを指す場合は the を使います。複数名詞や不可算名詞を一般的に述べる場合は冠詞を付けません：Books are useful；water is essential。冠詞の選択はつづりだけでなく、音と意味に基づきます。",
+      points:["a/an は最初の文字ではなく最初の音で選びます。","特定できる名詞には the を使います。","複数名詞や不可算名詞を一般的に述べる場合は冠詞を使いません。"],
+      examples:["Remember fixed sound examples such as a university and an hour.","I saw a bird. The bird was blue.","She studies at a university."],
+      mistakes:["hour は母音の音で始まるため an hour と言います。","誤：an university. 正：a university。"],
+      practices:[
+        {q:"このレッスンのポイントに合う表現を選びましょう。",options:["an university","a university","the university (general)"],answer:1},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "b-past-continuous":{
+      topic:"動詞の時制",
+      title:"過去進行形で過去に進行中だった動作を表す",
+      summary:"過去のある時点で続いていた動作には was/were + -ing を使い、途中で起きた出来事には過去形を組み合わせます。",
+      explanation:"過去進行形は was/were + -ing で作ります。過去の特定の時点で進行中だった動作を表します：At nine, I was studying。進行中の動作を中断した完了済みの出来事には過去形を使います：I was studying when the lights went out。while は長く続く背景の動作を導入し、when は短い出来事を導入することがよくあります。二つの過去進行形を使い、同時に進んでいた動作を表すこともできます。",
+      points:["was/were + 動詞-ing で時制を作ります。","背景として続いていた動作には過去進行形を使います。","完了した中断の出来事には過去形を使います。"],
+      examples:["Use while and when according to the relationship between actions.","I was cooking when the phone rang.","They were walking at eight last night."],
+      mistakes:["読書をしている間、弟は絵を描いていました：While I was reading, my brother was drawing。","誤：I were sleeping. 正：I was sleeping。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["They was waiting.","They were waiting.","They waiting."],answer:1},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "b-possessives-pronouns":{
+      topic:"代名詞",
+      title:"所有形容詞と所有代名詞を使い分ける",
+      summary:"my、your、his、her、its、our、their と mine、yours、his、hers、ours、theirs の違いを理解します。",
+      explanation:"所有形容詞は名詞の前に置きます：my bag、their house。所有代名詞は名詞句を置き換え、単独で使います：The bag is mine；the house is theirs。所有代名詞の直後に名詞を置きません。its は所有を表し、it's は it is または it has の短縮形です。名詞の所有を示す場合は、the teacher's desk のようにアポストロフィ + s を使うことがよくあります。",
+      points:["所有形容詞は名詞の前に置きます。","所有代名詞は後ろに名詞を置かずに使います。","its は所有を表し、it's は短縮形です。"],
+      examples:["Use apostrophe-s for many singular noun possessors.","This is her notebook; that one is hers.","Their seats are near ours."],
+      mistakes:["その猫は自分の足を傷つけました：The cat hurt its paw。","誤：This book is my. 正：This book is mine。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["This pencil is my.","This pencil is mine.","This pencil is me."],answer:1},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "i-present-perfect-experience":{
+      topic:"動詞の時制",
+      title:"現在完了形でこれまでの経験を表す",
+      summary:"具体的な終了時点を示さず、現在につながる経験には have/has + 過去分詞を使います。",
+      explanation:"現在完了形は過去の経験を現在と結び付けます：I have visited Japan。人生経験について質問したり述べたりするとき、ever や never とよく使います。終了した時点を示す場合は過去形を使います：I visited Japan in 2022。been to は訪問を終えた経験を表すことが多く、gone to はその人がまだ出先にいることを意味する場合があります。時点が特定されているか、期間が現在につながっているかに応じて時制を選びましょう。",
+      points:["have/has + 過去分詞で現在完了形を作ります。","人生経験を尋ねる場合は ever、経験がないことを表す場合は never を使います。","終了した時点を示す場合は過去形を使います。"],
+      examples:["Distinguish been to from gone to in context.","Have you ever tried scuba diving?","She has never flown alone."],
+      mistakes:["私たちは昨年ランカウイを訪れました：We visited Langkawi last year。","誤：I have seen him yesterday. 正：I saw him yesterday。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["Have you ever eaten sushi?","Did you ever ate sushi?","Have you ever eat sushi?"],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "i-past-perfect":{
+      topic:"動詞の時制",
+      title:"過去完了形で二つの過去の出来事の先後を示す",
+      summary:"過去の二つの出来事のうち、先に起きた出来事には had + 過去分詞を使います。",
+      explanation:"過去完了形は had + 過去分詞で作ります。過去の基準時点より前に起きた出来事を示します：The train had left before we reached the station。後に起きた出来事には通常、過去形を使います。順序が重要な場合や、それだけでは明らかでない場合に過去完了形を使い、過去の物語のすべての出来事に自動的に使う必要はありません。already、by the time、before などの時間表現が関係を示す手がかりになります。",
+      points:["had + 過去分詞で形を作ります。","先に起きた過去の出来事に過去完了形を使います。","後の基準となる出来事には過去形を使います。"],
+      examples:["Use it when the sequence needs clarification.","By noon, they had finished the report.","I had locked the door before I left."],
+      mistakes:["彼女はその旅行まで雪を見たことがありませんでした：She had never seen snow until that trip。","誤：The bus had leave. 正：The bus had left。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["They had finished before we arrived.","They have finish before we arrived.","They had finish before we arrived."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    },
+    "i-conditionals-zero-first":{
+      topic:"条件文",
+      title:"ゼロ条件文と第一条件文を使い分ける",
+      summary:"一般的な真実にはゼロ条件文、現実的な未来の可能性には第一条件文を使います。",
+      explanation:"ゼロ条件文は、事実や規則的な結果を表すため、if + 現在形を両方の節で使います：If water reaches 100°C, it boils。第一条件文は、現実的な未来の可能性を表すため、if 節に現在形、主節に will + 動詞の原形を使います：If it rains, we will stay inside。通常、if 節の中に will を直接置きません。if 節は文頭にも文末にも置けます。文頭に置く場合はコンマを使います。",
+      points:["一般的な真実には両方の節で現在形を使います。","現実的な未来の結果には主節で will + 動詞の原形を使います。","標準的な第一条件文では if 節に will を通常使いません。"],
+      examples:["Use a comma when the if-clause comes first.","If you heat ice, it melts.","If we leave now, we will arrive on time."],
+      mistakes:["十分な光があれば植物は育ちます：Plants grow if they receive enough light。","誤：If it will rain, we will cancel. 正：If it rains, we will cancel。"],
+      practices:[
+        {q:"このレッスンのポイントに合う文を選びましょう。",options:["If she studies, she will improve.","If she will study, she improves.","If she studied, she will improve."],answer:0},
+        {q:"レッスンの規則に最もよく従っている説明を選びましょう。",options:["このレッスンで説明した形とパターンを使う。","文法的な文脈を無視する。","つづりだけで形を選ぶ。"],answer:0},
+        {q:"最初に何を確認すべきですか？",options:["意味と文法上の役割。","文の長さだけ。","最初の文字だけ。"],answer:0},
+        {q:"最も信頼できる方法を選びましょう。",options:["パターンを適用し、節全体を確認する。","文脈を確認せず形を写す。","補足語を削除する。"],answer:0},
+        {q:"このレッスンのパターンが重要なのはなぜですか？",options:["意味と文法がより明確になるから。","すべての文が長くなるから。","文脈が不要になるから。"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
