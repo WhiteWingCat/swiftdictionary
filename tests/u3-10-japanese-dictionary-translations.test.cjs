@@ -147,3 +147,17 @@ test("Japanese Dictionary third tranche covers ten more words per source course"
     assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes the complete tranche");
   }
 });
+
+
+test("Japanese Chinese Dictionary detail view translates structure and related words",()=>{
+  const window=loadDictionaryOverlay();
+  const entry=window.SWIFT_CHINESE_BASE_DICTIONARY.find(item=>item.word==="一");
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
+  assert.ok(entry.breakdownJa);
+  assert.ok(entry.relatedJa);
+  const html=fs.readFileSync(path.resolve(__dirname,"../index.html"),"utf8");
+  assert.match(html,/item\.breakdownJa/);
+  assert.match(html,/item\.relatedJa/);
+  assert.match(html,/ピンイン/);
+  assert.match(html,/関連語/);
+});
