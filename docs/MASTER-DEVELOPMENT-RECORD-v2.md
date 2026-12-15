@@ -405,3 +405,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - U3.10 Actions run 49447890108 reported two source-sense parity failures: Malay `bahasa` and `boleh` each had two source senses but only one Japanese translation. Both entries were corrected against the actual source definitions/examples.
 - Correction commit: 6a8ac0d6f84a67bb58a3bba31d8e59d163377c8d. Exact-head U3.10 Actions run 49448088419 is in progress; no latest-head pass is claimed until it completes.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twelfth-implementation-checkpoint--source-sense-parity-correction-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — full Malay Discovery coverage verified (2026-12-15)
+
+- Corrected the prior estimate: the Japanese Malay Dictionary pack already covers all 93 approved Malay Daily Discovery source words. The five hyphenated slugs map to source headwords containing spaces; runtime Discovery uses the actual source headword for lookup.
+- Removed a temporary duplicate override block that would have replaced existing multi-sense records. Expanded the regression to resolve all 93 source slugs against the real Malay Dictionary and verify Japanese headwords, exact sense counts, definitions and examples.
+- Targeted in-memory audit: 93/93 source matches and Japanese records, zero missing and zero sense-count mismatches. Latest exact-head U3.10 Actions run 49448404165 is in progress on application commit 4fff3eec43c7304d925f555d6ef04205656802df.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirteenth-implementation-checkpoint--full-malay-discovery-coverage-verified-2026-12-15).
