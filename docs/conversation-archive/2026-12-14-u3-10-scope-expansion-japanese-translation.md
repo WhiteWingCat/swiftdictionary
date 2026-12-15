@@ -667,3 +667,20 @@ No schema or data writes were made. The additive migration sequence must install
 - PR #58 remains open and draft at feature branch head e668019e65d045a1c9c091bffb20fc854b264c14. Its description was corrected to reflect 72/72 Chinese Lessons, complete current Daily Learning coverage, and the verified Dictionary translation-only scope.
 - No Production/Staging database writes, migrations, Japanese target activation, staging preview, merge or deployment occurred. Human linguistic review remains post-release follow-up, not a development blocker.
 
+
+## Fiftieth implementation checkpoint — private Quiz, EducationTile and Flashcards Japanese integration (2026-12-15)
+
+- Reaffirmed the scope: Japanese is a translation language for the **existing English, Simplified Chinese and Malaysian Standard Malay courses**. No original-course vocabulary expansion and no Japanese learning-course launch.
+- Implemented additive private Japanese translation overlays for Quiz and EducationTile, keyed by canonical question ID/revision and stable option IDs. Overlay rows carry translation_method='ai_generated', automated-QA status and QA version; this does not represent human review.
+- Integrated Japanese into the three existing private Quiz start/availability paths. English uses its existing en-zh source pool while excluding non-English answer-language questions; Chinese and Malay use their existing source-bank pairs. Question answer languages and answer-key storage remain canonical/private.
+- Integrated Japanese into EducationTile question selection, readiness counts and active-game payloads. Source question identity, Q/T/L/B type, option IDs and answer mechanisms are unchanged.
+- Added translation-revision snapshots to Quiz session questions and EducationTile active tiles. Existing sessions can continue displaying the exact translation revision they started with even after that overlay revision is retired; new sessions select the current approved revision.
+- Extended Flashcards translation target constraints and game-session snapshots for Japanese. Japanese custom cards require Japanese translation text; the start RPC checks that the target language is active. Learning-language restrictions remain en/zh/ms.
+- Prepared **13 additive migration files** on the feature branch. They are draft migration files only and have not been applied to Production or Staging.
+- Added first two Quiz content batches: **48 Japanese question overlays** total — English 18, Chinese 18, Malay 12. The source question answer languages remain unchanged; overlays do not contain correct-option IDs, accepted answers or other answer keys. This is an initial seed and does not yet meet the full Quiz availability thresholds.
+- Added four EducationTile content batches: **144 Japanese question overlays** total — 48 per course. Each course has 12 overlays per Q/T/L/B type (four per type at each difficulty). The current readiness threshold is 30 per type, so each course has reached 40% of the per-type threshold and needs further batches before Japanese EducationTile is ready. The approved self-language source catalogue contains 240 records per course; current overlay coverage is 48/240 per course.
+- Source-content screening caught several malformed approved prompts. Those source records were not translated; valid alternatives were selected from the approved catalogue. This is automated/AI-assisted content screening, not a human-review gate.
+- Exact-head U3.10 language-foundation regression run **49472054532** passed **240/240 tests, 0 failed, 0 skipped** on feature branch head bd31cbd611f0908c926a40f2a8cfdd3a0607d085.
+- PR #58 remains open and draft. Its description now reports the current Quiz and EducationTile seed coverage and the remaining availability thresholds.
+- No Production/Staging database writes or migrations, Japanese target activation, staging preview, merge or deployment occurred. Human linguistic review remains post-release follow-up, not a development blocker.
+
