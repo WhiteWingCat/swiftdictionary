@@ -526,3 +526,10 @@ No schema or data writes were made. The additive migration sequence must install
 - The first batch-04 run found untranslated malformed source distractors. These are now shown as quoted malformed Malay with Japanese explanations, preserving the source's pedagogical distinction without leaving raw untranslated distractors.
 - Exact-head run **49455374758** passed **151/151 tests**, 0 failed, 0 skipped, on application commit `ba24b4d576c1ffd9a01340abec256eeededb2177`.
 - No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+### Regression result — Malay permanent Lessons 36/72
+
+- Exact-head run **49455374758** passed **151/151 tests**, 0 failed, 0 skipped, on application commit `ba24b4d576c1ffd9a01340abec256eeededb2177`.
+- This validates the nine expansion-04 Japanese lesson records and the prior foundation/expansion-02/03 content.
+- Added the next nine Japanese Malay Lessons from expansion batch 05 (home/household, school/learning, feelings/opinions, conditionals, quantifiers/classifiers, cause/effect, data/statistics, formal correspondence and ethical/inclusive language). Commits: `c955471ad01b81867fd2c5f6bac97a132054af5e` and `11178dee8ef1e61bec3c45e6817e5b4b28b09cad`; exact-head run **49455597732** is queued.
