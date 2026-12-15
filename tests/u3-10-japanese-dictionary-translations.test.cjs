@@ -407,7 +407,7 @@ test("Japanese Dictionary expansion adds ten more Malaysian Standard Malay headw
       const translated=record.senses[index];
       assert.ok(translated.definition,"ms:"+word+" sense "+index+" has Japanese definition");
       assert.ok(translated.examples?.length,"ms:"+word+" sense "+index+" has Japanese examples");
-      assert.equal(sense.examples?.length,translated.examples.length,"ms:"+word+" sense "+index+" preserves example count");
+      assert.equal(sense.examples?.length,translated.examples.length,"ms:"+word+" sense "+index+" preserves example count; source="+JSON.stringify(sense.examples)+" translated="+JSON.stringify(translated.examples));
       assert.match(sense.definitionJa,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" sense "+index+" overlays Japanese definition");
       translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" sense "+index+" example is Japanese"));
     });
