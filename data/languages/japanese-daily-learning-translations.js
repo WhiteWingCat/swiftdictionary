@@ -315,3 +315,56 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* Adaptive Revision support for common English-course review topics. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const en=current.en||{};
+  const revision={
+    "verb-tenses":{
+      title:"時制を時間表現に合わせる",
+      examples:["大学一年生のときからメイを知っています。","雨が降り始めたとき、私たちは家に向かって歩いていました。"],
+      questions:[
+        {q:"完了した過去の時点を示さずに、経験を表している文はどれですか？",explanation:"現在完了形は、特定の終了した過去の時点を示さずに経験を表すことができます。",options:["2022年にソウルを訪れた","ソウルを二度訪れたことがある","昨年ソウルを訪れる（文法誤り）"]},
+        {q:"電話が鳴ったとき、私は夕食を_____していました。",explanation:"過去進行形は、短い出来事が起きた時点ですでに進行中だった動作を表します。",options:["準備していた","準備する","準備している"]}
+      ]
+    },
+    "sentence-basics":{
+      title:"分かりやすい文を組み立てる",
+      examples:["新しいデザイナーはチームに自分のアイデアを発表しました。","近所の人たちは私たちをお祝いの集まりに招待しました。"],
+      questions:[
+        {q:"「The little boy opened the heavy door.」で、目的語に当たる語句はどれですか？",explanation:"the heavy door は opened という動作の対象なので、目的語です。",options:["その小さな男の子","開けた","その重いドア"]},
+        {q:"主語が動詞の前に置かれている、分かりやすい文を選びましょう。",explanation:"標準的な平叙文では、通常、主語を動詞の前に置きます。",options:["昼食の後、報告書が完成した。","助手は昼食の後に報告書を確認した。","昼食の後、確認した助手。"]}
+      ]
+    },
+    "nouns-and-articles":{
+      title:"名詞を明確に指し示す",
+      examples:["ある訪問者が入口のそばに傘を置いていきました。","その傘は後で持ち主に返されました。"],
+      questions:[
+        {q:"初めて言及する場合、自然な表現を選びましょう：We adopted _____ European rescue dog.",explanation:"European は /j/ という子音の音で始まるため、a を使います。",options:["a（子音の音の前）","an（母音の音の前）","the（特定のもの）"]},
+        {q:"話し手と聞き手の両方が特定できる物を指す文はどれですか？",explanation:"the は、聞き手が状況から特定できる物を指します。",options:["青いフォルダーを一つ取ってください。","あなたのそばにある青いフォルダーを取ってください。","青いフォルダー取ってください（冠詞なし）。"]}
+      ]
+    },
+    "nouns-and-quantity":{
+      title:"数量と個数を正しく表す",
+      examples:["スタジオにはいくつかの機材があります。","各書類を確認する時間は十分にあります。"],
+      questions:[
+        {q:"標準的で自然な表現を選びましょう。",explanation:"advice は不可算名詞です。個々の助言を数える場合は a piece of advice を使います。",options:["三つの advice（誤り）","三つの助言（pieces of advice）","三 advice（誤り）"]},
+        {q:"今年は昨年より_____応募者がいました。",explanation:"applicants は可算名詞の複数形なので、fewer を使います。",options:["less（不可算名詞向け）","fewer（可算名詞向け）","little（量が少ない）"]}
+      ]
+    },
+    collocations:{
+      title:"自然な語の組み合わせを覚える",
+      examples:["突然の発表はまったく予想外でした。","彼女はその提案を支持する強い論拠を示しました。"],
+      questions:[
+        {q:"「_____ evidence」に自然に入る形容詞はどれですか？",explanation:"strong evidence は、証拠が有力であることを表す一般的な組み合わせです。",options:["有力な","強力な","重い"]},
+        {q:"自然な語の組み合わせを選びましょう。",explanation:"make progress は、進歩することを表す定着した表現です。",options:["進歩をする（do progress）","進歩を遂げる（make progress）","進歩を取る（take progress）"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    en:Object.freeze({...en,revision:Object.freeze(revision)})
+  });
+})();
