@@ -298,3 +298,14 @@ No schema or data writes were made. The additive migration sequence must install
 - Inspected the actual Malaysian Standard Malay source records and corrected both Japanese entries to preserve both senses, including separate definitions and examples for language/style and ability/permission respectively.
 - Correction commit: `6a8ac0d6f84a67bb58a3bba31d8e59d163377c8d`. A new exact-head U3.10 Actions run **49448088419** is in progress on that commit. Do not treat the earlier failed run as a pass; await this rerun.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Thirteenth implementation checkpoint — full Malay Discovery coverage verified (2026-12-15)
+
+- A later source-to-pack audit found that the earlier progress estimate of 29/93 Malay Discovery words was stale and incomplete. The complete Japanese Dictionary pack already contains Japanese records for all **93/93** approved Malay Daily Discovery source words.
+- The five hyphenated catalogue slugs (`terima-kasih`, `pasar-raya`, `balai-polis`, `pejabat-pos`, `lapangan-terbang`) map to actual dictionary headwords with spaces; the runtime builds Discovery items from the source headword, so the exact Japanese lookup key is available.
+- The temporary additional Malay Dictionary block created in the previous checkpoint duplicated existing records and overrode richer multi-sense translations. It has been removed. The earlier claims that this block increased coverage from 29 to 39 are withdrawn; the existing pack's actual coverage is 93/93.
+- Expanded `tests/u3-10-japanese-daily-learning.test.cjs` to load the real 650-entry Malay Dictionary, resolve every approved Discovery slug using the runtime's slug normalization, and assert Japanese headword presence, exact source-sense parity, Japanese definitions and examples for all 93 records.
+- Targeted in-memory audit result: **93 approved slugs, 93 source matches, 93 Japanese translation records, zero missing, zero sense-count mismatches**. Updated test and dictionary files pass syntax compilation.
+- Latest exact-head U3.10 Actions run **49448404165** is in progress on application commit `4fff3eec43c7304d925f555d6ef04205656802df`; await completion before claiming the new full-catalogue test passed in CI.
+- No Supabase writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
