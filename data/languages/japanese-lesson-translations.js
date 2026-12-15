@@ -876,6 +876,6 @@
       ]
     }
   });
-  current.zh=Object.freeze(zh);
-  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze(current);
+  const updated={...current,zh:Object.freeze(zh)};
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze(updated);
 })();
