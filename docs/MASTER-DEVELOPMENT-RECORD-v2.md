@@ -467,3 +467,10 @@ Users submit their own sentence; the system translates it into the selected lear
 - Exact-head U3.10 Actions run 49449622647 passed **138/138 tests**, 0 failed, 0 skipped, on application commit 97f4018a1aee44a74feadb1a8956445a2b7481e9.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twentieth-implementation-checkpoint--chinese-daily-discovery-completed-2026-12-15).
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment.
+
+
+### U3.10 Japanese translation checkpoint — English Daily Discovery 60 records (2026-12-15)
+
+- Added ten Japanese English Daily Discovery entries, increasing direct English Discovery coverage to 60 records.
+- Syntax and targeted content checks passed. Exact-head U3.10 Actions run 49449855527 is queued on application commit 28627732988c7388074ba87a2db7bee9e3d05c0b; await completion before claiming full regression for this checkpoint.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-first-implementation-checkpoint--english-daily-discovery-expanded-to-60-2026-12-15).
