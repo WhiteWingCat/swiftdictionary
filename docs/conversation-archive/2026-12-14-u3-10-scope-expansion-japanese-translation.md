@@ -508,3 +508,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Added source-linked tests for Japanese script, source field/item counts, all three practice prompts, option counts, original answer indexes and frozen map integrity.
 - Exact-head run **49454865279** passed **149/149 tests**, 0 failed, 0 skipped, on application commit `94dca91897dd330a2abb2cb9ffc29c40802bac16`.
 - Also added Japanese translations for all nine lessons in expansion batch 03 (family, directions, shopping, comparison, intensifiers, compound sentences, sentence variation, paraphrasing and critical reading). That tranche is in commits `ea9f21fa90dfc68a397ac6d9826cf1bf19b0b9f3` and `84f94180f7d5777517c1957d54d4e3387e05d5d8`; exact-head run **49454988454** is pending. Do not count expansion 03 as verified until it passes.
+
+
+## Thirty-fifth implementation checkpoint — Malay permanent Lessons 27/72 verified (2026-12-15)
+
+- Added Japanese translations for all nine lessons in `data/malay-lessons-expansion-03.js`: family, places/directions, shopping/prices, comparison, intensifiers, compound sentences, sentence variation, paraphrasing and critical reading.
+- Malay permanent Lesson Japanese coverage is now **27/72**: nine foundation records plus expansion batches 02 and 03.
+- The source-linked regression checks all lesson fields, Japanese script, field counts, practice counts, option counts and original answer indexes.
+- Exact-head run **49455119198** passed **150/150 tests**, 0 failed, 0 skipped, on application commit `a569d12a5dfdb41e95de8769b0271c7fefef2aa6`.
+- Added the next nine Japanese Malay Lessons from expansion batch 04 (weather/clothing, transport/travel, health/appointments, reported speech, modality/obligation, relative clauses, register/audience, editing and proposal writing). Commits: `34f38097410661ecf26ee25fd6eabe82a8411cda` and `65728d397d29896daa960d3ed304a47b3c916d33`. Exact-head run **49455267006** is queued; batch 04 is not yet counted as verified.
