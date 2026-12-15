@@ -16,7 +16,7 @@ insert into private.educationtile_question_translation_overlays(
 ('et-en-en-native-zh-l-01',1,'ja',1,'英単語を完成させてください：c＿t（「ニャー」と鳴く小さな動物）。',null,'完成した単語は「cat」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-zh-l-11',1,'ja',1,'英単語を完成させてください：ca＿e＿ul（間違いを避けるために注意を払う）。',null,'完成した単語は「careful」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-ms-q-a-001',1,'ja',1,'「何かの深刻さを和らげる」という意味に最も正確に当てはまる語はどれですか。',null,'「mitigate」は、何かの深刻さや有害性を軽減するという意味です。','[{"id":"a","text":"強める"},{"id":"b","text":"軽減する"},{"id":"c","text":"長引かせる"},{"id":"d","text":"推測する"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-en-en-native-ms-q-b-001',1,'ja',1,'正しい語を選んでください：私は毎朝7時に朝食をとります。',null,'自然な語の組み合わせは「have breakfast」です。','[{"id":"a","text":"する"},{"id":"b","text":"食べる"},{"id":"c","text":"作る"},{"id":"d","text":"とる"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-en-en-native-ms-q-b-001',1,'ja',1,'正しい語を選んでください：私は毎朝7時に朝食を{{blank}}。',null,'自然な語の組み合わせは「have breakfast」です。','[{"id":"a","text":"する"},{"id":"b","text":"食べる"},{"id":"c","text":"作る"},{"id":"d","text":"とる"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-ms-q-i-001',1,'ja',1,'主語と動詞の一致が正しい英文を選んでください。',null,'「each」のような単数扱いの主語には、単数形の動詞を使います。','[{"id":"a","text":"「Each of the players are ready.」（選手一人ひとりの準備ができている。）"},{"id":"b","text":"「Each of the players is ready.」（選手一人ひとりの準備ができている。）"},{"id":"c","text":"「Each players is ready.」（各選手の準備ができている。）"},{"id":"d","text":"「Each of players are ready.」（選手たちの準備ができている。）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-zh-t-21',1,'ja',1,'フォーマルな英語では、「between you and I」は標準的な目的格の形です。正しいですか、それとも間違いですか。',null,'前置詞の後には目的格の代名詞を使います。正しい形は「between you and me」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-zh-t-01',1,'ja',1,'標準的な英語の文には、通常、主語と定形動詞が必要です。正しいですか、それとも間違いですか。',null,'標準的な独立節には、通常、主語と定形動詞が含まれます。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -38,7 +38,7 @@ insert into private.educationtile_question_translation_overlays(
 
 -- Malaysian Standard Malay course (ms-ms canonical source pair)
 ('et-exp-ms-ms-b-advanced-01',1,'ja',1,'文を完成させてください：その指示は{{blank}}です。',null,'空欄に入る語は「kabur」（曖昧な）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-exp-ms-ms-b-beginner-01',1,'ja',1,'文を完成させてください：彼女は昼食にりんごを一つ持ってきました。',null,'空欄に入る語は「epal」（りんご）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-exp-ms-ms-b-beginner-01',1,'ja',1,'文を完成させてください：彼女は昼食に{{blank}}を一つ持ってきました。',null,'空欄に入る語は「epal」（りんご）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-b-intermediate-01',1,'ja',1,'文を完成させてください：毎日の練習はあなたの発音を{{blank}}できます。',null,'空欄に入る語は「meningkatkan」（向上させる）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-advanced-01',1,'ja',1,'単語を完成させてください：ka＿ur（複数の解釈や意味を持つ）。',null,'完成した単語は「kabur」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-beginner-01',1,'ja',1,'単語を完成させてください：ep＿l（果肉がシャキッとした丸い果物）。',null,'完成した単語は「epal」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
