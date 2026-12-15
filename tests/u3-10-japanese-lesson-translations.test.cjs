@@ -661,3 +661,33 @@ test("Japanese translations complete all 72 Simplified Chinese permanent Lessons
   }
   assert.equal(Object.keys(translated).filter(id=>sourceIds.includes(id)).length,72,"all Chinese source lessons are covered");
 });
+
+
+test("Japanese English Lesson batch 07 covers five U3.6 source lessons without changing English learning targets",()=>{
+  const window=loadLessonSources();
+  const sourceText=read("data/english-lessons-u3-6-tranche-06.js");
+  const rowsStart=sourceText.indexOf("const rows=");
+  const arrayStart=sourceText.indexOf("[",rowsStart);
+  const arrayEnd=sourceText.indexOf("];",arrayStart);
+  assert.ok(rowsStart>=0&&arrayStart>rowsStart&&arrayEnd>arrayStart,"English Lesson tranche 06 source catalogue is readable");
+  const source=JSON.parse(sourceText.slice(arrayStart,arrayEnd+1));
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
+  const ids=["b-demonstratives","b-possessive-determiners-pronouns","i-indirect-questions","i-narrative-past-perfect","i-adjective-preposition-patterns"];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id);
+    const target=translated[id];
+    assert.ok(original,id+" source lesson exists");
+    assert.ok(target,id+" Japanese translation exists");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+    for(const field of ["topic","title","summary","explanation"])
+      assert.match(String(target[field]),/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+    assert.deepEqual(target.examples,original.examples,id+" preserves English learning examples");
+    target.practices.forEach((practice,index)=>{
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
+      assert.deepEqual(practice.options,original.practices[index].options,id+" preserves English target options "+index);
+      assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
+    });
+  }
+});
