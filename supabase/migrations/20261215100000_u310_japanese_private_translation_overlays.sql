@@ -289,8 +289,6 @@ revoke all on function private.validate_japanese_educationtile_translation_overl
 revoke all on function private.reject_japanese_translation_overlay_delete() from public,anon,authenticated;
 revoke all on function private.get_japanese_quiz_translation(text,integer) from public,anon,authenticated;
 revoke all on function private.get_japanese_educationtile_translation(text,integer) from public,anon,authenticated;
-grant execute on function private.get_japanese_quiz_translation(text,integer) to authenticated;
-grant execute on function private.get_japanese_educationtile_translation(text,integer) to authenticated;
 
 comment on table private.quiz_question_translation_overlays is
   'U3.10 target-language copy only. Never stores answer keys, answer-language codes or learning-language content.';
