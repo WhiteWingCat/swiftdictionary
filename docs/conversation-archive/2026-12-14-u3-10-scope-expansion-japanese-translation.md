@@ -91,3 +91,10 @@ The cumulative application branch has progressed beyond the initial foundation:
 - Subsequent UI, Dictionary and Lesson implementation/test commits advanced the branch to bf90d17c93feb1419037a7a89b6d671ae55cdef3. No exact-head CI result is currently verified for that later head. Do not describe these later additions as passing until a run on the current head completes.
 - No Staging or Production database writes, migrations, language activation, merge, preview or deployment occurred.
 - Quiz and EducationTile question-bank translation content and their private server-side migration/rollback design remain outstanding. Daily Learning currently has Japanese field-selection support but still needs actual per-course translated content. Full Dictionary, Lessons and interface coverage remain incomplete.
+
+
+### Follow-up regression correction — 2026-12-15
+
+- Exact-head workflow run 49439402797 on application head `bf90d17c93feb1419037a7a89b6d671ae55cdef3` failed during JavaScript syntax checking before tests ran. The cause was a missing comma between two English Dictionary translation records in `data/languages/japanese-dictionary-translations.js`, introduced while adding the expanded tranche.
+- Corrected the object separator in commit `f3ddc1bfa0c0d7f3f0b3966cc2bb8cf690ab1193`. Read-back confirms the separator is now present. A workflow run against this corrected head has not yet been observed; syntax and test success must remain unclaimed until verified.
+- No further data or production changes were made.
