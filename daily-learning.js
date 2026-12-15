@@ -419,7 +419,19 @@
     for(const category of ["topics","applications","discovery"]){
       for(const item of Array.isArray(content[category])?content[category]:[]){
         const record=records[item?.id];
-        if(!record)continue;
+        if(!record){
+          if(language==="ms"&&category==="discovery"&&item?.word){
+            const dictionaryRecord=window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.[item.word];
+            if(dictionaryRecord){
+              const firstSense=dictionaryRecord.senses?.[0];
+              item.titleJa=dictionaryRecord.headword||item.word;
+              if(firstSense?.definition)item.definitionJa=firstSense.definition;
+              if(Array.isArray(firstSense?.examples))item.examplesJa=[...firstSense.examples];
+              if(dictionaryRecord.part)item.partJa=dictionaryRecord.part;
+            }
+          }
+          continue;
+        }
         if(record.title)item.titleJa=record.title;
         if(record.body)item.bodyJa=record.body;
         if(record.definition)item.definitionJa=record.definition;
