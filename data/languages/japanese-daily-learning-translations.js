@@ -975,3 +975,105 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Malay Daily Learning tranche 04: ten beginner topics and ten applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const ms={
+    "ms-topic-ms-keluarga-04":{
+      title:"家族の関係",
+      body:"母、父、兄、弟、妹などの家族の呼び方を覚えましょう。相手との親族関係に合った呼び方を選びます。",
+      example:"私の母は病院で働いています。"
+    },
+    "ms-topic-ms-bilik-04":{
+      title:"家の中の部屋と空間",
+      body:"家の中の空間にはそれぞれ異なる役割があります。例えば、台所は食事を準備する場所、寝室は休む場所です。",
+      example:"私たちはダイニングエリアで夕食を食べます。"
+    },
+    "ms-topic-ms-makanan-04":{
+      title:"食べ物と食事の時間",
+      body:"sarapan、makan tengah hari、makan malam は、それぞれ朝食、昼食、夕食を表します。状況に合う食べ物や表現を選びましょう。",
+      example:"私たちは学校へ行く前に朝食を食べます。"
+    },
+    "ms-topic-ms-arah-04":{
+      title:"基本的な方向と位置",
+      body:"kiri、kanan、hadapan、belakang を使って位置を説明したり、簡単な道順を伝えたりできます。",
+      example:"事務所は入口の右側にあります。"
+    },
+    "ms-topic-ms-haiwan-04":{
+      title:"ペットとその世話",
+      body:"ペットには食べ物、水、清潔な場所、そして注意深い世話が必要です。適切な動詞を使って世話の仕方を説明しましょう。",
+      example:"私たちは一日に二回、猫に餌を与えます。"
+    },
+    "ms-topic-ms-cuaca-04":{
+      title:"天気と空の様子",
+      body:"晴れ、曇り、雨、風などの語を使って天気を説明できます。観察した状況に合う語を選びましょう。",
+      example:"雨が降る前、空は曇っています。"
+    },
+    "ms-topic-ms-pakaian-04":{
+      title:"活動に合わせた服装",
+      body:"服装は天気、場所、活動に合わせて選びます。適切な名詞と動詞を使って服装を説明しましょう。",
+      example:"彼女はジョギングをするとき、運動靴を履きます。"
+    },
+    "ms-topic-ms-sekolah-04":{
+      title:"学校の道具とその用途",
+      body:"学校で使う道具とその用途を覚えましょう。書く、消す、測る、切るなどの動詞を使って説明できます。",
+      example:"生徒は定規を使って線を測ります。"
+    },
+    "ms-topic-ms-kesihatan-04":{
+      title:"個人の衛生習慣",
+      body:"個人の衛生には、手洗い、歯磨き、入浴などが含まれます。明確な順序を示して日課を説明しましょう。",
+      example:"食事の前に石けんで手を洗いましょう。"
+    },
+    "ms-topic-ms-pasar-04":{
+      title:"店で買い物をする",
+      body:"買い物では、値段を尋ねたり、商品を頼んだり、数量を伝えたりする丁寧な表現を使いましょう。",
+      example:"このりんごは一キログラムいくらですか？"
+    },
+    "ms-application-ms-keluarga-04":{
+      title:"家族の関係を確認する",
+      questions:[{q:"父親の母親を何と呼びますか？",explanation:"nenek は祖母を意味します。",options:["nenek（祖母）","cucu（孫）","bapa saudara（叔父）","sepupu（いとこ）"],answer:0}]
+    },
+    "ms-application-ms-bilik-04":{
+      title:"家の中の部屋を選ぶ",
+      questions:[{q:"通常、どこで食べ物を準備しますか？",explanation:"dapur は台所・キッチンを意味します。",options:["bilik tidur（寝室）","dapur（台所）","garaj（車庫）","serambi（ベランダ）"],answer:1}]
+    },
+    "ms-application-ms-makanan-04":{
+      title:"食事の時間を表す語を選ぶ",
+      questions:[{q:"昼ごろに食べる食事は何と呼びますか？",explanation:"makan tengah hari は昼食を意味します。",options:["sarapan（朝食）","minum petang（午後のお茶）","makan malam（夕食）","makan tengah hari（昼食）"],answer:2}]
+    },
+    "ms-application-ms-arah-04":{
+      title:"基本的な方向を確認する",
+      questions:[{q:"前を向いているとき、左の反対方向はどれですか？",explanation:"kanan は右を意味します。",options:["belakang（後ろ）","atas（上）","kanan（右）","bawah（下）"],answer:3}]
+    },
+    "ms-application-ms-haiwan-04":{
+      title:"ペットの世話に使う動詞",
+      questions:[{q:"動物に食べ物を与えることを表す動詞はどれですか？",explanation:"memberi makan は餌を与えることを意味します。",options:["memberi makan（餌を与える）","menyiram（水をやる）","menjahit（縫う）","mengukur（測る）"],answer:0}]
+    },
+    "ms-application-ms-cuaca-04":{
+      title:"天気を表す語を選ぶ",
+      questions:[{q:"空が多くの雲に覆われている状態を表す語はどれですか？",explanation:"mendung は曇りを意味します。",options:["cerah（晴れ）","mendung（曇り）","kering（乾燥）","panas（暑い）"],answer:1}]
+    },
+    "ms-application-ms-pakaian-04":{
+      title:"天気に合う服装を選ぶ",
+      questions:[{q:"雨の日に着るのに適した物はどれですか？",explanation:"baju hujan はレインコートを意味します。",options:["cermin mata hitam（サングラス）","selipar rumah（室内履き）","baju tidur（寝間着）","baju hujan（レインコート）"],answer:2}]
+    },
+    "ms-application-ms-sekolah-04":{
+      title:"学校の道具の用途を選ぶ",
+      questions:[{q:"鉛筆で書いた文字を消す道具はどれですか？",explanation:"pemadam は消しゴムを意味します。",options:["pen（ペン）","pembaris（定規）","pemadam（消しゴム）","gunting（はさみ）"],answer:3}]
+    },
+    "ms-application-ms-kesihatan-04":{
+      title:"衛生に使う物を選ぶ",
+      questions:[{q:"手を効果的に洗うために使う物はどれですか？",explanation:"sabun は石けんを意味します。",options:["sabun（石けん）","dakwat（インク）","gam（のり）","cat（塗料）"],answer:0}]
+    },
+    "ms-application-ms-pasar-04":{
+      title:"買い物で値段を尋ねる",
+      questions:[{q:"値段を尋ねるのに最も適した表現はどれですか？",explanation:"Berapakah harganya? は「いくらですか？」という丁寧な質問です。",options:["Di manakah tandas?（トイレはどこですか？）","Berapakah harganya?（いくらですか？）","Siapakah namanya?（名前は何ですか？）","Pukul berapakah sekarang?（今何時ですか？）"],answer:1}]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
