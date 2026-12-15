@@ -98,3 +98,15 @@ The cumulative application branch has progressed beyond the initial foundation:
 - Exact-head workflow run 49439402797 on application head `bf90d17c93feb1419037a7a89b6d671ae55cdef3` failed during JavaScript syntax checking before tests ran. The cause was a missing comma between two English Dictionary translation records in `data/languages/japanese-dictionary-translations.js`, introduced while adding the expanded tranche.
 - Corrected the object separator in commit `f3ddc1bfa0c0d7f3f0b3966cc2bb8cf690ab1193`. Read-back confirms the separator is now present. A workflow run against this corrected head has not yet been observed; syntax and test success must remain unclaimed until verified.
 - No further data or production changes were made.
+
+
+## Third implementation checkpoint — Japanese Daily Learning tranche (2026-12-15)
+
+- Added `data/languages/japanese-daily-learning-translations.js` with initial Japanese support content for all three existing learning courses. Current first tranche covers English: three Daily Topics, one Daily Application (two questions), and one Daily Discovery item; Simplified Chinese: two Daily Topics and one Daily Application (two questions); Malaysian Standard Malay: two Daily Topics, one Daily Application (one question), and one Daily Discovery item.
+- Added explicit `en|ja`, `zh|ja`, and `ms|ja` Daily Learning asset routing. The runtime applies the translation records by stable content ID, adding Japanese title/body/example fields and Japanese question prompts, option support text and explanations without changing the source questions or answer indexes. Dictionary-derived/curated Daily Discovery pools receive the same overlay path.
+- Daily Learning still has extensive untranslated records, including the full Chinese and Malay Discovery pools, many English topics/applications/discovery entries and adaptive Revision content. This is a starting tranche, not a completeness claim.
+
+### Verified regression
+
+- GitHub Actions run **49440481352** completed successfully on application head `d8cffe116350d851ecdb8e356afbd528e58ef755`: **101 tests passed, 0 failed, 0 skipped**. This includes the expanded Japanese UI, Dictionary, Lessons and Daily Learning tests, JavaScript syntax checks and the Japanese content validator fixture.
+- No Production/Staging database writes, migrations, Japanese language activation, staging preview, merge or deployment occurred.
