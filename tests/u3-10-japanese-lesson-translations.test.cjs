@@ -628,3 +628,36 @@ test("Japanese translations cover nine additional advanced Simplified Chinese pe
     });
   }
 });
+
+test("Japanese translations complete all 72 Simplified Chinese permanent Lessons",()=>{
+  const window={};
+  for(const file of ["../data/chinese-lessons.js","../data/languages/japanese-lesson-translations.js"])
+    vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
+  const source=Object.values(window.SWIFT_CHINESE_LESSONS).flat();
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.zh;
+  const sourceIds=source.map(item=>item.id);
+  assert.equal(sourceIds.length,72,"Chinese permanent Lesson source catalogue contains 72 lessons");
+  assert.equal(new Set(sourceIds).size,72,"Chinese permanent Lesson source IDs are unique");
+  assert.ok(Object.isFrozen(window.SWIFT_LESSON_TRANSLATIONS_JA),"Japanese lesson registry remains immutable");
+  assert.ok(Object.isFrozen(translated),"Chinese Japanese lesson map remains immutable");
+  for(const original of source){
+    const id=original.id,target=translated[id];
+    assert.ok(target,id+" Japanese translation exists");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes","practices"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+    for(const field of ["topic","title","summary"])
+      assert.match(target[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    for(const field of ["explanation","points","examples","mistakes"]){
+      assert.equal(target[field].length,original[field].length,id+" preserves "+field+" count");
+      target[field].forEach((value,index)=>assert.match(value,/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" "+index+" is Japanese"));
+    }
+    assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+    target.practices.forEach((practice,index)=>{
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt "+index+" is Japanese");
+      assert.equal(practice.options.length,original.practices[index].options.length,id+" option count "+index);
+      assert.equal(practice.answer,original.practices[index].answer,id+" answer index "+index);
+      practice.options.forEach((option,optionIndex)=>assert.match(option,/[ぁ-ゖァ-ヺ一-龯]/u,id+" option "+index+"-"+optionIndex+" is Japanese"));
+    });
+  }
+  assert.equal(Object.keys(translated).filter(id=>sourceIds.includes(id)).length,72,"all Chinese source lessons are covered");
+});
