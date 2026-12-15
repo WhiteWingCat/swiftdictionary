@@ -20,7 +20,7 @@ test("Japanese is the only target in these overlays and is not a learning or ans
 });
 
 test("multiple-choice overlays preserve the exact canonical option IDs",()=>{
-  assert.match(migration,/v_source_ids is distinct from v_overlay_ids/i);
+  assert.match(migration,/v_overlay_ids is distinct from v_source_ids/i);
   assert.match(migration,/jsonb_array_length\(new\.option_translations\)<>4/i);
   assert.match(migration,/Only multiple-choice EducationTile translations may contain option translations/i);
   assert.match(migration,/Typed Quiz translations must not add option choices/i);
