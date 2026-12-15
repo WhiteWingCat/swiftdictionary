@@ -99,7 +99,7 @@ test("Japanese localization is wired to standalone Terms, Sources, Feedback, Pre
     const html=fs.readFileSync(path.resolve(__dirname,"..",page),"utf8");
     assert.match(html,/<body[^>]*data-ui-surface="standalone"/i,page+" is in the UI localization surface");
     assert.match(html,/standalone-language-preference\.js\?v=3\.10\.0-ja1/,page+" loads the shared saved-preference bridge");
-    assert.match(html,/js\/core\/ui-localization\.js\?v=3\.10\.0-ja2/,page+" loads the shared localization module");
+    assert.match(html,/js\/core\/ui-localization\.js\?v=3\.10\.0-ja3/,page+" loads the shared localization module");
   }
   const cases=[
     ["Terms & Conditions","利用規約"],
