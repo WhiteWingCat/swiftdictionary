@@ -9,9 +9,9 @@ insert into private.educationtile_question_translation_overlays(
  status,automated_qa_status,translation_method,automated_qa_version
 ) values
 -- English course (en-en canonical source pair)
-('et-en-en-native-ms-b-a-001',1,'ja',1,'その報告書は、関連するすべての要素を考慮した{{blank}}な分析が高く評価されました。',null,'「comprehensive」は、関連するすべて、またはほぼすべての側面を網羅しているという意味です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-en-en-native-ms-b-a-001',1,'ja',1,'その報告書は、関連するあらゆる要素を考慮した包括的な分析が高く評価されました。',null,'「comprehensive」は、関連するすべて、またはほぼすべての側面を網羅しているという意味です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-ms-b-b-001',1,'ja',1,'出かける前にドアを{{blank}}してください。',null,'この文脈では「close the door」という表現が自然です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-en-en-native-ms-b-i-001',1,'ja',1,'もっと時間が{{blank}}なら、その講座に参加するのに。',null,'仮定法過去では、現実とは異なる仮定を表すために「if」節で過去形（「had」）を使います。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-en-en-native-ms-b-i-001',1,'ja',1,'もし私にもっと時間があったら、その講座に参加するのに。',null,'仮定法過去では、現実とは異なる仮定を表すために「if」節で過去形（「had」）を使います。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-zh-l-21',1,'ja',1,'英単語を完成させてください：am＿i＿u＿us（複数の意味に解釈できる）。',null,'完成した単語は「ambiguous」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-zh-l-01',1,'ja',1,'英単語を完成させてください：c＿t（「ニャー」と鳴く小さな動物）。',null,'完成した単語は「cat」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-en-en-native-zh-l-11',1,'ja',1,'英単語を完成させてください：ca＿e＿ul（間違いを避けるために注意を払う）。',null,'完成した単語は「careful」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -23,7 +23,7 @@ insert into private.educationtile_question_translation_overlays(
 ('et-en-en-native-zh-t-11',1,'ja',1,'現在完了形は、have または has と過去分詞を組み合わせて作ります。正しいですか、それとも間違いですか。',null,'構文は have/has + 過去分詞です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 
 -- Simplified Chinese course (zh-zh canonical source pair)
-('et-exp-zh-zh-b-advanced-02',1,'ja',1,'文を完成させてください：この{{blank}}なチームはすぐに立ち直りました。',null,'空欄に入る語は「坚韧」（粘り強い）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-exp-zh-zh-b-advanced-02',1,'ja',1,'文を完成させてください：この粘り強いチームはすぐに立ち直りました。',null,'空欄に入る語は「坚韧」（粘り強い）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-b-beginner-01',1,'ja',1,'文を完成させてください：彼女は昼食に{{blank}}を一つ持ってきました。',null,'空欄に入る語は「苹果」（りんご）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-b-intermediate-01',1,'ja',1,'文を完成させてください：毎日練習すれば、発音を{{blank}}できます。',null,'空欄に入る語は「改善」（改善する）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-l-advanced-01',1,'ja',1,'語句を完成させてください：模棱＿可（複数の解釈や意味があり得ること）。',null,'完成した語句は「模棱两可」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
