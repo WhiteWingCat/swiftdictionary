@@ -368,3 +368,43 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     en:Object.freeze({...en,revision:Object.freeze(revision)})
   });
 })();
+
+
+/* Chinese Daily Learning tranche 02: complete the remaining approved applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const zh={
+    "zh-app-negation-01":{
+      title:"「不」と「没（有）」を選ぶ",
+      questions:[
+        {q:"我昨天___去学校。に入る語を選びましょう。",explanation:"昨天 は過去の時点を示すため、通常は没（有）を使います。",options:["没（méi）","不（bù）","吗（ma）","很（hěn）"]},
+        {q:"我___喝咖啡，我不喜欢。に入る語を選びましょう。",explanation:"一般的な習慣や好みを否定するときは、通常 不 を使います。",options:["不（bù）","没（méi）","了（le）","呢（ne）"]}
+      ]
+    },
+    "zh-app-questions-01":{
+      title:"疑問を表す語気助詞を使う",
+      questions:[
+        {q:"你是新同学___？に入る語を選びましょう。",explanation:"吗 は平叙文の最後に置いて、はい・いいえで答える疑問文を作ります。",options:["吗（ma）","呢（ne）","的（de）","了（le）"]},
+        {q:"我很好，你___？に入る語を選びましょう。",explanation:"呢 は前の発言を受けて、相手の状況を尋ねるときに使えます。",options:["呢（ne）","吗（ma）","不（bù）","没（méi）"]}
+      ]
+    },
+    "zh-app-time-01":{
+      title:"時間表現を自然に配置する",
+      questions:[
+        {q:"最も自然な文はどれですか？",explanation:"時間を表す語句は、通常、動詞 出发 の前に置きます。",options:["私は明日の朝八時に出発します。","私は出発します八時明日の朝。","八時に私は出発します明日の朝。","明日出発します私は朝八時。"]},
+        {q:"「今天我在家工作」の中で、時間を表す語はどれですか？",explanation:"今天 は「今日」を意味し、動作が行われる日を示します。",options:["今天（今日）","在家（家で）","工作（働く）","我（私）"]}
+      ]
+    },
+    "zh-app-le-01":{
+      title:"「了」の文脈上の意味を理解する",
+      questions:[
+        {q:"「天冷了」の 了 は主に何を表しますか？",explanation:"文末の 了 は、ここでは天気が新しい状態に変化したことを示します。",options:["天候の変化","過去に完了した動作","一般疑問文","数量"]},
+        {q:"「我买了一本书」の 了 は通常何を表しますか？",explanation:"動詞の後に置かれた 了 は、動作の完了を示すことがよくあります。",options:["動作の完了","習慣の否定","場所","疑問の語気"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    zh:Object.freeze({...current.zh,...zh})
+  });
+})();
