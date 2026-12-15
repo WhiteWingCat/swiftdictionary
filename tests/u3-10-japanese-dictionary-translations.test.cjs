@@ -79,7 +79,7 @@ test("Japanese Dictionary content tranche adds sense-complete records for all th
 test("Japanese Dictionary second tranche preserves all source senses for common vocabulary",()=>{
   const window=loadDictionaryOverlay();
   const cases=[
-    ["en",["ability","abiotic","ablation","abrogate","abscission","aberration","abundant","accept","access","accurate","achieve"]],
+    ["en",["ability","abiotic","ablation","abrogate","abscission","aberration","abundant","accept","access","accurate","achieve","stumble","subtle","successful","suggest","sulk","summary","support","supportive","surge","syncretism"]],
     ["zh",["一","三","上","不","两","中","也","买","了","二","人"]],
     ["ms",["ada","air","ajar","anak","baik","baca","bahasa","bantu","besar","kakak","nenek","datuk","suami","isteri","bayi","rakan","guru","murid","pelajar"]]
   ];
@@ -1463,4 +1463,17 @@ test("Japanese English Dictionary expansion tranche 28 adds twenty-five source-c
  assert.equal(entries.find(entry=>entry.word==="stoic").senses[1].examples[1],"The stoic accepted the setback without complaint.");
  assert.equal(entries.find(entry=>entry.word==="strategy").examples[1],"The team changed its strategy after reviewing the results.");
  assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
+});
+
+
+test("Japanese Dictionary surge noun example is relevant and translated with its source sense",()=>{
+  const window=loadDictionaryOverlay();
+  const source=window.SWIFT_ENGLISH_BASE_DICTIONARY.find(item=>item.word==="surge");
+  assert.ok(source);
+  const noun=source.senses.find(sense=>sense.part==="noun");
+  assert.equal(noun.examples[1],"A sudden surge in demand surprised the company.");
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en.surge;
+  assert.equal(record.senses.length,source.senses.length);
+  assert.match(record.senses[1].examples[1],/需要.*急増/u);
 });
