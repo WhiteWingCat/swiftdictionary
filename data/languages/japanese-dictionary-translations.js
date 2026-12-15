@@ -6260,3 +6260,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 38 — administration, communication and commerce. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ arahan:{headword:"指示・説明・命令",breakdown:"何をすべきかについて示される案内や命令です。",related:"指示；説明；命令；手順；案内",examples:["洗剤を使う前に、ラベルに書かれた指示を読んでください。"],senses:[{definition:"何を行うべきかについての案内または命令。",examples:["洗剤を使う前に、ラベルに書かれた指示を読んでください。"]}]},
+ permohonan:{headword:"申請・申し込み・申請書",breakdown:"承認、便宜、または審査を求めて正式に提出する依頼です。",related:"申請；申し込み；申請書；願書；正式な依頼",examples:["奨学金の申請は6月より前に提出する必要があります。"],senses:[{definition:"承認や便宜、または審査を求める正式な依頼。",examples:["奨学金の申請は6月より前に提出する必要があります。"]}]},
+ kelulusan:{headword:"承認・許可・認可",breakdown:"権限を持つ機関や関係者から与えられる正式な許可または同意です。",related:"承認；許可；認可；同意；承諾",examples:["そのプロジェクトは承認を得た後にのみ開始されます。"],senses:[{definition:"権限を持つ機関や関係者が与える正式な許可または同意。",examples:["そのプロジェクトは承認を得た後にのみ開始されます。"]}]},
+ aduan:{headword:"苦情・申し立て",breakdown:"問題や満足できない対応について、正式または口頭で伝える内容です。",related:"苦情；申し立て；クレーム；不満；相談",examples:["住民は壊れた街灯について苦情を申し立てました。"],senses:[{definition:"問題や不満足な対応について述べること。",examples:["住民は壊れた街灯について苦情を申し立てました。"]}]},
+ "maklum balas":{headword:"フィードバック・意見・反応",breakdown:"行動、成果、または提案に対して返される反応や意見です。",related:"フィードバック；意見；反応；評価；感想",examples:["講師は私のエッセイの草稿についてフィードバックをくれました。"],senses:[{definition:"行動、結果、または提案に対して示される反応や意見。",examples:["講師は私のエッセイの草稿についてフィードバックをくれました。"]}]},
+ perbincangan:{headword:"話し合い・議論・討議",breakdown:"物事を理解したり解決したりするために、意見を交換することです。",related:"話し合い；議論；討議；意見交換；協議",examples:["グループでの話し合いによって、私たちはプロジェクトの題目を選べました。"],senses:[{definition:"物事を理解または解決するための意見交換。",examples:["グループでの話し合いによって、私たちはプロジェクトの題目を選べました。"]}]},
+ jadual:{headword:"予定表・時間割・スケジュール",breakdown:"活動の時間や順序を整理して示した一覧です。",related:"予定表；時間割；スケジュール；日程；計画表",examples:["試験の日程は大学のウェブサイトに掲載されています。"],senses:[{definition:"活動の時間や順序を整理した一覧。",examples:["試験の日程は大学のウェブサイトに掲載されています。"]}]},
+ "tarikh akhir":{headword:"締切・期限・最終期限",breakdown:"課題や作業を完了しなければならない最後の日付または時刻です。",related:"締切；期限；提出期限；最終期限；締切日",examples:["金曜日の締切までに報告書を提出してください。"],senses:[{definition:"作業や課題を完了する必要がある最後の日付または時刻。",examples:["金曜日の締切までに報告書を提出してください。"]}]},
+ pengesahan:{headword:"確認・認証・検証",breakdown:"情報や事柄が真実または有効であることを確かめる行為です。",related:"確認；認証；検証；確証；有効性確認",examples:["取引が成功した後、支払い確認が送信されました。"],senses:[{definition:"情報や事柄が真実または有効であると確かめること。",examples:["取引が成功した後、支払い確認が送信されました。"]}]},
+ bukti:{headword:"証拠・根拠・証明",breakdown:"主張や結論を裏付ける情報、資料、または説明です。",related:"証拠；根拠；証明；裏付け；資料",examples:["その領収書は支払いが行われた証拠になります。"],senses:[{definition:"主張や結論を裏付ける情報や説明。",examples:["その領収書は支払いが行われた証拠になります。"]}]},
+ salinan:{headword:"コピー・複製・写し",breakdown:"文書、画像、またはその他の資料を複製したものです。",related:"コピー；複製；写し；控え；複写",examples:["確認用に領収書のコピーを一部保管してください。"],senses:[{definition:"文書、画像、またはその他の資料の複製。",examples:["確認用に領収書のコピーを一部保管してください。"]}]},
+ "wang tunai":{headword:"現金",breakdown:"紙幣や硬貨など、物理的な形で存在するお金です。",related:"現金；紙幣；硬貨；現金払い；通貨",examples:["その小さな店は現金のみを受け付けています。"],senses:[{definition:"紙幣や硬貨などの物理的な形のお金。",examples:["その小さな店は現金のみを受け付けています。"]}]},
+ syiling:{headword:"硬貨・コイン",breakdown:"特定の額面価値を持つ金属製のお金です。",related:"硬貨；コイン；小銭；通貨；金属貨幣",examples:["自動販売機で水を買うために硬貨を使いました。"],senses:[{definition:"特定の価値を持つ金属製の貨幣。",examples:["自動販売機で水を買うために硬貨を使いました。"]}]},
+ baki:{headword:"残高・残り・差額",breakdown:"使用、支払い、または差し引きの後に残っている金額や数量です。",related:"残高；残り；差額；預金残高；未払い分",examples:["送金する前に口座残高を確認してください。"],senses:[{definition:"使用、支払い、または控除の後に残る金額や数量。",examples:["送金する前に口座残高を確認してください。"]}]},
+ diskaun:{headword:"割引・値引き",breakdown:"商品やサービスの元の価格から差し引かれる金額です。",related:"割引；値引き；ディスカウント；特価；価格引き下げ",examples:["その店はオンライン購入に割引を提供しています。"],senses:[{definition:"商品やサービスの元の価格から差し引かれる金額。",examples:["その店はオンライン購入に割引を提供しています。"]}]},
+ pembekal:{headword:"供給業者・サプライヤー",breakdown:"個人や組織に商品またはサービスを供給する事業者や団体です。",related:"供給業者；サプライヤー；仕入先；納入業者；供給元",examples:["供給業者は早朝に原材料を届けました。"],senses:[{definition:"個人または組織に商品やサービスを提供する事業者。",examples:["供給業者は早朝に原材料を届けました。"]}]},
+ pesanan:{headword:"注文・オーダー",breakdown:"商品やサービスを準備したり届けたりするよう求める依頼です。",related:"注文；オーダー；発注；注文内容；受注",examples:["注文を確定する前に配送先住所を確認してください。"],senses:[{definition:"商品やサービスの準備または配送を求める依頼。",examples:["注文を確定する前に配送先住所を確認してください。"]}]},
+ penghantaran:{headword:"配送・配達・発送",breakdown:"商品、書類、または人を目的地まで運び、引き渡す過程です。",related:"配送；配達；発送；輸送；納品",examples:["荷物の配送は明日到着する予定です。"],senses:[{definition:"商品、書類、または人を目的地へ運び届ける過程。",examples:["荷物の配送は明日到着する予定です。"]}]},
+ bungkusan:{headword:"小包・荷物・包装された品",breakdown:"運搬や発送のために包まれたり、容器に入れられたりした物品です。",related:"小包；荷物；包装品；包み；郵便物",examples:["郵便局へ行く前に、荷物に受取人の住所を書きました。"],senses:[{definition:"運搬や発送のために包まれたり容器に入れられたりした物。",examples:["郵便局へ行く前に、荷物に受取人の住所を書きました。"]}]},
+ kaunter:{headword:"窓口・カウンター・受付",breakdown:"サービス、問い合わせ、または支払いの手続きを行うために設けられた机や場所です。",related:"窓口；カウンター；受付；会計；サービス窓口",examples:["受付カウンターで順番待ちの番号札を取ってください。"],senses:[{definition:"サービス、問い合わせ、または支払いを行うための指定された場所。",examples:["受付カウンターで順番待ちの番号札を取ってください。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
