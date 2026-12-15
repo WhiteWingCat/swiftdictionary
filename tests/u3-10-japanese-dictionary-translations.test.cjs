@@ -612,15 +612,15 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const english=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_ENGLISH_BASE_DICTIONARY,"en");
  const chinese=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_CHINESE_BASE_DICTIONARY,"zh");
  assert.equal(english.totalEntries,810);
- assert.equal(english.translatedEntries,615);
+ assert.equal(english.translatedEntries,635);
  assert.equal(chinese.totalEntries,206);
  assert.equal(chinese.translatedEntries,206);
- assert.equal(english.missingEntries,195);
+ assert.equal(english.missingEntries,175);
  assert.equal(chinese.missingEntries,0);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
- assert.equal(malay.translatedEntries,247);
- assert.equal(malay.missingEntries,403);
+ assert.equal(malay.translatedEntries,267);
+ assert.equal(malay.missingEntries,383);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
@@ -754,9 +754,9 @@ test("Japanese Chinese Dictionary expansion tranche 07 adds twenty source-comple
 test("Japanese Dictionary expansion tranche 08 covers 20 English, 20 Chinese and 20 Malay entries",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["commensalism","compare","compassionate","complain","complete","composed","compromise","concentrate","concomitant","confidence","confident","confirm","confound","confounding","confuse","conjugation","consider","considerate","consistent","console"],window.SWIFT_ENGLISH_BASE_DICTIONARY,615],
+  ["en",["commensalism","compare","compassionate","complain","complete","composed","compromise","concentrate","concomitant","confidence","confident","confirm","confound","confounding","confuse","conjugation","consider","considerate","consistent","console"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
   ["zh",["前","后","东","西","南","北","爸","妈","哥","姐","走","坐","站","写","读","问","答","睡","起","床"],window.SWIFT_CHINESE_BASE_DICTIONARY,206],
-  ["ms",["cari","cakap","cantik","cepat","cukup","dari","daripada","dia","dua","hari","hidup","ibu","jalan","jangan","juga","kecil","keluarga","kerja","kita","mereka"],window.SWIFT_MALAY_DICTIONARY,247]
+  ["ms",["cari","cakap","cantik","cepat","cukup","dari","daripada","dia","dua","hari","hidup","ibu","jalan","jangan","juga","kecil","keluarga","kerja","kita","mereka"],window.SWIFT_MALAY_DICTIONARY,267]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -864,8 +864,8 @@ test("Japanese Chinese Dictionary expansion tranche 10 completes the remaining s
 test("Japanese Dictionary expansion tranche 09 covers 20 further English and 20 Malay entries",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["contemplate","context","contingency","convenient","cooperate","counterfactual","crave","create","creative","criticise","crouch","cryosphere","cryptography","curiosity","curious","currently","cytokinesis","deadline","deamination","decarbonization"],window.SWIFT_ENGLISH_BASE_DICTIONARY,615],
-  ["ms",["minta","nama","orang","pagi","sangat","satu","sudah","tidak","tinggal","yang","abang","abjad","adat","adik","alamat","alat","aman","ambil","amalan","angin"],window.SWIFT_MALAY_DICTIONARY,247]
+  ["en",["contemplate","context","contingency","convenient","cooperate","counterfactual","crave","create","creative","criticise","crouch","cryosphere","cryptography","curiosity","curious","currently","cytokinesis","deadline","deamination","decarbonization"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
+  ["ms",["minta","nama","orang","pagi","sangat","satu","sudah","tidak","tinggal","yang","abang","abjad","adat","adik","alamat","alat","aman","ambil","amalan","angin"],window.SWIFT_MALAY_DICTIONARY,267]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -946,8 +946,8 @@ test("Japanese English Dictionary expansion tranche 10 adds twenty source-comple
 test("Japanese Dictionary expansion tranche 10 covers 20 further English and 20 Malay entries",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["decide","decision","decolonization","defiant","definitely","delay","demography","deontology","depend","dependable","describe","deserve","despite","despondent","detail","develop","diagenesis","diapause","diaspora","dichotomy"],window.SWIFT_ENGLISH_BASE_DICTIONARY,615],
-  ["ms",["antara","api","apabila","arah","atas","awan","ayah","ayam","bandar","bangun","baring","bas","basah","bawah","bayar","belajar","beli","belum","benar","benda"],window.SWIFT_MALAY_DICTIONARY,247]
+  ["en",["decide","decision","decolonization","defiant","definitely","delay","demography","deontology","depend","dependable","describe","deserve","despite","despondent","detail","develop","diagenesis","diapause","diaspora","dichotomy"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
+  ["ms",["antara","api","apabila","arah","atas","awan","ayah","ayam","bandar","bangun","baring","bas","basah","bawah","bayar","belajar","beli","belum","benar","benda"],window.SWIFT_MALAY_DICTIONARY,267]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -1003,8 +1003,8 @@ test("Japanese Malay Dictionary expansion tranche 07 adds twenty source-complete
 test("Japanese Dictionary expansion tranche 11 adds twenty further English and Malay source records",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["difference","differentiation","dihedral","dilution","directly","disambiguation","disappoint","disappointed","discipline","discover","discuss","dismayed","dissonance","draft","dread","eager","ecotone","effective","efficacy","efficient"],window.SWIFT_ENGLISH_BASE_DICTIONARY,615],
-  ["ms",["benci","berani","berat","bersih","besi","betul","bilik","binatang","bintang","biru","buah","bulan","bulat","bunga","buruk","cermin","cuaca","daging","dalam","dapur"],window.SWIFT_MALAY_DICTIONARY,247]
+  ["en",["difference","differentiation","dihedral","dilution","directly","disambiguation","disappoint","disappointed","discipline","discover","discuss","dismayed","dissonance","draft","dread","eager","ecotone","effective","efficacy","efficient"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
+  ["ms",["benci","berani","berat","bersih","besi","betul","bilik","binatang","bintang","biru","buah","bulan","bulat","bunga","buruk","cermin","cuaca","daging","dalam","dapur"],window.SWIFT_MALAY_DICTIONARY,267]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -1032,8 +1032,8 @@ test("Japanese Dictionary expansion tranche 11 adds twenty further English and M
 test("Japanese Dictionary expansion tranche 12 adds twenty English and twenty Malay source records",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["effort","either","elated","embarrassed","embrace","emergency","emotion","empathetic","empathy","encounter","encourage","endemic","endogeneity","enough","environment","envy","epistasis","epistemic","epistemology","equifinality"],window.SWIFT_ENGLISH_BASE_DICTIONARY,615],
-  ["ms",["darah","daun","dekat","depan","duduk","dunia","emas","empat","enam","esok","gaji","gambar","garam","gelap","gigi","gunung","hantar","harga","hijau","bapa"],window.SWIFT_MALAY_DICTIONARY,247]
+  ["en",["effort","either","elated","embarrassed","embrace","emergency","emotion","empathetic","empathy","encounter","encourage","endemic","endogeneity","enough","environment","envy","epistasis","epistemic","epistemology","equifinality"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
+  ["ms",["darah","daun","dekat","depan","duduk","dunia","emas","empat","enam","esok","gaji","gambar","garam","gelap","gigi","gunung","hantar","harga","hijau","bapa"],window.SWIFT_MALAY_DICTIONARY,267]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -1526,4 +1526,33 @@ test("Japanese Dictionary source examples are repaired across twelve English hea
     assert.ok(record,word+" has Japanese translation");
     assert.ok(record.senses.every(sense=>sense.examples?.length),word+" sense examples are translated");
   }
+});
+
+
+test("Japanese Dictionary tranche 21 adds twenty complete English and twenty Malay translations",()=>{
+ const window=loadDictionaryOverlay();
+ const cases=[
+  ["en",["hello","goodbye","thank","please","sorry","welcome","yes","no","right","light","book","home","watch","play","get","take","make","run","set","change"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
+  ["ms",["makan-tengah-hari","makan-malam","teh","limau","pisang","epal","sup","pedas","masam","pahit","masin","lembut","keras","ringan","tinggi","rendah","luas","sempit","panjang","pendek"],window.SWIFT_MALAY_DICTIONARY,267]
+ ];
+ for(const [code,words,entries,expectedCoverage] of cases){
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+  for(const word of words){
+   const source=entries.find(entry=>entry.word===word);
+   const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+   assert.ok(source,code+":"+word+" source entry exists");
+   assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese headword and contextual detail");
+   assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" headword uses Japanese script");
+   assert.equal(record.examples.length,source.examples.length,code+":"+word+" preserves entry-level example count");
+   const sourceSenses=source.senses?.length?source.senses:[source];
+   assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves every source sense");
+   sourceSenses.forEach((sense,index)=>{
+    const translated=record.senses[index];
+    assert.ok(translated.definition,code+":"+word+" sense "+index+" has a translation");
+    assert.equal(translated.examples.length,sense.examples.length,code+":"+word+" sense "+index+" preserves example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" sense example is Japanese"));
+   });
+  }
+  assert.equal(coverage.translatedEntries,expectedCoverage,code+" exact unique Japanese coverage");
+ }
 });
