@@ -483,3 +483,41 @@ test("Japanese Dictionary completes all remaining Malaysian Standard Malay headw
   }
   assert.ok(coverage.translatedEntries>=words.length,"Malay Dictionary coverage includes the final tranche");
 });
+
+test("Japanese Dictionary adds another ten English and Chinese headwords",()=>{
+  const window=loadDictionaryOverlay();
+  const cases=[
+    ["en",["anthropogenic","anxious","barely","baroclinic","baroque","basically","beam","beckon","behave","believable"]],
+    ["zh",["把","方","日","明","是","更","有","本","来","水"]]
+  ];
+  for(const [code,words] of cases){
+    const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:window.SWIFT_CHINESE_BASE_DICTIONARY;
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+    for(const word of words){
+      const entry=entries.find(item=>item.word===word);
+      const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+      const sourceSenses=Array.isArray(entry?.senses)&&entry.senses.length?entry.senses:[entry];
+      assert.ok(entry,code+":"+word+" source exists");
+      assert.ok(record?.headword,code+":"+word+" Japanese headword exists");
+      assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves every source sense");
+      assert.ok(entry.headwordTranslations?.ja,code+":"+word+" overlay writes Japanese headword");
+      assert.ok(entry.definitionJa,code+":"+word+" overlay writes Japanese definition");
+      assert.ok(entry.examplesJa?.length,code+":"+word+" overlay writes Japanese examples");
+      assert.ok(entry.translationStatus?.ja,code+":"+word+" is marked as a Japanese draft");
+      assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" headword is Japanese");
+      for(const field of ["breakdown","related"]){
+        assert.ok(record[field],code+":"+word+" has "+field);
+        assert.match(record[field],/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" "+field+" is Japanese");
+      }
+      sourceSenses.forEach((sense,index)=>{
+        const translated=record.senses[index];
+        assert.ok(translated.definition,code+":"+word+" sense "+index+" has Japanese definition");
+        assert.ok(translated.examples?.length,code+":"+word+" sense "+index+" has Japanese examples");
+        assert.equal(sense.examples?.length,translated.examples.length,code+":"+word+" sense "+index+" preserves example count");
+        assert.match(sense.definitionJa,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" sense "+index+" overlays Japanese definition");
+        translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" sense "+index+" example is Japanese"));
+      });
+    }
+    assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes the full tranche");
+  }
+});
