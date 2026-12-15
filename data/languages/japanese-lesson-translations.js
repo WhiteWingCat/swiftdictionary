@@ -1086,7 +1086,7 @@
       practices:[
         {q:"丁寧に注文するとき、最も適切な表現はどれですか？",options:["Boleh saya pesan …?（…を注文してもよいですか？）","今すぐよこせ！","あっちへ行け！","分かりません。"],answer:0},
         {q:"「tanpa gula」の意味はどれですか？",options:["砂糖なし","砂糖を追加","黒砂糖","砂糖水"],answer:0},
-        {q:"注文内容が明確な文はどれですか？",options:["唐辛子抜きのナシゴレンをお願いします。","私はtanpa ingin nasi。","Nasi kepada saya kerana。","Cili pukul minum。"],answer:0}
+        {q:"注文内容が明確な文はどれですか？",options:["唐辛子抜きのナシゴレンをお願いします。","私はtanpa ingin nasi。","「ご飯は私に、なぜなら……」という不自然な語順","「唐辛子・時刻・飲む」を並べた不自然な語順"],answer:0}
       ]
     },
     "ms-i-aspek-perbuatan":{
