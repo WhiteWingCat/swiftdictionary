@@ -120,3 +120,30 @@ test("Japanese Dictionary details translate part-of-speech labels without changi
   assert.match(html,/item\.partJa \|\| item\.part/);
   assert.match(html,/sense\.partJa \|\| item\.partJa/);
 });
+
+
+test("Japanese Dictionary third tranche covers ten more words per source course",()=>{
+  const window=loadDictionaryOverlay();
+  const cases=[
+    ["en",["add","admire","admit","adore","advantage","advice","afford","allow","alternative","although"]],
+    ["zh",["从","他","会","住","你","再","出","别","到","力"]],
+    ["ms",["boleh","buku","datang","dengan","kawan","makan","minum","pergi","rumah","sekolah"]]
+  ];
+  for(const [code,words] of cases){
+    const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+    for(const word of words){
+      const entry=entries.find(item=>item.word===word);
+      const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+      const sourceSenses=Array.isArray(entry?.senses)&&entry.senses.length?entry.senses:[entry];
+      assert.ok(entry,code+":"+word+" source exists");
+      assert.ok(record?.headword,code+":"+word+" has a Japanese headword");
+      assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves every source sense");
+      sourceSenses.forEach((sense,index)=>{
+        assert.ok(sense.definitionJa,code+":"+word+" sense "+index+" has a Japanese definition");
+        assert.ok(sense.examplesJa?.length,code+":"+word+" sense "+index+" has Japanese examples");
+      });
+    }
+    assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes the complete tranche");
+  }
+});
