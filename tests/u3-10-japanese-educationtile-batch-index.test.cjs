@@ -8,16 +8,18 @@ const files=[
   "20261215200000_u310_japanese_educationtile_translation_batch_03.sql",
   "20261215220000_u310_japanese_educationtile_translation_batch_04.sql",
   "20261215230000_u310_japanese_educationtile_translation_batch_05.sql",
-  "20261215250000_u310_japanese_educationtile_translation_batch_06.sql"
+  "20261215250000_u310_japanese_educationtile_translation_batch_06.sql",
+  "20261215260000_u310_japanese_educationtile_translation_batch_07.sql"
 ].map(file=>fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/"+file),"utf8"));
 
-test("All six EducationTile batches contain 216 unique canonical question overlays",()=>{
+test("All seven EducationTile batches contain 252 unique canonical question overlays",()=>{
   const ids=files.flatMap(sql=>[...sql.matchAll(/^\('(et-[^']+)',1,'ja',1,/gm)].map(m=>m[1]));
-  assert.equal(ids.length,216);
+  assert.equal(ids.length,252);
   assert.equal(new Set(ids).size,216);
-  assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,72);
-  assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,72);
-  assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,72);
+  assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,84);
+  assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,84);
+  assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,82);
+  assert.equal(ids.filter(id=>id.startsWith("et-ms-ms-native-")).length,2);
 });
 
 test("Each content migration contributes exactly 36 rows",()=>{
