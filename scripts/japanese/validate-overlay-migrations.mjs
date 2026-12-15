@@ -2,12 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const JAPANESE = /[\\u3040-\\u30ff\\u3400-\\u9fff]/u;
-const PLACEHOLDER = /^(?:todo|tbd|n\\/a|pending|placeholder)$/i;
-const BATCH_FILE = /_japanese_(?:quiz|educationtile)_translation_batch_\\d+\\.sql$/i;
+const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/u;
+const PLACEHOLDER = /^(?:todo|tbd|n\/a|pending|placeholder)$/i;
+const BATCH_FILE = /_japanese_(?:quiz|educationtile)_translation_batch_\d+\.sql$/i;
 
 function skipWhitespace(line, cursor) {
-  while (cursor < line.length && /\\s/.test(line[cursor])) cursor += 1;
+  while (cursor < line.length && /\s/.test(line[cursor])) cursor += 1;
   return cursor;
 }
 
@@ -37,7 +37,7 @@ function consumeComma(line, cursor) {
 }
 
 export function parseOverlayRow(line, kind) {
-  const prefix = line.match(/^\\('([^']+)',(\\d+),'([^']+)',(\\d+),/);
+  const prefix = line.match(/^\('([^']+)',(\d+),'([^']+)',(\d+),/);
   if (!prefix) throw new Error("Unsupported translation-overlay row prefix.");
   let cursor = prefix[0].length;
   const read = () => {
@@ -129,7 +129,7 @@ export function validateOverlayMigrationFiles(files) {
   for (const file of files) {
     const kind = path.basename(file).toLowerCase().includes("educationtile") ? "educationtile" : "quiz";
     const content = fs.readFileSync(file, "utf8");
-    const lines = content.split(/\\r?\\n/);
+    const lines = content.split(/\r?\n/);
     for (let index = 0; index < lines.length; index += 1) {
       const line = lines[index];
       if (!line.startsWith("('")) continue;
