@@ -278,7 +278,7 @@ test("Japanese EducationTile help and live round counters are localized",()=>{
 test("English UI copy catalogue has unique keys",()=>{
  const source=require("node:fs").readFileSync(require("node:path").resolve(__dirname,"../js/core/ui-localization.js"),"utf8");
  const start=source.indexOf("const englishCopy");
- const end=source.indexOf("\\n  });\\n  function translateCopy",start);
- const keys=[...source.slice(start,end).matchAll(/^\\s*,?\\s*"([^"]+)"\\s*:/gm)].map(match=>match[1]);
+ const end=source.indexOf("\n  });\n  function translateCopy",start);
+ const keys=[...source.slice(start,end).matchAll(/^\s*,?\s*"([^"]+)"\s*:/gm)].map(match=>match[1]);
  assert.equal(keys.length,new Set(keys).size,"UI copy catalogue must not contain duplicate keys");
 });
