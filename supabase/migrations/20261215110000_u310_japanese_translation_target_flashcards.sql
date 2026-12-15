@@ -14,6 +14,16 @@ alter table public.user_preferences
 alter table public.user_preferences
   validate constraint user_preferences_learning_course_supported_check;
 
+alter table private.flashcard_sessions
+  drop constraint if exists flashcard_sessions_translation_language_code_check;
+alter table private.flashcard_sessions
+  add constraint flashcard_sessions_translation_language_code_check
+  check (translation_language_code is null or
+    translation_language_code = any(array['en'::text,'zh'::text,'ms'::text,'ja'::text]))
+  not valid;
+alter table private.flashcard_sessions
+  validate constraint flashcard_sessions_translation_language_code_check;
+
 alter table private.flashcard_cards
   drop constraint if exists flashcard_cards_translation_language_code_check;
 alter table private.flashcard_cards
@@ -144,6 +154,82 @@ begin
   );
 end;
 $function$;
+
+CREATE OR REPLACE FUNCTION private.start_my_flashcard_game_impl(p_mode text, p_difficulty text, p_duration_seconds integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_user uuid := auth.uid();
+  v_learning text;
+  v_translation text;
+  v_id uuid;
+  v_plan text;
+  v_status text;
+  v_valid_from timestamptz;
+  v_valid_until timestamptz;
+  v_limit integer;
+  v_used integer;
+  v_timezone text;
+begin
+  if v_user is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  if p_duration_seconds not in (60,120) then
+    raise exception 'Invalid Flashcard challenge duration' using errcode='22023';
+  end if;
+  if p_difficulty not in ('beginner','intermediate','advanced') then
+    raise exception 'Invalid Flashcard difficulty' using errcode='22023';
+  end if;
+  select coalesce(learning_language,'en'),coalesce(translation_language,'zh')
+    into v_learning,v_translation
+    from public.user_preferences where user_id=v_user;
+  v_learning:=coalesce(v_learning,'en');
+  v_translation:=coalesce(v_translation,'zh');
+  if v_learning not in ('en','zh','ms') or v_translation not in ('en','zh','ms','ja')
+     or not exists(select 1 from public.languages l where l.code=v_translation and l.is_active) then
+    raise exception 'Unsupported Flashcard language selection' using errcode='22023';
+  end if;
+  if v_learning='zh' and p_mode not in ('word','definition','translation','sentence') then
+    raise exception 'Chinese Flashcards require one of the four distinct recall modes' using errcode='22023';
+  end if;
+  if v_learning in ('en','ms') and p_mode not in ('word','definition','mixed','sentence') then
+    raise exception 'Translation Recall is available in the Chinese learning course' using errcode='22023';
+  end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_user::text,0));
+  select e.plan_code,e.status,e.valid_from,e.valid_until
+    into v_plan,v_status,v_valid_from,v_valid_until
+    from public.user_entitlements e where e.user_id=v_user;
+  if not found or v_status<>'active'
+     or (v_valid_from is not null and now()<v_valid_from)
+     or (v_valid_until is not null and now()>=v_valid_until) then
+    v_plan:='free';
+  end if;
+  select l.daily_limit into v_limit from public.learning_plan_limits l
+    where l.plan_code=v_plan and l.activity_type='flashcard' and l.is_enabled;
+  if not found then raise exception 'Flashcards are unavailable for this plan' using errcode='42501'; end if;
+  select coalesce(
+    case when p.allowance_timezone is not null and p.allowance_timezone_until>pg_catalog.now()
+      then p.allowance_timezone else p.timezone end,'UTC')
+    into v_timezone from public.user_preferences p where p.user_id=v_user;
+  if v_timezone is null then raise exception 'A saved allowance timezone is required' using errcode='22023'; end if;
+  v_used:=private.current_learning_allowance_usage(v_user,'flashcard',v_timezone);
+  if v_used>=v_limit then
+    raise exception 'Daily Flashcard game allowance exhausted'
+      using errcode='P0001',detail=jsonb_build_object('activity_type','flashcard','daily_limit',v_limit,'used',v_used)::text;
+  end if;
+  update private.flashcard_sessions set status='abandoned'
+    where user_id=v_user and status='in_progress';
+  insert into private.flashcard_sessions(
+    user_id,mode,difficulty,duration_seconds,learning_language_code,translation_language_code
+  ) values(v_user,p_mode,p_difficulty,p_duration_seconds,v_learning,v_translation)
+  returning id into v_id;
+  return jsonb_build_object('session_id',v_id,'started_at',now(),
+    'duration_seconds',p_duration_seconds,'learning_language_code',v_learning,
+    'translation_language_code',v_translation);
+end;
+$function$
+
 
 revoke all on function private.save_my_flashcard_card_impl(
   text,uuid,uuid,text,text,text,text,text,text,integer
