@@ -663,7 +663,7 @@ test("Japanese translations complete all 72 Simplified Chinese permanent Lessons
 });
 
 
-test("Japanese English Lesson batch 07 covers five U3.6 source lessons without changing English learning targets",()=>{
+test("Japanese English Lesson batches 07–08 cover ten U3.6 source lessons without changing English learning targets",()=>{
   const window=loadLessonSources();
   const sourceText=read("data/english-lessons-u3-6-tranche-06.js");
   const rowsStart=sourceText.indexOf("const rows=");
@@ -672,7 +672,7 @@ test("Japanese English Lesson batch 07 covers five U3.6 source lessons without c
   assert.ok(rowsStart>=0&&arrayStart>rowsStart&&arrayEnd>arrayStart,"English Lesson tranche 06 source catalogue is readable");
   const source=JSON.parse(sourceText.slice(arrayStart,arrayEnd+1));
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
-  const ids=["b-demonstratives","b-possessive-determiners-pronouns","i-indirect-questions","i-narrative-past-perfect","i-adjective-preposition-patterns"];
+  const ids=["b-demonstratives","b-possessive-determiners-pronouns","i-indirect-questions","i-narrative-past-perfect","i-adjective-preposition-patterns","a-ellipsis-substitution","a-stance-reporting-verbs","a-metadiscourse-signposting","a-evidence-qualification","a-lexical-precision-colligation"];
   for(const id of ids){
     const original=source.find(item=>item.id===id);
     const target=translated[id];
