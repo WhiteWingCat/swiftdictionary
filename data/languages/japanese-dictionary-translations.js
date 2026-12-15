@@ -6405,3 +6405,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 43 — diagrams, directions, waterways and weather. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ "gambar rajah":{headword:"図・図解・ダイアグラム",breakdown:"物事の構造、関係、または過程を説明するための図です。",related:"図；図解；ダイアグラム；模式図；説明図",examples:["その図は配管システム内の水の流れを示しています。"],senses:[{definition:"物事の配置、関係、または過程を説明する図。",examples:["その図は配管システム内の水の流れを示しています。"]}]},
+ utara:{headword:"北・北方",breakdown:"南と反対側にある基本方位です。",related:"北；北方；北側；方角；方位",examples:["山岳地帯はその州の北部にあります。"],senses:[{definition:"南と反対の基本方位。",examples:["山岳地帯はその州の北部にあります。"]}]},
+ selatan:{headword:"南・南方",breakdown:"北と反対側にある基本方位です。",related:"南；南方；南側；方角；方位",examples:["彼らはマレー半島の南部へ引っ越しました。"],senses:[{definition:"北と反対の基本方位。",examples:["彼らはマレー半島の南部へ引っ越しました。"]}]},
+ timur:{headword:"東・東方",breakdown:"一般に太陽が昇る方向を示す基本方位です。",related:"東；東方；東側；日の出；方位",examples:["太陽は東から昇ります。"],senses:[{definition:"一般に太陽が昇る方向を示す基本方位。",examples:["太陽は東から昇ります。"]}]},
+ barat:{headword:"西・西方",breakdown:"一般に太陽が沈む方向を示す基本方位です。",related:"西；西方；西側；日没；方位",examples:["夕暮れになると西の空がオレンジ色に変わりました。"],senses:[{definition:"一般に太陽が沈む方向を示す基本方位。",examples:["夕暮れになると西の空がオレンジ色に変わりました。"]}]},
+ pesisir:{headword:"海岸・沿岸",breakdown:"海や浜辺に沿って広がる陸地です。",related:"海岸；沿岸；海辺；海岸線；浜",examples:["その漁村は海岸沿いにあります。"],senses:[{definition:"海や浜辺の縁に沿って広がる陸地。",examples:["その漁村は海岸沿いにあります。"]}]},
+ muara:{headword:"河口・河口域",breakdown:"川が海、湖、またはより大きな川へ流れ込む場所です。",related:"河口；河口域；河川；河口港；水系",examples:["漁船は川の河口近くに停泊しました。"],senses:[{definition:"川が海、湖、またはより大きな川へ流れ込む場所。",examples:["漁船は川の河口近くに停泊しました。"]}]},
+ teluk:{headword:"湾・入り江",breakdown:"陸地に入り込むように広がり、複数の側面を陸地に囲まれた海域です。",related:"湾；入り江；海岸；海域；湾岸",examples:["その村は波の穏やかな湾に面しています。"],senses:[{definition:"陸地に入り込み、複数の側面を陸地に囲まれた海域。",examples:["その村は波の穏やかな湾に面しています。"]}]},
+ selat:{headword:"海峡",breakdown:"二つの海域をつなぎ、陸地を隔てる狭い水路です。",related:"海峡；水路；航路；海運；海域",examples:["商船は毎日マラッカ海峡を通過します。"],senses:[{definition:"二つの海域をつなぎ、陸地を隔てる狭い水路。",examples:["商船は毎日マラッカ海峡を通過します。"]}]},
+ tasik:{headword:"湖",breakdown:"陸地に囲まれた広い水域です。",related:"湖；湖沼；淡水；湖岸；水域",examples:["住民は朝、湖の周りをジョギングします。"],senses:[{definition:"陸地に囲まれた広い水域。",examples:["住民は朝、湖の周りをジョギングします。"]}]},
+ paya:{headword:"沼地・湿地",breakdown:"水に浸かることが多く、特定の植物が生育する低地です。",related:"沼地；湿地；湿原；低地；水辺",examples:["水鳥は湿地で餌を探します。"],senses:[{definition:"水に浸かることが多く、植物が生育する低地。",examples:["水鳥は湿地で餌を探します。"]}]},
+ "hutan bakau":{headword:"マングローブ林",breakdown:"塩水に耐えるマングローブの木々が優占する、泥質の沿岸森林です。",related:"マングローブ林；マングローブ；沿岸生態系；干潟；湿地",examples:["マングローブ林は多様な海洋生物の繁殖場所になります。"],senses:[{definition:"塩水に耐えるマングローブが多く生育する沿岸の泥地の森林。",examples:["マングローブ林は多様な海洋生物の繁殖場所になります。"]}]},
+ "air terjun":{headword:"滝",breakdown:"川の水が高い場所から低い場所へ落ちる流れです。",related:"滝；瀑布；河川；流水；渓谷",examples:["雨の後は滝へ続く道が滑りやすくなります。"],senses:[{definition:"川の水が高所から低所へ落ちる流れ。",examples:["雨の後は滝へ続く道が滑りやすくなります。"]}]},
+ "mata air":{headword:"泉・湧水",breakdown:"地下水が自然に地表へ湧き出る場所です。",related:"泉；湧水；地下水；水源；湧き水",examples:["その泉は一年を通して水が流れています。"],senses:[{definition:"地下水が自然に地表へ現れる場所。",examples:["その泉は一年を通して水が流れています。"]}]},
+ "anak sungai":{headword:"支流・小川",breakdown:"より大きな川へ流れ込む小さな川です。",related:"支流；小川；河川；水路；流域",examples:["その支流は乾季になると浅くなります。"],senses:[{definition:"より大きな川へ流れ込む小さな川。",examples:["その支流は乾季になると浅くなります。"]}]},
+ "banjir kilat":{headword:"鉄砲水・急な洪水",breakdown:"大雨や急激な水のあふれによって短時間で発生する洪水です。",related:"鉄砲水；急な洪水；集中豪雨；冠水；洪水",examples:["鉄砲水のため、その市内の複数の道路が通行止めになりました。"],senses:[{definition:"大雨や急激な水のあふれの後、短時間で発生する洪水。",examples:["鉄砲水のため、その市内の複数の道路が通行止めになりました。"]}]},
+ kemarau:{headword:"干ばつ・乾季",breakdown:"雨が非常に少ない状態が長く続き、水不足を引き起こす期間です。",related:"干ばつ；乾季；水不足；降雨；乾燥",examples:["長引く干ばつの間、農家は困難に直面しました。"],senses:[{definition:"降雨が極端に少ない状態が長く続き、水不足を招く期間。",examples:["長引く干ばつの間、農家は困難に直面しました。"]}]},
+ petir:{headword:"稲妻・雷光",breakdown:"大気中の電気放電によって生じる強い光です。",related:"稲妻；雷光；雷；放電；雷雨",examples:["雷が鳴っている間は高い木の下に避難しないでください。"],senses:[{definition:"大気中の電気放電によって生じる光。",examples:["雷が鳴っている間は高い木の下に避難しないでください。"]}]},
+ guruh:{headword:"雷鳴",breakdown:"稲妻の後に空気が急激に膨張することで生じる大きな音です。",related:"雷鳴；雷；稲妻；雷雨；轟音",examples:["雨が降る前に遠くから雷鳴が聞こえました。"],senses:[{definition:"稲妻によって空気が膨張する際に生じる大きな音。",examples:["雨が降る前に遠くから雷鳴が聞こえました。"]}]},
+ pelangi:{headword:"虹",breakdown:"太陽光が水滴と相互作用することで空に現れる、色の帯が弧を描いたものです。",related:"虹；虹色；太陽光；水滴；大気光学",examples:["雨が止んだ後、虹が現れました。"],senses:[{definition:"太陽光と水滴の相互作用によって空にできる色の弧。",examples:["雨が止んだ後、虹が現れました。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
