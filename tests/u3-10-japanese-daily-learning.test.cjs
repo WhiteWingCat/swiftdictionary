@@ -237,3 +237,28 @@ test("Japanese English Daily Learning fourth tranche covers advanced topics and 
     }
   }
 });
+
+
+test("Japanese English Daily Learning final tranche completes all source topics and applications",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en;
+  const topics=["topic-idioms-02","topic-academic-01","topic-academic-02","topic-precise-vocabulary-01","topic-precise-vocabulary-02"];
+  const applications=["application-inversion-02","application-idioms-02","application-academic-02","application-precise-02"];
+  for(const id of topics){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    for(const field of ["title","body","example"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  }
+  for(const id of applications){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    assert.equal(item.questions.length,2,id+" preserves two questions");
+    for(const [index,q] of item.questions.entries()){
+      assert.match(q.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
+      assert.match(q.explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation "+index+" is Japanese");
+      assert.equal(q.options.length,3,id+" preserves three options");
+      q.options.forEach(option=>assert.ok(option&&String(option).trim(),id+" preserves answer options"));
+    }
+  }
+});
