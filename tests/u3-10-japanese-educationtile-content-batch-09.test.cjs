@@ -12,7 +12,8 @@ test("EducationTile Japanese batch 09 adds 36 unique source-backed translations"
   assert.ok(!ids.includes("et-exp-ms-ms-b-intermediate-10"));
   assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,12);
   assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,12);
-  assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,12);
+  assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,11);
+  assert.equal(ids.filter(id=>id.startsWith("et-ms-ms-native-en-")).length,1);
 });
 
 test("Batch 09 includes Japanese translations and AI QA metadata without answer keys",()=>{
