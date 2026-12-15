@@ -7,6 +7,9 @@ create table if not exists private.quiz_question_translation_overlays (
   question_revision integer not null check (question_revision > 0),
   target_language_code text not null default 'ja' check (target_language_code = 'ja'),
   translation_revision integer not null default 1 check (translation_revision > 0),
+  translation_method text not null default 'ai_generated' check (translation_method='ai_generated'),
+  automated_qa_status text not null default 'pending' check (automated_qa_status in ('pending','passed','failed')),
+  automated_qa_version text not null default 'u3.10-ja-1' check (char_length(btrim(automated_qa_version)) between 1 and 40),
   prompt_text text not null check (char_length(btrim(prompt_text)) between 1 and 4000),
   explanation_text text not null check (char_length(btrim(explanation_text)) between 1 and 4000),
   option_translations jsonb,
@@ -16,6 +19,7 @@ create table if not exists private.quiz_question_translation_overlays (
   primary key (question_id,question_revision,target_language_code,translation_revision),
   foreign key (question_id,question_revision)
     references private.quiz_question_bank(question_id,revision) on delete restrict,
+  check (status<>'approved' or automated_qa_status='passed'),
   check (option_translations is null or
     (pg_catalog.jsonb_typeof(option_translations)='array'
      and pg_catalog.jsonb_array_length(option_translations)=4))
@@ -30,6 +34,9 @@ create table if not exists private.educationtile_question_translation_overlays (
   question_revision integer not null check (question_revision > 0),
   target_language_code text not null default 'ja' check (target_language_code = 'ja'),
   translation_revision integer not null default 1 check (translation_revision > 0),
+  translation_method text not null default 'ai_generated' check (translation_method='ai_generated'),
+  automated_qa_status text not null default 'pending' check (automated_qa_status in ('pending','passed','failed')),
+  automated_qa_version text not null default 'u3.10-ja-1' check (char_length(btrim(automated_qa_version)) between 1 and 40),
   prompt_text text not null check (char_length(btrim(prompt_text)) between 1 and 4000),
   hint_text text,
   explanation_text text,
@@ -42,6 +49,7 @@ create table if not exists private.educationtile_question_translation_overlays (
     references private.educationtile_question_bank(question_id,revision) on delete restrict,
   check (hint_text is null or char_length(btrim(hint_text)) between 1 and 2000),
   check (explanation_text is null or char_length(btrim(explanation_text)) between 1 and 4000),
+  check (status<>'approved' or automated_qa_status='passed'),
   check (option_translations is null or
     (pg_catalog.jsonb_typeof(option_translations)='array'
      and pg_catalog.jsonb_array_length(option_translations)=4))
@@ -108,6 +116,9 @@ begin
        or new.explanation_text is distinct from old.explanation_text
        or new.option_translations is distinct from old.option_translations
        or new.translation_revision is distinct from old.translation_revision
+       or new.translation_method is distinct from old.translation_method
+       or new.automated_qa_status is distinct from old.automated_qa_status
+       or new.automated_qa_version is distinct from old.automated_qa_version
        or new.question_id is distinct from old.question_id
        or new.question_revision is distinct from old.question_revision
        or new.target_language_code is distinct from old.target_language_code then
@@ -173,6 +184,9 @@ begin
        or new.explanation_text is distinct from old.explanation_text
        or new.option_translations is distinct from old.option_translations
        or new.translation_revision is distinct from old.translation_revision
+       or new.translation_method is distinct from old.translation_method
+       or new.automated_qa_status is distinct from old.automated_qa_status
+       or new.automated_qa_version is distinct from old.automated_qa_version
        or new.question_id is distinct from old.question_id
        or new.question_revision is distinct from old.question_revision
        or new.target_language_code is distinct from old.target_language_code then
