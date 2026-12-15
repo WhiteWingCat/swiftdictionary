@@ -9,6 +9,8 @@ function loadLessonSources() {
   const window={};
   const sandbox={window};
   vm.runInNewContext(read("data/languages/english-lessons.js"),sandbox,{filename:"english-lessons.js"});
+  vm.runInNewContext(read("data/chinese-lessons.js"),sandbox,{filename:"chinese-lessons.js"});
+  vm.runInNewContext(read("data/malay-lessons.js"),sandbox,{filename:"malay-lessons.js"});
   vm.runInNewContext(read("data/languages/japanese-lesson-translations.js"),sandbox,{filename:"japanese-lesson-translations.js"});
   return window;
 }
@@ -44,4 +46,29 @@ test("Japanese Lesson translations are explicitly routed for all three existing 
   assert.match(loader,/SWIFT_LESSON_TRANSLATIONS_JA\?\.ms/);
   assert.match(lessons,/const lessonJaRecord=x=>/);
   assert.match(lessons,/translationLanguage==="ja"\s*\?\s*lessonJaRecord\(x\)/);
+});
+
+
+test("Japanese Lesson tranches cover one permanent lesson in Chinese and Malay",()=>{
+  const window=loadLessonSources();
+  const cases=[
+    {code:"zh",catalogue:window.SWIFT_CHINESE_LESSONS,id:"zh-b-pinyin-foundations"},
+    {code:"ms",catalogue:window.SWIFT_MALAY_LESSONS,id:"ms-b-greetings"}
+  ];
+  for(const item of cases){
+    const source=Object.values(item.catalogue).flat().find(lesson=>lesson.id===item.id);
+    const target=window.SWIFT_LESSON_TRANSLATIONS_JA[item.code][item.id];
+    assert.ok(source,item.id+" source lesson exists");
+    assert.ok(target,item.id+" Japanese translation exists");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,item.id+" has "+field);
+    assert.equal(target.practices.length,source.practices.length,item.id+" preserves practice count");
+    target.practices.forEach((practice,index)=>{
+      assert.equal(practice.options.length,source.practices[index].options.length,item.id+" preserves option count "+index);
+      assert.equal(practice.answer,source.practices[index].answer,item.id+" preserves answer index "+index);
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,item.id+" practice prompt is Japanese");
+      practice.options.forEach(option=>assert.match(option,/[ぁ-ゖァ-ヺ一-龯]/u,item.id+" option is Japanese"));
+    });
+    assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,item.id+" title is Japanese");
+  }
 });
