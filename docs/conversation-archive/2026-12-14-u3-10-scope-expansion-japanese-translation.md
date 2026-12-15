@@ -317,3 +317,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Simplified the test slug normalizer to match the runtime's ASCII slug transformation for this approved Malaysian Standard Malay catalogue. The correction is in commit `c864796eb43b4dd15502776c6e3013be634c16a5`.
 - The separate in-memory source audit remains: 93/93 approved words resolve to source entries and Japanese translations, with zero missing records and zero sense-count mismatches. Await a fresh exact-head Actions result for the corrected test.
 - No production code or Japanese translation content changed in this correction; no database writes/migrations, staging preview, activation, merge or deployment occurred.
+
+
+## Fifteenth implementation checkpoint — exact-head regression green (2026-12-15)
+
+- Latest exact-head U3.10 Actions run **49448663961** passed **133/133 tests** (0 failed, 0 skipped) on application commit `c864796eb43b4dd15502776c6e3013be634c16a5`.
+- The pass includes the expanded all-93 Malay Daily Discovery source-to-Japanese mapping test, verifying every approved slug resolves to a real dictionary source entry, every source sense has a Japanese definition and examples, and source/target sense counts match.
+- The Japanese content validator reports readiness with no shipped corpus configured (`entriesChecked: 0`), and its test-only valid fixture passes (`entriesChecked: 2`, no errors). This does not represent a full live Japanese corpus validation.
+- The two preceding failures were resolved: the Malay Dictionary records preserve all source senses, and the test-only slug normalizer now matches the runtime's ASCII behavior.
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
