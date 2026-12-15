@@ -1085,3 +1085,42 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,ms:Object.freeze({...existing,...ms})})
   });
 })();
+
+
+/* U3.10 Japanese Dictionary expansion tranche 02 — ten English and ten Chinese headwords. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const en={
+    benthic:{headword:"底生の",breakdown:"海・湖などの水域の底に生息する生物や、その環境に関する専門用語です。",related:"外洋性（pelagic）；海底；底生生物",senses:[{definition:"海、湖、その他の水域の底に関係すること。",examples:["海底から底生生物の標本を採取しました。","底生環境には、海底での生活に適応した生物が生息しています。"]}]},
+    bewildered:{headword:"当惑した・途方に暮れた",breakdown:"強い混乱や戸惑いを表す形容詞です。予想外の出来事で状況が理解できないときによく使います。",related:"困惑した；混乱した；戸惑い",senses:[{definition:"何が起きているのか分からず、ひどく混乱している状態。",examples:["突然予定が変更され、彼は当惑した様子でした。","皆が拍手を始めたとき、彼女はどうしてよいか分からず戸惑っていました。"]}]},
+    bifurcation:{headword:"二分岐・二股への分岐",breakdown:"bi-（二つ）と分岐を表す語形成に由来し、二つの枝・経路・結果に分かれることを表します。",related:"分岐；二股；二分；分岐点",senses:[{definition:"二つの枝、経路、または異なる結果に分かれること。",examples:["川が二つに分岐し、島の周囲に二本の水路ができました。","登山道は二つの経路を選ぶ分岐点に差しかかります。"]}]},
+    bioaccumulation:{headword:"生物蓄積",breakdown:"bio-（生物）とaccumulation（蓄積）から成る環境科学・毒性学の用語です。",related:"生物濃縮（biomagnification）；蓄積；汚染物質",senses:[{definition:"ある物質が時間の経過とともに生物の体内に徐々に蓄積すること。",examples:["捕食性の魚に含まれる水銀の生物蓄積量を測定しました。","生物蓄積によって、年齢の高い魚ほど汚染物質の濃度が高くなることがあります。"]}]},
+    bioavailability:{headword:"生物学的利用能・バイオアベイラビリティ",breakdown:"bio-（生物）とavailability（利用できる状態）から成る、薬学・栄養学で使われる用語です。",related:"吸収率；利用可能量；薬物動態",senses:[{definition:"物質が体内に取り込まれ、循環系に入るなどして、生物が利用できる状態になる割合。",examples:["食品は特定の栄養素の生物学的利用能に影響することがあります。","この研究では、異なる食品に含まれる鉄の生物学的利用能を比較しました。"]}]},
+    biogeography:{headword:"生物地理学",breakdown:"bio-（生物）とgeography（地理学）を組み合わせた学術用語です。",related:"生物分布；地理的分布；島嶼生物地理学",senses:[{definition:"生物が空間や時間の中でどのように地理的に分布しているかを研究する学問。",examples:["生物地理学によって、近縁種が別々の島に生息する理由を説明できました。","島嶼生物地理学では、島までの距離や島の面積が種の多様性に与える影響を調べます。"]}]},
+    biomagnification:{headword:"生物濃縮",breakdown:"bio-（生物）とmagnification（増大）から成り、食物連鎖に沿った濃度の増加を表します。",related:"生物蓄積（bioaccumulation）；食物連鎖；汚染物質",senses:[{definition:"食物連鎖の上位に進むにつれて、ある物質の濃度が高くなること。",examples:["この研究では、海洋捕食者における汚染物質の生物濃縮を調べました。","分解されにくい汚染物質は、食物連鎖の頂点にいる捕食者ほど高濃度になる場合があります。"]}]},
+    biomimicry:{headword:"バイオミミクリー・生物模倣",breakdown:"bio-（生物）とmimicry（模倣）から成り、生物の構造や仕組みを設計に応用する考え方です。",related:"生物模倣設計；自然に学ぶ設計；バイオインスパイアード設計",senses:[{definition:"生物の構造や過程から着想を得て、材料やシステムを設計すること。",examples:["技術者たちは水をはじく表面を設計するため、生物模倣を活用しました。","その建物の冷却システムは、シロアリ塚の空気の流れを模倣しています。"]}]},
+    birefringence:{headword:"複屈折",breakdown:"光学・鉱物学で使われる用語で、偏光や進行方向によって屈折の仕方が異なる性質を指します。",related:"偏光；屈折；光学異方性",senses:[{definition:"物質が、光の偏光状態や進行方向に応じて異なる屈折を示す性質。",examples:["その鉱物は偏光の下で複屈折を示しました。","偏光顕微鏡で観察すると、その鉱物の複屈折が確認できました。"]}]},
+    apocryphal:{headword:"真偽が疑わしい・偽作とされる",breakdown:"出典や真正性が確かでない話、引用、歴史的逸話などを説明する形容詞です。",related:"真偽不明；疑わしい；出典の確かでない逸話",senses:[{definition:"真実として繰り返し語られているものの、真正性が疑わしいこと。",examples:["その有名な引用は、おそらく真偽が疑わしいものです。","発明家にまつわる話は面白いものの、実際には作り話かもしれません。"]}]}
+  };
+  const zh={
+    "没":{headword:"ない・まだ〜していない／沈む",breakdown:"氵は水に関係する部首ですが、「没」の否定の意味は語全体の用法として覚えます。méi と mò の二つの読みがあります。",related:"没有（ない）；没关系（大丈夫）；沉没（沈没する）",senses:[{definition:"存在・所有・動作の未完了などを否定する。別の読みでは水中に沈むことを表す。",examples:["私はまだ朝ご飯を食べていません。"]}]},
+    "爱":{headword:"愛する・愛",breakdown:"「爱」は簡体字で、好意や大切に思う気持ちを表します。動詞・名詞の両方で使われます。",related:"爱情（愛情）；可爱（かわいい）；爱好（趣味・好み）",senses:[{definition:"人や物事を深く大切に思い、好意や気遣いを持つこと。",examples:["私は家族を愛しています。"]}]},
+    "猫":{headword:"猫",breakdown:"犭（けものへん）は動物に関係する部首です。右側の「苗」は発音の手掛かりになります。",related:"猫咪（猫ちゃん）；小猫（子猫）；猫科（ネコ科）",senses:[{definition:"一般に家庭で飼われる、小型の肉食哺乳類。",examples:["その猫は日なたで過ごすのが好きです。"]}]},
+    "班":{headword:"クラス・班・勤務シフト",breakdown:"字形の左右の部品を確認しつつ、「班級（クラス）」や「上班（出勤する）」などの語で意味を覚えます。部品だけから意味を推測しないようにします。",related:"班级（クラス）；上班（出勤する）；下班（退勤する）",senses:[{definition:"一緒に学習・作業する人々の集まり。また、勤務する時間帯や交替勤務の一単位。",examples:["私たちのクラスには学生が二十人います。"]}]},
+    "生":{headword:"生・生命・生まれる・成長する",breakdown:"単独で使われる漢字で、複数の語の中で部品としても現れます。含まれる語の意味をすべて「生命」だけで説明できるわけではありません。",related:"学生（学生）；生活（生活）；出生（出生）",senses:[{definition:"生まれること、生命、成長などを表し、「学生」のような語にも使われる。",examples:["私はここで生まれました。"]}]},
+    "电":{headword:"電気・電力",breakdown:"簡体字「电」は繁体字「電」に対応します。独立した意味部品に無理に分けず、字全体で覚えます。",related:"电话（電話）；电脑（コンピューター）；电力（電力）",senses:[{definition:"電気や電力を表し、電気機器や通信に関する語にも使われる。",examples:["携帯電話の充電がもうすぐ切れそうです。"]}]},
+    "病":{headword:"病気・病気である",breakdown:"疒（やまいだれ）は病気に関係する部首です。右側の「丙」は発音の手掛かりです。",related:"生病（病気になる）；病人（病人）；疾病（疾病）",senses:[{definition:"身体または精神の健康が損なわれた状態。",examples:["彼は今日、病気です。"]}]},
+    "白":{headword:"白い・白色・空白",breakdown:"画数の少ない独立した漢字です。色の「白」のほか、文脈によって空白を表すこともあります。",related:"白天（昼間）；明白（明らか）；白色（白色）",senses:[{definition:"雪や牛乳のような色。また、何も書かれていない状態を表すこともある。",examples:["その猫は白色です。"]}]},
+    "百":{headword:"百・百の",breakdown:"数字の百を表す漢字です。現代の字形を「一」と「白」の意味の足し算として説明するのは適切ではありません。",related:"百姓（人々）；百分之（パーセント）；百年（百年）",senses:[{definition:"数の100。また、非常に多いことを表す場合もある。",examples:["この本は百ページあります。"]}]},
+    "穿":{headword:"着る・身につける／通り抜ける",breakdown:"「穴」と「牙」から成る字形です。衣服を身につける意味と、空間を通り抜ける意味は文脈で区別します。",related:"穿衣（服を着る）；穿过（通り抜ける）；穿鞋（靴を履く）",senses:[{definition:"衣服などを身につけること。また、ある空間や物を通り抜けること。",examples:["今日は少し寒いので、上着を着るのを忘れないでください。"]}]}
+  };
+  const languages=current.languages||{};
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...languages,
+      en:Object.freeze({...languages.en,...en}),
+      zh:Object.freeze({...languages.zh,...zh})
+    })
+  });
+})();
