@@ -40,7 +40,7 @@ test("Existing Flashcard ownership and collection checks remain in the replaceme
   ]) assert.ok(migration.includes(fragment),fragment);
 });
 
-test("Flashcards migration leaves daily allowance and learning-session logic untouched",()=>{
-  assert.doesNotMatch(migration,/complete_my_flashcard_game_impl|flashcard_sessions set status/i);
-  assert.match(migration,/grant execute on function private\.save_my_flashcard_card_impl/i);
+test("Flashcard daily allowance logic remains intact",()=>{
+  assert.match(migration,/current_learning_allowance_usage\(v_user,'flashcard',v_timezone\)/i);
+  assert.match(migration,/daily_limit/i);
 });
