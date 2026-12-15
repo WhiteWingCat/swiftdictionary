@@ -439,3 +439,24 @@ test("Japanese Malay Daily Learning intermediate tranche covers ten topics and p
     assert.match(item.questions[0].explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
   }
 });
+
+
+test("Malay Daily Discovery reuses Japanese Dictionary entries for dictionary-backed words",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-dictionary-translations.js"),"utf8"),{window});
+  const translations=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms;
+  const words=["saya","tidur","tolong","terima kasih","untuk","pejabat","pekerja","majikan","pekerjaan","wang"];
+  for(const word of words){
+    const record=translations[word];
+    assert.ok(record,word+" has a Japanese Dictionary record");
+    assert.ok(record.headword,word+" has a Japanese headword");
+    assert.ok(record.senses?.[0]?.definition,word+" has a Japanese definition");
+    assert.ok(record.senses?.[0]?.examples?.length,word+" has Japanese examples");
+  }
+  const runtime=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
+  assert.ok(runtime.includes("SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.[item.word]"),"Malay Discovery can fall back to Dictionary Japanese translations");
+  const start=runtime.indexOf("const MALAY_DAILY_DISCOVERY_APPROVED_WORDS");
+  const open=runtime.indexOf("[",start),end=runtime.indexOf("];",open);
+  const slugs=[...runtime.slice(open,end).matchAll(/"([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(slugs.length,93,"approved Malay Daily Discovery source catalogue remains 93 words");
+});
