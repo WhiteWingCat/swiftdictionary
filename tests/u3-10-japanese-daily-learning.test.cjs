@@ -460,3 +460,46 @@ test("Malay Daily Discovery reuses Japanese Dictionary entries for dictionary-ba
   const slugs=[...runtime.slice(open,end).matchAll(/"([^"]+)"/g)].map(match=>match[1]);
   assert.equal(slugs.length,93,"approved Malay Daily Discovery source catalogue remains 93 words");
 });
+
+
+test("Japanese Malay Daily Learning final tranche completes all 60 topics and applications",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/malay-daily-learning.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.ms;
+  const source=window.SWIFT_MALAY_DAILY_LEARNING;
+  const topics=[
+    "ms-topic-ms-kohesi-04","ms-topic-ms-hujah-04","ms-topic-ms-bahasa-kiasan-04",
+    "ms-topic-ms-kritik-sumber-04","ms-topic-ms-gaya-bahasa-04","ms-topic-ms-andaian-04",
+    "ms-topic-ms-parafrasa-04","ms-topic-ms-penulisan-rumusan-04","ms-topic-ms-analisis-data-04",
+    "ms-topic-ms-penilaian-dasar-04"
+  ];
+  const applications={
+    "ms-application-ms-kohesi-04":1,
+    "ms-application-ms-hujah-04":0,
+    "ms-application-ms-bahasa-kiasan-04":3,
+    "ms-application-ms-kritik-sumber-04":2,
+    "ms-application-ms-gaya-bahasa-04":1,
+    "ms-application-ms-andaian-04":0,
+    "ms-application-ms-parafrasa-04":3,
+    "ms-application-ms-penulisan-rumusan-04":2,
+    "ms-application-ms-analisis-data-04":1,
+    "ms-application-ms-penilaian-dasar-04":0
+  };
+  for(const id of topics){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    for(const field of ["title","body","example"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  }
+  for(const [id,answer] of Object.entries(applications)){
+    const item=pack[id];
+    const sourceItem=source.applications.find(entry=>entry.id===id);
+    assert.ok(item,id+" Japanese translation exists");
+    assert.ok(sourceItem,id+" source application exists");
+    assert.equal(sourceItem.questions[0].answer,answer,id+" has the semantically correct answer index");
+    assert.equal(item.questions.length,sourceItem.questions.length,id+" preserves question count");
+    assert.equal(item.questions[0].options.length,sourceItem.questions[0].options.length,id+" preserves option count");
+    assert.match(item.questions[0].q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt is Japanese");
+    assert.match(item.questions[0].explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
+  }
+});
