@@ -6318,3 +6318,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 40 — sport, fitness and body vocabulary. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ kejohanan:{headword:"選手権・大会・トーナメント",breakdown:"優勝者を決めるために、複数の参加者やチームが競い合う大会です。",related:"選手権；大会；トーナメント；競技会；優勝",examples:["学校のバドミントン大会は来週始まります。"],senses:[{definition:"複数の参加者やチームが優勝者を決めるために競う大会。",examples:["学校のバドミントン大会は来週始まります。"]}]},
+ peserta:{headword:"参加者・出場者",breakdown:"活動や競技に参加する人です。",related:"参加者；出場者；競技者；参加；メンバー",examples:["各参加者はワークショップが始まる前に登録します。"],senses:[{definition:"活動や競技に参加する人。",examples:["各参加者はワークショップが始まる前に登録します。"]}]},
+ pengadil:{headword:"審判・レフェリー",breakdown:"競技を監督し、規則が守られているかを確認する人です。",related:"審判；レフェリー；判定員；競技規則；試合",examples:["選手が反則をしたとき、審判は笛を吹きました。"],senses:[{definition:"競技を監督し、規則を適用する人。",examples:["選手が反則をしたとき、審判は笛を吹きました。"]}]},
+ kecergasan:{headword:"体力・フィットネス",breakdown:"身体が健康で、身体活動を十分に行える状態です。",related:"体力；フィットネス；健康状態；運動能力；持久力",examples:["毎夕の早歩きは体力の向上に役立ちます。"],senses:[{definition:"健康で、身体活動を十分に行える身体の状態。",examples:["毎夕の早歩きは体力の向上に役立ちます。"]}]},
+ regangan:{headword:"ストレッチ・伸展運動",breakdown:"身体を運動に備えさせたり、筋肉の緊張を和らげたりするために筋肉を伸ばす動きです。",related:"ストレッチ；伸展運動；柔軟体操；筋肉；準備運動",examples:["走り始める前に軽いストレッチをしてください。"],senses:[{definition:"身体の準備や筋肉の緊張緩和のために筋肉を伸ばす動き。",examples:["走り始める前に軽いストレッチをしてください。"]}]},
+ otot:{headword:"筋肉",breakdown:"収縮と弛緩によって身体の動きを生み出す組織です。",related:"筋肉；筋組織；収縮；弛緩；運動",examples:["丘を登った後、脚の筋肉が痛くなりました。"],senses:[{definition:"収縮と弛緩によって動きを生み出す身体の組織。",examples:["丘を登った後、脚の筋肉が痛くなりました。"]}]},
+ sendi:{headword:"関節",breakdown:"骨と骨がつながり、身体の動きを可能にする部分です。",related:"関節；骨；可動域；軟骨；身体構造",examples:["適切な運動は関節の柔軟性を保つのに役立ちます。"],senses:[{definition:"骨と骨が接し、動きを可能にする部分。",examples:["適切な運動は関節の柔軟性を保つのに役立ちます。"]}]},
+ kulit:{headword:"皮膚",breakdown:"人間や動物の身体を覆い、保護する外側の層です。",related:"皮膚；肌；表皮；保護；身体組織",examples:["屋外にいるときは日焼け止めを使って肌を守ってください。"],senses:[{definition:"人間や動物の身体を保護する外側の層。",examples:["屋外にいるときは日焼け止めを使って肌を守ってください。"]}]},
+ rambut:{headword:"髪・毛髪",breakdown:"頭皮や身体の特定の部分に生える細い毛です。",related:"髪；毛髪；頭髪；毛；頭皮",examples:["彼女は料理を始める前に髪を結びました。"],senses:[{definition:"頭皮や身体の特定の部分に生える細い毛。",examples:["彼女は料理を始める前に髪を結びました。"]}]},
+ kening:{headword:"眉・眉毛",breakdown:"左右それぞれの目の上に生えている毛の列です。",related:"眉；眉毛；眉間；目元；顔",examples:["その知らせを聞いて、彼女は眉を上げました。"],senses:[{definition:"それぞれの目の上に生えている毛の列。",examples:["その知らせを聞いて、彼女は眉を上げました。"]}]},
+ dagu:{headword:"顎・あご",breakdown:"口の下に位置する顔の下部です。",related:"顎；あご；下顎；顔；口元",examples:["マスクのひもが顎の下で窮屈に感じました。"],senses:[{definition:"口の下にある顔の下部。",examples:["マスクのひもが顎の下で窮屈に感じました。"]}]},
+ bahu:{headword:"肩",breakdown:"腕と胴体をつなぐ身体の部分です。",related:"肩；肩関節；腕；胴体；肩こり",examples:["重すぎるバッグのせいで肩が痛くなりました。"],senses:[{definition:"腕と胴体をつなぐ身体の部分。",examples:["重すぎるバッグのせいで肩が痛くなりました。"]}]},
+ siku:{headword:"肘（ひじ）",breakdown:"上腕と前腕をつなぐ関節です。",related:"肘；肘関節；上腕；前腕；関節",examples:["軽い重りを持ち上げるときは肘を曲げてください。"],senses:[{definition:"上腕と前腕をつなぐ関節。",examples:["軽い重りを持ち上げるときは肘を曲げてください。"]}]},
+ "pergelangan tangan":{headword:"手首",breakdown:"手と前腕をつなぐ関節です。",related:"手首；手関節；前腕；手；関節",examples:["私は左手首に腕時計を着けています。"],senses:[{definition:"手と前腕をつなぐ関節。",examples:["私は左手首に腕時計を着けています。"]}]},
+ "tapak tangan":{headword:"手のひら・掌",breakdown:"物を握ったり触れたりするときに使う、手の内側の面です。",related:"手のひら；掌；手；握る；触れる",examples:["彼女は手のひらの上に硬貨を置きました。"],senses:[{definition:"物を握ったり触れたりするために使う手の内側の面。",examples:["彼女は手のひらの上に硬貨を置きました。"]}]},
+ tumit:{headword:"かかと",breakdown:"足首の下に位置する足の後ろ側の部分です。",related:"かかと；踵；足；足首；靴",examples:["長く歩いた後、彼女のかかとに靴ずれができました。"],senses:[{definition:"足首の下にある足の後ろ側の部分。",examples:["長く歩いた後、彼女のかかとに靴ずれができました。"]}]},
+ betis:{headword:"ふくらはぎ",breakdown:"膝と足首の間にある下腿の後ろ側の部分です。",related:"ふくらはぎ；下腿；腓腹筋；脚；筋肉",examples:["走った後、彼のふくらはぎの筋肉がつりました。"],senses:[{definition:"膝と足首の間にある下腿の後ろ側の部分。",examples:["走った後、彼のふくらはぎの筋肉がつりました。"]}]},
+ lutut:{headword:"膝（ひざ）",breakdown:"太ももと下腿をつなぐ関節です。",related:"膝；膝関節；太もも；下腿；関節",examples:["階段を上ると右膝が痛みます。"],senses:[{definition:"太ももと下腿をつなぐ関節。",examples:["階段を上ると右膝が痛みます。"]}]},
+ pinggang:{headword:"腰・ウエスト",breakdown:"胸部と臀部の間にある身体の部分です。",related:"腰；ウエスト；腰部；胴；骨盤",examples:["そのベルトは彼女の腰にはきつすぎました。"],senses:[{definition:"胸部と臀部の間にある身体の部分。",examples:["そのベルトは彼女の腰にはきつすぎました。"]}]},
+ "paru-paru":{headword:"肺",breakdown:"酸素を取り込み、二酸化炭素を排出する呼吸器官です。",related:"肺；呼吸器；酸素；二酸化炭素；呼吸",examples:["たばこの煙は肺の健康に悪影響を与えることがあります。"],senses:[{definition:"酸素を取り込み、二酸化炭素を排出する呼吸器官。",examples:["たばこの煙は肺の健康に悪影響を与えることがあります。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
