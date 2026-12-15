@@ -53,8 +53,8 @@ jobs:
       - name: Inspect next untranslated Dictionary source tranche
         run: >
           node scripts/japanese/dump-dictionary-source-records.cjs
-          en=decide,decision,decolonization,defiant,definitely,delay,demography,deontology,depend,dependable,describe,deserve,despite,despondent,detail,develop,diagenesis,diapause,diaspora,dichotomy
-          ms=antara,api,apabila,arah,atas,awan,ayah,ayam,bandar,bangun,baring,bas,basah,bawah,bayar,belajar,beli,belum,benar,benda
+          en=difference,differentiation,dihedral,dilution,directly,disambiguation,disappoint,disappointed,discipline,discover,discuss,dismayed,dissonance,draft,dread,eager,ecotone,effective,efficacy,efficient
+          ms=benci,berani,berat,bersih,besi,betul,bilik,binatang,bintang,biru,buah,bulan,bulat,bunga,buruk,cermin,cuaca,daging,dalam,dapur
       - name: List untranslated Japanese Dictionary headwords
         run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
       - name: Validate the Japanese Quiz and EducationTile SQL overlays
