@@ -533,3 +533,11 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head run **49455374758** passed **151/151 tests**, 0 failed, 0 skipped, on application commit `ba24b4d576c1ffd9a01340abec256eeededb2177`.
 - This validates the nine expansion-04 Japanese lesson records and the prior foundation/expansion-02/03 content.
 - Added the next nine Japanese Malay Lessons from expansion batch 05 (home/household, school/learning, feelings/opinions, conditionals, quantifiers/classifiers, cause/effect, data/statistics, formal correspondence and ethical/inclusive language). Commits: `c955471ad01b81867fd2c5f6bac97a132054af5e` and `11178dee8ef1e61bec3c45e6817e5b4b28b09cad`; exact-head run **49455597732** is queued.
+
+
+## Thirty-seventh implementation checkpoint — Malay permanent Lessons 45/72 verified (2026-12-15)
+
+- Added Japanese translations for all nine lessons in `data/malay-lessons-expansion-05.js`: home/household, school/learning, feelings/opinions, conditionals, quantifiers/classifiers, cause/effect, data/statistical language, policy/formal correspondence and ethical/inclusive language.
+- Malay permanent Lesson Japanese coverage is now **45/72**: foundation plus expansion batches 02–05.
+- Exact-head run **49455741190** passed **152/152 tests**, 0 failed, 0 skipped, on application commit `fcf89b24fa4c72a646d50957938b2293a1d5ef0f`.
+- Added Japanese translations and source-linked tests for the next nine lessons in expansion batch 06 (food/drink, daily activities, weather/seasons, pronouns/reference, derivation, paragraph development, nuance/stance, source synthesis and revision/proofreading). Commits: `451d49d4e107d4f8bad117416c45391cf35c7752` and `9cd5146f1c7ba59fb14783681ce2cbeaea712c16`; exact-head run **49455859517** is in progress.
