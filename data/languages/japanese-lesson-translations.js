@@ -1194,7 +1194,7 @@
       practices:[
         {q:"正しい所有表現を選んでください。",options:["rumah saya（私の家）","saya rumah（私 家）","rumah kepada saya（私に家）","saya punya kepada rumah（私 所有する に 家）"],answer:0},
         {q:"兄より年下の男の子を指す一般的な呼び方はどれですか？",options:["adik（弟・妹）","datuk（祖父）","bapa saudara（叔父）","cucu（孫）"],answer:0},
-        {q:"家族のメンバーを明確に紹介している文はどれですか？",options:["こちらは私の兄、Amirです。","Abang kepada ini saya Amir。","Saya ini abang kepada Amir。","Amir saya abang ini kepada。"],answer:0}
+        {q:"家族のメンバーを明確に紹介している文はどれですか？",options:["こちらは私の兄、Amirです。","「Abang kepada ini saya Amir」という不自然な語順","「Saya ini abang kepada Amir」という不自然な語順","「Amir saya abang ini kepada」という不自然な語順"],answer:0}
       ]
     },
     "ms-b-places-and-directions":{
@@ -1207,7 +1207,7 @@
       mistakes:["位置を示す「di sebelah kanan」と、移動方向を示す「ke kanan」を混同しないでください。"],
       practices:[
         {q:"場所を示す語句はどれですか？",options:["di hadapan kedai（店の前に）","ke hadapan（前方へ）","belok ke kiri（左に曲がる）","terus berjalan（まっすぐ進む）"],answer:0},
-        {q:"道を尋ねる丁寧な表現はどれですか？",options:["すみません、駅への道を教えていただけますか？","今すぐ教えろ！","あなたはどこへ行くの？","Jalan itu saya。"],answer:0},
+        {q:"道を尋ねる丁寧な表現はどれですか？",options:["すみません、駅への道を教えていただけますか？","今すぐ教えろ！","あなたはどこへ行くの？","「Jalan itu saya」という不自然な語順"],answer:0},
         {q:"右に曲がることを示す指示はどれですか？",options:["Belok ke kanan（右に曲がる）","Berhenti di hadapan（前で止まる）","Terus ke belakang（後ろへ進む）","Belok ke kiri（左に曲がる）"],answer:0}
       ]
     },
@@ -1236,7 +1236,7 @@
       practices:[
         {q:"文を完成させてください：Bas ini lebih besar ___ van itu.",options:["daripada（〜より）","kepada（〜宛てに）","kerana（なぜなら）","supaya（〜するために）"],answer:0},
         {q:"最上級を示す形はどれですか？",options:["paling tinggi（最も高い）","agak tinggi（やや高い）","kurang tinggi（あまり高くない）","sama tinggi（同じ高さ）"],answer:0},
-        {q:"文法的に正しい比較文はどれですか？",options:["この本の価格はあの本の価格と同じです。","Harga buku ini sama daripada harga itu。","Harga buku ini paling daripada buku itu。","Harga buku ini lebih sama buku itu。"],answer:0}
+        {q:"文法的に正しい比較文はどれですか？",options:["この本の価格はあの本の価格と同じです。","「Harga buku ini sama daripada harga itu」という不自然な比較表現","「Harga buku ini paling daripada buku itu」という不自然な比較表現","「Harga buku ini lebih sama buku itu」という不自然な比較表現"],answer:0}
       ]
     },
     "ms-i-kata-penguat":{
@@ -1263,7 +1263,7 @@
       mistakes:["原因を導くために「supaya」を使わないでください。理由を述べる場合は「kerana」を使います。"],
       practices:[
         {q:"目的を示す接続詞はどれですか？",options:["supaya（〜するために）","kerana（なぜなら）","tetapi（しかし）","atau（または）"],answer:0},
-        {q:"原因関係を示す文はどれですか？",options:["球場が水浸しになったため、試合は中止されました。","Perlawanan dibatalkan supaya padang banjir。","Perlawanan dibatalkan tetapi padang kerana。","Perlawanan apabila padang atau。"],answer:0},
+        {q:"原因関係を示す文はどれですか？",options:["球場が水浸しになったため、試合は中止されました。","「Perlawanan dibatalkan supaya padang banjir」という不自然な因果表現","「Perlawanan dibatalkan tetapi padang kerana」という不自然な語順","「Perlawanan apabila padang atau」という不自然な語順"],answer:0},
         {q:"主従複文の特徴は何ですか？",options:["主節と、それに依存する従属節がある。","動詞がない。","すべての節が独立している。","一語だけで構成される。"],answer:0}
       ]
     },
