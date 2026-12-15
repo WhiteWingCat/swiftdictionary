@@ -37,7 +37,7 @@ insert into private.educationtile_question_translation_overlays(
 
 -- Malaysian Standard Malay course
 ('et-exp-ms-ms-b-advanced-03',1,'ja',1,'変化の中には、避けられないものもあります。',null,'空欄に入る語は「tidak dapat dielakkan」（避けられない）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-exp-ms-ms-b-beginner-03',1,'ja',1,'その川は村の近くを流れています。',null,'空欄に入る語は「sungai」（川）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-exp-ms-ms-b-beginner-04',1,'ja',1,'私たちは{{blank}}で静かに勉強します。',null,'空欄に入る語は「perpustakaan」（図書館）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-b-intermediate-03',1,'ja',1,'ヘルメットは頭を守ってくれます。',null,'空欄に入る語は「melindungi」（守る）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-advanced-03',1,'ja',1,'単語を完成させてください：tidak dapa＿ dielakkan（必ず起こり、避けられない）。',null,'完成した語句は「tidak dapat dielakkan」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-beginner-03',1,'ja',1,'単語を完成させてください：sun＿ai（陸地を自然に流れる水路）。',null,'完成した単語は「sungai」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
