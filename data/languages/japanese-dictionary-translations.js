@@ -885,3 +885,52 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,ms:Object.freeze({...current.languages?.ms,...ms})})
   });
 })();
+
+/* Japanese Dictionary expansion: next ten English and Chinese entries. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const en={
+    anthropogenic:{headword:"人為起源の・人間活動による",senses:[{definition:"人間の活動によって引き起こされた、または生み出されたこと。",examples:["その報告書は、人為起源の排出と自然由来の排出を区別しました。","研究者たちは、人為的な温暖化と自然の気候変動を比較しました。"]}]},
+    anxious:{headword:"不安な・心配している",senses:[{definition:"起こるかもしれないことについて、心配や緊張を感じていること。",examples:["私は就職面接の前に不安を感じます。","彼女は結果を早く知りたがっていました。"]}]},
+    barely:{headword:"かろうじて・ほとんど〜ない",senses:[{definition:"ぎりぎりの程度で、またはごくわずかな差であること。",examples:["私は最終列車にかろうじて間に合いました。","部屋がとても静かだったので、彼の声がほとんど聞こえませんでした。"]}]},
+    baroclinic:{headword:"傾圧の・バロクリニックの",senses:[{definition:"流体の密度が圧力と温度に依存し、圧力面と密度面が交差し得る性質に関すること。",examples:["傾圧不安定は、その嵐の発達に寄与しました。","気象学者たちは中緯度低気圧における傾圧発達を研究しました。"]}]},
+    baroque:{headword:"バロック様式の・バロック",senses:[
+      {definition:"劇的な細部、豊かな装飾、強い対比を特徴とする、バロック様式に属する、または似ていること。",examples:["博物館には精巧なバロック様式の祭壇が展示されていました。","その宮殿には、豪華に装飾されたバロック様式の天井があります。"]},
+      {definition:"16世紀後半のヨーロッパで発展し、劇的な形態と華麗な装飾を特徴とする芸術・建築様式。",examples:["その展覧会ではバロック芸術の作品が紹介されていました。","バロックはヨーロッパの建築や音楽に大きな影響を与えました。"]}
+    ]},
+    basically:{headword:"基本的に・要するに",senses:[{definition:"最も単純な、または最も重要な意味において。",examples:["要するに、私たちは最初からやり直す必要があります。","その二つの計画は基本的に同じです。"]}]},
+    beam:{headword:"満面の笑みを浮かべる／梁・光線",senses:[
+      {definition:"幸せや誇り、喜びを感じて、顔いっぱいに笑うこと。",examples:["彼女はチームが勝ったとき、誇らしげに満面の笑みを浮かべました。","彼は子どもたちが部屋に入ってくると、にこやかに笑いかけました。"]},
+      {definition:"構造物を支える長くて丈夫な木材・金属などの梁。また、細い光の筋。",examples:["木の梁が屋根を支えています。","窓から一筋の太陽光が差し込みました。"]}
+    ]},
+    beckon:{headword:"手招きする・合図して呼ぶ",senses:[{definition:"多くの場合、手の動きで人に近くへ来るよう合図すること。",examples:["ウェイターは空いているテーブルの方へ私たちを手招きしました。","彼女は私に付いてくるよう、戸口から手招きしました。"]}]},
+    behave:{headword:"振る舞う・行動する",senses:[{definition:"特定の方法で行動したり、態度を示したりすること。",examples:["子どもたちはレストランで行儀よくしていました。","会議中は礼儀正しく振る舞ってください。"]}]},
+    believable:{headword:"信じられる・説得力のある",senses:[{definition:"真実であると受け入れられるほど、もっともらしい、または説得力があること。",examples:["その登場人物の反応には説得力がありました。","変更について、納得できる理由を示してください。"]}]}
+  };
+  const zh={
+    "把":{headword:"把構文の標識・手に持つ",part:"中国語の語彙",breakdown:"扌（てへん）は手の動作に関係し、巴は発音の手掛かりです。",related:"把手；一把椅子；把门关上",senses:[{definition:"「把」構文で目的語を動詞の前に置き、対象への処置や変化を示します。また、手で持つことも表します。",examples:["ドアを閉めてください。"]}]},
+    "方":{headword:"方向・四角・方法",part:"漢字",breakdown:"独体字です。方向・形・方法など、複数の関連する意味を持ちます。",related:"方向；方法；地方",senses:[{definition:"方向や方角、四角い形、または物事を行う方法を表します。",examples:["あなたはどのような方法で勉強しますか？"]}]},
+    "日":{headword:"日・日付・太陽",part:"中国語の語彙",breakdown:"独体字で、古い字形は太陽をかたどっています。",related:"日子；生日；日期",senses:[{definition:"一日という期間、日付、または太陽を表します。",examples:["今日は何月何日ですか？"]}]},
+    "明":{headword:"明るい・明らかな・翌日",part:"漢字",breakdown:"「日」と「月」から成ります。明るさを覚える手掛かりになりますが、字源をこの説明だけに限定しないでください。",related:"明白；明天；明亮",senses:[{definition:"明るいこと、明確であること、または翌日を表します。",examples:["明日、また話し合いましょう。"]}]},
+    "是":{headword:"〜である・はい・正しい",part:"中国語の語彙",breakdown:"判断や確認を表す高頻度の語です。英語とは語順が異なることがあります。",related:"但是；不是；可是",senses:[{definition:"人や物の身分・性質を判断したり、内容を肯定したりすることを表します。",examples:["彼女は私の先生です。"]}]},
+    "更":{headword:"さらに・もっと",part:"中国語の語彙",breakdown:"独体字で、比較文において程度が一段と高くなることを表します。",related:"更加；更好；更快",senses:[{definition:"程度がさらに増すことを表します。",examples:["今日は昨日よりさらに寒いです。"]}]},
+    "有":{headword:"持っている・ある・いる",part:"中国語の語彙",breakdown:"現代の字形は全体として覚えるとよいでしょう。所有や存在を表す高頻度の語です。",related:"没有；有用；有名",senses:[{definition:"所有していること、または人や物が存在することを表します。",examples:["近くにカフェが一軒あります。"]}]},
+    "本":{headword:"根本・基礎・この／冊",part:"漢字",breakdown:"「木」の下に一本の横線を加え、木の根元を示す指事的な字形として説明されます。",related:"本来；本子；一本书",senses:[{definition:"根本や基礎を表します。また、書籍を数える量詞としても使われます。",examples:["この本はとても面白いです。"]}]},
+    "来":{headword:"来る",part:"中国語の語彙",breakdown:"独体字で、「去」と対比して方向を覚えると理解しやすくなります。",related:"回来；来吧；来得及",senses:[{definition:"話し手や基準となる場所に向かって移動することを表します。",examples:["あなたはいつ来ますか？"]}]},
+    "水":{headword:"水",part:"中国語の語彙",breakdown:"独体象形文字です。",related:"水果；开水；水杯",senses:[{definition:"無色・無味の一般的な液体を表します。",examples:["水を一杯ください。"]}]}
+  };
+  const words=Object.keys(en);
+  const enDetails=Object.fromEntries(words.map(word=>[word,{
+    ...en[word],
+    breakdown:"英単語の語形や語源を必要に応じて確認します。この項目は中国語の漢字分解を示すものではありません。",
+    related:"関連する英語の語彙や表現は、辞書の検索機能で確認できます。"
+  }]));
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      en:Object.freeze({...current.languages?.en,...enDetails}),
+      zh:Object.freeze({...current.languages?.zh,...zh})
+    })
+  });
+})();
