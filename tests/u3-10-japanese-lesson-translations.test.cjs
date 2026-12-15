@@ -190,3 +190,33 @@ test("Japanese translations cover five further Simplified Chinese beginner Lesso
     });
   }
 });
+
+
+test("Japanese translations cover all remaining local Malay permanent Lessons",()=>{
+  const window={};
+  for(const file of ["../data/malay-lessons.js","../data/languages/japanese-lesson-translations.js"])
+    vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
+  const source=Object.values(window.SWIFT_MALAY_LESSONS).flat();
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
+  const ids=["ms-i-kata-ganda","ms-a-ragam-bahasa","ms-a-wacana-penanda","ms-a-penyuntingan"];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id),target=translated[id];
+    assert.ok(original,id+" source lesson exists");
+    assert.ok(target,id+" Japanese translation exists");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+    for(const field of ["topic","title","summary"])
+      assert.match(target[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    for(const field of ["explanation","points","examples","mistakes"]){
+      assert.equal(target[field].length,original[field].length,id+" preserves "+field+" count");
+      target[field].forEach((value,index)=>assert.match(value,/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" "+index+" is Japanese"));
+    }
+    assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+    target.practices.forEach((practice,index)=>{
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
+      assert.equal(practice.options.length,original.practices[index].options.length,id+" option count "+index);
+      assert.equal(practice.answer,original.practices[index].answer,id+" answer index "+index);
+      practice.options.forEach((option,optionIndex)=>assert.ok(typeof option==="string"&&option.trim(),id+" option "+index+"-"+optionIndex+" remains available"));
+    });
+  }
+});
