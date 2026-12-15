@@ -438,3 +438,30 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
   });
 })();
+
+
+/* Malay Dictionary tranche 06: banking, services, healthcare and public facilities. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    akaun:{headword:"口座・アカウント",part:"名詞",senses:[{definition:"銀行などの機関が管理する、個人または組織の金融記録。",examples:["彼は銀行口座の残高を確認しました。","私は普通預金口座を開設しました。"]}]},
+    tunai:{headword:"現金の・現金で",part:"形容詞",senses:[{definition:"信用払いや後払いではなく、現物の紙幣や硬貨で支払う形。",examples:["その客は現金で支払いました。","その店は現金での支払いを受け付けています。"]}]},
+    pelanggan:{headword:"顧客・お客様",part:"名詞",senses:[{definition:"商品を購入したり、事業者のサービスを利用したりする人。",examples:["顧客はサービスカウンターで苦情を申し立てることができます。","その店はすべての顧客に丁寧に対応します。"]}]},
+    perkhidmatan:{headword:"サービス・役務",part:"名詞",senses:[{definition:"他者の必要を満たすために提供される仕事や援助。",examples:["その地域のバスサービスは早朝に始まります。","この窓口は一般の人々にサービスを提供しています。"]}]},
+    hospital:{headword:"病院",part:"名詞",senses:[{definition:"患者に治療や医療ケアを提供する医療機関。",examples:["その患者は救急車で病院へ運ばれました。","公立病院はさまざまな医療サービスを提供しています。"]}]},
+    klinik:{headword:"診療所・クリニック",part:"名詞",senses:[{definition:"患者が診察、助言、医療処置を受ける施設。",examples:["熱があるので診療所へ行きます。","その診療所は診療時間中に開いています。"]}]},
+    ubat:{headword:"薬・医薬品",part:"名詞",senses:[{definition:"病気の予防、症状の緩和、治療に使われる物質や製剤。",examples:["医師の指示に従って薬を服用してください。","その薬は適切な場所に保管する必要があります。"]}]},
+    doktor:{headword:"医師・医者",part:"名詞",senses:[{definition:"患者を診察し、診断し、治療する訓練を受けた医療従事者。",examples:["医師はその患者の状態を診察しました。","私は医師の診察予約を取りました。"]}]},
+    jururawat:{headword:"看護師",part:"名詞",senses:[{definition:"患者の世話をし、治療や医療処置を支援する医療従事者。",examples:["看護師は患者が歩くのを手伝いました。","その看護師は子どもの体温を測りました。"]}]},
+    polis:{headword:"警察官",part:"名詞",senses:[{definition:"治安を守り、法律を執行する任務を担う警察組織の職員。",examples:["警察官は交差点で交通整理をしています。","彼は警察に被害届を出しました。"]}]},
+    "balai polis":{headword:"警察署",part:"名詞",senses:[{definition:"警察官が勤務し、市民が届け出や相談を行う建物または事務所。",examples:["彼らは被害届を出すために警察署へ行きました。","その警察署は消防署の近くにあります。"]}]},
+    "pejabat pos":{headword:"郵便局",part:"名詞",senses:[{definition:"手紙や小包の発送、郵便関連サービスを利用できる場所。",examples:["私は郵便局で小包を送りました。","その郵便局では切手を販売しています。"]}]},
+    perpustakaan:{headword:"図書館",part:"名詞",senses:[{definition:"貸し出しや閲覧、調査のために本や読書資料を保管・提供する場所。",examples:["生徒たちは学校の図書館で読書をしています。","その公共図書館には学習スペースがあります。"]}]},
+    universiti:{headword:"大学",part:"名詞",senses:[{definition:"学術課程を提供し、研究を行う高等教育機関。",examples:["私の姉は公立大学で学んでいます。","その大学は工学課程を提供しています。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
