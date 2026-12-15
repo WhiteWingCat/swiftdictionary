@@ -379,3 +379,10 @@ No schema or data writes were made. The additive migration sequence must install
 - Added dedicated tests for all ten records. Read-back syntax compilation and targeted checks passed.
 - Latest exact-head U3.10 Actions run **49449855527** is queued on application commit `28627732988c7388074ba87a2db7bee9e3d05c0b`. The last completed full pass remains 138/138 on the prior Chinese-complete checkpoint; await this run for the 60-record English checkpoint.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Twenty-second implementation checkpoint — English Discovery 60-record regression passed (2026-12-15)
+
+- Exact-head U3.10 Actions run **49449855527** passed **139/139 tests** (0 failed, 0 skipped) on application commit `28627732988c7388074ba87a2db7bee9e3d05c0b`.
+- The run includes the ten new English Daily Discovery entries and their dedicated Japanese field/example assertions. Chinese and Malay Daily Discovery remain fully covered at 93/93 each.
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
