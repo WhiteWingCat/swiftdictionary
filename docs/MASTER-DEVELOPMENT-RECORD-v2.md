@@ -588,3 +588,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Expansion batch 03's next nine Malay Lesson translations are implemented; run 49454988454 is pending and not counted as verified.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-fourth-implementation-checkpoint--malay-permanent-lesson-expansion-02-translated-2026-12-15).
 
+### U3.10 Japanese translation checkpoint — Malay permanent Lessons 27/72
+
+- Added Japanese translations for all nine lessons in Malay expansion batch 03; Malay Lesson coverage is 27/72.
+- Exact-head run 49455119198 passed **150/150 tests**, 0 failed, 0 skipped, on application commit `a569d12a5dfdb41e95de8769b0271c7fefef2aa6`.
+- Expansion batch 04 is implemented; run 49455267006 is queued and its results are pending.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-fifth-implementation-checkpoint--malay-permanent-lessons-2772-verified-2026-12-15).
+
