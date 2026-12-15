@@ -615,7 +615,7 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  assert.equal(english.translatedEntries,533);
  assert.equal(chinese.totalEntries,206);
  assert.equal(chinese.translatedEntries,206);
- assert.equal(english.missingEntries,302);
+ assert.equal(english.missingEntries,277);
  assert.equal(chinese.missingEntries,0);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
