@@ -111,6 +111,39 @@
         {q:"約束したことを実行する、という意味の表現はどれですか？",options:["keep a promise（約束を守る）","take a break（休憩する）","make a mistake（間違える）"],answer:0}
       ]
     }
+,
+    ,
+    "i-perfect": {
+      topic:"動詞の時制と相",
+      title:"過去の出来事を現在と結びつける",
+      summary:"経験や現在との関係を表す現在完了形を使いましょう。",
+      explanation:"現在完了形は、過去の出来事や状態を現在と結びつけて表します。人生経験、最近起きたことの結果、または過去に始まり現在も続いている状態などによく使われます。yesterday（昨日）のように終わった過去の時点を示す場合は、通常、過去形を使います。完了相には、ほかにも便利な形があります。現在完了進行形は have / has been + 動詞の -ing 形で作り、過去に始まり現在も続いている活動や、その継続時間を強調します。過去完了形は had + 過去分詞で作り、別の過去の出来事より前に完了した動作を表します。since は開始時点、for は期間と一緒に使います。already は完了した動作を示すことが多く、yet は否定文や疑問文でよく使われます。",
+      points:[
+        "基本形：have / has + 過去分詞。",
+        "過去の出来事が現在にも関係している場合に使います。",
+        "現在完了進行形：have / has been + -ing。継続中の活動やその期間を強調します。",
+        "過去完了形：had + 過去分詞。二つの過去の出来事のうち、先に起きたことを示します。",
+        "since は開始時点、for は継続期間と一緒に使います。",
+        "yet は否定文や疑問文で使い、already は完了を示すことがよくあります。"
+      ],
+      examples:[
+        "私はペナンを2回訪れたことがあります。（I have visited Penang twice.）",
+        "彼女は鍵をなくしてしまったので、入ることができません。（She has lost her keys, so she cannot enter.）",
+        "私はここで3年間働いています。（I have been working here for three years.）",
+        "レナは3時間ずっと勉強しています。（Lena has been studying for three hours.）",
+        "私たちが到着したときには、映画はすでに始まっていました。（By the time we arrived, the film had started.）",
+        "私は2020年からこの学校で働いていますが、報告書はまだ完成していません。（I have worked at this school since 2020, but I have not finished the report yet.）",
+        "招待客はすでに帰りました。（The guests have already left.）"
+      ],
+      mistakes:["誤：I have seen him yesterday. 正：I saw him yesterday.（yesterday のように終わった過去の時点には過去形を使います。）"],
+      practices:[
+        {q:"終わった過去の時点を表す語句と正しく使われている文はどれですか？",options:["I have finished it last night.","I finished it last night.","I has finished it last night."],answer:1},
+        {q:"彼女は報告書を ___ ので、今は休むことができます。",options:["has finished","had finish","finishes yesterday"],answer:0},
+        {q:"人生経験について尋ねる疑問文はどれですか？",options:["Did you ever visit Japan last year?","Have you ever visited Japan?","Have you visit Japan yesterday?"],answer:1},
+        {q:"現在完了進行形を選びましょう。",options:["has studied","has been studying","had study"],answer:1},
+        {q:"どちらの出来事が先に起きましたか？映画が始まったこと、それとも私たちが到着したこと？",options:["映画が先に始まっていました。","私たちが先に到着しました。","二つの出来事は同時に起きました。"],answer:0}
+      ]
+    }
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA = Object.freeze({
     ...current,
