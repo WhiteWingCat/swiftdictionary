@@ -33,7 +33,7 @@ test("Japanese Dictionary overlay maps headwords, definitions and examples for a
     assert.ok(entry.examplesJa?.length);
     assert.equal(entry.translationStatus.ja,"machine_assisted_draft");
     assert.ok(coverage.translatedEntries>=1,"coverage includes the requested sample and any additional translated records");
-    assert.equal(coverage.complete,false,"partial tranche must never claim full course coverage");
+    assert.equal(coverage.complete,sample.code==="zh","coverage completeness reflects the full Chinese catalogue while English and Malay remain partial");
   }
   const malay=window.SWIFT_MALAY_DICTIONARY.find(item=>item.word==="ada");
   assert.equal(malay.senses.filter(sense=>sense.definitionJa).length,2);
