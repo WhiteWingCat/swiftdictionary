@@ -413,23 +413,58 @@
   const chineseDailyLearning = window.SWIFT_CHINESE_DAILY_LEARNING || {topics:[],applications:[],discovery:[]};
   const isChineseLearningCourse = () => snapshot.learningLanguage === "zh";
   const isMalayLearningCourse = () => snapshot.learningLanguage === "ms";
+  function applyJapaneseDailyLearningTranslations(language,content){
+    const records=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS?.[language]||{};
+    if(!content||!records)return content;
+    for(const category of ["topics","applications","discovery"]){
+      for(const item of Array.isArray(content[category])?content[category]:[]){
+        const record=records[item?.id];
+        if(!record)continue;
+        if(record.title)item.titleJa=record.title;
+        if(record.body)item.bodyJa=record.body;
+        if(record.definition)item.definitionJa=record.definition;
+        if(record.example)item.exampleJa=record.example;
+        if(Array.isArray(record.examples))item.examplesJa=[...record.examples];
+        if(record.tip)item.tipJa=record.tip;
+        if(Array.isArray(record.questions)&&Array.isArray(item.questions)){
+          item.questions.forEach((question,index)=>{
+            const translated=record.questions[index];
+            if(!translated)return;
+            if(translated.q)question.qJa=translated.q;
+            if(translated.explanation)question.explanationJa=translated.explanation;
+            if(Array.isArray(translated.options)&&Array.isArray(question.options)){
+              question.options=question.options.map((option,optionIndex)=>{
+                const ja=translated.options[optionIndex];
+                if(ja===undefined)return option;
+                return option&&typeof option==="object"?{...option,ja}:{text:option,ja};
+              });
+            }
+          });
+        }
+      }
+    }
+    return content;
+  }
   const dailyContentFor = language => {
     const packageContent=window.SWIFT_CONTENT_PACKAGES?.get(language)?.dailyLearning;
     const hasPackageContent=packageContent && ["topics","applications","discovery"].some(key =>
       Array.isArray(packageContent[key]) && packageContent[key].length>0);
+    let content;
     if(hasPackageContent){
       const unwrap=items=>(items||[]).map(item=>item.legacySource||item);
-      return {topics:unwrap(packageContent.topics),applications:unwrap(packageContent.applications),discovery:unwrap(packageContent.discovery),revision:packageContent.revision};
+      content={topics:unwrap(packageContent.topics),applications:unwrap(packageContent.applications),discovery:unwrap(packageContent.discovery),revision:packageContent.revision};
+    }else{
+      // The package bootstrap runs before this on-demand runtime is requested.
+      // English and Chinese Daily Learning catalogues are owned by this module,
+      // so an empty bootstrap placeholder must not mask the real feature data.
+      const featureContent=window.SWIFT_DAILY_LEARNING_CONTENT?.[language];
+      if(featureContent)content=featureContent;
+      else if(language==="zh")content=window.SWIFT_CHINESE_DAILY_LEARNING||chineseDailyLearning;
+      else if(language==="en")content={topics:dailyTopics,applications:dailyApplications,discovery:dailyDiscoveryVocabulary};
+      else if(language==="ms")content=window.SWIFT_MALAY_DAILY_LEARNING||{topics:[],applications:[],discovery:[]};
+      else throw new Error("Daily Learning content is not available for language: "+language);
     }
-    // The package bootstrap runs before this on-demand runtime is requested.
-    // English and Chinese Daily Learning catalogues are owned by this module,
-    // so an empty bootstrap placeholder must not mask the real feature data.
-    const featureContent=window.SWIFT_DAILY_LEARNING_CONTENT?.[language];
-    if(featureContent)return featureContent;
-    if (language === "zh") return chineseDailyLearning;
-    if (language === "en") return { topics:dailyTopics, applications:dailyApplications, discovery:dailyDiscoveryVocabulary };
-    if (language === "ms") return window.SWIFT_MALAY_DAILY_LEARNING || {topics:[],applications:[],discovery:[]};
-    throw new Error("Daily Learning content is not available for language: " + language);
+    return translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,content):content;
   };
   const MALAY_DAILY_DISCOVERY_APPROVED_WORDS = ["ada", "air", "ajar", "anak", "baik", "baca", "bahasa", "bantu", "besar", "boleh", "buku", "datang", "dengan", "kawan", "makan", "minum", "pergi", "rumah", "sekolah", "saya", "tidur", "tolong", "terima-kasih", "untuk", "pejabat", "pekerja", "majikan", "pekerjaan", "wang", "murah", "mahal", "bayaran", "jual", "kedai", "pasar", "pasar-raya", "resit", "bil", "bank", "akaun", "tunai", "pelanggan", "perkhidmatan", "hospital", "klinik", "ubat", "doktor", "jururawat", "polis", "balai-polis", "bomba", "pejabat-pos", "perpustakaan", "universiti", "kolej", "peperiksaan", "soalan", "jawapan", "latihan", "komputer", "telefon", "internet", "surat", "e-mel", "mesyuarat", "cuti", "ribut", "banjir", "kemalangan", "kecemasan", "selamat", "bahaya", "peluang", "tujuan", "sebab", "akibat", "berjaya", "gagal", "kereta", "motosikal", "basikal", "teksi", "tren", "stesen", "lapangan-terbang", "pesawat", "tiket", "perjalanan", "peta", "hotel", "jiran", "kampung", "taman"];
   const malayDailyDiscoverySlug = value => String(value || "")
@@ -1127,7 +1162,7 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
       const subheading = type === "daily_discovery" ? '<p class="muted-note">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + " · " + esc(dailyLocalizedText(discoveryPart,translationLanguage,"")) + "</p>" : "";
       const reasonText=dailyLocalizedText(content.body,snapshot.learningLanguage,"");
       const reason = type === "daily_revision" ? '<p class="daily-activity-meta"><span class="daily-activity-tag">' + esc(translationLanguage === "zh" ? "根据你的学习记录选择" : reasonText) + "</span></p>" : "";
-      const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,meta.description);
+      const discoveryDefinition=dailyLocalizedText(translationLanguage==="ja"?(content.definitionJa||content.definitionEn||content.definition):translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,meta.description);
       const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
       const discoverySupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
       const primaryPreview=dailyLocalizedText(content.body||content.description,snapshot.learningLanguage,"");
@@ -1354,9 +1389,9 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
       const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,"");
       const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
       const discoveryDefinitionSupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
-      const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
+      const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ja"?content.exampleJa:translationLanguage==="ja"?content.exampleJa:translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
       const discoveryPart=dailyDiscoveryPartLabel(content,translationLanguage);
-      const discoveryTip=dailyLocalizedText(translationLanguage==="zh"&&content.tipZh?content.tipZh:translationLanguage==="ms"&&content.tipMs?content.tipMs:content.tip,snapshot.learningLanguage,"");
+      const discoveryTip=dailyLocalizedText(translationLanguage==="ja"&&content.tipJa?content.tipJa:translationLanguage==="zh"&&content.tipZh?content.tipZh:translationLanguage==="ms"&&content.tipMs?content.tipMs:content.tip,snapshot.learningLanguage,"");
       html = '<div class="modal-head"><div><h2 class="modal-word">' + esc(discoveryWord) + '</h2><div class="modal-pronunciation">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + '</div><span class="part">' + esc(discoveryPart||dailyUi("Vocabulary","词汇")) + '</span></div>' + closeButton + '</div>'
         + '<div class="modal-content">'
         + '<section class="detail-section"><h3>' + esc(dailyUi("Definition","释义")) + '</h3><p class="definition">' + esc(discoveryDefinition) + '</p>' + (discoveryDefinitionSupport ? '<p class="daily-translation-line">' + esc(discoveryDefinitionSupport) + '</p>' : '') + '</section>'
