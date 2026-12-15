@@ -8,7 +8,7 @@ test("Quiz Japanese batch 01 translates only existing source questions for all t
   const ids=[...sql.matchAll(/^\('([^']+)',\d+,'ja',1,/gm)].map(m=>m[1]);
   assert.equal(ids.length,24);
   assert.equal(new Set(ids).size,24);
-  assert.equal(ids.filter(id=>id.startsWith("u31-en-")||id.startsWith("quiz-")).length,9);
+  assert.equal(ids.filter(id=>id.startsWith("u31-en-")||/^quiz-(advanced|beginner|intermediate)/.test(id)).length,9);
   assert.equal(ids.filter(id=>id.startsWith("zh-en-")||id.startsWith("u31-zh-")).length,9);
   assert.equal(ids.filter(id=>id.startsWith("u31-ms-")||id.startsWith("quiz-ms-en-")).length,6);
   assert.ok(ids.includes("zh-en-extra-01"));
