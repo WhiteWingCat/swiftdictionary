@@ -556,3 +556,25 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+
+/* Chinese Daily Discovery tranche 03: ten more characters. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const zh={
+    "放":{headword:"置く・放す",part:"動詞",senses:[{definition:"物をある場所に置くこと、またはつかんでいた物を放すことを表します。",examples:["携帯電話を机の上に置いてください。"]}],breakdown:"「方」と攵から成り、物を置く・放つ動作に関係します。",related:"放学（下校する）；放心（安心する）"},
+    "飞":{headword:"飛ぶ",part:"動詞",senses:[{definition:"鳥や飛行機などが空中を移動することを表します。",examples:["鳥が空を飛んでいます。"]}],breakdown:"「飛」の簡体字です。日本語では通常「飛」と書きます。",related:"飛行機；飛行；飛び立つ"},
+    "非":{headword:"〜ではない・非〜",part:"副詞・接頭語",senses:[{definition:"否定や誤りを表します。また、語の前に付いて「〜ではない」という意味を作ります。",examples:["これは非公式の会議です。"]}],breakdown:"左右の形を持つ漢字で、否定や区別を表す語に使われます。",related:"非常；非法；非公式"},
+    "分":{headword:"分ける・部分・分",part:"動詞・名詞・量詞",senses:[{definition:"物を分ける、部分や持ち分を表す、または時間の単位である分を表します。",examples:["ケーキを四つに分けてください。"]}],breakdown:"「八」と「刀」から成り、分割する意味に関係します。",related:"部分；分数；分かれる"},
+    "干":{headword:"乾く・する・働く",part:"形容詞・動詞",senses:[{definition:"乾燥していることを表すほか、行う・働くという意味で使われることがあります。",examples:["彼は毎日会社で働いています。"]}],breakdown:"複数の意味と読みを持つ簡体字です。乾燥の意味では gān、行動や仕事の意味では gàn と読みます。",related:"干净（清潔な）；干活（働く）"},
+    "高":{headword:"高い",part:"形容詞",senses:[{definition:"高さ、位置、程度、または音量が大きいことを表します。",examples:["この建物はとても高いです。"]}],breakdown:"高い建物や塔を表す形に由来します。",related:"高兴（うれしい）；高山（高い山）"},
+    "告":{headword:"伝える・知らせる",part:"動詞",senses:[{definition:"情報を人に伝える、知らせる、または公に発表することを表します。",examples:["先生は私たちに良い知らせを伝えました。"]}],breakdown:"口を含み、言葉で伝える行為に関係します。",related:"告诉（伝える）；公告（公告）"},
+    "歌":{headword:"歌・歌う",part:"名詞・動詞",senses:[{definition:"歌や楽曲を表し、動詞としては歌を声に出して歌うことを表します。",examples:["この歌はとても美しいです。"]}],breakdown:"「哥」と「欠」から成り、歌声や音楽に関係します。",related:"歌曲；唱歌；歌手"},
+    "馆":{headword:"館・施設",part:"名詞",senses:[{definition:"図書館、飲食店、展示施設など、特定のサービスや活動を提供する場所を表します。",examples:["私たちは図書館へ本を読みに行きます。"]}],breakdown:"「館」の簡体字で、食偏（饣）と「官」から成ります。",related:"图书馆（図書館）；饭馆（飲食店）"},
+    "贵":{headword:"高価な・尊い",part:"形容詞",senses:[{definition:"値段が高いこと、または価値が高く尊いことを表します。敬称として使われる場合もあります。",examples:["この服は高すぎます。"]}],breakdown:"「貴」の簡体字です。日本語では通常「貴」と書きます。",related:"贵重（貴重な）；宝贵（かけがえのない）"}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...current.languages,zh:Object.freeze({...current.languages?.zh,...zh})})
+  });
+})();
