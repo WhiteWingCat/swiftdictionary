@@ -3930,3 +3930,31 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,zh:Object.freeze({...languages.zh,...zh})})});
 })();
+
+
+/* U3.10 Japanese Dictionary expansion tranche 10 — final twenty Simplified Chinese headwords. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const zh={
+  "毛":{headword:"毛・毛髪・羽毛・羊毛",breakdown:"毛は体表を覆う毛や、柔らかい繊維状のものを表します。",related:"毛衣（セーター）；羽毛（羽毛）",senses:[{definition:"人や動物の体に生える毛。また、羽毛や羊毛などの柔らかい繊維。",examples:["猫の体には柔らかい毛がたくさん生えています。"]}]},
+  "血":{headword:"血・血液・血縁",breakdown:"血液を表す字です。普通話では xuè が一般的で、口語では xiě も使われます。",related:"血液（血液）；流血（出血する）",senses:[{definition:"体内を流れる血液。また、血のつながりを表すこともある。",examples:["けがをした後、彼の指から少し血が出ました。"]}]},
+  "骨":{headword:"骨・骨格・骨組み",breakdown:"骨格を表す漢字で、物事の基本的な構造を比喩的に示すこともあります。",related:"骨头（骨）；骨架（骨組み）",senses:[{definition:"体を支える硬い組織である骨。また、物の基本構造を表す。",examples:["骨を健康に保つにはカルシウムが必要です。"]}]},
+  "胃":{headword:"胃",breakdown:"下部の月は肉月旁で、身体の部位に関係することを示します。",related:"胃口（食欲）；胃痛（胃痛）",senses:[{definition:"食べ物を消化する働きを持つ器官。",examples:["よくかんで食べ、胃を大切にしましょう。"]}]},
+  "合":{headword:"合わせる・一緒になる・適合する",breakdown:"上下の構造を持つ字です。部品を独立した意味の足し算として扱わず、語全体で覚えます。",related:"合作（協力する）；合适（適切な）",senses:[{definition:"複数のものを一つにすること。また、条件や状況に合うこと。",examples:["私たちは二枚の紙を合わせました。"]}]},
+  "卖":{headword:"売る・販売する",breakdown:"「买（買う）」と対にして覚えると区別しやすい字です。字形の説明は識別の手掛かりであり、語源の断定ではありません。",related:"卖东西（物を売る）；买卖（売買）",senses:[{definition:"商品や物を代金と引き換えに他人へ渡すこと。",examples:["この店は新鮮な果物を売っています。"]}]},
+  "果":{headword:"果物・果実／結果",breakdown:"現代の字形を完全な語源説明と混同せず、果実と結果の用法を語の中で覚えます。",related:"水果（果物）；结果（結果）",senses:[{definition:"植物が実らせる果実。また、ある出来事から生じる結果。",examples:["私はリンゴやほかの果物を食べるのが好きです。"]}]},
+  "甜":{headword:"甘い・甘味",breakdown:"舌と甘を含む左右構造で、味覚に関係する字です。",related:"甜点（デザート）；甜味（甘味）",senses:[{definition:"砂糖や蜂蜜のような甘い味がすること。",examples:["このスイカはとても甘いです。"]}]},
+  "盐":{headword:"塩",breakdown:"上下構造の簡体字です。部品の形だけから字源を断定せず、語全体で覚えます。",related:"食盐（食塩）；盐水（塩水）",senses:[{definition:"料理の味付けなどに使う、一般に白い結晶状の調味料。",examples:["スープには塩を少しだけ入れてください。"]}]},
+  "糖":{headword:"砂糖・糖・キャンディー",breakdown:"米偏を含み、穀物加工との関連を示す字形ですが、用法は語ごとに確認します。",related:"白糖（砂糖）；糖果（キャンディー）",senses:[{definition:"甘味を加える物質、または甘い菓子。",examples:["彼女はお茶に砂糖を少し入れました。"]}]},
+  "苹":{headword:"リンゴ（「苹果」の一部）",breakdown:"草冠「艹」は植物に関係する字に多く見られます。「苹」は主に「苹果」で使われます。",related:"苹果（リンゴ）",senses:[{definition:"「苹果」という語でリンゴを表すために使われる字。",examples:["私は毎日リンゴを一つ食べます。"]}]},
+  "香":{headword:"香りがよい・芳香",breakdown:"香りやよい匂いを表す字です。食べ物の風味をほめるときにも使います。",related:"香味（香り）；香蕉（バナナ）",senses:[{definition:"よい香りがすること。また、食べ物の風味がよいこと。",examples:["台所からご飯のよい香りがします。"]}]},
+  "苦":{headword:"苦い・苦労する",breakdown:"味の苦さのほか、困難やつらい経験を表す比喩的な用法もあります。",related:"辛苦（苦労する）；苦瓜（ゴーヤ）",senses:[{definition:"苦い味がすること。また、生活や経験がつらく困難であること。",examples:["この薬は少し苦いです。"]}]},
+  "酸":{headword:"酸っぱい・酸味／筋肉痛",breakdown:"酉偏を持つ字です。味の酸っぱさと、体の痛みの用法を文脈で区別します。",related:"酸奶（ヨーグルト）；酸痛（筋肉痛・うずく痛み）",senses:[{definition:"酸っぱい味がすること。また、体の一部がうずくように痛むこと。",examples:["レモンはとても酸っぱいです。"]}]},
+  "辣":{headword:"辛い・刺激の強い味",breakdown:"辛偏を含む字で、唐辛子などによる刺激的な味を表します。",related:"辣椒（唐辛子）；辛辣（辛辣な）",senses:[{definition:"舌や口に強い刺激を与える辛い味。",examples:["この料理は辛すぎます。"]}]},
+  "肥":{headword:"太った・肥沃な",breakdown:"月偏を含み、身体に関する意味のほか、土地が肥えていることも表します。",related:"肥肉（脂身）；肥沃（肥沃な）",senses:[{definition:"脂肪が多いこと。また、土地が作物の生育に適していること。",examples:["この土地はとても肥沃です。"]}]},
+  "瘦":{headword:"痩せた・細い",breakdown:"疒偏は身体の状態に関係する字に見られます。",related:"瘦小（痩せて小さい）；减肥（減量する）",senses:[{definition:"体脂肪が少なく、体つきが細いこと。物が薄い・乏しいことを表す場合もある。",examples:["この猫はとても痩せています。"]}]},
+  "肚":{headword:"腹・おなか",breakdown:"月偏は肉月旁で、身体の部位に関係することを示します。",related:"肚子（おなか）；肚皮（腹部の皮膚）",senses:[{definition:"腹部。日常会話では「肚子」の形でよく使われる。",examples:["食べ過ぎて、おなかが少し張っています。"]}]},
+  "背":{headword:"背中・暗記する／背負う",breakdown:"上下構造の字で、bèi と bēi の二つの読みがあります。背中や暗記は bèi、背負う動作は bēi と読みます。",related:"后背（背中）；背包（リュック）；背诵（暗唱する）",examples:["彼はリュックを背負って学校へ行きます。"],senses:[{definition:"身体の後ろ側。また、詩や文章などを暗記して声に出すこと。",examples:["この詩を暗記してください。"]},{definition:"背中や肩に物を載せて運ぶこと。",examples:["彼はリュックを背負って学校へ行きます。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,zh:Object.freeze({...languages.zh,...zh})})});
+})();
