@@ -767,7 +767,8 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   const words=[
     "adapt","adaptable","allometry","allosteric","amaze","anachronism","analyze","anastomosis","animation","anomie",
     "apocryphal","apodictic","apologise","apologize","apoptosis","apparently","appear","application","appointment","appreciate",
-    "approach","apprehensive","arbitrage","archival","argue","arrange","arrive","ascertain","assume","asymptotic"
+    "approach","apprehensive","arbitrage","archival","argue","arrange","arrive","ascertain","assume","asymptotic",
+    "attempt","attend","atavism","autochthonous","autopoiesis","available","avoid","aware","awkward","balance"
   ];
   const en=Object.fromEntries(words.map(word=>[word,{
     ...current.languages?.en?.[word],
