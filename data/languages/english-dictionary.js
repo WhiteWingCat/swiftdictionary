@@ -12616,7 +12616,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "轻敲；轻拍；开发利用",
         "examples": [
           "She tapped his shoulder to get his attention.",
-          "The essay questions whether evolution should be explained in teleological terms."
+          "The technician tapped the screen twice to select the item."
         ]
       },
       {
@@ -12625,7 +12625,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "轻敲；水龙头；阀门",
         "examples": [
           "He gave the screen a quick tap.",
-          "Telemetry sends engine data to the control centre during the flight."
+          "Turn off the tap when you finish washing your hands."
         ]
       }
     ]
@@ -12735,7 +12735,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "使绷紧；使紧张",
         "examples": [
           "His jaw tensed as he listened to the argument.",
-          "Thanatology examines death, dying and related social practices."
+          "The muscles in his neck tensed as he lifted the heavy box."
         ]
       }
     ]
