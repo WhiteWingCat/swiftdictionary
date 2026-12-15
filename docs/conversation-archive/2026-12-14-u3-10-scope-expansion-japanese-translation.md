@@ -395,3 +395,10 @@ No schema or data writes were made. The additive migration sequence must install
 - Added dedicated tests for all ten records. Read-back syntax compilation and targeted content checks passed.
 - Latest exact-head U3.10 Actions run **49450114474** is pending on application commit `eb4d061779eed71c5a4733b4ffb26810b868e2c9`. The last completed full pass remains 139/139 on the prior 60-record English checkpoint.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Twenty-fourth implementation checkpoint — English Discovery 70-record regression passed (2026-12-15)
+
+- Exact-head U3.10 Actions run **49450114474** passed **140/140 tests** (0 failed, 0 skipped) on application commit `eb4d061779eed71c5a4733b4ffb26810b868e2c9`.
+- The run includes the ten new English Daily Discovery vocabulary records and their Japanese field/example assertions. Direct English Discovery coverage is 70 records; Chinese and Malay Discovery remain 93/93 each.
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
