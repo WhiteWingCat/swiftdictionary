@@ -84,7 +84,7 @@
       const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
       totalSenses+=sourceSenses.length;
       if(!record)continue;
-      if(entry.part)entry.partJa=japanesePartLabel(entry.part,code);
+      if(entry.part)entry.partJa=record.part||japanesePartLabel(entry.part,code);
       if(record.headword){
         entry.headwordJa=record.headword;
         entry.headwordTranslations={...(entry.headwordTranslations||{}),ja:record.headword};
@@ -92,7 +92,7 @@
       let entryTranslated=false;
       for(let index=0;index<sourceSenses.length;index++){
         const sourceSense=sourceSenses[index],translatedSense=record.senses?.[index];
-        if(sourceSense.part)sourceSense.partJa=translatedSense?.part||japanesePartLabel(sourceSense.part,code);
+        if(sourceSense.part)sourceSense.partJa=translatedSense?.part||record.part||japanesePartLabel(sourceSense.part,code);
         if(!translatedSense?.definition)continue;
         sourceSense.definitionJa=translatedSense.definition;
         sourceSense.translations={...(sourceSense.translations||{}),ja:translatedSense.definition};
