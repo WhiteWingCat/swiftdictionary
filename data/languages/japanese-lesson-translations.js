@@ -3629,7 +3629,7 @@
       mistakes:["統計は文脈がなければ誤解を招くことがあります。必要に応じて出典、標本、調査期間を示します。","相関関係を因果関係の証明として扱わないでください。","反論を誇張して退けず、相手の立場を正確に示します。"],
       practices:[
         {q:"最も明確で議論可能な主張を選びましょう。",options:["This topic is interesting.","The city should extend bus services because current routes leave several districts underserved.","Buses are vehicles."],answer:1},
-        {q:"調査で二つの変数が同時に増えました。何が結論できますか？",options:["一方が必ず他方の原因である。","両者には関連があるが、因果関係には追加の証拠が必要である。","調査結果には意味がない。"],answer:1},
+        {q:"調査で二つの変数が同時に増えました。何が結論できますか？",options:["One definitely causes the other.","They are associated; causation needs further evidence.","The result is meaningless."],answer:1},
         {q:"論理的な段落では、証拠の後に何を加えるべきですか？",options:["証拠が主張をどのように支えるかの説明。","関係のない個人的な話。","つながりのない新しい主張。"],answer:0},
         {q:"限界を認める理由は何ですか？",options:["議論を不明確にするため。","証拠の範囲と強さを正確に示すため。","証拠を使わないため。"],answer:1},
         {q:"慎重で適切な結論を選びましょう。",options:["This small trial proves the policy works everywhere.","The trial suggests benefits in this setting, but broader testing is needed.","The policy has no possible drawbacks."],answer:1}
@@ -3940,7 +3940,7 @@
         {q:"___ three windows in the room.（部屋には窓が三つあります。）",options:["There is","There are","It is"],answer:1},
         {q:"___ any seats left?（まだ席は残っていますか？）",options:["Is there","Are there","There are"],answer:1},
         {q:"There ___ enough chairs.（椅子が十分にありません。）",options:["isn't","aren't","doesn't"],answer:1},
-        {q:"There ___ some milk in the fridge.",options:["are","is","be"],answer:1}
+        {q:"There ___ some milk in the fridge.（冷蔵庫に牛乳が少しあります。）",options:["are","is","be"],answer:1}
       ]
     },
     "i-future-perfect-continuous":{
