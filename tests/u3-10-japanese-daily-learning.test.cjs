@@ -90,3 +90,26 @@ test("Japanese English Daily Learning third tranche covers ten topics and ten ap
     }
   }
 });
+
+
+test("Japanese Chinese Daily Learning translates all six topics and seven applications",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.zh;
+  const topics=["zh-topic-tones-01","zh-topic-pinyin-01","zh-topic-word-order-01","zh-topic-measure-01","zh-topic-negation-01","zh-topic-question-01"];
+  const apps=["zh-app-tones-01","zh-app-measure-01","zh-app-word-order-01","zh-app-negation-01","zh-app-questions-01","zh-app-time-01","zh-app-le-01"];
+  for(const id of topics){
+    assert.ok(pack[id],id+" exists");
+    assert.match(pack[id].title,/[ぁ-ゖァ-ヺ一-龯]/u);
+    assert.match(pack[id].body,/[ぁ-ゖァ-ヺ一-龯]/u);
+  }
+  for(const id of apps){
+    assert.ok(pack[id],id+" exists");
+    assert.equal(pack[id].questions.length,2,id+" preserves two questions");
+    for(const [index,q] of pack[id].questions.entries()){
+      assert.match(q.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" question "+index+" is Japanese");
+      assert.match(q.explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation "+index+" is Japanese");
+      assert.equal(q.options.length,4,id+" question "+index+" preserves four options");
+    }
+  }
+});
