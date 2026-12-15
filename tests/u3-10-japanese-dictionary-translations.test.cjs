@@ -693,3 +693,29 @@ test("Japanese English Dictionary tranche 02 preserves every source sense and ex
   }
   assert.ok(coverage.translatedEntries>=words.length,"coverage includes all tranche 02 entries");
 });
+
+
+test("Japanese English Dictionary expansion tranche 07 covers twenty additional source entries",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["admit","afford","alternative","apologise","apologize","apparently","argue","arrange","arrive","attend","aware","awkward","balance","barely","beckon","behave","believable","colleague","comfort","communicate"];
+ const entries=window.SWIFT_ENGLISH_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en[word];
+  assert.ok(source,"en:"+word+" exists in the source dictionary");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"en:"+word+" has Japanese headword and detail copy");
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,"en:"+word+" headword is Japanese");
+  assert.equal(record.examples.length,source.examples.length,"en:"+word+" preserves every entry-level example");
+  assert.equal(record.senses.length,source.senses?.length||1,"en:"+word+" preserves the complete sense count");
+  record.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,"en:"+word+" entry example is Japanese"));
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"en:"+word+" sense "+index+" has a Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"en:"+word+" sense "+index+" preserves example count");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,"en:"+word+" sense "+index+" example is Japanese"));
+  });
+ }
+ assert.ok(coverage.translatedEntries>=words.length,"Japanese overlay counts all tranche 07 source entries");
+});
