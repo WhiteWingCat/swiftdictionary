@@ -265,3 +265,11 @@ test("Japanese Games help translates Flashcards and EducationTile instructions",
  assert.equal(copy("12 rounds"),"12ラウンド");
  assert.equal(copy("3 mistakes"),"3回のミス");
 });
+
+
+test("Japanese EducationTile help and live round counters are localized",()=>{
+ const env=loadLocalization();
+ const copy=env.window.SwiftUILocalization.translateCopy;
+ assert.equal(copy("Choose a difficulty, then reveal tiles on the 3 × 3 board. Each tile opens one vocabulary question."),"難易度を選び、3×3のボードでタイルをめくります。各タイルから語彙の問題が1問出題されます。");
+ assert.equal(copy("10 / 10 rounds · 0 / 5 mistakes"),"ラウンド 10 / 10 · ミス 0 / 5");
+});
