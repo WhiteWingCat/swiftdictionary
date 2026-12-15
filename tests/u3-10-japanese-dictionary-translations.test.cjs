@@ -81,7 +81,7 @@ test("Japanese Dictionary second tranche preserves all source senses for common 
   const cases=[
     ["en",["ability","abiotic","ablation","abrogate","abscission","aberration","abundant","accept","access","accurate","achieve"]],
     ["zh",["一","三","上","不","两","中","也","买","了","二","人"]],
-    ["ms",["ada","air","ajar","anak","baik","baca","bahasa","bantu","besar"]]
+    ["ms",["ada","air","ajar","anak","baik","baca","bahasa","bantu","besar","kakak","nenek","datuk","suami","isteri","bayi","rakan","guru","murid","pelajar"]]
   ];
   for(const [code,words] of cases){
     const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
