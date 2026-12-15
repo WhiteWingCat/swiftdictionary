@@ -55,6 +55,21 @@ alter table private.educationtile_tiles
 alter table private.educationtile_tiles
   validate constraint educationtile_tiles_current_translation_revision_check;
 
+alter table private.educationtile_tiles
+  drop constraint if exists educationtile_tiles_check;
+alter table private.educationtile_tiles
+  add constraint educationtile_tiles_check
+  check (
+    ((current_question_id is null) and (current_question_revision is null)
+      and (current_translation_revision is null) and (attempt_token is null))
+    or
+    ((current_question_id is not null) and (current_question_revision is not null)
+      and (attempt_token is not null)
+      and (current_translation_revision is null or current_translation_revision>0))
+  ) not valid;
+alter table private.educationtile_tiles
+  validate constraint educationtile_tiles_check;
+
 create or replace function private.get_japanese_educationtile_translation_revision(
   p_question_id text,p_question_revision integer,p_translation_revision integer
 ) returns jsonb
