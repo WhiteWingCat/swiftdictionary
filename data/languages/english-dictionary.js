@@ -12777,7 +12777,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "For that reason; as a result.",
     "examples": [
       "The road was closed; therefore, we took another route.",
-      "The road was closed; therefore, we took another route."
+      "The evidence was incomplete; therefore, the team delayed its decision."
     ],
     "tip": "Connects a reason to a result.",
     "course": "en",
@@ -12857,7 +12857,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Shy, nervous, or lacking confidence, especially around others.",
     "examples": [
       "The timid child stayed close to her father.",
-      "The timid child stayed close to her father."
+      "He was too timid to speak in front of the group."
     ],
     "tip": "Often describes a cautious manner, voice, smile, or person.",
     "course": "en",
@@ -12887,7 +12887,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Willing to accept differences or endure something unpleasant.",
     "examples": [
       "Our team is tolerant of different working styles.",
-      "Our team is tolerant of different working styles."
+      "The teacher was tolerant of occasional mistakes."
     ],
     "tip": "“Tolerant of” is the common pattern.",
     "course": "en",
@@ -13039,7 +13039,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "信任；相信；放心交给",
         "examples": [
           "I trust her to finish the task.",
-          "I trust her to finish the task."
+          "You can trust this information because it comes from a reliable source."
         ]
       }
     ]
@@ -13066,7 +13066,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Having the usual qualities of a person, thing, or situation.",
     "examples": [
       "That is a typical response from him.",
-      "That is a typical response from him."
+      "A typical working day begins at nine."
     ],
     "tip": "“Typically” is the adverb form.",
     "course": "en",
@@ -13329,7 +13329,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "平常的事物；惯常的选择",
         "examples": [
           "I'll have my usual, please.",
-          "I'll have my usual, please."
+          "She ordered her usual drink at the café."
         ]
       }
     ]
@@ -13424,7 +13424,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "重视；珍视；估价",
         "examples": [
           "We value clear communication in our team.",
-          "We value clear communication in our team."
+          "Our team values open discussion and honest feedback."
         ]
       }
     ]
@@ -13451,7 +13451,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Several different types of something.",
     "examples": [
       "The course covers various topics.",
-      "The course covers various topics."
+      "Various students joined the discussion."
     ],
     "tip": "Similar to “different”, often used in formal descriptions.",
     "course": "en",
@@ -13496,7 +13496,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "A particular form of something that differs from others.",
     "examples": [
       "Please send me the latest version of the file.",
-      "Please send me the latest version of the file."
+      "This version includes the corrected figures."
     ],
     "tip": "Version control helps track changes.",
     "course": "en",
@@ -13871,7 +13871,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Worth the time, effort, or money spent.",
     "examples": [
       "The course was challenging but worthwhile.",
-      "The course was challenging but worthwhile."
+      "It is worthwhile to review your notes before the exam."
     ],
     "tip": "Often used to describe effort that brings value.",
     "course": "en",
