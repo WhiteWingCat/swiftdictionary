@@ -77,10 +77,10 @@ export function parseOverlayRow(line, kind) {
     }
   }
   return {
-    questionId: prefix[2],
-    questionRevision: Number(prefix[3]),
-    targetLanguageCode: prefix[4],
-    translationRevision: Number(prefix[5]),
+    questionId: prefix[1],
+    questionRevision: Number(prefix[2]),
+    targetLanguageCode: prefix[3],
+    translationRevision: Number(prefix[4]),
     promptText,
     hintText,
     explanationText,
