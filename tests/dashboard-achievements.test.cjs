@@ -271,7 +271,5 @@ test("Dashboard dynamic chart labels and practice trend messages are localized i
  assert.ok(source.includes("esc(copy.quizzes)"),"course chart uses translated Quiz label");
  assert.ok(source.includes("完了した学習アクティビティ {count} 件"));
  assert.ok(source.includes("最近の正答率は安定しています。"));
- assert.ok(!source.includes("Recent accuracy is improving."));
- assert.ok(!source.includes("Recent accuracy has dipped; use the review recommendations below."));
- assert.ok(!source.includes("Recent accuracy is holding steady."));
+ assert.ok(source.includes('p.trendDelta>2?text(lang,"accuracyImproving"):p.trendDelta< -2?text(lang,"accuracyDipped"):text(lang,"accuracySteady")'),"practice trend uses localized copy instead of hard-coded English");
 });
