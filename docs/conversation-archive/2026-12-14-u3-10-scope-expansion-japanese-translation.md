@@ -148,3 +148,9 @@ Unique-content figures are deduplicated by source learning content and relevant 
 - EducationTile uses pair-specific question IDs and `(question_id, revision)` identity. Its question-bank checks constrain learning, translation and answer language codes to `en`/`zh`/`ms`; its session table also constrains learning and translation codes. A Japanese translation target should expand only the target-language checks; learning-language and answer-language checks must remain limited to the three existing courses.
 - The Quiz language foreign key requires an inactive `ja` registry row before Japanese-target bank rows can be stored. This remains behind the release gate and must be coordinated with the existing preference-write guard so Japanese cannot be selected as a learning course.
 - No migration was created or applied, no Production/Staging writes were made, and no answer keys were placed in public static assets. The Quiz/EducationTile migration and RPC work remains pending; the next safe step is to prepare the full additive design and private translation data batches for explicit release approval.
+
+
+### Dictionary detail-label refinement — 2026-12-15
+
+- Dictionary translation records can now provide an explicit Japanese part label; the overlay uses it when present and falls back to a source-language-specific mapping otherwise. This allows Chinese entries such as 也/买 to identify their actual grammatical role instead of receiving only the broad “Chinese vocabulary” label. The renderer localizes entry and sense labels without modifying the source labels used by search/category filters.
+- The regression was re-run after this refinement. GitHub Actions run **49441856168** passed **103/103 tests** (0 failed, 0 skipped) on exact application head `68a52e5b1ea022a93f4fcda0da7e6ede557aedf8`.
