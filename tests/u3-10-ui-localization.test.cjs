@@ -19,6 +19,7 @@ function loadLocalization() {
   }
   const document = {
     readyState:"complete",
+    title:"SwiftDictionary — Everyday English",
     documentElement:{lang:"en"},
     body:{},
     querySelectorAll(selector){return nodes.filter(node=>node.selector===selector);},
@@ -50,12 +51,14 @@ test("Japanese UI localization translates keyed shell copy and restores original
   assert.equal(search.getAttribute("placeholder"),"単語を検索…");
   assert.equal(label.getAttribute("aria-label"),"学習コース");
   assert.equal(env.document.documentElement.lang,"ja");
+  assert.equal(env.document.title,"SwiftDictionary — 毎日の英語");
   env.window.SWIFT_ACTIVE_TRANSLATION="en";
   env.listeners["swiftdictionary:translation-changed"]();
   assert.equal(nav.textContent,"Dictionary");
   assert.equal(search.getAttribute("placeholder"),"Search a word...");
   assert.equal(label.getAttribute("aria-label"),"Learning course");
   assert.equal(env.document.documentElement.lang,"en");
+  assert.equal(env.document.title,"SwiftDictionary — Everyday English");
 });
 
 test("Japanese UI localization handles newly rendered keyed elements",()=>{
@@ -107,6 +110,11 @@ test("Japanese localization is wired to standalone Terms, Sources, Feedback, Pre
     ["Premium is not currently available to purchase.","プレミアムプランは現在購入できません。"],
     ["You're currently offline","現在オフラインです"],
     ["Reconnect to the internet, then try again.","インターネットに再接続してから、もう一度お試しください。"]
+    ,["Terms & Conditions — SwiftDictionary","利用規約 — SwiftDictionary"]
+    ,["Dictionary Data Sources — SwiftDictionary","辞書データの出典 — SwiftDictionary"]
+    ,["Feedback · SwiftDictionary","フィードバック · SwiftDictionary"]
+    ,["Premium Plan | SwiftDictionary","プレミアムプラン | SwiftDictionary"]
+    ,["You're offline — SwiftDictionary","オフラインです — SwiftDictionary"]
   ];
   for(const [english,japanese] of cases)assert.equal(copy(english),japanese,english);
 });
