@@ -18,7 +18,7 @@ const files=[
 test("All ten EducationTile batches contain 360 unique canonical question overlays",()=>{
   const ids=files.flatMap(sql=>[...sql.matchAll(/^\('(et-[^']+)',1,'ja',1,/gm)].map(m=>m[1]));
   assert.equal(ids.length,360);
-  assert.equal(new Set(ids).size,324);
+  assert.equal(new Set(ids).size,360);
   assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,120);
   assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,108);
   assert.equal(ids.filter(id=>id.startsWith("et-zh-zh-native-en-")).length,12);
