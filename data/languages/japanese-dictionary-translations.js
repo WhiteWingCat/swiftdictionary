@@ -578,3 +578,52 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,zh:Object.freeze({...current.languages?.zh,...zh})})
   });
 })();
+
+/* Japanese Dictionary expansion: next ten English and ten Chinese source entries. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const en={
+    adapt:{headword:"適応する・適合させる",senses:[
+      {definition:"新しい状況に合うように行動や考え方を変えること。",examples:["新しい仕事に慣れるまで一週間かかりました。"]},
+      {definition:"別の目的や状況で使えるように、物や方法を変更すること。",examples:["チームはそのデザインをモバイル画面向けに調整しました。"]}
+    ]},
+    adaptable:{headword:"適応力のある",senses:[{definition:"新しい条件や状況に合わせて変化できること。",examples:["適応力のある従業員は、新しい道具の使い方をすぐに覚えられます。","猫はさまざまな家庭環境に適応できます。"]}]},
+    allometry:{headword:"アロメトリー・相対成長",senses:[{definition:"身体の一部や生理的な過程の大きさが、身体全体の大きさとどのように関係するかを研究する分野。",examples:["研究者たちは、種ごとの四肢の比率を比較するためにアロメトリーを用いました。","アロメトリーは、大型動物ほど体を支える骨が太くなる理由を説明するのに役立ちます。"]}]},
+    allosteric:{headword:"アロステリックの・アロステリック調節の",senses:[{definition:"タンパク質の活性部位とは異なる部位に分子が結合し、タンパク質の働きが調節されることに関する。",examples:["その薬剤はアロステリック機構を通じて酵素の働きを変化させました。","アロステリック阻害剤は、酵素の活性部位とは別の場所に結合します。"]}]},
+    amaze:{headword:"大いに驚かせる",senses:[{definition:"人に強い驚きや感嘆を感じさせること。",examples:["頂上からの景色は私たちを大いに驚かせました。","子どもたちがどれほど早く学ぶかには驚かされます。"]}]},
+    anachronism:{headword:"時代錯誤・時代錯誤的なもの",senses:[{definition:"本来属する時代とは異なる時代に置かれた人物・物・考え方。",examples:["中世の場面に腕時計が映っていたのは、明らかな時代錯誤でした。","歴史劇に現代の携帯電話を登場させれば、時代錯誤になります。"]}]},
+    analyze:{headword:"分析する・詳しく調べる",senses:[{definition:"何かを注意深く調べ、その内容や仕組みを理解すること。",examples:["決定する前に、結果を分析する必要があります。","彼女は利用者から寄せられたフィードバックを分析しました。"]}]},
+    anastomosis:{headword:"吻合・連絡",senses:[{definition:"二つの管、血管、または枝分かれした構造が互いにつながること。",examples:["外科医は腸の二つの部分を吻合しました。","外科的な吻合部が治癒した後、患者は回復しました。"]}]},
+    animation:{headword:"アニメーション・動画制作",senses:[{definition:"静止画像を動いているように見せる制作過程、またはその作品。",examples:["私はアニメーションのポートフォリオを制作しています。","タイミングが明確だったため、そのアニメーションは自然に感じられました。"]}]},
+    anomie:{headword:"アノミー・社会規範の弱体化",senses:[{definition:"社会の規範が弱まったり不明確になったりしている状態。",examples:["その社会学者は、急速な社会変化の中で生じるアノミーを研究しました。","著者は、共有されていた社会的な期待の喪失とアノミーの増加を関連付けました。"]}]}
+  };
+  const zh={
+    "半":{headword:"半分・半",part:"中国語の語彙",breakdown:"全体を二つに分けた一方、または不完全な部分を表す漢字です。",related:"一半；半天；半小时",senses:[{definition:"全体の二分の一、または完全ではない一部分を表します。",examples:["私は三十分待ちました。"]}]},
+    "去":{headword:"行く・去る",part:"中国語の語彙",breakdown:"独体字です。「来」と対になる方向を表すことがよくあります。",related:"回去；出去；过去",senses:[{definition:"現在いる場所から別の場所へ移動することを表します。",examples:["私は明日学校へ行きます。"]}]},
+    "口":{headword:"口・入口・人数の量詞",part:"漢字",breakdown:"口を開けた形をかたどった象形文字です。口偏として、発話や食事に関係する漢字にも使われます。",related:"入口；人口；口语",senses:[{definition:"口、開口部、入口を表します。また、人の数を数える量詞としても使われます。",examples:["この文を一度読んでください。"]}]},
+    "只":{headword:"ただ・〜だけ／匹・個",part:"中国語の語彙",breakdown:"多音字です。zhǐ は「ただ・〜だけ」、zhī は特定の動物や対になった物を数える量詞です。",related:"只有；一只猫；只要",senses:[
+      {definition:"範囲や数量を限定し、「ただ」「〜だけ」という意味を表します。",examples:["私は本を一冊だけ買いました。"]},
+      {definition:"特定の動物や対になった物を数える量詞です。",examples:["私の家には猫が一匹います。"]}
+    ]},
+    "吃":{headword:"食べる",part:"中国語の語彙",breakdown:"口偏を持ち、食べるなど口を使う動作に関係します。",related:"吃饭；好吃；吃东西",senses:[{definition:"食べ物を口に入れ、かんで飲み込むことを表します。",examples:["一緒に昼ご飯を食べましょう。"]}]},
+    "听":{headword:"聞く・耳を傾ける",part:"中国語の語彙",breakdown:"「聽」の簡体字です。現代の字形は「口」と「斤」から成り、「耳」を部品として含むわけではありません。",related:"听见；听说；听音乐",senses:[{definition:"耳で音を受け取ること、または人の話や指示に従うことを表します。",examples:["私は音楽を聴くのが好きです。"]}]},
+    "呢":{headword:"疑問・話題の継続を示す語気助詞",part:"中国語の語彙",breakdown:"通常は軽声で発音される語気助詞です。疑問や話題の継続など、働きは文脈によって決まります。",related:"你呢；在哪里；怎么样呢",senses:[{definition:"口語の疑問や、既に出ている話題を続けるときに使う語気助詞です。",examples:["あなたは？どこへ行きたいですか？"]}]},
+    "和":{headword:"〜と・和やかな／唱和する／練る・混ぜる",part:"中国語の語彙",breakdown:"口と禾から成ります。読み方によって接続・調和・応答・混合など複数の用法があります。",related:"和平；和你；和面；和药；和牌",senses:[
+      {definition:"語や文をつなぐ「〜と」、または一緒に・調和していることを表します。",examples:["私は妹と一緒に買い物へ行きます。"]},
+      {definition:"歌や詩に応じる、または相手の意見に同調することを表します。",examples:["皆が声をそろえて応じました。"]},
+      {definition:"「和面」のように、小麦粉などをこねて生地を作ることを表します。",examples:["母は今、生地をこねています。"]},
+      {definition:"薬などを混ぜ合わせることを表します。",examples:["薬と水をよく混ぜてください。"]},
+      {definition:"麻雀で、上がりの形を完成させることを表します。",examples:["彼はついに麻雀で上がりました。"]}
+    ]},
+    "哪":{headword:"どの・どこ",part:"中国語の語彙",breakdown:"口偏を持つ疑問詞で、人・物・場所などを尋ねるときに使います。",related:"哪里；哪个；哪儿",senses:[{definition:"人・物・場所などについて尋ねる疑問詞です。",examples:["どのレストランへ行きたいですか？"]}]},
+    "喝":{headword:"飲む",part:"中国語の語彙",breakdown:"口偏を持ち、口を使う動作に関係します。右側の「曷」は音を示す要素です。",related:"喝水；喝茶；喝酒",senses:[{definition:"液体を飲み込むことを表します。",examples:["私は毎朝水を飲みます。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      en:Object.freeze({...current.languages?.en,...en}),
+      zh:Object.freeze({...current.languages?.zh,...zh})
+    })
+  });
+})();
