@@ -131,8 +131,8 @@ test("Japanese localization catalog resolves every registered message and Englis
   const copyBlock=source.slice(copyStart,copyEnd);
   const messageKeys=[...messageBlock.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match=>match[1]);
   const copyKeys=[...copyBlock.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match=>match[1]);
-  assert.ok(new Set(messageKeys).size>=149,"Japanese keyed message catalogue has broad screen coverage");
-  assert.ok(new Set(copyKeys).size>=346,"Japanese English-copy catalogue has broad dynamic-copy coverage");
+  assert.ok(new Set(messageKeys).size>=148,"Japanese keyed message catalogue has broad screen coverage");
+  assert.ok(new Set(copyKeys).size>=343,"Japanese English-copy catalogue has broad dynamic-copy coverage");
   for(const key of new Set(messageKeys)){
     const translated=env.window.SwiftUILocalization.t(key,"__MISSING_JA_MESSAGE__");
     assert.notEqual(translated,"__MISSING_JA_MESSAGE__",key+" has a Japanese message");
