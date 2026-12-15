@@ -581,3 +581,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Production's read-only `private.learning_content_catalog` contains 72 active Malay permanent-lesson IDs, but it stores only IDs/topic mappings, not lesson content. The other 63 registered IDs' source text must be located before translation; do not invent lessons from catalog IDs.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-third-implementation-checkpoint--all-local-malay-permanent-lesson-assets-translated-2026-12-15).
 
+### U3.10 Japanese translation checkpoint — Malay permanent Lessons 18/72
+
+- Added Japanese translations for the nine permanent Lessons in Malay expansion batch 02; Malay Lesson coverage is 18/72.
+- Exact-head run 49454865279 passed **149/149 tests**, 0 failed, 0 skipped, on application commit `94dca91897dd330a2abb2cb9ffc29c40802bac16`.
+- Expansion batch 03's next nine Malay Lesson translations are implemented; run 49454988454 is pending and not counted as verified.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-fourth-implementation-checkpoint--malay-permanent-lesson-expansion-02-translated-2026-12-15).
+
