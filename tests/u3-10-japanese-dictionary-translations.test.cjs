@@ -214,3 +214,24 @@ test("Japanese Dictionary Discovery tranche translates ten Chinese characters an
   }
   assert.ok(malayCoverage.translatedEntries>=cases[1][1].length,"Malay coverage includes all ten Discovery records");
 });
+
+
+test("Japanese Dictionary covers all 93 Malay Daily Discovery catalogue words",()=>{
+  const window=loadDictionaryOverlay();
+  const runtime=read("daily-learning.js");
+  const start=runtime.indexOf("const MALAY_DAILY_DISCOVERY_APPROVED_WORDS");
+  const open=runtime.indexOf("[",start),end=runtime.indexOf("];",open);
+  const slugs=[...runtime.slice(open,end).matchAll(/"([^"]+)"/g)].map(match=>match[1]);
+  const entries=window.SWIFT_MALAY_DICTIONARY;
+  const slugify=value=>String(value||"").trim().toLowerCase().replace(/\s+/g,"-");
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"ms");
+  assert.equal(slugs.length,93,"approved Malay Daily Discovery catalogue remains 93 words");
+  for(const slug of slugs){
+    const entry=entries.find(item=>slugify(item.word)===slug);
+    assert.ok(entry,slug+" source Dictionary entry exists");
+    assert.ok(entry.headwordTranslations?.ja,slug+" has Japanese headword support");
+    assert.ok(entry.definitionJa,slug+" has Japanese definition support");
+    assert.ok(entry.examplesJa?.length,slug+" has Japanese example support");
+  }
+  assert.ok(coverage.translatedEntries>=93,"all approved Malay Discovery entries are Japanese-supported");
+});
