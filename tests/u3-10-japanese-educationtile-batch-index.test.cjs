@@ -11,13 +11,13 @@ const files=[
   "20261215250000_u310_japanese_educationtile_translation_batch_06.sql"
 ].map(file=>fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/"+file),"utf8"));
 
-test("All five EducationTile batches contain 180 unique canonical question overlays",()=>{
+test("All six EducationTile batches contain 216 unique canonical question overlays",()=>{
   const ids=files.flatMap(sql=>[...sql.matchAll(/^\('(et-[^']+)',1,'ja',1,/gm)].map(m=>m[1]));
   assert.equal(ids.length,216);
   assert.equal(new Set(ids).size,216);
   assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,72);
-  assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,60);
-  assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,60);
+  assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,72);
+  assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,72);
 });
 
 test("Each content migration contributes exactly 36 rows",()=>{
