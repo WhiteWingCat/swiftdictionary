@@ -415,3 +415,26 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+
+/* Malay Dictionary tranche 05: common commerce and payment vocabulary. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    murah:{headword:"安い・手頃な",part:"形容詞",senses:[{definition:"価格が低く、比較的少ない金額で購入できること。",examples:["この店の果物は安いです。","その商品は安い価格で販売されています。"]}]},
+    mahal:{headword:"高価な",part:"形容詞",senses:[{definition:"価格が高く、多くのお金が必要であること。",examples:["この時計は高すぎます。","そのレストランは少し高価です。"]}]},
+    bayaran:{headword:"支払い・料金",part:"名詞",senses:[{definition:"商品やサービスの代金として支払う金額、または支払いそのもの。",examples:["支払いは月末までに済ませてください。","駐車料金は入口で支払います。"]}]},
+    jual:{headword:"売る",part:"動詞",senses:[{definition:"お金と引き換えに商品やサービスを他人に渡すこと。",examples:["彼らは市場で新鮮な野菜を売っています。","この店は中古の本を売っています。"]}]},
+    kedai:{headword:"店・商店",part:"名詞",senses:[{definition:"商品を販売したり、サービスを提供したりする小規模な商業施設。",examples:["その店は毎朝9時に開きます。","私は角の店でパンを買いました。"]}]},
+    pasar:{headword:"市場",part:"名詞",senses:[{definition:"商品が売買される場所。多くの売り手が集まる市場や定期市。",examples:["母は朝、市場で魚を買います。","市場は週末にとても混雑します。"]}]},
+    "pasar raya":{headword:"スーパーマーケット",part:"名詞",senses:[{definition:"食品や日用品など、幅広い商品を販売する大型の小売店。",examples:["私たちは牛乳を買いにスーパーマーケットへ行きました。","このスーパーマーケットには多くの種類の果物があります。"]}]},
+    resit:{headword:"領収書",part:"名詞",senses:[{definition:"支払いを受け取ったことを証明する書類や記録。",examples:["購入後は領収書を保管してください。","店員が領収書を渡してくれました。"]}]},
+    bil:{headword:"請求書・料金明細",part:"名詞",senses:[{definition:"支払うべき金額とその内訳を示す書類。",examples:["今月の電気料金の請求書が届きました。","支払い期限の前に請求書を確認してください。"]}]},
+    bank:{headword:"銀行",part:"名詞",senses:[{definition:"お金を預けたり、引き出したり、送金したりする金融機関。",examples:["私は昼休みに銀行へ行きます。","その銀行は午後4時に閉まります。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
