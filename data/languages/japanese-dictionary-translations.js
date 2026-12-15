@@ -184,7 +184,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   const zh={
     "也":{headword:"も・また",part:"副詞",senses:[{definition:"同じことが当てはまることや、情報を付け加えることを表す。",examples:["私も行きたいです。"]}]},
     "买":{headword:"買う",part:"動詞",senses:[{definition:"お金を支払って商品やサービスを手に入れる。",examples:["コーヒーを一杯買いたいです。"]}]},
-    "了":{headword:"了（完了・変化を表す助詞／終える）",part:"助詞・動詞",senses:[
+    "了":{headword:"了（完了・変化を表す助詞／終える）",part:"中国語の語彙",senses:[
       {definition:"動作の完了や状況の変化を表す助詞。",examples:["私は食事をしました。"]},
       {definition:"物事を終える、決着をつける、または理解すること。liǎo と発音する。",examples:["その問題はついに解決しました。"]}
     ]},
