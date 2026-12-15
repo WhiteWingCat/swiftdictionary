@@ -714,6 +714,36 @@ test("Japanese English permanent Lesson coverage is counted against all 72 repos
   const covered=[...sourceIds].filter(id=>translated[id]);
   const missing=[...sourceIds].filter(id=>!translated[id]);
   assert.equal(sourceIds.size,72,"English source inventory includes all 72 permanent Lessons");
-  assert.equal(covered.length,27,"Japanese coverage count includes base lessons and U3.6 batches 07–08");
-  assert.equal(missing.length,45,"45 English Lessons remain explicitly identified for translation");
+  assert.equal(covered.length,31,"Japanese coverage count includes base lessons and U3.6 batches 07–09");
+  assert.equal(missing.length,41,"41 English Lessons remain explicitly identified for translation");
+});
+
+
+test("Japanese English Lesson batch 09 covers four U3.6 Beginner source lessons",()=>{
+  const window=loadLessonSources();
+  const sourceText=read("data/english-lessons-u3-6-tranche-01.js");
+  const lessonsStart=sourceText.indexOf("const lessons =");
+  const arrayStart=sourceText.indexOf("[",lessonsStart);
+  const arrayEnd=sourceText.indexOf("];",arrayStart);
+  assert.ok(lessonsStart>=0&&arrayStart>lessonsStart&&arrayEnd>arrayStart,"English Lesson tranche 01 source catalogue is readable");
+  const source=JSON.parse(sourceText.slice(arrayStart,arrayEnd+1));
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
+  const ids=["b-adjectives-adverbs","b-comparatives-superlatives","b-prepositions-time-place","b-future-forms"];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id);
+    const target=translated[id];
+    assert.ok(original,id+" source lesson exists");
+    assert.ok(target,id+" Japanese translation exists");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+    for(const field of ["topic","title","summary","explanation"])
+      assert.match(String(target[field]),/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+    assert.equal(JSON.stringify(target.examples),JSON.stringify(original.examples),id+" preserves English learning examples");
+    target.practices.forEach((practice,index)=>{
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
+      assert.equal(JSON.stringify(practice.options),JSON.stringify(original.practices[index].options),id+" preserves English target options "+index);
+      assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
+    });
+  }
 });
