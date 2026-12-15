@@ -186,3 +186,16 @@ test("standalone preference bridge reads only the saved translation language and
   assert.equal(malformed.SWIFT_ACTIVE_TRANSLATION,"en");
   assert.equal(malformed.SWIFT_ACTIVE_COURSE,undefined);
 });
+
+
+test("every keyed static interface element in index.html has a Japanese translation",()=>{
+  const html=fs.readFileSync(path.resolve(__dirname,"../index.html"),"utf8");
+  const source=fs.readFileSync(path.resolve(__dirname,"../js/core/ui-localization.js"),"utf8");
+  const start=source.indexOf("const messages");
+  const end=source.indexOf("const englishCopy",start);
+  assert.ok(start>=0&&end>start,"Japanese keyed message catalogue exists");
+  const catalogue=new Set([...source.slice(start,end).matchAll(/"([^"]+)"\\s*:/g)].map(match=>match[1]));
+  const used=new Set([...html.matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"]+)"/g)].map(match=>match[1]));
+  const missing=[...used].filter(key=>!catalogue.has(key));
+  assert.deepEqual(missing,[],"all "+used.size+" unique keyed UI references have Japanese translations");
+});
