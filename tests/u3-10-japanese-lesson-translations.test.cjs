@@ -383,6 +383,7 @@ test("Japanese translations cover all nine Malay permanent Lessons in expansion 
   for(const file of ["../data/malay-lessons.js","../data/malay-lessons-expansion-07.js","../data/languages/japanese-lesson-translations.js"])
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
   const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+  assert.ok(Object.isFrozen(window.SWIFT_LESSON_TRANSLATIONS_JA),"Japanese lesson registry remains immutable");
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
   const ids=["ms-b-community-places","ms-b-hobbies-and-free-time","ms-b-asking-for-help","ms-i-word-order-emphasis","ms-i-idioms-and-fixed-expressions","ms-i-cause-concession-contrast","ms-a-counterargument-and-rebuttal","ms-a-ethical-use-of-quotations","ms-a-ambiguity-and-precision"];
   assert.ok(Object.isFrozen(translated),"Malay Japanese lesson map remains immutable");
