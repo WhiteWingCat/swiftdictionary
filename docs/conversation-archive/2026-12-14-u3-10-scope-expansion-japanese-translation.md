@@ -270,3 +270,13 @@ No schema or data writes were made. The additive migration sequence must install
 - Latest application-branch commits for this checkpoint: lesson translation `5d0709cdb56a50f53a2d4de1fcee5dce67b30f71`, lesson test `3052a266f1707be446c9c0fad5a2f815cf330769`, present-perfect lesson `00c2479c96cc8d1fb52bcde689ddc435e37effb0`, separator correction `5d5a4de9ee109b88022d9aee025ee425ea5db906`, lesson test update `c928c9c26661a09d1b2515f2616011b9c3e049ef`, Daily Discovery translation `a38c821197cf26d6f5df5da9ef06e987bf258431`, terminology refinement `5d37f2999cf1b3a57fafe8f84a0fe5c455e99d10`, and Daily Discovery test `aa34a6e7fac8e813acd74f07758018afc85a88ac`.
 - The latest translation and test files were read back from the feature branch and JavaScript syntax-compiled successfully. Targeted in-memory checks confirmed all 18 lesson practice prompts and ten Discovery records. The last full GitHub Actions pass remains run **49444828850** on earlier head `7a69a07eed2cfe39a995808196e953b3cd077789`; no Actions run is currently associated with the new commits, so the latest head must not be described as having a full CI pass.
 - No Supabase writes/migrations, Production or Staging changes, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains draft. Japanese remains hidden as a translation target and is not a learning-course launch.
+
+
+## Tenth implementation checkpoint — English Daily Discovery expansion (2026-12-15)
+
+- Added ten further Japanese English Daily Discovery records: `exceptional`, `flexible`, `hesitant`, `humble`, `immense`, `intricate`, `logical`, `modest`, `obscure` and `optimistic`.
+- Direct Japanese English Discovery coverage is now **50 records**. Each new entry has Japanese title, explanatory body, definition, two example sentences and usage notes.
+- Added a dedicated regression test for all ten new records. Read-back syntax checks passed for both translation and test files; targeted in-memory checks confirmed Japanese text in every required field and both examples.
+- Latest application commits: `857576b43b1eede849b9d1beee660e09e565deef` (ten translations), `e022e0ea2cdaf46b50004b2785e45bc366303e46` (terminology refinement), and `d47087185d455e1b29b111e648c824bc81407cc1` (regression test).
+- Latest-head U3.10 Actions run **49447658870** was queued for commit `d47087185d455e1b29b111e648c824bc81407cc1` at the time of this checkpoint. The earlier 121/121 result remains the last completed full U3.10 pass until this run finishes.
+- No Supabase writes/migrations, Production or Staging changes, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains draft.
