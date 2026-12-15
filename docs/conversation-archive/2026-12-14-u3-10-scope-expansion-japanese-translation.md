@@ -370,3 +370,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Targeted source audit: 93/93 source records have Japanese translations and zero example-count mismatches.
 - Exact-head U3.10 Actions run **49449622647** passed **138/138 tests** (0 failed, 0 skipped) on application commit `97f4018a1aee44a74feadb1a8956445a2b7481e9`.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+## Twenty-first implementation checkpoint — English Daily Discovery expanded to 60 (2026-12-15)
+
+- Added ten further Japanese English Daily Discovery vocabulary records: `abundant`, `accessible`, `accurate`, `adaptable`, `adjacent`, `cautious`, `compelling`, `competent`, `considerate` and `consistent`.
+- Direct English Daily Discovery Japanese coverage is now **60 records**. Each new record has Japanese title, explanation, definition, examples and usage notes.
+- Added dedicated tests for all ten records. Read-back syntax compilation and targeted checks passed.
+- Latest exact-head U3.10 Actions run **49449855527** is queued on application commit `28627732988c7388074ba87a2db7bee9e3d05c0b`. The last completed full pass remains 138/138 on the prior Chinese-complete checkpoint; await this run for the 60-record English checkpoint.
+- No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
