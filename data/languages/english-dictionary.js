@@ -11220,7 +11220,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "常规的；例行的",
         "examples": [
           "The doctor arranged a routine check-up.",
-          "The bright colour increases the salience of the warning sign."
+          "The clinic follows a routine procedure for every new patient."
         ]
       }
     ]
@@ -11340,7 +11340,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "获得；争取；固定",
         "examples": [
           "We secured permission to use the room.",
-          "Sedimentology helps reconstruct the history of the river basin."
+          "He secured a place on the team after the trial."
         ]
       }
     ]
@@ -11367,7 +11367,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Understanding your own feelings, habits, and effects on others.",
     "examples": [
       "Being self-aware helped him notice his reaction.",
-      "The course uses semiotics to examine how images communicate meaning."
+      "She became more self-aware after reflecting on her reactions."
     ],
     "tip": "Self-awareness supports reflection and communication.",
     "course": "en",
@@ -11412,7 +11412,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "A series of related events or actions in a particular order.",
     "examples": [
       "The animation sequence needs a smoother transition.",
-      "By serendipity, she found the missing reference while reading another paper."
+      "The final sequence shows the character returning home."
     ],
     "tip": "A sequence has an order; a series may simply be a group.",
     "course": "en",

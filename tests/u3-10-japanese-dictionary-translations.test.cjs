@@ -1407,3 +1407,32 @@ test("Japanese English Dictionary expansion tranche 26 adds twenty-five source-c
  assert.equal(entries.find(entry=>entry.word==="revise").examples[1],"The editor asked me to revise the introduction.");
  assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
 });
+
+
+test("Japanese English Dictionary expansion tranche 27 adds twenty-five source-complete headwords and repairs misplaced source examples",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["rheology","rhythm","risk","roughly","routine","salience","schedule","scoff","secure","sedimentology","self-aware","semiotics","sensitive","sequence","serendipity","serious","seriously","shriek","shrug","shudder","sigh","similarly","simple","sink","slump"];
+ const entries=window.SWIFT_ENGLISH_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en[word];
+  assert.ok(source,"en:"+word+" source exists");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"en:"+word+" has Japanese headword and detail guidance");
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u);
+  assert.equal(record.examples.length,source.examples.length,"en:"+word+" preserves entry-level example count");
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"en:"+word+" preserves source sense count");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"en:"+word+" sense "+index+" has Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"en:"+word+" preserves sense example count");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ assert.equal(entries.find(entry=>entry.word==="routine").examples[1],"The clinic follows a routine procedure for every new patient.");
+ assert.equal(entries.find(entry=>entry.word==="secure").senses[1].examples[1],"He secured a place on the team after the trial.");
+ assert.equal(entries.find(entry=>entry.word==="self-aware").examples[1],"She became more self-aware after reflecting on her reactions.");
+ assert.equal(entries.find(entry=>entry.word==="sequence").examples[1],"The final sequence shows the character returning home.");
+ assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
+});
