@@ -253,3 +253,20 @@ test("Japanese Chinese Daily Discovery tranche two covers ten more characters",(
     assert.ok(record.related,word+" has Japanese related words");
   }
 });
+
+
+test("Japanese Chinese Daily Discovery tranche three covers ten more characters",()=>{
+  const window=loadDictionaryOverlay();
+  vm.runInNewContext(read("data/chinese-daily-learning.js"),{window});
+  const discovery=window.SWIFT_CHINESE_DAILY_LEARNING.discovery;
+  const words=["放","飞","非","分","干","高","告","歌","馆","贵"];
+  for(const word of words){
+    assert.ok(discovery.find(item=>item.word===word),"Chinese Discovery source includes "+word);
+    const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh[word];
+    assert.ok(record?.headword,word+" has Japanese headword");
+    assert.ok(record.senses?.[0]?.definition,word+" has Japanese definition");
+    assert.ok(record.senses?.[0]?.examples?.length,word+" has Japanese examples");
+    assert.ok(record.breakdown,word+" has Japanese character structure");
+    assert.ok(record.related,word+" has Japanese related words");
+  }
+});
