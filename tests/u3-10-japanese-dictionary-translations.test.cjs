@@ -719,3 +719,29 @@ test("Japanese English Dictionary expansion tranche 07 covers twenty additional 
  }
  assert.ok(coverage.translatedEntries>=words.length,"Japanese overlay counts all tranche 07 source entries");
 });
+
+
+test("Japanese Chinese Dictionary expansion tranche 07 adds twenty source-complete direction, family and action entries",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["前","后","东","西","南","北","爸","妈","哥","姐","走","坐","站","写","读","问","答","睡","起","床"];
+ const entries=window.SWIFT_CHINESE_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh[word];
+  assert.ok(source,"zh:"+word+" exists in the source dictionary");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"zh:"+word+" has Japanese headword and detail copy");
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,"zh:"+word+" headword is Japanese");
+  const sourceSenses=Array.isArray(source.senses)&&source.senses.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"zh:"+word+" preserves the source sense count");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"zh:"+word+" sense "+index+" has a Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"zh:"+word+" sense "+index+" preserves example count");
+   assert.ok(sense.definitionJa&&sense.examplesJa?.length,"zh:"+word+" sense "+index+" is applied to the source record");
+   assert.match(translated.definition,/[ぁ-ゖァ-ヺ一-龯]/u);
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ assert.ok(coverage.translatedEntries>=20,"Japanese Chinese Dictionary coverage includes all twenty new records");
+});
