@@ -165,7 +165,7 @@ begin
         v_question:=pg_catalog.jsonb_set(v_question,'{hint_translation}',coalesce(pg_catalog.to_jsonb(v_overlay->>'hint_text'),'null'::jsonb),true);
         v_question:=pg_catalog.jsonb_set(v_question,'{translation_explanation}',coalesce(pg_catalog.to_jsonb(v_overlay->>'explanation_text'),'null'::jsonb),true);
         v_question:=pg_catalog.jsonb_set(v_question,'{explanation_translation}',coalesce(pg_catalog.to_jsonb(v_overlay->>'explanation_text'),'null'::jsonb),true);
-        if v_overlay->'option_translations' is not null then
+        if pg_catalog.jsonb_typeof(v_overlay->'option_translations')='array' then
           select pg_catalog.jsonb_agg(
             pg_catalog.jsonb_build_object(
               'id',source_option.value->>'id',
@@ -201,7 +201,7 @@ begin
     v_result:=pg_catalog.jsonb_set(v_result,'{translation_prompt}',pg_catalog.to_jsonb(v_overlay->>'prompt_text'),true);
     v_result:=pg_catalog.jsonb_set(v_result,'{translation_hint}',coalesce(pg_catalog.to_jsonb(v_overlay->>'hint_text'),'null'::jsonb),true);
     v_result:=pg_catalog.jsonb_set(v_result,'{translation_explanation}',coalesce(pg_catalog.to_jsonb(v_overlay->>'explanation_text'),'null'::jsonb),true);
-    if v_overlay->'option_translations' is not null then
+    if pg_catalog.jsonb_typeof(v_overlay->'option_translations')='array' then
       select pg_catalog.jsonb_agg(
         pg_catalog.jsonb_build_object(
           'id',source_option.value->>'id',
