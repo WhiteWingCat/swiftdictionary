@@ -593,9 +593,9 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
       ]
     },
     "ms-application-choose-clothing-03":{
-      title:"状況に合う服装を選ぶ",
+      title:"雨天に合う服装を選ぶ",
       questions:[
-        {q:"正式な式典に最も適した服装の説明はどれですか？",explanation:"Pakaian yang kemas dan sesuai bermaksud、整っていて場面にふさわしい服装です。",options:["Pakaian yang kemas dan sesuai（整っていて場面に合う服）","Pakaian tidur（寝間着）","Pakaian yang kotor（汚れた服）","Pakaian sukan untuk semua majlis（すべての式典にスポーツウェア）"]}
+        {q:"雨が降っていて寒い日には、どの服装が最も適していますか？",explanation:"Jaket kalis air は防水ジャケットです。雨と寒さから身を守る服装が適切です。",options:["防水ジャケット（Jaket kalis air）","水着（Baju renang）","ビーチ用のサンダルのみ（Selipar untuk pantai sahaja）","保護のない非常に薄い服（Pakaian yang sangat nipis tanpa perlindungan）"]}
       ]
     },
     "ms-application-school-request-03":{
