@@ -483,3 +483,10 @@ No schema or data writes were made. The additive migration sequence must install
 - Added a source-linked regression for all five records, Japanese-script checks, item-count parity, option-count parity and answer-index parity. Read-back confirmed all ten newly added Chinese Lesson IDs (tranches 02 and 03) exist in both the Japanese pack and test file and in the real 72-item source catalogue.
 - Exact-head U3.10 regression run **49453952362** is queued on application commit `8f40da9b691c9f89d2564ea4658374ba706e4238`. Await completion before claiming regression success.
 - No Supabase writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+### Regression result — Simplified Chinese permanent Lessons 18/72
+
+- Exact-head U3.10 run **49453952362** passed **147/147 tests**, 0 failed, 0 skipped, on application commit `8f40da9b691c9f89d2564ea4658374ba706e4238`.
+- This run includes the frozen-registry extension, corrected initial Chinese source-ID fixture, both new five-lesson tranches, and the Japanese content validator fixture.
+- Chinese permanent Lesson Japanese coverage is 18/72; English is 17/17 and Malay is 5/72.
