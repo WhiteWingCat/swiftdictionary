@@ -390,3 +390,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Read-back syntax and targeted field checks passed. Latest-head U3.10 Actions run 49447658870 was queued on application commit d47087185d455e1b29b111e648c824bc81407cc1; await its result before claiming full regression for this head.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#tenth-implementation-checkpoint--english-daily-discovery-expansion-2026-12-15).
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment.
+
+
+### U3.10 Japanese translation checkpoint — Malay Dictionary and Discovery bridge (2026-12-15)
+
+- Added ten Japanese Malay Dictionary records, increasing reusable Malay Daily Discovery coverage from 29 to 39 of 93 words. Added regression checks for Japanese headwords, senses, definitions and examples.
+- Read-back syntax and targeted runtime checks passed. Latest-head U3.10 Actions run 49447890108 is queued on application commit 2e0fd43280a91f2b953e16d1a098bee25c56a02c; no full latest-head pass is claimed yet.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#eleventh-implementation-checkpoint--malay-dictionary--daily-discovery-bridge-2026-12-15).
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment.
