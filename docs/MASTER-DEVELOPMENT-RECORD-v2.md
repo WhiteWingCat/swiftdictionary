@@ -437,3 +437,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Exact-head U3.10 Actions run 49448911905 passed **134/134 tests**, 0 failed, 0 skipped, on application commit 1c86f75f7fceef70d5e142ab45776ddaf33051a0.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#sixteenth-implementation-checkpoint--chinese-daily-discovery-expanded-to-6093-2026-12-15).
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment.
+
+
+### U3.10 Japanese translation checkpoint — Chinese Daily Discovery 70/93 (2026-12-15)
+
+- Added ten further Japanese Chinese Daily Discovery character records, increasing coverage to 70/93 with source example counts preserved and polyphonic readings explained where relevant.
+- Exact-head U3.10 Actions run 49449099421 passed **135/135 tests**, 0 failed, 0 skipped, on application commit 417d18ef1ee534dd7d9064a85c3791c61313a762.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#seventeenth-implementation-checkpoint--chinese-daily-discovery-expanded-to-7093-2026-12-15).
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment.
