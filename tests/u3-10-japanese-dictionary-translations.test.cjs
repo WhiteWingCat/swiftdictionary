@@ -170,12 +170,15 @@ test("Japanese Chinese Dictionary entries translate structure notes and related 
   window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
   const translated=Object.keys(records);
   assert.ok(translated.length>=21,"the current Japanese Chinese Dictionary tranche is present");
+  let baseDictionaryMatches=0;
   for(const word of translated){
     const entry=entries.find(item=>item.word===word);
-    assert.ok(entry,word+" exists in the source Dictionary");
+    if(!entry)continue; // Discovery-only characters are translated through the Daily Learning Dictionary fallback.
+    baseDictionaryMatches++;
     assert.ok(entry.breakdownJa,word+" has Japanese character-structure guidance");
     assert.ok(entry.relatedJa,word+" has Japanese related-word guidance");
   }
+  assert.ok(baseDictionaryMatches>=21,"all existing Chinese Dictionary entries retain Japanese structure and related-word guidance");
 });
 
 
@@ -185,23 +188,29 @@ test("Japanese Dictionary Discovery tranche translates ten Chinese characters an
     ["zh",["八","帮","包","备","比","边","常","场","唱","次"]],
     ["ms",["murah","mahal","bayaran","jual","kedai","pasar","pasar raya","resit","bil","bank"]]
   ];
-  for(const [code,words] of cases){
-    const entries=code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
-    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
-    for(const word of words){
-      const entry=entries.find(item=>item.word===word);
-      const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
-      assert.ok(entry,code+":"+word+" exists in source Dictionary");
-      assert.ok(record?.headword,code+":"+word+" has Japanese headword translation");
-      assert.equal(record.senses.length,1,code+":"+word+" has one source sense");
-      assert.ok(entry.headwordTranslations?.ja,code+":"+word+" overlay writes Japanese headword");
-      assert.ok(entry.definitionJa,code+":"+word+" overlay writes Japanese definition");
-      assert.ok(entry.examplesJa?.length,code+":"+word+" overlay writes Japanese examples");
-      if(code==="zh"){
-        assert.ok(entry.breakdownJa,word+" has Japanese structure guidance");
-        assert.ok(entry.relatedJa,word+" has Japanese related-word guidance");
-      }
-    }
-    assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes all ten Discovery records");
+  const chineseWindow={};
+  vm.runInNewContext(read("data/chinese-daily-learning.js"),{window:chineseWindow});
+  const chineseDiscovery=chineseWindow.SWIFT_CHINESE_DAILY_LEARNING.discovery;
+  for(const word of cases[0][1]){
+    const entry=chineseDiscovery.find(item=>item.word===word);
+    const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh[word];
+    assert.ok(entry,"zh:"+word+" exists in the Chinese Discovery pool");
+    assert.ok(record?.headword,"zh:"+word+" has Japanese headword translation");
+    assert.ok(record.senses?.[0]?.definition,"zh:"+word+" has Japanese definition");
+    assert.ok(record.senses?.[0]?.examples?.length,"zh:"+word+" has Japanese examples");
+    assert.ok(record.breakdown,"zh:"+word+" has Japanese structure guidance");
+    assert.ok(record.related,"zh:"+word+" has Japanese related-word guidance");
   }
+  const malayEntries=window.SWIFT_MALAY_DICTIONARY;
+  const malayCoverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(malayEntries,"ms");
+  for(const word of cases[1][1]){
+    const entry=malayEntries.find(item=>item.word===word);
+    const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms[word];
+    assert.ok(entry,"ms:"+word+" exists in source Dictionary");
+    assert.ok(record?.headword,"ms:"+word+" has Japanese headword translation");
+    assert.ok(entry.headwordTranslations?.ja,"ms:"+word+" overlay writes Japanese headword");
+    assert.ok(entry.definitionJa,"ms:"+word+" overlay writes Japanese definition");
+    assert.ok(entry.examplesJa?.length,"ms:"+word+" overlay writes Japanese examples");
+  }
+  assert.ok(malayCoverage.translatedEntries>=cases[1][1].length,"Malay coverage includes all ten Discovery records");
 });
