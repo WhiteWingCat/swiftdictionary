@@ -568,3 +568,9 @@ Read and apply this section before other project documents. A newer explicit own
 - English permanent Lessons remain 17/17; Malay permanent Lessons remain 5/72.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-second-implementation-checkpoint--simplified-chinese-permanent-lessons-1872-2026-12-15).
 
+### U3.10 regression result — Chinese permanent Lessons 18/72
+
+- Exact-head Actions run 49453952362 passed **147/147 tests**, 0 failed, 0 skipped, on application commit `8f40da9b691c9f89d2564ea4658374ba706e4238`.
+- Includes Chinese permanent Lesson Japanese translation coverage through 18/72, immutable registry checks, corrected source-ID fixtures and the Japanese validator fixture.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#regression-result--simplified-chinese-permanent-lessons-1872).
+
