@@ -627,3 +627,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Exact-head run 49456614645 passed **155/155 tests**, 0 failed, 0 skipped, on application commit `431ae3cb30021c818e4e85bf98ed8743fe007803`.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-ninth-implementation-checkpoint--all-malay-permanent-lessons-translated-7272-2026-12-15).
 
+### U3.10 Japanese translation checkpoint — Simplified Chinese permanent Lessons 27/72
+
+- Added Japanese translations for nine additional Chinese permanent Lessons (weather, directions, requests, people, town locations, phone/messages, measure words, grammar particles and time expressions). Chinese coverage is 27/72.
+- Malay permanent Lessons are complete at 72/72; English permanent Lessons are 17/17.
+- Exact-head run 49456901504 passed **156/156 tests**, 0 failed, 0 skipped, on application commit `3eea3c1daab81e0454576e87c5f4c10ee7e4115b`.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fortieth-implementation-checkpoint--simplified-chinese-permanent-lessons-2772-verified-2026-12-15).
+
