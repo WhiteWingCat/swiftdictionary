@@ -74,3 +74,20 @@ The application branch has implemented:
 **Verified checkpoint:** GitHub Actions run 49282422969 completed successfully against application commit 14573109ae381ee54939d7ab65004807877de339: 94 tests passed, 0 failed, 0 skipped. That run included the Dashboard, UI localization, Lesson and Dictionary changes. Daily Learning support code, its additional test, and further Japanese activity/status copy were added after that verified commit. The latest application head is bab776556df23770462f45ff2473cf588ad5b928; U3.10 language foundation regression run 49283075414 is queued for that exact head. These later changes must not be described as passed until that run completes.
 
 This is an initial tranche, not completion of the full coverage target. No staging or production database was modified.
+
+
+## Second implementation checkpoint — 2026-12-15
+
+The cumulative application branch has progressed beyond the initial foundation:
+
+- Expanded the Japanese UI exact-copy catalogue across Dictionary filters, Lessons, Quiz, Dashboard, account preferences, learning-history controls, installation guidance and EducationTile/Flashcards analytics. The existing keyed localization mechanism still restores original copy when the selected translation language changes and scopes exact-copy translation to marked UI surfaces.
+- Expanded Japanese Dictionary content to six English headwords (aberration, ability, abiotic, ablation, abrogate, abscission), six Chinese headwords (一, 三, 上, 不, 两, 中) and four Malay headwords (ada, air, ajar, anak). The Chinese 中 and Malay air/anak records preserve their source sense counts; the overlay maps each translated definition and example by sense index. This is still a small initial tranche against the full dictionary corpus.
+- Added complete initial Japanese permanent-Lesson translations for one English, one Simplified Chinese and one Malaysian Standard Malay source course tranche set: three English lessons, Chinese zh-b-pinyin-foundations and Malay ms-b-greetings. Translated practice prompts/options retain source question counts, option counts and answer indexes.
+- Extended regression tests for the new UI copy, Dictionary records, and Chinese/Malay Lesson content. These tests are committed but have not yet been confirmed by a new exact-head GitHub Actions run.
+
+### Regression evidence and remaining verification
+
+- U3.10 language foundation workflow run 49283075414 completed with 95 passed / 1 failed on commit bab776556df23770462f45ff2473cf588ad5b928. The only failure was a stale assertion in tests/u3-10-japanese-daily-learning.test.cjs expecting the removed expression translationLanguage !== snapshot.learningLanguage; the failure was in the test contract, not a runtime assertion. The test was updated in commit 7b3632991357932a819dbc228ab801c89927a721 to assert Japanese support-language selection without assigning Japanese as a learning course.
+- Subsequent UI, Dictionary and Lesson implementation/test commits advanced the branch to bf90d17c93feb1419037a7a89b6d671ae55cdef3. No exact-head CI result is currently verified for that later head. Do not describe these later additions as passing until a run on the current head completes.
+- No Staging or Production database writes, migrations, language activation, merge, preview or deployment occurred.
+- Quiz and EducationTile question-bank translation content and their private server-side migration/rollback design remain outstanding. Daily Learning currently has Japanese field-selection support but still needs actual per-course translated content. Full Dictionary, Lessons and interface coverage remain incomplete.
