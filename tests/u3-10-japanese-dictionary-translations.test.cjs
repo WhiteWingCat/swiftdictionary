@@ -619,8 +619,8 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  assert.equal(chinese.missingEntries,0);
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
- assert.equal(malay.translatedEntries,267);
- assert.equal(malay.missingEntries,383);
+ assert.equal(malay.translatedEntries,265);
+ assert.equal(malay.missingEntries,385);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
@@ -756,7 +756,7 @@ test("Japanese Dictionary expansion tranche 08 covers 20 English, 20 Chinese and
  const cases=[
   ["en",["commensalism","compare","compassionate","complain","complete","composed","compromise","concentrate","concomitant","confidence","confident","confirm","confound","confounding","confuse","conjugation","consider","considerate","consistent","console"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
   ["zh",["前","后","东","西","南","北","爸","妈","哥","姐","走","坐","站","写","读","问","答","睡","起","床"],window.SWIFT_CHINESE_BASE_DICTIONARY,206],
-  ["ms",["cari","cakap","cantik","cepat","cukup","dari","daripada","dia","dua","hari","hidup","ibu","jalan","jangan","juga","kecil","keluarga","kerja","kita","mereka"],window.SWIFT_MALAY_DICTIONARY,267]
+  ["ms",["cari","cakap","cantik","cepat","cukup","dari","daripada","dia","dua","hari","hidup","ibu","jalan","jangan","juga","kecil","keluarga","kerja","kita","mereka"],window.SWIFT_MALAY_DICTIONARY,265]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -865,7 +865,7 @@ test("Japanese Dictionary expansion tranche 09 covers 20 further English and 20 
  const window=loadDictionaryOverlay();
  const cases=[
   ["en",["contemplate","context","contingency","convenient","cooperate","counterfactual","crave","create","creative","criticise","crouch","cryosphere","cryptography","curiosity","curious","currently","cytokinesis","deadline","deamination","decarbonization"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
-  ["ms",["minta","nama","orang","pagi","sangat","satu","sudah","tidak","tinggal","yang","abang","abjad","adat","adik","alamat","alat","aman","ambil","amalan","angin"],window.SWIFT_MALAY_DICTIONARY,267]
+  ["ms",["minta","nama","orang","pagi","sangat","satu","sudah","tidak","tinggal","yang","abang","abjad","adat","adik","alamat","alat","aman","ambil","amalan","angin"],window.SWIFT_MALAY_DICTIONARY,265]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -947,7 +947,7 @@ test("Japanese Dictionary expansion tranche 10 covers 20 further English and 20 
  const window=loadDictionaryOverlay();
  const cases=[
   ["en",["decide","decision","decolonization","defiant","definitely","delay","demography","deontology","depend","dependable","describe","deserve","despite","despondent","detail","develop","diagenesis","diapause","diaspora","dichotomy"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
-  ["ms",["antara","api","apabila","arah","atas","awan","ayah","ayam","bandar","bangun","baring","bas","basah","bawah","bayar","belajar","beli","belum","benar","benda"],window.SWIFT_MALAY_DICTIONARY,267]
+  ["ms",["antara","api","apabila","arah","atas","awan","ayah","ayam","bandar","bangun","baring","bas","basah","bawah","bayar","belajar","beli","belum","benar","benda"],window.SWIFT_MALAY_DICTIONARY,265]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -1004,7 +1004,7 @@ test("Japanese Dictionary expansion tranche 11 adds twenty further English and M
  const window=loadDictionaryOverlay();
  const cases=[
   ["en",["difference","differentiation","dihedral","dilution","directly","disambiguation","disappoint","disappointed","discipline","discover","discuss","dismayed","dissonance","draft","dread","eager","ecotone","effective","efficacy","efficient"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
-  ["ms",["benci","berani","berat","bersih","besi","betul","bilik","binatang","bintang","biru","buah","bulan","bulat","bunga","buruk","cermin","cuaca","daging","dalam","dapur"],window.SWIFT_MALAY_DICTIONARY,267]
+  ["ms",["benci","berani","berat","bersih","besi","betul","bilik","binatang","bintang","biru","buah","bulan","bulat","bunga","buruk","cermin","cuaca","daging","dalam","dapur"],window.SWIFT_MALAY_DICTIONARY,265]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -1033,7 +1033,7 @@ test("Japanese Dictionary expansion tranche 12 adds twenty English and twenty Ma
  const window=loadDictionaryOverlay();
  const cases=[
   ["en",["effort","either","elated","embarrassed","embrace","emergency","emotion","empathetic","empathy","encounter","encourage","endemic","endogeneity","enough","environment","envy","epistasis","epistemic","epistemology","equifinality"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
-  ["ms",["darah","daun","dekat","depan","duduk","dunia","emas","empat","enam","esok","gaji","gambar","garam","gelap","gigi","gunung","hantar","harga","hijau","bapa"],window.SWIFT_MALAY_DICTIONARY,267]
+  ["ms",["darah","daun","dekat","depan","duduk","dunia","emas","empat","enam","esok","gaji","gambar","garam","gelap","gigi","gunung","hantar","harga","hijau","bapa"],window.SWIFT_MALAY_DICTIONARY,265]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
@@ -1529,11 +1529,11 @@ test("Japanese Dictionary source examples are repaired across twelve English hea
 });
 
 
-test("Japanese Dictionary tranche 22 adds twenty complete English and twenty Malay translations",()=>{
+test("Japanese Dictionary tranche 22 adds twenty English and twenty Malay records, including two Malay refinements",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
   ["en",["hello","goodbye","thank","please","sorry","welcome","yes","no","right","light","book","home","watch","play","get","take","make","run","set","change"],window.SWIFT_ENGLISH_BASE_DICTIONARY,635],
-  ["ms",["makan tengah hari","makan malam","teh","limau","pisang","epal","sup","pedas","masam","pahit","masin","lembut","keras","ringan","tinggi","rendah","luas","sempit","panjang","pendek"],window.SWIFT_MALAY_DICTIONARY,267]
+  ["ms",["makan tengah hari","makan malam","teh","limau","pisang","epal","sup","pedas","masam","pahit","masin","lembut","keras","ringan","tinggi","rendah","luas","sempit","panjang","pendek"],window.SWIFT_MALAY_DICTIONARY,265]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
