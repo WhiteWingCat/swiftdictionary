@@ -10,11 +10,18 @@ test("Japanese registry row is inactive and cannot become a learning course",()=
   assert.match(migration,/check \(learning_language in \('en','zh','ms'\)\)/i);
 });
 
-test("Flashcards accept Japanese only as an active translation preference",()=>{
-  assert.match(migration,/translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
+test("Flashcard cards and game sessions accept Japanese only as an active translation preference",()=>{
+  assert.match(migration,/flashcard_cards_translation_language_code_check[\s\S]*?translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
+  assert.match(migration,/flashcard_sessions_translation_language_code_check[\s\S]*?translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
   assert.match(migration,/l\.code=v_translation and l\.is_active/i);
   assert.match(migration,/v_learning not in \('en','zh','ms'\)/i);
   assert.match(migration,/v_translation not in \('en','zh','ms','ja'\)/i);
+});
+
+test("Flashcard game start snapshots the selected Japanese target language",()=>{
+  assert.match(migration,/FUNCTION private\.start_my_flashcard_game_impl[\s\S]*?v_translation not in \('en','zh','ms','ja'\)/i);
+  assert.match(migration,/insert into private\.flashcard_sessions\([\s\S]*?learning_language_code,translation_language_code\)[\s\S]*?v_learning,v_translation/i);
+  assert.match(migration,/return jsonb_build_object\([\s\S]*?'translation_language_code',v_translation/i);
 });
 
 test("Japanese custom Flashcards must persist their translation text",()=>{
@@ -34,6 +41,6 @@ test("Existing Flashcard ownership and collection checks remain in the replaceme
 });
 
 test("Flashcards migration leaves daily allowance and learning-session logic untouched",()=>{
-  assert.doesNotMatch(migration,/start_my_flashcard_game_impl|complete_my_flashcard_game_impl|flashcard_sessions/i);
+  assert.doesNotMatch(migration,/complete_my_flashcard_game_impl|flashcard_sessions set status/i);
   assert.match(migration,/grant execute on function private\.save_my_flashcard_card_impl/i);
 });
