@@ -1,0 +1,38 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const migration=fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/20261215110000_u310_japanese_translation_target_flashcards.sql"),"utf8");
+
+test("Japanese registry row is inactive and cannot become a learning course",()=>{
+  assert.match(migration,/values\('ja','Japanese','日本語',false\)/i);
+  assert.match(migration,/on conflict\(code\) do nothing/i);
+  assert.match(migration,/check \(learning_language in \('en','zh','ms'\)\)/i);
+});
+
+test("Flashcards accept Japanese only as an active translation preference",()=>{
+  assert.match(migration,/translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
+  assert.match(migration,/l\.code=v_translation and l\.is_active/i);
+  assert.match(migration,/v_learning not in \('en','zh','ms'\)/i);
+  assert.match(migration,/v_translation not in \('en','zh','ms','ja'\)/i);
+});
+
+test("Japanese custom Flashcards must persist their translation text",()=>{
+  assert.match(migration,/p_card_type='custom' and v_translation='ja'[\s\S]*?nullif\(btrim\(coalesce\(p_translation_text,''\)\),' '\) is null/i);
+});
+
+test("Existing Flashcard ownership and collection checks remain in the replacement RPC",()=>{
+  for(const fragment of [
+    "Authentication required",
+    "private.flashcard_collections",
+    "where c.id=p_collection_id and c.user_id=v_user",
+    "where id=p_card_id and user_id=v_user",
+    "private.flashcard_mastery",
+    "private.flashcard_cards"
+  ]) assert.ok(migration.includes(fragment),fragment);
+});
+
+test("Flashcards migration leaves daily allowance and learning-session logic untouched",()=>{
+  assert.doesNotMatch(migration,/start_my_flashcard_game_impl|complete_my_flashcard_game_impl|flashcard_sessions/i);
+  assert.match(migration,/grant execute on function private\.save_my_flashcard_card_impl/i);
+});
