@@ -574,3 +574,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Includes Chinese permanent Lesson Japanese translation coverage through 18/72, immutable registry checks, corrected source-ID fixtures and the Japanese validator fixture.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#regression-result--simplified-chinese-permanent-lessons-1872).
 
+### U3.10 Japanese translation checkpoint — local Malay permanent Lessons 9/9
+
+- Added Japanese translations for the four remaining full lesson objects in `data/malay-lessons.js`; the local static Malay lesson asset is now covered 9/9.
+- Exact-head run 49454228105 passed **148/148 tests**, 0 failed, 0 skipped, on application commit `309d64b0c343dd02e9ccc5ae52465f419daa2456`.
+- Production's read-only `private.learning_content_catalog` contains 72 active Malay permanent-lesson IDs, but it stores only IDs/topic mappings, not lesson content. The other 63 registered IDs' source text must be located before translation; do not invent lessons from catalog IDs.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-third-implementation-checkpoint--all-local-malay-permanent-lesson-assets-translated-2026-12-15).
+
