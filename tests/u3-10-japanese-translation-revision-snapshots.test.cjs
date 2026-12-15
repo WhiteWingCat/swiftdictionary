@@ -20,6 +20,7 @@ test("Quiz session payload resolves the exact pinned revision, including retired
 
 test("EducationTile pins the selected translation revision on each presented tile",()=>{
   assert.match(migration,/add column if not exists current_translation_revision integer/i);
+  assert.match(migration,/educationtile_tiles_check[\\s\\S]*current_translation_revision is null/i);
   assert.match(migration,/current_translation_revision=case when v_session\.translation_language_code='ja'/i);
   assert.match(migration,/current_question_id,t\.current_question_revision,t\.current_translation_revision/i);
   assert.match(migration,/current_question_id=null,current_question_revision=null,current_translation_revision=null/i);
