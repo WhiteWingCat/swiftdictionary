@@ -849,3 +849,40 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* Simplified Chinese Daily Discovery tranche 01: first 25 approved character entries. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const zh={
+    "zh-character-516b":{title:"八 — 数字の8",body:"八は数字の8を表します。",definition:"数字の8。",examples:["私たちは8時に出発します。"]},
+    "zh-character-5e2e":{title:"帮 — 手伝う・助ける",body:"帮は、誰かを手伝う、助ける、支援するという意味です。文脈によっては、集団や仲間を指すこともあります。",definition:"手伝う、助ける、支援する。",examples:["この荷物を運ぶのを手伝ってくれますか？"]},
+    "zh-character-5305":{title:"包 — 袋・包む",body:"包は袋や包みを表す名詞として使われるほか、包む、含むという動詞にもなります。",definition:"袋、包み。包む、含む。",examples:["本をかばんの中に入れてください。"]},
+    "zh-character-5907":{title:"备 — 準備する・備える",body:"备は、準備する、備える、必要なものを整えるという意味を持ちます。",definition:"準備する、備える、装備する。",examples:["私たちは明日の試験の準備をしなければなりません。"]},
+    "zh-character-6bd4":{title:"比 — 比べる・〜より",body:"比は、二つのものを比較するときや、比較の基準・比率を示すときに使います。",definition:"比べる、〜より、比率。",examples:["今日は昨日より寒いです。"]},
+    "zh-character-8fb9":{title:"边 — 側・端・境界",body:"边は、物や場所の側面、端、境界を表します。方向や位置の一方を示すこともあります。",definition:"側、端、境界。",examples:["私のこちら側に座ってください。"]},
+    "zh-character-5e38":{title:"常 — よく・いつも・普通の",body:"常は、頻度の高さや、通常であることを表します。",definition:"よく、頻繁に、いつも、普通の。",examples:["私はよくここで勉強します。"]},
+    "zh-character-573a":{title:"场 — 会場・出来事の量詞",body:"场は、活動が行われる場所を表すほか、試合や催しなどの出来事を数える量詞として使います。",definition:"会場、活動の場所。試合や行事を数える量詞。",examples:["この試合はとても見応えがあります。"]},
+    "zh-character-5531":{title:"唱 — 歌う・声を上げる",body:"唱は、歌を歌うことや、声に出して唱えることを表します。",definition:"歌う、唱える、大きな声で言う。",examples:["彼女は歌うことが好きです。"]},
+    "zh-character-6b21":{title:"次 — 回・順序・次の",body:"次は、出来事の回数や順番を表します。文脈によっては、次の、二次的なという意味にもなります。",definition:"回、出来事の回数、順序、次の、二次的な。",examples:["ここに来るのは今回が初めてです。"]},
+    "zh-character-6253":{title:"打 — 打つ・固定表現の動詞",body:"打は、打つ、たたく、戦うという意味があります。また、電話をかける、球技をするなど、多くの動詞表現にも使われます。",definition:"打つ、たたく、戦う。固定表現の中で「する」を表すこともある。",examples:["彼は毎日バスケットボールをします。"]},
+    "zh-character-5927":{title:"大 — 大きい・重要な",body:"大は、サイズ、程度、年齢が大きいことを表します。重要または主要であるという意味にもなります。",definition:"大きい、広い、偉大な、年上の。",examples:["この部屋は広いです。"]},
+    "zh-character-5730":{title:"地 — 地面・土地・副詞の助詞",body:"地は土地や地面を表すほか、de と読んで副詞句を作り、動作の様子を説明する助詞として使います。",definition:"地面、土地。副詞句を作る構造助詞。",examples:["地面に本が一冊あります。"]},
+    "zh-character-5f1f":{title:"弟 — 弟・年下の男性きょうだい",body:"弟は、自分より年下の男性のきょうだいを表します。",definition:"弟、年下の男性のきょうだい。",examples:["私の弟は今年10歳です。"]},
+    "zh-character-7b2c":{title:"第 — 順序を表す接頭要素",body:"第は数詞の前に置き、順位や順番を表す語を作ります。",definition:"数詞の前に置き、序数や順番を表す。",examples:["彼は1位になりました。"]},
+    "zh-character-70b9":{title:"点 — 点・時刻・少量",body:"点は小さな点や位置、時刻、少量を表します。動詞としては、画面を選択する、料理を注文するという意味にもなります。",definition:"点、位置、時刻、少し。点を選ぶ、注文する。",examples:["今は3時です。"]},
+    "zh-character-52a8":{title:"动 — 動く・動かす",body:"动は、移動する、何かを動かす、行動する、状態を変えるという意味を表します。",definition:"動く、動かす、行動する、変化する。",examples:["動かないでください。"]},
+    "zh-character-90fd":{title:"都 — すべて・どちらも",body:"都を dōu と読むと、すべて、両方ともという意味になります。dū と読む場合は、首都や大都市を表します。",definition:"すべて、どちらも、全面的に。dū と読むと首都。",examples:["私たちはみんなこの本が好きです。"]},
+    "zh-character-997f":{title:"饿 — お腹がすく",body:"饿は、食べ物が必要な状態、つまり空腹であることを表します。",definition:"空腹である、飢える。",examples:["私は少しお腹がすきました。"]},
+    "zh-character-513f":{title:"儿 — 子ども・息子・儿化の接尾要素",body:"儿は子どもや息子を表します。また、発音を変化させる儿化の接尾要素としても使われます。",definition:"子ども、息子。儿化音を作る接尾要素。",examples:["彼は家の末っ子の息子です。"]},
+    "zh-character-653e":{title:"放 — 置く・放す",body:"放は、物をある場所に置くことや、何かを放す、解放することを表します。",definition:"置く、配置する、放す、解放する。",examples:["携帯電話を机の上に置いてください。"]},
+    "zh-character-98de":{title:"飞 — 飛ぶ",body:"飞は、鳥や飛行機などが空中を移動することを表します。",definition:"飛ぶ、空中を移動する。",examples:["鳥が空を飛んでいます。"]},
+    "zh-character-975e":{title:"非 — 〜ではない・非〜",body:"非は否定や誤りを表します。また、複合語では「非〜」という意味の接頭要素になります。",definition:"〜ではない、誤り、非〜。強く主張する。",examples:["これは非公式の会議です。"]},
+    "zh-character-5206":{title:"分 — 分ける・部分・分",body:"分は、分ける、配る、部分や取り分を表します。時間の単位である分や、点数の意味にもなります。",definition:"分ける、配分する、部分、取り分、分（時間・点数）。",examples:["ケーキを四つに分けてください。"]},
+    "zh-character-5e72":{title:"干 — 乾く・する・働く",body:"干は gān と読むと乾いていること、gàn と読むと何かをする、仕事をすることを表します。",definition:"乾いた。する、従事する、働く。",examples:["彼は毎日会社で働いています。"],tip:"発音によって意味が変わる多音字です。"}
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    zh:Object.freeze({...current.zh,...zh})
+  });
+})();
