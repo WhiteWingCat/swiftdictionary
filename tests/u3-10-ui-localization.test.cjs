@@ -118,3 +118,51 @@ test("Japanese localization is wired to standalone Terms, Sources, Feedback, Pre
   ];
   for(const [english,japanese] of cases)assert.equal(copy(english),japanese,english);
 });
+
+
+test("Japanese localization catalog resolves every registered message and English UI copy entry",()=>{
+  const env=loadLocalization();
+  const source=fs.readFileSync(path.resolve(__dirname,"../js/core/ui-localization.js"),"utf8");
+  const messagesStart=source.indexOf("ja:Object.freeze({");
+  const copyStart=source.indexOf("const englishCopy",messagesStart);
+  const copyEnd=source.indexOf("function translateCopy",copyStart);
+  assert.ok(messagesStart>=0&&copyStart>messagesStart&&copyEnd>copyStart);
+  const messageBlock=source.slice(messagesStart,copyStart);
+  const copyBlock=source.slice(copyStart,copyEnd);
+  const messageKeys=[...messageBlock.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match=>match[1]);
+  const copyKeys=[...copyBlock.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match=>match[1]);
+  assert.ok(new Set(messageKeys).size>=149,"Japanese keyed message catalogue has broad screen coverage");
+  assert.ok(new Set(copyKeys).size>=346,"Japanese English-copy catalogue has broad dynamic-copy coverage");
+  for(const key of new Set(messageKeys)){
+    const translated=env.window.SwiftUILocalization.t(key,"__MISSING_JA_MESSAGE__");
+    assert.notEqual(translated,"__MISSING_JA_MESSAGE__",key+" has a Japanese message");
+    assert.match(translated,/[ぁ-ゖァ-ヺ一-龯]/u,key+" resolves to Japanese copy");
+  }
+  for(const key of new Set(copyKeys)){
+    const translated=env.window.SwiftUILocalization.translateCopy(key);
+    assert.notEqual(translated,key,key+" has an English-copy translation");
+    assert.match(translated,/[ぁ-ゖァ-ヺ一-龯]/u,key+" resolves to Japanese copy");
+  }
+});
+
+test("Every keyed UI attribute in HTML and application JavaScript has a Japanese message",()=>{
+  const env=loadLocalization();
+  const root=path.resolve(__dirname,"..");
+  const files=["index.html","premium-plan.html","feedback.html","terms.html","data-sources.html","offline.html"];
+  const walk=directory=>{
+    for(const entry of fs.readdirSync(directory,{withFileTypes:true})){
+      const full=path.join(directory,entry.name);
+      if(entry.isDirectory())walk(full);
+      else if(entry.isFile()&&entry.name.endsWith(".js"))files.push(path.relative(root,full));
+    }
+  };
+  walk(path.join(root,"js"));
+  const keys=new Set();
+  for(const file of files){
+    const source=fs.readFileSync(path.join(root,file),"utf8");
+    for(const match of source.matchAll(/data-i18n(?:-placeholder|-aria-label)?\s*=\s*["']([^"']+)["']/g))keys.add(match[1]);
+  }
+  const missing=[...keys].filter(key=>env.window.SwiftUILocalization.t(key,"__MISSING_JA_MESSAGE__")==="__MISSING_JA_MESSAGE__");
+  assert.deepEqual(missing,[],"all keyed UI attributes must resolve in Japanese");
+  assert.ok(keys.size>=40,"the audit covers the shared application UI, not only a single sample");
+});
