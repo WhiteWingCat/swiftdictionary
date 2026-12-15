@@ -779,3 +779,78 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,en:Object.freeze({...current.languages?.en,...en})})
   });
 })();
+
+/* Japanese Dictionary expansion: English, Chinese and Malay vocabulary tranche. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const en={
+    attempt:{headword:"試み・挑戦する",senses:[
+      {definition:"特に難しいことや不確かなことを成し遂げようとする努力。",examples:["私はパズルを解くためにもう一度挑戦しました。","最初の試みは失敗しましたが、彼女は再び挑戦しました。"]},
+      {definition:"特に難しいことを実行したり達成したりしようとすること。",examples:["彼女は問題を落ち着いて説明しようとしました。","電源につながっている間は、機器を修理しようとしないでください。"]}
+    ]},
+    attend:{headword:"出席する・参加する／世話をする",senses:[
+      {definition:"行事・授業・会議などに出向くこと。",examples:["私は毎週土曜日に英語の授業に出席します。","数人の管理職が会議に出席しました。"]},
+      {definition:"人や物に注意を向けたり、世話をしたりすること。特に「attend to」の形で使われます。",examples:["看護師が負傷した男性の手当てをしました。","カウンターで待っているお客様に対応してください。"]}
+    ]},
+    atavism:{headword:"隔世遺伝・先祖返り",senses:[{definition:"遠い祖先に見られた特徴が再び現れること。",examples:["その論文では、その特徴が隔世遺伝なのか通常の変異なのかが論じられました。","その珍しい模様はかつて先祖返りと説明されましたが、別の解釈も可能です。"]}]},
+    autochthonous:{headword:"在来の・その土地に固有の",senses:[{definition:"見つかった場所、または形成された場所に元々由来すること。",examples:["研究者たちは、その谷で在来の植物種を特定しました。","その保護区は、その地域で進化した固有種を守っています。"]}]},
+    autopoiesis:{headword:"オートポイエーシス・自己創出",senses:[{definition:"システムが自らを継続的に生産し、維持する過程。",examples:["その論文は、生きたシステムの研究にオートポイエーシスの概念を適用しました。","研究者たちは、システムが自らの秩序を維持する仕組みを説明するために自己創出の概念を用いました。"]}]},
+    available:{headword:"利用できる・入手可能な／空いている",senses:[
+      {definition:"入手・使用・アクセスが可能であること。",examples:["その報告書は会社のウェブサイトで閲覧できます。"]},
+      {definition:"忙しくなく、会ったり手伝ったり何かをしたりする時間があること。",examples:["今日の午後、会議に出席できますか？"]}
+    ]},
+    avoid:{headword:"避ける・回避する",senses:[
+      {definition:"人・場所・物に近づかないようにすること。",examples:["ラッシュアワーにはその道路を避けています。","彼女は混雑した入口を避けようとしました。"]},
+      {definition:"望ましくないことや不快なことが起きないようにすること。",examples:["短い休憩を取ると、ミスを防ぐのに役立ちます。","渋滞に巻き込まれないよう、私たちは早めに出発しました。"]}
+    ]},
+    aware:{headword:"気付いている・認識している",senses:[
+      {definition:"何かが存在する、または起きていることを知っていること。",examples:["彼女は外の騒音に気付いていました。"]},
+      {definition:"特定の事実や状況について知識や理解を持っていること。",examples:["全職員が新しい安全規則を把握している必要があります。"]}
+    ]},
+    awkward:{headword:"気まずい・ぎこちない・扱いにくい",senses:[
+      {definition:"特に社交的な場面で、恥ずかしさや居心地の悪さを感じさせること。",examples:["彼の質問の後、気まずい沈黙が続きました。"]},
+      {definition:"形や性質のために、使う・動かす・扱うことが難しいこと。",examples:["その箱は階段を上って運ぶには扱いにくいものでした。"]}
+    ]},
+    balance:{headword:"均衡・残高／バランスを取る",senses:[
+      {definition:"異なる要素が等しい、または適切な比率に保たれている状態。また、口座に残っている金額。",examples:["仕事と休息のバランスを保つのは難しいことがあります。","支払いをする前に口座残高を確認してください。"]},
+      {definition:"物を安定させること、または異なる活動や必要性を適切な割合に整えること。",examples:["彼女は箱を棚の上に慎重に載せてバランスを取りました。","彼は勉強とアルバイトを両立させようとしています。"]}
+    ]}
+  };
+  const zh={
+    "很":{headword:"とても・かなり",part:"中国語の語彙",breakdown:"彳を含む漢字です。現代中国語で非常に頻繁に使われ、形容詞の前に置かれて程度を表します。",related:"很好；很多；很快",senses:[{definition:"形容詞の前に置かれ、「とても」「かなり」という程度を表します。",examples:["今日はとても快適です。"]}]},
+    "得":{headword:"程度・結果をつなぐ助詞／得る／〜しなければならない",part:"中国語の語彙",breakdown:"彳を含む多音字です。文法上の位置や文脈によって de・dé・děi と読み分けます。",related:"觉得；得到；得去",senses:[
+      {definition:"動詞の後に置かれ、程度補語や結果補語につなぐ構造助詞です。",examples:["彼はとても分かりやすく話します。"]},
+      {definition:"何かを手に入れる、獲得することを表します。",examples:["彼は皆から助けを得ました。"]},
+      {definition:"必要性や義務を表し、「〜しなければならない」という意味になります。",examples:["私たちは早めに出発しなければなりません。"]}
+    ]},
+    "心":{headword:"心・気持ち・精神",part:"漢字",breakdown:"象形文字です。部品として使われる場合は、忄（りっしんべん）や心の形になり、心理や感情に関係することがよくあります。",related:"心情；小心；开心",senses:[{definition:"心臓を表すほか、思考・感情・気持ちを表します。",examples:["私はとても楽しいです。"]}]},
+    "忙":{headword:"忙しい",part:"中国語の語彙",breakdown:"忄（りっしんべん）を含み、心理状態や様子を表す語に使われます。",related:"帮忙；忙碌；很忙",senses:[{definition:"するべきことが多く、自由な時間がない状態を表します。",examples:["私は今日はとても忙しいです。"]}]},
+    "快":{headword:"速い・早く・もうすぐ",part:"中国語の語彙",breakdown:"忄（りっしんべん）を含む漢字には心理状態を表すものもあります。「快」は速さや迅速さを表します。",related:"快乐；快点；快速",senses:[{definition:"速度が速いこと、または時間が近づいていることを表します。",examples:["もう遅れそうです。急ぎましょう。"]}]},
+    "想":{headword:"考える・〜したい・恋しく思う",part:"中国語の語彙",breakdown:"心の形を含み、思考や気持ちなどの心理活動に関係します。",related:"想法；想念；思想",senses:[{definition:"考えること、何かを望むこと、または誰かを恋しく思うことを表します。",examples:["私は中国語を上手に学びたいです。"]}]},
+    "慢":{headword:"遅い・ゆっくりした",part:"中国語の語彙",breakdown:"忄（りっしんべん）を含みます。「慢」は速度が遅いことを表し、「快」と対比できます。",related:"慢慢；快慢；慢点",senses:[{definition:"速度が速くないこと、ゆっくりしていることを表します。",examples:["もう少しゆっくり話してください。"]}]},
+    "懂":{headword:"理解する・分かる",part:"中国語の語彙",breakdown:"忄（りっしんべん）を含み、認知や理解に関係します。",related:"懂得；听懂；看懂",senses:[{definition:"意味や状況を理解し、分かっていることを表します。",examples:["私はあなたの言いたいことが分かりました。"]}]},
+    "我":{headword:"私・わたし",part:"中国語の語彙",breakdown:"独体字で、一人称代名詞として使われます。",related:"我们；我的；自我",senses:[{definition:"話し手自身を指す一人称代名詞です。",examples:["私は中国語を勉強しています。"]}]},
+    "手":{headword:"手・技能を持つ人",part:"漢字",breakdown:"象形文字で、手の形を表します。部品として使われる場合は、扌（てへん）となり、手を使う動作に関係することがよくあります。",related:"手机；帮手；手工",senses:[{definition:"手を表します。また、特定の技能に熟練した人を表す語にも使われます。",examples:["手を挙げて答えてください。"]}]}
+  };
+  const ms={
+    sayur:{headword:"野菜",senses:[{definition:"食べ物として利用される植物、または植物の可食部分。特に主な食事に使われます。",examples:["バランスの取れた食事のために、毎日野菜を食べましょう。"]}]},
+    telur:{headword:"卵",senses:[{definition:"特定の動物、特に鳥類が産み、食物として利用される卵。",examples:["私は朝食に卵を料理します。"]}]},
+    susu:{headword:"牛乳・ミルク",senses:[{definition:"雌の哺乳類の乳腺から分泌され、子を育てるために使われる栄養のある液体。",examples:["弟は毎朝コップ一杯の牛乳を飲みます。"]}]},
+    gula:{headword:"砂糖",senses:[{definition:"食べ物や飲み物に甘みを加えるために使われる甘い物質。",examples:["飲み物に砂糖を入れすぎないでください。"]}]},
+    pintu:{headword:"ドア・扉",senses:[{definition:"部屋や建物への出入りを可能にするため、開閉できる部分。",examples:["外へ出た後はドアを閉めてください。"]}]},
+    tingkap:{headword:"窓",senses:[{definition:"建物の壁に設けられ、通常はガラスがはめられ、光や空気を取り入れる開口部。",examples:["新鮮な空気が入るように窓を開けてください。"]}]},
+    lantai:{headword:"床・フロア",senses:[{definition:"部屋や建物の下部にあり、人が歩くために使う表面。",examples:["台所の床はちょうど掃除されたところです。"]}]},
+    bumbung:{headword:"屋根",senses:[{definition:"雨や暑さから下の空間を守る、建物の最上部を覆う構造。",examples:["その家の屋根は修理が必要です。"]}]},
+    dinding:{headword:"壁",senses:[{definition:"建物の内部空間を仕切ったり囲んだりする垂直の構造物。",examples:["家族の写真が壁に掛けられています。"]}]},
+    katil:{headword:"ベッド・寝台",senses:[{definition:"横になったり眠ったりするために使う家具。",examples:["そのベッドは窓の近くに置かれています。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      en:Object.freeze({...current.languages?.en,...en}),
+      zh:Object.freeze({...current.languages?.zh,...zh}),
+      ms:Object.freeze({...current.languages?.ms,...ms})
+    })
+  });
+})();
