@@ -441,24 +441,32 @@ test("Japanese Malay Daily Learning intermediate tranche covers ten topics and p
 });
 
 
-test("Malay Daily Discovery reuses Japanese Dictionary entries for dictionary-backed words",()=>{
+test("Malay Daily Discovery reuses Japanese Dictionary entries for all 93 approved source words",()=>{
   const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/malay-dictionary.js"),"utf8"),{window});
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-dictionary-translations.js"),"utf8"),{window});
   const translations=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms;
-  const words=["saya","tidur","tolong","terima kasih","untuk","pejabat","pekerja","majikan","pekerjaan","wang","murah","mahal","bayaran","jual","kedai","pasar","pasar raya","resit","bil","bank","akaun","tunai","pelanggan","perkhidmatan","hospital","klinik","ubat","doktor","jururawat","polis","balai polis","pejabat pos","perpustakaan","universiti","kolej","peperiksaan","soalan","jawapan","latihan","komputer","telefon","internet","surat","e-mel","mesyuarat","cuti","ribut","banjir","kemalangan","kecemasan","selamat","bahaya","peluang","tujuan","sebab","bomba","akibat","berjaya","gagal","kereta","motosikal","basikal","teksi","tren","stesen","lapangan terbang","pesawat","tiket","perjalanan","peta","hotel","jiran","kampung","taman"];
-  for(const word of words){
-    const record=translations[word];
-    assert.ok(record,word+" has a Japanese Dictionary record");
-    assert.ok(record.headword,word+" has a Japanese headword");
-    assert.ok(record.senses?.[0]?.definition,word+" has a Japanese definition");
-    assert.ok(record.senses?.[0]?.examples?.length,word+" has Japanese examples");
-  }
+  const dictionary=window.SWIFT_MALAY_DICTIONARY;
   const runtime=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
-  assert.ok(runtime.includes("SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.[language]?.[item.word]"),"Malay Discovery can fall back to Dictionary Japanese translations");
   const start=runtime.indexOf("const MALAY_DAILY_DISCOVERY_APPROVED_WORDS");
   const open=runtime.indexOf("[",start),end=runtime.indexOf("];",open);
   const slugs=[...runtime.slice(open,end).matchAll(/"([^"]+)"/g)].map(match=>match[1]);
+  const slug=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   assert.equal(slugs.length,93,"approved Malay Daily Discovery source catalogue remains 93 words");
+  for(const id of slugs){
+    const source=dictionary.find(entry=>slug(entry.word)===id);
+    assert.ok(source,id+" has an approved source dictionary entry");
+    const record=translations[source.word];
+    assert.ok(record,source.word+" has a Japanese Dictionary record");
+    assert.ok(record.headword,source.word+" has a Japanese headword");
+    assert.equal(record.senses.length,source.senses.length,source.word+" preserves every source sense");
+    source.senses.forEach((sense,index)=>{
+      assert.match(record.senses[index].definition,/[ぁ-ゖァ-ヺ一-龯]/u,source.word+" sense "+index+" definition is Japanese");
+      assert.ok(record.senses[index].examples?.length,source.word+" sense "+index+" has Japanese examples");
+      record.senses[index].examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,source.word+" sense "+index+" example is Japanese"));
+    });
+  }
+  assert.ok(runtime.includes("SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.[language]?.[item.word]"),"Malay Discovery can fall back to Dictionary Japanese translations");
 });
 
 
