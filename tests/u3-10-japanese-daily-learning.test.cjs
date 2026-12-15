@@ -330,3 +330,45 @@ test("Japanese Malay Daily Learning third tranche completes the advanced tranche
     assert.equal(q.options.length,4,id+" preserves four options");
   }
 });
+
+
+test("Japanese Malay Daily Learning beginner tranche covers ten topics and preserves corrected source answers",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/malay-daily-learning.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.ms;
+  const source=window.SWIFT_MALAY_DAILY_LEARNING;
+  const topicIds=[
+    "ms-topic-ms-keluarga-04","ms-topic-ms-bilik-04","ms-topic-ms-makanan-04",
+    "ms-topic-ms-arah-04","ms-topic-ms-haiwan-04","ms-topic-ms-cuaca-04",
+    "ms-topic-ms-pakaian-04","ms-topic-ms-sekolah-04","ms-topic-ms-kesihatan-04","ms-topic-ms-pasar-04"
+  ];
+  const answerIds={
+    "ms-application-ms-keluarga-04":0,
+    "ms-application-ms-bilik-04":1,
+    "ms-application-ms-makanan-04":3,
+    "ms-application-ms-arah-04":2,
+    "ms-application-ms-haiwan-04":0,
+    "ms-application-ms-cuaca-04":1,
+    "ms-application-ms-pakaian-04":3,
+    "ms-application-ms-sekolah-04":2,
+    "ms-application-ms-kesihatan-04":0,
+    "ms-application-ms-pasar-04":1
+  };
+  for(const id of topicIds){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    for(const field of ["title","body","example"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  }
+  for(const [id,answer] of Object.entries(answerIds)){
+    const sourceItem=source.applications.find(item=>item.id===id);
+    const item=pack[id];
+    assert.ok(sourceItem,id+" source application exists");
+    assert.ok(item,id+" Japanese translation exists");
+    assert.equal(sourceItem.questions[0].answer,answer,id+" source answer key is correct");
+    assert.equal(item.questions.length,sourceItem.questions.length,id+" preserves question count");
+    assert.match(item.questions[0].q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" question is Japanese");
+    assert.match(item.questions[0].explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
+    assert.equal(item.questions[0].options.length,sourceItem.questions[0].options.length,id+" preserves option count");
+  }
+});
