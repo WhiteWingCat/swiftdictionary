@@ -445,7 +445,7 @@ test("Malay Daily Discovery reuses Japanese Dictionary entries for dictionary-ba
   const window={};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-dictionary-translations.js"),"utf8"),{window});
   const translations=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms;
-  const words=["saya","tidur","tolong","terima kasih","untuk","pejabat","pekerja","majikan","pekerjaan","wang"];
+  const words=["saya","tidur","tolong","terima kasih","untuk","pejabat","pekerja","majikan","pekerjaan","wang","murah","mahal","bayaran","jual","kedai","pasar","pasar raya","resit","bil","bank"];
   for(const word of words){
     const record=translations[word];
     assert.ok(record,word+" has a Japanese Dictionary record");
