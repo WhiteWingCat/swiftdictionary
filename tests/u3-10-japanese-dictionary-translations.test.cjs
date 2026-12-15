@@ -79,9 +79,9 @@ test("Japanese Dictionary content tranche adds sense-complete records for all th
 test("Japanese Dictionary second tranche preserves all source senses for common vocabulary",()=>{
   const window=loadDictionaryOverlay();
   const cases=[
-    ["en",["abundant","accept","access","accretion","accurate","achievable","achieve","acoustics","active","actually"]],
-    ["zh",["也","买","了","二","人","从","他","会","住","你"]],
-    ["ms",["baik","baca","bahasa","bantu","besar","boleh","buku","datang","dengan","kawan"]]
+    ["en",["ability","abiotic","ablation","abrogate","abscission","aberration","abundant","accept","access","accurate","achieve"]],
+    ["zh",["一","三","上","不","两","中","也","买","了","二","人"]],
+    ["ms",["ada","air","ajar","anak","baik","baca","bahasa","bantu","besar"]]
   ];
   for(const [code,words] of cases){
     const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
