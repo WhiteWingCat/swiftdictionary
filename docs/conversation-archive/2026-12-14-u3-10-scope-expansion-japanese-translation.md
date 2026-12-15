@@ -709,3 +709,17 @@ No schema or data writes were made. The additive migration sequence must install
 - PR #58 remains open and draft; its description now uses the corrected Dictionary coverage and reports 216 EducationTile and 72 Quiz overlays.
 - No Production/Staging database writes or migrations, Japanese target activation, staging preview, merge or deployment occurred. Human linguistic review remains post-release follow-up, not a development blocker.
 
+
+
+## Fifty-third implementation checkpoint — full Chinese Dictionary Japanese coverage and expanded private question banks (2026-12-15)
+
+- Completed the remaining 85 Simplified Chinese Dictionary headwords in tranches 07–10. Japanese coverage is now **206/206 (100%)**, with zero missing source headwords. The new records cover directions, family terms, common actions, clothing, weather, nature, household objects, body parts, food, taste and related everyday vocabulary.
+- Each new record includes Japanese headword, structure/usage guidance, related words, sense-level definitions and examples. Regression checks preserve every source sense and example count. Entry-level examples are stored separately from sense-level examples; the polyphonic character **背** retains its two reading-specific senses and a distinct top-level example.
+- The exact runtime audit now reports **148/810 English**, **206/206 Chinese**, and **147/650 Malaysian Standard Malay** Japanese Dictionary headwords. Remaining source-backed Dictionary gaps are 662 English and 503 Malay; Chinese Dictionary translation coverage is complete.
+- The private content validator now checks **19 migration files / 705 rows**: **345 Quiz** overlays and **360 EducationTile** overlays, with 399 option arrays and 306 intentionally null option arrays. Validation returned valid: true and no errors.
+- The 360 EducationTile overlays comprise 120 per existing course (English, Chinese, Malay). The migration IDs distribute 30 per Q/T/L/B question type per course, meeting the numerical 30-per-type readiness threshold in the prepared content. This does not activate Japanese or imply that the database migrations have been applied.
+- The 345 Quiz overlays are unique across the three existing courses (117 English, 120 Chinese, 108 Malay). This is a content inventory only; per-difficulty runtime availability and release activation remain gated.
+- Exact-head U3.10 language-foundation run **49480443814** passed **299/299 tests**, 0 failed and 0 skipped, on feature head 73cef626e729f35a4d8a8759bff307a0ab83842c. This includes all four new Chinese Dictionary tranche tests, exact 206/206 coverage, source sense/example parity, private migration validation, and existing UI/Quiz/EducationTile/Flashcards/runtime safeguards.
+- The first run after adding the final Chinese records exposed two stale assumptions: Chinese coverage was no longer partial, and the new records lacked separate entry-level example arrays. Both were corrected; the passing exact-head run confirms the corrections.
+- Remaining content work includes English and Malay Dictionary gaps, broader Chinese/English/Malay Daily Learning/Discovery and lesson interface audit, full UI surfaces, Quiz availability threshold verification, performance/PWA checks and final release-gate regression.
+- No Production/Staging database writes or migrations, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains a draft and not a release candidate. Human linguistic review remains post-release follow-up, not a development blocker.
