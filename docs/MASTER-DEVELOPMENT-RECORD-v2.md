@@ -527,3 +527,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Exact-head U3.10 Actions run 49451272743 passed **144/144 tests**, 0 failed, 0 skipped, on application commit 0dc107ee0edf8aeb83168f40aea0dd5295ac4d3f.
 - Daily Discovery remains complete across English (95/95), Chinese (93/93) and Malay (93/93).
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-eighth-implementation-checkpoint--english-permanent-lessons-completed-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — Simplified Chinese permanent Lessons 8/72
+
+- Added Japanese translations for five additional Simplified Chinese permanent Lessons. Coverage increased from 3/72 to 8/72.
+- Each lesson preserves its six practice items, four options and answer indexes. Syntax and source-linked checks passed.
+- Exact-head U3.10 Actions run 49451660694 is pending on application commit ec4f81a4d35e89df7ba523c5754b4f3b20a09e09; await completion before claiming full regression.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-ninth-implementation-checkpoint--simplified-chinese-permanent-lessons-872-2026-12-15).
