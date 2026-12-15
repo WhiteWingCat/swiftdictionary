@@ -161,3 +161,19 @@ test("Japanese Chinese Dictionary detail view translates structure and related w
   assert.match(html,/ピンイン/);
   assert.match(html,/関連語/);
 });
+
+
+test("Japanese Chinese Dictionary entries translate structure notes and related words",()=>{
+  const window=loadDictionaryOverlay();
+  const entries=window.SWIFT_CHINESE_BASE_DICTIONARY;
+  const records=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh;
+  window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
+  const translated=Object.keys(records);
+  assert.ok(translated.length>=21,"the current Japanese Chinese Dictionary tranche is present");
+  for(const word of translated){
+    const entry=entries.find(item=>item.word===word);
+    assert.ok(entry,word+" exists in the source Dictionary");
+    assert.ok(entry.breakdownJa,word+" has Japanese character-structure guidance");
+    assert.ok(entry.relatedJa,word+" has Japanese related-word guidance");
+  }
+});
