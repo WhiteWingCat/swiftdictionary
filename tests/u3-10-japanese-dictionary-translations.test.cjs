@@ -755,7 +755,7 @@ test("Japanese Dictionary expansion tranche 08 covers 20 English, 20 Chinese and
  const window=loadDictionaryOverlay();
  const cases=[
   ["en",["commensalism","compare","compassionate","complain","complete","composed","compromise","concentrate","concomitant","confidence","confident","confirm","confound","confounding","confuse","conjugation","consider","considerate","consistent","console"],window.SWIFT_ENGLISH_BASE_DICTIONARY,148],
-  ["zh",["前","后","东","西","南","北","爸","妈","哥","姐","走","坐","站","写","读","问","答","睡","起","床"],window.SWIFT_CHINESE_BASE_DICTIONARY,141],
+  ["zh",["前","后","东","西","南","北","爸","妈","哥","姐","走","坐","站","写","读","问","答","睡","起","床"],window.SWIFT_CHINESE_BASE_DICTIONARY,206],
   ["ms",["cari","cakap","cantik","cepat","cukup","dari","daripada","dia","dua","hari","hidup","ibu","jalan","jangan","juga","kecil","keluarga","kerja","kita","mereka"],window.SWIFT_MALAY_DICTIONARY,147]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
@@ -766,6 +766,8 @@ test("Japanese Dictionary expansion tranche 08 covers 20 English, 20 Chinese and
    assert.ok(source,code+":"+word+" exists in the source Dictionary");
    assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese headword and detail copy");
    assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" headword is Japanese");
+   assert.ok(Array.isArray(source.examples),code+":"+word+" source entry examples are present");
+   assert.ok(Array.isArray(record.examples),code+":"+word+" has Japanese entry-level examples");
    assert.equal(record.examples.length,source.examples.length,code+":"+word+" preserves entry-level example count");
    const sourceSenses=source.senses?.length?source.senses:[source];
    assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves source sense count");
