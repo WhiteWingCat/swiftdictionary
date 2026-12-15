@@ -570,3 +570,12 @@ No schema or data writes were made. The additive migration sequence must install
 - The new tranche preserves all source field counts, six or seven practice questions per lesson, four options per question and original answer indexes. Chinese examples and target terms remain visible alongside Japanese explanations.
 - Exact-head run **49456901504** passed **156/156 tests**, 0 failed, 0 skipped, on application commit `3eea3c1daab81e0454576e87c5f4c10ee7e4115b`.
 - No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Forty-first implementation checkpoint — Simplified Chinese permanent Lessons 36/72 verified (2026-12-15)
+
+- Added Japanese translations for nine intermediate Chinese permanent Lessons: comparisons, paired sentence structures, object measure words, direction complements, result complements, 过-experience, event sequencing, cause/effect and degree complements.
+- Simplified Chinese permanent Lesson Japanese coverage is now **36/72**. Malay remains complete at 72/72; English remains 17/17.
+- All source explanation/points/example/mistake counts, practice counts, four-option counts and answer indexes are preserved.
+- Exact-head run **49457155310** passed **157/157 tests**, 0 failed, 0 skipped, on application commit `b89c1f87f281ad5feccdd98b84e857c619d5db35`.
+- No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
