@@ -503,3 +503,13 @@ test("Japanese Malay Daily Learning final tranche completes all 60 topics and ap
     assert.match(item.questions[0].explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
   }
 });
+
+
+test("Daily Discovery reuses Japanese Dictionary translations for all three source courses",()=>{
+  const source=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
+  assert.match(source,/category==="discovery"&&item\?\.word/);
+  assert.match(source,/SWIFT_DICTIONARY_JA_TRANSLATIONS\?\.languages\?\.\[language\]\?\.\[item\.word\]/);
+  assert.match(source,/item\.breakdownJa=dictionaryRecord\.breakdown/);
+  assert.match(source,/item\.relatedJa=dictionaryRecord\.related/);
+  assert.doesNotMatch(source,/language==="ms"&&category==="discovery"/);
+});
