@@ -33,6 +33,7 @@ jobs:
           node --check js/core/dictionary-translation-overlay.js
           node --check data/languages/japanese-dictionary-translations.js
           node --check data/languages/japanese-lesson-translations.js
+          node --check data/languages/japanese-daily-learning-translations.js
           node --check dashboard.js
           node --check lessons.js
           node --check quiz.js
