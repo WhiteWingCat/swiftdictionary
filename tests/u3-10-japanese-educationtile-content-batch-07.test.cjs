@@ -24,7 +24,7 @@ test("EducationTile Japanese batch 07 adds 36 distinct approved source-question 
   assert.equal(new Set(ids).size,36);
   assert.deepEqual([...ids].sort(),expected.sort());
   assert.equal(ids.filter(id=>id.startsWith("et-en-en-")).length,12);
-  assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,11);
+  assert.equal(ids.filter(id=>id.startsWith("et-exp-zh-zh-")).length,12);
   assert.equal(ids.filter(id=>id.startsWith("et-exp-ms-ms-")).length,10);
   assert.equal(ids.filter(id=>id.startsWith("et-ms-ms-native-")).length,2);
 });
