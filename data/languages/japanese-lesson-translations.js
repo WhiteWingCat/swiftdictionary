@@ -149,3 +149,129 @@
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Content tranche 02: one additional permanent lesson for each existing course. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-countable-nouns":{
+      topic:"名詞と数量",
+      title:"可算名詞と不可算名詞を使い分ける",
+      summary:"名詞の形と数量を表す語を正確に選びましょう。",
+      explanation:"可算名詞には単数形と複数形があります。たとえば one book、two books のように数えられます。information、advice、water などの不可算名詞は、通常そのまま数字で数えず、複数形の -s も付けません。量や一つ分を示す場合は、a piece of advice や some information のような表現を使います。equipment は活動に必要な道具や器具、furniture は部屋にある机や椅子などの家具を表し、標準英語では通常不可算名詞として扱います。そのため equipments や furnitures とは通常言いません。数える必要がある場合は a piece of equipment や an item of furniture とします。child の複数形は不規則な children です。bread は slice などの単位を使って数えます。料理の文脈で sugar は不可算名詞なので、how many sugars ではなく how much sugar と尋ねます。",
+      points:[
+        "単数の可算名詞には a / an を使います。例：a book。",
+        "many は可算名詞の複数形、much は不可算名詞と使います。",
+        "不可算名詞の単位を数えるには a piece of advice のような表現を使います。",
+        "equipment と furniture は標準英語では通常、不可算名詞です。",
+        "一つの品目を数えるときは a piece of equipment や an item of furniture とします。",
+        "child の不規則な複数形は children です。",
+        "bread は two slices of bread のように単位を使って数えます。",
+        "この文脈で sugar は不可算名詞なので much sugar を使います。"
+      ],
+      examples:[
+        "役に立つ助言をいくつかもらいました。",
+        "彼女はノートを三冊買いました。",
+        "その講座について情報を一つ教えていただけますか？",
+        "そのスタジオは新しい機材をいくつか購入しました。",
+        "その活動には機材が一つ必要です。",
+        "その部屋にはまだ家具があまりありません。",
+        "子どもが一人待っていて、二人が遊んでいます。",
+        "皿の上にパンが二切れあります。",
+        "このレシピには砂糖がどれくらい必要ですか？"
+      ],
+      breakdown:{
+        title:"数量を表す句の構造",
+        intro:"数量表現は、数・単位を表す語・数えられる名詞を組み合わせて作ります。",
+        sentence:[{text:"パン二切れ",role:"主語"},{text:"あります",role:"動詞"},{text:"皿の上に。",role:"場所を表す語句"}],
+        parts:[{text:"パン二切れ",label:"主語 · 何について述べているか"},{text:"あります",label:"動詞 · 状態を表す"},{text:"皿の上に",label:"場所を表す語句"}]
+      },
+      mistakes:[
+        "誤：an advice。正：some advice または a piece of advice。",
+        "誤：many information。正：much information または a lot of information。",
+        "誤：two equipments。正：two pieces of equipment。",
+        "誤：many furnitures。正：several items of furniture。"
+      ],
+      practices:[
+        {q:"正しい表現を選びましょう。",options:["an advice","some advice","many advice"],answer:1},
+        {q:"How ___ books did you borrow? に入る語を選びましょう。",options:["much","many","any of"],answer:1},
+        {q:"We do not have ___ information about the event yet. に入る語を選びましょう。",options:["many","a few","much"],answer:2},
+        {q:"自然な表現を選びましょう。",options:["two pieces of advice","two advices","two advice"],answer:0},
+        {q:"正しい表現を選びましょう。",options:["three equipments","three pieces of equipment","three equipment"],answer:1},
+        {q:"標準英語として正しい文を選びましょう。",options:["We bought new furnitures.","We bought some new furniture.","We bought many furniture."],answer:1},
+        {q:"one child, two ___ に入る正しい複数形を選びましょう。",options:["childs","children","childes"],answer:1},
+        {q:"自然な表現を選びましょう。",options:["two breads","two slices of bread","two slice bread"],answer:1}
+      ]
+    }
+  };
+  const zh={
+    "zh-b-greetings-introductions":{
+      topic:"问候与自我介绍",
+      title:"问候、感谢并介绍自己",
+      summary:"学习常见问候语、礼貌表达，以及介绍姓名的基本句型。",
+      explanation:[
+        "中文问候语会因一天中的时间、双方关系和具体场合而有所不同。",
+        "谢谢用于表达感谢；不客气是常见的回应。",
+        "介绍姓名时，可以说“我叫……”，也可以问“你叫什么名字？”。"
+      ],
+      points:[
+        "早上好用于早晨问候。",
+        "请问常用于礼貌地开始提问。",
+        "很高兴认识你表示初次见面时的愉快。"
+      ],
+      examples:[
+        "老师，早上好。",
+        "谢谢你的帮助。",
+        "你好，我叫李明。"
+      ],
+      mistakes:[
+        "不要把谢谢和不客气当作同一个意思。",
+        "介绍姓名时，叫后面直接接名字。"
+      ],
+      breakdown:{
+        title:"句子示例：我叫李明。",
+        intro:"注意说话者如何用“我叫”介绍自己的姓名。",
+        sentence:[{text:"我",role:"主语"},{text:"叫",role:"动词"},{text:"李明。",role:"姓名"}],
+        parts:[{text:"我",label:"主语 · 说话者"},{text:"叫",label:"动词 · 用于介绍姓名"},{text:"李明",label:"姓名 · 说话者的名字"}]
+      },
+      practices:[
+        {q:"哪个表达表示“早上好”？",options:["早上好","再见","晚安","谢谢"],answer:0},
+        {q:"哪个表达表示“谢谢”？",options:["谢谢","不客气","对不起","请问"],answer:0},
+        {q:"哪个短语可以礼貌地引出一个问题？",options:["请问","再见","晚安","不客气"],answer:0},
+        {q:"回应“谢谢”时，哪种说法最自然？",options:["不客气","谢谢","早上好","请问"],answer:0},
+        {q:"哪个表达表示“再见”？",options:["再见","你好","谢谢","请问"],answer:0},
+        {q:"哪个句子表示“我叫李明”？",options:["我叫李明","你叫什么名字","他是李明","我认识李明"],answer:0},
+        {q:"哪个短语表示“很高兴认识你”？",options:["很高兴认识你","你好吗","我很好","再见"],answer:0}
+      ]
+    }
+  };
+  const ms={
+    "ms-b-basic-sentence-order":{
+      topic:"句子结构",
+      title:"构建简单的陈述句",
+      summary:"认识主语和谓语，以及常见马来语陈述句的语序。",
+      explanation:[
+        "陈述句通常由主语和谓语组成。主语说明谈论的对象，谓语则提供关于主语的信息。",
+        "主语在前、谓语在后的结构很常见，例如“Murid itu membaca buku.”。"
+      ],
+      points:[
+        "先找出句子的主语，也就是句子谈论的人或事物。",
+        "确认谓语提供了关于主语的完整信息。"
+      ],
+      examples:["那名学生在图书馆读书。（Murid itu membaca buku di perpustakaan.）"],
+      mistakes:["不要认为每个句子都必须有宾语。“Adik tidur”（弟弟／妹妹睡觉）也是完整的句子。"],
+      practices:[
+        {q:"在“Kakak memasak nasi”这句话中，主语是什么？",options:["Kakak（姐姐）","memasak（烹煮）","nasi（米饭）","ayat（句子）"],answer:0},
+        {q:"选择主语和谓语顺序清晰的句子。",options:["Mereka bermain bola.（他们踢球。）","Bola mereka bermain.（球他们踢。）","Bermain mereka bola.（踢他们球。）","Mereka bola bermain.（他们球踢。）"],answer:0},
+        {q:"“Adik tidur”是完整句子，因为它包含什么？",options:["主语和谓语","两个宾语","连词","两个主语"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en}),
+    zh:Object.freeze({...current.zh,...zh}),
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
