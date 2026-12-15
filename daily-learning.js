@@ -455,7 +455,7 @@
         if(translated.explanation)question.explanationJa=translated.explanation;
         if(Array.isArray(translated.options))question.options=question.options.map((option,optionIndex)=>{
           const ja=translated.options[optionIndex];
-          return ja===undefined?option:{text:option,ja};
+          return ja===undefined?option:(option&&typeof option==="object"?{...option,ja}:{text:option,ja});
         });
       });
     }
