@@ -625,9 +625,20 @@ No schema or data writes were made. The additive migration sequence must install
 
 ## Forty-sixth implementation checkpoint — Japanese Dictionary expansion tranche 04 (2026-12-15)
 
-- Added **20 further English headword translations** and **20 further Simplified Chinese character translations**. Across Dictionary tranches 02–04 after checkpoint 43, the feature branch now contains 43 additional English and 48 additional Chinese Japanese records; the prior 39 Malay headwords remain complete from checkpoint 43.
+- Added 20 further English headword translations and 20 further Simplified Chinese character translations. Some tranche keys refined/overrode records already present in earlier blocks, so record-definition additions must not be equated with net-new source coverage. At this checkpoint the de-duplicated source-backed totals were **85/810 English** and **81/206 Chinese**; the 39 Malay headwords remained complete from checkpoint 43.
 - Tranche 04 covers multi-sense English entries such as *allow*, *appear*, *application*, *appointment*, *approach*, *assume*, *attempt*, *available* and *avoid*, preserving source sense and example counts. Chinese entries include 呢、和、哪、喝、回、在、多、女、她、好、字、学、它、安、家、对、小、少、岁、工; polyphonic/multi-sense entries 和、好、少 preserve their source sense structure.
 - Updated the Japanese Dictionary asset cache token to `3.10.0-ja4`.
 - Exact-head U3.10 regression run **49464440552** passed on application commit **d49a01684adea0981a3257d6dc9ee4d451f0fed6**: **177/177 tests**, 0 failed, 0 skipped. The tranche test verifies source-entry presence, headword/detail fields, sense parity, example-count parity, overlay application and Japanese-script output. Syntax checks and Japanese content validator/contract fixture also passed.
+- No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
+
+
+
+## Forty-seventh implementation checkpoint — English/Chinese Dictionary tranche 05 and coverage accounting (2026-12-15)
+
+- Added **20 source-missing English headwords** and **20 source-missing Simplified Chinese characters** with Japanese headwords, contextual details, related vocabulary, sense definitions and examples. Multi-sense English records (including *believe*, *belong*, *benefit*, *blink*, *blush*, *bold*, *borrow*, *bother*, *boundary*, *brief*, *brood*, *calm* and *caress*) and polyphonic Chinese characters (的、看、要、还) preserve source sense structure.
+- Updated the Dictionary cache token to `3.10.0-ja5`.
+- Added a source-inventory regression that reports unique source-backed coverage rather than counting duplicate record overrides. Current Japanese Dictionary coverage is **105/810 English** and **101/206 Simplified Chinese**; remaining source gaps are **705 English** and **105 Chinese**. Malay remains **103/103 headwords** from the prior verified checkpoint.
+- An intermediate run on the content-only commit failed the new coverage assertion because it still expected the previous 85/81 totals after the 20+20 source additions. The expected coverage and missing counts were corrected; no content or source data was discarded.
+- Exact-head U3.10 run **49465050116** passed on application commit **59361f8eb6fb4182b847096596f1ee4810c0bc8a**: **179/179 tests**, 0 failed, 0 skipped. This includes exact source coverage counts, tranche-05 sense/example parity, JavaScript syntax checks and the Japanese content validator/contract fixture.
 - No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
 
