@@ -620,7 +620,7 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
  assert.equal(malay.translatedEntries,345);
- assert.equal(malay.missingEntries,345);
+ assert.equal(malay.missingEntries,305);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
