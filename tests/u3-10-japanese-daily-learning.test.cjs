@@ -454,7 +454,7 @@ test("Malay Daily Discovery reuses Japanese Dictionary entries for dictionary-ba
     assert.ok(record.senses?.[0]?.examples?.length,word+" has Japanese examples");
   }
   const runtime=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
-  assert.ok(runtime.includes("SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.[item.word]"),"Malay Discovery can fall back to Dictionary Japanese translations");
+  assert.ok(runtime.includes("SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.[language]?.[item.word]"),"Malay Discovery can fall back to Dictionary Japanese translations");
   const start=runtime.indexOf("const MALAY_DAILY_DISCOVERY_APPROVED_WORDS");
   const open=runtime.indexOf("[",start),end=runtime.indexOf("];",open);
   const slugs=[...runtime.slice(open,end).matchAll(/"([^"]+)"/g)].map(match=>match[1]);
