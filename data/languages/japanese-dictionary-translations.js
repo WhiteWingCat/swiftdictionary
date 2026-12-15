@@ -5184,3 +5184,26 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,en:Object.freeze({...languages.en,...en})})
   });
 })();
+
+
+/* U3.10 Malaysian Standard Malay Dictionary — Japanese translation batch 03. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    kakak:{headword:"姉",senses:[{definition:"自分、または話題にしている人より年上の女性のきょうだい。",examples:["姉は本を読んでいます。","姉は母の料理を手伝っています。"]}]},
+    nenek:{headword:"祖母",senses:[{definition:"自分の父または母の母親。",examples:["祖母は私たち家族と一緒に暮らしています。","祖母は昔の話をしてくれました。"]}]},
+    datuk:{headword:"祖父",senses:[{definition:"自分の父または母の父親。",examples:["祖父は朝、庭仕事をするのが好きです。","週末に祖父を訪ねました。"]}]},
+    suami:{headword:"夫",senses:[{definition:"結婚している男性の配偶者。",examples:["彼女の夫はクアラルンプールで働いています。","彼女は決める前に夫と相談しました。"]}]},
+    isteri:{headword:"妻",senses:[{definition:"結婚している女性の配偶者。",examples:["ラーマンさんの妻は教師です。","彼女と妻は一緒に買い物に出かけました。"]}]},
+    bayi:{headword:"赤ちゃん・乳児",senses:[{definition:"まだ非常に幼く、通常は歩いたり話したりできない人間の子ども。",examples:["赤ちゃんは眠っています。","母親は歩きながら赤ちゃんを抱いていました。"]}]},
+    rakan:{headword:"友人・仲間",senses:[{definition:"友情関係にある人、または何かを一緒に行う人。",examples:["友人は教室の前で待っていました。","彼女は同僚と話し合いました。"]}]},
+    guru:{headword:"教師・先生",senses:[{definition:"学校や教育機関で児童・学生に教える人。",examples:["先生はその話題を分かりやすく説明しました。","生徒たちは先生を尊敬しています。"]}]},
+    murid:{headword:"児童・生徒",senses:[{definition:"教えを受ける人、特に学校で学ぶ子ども。",examples:["その児童は宿題を終えました。","先生は生徒全員に整列するように言いました。"]}]},
+    pelajar:{headword:"学生・学習者",senses:[{definition:"学校、カレッジ、大学、または学習機関で勉強している人。",examples:["その学生は課題に取り組んでいます。","多くの学生が図書館を利用しています。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
