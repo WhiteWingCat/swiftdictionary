@@ -713,3 +713,15 @@ Read and apply this section before other project documents. A newer explicit own
 - PR #58 remains a draft. No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
 - Details: [U3.10 course translation scope and private RPC audit](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-ninth-implementation-checkpoint--course-translation-scope-confirmation-and-private-rpc-audit-2026-12-15).
 
+
+### U3.10 Japanese translation checkpoint — private Quiz, EducationTile and Flashcards integration
+
+- Japanese remains a translation language for existing English, Simplified Chinese and Malaysian Standard Malay courses only; no source vocabulary expansion and no Japanese learning-course activation.
+- Implemented private Quiz/EducationTile Japanese translation overlays, course-specific RPC selection/availability, EducationTile readiness, Flashcards custom-card and session target support, and stable translation-revision snapshots for already-started Quiz and EducationTile sessions.
+- Added automated QA provenance fields to private translation overlays. AI-generated/automated-QA-passed content is not labelled as human-reviewed.
+- Current private content seed: Quiz **48 rows** (English 18, Chinese 18, Malay 12); EducationTile **144 rows** (48 per course). EducationTile has 12 rows per Q/T/L/B type per course against a 30-per-type readiness threshold; Quiz content remains below the full availability thresholds. More translation batches are required before those features can be enabled for Japanese.
+- Four EducationTile batches screened approved source prompts; several malformed source prompts were excluded in favour of valid approved alternatives.
+- Exact-head run **49472054532** passed **240/240 tests** on feature head bd31cbd611f0908c926a40f2a8cfdd3a0607d085.
+- Thirteen additive migration files are prepared on the feature branch only; no Production/Staging migration or write, staging preview, Japanese activation, merge or deployment occurred.
+- Details: [Fiftieth implementation checkpoint — private Quiz, EducationTile and Flashcards Japanese integration](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#fiftieth-implementation-checkpoint--private-quiz-educationtile-and-flashcards-japanese-integration-2026-12-15).
+
