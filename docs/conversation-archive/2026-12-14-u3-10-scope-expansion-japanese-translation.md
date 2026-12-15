@@ -335,3 +335,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Added dedicated regression coverage against the real Chinese Daily Learning source catalogue, including Japanese script checks and preservation of source example counts. Targeted in-memory checks passed for all ten new entries.
 - Exact-head U3.10 Actions run **49448911905** passed **134/134 tests** (0 failed, 0 skipped) on application commit `1c86f75f7fceef70d5e142ab45776ddaf33051a0`. The Japanese validator test fixture also passed.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+## Seventeenth implementation checkpoint — Chinese Daily Discovery expanded to 70/93 (2026-12-15)
+
+- Added ten further Japanese Simplified Chinese Daily Discovery records: `老`, `累`, `冷`, `六`, `楼`, `马`, `么`, `妹`, `名` and `拿`. The translations cover polyphonic readings where relevant, contextual meanings, Japanese examples, tips and related terms.
+- Chinese Daily Discovery Japanese coverage is now **70/93**; 23 source characters remain untranslated.
+- Added a dedicated source-linked regression test for the ten entries. Targeted checks confirmed Japanese fields and matching source example counts.
+- Exact-head U3.10 Actions run **49449099421** passed **135/135 tests** (0 failed, 0 skipped) on application commit `417d18ef1ee534dd7d9064a85c3791c61313a762`.
+- No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
