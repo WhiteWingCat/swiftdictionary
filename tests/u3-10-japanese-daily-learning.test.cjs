@@ -861,3 +861,27 @@ test("Japanese English Daily Discovery adds ten final vocabulary records",()=>{
     item.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
   }
 });
+
+
+test("Japanese English Daily Discovery covers all 95 approved vocabulary and usage records",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en;
+  const runtime=fs.readFileSync(path.resolve(__dirname,"../daily-learning.js"),"utf8");
+  const ids=[...new Set([...runtime.matchAll(/discovery-word-[a-z0-9-]+/g)].map(match=>match[0]))];
+  assert.equal(ids.length,95,"English Daily Discovery catalogue has 95 approved records");
+  for(const id of ids){
+    const item=pack[id];
+    assert.ok(item,id+" has Japanese support");
+    assert.match(item.title,/[ぁ-ゖァ-ヺ一-龯]/u,id+" title is Japanese");
+    assert.match(item.body,/[ぁ-ゖァ-ヺ一-龯]/u,id+" body is Japanese");
+    if(item.definition){
+      assert.match(item.definition,/[ぁ-ゖァ-ヺ一-龯]/u,id+" definition is Japanese");
+      assert.ok(item.examples?.length,id+" has Japanese examples");
+      item.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese"));
+      assert.match(item.tip,/[ぁ-ゖァ-ヺ一-龯]/u,id+" tip is Japanese");
+    }else{
+      assert.match(item.example,/[ぁ-ゖァ-ヺ一-龯]/u,id+" example is Japanese");
+    }
+  }
+});
