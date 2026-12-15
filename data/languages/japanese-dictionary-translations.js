@@ -310,3 +310,38 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+
+/* Chinese Dictionary detail context: translate structure notes and related-word links. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const zh={...(current.languages?.zh||{})};
+  const details={
+    "一":{breakdown:"一本の横線で表される、基本的な数の漢字です。",related:"一つ；第一；一日；一人"},
+    "三":{breakdown:"三本の横線から成る数字の漢字です。",related:"第三；三月；三つ"},
+    "上":{breakdown:"基準となる横線より上に短い線を置き、上方の位置を表します。",related:"上に；上の；午前；仕事に行く"},
+    "不":{breakdown:"否定を表す基本的な漢字で、多くの語の前に置かれます。",related:"〜ではない；不要；不可能"},
+    "两":{breakdown:"二つのものや数量を表す字で、量詞とともに使われることが多いです。",related:"二つ；両方；二人"},
+    "中":{breakdown:"中央や内部を表す漢字で、意味は語の中での使い方によって変わります。",related:"中に；中国；中央；命中する"},
+    "也":{breakdown:"文中で、追加や同様であることを示す副詞としてよく使われます。",related:"〜も；〜でも；おそらく"},
+    "买":{breakdown:"買い物や購入を表す基本動詞です。売るを表す「卖」と声調を区別しましょう。",related:"買い物をする；切符を買う；売る"},
+    "了":{breakdown:"文末や動詞の後に置かれることが多く、完了や状況の変化を示します。別の語では liǎo と発音します。",related:"〜した；もう〜になった；終える；解決する"},
+    "二":{breakdown:"二本の横線から成る数字の漢字です。",related:"第二；二月；二つ"},
+    "人":{breakdown:"人の姿を表す基本的な象形文字で、左払いと右払いから成ります。",related:"人々；他の人；中国人"},
+    "从":{breakdown:"二人の人が前後に並ぶ形に基づき、従う・〜からという意味を持ちます。",related:"以前；ずっと；〜から来る"},
+    "他":{breakdown:"人を表す「亻」と音を示す部分から成り、男性または性別不明の第三者を指します。",related:"彼ら；彼女；あなた"},
+    "会":{breakdown:"能力や集まりを表すほか、「会计」では kuài と読み、会計を意味します。",related:"会議；できない；会計"},
+    "住":{breakdown:"人を表す「亻」と音を示す「主」から成り、居住や滞在を表します。",related:"住所；宿泊；住む場所"},
+    "你":{breakdown:"人を表す「亻」を含む二人称代名詞です。",related:"こんにちは；あなたたち；あなたの"},
+    "再":{breakdown:"動作の繰り返しや次の段階を示す副詞として使われます。",related:"さようなら；もう一度；再び来る"},
+    "出":{breakdown:"内側から外へ出ることを表す基本的な漢字です。",related:"タクシー；外へ出る；出発する"},
+    "别":{breakdown:"「別の」という意味のほか、動詞の前で禁止や制止を表します。",related:"他の人；区別する；分かれる"},
+    "到":{breakdown:"到達点や到着を表す漢字で、場所や時間の表現に使われます。",related:"到着する；遅刻する；〜まで"},
+    "力":{breakdown:"力や動作を表す象形文字で、漢字の部品としても使われます。",related:"努力；能力；力を尽くす"}
+  };
+  for(const [key,extra] of Object.entries(details))zh[key]={...(zh[key]||{}),...extra};
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...current.languages,zh:Object.freeze(zh)})
+  });
+})();
