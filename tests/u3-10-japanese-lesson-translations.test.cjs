@@ -19,7 +19,7 @@ test("Japanese Lesson tranche covers its declared English source lessons",()=>{
   const window=loadLessonSources();
   const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
-  for(const id of ["b-sentence","b-present","b-articles","b-countable-nouns","b-greetings-polite-expressions","b-places-getting-around"]){
+  for(const id of ["b-sentence","b-present","b-articles","b-verb-combinations","b-countable-nouns","b-greetings-polite-expressions","b-places-getting-around"]){
     const original=source.find(item=>item.id===id);
     const target=translated[id];
     assert.ok(original,id+" source lesson exists");
@@ -33,6 +33,12 @@ test("Japanese Lesson tranche covers its declared English source lessons",()=>{
       assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt is Japanese");
     });
     assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,id+" title is Japanese");
+    assert.equal(target.practices.length,original.practices.length,id+" has all translated practice items");
+    target.practices.forEach((practice,index)=>{
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt "+index+" is Japanese");
+      assert.equal(practice.options.length,original.practices[index].options.length,id+" preserves option count "+index);
+      assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
+    });
     assert.match(String(Array.isArray(target.explanation)?target.explanation.join(" "):target.explanation),/[ぁ-ゖァ-ヺ一-龯]/u,id+" lesson explanation is Japanese");
   }
 });
