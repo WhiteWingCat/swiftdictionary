@@ -19,7 +19,7 @@ test("Japanese Lesson tranche covers its declared English source lessons",()=>{
   const window=loadLessonSources();
   const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
-  for(const id of ["b-sentence","b-present","b-articles","b-verb-combinations","b-countable-nouns","b-greetings-polite-expressions","b-places-getting-around"]){
+  for(const id of ["b-sentence","b-present","b-articles","b-verb-combinations","b-countable-nouns","i-perfect","b-greetings-polite-expressions","b-places-getting-around"]){
     const original=source.find(item=>item.id===id);
     const target=translated[id];
     assert.ok(original,id+" source lesson exists");
