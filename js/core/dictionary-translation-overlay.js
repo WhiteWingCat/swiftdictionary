@@ -50,6 +50,29 @@
     });
   }
   const japaneseTranslationData=()=>window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  function japanesePartLabel(part,languageCode){
+    const raw=String(part||"").trim();
+    if(!raw)return "";
+    const common={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞"};
+    if(languageCode==="en"){
+      return raw.split(/(\\s*\\/\\s*|\\s+—\\s+)/).map(token=>{
+        const key=token.trim().toLowerCase();
+        if(common[key])return common[key];
+        if(token.includes("—"))return "：" + token.split("—").slice(1).join("—").trim();
+        return token;
+      }).join("／");
+    }
+    if(languageCode==="zh"){
+      if(raw.startsWith("读音"))return "発音：" + raw.replace(/^读音\\s*/,"");
+      if(raw==="汉字")return "漢字";
+      if(raw==="汉语词汇")return "中国語の語彙";
+    }
+    if(languageCode==="ms"){
+      const map={"kata nama":"名詞","kata kerja":"動詞","kata adjektif":"形容詞","kata bantu":"助動詞","kata sendi nama":"前置詞","kata fungsi":"機能語"};
+      return map[raw.toLowerCase()]||raw;
+    }
+    return raw;
+  }
   function applyJapanese(entries,languageCode){
     const code=String(languageCode||"");
     const records=japaneseTranslationData().languages?.[code]||{};
@@ -60,6 +83,7 @@
       const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
       totalSenses+=sourceSenses.length;
       if(!record)continue;
+      if(entry.part)entry.partJa=japanesePartLabel(entry.part,code);
       if(record.headword){
         entry.headwordJa=record.headword;
         entry.headwordTranslations={...(entry.headwordTranslations||{}),ja:record.headword};
@@ -67,6 +91,7 @@
       let entryTranslated=false;
       for(let index=0;index<sourceSenses.length;index++){
         const sourceSense=sourceSenses[index],translatedSense=record.senses?.[index];
+        if(sourceSense.part)sourceSense.partJa=translatedSense?.part||japanesePartLabel(sourceSense.part,code);
         if(!translatedSense?.definition)continue;
         sourceSense.definitionJa=translatedSense.definition;
         sourceSense.translations={...(sourceSense.translations||{}),ja:translatedSense.definition};
