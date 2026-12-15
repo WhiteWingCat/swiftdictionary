@@ -169,3 +169,37 @@ test("Japanese adaptive Revision translates English review topics and preserves 
   for(const token of ["records.revision","material.titleJa","material.examplesJa","titleJa:\"復習：\"","bodyJa:\"学習履歴に基づいて選ばれた短い復習です。\""])
     assert.ok(runtime.includes(token),token+" is applied to adaptive Revision");
 });
+
+
+test("Japanese Malay Daily Learning third tranche covers ten more topics and applications",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.ms;
+  const topics=[
+    "ms-topic-school-items-03","ms-topic-weather-03","ms-topic-clothing-03",
+    "ms-topic-health-routine-03","ms-topic-public-places-03","ms-topic-measure-quantities-03",
+    "ms-topic-comparatives-03","ms-topic-conditional-sentences-03","ms-topic-reported-speech-03",
+    "ms-topic-paragraph-transitions-03"
+  ];
+  const applications=[
+    "ms-application-plan-day-03","ms-application-choose-clothing-03","ms-application-school-request-03",
+    "ms-application-public-service-03","ms-application-health-habit-03","ms-application-quantity-measure-03",
+    "ms-application-comparison-03","ms-application-condition-03","ms-application-paraphrase-03",
+    "ms-application-transition-03"
+  ];
+  for(const id of topics){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    for(const field of ["title","body","example"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  }
+  for(const id of applications){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    assert.equal(item.questions.length,1,id+" preserves its source question count");
+    const q=item.questions[0];
+    assert.match(q.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt is Japanese");
+    assert.match(q.explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation is Japanese");
+    assert.equal(q.options.length,4,id+" preserves four options");
+    q.options.forEach(option=>assert.ok(option&&String(option).trim(),id+" preserves its answer options"));
+  }
+});
