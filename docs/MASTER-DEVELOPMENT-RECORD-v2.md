@@ -459,3 +459,11 @@ Users submit their own sentence; the system translates it into the selected lear
 - Exact-head U3.10 Actions run 49449305673 passed **136/136 tests**, 0 failed, 0 skipped, on application commit e969e0b69f3b13024c7bd1665317a1bb30c8261c.
 - The run includes source-linked checks for the 80/93 Chinese Daily Discovery tranche.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#nineteenth-implementation-checkpoint--8093-chinese-discovery-regression-passed-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — Chinese Daily Discovery complete (2026-12-15)
+
+- Added the final thirteen Japanese Chinese Daily Discovery records, completing **93/93** approved source characters. The full-catalogue test verifies Japanese text and source example-count parity for all 93 entries.
+- Exact-head U3.10 Actions run 49449622647 passed **138/138 tests**, 0 failed, 0 skipped, on application commit 97f4018a1aee44a74feadb1a8956445a2b7481e9.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twentieth-implementation-checkpoint--chinese-daily-discovery-completed-2026-12-15).
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment.
