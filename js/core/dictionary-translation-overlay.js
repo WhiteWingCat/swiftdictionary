@@ -56,15 +56,15 @@
     const common={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞"};
     if(languageCode==="en"){
       const qualifiers={"doing things":"活動・行動を表す","operating":"稼働中"};
-      return raw.split(/\\s*\\/\\s*/).map(token=>{
-        const [base,...description]=token.split(/\\s+—\\s+/);
+      return raw.split(/\s*\/\s*/).map(token=>{
+        const [base,...description]=token.split(/\s+—\s+/);
         const label=common[base.trim().toLowerCase()]||base.trim();
         const qualifier=description.join("—").trim().toLowerCase();
         return qualifier?label+"（"+(qualifiers[qualifier]||qualifier)+"）":label;
       }).join("／");
     }
     if(languageCode==="zh"){
-      if(raw.startsWith("读音"))return "発音：" + raw.replace(/^读音\\s*/,"");
+      if(raw.startsWith("读音"))return "発音：" + raw.replace(/^读音\s*/,"");
       if(raw==="汉字")return "漢字";
       if(raw==="汉语词汇")return "中国語の語彙";
     }
