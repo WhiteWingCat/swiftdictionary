@@ -609,3 +609,15 @@ No schema or data writes were made. The additive migration sequence must install
 - Quiz question/answer content itself is **not yet Japanese-translated in the authenticated Quiz snapshot**. The UI now explains this limitation accurately and preserves the existing session; a Japanese question-content snapshot/import path remains outstanding.
 - No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
 
+
+
+## Forty-fifth implementation checkpoint — Flashcards and EducationTile Japanese integration regression (2026-12-15)
+
+- Added `tests/u3-10-japanese-flashcards-support.test.cjs` to exercise the existing Flashcards translation resolver with Japanese support records for English, Simplified Chinese and Malaysian Standard Malay learning courses.
+- Verified the resolver prefers Japanese Dictionary definitions, falls back to Japanese headword translations and accepts explicitly selected Japanese custom-card translations.
+- Added static integration assertions for Flashcards UI localization and EducationTile Japanese translation/explanation labels. The existing runtime already routes Japanese Flashcards support through `definitionJa`, `translationJa`, `headwordTranslations.ja`, or a Japanese custom-card translation; no redundant runtime rewrite was needed.
+- Included the new tests in `.github/workflows/u3-10-language-foundation.yml`.
+- Exact-head U3.10 run **49464147275** passed on application commit **83999671039f364c3876e53f230dac28ddb3ac79**: **176/176 tests**, 0 failed, 0 skipped. JavaScript syntax checks and the Japanese content validator/contract fixture also passed.
+- EducationTile/Quiz question snapshots still do not have a Japanese question-content import; the tested Games work covers Japanese labels and translation display plumbing, not new database-backed Japanese questions.
+- No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
+
