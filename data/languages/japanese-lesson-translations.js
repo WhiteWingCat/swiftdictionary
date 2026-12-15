@@ -1159,7 +1159,7 @@
         {q:"前述の理由に基づく結論を示す標識はどれですか？",options:["Oleh itu（したがって）","Misalnya（例えば）","Namun（しかし）","Sementara itu（その一方で）"],answer:0}
       ]
     },
-    "ms-a-hujah-beras as":{
+    "ms-a-hujah-berasas":{
       topic:"根拠に基づく議論",
       title:"論点と証拠を組み立てる",
       summary:"明確な立場を示し、理由で支え、事実と意見を区別します。",
