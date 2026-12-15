@@ -6227,7 +6227,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  berkarat:{headword:"錆びた・錆のある",breakdown:"金属の表面が周囲の環境との反応によって錆を生じている状態です。",related:"錆びた；錆のある；腐食した；酸化；金属",examples:["雨にさらされた鉄の門が錆びています。","錆びた工具は使う前に手入れが必要です。"],senses:[{definition:"金属表面が環境との反応によって錆を生じていること。",examples:["雨にさらされた鉄の門が錆びています。","錆びた工具は使う前に手入れが必要です。"]}]},
  kukuh:{headword:"頑丈な・堅固な・安定した",breakdown:"強く安定していて、簡単には壊れたり位置が変わったりしない状態です。",related:"頑丈な；堅固な；安定した；丈夫な；しっかりした",examples:["その橋は頑丈な構造で作られています。","棚が壁にしっかり固定されているか確認してください。"],senses:[{definition:"強く安定していて、簡単には壊れたり動いたりしないこと。",examples:["その橋は頑丈な構造で作られています。","棚が壁にしっかり固定されているか確認してください。"]}]},
  rapuh:{headword:"壊れやすい・もろい・脆弱な",breakdown:"圧力が加わると簡単に割れたり、折れたり、損傷したりする状態です。",related:"壊れやすい；もろい；脆弱な；割れやすい；弱い",examples:["その古い陶器はとても壊れやすいです。","もろい材料は慎重に扱ってください。"],senses:[{definition:"圧力が加わると簡単に割れたり壊れたりすること。",examples:["その古い陶器はとても壊れやすいです。","もろい材料は慎重に扱ってください。"]}]},
- teguh:{headword:"堅固な・揺るぎない・しっかりした",breakdown:"強く、簡単には揺らいだり、変化したり、影響を受けたりしない状態です。",related:"堅固な；揺るぎない；しっかりした；確固たる；安定した",examples:["彼女は自分の信念を揺るぎなく守りました。","その柱は屋根をしっかり支えています。"],senses:[{definition:"強く、簡単には揺らいだり変化したりしないこと。",examples:["彼女は自分の信念を揺るぎなく守りました。","その柱は屋根をしっかり支えています。"}]}
+ teguh:{headword:"堅固な・揺るぎない・しっかりした",breakdown:"強く、簡単には揺らいだり、変化したり、影響を受けたりしない状態です。",related:"堅固な；揺るぎない；しっかりした；確固たる；安定した",examples:["彼女は自分の信念を揺るぎなく守りました。","その柱は屋根をしっかり支えています。"],senses:[{definition:"強く、簡単には揺らいだり変化したりしないこと。",examples:["彼女は自分の信念を揺るぎなく守りました。","その柱は屋根をしっかり支えています。"]}]}
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,en:Object.freeze({...languages.en,...en}),ms:Object.freeze({...languages.ms,...ms})})});
 })();
