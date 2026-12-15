@@ -249,3 +249,13 @@ No schema or data writes were made. The additive migration sequence must install
 - The current Chinese Daily Learning pack contains **6 topics and 7 applications**; Chinese Daily Discovery has an initial Japanese tranche for **25 of 93** approved character entries.
 - Added a Dictionary-to-Discovery fallback for Malay dictionary-derived Daily Discovery entries. The Japanese Daily Learning overlay now reuses `SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms` for a matching dictionary word, including Japanese headword, definition, examples and part label. The current Japanese Malay Dictionary sample has **29 headwords**, so 29 of the 93 dictionary-derived Discovery words are covered through this path; the remaining words still need translation records.
 - GitHub Actions run **49444828850** passed **121/121 tests** (0 failed, 0 skipped) on exact application head `7a69a07eed2cfe39a995808196e953b3cd077789`.
+
+## Eighth implementation checkpoint — full Malay Daily Learning and Discovery coverage (2026-12-15)
+
+- Exact-head U3.10 regression run **49445848047** passed **127/127 tests** (0 failed, 0 skipped) on application head **7632a24e818a4693efdd3f5ba77322bff35f6d34**.
+- The separate Daily Learning language-pool run **49445848068** was queued at this checkpoint.
+- Daily Learning topic/application coverage is now complete for the source inventories: English **28/28 topics and 25/25 applications**, Chinese **6/6 topics and 7/7 applications**, Malay **60/60 topics and 60/60 applications**.
+- Discovery coverage is still uneven: Malay's complete **93/93** approved words now have Japanese Dictionary headword/definition/example mappings; Chinese has **10/93** Discovery characters mapped; English has **10/93** direct Japanese Discovery records (plus two Dictionary-backed words). Continue Chinese and English Discovery in measured batches; do not imply full coverage.
+- Current Japanese Dictionary sample records include 26 English headwords, 31 Chinese characters and all 93 Malay Discovery headwords. Permanent Lesson sample coverage remains six English, three Chinese and five Malay IDs. Complete English/Chinese/Malay Dictionary and permanent Lesson coverage remains outstanding.
+- Five Malay Daily Learning source answer-key corrections are retained and regression-tested. No Production or Staging writes/migrations, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains draft; Japanese remains hidden and is not a learning-course launch.
+- Quiz and EducationTile question-bank translation data/RPC support remain outstanding; the read-only schema/RPC and automated-QA/human-review findings recorded in the prior checkpoint still apply.
