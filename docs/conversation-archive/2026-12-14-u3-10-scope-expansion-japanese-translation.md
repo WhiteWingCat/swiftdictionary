@@ -541,3 +541,13 @@ No schema or data writes were made. The additive migration sequence must install
 - Malay permanent Lesson Japanese coverage is now **45/72**: foundation plus expansion batches 02–05.
 - Exact-head run **49455741190** passed **152/152 tests**, 0 failed, 0 skipped, on application commit `fcf89b24fa4c72a646d50957938b2293a1d5ef0f`.
 - Added Japanese translations and source-linked tests for the next nine lessons in expansion batch 06 (food/drink, daily activities, weather/seasons, pronouns/reference, derivation, paragraph development, nuance/stance, source synthesis and revision/proofreading). Commits: `451d49d4e107d4f8bad117416c45391cf35c7752` and `9cd5146f1c7ba59fb14783681ce2cbeaea712c16`; exact-head run **49455859517** is in progress.
+
+
+## Thirty-eighth implementation checkpoint — Malay permanent Lessons 63/72 verified (2026-12-15)
+
+- Added Japanese translations for all nine lessons in `data/malay-lessons-expansion-06.js`: food/drink, daily activities, weather/seasons, pronouns/reference, derivation, paragraph development, nuance/stance, source synthesis and revision/proofreading.
+- Completed Japanese coverage for all nine lessons in `data/malay-lessons-expansion-07.js`: community places, hobbies/free time, asking for help, word order/emphasis, idioms, cause/concession/contrast, counterarguments/rebuttals, ethical quotations and ambiguity/precision.
+- Malay permanent Lesson Japanese coverage is now **63/72**: foundation plus expansion batches 02–07.
+- Exact-head run **49456310520** passed **154/154 tests**, 0 failed, 0 skipped, on application commit `4765d1e520c36aa26aec29c6216488f957453a20`. It validates expansion batches 06 and 07 as well as all earlier Japanese lesson tranches.
+- The earlier run 49456103169 failed on untranslated malformed distractors in batch 07; those distractors are now rendered with Japanese explanations, and the current exact-head run is green.
+- Only expansion batch 08's final nine Malay permanent Lessons remain. No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
