@@ -74,3 +74,30 @@ test("Japanese Dictionary content tranche adds sense-complete records for all th
     assert.ok(coverage.translatedEntries>=words.length,code+" coverage count includes every declared record");
   }
 });
+
+
+test("Japanese Dictionary second tranche preserves all source senses for common vocabulary",()=>{
+  const window=loadDictionaryOverlay();
+  const cases=[
+    ["en",["abundant","accept","access","accretion","accurate","achievable","achieve","acoustics","active","actually"]],
+    ["zh",["也","买","了","二","人","从","他","会","住","你"]],
+    ["ms",["baik","baca","bahasa","bantu","besar","boleh","buku","datang","dengan","kawan"]]
+  ];
+  for(const [code,words] of cases){
+    const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+    for(const word of words){
+      const entry=entries.find(item=>item.word===word);
+      assert.ok(entry,code+":"+word+" source exists");
+      assert.ok(entry.headwordTranslations?.ja,code+":"+word+" Japanese headword exists");
+      const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+      const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+      assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves sense count");
+      sourceSenses.forEach((sense,index)=>{
+        assert.ok(sense.definitionJa,code+":"+word+" sense "+index+" has Japanese definition");
+        assert.ok(sense.examplesJa?.length,code+":"+word+" sense "+index+" has Japanese examples");
+      });
+    }
+    assert.ok(coverage.translatedEntries>=words.length);
+  }
+});
