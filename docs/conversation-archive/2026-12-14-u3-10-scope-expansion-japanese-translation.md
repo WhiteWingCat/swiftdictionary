@@ -464,3 +464,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Added explicit assertions that both the registry and its Chinese translation map remain frozen after extension.
 - Latest corrective application commits: `791a9bd3b40ce82ee932480f5650f11ed9f16ef0` and `460f83aea5bb2a33706b6298969915db95d33c92`.
 - These commits have been read back from the application branch. No exact-head CI result is available yet; regression remains unverified.
+
+
+## Thirty-first implementation checkpoint — Chinese Lesson regression fixture corrected (2026-12-15)
+
+- The next push-triggered exact-head run, **49453682795**, reached the expanded lesson tests. The five new Chinese Lesson translation checks passed, but an older test named “first eight Chinese permanent Lessons” failed because its fixture referenced `zh-b-tones-pronunciation` and `zh-b-character-basics`, IDs absent from the actual source catalogue.
+- Replaced those stale fixture IDs with the real source lessons `zh-b-greetings-introductions` and `zh-b-pronouns-basic-sentences`. The source catalogue's first eight IDs are now the IDs asserted by that test.
+- The workflow now also includes a push trigger for `u3.10-japanese-preparation-performance` so branch updates can run the exact-head regression. The corrected test commit is `31e1a097d6b223413d636367fb145f67d2d80efd`; a subsequent workflow metadata refresh is `3e5f99f8546beeeaab184886873de92053b202d9`.
+- **The corrected fixture has not yet received a successful exact-head Actions result.** Run 49453682795 remains a failure and must not be counted as a pass.
+- Current Chinese permanent Lesson coverage remains **13/72**. No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
