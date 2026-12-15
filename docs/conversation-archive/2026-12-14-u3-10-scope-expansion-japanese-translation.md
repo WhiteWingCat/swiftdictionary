@@ -326,3 +326,12 @@ No schema or data writes were made. The additive migration sequence must install
 - The Japanese content validator reports readiness with no shipped corpus configured (`entriesChecked: 0`), and its test-only valid fixture passes (`entriesChecked: 2`, no errors). This does not represent a full live Japanese corpus validation.
 - The two preceding failures were resolved: the Malay Dictionary records preserve all source senses, and the test-only slug normalizer now matches the runtime's ASCII behavior.
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+## Sixteenth implementation checkpoint — Chinese Daily Discovery expanded to 60/93 (2026-12-15)
+
+- Added ten Japanese Simplified Chinese Daily Discovery character records: `进`, `京`, `净`, `九`, `就`, `考`, `渴`, `客`, `课` and `块`. Each includes Japanese title, explanatory body, definition, example, learning tip and related-word notes.
+- Chinese Daily Discovery Japanese coverage increased from **50/93 to 60/93**. The remaining 33 source characters still require Japanese support.
+- Added dedicated regression coverage against the real Chinese Daily Learning source catalogue, including Japanese script checks and preservation of source example counts. Targeted in-memory checks passed for all ten new entries.
+- Exact-head U3.10 Actions run **49448911905** passed **134/134 tests** (0 failed, 0 skipped) on application commit `1c86f75f7fceef70d5e142ab45776ddaf33051a0`. The Japanese validator test fixture also passed.
+- No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
