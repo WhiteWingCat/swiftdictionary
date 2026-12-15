@@ -19,8 +19,11 @@ test("Each existing course has Japanese samples for Q, T, L and B question types
   const ids=[...sql.matchAll(/^\('(et-[^']+)',1,'ja',1,/gm)].map(m=>m[1]);
   for(const prefix of ["et-en-en-","et-exp-zh-zh-","et-exp-ms-ms-"]){
     const group=ids.filter(id=>id.startsWith(prefix));
-    for(const type of ["-b-","-l-","-q-","-t-"])
-      assert.equal(group.filter(id=>id.includes(type)).length,3);
+    const markers=prefix==="et-en-en-"
+      ? ["-native-ms-b-","-zh-l-","-q-","-t-"]
+      : ["-b-","-l-","-q-","-t-"];
+    for(const marker of markers)
+      assert.equal(group.filter(id=>id.includes(marker)).length,3);
   }
 });
 
