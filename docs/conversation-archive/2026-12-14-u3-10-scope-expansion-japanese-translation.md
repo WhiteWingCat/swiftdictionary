@@ -621,3 +621,13 @@ No schema or data writes were made. The additive migration sequence must install
 - EducationTile/Quiz question snapshots still do not have a Japanese question-content import; the tested Games work covers Japanese labels and translation display plumbing, not new database-backed Japanese questions.
 - No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
 
+
+
+## Forty-sixth implementation checkpoint — Japanese Dictionary expansion tranche 04 (2026-12-15)
+
+- Added **20 further English headword translations** and **20 further Simplified Chinese character translations**. Across Dictionary tranches 02–04 after checkpoint 43, the feature branch now contains 43 additional English and 48 additional Chinese Japanese records; the prior 39 Malay headwords remain complete from checkpoint 43.
+- Tranche 04 covers multi-sense English entries such as *allow*, *appear*, *application*, *appointment*, *approach*, *assume*, *attempt*, *available* and *avoid*, preserving source sense and example counts. Chinese entries include 呢、和、哪、喝、回、在、多、女、她、好、字、学、它、安、家、对、小、少、岁、工; polyphonic/multi-sense entries 和、好、少 preserve their source sense structure.
+- Updated the Japanese Dictionary asset cache token to `3.10.0-ja4`.
+- Exact-head U3.10 regression run **49464440552** passed on application commit **d49a01684adea0981a3257d6dc9ee4d451f0fed6**: **177/177 tests**, 0 failed, 0 skipped. The tranche test verifies source-entry presence, headword/detail fields, sense parity, example-count parity, overlay application and Japanese-script output. Syntax checks and Japanese content validator/contract fixture also passed.
+- No Supabase Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains a draft.
+
