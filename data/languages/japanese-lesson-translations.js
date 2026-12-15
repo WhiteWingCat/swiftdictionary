@@ -65,3 +65,87 @@
     ms:Object.freeze(current.ms || {})
   });
 })();
+
+/* Additional source-course translations: Simplified Chinese and Malaysian Standard Malay. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const zh={
+    "zh-b-pinyin-foundations":{
+      topic:"ピンインと発音",
+      title:"ピンインの基礎と四つの声調",
+      summary:"漢語拼音の役割、四つの声調と軽声を学び、よく使う音節を正確に発音する練習をします。",
+      explanation:[
+        "漢語拼音は、ラテン文字を使って標準中国語の発音を表記する仕組みです。",
+        "音節は通常、声母・韻母・声調から成ります。声母を持たない音節もあります。",
+        "第一声は高く平らに、第二声は上昇し、第三声は低く下がってから上昇し、第四声は急に下降します。",
+        "軽声には固定した声調記号がなく、通常は短く軽く発音します。",
+        "声調によって単語の意味が変わるため、新しい語を学ぶときは綴りと声調を一緒に覚えましょう。"
+      ],
+      points:[
+        "声母は音節の最初に来る子音で、韻母はその後に続く部分です。",
+        "四つの声調は、ā・á・ǎ・à のような記号で表します。",
+        "軽声には声調記号がありません。たとえば「妈妈」の二つ目の音節がそうです。",
+        "「你好」は標準表記では nǐ hǎo です。第三声が二つ続く会話では、最初の音節の声調が変化することがあります。"
+      ],
+      breakdown:{
+        title:"文の例：「你好」",
+        intro:"書くときは元の声調記号を保ち、話すときは自然な声調変化に注意しましょう。",
+        sentence:[{text:"你",role:"主語"},{text:"好",role:"述語"}],
+        parts:[{text:"你",label:"代名詞"},{text:"好",label:"形容詞。あいさつにも使われます。"}]
+      },
+      examples:[
+        "「妈」「麻」「马」「骂」は声調が異なり、意味も異なります。",
+        "こんにちは。今日はどのように過ごしていますか？",
+        "今日は天気がとても良いです。",
+        "もう一度言ってください。"
+      ],
+      mistakes:[
+        "文字だけを覚えて、声調を無視しないでください。",
+        "第四声を平らな声で発音しないでください。",
+        "ピンインの声調記号は、正しい母音の上に付けてください。"
+      ],
+      practices:[
+        {q:"第一声で発音する音節はどれですか？",options:["妈（mā）","麻（má）","马（mǎ）","骂（mà）"],answer:0},
+        {q:"第三声の mǎ と読む漢字はどれですか？",options:["妈","麻","马","骂"],answer:2},
+        {q:"第二声を最も正確に説明しているものはどれですか？",options:["声が高いところから低くなる。","声が低いところから高く上がる。","声が高く平らなまま続く。","声が急に下降する。"],answer:1},
+        {q:"漢語拼音の主な役割は何ですか？",options:["標準中国語の発音を表す。","漢字の筆順を示す。","すべての漢字を置き換える。","文の文法構造を示す。"],answer:0},
+        {q:"「妈妈」では、通常どの音節が軽声になりますか？",options:["最初の「妈」","二つ目の「妈」","両方とも第一声","両方とも第四声"],answer:1},
+        {q:"「你好」の標準的なピンイン表記はどれですか？",options:["nǐ hǎo","ní hǎo","nǐ hào","nì hǎo"],answer:0},
+        {q:"第三声について、最も正確な説明はどれですか？",options:["常に完全に下降してから上昇する。","単独または句末では、低く下がってから上昇することが多い。","音の高さは常に変わらない。","常に急に下降する。"],answer:1}
+      ]
+    }
+  };
+  const ms={
+    "ms-b-greetings":{
+      topic:"あいさつと声かけ",
+      title:"あいさつをして人に声をかける",
+      summary:"よく使うあいさつ、お礼の言葉、丁寧な返答を学びます。",
+      explanation:[
+        "朝には「Selamat pagi」、夕方には「Selamat petang」、夜には「Selamat malam」を使います。",
+        "「Apa khabar?」は相手の調子を尋ねる表現です。よくある返答は「Khabar baik, terima kasih.」です。",
+        "感謝を伝えるときは「terima kasih」を使い、その返答には「sama-sama」を使います。"
+      ],
+      points:[
+        "時間帯や状況に合ったあいさつを選びましょう。",
+        "あまり親しくない人と話すときは、丁寧な表現を使いましょう。"
+      ],
+      examples:[
+        "先生、おはようございます。お元気ですか？（Selamat pagi, cikgu. Apa khabar?）",
+        "手伝ってくださってありがとうございます。（Terima kasih kerana membantu saya.）"
+      ],
+      mistakes:[
+        "「sama-sama」はお礼を言う表現ではありません。通常は「terima kasih」への返答として使います。"
+      ],
+      practices:[
+        {q:"朝に適したあいさつはどれですか？",options:["Selamat pagi（おはようございます）","Selamat malam（おやすみなさい）","Selamat tinggal（さようなら）","Sama-sama（どういたしまして）"],answer:0},
+        {q:"「Apa khabar?」はどういう意味ですか？",options:["お名前は何ですか？","お元気ですか？","家はどこですか？","今何時ですか？"],answer:1},
+        {q:"誰かに「Terima kasih」と言われたとき、適切な返答はどれですか？",options:["Sama-sama（どういたしまして）","Selamat pagi（おはようございます）","Apa khabar?（お元気ですか？）","Maafkan saya（ごめんなさい）"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    zh:Object.freeze({...current.zh,...zh}),
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
