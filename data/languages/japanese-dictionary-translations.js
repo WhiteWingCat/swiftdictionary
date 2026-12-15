@@ -531,3 +531,28 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
   });
 })();
+
+
+/* Chinese Daily Discovery tranche 02: ten additional characters. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const zh={
+    "打":{headword:"打つ・電話をかける",part:"動詞",senses:[{definition:"手や道具でたたくこと、または電話をかけるなどの動作を表します。",examples:["彼はボールを強く打ちました。","母に電話をかけてください。"]}],breakdown:"手偏（扌）と「丁」から成り、手を使う動作を表します。",related:"打電話（電話をかける）；打球（ボールを打つ）"},
+    "大":{headword:"大きい",part:"形容詞",senses:[{definition:"大きさ、規模、程度が大きいことを表します。",examples:["その建物はとても大きいです。","彼女には大きな夢があります。"]}],breakdown:"両腕を広げた人の形に由来する漢字です。",related:"大人；大学；大小"},
+    "地":{headword:"地面・土地",part:"名詞",senses:[{definition:"地面、土地、場所、または地球の表面を表します。",examples:["子どもたちは地面で遊んでいます。","その土地は学校の近くにあります。"]}],breakdown:"土偏（土）と「也」から成り、土地や地面に関係します。",related:"地方；土地；地上"},
+    "弟":{headword:"弟",part:"名詞",senses:[{definition:"同じ親を持つ、自分より年下の男の兄弟を表します。",examples:["私の弟は小学校に通っています。"]}],breakdown:"兄弟関係を表す漢字で、家族を表す語に使われます。",related:"兄；弟弟；兄弟"},
+    "第":{headword:"第〜・順序を表す接頭語",part:"接頭語",senses:[{definition:"数詞の前に置き、順位や順序を表します。",examples:["彼女は一番目に到着しました。","これは私の二回目の訪問です。"]}],breakdown:"竹冠（⺮）と「弟」から成り、番号や順序を示す語に使われます。",related:"第一；第二；次"},
+    "点":{headword:"点・少し・時刻",part:"名詞・量詞",senses:[{definition:"小さな印や点、時刻、または少量を表します。",examples:["地図に点を付けてください。","今は三時です。"]}],breakdown:"「點」の簡体字です。日本語では通常「点」と書きます。",related:"一点；三点；一点だけ"},
+    "动":{headword:"動く・動かす",part:"動詞",senses:[{definition:"位置や状態を変えること、または動作を起こすことを表します。",examples:["その機械は動きません。","風で葉が動きました。"]}],breakdown:"「動」の簡体字です。日本語では通常「動」と書きます。",related:"動作；活動；運動"},
+    "都":{headword:"みんな・すべて",part:"副詞",senses:[{definition:"複数の人や物のすべてに当てはまることを表します。",examples:["学生はみんな到着しました。","彼らはどちらもこの本が好きです。"]}],breakdown:"「者」とおおざと（阝）から成ります。",related:"都合；都市；全部"},
+    "饿":{headword:"お腹がすいた",part:"形容詞",senses:[{definition:"食べ物を必要としている、空腹の状態を表します。",examples:["私は昼食を食べていないので、お腹がすいています。","子どもたちは学校の後でお腹がすきました。"]}],breakdown:"「餓」の簡体字で、食偏（饣）を含みます。",related:"空腹；食べる；空腹感"},
+    "儿":{headword:"子ども・息子／儿化の語尾",part:"名詞・接尾要素",senses:[{definition:"子どもや息子を表すほか、中国語では語の末尾に付いて儿化音を示すことがあります。",examples:["その子どもは公園で遊んでいます。","一部の語では、儿が発音と語感を変えます。"]}],breakdown:"「兒」の簡体字で、子どもや儿化表現に関係します。",related:"儿子（息子）；儿童（子ども）；儿化"}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      zh:Object.freeze({...current.languages?.zh,...zh})
+    })
+  });
+})();
