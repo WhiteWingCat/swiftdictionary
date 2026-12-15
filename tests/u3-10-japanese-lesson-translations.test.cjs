@@ -135,6 +135,7 @@ test("Japanese translations cover the next five Simplified Chinese beginner Less
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
   const source=Object.values(window.SWIFT_CHINESE_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.zh;
+  assert.ok(Object.isFrozen(window.SWIFT_LESSON_TRANSLATIONS_JA),"Japanese lesson registry remains immutable after extension");
   const ids=["zh-b-daily-routines","zh-b-food-meals","zh-b-shopping-prices","zh-b-clothing-colours","zh-b-transportation"];
   for(const id of ids){
     const original=source.find(item=>item.id===id);
