@@ -110,3 +110,11 @@ The cumulative application branch has progressed beyond the initial foundation:
 
 - GitHub Actions run **49440481352** completed successfully on application head `d8cffe116350d851ecdb8e356afbd528e58ef755`: **101 tests passed, 0 failed, 0 skipped**. This includes the expanded Japanese UI, Dictionary, Lessons and Daily Learning tests, JavaScript syntax checks and the Japanese content validator fixture.
 - No Production/Staging database writes, migrations, Japanese language activation, staging preview, merge or deployment occurred.
+
+
+### Daily Learning content expansion — second tranche (2026-12-15)
+
+- Expanded the Japanese Daily Learning pack to **17 topics, 7 applications and 4 discovery entries** across English, Simplified Chinese and Malaysian Standard Malay. The second tranche adds five English topics, four Chinese topics, one Malay topic, two Chinese Applications, two Malay Applications and two Malay Discovery entries.
+- The application translations retain source-language grammar/character/classifier material as the tested content and provide Japanese prompts, glosses and explanations alongside it. Original question counts, source option identities and answer indexes remain unchanged.
+- GitHub Actions run **49440804936** passed **101/101 tests** (0 failed, 0 skipped) on current application head `1fd3352e9d8b90ddb71d8515b767d43971c157a4`. This exact-head run includes the second tranche and all prior Japanese foundation tests.
+- Remaining Daily Learning gaps: most of the English, Chinese and Malay topic/application/discovery pools remain untranslated, and adaptive Revision content still needs a Japanese support path.
