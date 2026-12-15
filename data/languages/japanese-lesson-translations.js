@@ -1312,3 +1312,139 @@
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
 })();
+
+
+/* Malaysian Standard Malay expansion batch 04 — nine permanent Lessons. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const ms={...(current.ms||{})};
+  Object.assign(ms,{
+    "ms-b-weather-and-clothing":{
+      topic:"天気と服装",
+      title:"天気と服装について話す",
+      summary:"簡単な形容詞や表現を使って、天気や適切な服装を説明します。",
+      explanation:["panas（暑い）、sejuk（寒い）、hujan（雨）、berangin（風が強い）、mendung（曇り）などの語は天気を説明します。「Hari ini cuaca panas」（今日は暑いです）や「Di luar sedang hujan」（外は雨が降っています）のような文型を使いましょう。","適切さを表すには「sesuai untuk」（〜に適している）や「lebih baik memakai」（〜を着用するほうがよい）を使います。例えば、雨のときは傘が適しています。"],
+      points:["説明する状況に合った形容詞を選びましょう。","「ketika」や「apabila」を使って天気と行動をつなぎましょう。"],
+      examples:["空は曇っていて、雨が降るかもしれません。出かける前に傘を持っていきましょう。（Cuaca mendung dan mungkin hujan. Bawa payung sebelum keluar.）"],
+      mistakes:["あらゆる状況で「cuaca hujan」を使わないでください。「hujan sedang turun」や「hari ini hujan」のほうが自然です。"],
+      practices:[
+        {q:"雲に覆われた空を表す語はどれですか？",options:["mendung（曇り）","kering（乾燥した）","sempit（狭い）","tajam（鋭い）"],answer:0},
+        {q:"文を完成させてください：「Ketika hujan, eloklah kita membawa ___.」",options:["payung（傘）","bantal（枕）","sudu（スプーン）","dompet（財布）"],answer:0},
+        {q:"最も自然な文はどれですか？",options:["今日はとても暑いです。","Hari ini cuaca memakai panas。","Panas hari ini cuaca kepada。","Cuaca sangat membawa panas。"],answer:0}
+      ]
+    },
+    "ms-b-transport-and-travel":{
+      topic:"交通と旅行",
+      title:"移動手段について説明する",
+      summary:"交通手段、目的地、移動時間について簡単な文を作ります。",
+      explanation:["bas（バス）、kereta api（列車）、teksi（タクシー）、basikal（自転車）などの名詞は交通手段を表します。文脈に応じて「menaiki」「mengambil」「memandu」などの動詞を使いましょう。","目的地には「ke」、出発地には「dari」を使います。「selama」は所要時間を示し、「Perjalanan mengambil masa selama dua jam」は「移動に二時間かかる」という意味です。"],
+      points:["交通手段を適切な動詞と一緒に示しましょう。","目的地と出発地を区別しましょう：ke sekolah、dari rumah。"],
+      examples:["私は家から市内中心部までバスに乗ります。移動には約三十分かかります。（Saya menaiki bas dari rumah ke pusat bandar. Perjalanan mengambil masa kira-kira tiga puluh minit.）"],
+      mistakes:["「ke」と「dari」を入れ替えないでください。両者は異なる移動方向を示します。"],
+      practices:[
+        {q:"目的地を示す前置詞はどれですか？",options:["ke（〜へ）","dari（〜から）","dengan（〜と／〜で）","tanpa（〜なしで）"],answer:0},
+        {q:"適切な動詞を選んでください：「Saya ___ kereta ke tempat kerja.」",options:["memandu（運転する）","meminum（飲む）","menjahit（縫う）","menyapu（掃く）"],answer:0},
+        {q:"移動時間を表す文はどれですか？",options:["移動には二時間かかります。","Perjalanan di sebelah kiri。","Perjalanan warna biru。","Perjalanan tanpa destinasi。"],answer:0}
+      ]
+    },
+    "ms-b-health-and-appointments":{
+      topic:"健康と予約",
+      title:"予約についてやり取りする",
+      summary:"予約を取り、一般的な必要事項を説明する基本表現を学びます。",
+      explanation:["診察などの時間を希望するときは「Saya ingin membuat janji temu」（予約を取りたいです）を使います。「pada hari Isnin」や「pukul sepuluh pagi」のように日付や時刻を明確に伝えましょう。","一般的な状況では「Saya kurang sihat」（体調があまりよくありません）や「Saya ingin berjumpa doktor」（医師に診てもらいたいです）で、診断を決めつけずに必要を伝えられます。次の手続きは医療スタッフの指示に従いましょう。"],
+      points:["「bolehkah」や「saya ingin」などの丁寧な表現を使いましょう。","混乱を避けるため、日付と時刻を伝えましょう。"],
+      examples:["おはようございます。空きがあれば、木曜日に医師の予約を取りたいです。（Selamat pagi. Saya ingin membuat janji temu dengan doktor pada hari Khamis, jika ada kekosongan.）"],
+      mistakes:["一般的な健康表現を診断とみなさないでください。中立的な言葉を使い、専門家の助言を求めましょう。"],
+      practices:[
+        {q:"予約を依頼するときに適切な表現はどれですか？",options:["Saya ingin membuat janji temu。（予約を取りたいです。）","Saya menutup tingkap temu。（予約の窓を閉めます。）","Saya memasak janji temu。（予約を料理します。）","Saya melukis pukul doktor。（医師の時刻を描きます。）"],answer:0},
+        {q:"予約時の混乱を避けるのに役立つ情報は何ですか？",options:["日付と時刻","服の色","音楽の種類","食べ物の名前"],answer:0},
+        {q:"丁寧な文はどれですか？",options:["利用可能な時間について伺ってもよろしいですか？","今すぐ時間を出せ！","私は聞きたくありません。","すべての時間は私のものでなければならない。"],answer:0}
+      ]
+    },
+    "ms-i-reported-speech":{
+      topic:"直接話法と間接話法",
+      title:"他人の発言を伝える",
+      summary:"直接引用と間接的な伝達の違いを理解し、代名詞や時間表現の変化に注意します。",
+      explanation:["直接話法は、通常は引用符を使って人の発言をそのまま引用します。間接話法は、元の形を完全には保たずに発言の意味を伝えます。","話法を変えるときは、伝える人の視点に合わせて代名詞や時間・場所の指示語を調整します。接続詞「bahawa」は伝達内容を導くことができます。"],
+      points:["文の構造が変わっても、元の意味を保ちましょう。","伝達する状況に合わせて時間表現と代名詞を確認しましょう。"],
+      examples:["Ainaは「私は明日来ます」と言いました。→ Ainaは翌日に来ると言いました。（Aina berkata, “Saya akan datang esok.” → Aina berkata bahawa dia akan datang pada keesokan harinya.）"],
+      mistakes:["元の発言時刻と報告時刻を確認せずに、「esok」を機械的に置き換えないでください。"],
+      practices:[
+        {q:"直接話法の主な特徴は何ですか？",options:["発言をそのまま直接引用する","すべての動詞を削除する","語を無作為に並べる","元の意味を変える"],answer:0},
+        {q:"伝達内容を導くことができる接続詞はどれですか？",options:["bahawa（〜ということ）","tetapi（しかし）","kerana（なぜなら）","walaupun（〜だけれども）"],answer:0},
+        {q:"直接話法を間接話法に変えるとき、何を確認すべきですか？",options:["代名詞と時間表現","引用符の色だけ","すべての文字の長さ","段落数だけ"],answer:0}
+      ]
+    },
+    "ms-i-modality-and-obligation":{
+      topic:"意志・能力・義務",
+      title:"情態を表す助動詞を使う",
+      summary:"能力、可能性、許可、意志、義務を表す語を区別します。",
+      explanation:["「Boleh」は文脈によって能力または許可を表します。「Mungkin」は可能性を示し、「mesti」と「perlu」は義務や必要性を表します。","「Ingin」と「hendak」は希望や意図を表します。断定の強さや丁寧さに合う形を選び、「bolehkah」や「sila」で依頼を柔らかくできます。"],
+      points:["文脈に基づいて情態語の意味を判断しましょう。","助けや許可を求めるときは、より丁寧な形を使いましょう。"],
+      examples:["この部屋を使ってもかまいませんが、使用後は必ずドアに鍵をかけてください。（Anda boleh menggunakan bilik ini, tetapi anda mesti memastikan pintunya dikunci selepas digunakan.）"],
+      mistakes:["「boleh」が常に能力を表すとは限りません。状況によっては許可を意味します。"],
+      practices:[
+        {q:"義務を最も明確に表す語はどれですか？",options:["mesti（必ず〜しなければならない）","mungkin（おそらく）","ingin（〜したい）","pernah（かつて）"],answer:0},
+        {q:"「Kamu boleh masuk sekarang」で「boleh」は何を意味しますか？",options:["許可","義務","過去の時間","否定"],answer:0},
+        {q:"より丁寧な依頼はどれですか？",options:["お手伝いいただけますか？","今すぐ私を手伝わなければならない！","質問せずにこれをしろ！","私はすぐに全部欲しい！"],answer:0}
+      ]
+    },
+    "ms-i-relative-clauses":{
+      topic:"関係節",
+      title:"関係語を使って文を広げる",
+      summary:"関係語「yang」を使って、人・物・事柄について追加情報を加えます。",
+      explanation:["「Yang」は名詞と、その後に続く説明をつなぎます。説明では性質、動作、身元などを示せます。","関係節は名詞を不必要に繰り返さず、関連情報をまとめるのに役立ちます。「yang」の後の説明が正しい名詞を指しているか確認しましょう。"],
+      points:["説明は修飾する名詞の後に置きましょう。","「yang」の指示対象を明確にし、曖昧さを避けましょう。"],
+      examples:["その大会で優勝した学生は、学校から賞状を受け取りました。（Pelajar yang memenangi pertandingan itu menerima sijil daripada pihak sekolah.）"],
+      mistakes:["説明を名詞から遠く離して、何を指すのか曖昧にしないでください。"],
+      practices:[
+        {q:"関係節における「yang」の主な働きは何ですか？",options:["名詞と説明をつなぐ","数量を示す","過去の時間だけを示す","すべての動詞を置き換える"],answer:0},
+        {q:"正しい関係節の文はどれですか？",options:["私が借りた本は面白いです。","Yang buku saya pinjam itu menarik。","Buku menarik yang itu saya。","Saya yang buku itu pinjam menarik。"],answer:0},
+        {q:"「yang」の指示対象を明確にする必要があるのはなぜですか？",options:["読者が説明されている名詞を特定できるようにするため","文を常に長くするため","すべての名詞を省略するため","句読点を使わないため"],answer:0}
+      ]
+    },
+    "ms-a-register-and-audience":{
+      topic:"語体と受け手",
+      title:"受け手に合わせて語体を選ぶ",
+      summary:"コミュニケーションの目的と書き手・読み手の関係に合わせて、語彙・構造・語調を調整します。",
+      explanation:["正式な語体では通常、完全な表現、正確な用語、抑制された語調を使います。関係や状況が許せば、非公式な語体ではよりくだけた表現を使えます。","語体の選択は単語の置き換えだけではありません。情報の順序、礼儀正しさ、代名詞、呼びかけ方も受け手に合わせる必要があります。"],
+      points:["書く前に目的、読者、媒体を確認しましょう。","どちらの語体でも事実の正確さを保ちましょう。"],
+      examples:["正式：「5月15日までに申請書をご提出くださいますようお願いいたします。」非公式：「5月15日までにその申請書を送ってもらえますか？」"],
+      mistakes:["非公式な語体を雑な言葉遣いと同一視しないでください。くだけたメッセージでも明確さと敬意が必要です。"],
+      practices:[
+        {q:"語体を選ぶ際の重要な要素は何ですか？",options:["目的と受け手","書き手の名前の長さ","紙の色","画像の数だけ"],answer:0},
+        {q:"正式な手紙により適した特徴はどれですか？",options:["正確な言葉と抑制された語調","説明のない俗語","無作為な略語","不適切な呼びかけ"],answer:0},
+        {q:"すべての語体で重要な原則は何ですか？",options:["明確さと正確さ","文は必ず長くする","すべての用語を専門的にする","句読点を使わない"],answer:0}
+      ]
+    },
+    "ms-a-editing-and-error-correction":{
+      topic:"編集と文章の修正",
+      title:"体系的に文章を編集する",
+      summary:"複数段階の確認を通して、文章の正確さ・明確さ・一貫性・読みやすさを高めます。",
+      explanation:["最初の確認では目的、考えの順序、論証の完全性を評価します。文単位の編集では文法、語句の選択、指示関係、句読点を調べます。","修正後に文章をもう一度読み、新たな誤りがないか確認しましょう。用語、固有名詞の綴り、数字、日付、書式の一貫性も保ちます。"],
+      points:["細かな点を直す前に、内容と構成を確認しましょう。","文体を編集するときに、事実や意味を変えないでください。"],
+      examples:["構成の確認後、編集者は曖昧な文を修正し、報告書全体の用語を統一します。"],
+      mistakes:["自動スペルチェックだけに頼らないでください。意味や指示関係の誤りを検出できない場合があります。"],
+      practices:[
+        {q:"総合的な編集で最初に確認すべきものは何ですか？",options:["目的と内容の構成","フォントの色","各文字の後の間隔","ページ数だけ"],answer:0},
+        {q:"修正後に文章を読み直すのはなぜですか？",options:["新たな誤りや修正の副作用を見つけるため","目的なく文を追加するため","すべての用語を変更するため","すべての句読点を削除するため"],answer:0},
+        {q:"文体を編集するときに重要な制約は何ですか？",options:["事実と元の意味を保つ","数字を面白くするために変更する","反対の証拠を削除する","理由なく人名を変える"],answer:0}
+      ]
+    },
+    "ms-a-proposal-and-persuasive-writing":{
+      topic:"提案と説得的な文章",
+      title:"説得力のある提案を組み立てる",
+      summary:"問題、証拠、行動案、利点を整理し、提案を合理的に評価できるようにします。",
+      explanation:["良い提案は問題を具体的に説明し、関係者を特定し、評価可能な目標を示します。範囲が明確でない一般論は避けましょう。","行動案は関連する証拠、必要な費用や資源、リスク、利点で裏付けます。最後に実施手順と成功を測る指標を示します。"],
+      points:["事実、仮定、提案を区別しましょう。","利点だけでなく、制約やリスクもバランスよく示しましょう。"],
+      examples:["この提案では三か月の試行を推奨します。参加率、利用者のフィードバック、運営費用を通じて成果を評価します。"],
+      mistakes:["説得的な表現を使って、費用・リスク・矛盾する証拠を隠さないでください。"],
+      practices:[
+        {q:"解決すべき問題を説明するのに適した項目はどれですか？",options:["問題の説明","表紙の装飾","付録一覧だけ","背景のない結びの言葉"],answer:0},
+        {q:"提案を評価しやすくするものは何ですか？",options:["明確な目標と成功指標","尺度のない一般的な約束","標語の繰り返し","費用を無視すること"],answer:0},
+        {q:"説得的な文章で最も倫理的な実践はどれですか？",options:["証拠・リスク・制約をバランスよく示す","提案を支持しない証拠を隠す","未検証の結果を誇張する","出典のない数字を使う"],answer:0}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
+})();
