@@ -183,3 +183,135 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Daily Learning tranche 03: ten additional English topics and ten applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const en={
+    "topic-sentence-order-01":{
+      title:"明確な英語の文を組み立てる",
+      body:"英語の基本的な平叙文は、主語＋動詞＋目的語の順に並びます。時間や場所を表す情報は、主節の後に置かれることがよくあります。",
+      example:"Maya（主語）は昨日、報告書（目的語）を送った（動詞）。"
+    },
+    "topic-collocations-01":{
+      title:"自然な語の組み合わせを覚える",
+      body:"コロケーションとは、英語話者がよく一緒に使う語の組み合わせです。単語を一つずつ覚えるより、句全体を覚えると自然な英語を書きやすくなります。",
+      example:"make a decision（決定する）／take responsibility（責任を負う）／heavy rain（大雨）"
+    },
+    "topic-present-routines-01":{
+      title:"習慣や事実を現在形で表す",
+      body:"現在形は習慣、繰り返す動作、一般的な事実に使います。主語が he、she、it の場合、多くの動詞には -s または -es を付けます。",
+      example:"私はバスで通勤します。／妹は電車に乗ります。"
+    },
+    "topic-present-continuous-01":{
+      title:"今起きていることを表す",
+      body:"今、または現在の一定期間に進行している動作には、am、is、are＋動詞の -ing 形を使います。状態を表す動詞の中には、通常この形を使わないものもあります。",
+      example:"私は今読書をしています。／彼女は今週、友人の家に滞在しています。"
+    },
+    "topic-past-continuous-01":{
+      title:"過去進行形で場面を描写する",
+      body:"過去の特定の時点で進行中だった動作には、was または were＋動詞の -ing 形を使います。短い過去の出来事が起きたときの背景を説明することもよくあります。",
+      example:"電話が鳴ったとき、私は料理をしていました。"
+    },
+    "topic-prepositions-time-01":{
+      title:"時間を表す in、on、at の使い分け",
+      body:"at は具体的な時刻、on は曜日や日付、in は月・年・より長い期間によく使います。これらは便利な基本パターンですが、すべての表現に当てはまるわけではありません。",
+      example:"at 8:30（8時30分に）／on Monday（月曜日に）／in October（10月に）"
+    },
+    "topic-pronouns-01":{
+      title:"主格代名詞と目的格代名詞を選ぶ",
+      body:"主格代名詞は動作を行います（I、she、they）。目的格代名詞は動作を受けたり、前置詞の後に置かれたりします（me、her、them）。",
+      example:"彼女は私に電話しました。／私は彼らと話しました。"
+    },
+    "topic-articles-the-01":{
+      title:"the を使う場面を理解する",
+      body:"共有された文脈、前に述べた内容、または唯一の状況から、聞き手がどの人や物を指すか特定できる場合に the を使います。すべての名詞に機械的に付けないようにしましょう。",
+      example:"私は本を一冊買いました。その本は宇宙についての本です。"
+    },
+    "topic-quantity-many-much-01":{
+      title:"many と much を使い分ける",
+      body:"many は可算名詞の複数形と使い、much は不可算名詞と使います。日常的な肯定文では、much より a lot of のほうが自然な場合がよくあります。",
+      example:"椅子は何脚ありますか？／水はどれくらいありますか？／時間はたくさんあります。"
+    },
+    "topic-everyday-vocabulary-01":{
+      title:"日常で使う動詞を正確に選ぶ",
+      body:"get、take、make、give などの一般的な動詞には多くの用法があります。短い句の中で覚えると、文脈から意味を理解しやすくなります。",
+      example:"写真を撮る／計画を立てる／助言をする／準備をする"
+    },
+    "application-articles-01":{
+      title:"実際の文で冠詞を選ぶ",
+      questions:[
+        {q:"She gave us _____ useful suggestion. に入る語を選びましょう。",explanation:"useful は /j/ という子音の音で始まるため、a を使います。",options:["a","an","the"]},
+        {q:"It was _____ unusual experience. に入る語を選びましょう。",explanation:"unusual は母音の音で始まるため、an を使います。",options:["a","an","冠詞なし"]}
+      ]
+    },
+    "application-quantity-01":{
+      title:"適切な数量表現を選ぶ",
+      questions:[
+        {q:"We received _____ emails this morning than yesterday. に入る語を選びましょう。",explanation:"emails は可算名詞の複数形なので、標準的には fewer を使います。",options:["less","fewer","little"]},
+        {q:"There is _____ information in this short note. に入る語を選びましょう。",explanation:"information は不可算名詞なので、less を使います。",options:["fewer","many","less"]}
+      ]
+    },
+    "application-say-tell-01":{
+      title:"say と tell を使い分ける",
+      questions:[
+        {q:"Please _____ me what happened. に入る語を選びましょう。",explanation:"tell は通常、tell me、tell us、tell them のように聞き手を直接目的語に取ります。",options:["say","tell","speak"]},
+        {q:"What did she say _____ you? に入る語を選びましょう。",explanation:"say の後に聞き手を示す場合は、通常 to を使います。",options:["to","at","for"]}
+      ]
+    },
+    "application-collocations-01":{
+      title:"自然なコロケーションを選ぶ",
+      questions:[
+        {q:"We need to _____ a decision before Friday. に入る語を選びましょう。",explanation:"make a decision は標準的で自然なコロケーションです。",options:["do","make","take"]},
+        {q:"The town experienced _____ rain overnight. に入る語を選びましょう。",explanation:"大雨を表す自然な組み合わせは heavy rain です。",options:["strong","heavy","hard"]}
+      ]
+    },
+    "application-present-routine-02":{
+      title:"日課を現在形で表す",
+      questions:[
+        {q:"My parents _____ dinner at home most evenings. に入る形を選びましょう。",explanation:"parents は複数主語なので、動詞の原形 cook を使います。",options:["cook","cooks","are cook"]},
+        {q:"定期的な習慣を表す文はどれですか？",explanation:"usually は習慣を示すため、現在形が適切です。",options:["I am meeting her yesterday.","I usually walk to class.","I walked right now."]}
+      ]
+    },
+    "application-present-continuous-02":{
+      title:"現在進行中の動作を表す",
+      questions:[
+        {q:"Please be quiet. The baby _____. に入る形を選びましょう。",explanation:"動作が今起きているため、is＋動詞の -ing 形を使います。",options:["sleeps","is sleeping","sleep"]},
+        {q:"This month, I _____ with my cousin while my flat is repaired. に入る形を選びましょう。",explanation:"現在の一定期間に続く一時的な状況には、現在進行形を使えます。",options:["stay","am staying","stayed"]}
+      ]
+    },
+    "application-past-continuous-02":{
+      title:"過去に進行していた動作を表す",
+      questions:[
+        {q:"We _____ dinner when the lights went out. に入る形を選びましょう。",explanation:"別の出来事が起きたとき、すでに進行中だった動作を過去進行形で表します。",options:["were having","have","are having"]},
+        {q:"At nine last night, I _____ for my exam. に入る形を選びましょう。",explanation:"過去の特定の時刻を示しているため、was studying を使います。",options:["study","was studying","am studying"]}
+      ]
+    },
+    "application-prepositions-time-01":{
+      title:"時間を表す前置詞を選ぶ",
+      questions:[
+        {q:"The appointment is _____ Friday morning. に入る語を選びましょう。",explanation:"曜日とその具体的な時間帯には on を使います。",options:["in","on","at"]},
+        {q:"The shop closes _____ 9:00 p.m. に入る語を選びましょう。",explanation:"具体的な時刻の前には at を使います。",options:["in","on","at"]}
+      ]
+    },
+    "application-pronouns-01":{
+      title:"主格代名詞と目的格代名詞を選ぶ",
+      questions:[
+        {q:"_____ invited my brother and me to the event. に入る語を選びましょう。",explanation:"この代名詞は動作を行う主語なので、they を使います。",options:["They","Them","Their"]},
+        {q:"The teacher spoke to _____ after class. に入る語を選びましょう。",explanation:"前置詞 to の目的語には、目的格代名詞 us を使います。",options:["we","our","us"]}
+      ]
+    },
+    "application-articles-the-02":{
+      title:"共有された文脈に合わせて冠詞を選ぶ",
+      questions:[
+        {q:"I saw a dog outside. _____ dog was wearing a red collar. に入る語を選びましょう。",explanation:"二度目に同じ犬について述べているため、the を使います。",options:["A","An","The"]},
+        {q:"Could you open _____ window next to you? に入る語を選びましょう。",explanation:"その場の状況からどの窓か特定できるため、the を使います。",options:["a","the","an"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
