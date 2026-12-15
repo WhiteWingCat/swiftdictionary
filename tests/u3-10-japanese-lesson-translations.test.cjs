@@ -715,7 +715,7 @@ test("Japanese English permanent Lesson coverage is counted against all 72 repos
   const missing=[...sourceIds].filter(id=>!translated[id]);
   assert.equal(sourceIds.size,72,"English source inventory includes all 72 permanent Lessons");
   assert.equal(covered.length,72,"Japanese translation covers all 72 English permanent Lessons");
-  assert.equal(missing.length,30,"30 English Lessons remain explicitly identified for translation");
+  assert.equal(missing.length,0,"no English permanent Lessons remain untranslated");
 });
 
 
