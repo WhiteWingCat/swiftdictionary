@@ -353,3 +353,10 @@ No schema or data writes were made. The additive migration sequence must install
 - Added source-linked tests preserving source example counts. Syntax and targeted in-memory checks passed for all ten new records.
 - Latest exact-head U3.10 Actions run **49449305673** is queued on application commit `e969e0b69f3b13024c7bd1665317a1bb30c8261c`. The previous full pass remains 135/135 on the 70/93 checkpoint; do not claim CI success for 80/93 until this run completes.
 - No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Nineteenth implementation checkpoint — 80/93 Chinese Discovery regression passed (2026-12-15)
+
+- Exact-head U3.10 Actions run **49449305673** passed **136/136 tests** (0 failed, 0 skipped) on application commit `e969e0b69f3b13024c7bd1665317a1bb30c8261c`.
+- This pass includes the 80/93 Chinese Daily Discovery Japanese tranche and its source-linked example-count regression. The Japanese content validator's test fixture also passed.
+- No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
