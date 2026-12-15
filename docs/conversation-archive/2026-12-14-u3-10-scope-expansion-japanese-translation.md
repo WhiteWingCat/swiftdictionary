@@ -696,3 +696,16 @@ No schema or data writes were made. The additive migration sequence must install
 - PR #58 remains open and draft. Its description now records 72 Quiz overlays, 180 EducationTile overlays, the 10 English Dictionary refinements, and the remaining content thresholds.
 - No Production/Staging database writes or migrations, Japanese target activation, staging preview, merge or deployment occurred. Human linguistic review remains post-release follow-up, not a development blocker.
 
+
+## Fifty-second implementation checkpoint — EducationTile batch 06 and corrected Dictionary coverage (2026-12-15)
+
+- Added the sixth private Japanese EducationTile content batch: **36 new source-backed overlays**, bringing the cross-batch total to **216 unique overlays** (72 per existing course). Each course now has 18 translations per Q/T/L/B type, six at each difficulty. This is **60% of the 30-per-type readiness threshold**; further content is required before Japanese EducationTile is ready.
+- Updated the cross-batch identity regression to cover all six EducationTile migrations and assert 216 unique question IDs, 72 per course.
+- Quiz remains at **72 unique overlays** (English 27, Chinese 27, Malay 18), still below its availability thresholds.
+- A runtime-accurate Dictionary coverage regression exposed that the English unique coverage is **128/810**, not 150. The test had been updated to an unsupported 150 expectation. The corrected count is 128 translated and 682 missing; Chinese remains **121/206** (85 missing), and Malay **103/103**.
+- Audited the English Dictionary translation tranches against the prior overlay: tranche 02's ten headwords were all already represented, so they are translation refinements only. Tranche 07 contains 20 records, of which 17 were already covered and only three add unique coverage: **colleague, comfort and communicate**. Unique overrides are not double-counted.
+- Completed the missing Japanese breakdown and related-word fields for all ten tranche 02 refinements after the added regression initially caught the incomplete adapt record. The corrected coverage and tranche tests now pass.
+- Exact-head U3.10 language-foundation regression run **49473765552** passed **258/258 tests, 0 failed, 0 skipped** on feature branch head 61426682117825915b69cdeaae03f1366fe779ec.
+- PR #58 remains open and draft; its description now uses the corrected Dictionary coverage and reports 216 EducationTile and 72 Quiz overlays.
+- No Production/Staging database writes or migrations, Japanese target activation, staging preview, merge or deployment occurred. Human linguistic review remains post-release follow-up, not a development blocker.
+
