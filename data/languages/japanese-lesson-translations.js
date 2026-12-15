@@ -1040,3 +1040,139 @@
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
 })();
+
+
+/* Malaysian Standard Malay expansion batch 02 — nine permanent Lessons. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const ms={...(current.ms||{})};
+  Object.assign(ms,{
+    "ms-b-daily-routine":{
+      topic:"毎日の生活習慣",
+      title:"毎日の生活習慣について話す",
+      summary:"動詞と時間表現を使って、日常の活動を順序立てて説明します。",
+      explanation:["bangun（起きる）、bersarapan（朝食を取る）、bekerja（働く）、berehat（休む）などの動詞は活動を表します。「朝に」「その後」「夜に」などの時間表現を使うと、説明を順序立てられます。","マレー語の動詞は人称や数によって形が変わりません。動作をする人は代名詞や文脈で示します。"],
+      points:["活動を時間の順序に沿って並べましょう。","それぞれの活動に合った動詞を選びましょう。"],
+      examples:["私は六時に起きて朝食を取り、その後職場へ行きます。（Saya bangun pada pukul enam, bersarapan, kemudian pergi ke tempat kerja.）"],
+      mistakes:["「私」と「彼ら」を区別するためだけに、動詞へ語尾を付け加えないでください。"],
+      practices:[
+        {q:"適切な動詞を選んでください：Saya ___ pada pukul enam pagi.",options:["起きる（bangun）","昨夜（semalam）","なぜなら（kerana）","美しい（cantik）"],answer:0},
+        {q:"ある活動の後に起こることを示す語はどれですか？",options:["その後（kemudian）","しかし（tetapi）","〜だけれども（walaupun）","とても（sangat）"],answer:0},
+        {q:"時間の順序に沿っている文はどれですか？",options:["私はシャワーを浴び、その後朝食を取ります。","その後、私はなぜならシャワーを浴びる。","朝食・シャワー・私・その後。","私はその後とても朝食シャワー。"],answer:0}
+      ]
+    },
+    "ms-b-time-and-days":{
+      topic:"時間と曜日",
+      title:"時刻と曜日を伝える",
+      summary:"簡単な文で時刻、曜日、時間を表す前置詞の使い方を学びます。",
+      explanation:["時計の時刻の前には「pukul」を使います。たとえば「pukul lapan」は八時です。Isnin（月曜日）やJumaat（金曜日）などの曜日名は、先頭を大文字で書きます。","「pada hari Isnin」は曜日を示し、「pada pukul lapan」は特定の時刻を示します。"],
+      points:["時計の時刻を言うときは「pukul」を使います。","曜日・日付・時刻を区別しましょう。"],
+      examples:["授業は火曜日の午前九時に始まります。（Kelas bermula pada pukul sembilan pagi, hari Selasa.）"],
+      mistakes:["曜日名の前に「pukul」を使わず、「pada hari」を使いましょう。"],
+      practices:[
+        {q:"七時ちょうどを表す正しい語句はどれですか？",options:["pukul tujuh（七時）","hari tujuh（七日目）","tujuh hari（七日間）","pada Isnin（月曜日に）"],answer:0},
+        {q:"水曜日の次の曜日はどれですか？",options:["Khamis（木曜日）","Selasa（火曜日）","Ahad（日曜日）","Isnin（月曜日）"],answer:0},
+        {q:"時間の前置詞を正しく使っている文はどれですか？",options:["会議は十時に始まります。","会議はpukul hari Selasaに始まります。","会議はdi pukul sepuluhに始まります。","会議はkepada hari Selasaに始まります。"],answer:0}
+      ]
+    },
+    "ms-b-food-and-ordering":{
+      topic:"食べ物と注文",
+      title:"丁寧に食べ物を注文する",
+      summary:"食べ物や飲み物を注文するときに、簡単で丁寧な依頼文を使います。",
+      explanation:["「Saya mahu …」は希望を伝える表現です。接客の場面では「Saya ingin …」や「Boleh saya pesan …?」のほうが丁寧に聞こえます。","「tanpa」は、材料を入れないでほしいと伝えるときに使います。たとえば「tanpa gula」は砂糖抜きです。"],
+      points:["丁寧な表現で依頼を始めましょう。","希望や変更点を明確に伝えましょう。"],
+      examples:["砂糖抜きのアイスティーを注文してもよろしいですか？（Boleh saya pesan teh ais tanpa gula, tolong?）"],
+      mistakes:["「tanpa」の後には、入れないでほしい物を続けましょう。"],
+      practices:[
+        {q:"丁寧に注文するとき、最も適切な表現はどれですか？",options:["Boleh saya pesan …?（…を注文してもよいですか？）","今すぐよこせ！","あっちへ行け！","分かりません。"],answer:0},
+        {q:"「tanpa gula」の意味はどれですか？",options:["砂糖なし","砂糖を追加","黒砂糖","砂糖水"],answer:0},
+        {q:"注文内容が明確な文はどれですか？",options:["唐辛子抜きのナシゴレンをお願いします。","私はtanpa ingin nasi。","Nasi kepada saya kerana。","Cili pukul minum。"],answer:0}
+      ]
+    },
+    "ms-i-aspek-perbuatan":{
+      topic:"動作のアスペクト",
+      title:"進行中の動作と完了した動作を表す",
+      summary:"時間や文脈に応じてsedang、telah、akanの使い分けを学びます。",
+      explanation:["「Sedang」は、話題となっている時点で進行中の動作を示します。例：「Mereka sedang berbincang」（彼らは話し合っている）。","「Telah」はすでに起きた動作を示し、「akan」は未来に起きる動作を示します。"],
+      points:["意図する時間に合わせてアスペクト標識を選びましょう。","アスペクト標識の後の動詞は適切な形で使いましょう。"],
+      examples:["チームは練習中で、日程をすでに準備し、明日試合に出場します。（Pasukan itu sedang berlatih, telah menyiapkan jadual dan akan bertanding esok.）"],
+      mistakes:["文の意味が矛盾する場合、「telah」を「esok」のような未来の時間表現と組み合わせないでください。"],
+      practices:[
+        {q:"適切な標識を選んでください：Mereka ___ menunggu bas sekarang.",options:["sedang（現在進行中）","telah（すでに）","akan（これから）","pernah（かつて）"],answer:0},
+        {q:"すでに完了した動作に適した標識はどれですか？",options:["telah（すでに）","sedang（現在進行中）","akan（これから）","masih（まだ）"],answer:0},
+        {q:"未来を表す文はどれですか？",options:["私たちは明日出発します。","私たちは昨日出発しました。","私たちは今出発しているところです。","私たちは先ほど到着しました。"],answer:0}
+      ]
+    },
+    "ms-i-kata-sendi":{
+      topic:"前置詞",
+      title:"適切な前置詞を選ぶ",
+      summary:"場所・方向・受け手の関係に応じてdi、ke、dari、kepadaを使います。",
+      explanation:["「Di」は場所、「ke」は方向や目的地、「dari」は出発地点や起点を示します。","「Kepada」は受け手、特に何かを受け取る人や組織を示します。例：「surat kepada pengurus」（管理者宛ての手紙）。"],
+      points:["場所と移動の方向を区別しましょう。","受け手を示すときは「kepada」を使いましょう。"],
+      examples:["彼らは事務所からホールへ移動し、書類を監督者に渡します。（Mereka bergerak dari pejabat ke dewan dan menyerahkan dokumen kepada penyelia.）"],
+      mistakes:["標準的な用法では、場所を示す前置詞「di」は名詞と分けて書きます。一方、受動態の接頭辞「di-」は動詞に続けて書きます。"],
+      practices:[
+        {q:"正しい前置詞を選んでください：Buku itu terletak ___ atas meja.",options:["di（〜に）","ke（〜へ）","dari（〜から）","kepada（〜宛てに）"],answer:0},
+        {q:"目的地を示す前置詞はどれですか？",options:["ke（〜へ）","di（〜に）","dari（〜から）","oleh（〜によって）"],answer:0},
+        {q:"「kepada」を正しく使っている文はどれですか？",options:["私は講師にメールを送ります。","私はkepada rumahに住んでいます。","私たちはkepada tamanへ歩きます。","その本はkepada mejaにあります。"],answer:0}
+      ]
+    },
+    "ms-i-kata-hubung":{
+      topic:"接続詞",
+      title:"接続詞で考えをつなぐ",
+      summary:"dan、tetapi、kerana、walaupunを使って考え同士の関係を示します。",
+      explanation:["「Dan」は同等の要素を結び、「tetapi」は対比を示し、「kerana」は理由を導きます。","「Walaupun」は、述べられた結果と対照的な状況を導きます。二つの節の意味関係を明確にしましょう。"],
+      points:["文の響きだけでなく、意味の関係に基づいて接続詞を選びましょう。"],
+      examples:["大雨にもかかわらず、会議が重要だったため、Ainaは出席しました。（Aina tetap hadir walaupun hujan lebat kerana mesyuarat itu penting.）"],
+      mistakes:["理由を示すときに「tetapi」を使わないでください。原因と結果には「kerana」を使います。"],
+      practices:[
+        {q:"対比を示す接続詞を選んでください：Dia rajin, ___ adiknya kurang tekun.",options:["tetapi（しかし）","kerana（なぜなら）","dan（そして）","supaya（〜するために）"],answer:0},
+        {q:"理由を導く接続詞はどれですか？",options:["kerana（なぜなら）","tetapi（しかし）","atau（または）","lalu（それから）"],answer:0},
+        {q:"「walaupun」を正しく使っている文はどれですか？",options:["疲れていたにもかかわらず、彼は仕事を続けました。","Walaupun kerana dia tidur。","Dia walaupun buku dan meja。","Walaupun ke sekolah kepada。"],answer:0}
+      ]
+    },
+    "ms-a-ayat-pasif":{
+      topic:"能動態と受動態",
+      title:"能動文を受動文に変える",
+      summary:"文の焦点を見極め、意味を変えずに文法的な受動文を作ります。",
+      explanation:["能動の他動詞文では、通常、動作主が動詞の前、目的語が動詞の後に置かれます。三人称の受動文では目的語を主語にし、di-で始まる動詞と適切な動作主句を続けます。","一部の一人称・二人称代名詞を使う受動構文では、動詞にdi-を付けず、代名詞を動詞の直前に置きます。例：「Buku itu saya baca」（その本は私が読みます）。"],
+      points:["文の形を変える前に、目的語と動作主を特定しましょう。","すべての代名詞に同じ受動構文を当てはめないでください。"],
+      examples:["能動：技術者がそのコンピューターを修理します。受動：そのコンピューターは技術者によって修理されます。","受動：その報告書は私が昨日仕上げました。"],
+      mistakes:["「Komputer itu oleh juruteknik membaiki」と書かないでください。この語順は意図する標準的な受動文になりません。"],
+      practices:[
+        {q:"「Mira menutup pintu itu」の正しい三人称受動文はどれですか？",options:["そのドアはMiraによって閉められます。","Pintu itu Mira menutup oleh。","Ditutup Mira pintu oleh itu。","Mira oleh pintu itu ditutup。"],answer:0},
+        {q:"一人称代名詞を使う適切な受動構文はどれですか？",options:["その仕事は私が仕上げました。","Kerja itu disiapkan saya oleh。","Saya oleh kerja itu siapkan。","Kerja itu menyiapkan saya。"],answer:0},
+        {q:"「Surat itu ditulis oleh Hana」という受動文の焦点は何ですか？",options:["その手紙（Surat itu）","Hanaだけ","oleh（〜によって）","ditulis（書かれた）だけ"],answer:0}
+      ]
+    },
+    "ms-a-kohesi-wacana":{
+      topic:"談話の結束性",
+      title:"まとまりのある段落を作る",
+      summary:"談話標識、指示表現、適度な反復を使って文同士をつなぎます。",
+      explanation:["まとまりのある段落には、明確な中心的な考えと、それに関連する支持文があります。selain itu、namun、oleh ituなどの標識は考え同士の関係を示します。","ini、tersebut、beliauなどの指示表現には明確な先行詞が必要です。そうすることで読者は何や誰を指しているのか理解できます。"],
+      points:["各文が中心的な考えに貢献していることを確認しましょう。","論理関係に応じて談話標識を使いましょう。"],
+      examples:["公共交通は自家用車の台数を減らします。さらに、効率的なサービスは利用者の時間を節約できます。そのため、交通網の改善に注意を向けるべきです。"],
+      mistakes:["文同士の関係を理解せずに、すべての文を談話標識で始めないでください。"],
+      practices:[
+        {q:"考えを追加するときに適切な談話標識はどれですか？",options:["Selain itu（さらに）","Walaupun（〜だけれども）","Sebaliknya（反対に）","Akhirnya（最後に）"],answer:0},
+        {q:"指示表現の先行詞を明確にする必要があるのはなぜですか？",options:["読者が指されている対象を特定できるようにするため","すべての文を同じ長さにするため","句読点を削除するため","段落から中心的な考えをなくすため"],answer:0},
+        {q:"前述の理由に基づく結論を示す標識はどれですか？",options:["Oleh itu（したがって）","Misalnya（例えば）","Namun（しかし）","Sementara itu（その一方で）"],answer:0}
+      ]
+    },
+    "ms-a-hujah-beras as":{
+      topic:"根拠に基づく議論",
+      title:"論点と証拠を組み立てる",
+      summary:"明確な立場を示し、理由で支え、事実と意見を区別します。",
+      explanation:["説得力のある議論は、立場を示し、関連する理由を挙げ、検証可能な証拠を含みます。例やデータは主張を直接支える必要があります。","事実は信頼できる情報源で確認できますが、意見は個人の評価や信念を表します。両者を明確に区別しましょう。"],
+      points:["証拠が主張を裏付けていることを確認しましょう。","データや他者の見解を引用するときは、情報源を示しましょう。"],
+      examples:["立場：都市の緑地は保護すべきです。理由：緑地はレクリエーションの場を提供します。証拠：自治体の報告書によると、地域の公園は住民に継続的に利用されています。"],
+      mistakes:["一つの例だけで一般的な主張が証明されたと考えないでください。"],
+      practices:[
+        {q:"主張を支えるのに最も適した要素はどれですか？",options:["関連性があり検証可能な証拠","理由のない主張の繰り返し","読者への攻撃","無関係な情報"],answer:0},
+        {q:"検証可能な事実に当たる文はどれですか？",options:["その報告書は2024年に発行されました。","その報告書は最も興味深いです。","誰もが必ず気に入るでしょう。","その意見は明らかに最高です。"],answer:0},
+        {q:"一つの孤立した例だけに基づく議論の弱点は何ですか？",options:["その証拠は一般的な状況を十分に代表しない可能性がある。","その議論は必ず正しい。","例は決して役に立たない。","主張に証拠は必要ない。"],answer:0}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
+})();
