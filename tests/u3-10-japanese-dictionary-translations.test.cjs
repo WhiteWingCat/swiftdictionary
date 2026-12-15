@@ -49,3 +49,28 @@ test("Japanese Dictionary assets are routed lazily for all three source courses"
   }
   assert.match(loader,/applyJapanese\(entries, code\)/);
 });
+
+
+test("Japanese Dictionary content tranche adds sense-complete records for all three courses",()=>{
+  const window=loadDictionaryOverlay();
+  const cases=[
+    ["en",["ability","abiotic","ablation","abrogate","abscission"]],
+    ["zh",["三","上","不","两","中"]],
+    ["ms",["air","ajar","anak"]]
+  ];
+  for(const [code,words] of cases){
+    const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+    for(const word of words){
+      const entry=entries.find(item=>item.word===word);
+      assert.ok(entry,code+":"+word+" exists in the source dictionary");
+      assert.ok(entry.headwordTranslations?.ja,code+":"+word+" has a Japanese headword");
+      const senses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+      for(const sense of senses){
+        assert.ok(sense.definitionJa||sense.translations?.ja,code+":"+word+" sense has Japanese definition");
+        assert.ok(sense.examplesJa?.length,code+":"+word+" sense has Japanese example");
+      }
+    }
+    assert.ok(coverage.translatedEntries>=words.length,code+" coverage count includes every declared record");
+  }
+});
