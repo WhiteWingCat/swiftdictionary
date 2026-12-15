@@ -1326,12 +1326,12 @@ Lessons and Quiz use one text anchor and size. */
       const box = document.createElement("div"); box.className = "visual-lesson";
       const glyph = document.createElement("div"); glyph.className = "visual-glyph"; glyph.textContent = item.word; box.appendChild(glyph);
       const content = document.createElement("div");
-      const title = document.createElement("strong"); title.textContent = "Character structure"; content.appendChild(title);
+      const title = document.createElement("strong"); title.textContent = translationLanguage === "ja" ? "漢字の構成" : "Character structure"; content.appendChild(title);
       const explanation = document.createElement("p"); explanation.className = "tip";
-      explanation.textContent = item.breakdown || "Learn this character as a whole; no component explanation is available yet.";
+      explanation.textContent = translationLanguage === "ja" ? (item.breakdownJa || item.breakdown || "この漢字は全体として覚えましょう。構成要素の説明はまだありません。") : (item.breakdown || "Learn this character as a whole; no component explanation is available yet.");
       content.appendChild(explanation);
       const note = document.createElement("p"); note.className = "stroke-status";
-      note.textContent = "Component hints describe visible structure and common learning associations; they are not necessarily a complete historical etymology.";
+      note.textContent = translationLanguage === "ja" ? "部品のヒントは、見た目の構成や一般的な学習上の関連を示すもので、必ずしも完全な歴史的語源を表すものではありません。" : "Component hints describe visible structure and common learning associations; they are not necessarily a complete historical etymology.";
       content.appendChild(note);
       const parts = document.createElement("div"); parts.className = "visual-parts";
       const componentParts = {
@@ -1472,7 +1472,7 @@ Lessons and Quiz use one text anchor and size. */
       wordTranslation.textContent = translatedHeadword;
       wordTranslation.hidden = !translatedHeadword;
       document.getElementById("modalPart").textContent = translationLanguage === "ja" ? (item.partJa || item.part) : item.part;
-      document.getElementById("modalPhonetic").textContent = isChineseCourse() ? `Pinyin: ${item.phonetic}` : item.phonetic;
+      document.getElementById("modalPhonetic").textContent = isChineseCourse() ? ((translationLanguage === "ja" ? "ピンイン" : "Pinyin") + ": " + item.phonetic) : item.phonetic;
       document.getElementById("modalPhonetic").style.display = item.phonetic ? "block" : "none";
       const definitionEl = document.getElementById("modalDefinition");
       definitionEl.replaceChildren();
@@ -1567,25 +1567,40 @@ Lessons and Quiz use one text anchor and size. */
       });
       const structureSection = document.getElementById("structureSection"), relatedSection = document.getElementById("relatedSection"), tenseSection = document.getElementById("tenseSection");
       const relatedEl = document.getElementById("modalRelated"); relatedEl.innerHTML = "";
+      const japaneseDetailHeadings=[
+        ["#structureSection h3","筆順と漢字の構成","Stroke order & character structure"],
+        ["#relatedSection h3","関連語","Related Words"],
+        ["#pinyinFamilySection h3","同じピンインの漢字","Pinyin Family"],
+        ["#tenseSection h3","語形","Word Forms"],
+        ["#englishWordFamilySection h3","語族","Word Family"],
+        ["#malayWordFamilySection h3","語族","Word Family"]
+      ];
+      japaneseDetailHeadings.forEach(([selector,japanese,english])=>{
+        const heading=document.querySelector(selector);
+        if(heading)heading.textContent=translationLanguage==="ja"?japanese:english;
+      });
       if (isChineseCourse()) {
         structureSection.hidden = false; relatedSection.hidden = false; tenseSection.hidden = true;
         renderStructureVisual(item);
         renderStrokeOrder(item.word);
-        const relText = item.related || "";
+        const relText = translationLanguage === "ja" ? (item.relatedJa || item.related || "") : (item.related || "");
         relText.split(/[；;]/).map(part=>part.trim()).filter(Boolean).forEach(part => {
-          const match=part.match(/^([㐀-鿿]+)\s+(.+)$/u);
-          const word=match?match[1]:part;
-          const suppliedPinyin=match?match[2].trim():"";
-          const line=renderChineseLine(word, suppliedPinyin); line.style.padding="5px 0"; relatedEl.appendChild(line);
+          if(translationLanguage==="ja"){
+            const line=document.createElement("div");line.textContent=part;line.style.padding="5px 0";relatedEl.appendChild(line);
+          }else{
+            const match=part.match(/^([㐀-鿿]+)\s+(.+)$/u);
+            const word=match?match[1]:part;
+            const suppliedPinyin=match?match[2].trim():"";
+            const line=renderChineseLine(word,suppliedPinyin);line.style.padding="5px 0";relatedEl.appendChild(line);
+          }
         });
-        if (!relatedEl.childNodes.length) relatedEl.textContent="No related words listed yet.";
-      } else {
+        if (!relatedEl.childNodes.length) relatedEl.textContent=translationLanguage==="ja"?"関連語はまだ登録されていません。":"No related words listed yet.";      } else {
         structureSection.hidden = true; relatedSection.hidden = true;
         const forms = getDictionaryWordForms(item);
         tenseSection.hidden = !forms;
         if (forms) {
           const tenseHeading=document.querySelector("#tenseSection h3");
-          if(tenseHeading)tenseHeading.textContent=translationLanguage==="zh"?"Word Forms · 词形":translationLanguage==="ms"?"Word Forms · Bentuk Kata":"Word Forms";
+          if(tenseHeading)tenseHeading.textContent=translationLanguage==="ja"?"語形":translationLanguage==="zh"?"Word Forms · 词形":translationLanguage==="ms"?"Word Forms · Bentuk Kata":"Word Forms";
           const t=document.getElementById("modalTenses"); t.replaceChildren();
           forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);});
           let wordFormsNote=document.getElementById("modalWordFormsNote");
