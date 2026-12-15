@@ -37,16 +37,16 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       }
     }),
     zh:Object.freeze({
-      "三":{headword:"三（さん・みっつ）",senses:[{definition:"数の3を表す漢字。",examples:["三時に会いましょう。"]}]},
-      "上":{headword:"上（うえ・じょう）",senses:[{definition:"位置が高いこと、または基準となる場所より高い側を表す。",examples:["本は机の上にあります。"]}]},
-      "不":{headword:"不（ふ）・否定を表す接頭辞",senses:[{definition:"語の前に付いて、否定や反対の意味を表す。",examples:["不可能という言葉は、可能ではないことを表します。"]}]},
-      "两":{headword:"二（に・ふたつ）",senses:[{definition:"数量の2を表す。中国語では量詞の前などで使われるが、日本語では通常「二」を使う。",examples:["私は本を二冊買いました。"]}]},
-      "中":{headword:"中（なか・ちゅう）／命中する",senses:[
+      "三":{breakdown:"三本の横線から成る、数字を表す漢字です。",related:"第三；三月；三人",headword:"三（さん・みっつ）",senses:[{definition:"数の3を表す漢字。",examples:["三時に会いましょう。"]}]},
+      "上":{breakdown:"下と対になる漢字で、上方や前の段階を表します。",related:"上の方；午前；上司；上達",headword:"上（うえ・じょう）",senses:[{definition:"位置が高いこと、または基準となる場所より高い側を表す。",examples:["本は机の上にあります。"]}]},
+      "不":{breakdown:"否定を表す、単独で使われる基本的な漢字です。",related:"〜ではない；不要；不可能；不安",headword:"不（ふ）・否定を表す接頭辞",senses:[{definition:"語の前に付いて、否定や反対の意味を表す。",examples:["不可能という言葉は、可能ではないことを表します。"]}]},
+      "两":{breakdown:"数量の二を表し、中国語では量詞の前によく使われます。",related:"二人；二冊；二時；両方",headword:"二（に・ふたつ）",senses:[{definition:"数量の2を表す。中国語では量詞の前などで使われるが、日本語では通常「二」を使う。",examples:["私は本を二冊買いました。"]}]},
+      "中":{breakdown:"中央を縦線が通る形です。読み方と意味は語の中での使い方によって変わります。",related:"中国；中国語；中心；真ん中",headword:"中（なか・ちゅう）／命中する",senses:[
         {definition:"内部、中央、またはある範囲の中にあること。中国という国名の一部にも使われる。",examples:["彼は教室の真ん中に座っています。"]},
         {definition:"目標に当たること、または予想や条件に合うこと。",examples:["彼は答えを言い当てました。"]}
       ]},
       "一":{
-        headword:"一（いち・ひとつ）",
+        breakdown:"一本の横線で表される、基本的な数の漢字です。",related:"一つ；第一；一日；一人",headword:"一（いち・ひとつ）",
         senses:[{
           definition:"数の1を表す字。数量を数えるほか、量詞とともに名詞を表す際にも使われる。",
           examples:["私には質問が一つあります。"]
@@ -100,22 +100,22 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     actually:{headword:"実際には・本当は",senses:[{definition:"事実を強調したり、思い込みを訂正したりするときに使う副詞。",examples:["店は閉まっていると思いましたが、実際には開いています。","実は、報告書はもう完成しています。"]}]}
   };
   const zh={
-    "也":{headword:"〜も・また",senses:[{definition:"前に述べたことに、同じような事柄を付け加える助詞。",examples:["私も行きたいです。"]}]},
-    "买":{headword:"買う",senses:[{definition:"お金を払って商品やサービスを手に入れること。",examples:["コーヒーを一杯買いたいです。"]}]},
-    "了":{headword:"完了・変化を示す助詞／終える・理解する",senses:[
+    "也":{breakdown:"副詞として、動詞や形容詞の前に置かれ、同じ内容を付け加えます。",related:"私も；彼も；同じく；また",headword:"〜も・また",senses:[{definition:"前に述べたことに、同じような事柄を付け加える助詞。",examples:["私も行きたいです。"]}]},
+    "买":{breakdown:"お金を払って何かを手に入れることを表す動詞です。",related:"買い物；切符を買う；商品を買う",headword:"買う",senses:[{definition:"お金を払って商品やサービスを手に入れること。",examples:["コーヒーを一杯買いたいです。"]}]},
+    "了":{breakdown:"完了や変化を表す助詞と、「終える・理解する」を表す動詞の用法があります。",related:"完了；終了する；了解する；解決する",headword:"完了・変化を示す助詞／終える・理解する",senses:[
       {definition:"動作の完了や状況の変化を示す助詞。",examples:["私は食事をしました。"]},
       {definition:"終える、決着をつける、または理解するという意味を表す。",examples:["この問題はついに決着がつきました。"]}
     ]},
-    "二":{headword:"二・第二",senses:[{definition:"数の2、または順序を表す漢字。",examples:["私は二階に住んでいます。"]}]},
-    "人":{headword:"人・人々",senses:[{definition:"人間、または複数の人々を表す。",examples:["ここにはたくさんの人がいます。"]}]},
-    "从":{headword:"〜から・従う",senses:[{definition:"出発点や起点を示す。また、誰かに従うという意味にもなる。",examples:["私はマレーシアから来ました。"]}]},
-    "他":{headword:"彼",senses:[{definition:"男性または文脈上の人物を指す三人称代名詞。",examples:["彼は近くに住んでいます。"]}]},
-    "会":{headword:"できる・知っている／会合・会計",senses:[
+    "二":{breakdown:"数字の二、または順序の二番目を表す漢字です。",related:"第二；二階；二月；二人",headword:"二・第二",senses:[{definition:"数の2、または順序を表す漢字。",examples:["私は二階に住んでいます。"]}]},
+    "人":{breakdown:"人間や人々を表す基本的な漢字です。",related:"人々；人間；個人；人口",headword:"人・人々",senses:[{definition:"人間、または複数の人々を表す。",examples:["ここにはたくさんの人がいます。"]}]},
+    "从":{breakdown:"起点や出発点を示し、文脈によっては従うことも表します。",related:"〜から；従う；従事する",headword:"〜から・従う",senses:[{definition:"出発点や起点を示す。また、誰かに従うという意味にもなる。",examples:["私はマレーシアから来ました。"]}]},
+    "他":{breakdown:"男性、または文脈上の人物を指す三人称代名詞です。",related:"彼；彼ら；彼の；她（彼女）",headword:"彼",senses:[{definition:"男性または文脈上の人物を指す三人称代名詞。",examples:["彼は近くに住んでいます。"]}]},
+    "会":{breakdown:"能力、会合、集まりなどを表し、会計の語では別の読み方をします。",related:"会話；会議；会計；できる",headword:"できる・知っている／会合・会計",senses:[
       {definition:"能力や習得した技能を表す。また、会議や集まりを意味する。",examples:["私は中国語を少し話せます。"]},
       {definition:"「会計」という語では、会計業務や簿記を表す。",examples:["彼女は大学で会計を学んでいます。"]}
     ]},
-    "住":{headword:"住む・滞在する",senses:[{definition:"ある場所を生活の拠点にする、または一時的にその場所にいること。",examples:["あなたはどこに住んでいますか？"]}]},
-    "你":{headword:"あなた",senses:[{definition:"話し相手を指す二人称代名詞。",examples:["今日はお元気ですか？"]}]}
+    "住":{breakdown:"人がある場所に住む、または一時的に滞在することを表します。",related:"住所；住む；滞在する；居住",headword:"住む・滞在する",senses:[{definition:"ある場所を生活の拠点にする、または一時的にその場所にいること。",examples:["あなたはどこに住んでいますか？"]}]},
+    "你":{breakdown:"会話の相手を指す二人称代名詞です。",related:"あなた；あなたたち；あなたの；私とあなた",headword:"あなた",senses:[{definition:"話し相手を指す二人称代名詞。",examples:["今日はお元気ですか？"]}]}
   };
   const ms={
     baik:{headword:"良い・親切な",senses:[
