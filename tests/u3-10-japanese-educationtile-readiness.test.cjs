@@ -19,7 +19,7 @@ test("EducationTile readiness counts existing source questions only when approve
 
 test("beginner, intermediate and advanced readiness all use the same Japanese overlay filter",()=>{
   assert.equal((migration.match(/q\.translation_language_code=v_bank_translation/g)||[]).length,4);
-  assert.equal((migration.match(/ja\.question_id=q\.question_id/g)||[]).length,3);
+  assert.equal((migration.match(/ja\.question_id=q\.question_id/g)||[]).length,4);
 });
 
 test("EducationTile readiness does not alter source questions or game allowance",()=>{
