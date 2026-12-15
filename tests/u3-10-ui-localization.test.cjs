@@ -130,7 +130,7 @@ test("Japanese localization catalog resolves every registered message and Englis
   const messageBlock=source.slice(messagesStart,copyStart);
   const copyBlock=source.slice(copyStart,copyEnd);
   const messageKeys=[...messageBlock.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match=>match[1]);
-  const copyKeys=[...copyBlock.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match=>match[1]);
+  const copyKeys=[...copyBlock.matchAll(/^\\s*,?\\s*"([^"]+)"\\s*:/gm)].map(match=>match[1]);
   assert.ok(new Set(messageKeys).size>=148,"Japanese keyed message catalogue has broad screen coverage");
   assert.ok(new Set(copyKeys).size>=343,"Japanese English-copy catalogue has broad dynamic-copy coverage");
   for(const key of new Set(messageKeys)){
