@@ -243,6 +243,9 @@ A read-only Production schema/RPC audit found that public.languages still contai
 
 **English Daily Learning advanced-tranche regression (2026-12-15):** Added dedicated assertions for the ten advanced English Topics and ten Applications in tranche 04, including Japanese prompts/explanations and preserved source answer choices/options. Exact-head GitHub Actions run `49443804386` passed **112/112 tests** (0 failed, 0 skipped) on application head `0d1e3829e773185081ade9af4845cc0ca3b4c65c`.
 
+
+**Daily Learning expansion and source-QA checkpoint (2026-12-15):** Exact-head U3.10 run `49444454365` passed **118/118 tests** (0 failed, 0 skipped) on `7737fad08d7004d217be815d109cc2cfd32bfe22`. The separate Daily Learning language-pool run `49444454448` was still queued at this checkpoint. English Daily Learning Japanese coverage now matches the complete static source inventory (**28/28 topics, 25/25 applications**); Chinese covers **6/6 topics, 7/7 applications**; Malay covers **40/60 topics and 40/60 applications**. Five Malay source answer-key mismatches were corrected after checking option semantics and order (advanced clothing, lunch, direction, rainy-day clothing, school tool), with regression assertions. Dictionary sample coverage remains 26 English / 21 Chinese / 19 Malay headwords; permanent Lesson sample coverage remains 6 English / 3 Chinese / 5 Malay IDs. Chinese and Malay Discovery pools (93 active entries each), the remaining Malay Daily Learning pool, complete Dictionary/Lesson coverage, Quiz bank translations and EducationTile bank translations/RPC work remain outstanding. No Production/Staging writes or migrations, Japanese activation, preview, merge or deployment occurred; Japanese remains hidden.
+
 **Confirmed owner direction:**
 - Everyday Japanese organized around JLPT N5–N1.
 - Japanese integration with English, Simplified Chinese and Malaysian Standard Malay in all relevant learning/translation directions.
