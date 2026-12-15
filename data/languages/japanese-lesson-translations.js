@@ -1448,3 +1448,139 @@
   });
   window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
 })();
+
+
+/* Malaysian Standard Malay expansion batch 05 — nine permanent Lessons. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const ms={...(current.ms||{})};
+  Object.assign(ms,{
+    "ms-b-home-and-household":{
+      topic:"家と日用品",
+      title:"住まいと家の中の物を説明する",
+      summary:"名詞・形容詞・前置詞を使って、部屋や日常の家用品を説明します。",
+      explanation:["ruang tamu（居間）、dapur（台所）、bilik tidur（寝室）、bilik mandi（浴室）などの名詞は家の空間を表します。meja（机）、kerusi（椅子）、almari（戸棚）、peti sejuk（冷蔵庫）などは機能や場所で説明できます。","場所には「di」を使います。例：「Buku itu di atas meja」（本は机の上にあります）。「Ada」は物の存在を表します。例：「Ada sebuah lampu di bilik tidur」（寝室にランプが一つあります）。"],
+      points:["部屋や物を正確な名詞で表しましょう。","「di」を使って物の位置を説明しましょう。"],
+      examples:["冷蔵庫は台所にあり、ソファは居間に置かれています。（Peti sejuk berada di dapur, manakala sofa diletakkan di ruang tamu.）"],
+      mistakes:["場所を示す前置詞「di」と、受動動詞の接頭辞「di-」を混同しないでください。機能によって綴りが異なります。"],
+      practices:[
+        {q:"家の中で通常食事を準備する場所はどこですか？",options:["dapur（台所）","bilik tidur（寝室）","ruang tamu（居間）","garaj（車庫）"],answer:0},
+        {q:"場所を正しく説明している文はどれですか？",options:["本は机の上にあります。","Buku itu atas kepada meja。","Buku itu meja di atas kepada。","Buku itu di meja atas kepada。"],answer:0},
+        {q:"「Ada sebuah lampu di bilik」で「ada」はどのような働きをしますか？",options:["存在を表す","禁止を表す","比較を表す","過去の時間を表す"],answer:0}
+      ]
+    },
+    "ms-b-school-and-learning":{
+      topic:"学校と学習",
+      title:"学習活動について話す",
+      summary:"学校の科目、学習教材、学校での活動に関する基本語彙を学びます。",
+      explanation:["学校の科目には言語、数学、科学、歴史などがあります。学習教材には教科書、練習帳、ノート、辞書などがあります。","membaca（読む）、menulis（書く）、mengulang kaji（復習する）、berbincang（話し合う）、menyiapkan（仕上げる）などの動詞で活動を説明します。「di dalam kelas」は活動が行われる場所を示します。"],
+      points:["科目名と学習教材の名称を区別しましょう。","活動を正確に表す動詞を選びましょう。"],
+      examples:["生徒たちは教室で教科書を読み、科学実験について話し合います。（Murid-murid membaca buku teks dan berbincang tentang eksperimen sains di dalam kelas.）"],
+      mistakes:["「buku latihan」（練習帳）などの教材名を、科目名のように使わないでください。両者の役割は異なります。"],
+      practices:[
+        {q:"学校の科目名はどれですか？",options:["sejarah（歴史）","kamus（辞書）","buku teks（教科書）","papan putih（ホワイトボード）"],answer:0},
+        {q:"授業を復習するという意味の動詞はどれですか？",options:["mengulang kaji（復習する）","memotong（切る）","menyiram（水をやる）","menjahit（縫う）"],answer:0},
+        {q:"学習について適切な文はどれですか？",options:["私たちは科学実験について話し合います。","私たちは科学実験を飲みます。","私たちは教科書を縫います。","私たちは科目に水をやります。"],answer:0}
+      ]
+    },
+    "ms-b-feelings-and-opinions":{
+      topic:"感情と簡単な意見",
+      title:"感情や意見を表現する",
+      summary:"基本的な表現を使って、感情・好み・意見を丁寧に伝えます。",
+      explanation:["gembira（うれしい）、sedih（悲しい）、risau（心配）、teruja（わくわくする）、kecewa（がっかりする）などの形容詞は感情を表します。「Saya berasa…」は人の感情を紹介する表現です。","意見を述べるときは「Pada pendapat saya…」（私の意見では）や「Saya fikir…」（私は〜と思います）を使います。「kerana」で簡単な理由を加えると、意見がより明確になります。"],
+      points:["感情と意見を区別しましょう。別々の文で表すこともできます。","「kerana」の後には関連する理由を続けましょう。"],
+      examples:["私はその大会に参加できるので、わくわくしています。私の意見では、この経験はとても有益です。（Saya berasa teruja kerana dapat menyertai pertandingan itu. Pada pendapat saya, pengalaman ini sangat berguna.）"],
+      mistakes:["個人的な意見を、証明済みの事実として扱わないでください。自分の見解を述べるときは「pada pendapat saya」などの表現を使いましょう。"],
+      practices:[
+        {q:"うれしい気持ちを表す語はどれですか？",options:["gembira（うれしい）","sempit（狭い）","licin（滑らかな）","pahit（苦い）"],answer:0},
+        {q:"意見を導入するのに適した表現はどれですか？",options:["Pada pendapat saya（私の意見では）","Di bawah meja（机の下に）","Pada pukul tujuh（七時に）","Dengan segera（すぐに）"],answer:0},
+        {q:"文の中で「kerana」はどのような働きをしますか？",options:["理由を導く","場所を示す","人の名前を示す","数量を表す"],answer:0}
+      ]
+    },
+    "ms-i-conditionals":{
+      topic:"条件文",
+      title:"条件と可能性を表す",
+      summary:"条件と、それに関連する結果や行動を結び付ける文を作ります。",
+      explanation:["「Jika」と「sekiranya」は条件を導きます。その後の節では、条件が満たされた場合に起こり得る結果を説明します。","節の順序を変えても意味関係は保てます。「Jika hujan turun, perlawanan ditangguhkan」または「Perlawanan ditangguhkan jika hujan turun」です。条件節が主節より前に来る場合は、コンマを使います。"],
+      points:["文の中の条件と結果を特定しましょう。","結果が条件と論理的につながっていることを確認しましょう。"],
+      examples:["すべての書類がそろっていれば、申請はより早く処理されます。（Sekiranya semua dokumen lengkap, permohonan itu akan diproses dengan lebih cepat.）"],
+      mistakes:["節同士に妥当な関係がないのに条件標識を使わないでください。結果は示された条件に関連している必要があります。"],
+      practices:[
+        {q:"条件を導く語はどれですか？",options:["sekiranya（もし〜なら）","walaupun（〜だけれども）","sementara（〜の間）","malah（さらに）"],answer:0},
+        {q:"条件文では、条件の後の節は何を表しますか？",options:["関連する結果や行動","色の名前","タイトルの繰り返し","文字の一覧"],answer:0},
+        {q:"文法的に正しい条件文はどれですか？",options:["バスが早く到着すれば、私たちは遅刻しません。","Jika bas awal kepada kami tidak。","Kami jika tidak bas tiba awal akan。","Bas tiba awal kerana jika。"],answer:0}
+      ]
+    },
+    "ms-i-quantifiers-and-classifiers":{
+      topic:"量詞と数量表現",
+      title:"量詞を正確に使う",
+      summary:"数える物の形や種類に合った量詞と数量語を選びます。",
+      explanation:["量詞は数字と名詞の間に置かれます。例：「dua orang murid」（二人の生徒）、「tiga ekor kucing」（三匹の猫）、「sehelai kertas」（紙一枚）。量詞は数える物の種類によって選びます。","beberapa（いくつか）、banyak（多くの）、sedikit（少しの）、sejumlah（一定量の）などの数量語は量を示します。文脈と後続する名詞に合わせて選びましょう。"],
+      points:["量詞は数字の後、名詞の前に置きます。","音だけで量詞を選ばず、物の種類を考えましょう。"],
+      examples:["学校はその活動のために、コンピューター二台、教師五人、紙を数枚用意しました。（Pihak sekolah menyediakan dua buah komputer, lima orang guru dan beberapa helai kertas untuk aktiviti itu.）"],
+      mistakes:["すべての名詞に同じ量詞を使わないでください。「orang」「ekor」「buah」「helai」にはそれぞれ異なる用法があります。"],
+      practices:[
+        {q:"人に一般的に使われる量詞はどれですか？",options:["orang（人）","ekor（匹）","helai（枚）","utas（本・条）"],answer:0},
+        {q:"正しい語句を選んでください。",options:["tiga ekor kucing（三匹の猫）","tiga helai kucing（三枚の猫）","tiga orang kucing（三人の猫）","tiga batang kucing（三本の猫）"],answer:0},
+        {q:"「beberapa」はどのような働きをしますか？",options:["特定されていない数量を表す","過去の時間を示す","場所の名前を示す","禁止を表す"],answer:0}
+      ]
+    },
+    "ms-i-cause-and-effect":{
+      topic:"原因と結果",
+      title:"原因と結果をつなぐ",
+      summary:"原因・影響・その後の行動を説明するために、適切な接続表現を使います。",
+      explanation:["「Oleh sebab」と「kerana」は原因を導きます。「Oleh itu」「akibatnya」「kesannya」は結果や影響を導くことができます。","因果関係は合理的な情報で裏付けましょう。同時に起きた二つの出来事が、必ず因果関係にあるとは限りません。"],
+      points:["原因には原因を示す標識、結果には結果を示す標識を使いましょう。","因果関係と、単なる偶然や関連性を区別しましょう。"],
+      examples:["水道の供給が中断したため、管理側は清掃作業を延期しました。そのため、新しい日程は後ほど通知されます。（Oleh sebab bekalan air terganggu, pihak pengurusan menangguhkan kerja pembersihan. Oleh itu, jadual baharu akan dimaklumkan kemudian.）"],
+      mistakes:["「akibatnya」を原因の導入に使わないでください。通常は影響や結果を導きます。"],
+      practices:[
+        {q:"原因を導く表現はどれですか？",options:["oleh sebab（〜が原因で）","oleh itu（したがって）","akibatnya（その結果）","kesannya（その影響）"],answer:0},
+        {q:"結果を導くのに適した表現はどれですか？",options:["oleh itu（したがって）","kerana（なぜなら）","disebabkan oleh（〜によって）","atas alasan（〜という理由で）"],answer:0},
+        {q:"因果関係を主張する前に確認すべきことは何ですか？",options:["その関係が合理的な情報で裏付けられていること","二つの出来事が同じ日に起きただけであること","証拠が不要であること","原因と結果の綴りが同じであること"],answer:0}
+      ]
+    },
+    "ms-a-data-and-statistical-language":{
+      topic:"データと統計の表現",
+      title:"データを解釈して報告する",
+      summary:"定量的な用語を正確に使い、利用可能なデータを超える結論を避けます。",
+      explanation:["meningkat（増加）、menurun（減少）、kekal（維持）、majoriti（多数）、minoriti（少数）、purata（平均）、peratusan（割合）などの用語はデータの傾向を説明します。正しく解釈できるよう、期間、集団、測定単位を示しましょう。","絶対数と割合、関連性と因果関係を区別します。標本が小さい場合や収集方法に制限がある場合は、その限界を示し、過度な一般化を避けましょう。"],
+      points:["単位、期間、比較する集団を含めましょう。","データが因果関係を証明していない場合は、慎重な表現を使いましょう。"],
+      examples:["200人の回答者を対象とした調査では、58%が公共交通を選びました。この結果は調査標本を示すものであり、必ずしも住民全体を代表するわけではありません。"],
+      mistakes:["同じ期間に二つの要因が変化したというだけで、一方が他方の変化を引き起こしたと述べないでください。"],
+      practices:[
+        {q:"数値を正確に解釈するために役立つ情報は何ですか？",options:["単位・期間・集団","タイトルの色だけ","著者名だけ","ページ数だけ"],answer:0},
+        {q:"関連性と因果関係の重要な違いは何ですか？",options:["関連性があっても、因果関係が証明されたとは限らない。","両者は常に同じである。","因果関係に証拠は不要である。","関連性は整数だけに関係する。"],answer:0},
+        {q:"研究の限界を示すべきなのはいつですか？",options:["標本や方法に制約があるとき","タイトルが長いときだけ","示す必要はない","結果が気に入らないときだけ"],answer:0}
+      ]
+    },
+    "ms-a-policy-and-formal-correspondence":{
+      topic:"政策文書と正式な書簡",
+      title:"明確な正式文書を書く",
+      summary:"正式な構成や表現を使い、決定・手順・申請・責任を正確に伝えます。",
+      explanation:["正式な文書では通常、最初に目的を示し、その後に簡潔な背景、行動の詳細、関連する日付を記します。読者が情報を探しやすい見出しや段落を使いましょう。","memohon（申請する）、mengesahkan（確認する）、meluluskan（承認する）、mengemukakan（提出する）、memaklumkan（通知する）など、責任を正確に示す動詞を選びます。義務的な指示と推奨・任意の事項を区別しましょう。"],
+      points:["責任を負う当事者と必要な行動を明記しましょう。","日付、参照番号、用語を一貫して使いましょう。"],
+      examples:["申請者は2027年6月30日までに、または同日中に補足書類を提出してください。お問い合わせは正式な窓口を通じて事務局へお寄せください。（Pemohon diminta mengemukakan dokumen sokongan sebelum atau pada 30 Jun 2027. Sebarang pertanyaan boleh dikemukakan kepada urus setia melalui saluran rasmi.）"],
+      mistakes:["具体的な期限を示せる場合、「できるだけ早く」のような曖昧な表現を使わないでください。"],
+      practices:[
+        {q:"正式な書簡を明確にする構成はどれですか？",options:["目的・背景・行動・日付","見出しのない無作為な情報","目的より先に結びを書く","詳細のない繰り返し"],answer:0},
+        {q:"書類を正式に提出する意味の動詞はどれですか？",options:["mengemukakan（提出する）","mengelakkan（避ける）","menghiburkan（楽しませる）","menghias（飾る）"],answer:0},
+        {q:"曖昧な表現より具体的な期限がよいのはなぜですか？",options:["読者が必要な行動の時期を正確に把握できるため","書簡が長くなるため","責任を示す必要がなくなるため","情報が秘密になるため"],answer:0}
+      ]
+    },
+    "ms-a-ethical-and-inclusive-language":{
+      topic:"倫理的で包摂的な言葉遣い",
+      title:"公平で敬意のある表現を選ぶ",
+      summary:"個人や集団に対する言葉の影響を考え、固定観念や侮辱を避けて情報を伝えます。",
+      explanation:["包摂的な言葉遣いは、個人の背景、能力、年齢、アイデンティティについての一般化を避けます。コミュニケーションの目的に本当に関係する特徴だけを述べましょう。","文章では、行動や考えへの批判と個人への攻撃を区別します。正確な用語、十分な文脈、検証可能な証拠を使いましょう。"],
+      points:["個人の尊厳ではなく、行動・決定・証拠に焦点を当てて批評しましょう。","あるラベルが本当に必要で正確かを確認しましょう。"],
+      examples:["その報告書は、特定の個人の背景を推測することなく、記録と利用者への影響に基づいて管理上の決定を評価しています。"],
+      mistakes:["侮辱的なラベルを使ったり、一人の行動に基づいて集団全体について結論を出したりしないでください。"],
+      practices:[
+        {q:"包摂的な言葉遣いの特徴は何ですか？",options:["固定観念や一般化を避ける","すべての人に同じラベルを付ける","異なる意見を持つ人を侮辱する","証拠のない仮定を広める"],answer:0},
+        {q:"倫理的な批判は何に向けるべきですか？",options:["行動・決定・考え","個人の尊厳","無関係な背景","集団全体のアイデンティティ"],answer:0},
+        {q:"集団にラベルを使う前に何をすべきですか？",options:["必要性・正確さ・文脈を確認する","最も厳しいラベルを使う","確認せず正しいとみなす","できるだけ何度も繰り返す"],answer:0}
+      ]
+    }
+  });
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({...current,ms:Object.freeze(ms)});
+})();
