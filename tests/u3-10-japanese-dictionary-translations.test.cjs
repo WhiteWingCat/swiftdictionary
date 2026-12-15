@@ -525,3 +525,32 @@ test("Japanese Dictionary adds another ten English and Chinese headwords",()=>{
     assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes the full tranche");
   }
 });
+
+
+test("Japanese Dictionary expansion tranche 02 covers ten more English and Chinese headwords",()=>{
+  const window=loadDictionaryOverlay();
+  const cases=[
+    ["en",["benthic","bewildered","bifurcation","bioaccumulation","bioavailability","biogeography","biomagnification","biomimicry","birefringence","apocryphal"]],
+    ["zh",["没","爱","猫","班","生","电","病","白","百","穿"]]
+  ];
+  for(const [code,words] of cases){
+    const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:window.SWIFT_CHINESE_BASE_DICTIONARY;
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+    for(const word of words){
+      const entry=entries.find(item=>item.word===word);
+      const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+      assert.ok(entry,code+":"+word+" exists in the source dictionary");
+      assert.ok(record?.headword,code+":"+word+" has a Japanese headword");
+      assert.ok(record?.breakdown&&record?.related,code+":"+word+" has localized detail fields");
+      const sourceSenses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+      assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves sense count");
+      sourceSenses.forEach((sense,index)=>{
+        assert.ok(record.senses[index].definition,code+":"+word+" sense "+index+" has a Japanese definition");
+        assert.equal(record.senses[index].examples.length,sense.examples.length,code+":"+word+" sense "+index+" preserves example count");
+        assert.ok(sense.definitionJa&&sense.examplesJa?.length,code+":"+word+" sense "+index+" is overlaid");
+        record.senses[index].examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+      });
+    }
+    assert.ok(coverage.translatedEntries>=words.length,code+" translation coverage includes the full tranche");
+  }
+});
