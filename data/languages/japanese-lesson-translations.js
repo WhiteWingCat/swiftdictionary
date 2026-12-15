@@ -275,3 +275,178 @@
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* Permanent Lessons tranche 03: additional English, Chinese and Malay lessons. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-greetings-polite-expressions":{
+      topic:"日常表現",
+      title:"あいさつと丁寧な表現を使う",
+      summary:"日常会話で自然なあいさつや礼儀正しい表現を選びましょう。",
+      explanation:"あいさつは、親しみやすく会話を始めるために使います。Good morning、Good afternoon、Good evening は、それぞれ異なる時間帯に使います。Thanks は感謝を表し、excuse me は相手の注意を丁寧に引いたり、質問を始めたりするときに使います。Take care は別れ際に相手の健康や安全を願う親しみのある表現です。これらは単語ごとに訳すよりも、社会的な意味を含む一つの表現として覚えると自然に使えます。",
+      points:[
+        "Good morning は朝、Good afternoon は午後、Good evening は夕方から夜のあいさつです。",
+        "Thanks は感謝を伝える一般的で親しみやすい表現です。",
+        "Excuse me は、丁寧に注意を引いたり、知らない人に質問したりするときに使います。",
+        "Take care は、相手の無事を願う親しみのある別れの表現です。",
+        "状況や相手との関係に合った表現を選びましょう。"
+      ],
+      examples:[
+        "皆さん、おはようございます。お元気ですか？",
+        "こんにちは。タンさんとお話しできますか？",
+        "こんばんは。イベントへようこそ。",
+        "待っていてくれてありがとう。",
+        "すみません、一番近いバス停はどこですか？",
+        "気をつけて。また来週会いましょう。"
+      ],
+      mistakes:[
+        "Good night は、初めて会ったときの通常のあいさつではなく、別れるときや寝る前によく使います。",
+        "Excuse me は丁寧に話しかける表現であり、ありがとうという意味ではありません。"
+      ],
+      practices:[
+        {q:"午前9時に先生に会いました。最も適切なあいさつはどれですか？",options:["Good evening","Good morning","Take care"],answer:1},
+        {q:"質問する前に、知らない人の注意を丁寧に引く表現はどれですか？",options:["Excuse me","Thanks","Good night"],answer:0},
+        {q:"誰かが本を運ぶのを手伝ってくれました。何と言えますか？",options:["Exit","Thanks","Good evening"],answer:1},
+        {q:"別れ際に相手の無事を願う親しみのある表現はどれですか？",options:["Good afternoon","Excuse me","Take care"],answer:2}
+      ]
+    },
+    "b-places-getting-around":{
+      topic:"日常表現",
+      title:"町の身近な場所を表す",
+      summary:"公共の場所や道案内で使う基本語彙を理解しましょう。",
+      explanation:"日常会話では、場所を尋ねたり簡単な道案内を理解したりすることがよくあります。station は電車やバスに乗る場所、market は食べ物や商品を売る場所、library は本を読んだり借りたり勉強したりする場所です。hospital では医療を受け、restaurant では食事をし、museum では展示物を見学できます。建物や通りを移動するとき、entrance は入る場所、exit は出る場所です。corner は道や端が交わる場所、bridge は障害物を越えるための橋、platform は乗客が電車に乗る場所を表します。",
+      points:[
+        "Station は電車やバスに乗る場所で、platform は乗客が電車に乗り降りする場所です。",
+        "Market は商品を売る場所、library は読書・貸し出し・学習をする場所です。",
+        "Hospital は医療を提供し、restaurant は調理された食事を提供します。",
+        "Museum では、来館者が学べる物や情報を展示します。",
+        "Entrance は入る場所、exit は出る場所です。",
+        "Ticket は乗車や入場を許可する券で、bridge は障害物を越えるための橋です。",
+        "Corner は道路や端が交わる場所を表します。"
+      ],
+      examples:[
+        "駅は市場の隣にあります。",
+        "図書館から本を借りました。",
+        "病院は橋の向こう側にあります。",
+        "博物館の近くにあるレストランで夕食を食べました。",
+        "正面入口でお待ちください。",
+        "一番近い出口は角を曲がったところにあります。",
+        "私たちの電車は二番線から出発します。切符を用意してください。"
+      ],
+      mistakes:[
+        "Entrance と exit を混同しないでください。entrance は入る場所、exit は出る場所です。",
+        "Platform は駅全体ではなく、乗客が電車に乗り降りする場所です。"
+      ],
+      practices:[
+        {q:"本を借りるにはどこへ行きますか？",options:["図書館","病院","レストラン"],answer:0},
+        {q:"医療を提供する場所はどこですか？",options:["博物館","病院","市場"],answer:1},
+        {q:"乗客が通常電車に乗る場所はどこですか？",options:["プラットホーム","博物館の入口","市場"],answer:0},
+        {q:"建物から外へ出る場所を表す語はどれですか？",options:["入口","角","出口"],answer:2}
+      ]
+    }
+  };
+  const zh={
+    "zh-b-pronouns-basic-sentences":{
+      topic:"代名詞と基本文型",
+      title:"代名詞と「是」を使う文",
+      summary:"よく使う人称代名詞を学び、主語＋是＋名詞の基本文を作ります。",
+      explanation:[
+        "中国語の基本的な平叙文では、通常、主語を先に置き、その後に述語を続けます。",
+        "我、你、他、她 は、それぞれ「私」「あなた」「彼」「彼女」を表します。",
+        "是 は主語と身分・分類を結びます。形容詞が述語になる文では、通常 是 は必要ありません。"
+      ],
+      points:[
+        "中国語の代名詞は、通常、性別によって発音が変わりません。",
+        "我们 は話し手を含む複数の「私たち」を表します。",
+        "这是…… は、近くにある人や物を紹介するときに使えます。"
+      ],
+      examples:["私は学生です。","彼女は私の先生です。","これは私の本です。"],
+      mistakes:[
+        "一般的な形容詞述語の前に機械的に 是 を加えないでください。たとえば「我很忙」は自然な表現です。",
+        "他 と 她 は同じ発音ですが、書くときは異なる漢字を使います。"
+      ],
+      breakdown:{
+        title:"文の構造：「我是学生」",
+        intro:"主語、是、身分を表す名詞がどのようにつながるかを確認しましょう。",
+        sentence:[{text:"我",role:"主語"},{text:"是",role:"動詞"},{text:"学生。",role:"身分"}],
+        parts:[{text:"我",label:"主語 · 話し手"},{text:"是",label:"動詞 · 身分や分類を結ぶ"},{text:"学生",label:"名詞 · 身分"}]
+      },
+      practices:[
+        {q:"「私」を表す代名詞はどれですか？",options:["我","你","他","她"],answer:0},
+        {q:"女性の「彼女」を書くとき、通常どの漢字を使いますか？",options:["她","他","我","们"],answer:0},
+        {q:"「私たち」を表す語はどれですか？",options:["我们","你们","他们","你"],answer:0},
+        {q:"「私は学生です」を表す文はどれですか？",options:["我是学生","我很学生","学生是我吗","我有学生"],answer:0},
+        {q:"「我是学生」のような文で、身分をつなぐ語はどれですか？",options:["是","在","有","去"],answer:0},
+        {q:"「これは私の本です」を表す文はどれですか？",options:["这是我的书","我书这是","这是书我","我的这是书"],answer:0}
+      ]
+    }
+  };
+  const ms={
+    "ms-b-personal-information":{
+      topic:"個人情報",
+      title:"自分について紹介する",
+      summary:"名前、居住地、使用言語を伝える簡単な文を作りましょう。",
+      explanation:[
+        "名前を紹介するときは「Nama saya …」または「Saya bernama …」を使います。",
+        "現在住んでいる場所は「Saya tinggal di …」、出身地は「Saya berasal dari …」で表します。"
+      ],
+      points:["明確な文の順序を保ち、最初に主語を置いてから主語について説明しましょう。"],
+      examples:["私の名前はアイナです。シャー・アラムに住んでいます。（Nama saya Aina. Saya tinggal di Shah Alam.）"],
+      mistakes:["現在住んでいる場所と、もともとの出身地を区別しましょう。"],
+      practices:[
+        {q:"名前を紹介する文を選びましょう。",options:["Nama saya Farid.（私の名前はファリドです。）","Saya makan nasi.（私はご飯を食べます。）","Hari ini hujan.（今日は雨です。）","Buku itu tebal.（その本は厚いです。）"],answer:0},
+        {q:"住んでいる場所を表すフレーズはどれですか？",options:["Saya suka（私は好きです）","Saya tinggal di（私は〜に住んでいます）","Saya berumur（私は〜歳です）","Saya mahu（私は〜が欲しいです）"],answer:1},
+        {q:"文を完成させましょう：Saya berasal ___ Johor.",options:["di（〜で）","dari（〜から）","ke（〜へ）","pada（〜に）"],answer:1}
+      ]
+    },
+    "ms-i-imbuhan-meN":{
+      topic:"動詞の接辞",
+      title:"meN- 接頭辞を使う",
+      summary:"meN- の働きと、語根によって形が変わる仕組みを理解しましょう。",
+      explanation:[
+        "meN- 接頭辞は、一般に能動態の動詞を作ります。表面上の形は語根の最初の音によって変わり、membaca、menulis、mengangkat などの形になります。",
+        "この変化は、文字を任意に削除してよいという意味ではありません。標準的な派生形を語根と一緒に覚えましょう。"
+      ],
+      points:[
+        "meN- は多くの能動態動詞を作ります。",
+        "meN- + baca → membaca のような形の変化に注目しましょう。"
+      ],
+      examples:["ファラは毎週その小説を読みます。（Farah membaca novel itu setiap minggu.）"],
+      mistakes:["「membacabuku」のように動詞と目的語を続けて書かないでください。動詞と目的語の間には空白が必要です。"],
+      practices:[
+        {q:"語根「baca」から作られる正しい派生形はどれですか？",options:["membaca","menbaca","mengbaca","mem-baca"],answer:0},
+        {q:"meN- 接頭辞は通常、何を作りますか？",options:["能動態の動詞","前置詞","数詞","感嘆詞"],answer:0},
+        {q:"派生形を正しく使っている文を選びましょう。",options:["Mereka membaca arahan itu.（彼らはその指示を読みます。）","Mereka menbaca arahan itu.","Mereka mengbaca arahan itu.","Mereka mem-baca arahan itu."],answer:0}
+      ]
+    },
+    "ms-i-penjodoh-bilangan":{
+      topic:"類別詞",
+      title:"適切な類別詞を選ぶ",
+      summary:"人、動物、物に合った類別詞を使いましょう。",
+      explanation:[
+        "類別詞は数詞と名詞の間に置きます。たとえば seorang murid、seekor kucing、sebatang pensel のように使います。",
+        "どの類別詞を選ぶかは、数える対象の種類や形によって決まります。"
+      ],
+      points:[
+        "seorang は人を数えるときに使います。",
+        "seekor は動物を数えるときに使います。",
+        "sebatang は適切な文脈で、細長い物を数えるときに使います。"
+      ],
+      examples:["二人の作業員が三本のパイプを運んでいます。（Dua orang pekerja membawa tiga batang paip.）"],
+      mistakes:["類別詞を機械的に選ばず、名詞の種類に合わせて選びましょう。"],
+      practices:[
+        {q:"適切な類別詞を選びましょう：___ ekor ayam.",options:["seekor","seorang","sebatang","sehelai"],answer:0},
+        {q:"人を数えるときによく使う類別詞はどれですか？",options:["orang","ekor","biji","utas"],answer:0},
+        {q:"正しい表現を選びましょう。",options:["sebatang pensel（鉛筆一本）","seekor pensel","seorang pensel","sehelai pensel"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en}),
+    zh:Object.freeze({...current.zh,...zh}),
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
