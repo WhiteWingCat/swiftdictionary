@@ -714,7 +714,7 @@ test("Japanese English permanent Lesson coverage is counted against all 72 repos
   const covered=[...sourceIds].filter(id=>translated[id]);
   const missing=[...sourceIds].filter(id=>!translated[id]);
   assert.equal(sourceIds.size,72,"English source inventory includes all 72 permanent Lessons");
-  assert.equal(covered.length,57,"Japanese coverage count includes base lessons and U3.6 batches 07–14");
+  assert.equal(covered.length,72,"Japanese translation covers all 72 English permanent Lessons");
   assert.equal(missing.length,30,"30 English Lessons remain explicitly identified for translation");
 });
 
@@ -895,5 +895,38 @@ test("Japanese English Lesson batch 14 covers eight U3.6 Intermediate and Advanc
       assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
       assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
     });
+  }
+});
+
+
+test("Japanese English Lesson batch 15 completes all remaining U3.6 permanent Lessons",()=>{
+  const window=loadLessonSources();
+  const sourceText=read("data/english-lessons-u3-6-tranche-05.js");
+  const rowsStart=sourceText.indexOf("const rows=");
+  const arrayStart=sourceText.indexOf("[",rowsStart);
+  const arrayEnd=sourceText.indexOf("];",arrayStart);
+  assert.ok(rowsStart>=0&&arrayStart>rowsStart&&arrayEnd>arrayStart,"English Lesson tranche 05 source catalogue is readable");
+  const source=JSON.parse(sourceText.slice(arrayStart,arrayEnd+1));
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
+  const ids=["b-subject-object-pronouns","b-there-is-are","i-future-perfect-continuous","i-modal-deduction","i-question-tags","i-relative-pronoun-omission","i-participle-adjectives","i-used-to-would","i-causative-have-get","a-nominalisation","a-advanced-conditionals","a-concession-although-despite","a-participle-clauses","a-argument-counterargument","a-register-genre"];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id);
+    const target=translated[id];
+    assert.ok(original,id+" source lesson exists");
+    assert.ok(target,id+" Japanese translation exists");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+    for(const field of ["topic","title","summary","explanation"])
+      assert.match(String(target[field]),/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+    assert.equal(JSON.stringify(target.examples),JSON.stringify(original.examples),id+" preserves English learning examples");
+    const answerPositions=new Set();
+    target.practices.forEach((practice,index)=>{
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
+      assert.equal(practice.options.length,original.practices[index].options.length,id+" preserves choice count "+index);
+      assert.ok(Number.isInteger(practice.answer)&&practice.answer>=0&&practice.answer<practice.options.length,id+" answer index is valid "+index);
+      answerPositions.add(practice.answer);
+    });
+    assert.ok(answerPositions.size>=2,id+" practice bank varies the correct answer position");
   }
 });
