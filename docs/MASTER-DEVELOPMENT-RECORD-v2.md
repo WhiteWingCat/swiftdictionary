@@ -601,3 +601,9 @@ Read and apply this section before other project documents. A newer explicit own
 - Exact-head run 49455374758 passed **151/151 tests**, 0 failed, 0 skipped, on application commit `ba24b4d576c1ffd9a01340abec256eeededb2177`.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-sixth-implementation-checkpoint--malay-permanent-lessons-3672-verified-2026-12-15).
 
+### U3.10 regression result — Malay permanent Lessons 36/72
+
+- Exact-head run 49455374758 passed **151/151 tests**, 0 failed, 0 skipped, on application commit `ba24b4d576c1ffd9a01340abec256eeededb2177`.
+- Expansion batch 05's next nine Malay translations are implemented; run 49455597732 is queued.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#regression-result--malay-permanent-lessons-3672).
+
