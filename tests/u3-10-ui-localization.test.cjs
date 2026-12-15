@@ -199,3 +199,15 @@ test("every keyed static interface element in index.html has a Japanese translat
   const missing=[...used].filter(key=>!catalogue.has(key));
   assert.deepEqual(missing,[],"all "+used.size+" unique keyed UI references have Japanese translations");
 });
+
+
+test("all standalone-page placeholders and accessibility labels have Japanese copy",()=>{
+  const env=loadLocalization();
+  const copy=env.window.SwiftUILocalization.translateCopy;
+  const pages=["terms.html","data-sources.html","feedback.html","premium-plan.html","offline.html"];
+  for(const page of pages){
+    const html=fs.readFileSync(path.resolve(__dirname,"..",page),"utf8");
+    const attributes=[...html.matchAll(/\\b(?:aria-label|title|placeholder)="([^"]+)"/g)].map(match=>match[1]).filter(value=>/[A-Za-z]/.test(value));
+    for(const value of attributes)assert.notEqual(copy(value),"",page+" accessibility/placeholder copy: "+value);
+  }
+});
