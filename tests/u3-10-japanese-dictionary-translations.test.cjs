@@ -472,6 +472,8 @@ test("Japanese Dictionary completes all remaining Malaysian Standard Malay headw
     assert.ok(entry.headwordTranslations?.ja,"ms:"+word+" overlay writes Japanese headword");
     assert.ok(entry.definitionJa,"ms:"+word+" overlay writes Japanese definition");
     assert.ok(entry.examplesJa?.length,"ms:"+word+" overlay writes Japanese examples");
+    assert.equal(record.examples?.length,entry.examples?.length,"ms:"+word+" preserves entry-level example count");
+    assert.equal(entry.examplesJa?.length,entry.examples?.length,"ms:"+word+" overlays every entry-level example");
     assert.ok(entry.translationStatus?.ja,"ms:"+word+" is marked as a Japanese draft");
     assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" headword is Japanese");
     sourceSenses.forEach((sense,index)=>{
