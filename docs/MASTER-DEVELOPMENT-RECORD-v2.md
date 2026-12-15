@@ -648,6 +648,15 @@ Read and apply this section before other project documents. A newer explicit own
 - Malay permanent Lessons remain complete at 72/72; English permanent Lessons remain 17/17.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-second-implementation-checkpoint--simplified-chinese-permanent-lessons-4572-verified-2026-12-15).
 
+
+### U3.10 Japanese translation checkpoint — Dictionary tranche 03 and Quiz interface
+
+- Added 13 English and 18 Simplified Chinese Japanese Dictionary records with source-linked sense/example parity tests.
+- Expanded Japanese Quiz interface copy and corrected the Japanese unavailable-snapshot notice. Quiz question content still needs a Japanese snapshot/import path; no claim of question-content translation is made.
+- Exact-head U3.10 run 49463911829 passed **173/173 tests**, 0 failed, 0 skipped, on application commit `fee131e94674e9bf8cb1d61758a1369250359c08`.
+- No Production/Staging migration or write, staging preview, Japanese activation, merge or deployment occurred.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-fourth-implementation-checkpoint--dictionary-tranche-03-and-quiz-interface-localization-2026-12-15).
+
 ### U3.10 Japanese translation checkpoint — all permanent Lessons and Dictionary expansion
 
 - Japanese coverage is complete for permanent Lessons: English 17/17, Simplified Chinese 72/72, Malaysian Standard Malay 72/72.
