@@ -6289,3 +6289,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 39 — queues, roads and vehicle travel. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ giliran:{headword:"順番・番・交代",breakdown:"誰かが何かを行う機会やサービスを受ける順序、またはその時点を表します。",related:"順番；番；交代；順序； հերթ",examples:["医師に会う前に、自分の順番をお待ちください。"],senses:[{definition:"何かを行う機会やサービスを受ける順序または時点。",examples:["医師に会う前に、自分の順番をお待ちください。"]}]},
+ barisan:{headword:"列・行列・隊列",breakdown:"人や物が一本の線または一定の順序に並んだ状態です。",related:"列；行列；隊列；一列；並び",examples:["入口では乗客の列がゆっくり進んでいました。"],senses:[{definition:"人や物が一本の線または順序に並んだ状態。",examples:["入口では乗客の列がゆっくり進んでいました。"]}]},
+ "pintu masuk":{headword:"入口・入り口",breakdown:"建物や区域に入るために使う場所または開口部です。",related:"入口；入り口；玄関；入場口；出入口",examples:["来場者は入口でチケットを提示しました。"],senses:[{definition:"建物や区域へ入るために使う場所または開口部。",examples:["来場者は入口でチケットを提示しました。"]}]},
+ "pintu keluar":{headword:"出口・退出口",breakdown:"建物や区域から外へ出るために使う場所または開口部です。",related:"出口；退出口；非常口；出入口；避難経路",examples:["非常口への案内標識に従ってください。"],senses:[{definition:"建物や区域から出るために使う場所または開口部。",examples:["非常口への案内標識に従ってください。"]}]},
+ "tempat letak kereta":{headword:"駐車場",breakdown:"使用していない車両を停めておくために設けられた区域です。",related:"駐車場；駐車スペース；車庫；駐車；車両",examples:["そのショッピングモールの駐車場は週末には満車になります。"],senses:[{definition:"車両を停めておくために設けられた区域。",examples:["そのショッピングモールの駐車場は週末には満車になります。"]}]},
+ "stesen minyak":{headword:"ガソリンスタンド・給油所",breakdown:"燃料を販売し、通常は車両関連の設備も提供する施設です。",related:"ガソリンスタンド；給油所；燃料；給油；自動車整備",examples:["私たちはガソリンを入れるために給油所へ立ち寄りました。"],senses:[{definition:"燃料を販売し、通常は車両関連の設備を提供する施設。",examples:["私たちはガソリンを入れるために給油所へ立ち寄りました。"]}]},
+ tayar:{headword:"タイヤ",breakdown:"車両の車輪に取り付けられる、輪状のゴム部品です。",related:"タイヤ；車輪；ゴム；空気圧；車両",examples:["長距離を運転する前にタイヤの空気圧を確認してください。"],senses:[{definition:"車両の車輪に取り付けられる輪状のゴム部品。",examples:["長距離を運転する前にタイヤの空気圧を確認してください。"]}]},
+ brek:{headword:"ブレーキ",breakdown:"車両の動きを遅くしたり停止させたりするための機構です。",related:"ブレーキ；制動装置；減速；停止；車両安全",examples:["整備士は車を所有者に返す前にブレーキを点検しました。"],senses:[{definition:"車両を減速または停止させるための機構。",examples:["整備士は車を所有者に返す前にブレーキを点検しました。"]}]},
+ enjin:{headword:"エンジン・原動機",breakdown:"エネルギーを運動や動力に変換し、機械などを動かす装置です。",related:"エンジン；原動機；動力；燃焼機関；機械",examples:["運転手は乗客を待っている間、エンジンを切りました。"],senses:[{definition:"エネルギーを運動または動力へ変換する機械。",examples:["運転手は乗客を待っている間、エンジンを切りました。"]}]},
+ "minyak enjin":{headword:"エンジンオイル・機関油",breakdown:"摩擦を減らし、エンジン部品を保護するために使われる潤滑油です。",related:"エンジンオイル；機関油；潤滑油；摩擦；整備",examples:["整備士は点検予定に従ってエンジンオイルを交換しました。"],senses:[{definition:"摩擦を減らし、エンジン部品を保護する潤滑油。",examples:["整備士は点検予定に従ってエンジンオイルを交換しました。"]}]},
+ "lampu isyarat":{headword:"信号機・交通信号",breakdown:"交差点で車両と歩行者の通行を制御するための信号装置です。",related:"信号機；交通信号；赤信号；青信号；交差点",examples:["信号が赤に変わったとき、運転手は停止しました。"],senses:[{definition:"交差点で車両や歩行者の通行を制御する信号装置。",examples:["信号が赤に変わったとき、運転手は停止しました。"]}]},
+ "lintasan pejalan kaki":{headword:"横断歩道・歩行者横断帯",breakdown:"歩行者がより安全に道路を横断できるよう、路面に表示された区域です。",related:"横断歩道；歩行者横断帯；道路標示；歩行者；交通安全",examples:["生徒たちは学校前の横断歩道を渡りました。"],senses:[{definition:"歩行者が安全に道路を横断するために表示された区域。",examples:["生徒たちは学校前の横断歩道を渡りました。"]}]},
+ jejantas:{headword:"歩道橋・跨道橋",breakdown:"歩行者が道路や障害物を越えられるように設けられた高架通路です。",related:"歩道橋；跨道橋；高架通路；歩行者；横断",examples:["生徒たちは交通量の多い道路を渡るために歩道橋を使いました。"],senses:[{definition:"歩行者が道路や障害物を越えるための高架通路。",examples:["生徒たちは交通量の多い道路を渡るために歩道橋を使いました。"]}]},
+ landasan:{headword:"線路・滑走路・軌道",breakdown:"列車または航空機が移動するために作られた専用の経路です。",related:"線路；軌道；滑走路；鉄道；航空",examples:["前方の線路が閉鎖されたため、列車は停車しました。"],senses:[{definition:"列車や航空機が移動するために設けられた専用の経路。",examples:["前方の線路が閉鎖されたため、列車は停車しました。"]}]},
+ gerabak:{headword:"鉄道車両・列車の車両",breakdown:"乗客や貨物を運ぶ列車の一両です。",related:"鉄道車両；客車；貨車；車両；列車",examples:["列車が出発する前に、作業員は車両を点検しました。"],senses:[{definition:"乗客または貨物を運ぶ列車の一両。",examples:["列車が出発する前に、作業員は車両を点検しました。"]}]},
+ tambang:{headword:"運賃・料金",breakdown:"交通機関や移動サービスを利用するために支払う金額です。",related:"運賃；料金；乗車賃；交通費；運送費",examples:["祝祭シーズンには高速バスの運賃が上がります。"],senses:[{definition:"交通機関や移動サービスを利用するための支払い。",examples:["祝祭シーズンには高速バスの運賃が上がります。"]}]},
+ penumpang:{headword:"乗客・旅客",breakdown:"運転手ではなく、車両に乗って移動する人です。",related:"乗客；旅客；搭乗者；利用者；乗車",examples:["すべての乗客はシートベルトを着用するよう求められています。"],senses:[{definition:"運転手ではなく、車両に乗って移動する人。",examples:["すべての乗客はシートベルトを着用するよう求められています。"]}]},
+ pemandu:{headword:"運転手・ドライバー",breakdown:"車両を操作し、運転する人です。",related:"運転手；ドライバー；運転者；操縦者；運転",examples:["すべての運転手は速度制限を守らなければなりません。"],senses:[{definition:"車両を操作して運転する人。",examples:["すべての運転手は速度制限を守らなければなりません。"]}]},
+ "pejalan kaki":{headword:"歩行者",breakdown:"歩いてある場所から別の場所へ移動する人です。",related:"歩行者；徒歩；通行人；歩道；交通安全",examples:["運転手は歩行者に道を譲る必要があります。"],senses:[{definition:"歩いて移動する人。",examples:["運転手は歩行者に道を譲る必要があります。"]}]},
+ persimpangan:{headword:"交差点・分岐点",breakdown:"二つ以上の道路や経路が合流または交差する場所です。",related:"交差点；分岐点；道路の交差；ジャンクション；交通",examples:["通勤時間には主要な交差点で渋滞が発生します。"],senses:[{definition:"二つ以上の道路または経路が合流・交差する場所。",examples:["通勤時間には主要な交差点で渋滞が発生します。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
