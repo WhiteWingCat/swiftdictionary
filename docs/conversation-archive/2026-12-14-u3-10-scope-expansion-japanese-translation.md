@@ -499,3 +499,12 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head U3.10 Actions run **49454228105** passed **148/148 tests**, 0 failed, 0 skipped, on application commit `309d64b0c343dd02e9ccc5ae52465f419daa2456`.
 - Important inventory distinction: the read-only Production `private.learning_content_catalog` has 72 active Malay permanent-lesson IDs, while the local `data/malay-lessons.js` asset contains only these nine full lesson objects. The catalog stores IDs/topic mappings, not lesson bodies. The remaining 63 registered content IDs still need their actual source content located before they can be translated; no text has been fabricated from IDs alone.
 - No Supabase writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Thirty-fourth implementation checkpoint — Malay permanent Lesson expansion 02 translated (2026-12-15)
+
+- Added Japanese translations for all nine lessons in `data/malay-lessons-expansion-02.js`: daily routines, time and days, food ordering, action aspect, prepositions, conjunctions, passive voice, discourse cohesion and reasoned arguments.
+- Japanese translation coverage across the 72-record Malay permanent Lesson source set is now **18/72**: the nine foundation records plus these nine expansion-02 records.
+- Added source-linked tests for Japanese script, source field/item counts, all three practice prompts, option counts, original answer indexes and frozen map integrity.
+- Exact-head run **49454865279** passed **149/149 tests**, 0 failed, 0 skipped, on application commit `94dca91897dd330a2abb2cb9ffc29c40802bac16`.
+- Also added Japanese translations for all nine lessons in expansion batch 03 (family, directions, shopping, comparison, intensifiers, compound sentences, sentence variation, paraphrasing and critical reading). That tranche is in commits `ea9f21fa90dfc68a397ac6d9826cf1bf19b0b9f3` and `84f94180f7d5777517c1957d54d4e3387e05d5d8`; exact-head run **49454988454** is pending. Do not count expansion 03 as verified until it passes.
