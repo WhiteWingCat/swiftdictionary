@@ -650,6 +650,15 @@ Read and apply this section before other project documents. A newer explicit own
 
 
 
+
+### U3.10 Japanese translation checkpoint — Dictionary expansion tranche 04
+
+- Added 20 English and 20 Simplified Chinese Japanese Dictionary entries, preserving multi-sense/example parity. Across tranches 02–04 after checkpoint 43, 43 additional English and 48 additional Chinese records were added.
+- Japanese Dictionary cache token advanced to `3.10.0-ja4`.
+- Exact-head U3.10 run 49464440552 passed **177/177 tests**, 0 failed, 0 skipped, on application commit `d49a01684adea0981a3257d6dc9ee4d451f0fed6`.
+- No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-sixth-implementation-checkpoint--japanese-dictionary-expansion-tranche-04-2026-12-15).
+
 ### U3.10 Japanese translation checkpoint — Flashcards and EducationTile integration
 
 - Added Flashcards resolver tests for Japanese Dictionary support across English, Chinese and Malay learning courses, including custom-card translation fallback; verified EducationTile Japanese labels and translation markup.
