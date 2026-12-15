@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="premium-plan.css?v=3.8.0-p1">
   <link rel="stylesheet" href="ui-polish.css?v=3.4.0-p9">
 </head>
-<body class="sd-standalone-page sd-premium-page">
+<body class="sd-standalone-page sd-premium-page" data-ui-surface="standalone">
   <main class="premium-page">
     <div class="premium-shell">
       <nav class="premium-topbar" aria-label="Page navigation">
@@ -116,5 +116,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="premium-plan-account.js?v=3.8.0-p1"></script>
+
+  <script>
+    // Standalone information pages follow the saved translation preference without
+    // registering Japanese as a learning course.
+    try {
+      const preferences=JSON.parse(localStorage.getItem("swiftdictionary-course-preferences")||"{}");
+      if(preferences.translation_language==="ja") window.SWIFT_ACTIVE_TRANSLATION="ja";
+    } catch {}
+  </script>
+  <script src="js/core/ui-localization.js?v=3.10.0-ja2"></script>
 </body>
 </html>
