@@ -3481,10 +3481,14 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   const en = {
     abundant: {
       headword: "豊富な・十分にある",
+      breakdown: "abundant は abundance（豊富さ）と同じ語族で、十分にある状態を表す形容詞。",
+      related: "abundance（豊富さ）；abundantly（豊富に）；plentiful（豊富な）；scarce（乏しい）",
       senses: [{definition:"大量に存在し、必要な量を十分に満たしている。",examples:["夏には市場に新鮮な果物が豊富に並ぶ。","その地域には豊富な天然資源がある。"]}]
     },
     accept: {
       headword: "受け入れる・承諾する・認める",
+      breakdown: "accept を語幹とし、acceptance（受け入れ・承諾）、acceptable（受け入れられる）などを作る。",
+      related: "acceptance（受け入れ）；acceptable（受け入れ可能な）；unacceptable（受け入れられない）；reject（拒否する）",
       senses: [
         {definition:"提供されたものを受け取る、引き受ける、または検討することに同意する。",examples:["彼女は夕食への招待を受け入れた。","その提案は、日程を調整すれば受け入れられます。"]},
         {definition:"ある事柄が真実、有効、または避けられないことを認める。",examples:["彼が真実を受け入れるまでには時間がかかった。","彼女はその間違いについて責任を認めた。"]}
@@ -3492,6 +3496,8 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     },
     access: {
       headword: "利用・アクセス・接近する権利",
+      breakdown: "access は名詞・動詞の両方で使われ、accessible（利用できる）、accessibility（利用しやすさ）などの語を作る。",
+      related: "accessible（利用できる）；accessibility（利用しやすさ）；inaccessible（利用できない）；entry（入ること）",
       senses: [
         {definition:"場所に入る、何かを利用する、または情報などを入手する権利や機会。",examples:["学生は放課後に図書館を利用できる。","新しいスロープによって、車いす利用者は建物に入りやすくなった。"]},
         {definition:"特にコンピューターやアカウントを使って、場所に入る、情報を開く、または取得する。",examples:["パスワードを忘れたため、自分のアカウントにアクセスできない。","プロフィールからレッスン教材にアクセスできます。"]}
@@ -3499,14 +3505,20 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     },
     accurate: {
       headword: "正確な・誤りのない",
+      breakdown: "accurate は accuracy（正確さ）と同じ語族で、正確さを表す形容詞。",
+      related: "accuracy（正確さ）；accurately（正確に）；inaccurate（不正確な）；precision（精密さ）",
       senses: [{definition:"事実や基準と一致しており、間違いがない。",examples:["情報が正確であることを必ず確認してください。","その地図は目的地を見つけるのに十分な精度がある。"]}]
     },
     achieve: {
       headword: "達成する・成し遂げる",
+      breakdown: "achieve を語幹とし、achievement（達成）、achievable（達成可能な）などを作る。",
+      related: "achievement（達成）；achievable（達成可能な）；achiever（達成者）；accomplish（成し遂げる）",
       senses: [{definition:"努力を重ねて、目標を実現したり、物事をやり遂げたりする。",examples:["彼女は目標を達成するために懸命に努力した。","定期的に練習すれば、多くのことを成し遂げられる。"]}]
     },
     active: {
       headword: "活動的な・積極的な・稼働中の",
+      breakdown: "act（行動する）に形容詞を作る接尾辞 -ive が付いた語。",
+      related: "activity（活動）；actively（積極的に）；activate（作動させる）；inactive（活動していない）",
       senses: [
         {definition:"活動したり、物事に参加したりしており、不活発ではない。",examples:["私の祖父は今でもとても活動的だ。"]},
         {definition:"機能している、作動している、または現在使用されている。",examples:["建物が閉まっている間は、警報装置が作動している。"]}
@@ -3514,10 +3526,14 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     },
     actually: {
       headword: "実際には・実は",
+      breakdown: "actual（実際の）に副詞を作る接尾辞 -ly が付いた語。",
+      related: "actual（実際の）；reality（現実）；in fact（実際には）；really（本当に）",
       senses: [{definition:"事実を強調したり、思い込みや誤解を訂正したりするときに使う。",examples:["店は閉まっていると思ったが、実際には開いていた。","実は、私はもうその報告書を完成させています。"]}]
     },
     adapt: {
       headword: "適応する・順応させる・改変する",
+      breakdown: "adapt を語幹とし、adaptable（適応できる）、adaptation（適応・改変）などを作る。",
+      related: "adaptable（適応できる）；adaptation（適応）；adaptive（適応性のある）；adjust（調整する）",
       senses: [
         {definition:"新しい状況に合わせて、自分の行動や取り組み方を変える。",examples:["新しい職場に慣れるまで一週間かかった。"]},
         {definition:"別の目的や状況で使えるように、物事の形や内容を変更する。",examples:["チームはモバイル画面に合わせてデザインを変更した。"]}
@@ -3525,6 +3541,8 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     },
     add: {
       headword: "加える・足す・付け加える",
+      breakdown: "add を語幹とし、addition（追加・足し算）、additional（追加の）などを作る。",
+      related: "addition（追加）；additional（追加の）；additionally（さらに）；subtract（引く）",
       senses: [
         {definition:"あるものを別のものと一緒にしたり、組み合わせて量を増やしたりする。",examples:["リストに私の名前を加えてもらえますか。","塩を少し加えて、スープをかき混ぜてください。"]},
         {definition:"さらに何かを述べたり、追加の情報を含めたりする。",examples:["もう一点付け加えたいことがあります。","彼女は会議が延期されたと付け加えた。"]}
@@ -3532,6 +3550,8 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     },
     advice: {
       headword: "助言・アドバイス・忠告",
+      breakdown: "advise（助言する）と同じ語族の名詞。advice は名詞、advise は動詞として使う。",
+      related: "advise（助言する）；adviser（助言者）；advisory（助言の）；guidance（指導・助言）",
       senses: [{definition:"人が何をすべきかについての提案や勧め。",examples:["先生は私に役立つ助言をしてくれた。","少し助言をいただいてもよろしいでしょうか。"]}]
     }
   };
