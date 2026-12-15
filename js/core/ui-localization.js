@@ -702,6 +702,7 @@
     ,"Correct answers secure and replace a tile. Incorrect answers lock the tile. Five mistakes end the game. Beginner, Intermediate and Advanced require 10, 15 and 20 successful rounds; Endless continues up to 100. There is no timer.":"正解するとタイルを確保し、新しいタイルに置き換えます。不正解の場合、そのタイルはロックされます。5回間違えるとゲーム終了です。初級・中級・上級では、それぞれ10・15・20ラウンドの成功が必要です。エンドレスでは最大100ラウンドまで続けられます。制限時間はありません。"
     ,"Courses and translations:":"コースと言語："
     ,"EducationTile supports English, Simplified Chinese and Malaysian Standard Malay. The learning course selects the question bank; the translation language controls available support text. Malay includes native Malay questions with English and Chinese support sets where available. The same-language pair is valid when that question set is available.":"EducationTileは英語、簡体字中国語、マレーシア標準マレー語に対応しています。学習コースによって問題バンクが選ばれ、翻訳言語によって利用できる補助テキストが決まります。マレー語では、利用可能な場合、英語と中国語の補助情報を備えたマレー語の問題が出題されます。問題セットが用意されていれば、学習コースと言語を同じにすることもできます。"
+    ,"Choose a difficulty, then reveal tiles on the 3 × 3 board. Each tile opens one vocabulary question.":"難易度を選び、3×3のボードでタイルをめくります。各タイルから語彙の問題が1問出題されます。"
     ,"SELECTED CHALLENGE":"選択したチャレンジ"
     ,"Not available for this language pair":"この言語の組み合わせでは利用できません"
     ,"← Return to Games":"← ゲームに戻る"
@@ -726,6 +727,8 @@
     if(match)return "全"+match[2]+"問中"+match[1]+"問目";
     match=source.match(/^Round (\d+) · (Correct|Incorrect)$/);
     if(match)return "第"+match[1]+"ラウンド · "+(match[2]==="Correct"?"正解":"不正解");
+    match=source.match(/^(\d+) \/ (\d+) rounds · (\d+) \/ 5 mistakes$/);
+    if(match)return "ラウンド "+match[1]+" / "+match[2]+" · ミス "+match[3]+" / 5";
     match=source.match(/^(\d+) rounds · (\d+) mistakes$/);
     if(match)return match[1]+"ラウンド · "+match[2]+"回のミス";
     match=source.match(/^(\d+) rounds$/);
