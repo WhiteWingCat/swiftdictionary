@@ -760,3 +760,22 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...current.languages,ms:Object.freeze({...current.languages?.ms,...ms})})
   });
 })();
+
+/* Ensure every expanded English headword includes Japanese detail guidance. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const words=[
+    "adapt","adaptable","allometry","allosteric","amaze","anachronism","analyze","anastomosis","animation","anomie",
+    "apocryphal","apodictic","apologise","apologize","apoptosis","apparently","appear","application","appointment","appreciate",
+    "approach","apprehensive","arbitrage","archival","argue","arrange","arrive","ascertain","assume","asymptotic"
+  ];
+  const en=Object.fromEntries(words.map(word=>[word,{
+    ...current.languages?.en?.[word],
+    breakdown:"英単語の語形や語源を必要に応じて確認します。この項目は中国語の漢字分解を示すものではありません。",
+    related:"関連する英語の語彙や表現は、辞書の検索機能で確認できます。"
+  }]));
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...current.languages,en:Object.freeze({...current.languages?.en,...en})})
+  });
+})();
