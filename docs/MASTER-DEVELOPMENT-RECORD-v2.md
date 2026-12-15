@@ -452,3 +452,10 @@ Users submit their own sentence; the system translates it into the selected lear
 - Added ten further Japanese Chinese Daily Discovery records, bringing coverage to 80/93. Thirteen source characters remain.
 - Syntax and targeted in-memory checks passed. Exact-head U3.10 Actions run 49449305673 is queued on application commit e969e0b69f3b13024c7bd1665317a1bb30c8261c; await completion before claiming the 80/93 checkpoint's full regression.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#eighteenth-implementation-checkpoint--chinese-daily-discovery-expanded-to-8093-2026-12-15).
+
+
+### U3.10 Japanese translation checkpoint — Chinese Discovery 80/93 regression passed (2026-12-15)
+
+- Exact-head U3.10 Actions run 49449305673 passed **136/136 tests**, 0 failed, 0 skipped, on application commit e969e0b69f3b13024c7bd1665317a1bb30c8261c.
+- The run includes source-linked checks for the 80/93 Chinese Daily Discovery tranche.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#nineteenth-implementation-checkpoint--8093-chinese-discovery-regression-passed-2026-12-15).
