@@ -393,7 +393,6 @@ test("Japanese Dictionary expansion adds ten more Malaysian Standard Malay headw
   for(const word of words){
     const entry=entries.find(item=>item.word===word);
     const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms[word];
-    if(word==="pasar raya")console.log("DEBUG_MALAY_RECORD",JSON.stringify(record),JSON.stringify(entry?.senses));
     const sourceSenses=Array.isArray(entry?.senses)&&entry.senses.length?entry.senses:[entry];
     assert.ok(entry,"ms:"+word+" source exists");
     assert.ok(record?.headword,"ms:"+word+" Japanese headword exists");
@@ -401,6 +400,8 @@ test("Japanese Dictionary expansion adds ten more Malaysian Standard Malay headw
     assert.ok(entry.headwordTranslations?.ja,"ms:"+word+" overlay writes Japanese headword");
     assert.ok(entry.definitionJa,"ms:"+word+" overlay writes Japanese definition");
     assert.ok(entry.examplesJa?.length,"ms:"+word+" overlay writes Japanese examples");
+    assert.equal(record.examples?.length,entry.examples?.length,"ms:"+word+" preserves entry-level example count");
+    assert.equal(entry.examplesJa?.length,entry.examples?.length,"ms:"+word+" overlays every entry-level example");
     assert.ok(entry.translationStatus?.ja,"ms:"+word+" is marked as a Japanese draft");
     assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" headword is Japanese");
     sourceSenses.forEach((sense,index)=>{
@@ -477,7 +478,7 @@ test("Japanese Dictionary completes all remaining Malaysian Standard Malay headw
       const translated=record.senses[index];
       assert.ok(translated.definition,"ms:"+word+" sense "+index+" has Japanese definition");
       assert.ok(translated.examples?.length,"ms:"+word+" sense "+index+" has Japanese examples");
-      assert.equal(sense.examples?.length,translated.examples.length,"ms:"+word+" sense "+index+" preserves example count; source="+JSON.stringify(sense.examples)+" translated="+JSON.stringify(translated.examples)+" fullRecord="+JSON.stringify(record));
+      assert.equal(sense.examples?.length,translated.examples.length,"ms:"+word+" sense "+index+" preserves sense-level example count");
       assert.match(sense.definitionJa,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" sense "+index+" overlays Japanese definition");
       translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,"ms:"+word+" sense "+index+" example is Japanese"));
     });
