@@ -203,3 +203,37 @@ test("Japanese Malay Daily Learning third tranche covers ten more topics and app
     q.options.forEach(option=>assert.ok(option&&String(option).trim(),id+" preserves its answer options"));
   }
 });
+
+
+test("Japanese English Daily Learning fourth tranche covers advanced topics and applications",()=>{
+  const window={};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,"../data/languages/japanese-daily-learning-translations.js"),"utf8"),{window});
+  const pack=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en;
+  const topics=[
+    "topic-everyday-vocabulary-02","topic-phrasal-verbs-01","topic-phrasal-verbs-02",
+    "topic-word-formation-01","topic-word-formation-02","topic-conditionals-01",
+    "topic-conditionals-02","topic-advanced-inversion-01","topic-advanced-modals-01","topic-idioms-01"
+  ];
+  const applications=[
+    "application-many-much-02","application-everyday-vocabulary-02","application-frequency-01",
+    "application-phrasal-separable-02","application-phrasal-meaning-02","application-word-family-02",
+    "application-prefix-02","application-first-conditional-02","application-second-conditional-02",
+    "application-modals-02"
+  ];
+  for(const id of topics){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    for(const field of ["title","body","example"])assert.match(item[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  }
+  for(const id of applications){
+    const item=pack[id];
+    assert.ok(item,id+" exists");
+    assert.equal(item.questions.length,2,id+" preserves two questions");
+    for(const [index,q] of item.questions.entries()){
+      assert.match(q.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" question "+index+" is Japanese");
+      assert.match(q.explanation,/[ぁ-ゖァ-ヺ一-龯]/u,id+" explanation "+index+" is Japanese");
+      assert.equal(q.options.length,3,id+" preserves three options");
+      q.options.forEach(option=>assert.ok(option&&String(option).trim(),id+" preserves source answer options"));
+    }
+  }
+});
