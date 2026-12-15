@@ -499,3 +499,35 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
   });
 })();
+
+
+/* Malay Dictionary tranche 08: transport, travel, neighbourhood and outcomes. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    bomba:{headword:"消防隊・消防士",part:"名詞",senses:[{definition:"火災の消火や救助活動を行う組織、またはその隊員。",examples:["消防隊は火を消し、救助活動を行います。"]}]},
+    akibat:{headword:"結果・影響",part:"名詞",senses:[{definition:"行動や出来事から生じる影響や結果。",examples:["私たちはその行動の結果を考える必要があります。","洪水は住民に深刻な影響を与えました。"]}]},
+    berjaya:{headword:"成功する・達成する",part:"形容詞",senses:[{definition:"努力していた結果や目標を達成すること。",examples:["そのチームは予定どおりにプロジェクトを終えることに成功しました。","彼女は期末試験に合格しました。"]}]},
+    gagal:{headword:"失敗する",part:"動詞",senses:[{definition:"望んでいた結果や目標を達成できないこと。",examples:["最初の試みは失敗しました。","彼は試験に失敗したくありません。"]}]},
+    kereta:{headword:"自動車・車",part:"名詞",senses:[{definition:"乗客や荷物を運ぶために使われる四輪の自動車。",examples:["父は車で職場へ行きます。","その車は家の前に駐車されています。"]}]},
+    motosikal:{headword:"オートバイ・バイク",part:"名詞",senses:[{definition:"ハンドルと乗員用シートを備えた二輪の動力車。",examples:["彼はオートバイで大学へ行きます。","オートバイに乗るときはヘルメットを着用してください。"]}]},
+    basikal:{headword:"自転車",part:"名詞",senses:[{definition:"ペダルをこいで動かす二輪の乗り物。",examples:["その子どもは自転車の乗り方を習っています。","私は近くの店へ行くのに自転車を使います。"]}]},
+    teksi:{headword:"タクシー",part:"名詞",senses:[{definition:"運賃を受け取り、乗客を指定された目的地まで運ぶ車両。",examples:["私たちは空港からタクシーに乗りました。","そのタクシー運転手は近道を知っています。"]}]},
+    tren:{headword:"列車・電車",part:"名詞",senses:[{definition:"複数の車両が連結され、線路上を走る交通機関。",examples:["その列車は時間どおりに到着しました。","私は都心へ行くために電車に乗ります。"]}]},
+    stesen:{headword:"駅・停留所",part:"名詞",senses:[{definition:"交通機関が乗客の乗降のために停車する場所。",examples:["私たちは鉄道駅で待っています。","そのバスターミナルは市場の近くにあります。"]}]},
+    "lapangan terbang":{headword:"空港",part:"名詞",senses:[{definition:"航空機が離着陸するための滑走路や施設を備えた区域。",examples:["彼らは予定より2時間早く空港に到着しました。","その空港は休暇シーズンに混雑します。"]}]},
+    pesawat:{headword:"航空機・飛行機",part:"名詞",senses:[{definition:"空中を飛行できる乗り物。特に飛行機を指す。",examples:["その飛行機は午前9時に離陸します。","悪天候のため、航空機の到着が遅れました。"]}]},
+    tiket:{headword:"切符・チケット",part:"名詞",senses:[{definition:"施設への入場や交通・サービスの利用資格を示す書類または証明。",examples:["私はバスの切符をオンラインで購入しました。","列車に乗る前に切符を見せてください。"]}]},
+    perjalanan:{headword:"旅行・移動",part:"名詞",senses:[{definition:"ある場所から別の場所へ移動すること、またはその過程。",examples:["ペナン島までの移動には数時間かかります。","私たちは旅の途中で少し休憩しました。"]}]},
+    peta:{headword:"地図",part:"名詞",senses:[{definition:"地域や場所の形、位置、方向を示す図。",examples:["ホテルの場所を探すために地図を使ってください。","その地図には病院までの道が示されています。"]}]},
+    hotel:{headword:"ホテル",part:"名詞",senses:[{definition:"料金を受け取り、宿泊客に客室や設備を提供する建物または施設。",examples:["私たちは海岸近くのホテルに泊まりました。","そのホテルは宿泊客に朝食を提供しています。"]}]},
+    jiran:{headword:"隣人・近所の人",part:"名詞",senses:[{definition:"自分の家や住居の近くに住んでいる人。",examples:["私たちが休暇中、隣人が家の様子を見てくれました。","私は隣に住む人に挨拶しました。"]}]},
+    kampung:{headword:"村",part:"名詞",senses:[{definition:"通常、都市より規模が小さく人口密度の低い集落。",examples:["私の祖父はペラ州の村に住んでいます。","その村は夜になると静かです。"]}]},
+    taman:{headword:"公園・庭園",part:"名詞",senses:[{definition:"植物が植えられ、休憩やレクリエーション、景観のために使われる区域。",examples:["子どもたちは夕方に公園で遊びます。","私たちは公共公園を散歩しました。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
