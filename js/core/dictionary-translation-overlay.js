@@ -85,6 +85,8 @@
       totalSenses+=sourceSenses.length;
       if(!record)continue;
       if(entry.part)entry.partJa=record.part||japanesePartLabel(entry.part,code);
+      if(record.breakdown)entry.breakdownJa=record.breakdown;
+      if(record.related)entry.relatedJa=record.related;
       if(record.headword){
         entry.headwordJa=record.headword;
         entry.headwordTranslations={...(entry.headwordTranslations||{}),ja:record.headword};
