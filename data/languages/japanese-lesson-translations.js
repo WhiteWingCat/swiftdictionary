@@ -3505,3 +3505,63 @@
     en:Object.freeze({...current.en,...en})
   });
 })();
+
+
+/* U3.10 English permanent Lessons — Japanese translation batch 11. */
+(() => {
+  const current=window.SWIFT_LESSON_TRANSLATIONS_JA||{};
+  const en={
+    "b-question-forms-negatives":{
+      topic:"文の基礎",
+      title:"疑問文と否定文を作る",
+      summary:"be、do、did を使って質問し、否定を表します。",
+      explanation:"英語の疑問文では、主語と助動詞の順序が変わることがよくあります。be 動詞を使う場合は、am、is、are を主語の前に置きます：Are you ready? be 以外の一般現在動詞では、I、you、we、they に do、he、she、it に does を使います。do / does の後の主要動詞は原形にします。否定文は do not / don't または does not / doesn't の後に動詞の原形を置きます。一般過去の疑問文と否定文では did / didn't を使い、主要動詞を原形に戻します。what、where、when、why、how などの疑問詞は通常、助動詞の前に置きます。疑問詞が主語そのものの場合は do-support を使いません：Who called you?",
+      points:["be 動詞の yes/no 疑問文では am、is、are を主語の前に置きます。","一般現在の疑問文では I/you/we/they に do、he/she/it に does を使います。","一般現在の否定文は don't または doesn't + 動詞の原形で作ります。","一般過去の疑問文と否定文は did/didn't + 動詞の原形を使います。","do、does、did の後の主要動詞は必ず原形にします。","Who called? のような主語疑問文には do-support は不要です。"],
+      examples:["Are you ready for the lesson?","Does Maya work near the station?","Where do your friends study?","He doesn't drink coffee.","Did you see the message yesterday?","We didn't visit the museum last weekend.","Who opened the window?"],
+      mistakes:["誤：Does she likes tea? 正：Does she like tea。","誤：Did you went home? 正：Did you go home。","who が主語の場合は Who called you? とし、不要な did を加えないでください。"],
+      practices:[
+        {q:"正しい疑問文を選びましょう。",options:["Does Mia work here?","Does Mia works here?","Do Mia work here?"],answer:0},
+        {q:"He ___ like coffee.（彼はコーヒーが好きではありません。）",options:["don't","doesn't","isn't"],answer:1},
+        {q:"___ you call me yesterday?（昨日、私に電話しましたか？）",options:["Did","Do","Does"],answer:0},
+        {q:"正しい WH 疑問文を選びましょう。",options:["Where do they live?","Where they do live?","Where does they live?"],answer:0},
+        {q:"正しい主語疑問文を選びましょう。",options:["Who opened the door?","Who did opened the door?","Who does opened the door?"],answer:0}
+      ]
+    },
+    "i-passive-voice":{
+      topic:"動詞の時制",
+      title:"動作を強調するときに受動態を使う",
+      summary:"be + 過去分詞で受動文を作り、動作主を示す必要があるか判断します。",
+      explanation:"受動態は、動作を行う人や物よりも、動作そのものや動作を受ける人・物に注意を向けます。適切な形の be 動詞 + 過去分詞で作ります。一般現在は is/are + 過去分詞、一般過去は was/were + 過去分詞、現在完了は has/have been + 過去分詞です。責任を負う人や集団が重要な場合は by + 動作主を加えます。動作主が不明、明らか、または重要でない場合は省略できます。受動態は工程説明、報告書、通知などでよく使われます。受動態だからという理由だけで時制を選ぶのではなく、出来事が起きた時点に応じて選びましょう。",
+      points:["基本的な受動態の形は be + 過去分詞です。","一般現在の受動態：is/are + 過去分詞。","一般過去の受動態：was/were + 過去分詞。","現在完了の受動態：has/have been + 過去分詞。","動作を行った人や集団が重要な場合は by + 動作主を使います。","動作主が不明、明らか、または焦点でない場合は省略します。"],
+      examples:["The classroom is cleaned every evening.","The bridge was built in 1998.","The invitations have been sent.","The report was prepared by the research team.","English is spoken in many countries.","The package was delivered this morning."],
+      mistakes:["誤：The emails sent yesterday. 正：The emails were sent yesterday。","誤：The report was wrote. 正：The report was written。"],
+      practices:[
+        {q:"The bridge ___ in 1998.（この橋は1998年に建設されました。）",options:["built","was built","is building"],answer:1},
+        {q:"The emails ___ every morning.（メールは毎朝確認されます。）",options:["are checked","check","is checked"],answer:0},
+        {q:"正しい一般過去の受動文を選びましょう。",options:["The room cleaned yesterday.","The room was cleaned yesterday.","The room was clean yesterday."],answer:1},
+        {q:"動作主を示している文を選びましょう。",options:["The portrait was painted by Lina.","The portrait was painted yesterday.","The portrait is displayed upstairs."],answer:0},
+        {q:"現在完了の受動態を選びましょう。",options:["The results have published.","The results have been published.","The results are publish."],answer:1}
+      ]
+    },
+    "a-reported-speech":{
+      topic:"上級文法",
+      title:"発言・質問・依頼を正確に間接話法で伝える",
+      summary:"伝達動詞、適切な語順、時制や指示表現の変化を使います。",
+      explanation:"間接話法は、誰かの発言をそのまま引用せずに伝える方法です。発言には said (that)、聞き手を示す場合は told + 目的語 + (that) を使います：She said that she was busy；She told us that she was busy。伝達動詞が過去形の場合、時制を一段階過去にずらすことがよくあります：現在形から過去形、現在完了から過去完了、will から would へ。代名詞や時間表現は、話し手の視点や時間の基準が変わる場合にのみ変更します。現在も真実である事実や、伝達動詞が現在形の場合は、時制の後退が不要なこともあります。yes/no 疑問文は asked + if/whether、WH 疑問文は疑問詞の後に平叙文の語順を使います。間接疑問文では do/does/did の倒置を使いません。依頼や指示は asked/told + 目的語 + to 不定詞で伝え、否定の依頼には not to を使います。伝達動詞ごとに文型が異なるため、文法パターンを確認しましょう。",
+      points:["発言には said (that)、聞き手を示す場合は told + 目的語 + (that) を使います。","過去の伝達動詞では時制が後退することがよくあります：is → was、have finished → had finished、will → would。","話し手の視点が変わる場合は代名詞や時間表現を調整します。","間接的な yes/no 疑問文には asked + if/whether を使います。","間接疑問文では平叙文の語順を使います：where + 主語 + 動詞。","指示や依頼には told/asked + 目的語 + to 不定詞を使います。","否定の指示は not to + 動詞で表します。"],
+      examples:["Direct: “I am tired.” → She said that she was tired.","Direct: “Where do you work?” → He asked where I worked.","Direct: “Don't touch the wire.” → She warned us not to touch the wire.","Direct: “We will arrive tomorrow.” → They said they would arrive the next day.","Direct: “Have you finished?” → He asked whether I had finished.","Direct: “Please wait here.” → The guide asked us to wait there."],
+      mistakes:["誤：He asked where did I live. 正：He asked where I lived。","told の後には目的語を置きます：She told me that she was ready。","伝達する時点や視点が変わっていない場合、tomorrow を必ず the next day に変える必要はありません。"],
+      practices:[
+        {q:"「I am busy」と彼女は言いました。正しい間接話法を選びましょう。",options:["She said she was busy.","She said she is busy yesterday.","She told that she busy."],answer:0},
+        {q:"「Where do you work?」彼は ___ と尋ねました。",options:["where did I work","where I worked","where do I work"],answer:1},
+        {q:"「Don't open the door」彼女は私たちに ___ と言いました。",options:["to not opened the door","not to open the door","don't open the door"],answer:1},
+        {q:"「We will arrive tomorrow」彼らは翌日に ___ と言いました。",options:["will arrive","would arrive","had arrive"],answer:1},
+        {q:"「Have you finished?」彼は私が ___ かどうか尋ねました。",options:["had finished","have finished","did finished"],answer:0}
+      ]
+    }
+  };
+  window.SWIFT_LESSON_TRANSLATIONS_JA=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
