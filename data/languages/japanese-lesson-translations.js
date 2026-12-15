@@ -1616,7 +1616,7 @@
       practices:[
         {q:"「bersarapan」はどのような意味ですか？",options:["昼食を取る","朝食を取る","夕食を取る","眠る"],answer:1},
         {q:"通常、最初の段階を示す語はどれですか？",options:["Akhirnya（最後に）","Mula-mula（最初に）","Walaupun（〜だけれども）","Namun（しかし）"],answer:1},
-        {q:"日課を明確に説明している文はどれですか？",options:["毎朝、私は六時に起きます。","Pagi meja kerana buku。","Saya sekolah semalam esok。","Selepas itu kerana biru。"],answer:0}
+        {q:"日課を明確に説明している文はどれですか？",options:["毎朝、私は六時に起きます。","「Pagi meja kerana buku」という不自然な語順","「Saya sekolah semalam esok」という不自然な時間表現","「Selepas itu kerana biru」という不自然な語順"],answer:0}
       ]
     },
     "ms-b-weather-and-seasons":{
@@ -1630,7 +1630,7 @@
       practices:[
         {q:"「berangin」はどのような意味ですか？",options:["風が強い","雪が降っている","ほこりっぽい","静かな"],answer:0},
         {q:"雨が降るときに持っていくのに適した物はどれですか？",options:["Payung（傘）","Cermin（鏡）","Bantal（枕）","Pinggan（皿）"],answer:0},
-        {q:"天気を正しく説明している文はどれですか？",options:["雨が降る前に空が曇っています。","Langit memasak nasi。","Hujan memakai kasut。","Angin membaca buku。"],answer:0}
+        {q:"天気を正しく説明している文はどれですか？",options:["雨が降る前に空が曇っています。","「Langit memasak nasi」という不自然な表現","「Hujan memakai kasut」という不自然な表現","「Angin membaca buku」という不自然な表現"],answer:0}
       ]
     },
     "ms-i-pronouns-and-reference":{
@@ -1643,7 +1643,7 @@
       mistakes:["説明がないまま、二人以上の異なる人物や集団を指し得る代名詞を使わないでください。"],
       practices:[
         {q:"通常、聞き手を含む代名詞はどれですか？",options:["Kami（聞き手を含まない私たち）","Kita（聞き手を含む私たち）","Mereka（彼ら）","Dia（彼／彼女）"],answer:1},
-        {q:"指示対象が明確な文はどれですか？",options:["Ainaはその本を借り、明日返します。","Dia memberitahunya bahawa dia melihatnya。","Mereka berkata mereka kepada mereka。","Ia itu mereka punya dia。"],answer:0},
+        {q:"指示対象が明確な文はどれですか？",options:["Ainaはその本を借り、明日返します。","「Dia memberitahunya bahawa dia melihatnya」という指示対象が曖昧な文","「Mereka berkata mereka kepada mereka」という指示対象が曖昧な文","「Ia itu mereka punya dia」という不自然な語順"],answer:0},
         {q:"代名詞を使う主な目的は何ですか？",options:["人名の過度な繰り返しを避ける","すべての動詞を変える","句読点を削除する","段落数を増やす"],answer:0}
       ]
     },
@@ -1656,7 +1656,7 @@
       examples:["その教師の指導は、生徒が効果的な教え方を理解するのに役立ちます。（Pengajaran guru itu membantu murid memahami cara mengajar yang berkesan.）"],
       mistakes:["同じ語根を共有するすべての語が、同じ意味や品詞を持つと考えないでください。"],
       practices:[
-        {q:"「pengajaran」の語根は何ですか？",options:["ajar（教える）","ajarannya","ajaranan","mengajarkan"],answer:0},
+        {q:"「pengajaran」の語根は何ですか？",options:["ajar（教える）","「ajarannya」という別の派生形","「ajaranan」という標準的でない形","「mengajarkan」という別の派生形"],answer:0},
         {q:"「pengajaran」は通常どの品詞として働きますか？",options:["名詞","前置詞","感嘆詞","数詞"],answer:0},
         {q:"派生語の意味を判断する最善の方法は何ですか？",options:["語根・形・文脈を確認する","最初の文字だけを見る","文を読まずに推測する","接辞を無視する"],answer:0}
       ]
