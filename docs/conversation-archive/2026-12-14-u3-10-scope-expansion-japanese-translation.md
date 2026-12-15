@@ -446,3 +446,13 @@ No schema or data writes were made. The additive migration sequence must install
 - All five lessons retain their original six practice questions, four options per question and correct-answer indexes. Source-linked checks and syntax validation passed.
 - Latest exact-head U3.10 Actions run **49451660694** is pending on application commit `ec4f81a4d35e89df7ba523c5754b4f3b20a09e09`. The last completed pass remains 144/144 on the earlier English Lesson-complete checkpoint.
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Thirtieth implementation checkpoint — five more Chinese permanent Lessons added (2026-12-15)
+
+- Added Japanese translations for five Simplified Chinese beginner Lessons: `zh-b-daily-routines`, `zh-b-food-meals`, `zh-b-shopping-prices`, `zh-b-clothing-colours` and `zh-b-transportation`.
+- Each translation includes the topic, title, summary, explanation, learning points, examples, common mistakes and all six practice questions with four Japanese options each. The original source answer indexes and per-field item counts are preserved.
+- Chinese permanent Lesson Japanese coverage is now **13/72** (previously 8/72). English remains 17/17; Malay remains 5/72 at this checkpoint.
+- Added a source-linked regression for all five new lesson IDs, Japanese script presence, practice/option counts and answer-index parity. The first exact-head run, **49453258988**, failed because the existing Japanese lesson registry is frozen and the new tranche attempted to mutate its frozen Chinese map. This was an implementation defect, not a content assertion failure.
+- Corrected the extension to clone the frozen registry/map and publish a new frozen registry. The correction is in application commit `805c01f68a5d88e1a9c811f7b3164509c8d10212`; an additional immutability assertion is in `b65af88fca541f57c4938a7610fd144af7f5423d`. **No exact-head CI run has yet verified these corrective commits**; the 49453258988 failure must not be counted as a pass.
+- No Supabase writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
