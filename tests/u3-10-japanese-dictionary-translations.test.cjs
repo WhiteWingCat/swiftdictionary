@@ -864,8 +864,8 @@ test("Japanese Chinese Dictionary expansion tranche 10 completes the remaining s
 test("Japanese Dictionary expansion tranche 09 covers 20 further English and 20 Malay entries",()=>{
  const window=loadDictionaryOverlay();
  const cases=[
-  ["en",["contemplate","context","contingency","convenient","cooperate","counterfactual","crave","create","creative","criticise","crouch","cryosphere","cryptography","curiosity","curious","currently","cytokinesis","deadline","deamination","decarbonization"],window.SWIFT_ENGLISH_BASE_DICTIONARY,168],
-  ["ms",["minta","nama","orang","pagi","sangat","satu","sudah","tidak","tinggal","yang","abang","abjad","adat","adik","alamat","alat","aman","ambil","amalan","angin"],window.SWIFT_MALAY_DICTIONARY,167]
+  ["en",["contemplate","context","contingency","convenient","cooperate","counterfactual","crave","create","creative","criticise","crouch","cryosphere","cryptography","curiosity","curious","currently","cytokinesis","deadline","deamination","decarbonization"],window.SWIFT_ENGLISH_BASE_DICTIONARY,188],
+  ["ms",["minta","nama","orang","pagi","sangat","satu","sudah","tidak","tinggal","yang","abang","abjad","adat","adik","alamat","alat","aman","ambil","amalan","angin"],window.SWIFT_MALAY_DICTIONARY,187]
  ];
  for(const [code,words,entries,expectedCoverage] of cases){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
