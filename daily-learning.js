@@ -525,7 +525,8 @@
     if (language === "ms") candidates.push(unwrap(window.SWIFT_MALAY_DAILY_LEARNING?.discovery));
 
     const valid = candidates.find(pool => pool.length >= 90 && pool.length % 3 === 0);
-    return valid || candidates.sort((a,b) => b.length-a.length)[0] || [];
+    const selected = valid || candidates.sort((a,b) => b.length-a.length)[0] || [];
+    return translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,{discovery:selected}).discovery:selected;
   };
   window.SWIFT_DAILY_LEARNING_CONTENT = {
     en:{topics:dailyTopics,applications:dailyApplications,discovery:dailyDiscoveryVocabulary},
