@@ -1436,3 +1436,31 @@ test("Japanese English Dictionary expansion tranche 27 adds twenty-five source-c
  assert.equal(entries.find(entry=>entry.word==="sequence").examples[1],"The final sequence shows the character returning home.");
  assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
 });
+
+
+test("Japanese English Dictionary expansion tranche 28 adds twenty-five source-complete headwords and corrects unrelated source examples",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["smile","smirk","snarl","sneer","sniffle","soar","sob","solution","soothe","specific","squeeze","squint","stagger","stammer","stare","startle","startled","stiffen","stoic","stoichiometry","straighten","strategy","stratigraphy","strength","stroke"];
+ const entries=window.SWIFT_ENGLISH_BASE_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"en");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.en[word];
+  assert.ok(source,"en:"+word+" source exists");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"en:"+word+" has Japanese headword and detail guidance");
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u);
+  assert.equal(record.examples.length,source.examples.length,"en:"+word+" preserves entry-level example count");
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"en:"+word+" preserves source sense count");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"en:"+word+" sense "+index+" has Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"en:"+word+" preserves sense example count");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ assert.equal(entries.find(entry=>entry.word==="stagger").senses[1].examples[1],"He took a stagger before catching the rail.");
+ assert.equal(entries.find(entry=>entry.word==="stoic").senses[1].examples[1],"The stoic accepted the setback without complaint.");
+ assert.equal(entries.find(entry=>entry.word==="strategy").examples[1],"The team changed its strategy after reviewing the results.");
+ assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
+});

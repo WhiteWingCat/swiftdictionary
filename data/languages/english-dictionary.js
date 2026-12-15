@@ -12087,7 +12087,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "踉跄；蹒跚的一步",
         "examples": [
           "He took a stagger before catching the rail.",
-          "The actor practised the line until he could say it without a stammer."
+          "He took a stagger before catching the rail."
         ]
       }
     ]
@@ -12237,7 +12237,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "坚忍的人；斯多葛学派人物",
         "examples": [
           "A true stoic does not complain about every small difficulty.",
-          "Stoichiometry determines the proportions of reactants needed for a chemical reaction."
+          "The stoic accepted the setback without complaint."
         ]
       }
     ]
@@ -12279,7 +12279,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "A plan designed to achieve a goal.",
     "examples": [
       "We need a strategy for reviewing vocabulary.",
-      "The archaeologists used stratigraphy to date the layers of the site."
+      "The team changed its strategy after reviewing the results."
     ],
     "tip": "A strategy is a broad plan; a tactic is a specific action.",
     "course": "en",
