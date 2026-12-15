@@ -3863,3 +3863,35 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,zh:Object.freeze({...languages.zh,...zh})})
   });
 })();
+
+
+/* U3.10 Japanese Dictionary expansion tranche 08 — twenty further Simplified Chinese headwords. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+  const zh={
+    "衣":{headword:"衣服・衣類・上着",breakdown:"衣服全般を表す字で、「衣服」「上衣」「衣架」などの語に使われます。",related:"衣服（衣類）；上衣（上着）；衣架（ハンガー）",senses:[{definition:"衣服全般、または身につける衣類を表す。",examples:["この服は着心地がよいです。"]}]},
+    "服":{headword:"服・衣類／従う・服用する",breakdown:"衣服の意味のほか、「服务」「服药」のように動作を表す語にも使われます。",related:"衣服（服）；服务（サービス）；服药（薬を服用する）",senses:[{definition:"衣服。また、文脈によって仕えることや薬を飲むことを表す。",examples:["彼は青い制服を着ています。"]}]},
+    "鞋":{headword:"靴・履物",breakdown:"革偏「革」は皮革製品に関係し、「圭」は字形・発音の手掛かりです。",related:"鞋子（靴）；鞋带（靴ひも）；运动鞋（運動靴）",senses:[{definition:"足を保護し、歩くときに履く履物。",examples:["私の靴はドアのそばに置いてあります。"]}]},
+    "雨":{headword:"雨・降雨",breakdown:"雨粒が空から落ちる様子を表した象形文字です。「下雨」「雨伞」などに使われます。",related:"下雨（雨が降る）；雨伞（傘）；雨天（雨の日）",senses:[{definition:"雲から水滴となって降ってくる雨。",examples:["外では雨が降っています。"]}]},
+    "风":{headword:"風・風の流れ／風潮",breakdown:"簡体字「风」は繁体字「風」を簡略化した形です。自然の風だけでなく、風潮や様式も表します。",related:"大风（強風）；风雨（風雨）；风格（スタイル）",senses:[{definition:"空気の流れとしての風。また、物事の傾向や様式を表すこともある。",examples:["今日は風がとても強いです。"]}]},
+    "火":{headword:"火・炎",breakdown:"燃え上がる炎をかたどった象形文字です。「火车」「火山」「着火」などに使われます。",related:"火车（列車）；火山（火山）；着火（着火する）",senses:[{definition:"燃焼によって光や熱を生じる現象。",examples:["気をつけてください。火はとても熱いです。"]}]},
+    "山":{headword:"山・山地",breakdown:"複数の峰を持つ山の形をかたどった象形文字です。",related:"高山（高い山）；山路（山道）；山上（山の上）",senses:[{definition:"周囲の土地より高くそびえる自然の地形。",examples:["週末に私たちは山へ登りに行きます。"]}]},
+    "石":{headword:"石・岩",breakdown:"古い字形は崖の下にある石を表します。「石头」「石桥」「宝石」などに使われます。",related:"石头（石）；石桥（石橋）；宝石（宝石）",senses:[{definition:"岩石を構成する硬い鉱物のかたまり。",examples:["道端に大きな石が一つあります。"]}]},
+    "田":{headword:"田・農地",breakdown:"畦道で区切られた農地をかたどった象形文字です。",related:"田地（田畑）；田野（野原・田園）；水田（水田）",senses:[{definition:"作物を育てるために使う土地。",examples:["祖父は田んぼで野菜を育てています。"]}]},
+    "木":{headword:"木・樹木／木材",breakdown:"枝と根を持つ木の形をかたどった象形文字です。樹木と木材の両方を表します。",related:"木头（木材）；木门（木のドア）；树木（樹木）",senses:[{definition:"樹木、または木から作られた材料や物。",examples:["このテーブルは木でできています。"]}]},
+    "米":{headword:"米・穀粒／メートル",breakdown:"穀物の粒を表す字形に由来します。長さの単位「米」としても使われます。",related:"米饭（ご飯）；大米（米）；玉米（トウモロコシ）",senses:[{definition:"稲のもみ殻を取り除いた食用の穀粒。また、長さの単位メートル。",examples:["私は毎日ご飯を食べます。"]}]},
+    "肉":{headword:"肉・食肉",breakdown:"古い字形は肉の形を表します。「牛肉」「鸡肉」「猪肉」などで種類を示します。",related:"牛肉（牛肉）；鸡肉（鶏肉）；猪肉（豚肉）",senses:[{definition:"動物の体のうち、食用となる筋肉などの部分。",examples:["この料理には肉がたくさん入っています。"]}]},
+    "鱼":{headword:"魚",breakdown:"魚の頭・胴体・尾をかたどった象形文字で、簡体字では形が簡略化されています。",related:"鱼肉（魚肉）；金鱼（金魚）；鱼汤（魚のスープ）",senses:[{definition:"水中で生活し、通常えらで呼吸する動物。",examples:["この魚は水の中を泳いでいます。"]}]},
+    "鸟":{headword:"鳥",breakdown:"頭・胴・翼・尾を持つ鳥の姿をかたどった象形文字です。",related:"小鸟（小鳥）；鸟类（鳥類）；鸟巢（鳥の巣）",senses:[{definition:"羽毛と翼、くちばしを持つ脊椎動物。",examples:["小鳥が一羽、木の上に止まっています。"]}]},
+    "花":{headword:"花・花びら／模様",breakdown:"草冠「艹」は植物に関係する意味を示し、「化」は発音の手掛かりです。",related:"鲜花（生花）；花园（花園）；开花（花が咲く）",senses:[{definition:"植物の花。また、文脈によって装飾的な模様を表す。",examples:["彼女は花を一束買いました。"]}]},
+    "草":{headword:"草・草本植物",breakdown:"草冠「艹」は植物に関係する意味を示し、「早」は発音の手掛かりです。",related:"青草（青い草）；草地（草地）；草原（草原）",senses:[{definition:"一般に茎が柔らかく、背丈の低い植物。",examples:["公園の草はとても緑色です。"]}]},
+    "树":{headword:"木・樹木／植える・築く",breakdown:"木偏「木」は樹木に関係し、「对」は発音の手掛かりです。名詞と動詞の用法があります。",related:"树木（樹木）；大树（大きな木）；树叶（木の葉）",senses:[{definition:"はっきりした木質の幹を持つ多年生植物。また、物事を築く意味にも使われる。",examples:["学校の入口に大きな木があります。"]}]},
+    "云":{headword:"雲",breakdown:"現代の字形を無理に意味部品へ分解せず、雲を表す字として全体で覚えます。",related:"白云（白い雲）；云朵（雲のかたまり）",senses:[{definition:"空に浮かぶ雲。",examples:["空には白い雲がいくつか浮かんでいます。"]}]},
+    "雪":{headword:"雪・降雪",breakdown:"雨冠「⻗」を持ち、雨や雪など天候に関係する字形の仲間です。",related:"雪花（雪の結晶）；下雪（雪が降る）",senses:[{definition:"大気中の水蒸気が凍って結晶となり、地上に降るもの。",examples:["冬にはここで雪が降ります。"]}]},
+    "窗":{headword:"窓・窓枠",breakdown:"穴冠「穴」は室内空間に関係する字形の手掛かりです。",related:"窗户（窓）；窗口（窓口・窓）",senses:[{definition:"建物の壁に設けられ、光や空気を取り入れる開口部。",examples:["窓を少し開けてください。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,zh:Object.freeze({...languages.zh,...zh})})
+  });
+})();
