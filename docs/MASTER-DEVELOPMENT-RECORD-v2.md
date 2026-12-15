@@ -702,3 +702,14 @@ Read and apply this section before other project documents. A newer explicit own
 - Exact-head regression for application commit 9f2c64a5094bb87caf21714f02995ab4d783d71d passed as run 49461242903: 169/169 tests, 0 failed, 0 skipped. It includes the final 72/72 Chinese permanent Lessons and the latest Dictionary overlay/example-parity changes.
 - No Supabase migration/write, staging preview, Japanese activation, merge or deployment has occurred.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-third-implementation-checkpoint--japanese-dictionary-expansion-and-all-permanent-lessons-translated-2026-12-15).
+
+### U3.10 Japanese translation checkpoint — existing-course coverage and private RPC design
+
+- Confirmed the owner’s scope clarification: U3.10 translates the existing English, Simplified Chinese and Malaysian Standard Malay courses into Japanese; it does not expand source-language vocabulary or activate a Japanese learning course.
+- Current permanent Lesson coverage: English **17/17**, Chinese **72/72**, Malay **72/72**. Current approved Daily Learning coverage: English **28 topics/25 applications**, Chinese **6/7**, Malay **60/60**; five English adaptive Revision topics are translated. Daily Discovery: English **95/95**, Chinese **93/93**, Malay **93/93**.
+- Japanese Dictionary overlay coverage is **125/810 English**, **121/206 Chinese**, **103/103 Malay** existing source headwords. Remaining Dictionary work is translation coverage only.
+- A read-only Production schema/RPC audit confirmed the registry and language-code constraints remain en/zh/ms across Quiz, EducationTile, Flashcards and the private learning-content catalogue. The feature branch now contains an additive private translation-overlay design; no schema change or database write was made.
+- Exact-head application regression run **49465297325** passed **180/180 tests** on code commit f5b1cbc8c4709461c561ef5881d1b2c178cdea9f. Design note commit e668019e65d045a1c9c091bffb20fc854b264c14 changes documentation only.
+- PR #58 remains a draft. No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+- Details: [U3.10 course translation scope and private RPC audit](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-ninth-implementation-checkpoint--course-translation-scope-confirmation-and-private-rpc-audit-2026-12-15).
+
