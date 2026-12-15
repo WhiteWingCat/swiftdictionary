@@ -605,6 +605,13 @@
     ,"Reconnect to the internet, then try again.":"インターネットに再接続してから、もう一度お試しください。"
     ,"Try again":"再試行"
 
+    ,"Terms & Conditions — SwiftDictionary":"利用規約 — SwiftDictionary"
+    ,"Dictionary Data Sources — SwiftDictionary":"辞書データの出典 — SwiftDictionary"
+    ,"Feedback · SwiftDictionary":"フィードバック · SwiftDictionary"
+    ,"Premium Plan | SwiftDictionary":"プレミアムプラン | SwiftDictionary"
+    ,"You're offline — SwiftDictionary":"オフラインです — SwiftDictionary"
+    ,"SwiftDictionary — Everyday English":"SwiftDictionary — 毎日の英語"
+
   });
   function translateCopy(value) {
     const source=String(value??"");
@@ -661,6 +668,9 @@
   };
   function apply(root = document) {
     const language = activeLanguage();
+    if(document.__swiftUiDefaultTitle===undefined)document.__swiftUiDefaultTitle=document.title||"";
+    const nextTitle=language==="ja"?translateCopy(document.__swiftUiDefaultTitle):document.__swiftUiDefaultTitle;
+    if(nextTitle&&document.title!==nextTitle)document.title=nextTitle;
     document.documentElement.lang = language === "ja" ? "ja" : "en";
     let count = 0;
     const selectNodes = selector => {
