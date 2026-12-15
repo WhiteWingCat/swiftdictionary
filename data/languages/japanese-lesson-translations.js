@@ -3312,7 +3312,7 @@
         {q:"具体例を導入する表現を選びましょう。",options:["For instance","Nevertheless","Consequently"],answer:0},
         {q:"調査結果を要約する表現を選びましょう。",options:["In summary","Meanwhile","Specifically"],answer:0},
         {q:"however が論理的に使われている文を選びましょう。",options:["The sample was small; however, the pattern was consistent.","The sample was small; however, for example, two replied.","The sample was small; however, firstly."],answer:0},
-        {q:"最も適切な編集方法を選びましょう。",options:["すべての接続表現を残す。","論理的なつながりのない接続表現を削除する。","すべての段落に moreover を追加する。"],answer:1}
+        {q:"最も適切な編集方法を選びましょう。",options:["Keep every transition.","Remove a transition with no logical link.","Add moreover to every paragraph."],answer:1}
       ]
     },
     "a-evidence-qualification":{
@@ -3328,7 +3328,7 @@
         {q:"因果関係を検証せず、二つの変数が同時に変化しています。適切な表現は？",options:["causes","is guaranteed to cause","is associated with"],answer:2},
         {q:"調査した状況に結果を限定する表現を選びましょう。",options:["Under the conditions tested","In every possible case","Without exception"],answer:0},
         {q:"予備データから導く、妥当な結論を選びましょう。",options:["The results prove the theory.","The results are consistent with the theory.","The theory is unquestionably true."],answer:1},
-        {q:"証拠の範囲が狭い場合、書き手は何をすべきですか？",options:["主張の範囲を広げる。","証拠が及ぶ範囲を明示する。","調査対象の詳細を隠す。"],answer:1}
+        {q:"証拠の範囲が狭い場合、書き手は何をすべきですか？",options:["Broaden the claim.","State the evidence boundary.","Hide the sample details."],answer:1}
       ]
     },
     "a-lexical-precision-colligation":{
