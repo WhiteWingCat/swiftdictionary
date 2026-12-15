@@ -196,17 +196,17 @@
       ])
     }),
     "en|ja": Object.freeze({
-      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja23"]),
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja24"]),
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
       dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
     }),
     "zh|ja": Object.freeze({
-      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja23"]),
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja24"]),
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
       dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
     }),
     "ms|ja": Object.freeze({
-      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja23"]),
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja24"]),
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
       dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
     }),
