@@ -19,7 +19,8 @@ test("All five Quiz batches contain 153 unique canonical question overlays",()=>
   assert.equal(ids.filter(id=>id.startsWith("u31-ms-")||id.startsWith("quiz-ms-en-")).length,42);
 });
 
-test("Each Quiz content migration contributes exactly 24 rows",()=>{
-  for(const sql of files)
-    assert.equal((sql.match(/^\('([^']+)',\d+,'ja',1,/gm)||[]).length,24);
+test("The four initial Quiz migrations have 24 rows each and batch 05 has 57",()=>{
+  for(const sql of files.slice(0,4))
+    assert.equal((sql.match(/^\\('([^']+)',\\d+,'ja',1,/gm)||[]).length,24);
+  assert.equal((files[4].match(/^\\('([^']+)',\\d+,'ja',1,/gm)||[]).length,57);
 });
