@@ -5302,3 +5302,26 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,en:Object.freeze({...languages.en,...en})})
   });
 })();
+
+
+/* U3.10 Malaysian Standard Malay Dictionary — Japanese translation batch 04. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    pensyarah:{headword:"講師・大学教員",senses:[{definition:"カレッジや大学で教える教育者。",examples:["講師は私たちの課題にフィードバックをくれました。","彼は講師に質問しました。"]}]},
+    kelas:{headword:"クラス・授業",senses:[{definition:"一緒に学ぶ生徒の集団、または特定の科目について行われる授業。",examples:["数学の授業は8時に始まります。","生徒たちは休み時間の後、教室に入りました。"]}]},
+    pen:{headword:"ペン",senses:[{definition:"インクを使って文字を書いたり絵を描いたりする筆記用具。",examples:["私は青いペンで名前を書きました。","そのペンは机の上に置き忘れられていました。"]}]},
+    pensel:{headword:"鉛筆",senses:[{definition:"黒鉛の芯が入っており、文字を書いたり絵を描いたりする筆記用具。",examples:["鉛筆で線を引いてください。","彼女は試験の前に鉛筆を削りました。"]}]},
+    kertas:{headword:"紙",senses:[{definition:"パルプから作られる薄い素材で、筆記、印刷、包装などに使われる。",examples:["一枚の紙に答えを書いてください。","その紙はリサイクルされました。"]}]},
+    sosej:{headword:"ソーセージ",senses:[{definition:"ひき肉と調味料を使って作られる、円筒形の食品。",examples:["その子どもはパンと一緒にソーセージを食べました。","そのソーセージは食べる前に加熱する必要があります。"]}]},
+    sarapan:{headword:"朝食",senses:[{definition:"通常、朝に食べる一日の最初の食事。",examples:["出発する前に朝食を食べました。","その朝食は父が用意しました。"]}]},
+    "makan tengah hari":{headword:"昼食・ランチ",senses:[{definition:"通常、正午ごろに食べる食事。",examples:["彼らは食堂で昼食を食べました。","私は昼食用の弁当を持ってきました。"]}]},
+    "makan malam":{headword:"夕食・晩ご飯",senses:[{definition:"通常、夕方または夜に食べる食事。",examples:["私たちは家族と一緒に夕食を食べました。","夕食はもうテーブルに用意されています。"]}]},
+    kopi:{headword:"コーヒー",senses:[{definition:"焙煎して挽いたコーヒー豆から作られる飲み物。",examples:["父は砂糖を入れずにコーヒーを飲みます。","その店ではホットコーヒーとアイスコーヒーを販売しています。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
