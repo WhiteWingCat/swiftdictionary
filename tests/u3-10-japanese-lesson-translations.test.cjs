@@ -19,7 +19,7 @@ test("Japanese Lesson tranche covers its declared English source lessons",()=>{
   const window=loadLessonSources();
   const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
-  for(const id of ["b-sentence","b-present","b-articles","b-countable-nouns"]){
+  for(const id of ["b-sentence","b-present","b-articles","b-countable-nouns","b-greetings-polite-expressions","b-places-getting-around"]){
     const original=source.find(item=>item.id===id);
     const target=translated[id];
     assert.ok(original,id+" source lesson exists");
@@ -52,8 +52,8 @@ test("Japanese Lesson translations are explicitly routed for all three existing 
 test("Japanese Lesson tranches cover one permanent lesson in Chinese and Malay",()=>{
   const window=loadLessonSources();
   const cases=[
-    {code:"zh",catalogue:window.SWIFT_CHINESE_LESSONS,ids:["zh-b-pinyin-foundations","zh-b-greetings-introductions"]},
-    {code:"ms",catalogue:window.SWIFT_MALAY_LESSONS,ids:["ms-b-greetings","ms-b-basic-sentence-order"]}
+    {code:"zh",catalogue:window.SWIFT_CHINESE_LESSONS,ids:["zh-b-pinyin-foundations","zh-b-greetings-introductions","zh-b-pronouns-basic-sentences"]},
+    {code:"ms",catalogue:window.SWIFT_MALAY_LESSONS,ids:["ms-b-greetings","ms-b-basic-sentence-order","ms-b-personal-information","ms-i-imbuhan-meN","ms-i-penjodoh-bilangan"]}
   ];
   for(const item of cases)for(const id of item.ids){
     const source=Object.values(item.catalogue).flat().find(lesson=>lesson.id===id);
