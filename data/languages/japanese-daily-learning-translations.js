@@ -886,3 +886,92 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     zh:Object.freeze({...current.zh,...zh})
   });
 })();
+
+
+/* Malay Daily Learning tranche 04: complete the remaining advanced records from tranche 03. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const ms={
+    "ms-topic-tone-and-register-03":{
+      title:"語調と語体を使い分ける",
+      body:"語体を選ぶ前に、書き手・読み手・コミュニケーションの目的の関係を考えましょう。正式、中立、くだけた語体では、語彙や文の構造が異なります。",
+      example:"行政機関への報告書では、正式な語体と正確な記述を使います。"
+    },
+    "ms-topic-evaluating-generalisation-03":{
+      title:"一般化された主張を評価する",
+      body:"「すべて」「常に」「決して」などの語を使う主張を見つけましょう。その主張の範囲を証拠が十分に裏付けているか確認します。",
+      example:"一つの例だけでは、すべての利用者が同じ問題に直面しているとは証明できません。"
+    },
+    "ms-topic-synthesis-03":{
+      title:"複数の情報源を統合する",
+      body:"統合とは、複数の情報源の発見を組み合わせ、より包括的な理解を築くことです。共通点をまとめ、違いを説明し、情報源の構成をそのまま写さないようにしましょう。",
+      example:"三つの報告書は同じ傾向を示していますが、測定方法は異なります。"
+    },
+    "ms-topic-counterargument-03":{
+      title:"反論と再反論を組み立てる",
+      body:"説得力のある議論は異なる見解を認め、理由や証拠で応答します。相手の立場を不公平に描写しないようにしましょう。",
+      example:"初期費用は高いものの、長期的な節約効果はその提案の実施を支持しています。"
+    },
+    "ms-topic-data-interpretation-03":{
+      title:"データとその限界を解釈する",
+      body:"表やグラフの主な傾向を説明しつつ、データの範囲を超えた主張を避けましょう。解釈に影響する期間、標本数、限界を明記します。",
+      example:"調査期間中に割合は増加しましたが、標本数が少ないため結論には限界があります。"
+    },
+    "ms-topic-editing-ambiguity-03":{
+      title:"曖昧な文を修正する",
+      body:"代名詞の指示対象、句の順序、節同士の関係を確認しましょう。読者が複数の意味に解釈できる場合は、文を書き直します。",
+      example:"意図する動作が明確になる位置に時間表現を移動させましょう。"
+    },
+    "ms-topic-policy-recommendations-03":{
+      title:"証拠に基づく提案を作成する",
+      body:"優れた提案は、問題・証拠・行動・評価可能な成果を結び付けます。事実と価値判断を区別し、実施上の限界を明記しましょう。",
+      example:"その提案には、明確な成功指標と評価期間が設定されています。"
+    },
+    "ms-application-register-rewrite-03":{
+      title:"読み手に合わせて語体を書き換える",
+      questions:[
+        {q:"正式な手紙に適した文を選びましょう。",explanation:"この表現は丁寧で、正式な文書にふさわしい依頼の形です。",options:["Saya ingin memohon pertimbangan pihak tuan/puan berhubung perkara tersebut.（本件についてご検討をお願い申し上げます。）","Korang kena settle benda ni cepat.（君たちは早くこれを片付けないと。）","Cepatlah jawab, saya tunggu.（早く返事して、待っているから。）","Benda tu memang teruk gila.（あれは本当にひどい。）"]}
+      ]
+    },
+    "ms-application-generalisation-check-03":{
+      title:"一般的な主張を検証する",
+      questions:[
+        {q:"回答者一人が否定的な意見を述べました。最も妥当な結論はどれですか？",explanation:"一人の回答だけでは、すべての利用者を代表するとは言えません。",options:["一人の回答者は否定的な意見を示したが、この結果はまだ全利用者を代表していない。","すべての利用者が不満を持っている。","ほかの利用者には異なる意見がない。","その意見だけで問題の原因が完全に証明された。"]}
+      ]
+    },
+    "ms-application-source-synthesis-03":{
+      title:"複数の情報源の結果を統合する",
+      questions:[
+        {q:"二つの報告書で異なる方法が使われている場合、最善の対応はどれですか？",explanation:"結果を統合する前に、方法と文脈を比較しましょう。",options:["結果を統合する前に方法と文脈を比較する。","方法を確認せず、すべての数値を合算する。","最も長い報告書だけを選ぶ。","結論が同じに見えるように違いを無視する。"]}
+      ]
+    },
+    "ms-application-counterargument-response-03":{
+      title:"反論に公平に応答する",
+      questions:[
+        {q:"反論に対する最も強い応答はどれですか？",explanation:"懸念を認めたうえで、関連する証拠や見積もりを示すと、議論が強くなります。",options:["費用への懸念を認め、長期的な費用見積もりを提示する。","相手を愚かだと呼ぶ。","追加の証拠なしに元の主張を繰り返す。","反論に答えなくてよいよう話題を変える。"]}
+      ]
+    },
+    "ms-application-data-limits-03":{
+      title:"データの限界を説明する",
+      questions:[
+        {q:"研究には参加者が12人しかいません。どの限界を述べるべきですか？",explanation:"標本数が少ないと、結果をより広い集団に一般化できる範囲が限られます。",options:["標本数が少ないため、結果を一般化できる範囲が限られる。","結果は必ず国全体を代表する。","参加者数は解釈に影響しない。","研究がすべての因果関係を証明した。"]}
+      ]
+    },
+    "ms-application-ambiguous-edit-03":{
+      title:"二通りに解釈できる文を修正する",
+      questions:[
+        {q:"代名詞の指示対象が不明確な文を修正するとき、最初にすべきことはどれですか？",explanation:"意図する名詞を特定し、指示対象が分かるように書き直しましょう。",options:["意図する名詞を特定し、指示を明確に書き直す。","説明せずに代名詞を増やす。","文中の名詞をすべて削除する。","読者に意味を推測させる。"]}
+      ]
+    },
+    "ms-application-recommendation-03":{
+      title:"評価可能な提案を作る",
+      questions:[
+        {q:"提案を評価しやすくする要素はどれですか？",explanation:"明確な成功指標と評価期間があれば、提案の成果を確認できます。",options:["明確な成功指標と評価期間。","測定方法のない一般的な約束。","問題と関係のない個人的意見。","責任者のいない行動一覧。"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    ms:Object.freeze({...current.ms,...ms})
+  });
+})();
