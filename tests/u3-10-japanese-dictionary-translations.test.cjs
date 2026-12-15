@@ -973,3 +973,28 @@ test("Japanese Dictionary expansion tranche 10 covers 20 further English and 20 
   assert.equal(coverage.translatedEntries,expectedCoverage,code+" Japanese coverage count is exact");
  }
 });
+
+
+test("Japanese Malay Dictionary expansion tranche 07 adds twenty source-complete everyday headwords",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["antara","api","apabila","arah","atas","awan","ayah","ayam","bandar","bangun","baring","bas","basah","bawah","bayar","belajar","beli","belum","benar","benda"];
+ const entries=window.SWIFT_MALAY_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"ms");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms[word];
+  assert.ok(source,"ms:"+word+" exists in the source Dictionary");
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"ms:"+word+" has Japanese headword and detail guidance");
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u);
+  assert.equal(record.examples.length,source.examples.length,"ms:"+word+" preserves entry-level examples");
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"ms:"+word+" preserves source sense count");
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"ms:"+word+" sense "+index+" has Japanese definition");
+   assert.equal(translated.examples.length,sense.examples.length,"ms:"+word+" preserves sense example count");
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
+  });
+ }
+ assert.ok(coverage.translatedEntries>=words.length,"coverage includes the complete Malay tranche");
+});
