@@ -409,3 +409,13 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head U3.10 Actions run **49450361863** passed **141/141 tests** (0 failed, 0 skipped) on application commit `f164d63f47a7aaa37567809c87b898d0a445a6dc`.
 - The run includes ten additional English Daily Discovery records and their Japanese content assertions. Direct English Discovery Japanese coverage is now 80 records; Chinese and Malay remain 93/93 each.
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Twenty-sixth implementation checkpoint — English Daily Discovery completed at 95/95 (2026-12-15)
+
+- Added the final five Japanese English Daily Discovery records: `comprehensive`, `astounding`, `intriguing`, the suffix word-formation insight and the natural-collocation usage insight.
+- Direct English Daily Discovery Japanese coverage is now **95/95**. Chinese and Malay Daily Discovery are also complete at 93/93 each.
+- Added an all-95 regression that reads the current English Discovery IDs from the real runtime source and verifies Japanese title/body plus definition/examples/tip for vocabulary records or example copy for usage insights.
+- Read-back syntax checks passed; in-memory coverage audit found 95/95 records with no missing IDs.
+- Latest exact-head U3.10 Actions run **49450719518** is queued on application commit `a1926b18b7ff371c45cdda00ecfe488f4460bada`. The previous full pass remains 141/141 on the 80-record English checkpoint; await the new run for this complete-catalogue test.
+- No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
