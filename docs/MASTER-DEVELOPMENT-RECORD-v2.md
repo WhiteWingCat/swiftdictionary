@@ -621,3 +621,9 @@ Read and apply this section before other project documents. A newer explicit own
 - Only the nine records in expansion batch 08 remain in the local Malay permanent Lesson source set.
 - Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-eighth-implementation-checkpoint--malay-permanent-lessons-6372-verified-2026-12-15).
 
+### U3.10 Japanese translation checkpoint — Malaysian Standard Malay permanent Lessons 72/72
+
+- Added Japanese translations for the final nine lessons in Malay expansion batch 08. All **72/72** Malay permanent Lessons are now translated across the foundation asset and expansion batches 02–08.
+- Exact-head run 49456614645 passed **155/155 tests**, 0 failed, 0 skipped, on application commit `431ae3cb30021c818e4e85bf98ed8743fe007803`.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#thirty-ninth-implementation-checkpoint--all-malay-permanent-lessons-translated-7272-2026-12-15).
+
