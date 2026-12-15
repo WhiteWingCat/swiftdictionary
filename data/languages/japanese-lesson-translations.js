@@ -1330,7 +1330,7 @@
       practices:[
         {q:"雲に覆われた空を表す語はどれですか？",options:["mendung（曇り）","kering（乾燥した）","sempit（狭い）","tajam（鋭い）"],answer:0},
         {q:"文を完成させてください：「Ketika hujan, eloklah kita membawa ___.」",options:["payung（傘）","bantal（枕）","sudu（スプーン）","dompet（財布）"],answer:0},
-        {q:"最も自然な文はどれですか？",options:["今日はとても暑いです。","Hari ini cuaca memakai panas。","Panas hari ini cuaca kepada。","Cuaca sangat membawa panas。"],answer:0}
+        {q:"最も自然な文はどれですか？",options:["今日はとても暑いです。","「Hari ini cuaca memakai panas」という不自然な語順","「Panas hari ini cuaca kepada」という不自然な語順","「Cuaca sangat membawa panas」という不自然な語順"],answer:0}
       ]
     },
     "ms-b-transport-and-travel":{
@@ -1344,7 +1344,7 @@
       practices:[
         {q:"目的地を示す前置詞はどれですか？",options:["ke（〜へ）","dari（〜から）","dengan（〜と／〜で）","tanpa（〜なしで）"],answer:0},
         {q:"適切な動詞を選んでください：「Saya ___ kereta ke tempat kerja.」",options:["memandu（運転する）","meminum（飲む）","menjahit（縫う）","menyapu（掃く）"],answer:0},
-        {q:"移動時間を表す文はどれですか？",options:["移動には二時間かかります。","Perjalanan di sebelah kiri。","Perjalanan warna biru。","Perjalanan tanpa destinasi。"],answer:0}
+        {q:"移動時間を表す文はどれですか？",options:["移動には二時間かかります。","「Perjalanan di sebelah kiri」という不自然な表現","「Perjalanan warna biru」という不自然な表現","「Perjalanan tanpa destinasi」という不自然な表現"],answer:0}
       ]
     },
     "ms-b-health-and-appointments":{
@@ -1356,7 +1356,7 @@
       examples:["おはようございます。空きがあれば、木曜日に医師の予約を取りたいです。（Selamat pagi. Saya ingin membuat janji temu dengan doktor pada hari Khamis, jika ada kekosongan.）"],
       mistakes:["一般的な健康表現を診断とみなさないでください。中立的な言葉を使い、専門家の助言を求めましょう。"],
       practices:[
-        {q:"予約を依頼するときに適切な表現はどれですか？",options:["Saya ingin membuat janji temu。（予約を取りたいです。）","Saya menutup tingkap temu。（予約の窓を閉めます。）","Saya memasak janji temu。（予約を料理します。）","Saya melukis pukul doktor。（医師の時刻を描きます。）"],answer:0},
+        {q:"予約を依頼するときに適切な表現はどれですか？",options:["Saya ingin membuat janji temu。（予約を取りたいです。）","「Saya menutup tingkap temu」という不自然な語順（予約の窓を閉めます。）","「Saya memasak janji temu」という不自然な語順（予約を料理します。）","「Saya melukis pukul doktor」という不自然な語順（医師の時刻を描きます。）"],answer:0},
         {q:"予約時の混乱を避けるのに役立つ情報は何ですか？",options:["日付と時刻","服の色","音楽の種類","食べ物の名前"],answer:0},
         {q:"丁寧な文はどれですか？",options:["利用可能な時間について伺ってもよろしいですか？","今すぐ時間を出せ！","私は聞きたくありません。","すべての時間は私のものでなければならない。"],answer:0}
       ]
@@ -1399,7 +1399,7 @@
       mistakes:["説明を名詞から遠く離して、何を指すのか曖昧にしないでください。"],
       practices:[
         {q:"関係節における「yang」の主な働きは何ですか？",options:["名詞と説明をつなぐ","数量を示す","過去の時間だけを示す","すべての動詞を置き換える"],answer:0},
-        {q:"正しい関係節の文はどれですか？",options:["私が借りた本は面白いです。","Yang buku saya pinjam itu menarik。","Buku menarik yang itu saya。","Saya yang buku itu pinjam menarik。"],answer:0},
+        {q:"正しい関係節の文はどれですか？",options:["私が借りた本は面白いです。","「Yang buku saya pinjam itu menarik」という不自然な語順","「Buku menarik yang itu saya」という不自然な語順","「Saya yang buku itu pinjam menarik」という不自然な語順"],answer:0},
         {q:"「yang」の指示対象を明確にする必要があるのはなぜですか？",options:["読者が説明されている名詞を特定できるようにするため","文を常に長くするため","すべての名詞を省略するため","句読点を使わないため"],answer:0}
       ]
     },
