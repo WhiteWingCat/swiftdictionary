@@ -1141,7 +1141,7 @@
       mistakes:["「Komputer itu oleh juruteknik membaiki」と書かないでください。この語順は意図する標準的な受動文になりません。"],
       practices:[
         {q:"「Mira menutup pintu itu」の正しい三人称受動文はどれですか？",options:["そのドアはMiraによって閉められます。","「Pintu itu Mira menutup oleh」という不自然な語順","「Ditutup Mira pintu oleh itu」という不自然な語順","「Mira oleh pintu itu ditutup」という不自然な語順"],answer:0},
-        {q:"一人称代名詞を使う適切な受動構文はどれですか？",options:["その仕事は私が仕上げました。","Kerja itu disiapkan saya oleh。","Saya oleh kerja itu siapkan。","Kerja itu menyiapkan saya。"],answer:0},
+        {q:"一人称代名詞を使う適切な受動構文はどれですか？",options:["その仕事は私が仕上げました。","「Kerja itu disiapkan saya oleh」という不自然な語順","「Saya oleh kerja itu siapkan」という不自然な語順","その仕事が私を準備します。"],answer:0},
         {q:"「Surat itu ditulis oleh Hana」という受動文の焦点は何ですか？",options:["その手紙（Surat itu）","Hanaだけ","oleh（〜によって）","ditulis（書かれた）だけ"],answer:0}
       ]
     },
