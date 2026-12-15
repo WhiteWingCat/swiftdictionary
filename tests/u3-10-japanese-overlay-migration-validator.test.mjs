@@ -20,7 +20,7 @@ test("Quiz overlay parser handles null option arrays",()=>{
 });
 
 test("EducationTile overlay parser handles a nullable hint and JSON options",()=>{
-  const line = "('et-en-en-native-ms-q-a-001',1,'ja',1,'この質問を読んでください。',null,'説明文です。','[{\\"id\\":\\"a\\",\\"text\\":\\"選択肢A\\"},{\\"id\\":\\"b\\",\\"text\\":\\"選択肢B\\"},{\\"id\\":\\"c\\",\\"text\\":\\"選択肢C\\"},{\\"id\\":\\"d\\",\\"text\\":\\"選択肢D\\"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),";
+  const line = `('et-en-en-native-ms-q-a-001',1,'ja',1,'この質問を読んでください。',null,'説明文です。','[{"id":"a","text":"選択肢A"},{"id":"b","text":"選択肢B"},{"id":"c","text":"選択肢C"},{"id":"d","text":"選択肢D"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),`;
   const row = parseOverlayRow(line,"educationtile");
   assert.equal(row.hintText,null);
   assert.equal(row.options.length,4);
