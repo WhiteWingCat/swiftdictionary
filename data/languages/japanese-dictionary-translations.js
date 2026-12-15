@@ -984,3 +984,39 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+/* Keep every two-example Malay translation aligned with its source record. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const existing=current.languages?.ms||{};
+  const examples={
+    "pasar raya":["私たちはスーパーマーケットで食料品を買いました。","そのスーパーマーケットには駐車場があります。"],
+    "balai polis":["彼らは届け出をするために警察署へ行きました。","その警察署は消防署の近くにあります。"],
+    "pejabat pos":["私は郵便局で小包を送りました。","その郵便局では切手を販売しています。"],
+    "e-mel":["その用紙を電子メールで送ってください。","私はまだ講師からのメールを読んでいません。"],
+    "lapangan terbang":["彼らは予定より二時間早く空港に到着しました。","その空港は休暇シーズンに混雑します。"],
+    meja:["その本はテーブルの上にあります。","彼らは食卓で話し合いました。"],
+    kerusi:["この椅子に座ってください。","その木製の椅子はかなり重いです。"],
+    lampu:["寝る前に電気を消してください。","その街灯は点灯していません。"],
+    kipas:["その天井扇はゆっくり回っています。","この部屋は暑いので、扇風機をつけてください。"],
+    "peti sejuk":["牛乳を冷蔵庫に入れてください。","その冷蔵庫は掃除する必要があります。"],
+    "mesin basuh":["その洗濯機は作動中です。","私は汚れた衣類を洗濯機に入れました。"],
+    pakaian:["学校の制服はきちんと着用してください。","その衣類は収納する前に洗ってください。"],
+    kasut:["その運動靴はランニングに適しています。","中に入る前に靴を脱いでください。"],
+    payung:["雨が降るかもしれないので、傘を持っていってください。","彼女は歩きながら傘を開きました。"],
+    sabun:["石けんで手を洗ってください。","その石けんはよい香りがします。"],
+    tuala:["使った後はタオルを掛けてください。","私はプールにタオルを持っていきました。"],
+    mandi:["弟は学校へ行く前に入浴します。","私は運動した後にシャワーを浴びます。"],
+    senyum:["彼女は友人を見て微笑みました。","お客様には礼儀正しく笑顔で接してください。"],
+    ketawa:["彼らはその面白い話を聞いて笑いました。","ほかの人が話しているときに笑わないでください。"]
+  };
+  const ms=Object.fromEntries(Object.entries(examples).map(([word,items])=>{
+    const record=existing[word];
+    const senses=Array.isArray(record?.senses)?record.senses.map(sense=>({...sense,examples:items.slice()})):[];
+    return [word,{...record,senses}];
+  }));
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...current.languages,ms:Object.freeze({...existing,...ms})})
+  });
+})();
