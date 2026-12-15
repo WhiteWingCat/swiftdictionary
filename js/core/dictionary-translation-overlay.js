@@ -105,7 +105,8 @@
       }
       if(entryTranslated){
         entry.definitionJa=sourceSenses[0]?.definitionJa||entry.definitionJa||"";
-        if(Array.isArray(sourceSenses[0]?.examplesJa))entry.examplesJa=[...sourceSenses[0].examplesJa];
+        if(Array.isArray(record.examples))entry.examplesJa=[...record.examples];
+        else if(Array.isArray(sourceSenses[0]?.examplesJa))entry.examplesJa=[...sourceSenses[0].examplesJa];
         entry.translationStatus={...(entry.translationStatus||{}),ja:"machine_assisted_draft"};
         entry.translationProvenanceJa=japaneseTranslationData().provenance||"Machine-assisted Japanese translation draft.";
         translatedEntries++;
