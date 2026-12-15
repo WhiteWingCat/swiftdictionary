@@ -451,7 +451,7 @@ test("Malay Daily Discovery reuses Japanese Dictionary entries for all 93 approv
   const start=runtime.indexOf("const MALAY_DAILY_DISCOVERY_APPROVED_WORDS");
   const open=runtime.indexOf("[",start),end=runtime.indexOf("];",open);
   const slugs=[...runtime.slice(open,end).matchAll(/"([^"]+)"/g)].map(match=>match[1]);
-  const slug=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const slug=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   assert.equal(slugs.length,93,"approved Malay Daily Discovery source catalogue remains 93 words");
   for(const id of slugs){
     const source=dictionary.find(entry=>slug(entry.word)===id);
