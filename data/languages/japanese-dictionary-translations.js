@@ -3469,3 +3469,77 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
 };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,en:Object.freeze({...languages.en,...en}),zh:Object.freeze({...languages.zh,...zh})})});
 })();
+
+
+/* U3.10 Japanese English Dictionary tranche 02.
+ * Source headwords, sense order and per-sense example counts are preserved.
+ * These are AI-assisted translation drafts, not human-certified translations.
+ */
+(() => {
+  "use strict";
+  const current = window.SWIFT_DICTIONARY_JA_TRANSLATIONS;
+  const en = {
+    abundant: {
+      headword: "豊富な・十分にある",
+      senses: [{definition:"大量に存在し、必要な量を十分に満たしている。",examples:["夏には市場に新鮮な果物が豊富に並ぶ。","その地域には豊富な天然資源がある。"]}]
+    },
+    accept: {
+      headword: "受け入れる・承諾する・認める",
+      senses: [
+        {definition:"提供されたものを受け取る、引き受ける、または検討することに同意する。",examples:["彼女は夕食への招待を受け入れた。","その提案は、日程を調整すれば受け入れられます。"]},
+        {definition:"ある事柄が真実、有効、または避けられないことを認める。",examples:["彼が真実を受け入れるまでには時間がかかった。","彼女はその間違いについて責任を認めた。"]}
+      ]
+    },
+    access: {
+      headword: "利用・アクセス・接近する権利",
+      senses: [
+        {definition:"場所に入る、何かを利用する、または情報などを入手する権利や機会。",examples:["学生は放課後に図書館を利用できる。","新しいスロープによって、車いす利用者は建物に入りやすくなった。"]},
+        {definition:"特にコンピューターやアカウントを使って、場所に入る、情報を開く、または取得する。",examples:["パスワードを忘れたため、自分のアカウントにアクセスできない。","プロフィールからレッスン教材にアクセスできます。"]}
+      ]
+    },
+    accurate: {
+      headword: "正確な・誤りのない",
+      senses: [{definition:"事実や基準と一致しており、間違いがない。",examples:["情報が正確であることを必ず確認してください。","その地図は目的地を見つけるのに十分な精度がある。"]}]
+    },
+    achieve: {
+      headword: "達成する・成し遂げる",
+      senses: [{definition:"努力を重ねて、目標を実現したり、物事をやり遂げたりする。",examples:["彼女は目標を達成するために懸命に努力した。","定期的に練習すれば、多くのことを成し遂げられる。"]}]
+    },
+    active: {
+      headword: "活動的な・積極的な・稼働中の",
+      senses: [
+        {definition:"活動したり、物事に参加したりしており、不活発ではない。",examples:["私の祖父は今でもとても活動的だ。"]},
+        {definition:"機能している、作動している、または現在使用されている。",examples:["建物が閉まっている間は、警報装置が作動している。"]}
+      ]
+    },
+    actually: {
+      headword: "実際には・実は",
+      senses: [{definition:"事実を強調したり、思い込みや誤解を訂正したりするときに使う。",examples:["店は閉まっていると思ったが、実際には開いていた。","実は、私はもうその報告書を完成させています。"]}]
+    },
+    adapt: {
+      headword: "適応する・順応させる・改変する",
+      senses: [
+        {definition:"新しい状況に合わせて、自分の行動や取り組み方を変える。",examples:["新しい職場に慣れるまで一週間かかった。"]},
+        {definition:"別の目的や状況で使えるように、物事の形や内容を変更する。",examples:["チームはモバイル画面に合わせてデザインを変更した。"]}
+      ]
+    },
+    add: {
+      headword: "加える・足す・付け加える",
+      senses: [
+        {definition:"あるものを別のものと一緒にしたり、組み合わせて量を増やしたりする。",examples:["リストに私の名前を加えてもらえますか。","塩を少し加えて、スープをかき混ぜてください。"]},
+        {definition:"さらに何かを述べたり、追加の情報を含めたりする。",examples:["もう一点付け加えたいことがあります。","彼女は会議が延期されたと付け加えた。"]}
+      ]
+    },
+    advice: {
+      headword: "助言・アドバイス・忠告",
+      senses: [{definition:"人が何をすべきかについての提案や勧め。",examples:["先生は私に役立つ助言をしてくれた。","少し助言をいただいてもよろしいでしょうか。"]}]
+    }
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
+    ...current,
+    languages: Object.freeze({
+      ...current.languages,
+      en: Object.freeze({...current.languages.en, ...en})
+    })
+  });
+})();
