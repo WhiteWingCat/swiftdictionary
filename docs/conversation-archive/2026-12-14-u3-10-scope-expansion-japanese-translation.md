@@ -309,3 +309,11 @@ No schema or data writes were made. The additive migration sequence must install
 - Targeted in-memory audit result: **93 approved slugs, 93 source matches, 93 Japanese translation records, zero missing, zero sense-count mismatches**. Updated test and dictionary files pass syntax compilation.
 - Latest exact-head U3.10 Actions run **49448404165** is in progress on application commit `4fff3eec43c7304d925f555d6ef04205656802df`; await completion before claiming the new full-catalogue test passed in CI.
 - No Supabase writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred.
+
+
+## Fourteenth implementation checkpoint — full-catalogue test harness correction (2026-12-15)
+
+- U3.10 Actions run **49448404165** failed only in the newly expanded all-93 Malay Discovery test. The source audit itself showed the full 93/93 pack coverage; the test helper's incorrectly escaped Unicode combining-mark class removed the letter `u` from plain ASCII words, so the valid source word `bantu` could not match its slug.
+- Simplified the test slug normalizer to match the runtime's ASCII slug transformation for this approved Malaysian Standard Malay catalogue. The correction is in commit `c864796eb43b4dd15502776c6e3013be634c16a5`.
+- The separate in-memory source audit remains: 93/93 approved words resolve to source entries and Japanese translations, with zero missing records and zero sense-count mismatches. Await a fresh exact-head Actions result for the corrected test.
+- No production code or Japanese translation content changed in this correction; no database writes/migrations, staging preview, activation, merge or deployment occurred.
