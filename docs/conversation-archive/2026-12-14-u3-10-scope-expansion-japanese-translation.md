@@ -230,3 +230,13 @@ No schema or data writes were made. The additive migration sequence must install
 
 - Added a dedicated regression test for the ten advanced English Daily Topics and ten Daily Applications added in tranche 04. It verifies Japanese topic title/body/example copy, Japanese question prompts/explanations, two questions per application, three options per question and non-empty source-language answer choices.
 - GitHub Actions run **49443804386** passed **112/112 tests** (0 failed, 0 skipped) on exact application head `0d1e3829e773185081ade9af4845cc0ca3b4c65c`.
+
+## Seventh implementation checkpoint — Daily Learning expansion and source QA (2026-12-15)
+
+- Exact-head U3.10 run **49444454365** passed **118/118 tests** (0 failed, 0 skipped) on application head **7737fad08d7004d217be815d109cc2cfd32bfe22**.
+- The separate Daily Learning language-pool regression **49444454448** was still queued at this checkpoint; do not claim it passed on this head until its job completes.
+- English Daily Learning now matches the complete static source inventory: **28/28 topics and 25/25 applications**. Chinese coverage is **6/6 topics and 7/7 applications**. Malay coverage is **40/60 topics and 40/60 applications**; 20 topics and 20 applications remain outstanding.
+- Five source Malay Daily Learning answer-key mismatches were corrected after checking option order and semantics: advanced clothing 1→0 (waterproof jacket); lunch 2→3 (makan tengah hari); direction 3→2 (kanan); rainy-day clothing 2→3 (baju hujan); school tool 3→2 (pemadam). Tests assert the corrected indexes. Japanese options retain source order and learning-language terms.
+- Dictionary and permanent Lesson sample coverage remains 26 English / 21 Chinese / 19 Malay headwords and six English / three Chinese / five Malay lesson IDs. This is not complete Dictionary or Lessons coverage.
+- Chinese and Malay Discovery still need full coverage of their 93-entry active pools. Quiz/EducationTile question-bank translations and RPC support remain unimplemented.
+- No Production or Staging writes/migrations, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains draft; Japanese remains hidden and no Japanese learning course is being launched.
