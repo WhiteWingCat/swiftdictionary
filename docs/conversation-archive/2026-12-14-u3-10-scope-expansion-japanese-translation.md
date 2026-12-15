@@ -517,3 +517,12 @@ No schema or data writes were made. The additive migration sequence must install
 - The source-linked regression checks all lesson fields, Japanese script, field counts, practice counts, option counts and original answer indexes.
 - Exact-head run **49455119198** passed **150/150 tests**, 0 failed, 0 skipped, on application commit `a569d12a5dfdb41e95de8769b0271c7fefef2aa6`.
 - Added the next nine Japanese Malay Lessons from expansion batch 04 (weather/clothing, transport/travel, health/appointments, reported speech, modality/obligation, relative clauses, register/audience, editing and proposal writing). Commits: `34f38097410661ecf26ee25fd6eabe82a8411cda` and `65728d397d29896daa960d3ed304a47b3c916d33`. Exact-head run **49455267006** is queued; batch 04 is not yet counted as verified.
+
+
+## Thirty-sixth implementation checkpoint — Malay permanent Lessons 36/72 verified (2026-12-15)
+
+- Added Japanese translations for all nine lessons in `data/malay-lessons-expansion-04.js`: weather/clothing, transport/travel, health/appointments, reported speech, modality/obligation, relative clauses, register/audience, editing/error correction and proposal/persuasive writing.
+- Malay permanent Lesson Japanese coverage is now **36/72**: foundation plus expansion batches 02, 03 and 04.
+- The first batch-04 run found untranslated malformed source distractors. These are now shown as quoted malformed Malay with Japanese explanations, preserving the source's pedagogical distinction without leaving raw untranslated distractors.
+- Exact-head run **49455374758** passed **151/151 tests**, 0 failed, 0 skipped, on application commit `ba24b4d576c1ffd9a01340abec256eeededb2177`.
+- No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
