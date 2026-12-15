@@ -605,6 +605,12 @@
     ,"Reconnect to the internet, then try again.":"インターネットに再接続してから、もう一度お試しください。"
     ,"Try again":"再試行"
 
+    ,"e.g. yet, or search page":"例：yet、または検索ページ"
+    ,"Describe the issue or suggestion as clearly as you can...":"問題や提案の内容を、できるだけ分かりやすく具体的に説明してください…"
+    ,"Page navigation":"ページ内の移動"
+    ,"Free and Premium plan comparison":"無料プランとプレミアムプランの比較"
+    ,"Allowance details":"利用回数の詳細"
+
     ,"Terms & Conditions — SwiftDictionary":"利用規約 — SwiftDictionary"
     ,"Dictionary Data Sources — SwiftDictionary":"辞書データの出典 — SwiftDictionary"
     ,"Feedback · SwiftDictionary":"フィードバック · SwiftDictionary"
