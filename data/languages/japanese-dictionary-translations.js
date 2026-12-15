@@ -217,3 +217,96 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+
+/* Dictionary tranche 03: ten more common entries for each existing course. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const en={
+    add:{headword:"加える・追加する",part:"動詞",senses:[
+      {definition:"何かを別のものに加える、または複数のものを合わせて数量を増やす。",examples:["スープに塩を少し加えて、かき混ぜてください。","その店はメニューに新しい料理を二つ追加しました。"]},
+      {definition:"さらに何かを述べたり、追加情報を含めたりする。",examples:["彼女は説明に重要な点を付け加えました。","最後に一つだけ付け加えたいことがあります。"]}
+    ]},
+    admire:{headword:"称賛する・感心する",part:"動詞",senses:[{definition:"人の優れた点を尊敬したり、印象的または美しいものを高く評価したりする。",examples:["彼女が批判に冷静に対処したことに感心しています。","彼らは立ち止まって古い建物を眺め、その美しさをたたえました。"]}]},
+    admit:{headword:"認める・入場を許可する",part:"動詞",senses:[
+      {definition:"多くの場合、ためらいながらも、何かが真実であると認める。",examples:["彼は自分が間違いを犯したことを認めました。","正直に言うと、これは予想していたより難しいです。"]},
+      {definition:"人が場所に入ることを許可する、または機関などが人を正式に受け入れる。",examples:["入場券を持っている人だけが会場に入れます。","その大学は今年、新しい学生を受け入れました。"]}
+    ]},
+    adore:{headword:"大いに愛する・とても気に入る",part:"動詞",senses:[{definition:"人や物を非常に深く愛する、または強く好む。",examples:["彼は幼い姪をとてもかわいがっています。","彼女は旧市街の静かな通りが大好きです。"]}]},
+    advantage:{headword:"利点・強み・有利な点",part:"名詞",senses:[{definition:"成功や進歩を容易にする条件や特徴。",examples:["二つの言語を話せることは強みになります。","この計画の利点の一つは、時間を節約できることです。"]}]},
+    advice:{headword:"助言・アドバイス",part:"名詞",senses:[{definition:"誰かが何をすべきかについての提案や勧め。",examples:["先生は私に役立つ助言をくれました。","少しアドバイスをいただけますか？"]}]},
+    afford:{headword:"余裕がある・負担できる",part:"動詞",senses:[
+      {definition:"何かの代金を支払えるだけのお金がある。",examples:["今年は新しい車を買う余裕がありません。","今は新しいノートパソコンを買うことができません。"]},
+      {definition:"問題を引き起こさずに、何かを行うための十分な時間、空間、または能力がある。",examples:["これ以上時間を無駄にする余裕はありません。","私たちにはそのような危険を冒す余裕がありません。"]}
+    ]},
+    allow:{headword:"許可する・可能にする",part:"動詞",senses:[
+      {definition:"人が何かをすることを認め、行動を許可する。",examples:["両親は私が十時まで外出することを許可しています。","学校ではコンピューター室への飲食物の持ち込みを認めていません。"]},
+      {definition:"何かを可能にする、または実現する機会を与える。",examples:["この切符があれば博物館に入れます。","新しい制度によって、より柔軟な働き方が可能になります。"]}
+    ]},
+    alternative:{headword:"代替案・別の選択肢",part:"名詞・形容詞",senses:[
+      {definition:"別のものの代わりに利用できる選択肢や可能性。",examples:["この高価な道具の代わりになるものが必要です。","もっと安い代替案はありますか？"]},
+      {definition:"通常のものや既存の選択肢とは異なり、代わりに利用できる。",examples:["彼らは従来とは異なる方法を提案しました。","代替エネルギー源への関心が高まっています。"]}
+    ]},
+    although:{headword:"〜だけれども・〜にもかかわらず",part:"接続詞",senses:[{definition:"事実を認めながら、それと対照的な内容を導く表現。",examples:["雨が降っていましたが、私たちは散歩に出かけました。","彼女は疲れていましたが、仕事を終えました。"]}]}
+  };
+  const zh={
+    "从":{headword:"〜から・従う",part:"中国語の語彙",senses:[{definition:"出発点や起点、出所を示す。また、誰かに従うという意味も表す。",examples:["私はマレーシアから来ました。"]}]},
+    "他":{headword:"彼・彼を",part:"中国語の語彙",senses:[{definition:"男性、または性別が特定されていない第三者を指す代名詞。",examples:["彼は近くに住んでいます。"]}]},
+    "会":{headword:"できる・会合・会計",part:"中国語の語彙",senses:[
+      {definition:"能力や可能性、または会合・集まりを表す。通常 huì と発音する。",examples:["私は中国語を少し話せます。","明日の午後、会議があります。"]},
+      {definition:"会計や簿記を表す語に使われ、kuài と発音する。",examples:["彼女は大学で会計を学んでいます。"]}
+    ]},
+    "住":{headword:"住む・滞在する",part:"中国語の語彙",senses:[{definition:"ある場所を生活の拠点にする、または一時的に滞在する。",examples:["あなたはどこに住んでいますか？"]}]},
+    "你":{headword:"あなた・君",part:"中国語の語彙",senses:[{definition:"会話の相手を指す二人称代名詞。",examples:["今日は元気ですか？"]}]},
+    "再":{headword:"もう一度・その後",part:"中国語の語彙",senses:[{definition:"動作の繰り返し、次に起こること、または次の段階を表す。",examples:["もう一度言ってください。"]}]},
+    "出":{headword:"出る・出口・生み出す",part:"中国語の語彙",senses:[{definition:"内側から外側へ移動すること、現れること、または何かを生産することを表す。",examples:["彼はコーヒーを買いに出かけました。"]}]},
+    "别":{headword:"別の・〜しないで",part:"中国語の語彙",senses:[{definition:"別のものを表すほか、禁止や制止を表すときにも使う。",examples:["鍵を持っていくのを忘れないでください。"]}]},
+    "到":{headword:"到着する・〜まで",part:"中国語の語彙",senses:[{definition:"場所や時間の地点に到達することを表す。",examples:["私は八時に会社に着きます。"]}]},
+    "力":{headword:"力・強さ・努力",part:"漢字",senses:[{definition:"物理的な力、能力、または努力を表す。",examples:["もう少し努力してください。"]}]}
+  };
+  const ms={
+    boleh:{headword:"できる・してもよい",part:"助動詞",senses:[
+      {definition:"何かを行う能力がある。",examples:["彼は上手に泳ぐことができます。"]},
+      {definition:"何かを行う許可を得ている。",examples:["ここに座ってもかまいません。"]}
+    ]},
+    buku:{headword:"本・帳簿",part:"名詞",senses:[
+      {definition:"読書や参照のために、紙のページをまとめて綴じた出版物。",examples:["その本にはたくさんの写真が載っています。"]},
+      {definition:"情報を記録するために使う記録帳や台帳。",examples:["係員は来訪者の記録帳に名前を書きました。"]}
+    ]},
+    datang:{headword:"来る・到着する",part:"動詞",senses:[
+      {definition:"別の場所から目的の場所に到着する。",examples:["バスは時間どおりに到着しました。"]},
+      {definition:"特に時間や機会について、現れる、または起こる。",examples:["その機会は適切な時期に訪れました。"]}
+    ]},
+    dengan:{headword:"〜と一緒に・〜で",part:"前置詞",senses:[
+      {definition:"人や物が別の人や物と一緒に存在することを示す。",examples:["彼らは同僚と昼食を食べました。"]},
+      {definition:"動作に使う道具や方法を示す。",examples:["彼女は鉛筆で書きました。"]}
+    ]},
+    kawan:{headword:"友人・仲間",part:"名詞",senses:[
+      {definition:"親しい関係や友好的なつながりを持つ人。",examples:["彼は小学校の頃からの友人です。"]},
+      {definition:"活動に参加したり、誰かに同行したりする人。",examples:["私は市場へ友人と一緒に行きました。"]}
+    ]},
+    makan:{headword:"食べる・浸食する",part:"動詞",senses:[
+      {definition:"生活に必要な食物を口にして摂取する。",examples:["私たちは午後一時に昼食を食べます。"]},
+      {definition:"特定の文脈で、物質を徐々に消費したり侵食したりする。",examples:["さびが金属の表面を少しずつ侵食しました。"]}
+    ]},
+    minum:{headword:"飲む",part:"動詞",senses:[{definition:"口から液体を体内に取り入れる。",examples:["彼女は毎朝、牛乳を一杯飲みます。"]}]},
+    pergi:{headword:"行く・立ち去る",part:"動詞",senses:[
+      {definition:"別の場所へ向かって移動する。",examples:["私たちは夕食の後で店に行きました。"]},
+      {definition:"今いる場所や状況から離れる。",examples:["彼は会議が終わる前にその場を離れました。"]}
+    ]},
+    rumah:{headword:"家・活動の拠点",part:"名詞",senses:[
+      {definition:"人や家族が生活する建物。",examples:["その家には寝室が三つあります。"]},
+      {definition:"ある活動の中心となる場所や機関。",examples:["その団体は地域の文化活動の拠点になっています。"]}
+    ]},
+    sekolah:{headword:"学校",part:"名詞",senses:[{definition:"生徒が教師の指導を受けながら学ぶ場所。",examples:["生徒たちは学校のホールに集まりました。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...current.languages,
+      en:Object.freeze({...current.languages?.en,...en}),
+      zh:Object.freeze({...current.languages?.zh,...zh}),
+      ms:Object.freeze({...current.languages?.ms,...ms})
+    })
+  });
+})();
