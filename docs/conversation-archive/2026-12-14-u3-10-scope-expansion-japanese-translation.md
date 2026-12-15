@@ -280,3 +280,13 @@ No schema or data writes were made. The additive migration sequence must install
 - Latest application commits: `857576b43b1eede849b9d1beee660e09e565deef` (ten translations), `e022e0ea2cdaf46b50004b2785e45bc366303e46` (terminology refinement), and `d47087185d455e1b29b111e648c824bc81407cc1` (regression test).
 - Latest-head U3.10 Actions run **49447658870** was queued for commit `d47087185d455e1b29b111e648c824bc81407cc1` at the time of this checkpoint. The earlier 121/121 result remains the last completed full U3.10 pass until this run finishes.
 - No Supabase writes/migrations, Production or Staging changes, Japanese activation, staging preview, merge or deployment occurred. PR #58 remains draft.
+
+
+## Eleventh implementation checkpoint — Malay Dictionary / Daily Discovery bridge (2026-12-15)
+
+- Added ten Japanese Malay Dictionary headword records: `baik`, `baca`, `bahasa`, `bantu`, `besar`, `boleh`, `buku`, `datang`, `dengan` and `kawan`. The entries include Japanese headwords, part-of-speech labels, one or more translated senses and Japanese examples.
+- Because Malay Daily Discovery is dictionary-backed, these records extend its reusable Japanese support from 29 to **39 of 93** approved words without duplicating translation records in the Daily Learning pack.
+- Added regression coverage for all ten dictionary records. The updated dictionary pack and test file were read back and syntax-compiled; targeted runtime checks confirmed all ten records have Japanese headwords, senses, definitions and examples.
+- Latest application commits: `ce0e9ea281b6af7fc946a0d4eb8d482808b045e1` (dictionary entries) and `2e0fd43280a91f2b953e16d1a098bee25c56a02c` (regression test).
+- Latest-head U3.10 Actions run **49447890108** was queued on commit `2e0fd43280a91f2b953e16d1a098bee25c56a02c`. The prior 121/121 pass is not evidence for this latest head; wait for the new run.
+- No Supabase writes/migrations, Production or Staging changes, Japanese activation, staging preview, merge or deployment occurred.
