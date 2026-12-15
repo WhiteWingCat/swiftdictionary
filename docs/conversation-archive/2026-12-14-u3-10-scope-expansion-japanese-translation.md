@@ -224,3 +224,9 @@ No schema or data writes were made. The additive migration sequence must install
   - private.educationtile_question_bank has hard-coded en/zh/ms checks for learning and translation codes; its start_my_educationtile_game_impl also rejects Japanese. The EducationTile review-status check currently has only pending, in_review, needs_revision and approved, and approved rows require approved_at. The trigger/approval contract must be reconciled with the owner's explicit rule that human review is post-release and never a development/release blocker. Do not falsely label AI-generated translations as human-reviewed; design an explicit automated-QA pass/provenance state before any Japanese EducationTile rows are activated.
   - Quiz and EducationTile content remain private database content; do not copy answer keys into public static translation assets. Preserve question IDs, revisions, correct-option IDs, answer-language codes, accepted answers, source provenance and server-only session snapshots.
 - No Production or Staging writes, migrations, language activation, staging preview, merge or deployment were made. The PR remains draft. Japanese remains hidden, and no Japanese learning course is being launched.
+
+
+### English Daily Learning advanced tranche regression — 2026-12-15
+
+- Added a dedicated regression test for the ten advanced English Daily Topics and ten Daily Applications added in tranche 04. It verifies Japanese topic title/body/example copy, Japanese question prompts/explanations, two questions per application, three options per question and non-empty source-language answer choices.
+- GitHub Actions run **49443804386** passed **112/112 tests** (0 failed, 0 skipped) on exact application head `0d1e3829e773185081ade9af4845cc0ca3b4c65c`.
