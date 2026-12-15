@@ -456,3 +456,11 @@ No schema or data writes were made. The additive migration sequence must install
 - Added a source-linked regression for all five new lesson IDs, Japanese script presence, practice/option counts and answer-index parity. The first exact-head run, **49453258988**, failed because the existing Japanese lesson registry is frozen and the new tranche attempted to mutate its frozen Chinese map. This was an implementation defect, not a content assertion failure.
 - Corrected the extension to clone the frozen registry/map and publish a new frozen registry. The correction is in application commit `805c01f68a5d88e1a9c811f7b3164509c8d10212`; an additional immutability assertion is in `b65af88fca541f57c4938a7610fd144af7f5423d`. **No exact-head CI run has yet verified these corrective commits**; the 49453258988 failure must not be counted as a pass.
 - No Supabase writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+### Follow-up correction to the Chinese Lesson registry extension
+
+- Review of the failed-run stack trace showed that cloning only the outer registry was insufficient: the existing nested `zh` map was also frozen. The extension now clones that nested map before adding the five records, then publishes both the updated map and registry as frozen objects.
+- Added explicit assertions that both the registry and its Chinese translation map remain frozen after extension.
+- Latest corrective application commits: `791a9bd3b40ce82ee932480f5650f11ed9f16ef0` and `460f83aea5bb2a33706b6298969915db95d33c92`.
+- These commits have been read back from the application branch. No exact-head CI result is available yet; regression remains unverified.
