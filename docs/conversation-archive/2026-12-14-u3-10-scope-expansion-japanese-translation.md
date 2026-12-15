@@ -360,3 +360,13 @@ No schema or data writes were made. The additive migration sequence must install
 - Exact-head U3.10 Actions run **49449305673** passed **136/136 tests** (0 failed, 0 skipped) on application commit `e969e0b69f3b13024c7bd1665317a1bb30c8261c`.
 - This pass includes the 80/93 Chinese Daily Discovery Japanese tranche and its source-linked example-count regression. The Japanese content validator's test fixture also passed.
 - No database writes/migrations, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
+
+
+## Twentieth implementation checkpoint — Chinese Daily Discovery completed (2026-12-15)
+
+- Added the final thirteen Japanese Chinese Daily Discovery character records: `期`, `气`, `汽`, `球`, `热`, `认`, `商`, `绍`, `什`, `师`, `十`, `时` and `识`.
+- Japanese Chinese Daily Discovery coverage is now **93/93**. The final tranche includes polyphonic distinctions such as 期, 什 and 识, with Japanese explanations, examples, tips and related terms.
+- Added final-tranche checks and an all-93 source-catalogue regression asserting Japanese titles/bodies/definitions, source example-count parity and Japanese examples for every approved character.
+- Targeted source audit: 93/93 source records have Japanese translations and zero example-count mismatches.
+- Exact-head U3.10 Actions run **49449622647** passed **138/138 tests** (0 failed, 0 skipped) on application commit `97f4018a1aee44a74feadb1a8956445a2b7481e9`.
+- No database writes/migrations, Production or Staging changes, staging preview, Japanese activation, merge or deployment occurred. PR #58 remains draft.
