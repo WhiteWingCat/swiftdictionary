@@ -14,7 +14,7 @@ test("All four Quiz batches contain 96 unique canonical question overlays",()=>{
   assert.equal(ids.length,96);
   assert.equal(new Set(ids).size,96);
   assert.equal(ids.filter(id=>id.startsWith("u31-en-")||/^quiz-(advanced|beginner|intermediate)/.test(id)).length,36);
-  assert.equal(ids.filter(id=>id.startsWith("zh-en-")||id.startsWith("u31-zh-")).length,27);
+  assert.equal(ids.filter(id=>id.startsWith("zh-en-")||id.startsWith("u31-zh-")).length,36);
   assert.equal(ids.filter(id=>id.startsWith("u31-ms-")||id.startsWith("quiz-ms-en-")).length,24);
 });
 
