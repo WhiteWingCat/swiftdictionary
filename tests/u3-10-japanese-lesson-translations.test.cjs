@@ -754,7 +754,8 @@ test("Japanese English Lesson batch 10 covers four U3.6 Beginner lessons",()=>{
   const sourceText=read("data/english-lessons-u3-6-tranche-03.js");
   const itemsStart=sourceText.indexOf("const items=");
   const arrayStart=sourceText.indexOf("[",itemsStart);
-  const arrayEnd=sourceText.indexOf("];",arrayStart);
+  const zhStart=sourceText.indexOf(", zh=",arrayStart);
+  const arrayEnd=sourceText.lastIndexOf("]",zhStart);
   assert.ok(itemsStart>=0&&arrayStart>itemsStart&&arrayEnd>arrayStart,"English Lesson tranche 03 source catalogue is readable");
   const source=JSON.parse(sourceText.slice(arrayStart,arrayEnd+1));
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
