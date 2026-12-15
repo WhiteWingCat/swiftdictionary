@@ -51,7 +51,38 @@
       "Leave this Quiz?":"クイズを終了しますか？","Keep Quiz":"クイズを続ける",
       "This Quiz is showing its learning-language text, which is already included in this session.":"このクイズでは、セッションに含まれている学習言語の文章を表示しています。",
       "This Quiz is using your selected translation, which is included in this session.":"このクイズでは、セッションに含まれている選択中の翻訳を使用しています。",
-      "English":"英語","Simplified Chinese":"簡体字中国語","Malay":"マレー語","Japanese":"日本語"
+      "English":"英語","Simplified Chinese":"簡体字中国語","Malay":"マレー語","Japanese":"日本語",
+      "Your completed sessions and scores.":"完了したセッションとスコアを確認できます。",
+      "Your Quiz history starts here":"ここからクイズ履歴が始まります",
+      "questions":"問",
+      "correct answers":"正解数",
+      "accuracy":"正答率",
+      "Review answers for ":"回答を復習：",
+      "Review answers":"回答を復習",
+      "Quiz history pages":"クイズ履歴のページ",
+      "Next":"次へ",
+      "Type one word or short phrase":"単語または短いフレーズを入力してください",
+      "Save answer":"回答を保存",
+      "Answer has been saved. You can type again to change the answer.":"回答を保存しました。入力し直して変更できます。",
+      "Starting this Quiz uses one daily Quiz allowance immediately. The allowance will not be refunded if you later abandon the session.":"クイズを開始すると、その日の利用回数が直ちに消費されます。後でセッションを中断しても、利用回数は戻りません。",
+      "Start Quiz":"クイズを開始",
+      "Not now":"今はやめておく",
+      "Keep answering":"回答を続ける",
+      "Keep Quiz":"クイズを続ける",
+      "Choose difficulty":"難易度を選択",
+      "SELECTED CHALLENGE":"選択中の難易度",
+      "Build a foundation in Chinese characters, Pinyin, pronunciation and everyday expressions.":"漢字、ピンイン、発音、日常表現の基礎を身につけましょう。",
+      "Build confidence with everyday Malay vocabulary, greetings and simple sentences.":"日常のマレー語彙、あいさつ、簡単な文を学び、自信をつけましょう。",
+      "Build confidence with essential vocabulary and the foundations of everyday English.":"基本語彙と日常英語の基礎を学び、自信をつけましょう。",
+      "Apply Chinese grammar, sentence patterns and common vocabulary in context.":"中国語の文法、文型、よく使う語彙を文脈の中で使いましょう。",
+      "Apply Malay affixes, sentence patterns and connected ideas in context.":"マレー語の接辞、文型、つながりのある考え方を文脈の中で使いましょう。",
+      "Apply your knowledge across varied situations, sentence patterns and common expressions.":"さまざまな状況、文型、一般的な表現を通して知識を応用しましょう。",
+      "Strengthen nuanced vocabulary, complex grammar and natural Chinese expression.":"細かな語彙の使い分け、複雑な文法、自然な中国語表現を強化しましょう。",
+      "Strengthen formal Malay, cohesive writing and evidence-based reasoning.":"フォーマルなマレー語、一貫性のある文章、根拠に基づく推論を強化しましょう。",
+      "Stretch your command of English with nuanced vocabulary, complex grammar and demanding contexts.":"微妙な語彙の使い分け、複雑な文法、難度の高い文脈を通して英語力を高めましょう。",
+      "Start ":"開始：",
+      "QUESTION ":"問題 ",
+      "Plan: ":"プラン："
     });
     function japaneseQuizText(value) {
       const source=String(value??"");
@@ -111,6 +142,8 @@
         notice.textContent=quizT("This Quiz is showing its learning-language text, which is already included in this session.","本次测验正在显示学习语言内容，该内容已包含在当前测验中。");
       }else if(translationLanguage===savedTranslation){
         notice.textContent=quizT("This Quiz is using your selected translation, which is included in this session.","本次测验正在使用你选择的翻译语言，该内容已包含在当前测验中。");
+      }else if(translationLanguage==="ja"){
+        notice.textContent="このクイズの保存済みスナップショットには日本語訳が含まれていません。現在のセッションでは元の翻訳を維持し、日本語の設定は次回のクイズから適用されます。現在の回答と進捗は変更されません。";
       }else{
         notice.textContent=quizT("Your requested translation ("+(translationLanguage==="zh"?"Simplified Chinese":translationLanguage==="ms"?"Malay":"English")+") is not included in this Quiz snapshot. This session keeps its original translation; your new preference will apply to the next Quiz. Your current answers and progress are unchanged.","你选择的翻译语言（"+(translationLanguage==="zh"?"简体中文":translationLanguage==="ms"?"马来语":"英语")+"）不包含在本次测验快照中。本次测验会保留原有语言设置；新偏好将在下一次测验生效。当前答案和进度不会改变。");
       }
