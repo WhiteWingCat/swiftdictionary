@@ -652,3 +652,135 @@ window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS = Object.freeze({
     ms:Object.freeze({...current.ms,...ms})
   });
 })();
+
+
+/* English Daily Learning tranche 04: advanced vocabulary and grammar topics/applications. */
+(() => {
+  const current=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||{};
+  const en={
+    "topic-everyday-vocabulary-02":{
+      title:"頻度を表す副詞を使う",
+      body:"always、usually、often、sometimes、never などの頻度副詞は、通常、実義動詞の前に置きますが、be 動詞の後に置きます。",
+      example:"私はよく家で料理します。／彼女はたいてい早く到着します。"
+    },
+    "topic-phrasal-verbs-01":{
+      title:"分離可能な句動詞を理解する",
+      body:"句動詞の中には、動詞と小辞の間に目的語を置けるものがあります。分離可能な句動詞では、目的語が代名詞の場合、通常その代名詞を間に置きます。",
+      example:"電気を消してください。／それを消してください。"
+    },
+    "topic-phrasal-verbs-02":{
+      title:"文脈の中で句動詞を覚える",
+      body:"句動詞の意味は、個々の単語から推測できないことがあります。例文と一般的な文法パターンを含めて、表現全体を覚えましょう。",
+      example:"子どもの世話をする／牛乳を切らす／答えを見つけ出す"
+    },
+    "topic-word-formation-01":{
+      title:"接尾辞で語族を広げる",
+      body:"接尾辞は単語の品詞や意味を変えることがあります。たとえば -ness は形容詞から名詞を作ることが多く、-ful は形容詞を作ることがよくあります。",
+      example:"親切な → 親切さ／注意 → 注意深い"
+    },
+    "topic-word-formation-02":{
+      title:"よく使う否定の接頭辞を見分ける",
+      body:"un-、in-、im-、dis- などの接頭辞は単語を否定的な意味にしますが、どの接頭辞を使うかは単語によって異なります。正しい形を語彙として覚えましょう。",
+      example:"不幸な／不正確な／不可能な／反対する"
+    },
+    "topic-conditionals-01":{
+      title:"第一条件文で現実的な可能性を表す",
+      body:"第一条件文では、if 節に現在形、主節に will＋動詞の原形を使うのが一般的です。確実な予測ではなく、起こり得る未来の結果を表します。",
+      example:"雨が降ったら、私たちは屋内にいます。"
+    },
+    "topic-conditionals-02":{
+      title:"第二条件文で仮定の状況を表す",
+      body:"第二条件文では、if 節に過去形、主節に would＋動詞の原形を使うのが一般的です。現在または未来の、現実ではない状況や可能性の低い状況を表します。",
+      example:"もっと時間があれば、別の言語を学ぶのに。"
+    },
+    "topic-advanced-inversion-01":{
+      title:"否定の副詞句の後で倒置を使う",
+      body:"正式な文章や強調表現では、否定・制限を表す語句を文頭に置くと、主語と助動詞の倒置が起こることがあります。助動詞は主語の前に置かれます。",
+      example:"これほど丁寧な仕事を見たことはめったにありません。"
+    },
+    "topic-advanced-modals-01":{
+      title:"法助動詞で確信の度合いを表す",
+      body:"法助動詞は話し手の判断を伝えます。must は強い推論、may や might は可能性、can't は何かが不可能だという強い判断を表すことがあります。",
+      example:"彼女は忙しいに違いありません。／彼らは遅れているかもしれません。／それは正しいはずがありません。"
+    },
+    "topic-idioms-01":{
+      title:"習語を一つの表現として理解する",
+      body:"習語には、構成する単語の字義とは異なる慣用的な意味があります。使う前に、その表現が場面や語調に合っているか確認しましょう。",
+      example:"長い話し合いの後、彼らはついに打ち解けました。"
+    },
+    "application-many-much-02":{
+      title:"many、much、a lot of を選ぶ",
+      questions:[
+        {q:"How _____ luggage can we take? に入る語を選びましょう。",explanation:"luggage は不可算名詞なので much を使います。",options:["many","much","few"]},
+        {q:"There aren't _____ seats left. に入る語を選びましょう。",explanation:"seats は可算名詞の複数形なので many を使います。",options:["much","many","a little"]}
+      ]
+    },
+    "application-everyday-vocabulary-02":{
+      title:"日常的な動詞の組み合わせを選ぶ",
+      questions:[
+        {q:"Please _____ a photo of the sign. に入る語を選びましょう。",explanation:"take a photo は自然なコロケーションです。",options:["do","make","take"]},
+        {q:"We need to _____ a plan before we leave. に入る語を選びましょう。",explanation:"make a plan は一般的な表現です。",options:["make","do","give"]}
+      ]
+    },
+    "application-frequency-01":{
+      title:"頻度副詞の位置を選ぶ",
+      questions:[
+        {q:"She _____ arrives early for meetings. に入る語を選びましょう。",explanation:"頻度副詞は通常、実義動詞の前に置きます。",options:["usually","is usually","usual"]},
+        {q:"They are _____ busy on Mondays. に入る語を選びましょう。",explanation:"be 動詞と使う場合、頻度副詞は通常その後に置きます。",options:["often","often are","oftens"]}
+      ]
+    },
+    "application-phrasal-separable-02":{
+      title:"句動詞の目的語の位置を選ぶ",
+      questions:[
+        {q:"音楽が大きすぎます。Please turn _____ down. に入る語を選びましょう。",explanation:"この分離可能な句動詞では、代名詞の目的語を turn と down の間に置きます。",options:["it","down it","its"]},
+        {q:"正しい文を選びましょう。",explanation:"代名詞 them は pick と up の間に置きます。",options:["Please pick up them.","Please pick them up.","Please them pick up."]}
+      ]
+    },
+    "application-phrasal-meaning-02":{
+      title:"句動詞の意味を文脈から判断する",
+      questions:[
+        {q:"We have run out of milk. これはどういう意味ですか？",explanation:"run out of は、何かが残っていない、使い切ったという意味です。",options:["牛乳がもう残っていません。","牛乳を持って外へ走りました。","牛乳を余分に買いました。"]},
+        {q:"She looks after her younger brother. 彼女は何をしていますか？",explanation:"look after は「世話をする」という意味です。",options:["彼の世話をしています。","彼を探しています。","彼を見ています。"]}
+      ]
+    },
+    "application-word-family-02":{
+      title:"接尾辞が作る品詞を見分ける",
+      questions:[
+        {q:"-ness を使って作られた名詞はどれですか？",explanation:"-ness は kindness のような名詞を作ることがよくあります。",options:["kindness","kindful","unkind"]},
+        {q:"-ful を使って作られた形容詞はどれですか？",explanation:"careful は形容詞で、carefully は関連する副詞です。",options:["careless","careful","carefully"]}
+      ]
+    },
+    "application-prefix-02":{
+      title:"否定の接頭辞を選ぶ",
+      questions:[
+        {q:"The instructions were not clear. They were _____. に入る語を選びましょう。",explanation:"unclear は clear の標準的な否定形です。",options:["unclear","disclear","imclear"]},
+        {q:"正しいつづりを選びましょう。",explanation:"impossible が定着した正しいつづりです。",options:["inpossible","impossible","unpossible"]}
+      ]
+    },
+    "application-first-conditional-02":{
+      title:"現実的な未来の可能性を表す",
+      questions:[
+        {q:"If you _____ now, you will catch the bus. に入る形を選びましょう。",explanation:"第一条件文の if 節では、通常、現在形を使います。",options:["leave","will leave","left"]},
+        {q:"If the weather is good, we _____ outside. に入る形を選びましょう。",explanation:"起こり得る結果には will＋動詞の原形を使います。",options:["ate","will eat","would ate"]}
+      ]
+    },
+    "application-second-conditional-02":{
+      title:"仮定の状況を表す",
+      questions:[
+        {q:"If I _____ fluent, I would apply for the role. に入る形を選びましょう。",explanation:"第二条件文の if 節では過去形を使います。正式な仮定表現では were がよく使われます。",options:["am","were","will be"]},
+        {q:"想像上の状況を表す文はどれですか？",explanation:"If I had ... would ... は、想像上の現在の状況を表します。",options:["If I had a car, I would drive there.","If I have time, I will call.","I had a car last year."]}
+      ]
+    },
+    "application-modals-02":{
+      title:"法助動詞で確信を表す",
+      questions:[
+        {q:"電気がついていて、声が聞こえます。They _____ be home. に入る語を選びましょう。",explanation:"must は証拠に基づく強い推論を表します。",options:["must","can't","mustn't"]},
+        {q:"主催者がまだ確認していないので、会議は延期される_____。",explanation:"might は確実性ではなく可能性を表します。",options:["might","mustn't","can't to"]}
+      ]
+    }
+  };
+  window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    en:Object.freeze({...current.en,...en})
+  });
+})();
