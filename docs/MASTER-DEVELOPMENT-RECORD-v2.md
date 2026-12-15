@@ -546,3 +546,11 @@ Read and apply this section before other project documents. A newer explicit own
 16. **Historical test suites are not default gates.** Keep historical tests/migrations as evidence, but do not run them for unrelated changes. Scope CI to actual file/dependency paths. Historical broad browser suites and expensive performance baselines are manual/on-demand unless a current change requires them. Do not delete historical tests or migrations merely to avoid execution. Before adding a test to a broad gate, document its purpose, runtime cost, trigger scope and dependencies.
 
 ## 3. Current architecture and environment facts
+
+### U3.10 implementation note — nested Chinese Lesson map immutability
+
+- The first corrective pass still referenced the frozen nested Chinese map. The final implementation clones `current.zh` before adding records and then freezes the replacement map and registry.
+- Added assertions for both immutable layers. Corrective commits: `791a9bd3b40ce82ee932480f5650f11ed9f16ef0` and `460f83aea5bb2a33706b6298969915db95d33c92`.
+- Exact-head regression is still outstanding; no pass is claimed.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#follow-up-correction-to-the-chinese-lesson-registry-extension).
+
