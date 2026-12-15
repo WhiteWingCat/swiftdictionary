@@ -714,8 +714,8 @@ test("Japanese English permanent Lesson coverage is counted against all 72 repos
   const covered=[...sourceIds].filter(id=>translated[id]);
   const missing=[...sourceIds].filter(id=>!translated[id]);
   assert.equal(sourceIds.size,72,"English source inventory includes all 72 permanent Lessons");
-  assert.equal(covered.length,35,"Japanese coverage count includes base lessons and U3.6 batches 07–10");
-  assert.equal(missing.length,37,"37 English Lessons remain explicitly identified for translation");
+  assert.equal(covered.length,38,"Japanese coverage count includes base lessons and U3.6 batches 07–11");
+  assert.equal(missing.length,34,"34 English Lessons remain explicitly identified for translation");
 });
 
 
@@ -768,6 +768,31 @@ test("Japanese English Lesson batch 10 covers four U3.6 Beginner lessons",()=>{
       assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
     for(const field of ["topic","title","summary","explanation"])
       assert.match(String(target[field]),/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+    assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+    assert.equal(JSON.stringify(target.examples),JSON.stringify(original.examples),id+" preserves English learning examples");
+    target.practices.forEach((practice,index)=>{
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" prompt "+index+" is Japanese");
+      assert.equal(JSON.stringify(practice.options),JSON.stringify(original.practices[index].options),id+" preserves English target options "+index);
+      assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
+    });
+  }
+});
+
+
+test("Japanese English Lesson batch 11 covers the three U2.9 source expansion lessons",()=>{
+  const window=loadLessonSources();
+  vm.runInNewContext(read("data/english-lessons-expansion.js"),{window},{filename:"english-lessons-expansion.js"});
+  const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
+  const ids=["b-question-forms-negatives","i-passive-voice","a-reported-speech"];
+  for(const id of ids){
+    const original=source.find(item=>item.id===id);
+    const target=translated[id];
+    assert.ok(original,id+" source lesson exists after the expansion module loads");
+    assert.ok(target,id+" Japanese translation exists");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+    assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,id+" title is Japanese");
     assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
     assert.equal(JSON.stringify(target.examples),JSON.stringify(original.examples),id+" preserves English learning examples");
     target.practices.forEach((practice,index)=>{
