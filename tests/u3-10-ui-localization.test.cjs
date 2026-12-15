@@ -273,3 +273,12 @@ test("Japanese EducationTile help and live round counters are localized",()=>{
  assert.equal(copy("Choose a difficulty, then reveal tiles on the 3 × 3 board. Each tile opens one vocabulary question."),"難易度を選び、3×3のボードでタイルをめくります。各タイルから語彙の問題が1問出題されます。");
  assert.equal(copy("10 / 10 rounds · 0 / 5 mistakes"),"ラウンド 10 / 10 · ミス 0 / 5");
 });
+
+
+test("English UI copy catalogue has unique keys",()=>{
+ const source=require("node:fs").readFileSync(require("node:path").resolve(__dirname,"../js/core/ui-localization.js"),"utf8");
+ const start=source.indexOf("const englishCopy");
+ const end=source.indexOf("\\n  });\\n  function translateCopy",start);
+ const keys=[...source.slice(start,end).matchAll(/^\\s*,?\\s*"([^"]+)"\\s*:/gm)].map(match=>match[1]);
+ assert.equal(keys.length,new Set(keys).size,"UI copy catalogue must not contain duplicate keys");
+});
