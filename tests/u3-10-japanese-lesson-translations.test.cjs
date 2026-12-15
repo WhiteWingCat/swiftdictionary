@@ -19,7 +19,7 @@ test("Japanese Lesson tranche covers its declared English source lessons",()=>{
   const window=loadLessonSources();
   const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
-  for(const id of ["b-sentence","b-present","b-articles","b-verb-combinations","b-countable-nouns","i-perfect","b-greetings-polite-expressions","b-places-getting-around"]){
+  for(const id of ["b-sentence","b-present","b-articles","b-verb-combinations","b-countable-nouns","i-perfect","b-greetings-polite-expressions","b-places-getting-around","i-phrasal","i-collocations","i-word-families","i-conditionals","a-inversion","a-idioms","a-hedging","a-near-synonyms","a-mixed-conditionals"]){
     const original=source.find(item=>item.id===id);
     const target=translated[id];
     assert.ok(original,id+" source lesson exists");
@@ -76,5 +76,25 @@ test("Japanese Lesson tranches cover one permanent lesson in Chinese and Malay",
       practice.options.forEach((option,optionIndex)=>assert.ok(typeof option==="string"&&option.trim(),id+" option "+optionIndex+" remains available"));
     });
     assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,id+" title is Japanese");
+  }
+});
+
+
+test("Japanese translations cover every current English permanent Lesson",()=>{
+  const window=loadLessonSources();
+  const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
+  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
+  assert.equal(source.length,17,"English permanent Lesson catalogue remains 17 records");
+  for(const original of source){
+    const target=translated[original.id];
+    assert.ok(target,original.id+" has Japanese translation");
+    for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
+      assert.ok(target[field]!==undefined&&target[field]!==null,original.id+" has "+field);
+    assert.equal(target.practices.length,original.practices.length,original.id+" preserves practice count");
+    target.practices.forEach((practice,index)=>{
+      assert.equal(practice.options.length,original.practices[index].options.length,original.id+" option count "+index);
+      assert.equal(practice.answer,original.practices[index].answer,original.id+" answer index "+index);
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,original.id+" practice prompt "+index+" is Japanese");
+    });
   }
 });
