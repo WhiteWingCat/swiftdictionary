@@ -6347,3 +6347,32 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
 })();
+
+
+/* U3.10 Japanese Malay Dictionary tranche 41 — health, first aid and cooking ingredients. */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{},languages=current.languages||{};
+ const ms={
+ jantung:{headword:"心臓",breakdown:"全身に血液を送り出す筋肉でできた器官です。",related:"心臓；循環器；血液；心拍；心血管",examples:["適度な運動は心臓の健康に良い影響を与えます。"],senses:[{definition:"全身に血液を送り出す筋肉でできた器官。",examples:["適度な運動は心臓の健康に良い影響を与えます。"]}]},
+ demam:{headword:"発熱・熱",breakdown:"通常は病気などによって、体温が平常より高くなった状態です。",related:"発熱；熱；体温上昇；高熱；体調",examples:["彼女の子どもは昨夜から熱があります。"],senses:[{definition:"通常は病気に伴い、体温が平常より高くなる状態。",examples:["彼女の子どもは昨夜から熱があります。"]}]},
+ batuk:{headword:"咳（せき）",breakdown:"気道から空気を突然、強く押し出す身体の反応です。",related:"咳；咳をする；気道；呼吸；咳払い",examples:["飛沫の広がりを抑えるため、咳をするときは口を覆ってください。"],senses:[{definition:"気道から空気を突然、強く押し出す動作。",examples:["飛沫の広がりを抑えるため、咳をするときは口を覆ってください。"]}]},
+ selesema:{headword:"風邪・かぜ",breakdown:"鼻水やくしゃみなどを引き起こすことが多い、一般的な呼吸器感染症です。",related:"風邪；かぜ；感冒；鼻水；くしゃみ；呼吸器感染",examples:["私は風邪をひいたため授業を欠席しました。"],senses:[{definition:"鼻水やくしゃみなどを引き起こすことが多い呼吸器感染症。",examples:["私は風邪をひいたため授業を欠席しました。"]}]},
+ alahan:{headword:"アレルギー",breakdown:"通常は無害な物質に対して、免疫系が過剰に反応することです。",related:"アレルギー；免疫反応；アレルゲン；過敏症；食物アレルギー",examples:["彼女はピーナッツアレルギーがあります。"],senses:[{definition:"通常は無害な物質に対する免疫系の過剰反応。",examples:["彼女はピーナッツアレルギーがあります。"]}]},
+ rawatan:{headword:"治療・手当て",breakdown:"病気やけがをした人の状態を改善したり、健康を回復させたりするための方法やケアです。",related:"治療；手当て；医療；療法；ケア",examples:["患者は地域の診療所で経過観察の治療を受けました。"],senses:[{definition:"病気やけがの状態を改善するために行うケアや方法。",examples:["患者は地域の診療所で経過観察の治療を受けました。"]}]},
+ farmasi:{headword:"薬局",breakdown:"資格を持つ薬剤師が薬を調剤または販売する場所です。",related:"薬局；薬剤師；調剤；医薬品；処方箋",examples:["私は病院の薬局で処方薬を受け取りました。"],senses:[{definition:"資格を持つ薬剤師が薬を調剤または販売する場所。",examples:["私は病院の薬局で処方薬を受け取りました。"]}]},
+ pesakit:{headword:"患者",breakdown:"医療上の診察、治療、またはケアを受ける人です。",related:"患者；受診者；医療；診察；治療",examples:["患者は指定された待合室で待つよう案内されました。"],senses:[{definition:"医療上の診察、治療、またはケアを受ける人。",examples:["患者は指定された待合室で待つよう案内されました。"]}]},
+ "pertolongan cemas":{headword:"応急処置・救急手当て",breakdown:"追加の医療を受ける前に、病気やけがをした人に行う初期の援助です。",related:"応急処置；救急手当て；初期対応；救護；救急",examples:["先生は転んだ生徒に応急処置をしました。"],senses:[{definition:"追加の治療を受ける前に、病気やけがをした人へ行う初期の援助。",examples:["先生は転んだ生徒に応急処置をしました。"]}]},
+ kecederaan:{headword:"けが・負傷・損傷",breakdown:"事故、衝撃、またはその他の原因によって身体に生じた損傷です。",related:"けが；負傷；損傷；外傷；身体的損害",examples:["その選手は足首をけがしたため休みました。"],senses:[{definition:"事故や衝撃などによって身体に生じた損傷。",examples:["その選手は足首をけがしたため休みました。"]}]},
+ luka:{headword:"傷・切り傷・創傷",breakdown:"切る、擦る、または何かにぶつけることによって生じた皮膚や身体組織の損傷です。",related:"傷；切り傷；擦り傷；創傷；傷口",examples:["その小さな傷を清潔な水で洗ってください。"],senses:[{definition:"切る、擦る、または衝撃によって生じた皮膚や身体組織の損傷。",examples:["その小さな傷を清潔な水で洗ってください。"]}]},
+ lebam:{headword:"あざ・打撲痕",breakdown:"衝撃によって小さな血管が破れ、皮膚の色が変わった状態です。",related:"あざ；打撲痕；皮下出血；青あざ；打撲",examples:["転んだ後、彼女の膝にあざができました。"],senses:[{definition:"衝撃で小さな血管が破れたことによる皮膚の変色。",examples:["転んだ後、彼女の膝にあざができました。"]}]},
+ rehat:{headword:"休息・休憩",breakdown:"エネルギーを回復させるために、仕事や活動を一時的に止める時間です。",related:"休息；休憩；ひと休み；休養；小休止",examples:["課題の2章を終えたら、少し休憩してください。"],senses:[{definition:"エネルギーを回復するために活動を止める時間。",examples:["課題の2章を終えたら、少し休憩してください。"]}]},
+ resipi:{headword:"レシピ・調理法",breakdown:"食べ物や飲み物を作るための材料と手順をまとめたものです。",related:"レシピ；調理法；料理手順；材料；作り方",examples:["私は祖母のレシピに従って伝統的なお菓子を作りました。"],senses:[{definition:"食べ物や飲み物を準備するための材料と手順の一覧。",examples:["私は祖母のレシピに従って伝統的なお菓子を作りました。"]}]},
+ "bahan mentah":{headword:"原材料・未加工材料",breakdown:"製造や調理に使われる、まだ加工されていない基本的な材料です。",related:"原材料；未加工材料；素材；原料；製造",examples:["その工場は地元の供給業者から原材料を仕入れています。"],senses:[{definition:"製造や準備に使う、まだ加工されていない基本材料。",examples:["その工場は地元の供給業者から原材料を仕入れています。"]}]},
+ tepung:{headword:"小麦粉・粉",breakdown:"穀物やその他の材料を細かく粉砕して作られ、料理に使われる粉末です。",related:"小麦粉；粉；製粉；生地；調理材料",examples:["生地に小麦粉を少しずつ加えてください。"],senses:[{definition:"穀物などを細かく粉砕して作る、料理に使う粉末。",examples:["生地に小麦粉を少しずつ加えてください。"]}]},
+ madu:{headword:"蜂蜜",breakdown:"ミツバチが花の蜜から作る甘い液体です。",related:"蜂蜜；はちみつ；花蜜；甘味料；ミツバチ",examples:["彼女はぬるま湯に蜂蜜をスプーン一杯加えました。"],senses:[{definition:"ミツバチが花の蜜から作る甘い液体。",examples:["彼女はぬるま湯に蜂蜜をスプーン一杯加えました。"]}]},
+ cuka:{headword:"酢",breakdown:"酢酸を含む酸味のある液体で、料理や食品保存に使われます。",related:"酢；食酢；酢酸；調味料；保存",examples:["味のバランスを整えるため、ソースに少量の酢を加えてください。"],senses:[{definition:"酢酸を含み、料理や保存に使われる酸味のある液体。",examples:["味のバランスを整えるため、ソースに少量の酢を加えてください。"]}]},
+ santan:{headword:"ココナッツミルク・ココナッツクリーム",breakdown:"すりおろしたココナッツの果肉を絞って得られる、脂肪分のある液体です。",related:"ココナッツミルク；ココナッツクリーム；ココナッツ；料理材料",examples:["ココナッツミルクを加えるとカレーソースがよりクリーミーになります。"],senses:[{definition:"すりおろしたココナッツの果肉から抽出される濃厚な液体。",examples:["ココナッツミルクを加えるとカレーソースがよりクリーミーになります。"]}]},
+ kicap:{headword:"醤油",breakdown:"大豆を発酵させて作る、色の濃い調味料です。",related:"醤油；大豆；発酵調味料；たれ；調味料",examples:["彼女は焼きそばに少量の醤油を加えました。"],senses:[{definition:"発酵させた大豆から作られる色の濃い調味料。",examples:["彼女は焼きそばに少量の醤油を加えました。"]}]}
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})});
+})();
