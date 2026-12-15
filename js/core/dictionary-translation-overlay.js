@@ -55,11 +55,12 @@
     if(!raw)return "";
     const common={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞"};
     if(languageCode==="en"){
-      return raw.split(/(\\s*\\/\\s*|\\s+—\\s+)/).map(token=>{
-        const key=token.trim().toLowerCase();
-        if(common[key])return common[key];
-        if(token.includes("—"))return "：" + token.split("—").slice(1).join("—").trim();
-        return token;
+      const qualifiers={"doing things":"活動・行動を表す","operating":"稼働中"};
+      return raw.split(/\\s*\\/\\s*/).map(token=>{
+        const [base,...description]=token.split(/\\s+—\\s+/);
+        const label=common[base.trim().toLowerCase()]||base.trim();
+        const qualifier=description.join("—").trim().toLowerCase();
+        return qualifier?label+"（"+(qualifiers[qualifier]||qualifier)+"）":label;
       }).join("／");
     }
     if(languageCode==="zh"){
