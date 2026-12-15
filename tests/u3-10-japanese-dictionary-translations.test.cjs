@@ -1585,3 +1585,33 @@ test("Japanese Dictionary tranche 24 adds twenty source-complete English and twe
   assert.equal(coverage.translatedEntries,expectedCoverage,code+" exact unique Japanese coverage");
  }
 });
+
+
+test("Japanese Dictionary tranche 29 adds twenty source-complete English and twenty Malay translations",()=>{
+ const window=loadDictionaryOverlay();
+ const cases=[
+  ["en",["usufruct","vague","validate","valuable","variography","vectorization","verisimilitude","volumetric","vulnerable","wave","waver","weakness","whereas","whether","whisper","willing","wince","withdraw","within","wonder"],window.SWIFT_ENGLISH_BASE_DICTIONARY,675],
+  ["ms",["kadang-kadang","sering","jarang","segera","mungkin","kerana","tetapi","atau","kerana itu","sebelum","selepas","semasa","hingga","sehingga","tanpa","kepada","melalui","terhadap","sebuah","seorang"],window.SWIFT_MALAY_DICTIONARY,305]
+ ];
+ for(const [code,words,entries,expectedCoverage] of cases){
+  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+  for(const word of words){
+   const source=entries.find(entry=>entry.word===word);
+   const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+   assert.ok(source,code+":"+word+" source Dictionary entry exists");
+   assert.ok(record?.headword&&record?.breakdown&&record?.related,code+":"+word+" has Japanese headword and contextual detail");
+   assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" headword uses Japanese script");
+   assert.equal(record.examples.length,source.examples.length,code+":"+word+" preserves entry-level example count");
+   record.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" entry example is Japanese"));
+   const sourceSenses=source.senses?.length?source.senses:[source];
+   assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves every source sense");
+   sourceSenses.forEach((sense,index)=>{
+    const translated=record.senses[index];
+    assert.ok(translated.definition,code+":"+word+" sense "+index+" has a Japanese definition");
+    assert.equal(translated.examples.length,sense.examples.length,code+":"+word+" sense "+index+" preserves example count");
+    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" sense example is Japanese"));
+   });
+  }
+  assert.equal(coverage.translatedEntries,expectedCoverage,code+" exact unique Japanese coverage");
+ }
+});
