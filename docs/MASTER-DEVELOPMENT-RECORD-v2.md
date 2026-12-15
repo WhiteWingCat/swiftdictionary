@@ -652,6 +652,16 @@ Read and apply this section before other project documents. A newer explicit own
 
 
 
+
+### U3.10 Japanese translation checkpoint — Dictionary expansion tranche 06
+
+- Added 20 English and 20 Simplified Chinese Japanese Dictionary records, preserving source sense and example parity. Dictionary cache token advanced to `3.10.0-ja6`.
+- Unique source-backed Japanese Dictionary coverage is now **125/810 English**, **121/206 Simplified Chinese**, and **103/103 Malay**; remaining English/Chinese source gaps are 685 and 85 respectively.
+- Exact-head U3.10 run 49465297325 passed **180/180 tests**, 0 failed, 0 skipped, on application commit `f5b1cbc8c4709461c561ef5881d1b2c178cdea9f`.
+- Windows Chrome/Edge UI-readiness and browser comparison runs 49464432082 and 49464432123 passed without interaction failures on earlier head `eed46d198cd9f09eab1e07d7afbdaa3288a8f041`; this is local mock-network browser evidence, not a production performance claim or verification of the latest dictionary batches.
+- No Production/Staging writes or migrations, staging preview, Japanese activation, merge or deployment occurred.
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#forty-eighth-implementation-checkpoint--englishchinese-dictionary-tranche-06-and-windows-browser-checks-2026-12-15).
+
 ### U3.10 Japanese translation checkpoint — Dictionary expansion tranche 05 and coverage accounting
 
 - Added 20 source-missing English and 20 source-missing Simplified Chinese Japanese Dictionary records, preserving multi-sense and example counts. Dictionary cache token advanced to `3.10.0-ja5`.
