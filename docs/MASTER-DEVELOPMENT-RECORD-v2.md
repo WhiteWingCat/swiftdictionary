@@ -517,4 +517,4 @@ Users submit their own sentence; the system translates it into the selected lear
 - English 95/95, Simplified Chinese 93/93 and Malaysian Standard Malay 93/93 Daily Discovery catalogues now have Japanese translation coverage.
 - Exact-head U3.10 Actions run 49450719518 passed **143/143 tests**, 0 failed, 0 skipped, on application commit a1926b18b7ff371c45cdda00ecfe488f4460bada.
 - This milestone covers Daily Discovery only; full Dictionary headword, permanent Lesson, Quiz, EducationTile and UI localization coverage remain open.
-- Details: [U3.10 Japanese translation scope and progress archive](conversation-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-seventh-implementation-checkpoint--all-three-daily-discovery-catalogues-regression-green-2026-12-15).
+- Details: [U3.10 Japanese translation scope and progress archive](conversation-archive/2026-12-14-u3-10-scope-expansion-japanese-translation.md#twenty-seventh-implementation-checkpoint--all-three-daily-discovery-catalogues-regression-green-2026-12-15).
