@@ -23,7 +23,7 @@ insert into private.educationtile_question_translation_overlays(
 
 -- Simplified Chinese course
 ('et-exp-zh-zh-b-advanced-07',1,'ja',1,'旅行はあなたの{{blank}}を変えることがあります。',null,'空欄に入る語は「观点」（見解・視点）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-exp-zh-zh-b-beginner-06',1,'ja',1,'少しの間、あなたの鉛筆を借りてもいいですか。',null,'空欄に入る語は「借用」（借りる）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-exp-zh-zh-b-beginner-06',1,'ja',1,'そのバスは正午に到着します。',null,'空欄に入る語は「借用」（借りる）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-b-intermediate-06',1,'ja',1,'雨が降っているにもかかわらず、試合は続いています。',null,'空欄に入る語は「尽管」（〜にもかかわらず）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-l-advanced-06',1,'ja',1,'語句を完成させてください：妥＿（双方が譲り合って達成する合意）。',null,'完成した語句は「妥协」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-zh-zh-l-beginner-06',1,'ja',1,'語句を完成させてください：借＿（他人の物を一時的に使い、後で返すこと）。',null,'完成した語句は「借用」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -37,7 +37,7 @@ insert into private.educationtile_question_translation_overlays(
 
 -- Malaysian Standard Malay course
 ('et-exp-ms-ms-b-advanced-06',1,'ja',1,'双方は妥協に達しました。',null,'空欄に入る語は「kompromi」（妥協）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
-('et-exp-ms-ms-b-beginner-06',1,'ja',1,'少しの間、あなたの鉛筆を借りてもいいですか。',null,'空欄に入る語は「meminjam」（借りる）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
+('et-exp-ms-ms-b-beginner-07',1,'ja',1,'少しの間、あなたの鉛筆を借りてもいいですか。',null,'空欄に入る語は「tiba」（到着する）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-b-intermediate-09',1,'ja',1,'この課題には忍耐が必要です。',null,'空欄に入る語は「memerlukan」（必要とする）です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-advanced-06',1,'ja',1,'単語を完成させてください：komp＿omi（双方が譲り合って達成する合意）。',null,'完成した単語は「kompromi」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('et-exp-ms-ms-l-beginner-06',1,'ja',1,'単語を完成させてください：memi＿jam（他人の物を一時的に使い、後で返すこと）。',null,'完成した単語は「meminjam」です。',null,'approved','passed','ai_generated','u3.10-ja-1'),
