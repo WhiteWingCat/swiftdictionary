@@ -19,7 +19,7 @@ test("Japanese Lesson tranche covers its declared English source lessons",()=>{
   const window=loadLessonSources();
   const source=Object.values(window.SWIFT_ENGLISH_LESSONS).flat();
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
-  for(const id of ["b-sentence","b-present","b-articles"]){
+  for(const id of ["b-sentence","b-present","b-articles","b-countable-nouns"]){
     const original=source.find(item=>item.id===id);
     const target=translated[id];
     assert.ok(original,id+" source lesson exists");
@@ -52,23 +52,23 @@ test("Japanese Lesson translations are explicitly routed for all three existing 
 test("Japanese Lesson tranches cover one permanent lesson in Chinese and Malay",()=>{
   const window=loadLessonSources();
   const cases=[
-    {code:"zh",catalogue:window.SWIFT_CHINESE_LESSONS,id:"zh-b-pinyin-foundations"},
-    {code:"ms",catalogue:window.SWIFT_MALAY_LESSONS,id:"ms-b-greetings"}
+    {code:"zh",catalogue:window.SWIFT_CHINESE_LESSONS,ids:["zh-b-pinyin-foundations","zh-b-greetings-introductions"]},
+    {code:"ms",catalogue:window.SWIFT_MALAY_LESSONS,ids:["ms-b-greetings","ms-b-basic-sentence-order"]}
   ];
-  for(const item of cases){
-    const source=Object.values(item.catalogue).flat().find(lesson=>lesson.id===item.id);
-    const target=window.SWIFT_LESSON_TRANSLATIONS_JA[item.code][item.id];
-    assert.ok(source,item.id+" source lesson exists");
-    assert.ok(target,item.id+" Japanese translation exists");
+  for(const item of cases)for(const id of item.ids){
+    const source=Object.values(item.catalogue).flat().find(lesson=>lesson.id===id);
+    const target=window.SWIFT_LESSON_TRANSLATIONS_JA[item.code][id];
+    assert.ok(source,id+" source lesson exists");
+    assert.ok(target,id+" Japanese translation exists");
     for(const field of ["topic","title","summary","explanation","points","examples","mistakes"])
-      assert.ok(target[field]!==undefined&&target[field]!==null,item.id+" has "+field);
-    assert.equal(target.practices.length,source.practices.length,item.id+" preserves practice count");
+      assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+    assert.equal(target.practices.length,source.practices.length,id+" preserves practice count");
     target.practices.forEach((practice,index)=>{
-      assert.equal(practice.options.length,source.practices[index].options.length,item.id+" preserves option count "+index);
-      assert.equal(practice.answer,source.practices[index].answer,item.id+" preserves answer index "+index);
-      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,item.id+" practice prompt is Japanese");
-      practice.options.forEach(option=>assert.match(option,/[ぁ-ゖァ-ヺ一-龯]/u,item.id+" option is Japanese"));
+      assert.equal(practice.options.length,source.practices[index].options.length,id+" preserves option count "+index);
+      assert.equal(practice.answer,source.practices[index].answer,id+" preserves answer index "+index);
+      assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt is Japanese");
+      practice.options.forEach(option=>assert.match(option,/[ぁ-ゖァ-ヺ一-龯]/u,id+" option is Japanese"));
     });
-    assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,item.id+" title is Japanese");
+    assert.match(target.title,/[ぁ-ゖァ-ヺ一-龯]/u,id+" title is Japanese");
   }
 });
