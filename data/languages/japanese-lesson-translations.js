@@ -3612,11 +3612,11 @@
       examples:["Source idea: The survey had a small sample. Paraphrase: Because relatively few people took part, the findings may not represent the wider population.","Two reports identify cost as a barrier, while a third emphasises access to reliable transport.","Although the studies use different methods, both suggest that feedback improves revision.","The evidence supports a cautious conclusion rather than a universal rule.","Taken together, the sources point to a need for longer-term research."],
       mistakes:["名詞を数語置き換えただけで文構造を残すのは、適切な言い換えではなく patchwriting です。","may、some、under these conditions など、元の主張を限定する語を削除しないでください。","表現を変えても他者の考えには出典表示が必要です。"],
       practices:[
-        {q:"効果的なパラフレーズとは何ですか？",options:["二つおきに単語を類義語に置き換える。","意味を保ちながら、新しい語句と文構造で言い直す。","情報源の限定条件を削除する。"],answer:1},
-        {q:"統合（シンセシス）とは何ですか？",options:["複数の引用を順番に並べる。","情報源の考えを結び付け、関係性を示す。","出典をアルファベット順に並べる。"],answer:1},
+        {q:"効果的なパラフレーズとは何ですか？",options:["Replacing every second word with a synonym.","Restating the idea in new wording and structure while preserving meaning.","Removing the source\'s qualifications."],answer:1},
+        {q:"統合（シンセシス）とは何ですか？",options:["Copying several quotations in sequence.","Combining ideas from sources to show relationships.","Listing sources alphabetically."],answer:1},
         {q:"情報源が結果は「may indicate」すると述べています。確実性を保つ言い換えはどれですか？",options:["The results prove the trend.","The results might suggest a trend.","The results always cause the trend."],answer:1},
-        {q:"言い換えた考えにも出典表示は必要ですか？",options:["はい。元の考えを示した情報源を明記します。","いいえ。表現を変えたから不要です。","書籍の場合だけ必要です。"],answer:0},
-        {q:"統合では、情報源をどのように整理すべきですか？",options:["話題に関係なく、一つの情報源につき一段落にする。","共通の考え、対比、関係性に沿って整理する。","情報源の長さ順に並べる。"],answer:1}
+        {q:"言い換えた考えにも出典表示は必要ですか？",options:["Yes, the original idea must be credited.","No, because the wording changed.","Only if the source is a book."],answer:0},
+        {q:"統合では、情報源をどのように整理すべきですか？",options:["One paragraph per source regardless of topic.","By shared ideas, contrasts or relationships.","By the length of each source."],answer:1}
       ]
     },
     "a-argument-evidence":{
