@@ -1954,7 +1954,7 @@
       practices:[
         {q:"「belok kiri」はどのような意味ですか？",options:["左に曲がる","右に曲がる","まっすぐ進む","ここで止まる"],answer:0},
         {q:"バスの乗客として移動する場合に適した動詞はどれですか？",options:["menaiki（乗る）","memandu（運転する）","membaiki（修理する）","membina（建てる）"],answer:0},
-        {q:"交差点に着いた後の、最も明確な指示はどれですか？",options:["その交差点で右に曲がってください。","その交差点はとても面白いです。","私はバスに乗るのが好きです。","Jalan itu semalam。"],answer:0}
+        {q:"交差点に着いた後の、最も明確な指示はどれですか？",options:["その交差点で右に曲がってください。","その交差点はとても面白いです。","私はバスに乗るのが好きです。","「Jalan itu semalam」という不自然な時間表現"],answer:0}
       ]
     },
     "ms-b-shopping-quantities-prices":{
@@ -1996,7 +1996,7 @@
       practices:[
         {q:"能動文では通常、どの要素が主語になりますか？",options:["動作主","句読点","接続詞だけ","時間表現だけ"],answer:0},
         {q:"受動文の主な焦点は何ですか？",options:["動作の対象・受け手","物の色","話し手の場所","段落の数"],answer:0},
-        {q:"文法的に正しい受動文はどれですか？",options:["その書類は担当官によって確認されました。","Pegawai itu oleh menyemak dokumen。","Dokumen itu menyemak pegawai。","Disemak dokumen pegawai itu oleh。"],answer:0}
+        {q:"文法的に正しい受動文はどれですか？",options:["その書類は担当官によって確認されました。","「Pegawai itu oleh menyemak dokumen」という不自然な語順","「Dokumen itu menyemak pegawai」という意味が逆転した文","「Disemak dokumen pegawai itu oleh」という不自然な語順"],answer:0}
       ]
     },
     "ms-i-compound-complex-sentences":{
@@ -2010,7 +2010,7 @@
       practices:[
         {q:"条件を導くことが多い接続詞はどれですか？",options:["jika（もし〜なら）","kerana（なぜなら）","tetapi（しかし）","dan（そして）"],answer:0},
         {q:"複文で「tetapi」はどのような働きをしますか？",options:["対比を示す","原因を示す","目的だけを示す","数量を示す"],answer:0},
-        {q:"接続詞を正しく使っている文はどれですか？",options:["手続きが終われば、私は出席します。","Saya hadir kerana jika hujan。","Dia membaca tetapi kerana buku。","Mereka dan apabila ke sekolah。"],answer:0}
+        {q:"接続詞を正しく使っている文はどれですか？",options:["手続きが終われば、私は出席します。","「Saya hadir kerana jika hujan」という不自然な語順","「Dia membaca tetapi kerana buku」という不自然な語順","「Mereka dan apabila ke sekolah」という不自然な語順"],answer:0}
       ]
     },
     "ms-i-formal-correspondence":{
