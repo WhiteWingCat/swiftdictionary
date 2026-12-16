@@ -6,7 +6,7 @@ const files=[
   "20261215170000_u310_japanese_quiz_translation_batch_01.sql",
   "20261215210000_u310_japanese_quiz_translation_batch_02.sql",
   "20261215240000_u310_japanese_quiz_translation_batch_03.sql",
-  "20261215260000_u310_japanese_quiz_translation_batch_04.sql",
+  "20261215261000_u310_japanese_quiz_translation_batch_04.sql",
   "20261215300000_u310_japanese_quiz_translation_batch_05.sql",
   "20261215310000_u310_japanese_quiz_translation_batch_06.sql",
   "20261215320000_u310_japanese_quiz_translation_batch_07.sql",
