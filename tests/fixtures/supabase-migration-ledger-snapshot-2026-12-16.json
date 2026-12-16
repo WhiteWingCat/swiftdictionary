@@ -1,7 +1,56 @@
 {
   "snapshotDate": "2026-12-16",
   "purpose": "Read-only remote migration ledger source-hash snapshot. Contains no SQL statements, credentials, or application data.",
-  "allowedMismatches": [],
+  "allowedMismatches": [
+    {
+      "environment": "production",
+      "version": "20261205130100",
+      "name": "u332_about_acknowledgement_regex_fix",
+      "reason": "The applied 569-character constraint migration differs only in comments/formatting from the current 578-character source; exact applied SQL is archived on the MDR branch."
+    },
+    {
+      "environment": "staging",
+      "version": "20261127091401",
+      "name": "swiftdictionary_update_3_0_malay_quiz_content_release",
+      "reason": "Staging-only draft Quiz content release; the current repository migration is the separate approved Production content release. Do not collapse these histories."
+    },
+    {
+      "environment": "staging",
+      "version": "20261127093503",
+      "name": "swiftdictionary_update_3_0_malay_daily_discovery_catalogue_sync",
+      "reason": "Staging variant has a different Daily Discovery index/update strategy; preserve until a forward correction is explicitly planned."
+    },
+    {
+      "environment": "staging",
+      "version": "20261127093826",
+      "name": "swiftdictionary_update_3_0_malay_flashcards_runtime",
+      "reason": "The applied SQL body matches current source; only the deployment-scope comment differs."
+    },
+    {
+      "environment": "staging",
+      "version": "20261127112136",
+      "name": "swiftdictionary_update_3_0_flashcard_review_persistence_repair",
+      "reason": "Earlier applied SQL revision lacks later snapshot-validation logic present in current source; preserve and handle through a reviewed forward migration."
+    },
+    {
+      "environment": "staging",
+      "version": "20261127120741",
+      "name": "swiftdictionary_update_3_0_flashcard_snapshot_evaluation_hardening",
+      "reason": "Earlier applied SQL revision differs in snapshot/session validation logic; preserve and handle through a reviewed forward migration."
+    },
+    {
+      "environment": "staging",
+      "version": "20261205112503",
+      "name": "u332_about_acknowledgement_regex_fix",
+      "reason": "Staging's compact 420-character SQL variant is retained; both repeated rows have identical SQL but differ from the current repository source."
+    },
+    {
+      "environment": "staging",
+      "version": "20261205112543",
+      "name": "u332_about_acknowledgement_regex_fix",
+      "reason": "Second preserved Staging execution of the same compact 420-character SQL variant."
+    }
+  ],
   "environments": {
     "production": [
       {
