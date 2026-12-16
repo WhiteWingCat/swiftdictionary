@@ -18,7 +18,7 @@ SwiftDictionary separates shared application infrastructure from independently a
 - `en`: English; active in Production.
 - `zh`: Simplified Chinese; active in Production; retains single-Han-character grid, Pinyin and stroke-order behaviour. Malay support exists for Dictionary, Lessons, Quiz and Flashcards; Daily Learning coverage remains feature-specific and must not be inferred from the package-level target list.
 - `ms`: Malaysian Standard Malay; active in Production across Dictionary, Lessons, Daily Learning, Quiz and Flashcards. The live Daily Learning catalogue includes 120 Topics, 120 Applications and 93 Discovery entries; the Dictionary has 867 searchable headwords. AI-assisted content may receive gradual independent human editorial review after release. That review is not a development, merge or deployment gate.
-- `ja`: Japanese; registered as an inactive U3.10 preparation package only. It has no user-facing content assets and is not selectable. Six directed Japanese/English/Chinese/Malay translation pairs are planned for U4.0; no corpus has been imported.
+- `ja`: Japanese; inactive as a learning course and excluded from course selectors. U3.10 enables Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses across the prepared feature overlays. Japanese-source learning packages and reverse `ja→en/zh/ms` pairs remain planned for U4.0; no Japanese source-course corpus has been imported.
 
 ## Translation and review rules
 
