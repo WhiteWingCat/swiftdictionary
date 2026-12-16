@@ -39,10 +39,10 @@ BEGIN
     IF v_definition IS NULL THEN
       RAISE EXCEPTION 'Required language constraint is missing: %.%',v_item.table_name,v_item.constraint_name;
     END IF;
-    IF v_item.allows_ja AND pg_catalog.position('ja' in v_definition)=0 THEN
+    IF v_item.allows_ja AND pg_catalog.strpos(v_definition,'ja')=0 THEN
       RAISE EXCEPTION 'Translation-target constraint does not allow Japanese: %.%',v_item.table_name,v_item.constraint_name;
     END IF;
-    IF NOT v_item.allows_ja AND pg_catalog.position('ja' in v_definition)>0 THEN
+    IF NOT v_item.allows_ja AND pg_catalog.strpos(v_definition,'ja')>0 THEN
       RAISE EXCEPTION 'Learning/source/answer constraint must reject Japanese: %.%',v_item.table_name,v_item.constraint_name;
     END IF;
   END LOOP;
@@ -66,7 +66,7 @@ BEGIN
     );
 
   IF v_function_definitions IS NULL
-     OR pg_catalog.position('l.code=''ja''' in v_function_definitions)=0 THEN
+     OR pg_catalog.strpos(v_function_definitions,'l.code=''ja''')=0 THEN
     RAISE EXCEPTION 'Japanese translation-target eligibility is missing from the replacement RPCs';
   END IF;
   IF pg_catalog.position('l.code=''ja'' and l.is_active' in v_function_definitions)>0 THEN
