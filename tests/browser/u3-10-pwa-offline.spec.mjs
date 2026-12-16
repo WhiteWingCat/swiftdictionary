@@ -47,7 +47,7 @@ try {
     title:document.title
   }));
   assert.equal(offlineState.heading, "現在オフラインです");
-  assert.equal(offlineState.retry, "もう一度試す");
+  assert.equal(offlineState.retry, "再試行");
   assert.equal(offlineState.language, "ja");
   assert.match(offlineState.title, /オフライン/);
   assert.deepEqual(pageErrors, [], "offline fallback and its cached localization scripts must not raise page errors");
