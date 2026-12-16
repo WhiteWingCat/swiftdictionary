@@ -34,7 +34,7 @@ begin
  into v_learning,v_translation from public.user_preferences where user_id=v_user;
  v_learning:=coalesce(v_learning,'en'); v_translation:=coalesce(v_translation,'zh');
  if v_learning not in ('en','zh','ms') or v_translation not in ('en','zh','ms','ja')
-    or not exists(select 1 from public.languages l where l.code=v_translation and l.is_active) then
+    or not exists(select 1 from public.languages l where l.code=v_translation and (l.is_active or l.code='ja')) then
   raise exception 'Unsupported course or translation language' using errcode='22023';
  end if;
  v_bank_translation:=case when v_translation='ja' then v_learning else v_translation end;
