@@ -72,6 +72,14 @@ The Japanese translation selector is functional, but the Dictionary overlay corp
 5. README and What's New copy are now prepared and disclose the exact full-runtime Dictionary coverage, target-only Japanese scope and remaining limitations.
 6. PR #58 remains draft. Explicit owner approval is required before marking it ready, merging to `main`, or triggering Production deployment.
 
+## Latest release-candidate verification
+
+The feature branch advanced to head `97a42b4d98405a62526921df3d7e119e7b2d7281` on 2026-12-16. Exact-head U3.10 language foundation regression passed **383/383 tests** (run `49761481764`). The disposable local Supabase/Auth/RPC integration passed (run `49761481622`); all seven structural migrations and 19 content batches were applied only to disposable CI infrastructure. The 26 U3.10 migrations and 19 content batch files validated with 705 rows and no validation errors. The repository-wide 14-digit/unique migration filename validator passed (run `49761481810`). Chromium Games/Flashcards, U3.6 English Dictionary/Quiz, U3.7 Malay, Daily Learning, PWA, Premium, Cloudflare build-routing and existing ACL checks passed.
+
+The current commit check summary is 23 success, 2 skipped and 1 failure. The two skipped checks are optional translation-draft generation jobs. The lone failure is the obsolete Cloudflare Workers Builds integration for the disconnected `swiftdictionary-testing` project. The intended Production Cloudflare Pages check passed. This obsolete integration failure is not a Production Pages build failure and does not justify switching hosting platforms.
+
+PR #58 was updated with the current feature head and exact verification evidence. It remains draft; no remote U3.10 migration execution, merge, or Production deployment occurred.
+
 ## Expanded historical migration source audit
 
 The 2026-12-16 read-only audit compared current repository SQL with all exact one-to-one local-name matches in the remote migration ledgers. Production had 22 byte-for-byte source mismatches among 123 hash-available rows; Staging had 45 among 112. Three Production and four Staging rows had no stored SQL statements; 21 Production and 41 Staging remote records had no unique current local source file. Exact SQL for all 67 mismatches has been archived on the MDR branch. The previous 49/51 ledger version alignments were name-based, not SQL-identity proofs; some aligned rows are among these 67. See `migration-history-snapshots/README.md` and `2026-12-16-u3-10-migration-history-reconciliation.md`. Do not run a broad CLI push based on version alignment alone.
