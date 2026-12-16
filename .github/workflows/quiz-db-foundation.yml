@@ -408,6 +408,24 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261212034318_u36_multilingual_discovery_rotation.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u36_english_catalog.sql"
 
+      - name: Apply U3.10 Japanese translation-target schema and RPC migrations
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          for migration in \
+            20261215100000_u310_japanese_private_translation_overlays.sql \
+            20261215110000_u310_japanese_translation_target_flashcards.sql \
+            20261215120000_u310_japanese_educationtile_runtime.sql \
+            20261215130000_u310_japanese_educationtile_question_selection.sql \
+            20261215140000_u310_japanese_quiz_runtime.sql \
+            20261215150000_u310_japanese_educationtile_readiness.sql \
+            20261215180000_u310_japanese_translation_revision_snapshots.sql
+          do
+            echo "Applying disposable U3.10 schema migration: $migration"
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u310_japanese_translation_target.sql"
+
       - name: Seed disposable synthetic approved Quiz content
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
