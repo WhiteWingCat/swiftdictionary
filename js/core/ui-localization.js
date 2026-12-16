@@ -159,6 +159,7 @@
   });
   const englishCopy = Object.freeze({
     "Welcome to Lessons":"レッスンへようこそ",
+    "Try again":"再試行",
     "Welcome to Quiz":"クイズへようこそ",
     "Welcome to Games":"ゲームへようこそ",
     "Loading Lessons":"レッスンを読み込んでいます…",
