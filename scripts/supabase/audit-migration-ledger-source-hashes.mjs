@@ -7,6 +7,7 @@ const snapshotPath = path.join(root, "tests/fixtures/supabase-migration-ledger-s
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
 const allowed = new Map(snapshot.allowedMismatches.map(item => [`${item.environment}:${item.version}:${item.name}`, item.reason]));
 const errors = [];
+const observedAllowed = new Set();
 const report = {};
 
 for (const [environment, rows] of Object.entries(snapshot.environments)) {
@@ -44,6 +45,10 @@ for (const [environment, rows] of Object.entries(snapshot.environments)) {
     missingLocalFiles: missingSources,
     hashesUnavailable: unavailableHashes
   };
+}
+
+for (const key of allowed.keys()) {
+  if (!observedAllowed.has(key)) errors.push(\`Stale source-mismatch allowlist entry: \${key}\`);
 }
 
 console.log(JSON.stringify({ snapshotDate: snapshot.snapshotDate, report, errors }, null, 2));
