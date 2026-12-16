@@ -1,0 +1,22 @@
+name: U3.10 Japanese missing Dictionary source export
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - 'scripts/japanese/audit-runtime-dictionary-coverage.cjs'
+      - '.github/workflows/u3-10-japanese-dictionary-source-export.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Export the next 40 untranslated source records per course
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs all --dump-missing --limit=40
