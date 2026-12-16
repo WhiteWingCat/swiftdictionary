@@ -408,7 +408,7 @@ Lessons and Quiz use one text anchor and size. */
       <div class="brand"><div class="brand-icon">S</div><span>SwiftDictionary</span></div>
       <div class="top-actions"><div class="course-controls" id="globalCourseControls" aria-label="Learning language settings" data-i18n-aria-label="shell.learningSettings">
           <label class="course-selector-wrap course-selector-pill" for="courseSelect"><span class="course-control-icon" aria-hidden="true">📘</span><select id="courseSelect" aria-label="Learning course" data-i18n-aria-label="shell.learningCourse"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
-          <label class="course-selector-wrap course-selector-pill" for="translationSelect"><span class="course-control-icon" aria-hidden="true">🌐</span><select id="translationSelect" aria-label="Translation language" data-i18n-aria-label="shell.translationLanguage"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
+          <label class="course-selector-wrap course-selector-pill" for="translationSelect"><span class="course-control-icon" aria-hidden="true">🌐</span><select id="translationSelect" aria-label="Translation language" data-i18n-aria-label="shell.translationLanguage"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option><option value="ja">日本語</option></select></label>
         </div>
         <button id="premiumPlanOpen" data-i18n="shell.premiumPlan" class="secondary-button premium-plan-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="premiumPlanDialog">Premium plan</button>
         <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel" data-i18n="shell.account">Account</span><span aria-hidden="true">⌄</span></button>
@@ -685,7 +685,7 @@ Lessons and Quiz use one text anchor and size. */
           <form id="preferencesForm" class="preference-form">
             <label>Display name <input id="displayNameInput" type="text" maxlength="80" autocomplete="name" placeholder="Optional display name"></label>
             <label>Learning language <select id="preferenceLearning"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
-            <label>Translation language <select id="preferenceTranslation"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
+            <label>Translation language <select id="preferenceTranslation"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option><option value="ja">日本語</option></select></label>
             <label>Timezone (IANA) <input id="preferenceTimezone" type="text" maxlength="64" placeholder="e.g. Asia/Kuala_Lumpur" required></label>
           </form>
           <div class="profile-actions"><button type="button" id="savePreferences" class="primary-button">Save preferences</button><span id="preferenceStatus" class="muted-note" aria-live="polite"></span></div>
@@ -879,6 +879,7 @@ Lessons and Quiz use one text anchor and size. */
     let storedCoursePreferences = {};
     try { storedCoursePreferences = JSON.parse(localStorage.getItem(preferenceStorageKey) || "{}"); } catch {}
     const activeLanguage = code => window.SWIFT_LANGUAGE_REGISTRY?.get(code)?.status === "active";
+    const activeTranslationLanguage = code => activeLanguage(code) || window.SWIFT_LANGUAGE_REGISTRY?.supports(code,"translationTarget") === true;
     const languageAdapter = code => window.SWIFT_LANGUAGE_ADAPTERS?.get(code) || null;
     const isChineseCourse = (code=course) => languageAdapter(code)?.gridMode === "single-han";
     const isMalayCourse = (code=course) => languageAdapter(code)?.morphology === "malay-affixation";
@@ -890,7 +891,7 @@ Lessons and Quiz use one text anchor and size. */
       return isChineseCourse(code) ? chineseWords : isEnglishCourse(code) ? englishWords : [];
     };
     let course = activeLanguage(storedCoursePreferences.learning_language) ? storedCoursePreferences.learning_language : "en";
-    let translationLanguage = activeLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
+    let translationLanguage = activeTranslationLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
     window.SWIFT_ACTIVE_COURSE = course;
     window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
@@ -910,9 +911,9 @@ Lessons and Quiz use one text anchor and size. */
       }
     }
     function syncMalayTargetOptionAvailability() {
-      // All registered learning languages may also be selected as the support language.
-      // In particular, Malay–Malay is a supported same-language pair; do not silently
-      // disable it or rewrite the user's selection to English.
+      // Translation-target availability is independent of learning-course availability.
+      // Japanese is selectable here while remaining unavailable as a learning course.
+      // Preserve supported same-language pairs such as Malay–Malay.
       for (const selectorId of ["translationSelect","preferenceTranslation"]) {
         const option=document.querySelector("#"+selectorId+' option[value="ms"]');
         if(option){
@@ -3333,7 +3334,7 @@ Lessons and Quiz use one text anchor and size. */
         const prefs = prefsQ.data || {learning_language:course,translation_language:translationLanguage,timezone:browserTimezone()};
         const preferenceSelectionChanged = preferenceSelectionVersionAtStart !== coursePreferenceSelectionVersion;
         const safeLearningLanguage=activeLanguage(prefs.learning_language)?prefs.learning_language:course;
-        const safeTranslationLanguage=activeLanguage(prefs.translation_language)?prefs.translation_language:translationLanguage;
+        const safeTranslationLanguage=activeTranslationLanguage(prefs.translation_language)?prefs.translation_language:translationLanguage;
         const activeLearningLanguage=preferenceSelectionChanged?course:safeLearningLanguage;
         const effectivePrefs={...prefs,learning_language:safeLearningLanguage,translation_language:safeTranslationLanguage};
         profilePreferences = preferenceSelectionChanged
@@ -3667,7 +3668,7 @@ Lessons and Quiz use one text anchor and size. */
       const translation = document.getElementById("preferenceTranslation").value;
       const timezone = document.getElementById("preferenceTimezone").value.trim();
       try {
-        if(!activeLanguage(learning)||!activeLanguage(translation))throw new Error("Choose an active learning and translation language.");
+        if(!activeLanguage(learning)||!activeTranslationLanguage(translation))throw new Error("Choose an active learning course and a supported translation language.");
 
         new Intl.DateTimeFormat("en-US",{timeZone:timezone});
         status.textContent = "Saving…";
