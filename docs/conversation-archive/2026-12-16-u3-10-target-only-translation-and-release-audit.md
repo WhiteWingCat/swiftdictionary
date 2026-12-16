@@ -76,6 +76,20 @@ The Japanese translation selector is now functional, but the Dictionary overlay 
 
 The 2026-12-16 read-only audit compared current repository SQL with all exact one-to-one local-name matches in the remote migration ledgers. Production had 22 byte-for-byte source mismatches among 123 hash-available rows; Staging had 45 among 112. Three Production and four Staging rows had no stored SQL statements; 21 Production and 41 Staging remote records had no unique current local source file. Exact SQL for all 67 mismatches has been archived on the MDR branch. The previous 49/51 ledger version alignments were name-based, not SQL-identity proofs; some aligned rows are among these 67. See `migration-history-snapshots/README.md` and `2026-12-16-u3-10-migration-history-reconciliation.md`. Do not run a broad CLI push based on version alignment alone.
 
+
+### Semantic triage of token-different historical sources
+
+Initial review of the token-different variants confirms that they are not all harmless formatting changes:
+- Production U3.0 personal lesson allowlist source differs in account-specific exemption seeding and narrows the exemption path to lessons.
+- Production U2.3 catalogue uniqueness changes from global `rotation_order` to the language-scoped `(language_code, rotation_order)` key.
+- Production allowance/session variants include privilege changes (additional function revokes and a `service_role` grant); the U2.9 Favorite collection variant changes only COMMENT metadata.
+- Staging U2.5 Flashcards source adds deletion of the user's previous Quiz session when creating a Flashcards session.
+- Staging U2.8 Chinese Quiz polish source includes latest draft rows as well as approved rows; the recorded Staging SQL was approved-only.
+- Staging U3.1 typing runtime changes topic caps and source-prompt selection, and its Chinese typing/translation variants include topic metadata and content changes.
+- Staging U3.3 preview variants differ in whether preview content is marked playable/pending; U3.3.2 acknowledgement regex source differs in escaping; U3.8 Paddle sandbox checkout logic differs in lookup/locking/state handling.
+
+These differences affect authorization, session state, content eligibility, selection logic or content itself. They must not be collapsed into one canonical history or replayed based on filename alone. Exact historical SQL remains archived in `migration-history-snapshots/`; unresolved variants require source provenance and live-schema review before any forward correction.
+
 ## Controlled U3.10 migration application plan
 
 A version-prefix comparison against the latest U3.10 feature branch found 164 local migration files and 147 Production / 157 Staging ledger rows. Local migration versions absent from the corresponding remote ledger are:
