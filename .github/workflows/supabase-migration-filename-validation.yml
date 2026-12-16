@@ -5,6 +5,8 @@ on:
     paths:
       - 'supabase/migrations/**'
       - 'scripts/supabase/validate-migration-filenames.mjs'
+      - 'scripts/supabase/audit-migration-ledger-source-hashes.mjs'
+      - 'tests/fixtures/supabase-migration-ledger-snapshot-2026-12-16.json'
       - '.github/workflows/supabase-migration-filename-validation.yml'
   push:
     branches:
@@ -27,3 +29,5 @@ jobs:
           node-version: 22
       - name: Validate unique migration versions
         run: node scripts/supabase/validate-migration-filenames.mjs
+      - name: Audit applied migration SQL against the 2026-12-16 ledger snapshot
+        run: node scripts/supabase/audit-migration-ledger-source-hashes.mjs
