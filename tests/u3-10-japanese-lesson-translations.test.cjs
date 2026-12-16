@@ -1014,3 +1014,46 @@ test("English Lessons runtime loads and packages all 72 permanent source lessons
  assert.equal(permanent.filter(item=>item.difficulty==="intermediate").length,24,"intermediate catalogue has 24 lessons");
  assert.equal(permanent.filter(item=>item.difficulty==="advanced").length,24,"advanced catalogue has 24 lessons");
 });
+
+
+test("Japanese support covers all 72 English permanent Lessons without translating away English learning targets",()=>{
+ const window={};
+ const sandbox={window};
+ const files=[
+  "data/languages/english-lessons.js",
+  "data/english-lessons-expansion.js",
+  "data/english-lessons-u3-6-tranche-01.js",
+  "data/english-lessons-u3-6-tranche-02.js",
+  "data/english-lessons-u3-6-tranche-03.js",
+  "data/english-lessons-u3-6-tranche-04.js",
+  "data/english-lessons-u3-6-tranche-05.js",
+  "data/english-lessons-u3-6-tranche-06.js",
+  "data/languages/japanese-lesson-translations.js"
+ ];
+ for(const file of files)vm.runInNewContext(read(file),sandbox,{filename:file});
+ const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_ENGLISH_LESSONS[level]||[]);
+ const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
+ const sourceIds=source.map(item=>item.id);
+ assert.equal(source.length,72,"English permanent Lesson catalogue contains 72 lessons");
+ assert.equal(new Set(sourceIds).size,72,"English permanent Lesson IDs are unique");
+ for(const original of source){
+  const id=original.id,target=translated[id];
+  assert.ok(target,id+" has Japanese support");
+  for(const field of ["topic","title","summary","explanation","points","examples","mistakes","practices"])
+   assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+  for(const field of ["topic","title","summary","explanation"])
+   assert.match(String(target[field]),/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  assert.equal(JSON.stringify(target.examples),JSON.stringify(original.examples),id+" preserves English learning examples");
+  for(const field of ["points","mistakes"]){
+   assert.equal(target[field].length,original[field].length,id+" preserves "+field+" count");
+   target[field].forEach((value,index)=>assert.match(value,/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" "+index+" is Japanese");
+  }
+  assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+  target.practices.forEach((practice,index)=>{
+   assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt "+index+" is Japanese");
+   assert.equal(JSON.stringify(practice.options),JSON.stringify(original.practices[index].options),id+" preserves English target options "+index);
+   assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
+  });
+ }
+ assert.equal(Object.keys(translated).filter(id=>sourceIds.includes(id)).length,72,"all 72 English source lessons are covered");
+});
