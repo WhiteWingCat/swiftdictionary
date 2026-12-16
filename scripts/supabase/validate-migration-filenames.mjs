@@ -1,5 +1,4 @@
 import { readdir } from 'node:fs/promises';
-import { join } from 'node:path';
 
 const directory = 'supabase/migrations';
 const entries = (await readdir(directory, { withFileTypes: true }))
@@ -11,7 +10,7 @@ const versions = new Map();
 const invalid = [];
 
 for (const filename of entries) {
-  const match = filename.match(/^(\\d{14})_(.+)\\.sql$/);
+  const match = filename.match(/^(\d{14})_(.+)\.sql$/);
   if (!match) {
     invalid.push(`${filename}: expected a 14-digit timestamp prefix and descriptive suffix`);
     continue;
