@@ -4,13 +4,14 @@ const fs=require("node:fs");
 const path=require("node:path");
 const migration=fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/20261215110000_u310_japanese_translation_target_flashcards.sql"),"utf8");
 
-test("Japanese registry row is inactive and cannot become a learning course",()=>{
+test("Japanese registry row remains inactive as a course but is available as a translation target",()=>{
   assert.match(migration,/values\('ja','Japanese','日本語',false\)/i);
   assert.match(migration,/on conflict\(code\) do nothing/i);
   assert.match(migration,/check \(learning_language in \('en','zh','ms'\)\)/i);
+  assert.match(migration,/check \(translation_language in \('en','zh','ms','ja'\)\)/i);
 });
 
-test("Flashcard cards and game sessions accept Japanese only as an active translation preference",()=>{
+test("Flashcard cards and game sessions accept Japanese as an inactive-course translation preference",()=>{
   assert.match(migration,/flashcard_cards_translation_language_code_check[\s\S]*?translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
   assert.match(migration,/flashcard_sessions_translation_language_code_check[\s\S]*?translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
   assert.match(migration,/l\.code=v_translation and l\.is_active/i);
