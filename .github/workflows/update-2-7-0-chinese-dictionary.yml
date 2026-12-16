@@ -52,7 +52,7 @@ permissions:
 jobs:
   chinese-dictionary:
     name: Chinese dictionary static and Chromium checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
