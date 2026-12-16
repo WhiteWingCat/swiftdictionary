@@ -4,11 +4,13 @@ const fs=require("node:fs");
 const path=require("node:path");
 const migration=fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/20261215140000_u310_japanese_quiz_runtime.sql"),"utf8");
 
-test("all three existing Quiz courses accept Japanese only after the target is active",()=>{
+test("all three existing Quiz courses accept the registered Japanese target without activating the learning course",()=>{
   for(const name of ["start_my_quiz_impl","start_my_chinese_quiz_impl","start_my_malay_quiz_impl"])
     assert.ok(migration.includes("FUNCTION private."+name),name);
   assert.ok((migration.match(/Japanese Quiz translations are not enabled/g)||[]).length>=3);
   assert.match(migration,/p_translation_language not in \('en','zh','ja'\)/i);
+  assert.equal((migration.match(/where l\.code='ja'\)/g)||[]).length,5);
+  assert.doesNotMatch(migration,/l\.code='ja' and l\.is_active/i);
   assert.match(migration,/p_translation_language not in \('en','ms','zh','ja'\)/i);
   assert.match(migration,/p_translation_language not in \('en','zh','ms','ja'\)/i);
 });
