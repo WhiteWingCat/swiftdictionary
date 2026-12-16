@@ -15,6 +15,7 @@ test("Quiz session questions pin the approved Japanese translation revision at i
 test("Quiz session payload resolves the exact pinned revision, including retired history",()=>{
   assert.match(migration,/ja\.translation_revision=sq\.translation_revision_snapshot/i);
   assert.match(migration,/ja\.translation_revision=q\.translation_revision_snapshot/i);
+  assert.match(migration,/private\.is_educationtile_source_eligible\(q\.status,q\.review_status\)/i);
   assert.match(migration,/ja\.status in \('approved','retired'\)/i);
 });
 
