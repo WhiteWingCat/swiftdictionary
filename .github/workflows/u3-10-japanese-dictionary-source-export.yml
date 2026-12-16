@@ -6,6 +6,7 @@ on:
       - u3.10-japanese-preparation-performance
     paths:
       - 'scripts/japanese/audit-runtime-dictionary-coverage.cjs'
+      - 'data/languages/japanese-dictionary-translations.js'
       - '.github/workflows/u3-10-japanese-dictionary-source-export.yml'
 permissions:
   contents: read
