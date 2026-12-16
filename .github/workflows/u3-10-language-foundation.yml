@@ -54,8 +54,9 @@ jobs:
       - name: Inspect next untranslated Dictionary source tranche
         run: >
           node scripts/japanese/dump-dictionary-source-records.cjs
-          en=difference,differentiation,dihedral,dilution,directly,disambiguation,disappoint,disappointed,discipline,discover,discuss,dismayed,dissonance,draft,dread,eager,ecotone,effective,efficacy,efficient
-          ms=benci,berani,berat,bersih,besi,betul,bilik,binatang,bintang,biru,buah,bulan,bulat,bunga,buruk,cermin,cuaca,daging,dalam,dapur
+          en=adjust,advise,agree,announce,apply,attach,breathe,calculate,cancel,celebrate,charge,chase,connect,continue,control,convince,copy,correct,damage,deliver
+          zh=国,过,孩,汉,号,候,话,坏,欢,机,几,记,假,间,见,教,叫,觉,介,今
+          ms=tulis,guna,nilai,terima,pembaca,pembacaan,pengajar,pengajaran,pelajaran,pembelajaran,penulis,penulisan,tulisan,penggunaan,kegunaan,penilaian,bernilai,penerima,penerimaan,carian
       - name: List untranslated Japanese Dictionary headwords
         if: always()
         run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
