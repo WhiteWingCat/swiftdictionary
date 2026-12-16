@@ -424,6 +424,12 @@ jobs:
             echo "Applying disposable U3.10 schema migration: $migration"
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
           done
+          # Apply all Japanese Quiz and EducationTile translation batches in timestamp order.
+          # This validates the actual SQL imports, not only their static source fixtures.
+          for migration in "$GITHUB_WORKSPACE"/supabase/migrations/20261215*_u310_japanese_*_translation_batch_*.sql; do
+            echo "Applying disposable U3.10 content migration: $(basename "$migration")"
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$migration"
+          done
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u310_japanese_translation_target.sql"
 
       - name: Seed disposable synthetic approved Quiz content
