@@ -97,11 +97,19 @@
   },
   "translationTargets": [
     "en",
-    "ms"
+    "ms",
+    "ja"
   ],
   "linguisticRules": [
     "One Han character per Dictionary grid card.",
     "Pinyin is shown below Chinese characters and remains searchable without tone marks.",
     "Preserve stroke-order interaction and polyphonic reading context."
+  ],
+  "translationPairs": [
+    {
+      "sourceLanguageCode": "zh",
+      "targetLanguageCode": "ja",
+      "status": "available-for-existing-course"
+    }
   ]
 }
