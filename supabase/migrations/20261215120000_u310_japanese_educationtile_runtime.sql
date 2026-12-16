@@ -56,7 +56,8 @@ begin
    detail=pg_catalog.jsonb_build_object('activity_type','games','daily_limit',v_limit,'used',v_used)::text;
  end if;
  select pg_catalog.max(content_version) into v_version from private.educationtile_question_bank
- where learning_language_code=v_learning and translation_language_code=v_bank_translation and status='approved'
+ where learning_language_code=v_learning and translation_language_code=v_bank_translation
+   and private.is_educationtile_source_eligible(educationtile_question_bank.status,educationtile_question_bank.review_status)
   and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
    where ja.question_id=educationtile_question_bank.question_id
     and ja.question_revision=educationtile_question_bank.revision
@@ -68,7 +69,8 @@ begin
  from (select question_type,pg_catalog.count(distinct question_id) question_count
   from private.educationtile_question_bank
   where learning_language_code=v_learning and translation_language_code=v_bank_translation
-   and status='approved' and content_version=v_version
+   and private.is_educationtile_source_eligible(educationtile_question_bank.status,educationtile_question_bank.review_status)
+    and content_version=v_version
    and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
     where ja.question_id=educationtile_question_bank.question_id
      and ja.question_revision=educationtile_question_bank.revision
@@ -76,20 +78,20 @@ begin
    and question_type in ('Q','T','L','B') group by question_type) q;
  if coalesce((v_counts->>'Q')::integer,0)<30 or coalesce((v_counts->>'T')::integer,0)<30
   or coalesce((v_counts->>'L')::integer,0)<30 or coalesce((v_counts->>'B')::integer,0)<30 then
-  raise exception 'EducationTile requires at least 30 approved questions per type for this course and translation'
+  raise exception 'EducationTile requires at least 30 eligible questions per type for this course and translation'
    using errcode='P0001',detail=coalesce(v_counts,'{}'::jsonb)::text;
  end if;
  if p_mode<>'endless' then
   select count(*) into v_missing from (values ('Q'),('T'),('L'),('B')) required(question_type)
   where not exists(select 1 from private.educationtile_question_bank q
    where q.learning_language_code=v_learning and q.translation_language_code=v_bank_translation
-    and q.content_version=v_version and q.status='approved'
+    and q.content_version=v_version and private.is_educationtile_source_eligible(q.status,q.review_status)
     and q.question_type=required.question_type and q.difficulty=p_mode
     and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
      where ja.question_id=q.question_id and ja.question_revision=q.revision
       and ja.target_language_code='ja' and ja.status='approved')));
   if v_missing>0 then
-   raise exception 'EducationTile has no approved question for every type at the selected difficulty'
+   raise exception 'EducationTile has no eligible question for every type at the selected difficulty'
     using errcode='P0001';
   end if;
  end if;
