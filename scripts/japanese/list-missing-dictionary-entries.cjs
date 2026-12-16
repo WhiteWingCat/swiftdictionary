@@ -1,34 +1,63 @@
+#!/usr/bin/env node
+"use strict";
+
 const fs=require("node:fs");
 const vm=require("node:vm");
 const path=require("node:path");
 
-const read=relative=>fs.readFileSync(path.resolve(__dirname,"../..",relative),"utf8");
+const root=path.resolve(__dirname,"../..");
 const window={};
 const sandbox={window};
-for(const file of [
+const englishBatches=Array.from({length:17},(_,index)=>
+  `data/english-expansion-u3-6-batch-${String(index+1).padStart(2,"0")}.js`
+);
+const chineseTranches=[
+  "data/chinese-dictionary-u3-5.js",
+  ...Array.from({length:8},(_,index)=>`data/chinese-dictionary-u3-5-tranche${index+6}.js`),
+  "data/chinese-dictionary-u3-5-reading-overrides.js"
+];
+const sourceFiles=[
   "data/languages/english-dictionary.js",
+  "data/english-expansion.js",
+  ...englishBatches,
+  "data/english-baseline-categories.js",
   "data/languages/chinese-dictionary.js",
+  "data/chinese-characters.js",
+  ...chineseTranches,
   "data/languages/malay-dictionary.js",
+  "data/malay-word-families-u3-7.js",
   "data/languages/japanese-dictionary-translations.js",
   "js/core/dictionary-translation-overlay.js"
-]) vm.runInNewContext(read(file),sandbox,{filename:file});
-
-const courses=[
-  {code:"en",entries:window.SWIFT_ENGLISH_BASE_DICTIONARY},
-  {code:"zh",entries:window.SWIFT_CHINESE_BASE_DICTIONARY},
-  {code:"ms",entries:window.SWIFT_MALAY_DICTIONARY}
 ];
+for(const relative of sourceFiles){
+  const filename=path.join(root,relative);
+  if(!fs.existsSync(filename))throw new Error("Missing runtime Dictionary asset: "+relative);
+  vm.runInNewContext(fs.readFileSync(filename,"utf8"),sandbox,{filename:relative});
+}
+
+const english=[
+  ...(window.SWIFT_ENGLISH_BASE_DICTIONARY||[]),
+  ...(window.SWIFT_ENGLISH_EXPANSION||[]),
+  ...Array.from({length:17},(_,index)=>
+    window[`SWIFT_ENGLISH_U36_BATCH_${String(index+1).padStart(2,"0")}`]||[]
+  ).flat()
+];
+const chineseSource=[...(window.SWIFT_CHINESE_BASE_DICTIONARY||[]),...(window.SWIFT_CHINESE_WORDS||[])];
+const chinese=[...new Map(chineseSource.filter(entry=>entry?.word).map(entry=>[String(entry.word),entry])).values()];
+const malay=Array.isArray(window.SWIFT_MALAY_DICTIONARY)?window.SWIFT_MALAY_DICTIONARY:[];
+const courses=[{code:"en",entries:english},{code:"zh",entries:chinese},{code:"ms",entries:malay}];
 const showAll=process.argv.includes("--all");
 const limitArg=process.argv.find(arg=>arg.startsWith("--limit="));
 const limit=showAll?Infinity:Math.max(0,Number(limitArg?.split("=")[1]??20));
 for(const course of courses){
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(course.entries,course.code);
-  const missing=course.entries.filter(entry=>!entry.headwordTranslations?.ja).map(entry=>entry.word);
+  const missing=course.entries.filter(entry=>!entry.definitionJa||!entry.headwordTranslations?.ja);
   console.log(JSON.stringify({
     course:course.code,
     total:course.entries.length,
     translated:coverage.translatedEntries,
     missing:missing.length,
-    sample:missing.slice(0,limit)
+    missingSenses:coverage.missingSenses,
+    sample:missing.slice(0,limit).map(entry=>entry.word)
   }));
 }
