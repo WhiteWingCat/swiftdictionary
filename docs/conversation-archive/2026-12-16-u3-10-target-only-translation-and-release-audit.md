@@ -49,9 +49,9 @@ The nine retired and three missing Quiz revisions are all from the Chinese→Eng
 ## Dictionary translation coverage
 
 The runtime audit reports partial coverage of the existing dictionaries:
-- English: **830 fully translated entries / 2,414** and **1,208/3,029 senses** translated; 1,584 entries and 1,821 senses have no Japanese translation.
-- Chinese: **245 fully translated plus 11 partially translated entries / 1,710** and **285/1,849 senses** translated; 1,454 entries and 1,564 senses have no Japanese translation.
-- Malay: **670 fully translated entries / 3,848** and **692/3,870 senses** translated; 3,178 entries and 3,178 senses have no Japanese translation.
+- English: **860 fully translated entries / 2,414** and **1,289/3,029 senses** translated; 1,554 entries and 1,740 senses have no Japanese translation.
+- Chinese: **285 fully translated plus 11 partially translated entries / 1,710** and **332/1,849 senses** translated; 1,414 entries and 1,517 senses have no Japanese translation.
+- Malay: **700 fully translated entries / 3,848** and **722/3,870 senses** translated; 3,148 entries and 3,148 senses have no Japanese translation.
 
 The Japanese translation selector is functional, but the Dictionary overlay corpus is not exhaustive. The full-runtime audit loads the 17 English U3.6 expansion batches, Chinese U3.5 tranches and Malay U3.7 word families in addition to each base Dictionary. The 236 Chinese entries with any Japanese sense include 11 partial multi-sense entries; English and Malay currently have no partially translated entries. The earlier 206/1,680 Chinese figure counted an incomplete asset set and is superseded. The audit now distinguishes fully translated, partially translated and untranslated entries, and reports sense-level coverage. The missing-entry and source-record scripts use the same cumulative runtime asset set; regression tests check their totals and coverage arithmetic. This limitation must remain visible in release review; do not claim full dictionary coverage. Lessons, Daily Learning, Quiz, Flashcards and EducationTile have separate translation assets/runtime paths and must be validated independently.
 
@@ -85,6 +85,15 @@ The feature branch advanced to head `a1982443ce296aea243cdbeb81f3ee464b117874` o
 The current commit check summary has two optional translation-generation jobs skipped and one failure from the obsolete Cloudflare Workers Builds integration for the disconnected `swiftdictionary-testing` project. This obsolete integration failure is not a Production Pages build failure and does not justify switching hosting platforms.
 
 PR #58 was updated with the current feature head, expanded Dictionary coverage and exact verification evidence. It remains draft; no remote U3.10 migration execution, merge, or Production deployment occurred.
+
+
+## Dictionary tranche 48 follow-up
+
+Tranche 48 adds **100 source-complete Japanese Dictionary entries**: 30 English, 40 Simplified Chinese and 30 Malaysian Standard Malay. It preserves every source sense in order, supplies a Japanese definition for every source sense, and preserves the exact source example count for every sense. Chinese records also include localized character/word notes; Malay records include Japanese morphology and related-word guidance.
+
+A dedicated full-runtime regression loads the same cumulative assets as the production Dictionary loader and checks all 100 source entries, exact sense counts, definitions, and example-count parity. Exact-head U3.10 language foundation run [49778895068](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49778895068) passed **386/386 tests** on code commit `53565c3bcc40e8feef3384870d8bf448445d3948`.
+
+Updated full-runtime coverage: English **860/2,414** entries and **1,289/3,029** senses; Chinese **285 fully translated + 11 partial / 1,710** entries and **332/1,849** senses; Malay **700/3,848** entries and **722/3,870** senses. README, in-app What's New and the Japanese support README were refreshed. Updating those figures exposed stale assertions in the PWA release-copy test; the assertions were corrected and the cross-feature rerun is in progress.
 
 ## Expanded historical migration source audit
 
