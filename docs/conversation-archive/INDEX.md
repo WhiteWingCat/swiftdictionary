@@ -1,5 +1,7 @@
 ## 2026-12-14
 
+- [U3.10 U3.5 migration filename collision correction and canonical mapping (2026-12-16)](2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifty-seventh-implementation-checkpoint--u35-migration-filename-collision-corrected-2026-12-16) — records the exact three-file local timestamp mapping, byte-preserving Quiz migration rename, full 164-file uniqueness scan, passed exact-head regression, matching read-only Production/Staging effects and still-pending ledger-only repair approval.
+
 - [U3.10 backend language-expansion migration impact and rollback design](2026-12-14-u3-10-backend-language-migration-impact.md) — records read-only Production/Staging constraints, foreign keys, function routing, RLS/triggers, inactive-language preference-write gap, staging schema drift, additive migration sequencing and data-preserving deactivation rollback.
 - [U3.10 Japanese Preparation & Performance Update — planning kickoff](2026-12-14-u3-10-japanese-preparation-planning.md) — records the canonical MDR/archives reviewed, current-main multilingual loader and selector audit, read-only Production/Staging schema findings, Japanese IME/Unicode/tokenization and licensing requirements, owner-confirmed combined everyday/JLPT curriculum, all-language Japanese translation integration, scalable translation QA pipeline, draft performance/architecture workstreams and no-write authorization boundary.
 
