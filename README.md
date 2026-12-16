@@ -21,7 +21,7 @@
 - No existing course, approved source question, answer key or learner progress was removed.
 
 ### Coverage and limitations
-- Dictionary translation coverage is partial: **English 810/2,414**, **Simplified Chinese 206/1,680**, and **Malaysian Standard Malay 650/3,848** entries currently have Japanese translations. The remaining entries are not represented as translated.
+- Dictionary translation coverage is partial: **English 810/2,414**, **Simplified Chinese 236/1,710**, and **Malaysian Standard Malay 650/3,848** entries currently have Japanese translations. The remaining entries are not represented as translated.
 - Japanese translations are AI-assisted. Learner feedback and corrections are welcome; independent editorial review remains a post-release follow-up.
 - The standalone Japanese learning course and Japanese-to-English/Chinese/Malay translation pairs remain planned for Update 4.0.
 
