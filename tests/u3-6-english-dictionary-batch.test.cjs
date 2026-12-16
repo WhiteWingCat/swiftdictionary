@@ -156,7 +156,7 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   const manifest = JSON.parse(fs.readFileSync("content/languages/en/manifest.json", "utf8"));
   const loader = fs.readFileSync("js/core/content-loader.js", "utf8");
   const overlay = fs.readFileSync("index.html", "utf8");
-  assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
+  assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms", "ja"]);
   assert.equal(manifest.contentVersion, "u3.6.0-phase6-dictionary-17");
   assert.equal(manifest.packages.dictionary.knownHeadwordCount, 2414);
   assert.deepEqual(manifest.packages.dailyLearning.catalogueCounts, {dailyTopic:56,dailyApplication:50,dailyDiscovery:186,dailyRevision:"adaptive"});
