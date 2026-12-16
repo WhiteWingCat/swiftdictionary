@@ -113,6 +113,8 @@ jobs:
           test -f manifest.webmanifest
           test -f service-worker.js
           test -f offline.html
+          test -f js/core/standalone-language-preference.js
+          test -f js/core/ui-localization.js
           test -f pwa.js
           test -f pwa.css
           test -f _headers
