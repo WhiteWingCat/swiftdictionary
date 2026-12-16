@@ -2099,7 +2099,20 @@ test("Japanese Dictionary tranche 47 adds twenty sense-complete entries for each
         ...(window.SWIFT_ENGLISH_EXPANSION||[]),
         ...Array.from({length:17},(_,index)=>window["SWIFT_ENGLISH_U36_BATCH_"+String(index+1).padStart(2,"0")]||[]).flat()
       ];
-    }else entries=code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
+    }else if(code==="zh"){
+      const chineseFiles=[
+        "data/chinese-characters.js",
+        "data/chinese-dictionary-u3-5.js",
+        ...Array.from({length:8},(_,index)=>"data/chinese-dictionary-u3-5-tranche"+(index+6)+".js"),
+        "data/chinese-dictionary-u3-5-reading-overrides.js"
+      ];
+      for(const file of chineseFiles)vm.runInNewContext(read(file),{window},{filename:file});
+      const source=[...(window.SWIFT_CHINESE_BASE_DICTIONARY||[]),...(window.SWIFT_CHINESE_WORDS||[])];
+      entries=[...new Map(source.filter(entry=>entry?.word).map(entry=>[String(entry.word),entry])).values()];
+    }else{
+      vm.runInNewContext(read("data/malay-word-families-u3-7.js"),{window});
+      entries=window.SWIFT_MALAY_DICTIONARY;
+    }
     const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
     for(const word of words){
       const entry=entries.find(item=>item.word===word);
