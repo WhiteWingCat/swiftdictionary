@@ -24,7 +24,7 @@ function load(){
 const words={
   en:["address","age","amount","area","article","attention","average","background","beginning","bill","bit","bottom","budget","cause","chance","contact","claim","class","condition","connection","bake","camp","chat","climb","draw","exercise","fish","garden","hike","jog"],
   zh:["进","京","净","九","就","考","渴","客","课","块","老","累","冷","六","楼","马","么","妹","名","拿","奶","男","难","脑","您","旁","跑","朋","票","七","期","气","汽","球","热","认","商","绍","什","师"],
-  ms:["pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum"]
+  ms:["pencarian","pencari","percakapan","kecantikan","kecukupan","kehidupan","keibuan","kekeluargaan","permintaan","penamaan","pembayar","pembayaran","pembeli","pembelian","kebenaran","kebencian","keberanian","kebersihan","pembetulan","pengambilan","peralatan","keamanan","perbandaran","penghantar","keburukan","kedalaman","kegelapan","pemakanan","peminum","persekolahan"]
 };
 test("tranche 48 adds 100 source-linked Japanese Dictionary entries without losing senses or examples",()=>{
   const {window,datasets}=load();
