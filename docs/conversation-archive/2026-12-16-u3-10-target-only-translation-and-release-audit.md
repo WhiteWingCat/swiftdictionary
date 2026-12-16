@@ -31,7 +31,7 @@ On feature head `38a6f2b30aa524494c193b61a11a076e5b67831e`:
 - U3.9 PWA contract passed: [run 49733126677](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126677).
 - U3.7 targeted integration/browser regression passed, including the Japanese translation-only selector test: [run 49733126863](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126863).
 - U3.6 English Dictionary detail validation passed: [run 49733126661](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126661).
-- The disposable local Supabase run successfully applied all seven U3.10 structural migrations. Its follow-up SQL contract test initially failed because it used unsupported schema-qualified `position(... in ...)` syntax. That assertion was corrected to `strpos`; the rerun is pending. No remote database was used.
+- The disposable local Supabase run successfully applied all seven U3.10 structural migrations. The follow-up SQL contract test was corrected to use `strpos`, then extended to simulate both Production and Staging EducationTile status constraints in a rolled-back local transaction. The latest rerun is pending. No remote database was used.
 - Other U3.6/U2.9 regression runs were still queued or in progress at this checkpoint.
 
 ## Read-only Production/Staging source audit
@@ -43,7 +43,7 @@ The audit compared every source question ID/revision and option ID referenced by
 | Quiz translation overlays (345) | 345/345 approved | 330 approved, 9 retired, 3 missing | All found source option IDs match; three missing rows have no matching revision |
 | EducationTile translation overlays (360) | 360/360 approved | 360 preview with review status pending | All 360 option-ID sets match |
 
-The nine retired and three missing Quiz revisions are all from the Chinese→English source bank. Production has the exact target revisions approved. Staging's nine retired revisions are: `zh-en-a-complex-sentences-05@2`, `zh-en-a-connectors-04@2`, `zh-en-b-common-actions-01@2`, `zh-en-b-common-actions-02@2`, `zh-en-b-common-actions-03@2`, `zh-en-extra-03@2`, `zh-en-i-comparisons-01@2`, `zh-en-i-comparisons-03@2`, and `zh-en-i-comparisons-06@2`. The three missing Staging revisions are `zh-en-a-complex-sentences-03@3`, `zh-en-a-connectors-07@3`, and `zh-en-b-common-actions-06@3`. The Staging source differences are pre-existing. They were not modified. The EducationTile overlay validation trigger currently requires approved source content, and the Quiz trigger requires the exact approved source revision; therefore the content-batch migrations are not yet safe to apply to Staging. Do not loosen these checks or promote/replace Staging source content without an explicit owner decision. A Staging source-content reconciliation or a separately approved preview policy is still required.
+The nine retired and three missing Quiz revisions are all from the Chinese→English source bank. Production has the exact target revisions approved. Staging's nine retired revisions are: `zh-en-a-complex-sentences-05@2`, `zh-en-a-connectors-04@2`, `zh-en-b-common-actions-01@2`, `zh-en-b-common-actions-02@2`, `zh-en-b-common-actions-03@2`, `zh-en-extra-03@2`, `zh-en-i-comparisons-01@2`, `zh-en-i-comparisons-03@2`, and `zh-en-i-comparisons-06@2`. The three missing Staging revisions are `zh-en-a-complex-sentences-03@3`, `zh-en-a-connectors-07@3`, and `zh-en-b-common-actions-06@3`. The Staging source differences are pre-existing and were not modified. U3.10 now handles them without promoting or rewriting source content: Quiz batch migrations use an exact-revision `WHERE EXISTS` gate and insert only approved source rows (330/345 in Staging; the nine retired and three missing revisions are skipped). EducationTile uses `private.is_educationtile_source_eligible`: approved/approved is accepted everywhere, while preview/pending is accepted only when the table's status CHECK explicitly includes `preview` (Staging). The overlay trigger and EducationTile readiness/start/selection/snapshot functions all use this helper. Production's constraint excludes preview, so preview/pending remains impossible there. This compatibility path is code-only and is being validated in disposable local CI.
 
 ## Dictionary translation coverage
 
@@ -64,7 +64,7 @@ The Japanese translation selector is now functional, but the Dictionary overlay 
 
 ## Remaining release gates
 
-1. Resolve the Staging Quiz/EducationTile source revision/status differences or obtain an explicit decision for a safe Staging-only preview strategy.
+1. Complete CI verification of the Staging-aware source gates and decide whether the 12 skipped Staging Quiz source revisions should remain unavailable until a future content sync.
 2. Decide whether the current partial Dictionary translation coverage is sufficient for U3.10 or whether additional 100+ entry batches are required before release.
 3. Complete the local Supabase SQL contract test and all relevant regression workflows on the final feature head.
 4. Complete the full migration-source provenance review and obtain authenticated CLI dry-runs for both environments. The broader historical ledger reconciliation is not a blanket authorization to run `supabase db push`.
