@@ -130,7 +130,7 @@ begin
   )
  );
 end;
-$function$
+$function$;
 
 
 commit;
