@@ -14,6 +14,10 @@ This document records the migration-history repair approach for SwiftDictionary.
 
 The validator at `scripts/supabase/validate-migration-filenames.mjs` enforces the filename format and uniqueness. The GitHub Actions workflow runs it for migration changes.
 
+## Personal lesson allowlist timestamp correction
+
+The original local migration used a 12-digit prefix `202611090001`, which is not a valid current Supabase migration filename. The source file now uses `20261109101305`, matching the already-recorded Production version. Staging's matching row was changed from `202611090001` to `20261109101305` in a guarded ledger-only transaction. No SQL was replayed.
+
 ## Confirmed U3.5 filename correction
 
 Two U3.5 migration files had shared the prefix `20261209150000`. The Chinese Quiz migration is now named:
@@ -24,7 +28,7 @@ This matches the version already recorded under that migration name in both Prod
 
 ## U3.6 ledger alignment
 
-The canonical repository versions are:
+The two U3.6 migrations have now been aligned in Production and were already canonical in Staging. Production generated versions `20261212100708` and `20261212100712` were changed to the canonical repository versions using a guarded transaction. The canonical repository versions are:
 
 | Version | Migration |
 | --- | --- |
@@ -35,12 +39,13 @@ Staging already records these two canonical versions. Production previously reco
 
 ## Historical generated timestamps and duplicates
 
-The Production and Staging ledgers contain older entries whose versions differ from current repository filenames. Some are unambiguous one-to-one name matches; others are repeated migration names, staging-only migrations, missing source files, or timestamp collisions. Do not bulk-renumber these entries. For each historical candidate, establish:
-1. The exact source SQL that was applied in that environment.
-2. Whether the remote record represents a single application or a deliberate second application of revised SQL.
-3. Whether a canonical version is already occupied by another migration.
-4. Whether the migration is staging-only or production-applicable.
-5. Whether a migration checksum or recorded statement is available to prove identity.
+A guarded, ledger-only reconciliation was also completed for unique one-to-one migration-name matches where the repository contains exactly one file, the environment contains exactly one matching ledger row, and the canonical filename version was not already occupied. This aligned **49 Production records and 56 Staging records**. Each update checked all old rows and all target-version collisions before changing any row, then checked the complete postcondition in the same transaction. No migration SQL was replayed.
+
+The following remain intentionally untouched:
+- Repeated remote migration names (10 in Production and 2 in Staging). These may represent repeated applications of revised SQL; the original execution meaning must be established before choosing which record to retain or renumber.
+- Remote entries with no current repository migration file, including Staging-only QA/test migrations and historical source files no longer present.
+- Local migration files with no corresponding remote row in an environment. A local-only file is not evidence that it should be applied there.
+- Any mapping where the canonical version is occupied by another record.
 
 Retain duplicate historical records until their execution meaning is proven. A clean future CLI workflow must not depend on deleting history that is needed to explain prior database state.
 
