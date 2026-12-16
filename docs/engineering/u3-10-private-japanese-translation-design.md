@@ -1,6 +1,6 @@
 # U3.10 — Private Japanese translation path design
 
-Status: implementation is prepared on draft PR #58. No Production or Staging database objects or rows have been changed; the additive migration files remain unapplied and Japanese remains inactive.
+Status: implementation is prepared on draft PR #58. No Production or Staging database objects or rows have been changed; the additive migration files remain unapplied. Japanese remains inactive as a learning course, while U3.10 exposes it as a translation target for existing courses.
 
 ## Scope
 
@@ -42,7 +42,7 @@ Production project `pzymiesazmpyvnfvsbsc` is active and runs PostgreSQL 17.11. T
 2. Add a private, RLS-enabled Quiz translation overlay keyed by `(question_id, revision, target_language_code)`. It should contain only target-language prompt, explanation and option text keyed by the existing option IDs. Do not duplicate or store correct-option IDs in this overlay.
 3. Add a corresponding private EducationTile translation overlay keyed by `(question_id, revision, target_language_code)`. Store target-language prompt, hint, explanation and option text keyed by existing option IDs. Keep `answer_language_code`, correct-option IDs, expected booleans and accepted answers solely in the canonical private question bank.
 4. Update authenticated RPC implementations to resolve the requested target overlay, snapshot its translated text into the existing session snapshot shape, and preserve the current sanitized client payload. Missing or incomplete Japanese translations must make that target/course combination unavailable rather than silently showing source-language text as if translated.
-5. Add `ja` as an inactive registry entry only in the eventual approved migration, with database guards that allow `ja` for translation preferences while rejecting it for learning language, source content catalogues, answer languages and all course-activation paths.
+5. Add `ja` as an inactive learning-course row, while separately allowing it as a translation preference. Keep `learning_language='ja'`, source content catalogues, answer languages and all course-activation paths restricted to existing course languages.
 6. Extend Flashcards target-language checks and authenticated snapshot creation separately; retain dictionary-derived Japanese lookup and add explicit Japanese custom-card translation support.
 7. Provide rollback that removes only the new overlay rows/objects and target eligibility changes, without changing canonical question rows, answer keys, sessions, allowances, history or user preferences.
 
@@ -59,14 +59,14 @@ Production project `pzymiesazmpyvnfvsbsc` is active and runs PostgreSQL 17.11. T
 
 ## Approval boundary
 
-This document is a design artifact only. No Production or Staging SQL was executed for changes, no migration was applied, no question content was inserted, and no Japanese target was activated. Implementation migrations and any data promotion remain subject to the MDR approval gates.
+This document records the design and implementation. No Production or Staging SQL was executed for changes, no migration was applied, no question content was inserted, and no Japanese translation target was activated in either database. The feature branch contains a target-only selector and runtime path; migrations and any data promotion remain subject to MDR approval gates.
 
 
 ## Implementation status — 2026-12-15
 
 The recommended architecture above is now implemented in the U3.10 feature branch as additive, reviewable migrations and application code. This is preparation only; none of these migrations has been executed in Production or Staging.
 
-- **Target-only language model:** Japanese is registered as an inactive translation target. Learning-course eligibility and source-content catalogues remain restricted to English, Simplified Chinese and Malaysian Standard Malay. Japanese cannot be selected as a learning course.
+- **Target-only language model:** Japanese remains inactive as a learning course, but the U3.10 translation selector offers it for English, Simplified Chinese and Malaysian Standard Malay. The language registry distinguishes `learningCourse:false` from `translationTarget:true`; the main course selectors and `assertSupported` continue to reject Japanese as a course. The database preference check allows `ja` only in `translation_language`, while the `learning_language` check remains `en/zh/ms`.
 - **Quiz:** private translation overlays are keyed to the canonical question ID, source revision and target language. Existing option IDs and answer-language rules are retained; correct-option identifiers and accepted answers remain in the canonical private question bank.
 - **EducationTile:** private translation overlays preserve canonical question identity and stable option IDs. The runtime continues to withhold answer keys from active-play payloads.
 - **Flashcards:** dictionary-derived cards use the Japanese Dictionary overlay; custom-card Japanese text is persisted and snapshotted through the target-only preference path. Existing ownership, collection, allowance and session checks are retained.
@@ -113,6 +113,6 @@ The service-worker browser regression exposed a stale cached app document being 
 
 - The duplicate U3.10 version `20261215260000` was resolved by moving Quiz translation batch 04 to `20261215261000_u310_japanese_quiz_translation_batch_04.sql`. The dependent batch test was updated.
 - `scripts/japanese/validate-overlay-migrations.mjs` now checks unique 14-digit versions across all 26 U3.10 migrations. Its regression test rejects duplicate version prefixes. Exact-head workflow `49715749301` passed **373/373 tests**; the validator passed **19 content batch files / 705 rows**, checked **26 U3.10 migration files**, and returned zero errors.
-- Production and Staging were inspected read-only. Neither ledger contains a U3.10 migration and neither `public.languages` table contains `ja`. Inspected `private.quiz_question_bank`, `private.educationtile_question_bank` and `private.learning_content_catalog` columns/constraints align except the pre-existing EducationTile status constraint: Staging includes `preview`, Production does not. U3.10's prepared EducationTile rows use `approved`.
+- Production and Staging were inspected read-only. Neither ledger contains a U3.10 migration and neither `public.languages` table contains `ja`. Production `public.languages` has `name` and `native_name`; Staging has only `code` and `is_active`. The language-row insertion is therefore schema-aware and uses the extended fields only when both columns exist. Inspected `private.quiz_question_bank`, `private.educationtile_question_bank` and `private.learning_content_catalog` columns/constraints align except the pre-existing EducationTile status constraint: Staging includes `preview`, Production does not. U3.10's prepared EducationTile rows use `approved`.
 - The repository still contains a separate legacy U3.5 duplicate prefix `20261209150000` for Chinese Quiz selected-translation and Chinese Lessons batch 01. Neither database ledger uses that version; the same historical effects are recorded under different versions in Staging and Production. Renaming or replaying those files without a reviewed cross-environment ledger reconciliation could reapply deployed SQL. This was deliberately not changed as part of U3.10 and blocks broad migration pushes until separately reconciled and explicitly approved.
-- No Staging/Production writes or migrations, Japanese activation, preview, merge or deployment occurred. PR #58 remains draft. Release remains gated on the legacy U3.5 migration-history reconciliation, final integration review and explicit owner approval.
+- No Staging/Production writes or migrations, Japanese learning-course activation, preview, merge or deployment occurred. The feature branch now allows Japanese as a translation target only; PR #58 remains draft. Release remains gated on the legacy U3.5 migration-history reconciliation, final integration review and explicit owner approval.
