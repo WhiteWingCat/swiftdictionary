@@ -6,14 +6,14 @@
 
 ## Scope and availability
 
-Japanese remains inactive and hidden throughout U3.10. The `content/languages/ja` directory contains only a preparation manifest and a content-contract README; there is no Japanese course content file, production dictionary, lesson, Daily Learning item, Quiz question or Flashcard deck.
+Japanese remains inactive as a learning course throughout U3.10. The `content/languages/ja` directory contains only a preparation manifest and a content-contract README; there is no Japanese source-course dictionary, lesson, Daily Learning item, Quiz question or Flashcard deck. Following subsequent owner clarification, U3.10 separately includes Japanese translation overlays for existing English, Simplified Chinese and Malaysian Standard Malay courses. Those target overlays live in the existing course assets and private translation-overlay tables, not in a Japanese source-course package.
 
-The manifest declares all six directed language pairs as planned for U4.0:
-- ja→en and en→ja
-- ja→zh and zh→ja
-- ja→ms and ms→ja
+The original six-pair preparation plan is superseded for the three existing-course-to-Japanese directions. U3.10 now implements:
+- en→ja
+- zh→ja
+- ms→ja
 
-No pair is considered supported until its own content assets and feature-specific regression exist. A→B never implies B→A.
+The reverse Japanese-source directions (ja→en, ja→zh, ja→ms) remain planned for U4.0. Each direction is independent; A→B never implies B→A. Japanese remains unavailable as a learning-course language.
 
 ## Deterministic content validator
 
@@ -35,6 +35,12 @@ The validator permits human review to be absent or marked only as post-release p
 
 The shared package layer also has focused tests for en→ja, zh→ja and ms→ja headword and sense registration. Each source package must carry entry-level `headwordTranslations.ja` / `translationProvenance.ja` and per-sense `translations.ja` / `translationProvenance.ja`. A preflight test confirms incomplete provenance is rejected before any headword or sense pair is partially registered. A generic provenance object without the `ja` target key is also rejected; source-language provenance cannot be reused as target-language translation provenance.
 
+## Superseding owner clarification — 2026-12-16
+
+The original “Japanese remains inactive and hidden” decision applies to Japanese as a learning course, not to Japanese as a translation/support language for the existing courses. The owner clarified that U3.10 is intended to translate existing English, Chinese and Malay course content into Japanese rather than expand a separate Japanese course. The implementation therefore keeps `ja` inactive in the course registry and learning selectors, while enabling it as a translation target in the main translation selector and account preferences. The database learning-language constraint remains `en/zh/ms`; the translation-language preference allows `ja`.
+
+Current translation coverage is partial and is reported separately from course availability: Dictionary overlays cover 810 English, 206 Chinese and 650 Malay entries; runtime dictionary audits continue to report untranslated source entries. Quiz and EducationTile overlays are separate private tables and do not create Japanese source questions. No Japanese learning-course package is launched by this change.
+
 ## Linguistic safeguards
 
 - Store source/display text in NFC; apply NFKC compatibility folding only to search queries/matching, never to stored source text.
@@ -55,7 +61,7 @@ Latest U3.10 language foundation run [#49251662734](https://github.com/WhiteWing
 - Syntax checks for shared language modules and the Japanese validator.
 - Japanese registry inactivity, Unicode/search, word segmentation, package translation, IME composition, inactive-loader rejection.
 - Explicit en→ms / zh→ms supplemental asset routing and English Dictionary concurrent loading.
-- Live language manifest consistency, six planned Japanese translation pairs, Chinese-to-Malay Quiz translation metadata and Malay Production package counts.
+- Live language manifest consistency, the three U3.10 Japanese target-only pairs plus three reverse pairs planned for U4.0, Chinese-to-Malay Quiz translation metadata and Malay Production package counts.
 - Japanese validator valid/invalid fixture tests, CLI readiness without a corpus, and CLI validation of the test-only fixture.
 
 The fixture is not referenced by the Japanese manifest and is not included in any production asset list.
