@@ -69,7 +69,7 @@ BEGIN
      OR pg_catalog.strpos(v_function_definitions,'l.code=''ja''')=0 THEN
     RAISE EXCEPTION 'Japanese translation-target eligibility is missing from the replacement RPCs';
   END IF;
-  IF pg_catalog.position('l.code=''ja'' and l.is_active' in v_function_definitions)>0 THEN
+  IF pg_catalog.strpos(v_function_definitions,'l.code=''ja'' and l.is_active')>0 THEN
     RAISE EXCEPTION 'A replacement RPC still incorrectly requires Japanese to be an active learning course';
   END IF;
 
