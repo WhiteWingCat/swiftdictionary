@@ -11,6 +11,10 @@ const browsers = [
 ];
 const results = [];
 
+function safePath(value) {
+  try { return new URL(value).pathname; } catch { return String(value).slice(0,200); }
+}
+
 function installObservers(page) {
   return page.addInitScript(() => {
     window.__swiftPerf = {
@@ -136,6 +140,15 @@ async function measureSample(browser,config,sampleIndex,browserVersion) {
     serviceWorkers:"allow"
   });
   const page=await context.newPage();
+  const browserDiagnostics={pageErrors:[],consoleErrors:[],failedRequests:[]};
+  const diagnosticSnapshot=()=>({
+    pageErrors:[...browserDiagnostics.pageErrors],
+    consoleErrors:[...browserDiagnostics.consoleErrors],
+    failedRequests:[...browserDiagnostics.failedRequests]
+  });
+  page.on("pageerror",error=>browserDiagnostics.pageErrors.push(String(error.message||error).slice(0,500)));
+  page.on("console",message=>{if(message.type()==="error")browserDiagnostics.consoleErrors.push(message.text().slice(0,500));});
+  page.on("requestfailed",request=>browserDiagnostics.failedRequests.push({path:safePath(request.url()),reason:request.failure()?.errorText||"unknown"}));
   let networkClient=null;
   const latency=Number(process.env.NETWORK_LATENCY_MS || 0);
   if(latency>0){
@@ -162,6 +175,7 @@ async function measureSample(browser,config,sampleIndex,browserVersion) {
   cold.firstUsefulControlReadyMs=controlReadyMs;
   cold.firstDictionaryReadyMs=Date.now()-start;
   cold.loadStateComplete=await page.evaluate(()=>document.readyState==="complete");
+  cold.browserDiagnostics=diagnosticSnapshot();
   results.push(cold);
 
   for(let index=1;index<=warmReloadCount;index+=1){
@@ -175,6 +189,7 @@ async function measureSample(browser,config,sampleIndex,browserVersion) {
     warm.firstDictionaryReadyMs=Date.now()-warmStart;
     warm.loadStateComplete=await page.evaluate(()=>document.readyState==="complete");
     warm.httpStatus=warmResponse?.status() ?? null;
+    warm.browserDiagnostics=diagnosticSnapshot();
     results.push(warm);
   }
 
@@ -208,7 +223,7 @@ async function measureSample(browser,config,sampleIndex,browserVersion) {
   }));
   results.push({
     browser:config.name,browserVersion,sampleIndex,mode:"normal-browser",
-    run:"first-search-interaction",interaction
+    run:"first-search-interaction",interaction,browserDiagnostics:diagnosticSnapshot()
   });
 
   await networkClient?.detach();
@@ -250,7 +265,7 @@ const report={
     cold:"three independent fresh BrowserContexts per browser, each with an empty HTTP cache and a first navigation; wait until base Dictionary, expansion and all 17 English batches are populated",
     warm:"three reloads within each fresh context; record control and full Dictionary readiness",
     interaction:"fill Dictionary search with 'water'; measure from input to first result-grid mutation and two animation frames; no fixed sleep",
-    runtimeDiagnostics:"collect Long Task entries and Long Animation Frame script attribution when supported",
+    runtimeDiagnostics:"collect Long Task entries, Long Animation Frame script attribution and browser page/console/request failures when supported",
     caveats:[
       "Google Chrome is launched through the branded channel 'chrome'; Edge through 'msedge'. The browser version is recorded on every sample.",
       "GitHub-hosted Windows runner is a synthetic lab environment, not the owner's physical PC.",
