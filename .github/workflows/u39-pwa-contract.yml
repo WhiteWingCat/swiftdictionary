@@ -90,7 +90,6 @@ jobs:
           set -euo pipefail
           python3 -m http.server 4173 --bind 127.0.0.1 > "$RUNNER_TEMP/pwa-http.log" 2>&1 &
           echo "$!" > "$RUNNER_TEMP/pwa-http.pid"
-          echo "PWA_SERVER_PID_FILE=$RUNNER_TEMP/pwa-http.pid" >> "$GITHUB_ENV"
           for attempt in {1..20}; do
             if curl -fsS http://127.0.0.1:4173/offline.html >/dev/null; then exit 0; fi
             sleep 1
