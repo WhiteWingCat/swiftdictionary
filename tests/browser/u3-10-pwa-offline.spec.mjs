@@ -21,7 +21,7 @@ try {
   });
 
   const cachedPaths = await page.evaluate(async () => {
-    const cache = await caches.open("swiftdictionary-pwa-shell-v5");
+    const cache = await caches.open("swiftdictionary-pwa-shell-v6");
     return (await cache.keys()).map(request => {
       const url = new URL(request.url);
       return url.pathname + url.search;
