@@ -109,12 +109,38 @@ export function discoverOverlayMigrationFiles(directory = path.resolve(process.c
     .map(name => path.join(directory, name));
 }
 
+export function discoverU310MigrationFiles(directory = path.resolve(process.cwd(), "supabase/migrations")) {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory)
+    .filter(name => /^\\d{14}_u310_.*\\.sql$/i.test(name))
+    .sort()
+    .map(name => path.join(directory, name));
+}
+
+export function validateUniqueMigrationVersions(files) {
+  const errors = [];
+  const seen = new Map();
+  for (const file of files) {
+    const name = path.basename(file);
+    const match = name.match(/^(\\d{14})_/);
+    if (!match) {
+      errors.push(name + " must begin with a 14-digit Supabase migration version.");
+      continue;
+    }
+    const version = match[1];
+    if (seen.has(version)) errors.push("Duplicate Supabase migration version " + version + " is used by " + seen.get(version) + " and " + name + ".");
+    else seen.set(version, name);
+  }
+  return { valid: errors.length === 0, filesChecked: files.length, errors };
+}
+
 export function validateOverlayMigrationFiles(files) {
   const errors = [];
   const seen = new Set();
   const summary = {
     valid: false,
     filesChecked: files.length,
+    migrationFilesChecked: 0,
     rowsChecked: 0,
     quizRows: 0,
     educationTileRows: 0,
@@ -125,6 +151,11 @@ export function validateOverlayMigrationFiles(files) {
   if (!files.length) {
     errors.push("No Japanese Quiz or EducationTile translation batch migrations were found.");
     return summary;
+  }
+  for (const directory of new Set(files.map(file => path.dirname(file)))) {
+    const migrationFiles = discoverU310MigrationFiles(directory);
+    summary.migrationFilesChecked += migrationFiles.length;
+    errors.push(...validateUniqueMigrationVersions(migrationFiles).errors);
   }
   for (const file of files) {
     const kind = path.basename(file).toLowerCase().includes("educationtile") ? "educationtile" : "quiz";
