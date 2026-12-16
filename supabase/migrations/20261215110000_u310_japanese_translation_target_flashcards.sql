@@ -14,6 +14,14 @@ alter table public.user_preferences
 alter table public.user_preferences
   validate constraint user_preferences_learning_course_supported_check;
 
+alter table public.user_preferences
+  drop constraint if exists user_preferences_translation_language_supported_check;
+alter table public.user_preferences
+  add constraint user_preferences_translation_language_supported_check
+  check (translation_language in ('en','zh','ms','ja')) not valid;
+alter table public.user_preferences
+  validate constraint user_preferences_translation_language_supported_check;
+
 alter table private.flashcard_sessions
   drop constraint if exists flashcard_sessions_translation_language_code_check;
 alter table private.flashcard_sessions
@@ -61,7 +69,7 @@ begin
   if v_learning not in ('en','zh','ms')
      or v_translation not in ('en','zh','ms','ja')
      or not exists(select 1 from public.languages l
-                   where l.code=v_translation and l.is_active) then
+                   where l.code=v_translation and (l.is_active or l.code='ja')) then
     raise exception 'Unsupported Flashcard language selection'
       using errcode='22023';
   end if;
@@ -187,7 +195,7 @@ begin
   v_learning:=coalesce(v_learning,'en');
   v_translation:=coalesce(v_translation,'zh');
   if v_learning not in ('en','zh','ms') or v_translation not in ('en','zh','ms','ja')
-     or not exists(select 1 from public.languages l where l.code=v_translation and l.is_active) then
+     or not exists(select 1 from public.languages l where l.code=v_translation and (l.is_active or l.code='ja')) then
     raise exception 'Unsupported Flashcard language selection' using errcode='22023';
   end if;
   if v_learning='zh' and p_mode not in ('word','definition','translation','sentence') then
