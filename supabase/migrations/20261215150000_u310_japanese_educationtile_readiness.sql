@@ -56,7 +56,7 @@ begin
    where q.learning_language_code=v_learning
     and q.translation_language_code=v_bank_translation
     and q.content_version=v_version
-    and q.status='approved'
+    and private.is_educationtile_source_eligible(q.status,q.review_status)
     and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
      where ja.question_id=q.question_id and ja.question_revision=q.revision
       and ja.target_language_code='ja' and ja.status='approved'))
@@ -80,7 +80,7 @@ begin
      and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
       where ja.question_id=q.question_id and ja.question_revision=q.revision
        and ja.target_language_code='ja' and ja.status='approved'))
-     and q.content_version=v_version and q.status='approved'
+     and q.content_version=v_version and private.is_educationtile_source_eligible(q.status,q.review_status)
      and q.question_type=required.question_type and q.difficulty='beginner'
    )
   ) into v_beginner;
@@ -93,7 +93,7 @@ begin
      and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
       where ja.question_id=q.question_id and ja.question_revision=q.revision
        and ja.target_language_code='ja' and ja.status='approved'))
-     and q.content_version=v_version and q.status='approved'
+     and q.content_version=v_version and private.is_educationtile_source_eligible(q.status,q.review_status)
      and q.question_type=required.question_type and q.difficulty='intermediate'
    )
   ) into v_intermediate;
@@ -106,7 +106,7 @@ begin
      and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
       where ja.question_id=q.question_id and ja.question_revision=q.revision
        and ja.target_language_code='ja' and ja.status='approved'))
-     and q.content_version=v_version and q.status='approved'
+     and q.content_version=v_version and private.is_educationtile_source_eligible(q.status,q.review_status)
      and q.question_type=required.question_type and q.difficulty='advanced'
    )
   ) into v_advanced;
