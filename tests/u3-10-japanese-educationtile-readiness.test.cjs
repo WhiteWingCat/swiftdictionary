@@ -10,11 +10,13 @@ test("EducationTile overview recognises the registered Japanese translation targ
   assert.match(migration,/when v_translation='ja' and exists\([\s\S]*?then v_learning when v_translation='ja' then null else v_translation end/i);
 });
 
-test("EducationTile readiness counts existing source questions only when approved Japanese overlays exist",()=>{
+test("EducationTile readiness counts approved or guarded Staging-preview source questions only when approved Japanese overlays exist",()=>{
   assert.match(migration,/v_bank_translation:=case when v_translation='ja'[\s\S]*?then v_learning/i);
   assert.equal((migration.match(/educationtile_question_translation_overlays ja/g)||[]).length,5);
   assert.match(migration,/ja\.question_id=educationtile_question_bank\.question_id/i);
   assert.match(migration,/ja\.question_revision=educationtile_question_bank\.revision/i);
+  assert.match(migration,/private\.is_educationtile_source_eligible\(educationtile_question_bank\.status,educationtile_question_bank\.review_status\)/i);
+  assert.match(migration,/private\.is_educationtile_source_eligible\(q\.status,q\.review_status\)/i);
   assert.match(migration,/ja\.status='approved'/i);
 });
 
