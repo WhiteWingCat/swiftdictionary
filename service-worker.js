@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        return await fetch(request);
+        return await fetch(request, { cache: 'no-store' });
       } catch {
         const cache = await caches.open(CACHE_NAME);
         return (await cache.match('/offline.html')) || Response.error();
