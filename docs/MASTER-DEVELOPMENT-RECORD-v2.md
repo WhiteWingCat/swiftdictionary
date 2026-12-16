@@ -46,6 +46,18 @@
 - Consolidated into the existing U3.10 branch `u3.10-japanese-preparation-performance` and draft PR [#58](https://github.com/WhiteWingCat/swiftdictionary/pull/58), rather than maintaining a second branch for the same update. Added a 14-digit unique-prefix validator and CI workflow. The validator passed on the existing U3.10 feature branch with all 164 migration files valid and zero duplicate prefixes (run `49728315953`, head `5be5af4738b020544a04ec564230d5f3585c6a4e`). U3.10 language foundation and full Quiz database/Auth/RPC integration checks passed on that head (runs `49728315899` and `49728316139`). The PR is draft and not merged.
 - Supabase CLI `db push --dry-run` remains unverified because no authenticated CLI session was available. No claim is made that a future CLI deployment is now fully cleared. Before the next CLI deployment, run the validator, inspect the exact target ledger, obtain a CLI dry-run, and confirm only intended new migrations would run.
 
+### U3.10 — Japanese target-only translation integration (2026-12-16)
+
+- The owner clarified that U3.10 adds Japanese as a translation/support target for the existing English, Simplified Chinese and Malaysian Standard Malay courses. It does not activate a separate Japanese learning course; reverse Japanese-source pairs remain U4.0 scope.
+- The feature branch now separates `learningCourse` from `translationTarget`: Japanese remains inactive as a course and is excluded from course selectors, while the main translation selector and account translation preference offer Japanese.
+- The U3.10 schema migrations allow `ja` only as a translation preference/target. Learning-course constraints remain `en/zh/ms`; private Quiz, EducationTile and Flashcard runtime functions accept the registered inactive Japanese target without treating it as an active course.
+- The public language-row insert is schema-aware because Production has `name/native_name` columns and Staging does not. A disposable local Supabase CI step now applies the seven structural U3.10 migrations and runs a read-only SQL contract test.
+- Source-content preflight found Production has all 345 Quiz and 360 EducationTile source revisions approved with matching option IDs. Staging has only 330 of 345 Quiz sources approved (12 retired, 3 missing) and all 360 EducationTile sources are `preview/pending`. No Staging content was changed; the U3.10 content-batch migrations must not be applied there until source parity or a separately approved preview policy is resolved.
+- Runtime Dictionary translation coverage is partial: English 810/2,414; Chinese 206/1,680; Malay 650/3,848. Do not claim full Dictionary coverage. Release review must decide whether further translation batches are needed.
+- CI on feature head `38a6f2b30aa524494c193b61a11a076e5b67831e`: U3.10 language foundation, U3.9 PWA contract, U3.7 targeted browser integration (including Japanese target-only selection), and U3.6 English Dictionary detail validation passed. The disposable local Supabase structural migrations applied; the SQL contract assertion had a syntax defect which was corrected and is awaiting rerun.
+- No U3.10 migration was applied to Production or Staging; only disposable local CI was changed. No source data promotion, preview, merge or deployment occurred. PR #58 remains draft.
+- Detailed source comparison, CI evidence, and remaining gates: [U3.10 target-only translation and release audit](conversation-archive/2026-12-16-u3-10-target-only-translation-and-release-audit.md).
+
 ### U3.6 English Expansion
 
 - The owner confirmed U3.6 English Expansion live on the main website.
