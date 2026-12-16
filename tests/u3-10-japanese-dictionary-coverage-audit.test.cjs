@@ -16,6 +16,19 @@ test("Japanese Dictionary missing-entry report matches the complete runtime cove
     assert.equal(row.translated,expected.translatedEntries,row.course+" translated entries");
     assert.equal(row.missing,expected.missingEntries,row.course+" missing entries");
     assert.equal(row.translated+row.missing,row.total,row.course+" coverage arithmetic");
+    assert.equal(expected.entriesWithAnyJapaneseSense,expected.translatedEntries,row.course+" any-sense count");
+    assert.equal(
+      expected.fullyTranslatedEntries+expected.partiallyTranslatedEntries+expected.entriesWithoutAnyJapaneseSense,
+      expected.totalEntries,
+      row.course+" full/partial/empty entry partition"
+    );
+    assert.equal(
+      expected.fullyTranslatedEntries+expected.partiallyTranslatedEntries,
+      expected.entriesWithAnyJapaneseSense,
+      row.course+" translated-entry partition"
+    );
+    assert.equal(expected.translatedSenses+expected.missingSenses,expected.totalSenses,row.course+" sense coverage arithmetic");
+    assert.ok(expected.entriesWithJapaneseHeadword>=expected.entriesWithAnyJapaneseSense,row.course+" headword coverage");
   }
 });
 
