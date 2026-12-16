@@ -16,7 +16,7 @@
     if (!definition.name || !definition.nativeName || !definition.locale || !definition.adapter) {
       throw new TypeError("Language metadata, locale and adapter identifier are required.");
     }
-    const capabilities = Object.freeze({ dictionary: true, lessons: false, dailyLearning: false, quiz: false, flashcards: false, ...definition.capabilities });
+    const capabilities = Object.freeze({ learningCourse:true, translationTarget:true, dictionary: true, lessons: false, dailyLearning: false, quiz: false, flashcards: false, ...definition.capabilities });
     const record = Object.freeze({
       code, name: String(definition.name), nativeName: String(definition.nativeName),
       locale: String(definition.locale), script: String(definition.script || "Latn"),
@@ -53,6 +53,7 @@
     code:"ja", name:"Japanese", nativeName:"日本語", locale:"ja-JP", script:"Jpan",
     adapter:"japanese", status:"inactive",
     capabilities:{
+      learningCourse:false, translationTarget:true,
       dictionary:false, lessons:false, dailyLearning:false, quiz:false, flashcards:false,
       morphology:"japanese-inflection", pronunciation:"kana-reading",
       tokenisation:"intl-segmenter-mixed-script"
