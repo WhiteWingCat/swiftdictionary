@@ -96,6 +96,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   };
   const self = {
     location: { origin: 'https://swiftdictionary.pages.dev' },
+    navigator: { onLine: true },
     clients: { claim: async () => { claimed = true; } },
     skipWaiting: () => { skipWaitingCalls += 1; },
     addEventListener: (name, callback) => { handlers[name] = callback; }
@@ -177,6 +178,15 @@ test('service worker caches only explicit public assets and uses a network-only 
   assert.equal(await navigationRequest.responsePromise, 'offline fallback');
   assert.equal(networkCalls, 1);
   assert.equal(navigationFetchOptions?.cache, 'no-store', 'navigation must bypass the browser HTTP cache so stale HTML cannot mask the offline fallback');
+
+  self.navigator.onLine = false;
+  const explicitlyOfflineNavigation = {
+    request: { method: 'GET', mode: 'navigate', url: 'https://swiftdictionary.pages.dev/' },
+    respondWith(promise) { this.responsePromise = promise; }
+  };
+  handlers.fetch(explicitlyOfflineNavigation);
+  assert.equal(await explicitlyOfflineNavigation.responsePromise, 'offline fallback');
+  assert.equal(networkCalls, 1, 'known-offline navigation should use the precached fallback without attempting a network fetch');
 });
 
 test('README and in-app release notes describe the same U3.9 release', async () => {
