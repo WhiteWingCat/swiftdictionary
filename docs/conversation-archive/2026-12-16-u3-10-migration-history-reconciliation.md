@@ -32,7 +32,7 @@ Consolidated into the existing branch `u3.10-japanese-preparation-performance` (
 3. Added `scripts/supabase/validate-migration-filenames.mjs`, which checks the 14-digit format and duplicate prefixes.
 4. Added `.github/workflows/supabase-migration-filename-validation.yml` to run the validator on migration changes.
 5. The validator passed on branch commit `396a30702a40fa4106b98ea7ebf00c9d50d4ce42`: 138 migration files, all valid 14-digit versions, zero duplicate prefixes.
-6. Draft PR #58: https://github.com/WhiteWingCat/swiftdictionary/pull/58. No merge/deployment.
+6. Draft PR #58: https://github.com/WhiteWingCat/swiftdictionary/pull/58. A temporary standalone PR #59 was closed as superseded after all changes were ported into the existing U3.10 branch. No merge/deployment.
 
 ## Ledger repairs
 
