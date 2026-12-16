@@ -54,4 +54,5 @@ test("All Japanese Quiz and EducationTile SQL overlays pass content, provenance 
   assert.equal(result.rowsChecked,705);
   assert.equal(result.optionArrays,399);
   assert.equal(result.nullOptionRows,306);
+  assert.equal(result.migrationFilesChecked,26);
 });
