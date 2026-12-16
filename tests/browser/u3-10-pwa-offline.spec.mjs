@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const baseUrl = process.env.PWA_BASE_URL || "http://127.0.0.1:4173/";
+const browser = await chromium.launch({ headless:true });
+const pageErrors = [];
+try {
+  const context = await browser.newContext({ serviceWorkers:"allow" });
+  const page = await context.newPage();
+  page.on("pageerror", error => pageErrors.push(String(error.message || error)));
+
+  await page.goto(baseUrl + "?swiftMock=1", { waitUntil:"domcontentloaded", timeout:30000 });
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout:20000 });
+
+  await page.evaluate(() => {
+    localStorage.setItem("swiftdictionary-course-preferences", JSON.stringify({
+      learning_language:"en",
+      translation_language:"ja"
+    }));
+  });
+
+  const cachedPaths = await page.evaluate(async () => {
+    const cache = await caches.open("swiftdictionary-pwa-shell-v5");
+    return (await cache.keys()).map(request => {
+      const url = new URL(request.url);
+      return url.pathname + url.search;
+    });
+  });
+  assert.ok(cachedPaths.includes("/offline.html"), "offline fallback page is precached");
+  assert.ok(cachedPaths.includes("/js/core/standalone-language-preference.js?v=3.10.0-ja1"));
+  assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=3.10.0-ja3"));
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil:"domcontentloaded", timeout:30000 });
+  await page.waitForFunction(() =>
+    document.body?.dataset.uiSurface === "standalone" &&
+    document.querySelector("main h1")?.textContent === "現在オフラインです" &&
+    window.SwiftUILocalization?.language === "ja",
+    { timeout:15000 }
+  );
+
+  const offlineState = await page.evaluate(() => ({
+    heading:document.querySelector("main h1")?.textContent || "",
+    retry:document.querySelector("main a")?.textContent || "",
+    language:window.SwiftUILocalization?.language || "",
+    title:document.title
+  }));
+  assert.equal(offlineState.heading, "現在オフラインです");
+  assert.equal(offlineState.retry, "もう一度試す");
+  assert.equal(offlineState.language, "ja");
+  assert.match(offlineState.title, /オフライン/);
+  assert.deepEqual(pageErrors, [], "offline fallback and its cached localization scripts must not raise page errors");
+
+  await context.setOffline(false);
+  await context.close();
+  process.stdout.write(JSON.stringify({ status:"passed", cachedOfflineAssets:cachedPaths, offlineState }, null, 2) + "\n");
+} finally {
+  await browser.close();
+}
