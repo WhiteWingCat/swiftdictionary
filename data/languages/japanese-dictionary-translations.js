@@ -6940,3 +6940,21 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+/* Tranche 48 follow-up: retain the complete 30-entry Malay batch. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    persekolahan:{
+      headword:"就学・学校教育・在学期間",
+      breakdown:"「sekolah（学校）」に per-...-an が付いた名詞で、学校に通うことや学校教育の制度・期間を表します。",
+      related:"学校；就学；学校教育；在学",
+      senses:[{definition:"学校に通う活動、期間、または学校教育の制度に関する事柄。",examples:["子どもたちの就学は一月初めに始まります。","交通手段の整備は農村地域での就学機会に影響します。"]}]
+    }
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
