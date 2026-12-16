@@ -14,6 +14,8 @@ on:
     paths:
       - 'supabase/migrations/**'
       - 'scripts/supabase/validate-migration-filenames.mjs'
+      - 'scripts/supabase/audit-migration-ledger-source-hashes.mjs'
+      - 'tests/fixtures/supabase-migration-ledger-snapshot-2026-12-16.json'
       - '.github/workflows/supabase-migration-filename-validation.yml'
 
 permissions:
