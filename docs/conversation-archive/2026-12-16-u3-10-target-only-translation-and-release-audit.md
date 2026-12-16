@@ -1,0 +1,72 @@
+# U3.10 Japanese target-only translation and release audit
+
+**Date:** 2026-12-16  
+**Application branch:** `u3.10-japanese-preparation-performance`  
+**Draft PR:** [#58](https://github.com/WhiteWingCat/swiftdictionary/pull/58)  
+**Feature head at archive update:** `94f486328b86c2f11f50e0b48cc37e128c69e9c9)
+
+## Scope clarification
+
+The owner clarified that U3.10 is intended to add Japanese translation/support to the existing English, Simplified Chinese and Malaysian Standard Malay courses, not to create a separate Japanese learning course. Japanese therefore remains inactive as a learning-course language, but is available as a translation target. The reverse Japanese-source learning pairs remain future U4.0 scope.
+
+## Application changes prepared
+
+- Added separate `learningCourse` and `translationTarget` capabilities to the language registry. Japanese remains `status: inactive`, `learningCourse: false`, and `translationTarget: true`.
+- Added Japanese to the global translation selector and account translation-preference selector. The learning-course selectors remain English, Chinese and Malay only.
+- Split main-app validation so course language still requires an active language, while a translation target may use an explicitly registered translation-only language.
+- Updated the English, Chinese and Malay manifests to declare Japanese as a supported target. Updated the Japanese manifest to distinguish its inactive source-course package from its available inbound translation pairs.
+- Updated the flashcard, EducationTile and Quiz RPC migrations so a registered inactive Japanese row is accepted only as a translation target. The learning-language database constraint remains restricted to `en/zh/ms`; the translation-language constraint explicitly permits `ja`.
+- Made the Japanese language-row insert compatible with both live schema variants: Production has `name` and `native_name`; Staging has only `code` and `is_active`.
+- Added a disposable SQL contract test for role separation, constraints, private overlay table RLS/privileges and replacement RPC eligibility.
+- Added a local Supabase regression step that applies the seven U3.10 structural migrations (not the 19 content batches) against the Staging-bootstrap schema.
+- Added browser coverage for selecting Japanese as the translation target while keeping the learning course unchanged.
+- Fixed the legacy Malay dictionary-count regression to assert its historical minimum rather than an obsolete exact count.
+- Fixed missing PostgreSQL function statement terminators across the U3.10 structural migrations and wrapped the final translation-revision functions in a transaction.
+- Updated PWA cache version and its offline browser regression reference.
+
+## Validation evidence
+
+On feature head `38a6f2b30aa524494c193b61a11a076e5b67831e`:
+- U3.10 language foundation regression passed: [run 49733126909](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126909).
+- U3.9 PWA contract passed: [run 49733126677](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126677).
+- U3.7 targeted integration/browser regression passed, including the Japanese translation-only selector test: [run 49733126863](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126863).
+- U3.6 English Dictionary detail validation passed: [run 49733126661](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126661).
+- The disposable local Supabase run successfully applied all seven U3.10 structural migrations. Its follow-up SQL contract test initially failed because it used unsupported schema-qualified `position(... in ...)` syntax. That assertion was corrected to `strpos`; the rerun is pending. No remote database was used.
+- Other U3.6/U2.9 regression runs were still queued or in progress at this checkpoint.
+
+## Read-only Production/Staging source audit
+
+The audit compared every source question ID/revision and option ID referenced by the 19 U3.10 Quiz/EducationTile translation batch migrations.
+
+| Source bank | Production | Staging | Option/source parity |
+|---|---:|---:|---|
+| Quiz translation overlays (345) | 345/345 approved | 330 approved, 12 retired, 3 missing | All found source option IDs match; three missing rows have no matching revision |
+| EducationTile translation overlays (360) | 360/360 approved | 360 preview with review status pending | All 360 option-ID sets match |
+
+The Staging source differences are pre-existing. They were not modified. The EducationTile overlay validation trigger currently requires approved source content, and the Quiz trigger requires the exact approved source revision; therefore the content-batch migrations are not yet safe to apply to Staging. Do not loosen these checks or promote/replace Staging source content without an explicit owner decision. A Staging source-content reconciliation or a separately approved preview policy is still required.
+
+## Dictionary translation coverage
+
+The runtime audit reports partial coverage of the existing dictionaries:
+- English: 810 translated entries out of 2,414; 1,604 missing.
+- Chinese: 206 out of 1,680; 1,474 missing.
+- Malay: 650 out of 3,848; 3,198 missing.
+
+The Japanese translation selector is now functional, but the Dictionary overlay corpus is not exhaustive. This limitation must remain visible in release review; do not claim full dictionary coverage. Lessons, Daily Learning, Quiz, Flashcards and EducationTile have separate translation assets/runtime paths and must be validated independently.
+
+## Database and release boundaries
+
+- The historical ledger repairs already authorized by the owner were performed as ledger-only changes; no application data/schema was modified by those repairs.
+- No U3.10 migration SQL was applied to Production or Staging. The seven schema migrations were applied only to a disposable local Supabase instance in CI.
+- No staging source content was promoted, restored or deleted.
+- No production/staging preview, merge to `main`, or deployment occurred.
+- PR #58 remains draft. The standalone migration-history PR #59 remains closed as superseded.
+
+## Remaining release gates
+
+1. Resolve the Staging Quiz/EducationTile source revision/status differences or obtain an explicit decision for a safe Staging-only preview strategy.
+2. Decide whether the current partial Dictionary translation coverage is sufficient for U3.10 or whether additional 100+ entry batches are required before release.
+3. Complete the local Supabase SQL contract test and all relevant regression workflows on the final feature head.
+4. Complete the full migration-source provenance review and obtain authenticated CLI dry-runs for both environments. The broader historical ledger reconciliation is not a blanket authorization to run `supabase db push`.
+5. Update README and What’s New with the user-visible U3.10 changes once the release scope and data gates are approved.
+6. Obtain explicit approval before any Production/Staging migration execution, PR merge or deployment.
