@@ -1,12 +1,30 @@
 -- U3.10 target-only Japanese language contract.
--- This test is read-only: it validates the disposable local schema after the
--- U3.10 structural migrations have been applied.
-DO $$
+-- This test runs only against disposable local Supabase. A temporary CHECK constraint
+-- models Staging's preview-capable EducationTile schema and is rolled back at the end.
+BEGIN;
+ALTER TABLE private.educationtile_question_bank
+  DROP CONSTRAINT IF EXISTS u310_test_preview_status_check;
+ALTER TABLE private.educationtile_question_bank
+  ADD CONSTRAINT u310_test_preview_status_check
+  CHECK (status IN ('draft','preview','approved','retired')) NOT VALID;
+
+DO $
 DECLARE
   v_definition text;
   v_function_definitions text;
   v_item record;
 BEGIN
+  IF NOT private.is_educationtile_source_eligible('approved','approved') THEN
+    RAISE EXCEPTION 'Approved EducationTile source rows must be eligible in every environment';
+  END IF;
+  IF NOT private.is_educationtile_source_eligible('preview','pending') THEN
+    RAISE EXCEPTION 'Preview/pending EducationTile sources must be eligible in a preview-capable Staging schema';
+  END IF;
+  IF private.is_educationtile_source_eligible('retired','pending')
+     OR private.is_educationtile_source_eligible('preview','approved') THEN
+    RAISE EXCEPTION 'Only the exact Staging preview/pending pair may use the preview path';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM public.languages
     WHERE code='ja' AND is_active=false
@@ -96,5 +114,12 @@ BEGIN
      OR pg_catalog.has_function_privilege('anon','private.apply_japanese_educationtile_translation(jsonb)','EXECUTE') THEN
     RAISE EXCEPTION 'EducationTile translation application helper has incorrect API-role grants';
   END IF;
+
+  IF pg_catalog.has_function_privilege('authenticated','private.is_educationtile_source_eligible(text,text)','EXECUTE')
+     OR pg_catalog.has_function_privilege('anon','private.is_educationtile_source_eligible(text,text)','EXECUTE') THEN
+    RAISE EXCEPTION 'Internal EducationTile source-eligibility helper must not be exposed to API roles';
+  END IF;
 END;
-$$;
+$;
+
+ROLLBACK;
