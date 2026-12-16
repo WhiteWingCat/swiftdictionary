@@ -18,7 +18,7 @@ The owner clarified that U3.10 is intended to add Japanese translation/support t
 - Updated the flashcard, EducationTile and Quiz RPC migrations so a registered inactive Japanese row is accepted only as a translation target. The learning-language database constraint remains restricted to `en/zh/ms`; the translation-language constraint explicitly permits `ja`.
 - Made the Japanese language-row insert compatible with both live schema variants: Production has `name` and `native_name`; Staging has only `code` and `is_active`.
 - Added a disposable SQL contract test for role separation, constraints, private overlay table RLS/privileges and replacement RPC eligibility.
-- Added a local Supabase regression step that applies the seven U3.10 structural migrations (not the 19 content batches) against the Staging-bootstrap schema.
+- Added a local Supabase regression step that applies all seven U3.10 structural migrations and all 19 content batches against the Staging-bootstrap schema, after seeding synthetic Quiz source rows for the exact target revisions.
 - Added browser coverage for selecting Japanese as the translation target while keeping the learning course unchanged.
 - Fixed the legacy Malay dictionary-count regression to assert its historical minimum rather than an obsolete exact count.
 - Fixed missing PostgreSQL function statement terminators across the U3.10 structural migrations and wrapped the final translation-revision functions in a transaction.
@@ -31,7 +31,7 @@ On feature head `38a6f2b30aa524494c193b61a11a076e5b67831e`:
 - U3.9 PWA contract passed: [run 49733126677](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126677).
 - U3.7 targeted integration/browser regression passed, including the Japanese translation-only selector test: [run 49733126863](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126863).
 - U3.6 English Dictionary detail validation passed: [run 49733126661](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126661).
-- The disposable local Supabase run successfully applied all seven U3.10 structural migrations. The follow-up SQL contract test was corrected to use `strpos`, then extended to simulate both Production and Staging EducationTile status constraints in a rolled-back local transaction. The latest rerun is pending. No remote database was used.
+- The disposable local Supabase run previously passed all seven structural migrations. It is now extended to apply all 19 content batches as well. A local-only fixture supplies 345 synthetic Quiz source rows using structural metadata only; no Production prompts, options, answer keys or explanations are copied. The SQL contract checks 345 Quiz and 360 EducationTile overlays, approved/QA-passed state, unique revision keys and preservation of canonical Quiz source revisions. The exact-head rerun is pending. No remote database was used.
 - Other U3.6/U2.9 regression runs were still queued or in progress at this checkpoint.
 
 ## Read-only Production/Staging source audit
@@ -40,10 +40,10 @@ The audit compared every source question ID/revision and option ID referenced by
 
 | Source bank | Production | Staging | Option/source parity |
 |---|---:|---:|---|
-| Quiz translation overlays (345) | 345/345 approved | 330 approved, 9 retired, 3 missing | All found source option IDs match; three missing rows have no matching revision |
+| Quiz translation overlays (345) | 345/345 approved | 333 approved, 9 retired, 3 missing | All found source option IDs match; three missing rows have no matching revision |
 | EducationTile translation overlays (360) | 360/360 approved | 360 preview with review status pending | All 360 option-ID sets match |
 
-The nine retired and three missing Quiz revisions are all from the Chinese→English source bank. Production has the exact target revisions approved. Staging's nine retired revisions are: `zh-en-a-complex-sentences-05@2`, `zh-en-a-connectors-04@2`, `zh-en-b-common-actions-01@2`, `zh-en-b-common-actions-02@2`, `zh-en-b-common-actions-03@2`, `zh-en-extra-03@2`, `zh-en-i-comparisons-01@2`, `zh-en-i-comparisons-03@2`, and `zh-en-i-comparisons-06@2`. The three missing Staging revisions are `zh-en-a-complex-sentences-03@3`, `zh-en-a-connectors-07@3`, and `zh-en-b-common-actions-06@3`. The Staging source differences are pre-existing and were not modified. U3.10 now handles them without promoting or rewriting source content: Quiz batch migrations use an exact-revision `WHERE EXISTS` gate and insert only approved source rows (330/345 in Staging; the nine retired and three missing revisions are skipped). EducationTile uses `private.is_educationtile_source_eligible`: approved/approved is accepted everywhere, while preview/pending is accepted only when the table's status CHECK explicitly includes `preview` (Staging). The overlay trigger and EducationTile readiness/start/selection/snapshot functions all use this helper. Production's constraint excludes preview, so preview/pending remains impossible there. This compatibility path is code-only and is being validated in disposable local CI.
+The nine retired and three missing Quiz revisions are all from the Chinese→English source bank. Production has the exact target revisions approved. Staging's nine retired revisions are: `zh-en-a-complex-sentences-05@2`, `zh-en-a-connectors-04@2`, `zh-en-b-common-actions-01@2`, `zh-en-b-common-actions-02@2`, `zh-en-b-common-actions-03@2`, `zh-en-extra-03@2`, `zh-en-i-comparisons-01@2`, `zh-en-i-comparisons-03@2`, and `zh-en-i-comparisons-06@2`. The three missing Staging revisions are `zh-en-a-complex-sentences-03@3`, `zh-en-a-connectors-07@3`, and `zh-en-b-common-actions-06@3`. The Staging source differences are pre-existing and were not modified. U3.10 now handles them without promoting or rewriting source content: Quiz batch migrations use an exact-revision `WHERE EXISTS` gate and insert only approved source rows (333/345 in Staging; the nine retired and three missing revisions are skipped). EducationTile uses `private.is_educationtile_source_eligible`: approved/approved is accepted everywhere, while preview/pending is accepted only when the table's status CHECK explicitly includes `preview` (Staging). The overlay trigger and EducationTile readiness/start/selection/snapshot functions all use this helper. Production's constraint excludes preview, so preview/pending remains impossible there. This compatibility path is code-only and is being validated in disposable local CI.
 
 ## Dictionary translation coverage
 
@@ -57,7 +57,7 @@ The Japanese translation selector is now functional, but the Dictionary overlay 
 ## Database and release boundaries
 
 - The historical ledger repairs already authorized by the owner were performed as ledger-only changes; no application data/schema was modified by those repairs.
-- No U3.10 migration SQL was applied to Production or Staging. The seven schema migrations were applied only to a disposable local Supabase instance in CI.
+- No U3.10 migration SQL was applied to Production or Staging. The seven structural migrations and 19 content batches are being applied only to a disposable local Supabase instance in CI.
 - No staging source content was promoted, restored or deleted.
 - No production/staging preview, merge to `main`, or deployment occurred.
 - PR #58 remains draft. The standalone migration-history PR #59 remains closed as superseded.
@@ -70,3 +70,8 @@ The Japanese translation selector is now functional, but the Dictionary overlay 
 4. Complete the full migration-source provenance review and obtain authenticated CLI dry-runs for both environments. The broader historical ledger reconciliation is not a blanket authorization to run `supabase db push`.
 5. Update README and What’s New with the user-visible U3.10 changes once the release scope and data gates are approved.
 6. Obtain explicit approval before any Production/Staging migration execution, PR merge or deployment.
+
+
+## Expanded historical migration source audit
+
+The 2026-12-16 read-only audit compared current repository SQL with all exact one-to-one local-name matches in the remote migration ledgers. Production had 22 byte-for-byte source mismatches among 123 hash-available rows; Staging had 45 among 112. Three Production and four Staging rows had no stored SQL statements; 21 Production and 41 Staging remote records had no unique current local source file. Exact SQL for all 67 mismatches has been archived on the MDR branch. The previous 49/51 ledger version alignments were name-based, not SQL-identity proofs; some aligned rows are among these 67. See `migration-history-snapshots/README.md` and `2026-12-16-u3-10-migration-history-reconciliation.md`. Do not run a broad CLI push based on version alignment alone.
