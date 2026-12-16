@@ -5,8 +5,10 @@ const path=require("node:path");
 const migration=fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/20261215110000_u310_japanese_translation_target_flashcards.sql"),"utf8");
 
 test("Japanese registry row remains inactive as a course but is available as a translation target",()=>{
-  assert.match(migration,/values\('ja','Japanese','日本語',false\)/i);
-  assert.match(migration,/on conflict\(code\) do nothing/i);
+  assert.match(migration,/information_schema\.columns[\s\S]*?column_name in \('name','native_name'\)/i);
+  assert.match(migration,/insert into public\.languages\(code,name,native_name,is_active\)[\s\S]*?values\('ja','Japanese','日本語',false\)/i);
+  assert.match(migration,/insert into public\.languages\(code,is_active\)[\s\S]*?values\('ja',false\)/i);
+  assert.equal((migration.match(/on conflict\(code\) do nothing/gi)||[]).length,2);
   assert.match(migration,/check \(learning_language in \('en','zh','ms'\)\)/i);
   assert.match(migration,/check \(translation_language in \('en','zh','ms','ja'\)\)/i);
 });
