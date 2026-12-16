@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course: advanced
 ('quiz-advanced-017',1,'ja',1,'次の英文を完成させる正しい語順を選んでください：Little ___ that the decision would reshape the industry.','文頭の「Little」は「まったく〜ない」という否定的な意味を持ち、主語と助動詞の倒置を引き起こします。','[{"id":"a","text":"they knew（彼らは知っていた）"},{"id":"b","text":"did they know（彼らは知っていた）"},{"id":"c","text":"they did knew（彼らは確かに知っていた）"},{"id":"d","text":"had they knew（彼らは知っていた）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-advanced-018',1,'ja',1,'次の英文を完成させる正しい語順を選んでください：Not only ___ the budget, but it also reduced delays.','文頭の「Not only」の後では倒置が必要です。正しい語順は「did the plan cut」です。','[{"id":"a","text":"the plan cut（計画は削減した）"},{"id":"b","text":"did the plan cut（計画は削減した）"},{"id":"c","text":"had the plan cutted（計画は削減していた）"},{"id":"d","text":"the plan did cutted（計画は確かに削減した）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -77,6 +82,17 @@ insert into private.quiz_question_translation_overlays(
 ('quiz-ms-en-b061',1,'ja',1,'重複語「kanak-kanak」は何を意味しますか。','「kanak-kanak」は子どもたちを指します。','[{"id":"a","text":"Golongan anak atau budak（子どもたち）"},{"id":"b","text":"Orang dewasa（大人）"},{"id":"c","text":"Bilik darjah（教室）"},{"id":"d","text":"Guru（教師）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b064',1,'ja',1,'適切な接続詞を選んでください：「___ hujan, perlawanan diteruskan.」','「Walaupun」は、述べられた結果と対照的な状況を導入します。','[{"id":"a","text":"Walaupun（〜だけれども）"},{"id":"b","text":"Kerana（〜なので）"},{"id":"c","text":"Supaya（〜するために）"},{"id":"d","text":"Sebelum（〜の前に）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b066',1,'ja',1,'「___ menarik」という句で、形容詞を強める語はどれですか。','「sangat」は、この句で形容詞を強める語です。','[{"id":"a","text":"sangat（とても）"},{"id":"b","text":"tetapi（しかし）"},{"id":"c","text":"kerana（〜なので）"},{"id":"d","text":"apabila（〜するとき）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b102',1,'ja',1,'「agak sukar」という句で、強調語「agak」は何を意味しますか。','「agak」は中程度を示し、最も高い程度を表すわけではありません。','[{"id":"a","text":"Pada tahap sederhana（中程度に）"},{"id":"b","text":"Pada tahap yang amat tinggi（非常に高い程度で）"},{"id":"c","text":"Langsung tidak（まったく〜ない）"},{"id":"d","text":"Pada tahap paling tinggi（最も高い程度で）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b102',1,'ja',1,'「agak sukar」という句で、強調語「agak」は何を意味しますか。','「agak」は中程度を示し、最も高い程度を表すわけではありません。','[{"id":"a","text":"Pada tahap sederhana（中程度に）"},{"id":"b","text":"Pada tahap yang amat tinggi（非常に高い程度で）"},{"id":"c","text":"Langsung tidak（まったく〜ない）"},{"id":"d","text":"Pada tahap paling tinggi（最も高い程度で）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
