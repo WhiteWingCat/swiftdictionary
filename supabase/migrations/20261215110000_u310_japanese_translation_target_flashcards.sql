@@ -28,10 +28,12 @@ $language_catalogue$;
 alter table public.user_preferences
   drop constraint if exists user_preferences_learning_course_supported_check;
 alter table public.user_preferences
-  add constraint user_preferences_learning_course_supported_check
+  drop constraint if exists user_preferences_learning_language_supported_check;
+alter table public.user_preferences
+  add constraint user_preferences_learning_language_supported_check
   check (learning_language in ('en','zh','ms')) not valid;
 alter table public.user_preferences
-  validate constraint user_preferences_learning_course_supported_check;
+  validate constraint user_preferences_learning_language_supported_check;
 
 alter table public.user_preferences
   drop constraint if exists user_preferences_translation_language_supported_check;
