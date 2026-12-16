@@ -11,6 +11,10 @@ const browsers = [
 ];
 const results = [];
 
+function safePath(value) {
+  try { return new URL(value).pathname; } catch { return String(value).slice(0,200); }
+}
+
 function installObservers(page) {
   return page.addInitScript(() => {
     window.__swiftPerf = { cls:0, longTaskCount:0, longTaskDuration:0, searchStartedAt:null, searchRenderedAt:null };
@@ -154,6 +158,15 @@ async function measureSample(browser, config, sampleIndex) {
     serviceWorkers:"allow"
   });
   const page = await context.newPage();
+  const browserDiagnostics={pageErrors:[],consoleErrors:[],failedRequests:[]};
+  const diagnosticSnapshot=()=>({
+    pageErrors:[...browserDiagnostics.pageErrors],
+    consoleErrors:[...browserDiagnostics.consoleErrors],
+    failedRequests:[...browserDiagnostics.failedRequests]
+  });
+  page.on("pageerror",error=>browserDiagnostics.pageErrors.push(String(error.message||error).slice(0,500)));
+  page.on("console",message=>{if(message.type()==="error")browserDiagnostics.consoleErrors.push(message.text().slice(0,500));});
+  page.on("requestfailed",request=>browserDiagnostics.failedRequests.push({path:safePath(request.url()),reason:request.failure()?.errorText||"unknown"}));
   let networkClient = null;
   const latency = Number(process.env.NETWORK_LATENCY_MS || 0);
   if (latency > 0) {
@@ -176,10 +189,12 @@ async function measureSample(browser, config, sampleIndex) {
   const dataAssetsReadyMs = Date.now() - start;
   await waitForInteractiveDictionary(page);
   const interactiveReadyMs = Date.now() - start;
-  results.push(await capture(page, { config, version:browser.version() }, sampleIndex,
+  const cold=await capture(page, { config, version:browser.version() }, sampleIndex,
     "cold-first-navigation", {
       controlVisibleMs, dataAssetsReadyMs, interactiveReadyMs
-    }, response?.status() ?? null));
+    }, response?.status() ?? null);
+  cold.browserDiagnostics=diagnosticSnapshot();
+  results.push(cold);
 
   for (let index = 1; index <= warmReloadCount; index += 1) {
     const warmStart = Date.now();
@@ -190,18 +205,20 @@ async function measureSample(browser, config, sampleIndex) {
     const warmDataAssetsReadyMs = Date.now() - warmStart;
     await waitForInteractiveDictionary(page);
     const warmInteractiveReadyMs = Date.now() - warmStart;
-    results.push(await capture(page, { config, version:browser.version() }, sampleIndex,
+    const warm=await capture(page, { config, version:browser.version() }, sampleIndex,
       "warm-reload-" + index, {
         controlVisibleMs:warmControlVisibleMs,
         dataAssetsReadyMs:warmDataAssetsReadyMs,
         interactiveReadyMs:warmInteractiveReadyMs
-      }, warmResponse?.status() ?? null));
+      }, warmResponse?.status() ?? null);
+    warm.browserDiagnostics=diagnosticSnapshot();
+    results.push(warm);
   }
 
   const interaction = await measureSearchInteraction(page);
   results.push({
     browser:config.name, browserVersion:browser.version(), sampleIndex,
-    mode:"normal-browser", run:"first-search-interaction", interaction
+    mode:"normal-browser", run:"first-search-interaction", interaction,browserDiagnostics:diagnosticSnapshot()
   });
   await networkClient?.detach();
   await context.close();
