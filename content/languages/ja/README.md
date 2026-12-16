@@ -6,18 +6,18 @@
 
 U3.10 implements Japanese as a **translation/support language** for the existing English, Simplified Chinese and Malaysian Standard Malay courses. This is separate from the Japanese source-course package described by this directory. The support overlays live in the application content assets under `data/languages/japanese-*.js` and in private Quiz/EducationTile migration files; they do not add Japanese as a learning course or make this `ja` source package selectable. The separate translation-target selector exposes Japanese only as the explanation/support language for the three existing courses.
 
-Latest verified feature-branch content checkpoint (application commit `54094468877e8e56a6cc1104402da5d0fa044ef7`, 2026-12-16):
+Latest verified feature-branch content checkpoint (application commit `a0e6e3af0a2ad90c4f0c1ab7cd70bfe5f5b8c6ae`, 2026-12-16):
 
-- Japanese Dictionary support: English **810/810**, Simplified Chinese **206/206**, Malaysian Standard Malay **650/650** source headwords.
+- Japanese Dictionary support across the **full runtime catalogues**: English **810/2,414**, Simplified Chinese **236/1,710**, Malaysian Standard Malay **650/3,848** entries. Missing entries are explicitly reported as untranslated; coverage is not inferred from the smaller original base dictionaries.
 - Permanent Lessons: **72/72** in each of the three existing courses.
 - Daily Learning: English **28 topics / 25 applications**, Chinese **6 / 7**, Malay **60 / 60**; English adaptive Revision has five translated topics.
 - Daily Discovery: English **95/95**, Chinese **93/93**, Malay **93/93**.
-- Private Quiz translation overlays: **117 English, 120 Chinese and 108 Malay** source questions. A read-only Production source-revision audit confirmed all 345 overlay IDs/revisions map to approved canonical question rows and meet the existing per-difficulty minimums.
-- Private EducationTile translation overlays: **120 per course**, with **30 per Q/T/L/B question type per course**.
+- Private Quiz translation overlays: **117 English, 120 Chinese and 108 Malay** source questions. A read-only Production source-revision audit confirmed all 345 overlay IDs/revisions map to approved canonical question rows and meet the existing per-difficulty minimums. Staging imports only 333 approved revisions; nine retired and three missing source revisions are skipped.
+- Private EducationTile translation overlays: **120 per course**, with **30 per Q/T/L/B question type per course**. Staging's preview/pending source rows are eligible only under its existing status constraint; Production remains approved-only.
 - UI localization: **527** unique dynamic English-copy catalogue entries, with regression checks for registered messages, keyed HTML/JavaScript attributes and standalone information pages.
 - Flashcards support Japanese Dictionary-derived cards and Japanese-translated custom-card/session snapshots.
 
-The exact-head language regression passed **368/368 tests** on that application commit (GitHub Actions run `49705809859`). The overlay validator reported **19 migration files / 705 rows**, with no validation errors. These are feature-branch preparation results only: the migrations remain unapplied. Japanese remains inactive as a learning course, while its translation-target selection and overlays are prepared for the U3.10 release after the separately approved database migration. No Staging or Production content has been changed. AI-assisted translation and automated QA do not constitute human linguistic certification; human review remains post-release follow-up.
+The exact-head language regression passed **383/383 tests** on this application commit (GitHub Actions run `49747737167`). The overlay validator reported **19 content batch files / 705 rows**; all **26 U3.10 migration files** passed the migration/content validation with no duplicate versions or content errors. The local Supabase/Auth/RPC integration passed on a disposable Staging-bootstrap schema, applying all seven structural migrations and 19 content batches, then passing the Japanese overlay SQL assertions and authenticated Chromium Quiz, signed-out Flashcards/Preferences, Lessons allowance and Chinese Dictionary regressions (run `49747737296`). These are feature-branch preparation results only: the remote migrations remain unapplied. Japanese remains inactive as a learning course, while its translation-target selection and overlays are prepared for U3.10 after separately authorized Staging and Production database migration execution. No Staging or Production application content has been changed. AI-assisted translation and automated QA do not constitute human linguistic certification; human review remains post-release follow-up.
 
 
 ## Record requirements
