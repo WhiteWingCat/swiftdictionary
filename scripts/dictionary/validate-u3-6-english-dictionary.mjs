@@ -100,7 +100,8 @@ const loader = read("js/core/content-loader.js");
 const app = read("index.html");
 const adapters = read("js/languages/adapters.js");
 if (manifest.contentVersion !== "u3.6.0-phase6-dictionary-17" || manifest.packages?.dictionary?.knownHeadwordCount !== 2414) failures.push("English manifest version/count does not match the current package.");
-if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
+if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms", "ja"])) failures.push("English translation targets must preserve en, zh, ms and include Japanese support as the fourth target.");
+if (!manifest.translationPairs?.some(pair => pair.sourceLanguageCode === "en" && pair.targetLanguageCode === "ja" && pair.status === "available-for-existing-course")) failures.push("English manifest must declare Japanese as an available support translation for the existing course.");
 for (let n = 1; n <= 17; n += 1) {
   const suffix = String(n).padStart(2, "0");
   if (!manifest.packages.dictionary.files.includes(`data/english-expansion-u3-6-batch-${suffix}.js`) || !loader.includes(`SWIFT_ENGLISH_U36_BATCH_${suffix}`)) failures.push("Tranche " + n + " is not registered in the manifest and runtime loader.");
