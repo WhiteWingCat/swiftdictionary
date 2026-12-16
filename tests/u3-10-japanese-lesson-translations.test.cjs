@@ -963,7 +963,7 @@ test("Japanese translations cover all 72 Malaysian Standard Malay permanent Less
    assert.match(target[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
   for(const field of ["explanation","points","examples","mistakes"]){
    assert.equal(target[field].length,original[field].length,id+" preserves "+field+" count");
-   target[field].forEach((value,index)=>assert.match(value,/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" "+index+" is Japanese");
+   target[field].forEach((value,index)=>assert.match(value,/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" "+index+" is Japanese"));
   }
   assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
   target.practices.forEach((practice,index)=>{
