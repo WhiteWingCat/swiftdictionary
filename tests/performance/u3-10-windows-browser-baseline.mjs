@@ -130,7 +130,7 @@ async function waitForDictionary(page) {
       Array.isArray(window.SWIFT_ENGLISH_EXPANSION) &&
       window.SWIFT_ENGLISH_EXPANSION.length>0 &&
       batches.every(batch=>Array.isArray(batch)&&batch.length>0);
-  },{timeout:90000});
+  },null,{timeout:90000});
 }
 
 async function measureSample(browser,config,sampleIndex,browserVersion) {
@@ -206,7 +206,7 @@ async function measureSample(browser,config,sampleIndex,browserVersion) {
     window.__swiftPerf.searchObserver.observe(grid,{childList:true,subtree:true,characterData:true,attributes:true});
   });
   await page.locator("#search").fill("water");
-  await page.waitForFunction(()=>window.__swiftPerf?.searchRenderedAt!==null,{timeout:5000});
+  await page.waitForFunction(()=>window.__swiftPerf?.searchRenderedAt!==null,null,{timeout:5000});
   await page.evaluate(()=>new Promise(resolve=>{
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       window.__swiftPerf.searchPaintedAt=performance.now();
