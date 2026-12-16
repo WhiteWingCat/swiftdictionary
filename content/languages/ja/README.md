@@ -17,7 +17,7 @@ Latest verified feature-branch content checkpoint (application commit `540944688
 - UI localization: **527** unique dynamic English-copy catalogue entries, with regression checks for registered messages, keyed HTML/JavaScript attributes and standalone information pages.
 - Flashcards support Japanese Dictionary-derived cards and Japanese-translated custom-card/session snapshots.
 
-The exact-head language regression passed **368/368 tests** on that application commit (GitHub Actions run `49705809859`). The overlay validator reported **19 migration files / 705 rows**, with no validation errors. These are feature-branch preparation results only: the migrations remain unapplied, Japanese remains inactive/hidden, and no Staging or Production content has been changed. AI-assisted translation and automated QA do not constitute human linguistic certification; human review remains post-release follow-up.
+The exact-head language regression passed **368/368 tests** on that application commit (GitHub Actions run `49705809859`). The overlay validator reported **19 migration files / 705 rows**, with no validation errors. These are feature-branch preparation results only: the migrations remain unapplied. Japanese remains inactive as a learning course, while its translation-target selection and overlays are prepared for the U3.10 release after the separately approved database migration. No Staging or Production content has been changed. AI-assisted translation and automated QA do not constitute human linguistic certification; human review remains post-release follow-up.
 
 
 ## Record requirements
