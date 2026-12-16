@@ -17,9 +17,13 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.match(ja.linguisticFoundations.translationProvenance,/per target language/);
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].headwordProvenance,"translationProvenance.ja");
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].senseProvenance,"senses[].translationProvenance.ja");
+ assert.equal(ja.capabilities.translationTargetForExistingCourses,true);
  assert.deepEqual(ja.translationTargets,["en","zh","ms"]);
  assert.deepEqual(ja.translationPairs.map(pair=>pair.sourceLanguageCode+"->"+pair.targetLanguageCode).sort(),
   ["en->ja","ja->en","ja->ms","ja->zh","ms->ja","zh->ja"]);
+ for(const pair of ja.translationPairs){
+  assert.equal(pair.status,pair.targetLanguageCode==="ja"?"available-for-existing-course":"planned");
+ }
  for(const feature of Object.values(ja.packages)){
   assert.equal(feature.status,"not-started");
   assert.deepEqual(feature.files,[]);
@@ -28,7 +32,12 @@ test("Japanese manifest remains inactive and records all six directed preparatio
 
 test("live language manifests agree with current translation and Production availability",()=>{
  const en=manifest("en"),zh=manifest("zh"),ms=manifest("ms");
- assert.deepEqual(en.translationTargets,["en","zh","ms"]);
+ assert.ok(en.translationTargets.includes("ja"));
+ assert.ok(zh.translationTargets.includes("ja"));
+ assert.ok(ms.translationTargets.includes("ja"));
+ assert.ok(en.translationPairs.some(pair=>pair.targetLanguageCode==="ja"&&pair.status==="available-for-existing-course"));
+ assert.ok(zh.translationPairs.some(pair=>pair.targetLanguageCode==="ja"&&pair.status==="available-for-existing-course"));
+ assert.ok(ms.translationPairs.some(pair=>pair.targetLanguageCode==="ja"&&pair.status==="available-for-existing-course"));
  assert.ok(zh.translationTargets.includes("ms"),"Chinese-to-Malay package support is present");
  assert.equal(zh.packages.quiz.malaySupportTranslations.status,"available-for-live-community-review");
  assert.equal(zh.packages.quiz.malaySupportTranslations.translationRecordCount,208);
