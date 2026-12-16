@@ -35,6 +35,7 @@ for (const [environment, rows] of Object.entries(snapshot.environments)) {
   for (const item of mismatches) {
     const key = `${environment}:${item.version}:${item.name}`;
     if (!allowed.has(key)) errors.push(`${environment} ${item.version} ${item.name}: source hash mismatch not yet classified`);
+    else observedAllowed.add(key);
   }
   report[environment] = {
     ledgerRows: rows.length,
@@ -48,7 +49,7 @@ for (const [environment, rows] of Object.entries(snapshot.environments)) {
 }
 
 for (const key of allowed.keys()) {
-  if (!observedAllowed.has(key)) errors.push(\`Stale source-mismatch allowlist entry: \${key}\`);
+  if (!observedAllowed.has(key)) errors.push("Stale source-mismatch allowlist entry: " + key);
 }
 
 console.log(JSON.stringify({ snapshotDate: snapshot.snapshotDate, report, errors }, null, 2));
