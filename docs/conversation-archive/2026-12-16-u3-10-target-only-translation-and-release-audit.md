@@ -49,9 +49,9 @@ The nine retired and three missing Quiz revisions are all from the Chinese→Eng
 ## Dictionary translation coverage
 
 The runtime audit reports partial coverage of the existing dictionaries:
-- English: **810 fully translated entries / 2,414** and **1,165/3,029 senses** translated; 1,604 entries and 1,864 senses have no Japanese translation.
-- Chinese: **225 fully translated plus 11 partially translated entries / 1,710** and **257/1,849 senses** translated; 1,474 entries and 1,592 senses have no Japanese translation.
-- Malay: **650 fully translated entries / 3,848** and **672/3,870 senses** translated; 3,198 entries and 3,198 senses have no Japanese translation.
+- English: **830 fully translated entries / 2,414** and **1,208/3,029 senses** translated; 1,584 entries and 1,821 senses have no Japanese translation.
+- Chinese: **245 fully translated plus 11 partially translated entries / 1,710** and **285/1,849 senses** translated; 1,454 entries and 1,564 senses have no Japanese translation.
+- Malay: **670 fully translated entries / 3,848** and **692/3,870 senses** translated; 3,178 entries and 3,178 senses have no Japanese translation.
 
 The Japanese translation selector is functional, but the Dictionary overlay corpus is not exhaustive. The full-runtime audit loads the 17 English U3.6 expansion batches, Chinese U3.5 tranches and Malay U3.7 word families in addition to each base Dictionary. The 236 Chinese entries with any Japanese sense include 11 partial multi-sense entries; English and Malay currently have no partially translated entries. The earlier 206/1,680 Chinese figure counted an incomplete asset set and is superseded. The audit now distinguishes fully translated, partially translated and untranslated entries, and reports sense-level coverage. The missing-entry and source-record scripts use the same cumulative runtime asset set; regression tests check their totals and coverage arithmetic. This limitation must remain visible in release review; do not claim full dictionary coverage. Lessons, Daily Learning, Quiz, Flashcards and EducationTile have separate translation assets/runtime paths and must be validated independently.
 
@@ -71,6 +71,12 @@ The Japanese translation selector is functional, but the Dictionary overlay corp
 4. Explicit owner approval is required before applying any U3.10 migration to Staging or Production. The Supabase management API does not provide a non-mutating dry-run; no authenticated CLI dry-run has been completed.
 5. README and What's New copy are now prepared and disclose the exact full-runtime Dictionary coverage, target-only Japanese scope and remaining limitations.
 6. PR #58 remains draft. Explicit owner approval is required before marking it ready, merging to `main`, or triggering Production deployment.
+
+## Dictionary tranche 47 follow-up
+
+The initial 2026-12-16 coverage figures were increased by 60 source-complete entries (20 English, 20 Simplified Chinese and 20 Malaysian Standard Malay), preserving all **89** corresponding source senses. The full-runtime audit now reports English 830/2,414 entries and 1,208/3,029 senses; Chinese 245 fully translated plus 11 partially translated / 1,710 and 285/1,849 senses; Malay 670/3,848 entries and 692/3,870 senses. The updated README and in-app release notes disclose these figures and the remaining untranslated entry/sense counts.
+
+The tranche 47 regression verifies every source entry, exact sense count, Japanese definition and examples, plus Chinese structure/related-word guidance. It passed within the **384/384** U3.10 language foundation run `49773596941` on feature head `a1982443ce296aea243cdbeb81f3ee464b117874`. The PWA contract also passed on that head (`49773596967`) after its release-copy assertions were updated to the new coverage totals.
 
 ## Latest release-candidate verification
 
