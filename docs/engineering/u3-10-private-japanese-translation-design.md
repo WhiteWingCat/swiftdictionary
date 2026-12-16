@@ -77,3 +77,19 @@ The recommended architecture above is now implemented in the U3.10 feature branc
 - **Migration content validation:** the repository validator checks 19 Quiz/EducationTile batch migration files and 705 rows, including Japanese text, Unicode NFC, provenance/QA metadata, option-array shape and duplicate keys. A read-only source audit also checked current approved source revisions, active Quiz lesson-catalogue rows and stable option IDs.
 
 The exact-head focused regression is still required after the latest content batch. The implementation does not authorize applying migrations, activating Japanese, staging a preview, merging or deploying. PR #58 remains a draft pending the remaining Dictionary work, UI/content audit, final regression and explicit release approvals.
+
+
+## Updated implementation and readiness checkpoint — 2026-12-16
+
+The current application feature head at the time of this checkpoint was `54094468877e8e56a6cc1104402da5d0fa044ef7`. Exact-head GitHub Actions run `49705809859` passed **368/368 tests**, with no failures or skips. The workflow's runtime Dictionary inventory reports **810/810 English**, **206/206 Chinese**, and **650/650 Malaysian Standard Malay** Japanese headword translations; missing counts are zero for all three source courses.
+
+Additional feature-content coverage verified by the focused regression:
+
+- Permanent Lessons: **72/72** for English, Chinese and Malay.
+- Daily Learning: English **28 topics / 25 applications**, Chinese **6 / 7**, Malay **60 / 60**; all **95 / 93 / 93** approved Daily Discovery records respectively have Japanese support. Five English adaptive Revision topics are translated.
+- Quiz: **345** Japanese overlays (English 117, Chinese 120, Malay 108). A read-only Production audit joined every overlay's exact `(question_id, revision)` to `private.quiz_question_bank`; every matched source revision is approved. Knowledge-question counts by difficulty are English **28 / 28 / 34**, Chinese **34 / 28 / 34**, Malay **34 / 28 / 34** (beginner / intermediate / advanced), meeting the existing course-specific minima of **20 / 24 / 32** for English and **30 / 24 / 32** for Chinese and Malay. The audited overlays also retain the source's supported fill-blank, word-definition and Chinese-translation question types.
+- EducationTile: **360** Japanese overlays, **120 per course** and **30 per Q/T/L/B type per course**, meeting the current readiness threshold.
+- UI: **527** unique dynamic English-copy catalogue entries; tests cover registered catalogue messages, keyed HTML/JavaScript attributes, all keyed static interface references, standalone Terms/Sources/Feedback/Premium/Offline pages, placeholders and accessibility labels.
+- Flashcards: Japanese Dictionary-derived and custom-card translation support, including session snapshots.
+
+The workflow's overlay validator reports **19 migration files / 705 rows**, valid with zero errors. These are source-controlled preparation artifacts only. No Staging or Production migration/write was performed; Japanese remains inactive and hidden, PR #58 remains draft, and no preview, merge or deployment is authorized by this checkpoint. Earlier browser comparison/readiness runs were on an older application head; current-head Windows Chrome/Edge performance/PWA verification remains outstanding. Human linguistic review remains post-release follow-up and is not represented by automated QA.
