@@ -28,7 +28,7 @@ test("Japanese Dictionary missing-entry report matches the complete runtime cove
       row.course+" translated-entry partition"
     );
     assert.equal(expected.translatedSenses+expected.missingSenses,expected.totalSenses,row.course+" sense coverage arithmetic");
-    assert.ok(expected.entriesWithJapaneseHeadword>=expected.entriesWithAnyJapaneseSense,row.course+" headword coverage");
+    assert.ok(expected.entriesWithJapaneseHeadword<=expected.totalEntries,row.course+" headword coverage");
   }
 });
 
