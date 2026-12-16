@@ -189,15 +189,21 @@ test('service worker caches only explicit public assets and uses a network-only 
   assert.equal(networkCalls, 1, 'known-offline navigation should use the precached fallback without attempting a network fetch');
 });
 
-test('README and in-app release notes describe the same U3.9 release', async () => {
+test('README and in-app release notes describe the same U3.10 Japanese translation release candidate', async () => {
   const notes = JSON.parse(await read('data/release-notes.json'));
   const loader = await read('release-notes.js');
+  const html = await read('index.html');
   const readme = await read('README.md');
-  assert.equal(notes.currentVersion, '3.9.0');
+  assert.equal(notes.currentVersion, '3.10.0');
   for (const section of ['added', 'changed', 'fixed', 'removed']) {
     assert.ok(Array.isArray(notes.sections?.[section]), 'release notes must include the ' + section + ' section');
   }
-  assert.ok(loader.includes('data/release-notes.json?v=3.9.0'), 'release notes loader cache key must match current version');
-  assert.ok(readme.startsWith('# SwiftDictionary — Update 3.9.0 Release'), 'README must lead with the current release');
-  assert.match(notes.intro, /offline application use is not supported/i);
+  assert.ok(loader.includes('data/release-notes.json?v=3.10.0'), 'release notes loader cache key must match current version');
+  assert.ok(html.includes('release-notes.js?v=3.10.0-r1'), 'HTML must load the current release-notes script');
+  assert.ok(readme.startsWith('# SwiftDictionary — Update 3.10.0 Release Candidate'), 'README must lead with the current release candidate');
+  assert.match(notes.intro, /Japanese as an optional translation target/i);
+  assert.match(notes.intro, /Dictionary translation coverage is partial/i);
+  assert.match(readme, /810\/2,414/);
+  assert.match(readme, /206\/1,680/);
+  assert.match(readme, /650\/3,848/);
 });
