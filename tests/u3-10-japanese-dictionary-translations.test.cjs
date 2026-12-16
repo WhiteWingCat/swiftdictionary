@@ -2077,3 +2077,34 @@ test("Japanese Dictionary tranche 46 completes all remaining Malay source headwo
  }
  assert.equal(coverage.translatedEntries,650,"all 650 unique Malay Dictionary headwords have Japanese translations");
 });
+
+
+test("Japanese Dictionary tranche 47 adds twenty sense-complete entries for each existing course",()=>{
+  const window=loadDictionaryOverlay();
+  const cases=[
+    ["en",["adjust","advise","agree","announce","apply","attach","breathe","calculate","cancel","celebrate","charge","chase","connect","continue","control","convince","copy","correct","damage","deliver"]],
+    ["zh",["国","过","孩","汉","号","候","话","坏","欢","机","几","记","假","间","见","教","叫","觉","介","今"]],
+    ["ms",["tulis","guna","nilai","terima","pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian"]]
+  ];
+  for(const [code,words] of cases){
+    const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
+    const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
+    for(const word of words){
+      const entry=entries.find(item=>item.word===word);
+      const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code][word];
+      const sourceSenses=Array.isArray(entry?.senses)&&entry.senses.length?entry.senses:[entry];
+      assert.ok(entry,code+":"+word+" source exists");
+      assert.ok(record?.headword,code+":"+word+" Japanese headword exists");
+      assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves every source sense");
+      sourceSenses.forEach((sense,index)=>{
+        assert.ok(sense.definitionJa,code+":"+word+" sense "+index+" has Japanese definition");
+        assert.ok(sense.examplesJa?.length,code+":"+word+" sense "+index+" has Japanese examples");
+      });
+      if(code==="zh"){
+        assert.ok(entry.breakdownJa,word+" has Japanese character guidance");
+        assert.ok(entry.relatedJa,word+" has Japanese related-word guidance");
+      }
+    }
+    assert.ok(coverage.translatedEntries>=words.length,code+" coverage includes the complete 20-entry tranche");
+  }
+});
