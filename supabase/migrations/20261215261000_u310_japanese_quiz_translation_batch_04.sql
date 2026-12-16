@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course
 ('u31-en-adv-004',1,'ja',1,'最終章を読んで初めて、読者は題名の意味を理解しました。','「not until」が文頭に来ると、主節では助動詞を主語の前に置く倒置が使われます。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('u31-en-beg-004',1,'ja',1,'彼女はたいてい夕方に紅茶を飲みます。','習慣を表すときには現在形を使います。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -35,6 +40,17 @@ insert into private.quiz_question_translation_overlays(
 ('u31-ms-int-004',1,'ja',1,'彼らは一緒に決定を下しました。','「membuat keputusan」は、決定を下すという一般的な語の組み合わせです。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b012',1,'ja',1,'公式な報告書に使う、最も明確で文法的に正しい文を選んでください。','最初の文は、主語、述語、状況説明の語順が明確です。','[{"id":"a","text":"学校は月曜日に会議を開きます。"},{"id":"b","text":"学校側 月曜日 会議を 開く予定。"},{"id":"c","text":"会議は 学校側 月曜日 開催する。"},{"id":"d","text":"月曜日に 会議 学校側 開く予定。"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b004',1,'ja',1,'「Murid itu membaca buku（その生徒は本を読む）」という文で、主語となる語句はどれですか。','「Murid itu」は、文で述べられている対象なので主語です。','[{"id":"a","text":"その生徒"},{"id":"b","text":"読む"},{"id":"c","text":"本"},{"id":"d","text":"本を読む"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b009',1,'ja',1,'正しい動詞形を選んでください：「Kakak ___ surat itu.（姉／兄はその手紙を___）」','この能動文では「menulis」が適切な動詞です。','[{"id":"a","text":"書く"},{"id":"b","text":"書き記す"},{"id":"c","text":"書かれる"},{"id":"d","text":"偶然書かれている"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b009',1,'ja',1,'正しい動詞形を選んでください：「Kakak ___ surat itu.（姉／兄はその手紙を___）」','この能動文では「menulis」が適切な動詞です。','[{"id":"a","text":"書く"},{"id":"b","text":"書き記す"},{"id":"c","text":"書かれる"},{"id":"d","text":"偶然書かれている"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
