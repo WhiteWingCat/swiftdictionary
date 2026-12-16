@@ -109,7 +109,7 @@ begin
    'position',position,'tile_type',tile_type,'state',state) order by position)
    from private.educationtile_tiles where session_id=v_id));
 end;
-$function$
+$function$;
 
 
 create or replace function private.apply_japanese_educationtile_translation(p_payload jsonb)
