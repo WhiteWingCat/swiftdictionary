@@ -67,6 +67,17 @@ test("Japanese UI catalogue is lazy-loaded only when Japanese is selected",()=>{
   assert.equal(scripts.length,1,"the Japanese catalogue must only load once");
 });
 
+test("Japanese UI loader honors a saved Japanese preference before app initialization",()=>{
+  const scripts=[];
+  const document={createElement(tag){return {tag};},head:{appendChild(script){scripts.push(script);}},body:{},documentElement:{}};
+  const window={addEventListener(){},SwiftUILocalization:null};
+  const localStorage={getItem(){return JSON.stringify({translation_language:"ja"});}};
+  const source=fs.readFileSync(path.resolve(__dirname,"../js/core/ui-localization-loader.js"),"utf8");
+  vm.runInNewContext(source,{window,document,localStorage},{filename:"ui-localization-loader.js"});
+  assert.equal(scripts.length,1,"saved Japanese UI preference should load the catalogue on initial page setup");
+  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=3.10.0-ja4");
+});
+
 test("Japanese UI localization translates keyed shell copy and restores original copy",()=>{
   const env=loadLocalization();
   const nav=new env.Element("[data-i18n]","Dictionary");nav.dataset.i18n="nav.dictionary";
