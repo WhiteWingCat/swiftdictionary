@@ -1034,6 +1034,7 @@ test("Japanese support covers all 72 English permanent Lessons without translati
  const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_ENGLISH_LESSONS[level]||[]);
  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.en;
  const sourceIds=source.map(item=>item.id);
+ const missingExamples=[];
  assert.equal(source.length,72,"English permanent Lesson catalogue contains 72 lessons");
  assert.equal(new Set(sourceIds).size,72,"English permanent Lesson IDs are unique");
  for(const original of source){
@@ -1046,7 +1047,7 @@ test("Japanese support covers all 72 English permanent Lessons without translati
   assert.equal(target.examples.length,original.examples.length,id+" preserves English example count");
   target.examples.forEach((example,index)=>{
    const sourceExample=original.examples[index];
-   assert.ok(example===sourceExample||(/[ぁ-ゖァ-ヺ一-龯]/u.test(example)&&example.includes(sourceExample)),id+" example "+index+" provides Japanese support while retaining the English learning example");
+   if(!(example===sourceExample||(/[ぁ-ゖァ-ヺ一-龯]/u.test(example)&&example.includes(sourceExample))))missingExamples.push({id,index,source:sourceExample,translated:example});
   });
   for(const field of ["points","mistakes"]){
    assert.equal(target[field].length,original[field].length,id+" preserves "+field+" count");
@@ -1060,5 +1061,6 @@ test("Japanese support covers all 72 English permanent Lessons without translati
    assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
   });
  }
+ assert.deepEqual(missingExamples,[],"English source examples remain visible alongside Japanese translations");
  assert.equal(Object.keys(translated).filter(id=>sourceIds.includes(id)).length,72,"all 72 English source lessons are covered");
 });
