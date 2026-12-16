@@ -257,7 +257,7 @@ test("Japanese translations cover all nine Malay permanent Lessons in expansion 
   const window={};
   for(const file of ["../data/malay-lessons.js","../data/malay-lessons-expansion-03.js","../data/languages/japanese-lesson-translations.js"])
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
-  const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+  const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_MALAY_LESSONS[level]||[]);
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
   const ids=["ms-b-family-and-people","ms-b-places-and-directions","ms-b-shopping-and-prices","ms-i-perbandingan","ms-i-kata-penguat","ms-i-ayat-majmuk","ms-a-variasi-struktur","ms-a-parafrasa","ms-a-bacaan-kritis"];
   assert.ok(Object.isFrozen(translated),"Malay Japanese lesson map remains immutable");
@@ -288,7 +288,7 @@ test("Japanese translations cover all nine Malay permanent Lessons in expansion 
   const window={};
   for(const file of ["../data/malay-lessons.js","../data/malay-lessons-expansion-04.js","../data/languages/japanese-lesson-translations.js"])
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
-  const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+  const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_MALAY_LESSONS[level]||[]);
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
   const ids=["ms-b-weather-and-clothing","ms-b-transport-and-travel","ms-b-health-and-appointments","ms-i-reported-speech","ms-i-modality-and-obligation","ms-i-relative-clauses","ms-a-register-and-audience","ms-a-editing-and-error-correction","ms-a-proposal-and-persuasive-writing"];
   assert.ok(Object.isFrozen(translated),"Malay Japanese lesson map remains immutable");
@@ -319,7 +319,7 @@ test("Japanese translations cover all nine Malay permanent Lessons in expansion 
   const window={};
   for(const file of ["../data/malay-lessons.js","../data/malay-lessons-expansion-05.js","../data/languages/japanese-lesson-translations.js"])
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
-  const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+  const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_MALAY_LESSONS[level]||[]);
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
   const ids=["ms-b-home-and-household","ms-b-school-and-learning","ms-b-feelings-and-opinions","ms-i-conditionals","ms-i-quantifiers-and-classifiers","ms-i-cause-and-effect","ms-a-data-and-statistical-language","ms-a-policy-and-formal-correspondence","ms-a-ethical-and-inclusive-language"];
   assert.ok(Object.isFrozen(translated),"Malay Japanese lesson map remains immutable");
@@ -350,7 +350,7 @@ test("Japanese translations cover all nine Malay permanent Lessons in expansion 
   const window={};
   for(const file of ["../data/malay-lessons.js","../data/malay-lessons-expansion-06.js","../data/languages/japanese-lesson-translations.js"])
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
-  const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+  const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_MALAY_LESSONS[level]||[]);
   assert.ok(Object.isFrozen(window.SWIFT_LESSON_TRANSLATIONS_JA),"Japanese lesson registry remains immutable");
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
   const ids=["ms-b-food-and-drink","ms-b-daily-activities","ms-b-weather-and-seasons","ms-i-pronouns-and-reference","ms-i-noun-and-verb-derivation","ms-i-paragraph-development","ms-a-nuance-and-stance","ms-a-compare-and-synthesise-sources","ms-a-revision-and-proofreading"];
@@ -382,7 +382,7 @@ test("Japanese translations cover all nine Malay permanent Lessons in expansion 
   const window={};
   for(const file of ["../data/malay-lessons.js","../data/malay-lessons-expansion-07.js","../data/languages/japanese-lesson-translations.js"])
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
-  const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+  const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_MALAY_LESSONS[level]||[]);
   assert.ok(Object.isFrozen(window.SWIFT_LESSON_TRANSLATIONS_JA),"Japanese lesson registry remains immutable");
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
   const ids=["ms-b-community-places","ms-b-hobbies-and-free-time","ms-b-asking-for-help","ms-i-word-order-emphasis","ms-i-idioms-and-fixed-expressions","ms-i-cause-concession-contrast","ms-a-counterargument-and-rebuttal","ms-a-ethical-use-of-quotations","ms-a-ambiguity-and-precision"];
@@ -414,7 +414,7 @@ test("Japanese translations cover all nine Malay permanent Lessons in expansion 
   const window={};
   for(const file of ["../data/malay-lessons.js","../data/malay-lessons-expansion-08.js","../data/languages/japanese-lesson-translations.js"])
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,file),"utf8"),{window});
-  const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+  const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_MALAY_LESSONS[level]||[]);
   const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
   const ids=["ms-b-transport-directions","ms-b-shopping-quantities-prices","ms-b-time-and-routines","ms-i-active-passive-voice","ms-i-compound-complex-sentences","ms-i-formal-correspondence","ms-a-source-credibility","ms-a-register-and-genre","ms-a-argument-structure"];
   assert.ok(Object.isFrozen(translated),"Malay Japanese lesson map remains immutable");
@@ -947,7 +947,7 @@ test("Japanese translations cover all 72 Malaysian Standard Malay permanent Less
   "data/languages/japanese-lesson-translations.js"
  ];
  for(const file of files)vm.runInNewContext(read(file),sandbox,{filename:file});
- const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+ const source=["beginner","intermediate","advanced"].flatMap(level=>window.SWIFT_MALAY_LESSONS[level]||[]);
  const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
  const sourceIds=source.map(item=>item.id);
  assert.equal(source.length,72,"Malay permanent Lesson source catalogue contains 72 lessons");
