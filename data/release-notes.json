@@ -1,22 +1,22 @@
 {
-  "currentVersion": "3.9.0",
-  "title": "SwiftDictionary Update 3.9.0",
-  "releasedAt": "2026-12-14",
-  "intro": "Update 3.9.0 makes SwiftDictionary installable as a Windows app directly from the website, with a standalone window and user-confirmed app updates. Offline application use is not supported in this release.",
+  "currentVersion": "3.10.0",
+  "title": "SwiftDictionary Update 3.10.0",
+  "releasedAt": null,
+  "intro": "Update 3.10.0 adds Japanese as an optional translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses. Japanese remains unavailable as a standalone learning course, and Dictionary translation coverage is partial.",
   "sections": {
     "added": [
-      "Added Windows-installable Progressive Web App support with a web app manifest, application icons and standalone window presentation.",
-      "Added a limited service-worker cache for allowlisted public static assets and a basic offline fallback page."
+      "Added Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses.",
+      "Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.",
+      "Added Japanese Dictionary translation overlays for existing entries."
     ],
     "changed": [
-      "Added update discovery with a visible notification and explicit user confirmation before activating an update and reloading the app.",
-      "Kept private account data, authentication, Supabase traffic and learning progress outside the service-worker cache."
+      "Kept the selected learning course unchanged when switching the translation target to Japanese.",
+      "Preserved canonical Quiz question identity, source answer keys and the original answer language while displaying Japanese translations.",
+      "Kept Japanese inactive as a learning course; Japanese-source learning and reverse translation pairs are not part of this update."
     ],
     "fixed": [
-      "Fixed Chinese and Malay Daily Learning to resolve the complete live, language-specific Discovery catalogue even when a content package initializes partially; Malay's 93-word pool is rebuilt from its approved dictionary-backed entries before scheduling.",
-      "Closed a service-worker installation-state race so update notices are not missed when a worker reaches its installed state before the listener is attached.",
-      "Removed duplicate forced service-worker update polling on every page load.",
-      "Added baseline response security headers and regression checks for the production build's required Supabase configuration."
+      "Improved translation-target loading and exact source-revision checks so Japanese overlays are used only with supported source content.",
+      "Made partial Dictionary translation coverage explicit: English 810/2,414, Simplified Chinese 206/1,680 and Malaysian Standard Malay 650/3,848 entries currently have Japanese translations."
     ],
     "removed": []
   }
