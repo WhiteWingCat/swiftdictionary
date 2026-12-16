@@ -2,6 +2,24 @@
 
 **Status:** U3.10 preparation only. Japanese is inactive and hidden. This directory contains metadata only; no production Japanese dictionary or learning content is shipped.
 
+## U3.10 Japanese support for existing courses
+
+U3.10 implements Japanese as a **translation/support language** for the existing English, Simplified Chinese and Malaysian Standard Malay courses. This is separate from the Japanese source-course package described by this directory. The support overlays live in the application content assets under `data/languages/japanese-*.js` and in private Quiz/EducationTile migration files; they do not add Japanese as a learning course or make this `ja` package selectable.
+
+Latest verified feature-branch content checkpoint (application commit `54094468877e8e56a6cc1104402da5d0fa044ef7`, 2026-12-16):
+
+- Japanese Dictionary support: English **810/810**, Simplified Chinese **206/206**, Malaysian Standard Malay **650/650** source headwords.
+- Permanent Lessons: **72/72** in each of the three existing courses.
+- Daily Learning: English **28 topics / 25 applications**, Chinese **6 / 7**, Malay **60 / 60**; English adaptive Revision has five translated topics.
+- Daily Discovery: English **95/95**, Chinese **93/93**, Malay **93/93**.
+- Private Quiz translation overlays: **117 English, 120 Chinese and 108 Malay** source questions. A read-only Production source-revision audit confirmed all 345 overlay IDs/revisions map to approved canonical question rows and meet the existing per-difficulty minimums.
+- Private EducationTile translation overlays: **120 per course**, with **30 per Q/T/L/B question type per course**.
+- UI localization: **527** unique dynamic English-copy catalogue entries, with regression checks for registered messages, keyed HTML/JavaScript attributes and standalone information pages.
+- Flashcards support Japanese Dictionary-derived cards and Japanese-translated custom-card/session snapshots.
+
+The exact-head language regression passed **368/368 tests** on that application commit (GitHub Actions run `49705809859`). The overlay validator reported **19 migration files / 705 rows**, with no validation errors. These are feature-branch preparation results only: the migrations remain unapplied, Japanese remains inactive/hidden, and no Staging or Production content has been changed. AI-assisted translation and automated QA do not constitute human linguistic certification; human review remains post-release follow-up.
+
+
 ## Record requirements
 
 The deterministic validator is `scripts/japanese/validate-japanese-content.mjs`. A future JSON content file should contain an `entries` array. Each entry requires:
