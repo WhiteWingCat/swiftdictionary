@@ -1,0 +1,2 @@
+alter publication supabase_realtime drop table public.favorite_collections;
+alter publication supabase_realtime drop table public.favorite_collection_items;
