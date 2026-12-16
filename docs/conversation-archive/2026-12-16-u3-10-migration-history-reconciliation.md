@@ -53,7 +53,7 @@ Read-only `list_migrations` verification after repair:
 - Staging U3.6 = `20261212034002 / u36_stage_english_catalog` and `20261212034318 / u36_multilingual_discovery_rotation`.
 - Both: U3.7 Daily Learning migrations use `20261212100000` and `20261212110000`.
 - No old U3.6 generated versions remain.
-- Production still has 10 repeated migration names, each with one exact-source canonical record and one preserved identical repeat. Staging has 2 repeated-name groups retained due source drift or staging-only provenance.
+- Production has 9 repeated U3.0 migration-name groups, each with two exact-source identical rows; Staging has 2 repeated-name groups retained due source drift or staging-only provenance. The Production U3.3.2 acknowledgement-regex row differs byte-for-byte from the current repository SQL although its constraint expression appears equivalent.
 - Five Staging U3.0 records were restored to their original versions because their recorded statement hashes did not match the current repository SQL; do not attempt a CLI push to Staging until the historical source variants are resolved or a safe environment-specific migration workflow is established. The 49/51 one-to-one name-matched version alignments have not all been individually compared against full recorded SQL statement hashes. Only the Production repeated U3.0 groups and the specific Staging source-drift exceptions received statement-hash comparison. A future CLI dry-run and complete source-provenance review remain mandatory before any deployment. Some historical remote entries have no current repository source file; some local files are not applied in one or both environments. Staging-only/test migrations are not production migrations. These cases remain pending provenance review.
 
 ## Remaining limitation and next deployment gate
@@ -66,3 +66,12 @@ No authenticated Supabase CLI session was available to run `supabase db push --d
 5. Proceed only if the dry-run contains exclusively intended new migrations.
 
 No production/staging deployment was triggered as part of this repair.
+
+
+## Exact historical SQL snapshots added
+
+- Archived exact SQL from the remote migration ledgers under `docs/engineering/migration-history-snapshots/` on the MDR branch. Snapshot files end in `.sql.snapshot` and must never be treated as executable migrations.
+- Captured the five Staging U3.0 source variants (quiz content release, daily discovery catalogue sync, flashcards runtime, flashcard review persistence repair, flashcard snapshot evaluation hardening), both U3.3 staging-games completion-exemption variants, both Staging U3.3.2 regex-fix records, and the Production U3.3.2 regex-fix record.
+- The Staging quiz-content variant explicitly describes draft-only/staging-only content. The Staging Daily Discovery variant has a different index/update strategy. The two Staging flashcard review migrations contain earlier SQL logic. These are not safe to reconcile by version-only metadata changes.
+- Production has nine repeated U3.0 migration-name groups, not ten; all nine groups' two rows have identical hashes matching current source. The separate Production U3.3.2 regex-fix source differs from current source only in its formatting/comments and is retained as an exact snapshot.
+- Exact MD5 values, source lengths and the no-execution warning are in `docs/engineering/migration-history-snapshots/README.md`.
