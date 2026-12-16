@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
 
 const baseUrl = process.env.PWA_BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless:true });
@@ -39,6 +40,22 @@ try {
 
   const offlinePageErrorStart = pageErrors.length;
   await cdp.send("Network.clearBrowserCache");
+  const serverPidFile = process.env.PWA_SERVER_PID_FILE;
+  assert.ok(serverPidFile, "the isolated Pages server PID file must be provided");
+  const serverPid = Number(readFileSync(serverPidFile, "utf8").trim());
+  assert.ok(Number.isInteger(serverPid) && serverPid > 0, "the isolated Pages server PID must be valid");
+  process.kill(serverPid, "SIGTERM");
+  let serverStopped = false;
+  for (let attempt = 0; attempt < 15; attempt += 1) {
+    try {
+      await fetch(baseUrl);
+      await new Promise(resolve => setTimeout(resolve, 100));
+    } catch {
+      serverStopped = true;
+      break;
+    }
+  }
+  assert.equal(serverStopped, true, "the local Pages server must be stopped before testing offline navigation");
   await context.setOffline(true);
   await page.reload({ waitUntil:"domcontentloaded", timeout:30000 });
   try {
