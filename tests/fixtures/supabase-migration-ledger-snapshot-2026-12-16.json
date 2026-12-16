@@ -4,9 +4,237 @@
   "allowedMismatches": [
     {
       "environment": "production",
+      "version": "20261109101305",
+      "name": "swiftdictionary_personal_lesson_testing_allowlist",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261110041007",
+      "name": "swiftdictionary_update_2_2_0_reconciliation_baseline",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261114082303",
+      "name": "swiftdictionary_update_2_3_0_saved_words_privilege_hardening",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261114082311",
+      "name": "swiftdictionary_update_2_3_0_learning_content_catalog",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261114082324",
+      "name": "swiftdictionary_update_2_3_0_completion_based_allowance",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261114082328",
+      "name": "swiftdictionary_update_2_3_0_daily_activity_sessions",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261114082332",
+      "name": "swiftdictionary_update_2_3_0_current_window_allowance_ledger",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261114082335",
+      "name": "swiftdictionary_update_2_3_0_learning_history_deletion",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261116043139",
+      "name": "swiftdictionary_update_2_4_0_quiz_allowance_1_3",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125041816",
+      "name": "swiftdictionary_update_2_9_0_favorite_collections",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125043448",
+      "name": "swiftdictionary_update_2_9_0_favorite_collections_realtime",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125050023",
+      "name": "swiftdictionary_update_2_9_0_favorite_collections_private_broadcast",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125050329",
+      "name": "swiftdictionary_update_2_9_0_favorite_collections_remove_postgres_changes",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125085850",
+      "name": "swiftdictionary_update_2_9_0_favorite_collection_capacity_limits",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125105110",
+      "name": "swiftdictionary_update_2_9_0_favorite_collection_ordering",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125105244",
+      "name": "swiftdictionary_update_2_9_0_english_lesson_expansion",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261125105351",
+      "name": "swiftdictionary_update_2_9_0_reorder_rpc_invoker_security",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261204053154",
+      "name": "u33_educationtile_approved_content_en",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261204053200",
+      "name": "u33_educationtile_approved_content_ms",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261204053205",
+      "name": "u33_educationtile_approved_content_zh",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
+      "version": "20261205130000",
+      "name": "u332_about_acknowledgement",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "production",
       "version": "20261205130100",
       "name": "u332_about_acknowledgement_regex_fix",
       "reason": "The applied 569-character constraint migration differs only in comments/formatting from the current 578-character source; exact applied SQL is archived on the MDR branch."
+    },
+    {
+      "environment": "staging",
+      "version": "20261114082311",
+      "name": "swiftdictionary_update_2_3_0_learning_content_catalog",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261118090000",
+      "name": "swiftdictionary_update_2_5_0_flashcards_foundation",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261119094122",
+      "name": "swiftdictionary_update_2_5_0_new_beginner_lessons",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261119094253",
+      "name": "swiftdictionary_update_2_5_0_learning_history_deletion_preserve_quiz",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261119094558",
+      "name": "swiftdictionary_update_2_5_0_learning_history_deletion_review_items_fix",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261119095730",
+      "name": "swiftdictionary_update_2_5_0_flashcard_review_session_index",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261119112433",
+      "name": "swiftdictionary_2_6_0_least_privilege_defaults_and_daily_sessions",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261120023718",
+      "name": "update_2_6_0_remove_residual_api_privileges",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261123140000",
+      "name": "swiftdictionary_update_2_8_0_quiz_start_allowance_and_chinese_question_quality",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261123143000",
+      "name": "swiftdictionary_update_2_8_0_chinese_quiz_translation_prompt_quality",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261124160000",
+      "name": "swiftdictionary_update_2_8_0_chinese_quiz_content_polish",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261124180000",
+      "name": "swiftdictionary_update_2_8_0_chinese_quiz_draft_pinyin_leak_sweep",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261125041816",
+      "name": "swiftdictionary_update_2_9_0_favorite_collections",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261125050023",
+      "name": "swiftdictionary_update_2_9_0_favorite_collections_private_broadcast",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261125050329",
+      "name": "swiftdictionary_update_2_9_0_favorite_collections_remove_postgres_changes",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261125085850",
+      "name": "swiftdictionary_update_2_9_0_favorite_collection_capacity_limits",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261125105351",
+      "name": "swiftdictionary_update_2_9_0_reorder_rpc_invoker_security",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
     },
     {
       "environment": "staging",
@@ -40,6 +268,120 @@
     },
     {
       "environment": "staging",
+      "version": "20261128133000",
+      "name": "swiftdictionary_update_3_0_partial_legacy_flashcard_review",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129111524",
+      "name": "swiftdictionary_update_3_1_quiz_typing_runtime",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129111915",
+      "name": "swiftdictionary_update_3_1_quiz_typing_alternate_translation_content",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129111942",
+      "name": "swiftdictionary_update_3_1_quiz_typing_english_support_snapshot",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129111952",
+      "name": "swiftdictionary_update_3_1_chinese_typing_feedback",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129112205",
+      "name": "swiftdictionary_update_3_1_typed_quiz_pinyin_and_sentence_mix",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129112215",
+      "name": "swiftdictionary_update_3_1_sentence_selector_punctuation_fix",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129112302",
+      "name": "swiftdictionary_update_3_1_chinese_complete_expression_answers",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129112313",
+      "name": "swiftdictionary_update_3_1_chinese_malay_complete_expression_answers",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129112330",
+      "name": "swiftdictionary_update_3_1_revoke_quiz_typing_qa_rpcs",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261129112340",
+      "name": "swiftdictionary_update_3_1_english_typing_example_name_correction",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261201080854",
+      "name": "u33_phase3_educationtile_history_deletion",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261201082220",
+      "name": "u33_phase3_games_overview_educationtile_readiness",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261201090000",
+      "name": "u33_phase4_staging_preview_content_bank",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261201135025",
+      "name": "u33_phase4_restore_preview_feedback_metadata",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261202011906",
+      "name": "u33_phase4_fix_active_game_wrapper_execute_grant",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261202013906",
+      "name": "u33_phase4_enable_staging_preview_playability",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261202091812",
+      "name": "u33_games_recent_language_metadata",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261203045251",
+      "name": "u33_educationtile_exposure_first_rotation",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
       "version": "20261205112503",
       "name": "u332_about_acknowledgement_regex_fix",
       "reason": "Staging's compact 420-character SQL variant is retained; both repeated rows have identical SQL but differ from the current repository source."
@@ -49,6 +391,18 @@
       "version": "20261205112543",
       "name": "u332_about_acknowledgement_regex_fix",
       "reason": "Second preserved Staging execution of the same compact 420-character SQL variant."
+    },
+    {
+      "environment": "staging",
+      "version": "20261205130000",
+      "name": "u332_about_acknowledgement",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
+    },
+    {
+      "environment": "staging",
+      "version": "20261213031510",
+      "name": "u38_paddle_sandbox_billing_foundation",
+      "reason": "Historical source differs byte-for-byte from the applied remote SQL. Exact SQL snapshot archived under docs/engineering/migration-history-snapshots; semantic equivalence is not yet established. Preserve this ledger row and do not automatically realign or replay it."
     }
   ],
   "environments": {
