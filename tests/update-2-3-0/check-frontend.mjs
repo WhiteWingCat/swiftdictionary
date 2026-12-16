@@ -121,6 +121,7 @@ const makeRevisionContent = vm.runInNewContext(
    const dailyRevisionMaterials = ${JSON.stringify(activityMaterials.dailyRevisionMaterials)};
    const isMalayLearningCourse = () => false;
 const isChineseLearningCourse = () => false;
+const translationLanguage = "en";
    ${dailyScript.slice(makeRevisionStart,makeRevisionEnd)}
    makeRevisionContent;`
 );
