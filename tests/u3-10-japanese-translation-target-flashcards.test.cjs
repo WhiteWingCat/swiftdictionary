@@ -14,7 +14,7 @@ test("Japanese registry row remains inactive as a course but is available as a t
 test("Flashcard cards and game sessions accept Japanese as an inactive-course translation preference",()=>{
   assert.match(migration,/flashcard_cards_translation_language_code_check[\s\S]*?translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
   assert.match(migration,/flashcard_sessions_translation_language_code_check[\s\S]*?translation_language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/i);
-  assert.match(migration,/l\.code=v_translation and l\.is_active/i);
+  assert.equal((migration.match(/l\.code=v_translation and \(l\.is_active or l\.code='ja'\)/g)||[]).length,2);
   assert.match(migration,/v_learning not in \('en','zh','ms'\)/i);
   assert.match(migration,/v_translation not in \('en','zh','ms','ja'\)/i);
 });
