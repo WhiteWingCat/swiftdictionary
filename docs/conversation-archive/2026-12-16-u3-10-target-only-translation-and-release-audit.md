@@ -40,10 +40,10 @@ The audit compared every source question ID/revision and option ID referenced by
 
 | Source bank | Production | Staging | Option/source parity |
 |---|---:|---:|---|
-| Quiz translation overlays (345) | 345/345 approved | 330 approved, 12 retired, 3 missing | All found source option IDs match; three missing rows have no matching revision |
+| Quiz translation overlays (345) | 345/345 approved | 330 approved, 9 retired, 3 missing | All found source option IDs match; three missing rows have no matching revision |
 | EducationTile translation overlays (360) | 360/360 approved | 360 preview with review status pending | All 360 option-ID sets match |
 
-The Staging source differences are pre-existing. They were not modified. The EducationTile overlay validation trigger currently requires approved source content, and the Quiz trigger requires the exact approved source revision; therefore the content-batch migrations are not yet safe to apply to Staging. Do not loosen these checks or promote/replace Staging source content without an explicit owner decision. A Staging source-content reconciliation or a separately approved preview policy is still required.
+The nine retired and three missing Quiz revisions are all from the Chinese→English source bank. Production has the exact target revisions approved. Staging's nine retired revisions are: `zh-en-a-complex-sentences-05@2`, `zh-en-a-connectors-04@2`, `zh-en-b-common-actions-01@2`, `zh-en-b-common-actions-02@2`, `zh-en-b-common-actions-03@2`, `zh-en-extra-03@2`, `zh-en-i-comparisons-01@2`, `zh-en-i-comparisons-03@2`, and `zh-en-i-comparisons-06@2`. The three missing Staging revisions are `zh-en-a-complex-sentences-03@3`, `zh-en-a-connectors-07@3`, and `zh-en-b-common-actions-06@3`. The Staging source differences are pre-existing. They were not modified. The EducationTile overlay validation trigger currently requires approved source content, and the Quiz trigger requires the exact approved source revision; therefore the content-batch migrations are not yet safe to apply to Staging. Do not loosen these checks or promote/replace Staging source content without an explicit owner decision. A Staging source-content reconciliation or a separately approved preview policy is still required.
 
 ## Dictionary translation coverage
 
