@@ -1,8 +1,10 @@
 'use strict';
 
-const CACHE_NAME = 'swiftdictionary-pwa-shell-v4';
+const CACHE_NAME = 'swiftdictionary-pwa-shell-v5';
 const PRECACHE_URLS = [
   '/offline.html',
+  '/js/core/standalone-language-preference.js?v=3.10.0-ja1',
+  '/js/core/ui-localization.js?v=3.10.0-ja3',
   '/manifest.webmanifest',
   '/pwa.css?v=3.9.0-p1',
   '/pwa.js?v=3.9.0-p3',
