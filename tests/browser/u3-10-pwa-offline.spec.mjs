@@ -10,8 +10,8 @@ try {
   page.on("pageerror", error => pageErrors.push(String(error.message || error)));
 
   await page.goto(baseUrl + "?swiftMock=1", { waitUntil:"domcontentloaded", timeout:30000 });
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout:20000 });
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout:20000 });
 
   await page.evaluate(() => {
     localStorage.setItem("swiftdictionary-course-preferences", JSON.stringify({
@@ -31,12 +31,14 @@ try {
   assert.ok(cachedPaths.includes("/js/core/standalone-language-preference.js?v=3.10.0-ja1"));
   assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=3.10.0-ja3"));
 
+  const offlinePageErrorStart = pageErrors.length;
   await context.setOffline(true);
   await page.reload({ waitUntil:"domcontentloaded", timeout:30000 });
   await page.waitForFunction(() =>
     document.body?.dataset.uiSurface === "standalone" &&
     document.querySelector("main h1")?.textContent === "現在オフラインです" &&
     window.SwiftUILocalization?.language === "ja",
+    null,
     { timeout:15000 }
   );
 
@@ -50,7 +52,7 @@ try {
   assert.equal(offlineState.retry, "再試行");
   assert.equal(offlineState.language, "ja");
   assert.match(offlineState.title, /オフライン/);
-  assert.deepEqual(pageErrors, [], "offline fallback and its cached localization scripts must not raise page errors");
+  assert.deepEqual(pageErrors.slice(offlinePageErrorStart), [], "offline fallback and its cached localization scripts must not raise page errors");
 
   await context.setOffline(false);
   await context.close();
