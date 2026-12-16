@@ -49,10 +49,10 @@ The nine retired and three missing Quiz revisions are all from the Chinese→Eng
 
 The runtime audit reports partial coverage of the existing dictionaries:
 - English: 810 translated entries out of 2,414; 1,604 missing.
-- Chinese: 206 out of 1,680; 1,474 missing.
+- Chinese: 236 out of 1,710; 1,474 missing.
 - Malay: 650 out of 3,848; 3,198 missing.
 
-The Japanese translation selector is now functional, but the Dictionary overlay corpus is not exhaustive. This limitation must remain visible in release review; do not claim full dictionary coverage. Lessons, Daily Learning, Quiz, Flashcards and EducationTile have separate translation assets/runtime paths and must be validated independently.
+The Japanese translation selector is now functional, but the Dictionary overlay corpus is not exhaustive. The full-runtime audit loads the 17 English U3.6 expansion batches, Chinese U3.5 tranches and Malay U3.7 word families in addition to each base Dictionary. It reports English 810/2,414, Chinese 236/1,710 and Malay 650/3,848 translated entries (1,604, 1,474 and 3,198 missing respectively). The earlier 206/1,680 Chinese figure counted an incomplete asset set and is superseded. The missing-entry and source-record scripts now use the same cumulative runtime asset set; a regression test checks their totals against the full audit. This limitation must remain visible in release review; do not claim full dictionary coverage. Lessons, Daily Learning, Quiz, Flashcards and EducationTile have separate translation assets/runtime paths and must be validated independently.
 
 ## Database and release boundaries
 
@@ -75,3 +75,18 @@ The Japanese translation selector is now functional, but the Dictionary overlay 
 ## Expanded historical migration source audit
 
 The 2026-12-16 read-only audit compared current repository SQL with all exact one-to-one local-name matches in the remote migration ledgers. Production had 22 byte-for-byte source mismatches among 123 hash-available rows; Staging had 45 among 112. Three Production and four Staging rows had no stored SQL statements; 21 Production and 41 Staging remote records had no unique current local source file. Exact SQL for all 67 mismatches has been archived on the MDR branch. The previous 49/51 ledger version alignments were name-based, not SQL-identity proofs; some aligned rows are among these 67. See `migration-history-snapshots/README.md` and `2026-12-16-u3-10-migration-history-reconciliation.md`. Do not run a broad CLI push based on version alignment alone.
+
+## Controlled U3.10 migration application plan
+
+A version-prefix comparison against the latest U3.10 feature branch found 164 local migration files and 147 Production / 157 Staging ledger rows. Local migration versions absent from the corresponding remote ledger are:
+- Production: 38 versions (26 U3.10 migrations plus 12 older migrations).
+- Staging: 40 versions (26 U3.10 migrations plus 14 older migrations).
+
+The older missing versions include U3.3 preview/staging-specific migrations in the Production local directory, plus older migrations whose execution history was generated under different timestamps. A broad `supabase db push` could therefore attempt historical migrations unrelated to U3.10, including staging-preview content. Do not run it against either environment.
+
+When the owner explicitly approves database execution, use a targeted, ordered application of only the 26 U3.10 migrations (7 structural migrations followed by 19 content batches), first Staging and then Production. Capture the actual ledger version and statement hash returned for each application. Only reconcile a generated ledger version to the repository filename version after exact SQL identity and an unoccupied target version are confirmed. Then verify the target-specific source gates and overlay counts:
+- Production: 345 approved Quiz overlays and 360 approved EducationTile overlays.
+- Staging: 333 approved Quiz overlays (nine retired and three missing source revisions skipped) and 360 preview/pending EducationTile overlays, accepted only under the Staging status constraint.
+No source question, answer key, approval state, or underlying course content should be promoted or rewritten by U3.10.
+
+The Supabase management API can apply individual migrations but does not provide a non-mutating dry-run. No remote U3.10 migration has been executed. Explicit owner approval remains required before the first application.
