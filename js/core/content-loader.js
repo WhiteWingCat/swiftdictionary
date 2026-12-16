@@ -137,7 +137,7 @@
     for (const src of sources || []) await loadScript(src);
   }
 
-  const MAX_CONCURRENT_ASSET_LOADS = 2;
+  const MAX_CONCURRENT_ASSET_LOADS = 3;
 
   async function loadConcurrent(sources) {
     // Fetch independent assets in bounded batches. Every batch is appended in
