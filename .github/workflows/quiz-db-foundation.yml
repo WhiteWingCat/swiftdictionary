@@ -133,7 +133,7 @@ jobs:
           # Create the private lesson-exemption helper before the 2.3.x
           # allowance migrations; those later migrations install the current
           # completion-ledger trigger implementation.
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/202611090001_swiftdictionary_personal_lesson_testing_allowlist.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261109101305_swiftdictionary_personal_lesson_testing_allowlist.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261114082303_swiftdictionary_update_2_3_0_saved_words_privilege_hardening.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261114082311_swiftdictionary_update_2_3_0_learning_content_catalog.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261114082324_swiftdictionary_update_2_3_0_completion_based_allowance.sql"
