@@ -137,7 +137,8 @@
   },
   "translationTargets": [
     "en",
-    "zh"
+    "zh",
+    "ja"
   ],
   "contentPolicy": [
     "Record authorship/source and licence for every imported or adapted content set.",
@@ -164,5 +165,12 @@
     "The Production Malay Quiz bank contains 240 approved questions: 120 with English support and 120 with Simplified Chinese support.",
     "AI-assisted Malay content remains eligible for gradual independent human editorial review after release; this is not a development, merge or deployment gate.",
     "Record authorship, source and licence for any future imported or adapted content; no third-party dictionary text should be copied without rights verification."
+  ],
+  "translationPairs": [
+    {
+      "sourceLanguageCode": "ms",
+      "targetLanguageCode": "ja",
+      "status": "available-for-existing-course"
+    }
   ]
 }
