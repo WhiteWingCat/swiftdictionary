@@ -58,7 +58,7 @@ begin
   if p_translation_language is not null and p_translation_language not in ('en','zh','ja') then
     raise exception 'Invalid Quiz translation language' using errcode='22023';
   end if;
-  if p_translation_language='ja' and not exists(select 1 from public.languages l where l.code='ja' and l.is_active) then
+  if p_translation_language='ja' and not exists(select 1 from public.languages l where l.code='ja') then
     raise exception 'Japanese Quiz translations are not enabled' using errcode='22023';
   end if;
 
@@ -495,7 +495,7 @@ begin
   if p_translation_language is not null and p_translation_language not in ('en','ms','zh','ja') then
     raise exception 'Invalid Quiz translation language' using errcode='22023';
   end if;
-  if p_translation_language='ja' and not exists(select 1 from public.languages l where l.code='ja' and l.is_active) then
+  if p_translation_language='ja' and not exists(select 1 from public.languages l where l.code='ja') then
     raise exception 'Japanese Quiz translations are not enabled' using errcode='22023';
   end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_user::text,0));
@@ -838,7 +838,7 @@ begin
     raise exception 'Unsupported Malay Quiz translation language'
       using errcode='22023';
   end if;
-  if v_requested_translation='ja' and not exists(select 1 from public.languages l where l.code='ja' and l.is_active) then
+  if v_requested_translation='ja' and not exists(select 1 from public.languages l where l.code='ja') then
     raise exception 'Japanese Quiz translations are not enabled' using errcode='22023';
   end if;
   v_bank_translation := case when v_requested_translation in ('ms','ja')
@@ -1450,7 +1450,7 @@ begin
   if v_user is null then raise exception 'Authentication required' using errcode='42501'; end if;
   select p.learning_language,p.translation_language into v_learning,v_translation
     from public.user_preferences p where p.user_id=v_user;
-  if v_translation='ja' and not exists(select 1 from public.languages l where l.code='ja' and l.is_active) then
+  if v_translation='ja' and not exists(select 1 from public.languages l where l.code='ja') then
     raise exception 'Japanese Quiz translations are not enabled' using errcode='22023';
   end if;
   v_bank_translation:=case when v_translation='ja' then 'en' else v_translation end;
@@ -1630,7 +1630,7 @@ begin
   -- Malay as its own display language means no secondary translation is shown.
   -- The private bank uses an English support snapshot in that case; the client
   -- still renders Malay-only text while the selected translation is "ms".
-  if v_requested_translation='ja' and not exists(select 1 from public.languages l where l.code='ja' and l.is_active) then
+  if v_requested_translation='ja' and not exists(select 1 from public.languages l where l.code='ja') then
     raise exception 'Japanese Quiz translations are not enabled' using errcode='22023';
   end if;
   v_bank_translation := case when v_requested_translation in ('ms','ja')
