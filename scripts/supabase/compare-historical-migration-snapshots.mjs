@@ -113,7 +113,9 @@ for (const exception of manifest.allowedMismatches) {
     classification: same ? "token-identical (comments/whitespace only)" : "token-different (SQL token sequence changed)",
     historicalTokenCount: historicalTokens.length,
     currentTokenCount: currentTokens.length,
-    firstDifferenceToken: same ? null : firstDifference
+    firstDifferenceToken: same ? null : firstDifference,
+    historicalContext: same ? [] : historicalTokens.slice(Math.max(0, firstDifference - 6), firstDifference + 12),
+    currentContext: same ? [] : currentTokens.slice(Math.max(0, firstDifference - 6), firstDifference + 12)
   });
 }
 
