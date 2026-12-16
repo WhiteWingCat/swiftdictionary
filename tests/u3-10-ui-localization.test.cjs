@@ -68,6 +68,36 @@ test("Japanese UI localization handles newly rendered keyed elements",()=>{
   assert.equal(button.textContent,"サインイン");
 });
 
+test("Japanese localization preserves app-owned dynamic headings and translates their current values",()=>{
+  const env=loadLocalization();
+  const title=new env.Element("[data-i18n]","Welcome");
+  title.dataset.i18n="intro.welcome";
+  env.nodes.push(title);
+  env.window.SwiftUILocalization.apply();
+  assert.equal(title.textContent,"ようこそ");
+
+  title.textContent="Welcome to Lessons";
+  env.mutate([{addedNodes:[title]}]);
+  assert.equal(title.textContent,"レッスンへようこそ");
+  env.window.SWIFT_ACTIVE_TRANSLATION="en";
+  env.listeners["swiftdictionary:translation-changed"]();
+  assert.equal(title.textContent,"Welcome to Lessons");
+
+  title.textContent="Welcome to Quiz";
+  env.mutate([{addedNodes:[title]}]);
+  assert.equal(title.textContent,"Welcome to Quiz");
+  env.window.SWIFT_ACTIVE_TRANSLATION="ja";
+  env.listeners["swiftdictionary:translation-changed"]();
+  assert.equal(title.textContent,"クイズへようこそ");
+});
+
+test("Japanese localization safely ignores detached mutation nodes",()=>{
+  const env=loadLocalization();
+  const detachedText={nodeType:3,nodeValue:"removed text",parentElement:null};
+  assert.doesNotThrow(()=>env.mutate([{addedNodes:[detachedText]}]));
+  assert.doesNotThrow(()=>env.window.SwiftUILocalization.apply(null));
+});
+
 test("Japanese UI localization preserves fallback copy for unknown keys",()=>{
   const env=loadLocalization();
   assert.equal(env.window.SwiftUILocalization.t("not.in.catalogue","Fallback copy"),"Fallback copy");
