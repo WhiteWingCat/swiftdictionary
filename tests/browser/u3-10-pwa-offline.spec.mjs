@@ -21,7 +21,7 @@ try {
   });
 
   const cachedPaths = await page.evaluate(async () => {
-    const cache = await caches.open("swiftdictionary-pwa-shell-v6");
+    const cache = await caches.open("swiftdictionary-pwa-shell-v8");
     return (await cache.keys()).map(request => {
       const url = new URL(request.url);
       return url.pathname + url.search;
@@ -29,6 +29,7 @@ try {
   });
   assert.ok(cachedPaths.includes("/offline.html"), "offline fallback page is precached");
   assert.ok(cachedPaths.includes("/js/core/standalone-language-preference.js?v=3.10.0-ja1"));
+  assert.ok(cachedPaths.includes("/js/core/ui-localization-loader.js?v=3.10.0-ja1"));
   assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=3.10.0-ja4"));
 
   const offlinePageErrorStart = pageErrors.length;
