@@ -762,3 +762,14 @@ No schema or data writes were made. The additive migration sequence must install
 ### Final exact-PR-head verification — 2026-12-16
 
 - Documentation-only PR head `710595902d215014d28bfef139b492caa96cd71e` reran the targeted checks: U3.10 language foundation **49716152717** passed **373/373**, and PWA contract **49716152523** passed with the Japanese offline heading, retry label, `lang=ja` and localized title verified. Application code was unchanged after feature head `759f308c1bf093b72eb2bcbd11378a84317813ae`.
+
+
+## Fifty-seventh implementation checkpoint — U3.5 migration filename collision corrected (2026-12-16)
+
+- A complete feature-branch migration tree inspection corrected the earlier description: the actual duplicate was limited to two files at `20261209150000` (Chinese Quiz selected-translation RPC and Chinese Lessons batch 01). Chinese Lessons batch 02 was already uniquely versioned `20261209153000`.
+- Atomically renamed only the Quiz migration to `20261209154000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql`. Lessons batch 01 remains `20261209150000`; batch 02 remains `20261209153000`. No SQL text changed: the renamed Quiz file retained the same Git blob SHA (`bb278dd047410301d3eb08b25cc9374be0531553`).
+- Recursive scan of all 164 SQL migration filenames found no duplicate 14-digit versions. The old path is absent, the new path is present, and exact-head language foundation push workflow [49718943497](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49718943497) passed.
+- Canonical mapping: Lessons batch 01 `20261209150000`; Lessons batch 02 `20261209153000`; Quiz selected-translation `20261209154000`.
+- Read-only recheck: Production ledger still has historical versions `20261210093259`, `20261210093424`, `20261210093428`; Staging has `20261209105043`, `20261209105045`, `20261209105034`. Both environments show 72 Chinese permanent Lesson catalogue rows and the same row checksum `ea32f2fd08b947ae5b88628f1157fa00`; the selected Quiz function set checksum is `723f7b83c4007759e9d9756d80b36278` in both, with matching authenticated-only ACLs.
+- No remote migration-history repair or database write was performed. Proposed next step remains a separately approved ledger-only repair: mark each environment's three historical versions reverted and the three canonical versions applied; verify migration lists and `db push --dry-run` per environment. Check the installed/pinned CLI syntax first. No real `db push`, U3.10 application, preview, merge or deployment is authorized by this work.
+- PR #58 remains draft and Japanese remains inactive/hidden.
