@@ -31,7 +31,7 @@ Consolidated into the existing branch `u3.10-japanese-preparation-performance` (
 2. Renamed `202611090001_swiftdictionary_personal_lesson_testing_allowlist.sql` to `20261109101305_swiftdictionary_personal_lesson_testing_allowlist.sql`. SQL body unchanged; version now follows the required 14-digit format.
 3. Added `scripts/supabase/validate-migration-filenames.mjs`, which checks the 14-digit format and duplicate prefixes.
 4. Added `.github/workflows/supabase-migration-filename-validation.yml` to run the validator on migration changes.
-5. The validator passed on branch commit `396a30702a40fa4106b98ea7ebf00c9d50d4ce42`: 138 migration files, all valid 14-digit versions, zero duplicate prefixes.
+5. The validator passed on the existing U3.10 feature branch with all 164 migration files valid and zero duplicate prefixes (run 49728315953, head `5be5af4738b020544a04ec564230d5f3585c6a4e`). The U3.10 language foundation regression passed (run 49728315899). The corrected Quiz database foundation and local Supabase Auth/RPC integration suite passed (run 49728316139). Daily Learning language-pool, U3.5 Chinese Dictionary, U3.6 English Dictionary/Quiz, U3.7 Malay, U3.8 Premium, U3.9 PWA, ACL and Cloudflare routing checks also passed on this head. One U3.6 English Games Flashcards browser regression was still running at archive update time.
 6. Draft PR #58: https://github.com/WhiteWingCat/swiftdictionary/pull/58. A temporary standalone PR #59 was closed as superseded after all changes were ported into the existing U3.10 branch. No merge/deployment.
 
 ## Ledger repairs
