@@ -20,7 +20,7 @@ LESSONS_STYLE='lessons-ui.css?v=3.4.0-p26'
 LESSONS_STYLE_BUILD='lessons-ui.css?v=3.4.0-p27'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p88"></script>'
 CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=3.7.0-p1"></script>'
-RELEASE_NOTES_SCRIPT='release-notes.js?v=3.9.0-r1'
+RELEASE_NOTES_SCRIPT='release-notes.js?v=3.10.0-r1'
 DAILY_LEARNING_SCRIPT='daily-learning.js?v=3.6.0-p21'
 failed=0
 check_file() {
@@ -182,7 +182,7 @@ test -f premium-plan-account.js
 test -f release-notes.js
 test -f data/premium-plan-config.json
 test -f data/release-notes.json
-grep -q '3.9.0' data/release-notes.json
+grep -q '3.10.0' data/release-notes.json
 if grep -Eqi '3\\.8\\.0|Premium|Paddle' data/release-notes.json; then
   echo "ERROR: public What's New manifest exposes unreleased Premium implementation details" >&2
   exit 1
@@ -209,7 +209,7 @@ test -f data/premium-plan-config.json
 test -f data/release-notes.json
 grep -q 'premium-plan-account.js' premium-plan.html
 grep -q 'data/premium-plan-config.json' premium-plan-account.js
-grep -q '3.9.0' data/release-notes.json
+grep -q '3.10.0' data/release-notes.json
 grep -q "$RELEASE_NOTES_SCRIPT" index.html
 test -f lessons.js
 test -f lesson-typing-practice.js
