@@ -30,5 +30,5 @@ test("the main app accepts Japanese only through the translation-target capabili
 
 test("Japanese remains rejected by the learning-course loader contract",()=>{
   assert.match(registrySource,/if \(language\.status !== "active"\) throw new RangeError/);
-  assert.match(registrySource,/code:"ja"[\\s\\S]*?status:"inactive"/);
+  assert.match(registrySource,/code:"ja"[\s\S]*?status:"inactive"/);
 });
