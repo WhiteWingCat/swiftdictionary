@@ -34,7 +34,7 @@ begin
  v_learning:=coalesce(v_learning,'en');
  v_translation:=coalesce(v_translation,'zh');
  v_bank_translation:=case when v_translation='ja' and exists(
-  select 1 from public.languages l where l.code='ja' and l.is_active
+  select 1 from public.languages l where l.code='ja'
  ) then v_learning when v_translation='ja' then null else v_translation end;
 
  select pg_catalog.max(content_version) into v_version
