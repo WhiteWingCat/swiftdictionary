@@ -1,11 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
+import fs from "node:fs";
+import os from "node:os";
 import { fileURLToPath } from "node:url";
 import {
   discoverOverlayMigrationFiles,
+  discoverU310MigrationFiles,
   parseOverlayRow,
-  validateOverlayMigrationFiles
+  validateOverlayMigrationFiles,
+  validateUniqueMigrationVersions
 } from "../scripts/japanese/validate-overlay-migrations.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,7 +31,21 @@ test("EducationTile overlay parser handles a nullable hint and JSON options",()=
   assert.deepEqual(row.options.map(option=>option.id),["a","b","c","d"]);
 });
 
-test("All Japanese Quiz and EducationTile SQL overlays pass content and provenance validation",()=>{
+
+test("U3.10 migration filenames have unique 14-digit Supabase ledger versions",()=>{
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(),"u310-migration-version-"));
+  try {
+    fs.writeFileSync(path.join(directory,"20261215260000_u310_japanese_quiz_batch_04.sql"),"select 1;");
+    fs.writeFileSync(path.join(directory,"20261215260000_u310_japanese_educationtile_batch_07.sql"),"select 1;");
+    const result = validateUniqueMigrationVersions(discoverU310MigrationFiles(directory));
+    assert.equal(result.valid,false);
+    assert.match(result.errors[0],/Duplicate Supabase migration version 20261215260000/);
+  } finally {
+    fs.rmSync(directory,{recursive:true,force:true});
+  }
+});
+
+test("All Japanese Quiz and EducationTile SQL overlays pass content, provenance and migration-version validation",()=>{
   const files = discoverOverlayMigrationFiles(path.join(root,"supabase","migrations"));
   const result = validateOverlayMigrationFiles(files);
   assert.equal(result.valid,true,JSON.stringify(result.errors.slice(0,20),null,2));
