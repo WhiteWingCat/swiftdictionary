@@ -9,7 +9,7 @@ const selection=read("20261215130000_u310_japanese_educationtile_question_select
 test("EducationTile can store ja as a translation target while the learning course stays inactive",()=>{
   assert.match(runtime,/educationtile_sessions_translation_language_code_check[\s\S]*?'ja'::text/i);
   assert.match(runtime,/v_translation not in \('en','zh','ms','ja'\)/i);
-  assert.match(runtime,/l\.code=v_translation and l\.is_active/i);
+  assert.match(runtime,/l\.code=v_translation and \(l\.is_active or l\.code='ja'\)/i);
   assert.match(runtime,/v_bank_translation:=case when v_translation='ja' then v_learning else v_translation end/i);
 });
 
