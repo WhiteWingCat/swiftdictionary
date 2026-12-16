@@ -424,6 +424,9 @@ jobs:
             echo "Applying disposable U3.10 schema migration: $migration"
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
           done
+          # Seed synthetic approved source rows for the exact 345 overlay source revisions.
+          # This fixture contains no production prompts, options or answer keys.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/tests/fixtures/u310-japanese-quiz-source-fixture.sql"
           # Apply all Japanese Quiz and EducationTile translation batches in timestamp order.
           # This validates the actual SQL imports, not only their static source fixtures.
           for migration in "$GITHUB_WORKSPACE"/supabase/migrations/20261215*_u310_japanese_*_translation_batch_*.sql; do
