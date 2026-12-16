@@ -113,6 +113,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   let installPromise;
   handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
+  assert.equal(new Set(precached).size, precached.length, 'service worker precache URLs must be unique');
   assert.ok(precached.includes('/offline.html'));
   assert.ok(precached.includes('/js/core/standalone-language-preference.js?v=3.10.0-ja1'));
   assert.ok(precached.includes('/js/core/ui-localization-loader.js?v=3.10.0-ja1'));
