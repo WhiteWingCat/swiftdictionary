@@ -185,6 +185,18 @@ BEGIN
 
   IF EXISTS (
     SELECT 1
+    FROM private.quiz_question_translation_overlays o
+    LEFT JOIN private.quiz_question_bank q
+      ON q.question_id=o.question_id AND q.revision=o.question_revision
+    WHERE o.target_language_code='ja'
+      AND (q.question_id IS NULL OR q.status <> 'approved'
+        OR q.answer_language_code NOT IN ('en','zh','ms'))
+  ) THEN
+    RAISE EXCEPTION 'Japanese Quiz overlays must retain an approved canonical source revision and original answer language';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1
     FROM private.quiz_question_translation_overlays
     WHERE target_language_code='ja'
     GROUP BY question_id,question_revision,target_language_code,translation_revision
