@@ -30,3 +30,24 @@ test("Quiz overlay batches skip exact source revisions that are not approved in 
     assert.match(source,/where exists \([\s\S]*?from private\.quiz_question_bank q[\s\S]*?q\.question_id=batch\.question_id[\s\S]*?q\.revision=batch\.question_revision[\s\S]*?q\.status='approved'/i,name);
   }
 });
+
+test("Disposable Japanese Quiz source fixture pins every approved source to its exact seeded revision",()=>{
+  const fixture=fs.readFileSync(path.resolve(__dirname,"fixtures/u310-japanese-quiz-source-fixture.sql"),"utf8");
+  assert.doesNotMatch(fixture, /\\bundefined\\b/, "SQL fixture must not contain missing JavaScript revision values");
+  const seeded=new Map();
+  for(const line of fixture.split(/\\r?\\n/)){
+    const match=line.match(/^\\s*\\('([^']+)',(\\d+),'(?:en|zh|ms)'/);
+    if(match) seeded.set(match[1],Number(match[2]));
+  }
+  const wanted=[];
+  for(const line of fixture.split(/\\r?\\n/)){
+    const match=line.match(/^\\s*\\('([^']+)',(\\d+)\\),?\\s*$/);
+    if(match) wanted.push({questionId:match[1],revision:Number(match[2])});
+  }
+  assert.equal(seeded.size,345,"fixture must seed the 345 synthetic source revisions");
+  assert.equal(wanted.length,345,"approval fixture must enumerate the same 345 source revisions");
+  assert.equal(new Set(wanted.map(row=>row.questionId)).size,345,"approval source IDs must be unique");
+  for(const row of wanted){
+    assert.equal(seeded.get(row.questionId),row.revision, `wrong seeded revision for ${row.questionId}`);
+  }
+});
