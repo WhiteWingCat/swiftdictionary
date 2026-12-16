@@ -57,6 +57,7 @@ jobs:
         run: |
           node --check pwa.js
           node --check service-worker.js
+          node --check tests/browser/u3-10-pwa-offline.spec.mjs
       - name: Validate Cloudflare Pages build script syntax
         run: bash -n build.sh
       - name: Verify Production build fails closed without Production configuration
