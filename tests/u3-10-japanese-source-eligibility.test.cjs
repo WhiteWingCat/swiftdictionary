@@ -51,3 +51,62 @@ test("Disposable Japanese Quiz source fixture pins every approved source to its 
     assert.equal(seeded.get(row.questionId),row.revision, `wrong seeded revision for ${row.questionId}`);
   }
 });
+
+function splitSqlTuple(line){
+  const start=line.indexOf("("),end=line.lastIndexOf(")");
+  if(start<0||end<start)return null;
+  const source=line.slice(start+1,end);
+  const fields=[];let value="",quoted=false;
+  for(let i=0;i<source.length;i++){
+    const char=source[i];
+    if(char==="'"){
+      value+=char;
+      if(quoted&&source[i+1]==="'"){value+=source[++i];continue;}
+      quoted=!quoted;continue;
+    }
+    if(char===","&&!quoted){fields.push(value.trim());value="";continue;}
+    value+=char;
+  }
+  fields.push(value.trim());
+  return fields;
+}
+function parseJsonbLiteral(value){
+  if(!value||value==="null")return null;
+  const match=value.match(/^'((?:''|[^'])*)'::jsonb$/);
+  assert.ok(match,"expected a JSONB SQL literal");
+  return JSON.parse(match[1].replace(/''/g,"'"));
+}
+
+test("Japanese Quiz option translations preserve exact synthetic source option IDs",()=>{
+  const fixture=fs.readFileSync(path.resolve(__dirname,"fixtures/u310-japanese-quiz-source-fixture.sql"),"utf8");
+  const sources=new Map();let inQuizInsert=false;
+  for(const line of fixture.split(/\r?\n/)){
+    if(/insert into private\.quiz_question_bank/i.test(line)){inQuizInsert=true;continue;}
+    if(inQuizInsert&&/on conflict/i.test(line))break;
+    if(!inQuizInsert||!/^[ ]*\('[^']+'/.test(line))continue;
+    const fields=splitSqlTuple(line);
+    if(!fields||fields.length<11)continue;
+    const id=fields[0].slice(1,-1),revision=Number(fields[1]);
+    const options=parseJsonbLiteral(fields[9]);
+    sources.set(id+"@"+revision,options?.map(option=>option.id).sort()||null);
+  }
+  const files=fs.readdirSync(migrationDir)
+    .filter(name=>/^\d{14}_u310_japanese_quiz_translation_batch_\d+\.sql$/.test(name)).sort();
+  const overlays=new Map();
+  for(const name of files){
+    for(const line of read(name).split(/\r?\n/)){
+      if(!/^[ ]*\('[^']+'/.test(line))continue;
+      const fields=splitSqlTuple(line);
+      if(!fields||fields.length<7)continue;
+      const id=fields[0].slice(1,-1),revision=Number(fields[1]);
+      const options=parseJsonbLiteral(fields[6]);
+      overlays.set(id+"@"+revision,options?.map(option=>option.id).sort()||null);
+    }
+  }
+  assert.equal(sources.size,345);
+  assert.equal(overlays.size,345);
+  for(const [key,optionIds] of overlays){
+    assert.ok(sources.has(key),"source fixture includes "+key);
+    assert.deepEqual(optionIds,sources.get(key),"option IDs remain canonical for "+key);
+  }
+});
