@@ -2,9 +2,28 @@
 -- Japanese remains unavailable as a learning course until the separate U4.0 launch.
 begin;
 
-insert into public.languages(code,name,native_name,is_active)
-values('ja','Japanese','日本語',false)
-on conflict(code) do nothing;
+do $language_catalogue$
+begin
+  if (
+    select pg_catalog.count(*)=2
+    from information_schema.columns
+    where table_schema='public' and table_name='languages'
+      and column_name in ('name','native_name')
+  ) then
+    execute $sql$
+      insert into public.languages(code,name,native_name,is_active)
+      values('ja','Japanese','日本語',false)
+      on conflict(code) do nothing
+    $sql$;
+  else
+    execute $sql$
+      insert into public.languages(code,is_active)
+      values('ja',false)
+      on conflict(code) do nothing
+    $sql$;
+  end if;
+end;
+$language_catalogue$;
 
 alter table public.user_preferences
   drop constraint if exists user_preferences_learning_course_supported_check;
