@@ -41,7 +41,7 @@ begin
  from private.educationtile_question_bank
  where learning_language_code=v_learning
   and translation_language_code=v_bank_translation
-  and status='approved'
+  and private.is_educationtile_source_eligible(educationtile_question_bank.status,educationtile_question_bank.review_status)
   and (v_translation<>'ja' or exists(select 1 from private.educationtile_question_translation_overlays ja
    where ja.question_id=educationtile_question_bank.question_id
     and ja.question_revision=educationtile_question_bank.revision
