@@ -255,8 +255,7 @@ begin
     'duration_seconds',p_duration_seconds,'learning_language_code',v_learning,
     'translation_language_code',v_translation);
 end;
-$function$
-
+$function$;
 
 revoke all on function private.save_my_flashcard_card_impl(
   text,uuid,uuid,text,text,text,text,text,text,integer
