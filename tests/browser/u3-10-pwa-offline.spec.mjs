@@ -29,7 +29,7 @@ try {
   });
   assert.ok(cachedPaths.includes("/offline.html"), "offline fallback page is precached");
   assert.ok(cachedPaths.includes("/js/core/standalone-language-preference.js?v=3.10.0-ja1"));
-  assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=3.10.0-ja3"));
+  assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=3.10.0-ja4"));
 
   const offlinePageErrorStart = pageErrors.length;
   await context.setOffline(true);
