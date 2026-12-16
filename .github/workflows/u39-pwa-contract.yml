@@ -10,6 +10,9 @@ on:
       - 'pwa.js'
       - 'pwa.css'
       - 'offline.html'
+      - 'js/core/standalone-language-preference.js'
+      - 'js/core/ui-localization.js'
+      - 'tests/browser/u3-10-pwa-offline.spec.mjs'
       - 'icons/**'
       - '_headers'
       - 'build.sh'
@@ -28,6 +31,9 @@ on:
       - 'pwa.js'
       - 'pwa.css'
       - 'offline.html'
+      - 'js/core/standalone-language-preference.js'
+      - 'js/core/ui-localization.js'
+      - 'tests/browser/u3-10-pwa-offline.spec.mjs'
       - 'icons/**'
       - '_headers'
       - 'build.sh'
@@ -70,6 +76,29 @@ jobs:
           echo "Production build correctly refused to proceed without explicit Production configuration."
       - name: Run focused PWA contract tests
         run: node --test tests/pwa-contract.test.mjs
+      - name: Install Chromium for offline fallback browser regression
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium
+      - name: Start isolated local Pages server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 > "$RUNNER_TEMP/pwa-http.log" 2>&1 &
+          echo "$!" > "$RUNNER_TEMP/pwa-http.pid"
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/offline.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/pwa-http.log"
+          exit 1
+      - name: Verify Japanese offline fallback in a real service-worker-controlled browser
+        run: node tests/browser/u3-10-pwa-offline.spec.mjs
+      - name: Stop isolated local Pages server
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/pwa-http.pid" ]; then kill "$(cat "$RUNNER_TEMP/pwa-http.pid")" 2>/dev/null || true; fi
       - name: Smoke-test the Cloudflare Pages preview artifact
         shell: bash
         run: |
