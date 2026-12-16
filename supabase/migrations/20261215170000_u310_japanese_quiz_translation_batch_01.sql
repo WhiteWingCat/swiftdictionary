@@ -1,12 +1,18 @@
 -- U3.10 Japanese Quiz translation batch 01.
 -- The overlay changes prompt/choice/explanation language only; answer language and keys stay canonical.
+-- Insert only when the exact source revision is still approved in this environment; stale/retired Staging rows are skipped without changing source data.
 begin;
 
 insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course (en-zh canonical source rows; only English-answer question types)
 ('u31-en-adv-001',1,'ja',1,'証拠について、これほど慎重な分析を目にすることはめったにありません。','「rarely」のような否定的な副詞の後では、助動詞を主語の前に置く倒置が使われます。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('u31-en-beg-001',1,'ja',1,'現在形では、動詞「travel」の三人称単数形は{{blank}}です。','三人称単数の現在形を使います。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -35,6 +41,17 @@ insert into private.quiz_question_translation_overlays(
 ('u31-ms-int-001',1,'ja',1,'動詞「tulis」に meN- 接頭辞を正しく付けると、「{{blank}}」になります。','meN- 接頭辞は、語根の最初の文字に応じて形が変わります。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b005',1,'ja',1,'同じ事柄について2つの情報源が異なる数値を示している場合、最も適切な対応は何ですか。','数値は、確認可能な元の情報源と方法に基づいて比較する必要があります。','[{"id":"a","text":"方法、日付、元データの出典を確認する。"},{"id":"b","text":"最も大きい数値を選ぶ。"},{"id":"c","text":"両方の情報源を無視する。"},{"id":"d","text":"確認せずに数値を組み合わせる。"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b001',1,'ja',1,'午前8時に教室に着きました。最も適切なあいさつはどれですか。','「Selamat pagi」は朝に使うあいさつです。','[{"id":"a","text":"おはようございます"},{"id":"b","text":"おやすみなさい"},{"id":"c","text":"さようなら"},{"id":"d","text":"どういたしまして"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b006',1,'ja',1,'語根「tulis」から meN- 接頭辞を付けて正しく作られた動詞はどれですか。','標準的な形は「menulis」です。','[{"id":"a","text":"menulis（書く）"},{"id":"b","text":"metulis（標準的でない形）"},{"id":"c","text":"memtulis（接頭辞の誤った形）"},{"id":"d","text":"mengtulis（子音の組み合わせが誤っている形）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b006',1,'ja',1,'語根「tulis」から meN- 接頭辞を付けて正しく作られた動詞はどれですか。','標準的な形は「menulis」です。','[{"id":"a","text":"menulis（書く）"},{"id":"b","text":"metulis（標準的でない形）"},{"id":"c","text":"memtulis（接頭辞の誤った形）"},{"id":"d","text":"mengtulis（子音の組み合わせが誤っている形）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
