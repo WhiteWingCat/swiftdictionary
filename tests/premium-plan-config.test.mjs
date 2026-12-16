@@ -80,10 +80,10 @@ test("public What's New advances to Update 3.10.0 while Premium remains a non-pu
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const script = await readFile(new URL("../release-notes.js", import.meta.url), "utf8");
   const build = await readFile(new URL("../build.sh", import.meta.url), "utf8");
-  assert.equal(notes.currentVersion, "3.9.0");
-  assert.equal(notes.title, "SwiftDictionary Update 3.9.0");
-  assert.match(notes.intro, /installable as a Windows app directly from the website/);
-  assert.match(notes.intro, /offline application use is not supported/i);
+  assert.equal(notes.currentVersion, "3.10.0");
+  assert.equal(notes.title, "SwiftDictionary Update 3.10.0");
+  assert.match(notes.intro, /Japanese as an optional translation target/);
+  assert.match(notes.intro, /Dictionary translation coverage is partial/i);
   assert.doesNotMatch(JSON.stringify(notes), /Premium|Paddle|3\.8\.0/i);
   assert.match(html, /release-notes\.js\?v=3\.9\.0-r1/);
   assert.match(script, /data\/release-notes\.json\?v=3\.9\.0/);
