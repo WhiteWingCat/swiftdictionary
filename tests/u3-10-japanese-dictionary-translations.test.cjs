@@ -59,7 +59,19 @@ test("Japanese Dictionary content tranche adds sense-complete records for all th
     ["ms",["air","ajar","anak"]]
   ];
   for(const [code,words] of cases){
-    const entries=code==="en"?window.SWIFT_ENGLISH_BASE_DICTIONARY:code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
+    let entries;
+    if(code==="en"){
+      vm.runInNewContext(read("data/english-expansion.js"),{window});
+      for(let index=1;index<=17;index++){
+        const file="data/english-expansion-u3-6-batch-"+String(index).padStart(2,"0")+".js";
+        vm.runInNewContext(read(file),{window},{filename:file});
+      }
+      entries=[
+        ...(window.SWIFT_ENGLISH_BASE_DICTIONARY||[]),
+        ...(window.SWIFT_ENGLISH_EXPANSION||[]),
+        ...Array.from({length:17},(_,index)=>window["SWIFT_ENGLISH_U36_BATCH_"+String(index+1).padStart(2,"0")]||[]).flat()
+      ];
+    }else entries=code==="zh"?window.SWIFT_CHINESE_BASE_DICTIONARY:window.SWIFT_MALAY_DICTIONARY;
     const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,code);
     for(const word of words){
       const entry=entries.find(item=>item.word===word);
