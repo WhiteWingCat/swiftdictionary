@@ -106,7 +106,7 @@ begin
   'answer_language_code',v_q.answer_language_code,'explanation',v_q.explanation_learning,
   'translation_explanation',v_q.explanation_translation);
 end;
-$function$
+$function$;
 
 
 create or replace function private.apply_japanese_educationtile_translation(p_payload jsonb)
