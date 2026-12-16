@@ -156,7 +156,11 @@ test("Japanese translations cover the next five Simplified Chinese beginner Less
       assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt "+index+" is Japanese");
       assert.equal(practice.options.length,original.practices[index].options.length,id+" preserves option count "+index);
       assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
-      practice.options.forEach((option,optionIndex)=>assert.match(option,/[ぁ-ゖァ-ヺ一-龯]/u,id+" option "+index+"-"+optionIndex+" is Japanese"));
+      practice.options.forEach((option,optionIndex)=>{
+    const sourceOption=original.practices[index].options[optionIndex];
+    const sourceMalay=typeof sourceOption==="string"?sourceOption:sourceOption.ms;
+    assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(option)||option===sourceMalay,id+" option "+index+"-"+optionIndex+" is Japanese support or a preserved Malay answer token");
+   });
     });
   }
 });
