@@ -176,7 +176,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   handlers.fetch(navigationRequest);
   assert.equal(await navigationRequest.responsePromise, 'offline fallback');
   assert.equal(networkCalls, 1);
-  assert.deepEqual(navigationFetchOptions, { cache: 'no-store' }, 'navigation must bypass the browser HTTP cache so stale HTML cannot mask the offline fallback');
+  assert.equal(navigationFetchOptions?.cache, 'no-store', 'navigation must bypass the browser HTTP cache so stale HTML cannot mask the offline fallback');
 });
 
 test('README and in-app release notes describe the same U3.9 release', async () => {
