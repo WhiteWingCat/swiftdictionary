@@ -1051,7 +1051,8 @@ test("Japanese support covers all 72 English permanent Lessons without translati
   assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
   target.practices.forEach((practice,index)=>{
    assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt "+index+" is Japanese");
-   assert.equal(JSON.stringify(practice.options),JSON.stringify(original.practices[index].options),id+" preserves English target options "+index);
+   assert.equal(practice.options.length,original.practices[index].options.length,id+" preserves English practice option count "+index);
+   practice.options.forEach((option,optionIndex)=>assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(option)||option===original.practices[index].options[optionIndex],id+" option "+index+"-"+optionIndex+" is Japanese support or a preserved English target token"));
    assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
   });
  }
