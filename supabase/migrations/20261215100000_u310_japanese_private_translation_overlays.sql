@@ -131,6 +131,42 @@ begin
 end;
 $function$;
 
+create or replace function private.is_educationtile_source_eligible(
+  p_status text,
+  p_review_status text
+)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $function$
+begin
+  if p_status='approved' and p_review_status='approved' then
+    return true;
+  end if;
+
+  -- Staging intentionally permits preview/pending EducationTile source rows.
+  -- Production's status CHECK excludes 'preview', so this path is unavailable there.
+  if p_status='preview' and p_review_status='pending' then
+    return exists (
+      select 1
+      from pg_catalog.pg_constraint c
+      where c.conrelid='private.educationtile_question_bank'::regclass
+        and c.contype='c'
+        and pg_catalog.pg_get_constraintdef(c.oid) ilike '%status%'
+        and pg_catalog.pg_get_constraintdef(c.oid) ilike '%preview%'
+    );
+  end if;
+
+  return false;
+end;
+$function$;
+
+revoke all on function private.is_educationtile_source_eligible(text,text) from public, anon, authenticated;
+comment on function private.is_educationtile_source_eligible(text,text) is
+  'Allows approved EducationTile sources everywhere and preview/pending sources only when the database status constraint explicitly supports preview (Staging).';
+
 create or replace function private.validate_japanese_educationtile_translation_overlay()
 returns trigger
 language plpgsql
@@ -146,8 +182,8 @@ begin
   from private.educationtile_question_bank
   where question_id=new.question_id and revision=new.question_revision;
 
-  if not found or v_source.status<>'approved' or v_source.review_status<>'approved' then
-    raise exception 'Japanese EducationTile translation requires an approved canonical question'
+  if not found or not private.is_educationtile_source_eligible(v_source.status,v_source.review_status) then
+    raise exception 'Japanese EducationTile translation requires an approved source or a Staging preview/pending source'
       using errcode='23503';
   end if;
 
