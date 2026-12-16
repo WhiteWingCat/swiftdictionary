@@ -1043,7 +1043,11 @@ test("Japanese support covers all 72 English permanent Lessons without translati
    assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
   for(const field of ["topic","title","summary","explanation"])
    assert.match(String(target[field]),/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
-  assert.equal(JSON.stringify(target.examples),JSON.stringify(original.examples),id+" preserves English learning examples");
+  assert.equal(target.examples.length,original.examples.length,id+" preserves English example count");
+  target.examples.forEach((example,index)=>{
+   const sourceExample=original.examples[index];
+   assert.ok(example===sourceExample||(/[ぁ-ゖァ-ヺ一-龯]/u.test(example)&&example.includes(sourceExample)),id+" example "+index+" provides Japanese support while retaining the English learning example");
+  });
   for(const field of ["points","mistakes"]){
    assert.equal(target[field].length,original[field].length,id+" preserves "+field+" count");
    target[field].forEach((value,index)=>assert.match(value,/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" "+index+" is Japanese"));
