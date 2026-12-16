@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course: approved knowledge questions
 ('quiz-advanced-005',1,'ja',1,'次の英文の空欄に入る最も適切な動詞を選んでください：The increase in costs may ___ from changes in supplier prices.','「stem from」は、何かに由来する、または何かが原因で生じるという意味です。','[{"id":"a","text":"stem（由来する）"},{"id":"b","text":"prove（証明する）"},{"id":"c","text":"conclude（結論を出す）"},{"id":"d","text":"ensure（確実にする）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-advanced-006',1,'ja',1,'次の英文の空欄に入る最も適切な形容詞を選んでください：Without a larger comparison group, it would be ___ to claim that the treatment is more effective.','「premature」は、結論を出すには証拠がまだ十分でないことを表します。','[{"id":"a","text":"inevitable（避けられない）"},{"id":"b","text":"premature（時期尚早な）"},{"id":"c","text":"conclusive（決定的な）"},{"id":"d","text":"universal（普遍的な）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -70,6 +75,17 @@ insert into private.quiz_question_translation_overlays(
 -- English course: one Chinese-answer support item per difficulty
 ('quiz-advanced-zh-001',1,'ja',1,'次の英文の最も正確な簡体字中国語訳を選んでください：「The findings appear to suggest that the measure may be effective.」','正解は、研究結果が有効性を示唆しているものの、断定はしていないという意味を保っています。','[{"id":"a","text":"研究结果似乎表明，这项措施可能有效。（研究結果は、この措置が有効である可能性を示唆しているようです）"},{"id":"b","text":"研究结果证明，这项措施始终有效。（研究結果は、この措置が常に有効であると証明しています）"},{"id":"c","text":"研究结果显示，这项措施已经彻底失败。（研究結果は、この措置が完全に失敗したことを示しています）"},{"id":"d","text":"研究结果与这项措施是否有效无关。（研究結果は、この措置が有効かどうかとは無関係です）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-beginner-zh-001',1,'ja',1,'次の英文の最も正確な簡体字中国語訳を選んでください：「I usually have breakfast at home.」','正解は、朝食を普段自宅で食べるという意味を保っています。','[{"id":"a","text":"我通常在家吃早餐。（私は普段、家で朝食を食べます）"},{"id":"b","text":"我昨天在家吃了早餐。（私は昨日、家で朝食を食べました）"},{"id":"c","text":"我通常在家做晚餐。（私は普段、家で夕食を作ります）"},{"id":"d","text":"我通常在家吃午餐。（私は普段、家で昼食を食べます）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-intermediate-zh-001',1,'ja',1,'次の英文の最も正確な簡体字中国語訳を選んでください：「After considering the options, she made a decision.」','正解は、選択肢を検討した後に決定したという意味を保っています。','[{"id":"a","text":"她考虑了各种选择后，做出了决定。（彼女は選択肢を検討した後、決定しました）"},{"id":"b","text":"她考虑了各种选择后，改变了计划。（彼女は選択肢を検討した後、計画を変更しました）"},{"id":"c","text":"她考虑了各种选择后，推迟了会议。（彼女は選択肢を検討した後、会議を延期しました）"},{"id":"d","text":"她考虑了各种选择后，提出了一个问题。（彼女は選択肢を検討した後、質問をしました）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-intermediate-zh-001',1,'ja',1,'次の英文の最も正確な簡体字中国語訳を選んでください：「After considering the options, she made a decision.」','正解は、選択肢を検討した後に決定したという意味を保っています。','[{"id":"a","text":"她考虑了各种选择后，做出了决定。（彼女は選択肢を検討した後、決定しました）"},{"id":"b","text":"她考虑了各种选择后，改变了计划。（彼女は選択肢を検討した後、計画を変更しました）"},{"id":"c","text":"她考虑了各种选择后，推迟了会议。（彼女は選択肢を検討した後、会議を延期しました）"},{"id":"d","text":"她考虑了各种选择后，提出了一个问题。（彼女は選択肢を検討した後、質問をしました）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
