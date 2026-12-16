@@ -158,6 +158,12 @@
     })
   });
   const englishCopy = Object.freeze({
+    "Welcome to Lessons":"レッスンへようこそ",
+    "Welcome to Quiz":"クイズへようこそ",
+    "Welcome to Games":"ゲームへようこそ",
+    "Loading Lessons":"レッスンを読み込んでいます…",
+    "Loading Quiz":"クイズを読み込んでいます…",
+    "Loading Games":"ゲームを読み込んでいます…",
     "YOUR GAME SPACE":"ゲームスペース",
     "Games":"ゲーム",
     "Build vocabulary through focused recall and interactive challenges.":"集中して思い出す練習や対話型チャレンジを通して語彙を増やしましょう。",
@@ -761,6 +767,7 @@
     return changed;
   };
   function apply(root = document) {
+    if (!root) root = document;
     const language = activeLanguage();
     if(document.__swiftUiDefaultTitle===undefined)document.__swiftUiDefaultTitle=document.title||"";
     const nextTitle=language==="ja"?translateCopy(document.__swiftUiDefaultTitle):document.__swiftUiDefaultTitle;
@@ -774,10 +781,14 @@
       return nodes;
     };
     selectNodes("[data-i18n]").forEach(node => {
-      if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nDefault")) node.dataset.i18nDefault = node.textContent;
+      const current = node.textContent;
+      if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nDefault")) node.dataset.i18nDefault = current;
+      else if (node.__swiftUiLastAppliedText !== undefined && current !== node.__swiftUiLastAppliedText) node.dataset.i18nDefault = current;
       const fallback = node.dataset.i18nDefault;
-      const value = language === "ja" ? t(node.dataset.i18n, fallback) : fallback;
+      const dynamicTranslation = language === "ja" ? translateCopy(fallback) : "";
+      const value = language === "ja" ? (dynamicTranslation || t(node.dataset.i18n, fallback)) : fallback;
       if (node.textContent !== value) { node.textContent = value; count += 1; }
+      node.__swiftUiLastAppliedText = value;
     });
     selectNodes("[data-i18n-placeholder]").forEach(node => {
       if (!Object.prototype.hasOwnProperty.call(node.dataset,"i18nPlaceholderDefault")) node.dataset.i18nPlaceholderDefault = node.getAttribute("placeholder") || "";
@@ -801,7 +812,12 @@
     if (document.body && typeof MutationObserver !== "undefined") {
       const observer = new MutationObserver(records => {
         for (const record of records) {
-          for (const node of record.addedNodes) if (node.nodeType === 1 || node.nodeType === 3) { apply(node.nodeType === 3 ? node.parentElement : node); applyText(node); }
+          for (const node of record.addedNodes) if (node.nodeType === 1 || node.nodeType === 3) {
+            const target = node.nodeType === 3 ? node.parentElement : node;
+            if (!target) continue;
+            apply(target);
+            applyText(node);
+          }
         }
       });
       observer.observe(document.body,{childList:true,subtree:true});
