@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course: advanced
 ('quiz-advanced-019',1,'ja',1,'次の英文を完成させる正しい受け身の倒置表現を選んでください：At no point ___ of the change to the contract.','「At no point」は否定的な表現なので倒置が起こります。受け身の正しい形は「was the client informed」です。','[{"id":"a","text":"the client received notice（顧客は通知を受け取った）"},{"id":"b","text":"did the client inform（顧客は通知した）"},{"id":"c","text":"was the client informed（顧客は通知を受けた）"},{"id":"d","text":"the client did inform（顧客は確かに通知した）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-advanced-020',1,'ja',1,'次の英文を完成させる正しい倒置表現を選んでください：So unexpected ___ that the committee requested a second review.','文頭の「So + 形容詞」は倒置を引き起こします。正しい形は「So unexpected was the result that …」です。','[{"id":"a","text":"the result was（結果は〜だった）"},{"id":"b","text":"did the result（結果は〜した）"},{"id":"c","text":"was the result（結果は〜だった）"},{"id":"d","text":"had the result（結果は〜していた）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -45,6 +50,17 @@ insert into private.quiz_question_translation_overlays(
 ('quiz-ms-en-b090',1,'ja',1,'次の文を完成させる、順序を示す語はどれですか：「Saya bersarapan. ___, saya pergi ke sekolah.」','「Kemudian」は、前の活動の後に次の活動が起きることを示します。','[{"id":"a","text":"Kemudian（その後）"},{"id":"b","text":"Walaupun（〜だけれども）"},{"id":"c","text":"Kerana（〜なので）"},{"id":"d","text":"Tetapi（しかし）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b053',1,'ja',1,'マレー語で「コップ1杯の水」を注文するときの正しい表現はどれですか。','「Segelas」は、コップ1杯分の飲み物を表す類別表現です。','[{"id":"a","text":"segelas air（コップ1杯の水）"},{"id":"b","text":"seekor air（水1匹）"},{"id":"c","text":"sebatang air（水1本）"},{"id":"d","text":"sehelai air（水1枚）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b093',1,'ja',1,'余暇の活動が好きであることを表す文はどれですか。','「Saya gemar …」は、活動への好みや関心を表します。','[{"id":"a","text":"Saya gemar berkebun pada hujung minggu.（私は週末にガーデニングをするのが好きです）"},{"id":"b","text":"Saya berada di klinik semalam.（私は昨日診療所にいました）"},{"id":"c","text":"Cuaca hari ini mendung.（今日は曇りです）"},{"id":"d","text":"Buku itu milik guru.（その本は先生のものです）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b055',1,'ja',1,'夜に眠るために通常使う部屋はどれですか。','「Bilik tidur」は寝室を意味します。','[{"id":"a","text":"Bilik tidur（寝室）"},{"id":"b","text":"Dapur（台所）"},{"id":"c","text":"Ruang tamu（居間）"},{"id":"d","text":"Bilik mandi（浴室）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b055',1,'ja',1,'夜に眠るために通常使う部屋はどれですか。','「Bilik tidur」は寝室を意味します。','[{"id":"a","text":"Bilik tidur（寝室）"},{"id":"b","text":"Dapur（台所）"},{"id":"c","text":"Ruang tamu（居間）"},{"id":"d","text":"Bilik mandi（浴室）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
