@@ -6,6 +6,7 @@ on:
       - 'supabase/migrations/**'
       - 'scripts/supabase/validate-migration-filenames.mjs'
       - 'scripts/supabase/audit-migration-ledger-source-hashes.mjs'
+      - 'scripts/supabase/compare-historical-migration-snapshots.mjs'
       - 'tests/fixtures/supabase-migration-ledger-snapshot-2026-12-16.json'
       - '.github/workflows/supabase-migration-filename-validation.yml'
   push:
@@ -15,6 +16,7 @@ on:
       - 'supabase/migrations/**'
       - 'scripts/supabase/validate-migration-filenames.mjs'
       - 'scripts/supabase/audit-migration-ledger-source-hashes.mjs'
+      - 'scripts/supabase/compare-historical-migration-snapshots.mjs'
       - 'tests/fixtures/supabase-migration-ledger-snapshot-2026-12-16.json'
       - '.github/workflows/supabase-migration-filename-validation.yml'
 
@@ -26,6 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the MDR historical SQL snapshot archive
+        uses: actions/checkout@v4
+        with:
+          ref: docs/master-development-record
+          path: mdr
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,3 +41,5 @@ jobs:
         run: node scripts/supabase/validate-migration-filenames.mjs
       - name: Audit applied migration SQL against the 2026-12-16 ledger snapshot
         run: node scripts/supabase/audit-migration-ledger-source-hashes.mjs
+      - name: Compare archived SQL revisions with current migration sources
+        run: node scripts/supabase/compare-historical-migration-snapshots.mjs
