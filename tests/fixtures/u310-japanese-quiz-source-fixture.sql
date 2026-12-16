@@ -1,6 +1,6 @@
 -- Disposable local-CI source rows for the 345 U3.10 Japanese Quiz overlays.
 -- Only structural metadata is copied from the approved source inventory.
--- Prompts, options, correct answers and explanations are synthetic placeholders.
+-- Prompts, option text, correct answers and explanations are synthetic placeholders; option IDs mirror only the structural IDs used by the Japanese overlays.
 -- Fill-blank rows use the required {{blank}} marker and synthetic private answer keys.
 -- This fixture must never be run against Production or Staging.
 
