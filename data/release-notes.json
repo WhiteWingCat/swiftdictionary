@@ -16,7 +16,7 @@
     ],
     "fixed": [
       "Improved translation-target loading and exact source-revision checks so Japanese overlays are used only with supported source content.",
-      "Made partial Dictionary translation coverage explicit: English 810/2,414, Simplified Chinese 236/1,710 and Malaysian Standard Malay 650/3,848 entries currently have Japanese translations."
+      "Made partial Dictionary translation coverage explicit: English 810/2,414 entries fully translated (1,165/3,029 senses); Simplified Chinese 225/1,710 fully translated plus 11 partially translated (257/1,849 senses); Malaysian Standard Malay 650/3,848 fully translated (672/3,870 senses). Missing sense counts are 1,864 English, 1,592 Chinese and 3,198 Malay."
     ],
     "removed": []
   }
