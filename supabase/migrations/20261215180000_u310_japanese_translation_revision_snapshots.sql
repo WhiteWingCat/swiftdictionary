@@ -359,6 +359,8 @@ $function$;
 
 commit;
 
+begin;
+
 CREATE OR REPLACE FUNCTION private.quiz_session_payload(p_session_id uuid, p_include_review boolean DEFAULT false)
  RETURNS jsonb
  LANGUAGE plpgsql
