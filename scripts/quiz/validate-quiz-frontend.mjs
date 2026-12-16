@@ -295,7 +295,7 @@ if (!html.includes('id="quizActiveMeta"') || !quiz.includes("function quizRender
     !quiz.includes("quiz-history-entry") || !quiz.includes("quiz-history-review-button")) {
   throw new Error("The redesigned Continue your Quiz and Quiz History interfaces are incomplete.");
 }
-if (!/<section\\b[^>]*id="flashcardsPage"[^>]*class="page-panel"[^>]*aria-label="Games"[^>]*>/.test(html) ||
+if (!/<section\b[^>]*id="flashcardsPage"[^>]*class="page-panel"[^>]*aria-label="Games"[^>]*>/.test(html) ||
     html.includes('id="flashcardsHeading"') || games.includes('<h2>Games</h2>') ||
     !games.includes('<h2 id="gamesPageHeading">Games</h2>')) {
   throw new Error("Games must show its heading and description only once inside the Games banner.");
