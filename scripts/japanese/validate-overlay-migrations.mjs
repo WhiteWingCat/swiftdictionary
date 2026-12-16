@@ -112,7 +112,7 @@ export function discoverOverlayMigrationFiles(directory = path.resolve(process.c
 export function discoverU310MigrationFiles(directory = path.resolve(process.cwd(), "supabase/migrations")) {
   if (!fs.existsSync(directory)) return [];
   return fs.readdirSync(directory)
-    .filter(name => /^\\d{14}_u310_.*\\.sql$/i.test(name))
+    .filter(name => /^\d{14}_u310_.*\.sql$/i.test(name))
     .sort()
     .map(name => path.join(directory, name));
 }
@@ -122,7 +122,7 @@ export function validateUniqueMigrationVersions(files) {
   const seen = new Map();
   for (const file of files) {
     const name = path.basename(file);
-    const match = name.match(/^(\\d{14})_/);
+    const match = name.match(/^(\d{14})_/);
     if (!match) {
       errors.push(name + " must begin with a 14-digit Supabase migration version.");
       continue;
