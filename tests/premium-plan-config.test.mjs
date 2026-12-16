@@ -85,9 +85,9 @@ test("public What's New advances to Update 3.10.0 while Premium remains a non-pu
   assert.match(notes.intro, /Japanese as an optional translation target/);
   assert.match(notes.intro, /Dictionary translation coverage is partial/i);
   assert.doesNotMatch(JSON.stringify(notes), /Premium|Paddle|3\.8\.0/i);
-  assert.match(html, /release-notes\.js\?v=3\.9\.0-r1/);
-  assert.match(script, /data\/release-notes\.json\?v=3\.9\.0/);
-  assert.match(build, /release-notes\[\.\]js.*3\.9\.0-r1/);
+  assert.match(html, /release-notes\.js\?v=3\.10\.0-r1/);
+  assert.match(script, /data\/release-notes\.json\?v=3\.10\.0/);
+  assert.match(build, /release-notes\[\.\]js.*3\.10\.0-r1/);
   const premium = await readFile(new URL("../premium-plan.html", import.meta.url), "utf8");
   assert.match(premium, /Premium is not currently available to purchase/);
   assert.doesNotMatch(premium, /USD 30|JPY 3,873|MYR 99\.90/);
