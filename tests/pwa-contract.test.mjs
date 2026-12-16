@@ -16,6 +16,11 @@ test('PWA manifest declares a stable standalone app identity and required icons'
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'any' && icon.sizes === 'any'));
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
   const worker = await read('service-worker.js');
+  const offline = await read('offline.html');
+  for (const dependency of ['js/core/standalone-language-preference.js?v=3.10.0-ja1', 'js/core/ui-localization.js?v=3.10.0-ja3']) {
+    assert.ok(offline.includes(dependency), 'offline fallback must load its saved-language/localization dependency');
+    assert.ok(worker.includes("'/" + dependency + "'"), 'service worker must precache the exact offline localization dependency');
+  }
   for (const icon of manifest.icons) {
     const path = icon.src.split('?')[0].replace(/^\//, '');
     assert.match(await read(path), /<svg\b/);
@@ -40,7 +45,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.ok(worker.includes("self.addEventListener('message'"), 'worker activation is message-driven');
   const installHandler = worker.split("self.addEventListener('install'")[1].split("self.addEventListener('activate'")[0];
   assert.ok(!installHandler.includes('skipWaiting'), 'a new worker must wait for user-approved activation');
-  assert.match(worker, /CACHE_NAME = 'swiftdictionary-pwa-shell-v4'/);
+  assert.match(worker, /CACHE_NAME = 'swiftdictionary-pwa-shell-v5'/);
   assert.ok(worker.includes("'/pwa.js?v=3.9.0-p3'"));
   assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
@@ -71,7 +76,7 @@ test('PWA client and service worker scripts parse as JavaScript', async () => {
 test('service worker caches only explicit public assets and uses a network-only navigation fallback', async () => {
   const source = await read('service-worker.js');
   const handlers = {};
-  const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p3', 'cached pwa js']]);
+  const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p3', 'cached pwa js'], ['/js/core/standalone-language-preference.js?v=3.10.0-ja1', 'cached language preference'], ['/js/core/ui-localization.js?v=3.10.0-ja3', 'cached UI localization']]);
   let precached = [];
   let networkCalls = 0;
   let skipWaitingCalls = 0;
@@ -108,6 +113,8 @@ test('service worker caches only explicit public assets and uses a network-only 
   handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
   assert.ok(precached.includes('/offline.html'));
+  assert.ok(precached.includes('/js/core/standalone-language-preference.js?v=3.10.0-ja1'));
+  assert.ok(precached.includes('/js/core/ui-localization.js?v=3.10.0-ja3'));
   assert.ok(precached.includes('/pwa.js?v=3.9.0-p3'));
   assert.ok(precached.includes('/manifest.webmanifest'));
   assert.ok(!precached.includes('/index.html'), 'the HTML application shell must remain network-only');
@@ -144,6 +151,12 @@ test('service worker caches only explicit public assets and uses a network-only 
   };
   handlers.fetch(assetRequest);
   assert.equal(await assetRequest.responsePromise, 'cached pwa js');
+  const offlineLocalizationRequest = {
+    request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/js/core/ui-localization.js?v=3.10.0-ja3' },
+    respondWith(promise) { this.responsePromise = promise; }
+  };
+  handlers.fetch(offlineLocalizationRequest);
+  assert.equal(await offlineLocalizationRequest.responsePromise, 'cached UI localization');
   assert.equal(networkCalls, 0);
 
   const navigationRequest = {
