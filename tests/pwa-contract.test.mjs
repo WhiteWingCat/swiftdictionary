@@ -80,6 +80,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p3', 'cached pwa js'], ['/js/core/standalone-language-preference.js?v=3.10.0-ja1', 'cached language preference'], ['/js/core/ui-localization-loader.js?v=3.10.0-ja1', 'cached localization loader'], ['/js/core/ui-localization.js?v=3.10.0-ja4', 'cached UI localization']]);
   let precached = [];
   let networkCalls = 0;
+  let navigationFetchOptions = null;
   let skipWaitingCalls = 0;
   let claimed = false;
   const cache = {
@@ -105,7 +106,7 @@ test('service worker caches only explicit public assets and uses a network-only 
     URL,
     Set,
     Promise,
-    fetch: async () => { networkCalls += 1; throw new Error('offline'); },
+    fetch: async (_request, options) => { networkCalls += 1; navigationFetchOptions = options || null; throw new Error('offline'); },
     Response: { error: () => 'network error response' }
   });
   vm.runInContext(source, context);
@@ -175,6 +176,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   handlers.fetch(navigationRequest);
   assert.equal(await navigationRequest.responsePromise, 'offline fallback');
   assert.equal(networkCalls, 1);
+  assert.deepEqual(navigationFetchOptions, { cache: 'no-store' }, 'navigation must bypass the browser HTTP cache so stale HTML cannot mask the offline fallback');
 });
 
 test('README and in-app release notes describe the same U3.9 release', async () => {
