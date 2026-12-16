@@ -7,6 +7,8 @@ const pageErrors = [];
 try {
   const context = await browser.newContext({ serviceWorkers:"allow" });
   const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Network.setCacheDisabled", { cacheDisabled:true });
   page.on("pageerror", error => pageErrors.push(String(error.message || error)));
 
   await page.goto(baseUrl + "?swiftMock=1", { waitUntil:"domcontentloaded", timeout:30000 });
@@ -36,6 +38,7 @@ try {
   assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=3.10.0-ja4"));
 
   const offlinePageErrorStart = pageErrors.length;
+  await cdp.send("Network.clearBrowserCache");
   await context.setOffline(true);
   await page.reload({ waitUntil:"domcontentloaded", timeout:30000 });
   try {
@@ -49,6 +52,8 @@ try {
   } catch (error) {
     const diagnostic = await page.evaluate(async () => ({
       url:location.href,
+      controlled:Boolean(navigator.serviceWorker?.controller),
+      registrations:(await navigator.serviceWorker.getRegistrations()).map(r => ({scope:r.scope,state:r.active?.state || null})),
       uiSurface:document.body?.dataset.uiSurface || null,
       heading:document.querySelector("main h1")?.textContent || null,
       bodyText:document.body?.innerText || null,
