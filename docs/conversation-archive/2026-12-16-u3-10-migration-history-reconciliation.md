@@ -53,8 +53,8 @@ Read-only `list_migrations` verification after repair:
 - Staging U3.6 = `20261212034002 / u36_stage_english_catalog` and `20261212034318 / u36_multilingual_discovery_rotation`.
 - Both: U3.7 Daily Learning migrations use `20261212100000` and `20261212110000`.
 - No old U3.6 generated versions remain.
-- Production still has 10 repeated migration names; Staging has 2. They were retained, not deleted or collapsed, because the records may represent repeated applications of revised SQL.
-- Some historical remote entries have no current repository source file; some local files are not applied in one or both environments. Staging-only/test migrations are not production migrations. These cases remain pending provenance review.
+- Production still has 10 repeated migration names, each with one exact-source canonical record and one preserved identical repeat. Staging has 2 repeated-name groups retained due source drift or staging-only provenance.
+- Five Staging U3.0 records were restored to their original versions because their recorded statement hashes did not match the current repository SQL; do not attempt a CLI push to Staging until the historical source variants are resolved or a safe environment-specific migration workflow is established. Some historical remote entries have no current repository source file; some local files are not applied in one or both environments. Staging-only/test migrations are not production migrations. These cases remain pending provenance review.
 
 ## Remaining limitation and next deployment gate
 
