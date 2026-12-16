@@ -13,9 +13,11 @@ test("EducationTile can store ja as a translation target while the learning cour
   assert.match(runtime,/v_bank_translation:=case when v_translation='ja' then v_learning else v_translation end/i);
 });
 
-test("EducationTile start counts only canonical source questions with approved Japanese overlays",()=>{
+test("EducationTile start counts eligible source questions with approved Japanese overlays",()=>{
   assert.match(runtime,/educationtile_question_translation_overlays ja[\s\S]*?ja\.question_id=educationtile_question_bank\.question_id/i);
   assert.match(runtime,/ja\.question_revision=educationtile_question_bank\.revision/i);
+  assert.match(runtime,/private\.is_educationtile_source_eligible\(educationtile_question_bank\.status,educationtile_question_bank\.review_status\)/i);
+  assert.match(runtime,/private\.is_educationtile_source_eligible\(q\.status,q\.review_status\)/i);
   assert.match(runtime,/ja\.status='approved'/i);
   assert.match(runtime,/insert into private\.educationtile_sessions[\s\S]*?translation_language_code,content_version/i);
 });
@@ -35,6 +37,7 @@ test("EducationTile active and presented payloads are translated server-side",()
 });
 
 test("EducationTile translated options retain original option IDs and answer text without exposing answer keys",()=>{
+  assert.match(selection,/private\.is_educationtile_source_eligible\(q\.status,q\.review_status\)/i);
   assert.match(selection,/source_option\.value->>'id'/i);
   assert.match(selection,/source_option\.value->>'text'/i);
   assert.match(selection,/translated_option\.value->>'text'/i);
