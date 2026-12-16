@@ -444,7 +444,7 @@ begin
 
   return private.quiz_session_payload(v_session,false);
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.start_my_chinese_quiz_impl(p_difficulty text, p_learning_language text, p_translation_language text)
@@ -765,7 +765,7 @@ begin
     on conflict(user_id,local_date,question_id) do nothing;
   return private.quiz_session_payload(v_session,false);
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.start_my_malay_quiz_impl(p_difficulty text, p_learning_language text, p_translation_language text)
@@ -1171,7 +1171,7 @@ begin
 
   return private.quiz_session_payload(v_session,false);
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.get_my_quiz_availability_impl()
@@ -1421,7 +1421,7 @@ begin
     )
   );
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.get_my_chinese_quiz_availability_impl()
@@ -1582,7 +1582,7 @@ begin
     )
   );
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.get_my_malay_quiz_availability_impl()
@@ -1773,7 +1773,7 @@ begin
     )
   );
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.quiz_session_payload(p_session_id uuid, p_include_review boolean DEFAULT false)
@@ -1854,7 +1854,7 @@ begin
   where q.session_id=v_session.id and q.user_id=v_user;
   return v_payload;
 end;
-$function$
+$function$;
 
 
 commit;
