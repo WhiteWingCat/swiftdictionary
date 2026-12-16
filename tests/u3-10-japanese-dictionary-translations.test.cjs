@@ -2050,3 +2050,29 @@ test("Japanese Dictionary tranche 45 adds twenty source-complete Malay translati
  }
  assert.equal(coverage.translatedEntries,625,"exact unique Malay Japanese coverage");
 });
+
+
+test("Japanese Dictionary tranche 46 completes all remaining Malay source headwords",()=>{
+ const window=loadDictionaryOverlay();
+ const words=["contohnya","sebaliknya","bekas","gunting","pembaris","pemadam","sampul","penghuni","penyewa","tuan rumah","pasar malam","gerai","troli","laluan","simpang","lintasan","papan tanda","nombor telefon","peniaga","pagar","kunci","rak","pasu","langsir","bantal"];
+ const entries=window.SWIFT_MALAY_DICTIONARY;
+ const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"ms");
+ for(const word of words){
+  const source=entries.find(entry=>entry.word===word);
+  const record=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.ms[word];
+  assert.ok(source,"Malay source Dictionary entry exists: "+word);
+  assert.ok(record?.headword&&record?.breakdown&&record?.related,"Japanese headword and contextual detail exist: "+word);
+  assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,"Japanese headword uses Japanese script: "+word);
+  assert.equal(record.examples.length,source.examples.length,"entry-level example count preserved: "+word);
+  record.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,"entry example is Japanese: "+word));
+  const sourceSenses=source.senses?.length?source.senses:[source];
+  assert.equal(record.senses.length,sourceSenses.length,"every source sense preserved: "+word);
+  sourceSenses.forEach((sense,index)=>{
+   const translated=record.senses[index];
+   assert.ok(translated.definition,"Japanese sense definition exists: "+word+" "+index);
+   assert.equal(translated.examples.length,sense.examples.length,"sense example count preserved: "+word+" "+index);
+   translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,"sense example is Japanese: "+word));
+  });
+ }
+ assert.equal(coverage.translatedEntries,650,"all 650 unique Malay Dictionary headwords have Japanese translations");
+});
