@@ -19,7 +19,8 @@
     "gridMode": "word",
     "pronunciation": "kana-reading",
     "morphology": "japanese-inflection",
-    "tokenisation": "intl-segmenter-mixed-script"
+    "tokenisation": "intl-segmenter-mixed-script",
+    "translationTargetForExistingCourses": true
   },
   "packages": {
     "dictionary": {
@@ -67,7 +68,7 @@
     {
       "sourceLanguageCode": "en",
       "targetLanguageCode": "ja",
-      "status": "planned"
+      "status": "available-for-existing-course"
     },
     {
       "sourceLanguageCode": "ja",
@@ -77,7 +78,7 @@
     {
       "sourceLanguageCode": "zh",
       "targetLanguageCode": "ja",
-      "status": "planned"
+      "status": "available-for-existing-course"
     },
     {
       "sourceLanguageCode": "ja",
@@ -87,7 +88,7 @@
     {
       "sourceLanguageCode": "ms",
       "targetLanguageCode": "ja",
-      "status": "planned"
+      "status": "available-for-existing-course"
     }
   ],
   "linguisticFoundations": {
@@ -108,8 +109,9 @@
   "notes": [
     "Preparation metadata only. Japanese remains hidden and inactive throughout U3.10.",
     "No Japanese content files, vocabulary, lessons, questions or flashcards are included.",
-    "All six directed language pairs are planned; no direction is considered supported until its content and feature-specific regression are complete.",
-    "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists."
+    "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
+    "Japanese is inactive as a learning course but available as a translation target for existing English, Chinese and Malay courses in U3.10.",
+    "Reverse Japanese-source translation pairs remain planned for U4.0; no Japanese learning package is included in U3.10."
   ],
   "contentContract": "content/languages/ja/README.md",
   "contentValidator": "scripts/japanese/validate-japanese-content.mjs",
