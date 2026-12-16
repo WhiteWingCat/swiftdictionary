@@ -6,7 +6,7 @@ const read=name=>fs.readFileSync(path.resolve(__dirname,"../supabase/migrations"
 const runtime=read("20261215120000_u310_japanese_educationtile_runtime.sql");
 const selection=read("20261215130000_u310_japanese_educationtile_question_selection.sql");
 
-test("EducationTile can store ja only as a session translation target",()=>{
+test("EducationTile can store ja as a translation target while the learning course stays inactive",()=>{
   assert.match(runtime,/educationtile_sessions_translation_language_code_check[\s\S]*?'ja'::text/i);
   assert.match(runtime,/v_translation not in \('en','zh','ms','ja'\)/i);
   assert.match(runtime,/l\.code=v_translation and l\.is_active/i);
