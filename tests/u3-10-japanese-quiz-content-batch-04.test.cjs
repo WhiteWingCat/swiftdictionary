@@ -2,7 +2,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
-const sql=fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/20261215260000_u310_japanese_quiz_translation_batch_04.sql"),"utf8");
+const sql=fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/20261215261000_u310_japanese_quiz_translation_batch_04.sql"),"utf8");
 
 test("Quiz Japanese batch 04 adds 24 distinct existing source questions",()=>{
   const ids=[...sql.matchAll(/^\('([^']+)',\d+,'ja',1,/gm)].map(m=>m[1]);
