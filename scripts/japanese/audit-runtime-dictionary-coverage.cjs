@@ -76,6 +76,23 @@ for (const code of codes) {
   const entries = datasets[code];
   if (!Array.isArray(entries) || !entries.length) throw new Error("Runtime source Dictionary is empty: " + code);
   const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries, code);
+  let fullyTranslatedEntries = 0;
+  let partiallyTranslatedEntries = 0;
+  let entriesWithAnyJapaneseSense = 0;
+  let entriesWithoutAnyJapaneseSense = 0;
+  let entriesWithJapaneseHeadword = 0;
+  for (const entry of entries) {
+    const senses = Array.isArray(entry.senses) && entry.senses.length ? entry.senses : [entry];
+    const translatedSenseCount = senses.filter(sense => Boolean(String(sense.definitionJa || "").trim())).length;
+    if (entry.headwordTranslations?.ja) entriesWithJapaneseHeadword++;
+    if (translatedSenseCount === senses.length) fullyTranslatedEntries++;
+    else if (translatedSenseCount > 0) partiallyTranslatedEntries++;
+    else entriesWithoutAnyJapaneseSense++;
+    if (translatedSenseCount > 0) entriesWithAnyJapaneseSense++;
+  }
+  if (entriesWithAnyJapaneseSense !== coverage.translatedEntries) {
+    throw new Error(code + ": entry-level coverage disagrees with the overlay runtime");
+  }
   const missing = entries.filter(entry => !entry.definitionJa || !entry.headwordTranslations?.ja);
   const missingSlice = missing.slice(offset, offset + limit).map(entry => ({
     word: entry.word,
@@ -94,6 +111,11 @@ for (const code of codes) {
   report[code] = {
     totalEntries: entries.length,
     translatedEntries: coverage.translatedEntries,
+    entriesWithAnyJapaneseSense,
+    fullyTranslatedEntries,
+    partiallyTranslatedEntries,
+    entriesWithoutAnyJapaneseSense,
+    entriesWithJapaneseHeadword,
     missingEntries: coverage.missingEntries,
     totalSenses: coverage.totalSenses,
     translatedSenses: coverage.translatedSenses,
