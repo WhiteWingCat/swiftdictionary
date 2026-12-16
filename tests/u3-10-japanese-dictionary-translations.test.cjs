@@ -33,7 +33,7 @@ test("Japanese Dictionary overlay maps headwords, definitions and examples for a
     assert.ok(entry.examplesJa?.length);
     assert.equal(entry.translationStatus.ja,"machine_assisted_draft");
     assert.ok(coverage.translatedEntries>=1,"coverage includes the requested sample and any additional translated records");
-    assert.equal(coverage.complete,sample.code!=="ms","English and Chinese coverage is complete; Malay remains in progress");
+    assert.equal(coverage.complete,true,"Japanese Dictionary coverage is complete for all three existing courses");
   }
   const malay=window.SWIFT_MALAY_DICTIONARY.find(item=>item.word==="ada");
   assert.equal(malay.senses.filter(sense=>sense.definitionJa).length,2);
@@ -620,7 +620,7 @@ test("Japanese Dictionary source coverage reports unique source-backed entries w
  const malay=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(window.SWIFT_MALAY_DICTIONARY,"ms");
  assert.equal(malay.totalEntries,650);
  assert.equal(malay.translatedEntries,650);
- assert.equal(malay.missingEntries,25);
+ assert.equal(malay.missingEntries,0);
 });
 
 test("Japanese Dictionary expansion tranche 05 covers 20 further English and 20 Chinese entries",()=>{
