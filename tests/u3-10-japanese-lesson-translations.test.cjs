@@ -975,3 +975,34 @@ test("Japanese translations cover all 72 Malaysian Standard Malay permanent Less
  }
  assert.equal(Object.keys(translated).filter(id=>sourceIds.includes(id)).length,72,"all 72 Malay source lessons are covered");
 });
+
+
+test("English Lessons runtime loads and packages all 72 permanent source lessons",()=>{
+ const window={};
+ const sandbox={window};
+ const files=[
+  "data/languages/english-lessons.js",
+  "data/english-lessons-expansion.js",
+  "data/english-lessons-u3-6-tranche-01.js",
+  "data/english-lessons-u3-6-tranche-02.js",
+  "data/english-lessons-u3-6-tranche-03.js",
+  "data/english-lessons-u3-6-tranche-04.js",
+  "data/english-lessons-u3-6-tranche-05.js",
+  "data/english-lessons-u3-6-tranche-06.js"
+ ];
+ for(const file of files)vm.runInNewContext(read(file),sandbox,{filename:file});
+ const source=window.SWIFT_ENGLISH_LESSONS;
+ const permanent=["beginner","intermediate","advanced"].flatMap(difficulty=>
+  (Array.isArray(source?.[difficulty])?source[difficulty]:[]).map(item=>({...item,difficulty:item?.difficulty||difficulty}))
+ );
+ const ids=permanent.map(item=>item.id);
+ assert.equal(permanent.length,72,"the fully loaded English runtime catalogue contains 72 lessons");
+ assert.equal(new Set(ids).size,72,"all loaded English lesson IDs are unique");
+ const loader=read("js/core/content-loader.js");
+ for(const file of files)assert.ok(loader.includes('"'+file), "content loader includes "+file);
+ assert.match(loader,/loadSequential\(assets\.lessons\.en\.slice\(0,1\)\)/,"base English lesson catalogue loads first");
+ assert.match(loader,/loadSequential\(\[\.\.\.assets\.lessons\.en\.slice\(1\)/,"all English expansion tranches load before package merge");
+ assert.equal(permanent.filter(item=>item.difficulty==="beginner").length,24,"beginner catalogue has 24 lessons");
+ assert.equal(permanent.filter(item=>item.difficulty==="intermediate").length,24,"intermediate catalogue has 24 lessons");
+ assert.equal(permanent.filter(item=>item.difficulty==="advanced").length,24,"advanced catalogue has 24 lessons");
+});
