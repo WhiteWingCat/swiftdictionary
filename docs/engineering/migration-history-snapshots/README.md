@@ -42,3 +42,23 @@ The 49 Production / 51 Staging one-to-one version alignments are still not all i
 
 - Production: `production_20261205130100_u332_about_acknowledgement_regex_fix.sql.snapshot`
 - Staging: the five U3.0 variants, two U3.3 staging-games variants and two U3.3.2 regex-fix rows are stored in this directory under their recorded version and migration name.
+
+
+## Expanded source-hash audit — all current local-name matches
+
+A read-only audit compared the MD5 of every current repository migration file against the concatenated SQL text stored in the remote ledger, for every exact one-to-one migration-name match. This audit was generated from the 2026-12-16 ledger snapshot and is reproducible in the U3.10 branch using `scripts/supabase/audit-migration-ledger-source-hashes.mjs` and `tests/fixtures/supabase-migration-ledger-snapshot-2026-12-16.json`.
+
+| Environment | Ledger rows | Rows with one local source file | Hash checked | Exact source matches | Source mismatches | Stored SQL unavailable |
+|---|---:|---:|---:|---:|---:|---:|
+| Production | 147 | 126 | 123 | 101 | 22 | 3 |
+| Staging | 157 | 116 | 112 | 67 | 45 | 4 |
+
+- The 22 Production source mismatches are preserved in `production-additional-source-drift.md` (21 additional rows) plus the individual Production U3.3.2 snapshot already listed above.
+- The 45 Staging source mismatches are preserved in `staging-additional-source-drift.md` (38 additional rows) plus the five U3.0 and two U3.3.2 individual snapshots listed above.
+- Two Staging U3.3 staging-games completion-exemption records have no current local migration source and are preserved separately as individual snapshots.
+- The three Production rows with unavailable stored SQL are the three U3.5 migrations registered during the earlier ledger-only repair. The four Staging rows with unavailable stored SQL are those three U3.5 records plus the personal lesson allowlist registration. Their SQL was not replayed.
+- The 21 Production and 41 Staging ledger rows without a unique current local migration source remain unmatched and need separate provenance work.
+
+**Important correction:** the earlier 49 Production / 51 Staging version alignments were made by exact unique migration-name mapping and canonical-version preconditions. This full hash audit shows that migration-name/version alignment is not proof of SQL identity. Some of the aligned rows are among the 67 source mismatches. Treat all such version alignments as provisional for future CLI deployment until the exact applied SQL has been semantically reviewed or a reviewed forward migration supersedes it. Do not use the current ledger state as permission for a broad `supabase db push`.
+
+The CI audit is a static comparison against the 2026-12-16 remote snapshot, not a live connection to Supabase. It verifies that the repository still matches the captured source hashes and fails on new, unclassified mismatches or stale exception entries. It does not certify that the historical SQL variants are semantically equivalent.
