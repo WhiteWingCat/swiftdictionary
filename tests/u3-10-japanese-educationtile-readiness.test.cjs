@@ -4,7 +4,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const migration=fs.readFileSync(path.resolve(__dirname,"../supabase/migrations/20261215150000_u310_japanese_educationtile_readiness.sql"),"utf8");
 
-test("EducationTile overview keeps Japanese inactive until the language registry enables it",()=>{
+test("EducationTile overview recognises the registered Japanese translation target while the learning course remains inactive",()=>{
   assert.match(migration,/v_translation='ja' and exists\([\s\S]*?l\.code='ja' and l\.is_active/i);
   assert.match(migration,/when v_translation='ja' then null else v_translation end/i);
 });
