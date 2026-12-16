@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+"use strict";
+
+// Audits Japanese coverage against the same cumulative Dictionary assets used by
+// content-loader.js, not just the original language-owned base dictionaries.
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "../..");
+const quietConsole = { log(){}, info(){}, warn(){}, error(...args){ console.error(...args); } };
+const window = {};
+const sandbox = { window, console: quietConsole };
+const englishBatches = Array.from({ length: 17 }, (_, index) =>
+  `data/english-expansion-u3-6-batch-${String(index + 1).padStart(2, "0")}.js`
+);
+const chineseTranches = [
+  "data/chinese-dictionary-u3-5.js",
+  ...Array.from({ length: 8 }, (_, index) =>
+    `data/chinese-dictionary-u3-5-tranche${index + 6}.js`
+  ),
+  "data/chinese-dictionary-u3-5-reading-overrides.js"
+];
+const sourceFiles = [
+  "data/languages/english-dictionary.js",
+  "data/english-expansion.js",
+  ...englishBatches,
+  "data/english-baseline-categories.js",
+  "data/languages/chinese-dictionary.js",
+  "data/chinese-characters.js",
+  ...chineseTranches,
+  "data/languages/malay-dictionary.js",
+  "data/malay-word-families-u3-7.js",
+  "data/languages/japanese-dictionary-translations.js",
+  "js/core/dictionary-translation-overlay.js"
+];
+
+for (const relative of sourceFiles) {
+  const filename = path.join(root, relative);
+  if (!fs.existsSync(filename)) throw new Error("Missing runtime Dictionary asset: " + relative);
+  vm.runInNewContext(fs.readFileSync(filename, "utf8"), sandbox, { filename: relative });
+}
+
+const english = [
+  ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
+  ...(window.SWIFT_ENGLISH_EXPANSION || []),
+  ...Array.from({ length: 17 }, (_, index) =>
+    window[`SWIFT_ENGLISH_U36_BATCH_${String(index + 1).padStart(2, "0")}`] || []
+  ).flat()
+];
+const chineseSource = [
+  ...(window.SWIFT_CHINESE_BASE_DICTIONARY || []),
+  ...(window.SWIFT_CHINESE_WORDS || [])
+];
+const chinese = [...new Map(
+  chineseSource.filter(entry => entry?.word).map(entry => [String(entry.word), entry])
+).values()];
+const malay = Array.isArray(window.SWIFT_MALAY_DICTIONARY)
+  ? window.SWIFT_MALAY_DICTIONARY
+  : [];
+
+const datasets = { en: english, zh: chinese, ms: malay };
+const args = process.argv.slice(2);
+const language = args.find(arg => !arg.startsWith("--")) || "all";
+const numberArg = name => {
+  const value = args.find(arg => arg.startsWith(name + "="));
+  return value ? Math.max(0, Number(value.slice(name.length + 1)) || 0) : 0;
+};
+const offset = numberArg("--offset");
+const limit = numberArg("--limit") || 25;
+const dumpMissing = args.includes("--dump-missing");
+const codes = language === "all" ? ["en", "zh", "ms"] : [language];
+
+const report = {};
+for (const code of codes) {
+  const entries = datasets[code];
+  if (!Array.isArray(entries) || !entries.length) throw new Error("Runtime source Dictionary is empty: " + code);
+  const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries, code);
+  const missing = entries.filter(entry => !entry.definitionJa || !entry.headwordTranslations?.ja);
+  const missingSlice = missing.slice(offset, offset + limit).map(entry => ({
+    word: entry.word,
+    part: entry.part || "",
+    morphology: entry.morphology || null,
+    derivedFrom: entry.morphology?.derivedFrom || null,
+    senses: (Array.isArray(entry.senses) && entry.senses.length ? entry.senses : [entry]).map(sense => ({
+      definition: sense.definition || "",
+      definitionEn: sense.definitionEn || "",
+      definitionZh: sense.definitionZh || "",
+      examples: sense.examples || [],
+      examplesEn: sense.examplesEn || [],
+      examplesZh: sense.examplesZh || []
+    }))
+  }));
+  report[code] = {
+    totalEntries: entries.length,
+    translatedEntries: coverage.translatedEntries,
+    missingEntries: coverage.missingEntries,
+    totalSenses: coverage.totalSenses,
+    translatedSenses: coverage.translatedSenses,
+    missingSenses: coverage.missingSenses,
+    complete: coverage.complete,
+    missingOffset: offset,
+    missingReturned: missingSlice.length,
+    missingSample: dumpMissing ? missingSlice : missingSlice.slice(0, 10)
+  };
+}
+
+process.stdout.write(JSON.stringify({
+  sourceAssetsLoaded: sourceFiles.length,
+  languages: report
+}, null, 2) + "\n");
