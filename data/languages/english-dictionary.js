@@ -12087,7 +12087,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "踉跄；蹒跚的一步",
         "examples": [
           "He took a stagger before catching the rail.",
-          "He took a stagger before catching the rail."
+          "She recovered from a brief stagger and continued walking."
         ]
       }
     ]
