@@ -93,3 +93,22 @@ Additional feature-content coverage verified by the focused regression:
 - Flashcards: Japanese Dictionary-derived and custom-card translation support, including session snapshots.
 
 The workflow's overlay validator reports **19 migration files / 705 rows**, valid with zero errors. These are source-controlled preparation artifacts only. No Staging or Production migration/write was performed; Japanese remains inactive and hidden, PR #58 remains draft, and no preview, merge or deployment is authorized by this checkpoint. Earlier browser comparison/readiness runs were on an older application head; current-head Windows Chrome/Edge performance/PWA verification remains outstanding. Human linguistic review remains post-release follow-up and is not represented by automated QA.
+
+
+## Release-readiness follow-through — 2026-12-16
+
+### Windows browser performance
+
+Windows Server 2025 A/B measurements used Chrome Stable 159.0.8154.108 and Edge 159.0.4402.55, isolated local main/feature mocks, 50 ms RTT, 10 Mbps download and 5 Mbps upload. Each browser had 3 cold navigations, 9 warm reloads and 3 first-search interactions. Cold interactive-ready median: Chrome **4,106 ms main → 3,322 ms feature** (19.1% lower); Edge **4,095 → 3,331 ms** (18.7% lower). Warm reload medians: Chrome **133 → 172 ms**, Edge **139 → 150 ms**. First-search interaction medians: Chrome **63.9 → 91.4 ms**, Edge **79.8 → 88.4 ms**. Thus the cold gain is measurable, while warm/search are slightly slower in this small synthetic sample. Branch cold samples had no long tasks, failed requests or page errors. This is not a Production/physical-PC benchmark. Browser data came from application commit `f5bc58f131d69c011a224434a9c80c176c8ad861`; subsequent commits did not alter Dictionary-readiness application code.
+
+### PWA offline fallback
+
+The service-worker browser regression exposed a stale cached app document being returned on offline navigation. The navigation handler now bypasses the HTTP cache with `cache: 'no-store'` and selects the precached offline document immediately when `WorkerNavigator.onLine` reports false, while retaining network-failure fallback. The verified Japanese offline page reports heading `現在オフラインです`, retry label `再試行`, `lang=ja`, and localized title `オフラインです — SwiftDictionary`. Current-head PWA run `49715749234` passed; the stronger test with the local server stopped also passed in `49715249714`. The workflow uses `ubuntu-24.04` with the pinned Playwright build.
+
+### Migration ledger and database integration audit
+
+- The duplicate U3.10 version `20261215260000` was resolved by moving Quiz translation batch 04 to `20261215261000_u310_japanese_quiz_translation_batch_04.sql`. The dependent batch test was updated.
+- `scripts/japanese/validate-overlay-migrations.mjs` now checks unique 14-digit versions across all 26 U3.10 migrations. Its regression test rejects duplicate version prefixes. Exact-head workflow `49715749301` passed **373/373 tests**; the validator passed **19 content batch files / 705 rows**, checked **26 U3.10 migration files**, and returned zero errors.
+- Production and Staging were inspected read-only. Neither ledger contains a U3.10 migration and neither `public.languages` table contains `ja`. Inspected `private.quiz_question_bank`, `private.educationtile_question_bank` and `private.learning_content_catalog` columns/constraints align except the pre-existing EducationTile status constraint: Staging includes `preview`, Production does not. U3.10's prepared EducationTile rows use `approved`.
+- The repository still contains a separate legacy U3.5 duplicate prefix `20261209150000` for Chinese Quiz selected-translation and Chinese Lessons batch 01. Neither database ledger uses that version; the same historical effects are recorded under different versions in Staging and Production. Renaming or replaying those files without a reviewed cross-environment ledger reconciliation could reapply deployed SQL. This was deliberately not changed as part of U3.10 and blocks broad migration pushes until separately reconciled and explicitly approved.
+- No Staging/Production writes or migrations, Japanese activation, preview, merge or deployment occurred. PR #58 remains draft. Release remains gated on the legacy U3.5 migration-history reconciliation, final integration review and explicit owner approval.
