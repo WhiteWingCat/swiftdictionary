@@ -166,7 +166,16 @@
       summary:"特定の単語同士が自然に組み合わされる理由を学びましょう。",
       explanation:"英語では、特定の単語同士が慣用的に組み合わされます。たとえば make a decision（決定する）、heavy rain（大雨）と言います。ほかの組み合わせも論理的には可能に見えるかもしれませんが、自然な表現は決まっています。make a decision は選択肢を検討して決めること、take responsibility は責任を引き受けることです。make progress（進歩する）、meet a deadline（期限を守る）、raise an issue（問題を提起する）、pose a problem（問題を引き起こす）、highly unlikely（可能性が非常に低い）、deeply concerned（深く懸念している）なども覚えましょう。heavy rain は自然な組み合わせで、strong rain とは通常言いません。",
       points:["コロケーションとは、よく一緒に使われる単語の組み合わせです。","文法的に可能かどうかだけでなく、自然に聞こえる組み合わせを選びましょう。","make a decision は選択肢を検討して決めることです。","take responsibility は責任を引き受けることです。","make progress は前進する、または改善することです。","heavy rain は自然な組み合わせで、meet a deadline は期限までに終えることです。","raise an issue は話題を提起し、pose a problem は困難を生み出すことです。","highly unlikely は可能性が非常に低いこと、deeply concerned は強く心配していることです。"],
-      examples:["今日は決定する必要があります。（We need to make a decision today.）","大雨のため試合が延期されました。（Heavy rain delayed the match.）","選択肢を比較した後、彼女は決断しました。（After comparing the options, she made a decision.）","チームの各メンバーは、自分の作業を確認する責任を持つべきです。（Every team member should take responsibility for checking their work.）","そのプログラムは従業員の進歩を助けました。（The programme helped employees make progress.）","大雨のためイベントは中止されました。（The event was cancelled because of heavy rain.）","期限を守り、深刻な問題は早めに提起しなければなりません。（We must meet the deadline and raise any serious issue early.）","遅延は問題を引き起こす可能性があり、管理者は深く懸念していました。中止の可能性は非常に低いものでした。"],
+      examples:[
+        "今日は決定する必要があります。（We need to make a decision today.）",
+        "大雨のため試合が延期されました。（Heavy rain delayed the match.）",
+        "選択肢を比較した後、彼女は決断しました。（After comparing the options, she made a decision.）",
+        "チームの各メンバーは、自分の作業を確認する責任を持つべきです。（Every team member should take responsibility for checking their work.）",
+        "そのプログラムは従業員の進歩を助けました。（The programme helped employees make progress.）",
+        "大雨のためイベントは中止されました。（The event was cancelled because of heavy rain.）",
+        "期限を守り、深刻な問題は早めに提起しなければなりません。（We must meet the deadline and raise any serious issue early.）",
+        "遅延は問題を引き起こす可能性があり、管理者は深く懸念していました。中止の可能性は非常に低いものでした。（The delay could pose a problem, so the manager was deeply concerned; cancellation was highly unlikely.）"
+      ],
       mistakes:["「間違いをする」は make a mistake と言います。この意味で do a mistake は自然ではありません。"],
       practices:[
         {q:"自然なコロケーションを選びましょう。",options:["do a decision","make a decision","build a decision"],answer:1},
@@ -203,7 +212,17 @@
       summary:"現実的な未来の可能性と、仮定上の状況を区別しましょう。",
       explanation:"第一条件文は、現実的または起こり得る未来を表します。形は if + 現在形、will + 動詞の原形です。第二条件文は、現実とは異なる想像上の状況や可能性の低い状況を表します。形は if + 過去形、would + 動詞の原形です。第二条件文の過去形は、必ずしも過去の時間ではなく、現実からの距離を示します。unless は「〜でなければ」、even if は「たとえ〜でも」という意味です。ゼロ条件文は一般的な事実を表し、第三条件文は過去の現実とは異なる条件と結果を表します。provided that は「〜という条件で」という意味です。混合条件文では、条件と結果が異なる時間を指します。",
       points:["第一条件文：If it rains, we will stay inside.（雨が降れば、屋内にいます。）","第二条件文：If I had more time, I would learn another language.（もっと時間があれば、別の言語を学ぶのに。）","これらの形では、通常 if 節に will を直接置きません。","unless は「〜でなければ」という意味で、結果を妨げる条件を導きます。","even if は「たとえ〜でも」という意味で、条件にかかわらず結果が変わらないことを示します。","hypothetical は想像上の、realistic は現実的なという意味です。","ゼロ条件文：If you heat ice, it melts.（氷を熱すると溶けます。）","第三条件文：If they had booked earlier, they would have paid less.（もっと早く予約していれば、支払いは少なかったでしょう。）","provided that は「〜という条件で」という意味です。","混合条件文は、条件と結果が異なる時間を指す形です。"],
-      examples:["列車が遅れたら、タクシーを呼びます。（If the train is late, we will call a taxi.）","海の近くに住んでいたら、毎朝泳ぐでしょう。（If I lived near the sea, I would swim every morning.）","今出発しなければ、列車に乗り遅れます。（Unless we leave now, we will miss the train.）","たとえ雨が降っても、イベントは続きます。（Even if it rains, the event will continue.）","仮定上の例は想像した状況で、現実的な計画は実際の制約を考慮します。","海面で水を100度まで熱すると沸騰します。（If water reaches 100°C at sea level, it boils.）","もっと早く予約していれば、支払いは少なかったでしょう。（If they had booked earlier, they would have paid less.）","部屋をきれいにしておくという条件で、その部屋を使えます。（You may use the room provided that you leave it clean.）","もしその申し出を受けていたら、今ごろシンガポールに住んでいたでしょう。（If I had accepted the offer, I would be living in Singapore now.）"],
+      examples:[
+        "列車が遅れたら、タクシーを呼びます。（If the train is late, we will call a taxi.）",
+        "海の近くに住んでいたら、毎朝泳ぐでしょう。（If I lived near the sea, I would swim every morning.）",
+        "今出発しなければ、列車に乗り遅れます。（Unless we leave now, we will miss the train.）",
+        "たとえ雨が降っても、イベントは続きます。（Even if it rains, the event will continue.）",
+        "仮定上の例は想像した状況で、現実的な計画は実際の制約を考慮します。（A hypothetical example is imagined; a realistic plan considers actual limits.）",
+        "海面で水を100度まで熱すると沸騰します。（If water reaches 100°C at sea level, it boils.）",
+        "もっと早く予約していれば、支払いは少なかったでしょう。（If they had booked earlier, they would have paid less.）",
+        "部屋をきれいにしておくという条件で、その部屋を使えます。（You may use the room provided that you leave it clean.）",
+        "もしその申し出を受けていたら、今ごろシンガポールに住んでいたでしょう。（If I had accepted the offer, I would be living in Singapore now.）"
+      ],
       mistakes:["誤：If it will rain, we will stay inside. 正：If it rains, we will stay inside.","第二条件文の過去形は、必ずしも過去の出来事を表すのではなく、仮定上の状況を示します。"],
       practices:[
         {q:"現実的な未来の条件を完成させましょう。「If she ___ early, we will have time for coffee.」",options:["arrives","will arrive","would arrive"],answer:0},
@@ -274,7 +293,22 @@
       summary:"意味や文脈に基づいて、似た単語の中から適切な語を選びましょう。",
       explanation:"類義語に近い単語は意味の一部を共有しますが、常に置き換えられるわけではありません。imply は何かを間接的に示唆すること、infer は証拠から結論を導くことです。economic は経済に関する、economical はお金や資源を節約するという意味です。tactful は相手を傷つけないよう配慮する、candid は率直で正直な、harsh は厳しい、reluctant は気が進まない、disclose は情報を明らかにするという意味です。historic は歴史的に重要な、historical は過去に関する、ensure は確実にする、assure は相手に請け合う、eminent は著名な、imminent は差し迫った、adopt は採用する、adapt は適応させる、complement は補完する、compliment は褒める、discreet は慎重な、discrete は別々の、credible は信頼できる、credulous は信じやすいという意味です。",
       points:["似た単語の辞書上の重なりだけでなく、正確な意味の関係を確認しましょう。","imply は話し手や文章が示唆すること、infer は聞き手や読者が結論を導くことです。","意図した意味と文法的な文脈に合う単語を選びましょう。","tactful は配慮深い、candid は率直な、harsh は厳しい、または不親切なという意味です。","incidental は副次的な、または主目的ではないことです。","reluctant は気が進まない、disclose は情報を明らかにすることです。","historic は歴史的に重要な、historical は過去に関係するという意味です。","ensure は確実にする、assure は相手に請け合うことです。","eminent は著名な、imminent は差し迫ったという意味です。","adopt は採用する、adapt は適応させるという意味です。","complement は補完する、compliment は褒めるという意味です。","discreet は慎重な、discrete は別々のという意味です。","credible は信頼できる、credulous は何でも信じやすいという意味です。"],
-      examples:["その報告書は、来年費用が上がる可能性を示唆しています。（The report implies that costs may rise next year.）","不足しているデータから、分析担当者は調査が不完全だったと推測しました。（From the missing data, the analyst inferred that the survey was incomplete.）","この車は維持費が安いです。（This car is economical to run.）","彼女の配慮深い返答は、話し手を恥ずかしい思いにさせませんでした。（Her tactful response avoided embarrassing the speaker.）","彼はリスクについて率直に話しましたが、厳しい言い方はしませんでした。（He was candid about the risks without being harsh.）","何気ない一言が有益な議論につながりました。（An incidental remark led to a useful discussion.）","彼女は詳細を明らかにすることに気が進みませんでした。（She was reluctant to disclose the details.）","その合意は歴史的な出来事でした。博物館には歴史的な品々が展示されています。","ファイルがバックアップされていることを確認してください。手順は安全だと保証します。","著名な学者が、嵐が差し迫っていると警告しました。","その組織は方針を採用し、地域に合わせて調整しました。","カーテンは部屋を引き立て、司会者はデザイナーを褒めました。","機密情報は慎重に扱ってください。データは別々のグループに保存されています。","その証人は信頼できる説明をしました。何でも信じる読者なら、すべてを受け入れるかもしれません。"],
+      examples:[
+        "その報告書は、来年費用が上がる可能性を示唆しています。（The report implies that costs may rise next year.）",
+        "不足しているデータから、分析担当者は調査が不完全だったと推測しました。（From the missing data, the analyst inferred that the survey was incomplete.）",
+        "この車は維持費が安いです。（This car is economical to run.）",
+        "彼女の配慮深い返答は、話し手を恥ずかしい思いにさせませんでした。（Her tactful response avoided embarrassing the speaker.）",
+        "彼はリスクについて率直に話しましたが、厳しい言い方はしませんでした。（He was candid about the risks without being harsh.）",
+        "何気ない一言が有益な議論につながりました。（An incidental remark led to a useful discussion.）",
+        "彼女は詳細を明らかにすることに気が進みませんでした。（She was reluctant to disclose the details.）",
+        "その合意は歴史的な出来事でした。博物館には歴史的な品々が展示されています。（The agreement was a historic moment; the museum displays historical objects.）",
+        "ファイルがバックアップされていることを確認してください。手順は安全だと保証します。（Please ensure the files are backed up; I assure you the process is safe.）",
+        "著名な学者が、嵐が差し迫っていると警告しました。（An eminent scholar warned that a storm was imminent.）",
+        "その組織は方針を採用し、地域に合わせて調整しました。（The organisation adopted the policy and adapted it for local needs.）",
+        "カーテンは部屋を引き立て、司会者はデザイナーを褒めました。（The curtains complement the room; the host complimented the designer.）",
+        "機密情報は慎重に扱ってください。データは別々のグループに保存されています。（Be discreet with confidential information; the data are stored in discrete groups.）",
+        "その証人は信頼できる説明をしました。何でも信じる読者なら、すべてを受け入れるかもしれません。（The witness gave a credible account; a credulous reader might accept every claim.）"
+      ],
       mistakes:["imply と infer を取り違えないでください。書き手は imply（示唆）し、読み手は infer（推論）します。","economic growth（経済成長）と an economical design（節約になる設計）は意味が異なります。"],
       practices:[
         {q:"話し手が考えを直接言わず、間接的に示すとき、その行為を表す動詞はどれですか？",options:["infer","imply","assume"],answer:1},
@@ -504,15 +538,15 @@
         "この文脈で sugar は不可算名詞なので much sugar を使います。"
       ],
       examples:[
-        "役に立つ助言をいくつかもらいました。",
-        "彼女はノートを三冊買いました。",
-        "その講座について情報を一つ教えていただけますか？",
-        "そのスタジオは新しい機材をいくつか購入しました。",
-        "その活動には機材が一つ必要です。",
-        "その部屋にはまだ家具があまりありません。",
-        "子どもが一人待っていて、二人が遊んでいます。",
-        "皿の上にパンが二切れあります。",
-        "このレシピには砂糖がどれくらい必要ですか？"
+        "役に立つ助言をいくつかもらいました。（I received some useful advice.）",
+        "彼女はノートを三冊買いました。（She bought three notebooks.）",
+        "その講座について情報を一つ教えていただけますか？（Could you give me a piece of information about the course?）",
+        "そのスタジオは新しい機材をいくつか購入しました。（The studio bought some new equipment.）",
+        "その活動には機材が一つ必要です。（We need a piece of equipment for the activity.）",
+        "その部屋にはまだ家具があまりありません。（There is not much furniture in the room yet.）",
+        "子どもが一人待っていて、二人が遊んでいます。（One child is waiting; two children are playing.）",
+        "皿の上にパンが二切れあります。（There are two slices of bread on the plate.）",
+        "このレシピには砂糖がどれくらい必要ですか？（How much sugar do we need for the recipe?）"
       ],
       breakdown:{
         title:"数量を表す句の構造",
@@ -627,12 +661,12 @@
         "状況や相手との関係に合った表現を選びましょう。"
       ],
       examples:[
-        "皆さん、おはようございます。お元気ですか？",
-        "こんにちは。タンさんとお話しできますか？",
-        "こんばんは。イベントへようこそ。",
-        "待っていてくれてありがとう。",
-        "すみません、一番近いバス停はどこですか？",
-        "気をつけて。また来週会いましょう。"
+        "皆さん、おはようございます。お元気ですか？（Good morning, everyone. How are you?）",
+        "こんにちは。タンさんとお話しできますか？（Good afternoon. Could I speak to Mr Tan?）",
+        "こんばんは。イベントへようこそ。（Good evening, and welcome to our event.）",
+        "待っていてくれてありがとう。（Thanks for waiting for me.）",
+        "すみません、一番近いバス停はどこですか？（Excuse me, where is the nearest bus stop?）",
+        "気をつけて。また来週会いましょう。（Take care, and see you next week.）"
       ],
       mistakes:[
         "Good night は、初めて会ったときの通常のあいさつではなく、別れるときや寝る前によく使います。",
@@ -660,13 +694,13 @@
         "Corner は道路や端が交わる場所を表します。"
       ],
       examples:[
-        "駅は市場の隣にあります。",
-        "図書館から本を借りました。",
-        "病院は橋の向こう側にあります。",
-        "博物館の近くにあるレストランで夕食を食べました。",
-        "正面入口でお待ちください。",
-        "一番近い出口は角を曲がったところにあります。",
-        "私たちの電車は二番線から出発します。切符を用意してください。"
+        "駅は市場の隣にあります。（The train station is beside the market.）",
+        "図書館から本を借りました。（I borrowed a book from the library.）",
+        "病院は橋の向こう側にあります。（The hospital is across the bridge.）",
+        "博物館の近くにあるレストランで夕食を食べました。（We had dinner at a restaurant near the museum.）",
+        "正面入口でお待ちください。（Please wait at the main entrance.）",
+        "一番近い出口は角を曲がったところにあります。（The nearest exit is around the corner.）",
+        "私たちの電車は二番線から出発します。切符を用意してください。（Our train leaves from platform two. Keep your ticket ready.）"
       ],
       mistakes:[
         "Entrance と exit を混同しないでください。entrance は入る場所、exit は出る場所です。",
