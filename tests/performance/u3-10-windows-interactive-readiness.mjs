@@ -95,7 +95,10 @@ async function capture(page, browser, sampleIndex, run, readiness, httpStatus) {
         javascriptCount:js.length,
         javascriptTransferBytes:js.reduce((sum,item) => sum + (item.transferSize || 0), 0),
         stylesheetCount:css.length,
-        stylesheetTransferBytes:css.reduce((sum,item) => sum + (item.transferSize || 0), 0)
+        stylesheetTransferBytes:css.reduce((sum,item) => sum + (item.transferSize || 0), 0),
+        japaneseUiLocalizationLoaderLoaded:resources.some(item => new URL(item.name).pathname.endsWith("/ui-localization-loader.js")),
+        japaneseUiLocalizationModuleLoaded:resources.some(item => new URL(item.name).pathname.endsWith("/ui-localization.js")),
+        japaneseUiLocalizationModuleTransferBytes:resources.filter(item => new URL(item.name).pathname.endsWith("/ui-localization.js")).reduce((sum,item) => sum + (item.transferSize || 0), 0)
       },
       largestResources,
       runtime:{
@@ -134,7 +137,7 @@ async function measureSearchInteraction(page) {
     window.__swiftPerf.searchObserver.observe(grid, { childList:true, subtree:true, characterData:true, attributes:true });
   });
   await page.locator("#search").fill("water");
-  await page.waitForFunction(() => window.__swiftPerf?.searchRenderedAt !== null, { timeout:10000 });
+  await page.waitForFunction(() => window.__swiftPerf?.searchRenderedAt !== null, null, { timeout:10000 });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       window.__swiftPerf.searchPaintedAt = performance.now();
@@ -194,6 +197,7 @@ async function measureSample(browser, config, sampleIndex) {
       controlVisibleMs, dataAssetsReadyMs, interactiveReadyMs
     }, response?.status() ?? null);
   cold.browserDiagnostics=diagnosticSnapshot();
+  if(cold.resources.japaneseUiLocalizationModuleLoaded)throw new Error("English UI sessions must not download the Japanese localization catalogue.");
   results.push(cold);
 
   for (let index = 1; index <= warmReloadCount; index += 1) {
