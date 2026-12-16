@@ -140,6 +140,7 @@ test("Japanese localization is wired to standalone Terms, Sources, Feedback, Pre
     ["Premium is not currently available to purchase.","プレミアムプランは現在購入できません。"],
     ["You're currently offline","現在オフラインです"],
     ["Reconnect to the internet, then try again.","インターネットに再接続してから、もう一度お試しください。"]
+    ,["Try again","再試行"]
     ,["Terms & Conditions — SwiftDictionary","利用規約 — SwiftDictionary"]
     ,["Dictionary Data Sources — SwiftDictionary","辞書データの出典 — SwiftDictionary"]
     ,["Feedback · SwiftDictionary","フィードバック · SwiftDictionary"]
