@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 
 const root = process.cwd();
@@ -97,6 +98,8 @@ for (const exception of manifest.allowedMismatches) {
   if (!row?.local_path) { missing.push(`${exception.environment} ${exception.version} ${exception.name}: no current local source path`); continue; }
   const localPath = path.join(root, row.local_path);
   const historicalSql = getHistoricalSql(exception.environment, row);
+  const snapshotHash = createHash("md5").update(historicalSql).digest("hex");
+  if (snapshotHash !== row.statement_md5) throw new Error(`Archived SQL hash mismatch for ${exception.environment} ${row.version} ${row.name}: expected ${row.statement_md5}, got ${snapshotHash}`);
   const currentSql = fs.readFileSync(localPath, "utf8");
   const historicalTokens = tokenizeSql(historicalSql);
   const currentTokens = tokenizeSql(currentSql);
