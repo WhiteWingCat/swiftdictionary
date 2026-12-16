@@ -33,15 +33,15 @@ test("Quiz overlay batches skip exact source revisions that are not approved in 
 
 test("Disposable Japanese Quiz source fixture pins every approved source to its exact seeded revision",()=>{
   const fixture=fs.readFileSync(path.resolve(__dirname,"fixtures/u310-japanese-quiz-source-fixture.sql"),"utf8");
-  assert.doesNotMatch(fixture, /\\bundefined\\b/, "SQL fixture must not contain missing JavaScript revision values");
+  assert.doesNotMatch(fixture, /\bundefined\b/, "SQL fixture must not contain missing JavaScript revision values");
   const seeded=new Map();
-  for(const line of fixture.split(/\\r?\\n/)){
-    const match=line.match(/^\\s*\\('([^']+)',(\\d+),'(?:en|zh|ms)'/);
+  for(const line of fixture.split(/\r?\n/)){
+    const match=line.match(/^\s*\('([^']+)',(\d+),'(?:en|zh|ms)'/);
     if(match) seeded.set(match[1],Number(match[2]));
   }
   const wanted=[];
-  for(const line of fixture.split(/\\r?\\n/)){
-    const match=line.match(/^\\s*\\('([^']+)',(\\d+)\\),?\\s*$/);
+  for(const line of fixture.split(/\r?\n/)){
+    const match=line.match(/^\s*\('([^']+)',(\d+)\),?\s*$/);
     if(match) wanted.push({questionId:match[1],revision:Number(match[2])});
   }
   assert.equal(seeded.size,345,"fixture must seed the 345 synthetic source revisions");
