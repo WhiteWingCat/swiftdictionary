@@ -49,7 +49,8 @@ function tokenizeSql(sql) {
       if (tag) {
         const end = sql.indexOf(tag, i + tag.length);
         if (end < 0) throw new Error("Unterminated SQL dollar-quoted body");
-        tokens.push("D:" + sql.slice(i, end + tag.length));
+        const bodyTokens = tokenizeSql(sql.slice(i + tag.length, end));
+        tokens.push("D:" + tag + ":" + bodyTokens.join("\u001f"));
         i = end + tag.length;
         continue;
       }
