@@ -24,7 +24,7 @@ test("Daily History names Malay learning activities and resolves Malay titles", 
 
 test("Malay remains selectable as a support language for the Malay learning course", () => {
   assert.match(html, /function syncMalayTargetOptionAvailability\(\)/);
-  assert.match(html, /All registered learning languages may also be selected as the support language/);
+  assert.match(html, /Japanese is selectable here while remaining unavailable as a learning course/);
   assert.match(html, /option\.disabled=false/);
   assert.match(html, /translationLanguage=requestedLanguage;/);
   assert.doesNotMatch(html, /translationLanguage=requestedLanguage==="ms"/);
