@@ -30,7 +30,18 @@
 - Preserve existing allowances, resets, session/history behaviour, progress, gameplay contracts and accessibility unless a separately approved scope changes them.
 - Dictionary lookup remains free and unlimited.
 
-## 4. Current release position and open operational follow-ups
+## 4. Current release position and operational follow-ups
+
+### U3.10 — Supabase migration history reconciliation (2026-12-16)
+
+- The owner authorized ledger-only migration-history repair in both Production and Staging. No migration SQL replay, schema change, application-data modification, or deployment was authorized or performed.
+- Corrected the duplicate U3.5 migration filename prefix. The Chinese Quiz migration source now uses `20261209154000`, matching its recorded version in both environments; Chinese Lessons batch 01 remains `20261209150000`. Corrected the personal lesson allowlist source filename from the invalid 12-digit prefix `202611090001` to `20261109101305`; Production already used this version and Staging's ledger entry was aligned to it.
+- Production U3.6 entries were aligned from generated versions `20261212100708` and `20261212100712` to repository versions `20261212034002` and `20261212034318`. Staging already had the canonical U3.6 versions.
+- Beyond U3.6, a guarded transaction aligned 49 unique Production records and 56 unique Staging records where one exact migration name mapped to one repository file, one remote row existed, and the canonical version was unoccupied. Every transaction checked all preconditions before mutation and verified all target rows afterward.
+- Final read-back: Production 147 ledger rows, Staging 157; all three U3.5 rows and both U3.6 rows have canonical versions and exact names. Production has 10 repeated migration names; Staging has 2. These duplicate-name histories were intentionally retained because they may reflect repeated application of revised SQL. No duplicate history was collapsed.
+- Remaining unmatched historical/staging-only rows and repeated-name groups require provenance review. Do not bulk-renumber or delete them without identifying the exact SQL revision represented by each application.
+- Repository branch `u3.10-migration-history-reconciliation`; draft PR [#59](https://github.com/WhiteWingCat/swiftdictionary/pull/59). Added a 14-digit unique-prefix validator and CI workflow. The validator passed on the latest branch head at the time of this record. The PR is draft and not merged.
+- Supabase CLI `db push --dry-run` remains unverified because no authenticated CLI session was available. No claim is made that a future CLI deployment is now fully cleared. Before the next CLI deployment, run the validator, inspect the exact target ledger, obtain a CLI dry-run, and confirm only intended new migrations would run.
 
 ### U3.6 English Expansion
 
@@ -39,7 +50,7 @@
 - The required U3.6 Production Supabase migrations were applied before merge. Recorded Production migration versions: `20261212100708` and `20261212100712`; repository SQL filename prefixes: `20261212034002` and `20261212034318`.
 - Production content verification recorded English 72 permanent Lessons, 56 Daily Topics, 50 Daily Applications and 186 Daily Discovery; Chinese and Malay Daily Discovery 93 each. EducationTile retained 240 approved questions for each of nine en/zh/ms language pairs. Existing approved Quiz banks were preserved; U3.6 draft packs were not promoted.
 - Exact-head U3.6 required feature/content/Auth/RPC checks were recorded passed in the legacy MDR and Phase 8 archive.
-- **Open operational item:** reconcile the two Production Supabase generated migration versions with repository migration filenames using the documented Supabase migration-repair workflow before the next CLI-based migration deployment. Do not reapply either migration. Verify Staging and Production ledgers after repair.
+- **Migration-history item completed on 2026-12-16:** the two U3.6 Production generated versions were aligned to repository filename versions without replaying SQL; Staging already had the canonical versions. See the U3.10 reconciliation record above.
 - **Deployment evidence boundary:** GitHub Actions jobs named `pages build and deployment` are GitHub Pages workflow runs, not proof of Cloudflare Pages deployment. The Cloudflare routing guard passed; the legacy record did not independently verify Cloudflare Pages Production deployment through its available tooling. The owner has confirmed the release is live; retain the distinction between owner-confirmed live status and independently verified Cloudflare deployment evidence.
 - Independent native-speaker/editorial certification is not claimed.
 
