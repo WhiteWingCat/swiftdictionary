@@ -49,11 +49,17 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
+      const offlineFallback = async () => {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match('/offline.html')) || Response.error();
+      };
+      // WorkerNavigator.onLine lets us avoid returning a stale browser-cached
+      // HTML document when the browser is already known to be offline.
+      if (self.navigator?.onLine === false) return offlineFallback();
       try {
         return await fetch(request, { cache: 'no-store' });
       } catch {
-        const cache = await caches.open(CACHE_NAME);
-        return (await cache.match('/offline.html')) || Response.error();
+        return offlineFallback();
       }
     })());
     return;
