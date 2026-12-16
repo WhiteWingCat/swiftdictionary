@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course
 ('u31-en-adv-003',1,'ja',1,'すべての数値を確認して初めて、分析担当者は報告書を公表しました。','前置きの表現が「only after」の場合、主節では助動詞を主語の前に置く倒置が使われます。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('u31-en-beg-003',1,'ja',1,'その店は毎朝9時に開店します。','単数形の主語には、三人称単数の動詞形を使います。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -35,6 +40,17 @@ insert into private.quiz_question_translation_overlays(
 ('u31-ms-int-003',1,'ja',1,'語根「ambil」から作られる能動態の動詞は「{{blank}}」です。','語根が母音で始まる場合、meN- 接頭辞は meng- の形になります。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b011',1,'ja',1,'対比を示すのに最も適切な談話標識を選んでください：「その提案はコストを節約します。___、実施には時間がかかります。」','「Walau bagaimanapun」は、異なる情報や対照的な情報を導入します。','[{"id":"a","text":"しかしながら"},{"id":"b","text":"さらに"},{"id":"c","text":"次に"},{"id":"d","text":"例えば"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b003',1,'ja',1,'現在住んでいる場所を表す文はどれですか。','「Saya tinggal di …」は、現在住んでいる場所を表します。','[{"id":"a","text":"私はイポーに住んでいます。"},{"id":"b","text":"私はイポー出身です。"},{"id":"c","text":"私はイポーへ行きます。"},{"id":"d","text":"私はイポーが好きです。"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b008',1,'ja',1,'通常の文で、重複形「buku-buku」はどのような機能を持ちますか。','「buku-buku」のような完全な重複形は、通常、複数を表します。','[{"id":"a","text":"本が1冊より多いこと。"},{"id":"b","text":"小さな本であること。"},{"id":"c","text":"新しい本であること。"},{"id":"d","text":"先生の所有物である本であること。"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b008',1,'ja',1,'通常の文で、重複形「buku-buku」はどのような機能を持ちますか。','「buku-buku」のような完全な重複形は、通常、複数を表します。','[{"id":"a","text":"本が1冊より多いこと。"},{"id":"b","text":"小さな本であること。"},{"id":"c","text":"新しい本であること。"},{"id":"d","text":"先生の所有物である本であること。"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
