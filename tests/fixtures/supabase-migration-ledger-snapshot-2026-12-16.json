@@ -730,9 +730,9 @@
         "statement_md5": "972bec52662f8586ba8a4cb34063d7e6",
         "statement_count": 1,
         "statement_chars": 30911,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261118090000_swiftdictionary_update_2_5_0_flashcards_foundation.sql",
+        "local_version": "20261118090000",
+        "local_match_count": 1
       },
       {
         "version": "20261119101053",
@@ -740,9 +740,9 @@
         "statement_md5": "96109f5b9b70ce7fd6e490c7b99deee8",
         "statement_count": 1,
         "statement_chars": 11817,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261118100415_flashcards_mixed_recall_and_review_history.sql",
+        "local_version": "20261118100415",
+        "local_match_count": 1
       },
       {
         "version": "20261119101056",
@@ -750,9 +750,9 @@
         "statement_md5": "461864362d5b6fb405900375cfd1a516",
         "statement_count": 1,
         "statement_chars": 1943,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261118100736_flashcards_review_history_deletion.sql",
+        "local_version": "20261118100736",
+        "local_match_count": 1
       },
       {
         "version": "20261119101058",
@@ -760,9 +760,9 @@
         "statement_md5": "b51e188b6a1c0a66061aa2968e296447",
         "statement_count": 1,
         "statement_chars": 9807,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261119094011_swiftdictionary_update_2_5_0_flashcards_60_120_second_challenges.sql",
+        "local_version": "20261119094011",
+        "local_match_count": 1
       },
       {
         "version": "20261119101101",
@@ -770,9 +770,9 @@
         "statement_md5": "56cf1e1b15e8ddc462ff05964acbbb2d",
         "statement_count": 1,
         "statement_chars": 834,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261119094122_swiftdictionary_update_2_5_0_new_beginner_lessons.sql",
+        "local_version": "20261119094122",
+        "local_match_count": 1
       },
       {
         "version": "20261119101104",
@@ -780,9 +780,9 @@
         "statement_md5": "1f905af3efe8f7596da2c6226803e533",
         "statement_count": 1,
         "statement_chars": 1884,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261119094253_swiftdictionary_update_2_5_0_learning_history_deletion_preserve_quiz.sql",
+        "local_version": "20261119094253",
+        "local_match_count": 1
       },
       {
         "version": "20261119101108",
@@ -790,9 +790,9 @@
         "statement_md5": "a790f2aaf3596d4ad070c76224fb1514",
         "statement_count": 1,
         "statement_chars": 1870,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261119094558_swiftdictionary_update_2_5_0_learning_history_deletion_review_items_fix.sql",
+        "local_version": "20261119094558",
+        "local_match_count": 1
       },
       {
         "version": "20261119101111",
@@ -800,9 +800,9 @@
         "statement_md5": "b14dbcde613ff41b52628b9c30484813",
         "statement_count": 1,
         "statement_chars": 239,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261119095730_swiftdictionary_update_2_5_0_flashcard_review_session_index.sql",
+        "local_version": "20261119095730",
+        "local_match_count": 1
       },
       {
         "version": "20261119112433",
@@ -1470,9 +1470,9 @@
         "statement_md5": "79fe90d4acc9060ea84873178c2eac6f",
         "statement_count": 1,
         "statement_chars": 61882,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261129111524_swiftdictionary_update_3_1_quiz_typing_runtime.sql",
+        "local_version": "20261129111524",
+        "local_match_count": 1
       },
       {
         "version": "20261129111844",
@@ -2242,9 +2242,9 @@
         "statement_md5": "f0ab0a25682c1ab06b40aa39317ac625",
         "statement_count": 1,
         "statement_chars": 20737,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123120000_swiftdictionary_update_2_8_0_chinese_review_foundation.sql",
+        "local_version": "20261123120000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064412",
@@ -2252,9 +2252,9 @@
         "statement_md5": "0a7ab3cd28b87e56d2f930855522ce15",
         "statement_count": 1,
         "statement_chars": 17540,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123121000_swiftdictionary_update_2_8_0_flashcard_language_and_snapshots.sql",
+        "local_version": "20261123121000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064414",
@@ -2262,9 +2262,9 @@
         "statement_md5": "83a49cfaf2287077be79db2e6417ce2d",
         "statement_count": 1,
         "statement_chars": 34275,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123122000_swiftdictionary_update_2_8_0_chinese_quiz_runtime.sql",
+        "local_version": "20261123122000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064416",
@@ -2272,9 +2272,9 @@
         "statement_md5": "ac476e5fb2070b547cdedc2c626aa39a",
         "statement_count": 1,
         "statement_chars": 7649,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123123000_swiftdictionary_update_2_8_0_daily_practice_attempt_metrics.sql",
+        "local_version": "20261123123000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064418",
@@ -2282,9 +2282,9 @@
         "statement_md5": "47d23fd02f93d7d27a326020b2a054f1",
         "statement_count": 1,
         "statement_chars": 18764,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123124000_swiftdictionary_update_2_8_0_quiz_source_composition_guard.sql",
+        "local_version": "20261123124000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064419",
@@ -2292,9 +2292,9 @@
         "statement_md5": "4d78a7ee2d7479fc0e849df4b8c01aad",
         "statement_count": 1,
         "statement_chars": 4337,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123125000_swiftdictionary_update_2_8_0_security_invoker_wrappers.sql",
+        "local_version": "20261123125000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064444",
@@ -2312,9 +2312,9 @@
         "statement_md5": "7432eb22676dfdd86a0fdf2b69ef1294",
         "statement_count": 1,
         "statement_chars": 2398,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123130000_swiftdictionary_update_2_8_0_flashcard_review_mode_alias.sql",
+        "local_version": "20261123130000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064639",
@@ -2322,9 +2322,9 @@
         "statement_md5": "3a7ab4d5d61fe0a8c0a88975f0a908c1",
         "statement_count": 1,
         "statement_chars": 166181,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123131000_swiftdictionary_update_2_8_0_chinese_quiz_content.sql",
+        "local_version": "20261123131000",
+        "local_match_count": 1
       },
       {
         "version": "20261123064825",
@@ -2332,9 +2332,9 @@
         "statement_md5": "58a66b0fb06a59792f037721633ed45e",
         "statement_count": 1,
         "statement_chars": 1396,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261123132000_swiftdictionary_update_2_8_0_foreign_key_indexes.sql",
+        "local_version": "20261123132000",
+        "local_match_count": 1
       },
       {
         "version": "20261123140000",
@@ -2752,9 +2752,9 @@
         "statement_md5": "6c9914779c514769b339131e2ef86ad2",
         "statement_count": 1,
         "statement_chars": 8132,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261129112234_swiftdictionary_update_3_1_all_course_sentence_typing.sql",
+        "local_version": "20261129112234",
+        "local_match_count": 1
       },
       {
         "version": "20261129074421",
@@ -2762,9 +2762,9 @@
         "statement_md5": "3385b67b6e14350f89777ec22126baa9",
         "statement_count": 1,
         "statement_chars": 9322,
-        "local_path": null,
-        "local_version": null,
-        "local_match_count": 0
+        "local_path": "supabase/migrations/20261129112244_swiftdictionary_update_3_1_english_malay_sentence_typing.sql",
+        "local_version": "20261129112244",
+        "local_match_count": 1
       },
       {
         "version": "20261129100000",
