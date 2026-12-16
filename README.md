@@ -1,4 +1,38 @@
-# SwiftDictionary — Update 3.9.0 Release
+# SwiftDictionary — Update 3.10.0 Release Candidate
+
+> **Update 3.10.0 — Japanese translation support:** Adds Japanese as an optional translation target for the existing English, Simplified Chinese and Malaysian Standard Malay courses. It does not activate a separate Japanese learning course or add reverse Japanese-source translation pairs.
+
+## What's New in Update 3.10.0
+
+### Added
+- Added Japanese as a translation target in the main translation selector and account translation preference for existing English, Simplified Chinese and Malaysian Standard Malay courses.
+- Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.
+- Added Japanese Dictionary translation overlays for existing dictionary entries.
+
+### Changed
+- Kept the selected learning course unchanged when switching the translation target to Japanese.
+- Kept Quiz answer language, canonical question identity and source answer keys unchanged while Japanese translations are displayed.
+- Kept Japanese inactive as a learning course; Japanese-source learning and reverse translation pairs remain outside this update.
+
+### Fixed
+- Improved translation-target loading and source-revision checks so Japanese overlays are used only with the exact supported source content.
+
+### Removed
+- No existing course, approved source question, answer key or learner progress was removed.
+
+### Coverage and limitations
+- Dictionary translation coverage is partial: **English 810/2,414**, **Simplified Chinese 206/1,680**, and **Malaysian Standard Malay 650/3,848** entries currently have Japanese translations. The remaining entries are not represented as translated.
+- Japanese translations are AI-assisted. Learner feedback and corrections are welcome; independent editorial review remains a post-release follow-up.
+- The standalone Japanese learning course and Japanese-to-English/Chinese/Malay translation pairs remain planned for Update 4.0.
+
+### Release-candidate status
+- This README and the What's New copy are prepared on the U3.10 feature branch. PR #58 remains a draft; no main merge, Production/Staging migration execution or deployment has occurred.
+
+---
+
+## Previous live update — Update 3.9.0
+
+### Update 3.9.0 — Windows PWA (2026-12-14)
 
 > **Update 3.9.0 — Windows PWA:** Adds installable Progressive Web App support for Windows through the SwiftDictionary website. Users can install SwiftDictionary as a standalone app window without Microsoft Store distribution. The service worker caches a limited set of public static assets; offline use of the application and private/account data is not supported. Updates are detected and presented for user-confirmed application. No Supabase migration or database change is required.
 
