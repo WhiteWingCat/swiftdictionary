@@ -308,6 +308,8 @@ A read-only Production schema/RPC audit found that public.languages still contai
 
 - The disposable local Supabase integration test exposed a mismatched learning-language constraint name in the U3.10 Flashcards/translation-target migration. The migration now removes both legacy names and creates the contract name `user_preferences_learning_language_supported_check`. Its full local Supabase rerun is in progress; do not claim that integration gate passed until it completes. Exact-head PWA, Premium and Cloudflare build-routing checks passed in runs `49747283128`, `49747283417` and `49747283493`.
 
+- **Exact-head regression sweep passed on U3.10 commit `a0e6e3af0a2ad90c4f0c1ab7cd70bfe5f5b8c6ae` (2026-12-16):** U3.10 language foundation `49747737167` (383/383); local Supabase/Auth/RPC plus authenticated browser integration `49747737296`; PWA contract `49747737231`; Premium foundation `49747737299`; Cloudflare build routing `49747737297`; migration filename validation `49747737118`; Daily Learning `49747737189`; U3.7 integration/content `49747737227` / `49747737174`; U3.6 English Dictionary/Lessons/Daily Learning and Games `49747737317` / `49747737379`; U3.5 Chinese Dictionary and Phase 5 Games `49747737288` / `49747737284`; U2.6 ACL `49747737226`; U2.7 Chinese filters `49747737175`; U2.9 English Dictionary `49747737217`. All concluded successfully. The local Supabase run used disposable CI infrastructure only; it did not touch either remote environment.
+
 ### U4.0 — Japanese Expansion
 
 Japanese language/content expansion. Detailed content and release scope to be planned after the preparation milestone.
