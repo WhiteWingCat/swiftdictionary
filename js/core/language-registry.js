@@ -46,9 +46,9 @@
   register({ code:"zh", name:"Simplified Chinese", nativeName:"简体中文", locale:"zh-Hans", script:"Hans", adapter:"chinese", capabilities:{ dictionary:true, lessons:true, dailyLearning:true, quiz:true, flashcards:true, morphology:"chinese", pronunciation:"pinyin", tokenisation:"character-aware", strokeOrder:true, singleCharacterGrid:true } });
   register({ code:"ms", name:"Malay", nativeName:"Bahasa Melayu", locale:"ms-MY", script:"Latn", adapter:"malay", status:"active", capabilities:{ dictionary:true, lessons:true, dailyLearning:true, quiz:true, flashcards:true, morphology:"malay-affixation", pronunciation:"optional", tokenisation:"whitespace" } });
 
-  // Japanese is registered as an internal preparation profile only. It is
-  // intentionally excluded from selectors and cannot load learning features
-  // until the U4.0 launch explicitly activates it.
+  // Japanese is inactive as a learning course until U4.0, but U3.10 enables
+  // it as a translation target for the existing English, Chinese and Malay
+  // courses. Course and translation-target eligibility are separate roles.
   register({
     code:"ja", name:"Japanese", nativeName:"日本語", locale:"ja-JP", script:"Jpan",
     adapter:"japanese", status:"inactive",
