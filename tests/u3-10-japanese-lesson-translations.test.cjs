@@ -930,3 +930,48 @@ test("Japanese English Lesson batch 15 completes all remaining U3.6 permanent Le
     assert.ok(answerPositions.size>=2,id+" practice bank varies the correct answer position");
   }
 });
+
+
+test("Japanese translations cover all 72 Malaysian Standard Malay permanent Lessons",()=>{
+ const window={};
+ const sandbox={window};
+ const files=[
+  "data/malay-lessons.js",
+  "data/malay-lessons-expansion-02.js",
+  "data/malay-lessons-expansion-03.js",
+  "data/malay-lessons-expansion-04.js",
+  "data/malay-lessons-expansion-05.js",
+  "data/malay-lessons-expansion-06.js",
+  "data/malay-lessons-expansion-07.js",
+  "data/malay-lessons-expansion-08.js",
+  "data/languages/japanese-lesson-translations.js"
+ ];
+ for(const file of files)vm.runInNewContext(read(file),sandbox,{filename:file});
+ const source=Object.values(window.SWIFT_MALAY_LESSONS).filter(Array.isArray).flat();
+ const translated=window.SWIFT_LESSON_TRANSLATIONS_JA.ms;
+ const sourceIds=source.map(item=>item.id);
+ assert.equal(source.length,72,"Malay permanent Lesson source catalogue contains 72 lessons");
+ assert.equal(new Set(sourceIds).size,72,"Malay permanent Lesson IDs are unique across all expansion batches");
+ assert.ok(Object.isFrozen(window.SWIFT_LESSON_TRANSLATIONS_JA),"Japanese lesson registry remains immutable");
+ assert.ok(Object.isFrozen(translated),"Malay Japanese lesson map remains immutable");
+ for(const original of source){
+  const id=original.id,target=translated[id];
+  assert.ok(target,id+" has a Japanese translation");
+  for(const field of ["topic","title","summary","explanation","points","examples","mistakes","practices"])
+   assert.ok(target[field]!==undefined&&target[field]!==null,id+" has "+field);
+  for(const field of ["topic","title","summary"])
+   assert.match(target[field],/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" is Japanese");
+  for(const field of ["explanation","points","examples","mistakes"]){
+   assert.equal(target[field].length,original[field].length,id+" preserves "+field+" count");
+   target[field].forEach((value,index)=>assert.match(value,/[ぁ-ゖァ-ヺ一-龯]/u,id+" "+field+" "+index+" is Japanese");
+  }
+  assert.equal(target.practices.length,original.practices.length,id+" preserves practice count");
+  target.practices.forEach((practice,index)=>{
+   assert.match(practice.q,/[ぁ-ゖァ-ヺ一-龯]/u,id+" practice prompt "+index+" is Japanese");
+   assert.equal(practice.options.length,original.practices[index].options.length,id+" preserves option count "+index);
+   assert.equal(practice.answer,original.practices[index].answer,id+" preserves answer index "+index);
+   practice.options.forEach((option,optionIndex)=>assert.match(option,/[ぁ-ゖァ-ヺ一-龯]/u,id+" option "+index+"-"+optionIndex+" is Japanese"));
+  });
+ }
+ assert.equal(Object.keys(translated).filter(id=>sourceIds.includes(id)).length,72,"all 72 Malay source lessons are covered");
+});
