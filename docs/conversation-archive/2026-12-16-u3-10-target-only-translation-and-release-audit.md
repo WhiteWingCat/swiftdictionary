@@ -49,11 +49,11 @@ The nine retired and three missing Quiz revisions are all from the Chinese→Eng
 ## Dictionary translation coverage
 
 The runtime audit reports partial coverage of the existing dictionaries:
-- English: 810 translated entries out of 2,414; 1,604 missing.
-- Chinese: 236 out of 1,710; 1,474 missing.
-- Malay: 650 out of 3,848; 3,198 missing.
+- English: **810 fully translated entries / 2,414** and **1,165/3,029 senses** translated; 1,604 entries and 1,864 senses have no Japanese translation.
+- Chinese: **225 fully translated plus 11 partially translated entries / 1,710** and **257/1,849 senses** translated; 1,474 entries and 1,592 senses have no Japanese translation.
+- Malay: **650 fully translated entries / 3,848** and **672/3,870 senses** translated; 3,198 entries and 3,198 senses have no Japanese translation.
 
-The Japanese translation selector is now functional, but the Dictionary overlay corpus is not exhaustive. The full-runtime audit loads the 17 English U3.6 expansion batches, Chinese U3.5 tranches and Malay U3.7 word families in addition to each base Dictionary. It reports English 810/2,414, Chinese 236/1,710 and Malay 650/3,848 translated entries (1,604, 1,474 and 3,198 missing respectively). The earlier 206/1,680 Chinese figure counted an incomplete asset set and is superseded. The missing-entry and source-record scripts now use the same cumulative runtime asset set; a regression test checks their totals against the full audit. This limitation must remain visible in release review; do not claim full dictionary coverage. Lessons, Daily Learning, Quiz, Flashcards and EducationTile have separate translation assets/runtime paths and must be validated independently.
+The Japanese translation selector is functional, but the Dictionary overlay corpus is not exhaustive. The full-runtime audit loads the 17 English U3.6 expansion batches, Chinese U3.5 tranches and Malay U3.7 word families in addition to each base Dictionary. The 236 Chinese entries with any Japanese sense include 11 partial multi-sense entries; English and Malay currently have no partially translated entries. The earlier 206/1,680 Chinese figure counted an incomplete asset set and is superseded. The audit now distinguishes fully translated, partially translated and untranslated entries, and reports sense-level coverage. The missing-entry and source-record scripts use the same cumulative runtime asset set; regression tests check their totals and coverage arithmetic. This limitation must remain visible in release review; do not claim full dictionary coverage. Lessons, Daily Learning, Quiz, Flashcards and EducationTile have separate translation assets/runtime paths and must be validated independently.
 
 ## Database and release boundaries
 
