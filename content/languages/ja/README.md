@@ -1,6 +1,6 @@
 # Japanese content preparation contract
 
-**Status:** U3.10 preparation only. Japanese is inactive and hidden. This directory contains metadata only; no production Japanese dictionary or learning content is shipped.
+**Status:** U3.10 target-only support. Japanese remains inactive and hidden as a learning course; it is available as a translation target for the existing English, Simplified Chinese and Malaysian Standard Malay courses. This directory contains Japanese source-course metadata only; no Japanese learning-course dictionary or lesson package is shipped.
 
 ## U3.10 Japanese support for existing courses
 
