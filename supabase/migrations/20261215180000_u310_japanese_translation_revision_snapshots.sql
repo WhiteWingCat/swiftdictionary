@@ -137,7 +137,7 @@ begin
    where q.learning_language_code=v_session.learning_language_code
     and q.translation_language_code=v_bank_translation
     and q.content_version=v_session.content_version and q.question_type=types.question_type
-    and q.status='approved' and (v_session.mode='endless' or q.difficulty=v_session.mode)
+    and private.is_educationtile_source_eligible(q.status,q.review_status) and (v_session.mode='endless' or q.difficulty=v_session.mode)
     and (v_session.translation_language_code<>'ja' or exists(
      select 1 from private.educationtile_question_translation_overlays ja
      where ja.question_id=q.question_id and ja.question_revision=q.revision
@@ -159,7 +159,7 @@ begin
  where q.learning_language_code=v_session.learning_language_code
   and q.translation_language_code=v_bank_translation
   and q.content_version=v_session.content_version and q.question_type=v_type
-  and q.status='approved' and (v_session.mode='endless' or q.difficulty=v_session.mode)
+  and private.is_educationtile_source_eligible(q.status,q.review_status) and (v_session.mode='endless' or q.difficulty=v_session.mode)
   and (v_session.translation_language_code<>'ja' or exists(
    select 1 from private.educationtile_question_translation_overlays ja
    where ja.question_id=q.question_id and ja.question_revision=q.revision
