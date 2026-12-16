@@ -20,7 +20,9 @@
     "pronunciation": "kana-reading",
     "morphology": "japanese-inflection",
     "tokenisation": "intl-segmenter-mixed-script",
-    "translationTargetForExistingCourses": true
+    "translationTargetForExistingCourses": true,
+    "learningCourse": false,
+    "translationTarget": true
   },
   "packages": {
     "dictionary": {
@@ -107,7 +109,7 @@
   },
   "provenancePolicy": "No Japanese corpus imported. Each source entry and each en/zh/ms translation requires separate provenance. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
   "notes": [
-    "Preparation metadata only. Japanese remains hidden and inactive throughout U3.10.",
+    "Japanese remains inactive as a learning course; its translation-target role is enabled for the three existing courses.",
     "No Japanese content files, vocabulary, lessons, questions or flashcards are included.",
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
     "Japanese is inactive as a learning course but available as a translation target for existing English, Chinese and Malay courses in U3.10.",
