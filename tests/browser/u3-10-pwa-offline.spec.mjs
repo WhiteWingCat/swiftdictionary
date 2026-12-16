@@ -11,6 +11,9 @@ try {
 
   await page.goto(baseUrl + "?swiftMock=1", { waitUntil:"domcontentloaded", timeout:30000 });
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  if (!(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)))) {
+    await page.reload({ waitUntil:"domcontentloaded", timeout:30000 });
+  }
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout:20000 });
 
   await page.evaluate(() => {
