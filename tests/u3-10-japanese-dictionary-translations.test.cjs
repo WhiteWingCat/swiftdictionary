@@ -1459,7 +1459,7 @@ test("Japanese English Dictionary expansion tranche 28 adds twenty-five source-c
    translated.examples.forEach(example=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u));
   });
  }
- assert.equal(entries.find(entry=>entry.word==="stagger").senses[1].examples[1],"He took a stagger before catching the rail.");
+ assert.equal(entries.find(entry=>entry.word==="stagger").senses[1].examples[1],"She recovered from a brief stagger and continued walking.");
  assert.equal(entries.find(entry=>entry.word==="stoic").senses[1].examples[1],"The stoic accepted the setback without complaint.");
  assert.equal(entries.find(entry=>entry.word==="strategy").examples[1],"The team changed its strategy after reviewing the results.");
  assert.ok(coverage.translatedEntries>=words.length,"coverage includes the new tranche");
