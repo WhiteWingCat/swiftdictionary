@@ -26,13 +26,13 @@ Not authorized/performed:
 
 ## Repository corrections
 
-On branch `u3.10-migration-history-reconciliation`:
+Consolidated into the existing branch `u3.10-japanese-preparation-performance` (PR #58), respecting the one-branch-per-update rule:
 1. Renamed `20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql` to `20261209154000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql`. SQL body unchanged; new version matches the established ledger identity in both environments.
 2. Renamed `202611090001_swiftdictionary_personal_lesson_testing_allowlist.sql` to `20261109101305_swiftdictionary_personal_lesson_testing_allowlist.sql`. SQL body unchanged; version now follows the required 14-digit format.
 3. Added `scripts/supabase/validate-migration-filenames.mjs`, which checks the 14-digit format and duplicate prefixes.
 4. Added `.github/workflows/supabase-migration-filename-validation.yml` to run the validator on migration changes.
 5. The validator passed on branch commit `396a30702a40fa4106b98ea7ebf00c9d50d4ce42`: 138 migration files, all valid 14-digit versions, zero duplicate prefixes.
-6. Draft PR #59: https://github.com/WhiteWingCat/swiftdictionary/pull/59. No merge/deployment.
+6. Draft PR #58: https://github.com/WhiteWingCat/swiftdictionary/pull/58. No merge/deployment.
 
 ## Ledger repairs
 
