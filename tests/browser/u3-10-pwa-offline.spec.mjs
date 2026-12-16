@@ -38,13 +38,29 @@ try {
   const offlinePageErrorStart = pageErrors.length;
   await context.setOffline(true);
   await page.reload({ waitUntil:"domcontentloaded", timeout:30000 });
-  await page.waitForFunction(() =>
-    document.body?.dataset.uiSurface === "standalone" &&
-    document.querySelector("main h1")?.textContent === "現在オフラインです" &&
-    window.SwiftUILocalization?.language === "ja",
-    null,
-    { timeout:15000 }
-  );
+  try {
+    await page.waitForFunction(() =>
+      document.body?.dataset.uiSurface === "standalone" &&
+      document.querySelector("main h1")?.textContent === "現在オフラインです" &&
+      window.SwiftUILocalization?.language === "ja",
+      null,
+      { timeout:15000 }
+    );
+  } catch (error) {
+    const diagnostic = await page.evaluate(async () => ({
+      url:location.href,
+      uiSurface:document.body?.dataset.uiSurface || null,
+      heading:document.querySelector("main h1")?.textContent || null,
+      bodyText:document.body?.innerText || null,
+      savedPreferences:localStorage.getItem("swiftdictionary-course-preferences"),
+      activeTranslation:window.SWIFT_ACTIVE_TRANSLATION || null,
+      localizationLanguage:window.SwiftUILocalization?.language || null,
+      scripts:[...document.scripts].map(script=>({src:script.src,loaded:Boolean(script.dataset.loaded)})),
+      cacheKeys:await caches.keys(),
+      cachedLocalization:(await caches.open("swiftdictionary-pwa-shell-v8")).keys().then(keys=>keys.map(key=>new URL(key.url).pathname+new URL(key.url).search))
+    }));
+    throw new Error(error.message + "\nOffline fallback diagnostic: " + JSON.stringify(diagnostic));
+  }
 
   const offlineState = await page.evaluate(() => ({
     heading:document.querySelector("main h1")?.textContent || "",
