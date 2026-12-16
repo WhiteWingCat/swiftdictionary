@@ -218,10 +218,10 @@ if (!mockTesting.includes("questions.zh-en.draft.json") || !mockTesting.includes
 if (applicationSource.includes('if(course==="zh"){quizStatus("The Chinese learning course is not available in Quiz yet.")')) {
   throw new Error("Chinese Quiz must be accessible when Chinese is the selected learning course.");
 }
-if (!applicationSource.includes('function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}') ||
+if (!applicationSource.includes('function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms" || code === "ja";}') ||
     !applicationSource.includes('showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion)') ||
     !applicationSource.includes('quizMalayOption(q,option,s.learning_language_code)')) {
-  throw new Error("Quiz must display the selected English, Chinese or Malay support translation without duplicating translation prompts.");
+  throw new Error("Quiz must display the selected English, Chinese, Malay or Japanese support translation without duplicating translation prompts.");
 }
 if (!mockTesting.includes("correct_option_id:question.correct_option_id") || !mockTesting.includes("delete item.correct_option_id")) {
   throw new Error("Mock answer shuffling must preserve correct option identity and hide answer keys before submission.");
