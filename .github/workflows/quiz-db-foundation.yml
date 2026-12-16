@@ -239,7 +239,7 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261124180000_swiftdictionary_update_2_8_0_chinese_quiz_draft_pinyin_leak_sweep.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261124190000_swiftdictionary_update_2_8_0_chinese_quiz_source_sync.sql"
           # U3.5 selected-support-language functions are required by the current eligibility contract.
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261209154000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/quiz_translation_language_eligibility_fix.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/update_2_8_0_chinese_quiz_content_polish.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/flashcards_chinese_runtime_u2_8_0.sql"
@@ -530,7 +530,7 @@ jobs:
           # Quiz allowance is charged on successful session creation in U2.8.0.
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261123140000_swiftdictionary_update_2_8_0_quiz_start_allowance_and_chinese_question_quality.sql
           # U3.5 selected-support-language RPCs are part of the current Chinese Quiz contract.
-          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261209154000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql
           psql -v ON_ERROR_STOP=1 -f supabase/tests/quiz_translation_language_eligibility_fix.sql
 
       - name: Validate and import draft Quiz content in PostgreSQL
