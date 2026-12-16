@@ -1,0 +1,68 @@
+# 2026-12-16 — U3.10 Supabase migration history reconciliation
+
+## Owner authorization and boundaries
+
+The owner authorized a ledger-only migration-history repair in both Production and Staging and then instructed continuation using a revised repository-and-ledger reconciliation approach.
+
+Authorized:
+- Correct already-applied migration version metadata in `supabase_migrations.schema_migrations`.
+- Correct repository migration filenames where they conflicted with their established migration identity.
+- Add validation and documentation to prevent recurrence.
+
+Not authorized/performed:
+- Replaying any migration SQL.
+- Applying new schema migrations.
+- Changing application data, RLS, grants, functions, tables, or user records.
+- Merging the application branch or deploying Cloudflare Pages.
+
+## Findings
+
+- Production project: `pzymiesazmpyvnfvsbsc`.
+- Staging project: `ivatvkfrtifgfheeaelj`.
+- Before this repair, Production had 147 ledger rows and Staging had 157.
+- Both environments already had the three U3.5 migrations after the earlier targeted repair, but the source filenames contained a duplicate 14-digit prefix for Chinese Lessons batch 01 and the Chinese Quiz selected-translation migration.
+- Production recorded the two U3.6 migrations under generated versions `20261212100708` and `20261212100712`; repository filenames were `20261212034002` and `20261212034318`. Staging already recorded the canonical U3.6 versions.
+- Staging recorded the personal lesson testing allowlist migration using the invalid 12-digit version `202611090001`; Production recorded it as `20261109101305`.
+
+## Repository corrections
+
+On branch `u3.10-migration-history-reconciliation`:
+1. Renamed `20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql` to `20261209154000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql`. SQL body unchanged; new version matches the established ledger identity in both environments.
+2. Renamed `202611090001_swiftdictionary_personal_lesson_testing_allowlist.sql` to `20261109101305_swiftdictionary_personal_lesson_testing_allowlist.sql`. SQL body unchanged; version now follows the required 14-digit format.
+3. Added `scripts/supabase/validate-migration-filenames.mjs`, which checks the 14-digit format and duplicate prefixes.
+4. Added `.github/workflows/supabase-migration-filename-validation.yml` to run the validator on migration changes.
+5. The validator passed on branch commit `396a30702a40fa4106b98ea7ebf00c9d50d4ce42`: 138 migration files, all valid 14-digit versions, zero duplicate prefixes.
+6. Draft PR #59: https://github.com/WhiteWingCat/swiftdictionary/pull/59. No merge/deployment.
+
+## Ledger repairs
+
+All repairs were ledger-only and transactional. Each batch required exactly one expected old row, no row occupying the canonical version, and exact postcondition counts.
+
+- Production: 49 additional one-to-one version alignments; plus the two U3.6 records and prior U3.5 repair remained correct.
+- Staging: 56 additional one-to-one version alignments; plus the personal allowlist 12-digit correction. U3.6 already canonical.
+- The 49/56 alignments were limited to cases where a repository file and remote ledger row shared one exact migration name, the remote name occurred exactly once, and the canonical version was unoccupied. Repeated-name groups were excluded.
+- No SQL migration was executed or replayed. No application data or schema changed.
+
+## Final verification
+
+Read-only `list_migrations` verification after repair:
+- Production: 147 rows.
+- Staging: 157 rows.
+- Both: U3.5 Chinese Lessons batch 01 = `20261209150000`; batch 02 = `20261209153000`; Chinese Quiz selected translation = `20261209154000`.
+- Production U3.6 = `20261212034002 / u36_english_catalog_production` and `20261212034318 / u36_multilingual_discovery_rotation`.
+- Staging U3.6 = `20261212034002 / u36_stage_english_catalog` and `20261212034318 / u36_multilingual_discovery_rotation`.
+- Both: U3.7 Daily Learning migrations use `20261212100000` and `20261212110000`.
+- No old U3.6 generated versions remain.
+- Production still has 10 repeated migration names; Staging has 2. They were retained, not deleted or collapsed, because the records may represent repeated applications of revised SQL.
+- Some historical remote entries have no current repository source file; some local files are not applied in one or both environments. Staging-only/test migrations are not production migrations. These cases remain pending provenance review.
+
+## Remaining limitation and next deployment gate
+
+No authenticated Supabase CLI session was available to run `supabase db push --dry-run`. The ledger is materially better aligned but a future CLI deployment is not yet certified. Before the next CLI-based migration deployment:
+1. Run the new filename validator.
+2. Inspect the exact target environment's remote ledger.
+3. Resolve repeated-name/source-provenance exceptions for migrations that affect the pending diff.
+4. Run `supabase db push --dry-run` using an authenticated CLI session and review every proposed migration.
+5. Proceed only if the dry-run contains exclusively intended new migrations.
+
+No production/staging deployment was triggered as part of this repair.
