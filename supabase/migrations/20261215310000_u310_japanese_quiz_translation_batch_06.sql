@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course: advanced
 ('quiz-advanced-007',1,'ja',1,'次の英文を完成させる最も適切な語を選んでください：Because the estimates are based on a small sample, they remain ___.','「tentative」は、追加の証拠によって変わる可能性がある暫定的な結論を表します。','[{"id":"a","text":"absolute（絶対的な）"},{"id":"b","text":"tentative（暫定的な）"},{"id":"c","text":"final（最終的な）"},{"id":"d","text":"certain（確実な）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-advanced-008',1,'ja',1,'次の英文の空欄に入る最も適切な形容詞を選んでください：The revised schedule is likely to have a ___ effect on overall costs rather than transform the budget.','「modest effect」は、全面的または確実な変化ではなく、影響の程度が小さいことを示します。','[{"id":"a","text":"modest（控えめな・小規模な）"},{"id":"b","text":"guaranteed（保証された）"},{"id":"c","text":"universal（普遍的な）"},{"id":"d","text":"absolute（絶対的な）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -77,6 +82,17 @@ insert into private.quiz_question_translation_overlays(
 ('quiz-ms-en-b031',1,'ja',1,'正しい比較表現を選んでください：「Menara A lebih tinggi ___ Menara B.」','2つの物を比較するときは「lebih … daripada」の形を使います。','[{"id":"a","text":"daripada（〜より）"},{"id":"b","text":"kepada（〜へ・受け手に）"},{"id":"c","text":"dengan（〜と）"},{"id":"d","text":"untuk（〜のために）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b065',1,'ja',1,'「lebih … daripada」を正しく使っている比較文はどれですか。','「lebih + 形容詞 + daripada」は、2つの対象を比較する構文です。','[{"id":"a","text":"Bangunan A lebih tinggi daripada bangunan B.（建物Aは建物Bより高い）"},{"id":"b","text":"Bangunan A paling tinggi daripada bangunan B.（建物Aは建物Bより最も高い）"},{"id":"c","text":"Bangunan A tinggi lebih bangunan B.（建物A 高い より 建物B）"},{"id":"d","text":"Bangunan A lebih daripada tinggi bangunan B.（建物A より 高い 建物B）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b033',1,'ja',1,'「Saya belajar」と「adik bermain」という2つの考えをつなぐ正しい接続詞はどれですか。','「manakala」は、異なる、または対比される2つの節をつなぐことができます。','[{"id":"a","text":"manakala（〜する一方で）"},{"id":"b","text":"kerana（〜なので）"},{"id":"c","text":"supaya（〜するために）"},{"id":"d","text":"sehingga（〜するまで）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b067',1,'ja',1,'適切な接続詞を使って2つの動作を結び付けている複文はどれですか。','「dan」は、複合文の中で対等な2つの節をつなぎます。','[{"id":"a","text":"Aina membaca buku dan adiknya menulis nota.（アイナは本を読み、弟または妹はノートを書きます）"},{"id":"b","text":"Aina membaca buku kerana adiknya.（アイナは弟または妹なので本を読みます）"},{"id":"c","text":"Aina membaca buku apabila meja.（アイナは机のとき本を読みます）"},{"id":"d","text":"Aina membaca buku walaupun dan.（アイナは本を読みますが、そして）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b067',1,'ja',1,'適切な接続詞を使って2つの動作を結び付けている複文はどれですか。','「dan」は、複合文の中で対等な2つの節をつなぎます。','[{"id":"a","text":"Aina membaca buku dan adiknya menulis nota.（アイナは本を読み、弟または妹はノートを書きます）"},{"id":"b","text":"Aina membaca buku kerana adiknya.（アイナは弟または妹なので本を読みます）"},{"id":"c","text":"Aina membaca buku apabila meja.（アイナは机のとき本を読みます）"},{"id":"d","text":"Aina membaca buku walaupun dan.（アイナは本を読みますが、そして）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
