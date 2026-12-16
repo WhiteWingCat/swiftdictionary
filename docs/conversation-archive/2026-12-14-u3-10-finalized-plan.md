@@ -187,7 +187,7 @@ Pitch accent is optional and must not be fabricated or represented as complete w
 ## 5. Explicit non-goals
 
 U3.10 does not include:
-- full Japanese dictionary, lesson, Daily Learning, Quiz, Flashcards or EducationTile content launch;
+- a full Japanese learning-course dictionary, lesson, Daily Learning, Quiz, Flashcards or EducationTile content launch;
 - enabling Japanese as a normal production course or changing user course preferences;
 - human linguistic review before release;
 - a paid translation API, paid tokenizer, recurring AI service or other new recurring service;
@@ -196,9 +196,11 @@ U3.10 does not include:
 - unrelated redesign of Games or other unaffected UI;
 - production database changes, migration, merge, deployment or preview without the required explicit approval.
 
+**Later scope clarification (2026-12-16):** The Japanese-course non-goal remains in force, but the owner clarified that U3.10 must add Japanese as a translation/support target for the existing English, Chinese and Malay courses. This target-only integration does not activate Japanese as a learning course and does not imply the U4.0 Japanese source-course launch.
+
 ## 6. Approval and release gates
 
-- **Implementation start:** this finalized plan records scope and acceptance criteria; it does not itself authorize application implementation. Obtain explicit owner authorization before creating or using the U3.10 application feature branch.
+- **Implementation start:** this finalized plan originally recorded scope and acceptance criteria without itself authorizing implementation. The owner subsequently authorized U3.10 implementation; the cumulative application branch is `u3.10-japanese-preparation-performance` and draft PR #58.
 - **Branch:** exactly one cumulative U3.10 application branch from then-current `main`; no phase branches.
 - **Staging:** no Staging data/schema/configuration writes or preview unless explicitly authorized.
 - **Production database:** no Production migration or data/configuration write without explicit approval after live schema and migration-history inspection.
