@@ -12,6 +12,7 @@ on:
       - 'offline.html'
       - 'js/core/standalone-language-preference.js'
       - 'js/core/ui-localization.js'
+      - 'js/core/ui-localization-loader.js'
       - 'tests/browser/u3-10-pwa-offline.spec.mjs'
       - 'icons/**'
       - '_headers'
@@ -33,6 +34,7 @@ on:
       - 'offline.html'
       - 'js/core/standalone-language-preference.js'
       - 'js/core/ui-localization.js'
+      - 'js/core/ui-localization-loader.js'
       - 'tests/browser/u3-10-pwa-offline.spec.mjs'
       - 'icons/**'
       - '_headers'
@@ -115,6 +117,7 @@ jobs:
           test -f offline.html
           test -f js/core/standalone-language-preference.js
           test -f js/core/ui-localization.js
+          test -f js/core/ui-localization-loader.js
           test -f pwa.js
           test -f pwa.css
           test -f _headers
