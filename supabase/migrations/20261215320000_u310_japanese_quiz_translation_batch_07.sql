@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course: advanced
 ('quiz-advanced-009',1,'ja',1,'次の英文の空欄に入る最も適切な副詞を選んでください：The available evidence ___ suggests a link between sleep and concentration, but further research is needed.','「tentatively」は、証拠が関連性を示唆しているものの、決定的な結論には至っていないことを伝えます。','[{"id":"a","text":"indisputably（議論の余地なく）"},{"id":"b","text":"permanently（永久に）"},{"id":"c","text":"tentatively（暫定的に）"},{"id":"d","text":"conclusively（決定的に）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-advanced-010',1,'ja',1,'次の英文の空欄に入る最も適切な動詞を選んでください：The survey results ___ the possibility that flexible hours improve staff retention.','「raise the possibility」は、ある可能性を検討対象として提示することを意味し、それを確定する表現ではありません。','[{"id":"a","text":"settle（解決する・決着させる）"},{"id":"b","text":"raise（提起する）"},{"id":"c","text":"guarantee（保証する）"},{"id":"d","text":"dismiss（退ける）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -77,6 +82,17 @@ insert into private.quiz_question_translation_overlays(
 ('quiz-ms-en-b103',1,'ja',1,'対照的な2つの節をつなぐ適切な接続詞を選んでください：「Dia letih, ___ dia meneruskan kerja.」','「tetapi」は、対照や逆接を示す節をつなぎます。','[{"id":"a","text":"tetapi（しかし）"},{"id":"b","text":"kerana（〜なので）"},{"id":"c","text":"supaya（〜するために）"},{"id":"d","text":"sebelum（〜の前に）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b030',1,'ja',1,'最も適切な接続詞を選んでください：「___ hujan, mereka meneruskan perjalanan.」','「Walaupun」は、反対の状況や譲歩を導入します。','[{"id":"a","text":"Walaupun（〜だけれども）"},{"id":"b","text":"Kerana（〜なので）"},{"id":"c","text":"Supaya（〜するために）"},{"id":"d","text":"Sebelum（〜の前に）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b032',1,'ja',1,'「Cuaca hari ini ___ panas」という文で、形容詞を強める語はどれですか。','「sangat」は形容詞「panas」を強めます。','[{"id":"a","text":"sangat（とても）"},{"id":"b","text":"tetapi（しかし）"},{"id":"c","text":"kerana（〜なので）"},{"id":"d","text":"sejak（〜以来）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b100',1,'ja',1,'理由を表す接続詞を選んでください：「Dia tidak hadir ___ demam.」','「kerana」は、状況や行動の理由を導入します。','[{"id":"a","text":"kerana（〜なので）"},{"id":"b","text":"walaupun（〜だけれども）"},{"id":"c","text":"supaya（〜するために）"},{"id":"d","text":"semasa（〜している間）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b100',1,'ja',1,'理由を表す接続詞を選んでください：「Dia tidak hadir ___ demam.」','「kerana」は、状況や行動の理由を導入します。','[{"id":"a","text":"kerana（〜なので）"},{"id":"b","text":"walaupun（〜だけれども）"},{"id":"c","text":"supaya（〜するために）"},{"id":"d","text":"semasa（〜している間）"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
