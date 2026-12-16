@@ -1,14 +1,40 @@
 -- U3.10 target-only Japanese language contract.
--- This test runs only against disposable local Supabase. A temporary CHECK constraint
--- models Staging's preview-capable EducationTile schema and is rolled back at the end.
+-- Disposable local Supabase test: emulate both Production and Staging status constraints,
+-- then roll back all test-only DDL. No connected environment is modified.
 BEGIN;
-ALTER TABLE private.educationtile_question_bank
-  DROP CONSTRAINT IF EXISTS u310_test_preview_status_check;
+
+DO $drop_preview_constraints$
+DECLARE v_constraint record;
+BEGIN
+  FOR v_constraint IN
+    SELECT c.conname
+    FROM pg_catalog.pg_constraint c
+    WHERE c.conrelid='private.educationtile_question_bank'::regclass
+      AND c.contype='c'
+      AND pg_catalog.pg_get_constraintdef(c.oid) ILIKE '%status%'
+      AND pg_catalog.pg_get_constraintdef(c.oid) ILIKE '%preview%'
+  LOOP
+    EXECUTE pg_catalog.format(
+      'ALTER TABLE private.educationtile_question_bank DROP CONSTRAINT %I',
+      v_constraint.conname
+    );
+  END LOOP;
+END;
+$drop_preview_constraints$;
+
+DO $production_schema_contract$
+BEGIN
+  IF private.is_educationtile_source_eligible('preview','pending') THEN
+    RAISE EXCEPTION 'Production-like schema must reject preview/pending EducationTile source rows';
+  END IF;
+END;
+$production_schema_contract$;
+
 ALTER TABLE private.educationtile_question_bank
   ADD CONSTRAINT u310_test_preview_status_check
   CHECK (status IN ('draft','preview','approved','retired')) NOT VALID;
 
-DO $
+DO $u310_contract$
 DECLARE
   v_definition text;
   v_function_definitions text;
@@ -34,7 +60,7 @@ BEGIN
 
   FOR v_item IN
     SELECT * FROM (VALUES
-      ('public.user_preferences','user_preferences_learning_course_supported_check',false),
+      ('public.user_preferences','user_preferences_learning_language_supported_check',false),
       ('public.user_preferences','user_preferences_translation_language_supported_check',true),
       ('private.flashcard_cards','flashcard_cards_language_code_check',false),
       ('private.flashcard_cards','flashcard_cards_translation_language_code_check',true),
@@ -120,6 +146,6 @@ BEGIN
     RAISE EXCEPTION 'Internal EducationTile source-eligibility helper must not be exposed to API roles';
   END IF;
 END;
-$;
+$u310_contract$;
 
 ROLLBACK;
