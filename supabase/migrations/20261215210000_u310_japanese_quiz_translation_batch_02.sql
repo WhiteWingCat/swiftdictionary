@@ -6,7 +6,12 @@ insert into private.quiz_question_translation_overlays(
  question_id,question_revision,target_language_code,translation_revision,
  prompt_text,explanation_text,option_translations,status,
  automated_qa_status,translation_method,automated_qa_version
-) values
+)
+select
+ batch.question_id,batch.question_revision,batch.target_language_code,batch.translation_revision,
+ batch.prompt_text,batch.explanation_text,batch.option_translations::jsonb,batch.status,
+ batch.automated_qa_status,batch.translation_method,batch.automated_qa_version
+from (values
 -- English course (en-zh canonical source rows)
 ('u31-en-adv-002',1,'ja',1,'いかなる場合も、機密ファイルをチーム外と共有してはなりません。','「under no circumstances」の後では、助動詞を主語の前に置く倒置が使われます。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('u31-en-beg-002',1,'ja',1,'助動詞「does」の後に使う「goes」の基本形は{{blank}}です。','「does」の後では、主動詞に三人称単数の語尾を付けず、基本形を使います。',null,'approved','passed','ai_generated','u3.10-ja-1'),
@@ -35,6 +40,17 @@ insert into private.quiz_question_translation_overlays(
 ('u31-ms-int-002',1,'ja',1,'語根「sapu」から正しく派生する形は「{{blank}}」です。','meN- 接頭辞が付くと、語根の最初の s が変化します。',null,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b010',1,'ja',1,'行政機関に正式なメールを書く場合、最も適切な依頼の書き出しはどれですか。','「Saya ingin memohon…」は、フォーマルで丁寧な語調を保つ表現です。','[{"id":"a","text":"「この件について、さらに詳しい情報をお願いしたく存じます。」"},{"id":"b","text":"「ねえ、そのことを教えて。」"},{"id":"c","text":"「今すぐ答えなければならない。」"},{"id":"d","text":"「それについて知りたい。」"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
 ('quiz-ms-en-b002',1,'ja',1,'あなたが手伝った後、相手が「Terima kasih」と言いました。適切な返事はどれですか。','「Sama-sama」は「ありがとう」に対する一般的な返事です。','[{"id":"a","text":"どういたしまして"},{"id":"b","text":"お元気ですか"},{"id":"c","text":"おはようございます"},{"id":"d","text":"許してください"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1'),
-('quiz-ms-en-b007',1,'ja',1,'適切な語を選んでください：「seekor ___」。','「ekor」は、猫などの動物を数えるときに使う助数詞です。','[{"id":"a","text":"猫"},{"id":"b","text":"鉛筆"},{"id":"c","text":"本"},{"id":"d","text":"机"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1');
+('quiz-ms-en-b007',1,'ja',1,'適切な語を選んでください：「seekor ___」。','「ekor」は、猫などの動物を数えるときに使う助数詞です。','[{"id":"a","text":"猫"},{"id":"b","text":"鉛筆"},{"id":"c","text":"本"},{"id":"d","text":"机"}]'::jsonb,'approved','passed','ai_generated','u3.10-ja-1')
+) as batch(
+ question_id,question_revision,target_language_code,translation_revision,
+ prompt_text,explanation_text,option_translations,status,
+ automated_qa_status,translation_method,automated_qa_version
+)
+where exists (
+ select 1 from private.quiz_question_bank q
+ where q.question_id=batch.question_id
+   and q.revision=batch.question_revision
+   and q.status='approved'
+);
 
 commit;
