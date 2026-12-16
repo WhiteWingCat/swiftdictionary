@@ -33,9 +33,10 @@ test("Japanese translations carry automated QA provenance without claiming human
   assert.equal((migration.match(/new\.automated_qa_status is distinct from old\.automated_qa_status/g)||[]).length,2);
 });
 
-test("only approved canonical questions can receive Japanese translations",()=>{
-  assert.match(migration,/v_source\.status<>'approved'/i);
-  assert.match(migration,/v_source\.review_status<>'approved'/i);
+test("only approved sources or schema-guarded Staging preview sources can receive Japanese translations",()=>{
+  assert.match(migration,/private\.is_educationtile_source_eligible\(v_source\.status,v_source\.review_status\)/i);
+  assert.match(migration,/p_status='preview' and p_review_status='pending'/i);
+  assert.match(migration,/pg_get_constraintdef\(c\.oid\) ilike '%preview%'/i);
   assert.match(migration,/where status='approved'/i);
   assert.match(migration,/where status='approved'/i);
 });
