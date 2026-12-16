@@ -123,3 +123,28 @@ test("Japanese IME composition commits exactly once across Chromium input event 
   await expect.poll(() => page.evaluate(() => window.__swiftImeMutationCount)).toBe(finalMutationCount);
   await page.evaluate(() => window.__swiftImeObserver?.disconnect());
 });
+
+test("Japanese is selectable as a translation target without enabling a Japanese learning course", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await expect(page.locator("#courseSelect option[value='ja']")).toHaveCount(0);
+  await expect(page.locator("#preferenceLearning option[value='ja']")).toHaveCount(0);
+  await expect(page.locator("#translationSelect option[value='ja']")).toHaveCount(1);
+  await expect(page.locator("#preferenceTranslation option[value='ja']")).toHaveCount(1);
+
+  await page.locator('[data-control-for="translationSelect"] .sd-language-trigger').click();
+  await page.locator("#translationSelectOptions").getByRole("option", { name:"日本語" }).click();
+
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await expect(page.locator("#courseSelect")).toHaveValue("en");
+  await expect(page.locator("#preferenceLearning")).toHaveValue("en");
+  await expect(page.locator("#preferenceTranslation")).toHaveValue("ja");
+  await expect.poll(() => page.evaluate(() => {
+    try { return JSON.parse(localStorage.getItem("swiftdictionary-course-preferences") || "{}").translation_language; }
+    catch { return null; }
+  })).toBe("ja");
+  await page.waitForFunction(() => {
+    const translations=window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en;
+    return translations && Object.keys(translations).length>0;
+  }, { timeout:30000 });
+});
