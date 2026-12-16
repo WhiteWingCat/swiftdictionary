@@ -31,8 +31,9 @@ On feature head `38a6f2b30aa524494c193b61a11a076e5b67831e`:
 - U3.9 PWA contract passed: [run 49733126677](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126677).
 - U3.7 targeted integration/browser regression passed, including the Japanese translation-only selector test: [run 49733126863](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126863).
 - U3.6 English Dictionary detail validation passed: [run 49733126661](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/49733126661).
-- The disposable local Supabase run previously passed all seven structural migrations. It is now extended to apply all 19 content batches as well. A local-only fixture supplies 345 synthetic Quiz source rows using structural metadata only; no Production prompts, options, answer keys or explanations are copied. The SQL contract checks 345 Quiz and 360 EducationTile overlays, approved/QA-passed state, unique revision keys and preservation of canonical Quiz source revisions. The exact-head rerun is pending. No remote database was used.
-- Other U3.6/U2.9 regression runs were still queued or in progress at this checkpoint.
+- Exact-head U3.10 language foundation regression passed **383/383 tests** on application commit `a0e6e3af0a2ad90c4f0c1ab7cd70bfe5f5b8c6ae` (run `49747737167`). The overlay validator passed 19 content batch files / 705 rows; all 26 U3.10 migration files passed version/content validation.
+- Exact-head local Supabase/Auth/RPC integration passed (run `49747737296`): all seven structural migrations and 19 content batches were applied only to a disposable Staging-bootstrap database; Japanese overlay SQL assertions and authenticated Chromium Quiz, signed-out Flashcards/Preferences, Lessons allowance and Chinese Dictionary regressions passed.
+- The full existing-suite sweep passed for PWA, Premium, Cloudflare build routing, migration filename validation, Daily Learning, U3.5/U3.6/U3.7 and U2.6/U2.7/U2.9 regressions. The documentation-only README refresh commit `01d42a6b5c26acec6d5f273b81ae9f18a908cd8a` also passed 383/383 language tests and all relevant CI checks; only the obsolete `swiftdictionary-testing` Workers Builds integration check failed. The Production Cloudflare Pages build passed. No remote database was used.
 
 ## Read-only Production/Staging source audit
 
@@ -59,18 +60,17 @@ The Japanese translation selector is now functional, but the Dictionary overlay 
 - The historical ledger repairs already authorized by the owner were performed as ledger-only changes; no application data/schema was modified by those repairs.
 - No U3.10 migration SQL was applied to Production or Staging. The seven structural migrations and 19 content batches are being applied only to a disposable local Supabase instance in CI.
 - No staging source content was promoted, restored or deleted.
-- No production/staging preview, merge to `main`, or deployment occurred.
+- No manually requested Staging preview, merge to `main`, or Production deployment occurred. The configured Cloudflare Pages integration automatically generated a non-production branch preview for feature commit `01d42a6` at `https://u3-10-japanese-preparation-p.swiftdictionary.pages.dev`; this was not treated as a manually reviewed Staging release.
 - PR #58 remains draft. The standalone migration-history PR #59 remains closed as superseded.
 
 ## Remaining release gates
 
-1. Complete CI verification of the Staging-aware source gates and decide whether the 12 skipped Staging Quiz source revisions should remain unavailable until a future content sync.
-2. Decide whether the current partial Dictionary translation coverage is sufficient for U3.10 or whether additional 100+ entry batches are required before release.
-3. Complete the local Supabase SQL contract test and all relevant regression workflows on the final feature head.
-4. Complete the full migration-source provenance review and obtain authenticated CLI dry-runs for both environments. The broader historical ledger reconciliation is not a blanket authorization to run `supabase db push`.
-5. Update README and What’s New with the user-visible U3.10 changes once the release scope and data gates are approved.
-6. Obtain explicit approval before any Production/Staging migration execution, PR merge or deployment.
-
+1. Owner decision: confirm whether the disclosed partial Dictionary coverage is acceptable for U3.10 (English 810/2,414; Chinese 236/1,710; Malay 650/3,848), or request further 100+ entry translation batches before release.
+2. Owner decision: accept the Staging-only skip of 12 unavailable/retired Quiz source revisions (nine retired, three missing). The migration inserts only exact approved source revisions; no Staging source rows were promoted or rewritten.
+3. Database execution: all local SQL contract and integration tests are complete. No U3.10 migration has been applied remotely. The controlled plan is to apply only the 26 U3.10 migrations, in order, Staging first and Production second, then verify exact overlay counts and source gates. A broad `supabase db push` remains unsafe because older historical migrations are unmatched or source-different. The 26 token-different legacy SQL variants are archived and semantically triaged at a high level; any broad historical replay/reconciliation still requires row-by-row review.
+4. Explicit owner approval is required before applying any U3.10 migration to Staging or Production. The Supabase management API does not provide a non-mutating dry-run; no authenticated CLI dry-run has been completed.
+5. README and What's New copy are now prepared and disclose the exact full-runtime Dictionary coverage, target-only Japanese scope and remaining limitations.
+6. PR #58 remains draft. Explicit owner approval is required before marking it ready, merging to `main`, or triggering Production deployment.
 
 ## Expanded historical migration source audit
 
