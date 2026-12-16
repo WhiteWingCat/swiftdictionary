@@ -148,4 +148,57 @@ BEGIN
 END;
 $u310_contract$;
 
+DO $u310_content_contract$
+DECLARE
+  v_quiz_count integer;
+  v_educationtile_count integer;
+BEGIN
+  SELECT count(*) INTO v_quiz_count
+  FROM private.quiz_question_translation_overlays
+  WHERE target_language_code='ja';
+
+  SELECT count(*) INTO v_educationtile_count
+  FROM private.educationtile_question_translation_overlays
+  WHERE target_language_code='ja';
+
+  IF v_quiz_count <> 345 THEN
+    RAISE EXCEPTION 'Expected 345 Japanese Quiz translation overlays after all content batches; found %',v_quiz_count;
+  END IF;
+  IF v_educationtile_count <> 360 THEN
+    RAISE EXCEPTION 'Expected 360 Japanese EducationTile translation overlays after all content batches; found %',v_educationtile_count;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM private.quiz_question_translation_overlays
+    WHERE target_language_code='ja'
+      AND (status <> 'approved' OR automated_qa_status <> 'passed')
+  ) THEN
+    RAISE EXCEPTION 'Japanese Quiz overlays must all be approved and pass automated QA';
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM private.educationtile_question_translation_overlays
+    WHERE target_language_code='ja'
+      AND (status <> 'approved' OR automated_qa_status <> 'passed')
+  ) THEN
+    RAISE EXCEPTION 'Japanese EducationTile overlays must all be approved and pass automated QA';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1
+    FROM private.quiz_question_translation_overlays
+    WHERE target_language_code='ja'
+    GROUP BY question_id,question_revision,target_language_code,translation_revision
+    HAVING count(*) <> 1
+  ) OR EXISTS (
+    SELECT 1
+    FROM private.educationtile_question_translation_overlays
+    WHERE target_language_code='ja'
+    GROUP BY question_id,question_revision,target_language_code,translation_revision
+    HAVING count(*) <> 1
+  ) THEN
+    RAISE EXCEPTION 'Japanese translation overlay revision keys must be unique';
+  END IF;
+END;
+$u310_content_contract$;
+
 ROLLBACK;
