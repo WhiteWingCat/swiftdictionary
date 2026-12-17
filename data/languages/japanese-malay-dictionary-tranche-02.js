@@ -1,0 +1,61 @@
+/* U3.10 Japanese Dictionary support — Malaysian Standard Malay tranche 02.
+ * 50 additional source-linked missing headwords; machine-assisted Japanese drafts.
+ * Source sense and example counts are preserved; editorial review remains post-release.
+ */
+(() => {
+ const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+ const languages=current.languages||{};
+ const ms={
+  "plot":{headword:"筋書き・プロット",part:"名詞",breakdown:"物語を構成する出来事の順序や展開を表します。",related:"jalan cerita（物語の展開）；cerita（物語）",senses:[{part:"名詞",definition:"物語を形作る出来事の組み立てや展開。",examples:["この小説の筋書きは、最後に意外な展開を迎えます。"]}]},
+  "perenggan":{headword:"段落",part:"名詞",breakdown:"複数の文をまとめ、一つの考えや話題を表す文章のまとまりです。",related:"ayat（文）；karangan（文章）",senses:[{part:"名詞",definition:"一つの主題や考えをまとめた、文章中の文のまとまり。",examples:["新しい話題に移るときは、段落を分けてください。"]}]},
+  "frasa":{headword:"句・フレーズ",part:"名詞",breakdown:"複数の語がまとまり、文の中で一つの文法的な働きをする単位です。",related:"perkataan（語）；ayat（文）",senses:[{part:"名詞",definition:"複数の語が結び付き、文の中で一つのまとまりとして機能する表現。",examples:["この文では、時間を表す句が動詞の前に置かれています。"]}]},
+  "klausa":{headword:"節",part:"名詞",breakdown:"主語と述語を含み、文の一部または全体を構成する文法単位です。",related:"subjek（主語）；predikat（述語）",senses:[{part:"名詞",definition:"主語と述語を含む、文を構成する文法上の単位。",examples:["この複文には、主節と二つの従属節があります。"]}]},
+  "kata kerja":{headword:"動詞",part:"名詞",breakdown:"動作、状態、または出来事を表す品詞です。",related:"kata nama（名詞）；kata adjektif（形容詞）",senses:[{part:"名詞",definition:"動作や状態、出来事を表す語の種類。",examples:["この文では「走る」に当たる語が動詞として使われています。"]}]},
+  "kata nama":{headword:"名詞",part:"名詞",breakdown:"人、場所、物、または概念の名前を表す品詞です。",related:"orang（人）；tempat（場所）；benda（物）",senses:[{part:"名詞",definition:"人、場所、物、または概念を名付ける語の種類。",examples:["文の中で名詞が主語や目的語として使われることがあります。"]}]},
+  "kata adjektif":{headword:"形容詞",part:"名詞",breakdown:"人や物事の性質、特徴、または状態を説明する品詞です。",related:"sifat（性質）；keadaan（状態）",senses:[{part:"名詞",definition:"人や物事の性質や状態を説明する語の種類。",examples:["形容詞を使うと、登場人物の性格を詳しく描写できます。"]}]},
+  "kata sendi":{headword:"前置詞・前置詞相当語",part:"名詞",breakdown:"名詞句と文中の別の要素との関係を示す語です。",related:"frasa nama（名詞句）；hubungan（関係）",senses:[{part:"名詞",definition:"名詞句と他の語句との場所、方向、時間などの関係を示す語。",examples:["場所を示す前置詞を使って、図書館の位置を説明しました。"]}]},
+  "kata hubung":{headword:"接続詞",part:"名詞",breakdown:"語、句、または節を結び付け、文や考えの関係を示す語です。",related:"menghubungkan（結び付ける）；ayat（文）",senses:[{part:"名詞",definition:"語句や節をつなぎ、それらの論理的な関係を示す語。",examples:["接続詞を使って、二つの理由を一つの文にまとめました。"]}]},
+  "imbuhan":{headword:"接辞",part:"名詞",breakdown:"語幹や語根に付加され、新しい語や文法形を作る形態素です。",related:"kata dasar（語根）；morfem（形態素）",senses:[{part:"名詞",definition:"語根に付け加えて語を形成したり意味や文法機能を変えたりする要素。",examples:["この語には、語根の前に接頭辞が付いています。"]}]},
+  "awalan":{headword:"接頭辞",part:"名詞",breakdown:"語根または語幹の前に付けられる接辞です。",related:"imbuhan（接辞）；akhiran（接尾辞）",senses:[{part:"名詞",definition:"語の最初に付加される形態素。",examples:["接頭辞を付けると、語の品詞や意味が変わることがあります。"]}]},
+  "akhiran":{headword:"接尾辞",part:"名詞",breakdown:"語根または語幹の後ろに付けられる接辞です。",related:"imbuhan（接辞）；awalan（接頭辞）",senses:[{part:"名詞",definition:"語の末尾に付加される形態素。",examples:["接尾辞「-an」は、マレー語で名詞を作ることがあります。"]}]},
+  "apitan":{headword:"接周辞・接頭接尾辞",part:"名詞",breakdown:"語根の前後を同時に囲む形で付けられる接辞です。",related:"awalan（接頭辞）；akhiran（接尾辞）",senses:[{part:"名詞",definition:"語根の前と後ろに一体として付加される形態素。",examples:["この名詞は、語根の前後に付く接周辞によって形成されています。"]}]},
+  "sisipan":{headword:"接中辞",part:"名詞",breakdown:"語根または語幹の内部に挿入される接辞です。",related:"imbuhan（接辞）；kata dasar（語根）",senses:[{part:"名詞",definition:"語の内部に挿入される形態素。",examples:["接中辞は語の内部に現れるため、接頭辞や接尾辞とは位置が異なります。"]}]},
+  "kata dasar":{headword:"語根・基本形",part:"名詞",breakdown:"接辞が付加される前の、語の基本となる形です。",related:"imbuhan（接辞）；kata terbitan（派生語）",senses:[{part:"名詞",definition:"接辞を取り除いたときに残る、語形成の基礎となる形。",examples:["語根を見つけると、派生語の意味を理解しやすくなります。"]}]},
+  "kata terbitan":{headword:"派生語",part:"名詞",breakdown:"語根に接辞を付けることによって形成された語です。",related:"kata dasar（語根）；pengimbuhan（接辞付加）",senses:[{part:"名詞",definition:"語根に一つ以上の接辞を付けて作られた語。",examples:["「ajaran」は語根に接辞が付いてできた派生語です。"]}]},
+  "sinonim":{headword:"同義語・類義語",part:"名詞",breakdown:"同じ、または非常に近い意味を持つ別の語です。",related:"makna（意味）；perkataan（語）",senses:[{part:"名詞",definition:"意味が同じか、互いに非常に近い語。",examples:["「大きい」と「巨大な」は文脈によって類義語として使えます。"]}]},
+  "antonim":{headword:"反義語・対義語",part:"名詞",breakdown:"意味が反対、または対照的な関係にある語です。",related:"makna berlawanan（反対の意味）；sinonim（同義語）",senses:[{part:"名詞",definition:"互いに反対の意味を表す語。",examples:["「暑い」と「寒い」は反義語の組です。"]}]},
+  "homonim":{headword:"同音異義語・同形異義語",part:"名詞",breakdown:"同じ形または同じ発音を持ちながら、意味が異なる語を表します。",related:"homofon（同音異義語）；homograf（同形異義語）",senses:[{part:"名詞",definition:"形や発音が同じであっても、意味が異なる語。",examples:["同音異義語は、文脈を確認しないと意味を取り違えることがあります。"]}]},
+  "homofon":{headword:"同音異義語",part:"名詞",breakdown:"発音が同じで、綴りや意味が異なる語の組を表します。",related:"sebutan（発音）；ejaan（綴り）",senses:[{part:"名詞",definition:"発音は同じでも、綴りや意味が異なる語。",examples:["同音異義語を聞き分けるには、前後の文脈が役立ちます。"]}]},
+  "homograf":{headword:"同形異義語",part:"名詞",breakdown:"綴りが同じでありながら、意味や発音が異なる語を表します。",related:"ejaan（綴り）；makna（意味）",senses:[{part:"名詞",definition:"同じ綴りを持つが、意味または発音が異なる語。",examples:["同形異義語は、文脈によって読み方や意味が決まります。"]}]},
+  "polisemi":{headword:"多義性",part:"名詞",breakdown:"一つの語が、互いに関連する複数の意味を持つ性質を表します。",related:"makna（意味）；konteks（文脈）",senses:[{part:"名詞",definition:"一つの語に、関連し合う複数の意味があること。",examples:["「頭」は身体の部位だけでなく、組織の長を指すこともあります。"]}]},
+  "konteks":{headword:"文脈・状況",part:"名詞",breakdown:"語句や発言の意味を理解する手掛かりとなる周囲の情報や状況です。",related:"ayat（文）；situasi（状況）",senses:[{part:"名詞",definition:"言葉や文章の意味を明らかにする、周囲の情報や状況。",examples:["知らない語の意味は、文脈から推測できる場合があります。"]}]},
+  "tafsiran":{headword:"解釈",part:"名詞",breakdown:"「tafsir」に接尾辞「-an」が付いた名詞で、情報や事柄の意味を説明することを表します。",related:"mentafsirkan（解釈する）；maksud（意味）",senses:[{part:"名詞",definition:"文章、発言、または出来事が何を意味するかについての説明。",examples:["この詩には、読者によって異なる解釈があります。"]}]},
+  "definisi":{headword:"定義",part:"名詞",breakdown:"語や概念の意味や範囲を明確に説明する記述です。",related:"takrif（定義）；maksud（意味）",senses:[{part:"名詞",definition:"語や概念が何を意味するかを明確に示す説明。",examples:["辞書の定義を読むと、その語の基本的な意味が分かります。"]}]},
+  "terjemahan":{headword:"翻訳・訳文",part:"名詞",breakdown:"「terjemah」に接尾辞「-an」が付いた名詞で、内容を別の言語に移した文章や発話を表します。",related:"menterjemah（翻訳する）；bahasa（言語）",senses:[{part:"名詞",definition:"ある言語で表された内容を、別の言語で表現したもの。",examples:["この小説の日本語訳は、原文の雰囲気をよく伝えています。"]}]},
+  "istilah":{headword:"専門用語・用語",part:"名詞",breakdown:"特定の分野で、限定された意味を持って使われる語や表現です。",related:"bidang（分野）；makna khusus（特別な意味）",senses:[{part:"名詞",definition:"特定の学問や専門分野で使われる、意味が定められた語。",examples:["この医学用語は、一般の日常会話ではあまり使われません。"]}]},
+  "kosa kata":{headword:"語彙・ボキャブラリー",part:"名詞",breakdown:"ある言語や人が知っている、または使用する語の全体を表します。",related:"perkataan（語）；perbendaharaan kata（語彙）",senses:[{part:"名詞",definition:"ある言語や個人が理解し、使用する語の集まり。",examples:["毎日新しい語を覚えることで、使える語彙が増えていきます。"]}]},
+  "sejarah":{headword:"歴史",part:"名詞",breakdown:"過去の出来事を記録し、その原因や影響を調べる学問または記録です。",related:"peristiwa（出来事）；masa lampau（過去）",senses:[{part:"名詞",definition:"過去に起きた出来事や、それらを研究・記録する分野。",examples:["この博物館では、地域の歴史を紹介しています。"]}]},
+  "geografi":{headword:"地理・地理学",part:"名詞",breakdown:"地表の場所や環境、および人間と地球との関係を研究する分野です。",related:"bumi（地球）；persekitaran（環境）",senses:[{part:"名詞",definition:"地球上の場所、自然環境、人間活動の空間的な関係を扱う学問。",examples:["地理の授業で、山脈と河川の位置を地図で確認しました。"]}]},
+  "sains":{headword:"科学",part:"名詞",breakdown:"観察、実験、論理的な推論を通じて体系的な知識を得る学問分野です。",related:"kajian（研究）；eksperimen（実験）",senses:[{part:"名詞",definition:"観察や実験、推論によって自然や社会について知識を築く方法と学問。",examples:["科学の進歩によって、病気の診断方法が改善されました。"]}]},
+  "matematik":{headword:"数学",part:"名詞",breakdown:"数、量、形、構造、およびそれらの関係を扱う学問です。",related:"nombor（数）；pengiraan（計算）",senses:[{part:"名詞",definition:"数や量、図形、構造、変化などを研究する学問。",examples:["数学を使って、商品の合計金額を正確に計算しました。"]}]},
+  "fizik":{headword:"物理学",part:"名詞",breakdown:"物質、エネルギー、運動、および自然界の基本法則を研究する科学です。",related:"jirim（物質）；tenaga（エネルギー）",senses:[{part:"名詞",definition:"物質やエネルギー、運動、力など自然界の基本的な現象を研究する学問。",examples:["物理学の実験で、光が鏡に反射する角度を測りました。"]}]},
+  "kimia":{headword:"化学",part:"名詞",breakdown:"物質の組成、構造、性質、および変化を研究する科学です。",related:"bahan（物質）；tindak balas（反応）",senses:[{part:"名詞",definition:"物質が何からできているか、その性質や変化を研究する学問。",examples:["化学の授業では、二つの液体を混ぜたときの反応を観察しました。"]}]},
+  "biologi":{headword:"生物学",part:"名詞",breakdown:"生物とその構造、機能、成長、進化、および生命過程を研究する科学です。",related:"hidupan（生物）；sel（細胞）",senses:[{part:"名詞",definition:"生物や生命現象について研究する学問。",examples:["生物学では、植物が光を利用して成長する仕組みを学びます。"]}]},
+  "ekonomi":{headword:"経済学・経済",part:"名詞",breakdown:"資源の生産、分配、交換、消費を研究する学問または経済活動全体を表します。",related:"pasaran（市場）；sumber（資源）",senses:[{part:"名詞",definition:"資源や商品、サービスが生産・分配・消費される仕組みを扱う分野。",examples:["経済学の授業で、需要と供給の関係を学びました。"]}]},
+  "budaya":{headword:"文化",part:"名詞",breakdown:"社会や集団に共有される生活様式、価値観、信念、習慣を表します。",related:"adat（慣習）；masyarakat（社会）",senses:[{part:"名詞",definition:"ある社会や集団に受け継がれ、共有される価値観や生活様式。",examples:["地域の文化を理解するために、伝統的な料理を学びました。"]}]},
+  "tradisi":{headword:"伝統・慣習",part:"名詞",breakdown:"世代から世代へ受け継がれる習慣、信念、または行事を表します。",related:"warisan（遺産）；adat（慣習）",senses:[{part:"名詞",definition:"長い時間をかけて世代間で受け継がれてきた習慣や考え方。",examples:["家族は毎年、伝統に従って祝祭日を過ごします。"]}]},
+  "warisan":{headword:"遺産・文化遺産",part:"名詞",breakdown:"「waris」に接尾辞「-an」が付いた名詞で、前の世代から受け継がれた価値、慣習、財産などを表します。",related:"mewarisi（受け継ぐ）；pusaka（遺産）",senses:[{part:"名詞",definition:"前の世代から受け継がれ、後の世代へ伝えられるもの。",examples:["伝統的な舞踊は、この地域の大切な文化遺産です。"]}]},
+  "tetamu":{headword:"客・訪問客",part:"名詞",breakdown:"家や行事などを訪れる人、または招待された人を表します。",related:"menjemput（招待する）；pelawat（訪問者）",senses:[{part:"名詞",definition:"他人の家や場所を訪問する人、または招かれた人。",examples:["客が到着したとき、家族全員で温かく迎えました。"]}]},
+  "majlis":{headword:"式典・集会・行事",part:"名詞",breakdown:"特定の目的のために人々が集まる会合や公式行事を表します。",related:"acara（行事）；perhimpunan（集会）",senses:[{part:"名詞",definition:"特定の目的や祝賀のために開かれる集まりや式典。",examples:["卒業式には、学生とその家族が大勢参加しました。"]}]},
+  "perayaan":{headword:"祝祭・祝賀行事",part:"名詞",breakdown:"特別な日や出来事を記念して行われる祝いの行事です。",related:"meraikan（祝う）；sambutan（祝賀）",senses:[{part:"名詞",definition:"祝日や特別な出来事を記念して行う祝い。",examples:["町では文化祭を祝うために、音楽と踊りの催しが開かれました。"]}]},
+  "jemputan":{headword:"招待・招待状",part:"名詞",breakdown:"「jemput」に接尾辞「-an」が付いた名詞で、行事への参加を促す案内や招待を表します。",related:"menjemput（招待する）；jemputan rasmi（正式な招待）",senses:[{part:"名詞",definition:"人に行事への参加や訪問を求める案内、またはその招待。",examples:["結婚式の招待状が親戚全員に送られました。"]}]},
+  "cenderamata":{headword:"記念品・お土産",part:"名詞",breakdown:"場所や出来事を思い出すために、贈ったり持ち帰ったりする品物です。",related:"hadiah（贈り物）；kenangan（思い出）",senses:[{part:"名詞",definition:"訪問した場所や参加した出来事を記念して贈る品物。",examples:["旅行の記念に、友人へ小さなお土産を買いました。"]}]},
+  "hubungan":{headword:"関係・つながり",part:"名詞",breakdown:"「hubung」に接尾辞「-an」が付いた名詞で、人や物事の間にある結び付きや関係を表します。",related:"berhubung（連絡する）；perhubungan（通信・関係）",senses:[{part:"名詞",definition:"二人以上の人、物事、または集団の間にある結び付き。",examples:["良い人間関係を築くには、互いに話を聞くことが大切です。"]}]},
+  "persahabatan":{headword:"友情",part:"名詞",breakdown:"「sahabat」を基にした名詞で、友人同士の親しい関係を表します。",related:"sahabat（親友）；bersahabat（親しくする）",senses:[{part:"名詞",definition:"互いを信頼し、親しみを持つ友人同士の関係。",examples:["長年の友情は、遠く離れていても続いています。"]}]},
+  "perkahwinan":{headword:"結婚・婚姻",part:"名詞",breakdown:"「kahwin」を基にした名詞で、二人が夫婦となる正式な結び付きを表します。",related:"berkahwin（結婚する）；pasangan（配偶者・カップル）",senses:[{part:"名詞",definition:"二人が正式に夫婦となること、またはその関係。",examples:["二人は家族や友人に囲まれて結婚式を挙げました。"]}]},
+  "pertunangan":{headword:"婚約",part:"名詞",breakdown:"「tunang」を基にした名詞で、結婚する約束を交わした状態を表します。",related:"bertunang（婚約する）；tunang（婚約者）",senses:[{part:"名詞",definition:"結婚に先立ち、二人が将来結婚することを約束すること。",examples:["二人は来年の結婚を前に、家族の前で婚約を発表しました。"]}]},
+  "kelahiran":{headword:"出生・誕生",part:"名詞",breakdown:"「lahir」に「ke-...-an」が付いた名詞で、人や動物が生まれる出来事を表します。",related:"lahir（生まれる）；dilahirkan（生まれる）",senses:[{part:"名詞",definition:"人や動物が母体から生まれる出来事。",examples:["赤ちゃんの誕生を祝うために、親戚が病院を訪れました。"]}]},
+  "kematian":{headword:"死亡・死",part:"名詞",breakdown:"「mati」に「ke-...-an」が付いた名詞で、生物の生命が終わる出来事を表します。",related:"mati（死ぬ）；meninggal dunia（亡くなる）",senses:[{part:"名詞",definition:"人や動物などの生命が終わること。",examples:["家族は祖父の死を悼み、思い出を語り合いました。"]}]},
+ };
+ window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({...current,languages:Object.freeze({...languages,ms:Object.freeze({...(languages.ms||{}),...ms})})});
+})();
