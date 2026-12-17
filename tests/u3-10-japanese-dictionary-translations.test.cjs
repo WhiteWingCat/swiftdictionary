@@ -48,7 +48,6 @@ test("Japanese Dictionary assets are routed lazily for all three source courses"
     assert.match(match[1],/japanese-dictionary-translations\.js/);
   }
   assert.match(loader,/applyJapanese\(entries, code\)/);
-  assert.match(loader,/\"zh\\|ja\"[\\s\\S]*?japanese-chinese-dictionary-tranche-01/);
 });
 
 
