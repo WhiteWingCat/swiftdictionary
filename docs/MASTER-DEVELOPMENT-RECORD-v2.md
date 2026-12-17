@@ -910,3 +910,12 @@ Read and apply this section before other project documents. A newer explicit own
 
 
 - **Tranche 58 final U3.10 verification:** application head `b95ad3e938cec4dc9a17f3d729b2f2b915590bc8` passed workflow **49977846527** with **407/407 tests**, zero failures and zero skips. This includes tranche 57 and 58 source parity, all cumulative tranche 55/56 audit checks, exact full-runtime coverage, Japanese script, and source-sense/example parity. Runtime audit reported English 1,131 translated / 1,283 missing, Chinese 621 translated including 11 partial / 1,089 missing, Malay 1,110 translated / 2,738 missing; 5,236 senses remain untranslated. PWA contract workflow **49977846642** and additional Chinese/English integration workflows were still running on this exact head at checkpoint time.
+
+
+### U3.10 Japanese Dictionary tranche 59 — education, places and everyday vocabulary (2026-12-17)
+
+- Added **60 additional verified missing entries**, 20 per course: English, Simplified Chinese and Malaysian Standard Malay. The batch covers **68 source senses** (27 English, 21 Chinese and 20 Malay), with exact source-sense and example parity.
+- Updated cumulative coverage: English **1,151/2,414 fully translated** (1,697/3,029 senses); Simplified Chinese **630/1,710 fully translated plus 11 partial** (731/1,849 senses); Malaysian Standard Malay **1,130/3,848 fully translated** (1,152/3,870 senses). Remaining: **5,050 entries without any Japanese sense** and **5,168 untranslated senses**.
+- Cumulative source-linked expansion count: **865**. README, What's New, PWA release-copy assertions, cumulative coverage tests and the language-foundation workflow now include tranche 59.
+- Application head: 2de3a8c5437ee6d196c0c57479be305d888a832c. U3.10 language foundation workflow **49978644695** passed **408/408 tests**, zero failures and zero skips. The full-runtime missing-entry report confirms English 1,263, Chinese 1,069 and Malay 2,718 entries remain without Japanese senses.
+- PWA contract workflow **49978650313** and Chinese Dictionary phase validation **49978650340** were queued on this head at checkpoint time. No merge, deployment, production/staging data write or migration occurred; PR #58 remains draft.

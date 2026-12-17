@@ -110,3 +110,25 @@ The combined backlog is **5,110 entries without any Japanese sense** and **5,236
 - The passing test set includes tranche 57/58 tests, full-runtime coverage audit, source identity, exact sense and example parity, and the updated cumulative tranche 55/56 expectations.
 - Runtime missing-entry audit: English 1,131 translated / 1,283 missing; Simplified Chinese 621 translated (610 full + 11 partial) / 1,089 missing; Malaysian Standard Malay 1,110 translated / 2,738 missing. Combined remaining backlog: **5,110 entries without Japanese senses; 5,236 untranslated senses**.
 - PWA contract workflow 49977846642 and additional language integration workflows were running on this head at archive update time.
+
+
+## Tranche 59 — 60 additional verified missing entries
+
+Added 20 English, 20 Simplified Chinese and 20 Malaysian Standard Malay entries (68 source senses total). The entries are selected from the full-runtime missing-headword audit and preserve each source sense and example count.
+
+### Updated coverage
+
+| Course | Fully translated | Partial | Translated senses | Missing senses | Entries with no Japanese sense |
+|---|---:|---:|---:|---:|---:|
+| English | 1,151 / 2,414 | 0 | 1,697 / 3,029 | 1,332 | 1,263 |
+| Simplified Chinese | 630 / 1,710 | 11 | 731 / 1,849 | 1,118 | 1,069 |
+| Malaysian Standard Malay | 1,130 / 3,848 | 0 | 1,152 / 3,870 | 2,718 | 2,718 |
+
+Combined remaining backlog: **5,050 entries without any Japanese sense; 5,168 untranslated senses**. Cumulative source-linked expansion count: **865**.
+
+### Verification
+
+- Application head 2de3a8c5437ee6d196c0c57479be305d888a832c passed U3.10 language foundation workflow **49978644695**, **408/408 tests**, zero failures and zero skips.
+- Full-runtime missing-headword audit now reports 1,263 English, 1,069 Chinese and 2,718 Malay entries without Japanese senses.
+- PWA contract workflow 49978650313 and Chinese Dictionary phase validation 49978650340 were queued at archive time.
+- No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
