@@ -202,7 +202,8 @@
     }),
     "zh|ja": Object.freeze({
       dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja41", "data/languages/japanese-chinese-dictionary-tranche-01.js?v=3.10.0-ja42", "data/languages/japanese-chinese-dictionary-tranche-02.js?v=3.10.0-ja43", "data/languages/japanese-chinese-dictionary-tranche-03.js?v=3.10.0-ja44", "data/languages/japanese-chinese-dictionary-tranche-04.js?v=3.10.0-ja45", "data/languages/japanese-chinese-dictionary-tranche-05.js?v=3.10.0-ja46", "data/languages/japanese-chinese-dictionary-tranche-06.js?v=3.10.0-ja47", "data/languages/japanese-chinese-dictionary-tranche-07.js?v=3.10.0-ja48", "data/languages/japanese-chinese-dictionary-tranche-08.js?v=3.10.0-ja49",
-        "data/languages/japanese-chinese-dictionary-tranche-09.js?v=3.10.0-ja50", "data/languages/japanese-chinese-dictionary-tranche-09.js?v=3.10.0-ja50"]),
+        "data/languages/japanese-chinese-dictionary-tranche-09.js?v=3.10.0-ja50",
+        "data/languages/japanese-chinese-dictionary-tranche-10.js?v=3.10.0-ja51", "data/languages/japanese-chinese-dictionary-tranche-09.js?v=3.10.0-ja50"]),
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
       dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
     }),
