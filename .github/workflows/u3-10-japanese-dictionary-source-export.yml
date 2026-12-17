@@ -7,6 +7,7 @@ on:
     paths:
       - 'scripts/japanese/audit-runtime-dictionary-coverage.cjs'
       - 'data/languages/japanese-dictionary-translations.js'
+      - 'data/languages/japanese-chinese-dictionary-tranche-*.js'
       - '.github/workflows/u3-10-japanese-dictionary-source-export.yml'
 permissions:
   contents: read
