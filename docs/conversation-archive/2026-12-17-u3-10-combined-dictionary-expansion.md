@@ -282,3 +282,13 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Both focused tests check all selected source headwords, Japanese-script definitions/examples, detail metadata, exact source sense/example parity, and cumulative runtime coverage. Both tranches are included in the loader, runtime audit, missing-entry reporter and CI checks.
 - Expected cumulative Malay coverage after both tranches: **2,040/3,848 entries** and **2,062/3,870 senses**, with **1,808** missing entries/senses. Runtime source assets: **64**. These figures remain pending exact-head regression at the current branch head.
 - README and in-app release notes have been updated to the expected coverage figures. No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 18 — 50-entry expansion toward 75%
+
+- Added 50 entries covering social sciences, colonial and political history, geography, natural sciences, data science, generative AI and language technology.
+- Added the tranche to the runtime loader, coverage audit and missing-entry reporter, focused regression, PWA contract, README and release notes.
+- The tranche preserves source sense/example counts and retains the source Malay headword in Japanese examples. Japanese headwords and definitions were drafted with field-specific terminology.
+- Expected cumulative Malay coverage: **2,090/3,848 entries** and **2,112/3,870 senses**; **1,758** entries/senses remain. Runtime source assets: **65**. Exact-head regression pending.
+- A temporary CI export step is configured to print the next **800** missing Malay headwords from offset 2,090, enabling the remaining work toward the requested 75% threshold. Remove this temporary export step after obtaining the source list.
+- No merge, deployment, migration, or Production/Staging data change occurred.
