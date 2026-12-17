@@ -201,13 +201,7 @@ for (const code of codes) {
   };
 }
 
-if (args.includes("--words-only")) {
-  const entries = datasets[language];
-  const missing = entries.filter(entry => !entry.definitionJa || !entry.headwordTranslations?.ja);
-  process.stdout.write(missing.slice(offset, offset + limit).map(entry => entry.word).join("\\n") + "\\n");
-} else {
-  process.stdout.write(JSON.stringify({
-    sourceAssetsLoaded: sourceFiles.length,
-    languages: report
-  }, null, 2) + "\n");
-}
+process.stdout.write(JSON.stringify({
+  sourceAssetsLoaded: sourceFiles.length,
+  languages: report
+}, null, 2) + "\\n");
