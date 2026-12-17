@@ -7605,3 +7605,192 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
   });
 })();
+
+
+/* Japanese Dictionary tranche 52: source-linked English general vocabulary, Chinese characters and Malay morphology. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const en={
+    search:{headword:"検索・探す",part:"名詞・動詞",senses:[
+      {definition:"注意深く調べて、人や物を見つけようとすること。",examples:["警察はその地域の捜索を始めた。"]},
+      {definition:"人や物を見つけるために、場所や情報を注意深く調べる。",examples:["警察は証拠を求めて建物を捜索した。","私は信頼できるガイドをオンラインで検索した。"]}
+    ]},
+    select:{headword:"選ぶ・選択する",part:"動詞",senses:[{definition:"集団の中から人や物を選ぶ。",examples:["希望する言語を選択してください。","コーチは5人の選手を選んだ。"]}]},
+    share:{headword:"共有する・分け前",part:"動詞・名詞",senses:[
+      {definition:"他の人と一緒に使う、持つ、または分け与える。また、複数の人に分けられた物の一部分を指す。",examples:["私たちは同じ事務所を共有しています。","考えをグループの人たちと共有してください。"]},
+      {definition:"一人または一つの集団に属する、または与えられる物や量の一部分。",examples:["全員が公平な分け前を受け取るべきです。","彼女はその会社の株を少し所有している。"]}
+    ]},
+    solve:{headword:"解決する・解く",part:"動詞",senses:[{definition:"問題の答えを見つけたり、難しい事柄を説明したりする。",examples:["私たちは協力してパズルを解いた。","チームはその問題をすぐに解決した。"]}]},
+    survive:{headword:"生き残る・存続する",part:"動詞",senses:[{definition:"危険、困難、変化があっても生き続ける、または存在し続ける。",examples:["この乾燥した土壌では生き残れる植物はほとんどありません。","その会社は困難な一年を乗り越えた。"]}]},
+    throw:{headword:"投げる・投げること",part:"動詞・名詞",senses:[
+      {definition:"手を使って物を空中へ飛ばす。",examples:["そのボールを私に投げてください。"]},
+      {definition:"手で物を空中へ投げる行為。",examples:["彼の最初の投球は的の近くに落ちた。","選手はフィールドの向こう側へ長い送球をした。"]}
+    ]},
+    volunteer:{headword:"ボランティア・自発的に申し出る",part:"名詞・動詞",senses:[
+      {definition:"通常は報酬を受け取らずに、自ら進んで何かをする人。",examples:["ボランティアがその行事を手伝った。"]},
+      {definition:"頼まれたり報酬を期待したりせず、自分から進んで何かをすると申し出る。",examples:["彼女は行事の運営を手伝うと申し出た。","数人の学生が手伝いを申し出た。"]}
+    ]},
+    vote:{headword:"投票・投票する",part:"名詞・動詞",senses:[
+      {definition:"選挙や正式な意思決定の場で示される選択。また、投票という行為やその結果。",examples:["最終投票は明日行われます。","その提案は過半数の票を得た。"]},
+      {definition:"選挙や意思決定において、正式に選択を示す。",examples:["住民は新しい市議会議員に投票します。","委員会はその提案について採決した。"]}
+    ]},
+    warn:{headword:"警告する・注意を促す",part:"動詞",senses:[{definition:"相手が注意できるよう、起こり得る危険や問題について知らせる。",examples:["その標識は急カーブについて運転者に警告している。","私は彼に電線に触らないよう警告した。"]}]},
+    waste:{headword:"無駄・浪費する",part:"名詞・動詞",senses:[
+      {definition:"時間、金銭、材料を必要以上に使うこと。または有効に使われていない物。",examples:["きれいな水を無駄にしないでください。","食品廃棄物は深刻な問題です。"]},
+      {definition:"時間、金銭、その他の資源を不注意に、または役立つ結果を得ずに使う。",examples:["信頼できない情報源に時間を浪費しないでください。","私たちは行事で多くの食べ物を無駄にした。"]}
+    ]},
+    worry:{headword:"心配する・心配",part:"動詞・名詞",senses:[
+      {definition:"起こるかもしれないこと、または起きたことについて不安や悩みを感じる。",examples:["結果についてあまり心配しないでください。"]},
+      {definition:"問題や起こる可能性のあることに対する不安な気持ち。",examples:["一部の家庭にとって、お金は絶えない心配事です。","彼女が最も心配していたのは飛行機に乗り遅れることだった。"]}
+    ]},
+    business:{headword:"事業・会社・商取引",part:"名詞",senses:[{definition:"商品やサービスを販売する組織、または利益を得るために売買を行う活動。",examples:["彼女は小さな会社を経営しています。","休暇中は商売が低調だった。"]}]},
+    cost:{headword:"費用・費用がかかる",part:"名詞・動詞",senses:[
+      {definition:"何かを購入、実行、達成するために必要な金銭、時間、労力の量。",examples:["旅行費用が上昇しています。"]},
+      {definition:"特定の金額、時間、または労力を必要とする。",examples:["チケットは一枚20ドルです。","その間違いで私たちは数時間を失った。"]}
+    ]},
+    country:{headword:"国・田舎",part:"名詞",senses:[{definition:"独自の政府、住民、国境を持つ地域。または町や都市の外にある田園地帯。",examples:["マレーシアは東南アジアの国です。","彼らは都市から田舎へ引っ越した。"]}]},
+    course:{headword:"講座・進路・コース料理",part:"名詞",senses:[{definition:"ある科目についての一連の授業、進行する方向、または食事の一品。",examples:["私は英語講座に申し込みました。","メインディッシュが遅れて運ばれてきた。"]}]},
+    culture:{headword:"文化",part:"名詞",senses:[{definition:"集団や社会に共有されている習慣、信念、芸術、生活様式。",examples:["食べ物は文化の重要な一部です。","その博物館は地域の文化を紹介しています。"]}]},
+    customer:{headword:"顧客・お客様",part:"名詞",senses:[{definition:"企業から商品やサービスを購入する個人または組織。",examples:["顧客は領収書を求めた。","質の高いサービスは顧客の再来店につながります。"]}]},
+    direction:{headword:"方向・道順・指示",part:"名詞",senses:[{definition:"人や物が移動したり向いたりする向き。または目的地への行き方を示す指示。",examples:["駅はどちらの方向ですか。","ラベルに書かれた指示に従ってください。"]}]},
+    effect:{headword:"効果・影響",part:"名詞",senses:[{definition:"行動、出来事、または状況によって引き起こされる変化や結果。",examples:["その薬は良い効果をもたらした。","私たちは大気汚染の影響を調べた。"]}]},
+    end:{headword:"終わり・終える",part:"名詞・動詞",senses:[
+      {definition:"物事の最後の部分、地点、または段階。",examples:["私たちは道路の終点まで歩いた。"]},
+      {definition:"活動、行事、または期間を終わらせる。",examples:["会議は正午に終わった。","彼らは明確な決定をして議論を終えた。"]}
+    ]},
+    event:{headword:"出来事・行事",part:"名詞",senses:[{definition:"特に計画された、または重要な出来事。または一般に公開される催し。",examples:["学校はスポーツ行事を企画した。","それは彼女の人生における重要な出来事だった。"]}]},
+    example:{headword:"例・手本",part:"名詞",senses:[{definition:"物事がどのようなものか、またはどのように機能するかを示す人や物。",examples:["例を挙げてもらえますか。","彼女の行動は良い手本となった。"]}]},
+    fact:{headword:"事実",part:"名詞",senses:[{definition:"真実であると知られている、または証明されている事柄。",examples:["水が低温で凍るのは事実です。","その話を共有する前に事実を確認してください。"]}]},
+    family:{headword:"家族・家庭向けの",part:"名詞",senses:[{definition:"血縁、結婚、または親しい絆によって結ばれた人々の集まり。また、家族向けであること。",examples:["私の家族は毎週日曜日に集まります。","ここは家族向けのレストランです。"]}]},
+    feature:{headword:"特徴・特集する",part:"名詞・動詞",senses:[
+      {definition:"物事の重要な部分、目立つ性質、または特徴。",examples:["その電話には便利な安全機能があります。"]},
+      {definition:"人や物を重要な要素として含めたり、紹介したりする。",examples:["その展示会では地元の芸術家の作品を特集している。","そのアプリには新しい検索機能が追加されます。"]}
+    ]},
+    field:{headword:"野原・分野",part:"名詞",senses:[{definition:"農業やスポーツに使われる開けた土地。または学問や仕事の専門分野。",examples:["子どもたちは野原で遊んだ。","彼女は教育分野で働いています。"]}]},
+    figure:{headword:"数字・人物・理解する",part:"名詞・動詞",senses:[
+      {definition:"数字や数量、人の体形、重要人物。また、計算する、理解するという意味もある。",examples:["最新の数値は増加を示しています。","その装置がどのように動くのか理解できません。"]},
+      {definition:"数量を計算する、または何かを考えたり信じたりする。",examples:["合計費用を計算する必要があります。","彼女はもっと遅れて到着するだろうと思った。"]}
+    ]},
+    food:{headword:"食べ物・食品",part:"名詞",senses:[{definition:"人や動物が生き、成長するために食べる物。",examples:["市場では新鮮な食品が手に入ります。","子どもたちは一緒に食事を準備した。"]}]},
+    form:{headword:"形・用紙・形成する",part:"名詞・動詞",senses:[
+      {definition:"物の形や構造、記入する書類、または何かを作り上げること。",examples:["この用紙に記入してください。","面接の前に申込用紙を完成させてください。"]},
+      {definition:"特定の形や集団を作る、発展させる、または集まる。",examples:["生徒たちは外で列を作った。","丘の上に雲ができ始めた。"]}
+    ]},
+    front:{headword:"前・正面の",part:"名詞・形容詞",senses:[
+      {definition:"前方を向いている、または最も目立つ部分や側面。または前方に位置すること。",examples:["建物の正面で待っていてください。","玄関のドアが開いていた。"]},
+      {definition:"物の前方部分に位置する、またはそれに関係する。",examples:["正面入口を使ってください。","前方の座席はすでに埋まっていました。"]}
+    ]}
+  };
+  const zh={
+    "篮":{headword:"かご・バスケット",part:"名詞",breakdown:"竹や草などを編んだ入れ物を表し、バスケットボールのゴールにも使われます。",related:"かご；バスケット；籠",senses:[{definition:"物を入れるかごや容器。また、バスケットボールのゴールを指すこともある。",examples:["バスケットボールはかごの中にあります。"]}]},
+    "乐":{headword:"楽しい・音楽",part:"形容詞・名詞",breakdown:"文脈によって「楽しい」と「音楽」を表し、読み方も異なります。",related:"楽しい；音楽；喜び",senses:[
+      {definition:"うれしい、楽しい、または喜びを感じること。",examples:["子どもたちは楽しく遊びました。"]},
+      {definition:"音楽や音の芸術。",examples:["彼女は小学生の頃から音楽を学んでいます。"]}
+    ]},
+    "离":{headword:"離れる・距離",part:"動詞・名詞",breakdown:"日本語の「離」に対応し、別れることや距離を表します。",related:"離れる；距離；出発",senses:[{definition:"離れる、出発する、ある場所から距離がある、または分離する。",examples:["私の家は学校から近いです。"]}]},
+    "礼":{headword:"礼・贈り物・礼儀",part:"名詞",breakdown:"贈り物や儀礼、礼儀正しさを表します。",related:"贈り物；礼儀；式典",senses:[{definition:"贈り物、プレゼント、儀式、礼儀、または作法。",examples:["贈り物をありがとうございます。"]}]},
+    "理":{headword:"道理・理屈・管理する",part:"名詞・動詞",breakdown:"物事の筋道や原理を表し、整理・処理する意味にも使われます。",related:"道理；論理；整理；科学",senses:[{definition:"理由、論理、原理。また、管理する、処理する、整える、または科学を表す。",examples:["私の言いたいことを理解してください。"]}]},
+    "利":{headword:"利益・有利・鋭い",part:"名詞・形容詞・動詞",breakdown:"利益や有利な状態、鋭さを表します。",related:"利益；有利；利点",senses:[{definition:"鋭い、有利な、利益、利潤、利点。また、利益をもたらすこと。",examples:["この活動は健康に良い影響があります。"]}]},
+    "例":{headword:"例・事例",part:"名詞",breakdown:"具体的な事例や前例を示す漢字です。",related:"例；事例；前例",senses:[{definition:"例、前例、規則、場合、または具体的な事例。",examples:["この例を見てください。"]}]},
+    "脸":{headword:"顔・面目",part:"名詞",breakdown:"日本語の「顔」に対応し、表情や評判を表す場合もあります。",related:"顔；表情；面目",senses:[{definition:"顔、表情、評判、または名誉。",examples:["彼女の顔が赤くなりました。"]}]},
+    "练":{headword:"練習する・鍛える",part:"動詞",breakdown:"日本語の「練」に対応し、技能を繰り返し練習する意味です。",related:"練習；訓練；熟練",senses:[{definition:"練習する、訓練する、反復して身につける、または技能を磨く。",examples:["私は毎日、漢字を書く練習をしています。"]}]},
+    "凉":{headword:"涼しい・冷ます",part:"形容詞・動詞",breakdown:"涼しい状態と、物を冷ます動作の両方を表します。",related:"涼しい；冷ます；涼む",senses:[
+      {definition:"涼しい、または寒いこと。",examples:["今夜は涼しいです。"]},
+      {definition:"物を冷ます、または風に当てる。",examples:["スープを少し置いて冷ましてください。"]}
+    ]},
+    "亮":{headword:"明るい・輝く",part:"形容詞・動詞",breakdown:"光が強いことや、声が澄んで大きいことを表します。",related:"明るい；輝く；はっきり見せる",senses:[{definition:"明るい、光る、声が澄んで大きい、または見せること。",examples:["部屋の明かりはとても明るいです。"]}]},
+    "辆":{headword:"台（車両を数える量詞）",part:"量詞",breakdown:"車や自転車などの車両を数える量詞です。",related:"一台；二台；車両",senses:[{definition:"車両を数えるために使う量詞。",examples:["門の前に車が二台停まっています。"]}]},
+    "量":{headword:"量・数量・測る",part:"名詞・動詞",breakdown:"量や容量を表すほか、測定する動作も表します。",related:"数量；分量；測定",senses:[
+      {definition:"量、数量、または容量。",examples:["食べ物の量を調整してください。"]},
+      {definition:"測定する、または推定する。",examples:["作業員は部屋の長さを測っています。"]}
+    ]},
+    "留":{headword:"残す・とどまる・保つ",part:"動詞",breakdown:"その場に残ることや、物を保管することを表します。",related:"残す；滞在する；保存する",senses:[{definition:"残す、保持する、とどまる、残る、保管する、または保存する。",examples:["私のために席を一つ残してください。"]}]},
+    "流":{headword:"流れる・広がる",part:"動詞・名詞",breakdown:"水や物が移動することから、情報や影響が広がる意味まであります。",related:"流れる；流通；潮流",senses:[{definition:"流れる、流通する、広がる、漂う、または流れ。",examples:["川の水がゆっくり流れています。"]}]},
+    "旅":{headword:"旅・旅行",part:"名詞",breakdown:"移動や旅程を表す漢字です。",related:"旅行；旅程；旅団",senses:[{definition:"旅行、旅、旅程。また、軍隊の旅団を指すこともある。",examples:["私たちは夏休みに旅行する予定です。"]}]},
+    "绿":{headword:"緑・緑色になる",part:"名詞・形容詞・動詞",breakdown:"簡体字「绿」は日本語の「緑」に対応します。",related:"緑；緑色；緑林",senses:[
+      {definition:"緑色、または緑色に変わること。",examples:["春になると木の葉が緑になります。"]},
+      {definition:"「緑林」という語における歴史的な読み。",examples:["緑林の蜂起は中国の歴史に見られます。"]}
+    ]},
+    "论":{headword:"論じる・論・意見",part:"動詞・名詞",breakdown:"議論することや理論を表し、「論語」のような書名にも使われます。",related:"議論；理論；論語",senses:[
+      {definition:"議論する、理論、または意見。",examples:["私たちはこの問題について議論しています。"]},
+      {definition:"『論語』という書名に使われる読み。",examples:["『論語』には孔子の言行が記されています。"]}
+    ]},
+    "满":{headword:"満ちる・いっぱいの",part:"形容詞・動詞",breakdown:"容器や場所がいっぱいである状態、または満たす動作を表します。",related:"満ちる；満杯；満足",senses:[{definition:"いっぱいである、満たされている、混み合っている、完全に、満たす、または満足している。",examples:["コップは水でいっぱいです。"]}]},
+    "末":{headword:"末・終わり・粉末",part:"名詞",breakdown:"物事の最後の部分や、細かく砕かれた粉を表します。",related:"月末；末期；粉末",senses:[{definition:"先端、終わり、最終段階、後半。また、粉やほこり。",examples:["今月末に家へ帰ります。"]}]},
+    "目":{headword:"目・項目・目録",part:"名詞",breakdown:"身体の目のほか、一覧の項目や見出しを表します。",related:"目；項目；目次",senses:[{definition:"目、見ること、項目、区分、目録、順序、または題名。",examples:["二番目の項目を見てください。"]}]},
+    "弄":{headword:"扱う・いじる・路地",part:"動詞・名詞",breakdown:"物事を操作する意味と、上海などの路地を指す名詞の用法があります。",related:"扱う；理解する；路地",senses:[
+      {definition:"何かをする、扱う、管理する、またはもてあそぶ。",examples:["私はついにその仕組みを理解しました。"]},
+      {definition:"路地、小道。",examples:["上海の旧市街には多くの路地があります。"]}
+    ]},
+    "努":{headword:"努める・努力する",part:"動詞・漢字の構成要素",breakdown:"努力する意味を持つ語の一部として使われます。",related:"努力；努める；勤勉",senses:[{definition:"力を尽くす、努力する、または懸命に取り組む。",examples:["彼は中国語を一生懸命勉強しています。"]}]},
+    "爬":{headword:"這う・登る",part:"動詞",breakdown:"手足を使って這うことや、よじ登ることを表します。",related:"這う；登る；よじ登る",senses:[{definition:"這う、登る、ゆっくり進む、または起き上がる。",examples:["子どもが階段を登っています。"]}]},
+    "怕":{headword:"怖がる・恐れる",part:"動詞",breakdown:"恐怖や不安を感じることを表す動詞です。",related:"怖い；恐れる；心配する",senses:[{definition:"怖がる、恐れる、ひどく嫌がる、または耐えられないと感じる。",examples:["私は少し暗闇が怖いです。"]}]},
+    "排":{headword:"並べる・列・排除する",part:"動詞・名詞・量詞",breakdown:"順序よく並べることや列を表し、押しのける意味もあります。",related:"列；並ぶ；排除",senses:[{definition:"並べる、列を作る、排除する、押し返す、列、または列を数える量詞。",examples:["列に並んでください。"]}]},
+    "碰":{headword:"触れる・ぶつかる・出会う",part:"動詞",breakdown:"物に触れることや、偶然人に出会うことを表します。",related:"触れる；ぶつかる；偶然会う",senses:[{definition:"触れる、ぶつかる、出会う、偶然遭遇する。",examples:["テーブルにぶつからないように気をつけてください。"]}]},
+    "篇":{headword:"篇・文章・章",part:"名詞・量詞",breakdown:"文章や記事など、まとまった書き物を数える量詞です。",related:"一編；記事；章",senses:[{definition:"文章、記事、章。また、書かれた作品を数える量詞。",examples:["私は短い文章を一編書きました。"]}]},
+    "片":{headword:"一片・薄片・簡潔な",part:"名詞・量詞・形容詞",breakdown:"薄く切った物や一部分を表し、文語では簡潔・一方的な意味もあります。",related:"一枚；一片；片言",senses:[
+      {definition:"薄切り、一片、映画、地域、または物を数える量詞。",examples:["パンを一枚ください。"]},
+      {definition:"短い、簡潔な、または一方的なことを表す文語的な用法。",examples:["短い言葉だけでも意味を伝えられます。"]}
+    ]},
+    "漂":{headword:"漂う・漂白する・美しい",part:"動詞・形容詞",breakdown:"水面に浮かぶ、漂白する、または一部の語で美しいことを表します。",related:"漂う；漂白；美しい",senses:[
+      {definition:"水面に浮かぶ、または漂流する。",examples:["木の葉が水面に浮かんでいます。"]},
+      {definition:"漂白する、または洗って色を抜く。",examples:["この白いシャツは漂白する必要があります。"]},
+      {definition:"美しい、きれいな。",examples:["この絵はとても美しいです。"]}
+    ]},
+    "平":{headword:"平ら・平等・穏やか",part:"形容詞・名詞",breakdown:"平坦さや公平さ、落ち着いた状態を表します。",related:"平ら；公平；平和",senses:[{definition:"平らな、水平な、滑らかな、等しい、公平な、平均的な、穏やかな、または平和な。",examples:["この道は平らです。"]}]},
+    "瓶":{headword:"瓶・ボトル",part:"名詞・量詞",breakdown:"液体などを入れる容器や、瓶を数える量詞です。",related:"瓶；花瓶；一本",senses:[{definition:"瓶、花瓶、水差し。また、瓶を数える量詞。",examples:["テーブルの上に水が一本あります。"]}]},
+    "普":{headword:"普遍的・一般的",part:"形容詞・副詞",breakdown:"広く行き渡っていることや、一般的であることを表します。",related:"普遍；一般；広く",senses:[{definition:"一般的な、普遍的な、普通の、どこにでもある、または広く行き渡った。",examples:["これは非常によく見られる現象です。"]}]},
+    "其":{headword:"その・彼の・それ",part:"代名詞・限定詞",breakdown:"前に述べた物事や人を指し示す文語的な代名詞です。",related:"その；彼の；その中",senses:[{definition:"彼の、彼女の、それの、彼らの、そのような、または前に述べた事柄を指す「それ」。",examples:["その中から一つ選んでください。"]}]},
+    "骑":{headword:"乗る・騎兵",part:"動詞・名詞",breakdown:"馬や自転車などにまたがって乗る動作と、騎乗する兵士を表します。",related:"乗馬；自転車に乗る；騎兵",senses:[
+      {definition:"乗る、またがる、または乗り物や動物に乗り込む。",examples:[]},
+      {definition:"騎乗した兵士、騎兵、または騎手。",examples:[]}
+    ]},
+    "千":{headword:"千（せん）",part:"数詞",breakdown:"数字の1,000を表し、多数を強調する場合もあります。",related:"千；千人；数千",senses:[{definition:"千、1,000。また、多数や数え切れないほど多いことを表す。",examples:["ここには千人の人がいます。"]}]},
+    "墙":{headword:"壁・塀",part:"名詞",breakdown:"建物や敷地を仕切る壁や障壁を表します。",related:"壁；塀；仕切り",senses:[{definition:"壁、仕切り、または障壁。",examples:["壁に写真が一枚掛かっています。"]}]},
+    "且":{headword:"そして・さらに・当面",part:"接続詞・副詞",breakdown:"並列や追加、逆接、または一時的な状態を示します。",related:"そして；しかも；当面",senses:[{definition:"そして、さらに、しかし、当面、またはまもなく〜することを示す。",examples:["この方法は簡単で、しかも効果的です。"]}]},
+    "腿":{headword:"脚・足",part:"名詞・量詞",breakdown:"人や動物の脚を表し、長い物を数える場合にも使われます。",related:"脚；太もも；一本",senses:[{definition:"脚。また、細長い物を数える量詞。",examples:["脚が少し痛いです。"]}]},
+    "完":{headword:"終える・完了する",part:"動詞・形容詞",breakdown:"作業を終えることや、全体・完全な状態を表します。",related:"完了；完成；全部",senses:[{definition:"終える、終了する、全体の、完全な、または全部。",examples:["私はもう宿題を終えました。"]}]}
+  };
+  const ms={
+    makanan:{headword:"食べ物・食品",part:"名詞",breakdown:"makan（食べる）に -an が付いた名詞です。",related:"食べる；食事；食品",senses:[{definition:"人や動物が食べる、または食べるために用意された物。",examples:["食べ物は清潔な容器に入れて保管してください。","その伝統料理は客のために用意されました。"]}]},
+    minuman:{headword:"飲み物・飲料",part:"名詞",breakdown:"minum（飲む）に -an が付いた名詞です。",related:"飲む；飲料；水分",senses:[{definition:"喉の渇きを癒やしたり、特定の必要を満たしたりするために用意される、または飲まれる液体。",examples:["水は一日を通して飲むのに適した飲み物です。","その店ではさまざまな冷たい飲み物を提供しています。"]}]},
+    bersekolah:{headword:"学校に通う・就学する",part:"動詞",breakdown:"sekolah（学校）に ber- が付いた形で、学校教育を受けることを表します。",related:"学校；就学；生徒",senses:[{definition:"生徒として教育を受けたり、学校に通ったりする。",examples:["弟は7歳で学校に通い始めました。","その地域の子どもたちは近くの町の学校に通っています。"]}]},
+    menyekolahkan:{headword:"学校に通わせる・就学させる",part:"動詞",breakdown:"sekolah に meN-...-kan が付いた使役形で、他者に教育を受けさせることを表します。",related:"学校に通わせる；教育；就学",senses:[{definition:"人を学校へ通わせたり、学校教育を受けられるようにしたりする。",examples:["両親はすべての子どもを学校に通わせようと努力しています。","その計画は家庭が子どもを就学させるのを支援しています。"]}]},
+    menidurkan:{headword:"寝かせる・眠らせる",part:"動詞",breakdown:"tidur（眠る）に meN-...-kan が付いた使役形です。",related:"眠る；寝かしつける；睡眠",senses:[{definition:"人や動物を眠らせる、または眠りにつくのを助ける。",examples:["父は子守歌を歌って赤ちゃんを寝かしつけました。","薄暗い照明は幼い子どもを眠らせるのに役立ちます。"]}]},
+    menolong:{headword:"助ける・手伝う",part:"動詞",breakdown:"tolong（助け）に meN- が付いた動詞です。",related:"助ける；援助；手伝い",senses:[{definition:"助けを必要としている人に援助や支援を与える。",examples:["その隣人は家族が荷物を運ぶのを手伝いました。","困っている人を助けるべきです。"]}]},
+    secukupnya:{headword:"十分に・適量で",part:"副詞",breakdown:"cukup（十分）に se-...-nya が付いた形で、必要な量や程度を表します。",related:"十分；適量；必要なだけ",senses:[{definition:"多すぎず少なすぎず、十分な量や程度で。",examples:["スープに塩を適量入れてください。","試合の前に十分な休息を取ってください。"]}]},
+    sehari:{headword:"一日・一日あたり",part:"名詞・副詞",breakdown:"hari（一日）に se- が付いた形で、一日の期間や単位を表します。",related:"一日；日ごと；日当",senses:[{definition:"一日という期間、または一日あたりの割合。",examples:["彼らはそこで一日滞在しました。","賃貸料金は一日あたりの料金で計算されます。"]}]},
+    berdua:{headword:"二人で・二人一緒に",part:"副詞・動詞",breakdown:"dua（二）に ber- が付いた形で、二人で一緒にいることを表します。",related:"二人；一緒に；二人組",senses:[{definition:"もう一人と一緒にいること、または二人で構成されていること。",examples:["彼らは二人で店まで歩きました。","私たち二人はその提案に賛成しました。"]}]},
+    kedua:{headword:"第二の・両方の",part:"数詞",breakdown:"dua（二）に ke- が付いた序数で、二番目や両方を表します。",related:"二番目；両方；第二",senses:[{definition:"順序の二番目を示す。また、文の構造に応じて二つの側や物の両方を指す。",examples:["彼女は大会で二位になりました。","二つの提案はどちらも検討されます。"]}]},
+    beradik:{headword:"兄弟姉妹である・きょうだい",part:"動詞・形容詞",breakdown:"adik（年下のきょうだい）に ber- が付いた形で、きょうだい関係を表します。",related:"兄弟姉妹；きょうだい；同胞",senses:[{definition:"兄弟姉妹の関係にある、またはきょうだいがいる。",examples:["彼らは兄弟ですが、別々の学校で学んでいます。","その子どもたちは実の兄弟姉妹です。"]}]},
+    amal:{headword:"善行・実践する",part:"名詞・動詞",breakdown:"行為や実践を表す語で、名詞・動詞の両方に使われます。",related:"善行；実践；習慣",senses:[{definition:"行為や実践。また、習慣や信条として何かを継続して行うこと。",examples:["その慈善活動は貧しい家庭を助けています。","彼らは健康的な生活習慣を実践しています。"]}]},
+    mengamalkan:{headword:"実践する・実行する",part:"動詞",breakdown:"amal に meN-...-kan が付いた形で、習慣や原則として行うことを表します。",related:"実践；習慣；実行",senses:[{definition:"何かを実践したり、習慣、慣行、信条として取り入れたりする。",examples:["彼らはバランスの取れた食生活を実践しています。","その学校は読書の文化を育んでいます。"]}]},
+    berangin:{headword:"風がある・風の強い",part:"形容詞",breakdown:"angin（風）に ber- が付いた形で、風が吹いている状態を表します。",related:"風；風が吹く；海風",senses:[{definition:"風が吹いている、または風を伴う状態。",examples:["今日の午後は少し風があります。","その海岸地域はたいてい風が強いです。"]}]},
+    berapi:{headword:"火がある・燃える・情熱的な",part:"形容詞",breakdown:"api（火）に ber- が付いた形で、火がある状態や比喩的な熱意を表します。",related:"火；燃える；情熱",senses:[{definition:"火がある、燃えていること。また、比喩的には強い情熱や怒りを示す。",examples:["たき火を消した後も薪はまだ燃えていました。","情熱的な演説は参加者の意欲を高めました。"]}]},
+    mengarahkan:{headword:"指示する・方向を向ける",part:"動詞",breakdown:"arah（方向）に meN-...-kan が付いた形で、指示や方向付けを表します。",related:"方向；指示；案内",senses:[{definition:"指示を出して人に何かをさせる。また、方向や進む向きを示す。",examples:["先生は生徒に教室の外で列を作るよう指示しました。","標識は利用者を幹線道路へ案内しています。"]}]},
+    terbangun:{headword:"目が覚める・起きてしまう",part:"動詞",breakdown:"bangun に ter- が付いた形で、意図せず目が覚めることを表します。",related:"目覚める；起きる；睡眠",senses:[{definition:"通常は突然、または意図せず睡眠から目覚める、起きる。",examples:["雷の音を聞いて彼は目が覚めました。","赤ちゃんは真夜中に目を覚ましました。"]}]},
+    mempelajari:{headword:"学ぶ・研究する",part:"動詞",breakdown:"pelajar（学習者）を基にした動詞で、知識や技能を身につけることを表します。",related:"学ぶ；学習；研究",senses:[{definition:"ある事柄や分野について知識や技能を得ようとする。",examples:["生徒たちは授業でマレー語の文法を学んでいます。","彼はそのソフトウェアの使い方を学んでいます。"]}]},
+    berbesi:{headword:"鉄製の・鉄を含む",part:"形容詞",breakdown:"besi（鉄）に ber- が付いた形で、鉄を持つ、または鉄でできていることを表します。",related:"鉄；鉄製；金属",senses:[{definition:"鉄を含んでいる、または鉄で作られている。",examples:["鉄製の柵が学校の敷地を囲んでいます。","安全のために鉄製のドアが取り付けられました。"]}]},
+    kebiruan:{headword:"青みがかった",part:"形容詞・名詞",breakdown:"biru（青）に ke-...-an が付いた形で、青に近い色合いを表します。",related:"青；青み；青色",senses:[{definition:"少し青い色をしている、または青色に傾いている。",examples:["雨の後、空は青みがかって見えました。","そのガラスには青みがかった色合いがあります。"]}]},
+    bulanan:{headword:"毎月の・月刊誌",part:"形容詞・名詞",breakdown:"bulan（月）に -an が付いた形で、月ごとの周期を表します。",related:"毎月；月額；月刊",senses:[{definition:"毎月起こる、行われる、支払われること。また、月に一度発行される出版物。",examples:["月々の支払いは期限前に済ませる必要があります。","その月刊誌には教育に関する記事が掲載されています。"]}]},
+    membulat:{headword:"丸くなる・丸める",part:"動詞",breakdown:"bulat（丸い）に meN- が付いた形で、丸い形になることを表します。",related:"丸い；丸める；円形",senses:[{definition:"丸い形になる、または何かを丸い形にする。",examples:["驚いたとき、その子の目は大きく丸くなりました。","生地は焼く前に丸められました。"]}]},
+    kebulatan:{headword:"丸さ・全会一致",part:"名詞",breakdown:"bulat に ke-...-an が付いた名詞で、形の丸さや全員の一致を表します。",related:"丸さ；一致；全会一致",senses:[{definition:"丸い形である状態。また、「全会一致」という表現では、すべての当事者が完全に同意すること。",examples:["ボールの丸さは測定器で確認されました。","その提案は全会一致で承認されました。"]}]},
+    memburukkan:{headword:"悪化させる・評判を傷つける",part:"動詞",breakdown:"buruk（悪い）に meN-...-kan が付いた使役形です。",related:"悪化；悪くする；評判を傷つける",senses:[{definition:"状況、人間関係、評判などをさらに悪くする、または悪化させる。",examples:["軽率な行動は状況を悪化させることがあります。","他人の評判を傷つけないでください。"]}]},
+    berdaun:{headword:"葉のある・葉に覆われた",part:"形容詞",breakdown:"daun（葉）に ber- が付いた形で、葉を持つ状態を表します。",related:"葉；葉の茂った；植物",senses:[{definition:"葉を持っている、または葉に覆われている。",examples:["その木は乾季でもまだ葉があります。","その広葉植物は日陰に植えるのに適しています。"]}]},
+    mendekat:{headword:"近づく・接近する",part:"動詞",breakdown:"dekat（近い）に meN- が付いた形で、距離が縮まることを表します。",related:"近い；接近；近づく",senses:[{definition:"人や物に近づく、または距離を縮める。",examples:["機械が動いている間は近づかないでください。","その船は桟橋に近づき始めました。"]}]},
+    berdepan:{headword:"向かい合う・直面する",part:"動詞・形容詞",breakdown:"depan（前）に ber- が付いた形で、対面や問題への直面を表します。",related:"向かい合う；直面する；課題",senses:[{definition:"人や物と向かい合うこと。また、課題や問題に直面すること。",examples:["そのチームは強い相手と対戦します。","住民は水道供給の問題に直面しています。"]}]},
+    sedunia:{headword:"世界的な・世界中で",part:"形容詞・副詞",breakdown:"dunia（世界）に se- が付いた形で、全世界に及ぶことを表します。",related:"世界；世界的；世界中",senses:[{definition:"全世界に及ぶ、または世界中で起こる。",examples:["世界母語デーは2月に祝われます。","そのニュースは世界中の注目を集めました。"]}]},
+    keempat:{headword:"第四の・4番目",part:"数詞",breakdown:"empat（四）に ke- が付いた序数です。",related:"四；第四；4番目",senses:[{definition:"順序の四番目を示す。",examples:["彼女はレースで4位になりました。","第4章ではその話題を説明しています。"]}]},
+    keenam:{headword:"第六の・6番目",part:"数詞",breakdown:"enam（六）に ke- が付いた序数です。",related:"六；第六；6番目",senses:[{definition:"順序の六番目を示す。",examples:["第6グループは休憩後に活動を始めます。","彼は6位でした。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({
+      ...languages,
+      en:Object.freeze({...languages.en,...en}),
+      zh:Object.freeze({...languages.zh,...zh}),
+      ms:Object.freeze({...languages.ms,...ms})
+    })
+  });
+})();
