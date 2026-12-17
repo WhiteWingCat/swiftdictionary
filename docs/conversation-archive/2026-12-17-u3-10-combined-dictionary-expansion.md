@@ -322,3 +322,13 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected Malay coverage: **2,240/3,848 entries** and **2,262/3,870 senses**, with **1,608** entries/senses still missing; runtime source assets: **68**. Exact-head CI verification pending.
 - Temporary CI missing-headword export is set to offset 0 and limit 650, because the export offset indexes the filtered missing-entry list, not the number of translated entries.
 - No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 22 — 50-entry expansion
+
+- Added 50 source-linked entries covering SI units, laboratory equipment, titration and stoichiometry, energy, heat transfer, electricity, wave physics and detection technologies.
+- Registered tranche 22 in the runtime loader, coverage audit, missing-entry reporter, focused regression workflow, PWA contract, README and release notes.
+- Focused tests verify source existence, Japanese-script definitions/examples, detail metadata, exact source sense/example parity and cumulative runtime coverage.
+- Expected Malay coverage: **2,290/3,848 entries** and **2,312/3,870 senses**, with **1,558** entries/senses remaining; runtime source assets: **69**. Exact-head CI verification pending.
+- Temporary CI export is configured to return the first 600 remaining missing headwords; the offset is zero because the script slices the filtered missing-entry list.
+- No merge, deployment, migration or Production/Staging data change occurred.
