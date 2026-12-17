@@ -230,3 +230,7 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 
 - Tranche 05 exact-head verification completed on application head `f7d5912074a7d18bf5ab31af55f736c46e7eb357`: U3.10 language foundation workflow **50024941407** passed **444/444 tests**, zero failures. Runtime audit confirmed **1,440/3,848** Malay entries and **1,462/3,870** senses translated, with **2,408** missing entries/senses across **52** source assets.
 - Added tranche 06 with 50 more source-linked Malay headwords and updated the loader, audit/report scripts, README, in-app release notes and focused tests. Expected cumulative coverage is **1,490/3,848** entries and **1,512/3,870** senses; exact-head regression for current application head `90cd846bdafda328f4df7eeec1a334706965ab84` is queued and not yet verified.
+
+- Tranche 06 and tranche 07 add another **100** source-linked Malay headwords and senses (50 each), bringing the authored Malay additions in this workstream to **350 entries** across seven tranches.
+- Runtime loader, audit/report asset lists, cumulative coverage tests, release copy and focused tranche tests were updated through tranche 07. Current expected audit: **1,540/3,848** Malay entries and **1,562/3,870** senses translated, with **2,308** missing entries/senses across **54** source assets.
+- Current application head: `532cd269b56ebe00e09bee5f8dcb573bb613e6d0`. Its exact-head language foundation regression is pending; do not treat tranche 06/07 or the 1,540 count as verified until that workflow succeeds.
