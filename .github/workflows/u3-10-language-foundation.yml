@@ -46,6 +46,8 @@ jobs:
           node --check data/languages/japanese-chinese-dictionary-tranche-09.js
           node --check data/languages/japanese-chinese-dictionary-tranche-10.js
           node --check data/languages/japanese-chinese-dictionary-tranche-11.js
+          node --check data/languages/japanese-malay-dictionary-tranche-01.js
+          node --check data/languages/japanese-malay-dictionary-tranche-02.js
           node --check data/languages/japanese-lesson-translations.js
           node --check data/languages/japanese-daily-learning-translations.js
           node --check dashboard.js
@@ -65,9 +67,9 @@ jobs:
       - name: Inspect next untranslated English Dictionary source records
         if: always()
         run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs en --dump-missing --limit=20
-      - name: Export next 100 untranslated Simplified Chinese Dictionary source records
+      - name: Export next 100 untranslated Malaysian Standard Malay Dictionary source records
         if: always()
-        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs zh --dump-missing --offset=0 --limit=100
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs ms --dump-missing --offset=100 --limit=100
       - name: List untranslated Japanese Dictionary headwords
         if: always()
         run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
