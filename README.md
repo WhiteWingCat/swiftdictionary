@@ -8,7 +8,7 @@
 - Added Japanese as a translation target in the main translation selector and account translation preference for existing English, Simplified Chinese and Malaysian Standard Malay courses.
 - Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.
 - Added Japanese Dictionary translation overlays for existing dictionary entries.
-- Expanded the Japanese Dictionary overlays by another 100 source-linked entries across English, Simplified Chinese and Malaysian Standard Malay, preserving every source sense and example count.
+- Expanded the Japanese Dictionary overlays by another 200 source-linked entries across English, Simplified Chinese and Malaysian Standard Malay in two 100-entry batches, preserving every source sense and example count.
 
 ### Changed
 - Kept the selected learning course unchanged when switching the translation target to Japanese.
