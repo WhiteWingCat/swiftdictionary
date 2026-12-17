@@ -261,3 +261,6 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 
 - Added tranche 14 with 50 additional Malay Dictionary headwords and senses, bringing the authored expansion to **700 entries across fourteen tranches**. This tranche covers digital infrastructure, networking, data protection, software maintenance, computing hardware and connectivity.
 - Current expected coverage: **1,890/3,848** Malay entries and **1,912/3,870** senses translated; **1,958** remain across **61** source assets. Loader, audit/report source lists, focused regression, README and release notes were updated. Current application head `a5e9b66614b0b56ef85941e7311b60d978b83f05` awaits exact-head regression.
+
+- Added tranche 15 with 50 further Malay science headwords and senses, bringing the authored expansion to **750 entries across fifteen tranches**. This batch covers astronomy, spaceflight, atomic structure, chemical bonding, reactions, separation methods and solution chemistry.
+- Expected coverage is **1,940/3,848** Malay entries and **1,962/3,870** senses translated, with **1,908** remaining across **62** source assets. Runtime loader, audit/report lists, regression, README and in-app release coverage were updated. Current application head `2c9a0e262cc788a426df480fb313ed508b40cae1` awaits exact-head regression.
