@@ -39,14 +39,17 @@ test("tranche 51 adds 100 source-linked Japanese Dictionary entries without losi
       const record=records[word];
       assert.ok(source,code+":"+word+" exists in the cumulative runtime Dictionary");
       assert.ok(record?.headword,code+":"+word+" has a Japanese headword");
+      assert.match(record.headword,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" headword is Japanese");
       const sourceSenses=Array.isArray(source.senses)&&source.senses.length?source.senses:[source];
       assert.equal(record.senses.length,sourceSenses.length,code+":"+word+" preserves every source sense");
       sourceSenses.forEach((sense,index)=>{
         const translated=record.senses[index];
         assert.ok(translated.definition,code+":"+word+" sense "+index+" has a Japanese definition");
+        assert.match(translated.definition,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" sense "+index+" definition is Japanese");
         assert.ok(Array.isArray(translated.examples),code+":"+word+" sense "+index+" has an examples array");
         assert.equal(translated.examples.length,(sense.examples||[]).length,code+":"+word+" sense "+index+" preserves source example count");
         assert.ok(translated.examples.every(example=>typeof example==="string"&&example.trim()),code+":"+word+" sense "+index+" has complete Japanese examples");
+        translated.examples.forEach((example,exampleIndex)=>assert.match(example,/[ぁ-ゖァ-ヺ一-龯]/u,code+":"+word+" sense "+index+" example "+exampleIndex+" is Japanese"));
       });
     }
     assert.ok(coverage.translatedEntries>=selected.length,code+" coverage includes all tranche entries");
