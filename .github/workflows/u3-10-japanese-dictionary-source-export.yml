@@ -15,11 +15,17 @@ permissions:
 jobs:
   export:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Export all remaining untranslated Malaysian Standard Malay Dictionary source records for Japanese translation
-        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs ms --dump-missing --offset=0 --limit=1000
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs ms --dump-missing --offset=0 --limit=1000 > malay-ja-missing-source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: malay-ja-missing-source
+          path: malay-ja-missing-source.json
+          if-no-files-found: error
+          retention-days: 3
