@@ -8,7 +8,7 @@
       "Added Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses.",
       "Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.",
       "Added Japanese Dictionary translation overlays for existing entries.",
-      "Expanded Japanese Dictionary support by 675 source-linked entries across the three existing courses; the latest two combined tranches add 100 English and 200 Malaysian Standard Malay entries."
+      "Expanded Japanese Dictionary support by 745 source-linked entries across the three existing courses; the latest combined tranches add 100 English, 200 Malaysian Standard Malay and 70 Simplified Chinese entries."
     ],
     "changed": [
       "Kept the selected learning course unchanged when switching the translation target to Japanese.",
@@ -17,7 +17,7 @@
     ],
     "fixed": [
       "Improved translation-target loading and exact source-revision checks so Japanese overlays are used only with supported source content.",
-      "Made partial Dictionary translation coverage explicit: English 1,011/2,414 entries fully translated (1,532/3,029 senses); Simplified Chinese 520/1,710 fully translated plus 11 partially translated (609/1,849 senses); Malaysian Standard Malay 890/3,848 fully translated (912/3,870 senses). Missing sense counts are 1,497 English, 1,240 Chinese and 2,958 Malay."
+      "Made partial Dictionary translation coverage explicit: English 1,111/2,414 entries fully translated (1,632/3,029 senses); Simplified Chinese 590/1,710 fully translated plus 11 partially translated (679/1,849 senses); Malaysian Standard Malay 1,090/3,848 fully translated (1,112/3,870 senses). Missing sense counts are 1,397 English, 1,170 Chinese and 2,758 Malay."
     ],
     "removed": []
   }
