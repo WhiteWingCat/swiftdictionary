@@ -41,7 +41,7 @@ test("Chinese Japanese Dictionary tranche 11 completes all 11 previously partial
     assert.equal(record.senses.length,sourceSenses.length,word+" source sense count");
     sourceSenses.forEach((sense,index)=>{
       const target=record.senses[index];
-      const sourceExamples=sense.examples||source.examples||[];
+      const sourceExamples=Array.isArray(sense.examples)?sense.examples:(sourceSenses.length===1?(source.examples||[]):[]);
       assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(target.definition||""),word+" Japanese sense definition "+index);
       assert.equal(target.examples.length,sourceExamples.length,word+" example count "+index);
       for(const example of target.examples){
