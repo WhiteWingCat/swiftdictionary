@@ -13303,7 +13303,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   "misunderstood": {
     "headword": "誤解した・誤解された",
     "part": "動詞",
-    "breakdown": "misunderstand の過去形および過去分詞形。",
+    "breakdown": "「誤解する」の過去形および過去分詞形。",
     "related": "誤解した；誤解された",
     "senses": [
       {
