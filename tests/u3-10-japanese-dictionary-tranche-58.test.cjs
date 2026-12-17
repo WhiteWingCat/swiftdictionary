@@ -36,7 +36,7 @@ test("tranche 58 adds 60 source-linked Japanese Dictionary records across all th
  }
  assert.deepEqual(totals,{en:38,zh:31,ms:20});
  const coverage={en:window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(english,"en"),zh:window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(chinese,"zh"),ms:window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(sources.ms,"ms")};
- assert.equal(coverage.en.translatedEntries,1151);
- assert.equal(coverage.zh.translatedEntries,641);
- assert.equal(coverage.ms.translatedEntries,1130);
+ assert.equal(coverage.en.translatedEntries,1171);
+ assert.equal(coverage.zh.translatedEntries,661);
+ assert.equal(coverage.ms.translatedEntries,1150);
 });
