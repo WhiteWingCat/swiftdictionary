@@ -866,3 +866,13 @@ Read and apply this section before other project documents. A newer explicit own
 - All 26 U3.10 migrations remain unapplied in remote Production and Staging. The previous disposable local Supabase/Auth/RPC integration remains the only completed full migration-application exercise; it used a disposable Staging-bootstrap database. No remote migration SQL, application schema or content data was changed during this follow-through.
 - PR #58 remains draft and unmerged. Remaining owner gates: accept partial Dictionary coverage or request more batches; accept 12 skipped Staging Quiz source revisions (nine retired, three missing); explicitly authorize the exact 26 U3.10 migrations Staging-first and Production-second; review the feature preview and explicitly approve ready-for-review, merge and Production deployment. Human linguistic review remains post-release follow-up.
 - Details: [U3.10 release-readiness follow-through archive](conversation-archive/2026-12-17-u3-10-release-readiness.md).
+
+
+### U3.10 Japanese Dictionary combined expansion — 300-entry checkpoint (2026-12-17)
+
+- Owner direction changed the Dictionary workflow from 75-entry batches to larger combined batches because the full-runtime untranslated backlog exceeded 5,000 entries.
+- Added **300 source-linked Japanese Dictionary entries** in two combined tranches: **100 English and 200 Malaysian Standard Malay**. Each entry includes Japanese headword, sense definition and examples, grammatical/detail metadata and related terms. New tests verify source identity, sense/example parity and Japanese-script output. Two mixed-script defects found during QA were corrected.
+- Exact full-runtime audit (36 source assets): English **1,111/2,414 fully translated** (1,632/3,029 senses); Simplified Chinese **520/1,710 fully translated plus 11 partially translated** (609/1,849 senses); Malaysian Standard Malay **1,090/3,848 fully translated** (1,112/3,870 senses). Remaining: **5,240 entries with no Japanese sense** and **5,395 untranslated senses**.
+- Exact-head language foundation run **49972966131** passed **399/399 tests**, zero failures, on application code commit `32665f2189a6ae8f56796f1dac8f1202ba168684`. The later application-branch commit `1801ea8427bef0d0ca6e69058bd52c3fdb4888b9` only synchronized README/What's New coverage figures.
+- PR #58 remains draft. Japanese remains translation-target only. No Production/Staging writes or migrations, merge, preview approval or deployment occurred. Continue larger combined Dictionary tranches and keep human linguistic review as a post-release follow-up.
+- Details: [U3.10 Japanese Dictionary combined expansion — 300-entry checkpoint](conversation-archive/2026-12-17-u3-10-combined-dictionary-expansion.md).
