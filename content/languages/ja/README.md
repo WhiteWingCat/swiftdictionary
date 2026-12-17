@@ -6,9 +6,9 @@
 
 U3.10 implements Japanese as a **translation/support language** for the existing English, Simplified Chinese and Malaysian Standard Malay courses. This is separate from the Japanese source-course package described by this directory. The support overlays live in the application content assets under `data/languages/japanese-*.js` and in private Quiz/EducationTile migration files; they do not add Japanese as a learning course or make this `ja` source package selectable. The separate translation-target selector exposes Japanese only as the explanation/support language for the three existing courses.
 
-Latest verified feature-branch content checkpoint (application commit `a0e6e3af0a2ad90c4f0c1ab7cd70bfe5f5b8c6ae`, 2026-12-16):
+Latest verified feature-branch content checkpoint (U3.10 Dictionary tranche 54; application branch `u3.10-japanese-preparation-performance`, 2026-12-17):
 
-- Japanese Dictionary support across the **full runtime catalogues**: English **1,011 fully translated entries / 2,414** (1,532/3,029 senses); Simplified Chinese **485 fully translated plus 11 partially translated entries / 1,710** (573/1,849 senses); Malaysian Standard Malay **850 fully translated entries / 3,848** (872/3,870 senses). Entries without any Japanese sense remain untranslated; missing sense counts are 1,497 English, 1,276 Chinese and 2,998 Malay.
+- Japanese Dictionary support across the **full runtime catalogues**: English **1,011 fully translated entries / 2,414** (1,532/3,029 senses); Simplified Chinese **520 fully translated plus 11 partially translated entries / 1,710** (609/1,849 senses); Malaysian Standard Malay **890 fully translated entries / 3,848** (912/3,870 senses). Missing sense counts are 1,497 English, 1,240 Chinese and 2,958 Malay.
 - Permanent Lessons: **72/72** in each of the three existing courses.
 - Daily Learning: English **28 topics / 25 applications**, Chinese **6 / 7**, Malay **60 / 60**; English adaptive Revision has five translated topics.
 - Daily Discovery: English **95/95**, Chinese **93/93**, Malay **93/93**.

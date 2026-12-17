@@ -36,8 +36,8 @@ test("U3.10 release copy matches exact full-runtime Japanese Dictionary coverage
   const audit=JSON.parse(run("scripts/japanese/audit-runtime-dictionary-coverage.cjs",["all","--limit=1"]));
   const expected={
     en:{translatedEntries:1011,fullyTranslatedEntries:1011,partiallyTranslatedEntries:0,translatedSenses:1532,missingSenses:1497},
-    zh:{translatedEntries:496,fullyTranslatedEntries:485,partiallyTranslatedEntries:11,translatedSenses:573,missingSenses:1276},
-    ms:{translatedEntries:850,fullyTranslatedEntries:850,partiallyTranslatedEntries:0,translatedSenses:872,missingSenses:2998}
+    zh:{translatedEntries:531,fullyTranslatedEntries:520,partiallyTranslatedEntries:11,translatedSenses:609,missingSenses:1240},
+    ms:{translatedEntries:890,fullyTranslatedEntries:890,partiallyTranslatedEntries:0,translatedSenses:912,missingSenses:2958}
   };
   for(const [code,values] of Object.entries(expected)){
     for(const [field,value] of Object.entries(values)){
