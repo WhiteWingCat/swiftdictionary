@@ -897,3 +897,13 @@ Read and apply this section before other project documents. A newer explicit own
 
 
 - **Final exact-head verification update:** PWA contract workflow **49975900298** passed on application head `c207e496c534190266cdb2cdf5549281e0b9749d`, confirming README and in-app release-note consistency after the coverage update. The PWA stale-value failure from the earlier snapshot is resolved. The U3.10 language foundation workflow on the same head passed **406/406** tests. No known failures remain in these two U3.10-specific checks.
+
+
+### U3.10 Japanese Dictionary tranche 58 — three-course expansion (2026-12-17)
+
+- Added **60 genuinely untranslated source-linked entries**, 20 each for English, Simplified Chinese and Malaysian Standard Malay. The 89 source senses are fully covered: English 38, Chinese 31 and Malay 20, with source-example parity retained.
+- Candidate selection was corrected after the first tranche-58 test showed that the initial candidate set contained already-translated headwords and therefore did not increase runtime coverage. The revised batch uses headwords surfaced by the full-runtime missing-entry audit; tranche-58 source identity, sense parity and example parity tests now pass.
+- Updated coverage: English **1,131/2,414 fully translated** (1,670/3,029 senses); Simplified Chinese **610/1,710 fully translated plus 11 partial** (710/1,849 senses); Malaysian Standard Malay **1,110/3,848 fully translated** (1,132/3,870 senses). Remaining: **5,110 entries without any Japanese sense** and **5,236 untranslated senses**.
+- Cumulative source-linked expansion count is now **805**. README, What's New, coverage audit expectations, PWA contract expectations and the language-foundation workflow test list were updated. The workflow's source-inspection step now runs even after regression failure so missing-source exports remain available for diagnosis.
+- Application head: 2c2b812a3ee60d2583051e60000edfa71d404edd. PWA contract workflow **49977565354** passed on this head. U3.10 language foundation workflow **49977565376** was queued at this checkpoint; do not mark the tranche fully regression-verified until it passes.
+- PR #58 remains open/draft; no merge, deployment, production/staging data write or migration occurred.

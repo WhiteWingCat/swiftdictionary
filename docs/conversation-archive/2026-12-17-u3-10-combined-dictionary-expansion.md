@@ -80,3 +80,25 @@ The combined remaining backlog is **5,170 entries without any Japanese sense** a
 
 
 - Final exact-head PWA contract workflow **49975900298** also passed on `c207e496c534190266cdb2cdf5549281e0b9749d`; the stale README coverage assertion was corrected and the release-copy contract now passes. Together with the U3.10 language foundation result (**406/406**), the tranche 57 focused regression set is green.
+
+
+## Tranche 58 — verified missing-entry expansion
+
+This tranche was revised after its first regression run demonstrated that the initial candidate list included already-translated words. The final set uses missing headwords from the full-runtime audit and adds 60 genuinely untranslated entries: 20 English, 20 Simplified Chinese and 20 Malaysian Standard Malay. The 89 senses added are 38 English, 31 Chinese and 20 Malay.
+
+### Updated coverage
+
+| Course | Fully translated | Partial | Translated senses | Missing senses | Entries with no Japanese sense |
+|---|---:|---:|---:|---:|---:|
+| English | 1,131 / 2,414 | 0 | 1,670 / 3,029 | 1,359 | 1,283 |
+| Simplified Chinese | 610 / 1,710 | 11 | 710 / 1,849 | 1,139 | 1,089 |
+| Malaysian Standard Malay | 1,110 / 3,848 | 0 | 1,132 / 3,870 | 2,738 | 2,738 |
+
+The combined backlog is **5,110 entries without any Japanese sense** and **5,236 untranslated senses**. Cumulative source-linked expansion count: **805**.
+
+### Verification
+
+- Tranche 58 source parity test passed in workflow output: all 60 source entries found; source sense and example counts matched; Japanese script was present in translated definitions/examples.
+- The tranche 57 cumulative-coverage assertion was then updated to account for the additional 20 Chinese entries.
+- PWA contract workflow 49977565354 passed on application head 2c2b812a3ee60d2583051e60000edfa71d404edd. U3.10 language foundation workflow 49977565376 was queued at archive time; final exact-head test result pending.
+- No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
