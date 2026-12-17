@@ -50,6 +50,6 @@
   "perumpamaan":{headword:"直喩・明喩",part:"名詞",breakdown:"「ように」「ごとく」などに相当する表現を用いて、二つの対象の類似性を明示する比喩。",related:"metafora（隠喩）；kiasan（比喩）",senses:[{part:"名詞",definition:"あるものを別のものと比較する表現。",examples:["「perumpamaan」という語は、言語学・情報技術の文脈で使われます。"]}]},
   "kiasan":{headword:"比喩表現",part:"名詞",breakdown:"類似、関連、象徴などに基づき、言葉を本来の意味とは異なる意味で使う表現。",related:"metafora（隠喩）；simpulan bahasa（慣用句）",senses:[{part:"名詞",definition:"語を字義どおりではない意味で用いること。",examples:["「kiasan」という語は、言語学・情報技術の文脈で使われます。"]}]},
   "pantun":{headword:"パントゥン",part:"名詞",breakdown:"一般に四行から成り、前半の導入句と後半の主題句が韻を踏むマレーの伝統的な定型詩。",related:"pembayang（導入句）；sajak（詩）",senses:[{part:"名詞",definition:"導入句と主題部分から成るマレーの伝統詩。",examples:["「pantun」という語は、言語学・情報技術の文脈で使われます。"]}]},
-  "cerpen":{headword:"短編小説",part:"名詞",breakdown:"短い散文形式のフィクション作品。",related:"novel（小説）；sajak（詩）",senses:[{part:"名詞",definition:"短い散文で書かれたフィクション作品。",examples:["「cerpen」という語は、文学の文脈で使われます。"]}]}
+  "cerpen":{headword:"短編小説",part:"名詞",breakdown:"短い散文形式のフィクション作品。",related:"novel（小説）；sajak（詩）",senses:[{part:"名詞",definition:"短い散文で書かれたフィクション作品。",examples:["「cerpen」という語は、文学の文脈で使われます。"]}]},
   "sajak":{headword:"詩・ポエム",part:"名詞",breakdown:"韻律、イメージ、言葉の選択などを通じて思想や感情を表現する文学作品。",related:"pantun（パントゥン）；rangkap（詩節）",senses:[{part:"名詞",definition:"考えや感情を表現する詩作品。",examples:["「sajak」という語は、言語学・情報技術の文脈で使われます。"]}]}
 };window.SWIFT_DICTIONARY_JA_TRANSLATIONS={...current,languages:{...languages,ms:{...(languages.ms||{}),...ms}}};})();
