@@ -332,3 +332,13 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected Malay coverage: **2,290/3,848 entries** and **2,312/3,870 senses**, with **1,558** entries/senses remaining; runtime source assets: **69**. Exact-head CI verification pending.
 - Temporary CI export is configured to return the first 600 remaining missing headwords; the offset is zero because the script slices the filtered missing-entry list.
 - No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 23 — 50-entry expansion
+
+- Added 50 source-linked entries covering optical/electronic components, embedded systems, IoT, quantum computing, digital media, accessibility, cybersecurity, operations and database structures.
+- Registered tranche 23 in the runtime loader, coverage audit, missing-entry reporter, focused regression workflow, PWA contract, README and release notes.
+- Focused tests verify source records, Japanese-script definitions/examples, detail metadata, exact source sense/example parity and cumulative runtime coverage.
+- Expected Malay coverage: **2,340/3,848 entries** and **2,362/3,870 senses**, with **1,508** entries/senses remaining; runtime source assets: **70**. Exact-head regression pending.
+- Temporary CI exporter now requests the first 550 missing headwords (offset 0); remove after the export is retrieved.
+- No merge, deployment, migration or Production/Staging data change occurred.
