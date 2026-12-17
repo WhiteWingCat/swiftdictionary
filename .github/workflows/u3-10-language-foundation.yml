@@ -54,6 +54,9 @@ jobs:
       - name: Inspect next untranslated English Dictionary source records
         if: always()
         run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs en --dump-missing --limit=20
+      - name: Export next 100 untranslated Simplified Chinese Dictionary source records
+        if: always()
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs zh --dump-missing --offset=0 --limit=100
       - name: List untranslated Japanese Dictionary headwords
         if: always()
         run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
