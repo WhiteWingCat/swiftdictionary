@@ -195,3 +195,33 @@ Combined remaining backlog: **4,870 entries without Japanese senses; 4,952 untra
 - Application head 31870efe0bf01adfbfc40e08c881703347bd9003 passed U3.10 language foundation workflow **49980852570**, **411/411 tests**, zero failures and zero skips.
 - PWA contract 49980860000, U3.6 English dictionary/lessons/daily-learning 49980860254 and Supabase migration filename validation 49980860003 passed on this head.
 - Chinese Dictionary phase 2 49980859971, Chinese dictionary filter checks 49980860377 and U3.6 English Games validation 49980860274 were still running. No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
+
+
+## Malaysian Standard Malay Japanese translation — tranches 01–04
+
+The workstream moved to Malaysian Standard Malay after the Chinese course reached complete Japanese Dictionary coverage.
+
+- Added four source-linked tranches of 50 headwords each: **200 additional Malay entries** and their 200 senses.
+- Added each tranche to the `ms|ja` runtime Dictionary asset list. The runtime coverage audit and missing-entry reporter also load the same four assets.
+- Each tranche test verifies source identity, headword and definition presence, Japanese-script output, exact sense/example counts, and preservation of the Malay headword in the translated source example.
+- The Malay source examples in this section are template-style context statements. The Japanese examples were corrected to translate those source statements faithfully rather than replacing them with unrelated illustrative sentences.
+- README and in-app release coverage figures were synchronized.
+
+### Verified runtime coverage at application head `1bbc4f3a692c5382ce0362c03b118a9f4f59e436`
+
+| Course | Fully translated entries | Translated senses | Missing entries/senses |
+|---|---:|---:|---:|
+| English | 2,414 / 2,414 | 3,029 / 3,029 | 0 |
+| Simplified Chinese | 1,710 / 1,710 | 1,849 / 1,849 | 0 |
+| Malaysian Standard Malay | 1,390 / 3,848 | 1,412 / 3,870 | 2,458 |
+
+- U3.10 language foundation workflow **50024207051** passed: **443/443 tests**, zero failures and zero skips.
+- The full-runtime audit loaded **51 source assets** and confirmed the figures above.
+- No merge, deployment, Production/Staging migration or database change was performed. PR #58 remains draft.
+
+## Malaysian Standard Malay Japanese translation — tranche 05 pending verification
+
+- Added another 50 missing Malay headwords (50 senses) in tranche 05, bringing the in-branch authored Malay expansion to 250 entries across tranches 01–05.
+- Updated the runtime loader, audit/report source lists, release coverage assertions, README and What's New figures, and the focused regression workflow.
+- Current application head: `f7d5912074a7d18bf5ab31af55f736c46e7eb357`.
+- Expected coverage after tranche 05: 1,440/3,848 Malay entries and 1,462/3,870 senses. This is an expected count only; exact-head U3.10 regression is pending and must confirm it before it is treated as verified.
