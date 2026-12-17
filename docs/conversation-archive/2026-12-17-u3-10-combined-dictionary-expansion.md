@@ -264,3 +264,12 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 
 - Added tranche 15 with 50 further Malay science headwords and senses, bringing the authored expansion to **750 entries across fifteen tranches**. This batch covers astronomy, spaceflight, atomic structure, chemical bonding, reactions, separation methods and solution chemistry.
 - Expected coverage is **1,940/3,848** Malay entries and **1,962/3,870** senses translated, with **1,908** remaining across **62** source assets. Runtime loader, audit/report lists, regression, README and in-app release coverage were updated. Current application head `2c9a0e262cc788a426df480fb313ed508b40cae1` awaits exact-head regression.
+
+
+## Malaysian Standard Malay Japanese translation — tranche 16
+
+- Added 50 source-linked Malay Japanese Dictionary entries covering climate and environment, flowers and crops, nutrition, physical activity and sports.
+- Added the tranche to the `ms|ja` runtime loader, both full-runtime audit/report source lists, focused regression workflow, PWA coverage contract, README and release notes.
+- The tranche test checks all 50 source headwords, Japanese definitions/examples, detail metadata, and exact source sense/example parity. The current source examples are the existing template-style context statements; each Japanese example retains the Malay headword and translates the source statement pattern.
+- Expected runtime coverage after tranche 16: **1,990/3,848 Malay entries** and **2,012/3,870 senses**, with **1,858** entries/senses still missing. Source assets: **63**. These are expected figures pending exact-head regression.
+- Application changes are on `u3.10-japanese-preparation-performance`; no merge, deployment, migration, or Production/Staging data change occurred. Exact-head workflow verification is pending.
