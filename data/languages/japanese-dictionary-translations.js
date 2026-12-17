@@ -8310,8 +8310,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       breakdown: "惑星を取り囲む気体の層、または場所や状況から感じられる空気感や気分です。",
       related: "大気；大気圏；雰囲気；空気感",
       senses: [
-        { definition: "惑星を取り囲んでいる気体の層。", examples: ["地球の大気は、地球上の生命を守るのに役立っています。"] },
-        { definition: "場所や状況から感じられる全体的な雰囲気や気分。", examples: ["そのカフェには落ち着いた雰囲気があります。"] }
+        { definition: "惑星を取り囲む気体の層、または場所や状況から感じられる全体的な雰囲気。", examples: ["地球の大気は、地球上の生命を守るのに役立っています。", "そのカフェには落ち着いた雰囲気があります。"] }
       ]
     },
     "autumn": {
@@ -8339,8 +8338,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       breakdown: "長期間にわたる地域の通常の天候、または状況や組織に広がる全体的な雰囲気です。",
       related: "気候；風土；環境；雰囲気",
       senses: [
-        { definition: "長期間にわたって見られる、ある地域の通常の気象条件。", examples: ["その地域は温暖で湿度の高い気候です。"] },
-        { definition: "ある状況に広がる全体的な雰囲気や風潮。", examples: ["その会社は支え合える職場環境を作ろうとしています。"] }
+        { definition: "長期間にわたる地域の通常の気象条件、または状況に広がる全体的な雰囲気や風潮。", examples: ["その地域は温暖で湿度の高い気候です。", "その会社は支え合える職場環境を作ろうとしています。"] }
       ]
     },
     "cloud": {
@@ -8379,8 +8377,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       breakdown: "人々が暮らす惑星、または足元に広がる土や地面です。",
       related: "地球；土；大地；地面",
       senses: [
-        { definition: "人々が暮らしている惑星。", examples: ["地球は太陽の周りを公転しています。"] },
-        { definition: "地表を覆う土や地面。", examples: ["子どもたちは土に種を植えました。"] }
+        { definition: "人々が暮らす惑星、または地表を覆う土や地面。", examples: ["地球は太陽の周りを公転しています。", "子どもたちは土に種を植えました。"] }
       ]
     },
     "earthquake": {
@@ -8407,8 +8404,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
       breakdown: "仕事をしたり変化を起こしたりする能力、または人が持つ力や意欲です。",
       related: "エネルギー；エネルギー源；活力；精力",
       senses: [
-        { definition: "仕事を行ったり変化を引き起こしたりする能力。", examples: ["太陽光パネルは日光を電気エネルギーに変えます。"] },
-        { definition: "人が持つ力や活気、または物事に取り組む意欲。", examples: ["よく眠った翌日は、より活力が湧きます。"] }
+        { definition: "仕事をしたり変化を起こしたりする能力、または人が持つ力や活気・意欲。", examples: ["太陽光パネルは日光を電気エネルギーに変えます。", "よく眠った翌日は、より活力が湧きます。"] }
       ]
     },
     "flower": {
