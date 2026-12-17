@@ -452,3 +452,12 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected Malay coverage is now **2,889/3,848 entries (75.04%)** and **2,911/3,870 senses**, with **959** entries/senses remaining. Runtime source assets: **81**. This is an authored expected count pending exact-head CI confirmation.
 - The temporary `--words-only` exporter mode and workflow step have been removed. The normal source-record export and full-runtime audit remain.
 - The aggregate coverage assertions were advanced from the previous 1,940 checkpoint to 2,889; the README coverage summary was corrected to 959 missing Malay entries and 81 source assets. No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Requested 75% milestone — final feature-branch checkpoint
+
+- Cumulative Malay Japanese Dictionary coverage is now **2,889/3,848 entries (75.04%)**, **2,911/3,870 senses**, with **959** remaining. This is 849 additional authored entries since the request checkpoint at 2,040.
+- Application branch head: `c61616a6cbc14c1b600fdd24abbfe3c8bf9bb788`; PR #58 remains open, draft, mergeable, based on `main`.
+- Exact-head `U3.10 language foundation regression` run **50046844124** and `U3.10 Japanese missing Dictionary source export` run **50046844223** were both still queued at the time of this checkpoint. Do not mark the 75.04% runtime audit or tests as verified until these complete.
+- The temporary words-only exporter and workflow step have been removed; normal source export and audit steps remain. The coverage audit JSON newline output was restored.
+- No merge, deployment, Supabase migration, or Production/Staging data change occurred.
