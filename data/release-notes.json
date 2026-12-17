@@ -8,7 +8,7 @@
       "Added Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses.",
       "Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.",
       "Added Japanese Dictionary translation overlays for existing entries.",
-      "Expanded Japanese Dictionary support by 100 source-linked entries across the three existing courses, preserving source senses and examples."
+      "Expanded Japanese Dictionary support by 200 source-linked entries across the three existing courses in two batches, preserving source senses and examples."
     ],
     "changed": [
       "Kept the selected learning course unchanged when switching the translation target to Japanese.",
