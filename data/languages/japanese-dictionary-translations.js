@@ -9573,11 +9573,11 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
   "discussion": {
     "headword": "議論・話し合い",
     "part": "名詞",
-    "breakdown": "ある विषयを検討したり意見を交換したりする会話。",
+    "breakdown": "ある テーマを検討したり意見を交換したりする会話。",
     "related": "議論；話し合い",
     "senses": [
       {
-        "definition": "ある विषयを検討したり意見を交換したりする会話。",
+        "definition": "ある テーマを検討したり意見を交換したりする会話。",
         "examples": [
           "話し合いでは廃棄物を減らす方法に焦点が当てられた。",
           "私たちは来週、その議論を続ける。"
@@ -10924,7 +10924,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     "headword": "兆候・しるし・証拠",
     "part": "名詞",
     "breakdown": "何かが真実または起こりそうだと示す兆しや証拠。",
-    "related": "兆候； संकेत； संकेत",
+    "related": "兆候；しるし；しるし",
     "senses": [
       {
         "definition": "何かが真実である、または起こりそうだと示す兆しや証拠。",
