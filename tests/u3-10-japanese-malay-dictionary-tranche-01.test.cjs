@@ -28,7 +28,7 @@ test("Malay Japanese Dictionary tranche 01 translates 50 verified missing source
    assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(translated.definition||""),word+" Japanese definition "+index);
    const sourceExamples=Array.isArray(sense.examples)?sense.examples:[];
    assert.equal(translated.examples.length,sourceExamples.length,word+" source example count "+index);
-   for(const example of translated.examples) assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(example),word+" Japanese example "+index);
+   for(const example of translated.examples){assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(example),word+" Japanese example "+index);assert.ok(example.includes(word),word+" source headword preserved in example "+index);}
    senseCount++;exampleCount+=sourceExamples.length;
   });
  }
