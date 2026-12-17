@@ -55,9 +55,9 @@ jobs:
         if: always()
         run: >
           node scripts/japanese/dump-dictionary-source-records.cjs
-          en=alive,amazing,cool,dirty,empty,fast,favourite,fine,fit,flat,loud,act,cycle,sail,surf,snorkel,picnic,barbecue,bowl,box
-          zh=境,旧,救,具,剧,据,决,绝,咖,恐,裤,况,困,浪,类,李,历,立,丽,连
-          "ms=tenaga,elektrik,haba,graviti,jisim,isipadu,ketumpatan,cahaya,bayang-bayang,gema,getaran,zarah,atom,molekul,unsur,sebatian,campuran,larutan,oksigen,karbon"
+          en=canoe,debate,design,golf,hunt,kayak,march,model,motor,tweet,cable,download,email,file,network,printer,robot,screen,software,animal
+          zh=联,烈,领,另,龙,录,乱,落,麻,冒,媒,每,美,迷,民,命,某,母,内,念
+          "ms=kritikan,penghargaan,kepercayaan,keyakinan,keraguan,harapan,impian,cita-cita,kebebasan,kesamarataan,perpaduan,ketenteraman,kesejahteraan,kemiskinan,kekayaan,kemakmuran,inflasi,deflasi,cukai,subsidi"
       - name: List untranslated Japanese Dictionary headwords
         if: always()
         run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
