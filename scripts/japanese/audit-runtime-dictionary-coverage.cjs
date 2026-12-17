@@ -41,6 +41,7 @@ const sourceFiles = [
   "data/languages/japanese-chinese-dictionary-tranche-07.js",
   "data/languages/japanese-chinese-dictionary-tranche-08.js",
   "data/languages/japanese-chinese-dictionary-tranche-09.js",
+  "data/languages/japanese-chinese-dictionary-tranche-09.js",
   "js/core/dictionary-translation-overlay.js"
 ];
 
@@ -90,9 +91,20 @@ for (const code of codes) {
   let entriesWithAnyJapaneseSense = 0;
   let entriesWithoutAnyJapaneseSense = 0;
   let entriesWithJapaneseHeadword = 0;
+  const partialSenseSamples = [];
   for (const entry of entries) {
     const senses = Array.isArray(entry.senses) && entry.senses.length ? entry.senses : [entry];
     const translatedSenseCount = senses.filter(sense => Boolean(String(sense.definitionJa || "").trim())).length;
+    if (translatedSenseCount > 0 && translatedSenseCount < senses.length) {
+      partialSenseSamples.push({
+        word: entry.word,
+        translatedSenseCount,
+        totalSenses: senses.length,
+        missingSenseIndexes: senses.map((sense, index) => ({ sense, index }))
+          .filter(({ sense }) => !String(sense.definitionJa || "").trim())
+          .map(({ index }) => index)
+      });
+    }
     if (entry.headwordTranslations?.ja) entriesWithJapaneseHeadword++;
     if (translatedSenseCount === senses.length) fullyTranslatedEntries++;
     else if (translatedSenseCount > 0) partiallyTranslatedEntries++;
@@ -125,6 +137,7 @@ for (const code of codes) {
     partiallyTranslatedEntries,
     entriesWithoutAnyJapaneseSense,
     entriesWithJapaneseHeadword,
+    partialSenseSamples,
     missingEntries: coverage.missingEntries,
     totalSenses: coverage.totalSenses,
     translatedSenses: coverage.translatedSenses,
