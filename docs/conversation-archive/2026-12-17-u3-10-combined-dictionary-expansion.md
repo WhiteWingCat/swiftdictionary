@@ -102,3 +102,11 @@ The combined backlog is **5,110 entries without any Japanese sense** and **5,236
 - The tranche 57 cumulative-coverage assertion was then updated to account for the additional 20 Chinese entries.
 - PWA contract workflow 49977565354 passed on application head 2c2b812a3ee60d2583051e60000edfa71d404edd. U3.10 language foundation workflow 49977565376 was queued at archive time; final exact-head test result pending.
 - No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
+
+
+## Tranche 58 final language-foundation verification
+
+- Application head `b95ad3e938cec4dc9a17f3d729b2f2b915590bc8` passed U3.10 language foundation workflow **49977846527**: **407/407 tests**, zero failures, zero skips.
+- The passing test set includes tranche 57/58 tests, full-runtime coverage audit, source identity, exact sense and example parity, and the updated cumulative tranche 55/56 expectations.
+- Runtime missing-entry audit: English 1,131 translated / 1,283 missing; Simplified Chinese 621 translated (610 full + 11 partial) / 1,089 missing; Malaysian Standard Malay 1,110 translated / 2,738 missing. Combined remaining backlog: **5,110 entries without Japanese senses; 5,236 untranslated senses**.
+- PWA contract workflow 49977846642 and additional language integration workflows were running on this head at archive update time.
