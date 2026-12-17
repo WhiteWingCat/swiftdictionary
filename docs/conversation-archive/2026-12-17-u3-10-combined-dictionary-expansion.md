@@ -443,3 +443,12 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected Malay coverage: **2,840/3,848 entries** and **2,862/3,870 senses**, with **1,008** entries/senses remaining; runtime source assets: **80**. Exact-head CI verification pending.
 - Temporary CI exporter now requests the first 50 missing headwords (offset zero).
 - No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 34 — 49-entry expansion; requested 75% milestone reached
+
+- Added 49 source-linked entries covering corporate governance, accounting reconciliation, management roles, stakeholder relations, employment relations, branding, data analytics, data quality and statistical inference.
+- Registered tranche 34 in the runtime loader, coverage audit, missing-entry reporter, focused regression, PWA contract, README and release notes. The focused test verifies 49 source records, Japanese-script definitions/examples, source sense/example parity and cumulative runtime coverage.
+- Expected Malay coverage is now **2,889/3,848 entries (75.04%)** and **2,911/3,870 senses**, with **959** entries/senses remaining. Runtime source assets: **81**. This is an authored expected count pending exact-head CI confirmation.
+- The temporary `--words-only` exporter mode and workflow step have been removed. The normal source-record export and full-runtime audit remain.
+- The aggregate coverage assertions were advanced from the previous 1,940 checkpoint to 2,889; the README coverage summary was corrected to 959 missing Malay entries and 81 source assets. No merge, deployment, migration or Production/Staging data change occurred.
