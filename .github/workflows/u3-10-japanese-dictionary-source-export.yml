@@ -19,5 +19,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify the completed English Japanese Dictionary translation against all runtime source records
-        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs en --dump-missing --offset=0 --limit=200
+      - name: Export the next 100 untranslated Simplified Chinese Dictionary source records for Japanese translation
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs zh --dump-missing --offset=0 --limit=100
