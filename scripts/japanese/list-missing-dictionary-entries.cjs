@@ -38,6 +38,8 @@ const sourceFiles=[
   "data/languages/japanese-chinese-dictionary-tranche-09.js",
   "data/languages/japanese-chinese-dictionary-tranche-10.js",
   "data/languages/japanese-chinese-dictionary-tranche-11.js",
+  "data/languages/japanese-malay-dictionary-tranche-01.js",
+  "data/languages/japanese-malay-dictionary-tranche-02.js",
   "js/core/dictionary-translation-overlay.js"
 ];
 for(const relative of sourceFiles){
