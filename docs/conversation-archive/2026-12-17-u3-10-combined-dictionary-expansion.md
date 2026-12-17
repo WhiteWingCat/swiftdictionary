@@ -413,3 +413,13 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected Malay coverage: **2,690/3,848 entries** and **2,712/3,870 senses**, with **1,158** entries/senses remaining; runtime source assets: **77**. Exact-head CI verification pending.
 - Temporary CI exporter now requests the first 200 missing headwords (offset zero).
 - No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 31 — 50-entry expansion
+
+- Added 50 source-linked entries covering neurological and cardiovascular conditions, reproductive health, maternal/child care, medical imaging and diagnostics, healthcare professionals, clinical records, and construction administration.
+- Registered tranche 31 in the runtime loader, coverage audit, missing-entry reporter, focused regression, PWA contract, README and release notes.
+- Focused tests verify all 50 source records, Japanese-script definitions/examples, exact source sense/example parity and cumulative runtime coverage.
+- Expected Malay coverage: **2,740/3,848 entries** and **2,762/3,870 senses**, with **1,108** entries/senses remaining; runtime source assets: **78**. Exact-head CI verification pending.
+- Temporary CI exporter now requests the first 150 remaining missing headwords from offset zero.
+- No merge, deployment, migration or Production/Staging data change occurred.
