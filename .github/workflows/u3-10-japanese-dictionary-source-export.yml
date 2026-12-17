@@ -8,6 +8,7 @@ on:
       - 'scripts/japanese/audit-runtime-dictionary-coverage.cjs'
       - 'data/languages/japanese-dictionary-translations.js'
       - 'data/languages/japanese-chinese-dictionary-tranche-*.js'
+      - 'data/languages/japanese-malay-dictionary-tranche-*.js'
       - '.github/workflows/u3-10-japanese-dictionary-source-export.yml'
 permissions:
   contents: read
@@ -20,5 +21,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Export the next 200 untranslated Simplified Chinese Dictionary source records for Japanese translation
-        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs zh --dump-missing --offset=0 --limit=200
+      - name: Export the next 100 untranslated Malaysian Standard Malay Dictionary source records for Japanese translation
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs ms --dump-missing --offset=0 --limit=100
