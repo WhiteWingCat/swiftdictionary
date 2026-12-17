@@ -24,11 +24,11 @@ function load(){
 const words={
   en:["fail","fix","guess","happen","hide","influence","inform","introduce","invite","join","judge","kick","knock","lend","lift","measure","offer","promise","protect","prove","publish","pull","push","receive","reply","report","rescue","return","review","save"],
   zh:["船","吹","春","词","带","单","但","倒","低","典","掉","定","冬","度","短","段","队","而","发","法","份","封","复","该","改","感","刚","公","卡","康","靠","科","可","克","刻","空","哭","筷","拉","蓝"],
-  ms:["berumah","berkeluarga","bekerja","mengerjakan","peminta","bernama","menamakan","perorangan","perseorangan","bersatu","menyatukan","kesatuan","tinggalan","membangunkan","berbaring","membasahkan","berbuah","berbunga","bercermin","bergaji","bergambar","menggambarkan","menggelapkan","bergigi"]
+  ms:["berumah","berkeluarga","bekerja","mengerjakan","peminta","bernama","menamakan","perorangan","perseorangan","bersatu","menyatukan","kesatuan","tinggalan","membangunkan","berbaring","membasahkan","berbuah","berbunga","bercermin","bergaji","bergambar","menggambarkan","menggelapkan","bergigi","pergunungan","berbahasa","kebahasaan","bantuan","pembantu","pembesaran"]
 };
-test("tranche 51 adds 94 source-linked Japanese Dictionary entries without losing senses or examples",()=>{
+test("tranche 51 adds 100 source-linked Japanese Dictionary entries without losing senses or examples",()=>{
   const {window,datasets}=load();
-  const expected={en:30,zh:40,ms:24};
+  const expected={en:30,zh:40,ms:30};
   for(const [code,selected] of Object.entries(words)){
     const entries=datasets[code];
     const records=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages[code];
