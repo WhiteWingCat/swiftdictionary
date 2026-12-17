@@ -103,6 +103,15 @@ for (const code of codes) {
         missingSenseIndexes: senses.map((sense, index) => ({ sense, index }))
           .filter(({ sense }) => !String(sense.definitionJa || "").trim())
           .map(({ index }) => index),
+        missingSenses: senses.map((sense, index) => ({ sense, index }))
+          .filter(({ sense }) => !String(sense.definitionJa || "").trim())
+          .map(({ sense, index }) => ({
+            index,
+            definition: sense.definition || "",
+            definitionZh: sense.definitionZh || "",
+            examples: sense.examples || [],
+            examplesZh: sense.examplesZh || []
+          })),
         missingSenseDetails: senses.map((sense, index) => ({ sense, index }))
           .filter(({ sense }) => !String(sense.definitionJa || "").trim())
           .map(({ sense, index }) => ({
