@@ -5,6 +5,10 @@ on:
     branches:
       - u3.10-japanese-preparation-performance
     paths:
+      - data/languages/japanese-dictionary-translations.js
+      - data/languages/japanese-lesson-translations.js
+      - data/languages/japanese-daily-learning-translations.js
+      - js/core/ui-localization.js
       - tests/performance/u3-10-windows-browser-baseline.mjs
       - js/core/content-loader.js
       - .github/workflows/u3-10-windows-browser-baseline.yml
