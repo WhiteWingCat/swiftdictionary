@@ -35,7 +35,7 @@ test("Japanese Dictionary missing-entry report matches the complete runtime cove
 test("U3.10 release copy matches exact full-runtime Japanese Dictionary coverage",()=>{
   const audit=JSON.parse(run("scripts/japanese/audit-runtime-dictionary-coverage.cjs",["all","--limit=1"]));
   const expected={
-    en:{translatedEntries:1211,fullyTranslatedEntries:1211,partiallyTranslatedEntries:0,translatedSenses:1787,missingSenses:1242},
+    en:{translatedEntries:1251,fullyTranslatedEntries:1251,partiallyTranslatedEntries:0,translatedSenses:1848,missingSenses:1181},
     zh:{translatedEntries:701,fullyTranslatedEntries:690,partiallyTranslatedEntries:11,translatedSenses:797,missingSenses:1052},
     ms:{translatedEntries:1190,fullyTranslatedEntries:1190,partiallyTranslatedEntries:0,translatedSenses:1212,missingSenses:2658}
   };
