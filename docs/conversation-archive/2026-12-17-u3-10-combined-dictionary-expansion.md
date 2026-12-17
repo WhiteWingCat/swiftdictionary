@@ -132,3 +132,24 @@ Combined remaining backlog: **5,050 entries without any Japanese sense; 5,168 un
 - Full-runtime missing-headword audit now reports 1,263 English, 1,069 Chinese and 2,718 Malay entries without Japanese senses.
 - PWA contract workflow 49978650313 and Chinese Dictionary phase validation 49978650340 were queued at archive time.
 - No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
+
+
+## Tranche 60 — 60 more source-linked entries
+
+Added 20 English, 20 Simplified Chinese and 20 Malaysian Standard Malay entries, covering 66 source senses. The headwords are from the latest full-runtime missing-entry sample and each translation retains source sense/example parity.
+
+### Updated coverage
+
+| Course | Fully translated | Partial | Translated senses | Missing senses | Entries with no Japanese sense |
+|---|---:|---:|---:|---:|---:|
+| English | 1,171 / 2,414 | 0 | 1,719 / 3,029 | 1,310 | 1,243 |
+| Simplified Chinese | 650 / 1,710 | 11 | 755 / 1,849 | 1,094 | 1,049 |
+| Malaysian Standard Malay | 1,150 / 3,848 | 0 | 1,172 / 3,870 | 2,698 | 2,698 |
+
+Combined remaining backlog: **4,990 entries without Japanese senses; 5,102 untranslated senses**. Cumulative source-linked expansion count: **925**.
+
+### Verification
+
+- Application head 2181cc50bfef0e1af432c04a3f17e86f1120f40c passed U3.10 language foundation workflow **49979336160**, **409/409 tests**, zero failures and zero skips.
+- PWA contract **49979336150**, U3.6 English integration **49979336093**, U3.7 Malay content **49979336040**, and Daily Learning regression **49979336025** passed on the same head. Chinese Dictionary phase validation **49979336360** was still running.
+- No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.

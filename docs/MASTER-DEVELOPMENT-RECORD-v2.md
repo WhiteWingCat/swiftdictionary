@@ -919,3 +919,12 @@ Read and apply this section before other project documents. A newer explicit own
 - Cumulative source-linked expansion count: **865**. README, What's New, PWA release-copy assertions, cumulative coverage tests and the language-foundation workflow now include tranche 59.
 - Application head: 2de3a8c5437ee6d196c0c57479be305d888a832c. U3.10 language foundation workflow **49978644695** passed **408/408 tests**, zero failures and zero skips. The full-runtime missing-entry report confirms English 1,263, Chinese 1,069 and Malay 2,718 entries remain without Japanese senses.
 - PWA contract workflow **49978650313** and Chinese Dictionary phase validation **49978650340** were queued on this head at checkpoint time. No merge, deployment, production/staging data write or migration occurred; PR #58 remains draft.
+
+
+### U3.10 Japanese Dictionary tranche 60 — places, people and daily vocabulary (2026-12-17)
+
+- Added **60 verified missing entries**, 20 each for English, Simplified Chinese and Malaysian Standard Malay. The batch adds **66 source senses** (22 English, 24 Chinese and 20 Malay) with source-example parity.
+- Updated coverage: English **1,171/2,414 fully translated** (1,719/3,029 senses); Simplified Chinese **650/1,710 fully translated plus 11 partial** (755/1,849 senses); Malaysian Standard Malay **1,150/3,848 fully translated** (1,172/3,870 senses). Remaining: **4,990 entries without any Japanese sense** and **5,102 untranslated senses**.
+- Cumulative source-linked expansion count: **925**. README, What's New, all cumulative tranche tests, PWA release-copy contract and the language-foundation workflow were synchronized.
+- Application head: 2181cc50bfef0e1af432c04a3f17e86f1120f40c. U3.10 language foundation workflow **49979336160** passed **409/409 tests**, zero failures and zero skips. PWA contract **49979336150**, U3.6 English integration **49979336093**, U3.7 Malay content **49979336040**, and Daily Learning regression **49979336025** also passed. Chinese Dictionary phase validation **49979336360** remained in progress at checkpoint time.
+- Full-runtime missing-entry report: English 1,243, Chinese 1,049 and Malay 2,698 entries remain without Japanese senses. No merge, deployment, production/staging data write or migration occurred; PR #58 remains draft.
