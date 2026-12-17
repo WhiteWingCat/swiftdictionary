@@ -206,7 +206,7 @@ test('README and in-app release notes describe the same U3.10 Japanese translati
   assert.match(notes.intro, /Malaysian Standard Malay remains partial/i);
   assert.match(readme, /2,414 fully translated entries \/ 2,414/);
   assert.match(readme, /1710 fully translated entries \/ 1,710/);
-  assert.match(readme, /2,040 fully translated entries \/ 3,848/);
+  assert.match(readme, /2,090 fully translated entries \/ 3,848/);
   assert.match(readme, /3,029\/3,029 senses/);
   assert.match(readme, /1849\/1,849 senses/);
   assert.match(readme, /1,962\/3,870 senses/);
