@@ -52,6 +52,7 @@ jobs:
       - name: Confirm Japanese content validator is ready without a live corpus
         run: node scripts/japanese/validate-japanese-content.mjs
       - name: Inspect next untranslated Dictionary source tranche
+        if: always()
         run: >
           node scripts/japanese/dump-dictionary-source-records.cjs
           en=court,order,place,position,price,reason,record,rule,sample,service,shape,sign,size,sound,question,type,vocabulary,chapter,lecture,research
