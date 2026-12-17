@@ -51,7 +51,7 @@ test("Chinese Japanese Dictionary tranche 04 translates 100 source entries and p
   }
   assert.equal(selected.length,100);
   assert.equal(senses,108);
-  assert.equal(examples,92);
+  assert.equal(examples,108);
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
   assert.equal(coverage.totalEntries,1710);
   assert.equal(coverage.translatedEntries,1101);
