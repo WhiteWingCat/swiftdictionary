@@ -312,3 +312,13 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected Malay coverage: **2,190/3,848 entries** and **2,212/3,870 senses**, with **1,658** entries/senses remaining; runtime source assets: **67**. Exact-head regression pending.
 - Temporary CI headword export has been advanced to offset 2,190 and limit 700. Remove this diagnostic workflow step and words-only audit option after obtaining the export.
 - No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 21 — 50-entry expansion
+
+- Added 50 source-linked entries covering mathematical language, algebra, calculus, geometry, measurement and SI units. The tranche also includes the previously unselected source entry `kata tanya`.
+- Registered tranche 21 in the runtime loader, coverage audit, missing-entry reporter, focused regression, PWA contract, README and release notes.
+- Focused tests validate source headwords, Japanese-script definitions/examples, exact source sense/example parity and cumulative runtime coverage.
+- Expected Malay coverage: **2,240/3,848 entries** and **2,262/3,870 senses**, with **1,608** entries/senses still missing; runtime source assets: **68**. Exact-head CI verification pending.
+- Temporary CI missing-headword export is set to offset 0 and limit 650, because the export offset indexes the filtered missing-entry list, not the number of translated entries.
+- No merge, deployment, migration or Production/Staging data change occurred.
