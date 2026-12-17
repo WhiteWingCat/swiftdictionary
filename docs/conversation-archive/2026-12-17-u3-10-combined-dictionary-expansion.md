@@ -244,3 +244,5 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Added tranche 09 with 50 additional source-linked Malaysian Standard Malay health and anatomy headwords, bringing this workstream to **450 authored entries** across nine tranches.
 - Loader, runtime audit, missing-entry reporter, tranche regression, README and in-app coverage figures now include tranche 09. Expected cumulative coverage is **1,640/3,848** Malay entries and **1,662/3,870** senses translated, with **2,208** remaining across **56** source assets.
 - Current application head `0ec318251f21c20acadfeee74a110a3c08f1541a`; exact-head U3.10 language foundation regression is pending. No Production changes or merge.
+
+- Tranche 08/09 exact-head regression passed on `0ec318251f21c20acadfeee74a110a3c08f1541a`: U3.10 language foundation workflow **50028269987** completed successfully, **448/448 tests passed**, zero failures and zero skips. Full-runtime audit confirmed **1,640/3,848** Malay entries and **1,662/3,870** senses translated, with **2,208** remaining across **56** source assets. English remains 2,414/2,414 and Chinese 1,710/1,710.
