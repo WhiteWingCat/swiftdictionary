@@ -49,3 +49,25 @@ There are **5,240 entries without any Japanese sense** and **5,395 untranslated 
 - No Production or Staging data/schema writes, migrations, merge to `main`, manual preview approval or deployment occurred.
 - Continue larger combined English/Malay Dictionary tranches until coverage is substantially improved; preserve source-sense/example parity and verify full runtime totals after each expansion.
 - Continue cross-feature, PWA and Windows performance readiness checks separately. Human linguistic review remains a post-release follow-up and is not claimed as passed.
+
+
+## Tranche 57 — Simplified Chinese expansion
+
+The next combined-workflow tranche adds **70 Simplified Chinese** source-linked Japanese Dictionary entries. The entries cover common actions, descriptions, objects, language and daily-life vocabulary. Each record includes a Japanese headword, Japanese definition and example, plus part-of-speech, breakdown and related-term metadata.
+
+### Updated full-runtime coverage
+
+| Course | Fully translated | Partial | Translated senses | Missing senses | Entries with no Japanese sense |
+|---|---:|---:|---:|---:|---:|
+| English | 1,111 / 2,414 | 0 | 1,632 / 3,029 | 1,397 | 1,303 |
+| Simplified Chinese | 590 / 1,710 | 11 | 679 / 1,849 | 1,170 | 1,109 |
+| Malaysian Standard Malay | 1,090 / 3,848 | 0 | 1,112 / 3,870 | 2,758 | 2,758 |
+
+The combined remaining backlog is **5,170 entries without any Japanese sense** and **5,325 untranslated senses**.
+
+### Changes and verification status
+
+- Translation and coverage-audit update: 655c983fa372209cf1981493461c1ced551a5298.
+- Tranche-specific source parity test and README/What's New synchronization: c8ccbcfebb175929835f8bb3168ae2b83389f09b.
+- The new test checks the 70 selected source records, Japanese-script definitions/examples, exact source sense counts and exact example counts. Full exact-head workflow verification was pending when this archive checkpoint was written.
+- No merge, deployment, Production/Staging migration or data change was performed. PR #58 remains draft.

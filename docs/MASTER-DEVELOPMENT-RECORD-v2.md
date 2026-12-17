@@ -876,3 +876,14 @@ Read and apply this section before other project documents. A newer explicit own
 - Exact-head language foundation run **49972966131** passed **399/399 tests**, zero failures, on application code commit `32665f2189a6ae8f56796f1dac8f1202ba168684`. The later application-branch commit `1801ea8427bef0d0ca6e69058bd52c3fdb4888b9` only synchronized README/What's New coverage figures.
 - PR #58 remains draft. Japanese remains translation-target only. No Production/Staging writes or migrations, merge, preview approval or deployment occurred. Continue larger combined Dictionary tranches and keep human linguistic review as a post-release follow-up.
 - Details: [U3.10 Japanese Dictionary combined expansion — 300-entry checkpoint](conversation-archive/2026-12-17-u3-10-combined-dictionary-expansion.md).
+
+
+### U3.10 Japanese Dictionary tranche 57 — Simplified Chinese expansion (2026-12-17)
+
+- Continued the larger-batch approach and added **70 source-linked Simplified Chinese Japanese Dictionary records** in tranche 57. Each record contains a Japanese headword, definition, source-example-aligned Japanese example and grammatical/detail/related-term metadata.
+- Chinese coverage now stands at **590 fully translated entries plus 11 partial / 1,710** (679/1,849 translated senses). The new tranche adds 70 fully translated entries and 70 translated senses; missing Chinese entries decrease from 1,179 to **1,109**, and missing senses from 1,240 to **1,170**.
+- Combined three-course coverage remains English **1,111/2,414 fully translated** (1,632/3,029 senses), Simplified Chinese **590/1,710 fully translated plus 11 partial** (679/1,849 senses), and Malaysian Standard Malay **1,090/3,848 fully translated** (1,112/3,870 senses). Remaining: **5,170 entries without any Japanese sense** and **5,325 untranslated senses**.
+- Added a tranche-specific test for source identity, sense-count parity, example-count parity and Japanese-script output; updated full-runtime audit expectations, README and What's New.
+- Application commits: 655c983fa372209cf1981493461c1ced551a5298 (translations and audit expectation) and c8ccbcfebb175929835f8bb3168ae2b83389f09b (tranche test and release copy). The complete regression workflows for the current branch head are pending; do not treat this tranche as fully verified until the exact-head workflow result is green.
+- PR #58 remains draft and unmerged. No Production/Staging writes or migrations, merge, preview approval or deployment occurred. Continue larger combined English, Chinese and Malay batches; human linguistic review remains a post-release follow-up.
+- Details: conversation-archive/2026-12-17-u3-10-combined-dictionary-expansion.md.
