@@ -202,7 +202,8 @@ test('README and in-app release notes describe the same U3.10 Japanese translati
   assert.ok(html.includes('release-notes.js?v=3.10.0-r1'), 'HTML must load the current release-notes script');
   assert.ok(readme.startsWith('# SwiftDictionary — Update 3.10.0 Release Candidate'), 'README must lead with the current release candidate');
   assert.match(notes.intro, /Japanese as an optional translation target/i);
-  assert.match(notes.intro, /English and Simplified Chinese Dictionary translation coverage is complete/i);\n  assert.match(notes.intro, /Malaysian Standard Malay remains partial/i);
+  assert.match(notes.intro, /English and Simplified Chinese Dictionary translation coverage is complete/i);
+  assert.match(notes.intro, /Malaysian Standard Malay remains partial/i);
   assert.match(readme, /2,414 fully translated entries \/ 2,414/);
   assert.match(readme, /1710 fully translated entries \/ 1,710/);
   assert.match(readme, /1,190 fully translated entries \/ 3,848/);
