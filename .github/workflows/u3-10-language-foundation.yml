@@ -55,9 +55,9 @@ jobs:
         if: always()
         run: >
           node scripts/japanese/dump-dictionary-source-records.cjs
-          en=court,order,place,position,price,reason,record,rule,sample,service,shape,sign,size,sound,question,type,vocabulary,chapter,lecture,research
-          zh=角,结,色,省,食,熟,数,提,通,脏,占,照,者,直,钟,周,主,助,装,自
-          ms=mekanik,akauntan,arkitek,jurutera,peguam,hakim,askar,wartawan,penyunting,penterjemah,pereka,pelukis,penyanyi,pemuzik,pelakon,penari,jurugambar,penyelidik,saintis,kursus
+          en=study,university,hotel,neighbourhood,park,pharmacy,desert,destination,downtown,factory,farm,forest,garage,gym,harbour,island,kitchen,lake,path,playground
+          zh=租,组,嘴,座,按,搬,保,被,币,标,并,播,补,布,步,材,采,彩,曾,察
+          ms=kurikulum,silibus,buku teks,kamus,glosari,nota,kuiz,sijil,tugasan,laporan,kereta api,kapal terbang,lesen,sekolah rendah,jadual waktu,markah,kesihatan,penyakit,cili,sambal
       - name: List untranslated Japanese Dictionary headwords
         if: always()
         run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
