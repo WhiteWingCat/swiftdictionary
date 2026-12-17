@@ -8,7 +8,7 @@ U3.10 implements Japanese as a **translation/support language** for the existing
 
 Latest verified feature-branch content checkpoint (U3.10 Dictionary tranche 54; application branch `u3.10-japanese-preparation-performance`, 2026-12-17):
 
-- Japanese Dictionary support across the **full runtime catalogues**: English **1,011 fully translated entries / 2,414** (1,532/3,029 senses); Simplified Chinese **520 fully translated plus 11 partially translated entries / 1,710** (609/1,849 senses); Malaysian Standard Malay **890 fully translated entries / 3,848** (912/3,870 senses). Missing sense counts are 1,497 English, 1,240 Chinese and 2,958 Malay.
+- Japanese Dictionary support across the **full runtime catalogues**: English **1,061 fully translated entries / 2,414** (1,632/3,029 senses); Simplified Chinese **520 fully translated plus 11 partially translated entries / 1,710** (609/1,849 senses); Malaysian Standard Malay **990 fully translated entries / 3,848** (1,012/3,870 senses). Missing sense counts are 1,397 English, 1,240 Chinese and 2,858 Malay.
 - Permanent Lessons: **72/72** in each of the three existing courses.
 - Daily Learning: English **28 topics / 25 applications**, Chinese **6 / 7**, Malay **60 / 60**; English adaptive Revision has five translated topics.
 - Daily Discovery: English **95/95**, Chinese **93/93**, Malay **93/93**.

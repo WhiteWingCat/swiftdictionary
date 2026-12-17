@@ -35,9 +35,9 @@ test("Japanese Dictionary missing-entry report matches the complete runtime cove
 test("U3.10 release copy matches exact full-runtime Japanese Dictionary coverage",()=>{
   const audit=JSON.parse(run("scripts/japanese/audit-runtime-dictionary-coverage.cjs",["all","--limit=1"]));
   const expected={
-    en:{translatedEntries:1011,fullyTranslatedEntries:1011,partiallyTranslatedEntries:0,translatedSenses:1532,missingSenses:1497},
+    en:{translatedEntries:1061,fullyTranslatedEntries:1061,partiallyTranslatedEntries:0,translatedSenses:1632,missingSenses:1397},
     zh:{translatedEntries:531,fullyTranslatedEntries:520,partiallyTranslatedEntries:11,translatedSenses:609,missingSenses:1240},
-    ms:{translatedEntries:890,fullyTranslatedEntries:890,partiallyTranslatedEntries:0,translatedSenses:912,missingSenses:2958}
+    ms:{translatedEntries:990,fullyTranslatedEntries:990,partiallyTranslatedEntries:0,translatedSenses:1012,missingSenses:2858}
   };
   for(const [code,values] of Object.entries(expected)){
     for(const [field,value] of Object.entries(values)){
@@ -53,4 +53,16 @@ test("Japanese Dictionary source-record dump includes U3.6/U3.7 expansion assets
     "ms=baik,berani"
   ]).trim().split(/\r?\n/).map(line=>JSON.parse(line));
   assert.deepEqual(output.map(row=>row.found),[2,2,2]);
+});
+
+test("Japanese Dictionary tranche 55 adds 150 complete source-linked entries across English and Malay",()=>{
+ const output=run("scripts/japanese/dump-dictionary-source-records.cjs",[
+  "en=college,countryside,object,owner,page,pair,paper,part,party,period,power,problem,product,quality,role,room,safety,science,side,skill,situation,society,space,sport,staff,story,success,task,team,person,office,school,subject,tradition,student,assignment,classroom,dictionary,essay,exam,grammar,homework,lesson,meaning,notebook,paragraph,pencil,sentence,teacher,textbook",
+  "ms=pasir,perak,tembaga,kadbod,gam,tali,gelas,teko,karpet,wayar,mentol,halaman,tiang,tulang,saraf,nafas,usus,lidah,gusi,dahi,pipi,leher,peha,dada,peluh,air liur,air mata,vitamin,protein,karbohidrat,serat,lada,rempah,beras,gandum,jagung,tauhu,tempe,mi,biskut,coklat,tembikai,betik,nanas,durian,rambutan,manggis,nangka,anggur,strawberi,kurma,bayam,kangkung,kubis,brokoli,timun,cendawan,bawang,halia,kunyit,serai,ketam,penyu,buaya,biawak,katak,cicak,helang,merpati,pipit,gagak,kelawar,rama-rama,pepatung,belalang,lebah,lipas,anai-anai,nyamuk,labah-labah,tupai,rusa,kerbau,kambing,unta,gajah,singa,harimau,beruang,lumba-lumba,jerung,belut,ladang,kebun,sawah,racun perosak,tanaman,ternakan,nelayan,petani"
+ ]).trim().split(/\r?\n/).map(line=>JSON.parse(line));
+ assert.equal(output.length,2);
+ assert.deepEqual(output.map(row=>row.found),[50,100]);
+ const audit=JSON.parse(run("scripts/japanese/audit-runtime-dictionary-coverage.cjs",["all","--limit=1"]));
+ assert.equal(audit.languages.en.translatedEntries,1061);
+ assert.equal(audit.languages.ms.translatedEntries,990);
 });
