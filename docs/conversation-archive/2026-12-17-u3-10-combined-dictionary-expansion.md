@@ -258,3 +258,6 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 
 - Added tranche 13 with another 50 Malay headwords and senses, bringing the authored Malay expansion to **650 entries across thirteen tranches**. This batch covers skeletal anatomy, metabolism, cardiovascular and endocrine structures, immunology, genetics, molecular biology and AI terminology.
 - Expected runtime coverage is now **1,840/3,848** Malay entries and **1,862/3,870** senses translated, with **2,008** missing across **60** source assets. Loader, audit/report lists, cumulative tests, README and release notes include tranche 13. Current application head `48b46510285915b95007fc774909d7e359c8443d` awaits exact-head regression.
+
+- Added tranche 14 with 50 additional Malay Dictionary headwords and senses, bringing the authored expansion to **700 entries across fourteen tranches**. This tranche covers digital infrastructure, networking, data protection, software maintenance, computing hardware and connectivity.
+- Current expected coverage: **1,890/3,848** Malay entries and **1,912/3,870** senses translated; **1,958** remain across **61** source assets. Loader, audit/report source lists, focused regression, README and release notes were updated. Current application head `a5e9b66614b0b56ef85941e7311b60d978b83f05` awaits exact-head regression.
