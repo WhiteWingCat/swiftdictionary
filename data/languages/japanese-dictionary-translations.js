@@ -7586,3 +7586,22 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     })
   });
 })();
+
+
+/* Japanese Dictionary tranche 51 continuation: Malay geography, language and assistance terms. */
+(() => {
+  const current=window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  const languages=current.languages||{};
+  const ms={
+    pergunungan:{headword:"山岳地帯・山地",part:"名詞",breakdown:"gunung（山）を基にした名詞で、山が連なる広い地域を表します。",related:"山；山脈；高地",senses:[{definition:"多くの山や山脈から成る広い地域。",examples:["その山岳地帯は観光客を引き付けています。","山地では激しい雨が降りました。"]}]},
+    berbahasa:{headword:"〜語を話す・言葉遣いをする",part:"動詞",breakdown:"bahasa（言語）に ber- が付いた形で、言語の使用や話し方を表します。",related:"言語；話す；丁寧な言葉遣い",senses:[{definition:"ある言語を使って話したり意思疎通したりする。また、言葉遣いが礼儀正しいことを表す場合もある。",examples:["会議中、彼らはマレー語で話しました。","誰に対しても丁寧な言葉遣いをする必要があります。"]}]},
+    kebahasaan:{headword:"言語に関すること・言語学的",part:"名詞",breakdown:"bahasa に ke-...-an が付いた形で、言語や言語使用に関わる領域を表します。",related:"言語；言語学；言語使用",senses:[{definition:"言語やその使用に関連する事柄、特徴、または分野。",examples:["文章の編集では言語的な側面に注意が払われました。","そのセミナーではマレーシアの言語に関する問題が議論されました。"]}]},
+    bantuan:{headword:"援助・支援",part:"名詞",breakdown:"bantu（助ける）から派生した名詞で、提供される支援を表します。",related:"助ける；援助；支援",senses:[{definition:"必要としている人や団体に与えられる助けや支援。",examples:["洪水の被災者は食料と衣服の支援を受けました。","そのセンターは支援を必要とする家族を援助しています。"]}]},
+    pembantu:{headword:"助手・補助員",part:"名詞",breakdown:"bantu に peN- が付いた行為者名詞で、手助けをする人を表します。",related:"助ける；助手；補助",senses:[{definition:"仕事の実行を手伝ったり、支援を提供したりする人。",examples:["実験助手は実験用の材料を準備しました。","店員は客が商品を探すのを手伝いました。"]}]},
+    pembesaran:{headword:"拡大・拡張",part:"名詞",breakdown:"besar（大きい）に peN-...-an が付いた形で、規模や大きさを増す過程を表します。",related:"大きくする；拡大；拡張工事",senses:[{definition:"大きさ、規模、または面積を増やす過程や、その結果。",examples:["写真を拡大すると細部がよりはっきり見えます。","道路の拡張工事は段階的に実施されています。"]}]}
+  };
+  window.SWIFT_DICTIONARY_JA_TRANSLATIONS=Object.freeze({
+    ...current,
+    languages:Object.freeze({...languages,ms:Object.freeze({...languages.ms,...ms})})
+  });
+})();
