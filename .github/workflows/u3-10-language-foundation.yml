@@ -70,7 +70,7 @@ jobs:
         run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs en --dump-missing --limit=20
       - name: Export next 100 untranslated Malaysian Standard Malay Dictionary source records
         if: always()
-        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs ms --dump-missing --offset=150 --limit=100
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs ms --dump-missing --offset=0 --limit=100
       - name: List untranslated Japanese Dictionary headwords
         if: always()
         run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
