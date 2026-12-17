@@ -8,7 +8,7 @@
       "Added Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses.",
       "Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.",
       "Added Japanese Dictionary translation overlays for existing entries.",
-      "Completed Japanese translation coverage for all 2,414 English Dictionary entries (3,029/3,029 senses) and added 600 Simplified Chinese entries (631 senses), bringing Chinese to 1,290 fully translated plus 11 partially translated entries; Malaysian Standard Malay remains at 1,190 fully translated entries."
+      "Completed Japanese translation coverage for all 2,414 English Dictionary entries (3,029/3,029 senses) and added 700 Simplified Chinese entries (732 senses), bringing Chinese to 1,390 fully translated plus 11 partially translated entries; Malaysian Standard Malay remains at 1,190 fully translated entries."
     ],
     "changed": [
       "Kept the selected learning course unchanged when switching the translation target to Japanese.",
@@ -17,7 +17,7 @@
     ],
     "fixed": [
       "Improved translation-target loading and exact source-revision checks so Japanese overlays are used only with supported source content.",
-      "Made exact Dictionary translation coverage explicit: English 2,414/2,414 entries and 3,029/3,029 senses fully translated; Simplified Chinese 1,290/1,710 entries fully translated plus 11 partial (1,428/1,849 senses); Malaysian Standard Malay 1,190/3,848 entries fully translated (1,212/3,870 senses). Missing sense counts are 0 English, 421 Chinese and 2,658 Malay."
+      "Made exact Dictionary translation coverage explicit: English 2,414/2,414 entries and 3,029/3,029 senses fully translated; Simplified Chinese 1,390/1,710 entries fully translated plus 11 partial (1,529/1,849 senses); Malaysian Standard Malay 1,190/3,848 entries fully translated (1,212/3,870 senses). Missing sense counts are 0 English, 320 Chinese and 2,658 Malay."
     ],
     "removed": []
   }
