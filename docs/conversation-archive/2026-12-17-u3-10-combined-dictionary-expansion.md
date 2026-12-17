@@ -77,3 +77,6 @@ The combined remaining backlog is **5,170 entries without any Japanese sense** a
 
 - Application head `c207e496c534190266cdb2cdf5549281e0b9749d` passed U3.10 language foundation workflow **49975893749**, **406/406 tests**, zero failures and zero skips. The workflow was updated to include tranches 54–57, so the new 70-entry tranche 57 source-parity test ran in this passing set.
 - PWA contract workflow **49975900298** was still running on this same head when this note was recorded. The earlier PWA contract failure was a stale assertion expecting pre-expansion README figures; after updating those assertions, PWA contract passed on the preceding snapshot. Exact-head PWA verification remains pending.
+
+
+- Final exact-head PWA contract workflow **49975900298** also passed on `c207e496c534190266cdb2cdf5549281e0b9749d`; the stale README coverage assertion was corrected and the release-copy contract now passes. Together with the U3.10 language foundation result (**406/406**), the tranche 57 focused regression set is green.
