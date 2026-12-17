@@ -225,3 +225,5 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Updated the runtime loader, audit/report source lists, release coverage assertions, README and What's New figures, and the focused regression workflow.
 - Current application head: `f7d5912074a7d18bf5ab31af55f736c46e7eb357`.
 - Expected coverage after tranche 05: 1,440/3,848 Malay entries and 1,462/3,870 senses. This is an expected count only; exact-head U3.10 regression is pending and must confirm it before it is treated as verified.
+
+- Additional release-copy verification: PWA contract workflow **50024941211** passed on application head `f7d5912074a7d18bf5ab31af55f736c46e7eb357`, confirming the README and in-app coverage assertions for the tranche 05 expected figures. The U3.10 language foundation workflow for that same head was still pending when this archive update was made.
