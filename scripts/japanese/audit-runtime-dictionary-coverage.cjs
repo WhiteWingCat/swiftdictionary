@@ -33,6 +33,7 @@ const sourceFiles = [
   "data/malay-word-families-u3-7.js",
   "data/languages/japanese-dictionary-translations.js",
   "data/languages/japanese-chinese-dictionary-tranche-01.js",
+  "data/languages/japanese-chinese-dictionary-tranche-02.js",
   "js/core/dictionary-translation-overlay.js"
 ];
 
