@@ -69,6 +69,7 @@ const sourceFiles=[
   "data/languages/japanese-malay-dictionary-tranche-29.js",
   "data/languages/japanese-malay-dictionary-tranche-30.js",
   "data/languages/japanese-malay-dictionary-tranche-31.js",
+  "data/languages/japanese-malay-dictionary-tranche-32.js",
   "js/core/dictionary-translation-overlay.js"
 ];
 for(const relative of sourceFiles){
