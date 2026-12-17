@@ -273,3 +273,12 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - The tranche test checks all 50 source headwords, Japanese definitions/examples, detail metadata, and exact source sense/example parity. The current source examples are the existing template-style context statements; each Japanese example retains the Malay headword and translates the source statement pattern.
 - Expected runtime coverage after tranche 16: **1,990/3,848 Malay entries** and **2,012/3,870 senses**, with **1,858** entries/senses still missing. Source assets: **63**. These are expected figures pending exact-head regression.
 - Application changes are on `u3.10-japanese-preparation-performance`; no merge, deployment, migration, or Production/Staging data change occurred. Exact-head workflow verification is pending.
+
+
+## Malay Japanese Dictionary tranches 16–17 — 100-entry follow-through
+
+- Tranche 16 contains exactly 50 source-linked entries (climate/environment, plants/food, nutrition, physical activity and sports). A first draft accidentally included two records beyond the 50-record export boundary; the audit identified the mismatch before treating it as complete. The extra `jaring` and `wisil` records were removed from tranche 16 and reassigned to tranche 17, restoring exact 50-entry boundaries.
+- Tranche 17 adds the next 50 source-linked entries (sports rules and terminology, martial arts, hobbies, crafts, fashion and cultural heritage).
+- Both focused tests check all selected source headwords, Japanese-script definitions/examples, detail metadata, exact source sense/example parity, and cumulative runtime coverage. Both tranches are included in the loader, runtime audit, missing-entry reporter and CI checks.
+- Expected cumulative Malay coverage after both tranches: **2,040/3,848 entries** and **2,062/3,870 senses**, with **1,808** missing entries/senses. Runtime source assets: **64**. These figures remain pending exact-head regression at the current branch head.
+- README and in-app release notes have been updated to the expected coverage figures. No merge, deployment, migration or Production/Staging data change occurred.
