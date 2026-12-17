@@ -9,7 +9,7 @@
   "kloroplas":{headword:"葉緑体",part:"名詞",breakdown:"植物や藻類の細胞にあり、光合成を行う細胞小器官を表します。",related:"fotosintesis（光合成）；klorofil（クロロフィル）",senses:[{part:"名詞",definition:"植物や藻類の細胞にあり、光合成を行う細胞小器官。",examples:["「kloroplas」という語は、科学の文脈で使われます。"]}]},
   "klorofil":{headword:"クロロフィル・葉緑素",part:"名詞",breakdown:"光合成のために光を吸収する緑色の色素を表します。",related:"kloroplas（葉緑体）；cahaya（光）",senses:[{part:"名詞",definition:"光合成に必要な光を吸収する、植物などに含まれる緑色の色素。",examples:["「klorofil」という語は、科学の文脈で使われます。"]}]},
   "organel":{headword:"細胞小器官",part:"名詞",breakdown:"細胞内で特定の機能を担う構造を表します。",related:"sel（細胞）；sitoplasma（細胞質）",senses:[{part:"名詞",definition:"細胞の内部にあり、特定の働きを行う構造。",examples:["「organel」という語は、科学の文脈で使われます。"]}]},
-  "lisosom":{headword:"リソソーム・ lysosome",part:"名詞",breakdown:"細胞内の物質を分解する酵素を含む細胞小器官を表します。",related:"enzim（酵素）；organel（細胞小器官）",senses:[{part:"名詞",definition:"細胞内の不要な物質などを分解する酵素を含む細胞小器官。",examples:["「lisosom」という語は、科学の文脈で使われます。"]}]},
+  "lisosom":{headword:"リソソーム",part:"名詞",breakdown:"細胞内の物質を分解する酵素を含む細胞小器官を表します。",related:"enzim（酵素）；organel（細胞小器官）",senses:[{part:"名詞",definition:"細胞内の不要な物質などを分解する酵素を含む細胞小器官。",examples:["「lisosom」という語は、科学の文脈で使われます。"]}]},
   "RNA":{headword:"RNA・リボ核酸",part:"名詞",breakdown:"遺伝情報の利用に関わる核酸分子を表します。",related:"DNA（DNA）；asid nukleik（核酸）",senses:[{part:"名詞",definition:"遺伝情報の伝達やタンパク質合成などに関わる核酸分子。",examples:["「RNA」という語は、科学の文脈で使われます。"]}]},
   "genom":{headword:"ゲノム",part:"名詞",breakdown:"生物が持つ遺伝物質の全体を表します。",related:"genetik（遺伝学）；DNA（DNA）",senses:[{part:"名詞",definition:"生物が持つ遺伝情報を担う遺伝物質の全体。",examples:["「genom」という語は、科学の文脈で使われます。"]}]},
   "alel":{headword:"対立遺伝子・アレル",part:"名詞",breakdown:"同じ遺伝子座に存在する、遺伝子の異なる型の一つを表します。",related:"gen（遺伝子）；genotip（遺伝子型）",senses:[{part:"名詞",definition:"同じ遺伝子座にあり、同じ形質に関わる遺伝子の異なる型。",examples:["「alel」という語は、科学の文脈で使われます。"]}]},
