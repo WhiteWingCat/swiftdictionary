@@ -120,7 +120,7 @@ for (const code of codes) {
             definition: sense.definition || "",
             definitionEn: sense.definitionEn || "",
             definitionZh: sense.definitionZh || "",
-            examples: sense.examples || entry.examples || []
+            examples: Array.isArray(sense.examples) ? sense.examples : (senses.length === 1 ? (entry.examples || []) : [])
           }))
       });
     }
