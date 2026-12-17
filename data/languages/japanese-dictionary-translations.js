@@ -9676,13 +9676,13 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     ]
   },
   "greeting": {
-    "headword": "挨拶・ greeting",
+    "headword": "挨拶・あいさつ",
     "part": "名詞",
     "breakdown": "人に会ったときや歓迎するときに使う言葉や行動。",
     "related": "挨拶； greeting",
     "senses": [
       {
-        "definition": "人に会ったときや歓迎するときに使う言葉や行動。",
+        "definition": "人に会ったときや人を迎えるときに使う言葉や振る舞い。",
         "examples": [
           "温かい挨拶で訪問者は歓迎されていると感じた。",
           "彼はメールの冒頭に丁寧な挨拶を書いた。"
@@ -10921,13 +10921,13 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     ]
   },
   "indication": {
-    "headword": "兆候・ संकेत・ संकेत",
+    "headword": "兆候・しるし・証拠",
     "part": "名詞",
     "breakdown": "何かが真実または起こりそうだと示す兆しや証拠。",
     "related": "兆候； संकेत； संकेत",
     "senses": [
       {
-        "definition": "何かが真実または起こりそうだと示す兆しや証拠。",
+        "definition": "何かが真実である、または起こりそうだと示す兆しや証拠。",
         "examples": [
           "これは改善の兆候かもしれない。",
           "検査結果は感染の可能性を示している。"
