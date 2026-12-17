@@ -7819,7 +7819,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     ]},
     growth:{headword:"成長・増加・発展",part:"名詞",senses:[{definition:"大きくなる、発達する、または量や重要性が増す過程。",examples:["冬になると植物の成長は遅くなった。","その会社は大幅な成長を報告した。"]}]},
     half:{headword:"半分・半分の・半ば",part:"名詞・形容詞・副詞",senses:[
-      {definition:"物を二等分したうちの一方。または、その一方に相当する量。",examples:["私はサンドイッチを半分食べた。","その旅には30分の半分、つまり15分かかった。"]},
+      {definition:"物を二等分したうちの一方。または、その一方に相当する量。",examples:["私はサンドイッチを半分食べた。","その旅には30分かかった。"]},
       {definition:"二つに分けたうちの一方に等しいこと。または、部分的で完全ではないこと。",examples:["私たちは博物館で半日過ごした。","半分空になった瓶がテーブルに置かれていた。"]},
       {definition:"およそ50パーセントの程度、または完全ではない状態で。",examples:["私は会話を半分しか聞いていなかった。","雨が降り始めたとき、作業は半分終わっていた。"]}
     ]},
@@ -7902,7 +7902,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     "闻":{headword:"聞く・知らせ・嗅ぐ",part:"動詞・名詞",breakdown:"音や情報を耳にすること、または匂いを嗅ぐことを表します。",related:"聞く；ニュース；匂いを嗅ぐ",senses:[{definition:"聞く、知らせ、評判、名声、または匂いを嗅ぐ。",examples:["花の香りがします。"]}]},
     "务":{headword:"業務・事柄・従事する",part:"名詞・動詞",breakdown:"仕事や責務、ある事柄に従事することを表します。",related:"業務；任務；従事する",senses:[{definition:"事柄、業務、問題。また、従事する、処理する、または対応する。",examples:["この任務はとても重要です。"]}]},
     "物":{headword:"物・物体・物質",part:"名詞",breakdown:"具体的な物や物質、外界を表します。",related:"物；物体；物質",senses:[{definition:"物、物体、物質、または外の世界。",examples:["この品物はとても重要です。"]}]},
-    "夏":{headword:"夏・夏王朝・シャー（姓）",part:"名詞",breakdown:"季節の夏や中国古代の夏王朝、姓を表します。",related:"夏；夏季；夏さん",senses:[{definition:"夏、夏王朝、またはXiaという姓。",examples:["夏は泳ぐのが好きです。"]}]},
+    "夏":{headword:"夏・夏王朝・シャー（姓）",part:"名詞",breakdown:"季節の夏や中国古代の夏王朝、姓を表します。",related:"夏；夏季；夏さん",senses:[{definition:"夏、夏王朝、またはXiaという姓。",examples:["私は夏に泳ぐのが好きです。"]}]},
     "相":{headword:"互いに・姿・相",part:"副詞・名詞",breakdown:"相互関係を示すほか、外見や様相も表します。",related:"互いに；相互；外見",senses:[
       {definition:"互いに、相互に、一緒に。",examples:["私たちは互いに助け合うべきです。"]},
       {definition:"外見、姿、画像、または段階や様相。",examples:["彼は穏やかな顔つきをしています。"]}
@@ -7950,7 +7950,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     menjalankan:{headword:"実行する・運営する・稼働させる",part:"動詞",breakdown:"jalan に meN-...-kan が付いた形で、活動や運営を進める意味です。",related:"実行；運営；作動",senses:[{definition:"仕事、活動、制度、または業務を実施、管理、運営する。",examples:["学校は交通安全キャンペーンを実施しています。","その会社は複数の州で事業を運営しています。"]}]},
     terkecil:{headword:"最小の・最も小さい",part:"形容詞",breakdown:"kecil（小さい）に ter- が付いた最上級です。",related:"小さい；最小；最少",senses:[{definition:"大きさ、数量、または程度において他より最も小さい。",examples:["その一覧から最小の数字を選んでください。","末っ子は家族の中で最も小さい子です。"]}]},
     meninggalkan:{headword:"去る・置いていく・残す",part:"動詞",breakdown:"tinggal（残る・住む）に meN-...-kan が付いた形です。",related:"去る；置き忘れる；離れる",senses:[{definition:"場所を離れる、誰かや何かを残していく、または物事を続けない。",examples:["車の中に貴重品を置き忘れないでください。","彼は進学するために村を離れました。"]}]},
-    tertinggal:{headword:"置き忘れた・取り残された",part:"動詞・形容詞",breakdown:"tinggal に ter- が付いた形で、意図せず残ることや遅れを表します。",related:"残る；置き忘れる；遅れる",senses:[{definition:"持って行かれずに残っている、または後ろに取り残されて同じ進歩に達していない。",examples:["私の練習帳は家に置き忘れられました。","その地域は開発で取り残されることを望んでいません。"]}]},
+    tertinggal:{headword:"置き忘れた・取り残された",part:"動詞・形容詞",breakdown:"tinggal に ter- が付いた形で、意図せず残ることや遅れを表します。",related:"残る；置き忘れる；遅れる",senses:[{definition:"持って行かれずに残っている、または後ろに取り残されて同じ進歩に達していない。",examples:["私は練習帳を家に置き忘れました。","その地域は開発で取り残されることを望んでいません。"]}]},
     pembelajar:{headword:"学習者・学ぶ人",part:"名詞",breakdown:"belajar（学ぶ）を基にした peN- の行為者名詞です。",related:"学ぶ；学習；学習者",senses:[{definition:"学んでいる人、または学習過程に参加している人。",examples:["語学学習者は話す練習をたくさんする必要があります。","その講座は初級学習者に適しています。"]}]},
     mendudukkan:{headword:"座らせる・位置付ける",part:"動詞",breakdown:"duduk（座る）に meN-...-kan が付いた使役形です。",related:"座る；座らせる；任命する",senses:[{definition:"人を座らせたり、座席に案内したりする。また、特定の役職や地位に就かせる。",examples:["係員は来客を前列に座らせました。","その決定により、彼はチームリーダーに任命されました。"]}]},
     "duduk-duduk":{headword:"座ってくつろぐ・のんびり座る",part:"動詞",breakdown:"duduk を重ねた形で、気軽に座って休むことを表します。",related:"座る；くつろぐ；休憩する",senses:[{definition:"重い活動をせず、気楽に座ること。座りながら休憩したり会話したりする。",examples:["彼らは話しながらベランダでくつろいでいました。","食事の後、私たちは居間で座って過ごしました。"]}]},
