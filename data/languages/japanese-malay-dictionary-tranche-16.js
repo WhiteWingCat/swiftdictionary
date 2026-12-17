@@ -55,8 +55,6 @@
   "padang":{headword:"運動場・フィールド",part:"名詞",breakdown:"スポーツや屋外活動に使われる開けた場所を表します。",related:"stadium（スタジアム）；sukan（スポーツ）",senses:[{part:"名詞",definition:"競技や屋外活動を行うための、広く開けた土地。",examples:["「padang」という語は、関連する日常・専門分野の文脈で使われます。"]}]},
   "kolam renang":{headword:"プール・水泳場",part:"名詞",breakdown:"水泳や水中訓練のために作られた人工の水槽を表します。",related:"berenang（水泳）；air（水）",senses:[{part:"名詞",definition:"水泳や水中運動を行うために設けられた人工の水域。",examples:["「kolam renang」という語は、関連する日常・専門分野の文脈で使われます。"]}]},
   "raket":{headword:"ラケット",part:"名詞",breakdown:"特定のスポーツでボールなどを打つための柄付き用具を表します。",related:"tenis（テニス）；badminton（バドミントン）",senses:[{part:"名詞",definition:"柄と網状または平らな打球面を持ち、球を打つために使う用具。",examples:["「raket」という語は、関連する日常・専門分野の文脈で使われます。"]}]},
-  "jaring":{headword:"ネット・網",part:"名詞",breakdown:"仕切りや競技の目標として使われる、ひもを編んだものを表します。",related:"raket（ラケット）；gol（ゴール）",senses:[{part:"名詞",definition:"糸やひもを網目状に編んだもので、境界や捕獲、競技などに使う。",examples:["「jaring」という語は、関連する日常・専門分野の文脈で使われます。"]}]},
-  "wisil":{headword:"ホイッスル・笛",part:"名詞",breakdown:"吹くと高く鋭い音が出る小型の道具を表します。",related:"pengadil（審判）；bunyi（音）",senses:[{part:"名詞",definition:"息を吹き込むことで高く通る音を発する小型の器具。",examples:["「wisil」という語は、関連する日常・専門分野の文脈で使われます。"]}]}
  };
  window.SWIFT_DICTIONARY_JA_TRANSLATIONS={...current,languages:{...languages,ms:{...(languages.ms||{}),...ms}}};
 })();
