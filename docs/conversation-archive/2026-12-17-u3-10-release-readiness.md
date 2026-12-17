@@ -22,7 +22,7 @@ Exact full-runtime coverage on the verified head:
 
 Coverage remains intentionally partial and is disclosed in README, the Japanese support README and What's New. Entries without Japanese translations fall back to existing source-language text. The exact counts are pinned by a regression test.
 
-The three new 100-entry tranches were verified in exact-head GitHub Actions run **49966441989**, which passed **397/397 tests**, zero failures, zero skips, on `d3ce190297b1073f15cb228569f706fc5565e621`. This run includes tranche 51, 52 and 53 source-sense/example parity and the exact full-runtime coverage test. A duplicate workflow run for the same head is still in progress but is not required to establish the successful exact-head result.
+The three new 100-entry tranches were verified in exact-head GitHub Actions run **49966441989**, which passed **397/397 tests**, zero failures, zero skips, on `d3ce190297b1073f15cb228569f706fc5565e621**. After the PWA release-copy contract was updated to the new exact coverage counts, the final current-head U3.10 language foundation run **49967229392** also passed **397/397 tests** on `5908309d9dfb14be2928339b318f51f6d8ae2bab`; the PWA contract passed on that same head in run **49967229506**. Both include the tranche 51–53 source-sense/example parity and exact full-runtime coverage checks.
 
 ## Windows browser performance and readiness
 
@@ -36,7 +36,7 @@ The Windows Chrome/Edge browser A/B workflow completed successfully on the tranc
 - Anonymous Production baseline (run **49964594478**) passed with cold Dictionary readiness medians of **1.57s Chrome / 1.45s Edge** and approximately **544KB** transferred. This is a separate real Production baseline, not an installed-PWA measurement.
 - CPU profile and main-thread trace diagnostic workflows passed. The trace recorded a longest Chrome RunTask around 791ms and Layout around 675ms on the Production snapshot; attribution was browser-limited, with most sampled CPU time reported as inline/native and a smaller release-notes script contribution. These diagnostics are recorded for future profiling, not treated as a confirmed Japanese regression.
 
-After tranche 53, Windows Production baseline, CPU profile, interactive readiness and main-vs-branch A/B workflows were configured to rerun automatically when Japanese Dictionary, Lesson, Daily Learning or UI-localization assets change. The tranche-53 reruns are pending/in progress at the time of this archive.
+After tranche 53, Windows Production baseline, CPU profile, interactive readiness and main-vs-branch A/B workflows were configured to rerun automatically when Japanese Dictionary, Lesson, Daily Learning or UI-localization assets change. All five tranche-53 Windows workflows (A/B, interactive readiness, CPU profile, main-thread trace and Production baseline) completed successfully.
 
 ## Cross-feature and database validation
 
