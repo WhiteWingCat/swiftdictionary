@@ -8,7 +8,7 @@
 - Added Japanese as a translation target in the main translation selector and account translation preference for existing English, Simplified Chinese and Malaysian Standard Malay courses.
 - Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.
 - Added Japanese Dictionary translation overlays for existing dictionary entries.
-- Expanded the source-linked Japanese Dictionary overlays through successive batches, completing Japanese translation coverage for all **2,414 English runtime entries** while preserving every source sense and example count.
+- Expanded the source-linked Japanese Dictionary overlays through successive batches, completing Japanese translation coverage for all **2,414 English runtime entries** and adding 100 Chinese entries (111 senses) in the latest tranche, while preserving every source sense and example count.
 
 ### Changed
 - Kept the selected learning course unchanged when switching the translation target to Japanese.
@@ -22,7 +22,7 @@
 - No existing course, approved source question, answer key or learner progress was removed.
 
 ### Coverage and limitations
-- Dictionary translation coverage is complete for English and remains partial for the other two courses. English has **2,414 fully translated entries / 2,414** (3,029/3,029 senses); Simplified Chinese has **690 fully translated entries plus 11 partially translated entries / 1,710** (797/1,849 senses); Malaysian Standard Malay has **1,190 fully translated entries / 3,848** (1,212/3,870 senses). Missing sense counts are 0 English, 1,052 Chinese and 2,658 Malay. Chinese and Malay still have 1,009 and 2,658 entries without any Japanese sense respectively; these figures come from the full-runtime audit of 36 source assets.
+- Dictionary translation coverage is complete for English and remains partial for the other two courses. English has **2,414 fully translated entries / 2,414** (3,029/3,029 senses); Simplified Chinese has **790 fully translated entries plus 11 partially translated entries / 1,710** (908/1,849 senses); Malaysian Standard Malay has **1,190 fully translated entries / 3,848** (1,212/3,870 senses). Missing sense counts are 0 English, 941 Chinese and 2,658 Malay. Chinese and Malay still have 909 and 2,658 entries without any Japanese sense respectively; these figures come from the full-runtime audit of 36 source assets.
 - Japanese translations are AI-assisted. Learner feedback and corrections are welcome; independent editorial review remains a post-release follow-up.
 - The standalone Japanese learning course and Japanese-to-English/Chinese/Malay translation pairs remain planned for Update 4.0.
 
