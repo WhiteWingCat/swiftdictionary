@@ -205,4 +205,4 @@ for (const code of codes) {
 process.stdout.write(JSON.stringify({
   sourceAssetsLoaded: sourceFiles.length,
   languages: report
-}, null, 2) + "\\n");
+}, null, 2) + "\n");
