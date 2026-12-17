@@ -22,7 +22,7 @@
 - No existing course, approved source question, answer key or learner progress was removed.
 
 ### Coverage and limitations
-- Dictionary translation coverage is partial. English has **950 fully translated entries / 2,414** (1,440/3,029 senses); Simplified Chinese has **405 fully translated entries plus 11 partially translated entries / 1,710** (479/1,849 senses); Malaysian Standard Malay has **790 fully translated entries / 3,848** (812/3,870 senses). Entries without any Japanese sense remain untranslated; missing sense counts are 1,589 English, 1,370 Chinese and 3,058 Malay.
+- Dictionary translation coverage is partial. English has **980 fully translated entries / 2,414** (1,483/3,029 senses); Simplified Chinese has **445 fully translated entries plus 11 partially translated entries / 1,710** (529/1,849 senses); Malaysian Standard Malay has **820 fully translated entries / 3,848** (842/3,870 senses). Entries without any Japanese sense remain untranslated; missing sense counts are 1,546 English, 1,320 Chinese and 3,028 Malay.
 - Japanese translations are AI-assisted. Learner feedback and corrections are welcome; independent editorial review remains a post-release follow-up.
 - The standalone Japanese learning course and Japanese-to-English/Chinese/Malay translation pairs remain planned for Update 4.0.
 
