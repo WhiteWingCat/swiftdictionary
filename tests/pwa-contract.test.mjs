@@ -206,9 +206,9 @@ test('README and in-app release notes describe the same U3.10 Japanese translati
   assert.match(readme, /1,131 fully translated entries \/ 2,414/);
   assert.match(readme, /610 fully translated entries plus 11 partially translated entries \/ 1,710/);
   assert.match(readme, /1,110 fully translated entries \/ 3,848/);
-  assert.match(readme, /1,675\/3,029 senses/);
-  assert.match(readme, /707\/1,849 senses/);
-  assert.match(readme, /1,132\/3,870 senses/);
+  assert.match(readme, /1,670\/3,029 senses/);
+  assert.match(readme, /738\/1,849 senses/);
+  assert.match(readme, /1,152\/3,870 senses/);
   const dictionaryCoverage = notes.sections.fixed.find(item => item.includes("fully translated"));
   assert.ok(dictionaryCoverage, "in-app release notes must disclose entry- and sense-level Dictionary coverage");
   assert.ok(dictionaryCoverage.includes("610/1,710") || dictionaryCoverage.includes("610 fully translated"), "in-app notes must disclose Chinese partial-entry count");

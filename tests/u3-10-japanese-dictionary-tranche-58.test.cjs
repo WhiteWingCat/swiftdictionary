@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,"..");
 const englishFiles=["data/languages/english-dictionary.js","data/english-expansion.js",...Array.from({length:17},(_,i)=>`data/english-expansion-u3-6-batch-${String(i+1).padStart(2,"0")}.js`),"data/english-baseline-categories.js"];
 const chineseFiles=["data/languages/chinese-dictionary.js","data/chinese-characters.js","data/chinese-dictionary-u3-5.js",...Array.from({length:8},(_,i)=>`data/chinese-dictionary-u3-5-tranche${i+6}.js`),"data/chinese-dictionary-u3-5-reading-overrides.js"];
 const files=[...englishFiles,...chineseFiles,"data/languages/malay-dictionary.js","data/malay-word-families-u3-7.js","data/languages/japanese-dictionary-translations.js","js/core/dictionary-translation-overlay.js"];
-const selected={"en":["adjust","advise","agree","announce","apply","attach","breathe","calculate","cancel","celebrate","charge","chase","connect","continue","control","convince","copy","correct","damage","deliver"],"zh":["国","过","孩","汉","号","候","话","坏","欢","机","几","记","假","间","见","教","叫","觉","介","今"],"ms":["tulis","guna","nilai","terima","pembaca","pembacaan","pengajar","pengajaran","pelajaran","pembelajaran","penulis","penulisan","tulisan","penggunaan","kegunaan","penilaian","bernilai","penerima","penerimaan","carian"]};
+const selected={"en":["court","order","place","position","price","reason","record","rule","sample","service","shape","sign","size","sound","question","type","vocabulary","chapter","lecture","research"],"zh":["角","结","色","省","食","熟","数","提","通","脏","占","照","者","直","钟","周","主","助","装","自"],"ms":["mekanik","akauntan","arkitek","jurutera","peguam","hakim","askar","wartawan","penyunting","penterjemah","pereka","pelukis","penyanyi","pemuzik","pelakon","penari","jurugambar","penyelidik","saintis","kursus"]};
 function load(){const window={};const sandbox={window,console:{log(){},info(){},warn(){},error(){}}};for(const relative of files)vm.runInNewContext(fs.readFileSync(path.join(root,relative),"utf8"),sandbox,{filename:relative});return window;}
 test("tranche 58 adds 60 source-linked Japanese Dictionary records across all three courses",()=>{
  const window=load();
@@ -34,7 +34,7 @@ test("tranche 58 adds 60 source-linked Japanese Dictionary records across all th
    });
   }
  }
- assert.deepEqual(totals,{en:43,zh:28,ms:20});
+ assert.deepEqual(totals,{en:38,zh:31,ms:20});
  const coverage={en:window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(english,"en"),zh:window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(chinese,"zh"),ms:window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(sources.ms,"ms")};
  assert.equal(coverage.en.translatedEntries,1131);
  assert.equal(coverage.zh.translatedEntries,621);
