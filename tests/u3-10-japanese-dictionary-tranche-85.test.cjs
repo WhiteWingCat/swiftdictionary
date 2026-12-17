@@ -28,7 +28,7 @@ function load(){
 test("Chinese Japanese Dictionary tranche 11 completes all 11 previously partial entries and all 1,849 senses",()=>{
   const {window,entries}=load();
   const records=window.SWIFT_DICTIONARY_JA_TRANSLATIONS.languages.zh;
-  let senses=0,examples=0;
+  let senses=0,examples=0,topLevelExamples=0;
   for(const word of selected){
     const source=entries.find(item=>item.word===word);
     const record=records[word];
@@ -36,13 +36,15 @@ test("Chinese Japanese Dictionary tranche 11 completes all 11 previously partial
     assert.ok(record?.headword,"Japanese headword exists: "+word);
     assert.ok(record.breakdown,"Japanese reading guidance exists: "+word);
     assert.ok(record.related,"Japanese related-word guidance exists: "+word);
+    assert.equal(record.examples.length,(source.examples||[]).length,word+" top-level example count");
+    for(const example of record.examples){assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(example),word+" Japanese top-level example");topLevelExamples++;}
     const sourceSenses=Array.isArray(source.senses)&&source.senses.length?source.senses:[source];
     assert.equal(sourceSenses.length,2,word+" has two source readings/senses");
     assert.equal(record.senses.length,sourceSenses.length,word+" source sense count");
     sourceSenses.forEach((sense,index)=>{
       const target=record.senses[index];
       assert.ok(target.part,word+" source reading label "+index);
-      const sourceExamples=Array.isArray(sense.examples)?sense.examples:(sourceSenses.length===1?(source.examples||[]):[]);
+      const sourceExamples=Array.isArray(sense.examples)?sense.examples:[];
       assert.ok(/[ぁ-ゖァ-ヺ一-龯]/u.test(target.definition||""),word+" Japanese sense definition "+index);
       assert.equal(target.examples.length,sourceExamples.length,word+" example count "+index);
       for(const example of target.examples){
@@ -55,7 +57,8 @@ test("Chinese Japanese Dictionary tranche 11 completes all 11 previously partial
   }
   assert.equal(selected.length,11);
   assert.equal(senses,22);
-  assert.equal(examples,19);
+  assert.equal(examples,16);
+  assert.equal(topLevelExamples,11);
   const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
   assert.equal(coverage.totalEntries,1710);
   assert.equal(coverage.translatedEntries,1710);
