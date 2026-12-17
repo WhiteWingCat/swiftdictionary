@@ -13307,7 +13307,7 @@ window.SWIFT_DICTIONARY_JA_TRANSLATIONS = Object.freeze({
     "related": "誤解した；誤解された",
     "senses": [
       {
-        "definition": "misunderstand の過去形および過去分詞形。",
+        "definition": "「誤解する」の過去形および過去分詞形。",
         "examples": [
           "私は説明を誤解して、違う電車に乗ってしまった。",
           "彼女の発言はいく人かの読者に誤解された。"
