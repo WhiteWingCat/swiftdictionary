@@ -19,5 +19,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Export tranche 52 untranslated source records for Japanese Dictionary work
+      - name: Export tranche 53 untranslated source records for Japanese Dictionary work
         run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs all --dump-missing --limit=40
