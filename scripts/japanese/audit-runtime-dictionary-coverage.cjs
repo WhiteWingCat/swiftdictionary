@@ -101,7 +101,16 @@ for (const code of codes) {
         totalSenses: senses.length,
         missingSenseIndexes: senses.map((sense, index) => ({ sense, index }))
           .filter(({ sense }) => !String(sense.definitionJa || "").trim())
-          .map(({ index }) => index)
+          .map(({ index }) => index),
+        missingSenseDetails: senses.map((sense, index) => ({ sense, index }))
+          .filter(({ sense }) => !String(sense.definitionJa || "").trim())
+          .map(({ sense, index }) => ({
+            index,
+            definition: sense.definition || "",
+            definitionEn: sense.definitionEn || "",
+            definitionZh: sense.definitionZh || "",
+            examples: sense.examples || entry.examples || []
+          }))
       });
     }
     if (entry.headwordTranslations?.ja) entriesWithJapaneseHeadword++;
