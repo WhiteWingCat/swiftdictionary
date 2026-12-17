@@ -174,3 +174,24 @@ Combined remaining backlog: **4,930 entries without Japanese senses; 5,034 untra
 - Application head c84a4b871f6061a6e778aa996599679f5b99b107 passed U3.10 language foundation workflow **49979966942**, **410/410 tests**, zero failures and zero skips.
 - PWA contract 49979972117, Daily Learning 49979972084, U3.6 English integration 49979972123, U3.6 English detail 49979972197, U3.7 Malay content 49979972090, U3.8 Premium foundation 49979972042 and Cloudflare routing 49979971983 passed on the same head.
 - Chinese Dictionary phase validation 49979972000 and U3.7 targeted integration 49979972175 were still running. No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
+
+
+## Tranche 62 — science and general vocabulary
+
+Added 20 English, 20 Simplified Chinese and 20 Malaysian Standard Malay entries (82 source senses). The selected headwords were confirmed by the full-runtime missing-entry audit, and the tranche-specific test verifies exact source identity, sense count, example count and Japanese-script definitions/examples.
+
+### Updated coverage
+
+| Course | Fully translated | Partial | Translated senses | Missing senses | Entries with no Japanese sense |
+|---|---:|---:|---:|---:|---:|
+| English | 1,211 / 2,414 | 0 | 1,787 / 3,029 | 1,242 | 1,203 |
+| Simplified Chinese | 690 / 1,710 | 11 | 797 / 1,849 | 1,052 | 1,009 |
+| Malaysian Standard Malay | 1,190 / 3,848 | 0 | 1,212 / 3,870 | 2,658 | 2,658 |
+
+Combined remaining backlog: **4,870 entries without Japanese senses; 4,952 untranslated senses**. Cumulative source-linked expansion count: **1,045**.
+
+### Verification
+
+- Application head 31870efe0bf01adfbfc40e08c881703347bd9003 passed U3.10 language foundation workflow **49980852570**, **411/411 tests**, zero failures and zero skips.
+- PWA contract 49980860000, U3.6 English dictionary/lessons/daily-learning 49980860254 and Supabase migration filename validation 49980860003 passed on this head.
+- Chinese Dictionary phase 2 49980859971, Chinese dictionary filter checks 49980860377 and U3.6 English Games validation 49980860274 were still running. No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
