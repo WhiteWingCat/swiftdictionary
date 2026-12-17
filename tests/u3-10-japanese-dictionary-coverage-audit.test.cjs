@@ -37,7 +37,7 @@ test("U3.10 release copy matches exact full-runtime Japanese Dictionary coverage
   const expected={
     en:{translatedEntries:2414,fullyTranslatedEntries:2414,partiallyTranslatedEntries:0,translatedSenses:3029,missingSenses:0},
     zh:{translatedEntries:1710,fullyTranslatedEntries:1710,partiallyTranslatedEntries:0,entriesWithoutAnyJapaneseSense:0,translatedSenses:1849,missingSenses:0},
-    ms:{translatedEntries:2690,fullyTranslatedEntries:2690,partiallyTranslatedEntries:0,translatedSenses:2712,missingSenses:1158}
+    ms:{translatedEntries:2740,fullyTranslatedEntries:2740,partiallyTranslatedEntries:0,translatedSenses:2762,missingSenses:1108}
   };
   assert.equal(audit.languages.zh.missingEntries,0,"Chinese entries without Japanese translations");
   assert.deepEqual(audit.languages.zh.partialSenseSamples,[],"Chinese partial senses");
