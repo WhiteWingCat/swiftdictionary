@@ -153,3 +153,24 @@ Combined remaining backlog: **4,990 entries without Japanese senses; 5,102 untra
 - Application head 2181cc50bfef0e1af432c04a3f17e86f1120f40c passed U3.10 language foundation workflow **49979336160**, **409/409 tests**, zero failures and zero skips.
 - PWA contract **49979336150**, U3.6 English integration **49979336093**, U3.7 Malay content **49979336040**, and Daily Learning regression **49979336025** passed on the same head. Chinese Dictionary phase validation **49979336360** was still running.
 - No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.
+
+
+## Tranche 61 — people, security and technology vocabulary
+
+Added 20 English, 20 Simplified Chinese and 20 Malaysian Standard Malay entries (68 source senses). The headwords were selected from the runtime missing-entry audit and preserve the source sense and example counts.
+
+### Updated coverage
+
+| Course | Fully translated | Partial | Translated senses | Missing senses | Entries with no Japanese sense |
+|---|---:|---:|---:|---:|---:|
+| English | 1,191 / 2,414 | 0 | 1,745 / 3,029 | 1,284 | 1,223 |
+| Simplified Chinese | 670 / 1,710 | 11 | 777 / 1,849 | 1,072 | 1,029 |
+| Malaysian Standard Malay | 1,170 / 3,848 | 0 | 1,192 / 3,870 | 2,678 | 2,678 |
+
+Combined remaining backlog: **4,930 entries without Japanese senses; 5,034 untranslated senses**. Cumulative source-linked expansion count: **985**.
+
+### Verification
+
+- Application head c84a4b871f6061a6e778aa996599679f5b99b107 passed U3.10 language foundation workflow **49979966942**, **410/410 tests**, zero failures and zero skips.
+- PWA contract 49979972117, Daily Learning 49979972084, U3.6 English integration 49979972123, U3.6 English detail 49979972197, U3.7 Malay content 49979972090, U3.8 Premium foundation 49979972042 and Cloudflare routing 49979971983 passed on the same head.
+- Chinese Dictionary phase validation 49979972000 and U3.7 targeted integration 49979972175 were still running. No merge, deployment, Production/Staging migration or data change occurred. PR #58 remains draft.

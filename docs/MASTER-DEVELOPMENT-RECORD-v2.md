@@ -928,3 +928,12 @@ Read and apply this section before other project documents. A newer explicit own
 - Cumulative source-linked expansion count: **925**. README, What's New, all cumulative tranche tests, PWA release-copy contract and the language-foundation workflow were synchronized.
 - Application head: 2181cc50bfef0e1af432c04a3f17e86f1120f40c. U3.10 language foundation workflow **49979336160** passed **409/409 tests**, zero failures and zero skips. PWA contract **49979336150**, U3.6 English integration **49979336093**, U3.7 Malay content **49979336040**, and Daily Learning regression **49979336025** also passed. Chinese Dictionary phase validation **49979336360** remained in progress at checkpoint time.
 - Full-runtime missing-entry report: English 1,243, Chinese 1,049 and Malay 2,698 entries remain without Japanese senses. No merge, deployment, production/staging data write or migration occurred; PR #58 remains draft.
+
+
+### U3.10 Japanese Dictionary tranche 61 — people, security and technology (2026-12-17)
+
+- Added **60 verified missing entries**, 20 per course, covering **68 source senses** (26 English, 22 Chinese and 20 Malay). The entries preserve source sense counts and example counts.
+- Updated coverage: English **1,191/2,414 fully translated** (1,745/3,029 senses); Simplified Chinese **670/1,710 fully translated plus 11 partial** (777/1,849 senses); Malaysian Standard Malay **1,170/3,848 fully translated** (1,192/3,870 senses). Remaining: **4,930 entries without any Japanese sense** and **5,034 untranslated senses**.
+- Cumulative source-linked expansion count: **985**. README, What's New, coverage audit, tranche 57–61 cumulative assertions, PWA contract and language-foundation workflow updated.
+- Application head: c84a4b871f6061a6e778aa996599679f5b99b107. U3.10 language foundation workflow **49979966942** passed **410/410 tests**, zero failures and zero skips. PWA contract **49979972117**, Daily Learning **49979972084**, U3.6 English integration **49979972123**, U3.6 English detail **49979972197**, U3.7 Malay content **49979972090**, U3.8 Premium foundation **49979972042**, and Cloudflare build routing guard **49979971983** passed. Chinese Dictionary phase validation **49979972000** and U3.7 targeted integration **49979972175** were still running.
+- Full-runtime missing-entry report: English 1,223, Chinese 1,029 and Malay 2,678 entries remain without Japanese senses. No merge, deployment, production/staging data write or migration occurred; PR #58 remains draft.
