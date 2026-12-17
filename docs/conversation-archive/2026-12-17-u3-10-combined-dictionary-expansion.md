@@ -403,3 +403,13 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected Malay coverage: **2,640/3,848 entries** and **2,662/3,870 senses**, with **1,208** entries/senses remaining; runtime source assets: **76**. Exact-head CI verification pending.
 - Temporary CI exporter now requests the first 250 missing headwords (offset zero).
 - No merge, deployment, migration or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 30 — 50-entry expansion
+
+- Added 50 source-linked entries covering secondary and community education, learning methods, academic administration, research integrity, open access, copyright concepts, communication and learning differences.
+- Registered tranche 30 in the runtime loader, coverage audit, missing-entry reporter, focused regression, PWA contract, README and release notes.
+- Focused tests verify all 50 source records, Japanese-script definitions/examples, exact source sense/example parity and cumulative runtime coverage.
+- Expected Malay coverage: **2,690/3,848 entries** and **2,712/3,870 senses**, with **1,158** entries/senses remaining; runtime source assets: **77**. Exact-head CI verification pending.
+- Temporary CI exporter now requests the first 200 missing headwords (offset zero).
+- No merge, deployment, migration or Production/Staging data change occurred.
