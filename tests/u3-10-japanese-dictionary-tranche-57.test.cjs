@@ -35,6 +35,6 @@ test("tranche 57 adds 70 unique source-linked Simplified Chinese Japanese transl
  }
  const entries=[...new Map(source.map(entry=>[String(entry.word),entry])).values()];
  const coverage=window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese(entries,"zh");
- assert.equal(coverage.translatedEntries,661);
- assert.equal(coverage.missingEntries,1049);
+ assert.equal(coverage.translatedEntries,681);
+ assert.equal(coverage.missingEntries,1029);
 });
