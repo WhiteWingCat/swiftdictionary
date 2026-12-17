@@ -20,5 +20,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Export the next 100 untranslated Simplified Chinese Dictionary source records for Japanese translation
-        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs zh --dump-missing --offset=0 --limit=100
+      - name: Export the next 200 untranslated Simplified Chinese Dictionary source records for Japanese translation
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs zh --dump-missing --offset=0 --limit=200
