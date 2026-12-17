@@ -204,7 +204,7 @@ test('README and in-app release notes describe the same U3.10 Japanese translati
   assert.match(notes.intro, /Japanese as an optional translation target/i);
   assert.match(notes.intro, /Dictionary translation coverage is partial/i);
   assert.match(readme, /2,414 fully translated entries \/ 2,414/);
-  assert.match(readme, /1290 fully translated entries plus 11 partially translated entries \/ 1,710/);
+  assert.match(readme, /1390 fully translated entries plus 11 partially translated entries \/ 1,710/);
   assert.match(readme, /1,190 fully translated entries \/ 3,848/);
   assert.match(readme, /3,029\/3,029 senses/);
   assert.match(readme, /1529\/1,849 senses/);
