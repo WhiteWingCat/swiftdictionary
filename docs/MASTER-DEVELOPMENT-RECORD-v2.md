@@ -887,3 +887,10 @@ Read and apply this section before other project documents. A newer explicit own
 - Application commits: 655c983fa372209cf1981493461c1ced551a5298 (translations and audit expectation) and c8ccbcfebb175929835f8bb3168ae2b83389f09b (tranche test and release copy). The complete regression workflows for the current branch head are pending; do not treat this tranche as fully verified until the exact-head workflow result is green.
 - PR #58 remains draft and unmerged. No Production/Staging writes or migrations, merge, preview approval or deployment occurred. Continue larger combined English, Chinese and Malay batches; human linguistic review remains a post-release follow-up.
 - Details: conversation-archive/2026-12-17-u3-10-combined-dictionary-expansion.md.
+
+
+### U3.10 tranche 57 exact-head regression verification (2026-12-17)
+
+- The exact current application branch head `c207e496c534190266cdb2cdf5549281e0b9749d` passed the U3.10 language foundation workflow **49975893749** with **406/406 tests**, zero failures and zero skips. This run includes tranche-specific tests 54, 55, 56 and 57; the tranche 57 test verifies all 70 source records, Japanese-script definitions/examples and source sense/example parity.
+- PWA contract workflow **49975900298** was running on the same head at the time of this checkpoint. A previous PWA contract run on the immediately preceding application snapshot failed only because the README contract still expected old coverage values; the README was updated and the PWA contract passed on the subsequent snapshot. Final exact-head PWA result remains pending.
+- The latest feature branch head is c207e496c534190266cdb2cdf5549281e0b9749d. PR #58 remains open/draft. No Production/Staging writes or migrations, merge, preview approval or deployment occurred.
