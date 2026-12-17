@@ -292,3 +292,13 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Expected cumulative Malay coverage: **2,090/3,848 entries** and **2,112/3,870 senses**; **1,758** entries/senses remain. Runtime source assets: **65**. Exact-head regression pending.
 - A temporary CI export step is configured to print the next **800** missing Malay headwords from offset 2,090, enabling the remaining work toward the requested 75% threshold. Remove this temporary export step after obtaining the source list.
 - No merge, deployment, migration, or Production/Staging data change occurred.
+
+
+## Malay Japanese Dictionary tranche 19 — 50-entry expansion
+
+- Added 50 source-linked entries covering literary devices, language structure, phonetics/phonology, semantics/pragmatics, lexicography and Malay sentence grammar.
+- Added tranche 19 to the `ms|ja` runtime loader, audit and missing-entry reporter, focused regression workflow, PWA coverage contract, README and release notes.
+- The focused test verifies all 50 source records, Japanese-script definitions/examples, source sense/example parity, and cumulative runtime coverage.
+- Expected Malay coverage: **2,140/3,848 entries** and **2,162/3,870 senses**, with **1,708** entries/senses still missing; source assets: **66**. Exact-head CI verification pending.
+- The temporary CI missing-headword export has been advanced to offset 2,140 and limit 750. Remove it after the export is retrieved.
+- No merge, deployment, migration, or Production/Staging data change occurred.
