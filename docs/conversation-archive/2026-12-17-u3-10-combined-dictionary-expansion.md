@@ -246,3 +246,7 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Current application head `0ec318251f21c20acadfeee74a110a3c08f1541a`; exact-head U3.10 language foundation regression is pending. No Production changes or merge.
 
 - Tranche 08/09 exact-head regression passed on `0ec318251f21c20acadfeee74a110a3c08f1541a`: U3.10 language foundation workflow **50028269987** completed successfully, **448/448 tests passed**, zero failures and zero skips. Full-runtime audit confirmed **1,640/3,848** Malay entries and **1,662/3,870** senses translated, with **2,208** remaining across **56** source assets. English remains 2,414/2,414 and Chinese 1,710/1,710.
+
+- Added tranches 10 and 11, another **100** source-linked Malay headwords and senses, bringing the authored expansion to **550 entries** across eleven tranches. Topics include anatomy, cell biology, genetics, microbiology, environmental science and Malaysian food terms.
+- Runtime loading, audit/report source lists, tranche tests, cumulative audit expectations, README and in-app release coverage were extended through tranche 11.
+- Expected coverage: **1,740/3,848** Malay entries and **1,762/3,870** senses translated; **2,108** remain across **58** source assets. Current application head `66e9e441ff7946f7ab538bf1f8dd1860d864aa2e` awaits exact-head regression. No Production changes or merge.
