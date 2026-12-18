@@ -32,6 +32,7 @@ on:
       - 'flashcards.js'
       - 'lessons.js'
       - 'supabase/functions/translation-worker/**'
+      - 'supabase/functions/translation-runner-bridge/**'
       - 'scripts/translation/**'
       - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
 permissions:
