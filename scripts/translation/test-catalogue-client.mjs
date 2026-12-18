@@ -112,7 +112,7 @@ api.configure({async rpc(name,args){
   :{prompt:"Pilih perkataan.",hint:"Baca dengan teliti.",explanation:"Ini penerangan."};
  const rev=args.p_content_type==="quiz_question"?"3":"2";
  return {data:args.p_source_ids.map(id=>({content_type:args.p_content_type,source_id:id,source_revision:rev,
-  source_language:"en",target_language:"ja",automated_qa_status:"passed",translated_payload:payload})),error:null};
+  source_language:"en",target_language:args.p_target_language,automated_qa_status:"passed",translated_payload:payload})),error:null};
 }});
 const quizOverlay=await api.applyQuizQuestions([quizQuestion],"en","ja");
 assert.equal(quizOverlay.applied,1);
