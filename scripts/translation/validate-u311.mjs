@@ -137,7 +137,7 @@ assert.ok(withdrawalClient.includes("MAX_BATCH=20") && withdrawalClient.includes
 assert.ok(sourceWithdrawals.includes("u311_withdraw_translation_sources") && sourceWithdrawals.includes("after delete on private.quiz_question_bank") && sourceWithdrawals.includes("after delete on private.educationtile_question_bank"), "Deleted sources must be withdrawn from translation queues and catalogues");
 assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "Dictionary exporter tests must cover legacy and stable IDs");
 assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow runtime asset registry");
-assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
+assert.ok(lessonDiff.includes("compareSourceRecords") && diffUtils.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
 assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson tests must cover all current source languages");
 assert.ok(workerQa.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");
 assert.ok(gameOverlayMigration.includes("private.quiz_question_translation_overlays") && gameOverlayMigration.includes("private.educationtile_question_translation_overlays"), "QA-passed Japanese game translations must reach existing private runtime overlays");
@@ -146,14 +146,14 @@ assert.ok(gameOverlayMigration.includes("not exists(select 1 from private.quiz_q
 
 assert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
 assert.ok(dailyExporter.includes("daily-learning.js") && dailyExporter.includes("applicationExamples") && dailyExporter.includes("options"), "Daily Learning exporter must include English module sources and exclude answer choices");
-assert.ok(dailyDiff.includes("revision bump") && dailyDiff.includes("worktree"), "Daily Learning diff detector must require revision bumps");
+assert.ok(dailyDiff.includes("compareSourceRecords") && diffUtils.includes("revision bump") && dailyDiff.includes("worktree"), "Daily Learning diff detector must require revision bumps");
 assert.ok(dailyTest.includes("daily-learning.topics.zh-topic-tones-01") && dailyTest.includes("quiz mechanics must be excluded"), "Daily Learning tests must cover Chinese and preserve quiz mechanics");
 assert.ok(fs.existsSync("scripts/translation/export-flashcard-sources.mjs") && fs.existsSync("scripts/translation/detect-changed-flashcard-sources.mjs"), "Built-in Flashcards source tooling must exist");
 const flashcardExporter = fs.readFileSync("scripts/translation/export-flashcard-sources.mjs","utf8");
 const flashcardDiff = fs.readFileSync("scripts/translation/detect-changed-flashcard-sources.mjs","utf8");
 const flashcardTest = fs.readFileSync("scripts/translation/test-flashcard-exporter.mjs","utf8");
 assert.ok(flashcardExporter.includes("flashcards: Object.freeze") && flashcardExporter.includes("curatedEnglishPhrases"), "Flashcards exporter must follow runtime asset ownership");
-assert.ok(flashcardDiff.includes("revision bump") && flashcardDiff.includes("worktree"), "Flashcards diff detector must require revision bumps");
+assert.ok(flashcardDiff.includes("compareSourceRecords") && diffUtils.includes("revision bump") && flashcardDiff.includes("worktree"), "Flashcards diff detector must require revision bumps");
 assert.ok(flashcardTest.includes("zh-char-516b") && flashcardTest.includes("make-a-decision"), "Flashcards fixtures must cover English and Chinese");
 assert.ok(workerQa.includes('contentType==="flashcard_item"') && worker.includes("For Flashcards"), "Flashcards QA must preserve learning headwords and card mechanics");
 assert.ok(worker.includes("semanticReview(job,parsed,key,base,qaModel)") && worker.includes("TRANSLATION_SEMANTIC_QA_ENABLED") && worker.includes("TRANSLATION_SEMANTIC_QA_MODEL"), "Worker must require an explicitly enabled independent semantic QA model before publication");
