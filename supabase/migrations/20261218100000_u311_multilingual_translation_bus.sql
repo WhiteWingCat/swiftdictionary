@@ -5,7 +5,6 @@ create schema if not exists private;
 create table if not exists private.translation_language_config (
  language_code text primary key references public.languages(code) on delete restrict,
  enabled boolean not null default false,
- max_concurrency integer not null default 2 check (max_concurrency between 1 and 8),
  updated_at timestamptz not null default now()
 );
 insert into private.translation_language_config(language_code,enabled)
