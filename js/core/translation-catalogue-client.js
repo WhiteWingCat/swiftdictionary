@@ -245,10 +245,44 @@
   }
   return {requested:cards.length,applied,stale};
  }
+
+ async function applyQuizQuestions(questions,sourceLanguage,targetLanguage){
+  const source=normalise(sourceLanguage),target=normalise(targetLanguage);
+  if(source===target||!Array.isArray(questions)||!questions.length)return {requested:0,applied:0,stale:0};
+  if(!validCode(source)||!validCode(target))throw new TypeError("Invalid Quiz language pair.");
+  const records=questions.filter(q=>q&&typeof q==="object"&&text(q.question_id)&&text(q.question_revision));
+  if(!records.length)return {requested:0,applied:0,stale:0};
+  const rows=await fetchBatch("quiz_question",source,target,records.map(q=>q.question_id));
+  let applied=0,stale=0;
+  for(const q of records){
+   const row=rows.get(q.question_id);if(!row)continue;
+   if(String(row.source_revision)!==String(q.question_revision)){stale++;continue;}
+   const translated=row.translated_payload||{};
+   let changed=0;
+   changed+=Number(setMissing(q,"prompt_translation",translated.prompt));
+   changed+=Number(setMissing(q,"explanation_translation",translated.explanation));
+   applied+=Number(changed>0);
+  }
+  return {requested:records.length,applied,stale};
+ }
+ async function applyEducationTileQuestion(question,sourceLanguage,targetLanguage){
+  const source=normalise(sourceLanguage),target=normalise(targetLanguage);
+  if(source===target||!question||typeof question!=="object")return {requested:0,applied:0,stale:0};
+  if(!validCode(source)||!validCode(target))throw new TypeError("Invalid EducationTile language pair.");
+  if(!text(question.question_id)||!text(question.question_revision))return {requested:0,applied:0,stale:0};
+  const rows=await fetchBatch("educationtile_question",source,target,[question.question_id]);
+  const row=rows.get(question.question_id);if(!row)return {requested:1,applied:0,stale:0};
+  if(String(row.source_revision)!==String(question.question_revision))return {requested:1,applied:0,stale:1};
+  const translated=row.translated_payload||{};let changed=0;
+  changed+=Number(setMissing(question,"translation_prompt",translated.prompt));
+  changed+=Number(setMissing(question,"translation_hint",translated.hint));
+  changed+=Number(setMissing(question,"translation_explanation",translated.explanation));
+  return {requested:1,applied:Number(changed>0),stale:0};
+ }
  function invalidate(contentType,sourceLanguage,targetLanguage,sourceIdValue){
   const prefix=[contentType,normalise(sourceLanguage),normalise(targetLanguage)].join("|")+"|";
   for(const key of cache.keys()) if(key.startsWith(prefix)&&(!sourceIdValue||key.split("|").at(-1).split(",").includes(sourceIdValue))) cache.delete(key);
  }
- const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,applyLessons,applyDailyLearning,applyFlashcards,invalidate,clear(){cache.clear();}});
+ const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,applyLessons,applyDailyLearning,applyFlashcards,applyQuizQuestions,applyEducationTileQuestion,invalidate,clear(){cache.clear();}});
  window.SWIFT_TRANSLATION_CATALOGUE_CLIENT=api;
 })();
