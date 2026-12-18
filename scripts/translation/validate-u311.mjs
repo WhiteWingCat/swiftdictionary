@@ -28,7 +28,10 @@ for (const [name, value] of [
  ["restricted enqueue grant", "grant execute on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) to service_role"],
  ["restricted claim grant", "grant execute on function public.u311_claim_translation_jobs(text,integer,integer) to service_role"],
  ["restricted publish grant", "grant execute on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) to service_role"],
- ["PostgREST-safe queue result", "returns setof jsonb language sql"]
+ ["PostgREST-safe queue result", "returns setof jsonb language sql"],
+ ["bounded public catalogue reader", "u311_get_published_translations"],
+ ["public reader ID limit", "cardinality(p_source_ids) between 1 and 200"],
+ ["public reader grants", "to anon,authenticated"]
 ]) assert.ok(migration.includes(value), name);
 
 for (const value of [
@@ -46,7 +49,8 @@ assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds"), "Dict
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporterTest.includes("en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "exporter tests must cover legacy and stable IDs");
-assert.ok(test.includes("plan(19)"), "database contract tests must cover all assertions");
+assert.ok(test.includes("plan(21)"), "database contract tests must cover all assertions");
+assert.ok(test.includes("anonymous users can read published public translations"), "public reader access must be tested");
 assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
 assert.ok(docs.includes("silent developer update"), "update must remain silent");
 assert.ok(docs.includes("Dictionary asset export"), "unfinished dictionary integration must remain disclosed");
