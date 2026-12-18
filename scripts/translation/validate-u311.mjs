@@ -21,7 +21,7 @@ for (const [name, value] of [
  ["Quiz source trigger", "u311_enqueue_quiz_translation_source"],
  ["EducationTile source trigger", "u311_enqueue_educationtile_translation_source"],
  ["restricted enqueue grant", "grant execute on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) to service_role"],
- ["restricted claim grant", "grant execute on function public.u311_claim_translation_jobs(text,integer) to service_role"],
+ ["restricted claim grant", "grant execute on function public.u311_claim_translation_jobs(text,integer,integer) to service_role"],
  ["restricted publish grant", "grant execute on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) to service_role"],
  ["PostgREST-safe queue result", "returns setof jsonb language sql"]
 ]) assert.ok(migration.includes(value), name);
@@ -29,14 +29,15 @@ for (const [name, value] of [
 for (const value of [
  "TRANSLATION_WORKER_ENABLED", "TRANSLATION_PROVIDER_API_KEY",
  "TRANSLATION_PROVIDER_BASE_URL", "TRANSLATION_PROVIDER_MODEL",
- "AbortSignal.timeout", "structuralErrors", "correct_option_id",
+ "AbortSignal.timeout", "structuralErrors", "correct_option_id", "TRANSLATION_MAX_JOBS_PER_DAY", "Service authorization required",
  "Promise.all", "u311_claim_translation_jobs", "u311_publish_translation_job",
  "u311_fail_translation_job"
 ]) assert.ok(worker.includes(value), "worker missing " + value);
 
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY"), "adapter must use server-side credentials");
 assert.ok(adapter.includes("u311_enqueue_translation_jobs"), "adapter must call restricted enqueue RPC");
-assert.ok(test.includes("plan(16)"), "database contract tests must cover all assertions");
+assert.ok(test.includes("plan(19)"), "database contract tests must cover all assertions");
+assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
 assert.ok(docs.includes("silent developer update"), "update must remain silent");
 assert.ok(docs.includes("Dictionary asset export"), "unfinished dictionary integration must remain disclosed");
 assert.ok(docs.includes("No remote migration"), "remote deployment must remain gated");
