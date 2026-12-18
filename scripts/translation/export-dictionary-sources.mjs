@@ -12,7 +12,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import crypto from "node:crypto";
 
 const args = process.argv.slice(2);
 const arg = name => { const i=args.indexOf(name); return i<0 ? null : args[i+1]; };
@@ -33,7 +32,7 @@ if(start<0||end<0) throw new Error("Could not locate the runtime Dictionary asse
 const dictionaryBlock=loader.slice(start,end);
 const languageMatch=dictionaryBlock.match(new RegExp(language+": Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\)"));
 if(!languageMatch) throw new Error("No Dictionary assets are registered for "+language+".");
-const assets=[...languageMatch[1].matchAll(/"([^"]+\\.js)(?:\\?[^"]*)?"/g)]
+const assets=[...languageMatch[1].matchAll(/"([^"]+\.js)(?:\?[^"]*)?"/g)]
  .map(m=>m[1]).filter(p=>!p.endsWith("-detail.js"));
 if(!assets.length) throw new Error("No source Dictionary data assets found for "+language+".");
 
@@ -47,13 +46,13 @@ for(const asset of assets){
  new vm.Script(source,{filename:asset}).runInContext(sandbox,{timeout:5000});
 }
 const arrays = language==="en"
- ? Object.entries(window).filter(([k,v])=>/^SWIFT_ENGLISH_(?:BASE_DICTIONARY|EXPANSION|U36_BATCH_\\d+)$/.test(k)&&Array.isArray(v)).flatMap(([,v])=>v)
+ ? Object.entries(window).filter(([k,v])=>/^SWIFT_ENGLISH_(?:BASE_DICTIONARY|EXPANSION|U36_BATCH_\d+)$/.test(k)&&Array.isArray(v)).flatMap(([,v])=>v)
  : language==="zh" ? (Array.isArray(window.SWIFT_CHINESE_WORDS)?window.SWIFT_CHINESE_WORDS:[])
  : (Array.isArray(window.SWIFT_MALAY_DICTIONARY)?window.SWIFT_MALAY_DICTIONARY:[]);
 if(!arrays.length) throw new Error("No Dictionary source records were loaded for "+language+".");
 
 const slug=value=>String(value||"").normalize("NFKC").toLowerCase().trim()
- .replace(/[^\\p{L}\\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,80)||"entry";
+ .replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,80)||"entry";
 const text=(value)=>typeof value==="string"&&value.trim()?value.trim():null;
 function canonicalDefinition(entry,sense=null){
  if(language==="zh") return text(sense?.definitionZh)||text(sense?.definition)||text(entry.definitionZh)||text(entry.definition);
