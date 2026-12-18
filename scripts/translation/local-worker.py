@@ -1196,7 +1196,7 @@ def main():
         parser.error("Choose --smoke-test or --run-queue.")
     if args.smoke_test:
         print(json.dumps({"event":"generated_translation_quality_smoke_started","directions":12,
-            "review_batches":4,"gates":["structural","LaBSE","semantic","target_language_fluency"]}),flush=True)
+            "review_batches":2,"gates":["structural","LaBSE","semantic","target_language_fluency"]}),flush=True)
         translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
         door_entries={
             "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
@@ -1227,7 +1227,7 @@ def main():
                 },ensure_ascii=False),flush=True)
 
         all_records=[]
-        for dst,records in prepared_by_target.items():
+        for records in prepared_by_target.values():
             all_records.extend(records)
         negative_records=[]
         for dst in ("en","zh","ms","ja"):
@@ -1238,35 +1238,41 @@ def main():
                 "source_language":negative_source_language,"target_language":dst,
                 "content_type":"dictionary_entry",
             })
-        review_records=all_records+negative_records
-        print(json.dumps({"event":"batch_semantic_review_started",
-            "generated_directions":len(all_records),"negative_controls":len(negative_records),
-            "review_inference_calls":1}),flush=True)
-        verdicts=reviewer.review_batch(review_records,debug=True)
-        if len(verdicts)!=len(review_records):
-            raise RuntimeError("Batch reviewer returned an incomplete multilingual verdict set")
-        for record,verdict in zip(all_records,verdicts[:len(all_records)]):
-            if verdict["approved"]:
-                continue
-            issues=[str(issue).strip().lower() for issue in verdict["issues"]]
-            if issues and all("wrong headword" in issue for issue in issues):
-                review_with_headword_backtranslation(
-                    record["source"],record["target"],record["source_language"],
-                    record["target_language"],"dictionary_entry",translator,reviewer,debug=True
-                )
-            else:
-                raise RuntimeError("Generated translation failed semantic/fluency review for "+
-                    record["source_language"]+"->"+record["target_language"]+": "+
-                    json.dumps(verdict["issues"],ensure_ascii=False))
-        for dst,verdict in zip(("en","zh","ms","ja"),verdicts[len(all_records):]):
-            if verdict["approved"] or not any(
-                "wrong headword" in str(issue).strip().lower() for issue in verdict["issues"]
-            ):
-                raise RuntimeError("Batch reviewer failed to reject the deliberately incorrect "+dst+" headword")
-            print(json.dumps({"target_language":dst,"wrong_headword_control":"rejected"}),flush=True)
+        review_groups=(("en","zh"),("ms","ja"))
+        for group in review_groups:
+            generated=[record for record in all_records if record["target_language"] in group]
+            negatives=[record for record in negative_records if record["target_language"] in group]
+            review_records=generated+negatives
+            print(json.dumps({"event":"batch_semantic_review_started",
+                "target_languages":group,"generated_directions":len(generated),
+                "negative_controls":len(negatives),"review_inference_calls":1}),flush=True)
+            verdicts=reviewer.review_batch(review_records,debug=True)
+            if len(verdicts)!=len(review_records):
+                raise RuntimeError("Batch reviewer returned an incomplete multilingual verdict set")
+            for record,verdict in zip(generated,verdicts[:len(generated)]):
+                if verdict["approved"]:
+                    continue
+                issues=[str(issue).strip().lower() for issue in verdict["issues"]]
+                if issues and all("wrong headword" in issue for issue in issues):
+                    review_with_headword_backtranslation(
+                        record["source"],record["target"],record["source_language"],
+                        record["target_language"],"dictionary_entry",translator,reviewer,debug=True
+                    )
+                else:
+                    raise RuntimeError("Generated translation failed semantic/fluency review for "+
+                        record["source_language"]+"->"+record["target_language"]+": "+
+                        json.dumps(verdict["issues"],ensure_ascii=False))
+            for record,verdict in zip(negatives,verdicts[len(generated):]):
+                if verdict["approved"] or not any(
+                    "wrong headword" in str(issue).strip().lower() for issue in verdict["issues"]
+                ):
+                    raise RuntimeError("Batch reviewer failed to reject the deliberately incorrect "+
+                        record["target_language"]+" headword")
+                print(json.dumps({"target_language":record["target_language"],
+                    "wrong_headword_control":"rejected"}),flush=True)
         print(json.dumps({
             "generated_directions_reviewed":len(all_records),
-            "review_inference_calls":1,
+            "review_inference_calls":len(review_groups),
             "negative_controls_rejected":len(negative_records),
             "semantic_and_fluency":"passed",
         }),flush=True)
