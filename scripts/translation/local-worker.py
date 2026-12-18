@@ -8,13 +8,10 @@ TRANSLATOR = "facebook/m2m100_418M"
 TRANSLATOR_REV = "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636"
 EMBEDDER = "sentence-transformers/LaBSE"
 EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
-REVIEWER = "Qwen/Qwen2.5-7B-Instruct-GGUF"
-REVIEWER_REV = "bb5d59e06d9551d752d08b292a50eb208b07ab1f"
-REVIEWER_FILES = [
-    "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
-    "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
-]
-QA_VERSION = "u3.11-local-structural-qwen7b-labse-2"
+REVIEWER = "Qwen/Qwen3-8B-GGUF"
+REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
+REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
+QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-3"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -158,7 +155,7 @@ class LocalSemanticReviewer:
         model_path=os.path.join(path,REVIEWER_FILES[0])
         self.model=Llama(
             model_path=model_path,n_ctx=8192,n_threads=4,n_batch=512,
-            n_gpu_layers=0,use_mmap=True,chat_format="chatml",verbose=False
+            n_gpu_layers=0,use_mmap=True,verbose=False
         )
 
     def review(self,source,target,source_language,target_language,content_type,debug=False):
@@ -194,7 +191,7 @@ class LocalSemanticReviewer:
         response=self.model.create_chat_completion(
             messages=messages,
             response_format={"type":"json_object"},
-            temperature=0.0,top_p=1.0,max_tokens=128
+            temperature=0.1,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,enable_thinking=False
         )
         raw=(response.get("choices") or [{}])[0].get("message",{}).get("content","")
         if not isinstance(raw,str) or not raw.strip():
@@ -353,9 +350,9 @@ def main():
              {"headword":"狗","part_of_speech":"名词","definition":"一种经常被人们在家中饲养的小动物。"})
         ]
         for src,dst,kind,source,good,bad in review_cases:
-            reviewer.review(source,good,src,dst,kind)
+            reviewer.review(source,good,src,dst,kind,debug=True)
             try:
-                reviewer.review(source,bad,src,dst,kind)
+                reviewer.review(source,bad,src,dst,kind,debug=True)
             except ValueError:
                 pass
             else:
