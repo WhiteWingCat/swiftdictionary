@@ -488,7 +488,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         source = open("scripts/translation/local-worker.py", encoding="utf-8").read()
         self.assertIn('for src in ("en","zh","ms","ja"):', source)
         self.assertIn('for dst in ("en","zh","ms","ja"):', source)
-        self.assertIn("negative_pairs", source)
+        self.assertIn("review_batch(review_records", source)
         self.assertIn("wrong_headword", source)
         self.assertIn("generated_translation_pair", source)
 
