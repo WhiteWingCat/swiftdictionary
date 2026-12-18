@@ -6,6 +6,26 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_headword_batch_uses_indexed_json_and_restores_order(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"translations":[{"index":1,"translation":"buku"},{"index":0,"translation":"pintu"}]}'}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        result=translator.translate_headwords_batch([
+            {"headword":"door","part_of_speech":"noun","definition":"A movable entrance."},
+            {"headword":"book","part_of_speech":"noun","definition":"Printed pages joined inside a cover."},
+        ],"en","ms")
+        self.assertEqual(result,["pintu","buku"])
+        self.assertEqual(len(translator.model.calls),1)
+        self.assertEqual(translator.generation_calls,1)
+
+    def test_headword_cleaner_removes_model_labels_and_pos_suffix(self):
+        self.assertEqual(worker.Translator._clean_headword("HEADWORD: door - noun - A movable entrance.","en"),"door")
+        self.assertEqual(worker.Translator._clean_headword("门\\n词性：名词\\n定义：可开关的部分。","zh"),"门")
+
     def test_headword_generation_discards_appended_metadata_lines(self):
         class FakeModel:
             def create_chat_completion(self,**kwargs):
