@@ -34,6 +34,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("A door opens.",call["messages"][0]["content"])
         self.assertEqual(call["temperature"],0.0)
         self.assertEqual(call["seed"],42)
+        self.assertEqual(translator.generation_calls,1)
 
     def test_hymt3_batches_fields_in_order_and_respects_batch_limit(self):
         class FakeModel:
