@@ -117,6 +117,7 @@ const localQaVersion = localWorker.match(/^QA_VERSION = "([^"]+)"/m)?.[1];
 const bridgeQaVersion = runnerBridge.match(/^const QA_VERSION = "([^"]+)"/m)?.[1];
 assert.ok(localQaVersion && localQaVersion === bridgeQaVersion, "Local worker and OIDC bridge QA profile versions must match");
 assert.ok(localWorker.includes('REVIEWER = "Qwen/Qwen3-8B-GGUF"') && localWorker.includes("parse_semantic_verdict") && localWorker.includes("approved is False and issues"), "Local worker must use the pinned Qwen3 reviewer and strict verdict parser");
+assert.ok(localWorker.includes("retry_messages") && localWorker.includes("Do not return {}") && localWorker.includes("u3.11-local-structural-qwen3-8b-labse-7"), "Malformed Qwen verdicts may retry once but remain fail-closed");
 assert.ok(localWorker.includes('raw=(response.get("choices") or [{}])[0].get("message",{}).get("content","")') && localWorker.includes("return parse_semantic_verdict(raw)"), "Reviewer response must be extracted and parsed before publication");
 assert.ok(runnerBridge.includes('"push"') && runnerBridge.includes('"workflow_dispatch"'), "OIDC bridge must authenticate only supported source-push and manual-worker events");
 
