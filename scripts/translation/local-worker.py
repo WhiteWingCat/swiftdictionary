@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """U3.11 offline translation worker. No inference API is called."""
 from __future__ import annotations
-import argparse, copy, json, os, re, sys, urllib.parse, urllib.request, urllib.error, uuid
+import argparse, copy, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error, uuid
+from datetime import datetime
 from typing import Any
 
 TRANSLATOR = "facebook/m2m100_418M"
@@ -316,44 +317,78 @@ def run_queue(limit,bridge,model_factory=None):
         for job in jobs:
             job_id=job.get("id")
             attempts=max(1,int(job.get("attempts") or 1))
+            started=time.perf_counter()
+            metrics={"queue_wait_ms":None,"translation_generation_ms":None,
+                "structural_qa_ms":None,"similarity_screen_ms":None,
+                "semantic_review_ms":None,"publication_ms":None}
             try:
+                created=job.get("created_at")
+                locked=job.get("locked_at")
+                if isinstance(created,str) and isinstance(locked,str):
+                    try:
+                        metrics["queue_wait_ms"]=round((datetime.fromisoformat(locked.replace("Z","+00:00"))-
+                            datetime.fromisoformat(created.replace("Z","+00:00"))).total_seconds()*1000,3)
+                    except ValueError:
+                        pass
                 kind=job.get("content_type")
                 source=job.get("source_language")
                 target=job.get("target_language")
                 payload=job.get("source_payload")
                 if not isinstance(payload,dict):
                     raise ValueError("Claimed source payload is not an object.")
+                stage=time.perf_counter()
                 translated,source_fields,target_fields=translate_payload(
                     payload,kind,source,target,translator
                 )
+                metrics["translation_generation_ms"]=round((time.perf_counter()-stage)*1000,3)
+                stage=time.perf_counter()
                 errors=structural_errors(payload,translated,source,target,kind)
+                metrics["structural_qa_ms"]=round((time.perf_counter()-stage)*1000,3)
                 if errors:
                     raise ValueError("Structural QA: "+"; ".join(errors[:6]))
+                stage=time.perf_counter()
                 similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+                metrics["similarity_screen_ms"]=round((time.perf_counter()-stage)*1000,3)
                 if similarity<MIN_SIMILARITY:
                     raise ValueError(f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}.")
+                stage=time.perf_counter()
                 reviewer.review(payload,translated,source,target,kind)
+                metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
+                stage=time.perf_counter()
                 result=bridge.call({
                     "action":"publish","worker_id":worker_id,
                     "job_id":job_id,"translated_payload":translated
                 })
+                metrics["publication_ms"]=round((time.perf_counter()-stage)*1000,3)
+                metrics["total_job_processing_ms"]=round((time.perf_counter()-started)*1000,3)
+                metrics["similarity"]=round(similarity,4)
                 if result.get("published") is True:
                     totals["published"]+=1
-                    print(json.dumps({"job":job_id,"status":"published","similarity":round(similarity,4)}))
+                    print(json.dumps({"job":job_id,"source_id":job.get("source_id"),
+                        "target_language":job.get("target_language"),"status":"published",**metrics}))
                 else:
                     totals["superseded"]+=1
-                    print(json.dumps({"job":job_id,"status":"superseded","similarity":round(similarity,4)}))
+                    print(json.dumps({"job":job_id,"source_id":job.get("source_id"),
+                        "target_language":job.get("target_language"),"status":"superseded",**metrics}))
             except Exception as error:
                 totals["failed"]+=1
+                metrics["total_job_processing_ms"]=round((time.perf_counter()-started)*1000,3)
+                metrics["failed_stage"]=next((key for key in (
+                    "translation_generation_ms","structural_qa_ms","similarity_screen_ms","semantic_review_ms"
+                ) if metrics[key] is None), "publication")
                 retry_seconds=min(86400,30*(2**min(attempts,10)))
                 try:
+                    stage=time.perf_counter()
                     bridge.call({
                         "action":"fail","worker_id":worker_id,"job_id":job_id,
                         "error":str(error)[:500],"retry_seconds":retry_seconds
                     })
+                    metrics["failure_recording_ms"]=round((time.perf_counter()-stage)*1000,3)
                 except Exception as bridge_error:
                     print(f"Could not record failed job {job_id}: {bridge_error}",file=sys.stderr)
-                print(json.dumps({"job":job_id,"status":"failed","reason":str(error)[:500]}),file=sys.stderr)
+                print(json.dumps({"job":job_id,"source_id":job.get("source_id"),
+                    "target_language":job.get("target_language"),"status":"failed",
+                    "reason":str(error)[:500],**metrics}),file=sys.stderr)
     print(json.dumps({"summary":totals,"disabled":disabled}))
     return totals
 
