@@ -72,7 +72,7 @@ end; $function$;
 revoke all on function private.withdraw_deleted_quiz_translation_source() from public,anon,authenticated;
 drop trigger if exists u311_withdraw_deleted_quiz_translation_source on private.quiz_question_bank;
 create trigger u311_withdraw_deleted_quiz_translation_source
-after delete on private.quiz_question_bank for each row
+before delete on private.quiz_question_bank for each row
 execute function private.withdraw_deleted_quiz_translation_source();
 
 create or replace function private.withdraw_deleted_educationtile_translation_source()
@@ -86,7 +86,7 @@ end; $function$;
 revoke all on function private.withdraw_deleted_educationtile_translation_source() from public,anon,authenticated;
 drop trigger if exists u311_withdraw_deleted_educationtile_translation_source on private.educationtile_question_bank;
 create trigger u311_withdraw_deleted_educationtile_translation_source
-after delete on private.educationtile_question_bank for each row
+before delete on private.educationtile_question_bank for each row
 execute function private.withdraw_deleted_educationtile_translation_source();
 
 -- Status-based withdrawal also removes already-published overlays/catalogue rows.
