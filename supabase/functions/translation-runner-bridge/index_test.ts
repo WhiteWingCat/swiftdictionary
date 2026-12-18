@@ -187,20 +187,31 @@ Deno.test("source enqueue rejects oversized batches and unsupported content type
   assertEquals(supabase.calls.length, 0);
 });
 
-Deno.test("course rollout and scan completion use guarded RPCs", async () => {
-  const supabase = mockSupabase(true);
+Deno.test("course rollout, database inventory and scan completion use guarded RPCs", async () => {
+  const configDb = mockSupabase(true);
   const configured = await handleRequest(
     await makeRequest({ action: "configure_rollout", target_language: "ko", mode: "course_first", source_languages: ["en", "zh", "ms"] }),
-    dependencies(supabase, { sourceEnqueueEnabled: true }),
+    dependencies(configDb, { sourceEnqueueEnabled: true }),
   );
   assertEquals(configured.status, 200);
-  assertEquals(supabase.calls[0].name, "u311_configure_translation_rollout");
+  assertEquals(configDb.calls[0].name, "u311_configure_translation_rollout");
+
+  const inventoryDb = mockSupabase(2);
+  const inventory = await handleRequest(
+    await makeRequest({ action: "enqueue_course_database_sources", target_language: "ko", source_language: "en" }),
+    dependencies(inventoryDb, { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(inventory.status, 200);
+  assertEquals((await inventory.json()).source_records, 2);
+  assertEquals(inventoryDb.calls[0].name, "u311_enqueue_course_database_sources");
+
+  const scanDb = mockSupabase(true);
   const completed = await handleRequest(
     await makeRequest({ action: "complete_course_scan", target_language: "ko", source_language: "en", expected_source_count: 10 }),
-    dependencies(supabase, { sourceEnqueueEnabled: true }),
+    dependencies(scanDb, { sourceEnqueueEnabled: true }),
   );
   assertEquals(completed.status, 200);
-  assertEquals(supabase.calls[1].name, "u311_complete_translation_course_scan");
+  assertEquals(scanDb.calls[0].name, "u311_complete_translation_course_scan");
 });
 
 Deno.test("disabled worker never claims jobs; enabled worker enforces batch limits", async () => {
