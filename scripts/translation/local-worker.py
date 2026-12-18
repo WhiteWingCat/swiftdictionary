@@ -749,7 +749,14 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
         if not isinstance(source_headword,str) or not isinstance(target_headword,str):
             raise error
         stage=time.perf_counter()
-        backtranslation=translator.translate([target_headword],target_language,source_language)[0]
+        target_pos=target.get("part_of_speech","")
+        target_definition=target.get("definition","")
+        if hasattr(translator,"translate_headword"):
+            backtranslation=translator.translate_headword(
+                target_headword,target_pos,target_definition,target_language,source_language
+            )
+        else:
+            backtranslation=translator.translate([target_headword],target_language,source_language)[0]
         elapsed=(time.perf_counter()-stage)*1000
         if _normalize_headword(backtranslation)!=_normalize_headword(source_headword):
             raise error
