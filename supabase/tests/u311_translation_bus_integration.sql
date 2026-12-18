@@ -323,4 +323,57 @@ begin
  end if;
 end;
 $test$;
+
+-- Static-source deletion must remove its course registry, supersede pending work,
+-- and prevent stale published catalogue records from surviving withdrawal.
+do $withdrawal_test$
+declare v_count integer; v_id bigint;
+begin
+ select public.u311_enqueue_translation_jobs(
+  'dictionary_entry','ci-static-removed','1','en',
+  '{"headword":"obsolete","definition":"A source that was removed."}'::jsonb,
+  'dictionary-v1','ci-withdrawal'
+ ) into v_count;
+ if v_count<>1 then raise exception 'Expected static withdrawal fixture job'; end if;
+ if not exists(select 1 from private.translation_course_sources
+  where target_language='ko' and source_language='en' and content_type='dictionary_entry' and source_id='ci-static-removed') then
+  raise exception 'Static source fixture was not registered';
+ end if;
+ select public.u311_withdraw_translation_sources(
+  '[{"content_type":"dictionary_entry","source_id":"ci-static-removed","source_language":"en"}]'::jsonb
+ ) into v_count;
+ if exists(select 1 from private.translation_course_sources where source_id='ci-static-removed') then
+  raise exception 'Withdrawn static source remained in course registry';
+ end if;
+ if exists(select 1 from private.translation_jobs where source_id='ci-static-removed' and status<>'superseded') then
+  raise exception 'Withdrawn static source retained an active job';
+ end if;
+
+ -- Hard deletion of approved database-backed sources invokes the same cleanup.
+ insert into private.quiz_question_bank(
+  question_id,revision,status,prompt_learning,explanation_learning,options,
+  question_type,difficulty,topic_id,source_lesson_id,learning_language_code
+ ) values('ci-quiz-hard-delete',1,'approved','Delete this question?','Deletion test.',
+  '[]'::jsonb,'multiple_choice','easy','ci-topic',null,'en');
+ delete from private.quiz_question_bank where question_id='ci-quiz-hard-delete';
+ if exists(select 1 from private.translation_course_sources where source_id='ci-quiz-hard-delete')
+  or exists(select 1 from private.translation_jobs where source_id='ci-quiz-hard-delete' and status<>'superseded')
+  or exists(select 1 from private.translation_catalogue where source_id='ci-quiz-hard-delete') then
+  raise exception 'Hard-deleted Quiz source left translation records behind';
+ end if;
+
+ insert into private.educationtile_question_bank(
+  question_id,revision,status,review_status,prompt_learning,hint_learning,
+  explanation_learning,options,question_type,difficulty,topic_id,learning_language_code
+ ) values('ci-tile-hard-delete',1,'approved','approved','Delete this tile?','Deletion test.',
+  'A test.','[]'::jsonb,'word','easy','ci-topic','en');
+ delete from private.educationtile_question_bank where question_id='ci-tile-hard-delete';
+ if exists(select 1 from private.translation_course_sources where source_id='ci-tile-hard-delete')
+  or exists(select 1 from private.translation_jobs where source_id='ci-tile-hard-delete' and status<>'superseded')
+  or exists(select 1 from private.translation_catalogue where source_id='ci-tile-hard-delete') then
+  raise exception 'Hard-deleted EducationTile source left translation records behind';
+ end if;
+end;
+$withdrawal_test$;
+
 rollback;
