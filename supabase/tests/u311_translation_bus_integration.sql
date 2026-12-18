@@ -28,6 +28,12 @@ begin
   raise exception 'Unexpected target language enabled in fixture';
  end if;
 
+ -- A future app language is registered automatically but remains disabled.
+ insert into public.languages(code) values('vi');
+ if not exists(select 1 from private.translation_language_config where language_code='vi' and enabled=false) then
+  raise exception 'New language must receive a disabled translation configuration';
+ end if;
+
  select public.u311_enqueue_translation_jobs(
   'dictionary_entry','ci-dictionary-1','1','en',
   '{"headword":"hello","part_of_speech":"noun","definition":"A greeting.","examples":["Hello!"],"senses":[{"id":"1","part":"noun","definition":"A greeting.","examples":["Hello!"]}]}'::jsonb,
