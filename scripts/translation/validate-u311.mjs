@@ -13,6 +13,8 @@ const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mj
 const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
 const html = fs.readFileSync("index.html","utf8");
 const test = fs.readFileSync("supabase/tests/u311_translation_bus.sql","utf8");
+const integrationTest = fs.readFileSync("supabase/tests/u311_translation_bus_integration.sql","utf8");
+const bootstrap = fs.readFileSync("supabase/tests/u311_translation_bus_bootstrap.sql","utf8");
 
 const openBodies = (migration.match(/as \$function\$/g) || []).length;
 const closeBodies = (migration.match(/\$function\$;/g) || []).length;
@@ -65,6 +67,9 @@ assert.ok(clientTest.includes("existing translations must not be overwritten") &
 assert.ok(test.includes("plan(21)"), "database contract tests must cover all assertions");
 assert.ok(test.includes("anonymous users can read published public translations"), "public reader access must be tested");
 assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
+assert.ok(integrationTest.includes("Approved Quiz insert did not enqueue") && integrationTest.includes("Withdrawn EducationTile source"), "disposable PostgreSQL test must cover source triggers and withdrawals");
+assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "disposable PostgreSQL test must cover budget and publication");
+assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "database fixture must provide required disposable dependencies");
 assert.ok(docs.includes("silent developer update"), "update must remain silent");
 assert.ok(docs.includes("Dictionary source export"), "Dictionary exporter progress must remain documented");
 assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load the catalogue client");
