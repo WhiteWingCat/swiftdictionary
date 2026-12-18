@@ -283,3 +283,12 @@ The owner explicitly approved the remaining Staging gates, conditioned on there 
 - The remote schema/bridge gates are complete. A real GitHub-issued OIDC status request against Staging is verified; actual queue claim/publish remains untested.
 - Do not turn on the worker/source-enqueue settings yet. First inspect the diagnostic benchmark translations and address the Chinese/Malay Dictionary quality failures; then run the approved, bounded one-versus-ten Staging queue test using synthetic IDs, a capped daily budget (maximum 50), no live content scan, no recurring schedule, and no hosted inference API. After the test, reset all worker settings to false/zero and remove all synthetic queue/catalogue/source-registry rows.
 - Production remained untouched throughout. No PR, merge, main update, UI change, What’s New entry, schedule or public release occurred. U3.11 remains silent and isolated on `u3.11-multilingual-translation-bus`.
+
+
+### Final Staging control verification
+
+- Ran `supabase/tests/u311_translation_worker_settings.sql` directly against Staging inside a transaction; it passed without exceptions and rolled back all temporary settings. A subsequent read confirmed the persisted values remain `local_worker_enabled=false`, `source_enqueue_enabled=false`, `daily_budget=0`.
+- Re-read the Staging migration ledger: exactly six U3.11 migrations are present, including one canonical worker-settings entry; no duplicate remains.
+- Re-read the deployed function inventory: `translation-runner-bridge` is ACTIVE version 4; the legacy `translation-worker` remains version 11 and was not modified.
+- Re-read the queue and attempt ledger: zero jobs and zero attempts today. No synthetic jobs have been seeded yet.
+- Exact-head disposable infrastructure validation run [50272764564](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50272764564) passed 80/80 steps. Exact-head local worker OIDC/status workflow [50272764645](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50272764645) passed and skipped model installation/queue work as required by the disabled settings.
