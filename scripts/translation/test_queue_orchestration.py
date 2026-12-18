@@ -21,15 +21,16 @@ def sample_job(job_id, headword="door"):
     }
 
 class FakeBridge:
-    def __init__(self, jobs, published=None):
-        self.jobs = jobs
+    def __init__(self, jobs=None, published=None, claim_batches=None):
+        self.claim_batches = list(claim_batches) if claim_batches is not None else [list(jobs or [])]
         self.published = published or {}
         self.calls = []
     def call(self, payload):
         self.calls.append(payload)
         action = payload["action"]
         if action == "claim":
-            return {"ok": True, "jobs": self.jobs}
+            jobs = self.claim_batches.pop(0) if self.claim_batches else []
+            return {"ok": True, "jobs": jobs}
         if action == "publish":
             return {"ok": True, "published": self.published.get(payload["job_id"], True)}
         if action == "fail":
@@ -69,6 +70,20 @@ class TranslationQueueOrchestration(unittest.TestCase):
         actions = [call["action"] for call in bridge.calls]
         self.assertEqual(actions.count("publish"), 2)
         self.assertNotIn("fail", actions)
+
+    def test_worker_claims_multiple_bounded_batches_until_run_limit(self):
+        jobs = [sample_job(i) for i in range(10, 16)]
+        bridge = FakeBridge(claim_batches=[
+            jobs[:4],
+            jobs[4:5],
+            jobs[5:6],
+            jobs[6:],
+        ])
+        result = worker.run_queue(6, bridge, fake_models)
+        self.assertEqual(result, {"claimed": 6, "published": 6, "superseded": 0, "failed": 0})
+        claim_sizes = [call["batch_size"] for call in bridge.calls if call["action"] == "claim"]
+        self.assertEqual(claim_sizes, [4, 2, 1])
+        self.assertEqual(len([call for call in bridge.calls if call["action"] == "publish"]), 6)
 
     def test_semantic_rejection_fails_job_without_publication(self):
         bridge = FakeBridge([sample_job(3, "reject")])
