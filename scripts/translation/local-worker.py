@@ -707,6 +707,35 @@ def run_queue(limit,bridge,model_factory=None):
                         print(f"Could not release job {job.get('id')} after model initialization failure: {bridge_error}",file=sys.stderr)
                 raise
         translator,gate,reviewer=models
+        pretranslated={}
+        grouped={}
+        for candidate in jobs:
+            candidate_payload=candidate.get("source_payload")
+            if not isinstance(candidate_payload,dict):
+                continue
+            group_key=(candidate.get("content_type"),candidate.get("source_language"),candidate.get("target_language"))
+            grouped.setdefault(group_key,[]).append(candidate)
+        for (group_kind,group_source,group_target),group_jobs in grouped.items():
+            if len(group_jobs)<2:
+                continue
+            try:
+                batch_started=time.perf_counter()
+                batch_results=translate_payload_batch(
+                    [item["source_payload"] for item in group_jobs],
+                    group_kind,group_source,group_target,translator
+                )
+                batch_elapsed=(time.perf_counter()-batch_started)*1000
+                per_job_elapsed=round(batch_elapsed/len(group_jobs),3)
+                for item,result in zip(group_jobs,batch_results):
+                    pretranslated[item.get("id")]=(result,per_job_elapsed,len(group_jobs))
+            except Exception as batch_error:
+                # A failed grouped attempt never publishes partial results. Each
+                # record is retried through the single-record path below so one
+                # problematic payload cannot block its entire claim batch.
+                print(json.dumps({"event":"translation_batch_fallback",
+                    "content_type":group_kind,"source_language":group_source,
+                    "target_language":group_target,"batch_size":len(group_jobs),
+                    "reason":str(batch_error)[:300]}),file=sys.stderr)
         for job in jobs:
             job_id=job.get("id")
             attempts=max(1,int(job.get("attempts") or 1))
@@ -732,10 +761,16 @@ def run_queue(limit,bridge,model_factory=None):
                     raise ValueError("Claimed source payload is not an object.")
                 current_stage="translation_generation"
                 stage=time.perf_counter()
-                translated,source_fields,target_fields=translate_payload(
-                    payload,kind,source,target,translator
-                )
-                metrics["translation_generation_ms"]=round((time.perf_counter()-stage)*1000,3)
+                if job_id in pretranslated:
+                    (translated,source_fields,target_fields),batch_ms,batch_size_used=pretranslated[job_id]
+                    metrics["translation_generation_ms"]=batch_ms
+                    metrics["translation_batch_size"]=batch_size_used
+                else:
+                    translated,source_fields,target_fields=translate_payload(
+                        payload,kind,source,target,translator
+                    )
+                    metrics["translation_generation_ms"]=round((time.perf_counter()-stage)*1000,3)
+                    metrics["translation_batch_size"]=1
                 current_stage="structural_qa"
                 stage=time.perf_counter()
                 errors=structural_errors(payload,translated,source,target,kind)
