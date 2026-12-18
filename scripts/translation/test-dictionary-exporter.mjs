@@ -34,6 +34,8 @@ try{
  const ids=path.join(temp,"empty.ids"),out=path.join(temp,"empty.jsonl");
  fs.writeFileSync(ids,"");
  const empty=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","en","--ids-file",ids,"--out",out],{encoding:"utf8"});
- assert.notEqual(empty.status,0,"full-catalogue export must stay disabled");
+ assert.notEqual(empty.status,0,"unfiltered export must stay disabled");
+ const unguarded=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","en","--all-ids","--out",out],{encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"0"}});
+ assert.notEqual(unguarded.status,0,"all-entry export must require the internal diff guard");
  process.stdout.write("U3.11 Dictionary exporter fixtures passed for en/zh/ms; unfiltered export is blocked.\n");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
