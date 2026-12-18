@@ -78,7 +78,7 @@ Deno.serve(async(req:Request)=>{
  const dailyBudget=Math.max(0,Math.min(10000,Number(Deno.env.get("TRANSLATION_MAX_JOBS_PER_DAY")||0)));
  if(!url||!service||!key||!base||!model) return reply(503,{error:"Worker configuration incomplete"});
  if(dailyBudget===0) return reply(503,{error:"A positive daily job budget is required."});
- if(req.headers.get("Authorization")!=="Bearer "+service) return reply(403,{error:"Service authorization required"});
+ if(req.headers.get("apikey")!==service) return reply(403,{error:"Service API key required"});
  const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
  const workerId=crypto.randomUUID();
  const batch=Math.min(2,Math.max(1,Number(Deno.env.get("TRANSLATION_WORKER_BATCH_SIZE")||1)));
