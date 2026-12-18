@@ -1,0 +1,140 @@
+import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
+import { createClient } from "npm:@supabase/supabase-js@2.49.1";
+
+const REPOSITORY = "WhiteWingCat/swiftdictionary";
+const REF = "refs/heads/u3.11-multilingual-translation-bus";
+const WORKFLOW_REF = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@${REF}`;
+const ACTOR = "WhiteWingCat";
+const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
+const ISSUER = "https://token.actions.githubusercontent.com";
+const SUBJECT = `repo:${REPOSITORY}:ref:${REF}`;
+const QA_VERSION = "u3.11-local-structural-qwen-labse-1";
+const PROVIDER_PROFILE =
+  "translator=facebook/m2m100_418M@55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636" +
+  "|semantic_reviewer=Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306" +
+  "|similarity=sentence-transformers/LaBSE@836121a0533e5664b21c7aacc5d22951f2b8b25b" +
+  "|runtime=github-actions-cpu";
+
+const jwks = createRemoteJWKSet(
+  new URL("https://token.actions.githubusercontent.com/.well-known/jwks"),
+);
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isUuid(value: unknown): value is string {
+  return typeof value === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+}
+
+async function authenticate(request: Request): Promise<void> {
+  const authorization = request.headers.get("authorization") ?? "";
+  if (!authorization.startsWith("Bearer ")) throw new Error("Missing GitHub OIDC bearer token.");
+  const token = authorization.slice("Bearer ".length).trim();
+  const { payload } = await jwtVerify(token, jwks, { issuer: ISSUER, audience: AUDIENCE });
+  if (
+    payload.sub !== SUBJECT ||
+    payload.repository !== REPOSITORY ||
+    payload.ref !== REF ||
+    payload.workflow_ref !== WORKFLOW_REF ||
+    payload.actor !== ACTOR ||
+    payload.event_name !== "workflow_dispatch"
+  ) {
+    throw new Error("GitHub workflow identity is not authorized for this translation worker.");
+  }
+}
+
+Deno.serve(async (request) => {
+  if (request.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405);
+
+  try {
+    await authenticate(request);
+  } catch (error) {
+    return json({ ok: false, error: error instanceof Error ? error.message : "Unauthorized." }, 401);
+  }
+
+  const enabled = Deno.env.get("TRANSLATION_LOCAL_WORKER_ENABLED") === "true";
+  const dailyBudget = Number.parseInt(Deno.env.get("TRANSLATION_MAX_JOBS_PER_DAY") ?? "0", 10);
+  if (!enabled || !Number.isInteger(dailyBudget) || dailyBudget <= 0) {
+    return json({ ok: true, disabled: true, jobs: [] });
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceRoleKey) {
+    return json({ ok: false, error: "Translation bridge service configuration is incomplete." }, 503);
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "Request body must be valid JSON." }, 400);
+  }
+  if (!isRecord(body) || typeof body.action !== "string") {
+    return json({ ok: false, error: "Invalid translation bridge action." }, 400);
+  }
+
+  const supabase = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+
+  if (body.action === "claim") {
+    if (!isUuid(body.worker_id)) return json({ ok: false, error: "Invalid worker identity." }, 400);
+    const batchSize = Number(body.batch_size);
+    if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 4) {
+      return json({ ok: false, error: "Batch size must be between 1 and 4." }, 400);
+    }
+    const { data, error } = await supabase.rpc("u311_claim_translation_jobs", {
+      p_worker_id: body.worker_id,
+      p_batch_size: batchSize,
+      p_daily_budget: Math.min(dailyBudget, 10000),
+    });
+    if (error) return json({ ok: false, error: "Unable to claim translation jobs." }, 502);
+    return json({ ok: true, jobs: Array.isArray(data) ? data : [] });
+  }
+
+  if (body.action === "publish") {
+    if (!isUuid(body.worker_id) || !/^[1-9][0-9]{0,17}$/.test(String(body.job_id))) {
+      return json({ ok: false, error: "Invalid publication identity." }, 400);
+    }
+    if (!isRecord(body.translated_payload) && !Array.isArray(body.translated_payload)) {
+      return json({ ok: false, error: "Translated payload must be an object or array." }, 400);
+    }
+    const { data, error } = await supabase.rpc("u311_publish_translation_job", {
+      p_job_id: String(body.job_id),
+      p_worker_id: body.worker_id,
+      p_translated_payload: body.translated_payload,
+      p_qa_version: QA_VERSION,
+      p_provider_profile: PROVIDER_PROFILE,
+    });
+    if (error) return json({ ok: false, error: "Translation publication was rejected." }, 502);
+    return json({ ok: true, published: data === true });
+  }
+
+  if (body.action === "fail") {
+    if (!isUuid(body.worker_id) || !/^[1-9][0-9]{0,17}$/.test(String(body.job_id))) {
+      return json({ ok: false, error: "Invalid failed-job identity." }, 400);
+    }
+    const retrySeconds = Math.max(15, Math.min(86400, Number(body.retry_seconds) || 60));
+    const message = typeof body.error === "string" ? body.error.slice(0, 1000) : "Local translation failed.";
+    const { data, error } = await supabase.rpc("u311_fail_translation_job", {
+      p_job_id: String(body.job_id),
+      p_worker_id: body.worker_id,
+      p_error: message,
+      p_retry_seconds: retrySeconds,
+    });
+    if (error) return json({ ok: false, error: "Unable to record translation failure." }, 502);
+    return json({ ok: true, status: data });
+  }
+
+  return json({ ok: false, error: "Unsupported translation bridge action." }, 400);
+});

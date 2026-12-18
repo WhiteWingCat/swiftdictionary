@@ -13,6 +13,7 @@ on:
       - 'flashcards.js'
       - 'lessons.js'
       - 'supabase/functions/translation-worker/**'
+      - 'supabase/functions/translation-runner-bridge/**'
       - 'scripts/translation/**'
       - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
   push:
@@ -113,6 +114,7 @@ jobs:
       - run: node scripts/translation/test-catalogue-client.mjs
       - run: deno check supabase/functions/translation-worker/qa.ts
       - run: deno check supabase/functions/translation-worker/index.ts
+      - run: deno check supabase/functions/translation-runner-bridge/index.ts
       - run: deno test supabase/functions/translation-worker/qa_test.ts
       - run: node scripts/translation/validate-u311.mjs
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_bootstrap.sql
