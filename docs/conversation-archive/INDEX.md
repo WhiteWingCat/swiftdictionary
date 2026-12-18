@@ -1,3 +1,7 @@
+## 2026-12-18
+
+- [U3.11 silent Multilingual Translation Automation progress](2026-12-18-u3-11-multilingual-translation-bus-progress.md) — records the owner-approved silent/developer-only scope, automatic publication intent, isolated feature branch, private queue/worker, Dictionary and permanent Lesson exporters/runtime reads, passing disposable PostgreSQL CI, disabled worker/zero budget and explicit remote/activation gates.
+
 ## 2026-12-14
 
 - [U3.10 U3.5 migration filename collision correction and canonical mapping (2026-12-16)](2026-12-14-u3-10-scope-expansion-japanese-translation.md#fifty-seventh-implementation-checkpoint--u35-migration-filename-collision-corrected-2026-12-16) — records the exact three-file local timestamp mapping, byte-preserving Quiz migration rename, full 164-file uniqueness scan, passed exact-head regression, matching read-only Production/Staging effects and still-pending ledger-only repair approval.
