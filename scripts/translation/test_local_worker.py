@@ -6,6 +6,35 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_generated_dictionary_translation_runs_every_quality_gate(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["建物の出入り口を開閉する部分です。" for _ in texts]
+            def translate_headword(self,headword,part_of_speech,definition,source,target):
+                return "ドア"
+        class FakeGate:
+            def __init__(self): self.calls=[]
+            def score(self,source,target):
+                self.calls.append((source,target))
+                return 0.97
+        class FakeReviewer:
+            def __init__(self): self.calls=[]
+            def review(self,source,target,source_language,target_language,content_type,debug=False,headword_backtranslation=None):
+                self.calls.append((source_language,target_language,content_type,target))
+                return True
+        source={"headword":"door","part_of_speech":"noun","definition":"A movable part of a building that opens and closes."}
+        gate=FakeGate()
+        reviewer=FakeReviewer()
+        result=worker.validate_generated_dictionary_translation(
+            source,"en","ja",FakeTranslator(),gate,reviewer
+        )
+        self.assertEqual(result["translated_payload"]["headword"],"ドア")
+        self.assertEqual(result["translated_payload"]["part_of_speech"],"名詞")
+        self.assertEqual(result["similarity"],0.97)
+        self.assertEqual(len(gate.calls),1)
+        self.assertEqual(len(reviewer.calls),1)
+        self.assertEqual(reviewer.calls[0][1:3],("ja","dictionary_entry"))
+
     def test_dictionary_translates_headword_and_senses(self):
         source = {"headword":"run","part_of_speech":"verb","definition":"Move quickly.","examples":["I run."],"senses":[{"id":"1","part":"verb","definition":"Move quickly.","examples":["I run."]}]}
         paths = worker.paths_for(source, "dictionary_entry")
