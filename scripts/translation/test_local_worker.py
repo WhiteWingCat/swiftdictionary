@@ -17,6 +17,39 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.structural_errors(source, translated, "en", "ms", "dictionary_entry"), [])
 
 
+
+    def test_hymt3_translator_uses_full_target_language_and_chat_template(self):
+        class FakeModel:
+            def __init__(self):
+                self.calls = []
+            def create_chat_completion(self, **kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":"  translated text  "}}]}
+        translator = object.__new__(worker.Translator)
+        translator.model = FakeModel()
+        result = translator.translate(["A door opens."],"en","ja")
+        self.assertEqual(result,["translated text"])
+        call = translator.model.calls[0]
+        self.assertIn("Japanese",call["messages"][0]["content"])
+        self.assertIn("A door opens.",call["messages"][0]["content"])
+        self.assertEqual(call["temperature"],0.0)
+        self.assertEqual(call["seed"],42)
+
+    def test_hymt3_translator_rejects_empty_model_output(self):
+        class FakeModel:
+            def create_chat_completion(self, **kwargs):
+                return {"choices":[{"message":{"content":"  "}}]}
+        translator = object.__new__(worker.Translator)
+        translator.model = FakeModel()
+        with self.assertRaisesRegex(ValueError,"empty translation"):
+            translator.translate(["A door opens."],"en","ja")
+
+    def test_hymt3_model_is_pinned_and_checksum_verified(self):
+        self.assertEqual(worker.TRANSLATOR,"tencent/Hy-MT3-1.8B-GGUF")
+        self.assertEqual(worker.TRANSLATOR_REV,"0296962")
+        self.assertEqual(worker.TRANSLATOR_FILE,"Hy-MT3-1.8B-Q4_K_M.gguf")
+        self.assertEqual(len(worker.TRANSLATOR_SHA256),64)
+
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
             def __init__(self):
