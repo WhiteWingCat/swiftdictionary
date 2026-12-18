@@ -67,13 +67,17 @@ def main():
       statuses.append({"status":"failed","stage":"similarity","source_id":source["headword"],"score":score,**field_debug}); continue
      semantic_start=time.perf_counter()
      try:
-      reviewer.review(source,payload,"en",target,"dictionary_entry")
+      headword_check=worker.review_with_headword_backtranslation(
+       source,payload,"en",target,"dictionary_entry",translator,reviewer
+      )
      except Exception as error:
       semantic_ms+=(time.perf_counter()-semantic_start)*1000
       statuses.append({"status":"failed","stage":"semantic_review","source_id":source["headword"],"score":score,"reason":str(error)[:240],**field_debug})
      else:
       semantic_ms+=(time.perf_counter()-semantic_start)*1000
-      statuses.append({"status":"qa_passed","source_id":source["headword"],"score":score,**field_debug})
+      statuses.append({"status":"qa_passed","source_id":source["headword"],"score":score,
+       "headword_backtranslation_used":headword_check["used"],
+       "headword_backtranslation_ms":headword_check["backtranslation_ms"],**field_debug})
     publish_start=time.perf_counter()
     published=[p for p,status in zip(payloads,statuses) if status["status"]=="qa_passed"]
     in_memory_catalogue=[]
