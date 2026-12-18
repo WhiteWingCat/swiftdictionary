@@ -6,7 +6,7 @@ const headers = { "Content-Type":"application/json", "Access-Control-Allow-Origi
 const reply = (status:number, body:unknown) => new Response(JSON.stringify(body), {status,headers});
 const isObject = (x:unknown):x is Record<string,unknown> => !!x && typeof x==="object" && !Array.isArray(x);
 
-function structuralErrors(source:unknown, translated:unknown):string[] {
+function structuralErrors(source:unknown, translated:unknown, targetLanguage:string):string[] {
  const errors:string[]=[];
  const walk=(a:unknown,b:unknown,path:string):void=>{
   if(typeof a==="string"){
@@ -26,7 +26,23 @@ function structuralErrors(source:unknown, translated:unknown):string[] {
    });return;}
   if(a!==null && typeof a!=="undefined" && typeof b!==typeof a) errors.push(path+" must preserve value type");
  };
- walk(source,translated,"payload");return errors;
+ walk(source,translated,"payload");
+ const naturalStrings:string[]=[];
+ const collect=(value:unknown,key="")=>{
+  if(typeof value==="string"){
+   const immutable=key==="id"||key==="code"||key==="question_type"||key==="difficulty"
+    ||key==="correct_option_id"||key==="expected_boolean"||key==="accepted_answers"
+    ||key.endsWith("_id")||key.endsWith("_code")||key.endsWith("_revision");
+   if(!immutable) naturalStrings.push(value);
+  } else if(Array.isArray(value)) value.forEach(item=>collect(item,key));
+  else if(isObject(value)) Object.entries(value).forEach(([k,v])=>collect(v,k));
+ };
+ collect(translated);
+ const sample=naturalStrings.join(" ");
+ const scriptPattern=targetLanguage==="ja" ? /[\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Han}]/u
+  : targetLanguage==="zh" ? /[\\p{Script=Han}]/u : /[A-Za-z]/;
+ if(!scriptPattern.test(sample)) errors.push("Translated natural-language fields do not contain expected target-language script.");
+ return errors;
 }
 
 async function translate(job:Job,key:string,base:string,model:string) {
@@ -39,7 +55,7 @@ async function translate(job:Job,key:string,base:string,model:string) {
  ].join("\n");
  const response=await fetch(base.replace(/\/$/,"")+"/chat/completions",{
   method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
-  body:JSON.stringify({model,temperature:0.1,response_format:{type:"json_object"},messages:[
+  body:JSON.stringify({model,temperature:0.1,max_tokens:4096,response_format:{type:"json_object"},messages:[
    {role:"system",content:system},{role:"user",content:"Translate this JSON:\n"+JSON.stringify(job.source_payload)}
   ]}),signal:AbortSignal.timeout(45000)
  });
@@ -47,7 +63,7 @@ async function translate(job:Job,key:string,base:string,model:string) {
  const body=await response.json(),content=body?.choices?.[0]?.message?.content;
  if(typeof content!=="string") throw new Error("Provider returned no content");
  let parsed:unknown;try{parsed=JSON.parse(content);}catch{throw new Error("Provider returned invalid JSON");}
- const errors=structuralErrors(job.source_payload,parsed);
+ const errors=structuralErrors(job.source_payload,parsed,job.target_language);
  if(errors.length) throw new Error("Structural QA: "+errors.slice(0,6).join("; "));
  return parsed;
 }
