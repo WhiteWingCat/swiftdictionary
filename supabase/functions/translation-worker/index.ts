@@ -1,0 +1,79 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+type Job = { id:number; content_type:string; source_id:string; source_revision:string; source_language:string; target_language:string; source_payload:Record<string,unknown>; attempts:number };
+const headers = { "Content-Type":"application/json", "Access-Control-Allow-Origin":"null", "Access-Control-Allow-Headers":"authorization, apikey, content-type", "Access-Control-Allow-Methods":"POST, OPTIONS" };
+const reply = (status:number, body:unknown) => new Response(JSON.stringify(body), {status,headers});
+const isObject = (x:unknown):x is Record<string,unknown> => !!x && typeof x==="object" && !Array.isArray(x);
+
+function structuralErrors(source:unknown, translated:unknown):string[] {
+ const errors:string[]=[];
+ const walk=(a:unknown,b:unknown,path:string):void=>{
+  if(typeof a==="string"){if(typeof b!=="string" || !b.trim()) errors.push(path+" must be a non-empty string");return;}
+  if(Array.isArray(a)){if(!Array.isArray(b)||a.length!==b.length){errors.push(path+" must preserve array length");return;}a.forEach((v,i)=>walk(v,b[i],path+"["+i+"]"));return;}
+  if(isObject(a)){if(!isObject(b)){errors.push(path+" must remain an object");return;}
+   const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();
+   if(ak.join("|")!==bk.join("|")) errors.push(path+" must preserve exact keys");
+   ak.forEach(k=>walk(a[k],b[k],path+"."+k));return;}
+  if(a!==null && typeof a!=="undefined" && typeof b!==typeof a) errors.push(path+" must preserve value type");
+ };
+ walk(source,translated,"payload");return errors;
+}
+
+async function translate(job:Job,key:string,base:string,model:string) {
+ const system=[
+  "You are a professional multilingual educational-content translator.",
+  "Translate natural-language string values from "+job.source_language+" to "+job.target_language+".",
+  "Return only valid JSON. Preserve every key, identifier, code, array length/order, number, boolean and null exactly.",
+  "Translate natural-language values only. Never change answer semantics, correct option IDs, codes, question types or difficulty metadata.",
+  "Preserve sense distinctions, register, examples and punctuation. Never invent, omit or summarize content."
+ ].join("\n");
+ const response=await fetch(base.replace(/\/$/,"")+"/chat/completions",{
+  method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
+  body:JSON.stringify({model,temperature:0.1,response_format:{type:"json_object"},messages:[
+   {role:"system",content:system},{role:"user",content:"Translate this JSON:\n"+JSON.stringify(job.source_payload)}
+  ]}),signal:AbortSignal.timeout(45000)
+ });
+ if(!response.ok) throw new Error("Provider HTTP "+response.status);
+ const body=await response.json(),content=body?.choices?.[0]?.message?.content;
+ if(typeof content!=="string") throw new Error("Provider returned no content");
+ let parsed:unknown;try{parsed=JSON.parse(content);}catch{throw new Error("Provider returned invalid JSON");}
+ const errors=structuralErrors(job.source_payload,parsed);
+ if(errors.length) throw new Error("Structural QA: "+errors.slice(0,6).join("; "));
+ return parsed;
+}
+
+Deno.serve(async(req:Request)=>{
+ if(req.method==="OPTIONS") return new Response("ok",{headers});
+ if(req.method!=="POST") return reply(405,{error:"Method not allowed"});
+ if(Deno.env.get("TRANSLATION_WORKER_ENABLED")!=="true") return reply(503,{error:"Worker disabled"});
+ const url=Deno.env.get("SUPABASE_URL"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ const key=Deno.env.get("TRANSLATION_PROVIDER_API_KEY"),base=Deno.env.get("TRANSLATION_PROVIDER_BASE_URL");
+ const model=Deno.env.get("TRANSLATION_PROVIDER_MODEL");
+ if(!url||!service||!key||!base||!model) return reply(503,{error:"Worker configuration incomplete"});
+ const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+ const workerId=crypto.randomUUID();
+ const batch=Math.min(2,Math.max(1,Number(Deno.env.get("TRANSLATION_WORKER_BATCH_SIZE")||1)));
+ const {data:jobs,error}=await db.schema("private").rpc("claim_translation_jobs",{p_worker_id:workerId,p_batch_size:batch});
+ if(error) return reply(500,{error:"Could not claim jobs"});
+ const results=[];
+ for(const job of (jobs||[]) as Job[]){
+  try{
+   const translated=await translate(job,key,base,model);
+   const {data:ok,error:publishError}=await db.schema("private").rpc("publish_translation_job",{
+    p_job_id:job.id,p_worker_id:workerId,p_translated_payload:translated,
+    p_qa_version:"u3.11-structural-1",p_provider_profile:"default"
+   });
+   if(publishError) throw new Error("Publish failed");
+   results.push({id:job.id,status:ok?"published":"superseded"});
+  }catch(e){
+   const message=e instanceof Error?e.message:"Unknown failure";
+   await db.schema("private").rpc("fail_translation_job",{
+    p_job_id:job.id,p_worker_id:workerId,p_error:message,
+    p_retry_seconds:Math.min(86400,30*(2**Math.min(job.attempts,10)))
+   });
+   results.push({id:job.id,status:"failed_or_retried"});
+  }
+ }
+ return reply(200,{claimed:(jobs||[]).length,results});
+});
