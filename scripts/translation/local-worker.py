@@ -507,41 +507,80 @@ class LocalSemanticReviewer:
                 print(json.dumps({"fluency_reviewer_retry_raw":retry_raw[:300]},ensure_ascii=False),file=sys.stderr)
             return parse_semantic_verdict(retry_raw)
 
-def translate_payload(payload,kind,source,target,translator):
+def translate_payload_batch(payloads,kind,source,target,translator):
     import copy
-    if len(json.dumps(payload,ensure_ascii=False).encode())>MAX_BYTES: raise ValueError("Source payload exceeds 64 KB")
-    result=copy.deepcopy(payload)
-    paths=paths_for(payload,kind)
-    pos_paths=dictionary_pos_paths(paths,kind)
-    model_paths=[path for path in paths if path not in pos_paths]
-    headword_path=("headword",) if kind=="dictionary_entry" and ("headword",) in model_paths else None
-    text_paths=[path for path in model_paths if path!=headword_path]
-    model_values=[get_path(payload,p) for p in text_paths]
-    pos_metadata=[]
-    descriptor_values=[]
-    for path in pos_paths:
-        base,descriptor,delimiter=split_pos_field(get_path(payload,path),source)
-        mapped_base=map_pos_base(base,source,target)
-        descriptor_index=None
-        preserve_descriptor=(source=="zh" and base=="读音")
-        if descriptor and not preserve_descriptor:
-            descriptor_index=len(descriptor_values)
-            descriptor_values.append(descriptor)
-        pos_metadata.append((path,mapped_base,descriptor_index,delimiter,descriptor if preserve_descriptor else None))
-    all_values=model_values+descriptor_values
-    translated=translator.translate(all_values,source,target) if all_values else []
-    if len(translated)!=len(all_values): raise ValueError("Model returned wrong field count")
-    for path,value in zip(text_paths,translated[:len(text_paths)]):
-        set_path(result,path,value)
-    descriptor_translations=translated[len(text_paths):]
-    for path,mapped_base,descriptor_index,delimiter,preserved_descriptor in pos_metadata:
-        value=mapped_base
-        if preserved_descriptor is not None:
-            value+=delimiter+preserved_descriptor
-        elif descriptor_index is not None:
-            value+=delimiter+descriptor_translations[descriptor_index]
-        set_path(result,path,value)
-    if headword_path:
+    if not isinstance(payloads,list) or not payloads:
+        raise ValueError("Translation batch must contain at least one payload")
+    results=[]
+    states=[]
+    flat_values=[]
+    for payload in payloads:
+        if not isinstance(payload,dict):
+            raise ValueError("Source payload must be an object")
+        if len(json.dumps(payload,ensure_ascii=False).encode())>MAX_BYTES:
+            raise ValueError("Source payload exceeds 64 KB")
+        result=copy.deepcopy(payload)
+        paths=paths_for(payload,kind)
+        pos_paths=dictionary_pos_paths(paths,kind)
+        model_paths=[path for path in paths if path not in pos_paths]
+        headword_path=("headword",) if kind=="dictionary_entry" and ("headword",) in model_paths else None
+        text_paths=[path for path in model_paths if path!=headword_path]
+        text_start=len(flat_values)
+        flat_values.extend(get_path(payload,path) for path in text_paths)
+        descriptor_values=[]
+        pos_metadata=[]
+        for path in pos_paths:
+            base,descriptor,delimiter=split_pos_field(get_path(payload,path),source)
+            mapped_base=map_pos_base(base,source,target)
+            descriptor_index=None
+            preserve_descriptor=(source=="zh" and base=="读音")
+            if descriptor and not preserve_descriptor:
+                descriptor_index=len(descriptor_values)
+                descriptor_values.append(descriptor)
+            pos_metadata.append((path,mapped_base,descriptor_index,delimiter,
+                                 descriptor if preserve_descriptor else None))
+        descriptor_start=len(flat_values)
+        flat_values.extend(descriptor_values)
+        states.append({
+            "payload":payload,"result":result,"paths":paths,
+            "text_paths":text_paths,"text_start":text_start,
+            "text_count":len(text_paths),"descriptor_start":descriptor_start,
+            "descriptor_count":len(descriptor_values),"pos_metadata":pos_metadata,
+            "headword_path":headword_path
+        })
+        results.append(result)
+
+    # One model invocation group spans fields from multiple records in the
+    # same claimed queue batch. Translator.translate applies bounded chunks and
+    # strict per-chunk fallback, preserving a deterministic field-to-record map.
+    translated_values=translator.translate(flat_values,source,target) if flat_values else []
+    if len(translated_values)!=len(flat_values):
+        raise ValueError("Model returned wrong batched field count")
+
+    for state in states:
+        payload=state["payload"]
+        result=state["result"]
+        start=state["text_start"]
+        for index,path in enumerate(state["text_paths"]):
+            set_path(result,path,translated_values[start+index])
+        descriptor_start=state["descriptor_start"]
+        descriptor_values=translated_values[descriptor_start:
+            descriptor_start+state["descriptor_count"]]
+        for path,mapped_base,descriptor_index,delimiter,preserved in state["pos_metadata"]:
+            value=mapped_base
+            if preserved is not None:
+                value+=delimiter+preserved
+            elif descriptor_index is not None:
+                value+=delimiter+descriptor_values[descriptor_index]
+            set_path(result,path,value)
+
+    # Dictionary headwords remain individually contextualized with their own
+    # POS and definition; they are not mixed into the generic field batch.
+    for state in states:
+        path=state["headword_path"]
+        if not path:
+            continue
+        payload=state["payload"]
         pos_value=payload.get("part_of_speech","")
         if not pos_value and payload.get("senses"):
             pos_value=payload["senses"][0].get("part","")
@@ -549,15 +588,23 @@ def translate_payload(payload,kind,source,target,translator):
         if not definition and payload.get("senses"):
             definition=payload["senses"][0].get("definition","")
         if hasattr(translator,"translate_headword"):
-            translated_headword=translator.translate_headword(
-                get_path(payload,headword_path),pos_value,definition,source,target
+            value=translator.translate_headword(
+                get_path(payload,path),pos_value,definition,source,target
             )
         else:
-            translated_headword=translator.translate([get_path(payload,headword_path)],source,target)[0]
-        set_path(result,headword_path,translated_headword)
-    source_fields=[get_path(payload,p) for p in paths]
-    target_fields=[get_path(result,p) for p in paths]
-    return result,source_fields,target_fields
+            value=translator.translate([get_path(payload,path)],source,target)[0]
+        set_path(state["result"],path,value)
+
+    output=[]
+    for state in states:
+        source_fields=[get_path(state["payload"],path) for path in state["paths"]]
+        target_fields=[get_path(state["result"],path) for path in state["paths"]]
+        output.append((state["result"],source_fields,target_fields))
+    return output
+
+
+def translate_payload(payload,kind,source,target,translator):
+    return translate_payload_batch([payload],kind,source,target,translator)[0]
 
 def _normalize_headword(value):
     value=unicodedata.normalize("NFKC",str(value or "")).casefold().strip()
