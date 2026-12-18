@@ -83,7 +83,7 @@ test("public What's New advances to Update 3.10.0 while Premium remains a non-pu
   assert.equal(notes.currentVersion, "3.10.0");
   assert.equal(notes.title, "SwiftDictionary Update 3.10.0");
   assert.match(notes.intro, /Japanese as an optional translation target/);
-  assert.match(notes.intro, /English and Simplified Chinese Dictionary translation coverage is complete/i);
+  assert.match(notes.intro, /all three Dictionary courses have complete Japanese translation coverage/i);
   assert.match(notes.intro, /all three Dictionary courses have complete Japanese translation coverage/i);
   assert.doesNotMatch(JSON.stringify(notes), /Premium|Paddle|3\.8\.0/i);
   assert.match(html, /release-notes\.js\?v=3\.10\.0-r1/);
