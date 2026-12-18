@@ -154,7 +154,7 @@ class LocalSemanticReviewer:
         )
         self.tokenizer=AutoTokenizer.from_pretrained(path,local_files_only=True)
         self.model=AutoModelForCausalLM.from_pretrained(
-            path,local_files_only=True,use_safetensors=True,low_cpu_mem_usage=True
+            path,local_files_only=True,use_safetensors=True
         ).to("cpu").eval()
         import torch
         self.torch=torch
