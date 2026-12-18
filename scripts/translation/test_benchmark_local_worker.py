@@ -42,6 +42,7 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn('"comparison_complete"',benchmark_source)
   self.assertIn('"complete":False',benchmark_source)
   self.assertIn('"dual_review_ms"',benchmark_source)
+  self.assertIn('"expected_comparisons":2 if args.target_language!="all" else 6',benchmark_source)
   self.assertIn("self.review_fluency(source,target,target_language,content_type,debug=debug)",worker_source)
  def test_target_and_batch_matrix_is_explicit(self):
   source=SCRIPT.read_text(encoding="utf-8")
