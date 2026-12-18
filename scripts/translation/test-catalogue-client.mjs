@@ -29,4 +29,22 @@ assert.equal(calls,4,"invalidated batches must be fetched again");
 await assert.rejects(()=>api.fetch("dictionary_entry","ja","ja",["x"]),/Distinct supported/);
 api.configure({async rpc(){return {data:[{content_type:"quiz_question",source_id:"bad",source_language:"en",target_language:"ja",automated_qa_status:"passed",translated_payload:{}}],error:null};}});
 await assert.rejects(()=>api.fetch("dictionary_entry","en","ja",["bad"]),/scope validation/);
+const sourceEntry={word:"newword",part:"noun",definition:"A newly added word.",examples:["A new example."],senses:[{part:"noun",definition:"A new sense.",examples:["A sense example."]}]};
+api.configure({async rpc(name,args){
+ return {data:[{content_type:"dictionary_entry",source_id:"en.dictionary.newword.noun",source_revision:"1",source_language:"en",target_language:"ja",automated_qa_status:"passed",translated_payload:{
+  headword:"新語",part_of_speech:"名詞",definition:"新しく追加された語。",examples:["新しい例文。"],
+  senses:[{id:"1",part:"名詞",definition:"新しい意味。",examples:["意味の例文。"]}]
+ }}],error:null};
+}});
+const applied=await api.applyDictionary([sourceEntry],"en","ja");
+assert.equal(applied.applied,1);
+assert.equal(sourceEntry.headwordJa,"新語");
+assert.equal(sourceEntry.definitionJa,"新しく追加された語。");
+assert.equal(sourceEntry.senses[0].definitionJa,"新しい意味。");
+const manual={word:"newword",part:"noun",definition:"A newly added word.",definitionJa:"既存の手動翻訳。",examples:["A new example."],headwordJa:"既存"};
+const preserved=await api.applyDictionary([manual],"en","ja");
+assert.equal(preserved.requested,0,"existing translations must not be overwritten");
+const staleEntry={word:"newword",part:"noun",definition:"A newer source revision.",schemaVersion:2};
+const stale=await api.applyDictionary([staleEntry],"en","ja");
+assert.equal(stale.stale,1,"stale catalogue revisions must not be applied");
 process.stdout.write("U3.11 catalogue client batching, cache, invalidation and scope tests passed.\n");
