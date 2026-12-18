@@ -6,6 +6,20 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_malay_generation_prompt_uses_malaysian_standard_style_guidance(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":"Pintu ialah bahagian pada bangunan yang boleh dibuka dan ditutup."}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        translator.translate(["A movable part of a building."],"en","ms")
+        prompt=translator.model.calls[0]["messages"][0]["content"]
+        self.assertIn("standard Malaysian grammar and vocabulary, not Indonesian",prompt)
+        self.assertIn("bahagian pada bilik atau bangunan",prompt)
+        self.assertIn("membolehkan orang masuk atau keluar",prompt)
+
     def test_headword_batch_uses_indexed_json_and_restores_order(self):
         class FakeModel:
             def __init__(self): self.calls=[]
