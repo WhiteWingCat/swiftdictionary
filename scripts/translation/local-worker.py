@@ -32,6 +32,8 @@ def immutable(content_type, path, key):
         if key == "category" and path != ("text","category"): return True
     if content_type == "flashcard_item":
         return key in {"word","pinyin","part","hskLevel","difficulty","availableModes","cardKind"}
+    if content_type in {"quiz_question","educationtile_question"} and key == "options":
+        return True
     return False
 
 def allowed(content_type, path, key):
@@ -129,7 +131,7 @@ class SimilarityGate:
     def __init__(self):
         from huggingface_hub import snapshot_download
         from sentence_transformers import SentenceTransformer
-        path=snapshot_download(repo_id=EMBEDDER,revision=EMBEDDER_REV)
+        path=snapshot_download(repo_id=EMBEDDER,revision=EMBEDDER_REV,allow_patterns=["config.json","config_sentence_transformers.json","modules.json","sentence_bert_config.json","tokenizer.json","tokenizer_config.json","special_tokens_map.json","vocab.txt","1_Pooling/config.json","2_Dense/config.json","2_Dense/model.safetensors","model.safetensors"])
         self.model=SentenceTransformer(path,device="cpu",local_files_only=True)
         self.model.max_seq_length=256
     def score(self,source,target):
