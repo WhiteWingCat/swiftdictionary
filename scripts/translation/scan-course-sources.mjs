@@ -40,15 +40,15 @@ try{
  if(rows.some(row=>row.source_language!==source))throw new Error("Full-course scan contains a source-language mismatch.");
  const summary={target,source,sourceRecords:rows.length,contentTypes:[...new Set(rows.map(row=>row.content_type))].sort()};
  if(dryRun){
-  process.stdout.write(JSON.stringify({dryRun:true,...summary})+"\n");
-  return;
+  process.stdout.write(JSON.stringify({dryRun:true,...summary})+"\\n");
+ }else{
+  const bridgeUrl=process.env.TRANSLATION_BRIDGE_URL;
+  if(!bridgeUrl)throw new Error("TRANSLATION_BRIDGE_URL is required.");
+  if(order)await configureRollout(target,order,bridgeUrl);
+  const queued=await enqueue(rows,bridgeUrl);
+  await completeCourseScan(target,source,rows.length,bridgeUrl);
+  process.stdout.write(JSON.stringify({...summary,...queued,scanComplete:true})+"\\n");
  }
- const bridgeUrl=process.env.TRANSLATION_BRIDGE_URL;
- if(!bridgeUrl)throw new Error("TRANSLATION_BRIDGE_URL is required.");
- if(order)await configureRollout(target,order,bridgeUrl);
- const queued=await enqueue(rows,bridgeUrl);
- await completeCourseScan(target,source,rows.length,bridgeUrl);
- process.stdout.write(JSON.stringify({...summary,...queued,scanComplete:true})+"\n");
 }finally{
  fs.rmSync(temp,{recursive:true,force:true});
 }
