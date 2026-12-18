@@ -7,8 +7,8 @@ The owner approved U3.11 as a silent developer-only update: it must not appear i
 ## Current implementation branch
 
 - Feature branch: `u3.11-multilingual-translation-bus`
-- Head: `84f28fef834766cd0707cfc1aaca3624993de95a`
-- Exact-head CI run: [50230765926](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50230765926) — passed.
+- Head: `59d628cfc4642cddc734e81172fd1acd28869e20`
+- Exact-head CI run: [50233049784](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50233049784) — passed.
 - No PR, merge to `main`, deployment or What’s New change has been made.
 
 ## Implemented on the feature branch
@@ -21,40 +21,39 @@ The owner approved U3.11 as a silent developer-only update: it must not appear i
 6. Dictionary exporters for English, Simplified Chinese and Malaysian Standard Malay follow the runtime asset allow-list, normalize language-owned source text, use stable runtime IDs, and require targeted IDs outside guarded Git-diff mode. Git-ref diff detectors emit only new/changed records and fail if an existing translatable record changes without a source-revision bump.
 7. Dictionary runtime client batches/caches catalogue reads, rejects stale source revisions, fills only missing fields, and preserves existing static/manual translations.
 8. Permanent Lesson exporters and Git-ref revision detectors cover English, Simplified Chinese and Malaysian Standard Malay. The Lessons loader and renderer can apply published translations while preserving target-language vocabulary, answer values, pinyin/pronunciation and existing static overlays.
-9. CI includes Node syntax/fixture tests, Deno type-checking, full source-export/diff checks for Dictionary, Lessons, Daily Learning and built-in Flashcards, catalogue client tests, and disposable PostgreSQL 16 migration/trigger/game-overlay publication integration tests.
+9. CI includes Node syntax/fixture tests, Deno type-checking, full source-export/diff checks for Dictionary, Lessons, Daily Learning and built-in Flashcards, catalogue client tests, and all three U3.11 migrations plus queue/source-trigger/game-overlay publication integration tests against disposable PostgreSQL 16.
 
 10. Daily Learning exporters and runtime application cover English, Chinese and Malay Topics, Applications, Discovery and Revision. English source arrays are exposed through the existing runtime module; source-revision checks reject stale catalogue rows. Answer choices/indexes, headwords and pronunciation remain unchanged.
 11. Built-in English phrase cards and Chinese Flashcards have source exporters, revision-guarded diff detection and runtime support-field application. Malay dictionary-derived Flashcards inherit the Dictionary translation reader. User-created Flashcards are excluded.
+12. Non-Japanese Quiz and EducationTile runtime catalogue reads now apply QA-passed prompt/support translations to the exact question revision pinned in each session. Quiz session snapshots expose the pinned question revision; EducationTile payloads expose the current question ID/revision. Existing manual/static translations take precedence, and the adapters do not mutate options, answer IDs/order, correct-answer identity, scoring, session state or game mechanics. Quiz translation selection also recognizes a target once a published row is available, and answer-review snapshots receive the same support translations.
 
 ## Verification
 
-The exact-head passing workflow [50230765926](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50230765926) validated:
+The exact-head passing workflow [50233049784](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50233049784) validated:
 - targeted Dictionary and permanent Lesson exports for English, Simplified Chinese and Malaysian Standard Malay;
 - Daily Learning source export fixtures for English, Chinese and Malay, plus Git-ref diff checks for all three;
 - built-in English phrase and Chinese Flashcards source export fixtures, plus revision-guarded Git-ref diff checks;
-- catalogue client batching, caching, invalidation, manual-overlay preservation, stale-revision rejection, Daily Learning translation application and Flashcards definition/example application;
+- catalogue client batching, caching, invalidation, manual-overlay preservation, stale-revision rejection, Daily Learning and Flashcards application, Quiz prompt/explanation application and EducationTile prompt/hint/explanation application;
 - Node syntax checks, worker Deno type-checking and static source contracts;
-- both U3.11 migrations applied to a disposable PostgreSQL 16 database;
-- queue idempotency, no self-translation, Quiz/EducationTile enqueue and withdrawal triggers, zero/default daily budget enforcement, bounded public reads, QA-passed publication, and Japanese game-overlay mirroring while leaving option translations null.
+- all three U3.11 migrations applied to a disposable PostgreSQL 16 database;
+- queue idempotency, no self-translation, Quiz/EducationTile enqueue and withdrawal triggers, zero/default daily budget enforcement, bounded public reads, QA-passed publication, Japanese game-overlay mirroring while leaving option translations null, and exact-revision identity fields in Quiz/EducationTile runtime payloads.
 
 The passing disposable database test is not evidence of a remote migration or linguistic quality.
 
 ## Explicitly not done
 
-- No Production or Staging schema/data changes; both U3.11 migrations have only been applied to disposable PostgreSQL 16 in CI.
+- No Production or Staging schema/data changes; all three U3.11 migrations have only been applied to disposable PostgreSQL 16 in CI.
 - No provider selected, API key configured, paid translation call made, Edge Function deployed, schedule/cron activated or language configuration enabled. Worker remains disabled and daily budget remains zero.
-- Non-Japanese Quiz/EducationTile runtime catalogue consumption remains outstanding; Japanese prompt/support text is connected to the existing U3.10 overlay readers.
 - Japanese-source support awaits U4.0 Japanese course content.
 - No human/native-speaker semantic review; deterministic QA is not a guarantee of linguistic correctness.
 - No PR, merge to main, deployment, user-facing notice, release note or What’s New entry.
 
 ## Next development work
 
-1. Connect non-Japanese Quiz/EducationTile catalogue records to the correct runtime readers where current language pairs require it, without changing option identity, scoring, sessions or gameplay.
-2. Prepare Japanese source-language support when U4.0 Japanese source content exists.
-3. Add language-specific semantic QA and audit any remaining content categories.
-4. Complete end-to-end verification, then separately request approval before any remote migration, provider/secret activation, scheduled processing, merge or Production release.
+1. Prepare Japanese source-language support when U4.0 Japanese source content exists.
+2. Add language-specific semantic QA and audit any remaining content categories.
+3. Complete broader end-to-end/runtime verification, then separately request approval before any remote migration, provider/secret activation, scheduled processing, merge or Production release.
 
 ## Guardrails
 
-Keep this feature silent. Do not expose translation controls or notices to learners. Keep the feature branch isolated from `main`. No remote or paid action is authorized by this progress checkpoint.
+Keep this feature silent. Do not expose translation controls or notices to learners. Keep the feature branch isolated from `main`. At this checkpoint it is 212 commits ahead and one commit behind `main`; the sole main-side commit is an archive-only documentation addition and was not imported into the feature branch. No remote or paid action is authorized by this progress checkpoint.
