@@ -95,14 +95,14 @@ begin
   if tg_op='INSERT' then
    perform private.enqueue_translation_jobs('quiz_question',new.question_id,new.revision::text,new.learning_language_code,
     jsonb_build_object('prompt',new.prompt_learning,'explanation',new.explanation_learning,
-     'options',new.options,'question_type',new.question_type,'difficulty',new.difficulty,
+     'question_type',new.question_type,'difficulty',new.difficulty,
      'topic_id',new.topic_id,'source_lesson_id',new.source_lesson_id),'quiz-v1','u3.11-quiz-1');
   elsif old.status is distinct from new.status or old.prompt_learning is distinct from new.prompt_learning
    or old.explanation_learning is distinct from new.explanation_learning or old.options is distinct from new.options
    or old.question_type is distinct from new.question_type or old.learning_language_code is distinct from new.learning_language_code then
    perform private.enqueue_translation_jobs('quiz_question',new.question_id,new.revision::text,new.learning_language_code,
     jsonb_build_object('prompt',new.prompt_learning,'explanation',new.explanation_learning,
-     'options',new.options,'question_type',new.question_type,'difficulty',new.difficulty,
+     'question_type',new.question_type,'difficulty',new.difficulty,
      'topic_id',new.topic_id,'source_lesson_id',new.source_lesson_id),'quiz-v1','u3.11-quiz-1');
   end if;
  end if;
@@ -123,7 +123,7 @@ begin
   if tg_op='INSERT' then
    perform private.enqueue_translation_jobs('educationtile_question',new.question_id,new.revision::text,new.learning_language_code,
     jsonb_build_object('prompt',new.prompt_learning,'hint',new.hint_learning,
-     'explanation',new.explanation_learning,'options',new.options,'question_type',new.question_type,
+     'explanation',new.explanation_learning,'question_type',new.question_type,
      'difficulty',new.difficulty,'topic_id',new.topic_id),'educationtile-v1','u3.11-educationtile-1');
   elsif old.status is distinct from new.status or old.review_status is distinct from new.review_status
    or old.prompt_learning is distinct from new.prompt_learning or old.hint_learning is distinct from new.hint_learning
@@ -131,7 +131,7 @@ begin
    or old.question_type is distinct from new.question_type or old.learning_language_code is distinct from new.learning_language_code then
    perform private.enqueue_translation_jobs('educationtile_question',new.question_id,new.revision::text,new.learning_language_code,
     jsonb_build_object('prompt',new.prompt_learning,'hint',new.hint_learning,
-     'explanation',new.explanation_learning,'options',new.options,'question_type',new.question_type,
+     'explanation',new.explanation_learning,'question_type',new.question_type,
      'difficulty',new.difficulty,'topic_id',new.topic_id),'educationtile-v1','u3.11-educationtile-1');
   end if;
  end if;
