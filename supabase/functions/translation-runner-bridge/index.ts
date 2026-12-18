@@ -227,4 +227,4 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
   return json({ ok: false, error: "Unsupported translation bridge action." }, 400);
 }
 
-if (import.meta.main) Deno.serve(handleRequest);
+if (import.meta.main) Deno.serve((request) => handleRequest(request));
