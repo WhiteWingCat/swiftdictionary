@@ -52,6 +52,19 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("noun / verb","en","zh"),"名词 / 动词")
         self.assertEqual(worker.map_pos_base("kata nama","ms","ja"),"名詞")
         self.assertEqual(worker.map_pos_base("noun plural","en","ms"),"kata nama jamak")
+        self.assertEqual(worker.map_pos_base("汉语词汇","zh","ja"),"中国語の語彙")
+        self.assertEqual(worker.map_pos_base("汉字","zh","ms"),"aksara Cina")
+        self.assertEqual(worker.map_pos_base("读音","zh","ja"),"発音")
+
+
+    def test_chinese_reading_pinyin_is_preserved_as_metadata(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["ちゅう" if text == "中" else "中央にあるもの。" for text in texts]
+        source = {"headword":"中","part_of_speech":"读音 zhōng","definition":"位于中央。"}
+        translated, _, _ = worker.translate_payload(source,"dictionary_entry","zh","ja",FakeTranslator())
+        self.assertEqual(translated["part_of_speech"],"発音 zhōng")
+        self.assertEqual(worker.structural_errors(source,translated,"zh","ja","dictionary_entry"),[])
 
     def test_structural_qa_rejects_transliterated_part_of_speech(self):
         source = {"headword":"door","part_of_speech":"noun","definition":"A panel that opens."}
