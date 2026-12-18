@@ -1,0 +1,49 @@
+name: U3.11 Local Translation Model Validation
+on:
+  workflow_dispatch:
+    inputs:
+      run_model_smoke_test:
+        description: Download the pinned open models and test all 12 language directions
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: u3-11-local-translation-model
+  cancel-in-progress: true
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile offline translation worker
+        run: python -m py_compile scripts/translation/local-worker.py
+      - name: Run translation safety contracts
+        run: python scripts/translation/test_local_worker.py
+  model-smoke-test:
+    if: inputs.run_model_smoke_test
+    needs: contract-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install CPU-only local inference dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1
+          python -m pip install transformers==4.44.2 sentencepiece==0.2.0 huggingface_hub==0.26.2 sentence-transformers==3.0.1 opencc-python-reimplemented==0.1.7
+      - name: Run pinned local model tests (no inference API)
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_ENABLE_HF_TRANSFER: '0'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: python scripts/translation/local-worker.py --smoke-test
