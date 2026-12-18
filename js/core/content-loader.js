@@ -426,6 +426,14 @@
       }
 
       const packageRecord = mergePackage(code, feature, translationCode);
+      if (feature === "lessons") {
+        try {
+          const lessonSources = (packageRecord.lessons?.permanent || []).map(record => record.legacySource || record);
+          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyLessons?.(lessonSources, code, translationCode);
+        } catch (translationError) {
+          console.warn("[SwiftDictionary] Published Lesson translations could not be refreshed; existing lesson overlays remain available.", translationError);
+        }
+      }
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
         detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
       }));
