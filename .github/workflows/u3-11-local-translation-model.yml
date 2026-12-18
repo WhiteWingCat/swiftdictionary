@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/translation/local-worker.py'
       - 'scripts/translation/test_local_worker.py'
+      - 'scripts/translation/test_queue_orchestration.py'
       - 'scripts/translation/requirements-local.txt'
       - '.github/workflows/u3-11-local-translation-model.yml'
   workflow_dispatch:
@@ -33,6 +34,8 @@ jobs:
         run: python -m py_compile scripts/translation/local-worker.py
       - name: Run translation safety contracts
         run: python scripts/translation/test_local_worker.py
+      - name: Run queue orchestration contracts
+        run: python scripts/translation/test_queue_orchestration.py
   model-smoke-test:
     if: github.event_name == 'push' || inputs.run_model_smoke_test
     needs: contract-tests
