@@ -84,7 +84,7 @@ for(const [topicId,item] of Object.entries(revision)){
  if(!textPayload)continue;
  const payload={id,category:"revision",topicId,difficulty:"revision",text:textPayload};
  records.push({contentType:"daily_learning_item",sourceId:"daily-learning.revision."+id,
-  sourceRevision:String(item.sourceMetadata?.revision??item.revision??content.contentVersion??1),
+  sourceRevision:String(item.sourceMetadata?.revision??item.revision??1),
   sourceLanguage:language,schemaVersion:"daily-learning-v1",promptVersion:"u3.11-daily-learning-1",payload});
 }
 const seen=new Set(),selected=[];
