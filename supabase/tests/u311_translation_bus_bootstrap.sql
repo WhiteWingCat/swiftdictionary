@@ -16,12 +16,12 @@ create schema if not exists private;
 create table private.quiz_question_bank(
  question_id text not null,revision integer not null,status text not null,
  prompt_learning text,explanation_learning text,options jsonb,question_type text,
- difficulty text,topic_id text,source_lesson_id text,learning_language_code text
+ difficulty text,topic_id text,source_lesson_id text,learning_language_code text,primary key(question_id,revision)
 );
 create table private.educationtile_question_bank(
  question_id text primary key,revision integer not null,status text not null,review_status text not null,
  prompt_learning text,hint_learning text,explanation_learning text,options jsonb,
- question_type text,difficulty text,topic_id text,learning_language_code text
+ question_type text,difficulty text,topic_id text,learning_language_code text,unique(question_id,revision)
 );
 create or replace function private.is_educationtile_source_eligible(p_status text,p_review_status text)
 returns boolean language sql immutable set search_path='' as $fn$
