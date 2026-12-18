@@ -1,6 +1,6 @@
 ## 2026-12-18
 
-- [U3.11 silent Multilingual Translation Automation — complete game runtime bridge checkpoint](2026-12-18-u3-11-multilingual-translation-bus-progress.md) — records exact-head CI #50233049784, Dictionary/Lessons/Daily Learning/Flashcards exporters and runtime reads, non-Japanese Quiz/EducationTile catalogue integration with exact session-pinned revisions, Japanese overlay publication, preserved answer mechanics, and the still-closed remote/provider/merge gates.
+- [U3.11 silent Multilingual Translation Automation — game runtime and independent semantic QA checkpoint](2026-12-18-u3-11-multilingual-translation-bus-progress.md) — records exact-head CI #50234752859, all six content-domain runtime integrations, exact session-pinned Quiz/EducationTile revisions, fail-closed two-model QA with five Deno tests, zero-budget/disabled worker, and the still-closed remote/provider/merge gates.
 
 ## 2026-12-14
 
