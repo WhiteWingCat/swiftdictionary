@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/u3-11-translation-infrastructure.yml'
       - 'supabase/migrations/*u311*'
+      - 'supabase/tests/u311_*.sql'
       - 'supabase/functions/translation-worker/**'
       - 'scripts/translation/**'
       - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
