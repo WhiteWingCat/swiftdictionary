@@ -33,7 +33,7 @@ create table if not exists private.translation_jobs (
  updated_at timestamptz not null default now(),
  completed_at timestamptz,
  check (source_language<>target_language),
- unique(content_type,source_id,source_revision,source_hash,target_language,schema_version,prompt_version)
+ unique(content_type,source_id,source_revision,source_language,source_hash,target_language,schema_version,prompt_version)
 );
 create index if not exists translation_jobs_claim_idx
  on private.translation_jobs(status,available_at,created_at) where status in ('queued','failed');
@@ -84,7 +84,7 @@ begin
      'topic_id',new.topic_id,'source_lesson_id',new.source_lesson_id),'quiz-v1','u3.11-quiz-1');
   elsif old.status is distinct from new.status or old.prompt_learning is distinct from new.prompt_learning
    or old.explanation_learning is distinct from new.explanation_learning or old.options is distinct from new.options
-   or old.question_type is distinct from new.question_type then
+   or old.question_type is distinct from new.question_type or old.learning_language_code is distinct from new.learning_language_code then
    perform private.enqueue_translation_jobs('quiz_question',new.question_id,new.revision::text,new.learning_language_code,
     jsonb_build_object('prompt',new.prompt_learning,'explanation',new.explanation_learning,
      'options',new.options,'question_type',new.question_type,'difficulty',new.difficulty,
@@ -105,7 +105,8 @@ begin
      'difficulty',new.difficulty,'topic_id',new.topic_id),'educationtile-v1','u3.11-educationtile-1');
   elsif old.status is distinct from new.status or old.review_status is distinct from new.review_status
    or old.prompt_learning is distinct from new.prompt_learning or old.hint_learning is distinct from new.hint_learning
-   or old.explanation_learning is distinct from new.explanation_learning or old.options is distinct from new.options then
+   or old.explanation_learning is distinct from new.explanation_learning or old.options is distinct from new.options
+   or old.question_type is distinct from new.question_type or old.learning_language_code is distinct from new.learning_language_code then
    perform private.enqueue_translation_jobs('educationtile_question',new.question_id,new.revision::text,new.learning_language_code,
     jsonb_build_object('prompt',new.prompt_learning,'hint',new.hint_learning,
      'explanation',new.explanation_learning,'options',new.options,'question_type',new.question_type,
@@ -117,12 +118,12 @@ end; $function$;
 
 drop trigger if exists u311_enqueue_quiz_translation_source on private.quiz_question_bank;
 create trigger u311_enqueue_quiz_translation_source
-after insert or update of status,prompt_learning,explanation_learning,options,question_type
+after insert or update of status,prompt_learning,explanation_learning,options,question_type,learning_language_code
 on private.quiz_question_bank for each row execute function private.enqueue_quiz_translation_source();
 
 drop trigger if exists u311_enqueue_educationtile_translation_source on private.educationtile_question_bank;
 create trigger u311_enqueue_educationtile_translation_source
-after insert or update of status,review_status,prompt_learning,hint_learning,explanation_learning,options
+after insert or update of status,review_status,prompt_learning,hint_learning,explanation_learning,options,question_type,learning_language_code
 on private.educationtile_question_bank for each row execute function private.enqueue_educationtile_translation_source();
 
 create or replace function private.claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
