@@ -1,24 +1,12 @@
 {
   "currentVersion": "3.10.0",
   "title": "SwiftDictionary Update 3.10.0",
-  "releasedAt": null,
-  "intro": "Update 3.10.0 adds Japanese as an optional translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses. Japanese remains unavailable as a standalone learning course, and all three Dictionary courses have complete Japanese translation coverage.",
+  "releasedAt": "2026-12-18",
+  "intro": "Japanese translation will come soon in U4.0.",
   "sections": {
-    "added": [
-      "Added Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses.",
-      "Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.",
-      "Added Japanese Dictionary translation overlays for existing entries.",
-      "Completed Japanese translation coverage for all 2,414 English Dictionary entries (3,029/3,029 senses) and added 1,009 Simplified Chinese entries (1,052 senses), completing Chinese at 1,710 fully translated entries; Malaysian Standard Malay now has 3,848 fully translated entries, completing all 3,848 entries and 3,870 senses."
-    ],
-    "changed": [
-      "Kept the selected learning course unchanged when switching the translation target to Japanese.",
-      "Preserved canonical Quiz question identity, source answer keys and the original answer language while displaying Japanese translations.",
-      "Kept Japanese inactive as a learning course; Japanese-source learning and reverse translation pairs are not part of this update."
-    ],
-    "fixed": [
-      "Improved translation-target loading and exact source-revision checks so Japanese overlays are used only with supported source content.",
-      "Made exact Dictionary translation coverage explicit: English 2,414/2,414 entries and 3,029/3,029 senses fully translated; Simplified Chinese 1,710/1,710 entries and 1,849/1,849 senses fully translated; Malaysian Standard Malay 3,848/3,848 entries fully translated (3,870/3,870 senses). Missing sense counts are 0 for English, Chinese and Malay."
-    ],
+    "added": [],
+    "changed": [],
+    "fixed": [],
     "removed": []
   }
 }
