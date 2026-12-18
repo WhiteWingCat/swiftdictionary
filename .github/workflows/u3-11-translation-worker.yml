@@ -17,15 +17,10 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Maximum jobs to claim (the Supabase daily budget remains the hard cap)
+        description: Maximum jobs to process in this run (claimed in batches of four; Supabase daily budget remains the hard cap)
         required: true
-        type: choice
-        options:
-          - '1'
-          - '2'
-          - '3'
-          - '4'
-        default: '2'
+        type: number
+        default: 100
 permissions:
   contents: read
   id-token: write
@@ -99,4 +94,4 @@ jobs:
           HF_HUB_ENABLE_HF_TRANSFER: '0'
           TOKENIZERS_PARALLELISM: 'false'
           TRANSLATION_BRIDGE_URL: https://pzymiesazmpyvnfvsbsc.supabase.co/functions/v1/translation-runner-bridge
-        run: python scripts/translation/local-worker.py --run-queue --limit "${{ inputs.limit || '2' }}"
+        run: python scripts/translation/local-worker.py --run-queue --limit "${{ inputs.limit || '100' }}"
