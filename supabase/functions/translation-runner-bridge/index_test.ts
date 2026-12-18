@@ -23,6 +23,8 @@ const testJwks = createLocalJWKSet({ keys: [publicJwk] });
 async function makeRequest(
   body: unknown,
   claims: Record<string, unknown> = {},
+  issuer = ISSUER,
+  audience = AUDIENCE,
 ): Promise<Request> {
   const token = await new SignJWT({
     repository: REPOSITORY,
@@ -33,8 +35,8 @@ async function makeRequest(
     ...claims,
   })
     .setProtectedHeader({ alg: "RS256", kid: "u311-test-key" })
-    .setIssuer(ISSUER)
-    .setAudience(AUDIENCE)
+    .setIssuer(issuer)
+    .setAudience(audience)
     .setSubject(`repo:${REPOSITORY}:ref:${REF}`)
     .setIssuedAt()
     .setExpirationTime("5m")
@@ -80,6 +82,31 @@ Deno.test("OIDC bridge accepts the exact authorized push identity", async () => 
   assertEquals(response.status, 200);
   assertEquals((await response.json()).ok, true);
   assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
+});
+
+Deno.test("OIDC bridge accepts the exact manual-dispatch event", async () => {
+  const supabase = mockSupabase([]);
+  const response = await handleRequest(
+    await makeRequest(
+      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { event_name: "workflow_dispatch" },
+    ),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(response.status, 200);
+});
+
+Deno.test("OIDC bridge rejects incorrect issuer and audience", async () => {
+  const invalid = [
+    await makeRequest({ action: "claim" }, {}, "https://evil.example", AUDIENCE),
+    await makeRequest({ action: "claim" }, {}, ISSUER, "wrong-audience"),
+  ];
+  for (const request of invalid) {
+    const supabase = mockSupabase([]);
+    const response = await handleRequest(request, dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }));
+    assertEquals(response.status, 401);
+    assertEquals(supabase.calls.length, 0);
+  }
 });
 
 Deno.test("OIDC bridge rejects wrong actor, ref, workflow and event", async () => {
