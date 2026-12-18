@@ -118,6 +118,15 @@ const quizOverlay=await api.applyQuizQuestions([quizQuestion],"en","ja");
 assert.equal(quizOverlay.applied,1);
 assert.equal(quizQuestion.prompt_translation,"選択してください。");
 assert.equal(quizQuestion.explanation_translation,"説明です。");
+assert.equal(quizOverlay.available,1,"Quiz reader must report published rows for the selected target");
+const protectedOptions=[{id:"option-a",learning_text:"source option",translation_text:"existing option text"}];
+const protectedQuiz={question_id:"quiz-source-1",question_revision:"3",prompt_translation:"Owner-approved prompt",explanation_translation:"Owner-approved explanation",options:protectedOptions};
+const protectedQuizResult=await api.applyQuizQuestions([protectedQuiz],"en","ms");
+assert.equal(protectedQuizResult.available,1);
+assert.equal(protectedQuiz.prompt_translation,"Owner-approved prompt","published translations must not overwrite existing manual prompt text");
+assert.equal(protectedQuiz.explanation_translation,"Owner-approved explanation","published translations must not overwrite existing manual explanation text");
+assert.equal(protectedQuiz.options,protectedOptions,"Quiz option identity and object references must remain untouched");
+
 const tileOverlay=await api.applyEducationTileQuestion(educationTileQuestion,"en","ms");
 assert.equal(tileOverlay.applied,1);
 assert.equal(educationTileQuestion.translation_prompt,"Pilih perkataan.");
