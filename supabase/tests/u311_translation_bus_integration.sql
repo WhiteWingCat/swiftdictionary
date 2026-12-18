@@ -180,27 +180,45 @@ begin
   '{"headword":"门","definition":"建筑物入口处可开关的部分。"}'::jsonb,'dictionary-v1','ci-course-test'
  ) into v_count;
  if v_count<>1 then raise exception 'Expected one Korean Chinese-course job, got %',v_count; end if;
- perform public.u311_complete_translation_course_scan('ko','en',1);
- perform public.u311_complete_translation_course_scan('ko','zh',1);
+
+ -- Existing approved database-backed Quiz and EducationTile sources are part of the initial course inventory too.
+ insert into private.quiz_question_bank(question_id,revision,status,prompt_learning,explanation_learning,options,question_type,difficulty,topic_id,source_lesson_id,learning_language_code)
+ values
+  ('ci-ko-en-quiz',1,'approved','Choose a greeting','A greeting is used when meeting someone.','[]'::jsonb,'multiple_choice','easy','greetings','lesson-en','en'),
+  ('ci-ko-zh-quiz',1,'approved','选择问候语','问候语用于与人见面时。','[]'::jsonb,'multiple_choice','easy','greetings','lesson-zh','zh');
+ insert into private.educationtile_question_bank(question_id,revision,status,review_status,prompt_learning,hint_learning,explanation_learning,options,question_type,difficulty,topic_id,learning_language_code)
+ values
+  ('ci-ko-en-tile',1,'approved','approved','Find the greeting','A phrase used when meeting someone.','This is a greeting.','[]'::jsonb,'word','easy','greetings','en'),
+  ('ci-ko-zh-tile',1,'approved','approved','找出问候语','与人见面时使用的短语。','这是问候语。','[]'::jsonb,'word','easy','greetings','zh');
+ select public.u311_enqueue_course_database_sources('ko','en') into v_count;
+ if v_count<>2 then raise exception 'Expected two database-backed English course sources, got %',v_count; end if;
+ select public.u311_enqueue_course_database_sources('ko','zh') into v_count;
+ if v_count<>2 then raise exception 'Expected two database-backed Chinese course sources, got %',v_count; end if;
+ perform public.u311_complete_translation_course_scan('ko','en',3);
+ perform public.u311_complete_translation_course_scan('ko','zh',3);
  select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
- if v_count<>1 then raise exception 'Course-first scheduler must claim only the first course'; end if;
- select id into v_job_id from private.translation_jobs where source_id='ci-ko-en-course' and status='processing';
- if v_job_id is null then raise exception 'English course was not prioritized'; end if;
- if exists(select 1 from private.translation_jobs where source_id='ci-ko-zh-course' and status='processing') then
+ if v_count<>3 then raise exception 'Course-first scheduler must claim all three English sources only'; end if;
+ if exists(select 1 from private.translation_jobs where source_language='zh' and target_language='ko' and status='processing') then
   raise exception 'Chinese course started before English course reached 100%%';
  end if;
- if not private.publish_translation_job(v_job_id,'ci-ko-worker',
-  '{"headword":"pintu","definition":"Panel masuk."}'::jsonb,'ci-course-qa','ci-local-model') then
-  raise exception 'English course translation did not publish';
- end if;
+ for v_job_id in select id from private.translation_jobs
+  where source_language='en' and target_language='ko' and status='processing' order by id
+ loop
+  if not private.publish_translation_job(v_job_id,'ci-ko-worker',
+   '{"translation":"passed"}'::jsonb,'ci-course-qa','ci-local-model') then
+   raise exception 'English course source % did not publish',v_job_id;
+  end if;
+ end loop;
  select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
- if v_count<>1 then raise exception 'Chinese course did not start after English course completion'; end if;
- select id into v_job_id from private.translation_jobs where source_id='ci-ko-zh-course' and status='processing';
- if v_job_id is null then raise exception 'Chinese course was not selected after English completion'; end if;
- if not private.publish_translation_job(v_job_id,'ci-ko-worker',
-  '{"headword":"门","definition":"A door."}'::jsonb,'ci-course-qa','ci-local-model') then
-  raise exception 'Chinese course translation did not publish';
- end if;
+ if v_count<>3 then raise exception 'Chinese course did not start after English course completion'; end if;
+ for v_job_id in select id from private.translation_jobs
+  where source_language='zh' and target_language='ko' and status='processing' order by id
+ loop
+  if not private.publish_translation_job(v_job_id,'ci-ko-worker',
+   '{"translation":"passed"}'::jsonb,'ci-course-qa','ci-local-model') then
+   raise exception 'Chinese course source % did not publish',v_job_id;
+  end if;
+ end loop;
  select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
  if v_count<>0 then raise exception 'Completed course-first rollout should have no pending work'; end if;
  if not exists(select 1 from private.translation_language_rollouts
