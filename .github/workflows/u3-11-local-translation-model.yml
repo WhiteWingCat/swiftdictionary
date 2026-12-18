@@ -58,6 +58,8 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/translation/requirements-local.txt
       - uses: actions/cache@v4
+        continue-on-error: true
+        timeout-minutes: 2
         with:
           path: ~/.cache/huggingface/hub
           key: u3-11-models-${{ hashFiles('scripts/translation/local-worker.py') }}
@@ -93,6 +95,8 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/translation/requirements-local.txt
       - uses: actions/cache@v4
+        continue-on-error: true
+        timeout-minutes: 2
         with:
           path: ~/.cache/huggingface/hub
           key: u3-11-models-${{ hashFiles('scripts/translation/local-worker.py') }}
