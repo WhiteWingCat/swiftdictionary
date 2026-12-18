@@ -94,4 +94,10 @@ jobs:
           HF_HUB_ENABLE_HF_TRANSFER: '0'
           TOKENIZERS_PARALLELISM: 'false'
           TRANSLATION_BRIDGE_URL: https://pzymiesazmpyvnfvsbsc.supabase.co/functions/v1/translation-runner-bridge
-        run: python scripts/translation/local-worker.py --run-queue --limit "${{ inputs.limit || '1000' }}"
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            LIMIT="${{ inputs.limit }}"
+          else
+            LIMIT=1000
+          fi
+          python scripts/translation/local-worker.py --run-queue --limit "$LIMIT"
