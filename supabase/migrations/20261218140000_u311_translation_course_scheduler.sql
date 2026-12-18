@@ -38,6 +38,20 @@ create table if not exists private.translation_course_sources (
 create index if not exists translation_course_sources_lookup_idx
  on private.translation_course_sources(target_language,source_language,content_type,source_id);
 
+-- A newly added app language receives a private, disabled translation config row.
+create or replace function private.register_translation_language()
+returns trigger language plpgsql security definer set search_path='' as $function$
+begin
+ insert into private.translation_language_config(language_code,enabled)
+ values(new.code,false) on conflict(language_code) do nothing;
+ return new;
+end; $function$;
+revoke all on function private.register_translation_language() from public,anon,authenticated;
+drop trigger if exists u311_register_translation_language on public.languages;
+create trigger u311_register_translation_language
+after insert on public.languages for each row
+execute function private.register_translation_language();
+
 alter table private.translation_language_rollouts enable row level security;
 alter table private.translation_course_scans enable row level security;
 alter table private.translation_course_sources enable row level security;
