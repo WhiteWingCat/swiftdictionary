@@ -6,13 +6,20 @@
  const cache=new Map(),inflight=new Map();
  const normalise=value=>String(value||"").trim().toLowerCase();
  const validCode=value=>/^[a-z]{2,3}$/.test(value);
+ const text=value=>typeof value==="string"&&value.trim()?value.trim():null;
+ const slug=value=>String(value||"").normalize("NFKC").toLowerCase().trim()
+  .replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,80)||"entry";
+ function sourceId(entry,language){
+  return text(entry.id)||normalise(language)+".dictionary."+slug(entry.word)+"."+slug(entry.part||"entry");
+ }
+ function sourceRevision(entry){
+  return String(entry.sourceMetadata?.revision??entry.revision??entry.schemaVersion??1);
+ }
  function configure(supabaseClient){
   if(!supabaseClient||typeof supabaseClient.rpc!=="function") throw new TypeError("A Supabase client with rpc() is required.");
   client=supabaseClient;
  }
- function keyFor(type,source,target,ids){
-  return [type,source,target,[...ids].sort().join(",")].join("|");
- }
+ function keyFor(type,source,target,ids){return [type,source,target,[...ids].sort().join(",")].join("|");}
  async function fetchBatch(contentType,sourceLanguage,targetLanguage,sourceIds){
   if(!client) throw new Error("Translation catalogue client has not been configured.");
   if(!/^[a-z][a-z0-9_]{1,63}$/.test(contentType)) throw new TypeError("Invalid translation content type.");
@@ -47,10 +54,66 @@
   }
   return result;
  }
- function invalidate(contentType,sourceLanguage,targetLanguage,sourceId){
-  const prefix=[contentType,normalise(sourceLanguage),normalise(targetLanguage)].join("|")+"|";
-  for(const key of cache.keys()) if(key.startsWith(prefix)&&(!sourceId||key.split("|").at(-1).split(",").includes(sourceId))) cache.delete(key);
+ function needsTranslation(entry,language){
+  const suffix={en:"En",zh:"Zh",ms:"Ms",ja:"Ja"}[language];
+  if(!suffix) return false;
+  const senses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+  if(!text(entry["definition"+suffix])) return true;
+  if((entry.examples||[]).length&&(!Array.isArray(entry["examples"+suffix])||entry["examples"+suffix].length<(entry.examples||[]).length)) return true;
+  return senses.some(s=>!text(s["definition"+suffix])||((s.examples||[]).length&&(!Array.isArray(s["examples"+suffix])||s["examples"+suffix].length<(s.examples||[]).length)));
  }
- const api=Object.freeze({configure,fetch:fetchBatch,invalidate,clear(){cache.clear();}});
+ function setMissing(object,key,value){
+  if(value===undefined||value===null||value===""||object[key]!==undefined&&object[key]!==null&&object[key]!=="") return false;
+  object[key]=Array.isArray(value)?[...value]:value;return true;
+ }
+ function applyPayload(entry,payload,target){
+  const suffix={en:"En",zh:"Zh",ms:"Ms",ja:"Ja"}[target];
+  const lang=target;
+  let changed=0;
+  changed+=Number(setMissing(entry,"headword"+suffix,payload.headword));
+  changed+=Number(setMissing(entry,"part"+suffix,payload.part_of_speech));
+  changed+=Number(setMissing(entry,"definition"+suffix,payload.definition));
+  changed+=Number(setMissing(entry,"examples"+suffix,payload.examples));
+  changed+=Number(setMissing(entry,"related"+suffix,payload.related));
+  const senses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+  for(let i=0;i<Math.min(senses.length,payload.senses?.length||0);i++){
+   const source=senses[i],translated=payload.senses[i];
+   changed+=Number(setMissing(source,"definition"+suffix,translated.definition));
+   changed+=Number(setMissing(source,"examples"+suffix,translated.examples));
+   if(target==="ja"){
+    source.translations={...(source.translations||{})};
+    if(!source.translations.ja&&translated.definition){source.translations.ja=translated.definition;changed++;}
+   }
+  }
+  if(target==="ja"&&payload.headword){
+   entry.headwordTranslations={...(entry.headwordTranslations||{})};
+   if(!entry.headwordTranslations.ja){entry.headwordTranslations.ja=payload.headword;changed++;}
+  }
+  entry.translationStatus={...(entry.translationStatus||{}),[lang]:entry.translationStatus?.[lang]||"automated_qa_passed"};
+  entry.translationProvenance=entry.translationProvenance||"U3.11 automated structural QA passed.";
+  return changed;
+ }
+ async function applyDictionary(entries,sourceLanguage,targetLanguage){
+  const source=normalise(sourceLanguage),target=normalise(targetLanguage);
+  if(source===target||!Array.isArray(entries)||!entries.length) return {requested:0,applied:0,stale:0};
+  if(!validCode(source)||!validCode(target)) throw new TypeError("Invalid Dictionary language pair.");
+  const candidates=entries.filter(entry=>entry&&typeof entry==="object"&&needsTranslation(entry,target));
+  if(!candidates.length) return {requested:0,applied:0,stale:0};
+  const ids=candidates.map(entry=>sourceId(entry,source));
+  const rows=await fetchBatch("dictionary_entry",source,target,ids);
+  let applied=0,stale=0;
+  for(const entry of candidates){
+   const row=rows.get(sourceId(entry,source));
+   if(!row) continue;
+   if(String(row.source_revision)!==sourceRevision(entry)){stale++;continue;}
+   applied+=Number(applyPayload(entry,row.translated_payload,target)>0);
+  }
+  return {requested:candidates.length,applied,stale};
+ }
+ function invalidate(contentType,sourceLanguage,targetLanguage,sourceIdValue){
+  const prefix=[contentType,normalise(sourceLanguage),normalise(targetLanguage)].join("|")+"|";
+  for(const key of cache.keys()) if(key.startsWith(prefix)&&(!sourceIdValue||key.split("|").at(-1).split(",").includes(sourceIdValue))) cache.delete(key);
+ }
+ const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,invalidate,clear(){cache.clear();}});
  window.SWIFT_TRANSLATION_CATALOGUE_CLIENT=api;
 })();
