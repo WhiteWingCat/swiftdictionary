@@ -100,7 +100,7 @@ assert.ok(workerQa.includes('contentType==="flashcard_item"') && worker.includes
 assert.ok(worker.includes("semanticReview(job,parsed,key,base,qaModel)") && worker.includes("TRANSLATION_SEMANTIC_QA_ENABLED") && worker.includes("TRANSLATION_SEMANTIC_QA_MODEL"), "Worker must require an explicitly enabled independent semantic QA model before publication");
 assert.ok(worker.includes("u3.11-structural-semantic-1") && workerQa.includes("export async function semanticReview") && workerQa.includes("approved!==true") && workerQa.includes('Object.keys(verdict).sort().join("|")!=="approved|issues"'), "Semantic QA must fail closed and version its publication verdict");
 assert.ok(workerQaTest.includes("approved:false") && workerQaTest.includes("malformed"), "Semantic QA tests must cover rejected and malformed reviewer verdicts");
-assert.ok(workerQa.includes("headword field is a translatable field") && workerQa.includes("For Quiz questions") && workerQa.includes("For EducationTile questions"), "Semantic QA must use content-type-specific translation rules");
+assert.ok(workerQa.includes("headword and part_of_speech fields are translatable") && workerQa.includes("For Quiz questions") && workerQa.includes("For EducationTile questions"), "Semantic QA must use content-type-specific translation rules");
 assert.ok(workflow.includes("deno test supabase/functions/translation-worker/qa_test.ts"), "Semantic QA unit tests must run in CI");
 
 assert.ok(client.includes("applyFlashcards") && contentLoader.includes("applyFlashcards"), "Published Flashcards translations must be applied before rendering");
