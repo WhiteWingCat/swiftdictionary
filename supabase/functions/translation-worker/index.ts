@@ -12,6 +12,7 @@ function structuralErrors(source:unknown,translated:unknown,sourceLanguage:strin
  const immutableKey=(key:string)=>key==="id"||key==="code"||key==="question_type"||key==="difficulty"
   ||key==="correct_option_id"||key==="expected_boolean"||key==="accepted_answers"
   ||(contentType==="daily_learning_item"&&["topicId","part","category",...lessonImmutable].includes(key))
+  ||(contentType==="flashcard_item"&&["word","pinyin","part","hskLevel","difficulty","availableModes","cardKind"].includes(key))
   ||key.endsWith("_id")||key.endsWith("_code")||key.endsWith("_revision")
   ||(contentType==="lesson"&&lessonImmutable.has(key));
  const placeholders=(value:string)=>value.match(/\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>/g)||[];
@@ -66,7 +67,7 @@ async function translate(job:Job,key:string,base:string,model:string) {
   "Return only valid JSON. Preserve every key, identifier, code, array length/order, number, boolean and null exactly.",
   "Translate natural-language values only. Never change answer semantics, correct option IDs, codes, question types or difficulty metadata.",
   "Preserve sense distinctions, register, examples and punctuation. Never invent, omit or summarize content.",
-  job.content_type==="lesson" ? "For lesson content, preserve target-language vocabulary, headwords, phrases, pinyin, pronunciation, answer values and learning targets exactly; translate titles, summaries, prompts, instructional prose, practice instructions, options, explanations and examples." : job.content_type==="daily_learning_item" ? "For Daily Learning content, preserve vocabulary headwords, parts of speech, phonetic forms, topic/category identifiers, difficulty and record identity exactly. Translate only the supplied supporting titles, explanations, examples and question prompts; do not add answer choices or alter assessment structure." : ""
+  job.content_type==="lesson" ? "For lesson content, preserve target-language vocabulary, headwords, phrases, pinyin, pronunciation, answer values and learning targets exactly; translate titles, summaries, prompts, instructional prose, practice instructions, options, explanations and examples." : job.content_type==="daily_learning_item" ? "For Daily Learning content, preserve vocabulary headwords, parts of speech, phonetic forms, topic/category identifiers, difficulty and record identity exactly. Translate only the supplied supporting titles, explanations, examples and question prompts; do not add answer choices or alter assessment structure." : job.content_type==="flashcard_item" ? "For Flashcards, preserve learning-language headwords and phrases, Pinyin, parts of speech, difficulty, available modes and card identity exactly. Translate only the supplied definitions and example sentences." : ""
  ].join("\n");
  const response=await fetch(base.replace(/\/$/,"")+"/chat/completions",{
   method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
