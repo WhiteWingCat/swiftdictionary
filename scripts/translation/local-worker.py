@@ -93,7 +93,7 @@ def map_pos_base(base, source_language, target_language):
     mapped=[]
     for part in parts:
         if part in {"/",","}:
-            mapped.append(" "+part+" ")
+            mapped.append(" / " if part == "/" else ", ")
         elif part.strip():
             canonical=canonical_pos(part,source_language)
             mapped.append(POS_MAP[target_language][canonical])
