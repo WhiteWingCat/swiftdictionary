@@ -126,10 +126,52 @@
   }
   return {requested:candidates.length,applied,stale};
  }
+ function mergeMissingDeep(target,source){
+  if(source===null||source===undefined)return target;
+  if(Array.isArray(source)){
+   if(!Array.isArray(target))return source.map(value=>mergeMissingDeep(undefined,value));
+   const result=[...target];
+   for(let i=0;i<source.length;i++)result[i]=mergeMissingDeep(result[i],source[i]);
+   return result;
+  }
+  if(source&&typeof source==="object"){
+   const result=target&&typeof target==="object"&&!Array.isArray(target)?{...target}:{};
+   for(const [key,value] of Object.entries(source))result[key]=mergeMissingDeep(result[key],value);
+   return result;
+  }
+  return target===undefined||target===null||target===""?source:target;
+ }
+ function staticLessonTranslations(source,target){
+  if(target==="zh"&&source==="en")return window.SWIFT_ENGLISH_LESSON_TRANSLATIONS||{};
+  if(target==="ms")return window.SWIFT_LESSON_TRANSLATIONS_MS?.[source]||{};
+  if(target==="ja")return window.SWIFT_LESSON_TRANSLATIONS_JA?.[source]||{};
+  return {};
+ }
+ async function applyLessons(records,sourceLanguage,targetLanguage){
+  const source=normalise(sourceLanguage),target=normalise(targetLanguage);
+  if(source===target||!Array.isArray(records)||!records.length)return {requested:0,applied:0,stale:0};
+  if(!validCode(source)||!validCode(target))throw new TypeError("Invalid Lessons language pair.");
+  const lessons=records.filter(record=>record&&typeof record==="object"&&text(record.id));
+  if(!lessons.length)return {requested:0,applied:0,stale:0};
+  const rows=await fetchBatch("lesson",source,target,lessons.map(record=>record.id));
+  const root=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR||(window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR={});
+  const sourceMap=root[source]||(root[source]={});
+  const targetMap=sourceMap[target]||(sourceMap[target]={});
+  const staticMap=staticLessonTranslations(source,target);
+  let applied=0,stale=0;
+  for(const record of lessons){
+   const row=rows.get(record.id);if(!row)continue;
+   if(String(row.source_revision)!==sourceRevision(record)){stale++;continue;}
+   const base=mergeMissingDeep({},staticMap[record.id]||{});
+   targetMap[record.id]=mergeMissingDeep(base,row.translated_payload);
+   applied++;
+  }
+  return {requested:lessons.length,applied,stale};
+ }
  function invalidate(contentType,sourceLanguage,targetLanguage,sourceIdValue){
   const prefix=[contentType,normalise(sourceLanguage),normalise(targetLanguage)].join("|")+"|";
   for(const key of cache.keys()) if(key.startsWith(prefix)&&(!sourceIdValue||key.split("|").at(-1).split(",").includes(sourceIdValue))) cache.delete(key);
  }
- const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,invalidate,clear(){cache.clear();}});
+ const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,applyLessons,invalidate,clear(){cache.clear();}});
  window.SWIFT_TRANSLATION_CATALOGUE_CLIENT=api;
 })();
