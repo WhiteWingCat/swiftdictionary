@@ -869,6 +869,7 @@ Lessons and Quiz use one text anchor and size. */
     }
   </script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.6.0-p2"></script>
+  <script src="js/core/translation-catalogue-client.js?v=3.11.0-p1"></script>
   <script src="js/core/global-language-selectors.js?v=3.4.0-p3"></script>
   <script>
     // Dictionary and lesson catalogues are populated only when their language
@@ -2350,6 +2351,7 @@ Lessons and Quiz use one text anchor and size. */
           flowType: "pkce"
         }
       });
+      window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.configure(supabaseClient);
       const authLoading = document.getElementById("swiftAuthLoading");
       const authLoadingMessage = document.getElementById("swiftAuthLoadingMessage");
       function setAuthLoading(visible, message) {
