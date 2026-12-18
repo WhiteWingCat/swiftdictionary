@@ -121,6 +121,15 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
     });
   }
 
+  if (body.action === "status") {
+    return json({
+      ok: true,
+      worker_enabled: enabled,
+      source_enqueue_enabled: sourceEnqueueEnabled,
+      daily_budget: dailyBudget,
+    });
+  }
+
   if (body.action === "configure_rollout") {
     if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true });
     if (
