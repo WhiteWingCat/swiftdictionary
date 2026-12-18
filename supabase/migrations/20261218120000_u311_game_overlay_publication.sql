@@ -109,6 +109,16 @@ begin
 end;
 $function$;
 
+drop trigger if exists validate_japanese_quiz_translation_overlay on private.quiz_question_translation_overlays;
+create trigger validate_japanese_quiz_translation_overlay
+before insert or update on private.quiz_question_translation_overlays
+for each row execute function private.validate_japanese_quiz_translation_overlay();
+
+drop trigger if exists validate_japanese_educationtile_translation_overlay on private.educationtile_question_translation_overlays;
+create trigger validate_japanese_educationtile_translation_overlay
+before insert or update on private.educationtile_question_translation_overlays
+for each row execute function private.validate_japanese_educationtile_translation_overlay();
+
 create or replace function private.publish_translation_job(
  p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
 ) returns boolean language plpgsql security definer set search_path='' as $function$
