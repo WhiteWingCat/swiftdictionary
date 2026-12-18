@@ -15,6 +15,14 @@ Deno.test("structural QA rejects untranslated source-language leakage",()=>{
  const leaked={...good,prompt:"Choose the correct answer."};
  assert(structuralErrors(source,leaked,"en","ja","quiz_question").some(x=>x.includes("untranslated")),"Expected source-language leakage to fail structural QA");
 });
+Deno.test("semantic reviewer treats Dictionary headwords as translatable but preserves sense identity",async()=>{
+ const dictionaryJob={content_type:"dictionary_entry",source_language:"en",target_language:"ja",source_payload:{headword:"apple",part_of_speech:"noun",definition:"A fruit.",senses:[{id:"1",part:"noun",definition:"A fruit."}]}};
+ let requestBody:Record<string,unknown>|null=null;
+ const capture:typeof fetch=async(_input,init)=>{requestBody=JSON.parse(String(init?.body));return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:true,issues:[]})}}]}),{status:200});};
+ await semanticReview(dictionaryJob,{headword:"りんご",part_of_speech:"noun",definition:"果物。",senses:[{id:"1",part:"noun",definition:"果物。"}]},"test-key","https://qa.example.invalid/v1","qa-model",capture);
+ const messages=(requestBody as any)?.messages||[];
+ assert(String(messages[0]?.content||"").includes("headword field is a translatable field"),"Dictionary semantic QA must explicitly review translated headwords");
+});
 Deno.test("independent semantic reviewer approves a clean translation",async()=>{
  const accept:typeof fetch=async()=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:true,issues:[]})}}]}),{status:200,headers:{"Content-Type":"application/json"}});
  await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",accept);
