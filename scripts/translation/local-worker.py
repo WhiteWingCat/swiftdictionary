@@ -123,6 +123,8 @@ def canonical_pos(label, source_language):
     raise ValueError("Unsupported dictionary part-of-speech label: "+label[:120])
 
 def map_pos_base(base, source_language, target_language):
+    if source_language == target_language:
+        return base.strip()
     if target_language not in POS_MAP:
         raise ValueError("No controlled part-of-speech vocabulary for target language "+str(target_language))
     parts = re.split(r"\s*([/,])\s*",base)
@@ -353,7 +355,10 @@ class Translator:
             "PART OF SPEECH: "+str(part_of_speech or "unspecified")+"\n"
             "DEFINITION: "+str(definition or "unspecified")
         )
-        return self._generate(prompt,128)
+        raw=self._generate(prompt,128)
+        value=str(raw or "").strip().splitlines()[0].strip()
+        value=re.sub(r"^(?:HEADWORD|TRANSLATION|ANSWER)\\s*[:：-]\\s*","",value,flags=re.IGNORECASE).strip()
+        return value.strip(" \\t\\r\\n\\\"'「」『』")
 
 class SimilarityGate:
     def __init__(self):
@@ -427,14 +432,26 @@ class LocalSemanticReviewer:
             "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. "
             "For a rejected headword, return e.g. {\"approved\":false,\"issues\":[\"wrong headword\"]}. If uncertain about meaning, reject. /no_think"
         )
+        fluency_fields=[]
+        if target_language in FLUENCY_GUIDANCE:
+            ignored={"headword","part","part_of_speech","pinyin","pronunciation","phonetic"}
+            for path in paths_for(source,content_type):
+                if path and str(path[-1]) in ignored:
+                    continue
+                value=get_path(target,path)
+                if isinstance(value,str) and value.strip():
+                    fluency_fields.append({"field":".".join(map(str,path)),"text":value})
+        system += ("\\n\\nTARGET-LANGUAGE FLUENCY IS A REQUIRED PART OF THIS SAME REVIEW: assess every supplied translated text field for natural grammar, idiomaticity and register. Reject literal calques, malformed syntax, unnatural collocations and missing grammatical links. "+FLUENCY_GUIDANCE.get(target_language,"")+
+                   " Do not issue optional style preferences; approve natural standard wording.")
         messages=[
             {"role":"system","content":system},
             {"role":"user","content":"SOURCE LANGUAGE: "+LANGUAGE_NAMES.get(source_language,source_language)+" ("+source_language+")"+
-             "\nTARGET LANGUAGE: "+LANGUAGE_NAMES.get(target_language,target_language)+" ("+target_language+")"+
-             "\nCONTENT TYPE: "+content_type+
-             "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
-             "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)+
-             ("\n\nHEADWORD BACK-TRANSLATION CHECK: "+headword_backtranslation+
+             "\\nTARGET LANGUAGE: "+LANGUAGE_NAMES.get(target_language,target_language)+" ("+target_language+")"+
+             "\\nCONTENT TYPE: "+content_type+
+             "\\nSOURCE JSON:\\n"+json.dumps(source,ensure_ascii=False)+
+             "\\n\\nTRANSLATED JSON:\\n"+json.dumps(target,ensure_ascii=False)+
+             ("\\n\\nTARGET-LANGUAGE FLUENCY FIELDS:\\n"+json.dumps(fluency_fields,ensure_ascii=False) if fluency_fields else "")+
+             ("\\n\\nHEADWORD BACK-TRANSLATION CHECK: "+headword_backtranslation+
               " (supporting evidence only; verify it against the source and full definition)." if headword_backtranslation else "")}
         ]
         def generate_verdict(conversation,temperature):
@@ -463,7 +480,6 @@ class LocalSemanticReviewer:
             if debug and isinstance(retry_raw,str) and retry_raw.strip():
                 print(json.dumps({"semantic_reviewer_retry_raw":retry_raw[:300]},ensure_ascii=False),file=sys.stderr)
             parse_semantic_verdict(retry_raw)
-        self.review_fluency(source,target,target_language,content_type,debug=debug)
         return True
 
     def review_fluency(self,source,target,target_language,content_type,debug=False):
