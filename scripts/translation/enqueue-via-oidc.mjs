@@ -30,7 +30,7 @@ export function validateEnvelope(value){
 export function deduplicateEnvelopes(rows){
  const unique=new Map();
  for(const row of rows){
-  const key=[row.content_type,row.source_id,row.source_revision,row.source_language].join("|");
+  const key=[row.content_type,row.source_id,row.source_language].join("|");
   const prior=unique.get(key);
   if(prior&&JSON.stringify(prior)!==JSON.stringify(row))throw new Error("Conflicting duplicate source envelope: "+key);
   unique.set(key,row);
