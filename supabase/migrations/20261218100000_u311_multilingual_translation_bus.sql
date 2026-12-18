@@ -213,6 +213,8 @@ begin
 end; $function$;
 
 revoke all on function private.enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
+revoke all on function private.enqueue_quiz_translation_source() from public,anon,authenticated;
+revoke all on function private.enqueue_educationtile_translation_source() from public,anon,authenticated;
 
 -- PostgREST-facing wrappers are callable only by service_role. The private schema
 -- remains unexposed and all translation tables remain inaccessible to browser clients.
