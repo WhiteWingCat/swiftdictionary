@@ -44,7 +44,7 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
       - name: Verify real GitHub-issued OIDC identity in the worker workflow
-        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN --allow-net=registry.npmjs.org,pipelines.actions.githubusercontent.com,token.actions.githubusercontent.com scripts/translation/test-github-oidc-live.ts
+        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN --allow-net scripts/translation/test-github-oidc-live.ts
 
       - name: Detect and enqueue changed source records
         if: github.event_name == 'push' && vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 'true'
