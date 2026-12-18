@@ -41,6 +41,7 @@ def main():
  targets=("zh","ms","ja") if args.target_language=="all" else (args.target_language,)
  for target in targets:
   for size in (1,10):
+   print(json.dumps({"event":"comparison_started","target_language":target,"batch_size":size,"repeats":args.repeats}),flush=True)
    trial_rows=[]
    for repeat in range(args.repeats):
     sources=[{"headword":word,"part_of_speech":"noun","definition":definition}
@@ -54,6 +55,8 @@ def main():
     ))
     payloads=[(source,*translated) for source,translated in zip(sources,translated_batch)]
     model_generation_calls=getattr(translator,"generation_calls",0)-generation_calls_before
+    print(json.dumps({"event":"translation_complete","target_language":target,"batch_size":size,
+      "generation_ms":round(translation_ms,3),"model_generation_calls":model_generation_calls}),flush=True)
     structural_ms=similarity_ms=semantic_ms=0.0
     similarities=[]
     statuses=[]
@@ -79,6 +82,8 @@ def main():
       statuses.append({"status":"qa_passed","source_id":source["headword"],"score":score,
        "headword_backtranslation_used":headword_check["used"],
        "headword_backtranslation_ms":headword_check["backtranslation_ms"],**field_debug})
+     print(json.dumps({"event":"record_qa_complete","target_language":target,"batch_size":size,
+       "source_id":source["headword"],"status":statuses[-1]["status"]}),flush=True)
     publish_start=time.perf_counter()
     published=[p for p,status in zip(payloads,statuses) if status["status"]=="qa_passed"]
     in_memory_catalogue=[]
