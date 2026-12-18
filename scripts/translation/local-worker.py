@@ -19,6 +19,15 @@ PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={T
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
 MODEL_LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malay (Malaysian Standard Malay)","ja":"Japanese"}
+TRANSLATION_STYLE_GUIDANCE = {
+    "ms": (
+        "For Malaysian Standard Malay, use natural standard Malaysian grammar and vocabulary, not Indonesian. "
+        "Avoid literal English noun chains. When describing a component belonging to a room or building, preserve the relation marker "
+        "with wording such as 'bahagian pada bilik atau bangunan'. Prefer the natural door collocation "
+        "'membolehkan orang masuk atau keluar' and clauses such as 'bahagian yang boleh dibuka dan ditutup'. "
+        "Do not produce calques such as 'bahagian boleh bergerak dalam bilik' or 'membenarkan orang masuk atau pergi'."
+    ),
+}
 FLUENCY_GUIDANCE = {
     "zh": (
         "Simplified Chinese fluency calibration: reject literal English syntax even when its meaning is guessable. "
@@ -300,6 +309,7 @@ class Translator:
         if any(not isinstance(text,str) or not text.strip() for text in texts):
             raise ValueError("Translation inputs must be non-empty strings")
         target_name=MODEL_LANGUAGE_NAMES[target]
+        target_style=TRANSLATION_STYLE_GUIDANCE.get(target,"")
         output=[]
         # Translate small groups in one model invocation. If the model fails to
         # return an exact, parseable array, fall back to the proven single-field
@@ -309,7 +319,7 @@ class Translator:
             if len(chunk)==1:
                 prompt=(
                     "Translate the following text into "+target_name+". "
-                    "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "
+                    "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "+target_style+" "
                     "Preserve the full meaning; do not copy source-language word order or leave source text untranslated. "
                     "Output only the translated result without any additional explanation:\n\n"+chunk[0]
                 )
@@ -319,7 +329,7 @@ class Translator:
                 "Translate every item below from "+MODEL_LANGUAGE_NAMES[source]+" into "+target_name+". "
                 "Each item is an independent text field; items may come from different source records. "
                 "Translate each item independently. Never borrow meaning or wording from another item. "
-                "Use natural, idiomatic target-language wording and preserve the complete meaning of each item. "
+                "Use natural, idiomatic target-language wording and preserve the complete meaning of each item. "+target_style+" "
                 "Do not merge, omit, split, summarize, or add content. "
                 "Return ONLY a valid JSON array containing exactly "+str(len(chunk))+" objects. "
                 "Each object must have exactly two keys: index (the original zero-based item index) and translation. "
