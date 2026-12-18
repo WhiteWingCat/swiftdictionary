@@ -35,7 +35,7 @@
      const rows=Array.isArray(data)?data:[];
      for(const row of rows){
       if(!row||row.content_type!==contentType||row.source_language!==source||row.target_language!==target
-       ||!batch.includes(row.source_id)||!row.translated_payload||row.automated_qa_status==="failed")
+       ||!batch.includes(row.source_id)||!row.translated_payload||row.automated_qa_status!=="passed")
        throw new Error("Published translation response failed client-side scope validation.");
      }
      cache.set(key,{rows,expiresAt:Date.now()+TTL_MS});
