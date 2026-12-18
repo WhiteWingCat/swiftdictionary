@@ -213,4 +213,5 @@ test('README and in-app release notes describe the same U3.10 Japanese translati
   const dictionaryCoverage = notes.sections.fixed.find(item => item.includes("fully translated"));
   assert.ok(dictionaryCoverage, "in-app release notes must disclose entry- and sense-level Dictionary coverage");
   assert.ok(dictionaryCoverage.includes("1,710/1,710") || dictionaryCoverage.includes("1,710 fully translated"), "in-app notes must disclose complete Chinese entry coverage");
+  assert.ok(dictionaryCoverage.includes("3,848/3,848") && dictionaryCoverage.includes("3,870/3,870"), "in-app notes must disclose complete Malay entry and sense coverage");
 });
