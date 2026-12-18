@@ -6,6 +6,19 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_headword_generation_discards_appended_metadata_lines(self):
+        class FakeModel:
+            def create_chat_completion(self,**kwargs):
+                return {"choices":[{"message":{"content":"门\\n词性：名词\\n定义：可开关的出入口部分。"}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        self.assertEqual(translator.translate_headword("door","noun","A movable entrance.","en","zh"),"门")
+
+    def test_pos_mapping_preserves_identity_and_supports_english_target(self):
+        self.assertEqual(worker.map_pos_base("kata nama","ms","ms"),"kata nama")
+        self.assertEqual(worker.map_pos_base("名詞","ja","en"),"noun")
+        self.assertEqual(worker.map_pos_base("noun","en","zh"),"名词")
+
     def test_generated_dictionary_translation_runs_every_quality_gate(self):
         class FakeTranslator:
             def translate(self,texts,source,target):
