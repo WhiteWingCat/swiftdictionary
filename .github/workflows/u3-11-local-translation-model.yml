@@ -76,6 +76,11 @@ jobs:
         run: python scripts/translation/local-worker.py --smoke-test
 
   performance-benchmark:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target_language: [zh, ms, ja]
     if: (github.event_name == 'workflow_dispatch' && inputs.run_performance_benchmark) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-1v10-benchmark]'))
     needs: contract-tests
     runs-on: ubuntu-latest
@@ -98,14 +103,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1
           python -m pip install --only-binary=llama-cpp-python -r scripts/translation/requirements-local.txt --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-      - name: Run 1-versus-10 multilingual benchmark (no Supabase or inference API)
+      - name: Run 1-versus-10 ${{ matrix.target_language }} benchmark (no Supabase or inference API)
         env:
           HF_HUB_DISABLE_TELEMETRY: '1'
           HF_HUB_ENABLE_HF_TRANSFER: '0'
           TOKENIZERS_PARALLELISM: 'false'
-        run: python scripts/translation/benchmark-local-worker.py --repeats 1 --output u311-translation-benchmark.json
+        run: python scripts/translation/benchmark-local-worker.py --target-language "${{ matrix.target_language }}" --repeats 1 --output "u311-translation-benchmark-${{ matrix.target_language }}.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: u311-translation-benchmark
-          path: u311-translation-benchmark.json
-          if-no-files-found: error
+          name: u311-translation-benchmark-${{ matrix.target_language }}
+          path: u311-translation-benchmark-${{ matrix.target_language }}.json
+          if-no-files-found: ignore
+          if: always()
