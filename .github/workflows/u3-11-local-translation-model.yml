@@ -55,7 +55,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1
-          python -m pip install -r scripts/translation/requirements-local.txt
+          python -m pip install --only-binary=llama-cpp-python -r scripts/translation/requirements-local.txt --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Run pinned local model tests (no inference API)
         env:
           HF_HUB_DISABLE_TELEMETRY: '1'
