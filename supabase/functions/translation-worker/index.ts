@@ -9,12 +9,21 @@ const isObject = (x:unknown):x is Record<string,unknown> => !!x && typeof x==="o
 function structuralErrors(source:unknown, translated:unknown):string[] {
  const errors:string[]=[];
  const walk=(a:unknown,b:unknown,path:string):void=>{
-  if(typeof a==="string"){if(typeof b!=="string" || !b.trim()) errors.push(path+" must be a non-empty string");return;}
+  if(typeof a==="string"){
+   if(typeof b!=="string" || !b.trim()) errors.push(path+" must be a non-empty string");
+   return;
+  }
   if(Array.isArray(a)){if(!Array.isArray(b)||a.length!==b.length){errors.push(path+" must preserve array length");return;}a.forEach((v,i)=>walk(v,b[i],path+"["+i+"]"));return;}
   if(isObject(a)){if(!isObject(b)){errors.push(path+" must remain an object");return;}
    const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();
    if(ak.join("|")!==bk.join("|")) errors.push(path+" must preserve exact keys");
-   ak.forEach(k=>walk(a[k],b[k],path+"."+k));return;}
+   ak.forEach(k=>{
+    const immutable = k==="id" || k==="code" || k==="question_type" || k==="difficulty"
+      || k==="correct_option_id" || k==="expected_boolean" || k==="accepted_answers"
+      || k.endsWith("_id") || k.endsWith("_code") || k.endsWith("_revision");
+    if(immutable && JSON.stringify(a[k])!==JSON.stringify(b[k])) errors.push(path+"."+k+" is immutable metadata");
+    else walk(a[k],b[k],path+"."+k);
+   });return;}
   if(a!==null && typeof a!=="undefined" && typeof b!==typeof a) errors.push(path+" must preserve value type");
  };
  walk(source,translated,"payload");return errors;
