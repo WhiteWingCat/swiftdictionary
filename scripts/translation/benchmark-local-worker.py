@@ -48,13 +48,12 @@ def main():
     enqueued=time.perf_counter()
     claimed=time.perf_counter()
     queue_wait=(claimed-enqueued)*1000
-    payloads=[]
-    translation_ms=0.0
-    for source in sources:
-     translated,elapsed=timed(lambda: worker.translate_payload(source,"dictionary_entry","en",target,translator))
-     payload,source_fields,target_fields=translated
-     translation_ms+=elapsed
-     payloads.append((source,payload,source_fields,target_fields))
+    generation_calls_before=getattr(translator,"generation_calls",0)
+    translated_batch,translation_ms=timed(lambda: worker.translate_payload_batch(
+     sources,"dictionary_entry","en",target,translator
+    ))
+    payloads=[(source,*translated) for source,translated in zip(sources,translated_batch)]
+    model_generation_calls=getattr(translator,"generation_calls",0)-generation_calls_before
     structural_ms=similarity_ms=semantic_ms=0.0
     similarities=[]
     statuses=[]
@@ -89,6 +88,7 @@ def main():
     trial_rows.append({
       "repeat":repeat+1,"records":size,"queue_wait_ms_simulated":round(queue_wait,3),
       "translation_generation_ms":round(translation_ms,3),
+      "model_generation_calls":model_generation_calls,
       "structural_qa_ms":round(structural_ms,3),"similarity_screen_ms":round(similarity_ms,3),
       "dual_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
       "total_local_processing_ms":round((completed-claimed)*1000,3),
@@ -96,7 +96,7 @@ def main():
       "similarity_scores":[round(x,4) for x in similarities],"statuses":statuses,
       "publication_mode":"in-memory simulation; no database write"
     })
-   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","structural_qa_ms","similarity_screen_ms","dual_review_ms","publication_ms_simulated","total_local_processing_ms"]
+   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","model_generation_calls","structural_qa_ms","similarity_screen_ms","dual_review_ms","publication_ms_simulated","total_local_processing_ms"]
    summary={k:round(statistics.median(row[k] for row in trial_rows),3) for k in metric_keys}
    summary.update({"target_language":target,"batch_size":size,"repeats":args.repeats,"trials":trial_rows})
    summary["records_per_second"]=round(size/(summary["total_local_processing_ms"]/1000),4) if summary["total_local_processing_ms"]>0 else 0.0
