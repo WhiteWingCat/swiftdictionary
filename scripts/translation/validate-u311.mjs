@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
 const courseScheduler = fs.readFileSync("supabase/migrations/20261218140000_u311_translation_course_scheduler.sql","utf8");
+const sourceWithdrawals = fs.readFileSync("supabase/migrations/20261218150000_u311_translation_source_withdrawals.sql","utf8");
+const diffUtils = fs.readFileSync("scripts/translation/source-diff-utils.mjs","utf8");
+const withdrawalClient = fs.readFileSync("scripts/translation/withdraw-via-oidc.mjs","utf8");
 const gameOverlayMigration = fs.readFileSync("supabase/migrations/20261218120000_u311_game_overlay_publication.sql","utf8");
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
 const workerQa = fs.readFileSync("supabase/functions/translation-worker/qa.ts","utf8");
@@ -123,7 +126,10 @@ assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exp
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporter.includes("SWIFT_CHINESE_BASE_DICTIONARY") && exporter.includes("new Map"), "Chinese exporter must mirror runtime source composition and deduplication");
-assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("revision bump") && diffDetector.includes("worktree"), "Dictionary diff detector must require revision bumps");
+assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("compareSourceRecords") && diffDetector.includes("worktree") && diffUtils.includes("revision bump"), "Dictionary diff detector must require revision bumps");
+assert.ok(diffUtils.includes("removed.push") && diffUtils.includes("old.sourceRevision!==row.sourceRevision"), "Source diff must detect deletions and revision-only changes");
+assert.ok(withdrawalClient.includes("MAX_BATCH=20") && withdrawalClient.includes("action:\"withdraw\""), "Source withdrawal client must use bounded OIDC batches");
+assert.ok(sourceWithdrawals.includes("u311_withdraw_translation_sources") && sourceWithdrawals.includes("after delete on private.quiz_question_bank") && sourceWithdrawals.includes("after delete on private.educationtile_question_bank"), "Deleted sources must be withdrawn from translation queues and catalogues");
 assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "Dictionary exporter tests must cover legacy and stable IDs");
 assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow runtime asset registry");
 assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
@@ -156,6 +162,7 @@ assert.ok(client.includes("applyQuizQuestions") && client.includes("applyEducati
 assert.ok(quizRuntime.includes("quizApplyPublishedTranslations") && gamesRuntime.includes("applyPublishedEducationTileTranslation"), "Published game translations must be applied to live snapshots");
 assert.ok(gameBridgeMigration.includes("'question_revision',q.question_revision::text") && gameBridgeMigration.includes("'{question_revision}'"), "Game runtime snapshots must expose exact source revisions");
 assert.ok(workflow.includes("20261218130000_u311_game_runtime_catalogue_bridge.sql"), "Game runtime bridge migration must run in disposable PostgreSQL CI");
+assert.ok(workflow.includes("20261218150000_u311_translation_source_withdrawals.sql") && workflow.includes("test-source-withdrawals.mjs"), "Source withdrawal migrations and unit tests must run in CI");
 
 
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
@@ -172,6 +179,7 @@ assert.ok(test.includes("zero daily budget prevents claims"), "database contract
 assert.ok(integrationTest.includes("Approved Quiz insert did not enqueue") && integrationTest.includes("Withdrawn EducationTile source"), "database integration tests must cover source triggers and withdrawal");
 assert.ok(!migration.includes("'options',new.options") && integrationTest.includes("must not translate or mutate answer options"), "answer options must remain outside translation jobs");
 assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "database integration tests must cover budget and publication");
+assert.ok(integrationTest.includes("ci-static-removed") && integrationTest.includes("ci-quiz-hard-delete") && integrationTest.includes("ci-tile-hard-delete"), "Database integration must cover static withdrawal and physical database source deletion");
 assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "disposable database fixture dependencies");
 assert.ok(docs.includes("silent developer update") && docs.includes("No remote migration"), "update must remain silent and remote changes gated");
 assert.ok(docs.includes("Daily Learning source export now covers"), "Daily Learning progress must remain documented");
