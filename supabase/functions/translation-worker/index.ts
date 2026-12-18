@@ -54,13 +54,13 @@ Deno.serve(async(req:Request)=>{
  const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
  const workerId=crypto.randomUUID();
  const batch=Math.min(2,Math.max(1,Number(Deno.env.get("TRANSLATION_WORKER_BATCH_SIZE")||1)));
- const {data:jobs,error}=await db.schema("private").rpc("claim_translation_jobs",{p_worker_id:workerId,p_batch_size:batch});
+ const {data:jobs,error}=await db.rpc("u311_claim_translation_jobs",{p_worker_id:workerId,p_batch_size:batch});
  if(error) return reply(500,{error:"Could not claim jobs"});
  const results=[];
  for(const job of (jobs||[]) as Job[]){
   try{
    const translated=await translate(job,key,base,model);
-   const {data:ok,error:publishError}=await db.schema("private").rpc("publish_translation_job",{
+   const {data:ok,error:publishError}=await db.rpc("u311_publish_translation_job",{
     p_job_id:job.id,p_worker_id:workerId,p_translated_payload:translated,
     p_qa_version:"u3.11-structural-1",p_provider_profile:"default"
    });
@@ -68,7 +68,7 @@ Deno.serve(async(req:Request)=>{
    results.push({id:job.id,status:ok?"published":"superseded"});
   }catch(e){
    const message=e instanceof Error?e.message:"Unknown failure";
-   await db.schema("private").rpc("fail_translation_job",{
+   await db.rpc("u311_fail_translation_job",{
     p_job_id:job.id,p_worker_id:workerId,p_error:message,
     p_retry_seconds:Math.min(86400,30*(2**Math.min(job.attempts,10)))
    });
