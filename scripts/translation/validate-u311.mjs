@@ -54,6 +54,9 @@ assert.ok(exporterTest.includes("en.dictionary.ability.noun") && exporterTest.in
 assert.ok(client.includes("u311_get_published_translations") && client.includes("MAX_IDS=200"), "runtime client must use bounded public reader");
 assert.ok(client.includes("automated_qa_status!==\"passed\"") && client.includes("TTL_MS"), "runtime client must require passed QA and cache responses");
 assert.ok(clientTest.includes("201") && clientTest.includes("scope validation"), "catalogue client tests must cover paging and response scope");
+assert.ok(client.includes("applyDictionary") && client.includes("source_revision"), "runtime client must apply only current source revisions");
+assert.ok(client.includes("setMissing") && client.includes("mergeMissingArray"), "runtime client must preserve existing manual translations");
+assert.ok(clientTest.includes("existing translations must not be overwritten") && clientTest.includes("stale catalogue revisions"), "runtime tests must cover overlay preservation and stale revisions");
 assert.ok(test.includes("plan(21)"), "database contract tests must cover all assertions");
 assert.ok(test.includes("anonymous users can read published public translations"), "public reader access must be tested");
 assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
