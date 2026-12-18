@@ -215,6 +215,7 @@ class LocalSemanticReviewer:
             response_format={"type":"json_object"},
             temperature=0.7,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,seed=42
         )
+        raw=(response.get("choices") or [{}])[0].get("message",{}).get("content","")
         if debug and isinstance(raw,str) and raw.strip():
             print(json.dumps({"semantic_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
         return parse_semantic_verdict(raw)
