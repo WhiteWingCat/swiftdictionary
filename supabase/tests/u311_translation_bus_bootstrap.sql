@@ -14,7 +14,7 @@ insert into public.languages(code) values ('en'),('zh'),('ms'),('ja');
 
 create schema if not exists private;
 create table private.quiz_question_bank(
- question_id text primary key,revision integer not null,status text not null,
+ question_id text not null,revision integer not null,status text not null,
  prompt_learning text,explanation_learning text,options jsonb,question_type text,
  difficulty text,topic_id text,source_lesson_id text,learning_language_code text
 );
@@ -27,3 +27,22 @@ create or replace function private.is_educationtile_source_eligible(p_status tex
 returns boolean language sql immutable set search_path='' as $fn$
  select p_status='approved' and p_review_status='approved';
 $fn$;
+
+create table private.quiz_question_translation_overlays(
+ question_id text not null,question_revision integer not null,target_language_code text not null default 'ja' check(target_language_code='ja'),
+ translation_revision integer not null,prompt_text text not null,explanation_text text not null,option_translations jsonb,
+ status text not null,automated_qa_status text not null,translation_method text not null,automated_qa_version text not null,
+ primary key(question_id,question_revision,target_language_code,translation_revision),
+ foreign key(question_id,question_revision) references private.quiz_question_bank(question_id,revision)
+);
+create unique index quiz_question_translation_overlays_one_approved_idx
+ on private.quiz_question_translation_overlays(question_id,question_revision,target_language_code) where status='approved';
+create table private.educationtile_question_translation_overlays(
+ question_id text not null,question_revision integer not null,target_language_code text not null default 'ja' check(target_language_code='ja'),
+ translation_revision integer not null,prompt_text text not null,hint_text text,explanation_text text,option_translations jsonb,
+ status text not null,automated_qa_status text not null,translation_method text not null,automated_qa_version text not null,
+ primary key(question_id,question_revision,target_language_code,translation_revision),
+ foreign key(question_id,question_revision) references private.educationtile_question_bank(question_id,revision)
+);
+create unique index educationtile_question_translation_overlays_one_approved_idx
+ on private.educationtile_question_translation_overlays(question_id,question_revision,target_language_code) where status='approved';
