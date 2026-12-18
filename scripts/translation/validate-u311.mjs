@@ -88,7 +88,7 @@ const flashcardTest = fs.readFileSync("scripts/translation/test-flashcard-export
 assert.ok(flashcardExporter.includes("flashcards: Object.freeze") && flashcardExporter.includes("curatedEnglishPhrases"), "Flashcards exporter must follow runtime asset ownership");
 assert.ok(flashcardDiff.includes("revision bump") && flashcardDiff.includes("worktree"), "Flashcards diff detector must require revision bumps");
 assert.ok(flashcardTest.includes("zh-char-516b") && flashcardTest.includes("make-a-decision"), "Flashcards fixtures must cover English and Chinese");
-assert.ok(worker.includes('contentType==="flashcard_item"') && worker.includes("For Flashcards"), "Flashcards QA must preserve learning headwords and card mechanics");
+assert.ok(workerQa.includes('contentType==="flashcard_item"') && worker.includes("For Flashcards"), "Flashcards QA must preserve learning headwords and card mechanics");
 assert.ok(worker.includes("semanticReview(job,parsed,key,base,qaModel)") && worker.includes("TRANSLATION_SEMANTIC_QA_ENABLED") && worker.includes("TRANSLATION_SEMANTIC_QA_MODEL"), "Worker must require an explicitly enabled independent semantic QA model before publication");
 assert.ok(worker.includes("u3.11-structural-semantic-1") && workerQa.includes("export async function semanticReview") && workerQa.includes("approved!==true"), "Semantic QA must fail closed and version its publication verdict");
 assert.ok(workerQaTest.includes("approved:false") && workerQaTest.includes("malformed"), "Semantic QA tests must cover rejected and malformed reviewer verdicts");
