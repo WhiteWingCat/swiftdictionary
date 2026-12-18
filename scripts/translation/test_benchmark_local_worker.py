@@ -30,6 +30,11 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn("github.event_name == 'workflow_dispatch' && inputs.run_performance_benchmark",workflow)
   self.assertIn("github.event_name == 'push' && contains(github.event.head_commit.message, '[run-1v10-benchmark]')",workflow)
   self.assertIn("'u3-11-local-translation-benchmark'",workflow)
+ def test_benchmark_reports_throughput_and_includes_dual_review(self):
+  benchmark_source=SCRIPT.read_text(encoding="utf-8")
+  worker_source=(ROOT/"scripts/translation/local-worker.py").read_text(encoding="utf-8")
+  self.assertIn('"records_per_second"',benchmark_source)
+  self.assertIn("self.review_fluency(source,target,target_language,content_type,debug=debug)",worker_source)
  def test_target_and_batch_matrix_is_explicit(self):
   source=SCRIPT.read_text(encoding="utf-8")
   for target in ('"zh"','"ms"','"ja"'): self.assertIn(target,source)
