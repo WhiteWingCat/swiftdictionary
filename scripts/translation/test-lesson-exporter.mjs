@@ -6,7 +6,7 @@ import path from "node:path";
 import {spawnSync} from "node:child_process";
 
 const cases=[
- {language:"en",id:"b-question-forms-negatives",mustContain:"Ask questions and form negative statements"},
+ {language:"en",id:"b-sentence",mustContain:"Build a clear basic sentence"},
  {language:"zh",id:"zh-b-pinyin-foundations",mustContain:"拼音基础与四声"},
  {language:"ms",id:"ms-b-greetings",mustContain:"Memberi salam dan menyapa"}
 ];
