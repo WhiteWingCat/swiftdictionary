@@ -6,8 +6,8 @@ const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multi
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
 const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
-const openBodies = (migration.match(/as \\$function\\$/g) || []).length;
-const closeBodies = (migration.match(/\\$function\\$;/g) || []).length;
+const openBodies = (migration.match(/as \$function\$/g) || []).length;
+const closeBodies = (migration.match(/\$function\$;/g) || []).length;
 assert.equal(openBodies,closeBodies,"SQL function bodies must be dollar-quote balanced");
 assert.match(migration,/returns setof jsonb language sql/,"claim wrapper must return PostgREST-safe JSON");
 assert.match(adapter,/SUPABASE_SERVICE_ROLE_KEY/,"source adapter must use server-side service credentials");
