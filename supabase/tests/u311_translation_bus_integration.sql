@@ -156,6 +156,31 @@ begin
 
  select count(*) into v_count from private.claim_translation_jobs('ci-worker',1,3);
  if v_count<>0 then raise exception 'Daily budget must not be exceeded after three claims'; end if;
+
+ -- A newly enqueued source hash must hide the previously published translation immediately.
+ select public.u311_enqueue_translation_jobs(
+  'dictionary_entry','ci-stale-reader','1','en',
+  '{"headword":"hello","definition":"A greeting."}'::jsonb,'dictionary-v1','ci-stale-test'
+ ) into v_count;
+ if v_count<>1 then raise exception 'Expected first stale-reader job'; end if;
+ select count(*) into v_count from private.claim_translation_jobs('ci-stale-worker',1,20);
+ if v_count<>1 then raise exception 'Expected stale-reader job claim'; end if;
+ select id into v_job_id from private.translation_jobs where source_id='ci-stale-reader' and status='processing';
+ if not private.publish_translation_job(v_job_id,'ci-stale-worker',
+  '{"headword":"hello","definition":"Salam."}'::jsonb,'ci-stale-qa','ci-local-model') then
+  raise exception 'Initial stale-reader translation did not publish';
+ end if;
+ select value into v_published from public.u311_get_published_translations(
+  'dictionary_entry','en','ja',array['ci-stale-reader']) as value;
+ if v_published is null then raise exception 'Current source translation should be visible'; end if;
+ select public.u311_enqueue_translation_jobs(
+  'dictionary_entry','ci-stale-reader','1','en',
+  '{"headword":"hello","definition":"A friendly greeting."}'::jsonb,'dictionary-v1','ci-stale-test'
+ ) into v_count;
+ if v_count<>1 then raise exception 'Updated source hash did not create a replacement job'; end if;
+ select value into v_published from public.u311_get_published_translations(
+  'dictionary_entry','en','ja',array['ci-stale-reader']) as value;
+ if v_published is not null then raise exception 'Public reader exposed a translation for an obsolete source hash'; end if;
  if not exists(select 1 from private.translation_jobs where content_type='quiz_question' and source_id='ci-quiz-withdrawn' and status='superseded') then
   raise exception 'Withdrawn Quiz source did not supersede its pending translation';
  end if;
@@ -190,6 +215,16 @@ begin
  values
   ('ci-ko-en-tile',1,'approved','approved','Find the greeting','A phrase used when meeting someone.','This is a greeting.','[]'::jsonb,'word','easy','greetings','en'),
   ('ci-ko-zh-tile',1,'approved','approved','找出问候语','与人见面时使用的短语。','这是问候语。','[]'::jsonb,'word','easy','greetings','zh');
+
+ -- Changing translatable fields without manually bumping revision must auto-increment it.
+ update private.quiz_question_bank set prompt_learning='Choose the most appropriate greeting'
+  where question_id='ci-ko-en-quiz';
+ update private.educationtile_question_bank set hint_learning='A phrase commonly used when meeting someone.'
+  where question_id='ci-ko-en-tile';
+ if not exists(select 1 from private.quiz_question_bank where question_id='ci-ko-en-quiz' and revision=2)
+  or not exists(select 1 from private.educationtile_question_bank where question_id='ci-ko-en-tile' and revision=2) then
+  raise exception 'Database-backed source edits must automatically increment revisions';
+ end if;
  select public.u311_enqueue_course_database_sources('ko','en') into v_count;
  if v_count<>4 then raise exception 'Expected four approved database-backed English course sources, got %',v_count; end if;
  select public.u311_enqueue_course_database_sources('ko','zh') into v_count;
@@ -235,6 +270,16 @@ begin
   where target_language='ko' and rollout_mode='incremental' and active_source_language is null) then
   raise exception 'Scheduler did not switch to incremental mode after all courses reached 100%%';
  end if;
+
+ -- Withdrawing an approved database source removes it from the active source registry and public catalogue.
+ update private.quiz_question_bank set status='retired' where question_id='ci-ko-en-quiz';
+ if exists(select 1 from private.translation_course_sources
+  where target_language='ko' and source_language='en' and content_type='quiz_question' and source_id='ci-ko-en-quiz') then
+  raise exception 'Withdrawn Quiz source remained in the course registry';
+ end if;
+ select value into v_published from public.u311_get_published_translations(
+  'quiz_question','en','ko',array['ci-ko-en-quiz']) as value;
+ if v_published is not null then raise exception 'Public reader exposed a withdrawn Quiz translation'; end if;
  if pg_catalog.strpos(pg_catalog.pg_get_functiondef('private.quiz_session_payload(uuid,boolean)'::pg_catalog.regprocedure),'question_revision')=0 then
   raise exception 'Quiz session snapshots must expose the exact pinned source revision';
  end if;
