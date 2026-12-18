@@ -14,7 +14,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-strict-fluency-9"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-dual-review-fluency-10"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -29,7 +29,9 @@ FLUENCY_GUIDANCE = {
     "ms": (
         "Malaysian Standard Malay fluency calibration: reject literal English calques and unnatural clause structure. "
         "For a door definition, 'Bahagian bergerak bilik atau bangunan yang membuka dan menutup untuk membiarkan orang masuk atau pergi.' "
-        "is an unnatural calque and MUST be rejected; a natural form is "
+        "is not standard idiomatic Malay: 'bahagian bergerak bilik' is an unnatural noun chain missing the relation marker 'pada', "
+        "and 'membiarkan orang masuk atau pergi' is a literal calque rather than the natural door collocation 'membolehkan orang masuk atau keluar'. "
+        "This candidate MUST be rejected even though its meaning can be guessed. A natural form is "
         "'Bahagian pada bilik atau bangunan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar.'"
     ),
     "ja": (
@@ -399,6 +401,61 @@ class LocalSemanticReviewer:
             retry_raw=generate_verdict(retry_messages,0.0)
             if debug and isinstance(retry_raw,str) and retry_raw.strip():
                 print(json.dumps({"semantic_reviewer_retry_raw":retry_raw[:300]},ensure_ascii=False),file=sys.stderr)
+            parse_semantic_verdict(retry_raw)
+        self.review_fluency(source,target,target_language,content_type,debug=debug)
+        return True
+
+    def review_fluency(self,source,target,target_language,content_type,debug=False):
+        if target_language not in FLUENCY_GUIDANCE:
+            return True
+        fields=[]
+        ignored={"headword","part","part_of_speech","pinyin","pronunciation","phonetic"}
+        for path in paths_for(source,content_type):
+            if path and str(path[-1]) in ignored:
+                continue
+            value=get_path(target,path)
+            if isinstance(value,str) and value.strip():
+                fields.append({"field":".".join(map(str,path)),"text":value})
+        if not fields:
+            return True
+        system=(
+            "You are a strict native-language fluency examiner for "+LANGUAGE_NAMES.get(target_language,target_language)+". "
+            "Evaluate ONLY grammar, naturalness, idiomaticity and register of the supplied translated text fields. "
+            "A sentence can be understandable and semantically close yet still fail if its grammar or collocations are unnatural. "
+            "Reject clear machine-translation calques, malformed syntax, unnatural noun chains, missing required prepositions or function words, "
+            "and word choices that native speakers would not use in this context. Do not assess headword correctness or semantic fidelity; a separate reviewer handles those. "
+            "Do not reject equally natural alternative phrasings. "+FLUENCY_GUIDANCE[target_language]+
+            " Return exactly a JSON object with keys approved (boolean) and issues (array of strings). "
+            "Approve only when every supplied text field is natural standard "+LANGUAGE_NAMES[target_language]+". "
+            "If any field is clearly unnatural, reject and identify it as 'unnatural wording' or 'serious grammatical error'. /no_think"
+        )
+        messages=[
+            {"role":"system","content":system},
+            {"role":"user","content":"TARGET LANGUAGE: "+LANGUAGE_NAMES[target_language]+
+             "\nCONTENT TYPE: "+content_type+
+             "\nTRANSLATED TEXT FIELDS:\n"+json.dumps(fields,ensure_ascii=False)}
+        ]
+        def generate(conversation):
+            response=self.model.create_chat_completion(
+                messages=conversation,response_format={"type":"json_object"},
+                temperature=0.0,top_p=0.9,top_k=20,min_p=0.0,max_tokens=192,seed=42
+            )
+            return (response.get("choices") or [{}])[0].get("message",{}).get("content","")
+        raw=generate(messages)
+        if debug and isinstance(raw,str) and raw.strip():
+            print(json.dumps({"fluency_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
+        try:
+            return parse_semantic_verdict(raw)
+        except ValueError as first_error:
+            if str(first_error).startswith("Semantic reviewer rejected translation:"):
+                raise
+            retry_messages=messages+[
+                {"role":"assistant","content":raw if isinstance(raw,str) else ""},
+                {"role":"user","content":"Return exactly one JSON object with approved (boolean) and issues (array of strings). Do not return {}. Reject clearly unnatural grammar; approve natural standard wording."}
+            ]
+            retry_raw=generate(retry_messages)
+            if debug and isinstance(retry_raw,str) and retry_raw.strip():
+                print(json.dumps({"fluency_reviewer_retry_raw":retry_raw[:300]},ensure_ascii=False),file=sys.stderr)
             return parse_semantic_verdict(retry_raw)
 
 def translate_payload(payload,kind,source,target,translator):
