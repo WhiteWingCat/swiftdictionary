@@ -17,7 +17,7 @@ create table if not exists private.translation_jobs (
  source_revision text not null,
  source_language text not null references public.languages(code),
  target_language text not null references public.languages(code),
- source_payload jsonb not null check (jsonb_typeof(source_payload) in ('object','array')),
+ source_payload jsonb not null check (jsonb_typeof(source_payload) in ('object','array') and pg_column_size(source_payload)<=65536),
  source_hash text not null check (source_hash ~ '^[a-f0-9]{64}$'),
  schema_version text not null default '1',
  prompt_version text not null default 'u3.11-1',
