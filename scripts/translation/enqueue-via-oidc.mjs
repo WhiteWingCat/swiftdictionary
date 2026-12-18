@@ -63,23 +63,42 @@ async function oidcToken(){
  return body.value;
 }
 
+export async function bridgeCall(body,bridgeUrl){
+ if(!bridgeUrl)throw new Error("TRANSLATION_BRIDGE_URL is required.");
+ const token=await oidcToken();
+ const response=await fetch(bridgeUrl,{
+  method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
+  body:JSON.stringify(body),signal:AbortSignal.timeout(30000)
+ });
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||result.ok!==true)throw new Error("Translation bridge request failed (HTTP "+response.status+").");
+ if(result.disabled)throw new Error("Translation source/rollout controls are disabled at the bridge.");
+ return result;
+}
+
 export async function enqueue(rows,bridgeUrl){
  if(!rows.length)return {validated:0,enqueued:0};
- if(!bridgeUrl)throw new Error("TRANSLATION_BRIDGE_URL is required.");
  let enqueued=0;
  for(let offset=0;offset<rows.length;offset+=MAX_BATCH){
-  const token=await oidcToken();
-  const response=await fetch(bridgeUrl,{
-   method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
-   body:JSON.stringify({action:"enqueue",jobs:rows.slice(offset,offset+MAX_BATCH)}),
-   signal:AbortSignal.timeout(30000)
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok||result.ok!==true)throw new Error("Translation bridge enqueue failed (HTTP "+response.status+").");
-  if(result.disabled)throw new Error("Source enqueue is disabled at the translation bridge.");
+  const result=await bridgeCall({action:"enqueue",jobs:rows.slice(offset,offset+MAX_BATCH)},bridgeUrl);
   enqueued+=Number(result.enqueued)||0;
  }
  return {validated:rows.length,enqueued};
+}
+
+export async function configureRollout(targetLanguage,sourceLanguages,bridgeUrl){
+ if(!/^[a-z]{2,3}$/.test(targetLanguage)||!Array.isArray(sourceLanguages)||!sourceLanguages.length||sourceLanguages.length>20)
+  throw new Error("Invalid target language or source-course order.");
+ const result=await bridgeCall({action:"configure_rollout",target_language:targetLanguage,mode:"course_first",source_languages:sourceLanguages},bridgeUrl);
+ if(result.configured!==true)throw new Error("The translation rollout was not configured.");
+ return result;
+}
+
+export async function completeCourseScan(targetLanguage,sourceLanguage,expectedSourceCount,bridgeUrl){
+ if(!Number.isInteger(expectedSourceCount)||expectedSourceCount<0)throw new Error("Invalid course source count.");
+ const result=await bridgeCall({action:"complete_course_scan",target_language:targetLanguage,source_language:sourceLanguage,expected_source_count:expectedSourceCount},bridgeUrl);
+ if(result.completed!==true)throw new Error("The translation course scan was not completed.");
+ return result;
 }
 
 async function main(){
