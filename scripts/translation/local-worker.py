@@ -521,7 +521,10 @@ class LocalSemanticReviewer:
             "For Lessons and Daily Learning, preserve the instructional intent and level. For Flashcards, preserve the learning target and concise card wording. "
             "For Quiz and EducationTile, assess question wording only; answer options and answer mechanics are not translation targets. "
             "For Malaysian Standard Malay, require natural Malaysian Malay, not Indonesian; 'kata nama' means noun and 'kata kerja' means verb. "
-            "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+FLUENCY_GUIDANCE.get(target_language," ")+
+            "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+" ".join(
+                LANGUAGE_NAMES.get(language,language)+": "+FLUENCY_GUIDANCE.get(language,"")
+                for language in sorted(targets) if FLUENCY_GUIDANCE.get(language)
+            )+" "+
             " Return exactly one JSON object with a 'reviews' array. Each array item must contain exactly index (integer), approved (boolean), and issues (array of strings). "
             "Include every index exactly once. Reject uncertain or materially incorrect translations. /no_think")
         rows=[]
