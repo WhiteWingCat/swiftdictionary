@@ -80,7 +80,7 @@ assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporter
 assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow runtime asset registry");
 assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
 assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson tests must cover all current source languages");
-assert.ok(worker.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");
+assert.ok(workerQa.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");
 assert.ok(gameOverlayMigration.includes("private.quiz_question_translation_overlays") && gameOverlayMigration.includes("private.educationtile_question_translation_overlays"), "QA-passed Japanese game translations must reach existing private runtime overlays");
 assert.ok(gameOverlayMigration.includes("option_translations,") && gameOverlayMigration.includes("p_translated_payload->>'explanation',null") && gameOverlayMigration.includes("'approved','passed','ai_generated'"), "Game overlay publication must leave answer choices untouched");
 assert.ok(gameOverlayMigration.includes("not exists(select 1 from private.quiz_question_translation_overlays") && gameOverlayMigration.includes("not exists(select 1 from private.educationtile_question_translation_overlays"), "Existing approved game translations must not be overwritten");
