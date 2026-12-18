@@ -1,5 +1,5 @@
 begin;
-select plan(14);
+select plan(16);
 select has_table('private','translation_language_config','language configuration table exists');
 select has_table('private','translation_jobs','translation queue exists');
 select has_table('private','translation_catalogue','translation catalogue exists');
@@ -8,6 +8,8 @@ select ok((select relrowsecurity from pg_class where oid='private.translation_ca
 select ok(not has_table_privilege('anon','private.translation_jobs','SELECT'),'anon cannot read queue');
 select ok(not has_table_privilege('authenticated','private.translation_catalogue','SELECT'),'authenticated cannot read catalogue');
 select ok(not has_function_privilege('anon','public.u311_claim_translation_jobs(text,integer)','EXECUTE'),'anon cannot claim jobs');
+select ok(not has_function_privilege('anon','public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text)','EXECUTE'),'anon cannot enqueue jobs');
+select ok(has_function_privilege('service_role','public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text)','EXECUTE'),'service role can enqueue jobs');
 select ok(not has_function_privilege('authenticated','public.u311_publish_translation_job(bigint,text,jsonb,text,text)','EXECUTE'),'authenticated cannot publish translations');
 select ok(has_function_privilege('service_role','public.u311_claim_translation_jobs(text,integer)','EXECUTE'),'service role can claim jobs');
 select ok(has_function_privilege('service_role','public.u311_publish_translation_job(bigint,text,jsonb,text,text)','EXECUTE'),'service role can publish translations');
