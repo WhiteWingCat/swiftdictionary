@@ -139,6 +139,7 @@
       if(quizU311TranslationRequests.has(snapshot))return quizU311TranslationRequests.get(snapshot);
       const pending=window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyQuizQuestions(snapshot.questions,source,target).then(result=>{
         if(result?.applied&&quizPageState.session===snapshot&&!quizEl("quizSession").hidden)quizRenderSession();
+        else if(result?.applied&&quizPageState.result===snapshot&&!quizEl("quizResults").hidden)quizRenderResult(snapshot);
       }).catch(error=>console.warn("[SwiftDictionary] Published Quiz translations could not be refreshed; existing question snapshots remain available.",error));
       quizU311TranslationRequests.set(snapshot,pending);
       return pending;
@@ -554,7 +555,7 @@
     }
     function quizRenderResult(data){
       const resultsWereHidden=quizEl("quizResults").hidden;
-      quizPageState.result=data;quizPageState.sessionView=false;document.body.classList.remove("quiz-test-active");document.body.classList.add("quiz-focused");quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=false;
+      quizPageState.result=data;quizPageState.sessionView=false;document.body.classList.remove("quiz-test-active");void quizApplyPublishedTranslations(data);document.body.classList.add("quiz-focused");quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=false;
       if(resultsWereHidden)quizAnimateScreen(quizEl("quizResults"));
       quizUpdateTranslationNotice(data);
       quizEl("quizResultsContent").innerHTML=quizBuildResultMarkup(data);
@@ -567,6 +568,7 @@
         quizStatus(quizT("Loading answer review…","正在加载答案复习…"));
         const {data,error}=await quizCall("get_my_quiz_review",{p_session_id:sessionId});if(error)throw error;
         if(returnPage==="dashboard"){
+          await quizApplyPublishedTranslations(data);
           document.body.classList.add("quiz-focused");
           openDashboardReview(quizT("Quiz review","测验复习"),quizBuildResultMarkup(data));
           quizStatus("");
