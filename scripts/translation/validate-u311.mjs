@@ -59,7 +59,7 @@ for (const value of [
  "TRANSLATION_PROVIDER_BASE_URL", "TRANSLATION_PROVIDER_MODEL",
  "AbortSignal.timeout", "TRANSLATION_MAX_JOBS_PER_DAY", "Service API key required",
  "max_tokens:4096", "Promise.all", "u311_claim_translation_jobs",
- "u311_publish_translation_job", "u311_fail_translation_job",
+ "u311_publish_translation_job", "u311_fail_translation_job", "target-language vocabulary", "qaModel===model",
  "semanticReview(job,parsed,key,base,qaModel)", "TRANSLATION_SEMANTIC_QA_ENABLED",
  "TRANSLATION_SEMANTIC_QA_MODEL", "u3.11-structural-semantic-1"
 ]) assert.ok(worker.includes(value), "worker missing " + value);
@@ -67,7 +67,7 @@ for (const value of [
  "structuralErrors", "correct_option_id", "Script=Hiragana",
  "preserve placeholders and markup tokens", "preserve numeric values",
  "appears untranslated", "must preserve its non-text value", "lessonImmutable",
- "target-language vocabulary", 'contentType==="flashcard_item"'
+ 'contentType==="flashcard_item"'
 ]) assert.ok(workerQa.includes(value), "worker QA module missing " + value);
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY") && adapter.includes("u311_enqueue_translation_jobs"), "enqueue adapter must use restricted server RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
