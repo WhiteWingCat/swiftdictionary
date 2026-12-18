@@ -9,7 +9,7 @@ select ok((select relrowsecurity from pg_class where oid='private.translation_ca
 select ok((select relrowsecurity from pg_class where oid='private.translation_attempts'::regclass),'attempt ledger RLS is enabled');
 select ok(not has_table_privilege('anon','private.translation_jobs','SELECT'),'anon cannot read queue');
 select ok(not has_table_privilege('authenticated','private.translation_catalogue','SELECT'),'authenticated cannot read catalogue');
-select ok(not has_function_privilege('anon','public.u311_claim_translation_jobs(text,integer)','EXECUTE'),'anon cannot claim jobs');
+select ok(not has_function_privilege('anon','public.u311_claim_translation_jobs(text,integer,integer)','EXECUTE'),'anon cannot claim jobs');
 select ok(not has_function_privilege('anon','public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text)','EXECUTE'),'anon cannot enqueue jobs');
 select ok(has_function_privilege('service_role','public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text)','EXECUTE'),'service role can enqueue jobs');
 select ok(not has_function_privilege('authenticated','public.u311_publish_translation_job(bigint,text,jsonb,text,text)','EXECUTE'),'authenticated cannot publish translations');
