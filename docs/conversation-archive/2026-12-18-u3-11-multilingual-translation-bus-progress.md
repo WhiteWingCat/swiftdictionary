@@ -7,8 +7,8 @@ The owner approved U3.11 as a silent developer-only update: it must not appear i
 ## Current implementation branch
 
 - Feature branch: `u3.11-multilingual-translation-bus`
-- Head: `59d628cfc4642cddc734e81172fd1acd28869e20`
-- Exact-head CI run: [50233049784](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50233049784) — passed.
+- Head: `3ccf9c038d2411158f4f839bf8c051c6f23041bf`
+- Exact-head CI run: [50234752859](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50234752859) — passed.
 - No PR, merge to `main`, deployment or What’s New change has been made.
 
 ## Implemented on the feature branch
@@ -25,16 +25,17 @@ The owner approved U3.11 as a silent developer-only update: it must not appear i
 
 10. Daily Learning exporters and runtime application cover English, Chinese and Malay Topics, Applications, Discovery and Revision. English source arrays are exposed through the existing runtime module; source-revision checks reject stale catalogue rows. Answer choices/indexes, headwords and pronunciation remain unchanged.
 11. Built-in English phrase cards and Chinese Flashcards have source exporters, revision-guarded diff detection and runtime support-field application. Malay dictionary-derived Flashcards inherit the Dictionary translation reader. User-created Flashcards are excluded.
-12. Non-Japanese Quiz and EducationTile runtime catalogue reads now apply QA-passed prompt/support translations to the exact question revision pinned in each session. Quiz session snapshots expose the pinned question revision; EducationTile payloads expose the current question ID/revision. Existing manual/static translations take precedence, and the adapters do not mutate options, answer IDs/order, correct-answer identity, scoring, session state or game mechanics. Quiz translation selection also recognizes a target once a published row is available, and answer-review snapshots receive the same support translations.
+12. Non-Japanese Quiz and EducationTile runtime catalogue reads now apply QA-passed prompt/support translations to the exact question revision pinned in each session. Quiz session snapshots expose the pinned question revision; EducationTile payloads expose the current question ID/revision. Existing manual/static translations take precedence, and the adapters do not mutate options, answer IDs/order, correct-answer identity, scoring, session state or game mechanics.
+13. The worker now requires two QA gates before publication: deterministic structural validation, followed by an independent semantic-review model. The reviewer model must be explicitly enabled and differ from the translation model; malformed, rejected, unavailable or non-exact reviewer verdicts fail closed. Content-specific review guidance distinguishes translatable Dictionary headwords/parts of speech from immutable Lesson/Daily Learning/Flashcard vocabulary and limits Quiz/EducationTile review to prompt/support fields. Both model IDs are stored in the published provider profile. Each attempted job makes at most two provider calls; retries are bounded and the daily attempt budget remains zero by default. Quiz translation selection also recognizes a target once a published row is available, and answer-review snapshots receive the same support translations.
 
 ## Verification
 
-The exact-head passing workflow [50233049784](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50233049784) validated:
+The exact-head passing workflow [50234752859](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50234752859) validated:
 - targeted Dictionary and permanent Lesson exports for English, Simplified Chinese and Malaysian Standard Malay;
 - Daily Learning source export fixtures for English, Chinese and Malay, plus Git-ref diff checks for all three;
 - built-in English phrase and Chinese Flashcards source export fixtures, plus revision-guarded Git-ref diff checks;
 - catalogue client batching, caching, invalidation, manual-overlay preservation, stale-revision rejection, Daily Learning and Flashcards application, Quiz prompt/explanation application and EducationTile prompt/hint/explanation application;
-- Node syntax checks, worker Deno type-checking and static source contracts;
+- Node syntax checks, worker Deno type-checking, five Deno structural/semantic QA unit tests and static source contracts;
 - all three U3.11 migrations applied to a disposable PostgreSQL 16 database;
 - queue idempotency, no self-translation, Quiz/EducationTile enqueue and withdrawal triggers, zero/default daily budget enforcement, bounded public reads, QA-passed publication, Japanese game-overlay mirroring while leaving option translations null, and exact-revision identity fields in Quiz/EducationTile runtime payloads.
 
@@ -43,9 +44,9 @@ The passing disposable database test is not evidence of a remote migration or li
 ## Explicitly not done
 
 - No Production or Staging schema/data changes; all three U3.11 migrations have only been applied to disposable PostgreSQL 16 in CI.
-- No provider selected, API key configured, paid translation call made, Edge Function deployed, schedule/cron activated or language configuration enabled. Worker remains disabled and daily budget remains zero.
+- No translation provider or semantic-review model selected/configured, API key configured, paid translation call made, Edge Function deployed, schedule/cron activated or language configuration enabled. Worker remains disabled and daily budget remains zero; CI semantic-review tests use only mocked fetch responses.
 - Japanese-source support awaits U4.0 Japanese course content.
-- No human/native-speaker semantic review; deterministic QA is not a guarantee of linguistic correctness.
+- No real provider-backed semantic review has run; mocked tests verify fail-closed behavior but not the review model's accuracy. Native-speaker review remains a post-release follow-up.
 - No PR, merge to main, deployment, user-facing notice, release note or What’s New entry.
 
 ## Next development work
@@ -56,4 +57,4 @@ The passing disposable database test is not evidence of a remote migration or li
 
 ## Guardrails
 
-Keep this feature silent. Do not expose translation controls or notices to learners. Keep the feature branch isolated from `main`. At this checkpoint it is 212 commits ahead and one commit behind `main`; the sole main-side commit is an archive-only documentation addition and was not imported into the feature branch. No remote or paid action is authorized by this progress checkpoint.
+Keep this feature silent. Do not expose translation controls or notices to learners. Keep the feature branch isolated from `main`. At this checkpoint it is 241 commits ahead and one commit behind `main`; the sole main-side commit is an archive-only documentation addition and was not imported into the feature branch. No remote or paid action is authorized by this progress checkpoint.
