@@ -85,6 +85,26 @@ class TranslationQueueOrchestration(unittest.TestCase):
         self.assertEqual(claim_sizes, [4, 2, 1])
         self.assertEqual(len([call for call in bridge.calls if call["action"] == "publish"]), 6)
 
+    def test_compatible_claimed_records_share_one_translation_field_batch(self):
+        class CountingTranslator:
+            def __init__(self): self.calls=[]
+            def translate(self,values,source,target):
+                self.calls.append(list(values))
+                return ["Malay: "+value for value in values]
+        translator=CountingTranslator()
+        models=(translator,FakeGate(),FakeReviewer())
+        bridge=FakeBridge([sample_job(21),sample_job(22,headword="book")])
+        result=worker.run_queue(2,bridge,lambda:models)
+        self.assertEqual(result["published"],2)
+        # One combined call for definitions/examples, then one contextual
+        # fallback call per headword because this fixture uses a minimal fake.
+        self.assertEqual(len(translator.calls),3)
+        self.assertEqual(len(translator.calls[0]),4)
+        self.assertEqual(translator.calls[0],[
+            "A movable barrier.","Open the door.",
+            "A movable barrier.","Open the door."
+        ])
+
     def test_semantic_rejection_fails_job_without_publication(self):
         bridge = FakeBridge([sample_job(3, "reject")])
         result = worker.run_queue(1, bridge, fake_models)
