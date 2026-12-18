@@ -40,6 +40,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         translated = {"prompt":"Elegir","options":[{"id":"b","text":"Manzana"}],"correct_option_id":"b"}
         errors = worker.structural_errors(source, translated, "en", "es", "quiz_question")
         self.assertTrue(any("immutable" in error for error in errors))
+        self.assertTrue(any("options" in error for error in errors))
 
     def test_placeholders_numbers_and_array_shape_are_preserved(self):
         source = {"prompt":"Choose {word} from 3 options"}
