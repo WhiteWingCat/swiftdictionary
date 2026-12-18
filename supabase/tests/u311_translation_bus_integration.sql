@@ -306,6 +306,14 @@ begin
   raise exception 'Scheduler did not switch to incremental mode after all courses reached 100%%';
  end if;
 
+ -- A pre-existing non-U3.11 game overlay must survive source withdrawal.
+ insert into private.quiz_question_translation_overlays(
+  question_id,question_revision,target_language_code,translation_revision,
+  prompt_text,explanation_text,option_translations,status,automated_qa_status,
+  translation_method,automated_qa_version
+ ) values('ci-ko-en-quiz',2,'ja',1,'Legacy Japanese prompt','Legacy explanation',null,
+  'approved','passed','ai_generated','legacy-ci');
+
  -- Withdrawing an approved database source removes it from the active source registry and public catalogue.
  update private.quiz_question_bank set status='retired' where question_id='ci-ko-en-quiz';
  if exists(select 1 from private.translation_course_sources
@@ -315,7 +323,7 @@ begin
  select value into v_published from public.u311_get_published_translations(
   'quiz_question','en','ko',array['ci-ko-en-quiz']) as value;
  if v_published is not null then raise exception 'Public reader exposed a withdrawn Quiz translation'; end if;
- if not exists(select 1 from private.quiz_question_translation_overlays where question_id='ci-ko-en-quiz' and automated_qa_version='ci-course-qa') then
+ if not exists(select 1 from private.quiz_question_translation_overlays where question_id='ci-ko-en-quiz' and automated_qa_version='legacy-ci') then
   raise exception 'Withdrawal must preserve pre-existing non-U3.11 game overlays';
  end if;
  if pg_catalog.strpos(pg_catalog.pg_get_functiondef('private.quiz_session_payload(uuid,boolean)'::pg_catalog.regprocedure),'question_revision')=0 then
