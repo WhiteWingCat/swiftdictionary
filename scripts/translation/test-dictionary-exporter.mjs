@@ -19,6 +19,9 @@ try{
   assert.equal(run.status,0,item.language+" exporter failed: "+run.stderr);
   const lines=fs.readFileSync(out,"utf8").trim().split(/\r?\n/);
   assert.equal(lines.length,1,item.language+" should export exactly one selected entry");
+  const dry=spawnSync(process.execPath,["scripts/translation/enqueue-content.mjs",out,"--dry-run"],{encoding:"utf8"});
+  assert.equal(dry.status,0,item.language+" JSONL enqueue dry-run failed: "+dry.stderr);
+  assert.match(dry.stdout,/"validated":1/);
   const envelope=JSON.parse(lines[0]);
   assert.equal(envelope.contentType,"dictionary_entry");
   assert.equal(envelope.sourceId,item.id);
