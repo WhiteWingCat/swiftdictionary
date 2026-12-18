@@ -19,6 +19,61 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("名詞","ja","en"),"noun")
         self.assertEqual(worker.map_pos_base("noun","en","zh"),"名词")
 
+    def test_batch_reviewer_restores_index_order_and_checks_each_translation(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":1,"approved":false,"issues":["wrong headword"]},{"index":0,"approved":true,"issues":[]}]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        records=[
+            {"source":{"headword":"door","part_of_speech":"noun","definition":"A movable entrance."},
+             "target":{"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian pada bangunan."},
+             "source_language":"en","target_language":"ms","content_type":"dictionary_entry"},
+            {"source":{"headword":"water","part_of_speech":"noun","definition":"A clear liquid."},
+             "target":{"headword":"udara","part_of_speech":"kata nama","definition":"Cecair jernih."},
+             "source_language":"en","target_language":"ms","content_type":"dictionary_entry"},
+        ]
+        result=reviewer.review_batch(records)
+        self.assertEqual(result,[{"approved":True,"issues":[]},{"approved":False,"issues":["wrong headword"]}])
+        self.assertEqual(len(reviewer.model.calls),1)
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Malaysian Standard Malay",prompt)
+        self.assertIn("literal calques",prompt)
+
+    def test_batch_reviewer_rejects_mixed_target_languages(self):
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=None
+        records=[
+            {"source":{},"target":{},"source_language":"en","target_language":"ms","content_type":"dictionary_entry"},
+            {"source":{},"target":{},"source_language":"en","target_language":"ja","content_type":"dictionary_entry"},
+        ]
+        with self.assertRaisesRegex(ValueError,"one target language"):
+            reviewer.review_batch(records)
+
+    def test_headword_backtranslation_uses_target_definition_context(self):
+        class FakeTranslator:
+            def translate_headword(self,headword,part_of_speech,definition,source,target):
+                self.context=(headword,part_of_speech,definition,source,target)
+                return "water"
+        class FakeReviewer:
+            def __init__(self): self.calls=0
+            def review(self,source,target,source_language,target_language,content_type,debug=False,headword_backtranslation=None):
+                self.calls+=1
+                if self.calls==1:
+                    raise ValueError('Semantic reviewer rejected translation: ["wrong headword"]')
+                if headword_backtranslation!="water":
+                    raise ValueError("Missing contextual backtranslation")
+                return True
+        source={"headword":"water","part_of_speech":"noun","definition":"A clear liquid."}
+        target={"headword":"air","part_of_speech":"kata nama","definition":"Cecair jernih yang diperlukan untuk hidup."}
+        translator=FakeTranslator(); reviewer=FakeReviewer()
+        result=worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",translator,reviewer)
+        self.assertTrue(result["used"])
+        self.assertEqual(translator.context,("air","kata nama",target["definition"],"ms","en"))
+        self.assertEqual(reviewer.calls,2)
+
     def test_generated_dictionary_translation_runs_every_quality_gate(self):
         class FakeTranslator:
             def translate(self,texts,source,target):
