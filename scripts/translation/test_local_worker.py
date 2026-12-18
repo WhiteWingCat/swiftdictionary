@@ -49,6 +49,24 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertTrue(any("placeholders" in error for error in errors))
         self.assertTrue(any("numeric" in error for error in errors))
 
+    def test_semantic_verdict_requires_explicit_approval(self):
+        self.assertTrue(worker.parse_semantic_verdict('{"approved":true,"issues":[]}'))
+        self.assertTrue(worker.parse_semantic_verdict('\\`\\`\\`json\\n{"approved":true,"issues":[]}\\n\\`\\`\\`'))
+
+    def test_semantic_verdict_rejects_only_with_concrete_issues(self):
+        with self.assertRaisesRegex(ValueError, "Semantic reviewer rejected translation"):
+            worker.parse_semantic_verdict('{"approved":false,"issues":["wrong headword"]}')
+        with self.assertRaisesRegex(ValueError, "contradictory"):
+            worker.parse_semantic_verdict('{"approved":false,"issues":[]}')
+        with self.assertRaisesRegex(ValueError, "contradictory"):
+            worker.parse_semantic_verdict('{"approved":true,"issues":["wrong headword"]}')
+
+    def test_semantic_verdict_rejects_malformed_or_untyped_json(self):
+        with self.assertRaisesRegex(ValueError, "invalid JSON"):
+            worker.parse_semantic_verdict("not json")
+        with self.assertRaisesRegex(ValueError, "invalid verdict types"):
+            worker.parse_semantic_verdict('{"approved":"true","issues":[]}')
+
     def test_payload_limit_and_language_pair_contract(self):
         self.assertEqual(worker.LANGS, {"en","zh","ms","ja"})
         self.assertEqual(worker.MAX_BYTES, 65536)
