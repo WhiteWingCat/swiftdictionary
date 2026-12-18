@@ -97,6 +97,7 @@ def main():
    metric_keys=["queue_wait_ms_simulated","translation_generation_ms","structural_qa_ms","similarity_screen_ms","semantic_review_ms","publication_ms_simulated","total_local_processing_ms"]
    summary={k:round(statistics.median(row[k] for row in trial_rows),3) for k in metric_keys}
    summary.update({"target_language":target,"batch_size":size,"repeats":args.repeats,"trials":trial_rows})
+   summary["records_per_second"]=round(size/(summary["total_local_processing_ms"]/1000),4) if summary["total_local_processing_ms"]>0 else 0.0
    results.append(summary)
  report={
   "benchmark":"SwiftDictionary U3.11 local translation pipeline",
