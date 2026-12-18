@@ -54,7 +54,7 @@ Deno.serve(async(req:Request)=>{
    const translated=await translate(job,key,base,model,qaModel);
    const {data:ok,error:publishError}=await db.rpc("u311_publish_translation_job",{
     p_job_id:job.id,p_worker_id:workerId,p_translated_payload:translated,
-    p_qa_version:"u3.11-structural-semantic-1",p_provider_profile:"default"
+    p_qa_version:"u3.11-structural-semantic-1",p_provider_profile:"translator="+model+"|semantic_qa="+qaModel
    });
    if(publishError) throw new Error("Publish failed");
    return {id:job.id,status:ok?"published":"superseded"};
