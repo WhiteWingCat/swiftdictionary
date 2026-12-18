@@ -22,6 +22,7 @@ on:
       - u3.11-multilingual-translation-bus
     paths:
       - '.github/workflows/u3-11-translation-infrastructure.yml'
+      - '.github/workflows/u3-11-translation-worker.yml'
       - 'supabase/migrations/*u311*'
       - 'supabase/tests/u311_*.sql'
       - 'js/core/translation-catalogue-client.js'
