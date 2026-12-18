@@ -1,5 +1,12 @@
 name: U3.11 Local Translation Model Validation
 on:
+  push:
+    branches:
+      - u3.11-multilingual-translation-bus
+    paths:
+      - 'scripts/translation/local-worker.py'
+      - 'scripts/translation/test_local_worker.py'
+      - '.github/workflows/u3-11-local-translation-model.yml'
   workflow_dispatch:
     inputs:
       run_model_smoke_test:
