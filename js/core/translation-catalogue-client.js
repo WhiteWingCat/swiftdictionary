@@ -263,7 +263,7 @@
    changed+=Number(setMissing(q,"explanation_translation",translated.explanation));
    applied+=Number(changed>0);
   }
-  return {requested:records.length,applied,stale};
+  return {requested:records.length,available:rows.size,applied,stale};
  }
  async function applyEducationTileQuestion(question,sourceLanguage,targetLanguage){
   const source=normalise(sourceLanguage),target=normalise(targetLanguage);
