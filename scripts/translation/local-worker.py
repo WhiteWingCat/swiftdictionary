@@ -11,7 +11,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen2.5-1.5B-Instruct"
 REVIEWER_REV = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 QA_VERSION = "u3.11-local-structural-labse-1"
-PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
+PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 PLACEHOLDER = re.compile(r"\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
@@ -182,9 +182,9 @@ class LocalSemanticReviewer:
         messages=[
             {"role":"system","content":system},
             {"role":"user","content":"SOURCE LANGUAGE: "+source_language+
-             "\\nTARGET LANGUAGE: "+target_language+
-             "\\nSOURCE JSON:\\n"+json.dumps(source,ensure_ascii=False)+
-             "\\n\\nTRANSLATED JSON:\\n"+json.dumps(target,ensure_ascii=False)}
+             "\nTARGET LANGUAGE: "+target_language+
+             "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
+             "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)}
         ]
         inputs=self.tokenizer.apply_chat_template(
             messages,tokenize=True,add_generation_prompt=True,return_tensors="pt"
