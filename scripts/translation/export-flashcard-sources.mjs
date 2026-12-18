@@ -30,12 +30,17 @@ if(language==="en"){
  }
 }
 const records=[];
+function localizedField(item,key){
+ const value=item[key+"Zh"]??item[key];
+ return typeof value==="string"&&value.trim()?value:undefined;
+}
 if(language==="en"){
  for(const item of sandbox.__phrases||[]){
   const slug=String(item.word||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   if(!slug)throw new Error("English phrase is missing a stable word identifier.");
   const payload={id:"phrase-"+slug,word:item.word,part:item.part||"phrase",cardKind:item.cardKind||"phrases",
    text:{definition:item.definition,examples:Array.isArray(item.examples)?item.examples:[]}};
+  for(const key of ["description","details"])if(typeof item[key]==="string"&&item[key].trim())payload.text[key]=item[key];
   records.push({contentType:"flashcard_item",sourceId:"flashcards.en.phrase."+slug,
    sourceRevision:String(item.sourceMetadata?.revision??item.revision??1),sourceLanguage:"en",
    schemaVersion:"flashcard-v1",promptVersion:"u3.11-flashcards-1",payload});
@@ -52,6 +57,7 @@ if(language==="en"){
     hskLevel:item.hskLevel??null,difficulty:item.difficulty||"beginner",
     availableModes:Array.isArray(item.availableModes)?item.availableModes:[],
     text:{definition,example}};
+   for(const key of ["description","details"]){const value=localizedField(item,key);if(value)payload.text[key]=value;}
    records.push({contentType:"flashcard_item",sourceId:"flashcards.zh.card."+item.id,
     sourceRevision:String(item.sourceMetadata?.revision??item.revision??1),sourceLanguage:"zh",
     schemaVersion:"flashcard-v1",promptVersion:"u3.11-flashcards-1",payload});
