@@ -94,15 +94,29 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Malaysian Standard Malay",prompt)
         self.assertIn("literal calques",prompt)
 
-    def test_batch_reviewer_rejects_mixed_target_languages(self):
+    def test_batch_reviewer_supports_mixed_targets_with_language_specific_guidance(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]},{"index":1,"approved":true,"issues":[]}]}'}}]}
         reviewer=object.__new__(worker.LocalSemanticReviewer)
-        reviewer.model=None
+        reviewer.model=FakeModel()
         records=[
-            {"source":{},"target":{},"source_language":"en","target_language":"ms","content_type":"dictionary_entry"},
-            {"source":{},"target":{},"source_language":"en","target_language":"ja","content_type":"dictionary_entry"},
+            {"source":{"headword":"door","part_of_speech":"noun","definition":"A movable entrance."},
+             "target":{"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian pada bangunan."},
+             "source_language":"en","target_language":"ms","content_type":"dictionary_entry"},
+            {"source":{"headword":"door","part_of_speech":"noun","definition":"A movable entrance."},
+             "target":{"headword":"ドア","part_of_speech":"名詞","definition":"出入りするために開閉する部分です。"},
+             "source_language":"en","target_language":"ja","content_type":"dictionary_entry"},
         ]
-        with self.assertRaisesRegex(ValueError,"one target language"):
-            reviewer.review_batch(records)
+        result=reviewer.review_batch(records)
+        self.assertEqual(result,[{"approved":True,"issues":[]},{"approved":True,"issues":[]}])
+        self.assertEqual(len(reviewer.model.calls),1)
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Malaysian Standard Malay fluency calibration",prompt)
+        self.assertIn("Japanese fluency calibration",prompt)
+
 
     def test_headword_backtranslation_uses_target_definition_context(self):
         class FakeTranslator:
