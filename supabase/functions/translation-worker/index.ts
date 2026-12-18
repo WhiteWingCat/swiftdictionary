@@ -15,10 +15,11 @@ function structuralErrors(source:unknown, translated:unknown, sourceLanguage:str
    const numbers=(value:string)=>value.match(/\d+(?:[.,]\d+)?/g)||[];
    if(JSON.stringify([...placeholders(a)].sort())!==JSON.stringify([...placeholders(b)].sort())) errors.push(path+" must preserve placeholders and markup tokens");
    if(JSON.stringify([...numbers(a)].sort())!==JSON.stringify([...numbers(b)].sort())) errors.push(path+" must preserve numeric values");
+   const substantialSource=[...a].length>=4;
    const sourceHasLatin=/[A-Za-z]/.test(a);
    const sourceHasHan=/\p{Script=Han}/u.test(a);
-   if((targetLanguage==="ja"||targetLanguage==="zh")&&sourceHasLatin&&!(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(b))) errors.push(path+" appears untranslated for the requested CJK target");
-   if((targetLanguage==="en"||targetLanguage==="ms")&&sourceHasHan&&!/[A-Za-z]/.test(b)) errors.push(path+" appears untranslated for the requested Latin-script target");
+   if(substantialSource&&(targetLanguage==="ja"||targetLanguage==="zh")&&sourceHasLatin&&!(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(b))) errors.push(path+" appears untranslated for the requested CJK target");
+   if(substantialSource&&(targetLanguage==="en"||targetLanguage==="ms")&&sourceHasHan&&!/[A-Za-z]/.test(b)) errors.push(path+" appears untranslated for the requested Latin-script target");
    return;
   }
   if(Array.isArray(a)){if(!Array.isArray(b)||a.length!==b.length){errors.push(path+" must preserve array length");return;}a.forEach((v,i)=>walk(v,b[i],path+"["+i+"]"));return;}
