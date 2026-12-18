@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
 const gameOverlayMigration = fs.readFileSync("supabase/migrations/20261218120000_u311_game_overlay_publication.sql","utf8");
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
+const workerQa = fs.readFileSync("supabase/functions/translation-worker/qa.ts","utf8");
+const workerQaTest = fs.readFileSync("supabase/functions/translation-worker/qa_test.ts","utf8");
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
 const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
 const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-exporter.mjs","utf8");
@@ -87,6 +89,11 @@ assert.ok(flashcardExporter.includes("flashcards: Object.freeze") && flashcardEx
 assert.ok(flashcardDiff.includes("revision bump") && flashcardDiff.includes("worktree"), "Flashcards diff detector must require revision bumps");
 assert.ok(flashcardTest.includes("zh-char-516b") && flashcardTest.includes("make-a-decision"), "Flashcards fixtures must cover English and Chinese");
 assert.ok(worker.includes('contentType==="flashcard_item"') && worker.includes("For Flashcards"), "Flashcards QA must preserve learning headwords and card mechanics");
+assert.ok(worker.includes("semanticReview(job,parsed,key,base,qaModel)") && worker.includes("TRANSLATION_SEMANTIC_QA_ENABLED") && worker.includes("TRANSLATION_SEMANTIC_QA_MODEL"), "Worker must require an explicitly enabled independent semantic QA model before publication");
+assert.ok(worker.includes("u3.11-structural-semantic-1") && workerQa.includes("export async function semanticReview") && workerQa.includes("approved!==true"), "Semantic QA must fail closed and version its publication verdict");
+assert.ok(workerQaTest.includes("approved:false") && workerQaTest.includes("malformed"), "Semantic QA tests must cover rejected and malformed reviewer verdicts");
+assert.ok(workflow.includes("deno test supabase/functions/translation-worker/qa_test.ts"), "Semantic QA unit tests must run in CI");
+
 assert.ok(client.includes("applyFlashcards") && contentLoader.includes("applyFlashcards"), "Published Flashcards translations must be applied before rendering");
 assert.ok(client.includes("applyQuizQuestions") && client.includes("applyEducationTileQuestion"), "Published Quiz and EducationTile translation readers must exist");
 assert.ok(quizRuntime.includes("quizApplyPublishedTranslations") && gamesRuntime.includes("applyPublishedEducationTileTranslation"), "Published game translations must be applied to live snapshots");
