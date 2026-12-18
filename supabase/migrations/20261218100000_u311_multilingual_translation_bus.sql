@@ -76,6 +76,12 @@ end; $function$;
 create or replace function private.enqueue_quiz_translation_source()
 returns trigger language plpgsql security definer set search_path='' as $function$
 begin
+ if tg_op='UPDATE' and old.status='approved' and new.status<>'approved' then
+  update private.translation_jobs set status='superseded',locked_at=null,locked_by=null,updated_at=now()
+  where content_type='quiz_question' and source_id=old.question_id and source_revision=old.revision::text
+    and status in ('queued','failed','processing');
+  return new;
+ end if;
  if new.status='approved' then
   if tg_op='INSERT' then
    perform private.enqueue_translation_jobs('quiz_question',new.question_id,new.revision::text,new.learning_language_code,
@@ -97,6 +103,13 @@ end; $function$;
 create or replace function private.enqueue_educationtile_translation_source()
 returns trigger language plpgsql security definer set search_path='' as $function$
 begin
+ if tg_op='UPDATE' and private.is_educationtile_source_eligible(old.status,old.review_status)
+    and not private.is_educationtile_source_eligible(new.status,new.review_status) then
+  update private.translation_jobs set status='superseded',locked_at=null,locked_by=null,updated_at=now()
+  where content_type='educationtile_question' and source_id=old.question_id and source_revision=old.revision::text
+    and status in ('queued','failed','processing');
+  return new;
+ end if;
  if private.is_educationtile_source_eligible(new.status,new.review_status) then
   if tg_op='INSERT' then
    perform private.enqueue_translation_jobs('educationtile_question',new.question_id,new.revision::text,new.learning_language_code,
