@@ -69,6 +69,8 @@ jobs:
       - uses: denoland/setup-deno@v2
       - run: node --check scripts/translation/enqueue-content.mjs
       - run: node --check scripts/translation/enqueue-via-oidc.mjs
+      - run: node --check scripts/translation/scan-course-sources.mjs
+      - run: node scripts/translation/scan-course-sources.mjs --target ko --source en --dry-run
       - run: node scripts/translation/test-enqueue-via-oidc.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
       - run: node --check scripts/translation/export-lesson-sources.mjs
