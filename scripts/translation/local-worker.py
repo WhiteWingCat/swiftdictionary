@@ -11,7 +11,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-5"
+QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-6"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -23,8 +23,8 @@ KANA = re.compile(r"[\u3040-\u30ff]")
 MAX_BYTES, MAX_TOKENS, BATCH = 65536, 512, 8
 MIN_SIMILARITY = 0.42
 IMMUTABLE = {"id","code","question_type","difficulty","correct_option_id","expected_boolean","accepted_answers","answer","answer_index","answerIndex","order","level","topicId","topic_id","learning_objective_id","source_lesson_id"}
-DAILY_TEXT = {"title","body","example","definition","tip","category","examples","questions","explanation","q","instruction","summary","prompt","applicationExamples"}
-FLASH_TEXT = {"definition","example","examples"}
+DAILY_TEXT = {"title","body","example","definition","tip","category","examples","questions","explanation","q","instruction","summary","prompt","applicationExamples","description","details"}
+FLASH_TEXT = {"definition","example","examples","description","details"}
 QUIZ_TEXT = {"prompt","explanation"}
 TILE_TEXT = {"prompt","hint","explanation"}
 
@@ -43,8 +43,8 @@ def immutable(content_type, path, key):
 
 def allowed(content_type, path, key):
     if content_type == "dictionary_entry":
-        if not path: return key in {"headword","part_of_speech","definition","examples","senses","tip","breakdown"}
-        if path == ("senses",): return key in {"id","part","definition","examples"}
+        if not path: return key in {"headword","part_of_speech","definition","examples","senses","tip","breakdown","description","details"}
+        if path == ("senses",): return key in {"id","part","definition","examples","description","details"}
         if len(path) == 2 and path[0] == "senses": return key in {"id","part","definition","examples"}
         return True
     if content_type == "daily_learning_item": return (not path and key == "text") or (bool(path) and key in DAILY_TEXT)
@@ -182,12 +182,12 @@ class LocalSemanticReviewer:
 
     def review(self,source,target,source_language,target_language,content_type,debug=False):
         guidance={
-            "dictionary_entry":"Review headword, part of speech, every sense, definition and examples independently. A correct definition MUST NOT excuse an incorrect headword. For example, English 'door' translated as Malay 'tingkap' (window) is wrong and must be rejected even if the definition describes a door.",
+            "dictionary_entry":"Review headword, part of speech, every sense, definition, description, details and examples independently. A correct definition MUST NOT excuse an incorrect headword. For example, English 'door' translated as Malay 'tingkap' (window) is wrong and must be rejected even if the definition describes a door.",
             "lesson":"Preserve learning-language vocabulary, headwords, phrases, pinyin, pronunciation, answers and learning targets. Review supporting instruction, explanation and examples; check every translated term independently.",
             "daily_learning_item":"Preserve vocabulary/headwords, parts of speech, phonetic forms, identifiers, answers and difficulty. Review supporting titles, explanations, examples and prompts; check every translated term independently.",
             "flashcard_item":"Preserve learning-language words/phrases, pinyin, parts of speech, difficulty, modes and identity. Review definitions and example sentences; ensure each definition describes the displayed headword.",
-            "quiz_question":"Review only prompt and explanation. Answer options are immutable and must not be changed. Ensure prompts preserve the intended question and explanation.",
-            "educationtile_question":"Review only prompt, hint and explanation. Never invent or translate answer options; ensure hints do not reveal or change the answer."
+            "quiz_question":"Review prompt, explanation and any included description/details. Answer options are immutable and must not be changed. Ensure prompts preserve the intended question and explanation.",
+            "educationtile_question":"Review prompt, hint, explanation and any included description/details. Never invent or translate answer options; ensure hints do not reveal or change the answer."
         }.get(content_type,"Preserve identifiers and answer semantics; review every translatable field independently.")
         system=(
             "You are an independent multilingual translation QA gate, not a copy editor. Review the translation; do not rewrite it. "
