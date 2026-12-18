@@ -238,7 +238,7 @@ create or replace function public.u311_get_published_translations(
   'content_type',c.content_type,'source_id',c.source_id,'source_revision',c.source_revision,
   'source_hash',c.source_hash,'source_language',c.source_language,'target_language',c.target_language,
   'translation_revision',c.translation_revision,'translated_payload',c.translated_payload,
-  'published_at',c.published_at
+  'automated_qa_status',c.automated_qa_status,'published_at',c.published_at
  )
  from private.translation_catalogue c
  where p_content_type ~ '^[a-z][a-z0-9_]{1,63}
