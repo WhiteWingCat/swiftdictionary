@@ -11,6 +11,7 @@ on:
     branches:
       - u3.11-multilingual-translation-bus
     paths:
+      - '.github/workflows/u3-11-translation-infrastructure.yml'
       - 'supabase/migrations/*u311*'
       - 'supabase/functions/translation-worker/**'
       - 'scripts/translation/**'
