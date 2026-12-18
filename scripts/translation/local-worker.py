@@ -18,6 +18,7 @@ QA_VERSION = "u3.11-local-hymt3-qwen3-8b-strict-fluency-9"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
+MODEL_LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malay (Malaysian Standard Malay)","ja":"Japanese"}
 FLUENCY_GUIDANCE = {
     "zh": (
         "Simplified Chinese fluency calibration: reject literal English syntax even when its meaning is guessable. "
@@ -265,7 +266,7 @@ class Translator:
     def translate(self,texts,source,target):
         if source not in LANGS or target not in LANGS or source==target:
             raise ValueError("Invalid language pair")
-        target_name=LANGUAGE_NAMES[target]
+        target_name=MODEL_LANGUAGE_NAMES[target]
         output=[]
         for text in texts:
             prompt=(
@@ -281,7 +282,7 @@ class Translator:
         if source not in LANGS or target not in LANGS or source==target:
             raise ValueError("Invalid language pair")
         prompt=(
-            "Translate this dictionary headword from "+LANGUAGE_NAMES[source]+" into "+LANGUAGE_NAMES[target]+". "
+            "Translate this dictionary headword from "+MODEL_LANGUAGE_NAMES[source]+" into "+MODEL_LANGUAGE_NAMES[target]+". "
             "Use the part of speech and definition to select the correct sense. "
             "Return only the natural, standard target-language dictionary headword. "
             "Do not copy the source word, add an explanation, or include a sentence.\n"
