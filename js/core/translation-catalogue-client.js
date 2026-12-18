@@ -105,7 +105,7 @@
   const priorProvenance=entry.translationProvenance&&typeof entry.translationProvenance==="object"&&!Array.isArray(entry.translationProvenance)
    ? {...entry.translationProvenance}
    : entry.translationProvenance ? {legacy:entry.translationProvenance} : {};
-  priorProvenance[lang]=priorProvenance[lang]||{sourceType:"swift-translation-bus",qaStatus:"passed",promptVersion:"u3.11-dictionary-1"};
+  if(!priorProvenance[lang]||typeof priorProvenance[lang]!=="object"||Array.isArray(priorProvenance[lang])) priorProvenance[lang]={sourceType:"swift-translation-bus",qaStatus:"passed",promptVersion:"u3.11-dictionary-1"};
   entry.translationProvenance=priorProvenance;
   return changed;
  }
