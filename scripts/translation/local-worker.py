@@ -14,7 +14,7 @@ REVIEWER_FILES = [
     "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
     "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
 ]
-QA_VERSION = "u3.11-local-structural-qwen7b-labse-1"
+QA_VERSION = "u3.11-local-structural-qwen7b-labse-2"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
