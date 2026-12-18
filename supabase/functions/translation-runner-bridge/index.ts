@@ -78,27 +78,6 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
     return json({ ok: false, error: error instanceof Error ? error.message : "Unauthorized." }, 401);
   }
 
-  let settings = dependencies.workerSettings;
-  if (!settings) {
-    const { data, error } = await supabase.rpc("u311_get_translation_worker_settings");
-    if (error || !isRecord(data) ||
-      typeof data.local_worker_enabled !== "boolean" ||
-      typeof data.source_enqueue_enabled !== "boolean" ||
-      !Number.isInteger(data.daily_budget) ||
-      Number(data.daily_budget) < 0 || Number(data.daily_budget) > 50
-    ) {
-      return json({ ok: false, error: "Translation worker controls are unavailable or invalid; processing is disabled." }, 503);
-    }
-    settings = {
-      local_worker_enabled: data.local_worker_enabled,
-      source_enqueue_enabled: data.source_enqueue_enabled,
-      daily_budget: Number(data.daily_budget),
-    };
-  }
-  const enabled = dependencies.localWorkerEnabled ?? settings.local_worker_enabled;
-  const sourceEnqueueEnabled = dependencies.sourceEnqueueEnabled ?? settings.source_enqueue_enabled;
-  const dailyBudget = dependencies.dailyBudget ?? settings.daily_budget;
-
   let body: unknown;
   try {
     body = await request.json();
@@ -120,6 +99,27 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       auth: { autoRefreshToken: false, persistSession: false },
     });
   }
+
+  let settings = dependencies.workerSettings;
+  if (!settings) {
+    const { data, error } = await supabase.rpc("u311_get_translation_worker_settings");
+    if (error || !isRecord(data) ||
+      typeof data.local_worker_enabled !== "boolean" ||
+      typeof data.source_enqueue_enabled !== "boolean" ||
+      !Number.isInteger(data.daily_budget) ||
+      Number(data.daily_budget) < 0 || Number(data.daily_budget) > 50
+    ) {
+      return json({ ok: false, error: "Translation worker controls are unavailable or invalid; processing is disabled." }, 503);
+    }
+    settings = {
+      local_worker_enabled: data.local_worker_enabled,
+      source_enqueue_enabled: data.source_enqueue_enabled,
+      daily_budget: Number(data.daily_budget),
+    };
+  }
+  const enabled = dependencies.localWorkerEnabled ?? settings.local_worker_enabled;
+  const sourceEnqueueEnabled = dependencies.sourceEnqueueEnabled ?? settings.source_enqueue_enabled;
+  const dailyBudget = dependencies.dailyBudget ?? settings.daily_budget;
 
   if (body.action === "status") {
     return json({
