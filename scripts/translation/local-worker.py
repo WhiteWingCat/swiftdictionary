@@ -318,6 +318,7 @@ def run_queue(limit,bridge,model_factory=None):
             job_id=job.get("id")
             attempts=max(1,int(job.get("attempts") or 1))
             started=time.perf_counter()
+            current_stage="payload_validation"
             metrics={"queue_wait_ms":None,"translation_generation_ms":None,
                 "structural_qa_ms":None,"similarity_screen_ms":None,
                 "semantic_review_ms":None,"publication_ms":None}
@@ -336,24 +337,29 @@ def run_queue(limit,bridge,model_factory=None):
                 payload=job.get("source_payload")
                 if not isinstance(payload,dict):
                     raise ValueError("Claimed source payload is not an object.")
+                current_stage="translation_generation"
                 stage=time.perf_counter()
                 translated,source_fields,target_fields=translate_payload(
                     payload,kind,source,target,translator
                 )
                 metrics["translation_generation_ms"]=round((time.perf_counter()-stage)*1000,3)
+                current_stage="structural_qa"
                 stage=time.perf_counter()
                 errors=structural_errors(payload,translated,source,target,kind)
                 metrics["structural_qa_ms"]=round((time.perf_counter()-stage)*1000,3)
                 if errors:
                     raise ValueError("Structural QA: "+"; ".join(errors[:6]))
+                current_stage="similarity_screen"
                 stage=time.perf_counter()
                 similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
                 metrics["similarity_screen_ms"]=round((time.perf_counter()-stage)*1000,3)
                 if similarity<MIN_SIMILARITY:
                     raise ValueError(f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}.")
+                current_stage="semantic_review"
                 stage=time.perf_counter()
                 reviewer.review(payload,translated,source,target,kind)
                 metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
+                current_stage="publication"
                 stage=time.perf_counter()
                 result=bridge.call({
                     "action":"publish","worker_id":worker_id,
@@ -373,9 +379,7 @@ def run_queue(limit,bridge,model_factory=None):
             except Exception as error:
                 totals["failed"]+=1
                 metrics["total_job_processing_ms"]=round((time.perf_counter()-started)*1000,3)
-                metrics["failed_stage"]=next((key for key in (
-                    "translation_generation_ms","structural_qa_ms","similarity_screen_ms","semantic_review_ms"
-                ) if metrics[key] is None), "publication")
+                metrics["failed_stage"]=current_stage
                 retry_seconds=min(86400,30*(2**min(attempts,10)))
                 try:
                     stage=time.perf_counter()
