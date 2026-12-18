@@ -331,24 +331,28 @@ def main():
             out=translator.translate([text],src,dst)[0]; score=gate.score(text,out)
             print(json.dumps({"pair":src+"->"+dst,"output":out,"similarity":round(score,4)},ensure_ascii=False))
             if not out.strip() or score<0.30: raise RuntimeError("Smoke test failed for "+src+"->"+dst)
-        review_cases=[
-            ("en","ms","dictionary_entry",
-             {"headword":"door","part_of_speech":"noun","definition":"A part of a building or vehicle that opens and closes to allow people to enter or leave."},
-             {"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian pada bangunan atau kenderaan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar."},
-             {"headword":"tingkap","part_of_speech":"kata nama","definition":"Bahagian pada bangunan atau kenderaan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar."}),
-            ("ms","ja","dictionary_entry",
-             {"headword":"rumah","part_of_speech":"kata nama","definition":"Bangunan atau tempat yang didiami oleh seseorang atau keluarga."},
-             {"headword":"家","part_of_speech":"名詞","definition":"人や家族が住む建物または場所。"},
-             {"headword":"学校","part_of_speech":"名詞","definition":"人や家族が住む建物または場所。"}),
-            ("zh","en","dictionary_entry",
-             {"headword":"苹果","part_of_speech":"名词","definition":"一种常见的可食用水果。"},
-             {"headword":"apple","part_of_speech":"noun","definition":"A common edible fruit."},
-             {"headword":"car","part_of_speech":"noun","definition":"A common edible fruit."}),
-            ("ja","zh","dictionary_entry",
-             {"headword":"猫","part_of_speech":"名詞","definition":"家で飼われることが多い小さな動物。"},
-             {"headword":"猫","part_of_speech":"名词","definition":"一种经常被人们在家中饲养的小动物。"},
-             {"headword":"狗","part_of_speech":"名词","definition":"一种经常被人们在家中饲养的小动物。"})
-        ]
+        door_entries={
+            "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
+            "zh":{"headword":"门","part_of_speech":"名词","definition":"门是房间或建筑物出入口处可以打开和关闭的部分。"},
+            "ms":{"headword":"pintu","part_of_speech":"kata nama","definition":"Pintu ialah bahagian yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar dari bilik atau bangunan."},
+            "ja":{"headword":"ドア","part_of_speech":"名詞","definition":"ドアは、部屋や建物に出入りするために開閉する部分です。"}
+        }
+        wrong_headwords={"en":"window","zh":"窗户","ms":"tingkap","ja":"窓"}
+        wrong_definitions={
+            "en":"A window is an opening in a wall that lets in light and air.",
+            "zh":"窗户是墙上的开口，用于采光和通风。",
+            "ms":"Tingkap ialah bukaan pada dinding yang membolehkan cahaya dan udara masuk.",
+            "ja":"窓は壁にある開口部で、光や風を取り入れるためのものです。"
+        }
+        review_cases=[]
+        for src in ("en","zh","ms","ja"):
+            for dst in ("en","zh","ms","ja"):
+                if src==dst: continue
+                source=door_entries[src]
+                good=door_entries[dst]
+                bad={**good,"headword":wrong_headwords[dst]}
+                review_cases.append((src,dst,"dictionary_entry",source,good,bad))
+        definition_negative_pairs={("en","ms"),("zh","en"),("ms","ja"),("ja","zh")}
         for src,dst,kind,source,good,bad in review_cases:
             reviewer.review(source,good,src,dst,kind,debug=True)
             try:
@@ -356,8 +360,19 @@ def main():
             except ValueError:
                 pass
             else:
-                raise RuntimeError("Independent reviewer accepted a deliberately incorrect "+src+"->"+dst+" translation")
-            print(json.dumps({"review_pair":src+"->"+dst,"positive":"approved","negative":"rejected"}))
+                raise RuntimeError("Independent reviewer accepted an incorrect headword for "+src+"->"+dst)
+            if (src,dst) in definition_negative_pairs:
+                bad_definition={**good,"definition":wrong_definitions[dst]}
+                try:
+                    reviewer.review(source,bad_definition,src,dst,kind,debug=True)
+                except ValueError:
+                    pass
+                else:
+                    raise RuntimeError("Independent reviewer accepted an incorrect definition for "+src+"->"+dst)
+            print(json.dumps({
+                "review_pair":src+"->"+dst,"positive":"approved","wrong_headword":"rejected",
+                "wrong_definition":"rejected" if (src,dst) in definition_negative_pairs else "not_run"
+            }))
         return
     bridge_url=os.environ.get("TRANSLATION_BRIDGE_URL","").strip()
     if not bridge_url:
