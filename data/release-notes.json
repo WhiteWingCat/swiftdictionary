@@ -2,7 +2,7 @@
   "currentVersion": "3.10.0",
   "title": "SwiftDictionary Update 3.10.0",
   "releasedAt": null,
-  "intro": "Update 3.10.0 adds Japanese as an optional translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses. Japanese remains unavailable as a standalone learning course, and English and Simplified Chinese Dictionary translation coverage is complete; Malaysian Standard Malay Dictionary Japanese coverage is complete.",
+  "intro": "Update 3.10.0 adds Japanese as an optional translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses. Japanese remains unavailable as a standalone learning course, and all three Dictionary courses have complete Japanese translation coverage.",
   "sections": {
     "added": [
       "Added Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses.",
