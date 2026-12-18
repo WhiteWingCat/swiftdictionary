@@ -46,7 +46,7 @@ async function authenticate(request: Request): Promise<void> {
     payload.ref !== REF ||
     payload.workflow_ref !== WORKFLOW_REF ||
     payload.actor !== ACTOR ||
-    payload.event_name !== "workflow_dispatch"
+    !(["workflow_dispatch", "push"].includes(String(payload.event_name)))
   ) {
     throw new Error("GitHub workflow identity is not authorized for this translation worker.");
   }
@@ -62,16 +62,8 @@ Deno.serve(async (request) => {
   }
 
   const enabled = Deno.env.get("TRANSLATION_LOCAL_WORKER_ENABLED") === "true";
+  const sourceEnqueueEnabled = Deno.env.get("TRANSLATION_SOURCE_ENQUEUE_ENABLED") === "true";
   const dailyBudget = Number.parseInt(Deno.env.get("TRANSLATION_MAX_JOBS_PER_DAY") ?? "0", 10);
-  if (!enabled || !Number.isInteger(dailyBudget) || dailyBudget <= 0) {
-    return json({ ok: true, disabled: true, jobs: [] });
-  }
-
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!supabaseUrl || !serviceRoleKey) {
-    return json({ ok: false, error: "Translation bridge service configuration is incomplete." }, 503);
-  }
 
   let body: unknown;
   try {
@@ -83,9 +75,54 @@ Deno.serve(async (request) => {
     return json({ ok: false, error: "Invalid translation bridge action." }, 400);
   }
 
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceRoleKey) {
+    return json({ ok: false, error: "Translation bridge service configuration is incomplete." }, 503);
+  }
+
   const supabase = createClient(supabaseUrl, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
+
+  if (body.action === "enqueue") {
+    if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true, validated: 0, enqueued: 0 });
+    if (!Array.isArray(body.jobs) || body.jobs.length < 1 || body.jobs.length > 20) {
+      return json({ ok: false, error: "Enqueue batches must contain 1 to 20 source records." }, 400);
+    }
+    const allowedTypes = new Set(["dictionary_entry", "lesson", "daily_learning_item", "flashcard_item"]);
+    let enqueued = 0;
+    for (const item of body.jobs) {
+      if (!isRecord(item) || !allowedTypes.has(String(item.content_type))) {
+        return json({ ok: false, error: "Unsupported source content envelope." }, 400);
+      }
+      if (
+        typeof item.source_id !== "string" || !item.source_id.trim() || item.source_id.length > 240 ||
+        typeof item.source_revision !== "string" || !item.source_revision.trim() || item.source_revision.length > 64 ||
+        typeof item.source_language !== "string" || !/^[a-z]{2,3}$/.test(item.source_language) ||
+        (!isRecord(item.payload) && !Array.isArray(item.payload)) ||
+        new TextEncoder().encode(JSON.stringify(item.payload)).byteLength > 64000
+      ) {
+        return json({ ok: false, error: "Invalid or oversized source record." }, 400);
+      }
+      const { data, error } = await supabase.rpc("u311_enqueue_translation_jobs", {
+        p_content_type: item.content_type,
+        p_source_id: item.source_id,
+        p_source_revision: item.source_revision,
+        p_source_language: item.source_language,
+        p_source_payload: item.payload,
+        p_schema_version: typeof item.schema_version === "string" ? item.schema_version.slice(0, 64) : "1",
+        p_prompt_version: typeof item.prompt_version === "string" ? item.prompt_version.slice(0, 64) : "u3.11-1",
+      });
+      if (error) return json({ ok: false, error: "Source enqueue RPC rejected a record." }, 502);
+      enqueued += Number(data) || 0;
+    }
+    return json({ ok: true, validated: body.jobs.length, enqueued });
+  }
+
+  if (!enabled || !Number.isInteger(dailyBudget) || dailyBudget <= 0) {
+    return json({ ok: true, disabled: true, jobs: [] });
+  }
 
   if (body.action === "claim") {
     if (!isUuid(body.worker_id)) return json({ ok: false, error: "Invalid worker identity." }, 400);
