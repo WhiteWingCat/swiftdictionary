@@ -64,7 +64,7 @@ export async function semanticReview(
  job:QaJob,translated:unknown,key:string,base:string,model:string,fetcher:typeof fetch=fetch
 ):Promise<void>{
  const contentGuidance=job.content_type==="dictionary_entry"
-  ? "For Dictionary entries, the headword is a translatable field and must be rendered naturally in the target language. Preserve part of speech, sense IDs/order and source record identity."
+  ? "For Dictionary entries, the headword and part_of_speech fields are translatable and must be rendered naturally in the target language. Preserve sense IDs/order and source record identity."
   : job.content_type==="lesson"
    ? "For Lessons, preserve learning-language vocabulary, headwords, phrases, pinyin, pronunciation, answer values and learning targets exactly; review translated titles, summaries, prompts, instructional prose, explanations and examples."
    : job.content_type==="daily_learning_item"
