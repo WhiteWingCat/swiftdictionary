@@ -218,6 +218,39 @@ Deno.test("course rollout, database inventory and scan completion use guarded RP
   assertEquals(scanDb.calls[0].name, "u311_complete_translation_course_scan");
 });
 
+Deno.test("static source withdrawals are separately gated and bounded", async () => {
+  const sources = [{ content_type: "dictionary_entry", source_id: "old-word", source_language: "en" }];
+  const disabledDb = mockSupabase(1);
+  const disabled = await handleRequest(
+    await makeRequest({ action: "withdraw", sources }),
+    dependencies(disabledDb),
+  );
+  assertEquals(disabled.status, 200);
+  assertEquals((await disabled.json()).disabled, true);
+  assertEquals(disabledDb.calls.length, 0);
+
+  const enabledDb = mockSupabase(1);
+  const enabled = await handleRequest(
+    await makeRequest({ action: "withdraw", sources }),
+    dependencies(enabledDb, { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(enabled.status, 200);
+  assertEquals((await enabled.json()).records, 1);
+  assertEquals(enabledDb.calls[0].name, "u311_withdraw_translation_sources");
+
+  const tooMany = await handleRequest(
+    await makeRequest({ action: "withdraw", sources: Array.from({ length: 21 }, (_, i) => ({ ...sources[0], source_id: String(i) })) }),
+    dependencies(mockSupabase(0), { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(tooMany.status, 400);
+
+  const invalid = await handleRequest(
+    await makeRequest({ action: "withdraw", sources: [{ ...sources[0], content_type: "private_user_data" }] }),
+    dependencies(mockSupabase(0), { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(invalid.status, 400);
+});
+
 Deno.test("disabled worker never claims jobs; enabled worker enforces batch limits", async () => {
   const supabase = mockSupabase([]);
   const request = await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 5 });
