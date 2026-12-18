@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """U3.11 offline translation worker. No inference API is called."""
 from __future__ import annotations
-import argparse, copy, hashlib, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error, uuid
+import argparse, copy, hashlib, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, urllib.error, uuid
 from datetime import datetime
 from typing import Any
 
@@ -14,10 +14,29 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-strict-fluency-8"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-strict-fluency-9"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
+FLUENCY_GUIDANCE = {
+    "zh": (
+        "Simplified Chinese fluency calibration: reject literal English syntax even when its meaning is guessable. "
+        "For the source meaning 'a movable part of a room or building that opens and closes to let people enter or leave', "
+        "the candidate '一个开放和关闭的房间或建筑物的移动部分,让人们进入或离开。' is unidiomatic and MUST be rejected; "
+        "a natural form is '房间或建筑物中可以开关、供人进出的活动部分。'. Do not accept the bad example as a stylistic variant."
+    ),
+    "ms": (
+        "Malaysian Standard Malay fluency calibration: reject literal English calques and unnatural clause structure. "
+        "For a door definition, 'Bahagian bergerak bilik atau bangunan yang membuka dan menutup untuk membiarkan orang masuk atau pergi.' "
+        "is an unnatural calque and MUST be rejected; a natural form is "
+        "'Bahagian pada bilik atau bangunan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar.'"
+    ),
+    "ja": (
+        "Japanese fluency calibration: reject literal English syntax and unnatural causative phrasing. "
+        "For a door definition, '部屋や建物の移動可能な部分は、人々が入るか出るかを許すために開かれ閉じます。' "
+        "is unnatural and MUST be rejected; a natural form is '部屋や建物に出入りするために開閉する部分です。'."
+    ),
+}
 PLACEHOLDER = re.compile(r"\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 LATIN = re.compile(r"[A-Za-z]")
@@ -222,6 +241,19 @@ class Translator:
             n_gpu_layers=0,use_mmap=True,verbose=False
         )
 
+    def _generate(self,prompt,max_tokens=1024):
+        response=self.model.create_chat_completion(
+            messages=[{"role":"user","content":prompt}],
+            temperature=0.0,top_p=0.6,top_k=20,
+            repeat_penalty=1.05,max_tokens=max_tokens,seed=42
+        )
+        choices=response.get("choices") or []
+        message=choices[0].get("message") if choices else None
+        value=message.get("content") if isinstance(message,dict) else None
+        if not isinstance(value,str) or not value.strip():
+            raise ValueError("Hy-MT3 returned an empty translation.")
+        return value.strip()
+
     def translate(self,texts,source,target):
         if source not in LANGS or target not in LANGS or source==target:
             raise ValueError("Invalid language pair")
@@ -230,21 +262,26 @@ class Translator:
         for text in texts:
             prompt=(
                 "Translate the following text into "+target_name+". "
-                "Note that you should only output the translated result without any additional explanation:\\n\\n"
-                +text
+                "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "
+                "Preserve the full meaning; do not copy source-language word order or leave source text untranslated. "
+                "Output only the translated result without any additional explanation:\n\n"+text
             )
-            response=self.model.create_chat_completion(
-                messages=[{"role":"user","content":prompt}],
-                temperature=0.0,top_p=0.6,top_k=20,
-                repeat_penalty=1.05,max_tokens=1024,seed=42
-            )
-            choices=response.get("choices") or []
-            message=choices[0].get("message") if choices else None
-            value=message.get("content") if isinstance(message,dict) else None
-            if not isinstance(value,str) or not value.strip():
-                raise ValueError("Hy-MT3 returned an empty translation.")
-            output.append(value.strip())
+            output.append(self._generate(prompt,1024))
         return output
+
+    def translate_headword(self,headword,part_of_speech,definition,source,target):
+        if source not in LANGS or target not in LANGS or source==target:
+            raise ValueError("Invalid language pair")
+        prompt=(
+            "Translate this dictionary headword from "+LANGUAGE_NAMES[source]+" into "+LANGUAGE_NAMES[target]+". "
+            "Use the part of speech and definition to select the correct sense. "
+            "Return only the natural, standard target-language dictionary headword. "
+            "Do not copy the source word, add an explanation, or include a sentence.\n"
+            "HEADWORD: "+str(headword)+"\n"
+            "PART OF SPEECH: "+str(part_of_speech or "unspecified")+"\n"
+            "DEFINITION: "+str(definition or "unspecified")
+        )
+        return self._generate(prompt,128)
 
 class SimilarityGate:
     def __init__(self):
