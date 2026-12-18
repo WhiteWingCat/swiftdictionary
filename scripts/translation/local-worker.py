@@ -847,7 +847,7 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
             issues=json.loads(str(error)[len(prefix):])
         except Exception:
             raise error
-        if not isinstance(issues,list) or {str(issue).strip().lower() for issue in issues}!={"wrong headword"}:
+        if not isinstance(issues,list) or not issues or not all("wrong headword" in str(issue).strip().lower() for issue in issues):
             raise error
         source_headword=source.get("headword")
         target_headword=target.get("headword")
