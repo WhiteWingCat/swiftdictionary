@@ -31,7 +31,7 @@ api.configure({async rpc(){return {data:[{content_type:"quiz_question",source_id
 await assert.rejects(()=>api.fetch("dictionary_entry","en","ja",["bad"]),/scope validation/);
 const sourceEntry={word:"newword",part:"noun",definition:"A newly added word.",examples:["A new example."],senses:[{part:"noun",definition:"A new sense.",examples:["A sense example."]}]};
 api.configure({async rpc(name,args){
- return {data:[{content_type:"dictionary_entry",source_id:"en.dictionary.newword.noun",source_revision:"1",source_language:"en",target_language:"ja",automated_qa_status:"passed",translated_payload:{
+ return {data:[{content_type:"dictionary_entry",source_id:"legacy.en.dictionary.newword.noun",source_revision:"1",source_language:"en",target_language:"ja",automated_qa_status:"passed",translated_payload:{
   headword:"新語",part_of_speech:"名詞",definition:"新しく追加された語。",examples:["新しい例文。"],
   senses:[{id:"1",part:"名詞",definition:"新しい意味。",examples:["意味の例文。"]}]
  }}],error:null};
