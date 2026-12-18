@@ -17,7 +17,7 @@
   return text(entry.id)||"legacy."+normalise(language)+".dictionary."+legacySlug(entry.word,language)+"."+pos;
  }
  function sourceRevision(entry){
-  return String(entry.sourceMetadata?.revision??entry.revision??entry.schemaVersion??1);
+  return String(entry.sourceMetadata?.revision??entry.revision??1);
  }
  function configure(supabaseClient){
   if(!supabaseClient||typeof supabaseClient.rpc!=="function") throw new TypeError("A Supabase client with rpc() is required.");
