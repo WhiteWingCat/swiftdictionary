@@ -1,0 +1,205 @@
+import {
+  createLocalJWKSet,
+  exportJWK,
+  generateKeyPair,
+  SignJWT,
+} from "npm:jose@5.9.6";
+import { assert, assertEquals } from "jsr:@std/assert@1.0.14";
+import { handleRequest } from "./index.ts";
+
+const REPOSITORY = "WhiteWingCat/swiftdictionary";
+const REF = "refs/heads/u3.11-multilingual-translation-bus";
+const WORKFLOW_REF = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@${REF}`;
+const ACTOR = "WhiteWingCat";
+const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
+const ISSUER = "https://token.actions.githubusercontent.com";
+const { publicKey, privateKey } = await generateKeyPair("RS256");
+const publicJwk = await exportJWK(publicKey);
+publicJwk.kid = "u311-test-key";
+publicJwk.alg = "RS256";
+publicJwk.use = "sig";
+const testJwks = createLocalJWKSet({ keys: [publicJwk] });
+
+async function makeRequest(
+  body: unknown,
+  claims: Record<string, unknown> = {},
+): Promise<Request> {
+  const token = await new SignJWT({
+    repository: REPOSITORY,
+    ref: REF,
+    workflow_ref: WORKFLOW_REF,
+    actor: ACTOR,
+    event_name: "push",
+    ...claims,
+  })
+    .setProtectedHeader({ alg: "RS256", kid: "u311-test-key" })
+    .setIssuer(ISSUER)
+    .setAudience(AUDIENCE)
+    .setSubject(`repo:${REPOSITORY}:ref:${REF}`)
+    .setIssuedAt()
+    .setExpirationTime("5m")
+    .sign(privateKey);
+  return new Request("https://bridge.test/translation-runner-bridge", {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+function mockSupabase(result: unknown = 1, error: unknown = null) {
+  const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
+  const client = {
+    rpc: async (name: string, args: Record<string, unknown>) => {
+      calls.push({ name, args });
+      return { data: result, error };
+    },
+  };
+  return { client: client as never, calls };
+}
+
+function dependencies(
+  supabase: ReturnType<typeof mockSupabase>,
+  overrides: Record<string, unknown> = {},
+) {
+  return {
+    jwks: testJwks as never,
+    supabase: supabase.client,
+    localWorkerEnabled: false,
+    sourceEnqueueEnabled: false,
+    dailyBudget: 0,
+    ...overrides,
+  };
+}
+
+Deno.test("OIDC bridge accepts the exact authorized push identity", async () => {
+  const supabase = mockSupabase([]);
+  const response = await handleRequest(
+    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(response.status, 200);
+  assertEquals((await response.json()).ok, true);
+  assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
+});
+
+Deno.test("OIDC bridge rejects wrong actor, ref, workflow and event", async () => {
+  const invalidClaims = [
+    { actor: "someone-else" },
+    { ref: "refs/heads/main" },
+    { workflow_ref: "WhiteWingCat/swiftdictionary/.github/workflows/other.yml@refs/heads/u3.11-multilingual-translation-bus" },
+    { event_name: "schedule" },
+  ];
+  for (const claims of invalidClaims) {
+    const supabase = mockSupabase([]);
+    const response = await handleRequest(
+      await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }, claims),
+      dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+    );
+    assertEquals(response.status, 401);
+    assertEquals(supabase.calls.length, 0);
+  }
+});
+
+Deno.test("source enqueue remains disabled unless its separate flag is enabled", async () => {
+  const supabase = mockSupabase(2);
+  const envelope = {
+    content_type: "dictionary_entry",
+    source_id: "door",
+    source_revision: "1",
+    source_language: "en",
+    payload: { headword: "door", definition: "An entrance panel." },
+  };
+  const disabled = await handleRequest(
+    await makeRequest({ action: "enqueue", jobs: [envelope] }),
+    dependencies(supabase),
+  );
+  assertEquals(disabled.status, 200);
+  assertEquals((await disabled.json()).disabled, true);
+  assertEquals(supabase.calls.length, 0);
+
+  const enabled = await handleRequest(
+    await makeRequest({ action: "enqueue", jobs: [envelope] }),
+    dependencies(supabase, { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(enabled.status, 200);
+  assertEquals((await enabled.json()).enqueued, 2);
+  assertEquals(supabase.calls[0].name, "u311_enqueue_translation_jobs");
+});
+
+Deno.test("source enqueue rejects oversized batches and unsupported content types", async () => {
+  const supabase = mockSupabase(0);
+  const oversized = Array.from({ length: 21 }, (_, index) => ({
+    content_type: "lesson", source_id: String(index), source_revision: "1",
+    source_language: "en", payload: { title: "Lesson" },
+  }));
+  const response = await handleRequest(
+    await makeRequest({ action: "enqueue", jobs: oversized }),
+    dependencies(supabase, { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(response.status, 400);
+  assertEquals(supabase.calls.length, 0);
+  const invalid = await handleRequest(
+    await makeRequest({ action: "enqueue", jobs: [{ ...oversized[0], content_type: "private_user_data" }] }),
+    dependencies(supabase, { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(invalid.status, 400);
+  assertEquals(supabase.calls.length, 0);
+});
+
+Deno.test("course rollout and scan completion use guarded RPCs", async () => {
+  const supabase = mockSupabase(true);
+  const configured = await handleRequest(
+    await makeRequest({ action: "configure_rollout", target_language: "ko", mode: "course_first", source_languages: ["en", "zh", "ms"] }),
+    dependencies(supabase, { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(configured.status, 200);
+  assertEquals(supabase.calls[0].name, "u311_configure_translation_rollout");
+  const completed = await handleRequest(
+    await makeRequest({ action: "complete_course_scan", target_language: "ko", source_language: "en", expected_source_count: 10 }),
+    dependencies(supabase, { sourceEnqueueEnabled: true }),
+  );
+  assertEquals(completed.status, 200);
+  assertEquals(supabase.calls[1].name, "u311_complete_translation_course_scan");
+});
+
+Deno.test("disabled worker never claims jobs; enabled worker enforces batch limits", async () => {
+  const supabase = mockSupabase([]);
+  const request = await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 5 });
+  const disabled = await handleRequest(request, dependencies(supabase));
+  assertEquals((await disabled.json()).disabled, true);
+  assertEquals(supabase.calls.length, 0);
+
+  const invalidBatch = await handleRequest(
+    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 5 }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(invalidBatch.status, 400);
+  assertEquals(supabase.calls.length, 0);
+});
+
+Deno.test("publish and fail actions are bound to validated job and worker identities", async () => {
+  const supabase = mockSupabase(true);
+  const workerId = "123e4567-e89b-42d3-a456-426614174000";
+  const publish = await handleRequest(
+    await makeRequest({ action: "publish", worker_id: workerId, job_id: "42", translated_payload: { headword: "pintu" } }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(publish.status, 200);
+  assertEquals(supabase.calls[0].name, "u311_publish_translation_job");
+  const fail = await handleRequest(
+    await makeRequest({ action: "fail", worker_id: workerId, job_id: "42", error: "review rejected", retry_seconds: 300 }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(fail.status, 200);
+  assertEquals(supabase.calls[1].name, "u311_fail_translation_job");
+});
+
+Deno.test("missing authorization is rejected before body processing", async () => {
+  const response = await handleRequest(new Request("https://bridge.test", { method: "POST" }), dependencies(mockSupabase()));
+  assertEquals(response.status, 401);
+});
+
+Deno.test("GET requests are rejected", async () => {
+  const response = await handleRequest(new Request("https://bridge.test", { method: "GET" }), dependencies(mockSupabase()));
+  assertEquals(response.status, 405);
+});
