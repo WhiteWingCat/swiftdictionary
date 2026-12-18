@@ -20,6 +20,7 @@ const dailyRuntime = fs.readFileSync("daily-learning.js","utf8");
 const quizRuntime = fs.readFileSync("quiz.js","utf8");
 const gamesRuntime = fs.readFileSync("games.js","utf8");
 const gameBridgeMigration = fs.readFileSync("supabase/migrations/20261218130000_u311_game_runtime_catalogue_bridge.sql","utf8");
+const workflow = fs.readFileSync(".github/workflows/u3-11-translation-infrastructure.yml","utf8");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
