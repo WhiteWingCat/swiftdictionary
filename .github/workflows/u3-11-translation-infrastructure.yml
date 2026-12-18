@@ -136,4 +136,6 @@ jobs:
       # Validate ordered-course onboarding and exact 100% completion before advancing.
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218140000_u311_translation_course_scheduler.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218150000_u311_translation_source_withdrawals.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218160000_u311_translation_worker_settings.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_worker_settings.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql
