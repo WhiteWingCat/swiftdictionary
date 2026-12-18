@@ -18,6 +18,10 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertNotIn("TRANSLATION_BRIDGE_URL",source)
   self.assertNotIn("createClient",source)
   self.assertIn("in-memory simulation",source)
+  worker_source=(ROOT/"scripts/translation/local-worker.py").read_text(encoding="utf-8")
+  self.assertIn('TRANSLATOR = "tencent/Hy-MT3-1.8B-GGUF"',worker_source)
+  self.assertIn("TRANSLATOR_SHA256",worker_source)
+  self.assertNotIn("facebook/m2m100_418M",worker_source)
  def test_target_and_batch_matrix_is_explicit(self):
   source=SCRIPT.read_text(encoding="utf-8")
   for target in ('"zh"','"ms"','"ja"'): self.assertIn(target,source)
