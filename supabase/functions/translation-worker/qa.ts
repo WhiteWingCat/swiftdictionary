@@ -6,7 +6,7 @@ export type QaJob = {
 };
 const isObject=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==="object"&&!Array.isArray(x);
 
-function structuralErrors(source:unknown,translated:unknown,sourceLanguage:string,targetLanguage:string,contentType:string):string[] {
+export function structuralErrors(source:unknown,translated:unknown,sourceLanguage:string,targetLanguage:string,contentType:string):string[] {
  const errors:string[]=[];
  const lessonImmutable=new Set(["word","headword","term","targetWord","phrase","pinyin","reading","furigana","pronunciation","phonetic","audio","image","url","answer","answer_index","answerIndex","order","level"]);
  const immutableKey=(key:string)=>key==="id"||key==="code"||key==="question_type"||key==="difficulty"
