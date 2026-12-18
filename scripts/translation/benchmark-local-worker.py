@@ -59,14 +59,20 @@ def main():
     for source,payload,source_fields,target_fields in payloads:
      errors,elapsed=timed(lambda: worker.structural_errors(source,payload,"en",target,"dictionary_entry"))
      structural_ms+=elapsed
-     if errors: statuses.append({"status":"failed","stage":"structural","issues":errors}); continue
+     if errors: statuses.append({"status":"failed","stage":"structural","source_id":source["headword"],"issues":errors}); continue
      score,elapsed=timed(lambda: similarity.score(" ".join(source_fields)," ".join(target_fields)))
      similarity_ms+=elapsed; similarities.append(score)
      if score<worker.MIN_SIMILARITY:
-      statuses.append({"status":"failed","stage":"similarity","score":score}); continue
-     _,elapsed=timed(lambda: reviewer.review(source,payload,"en",target,"dictionary_entry"))
-     semantic_ms+=elapsed
-     statuses.append({"status":"qa_passed","score":score})
+      statuses.append({"status":"failed","stage":"similarity","source_id":source["headword"],"score":score}); continue
+     semantic_start=time.perf_counter()
+     try:
+      reviewer.review(source,payload,"en",target,"dictionary_entry")
+     except Exception as error:
+      semantic_ms+=(time.perf_counter()-semantic_start)*1000
+      statuses.append({"status":"failed","stage":"semantic_review","source_id":source["headword"],"score":score,"reason":str(error)[:240]})
+     else:
+      semantic_ms+=(time.perf_counter()-semantic_start)*1000
+      statuses.append({"status":"qa_passed","source_id":source["headword"],"score":score})
     publish_start=time.perf_counter()
     published=[p for p,status in zip(payloads,statuses) if status["status"]=="qa_passed"]
     in_memory_catalogue=[]
