@@ -47,4 +47,21 @@ assert.equal(preserved.requested,0,"existing translations must not be overwritte
 const staleEntry={word:"newword",part:"noun",definition:"A newer source revision.",revision:2};
 const stale=await api.applyDictionary([staleEntry],"en","ja");
 assert.equal(stale.stale,1,"stale catalogue revisions must not be applied");
+window.SWIFT_LESSON_TRANSLATIONS_JA={en:{"lesson-manual":{title:"既存の手動タイトル。"}}};
+api.configure({async rpc(name,args){
+ return {data:args.p_source_ids.map(id=>({
+  content_type:"lesson",source_id:id,source_revision:"1",source_language:"en",target_language:"ja",
+  automated_qa_status:"passed",translated_payload:{id,title:"自動翻訳タイトル。",summary:"自動翻訳の概要。"}
+ })),error:null};
+}});
+const lessonAuto={id:"lesson-auto",title:"Source title",summary:"Source summary"};
+const lessonManual={id:"lesson-manual",title:"Manual source title",summary:"Manual source summary"};
+const lessonResult=await api.applyLessons([lessonAuto,lessonManual],"en","ja");
+assert.equal(lessonResult.applied,2);
+assert.equal(window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR.en.ja["lesson-auto"].title,"自動翻訳タイトル。");
+assert.equal(window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR.en.ja["lesson-manual"].title,"既存の手動タイトル。","existing static lesson translations must win");
+assert.equal(window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR.en.ja["lesson-manual"].summary,"自動翻訳の概要。","automatic Lesson translation may fill missing fields");
+const staleLesson={id:"lesson-stale",title:"New source title",revision:2};
+const staleLessonResult=await api.applyLessons([staleLesson],"en","ja");
+assert.equal(staleLessonResult.stale,1,"stale Lesson source revisions must be rejected");
 process.stdout.write("U3.11 catalogue client batching, cache, invalidation and scope tests passed.\n");
