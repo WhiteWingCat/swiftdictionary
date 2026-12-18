@@ -153,8 +153,53 @@ begin
  if not exists(select 1 from private.translation_jobs where content_type='quiz_question' and source_id='ci-quiz-withdrawn' and status='superseded') then
   raise exception 'Withdrawn Quiz source did not supersede its pending translation';
  end if;
+
  if not exists(select 1 from private.translation_jobs where content_type='educationtile_question' and source_id='ci-educationtile-withdrawn' and status='superseded') then
   raise exception 'Withdrawn EducationTile source did not supersede its pending translation';
+ end if;
+
+ -- Course-first onboarding: finish the English course before starting Chinese.
+ update private.translation_language_config set enabled=false where language_code='ja';
+ update private.translation_language_config set enabled=true where language_code='ko';
+ if not public.u311_configure_translation_rollout('ko','course_first',array['en','zh']) then
+  raise exception 'Could not configure Korean course-first rollout';
+ end if;
+ select public.u311_enqueue_translation_jobs(
+  'dictionary_entry','ci-ko-en-course','1','en',
+  '{"headword":"door","definition":"An entrance panel."}'::jsonb,'dictionary-v1','ci-course-test'
+ ) into v_count;
+ if v_count<>1 then raise exception 'Expected one Korean English-course job, got %',v_count; end if;
+ select public.u311_enqueue_translation_jobs(
+  'dictionary_entry','ci-ko-zh-course','1','zh',
+  '{"headword":"门","definition":"建筑物入口处可开关的部分。"}'::jsonb,'dictionary-v1','ci-course-test'
+ ) into v_count;
+ if v_count<>1 then raise exception 'Expected one Korean Chinese-course job, got %',v_count; end if;
+ perform public.u311_complete_translation_course_scan('ko','en',1);
+ perform public.u311_complete_translation_course_scan('ko','zh',1);
+ select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
+ if v_count<>1 then raise exception 'Course-first scheduler must claim only the first course'; end if;
+ select id into v_job_id from private.translation_jobs where source_id='ci-ko-en-course' and status='processing';
+ if v_job_id is null then raise exception 'English course was not prioritized'; end if;
+ if exists(select 1 from private.translation_jobs where source_id='ci-ko-zh-course' and status='processing') then
+  raise exception 'Chinese course started before English course reached 100%%';
+ end if;
+ if not private.publish_translation_job(v_job_id,'ci-ko-worker',
+  '{"headword":"pintu","definition":"Panel masuk."}'::jsonb,'ci-course-qa','ci-local-model') then
+  raise exception 'English course translation did not publish';
+ end if;
+ select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
+ if v_count<>1 then raise exception 'Chinese course did not start after English course completion'; end if;
+ select id into v_job_id from private.translation_jobs where source_id='ci-ko-zh-course' and status='processing';
+ if v_job_id is null then raise exception 'Chinese course was not selected after English completion'; end if;
+ if not private.publish_translation_job(v_job_id,'ci-ko-worker',
+  '{"headword":"门","definition":"A door."}'::jsonb,'ci-course-qa','ci-local-model') then
+  raise exception 'Chinese course translation did not publish';
+ end if;
+ select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
+ if v_count<>0 then raise exception 'Completed course-first rollout should have no pending work'; end if;
+ if not exists(select 1 from private.translation_language_rollouts
+  where target_language='ko' and rollout_mode='incremental' and active_source_language is null) then
+  raise exception 'Scheduler did not switch to incremental mode after all courses reached 100%%';
  end if;
  if pg_catalog.strpos(pg_catalog.pg_get_functiondef('private.quiz_session_payload(uuid,boolean)'::pg_catalog.regprocedure),'question_revision')=0 then
   raise exception 'Quiz session snapshots must expose the exact pinned source revision';
