@@ -11,7 +11,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-3"
+QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-4"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -178,7 +178,7 @@ class LocalSemanticReviewer:
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+guidance+
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
             "Return a JSON object with exactly two keys: approved (boolean) and issues (array of strings). "
-            "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. If uncertain about meaning, reject."
+            "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. If uncertain about meaning, reject. /no_think"
         )
         messages=[
             {"role":"system","content":system},
@@ -191,7 +191,7 @@ class LocalSemanticReviewer:
         response=self.model.create_chat_completion(
             messages=messages,
             response_format={"type":"json_object"},
-            temperature=0.7,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,seed=42,enable_thinking=False
+            temperature=0.7,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,seed=42
         )
         raw=(response.get("choices") or [{}])[0].get("message",{}).get("content","")
         if not isinstance(raw,str) or not raw.strip():
