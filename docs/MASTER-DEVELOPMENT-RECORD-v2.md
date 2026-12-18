@@ -1167,3 +1167,12 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Updated Qwen3 full model-smoke run [50262372309](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262372309) is running after its offline contract tests passed. Do not claim expanded model smoke passed until its final job completes successfully.
 - Full infrastructure validation [50262017374](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262017374) passed all 78 steps before the subsequent Qwen retry/profile updates. The current exact-head infrastructure run [50262618929](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262618929) is in progress.
 - No Production/Staging migration, source enqueue, job claim/publication, language enablement, secret/flag/budget change, Edge Function deployment, schedule, PR, merge or release occurred.
+
+
+### U3.11 — exact-head infrastructure validation after reviewer retry (2026-12-18)
+
+- Current application branch head: e6236b5336d3be5b8b593b0d5af9b7aab5055ee5.
+- Exact-head infrastructure validation [50262618929](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262618929) passed all 78 steps, including Node source-diff/withdrawal tests, Deno checks and bridge tests, validator checks, all five U3.11 migrations, and the PostgreSQL integration suite covering static withdrawal, Quiz/EducationTile hard deletion, legacy overlay preservation, and U3.11 overlay cleanup.
+- Qwen3 profile-7 local model validation [50262372309](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262372309) has passed offline contract tests and is still running the expanded CPU model-smoke suite. The previous profile-6 smoke rejected the wrong-headword fixtures in the observed pairs but failed on one malformed empty-object response; profile-7 adds one strict schema retry. Do not count the expanded semantic suite as passed until the current model-smoke job completes successfully.
+- The local GitHub Actions worker/OIDC bridge workflow previously passed on the updated bridge profile [50262342053](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262342053). No Supabase remote deployment or source-enqueue/worker activation was performed.
+- No Production/Staging migration, language enablement, source enqueue, job claim/publication, secret/flag/budget change, schedule, PR, merge, release or UI change occurred.
