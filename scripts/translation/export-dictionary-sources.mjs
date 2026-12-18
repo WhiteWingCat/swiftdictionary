@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+/**
+ * Export source-language Dictionary records as translation-bus envelopes.
+ *
+ * Reads the same allow-listed source assets as the runtime content loader.
+ * It executes only Dictionary data assets in an isolated VM; no browser APIs,
+ * application UI, or account data are available to source scripts.
+ *
+ * Use --ids-file with stable entry IDs to enqueue a targeted set. The exporter
+ * intentionally refuses an implicit full-catalogue backfill.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import crypto from "node:crypto";
+
+const args = process.argv.slice(2);
+const arg = name => { const i=args.indexOf(name); return i<0 ? null : args[i+1]; };
+const language = arg("--language");
+const output = arg("--out");
+const idsFile = arg("--ids-file");
+const repoRoot = process.cwd();
+if (!["en","zh","ms"].includes(language || "") || !output || !idsFile) {
+  throw new Error("Usage: node scripts/translation/export-dictionary-sources.mjs --language <en|zh|ms> --ids-file <ids.txt> --out <sources.jsonl>");
+}
+const wantedIds = new Set(fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
+if (!wantedIds.size) throw new Error("The ID filter is empty; full-catalogue export is intentionally disabled.");
+
+const loader = fs.readFileSync(path.join(repoRoot,"js/core/content-loader.js"),"utf8");
+const start = loader.indexOf("dictionary: Object.freeze({");
+const end = loader.indexOf("    lessons: Object.freeze({",start);
+if(start<0||end<0) throw new Error("Could not locate the runtime Dictionary asset allow-list.");
+const dictionaryBlock=loader.slice(start,end);
+const languageMatch=dictionaryBlock.match(new RegExp(language+": Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\)"));
+if(!languageMatch) throw new Error("No Dictionary assets are registered for "+language+".");
+const assets=[...languageMatch[1].matchAll(/"([^"]+\\.js)(?:\\?[^"]*)?"/g)]
+ .map(m=>m[1]).filter(p=>!p.endsWith("-detail.js"));
+if(!assets.length) throw new Error("No source Dictionary data assets found for "+language+".");
+
+const window={};
+const sandbox={window,console:Object.freeze({log(){},warn(){},error(){}})};
+vm.createContext(sandbox,{codeGeneration:{strings:false,wasm:false}});
+for(const asset of assets){
+ const full=path.join(repoRoot,asset);
+ if(!fs.existsSync(full)) throw new Error("Runtime-listed Dictionary asset is missing: "+asset);
+ const source=fs.readFileSync(full,"utf8");
+ new vm.Script(source,{filename:asset}).runInContext(sandbox,{timeout:5000});
+}
+const arrays = language==="en"
+ ? Object.entries(window).filter(([k,v])=>/^SWIFT_ENGLISH_(?:BASE_DICTIONARY|EXPANSION|U36_BATCH_\\d+)$/.test(k)&&Array.isArray(v)).flatMap(([,v])=>v)
+ : language==="zh" ? (Array.isArray(window.SWIFT_CHINESE_WORDS)?window.SWIFT_CHINESE_WORDS:[])
+ : (Array.isArray(window.SWIFT_MALAY_DICTIONARY)?window.SWIFT_MALAY_DICTIONARY:[]);
+if(!arrays.length) throw new Error("No Dictionary source records were loaded for "+language+".");
+
+const slug=value=>String(value||"").normalize("NFKC").toLowerCase().trim()
+ .replace(/[^\\p{L}\\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,80)||"entry";
+const text=(value)=>typeof value==="string"&&value.trim()?value.trim():null;
+function canonicalDefinition(entry,sense=null){
+ if(language==="zh") return text(sense?.definitionZh)||text(sense?.definition)||text(entry.definitionZh)||text(entry.definition);
+ return text(sense?.definition)||text(entry.definition);
+}
+function makePayload(entry){
+ const senses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
+ const payload={
+  headword:text(entry.word),
+  part_of_speech:text(entry.part),
+  definition:canonicalDefinition(entry),
+  examples:Array.isArray(entry.examples)?entry.examples.filter(x=>typeof x==="string"&&x.trim()):[],
+  senses:senses.map((sense,index)=>({
+   id:text(sense.id)||String(index+1),
+   part:text(sense.part)||text(entry.part)||"",
+   definition:canonicalDefinition(entry,sense),
+   examples:Array.isArray(sense.examples)?sense.examples.filter(x=>typeof x==="string"&&x.trim()):[]
+  }))
+ };
+ for(const key of ["tip","breakdown","related"]){
+  const value=entry[key];
+  if(typeof value==="string"&&value.trim()) payload[key]=value;
+  else if(Array.isArray(value)&&value.length) payload[key]=value;
+ }
+ if(!payload.headword||!payload.definition) return null;
+ if(payload.senses.some(s=>!s.definition)) return null;
+ return payload;
+}
+const selected=[];
+const seen=new Map();
+for(const entry of arrays){
+ if(!entry||typeof entry!=="object"||!text(entry.word)) continue;
+ const stableId=text(entry.id)||language+".dictionary."+slug(entry.word)+"."+slug(entry.part||"entry");
+ if(!wantedIds.has(stableId)) continue;
+ if(seen.has(stableId)) {
+  const prior=JSON.stringify(seen.get(stableId));
+  if(prior!==JSON.stringify(entry)) throw new Error("Conflicting duplicate Dictionary source ID: "+stableId);
+  continue;
+ }
+ seen.set(stableId,entry);
+ const payload=makePayload(entry);
+ if(!payload) throw new Error("Source entry is missing canonical headword/definition/sense data: "+stableId);
+ const sourceRevision=String(entry.sourceMetadata?.revision??entry.revision??entry.schemaVersion??1);
+ selected.push({
+  contentType:"dictionary_entry",sourceId:stableId,sourceRevision,sourceLanguage:language,
+  schemaVersion:"dictionary-v1",promptVersion:"u3.11-dictionary-1",payload
+ });
+}
+const missing=[...wantedIds].filter(id=>!seen.has(id));
+if(missing.length) throw new Error("Requested source IDs were not found: "+missing.slice(0,20).join(", "));
+const lines=selected.map(x=>JSON.stringify(x));
+fs.writeFileSync(output,lines.length?lines.join("\\n")+"\\n":"",{encoding:"utf8",flag:"w"});
+process.stdout.write(JSON.stringify({language,sourceAssets:assets.length,loadedEntries:arrays.length,exportedEntries:selected.length,output})+"\\n");
