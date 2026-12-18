@@ -10,7 +10,7 @@ end;
 $roles$;
 
 create table public.languages(code text primary key);
-insert into public.languages(code) values ('en'),('zh'),('ms'),('ja');
+insert into public.languages(code) values ('en'),('zh'),('ms'),('ja'),('ko');
 
 create schema if not exists private;
 -- Minimal rowtype required to compile the production Quiz snapshot function in
