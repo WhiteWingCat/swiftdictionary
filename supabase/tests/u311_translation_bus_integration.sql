@@ -53,7 +53,7 @@ begin
   question_type,difficulty,topic_id,source_lesson_id,learning_language_code
  ) values(
   'ci-quiz-question',1,'approved','What does hello mean?','A common greeting.',
-  '[{"id":"a","text":"A greeting"},{"id":"b","text":"A colour"}]'::jsonb,
+  '[{"id":"a","text":"Hello"},{"id":"b","text":"Goodbye"},{"id":"c","text":"Please"},{"id":"d","text":"Thanks"}]'::jsonb,
   'multiple_choice','beginner','ci-topic',null,'en'
  );
  insert into private.educationtile_question_bank(
@@ -62,9 +62,28 @@ begin
  ) values(
   'ci-educationtile-question',1,'approved','approved','Choose a greeting.','Think of a polite opening.',
   'A greeting starts a conversation.',
-  '[{"id":"a","text":"Hello"},{"id":"b","text":"Goodbye"}]'::jsonb,
-  'multiple_choice','beginner','ci-topic','en'
+  '[{"id":"a","text":"Hello"},{"id":"b","text":"Goodbye"},{"id":"c","text":"Please"},{"id":"d","text":"Thanks"}]'::jsonb,
+  'Q','beginner','ci-topic','en'
  );
+ insert into private.quiz_question_bank(
+  question_id,revision,status,prompt_learning,explanation_learning,options,
+  question_type,difficulty,topic_id,source_lesson_id,learning_language_code
+ ) values(
+  'ci-quiz-withdrawn',1,'approved','Choose the correct word.','A simple explanation.',
+  '[{"id":"a","text":"A"},{"id":"b","text":"B"},{"id":"c","text":"C"},{"id":"d","text":"D"}]'::jsonb,
+  'multiple_choice','beginner','ci-topic',null,'en'
+ );
+ insert into private.educationtile_question_bank(
+  question_id,revision,status,review_status,prompt_learning,hint_learning,
+  explanation_learning,options,question_type,difficulty,topic_id,learning_language_code
+ ) values(
+  'ci-educationtile-withdrawn',1,'approved','approved','Choose an answer.','Read the prompt.',
+  'A short explanation.',
+  '[{"id":"a","text":"A"},{"id":"b","text":"B"},{"id":"c","text":"C"},{"id":"d","text":"D"}]'::jsonb,
+  'Q','beginner','ci-topic','en'
+ );
+ update private.quiz_question_bank set status='retired' where question_id='ci-quiz-withdrawn';
+ update private.educationtile_question_bank set status='retired',review_status='retired' where question_id='ci-educationtile-withdrawn';
  if not exists(select 1 from private.translation_jobs where content_type='quiz_question' and source_id='ci-quiz-question' and target_language='ja') then
   raise exception 'Approved Quiz insert did not enqueue a translation';
  end if;
@@ -87,6 +106,38 @@ begin
   'ci-qa-1','ci-provider'
  ) then raise exception 'QA-passed Dictionary translation did not publish'; end if;
 
+ select count(*) into v_count from private.claim_translation_jobs('ci-worker',1,3);
+ if v_count<>1 then raise exception 'Japanese Quiz translation job was not claimed'; end if;
+ select id into v_job_id from private.translation_jobs where source_id='ci-quiz-question' and status='processing';
+ if v_job_id is null then raise exception 'Expected Quiz translation job was not claimed'; end if;
+ if not private.publish_translation_job(
+  v_job_id,'ci-worker',
+  '{"prompt":"「hello」の意味を選んでください。","explanation":"「hello」は挨拶として使われます。","question_type":"multiple_choice","difficulty":"beginner","topic_id":"ci-topic","source_lesson_id":null}'::jsonb,
+  'ci-qa-1','ci-provider'
+ ) then raise exception 'QA-passed Quiz translation did not publish'; end if;
+ if not exists(select 1 from private.quiz_question_translation_overlays
+  where question_id='ci-quiz-question' and question_revision=1 and target_language_code='ja'
+   and status='approved' and automated_qa_status='passed'
+   and prompt_text='「hello」の意味を選んでください。' and option_translations is null) then
+  raise exception 'QA-passed Quiz translation was not mirrored without touching answer options';
+ end if;
+
+ select count(*) into v_count from private.claim_translation_jobs('ci-worker',1,3);
+ if v_count<>1 then raise exception 'Japanese EducationTile translation job was not claimed'; end if;
+ select id into v_job_id from private.translation_jobs where source_id='ci-educationtile-question' and status='processing';
+ if v_job_id is null then raise exception 'Expected EducationTile translation job was not claimed'; end if;
+ if not private.publish_translation_job(
+  v_job_id,'ci-worker',
+  '{"prompt":"挨拶を選んでください。","hint":"丁寧な会話の始まりを考えてください。","explanation":"挨拶は会話を始める表現です。","question_type":"Q","difficulty":"beginner","topic_id":"ci-topic"}'::jsonb,
+  'ci-qa-1','ci-provider'
+ ) then raise exception 'QA-passed EducationTile translation did not publish'; end if;
+ if not exists(select 1 from private.educationtile_question_translation_overlays
+  where question_id='ci-educationtile-question' and question_revision=1 and target_language_code='ja'
+   and status='approved' and automated_qa_status='passed'
+   and prompt_text='挨拶を選んでください。' and option_translations is null) then
+  raise exception 'QA-passed EducationTile translation was not mirrored without touching answer options';
+ end if;
+
  select value into v_published
  from public.u311_get_published_translations('dictionary_entry','en','ja',array['ci-dictionary-1']) as value;
  if v_published is null or v_published->>'automated_qa_status'<>'passed'
@@ -97,15 +148,12 @@ begin
  from public.u311_get_published_translations('dictionary_entry','en','ja',array_fill('ci-dictionary-1'::text,array[201]));
  if v_count<>0 then raise exception 'Public reader must reject more than 200 source IDs'; end if;
 
- select count(*) into v_count from private.claim_translation_jobs('ci-worker',1,1);
- if v_count<>0 then raise exception 'Daily budget must not be exceeded after one claim'; end if;
-
- update private.quiz_question_bank set status='retired' where question_id='ci-quiz-question';
- if not exists(select 1 from private.translation_jobs where content_type='quiz_question' and source_id='ci-quiz-question' and status='superseded') then
+ select count(*) into v_count from private.claim_translation_jobs('ci-worker',1,3);
+ if v_count<>0 then raise exception 'Daily budget must not be exceeded after three claims'; end if;
+ if not exists(select 1 from private.translation_jobs where content_type='quiz_question' and source_id='ci-quiz-withdrawn' and status='superseded') then
   raise exception 'Withdrawn Quiz source did not supersede its pending translation';
  end if;
- update private.educationtile_question_bank set status='retired',review_status='retired' where question_id='ci-educationtile-question';
- if not exists(select 1 from private.translation_jobs where content_type='educationtile_question' and source_id='ci-educationtile-question' and status='superseded') then
+ if not exists(select 1 from private.translation_jobs where content_type='educationtile_question' and source_id='ci-educationtile-withdrawn' and status='superseded') then
   raise exception 'Withdrawn EducationTile source did not supersede its pending translation';
  end if;
 end;
