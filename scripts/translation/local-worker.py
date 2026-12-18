@@ -339,7 +339,7 @@ def main():
         for src,dst,text in samples:
             out=translator.translate([text],src,dst)[0]; score=gate.score(text,out)
             print(json.dumps({"pair":src+"->"+dst,"output":out,"similarity":round(score,4)},ensure_ascii=False))
-            if not out.strip() or score<0.30: raise RuntimeError("Smoke test failed for "+src+"->"+dst)
+            if not out.strip() or score<0.42: raise RuntimeError("Smoke test failed for "+src+"->"+dst+" at production similarity threshold")
         door_entries={
             "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
             "zh":{"headword":"门","part_of_speech":"名词","definition":"门是房间或建筑物出入口处可以打开和关闭的部分。"},
