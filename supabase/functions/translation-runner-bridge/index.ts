@@ -8,10 +8,10 @@ const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
 const SUBJECT = `repo:${REPOSITORY}:ref:${REF}`;
-const QA_VERSION = "u3.11-local-structural-qwen-labse-1";
+const QA_VERSION = "u3.11-local-structural-qwen7b-labse-1";
 const PROVIDER_PROFILE =
   "translator=facebook/m2m100_418M@55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636" +
-  "|semantic_reviewer=Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306" +
+  "|semantic_reviewer=Qwen/Qwen2.5-7B-Instruct-GGUF@bb5d59e06d9551d752d08b292a50eb208b07ab1f:q4_k_m" +
   "|similarity=sentence-transformers/LaBSE@836121a0533e5664b21c7aacc5d22951f2b8b25b" +
   "|runtime=github-actions-cpu";
 
