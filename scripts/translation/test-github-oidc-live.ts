@@ -53,6 +53,11 @@ const response = await handleRequest(request, {
   localWorkerEnabled: true,
   sourceEnqueueEnabled: false,
   dailyBudget: 1,
+  workerSettings: {
+    local_worker_enabled: true,
+    source_enqueue_enabled: false,
+    daily_budget: 1,
+  },
 });
 const result = await response.json();
 if (response.status !== 200 || result.ok !== true || !Array.isArray(result.jobs)) {
