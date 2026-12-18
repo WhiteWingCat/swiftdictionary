@@ -83,4 +83,24 @@ assert.deepEqual(dailyTopic.questions[0].options,["A","B"],"Daily Learning answe
 const dailyStale={id:"topic-dynamic",revision:2,title:"New source"};
 const dailyStaleResult=await api.applyDailyLearning({topics:[dailyStale],applications:[],discovery:[]},"en","ja");
 assert.equal(dailyStaleResult.stale,1,"stale Daily Learning translations must be rejected");
+
+const englishPhrase={word:"make a decision",definition:"to choose what you will do",examples:["We made a decision."]};
+api.configure({async rpc(name,args){
+ assert.equal(args.p_content_type,"flashcard_item");
+ return {data:args.p_source_ids.map(id=>({content_type:"flashcard_item",source_id:id,source_revision:"1",source_language:"en",target_language:"ja",
+  automated_qa_status:"passed",translated_payload:{id:"phrase-make-a-decision",word:"make a decision",text:{definition:"決定する",examples:["私たちは決定しました。"]}}})) ,error:null};
+}});
+const phraseResult=await api.applyFlashcards([englishPhrase],"en","ja");
+assert.equal(phraseResult.applied,1);
+assert.equal(englishPhrase.definitionJa,"決定する");
+assert.deepEqual(englishPhrase.examplesJa,["私たちは決定しました。"]);
+const chineseCard={id:"zh-char-516b",word:"八",pinyin:"bā",definitionZh:"数字8。"};
+api.configure({async rpc(name,args){
+ return {data:args.p_source_ids.map(id=>({content_type:"flashcard_item",source_id:id,source_revision:"1",source_language:"zh",target_language:"ms",
+  automated_qa_status:"passed",translated_payload:{id:"zh-char-516b",word:"八",pinyin:"bā",text:{definition:"Nombor lapan.",example:"Kami bertolak pada pukul lapan."}}})) ,error:null};
+}});
+const chineseCardResult=await api.applyFlashcards([chineseCard],"zh","ms");
+assert.equal(chineseCardResult.applied,1);
+assert.equal(chineseCard.definitionMs,"Nombor lapan.");
+assert.equal(chineseCard.word,"八","Flashcard learning headwords must remain unchanged");
 process.stdout.write("U3.11 catalogue client batching, cache, invalidation and scope tests passed.\n");
