@@ -29,6 +29,7 @@ const gameBridgeMigration = fs.readFileSync("supabase/migrations/20261218130000_
 const workflow = fs.readFileSync(".github/workflows/u3-11-translation-infrastructure.yml","utf8");
 const runnerWorkflow = fs.readFileSync(".github/workflows/u3-11-translation-worker.yml","utf8");
 const runnerBridge = fs.readFileSync("supabase/functions/translation-runner-bridge/index.ts","utf8");
+const liveOidcTest = fs.readFileSync("scripts/translation/test-github-oidc-live.ts","utf8");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
@@ -97,6 +98,8 @@ assert.ok(oidcEnqueueTest.includes("Conflicting duplicate") && oidcEnqueueTest.i
 
 assert.ok(runnerWorkflow.includes("push:") && runnerWorkflow.includes("data/**") && runnerWorkflow.includes("js/languages/**"), "Source detection must run on content asset pushes");
 assert.ok(runnerWorkflow.includes("- main") && runnerBridge.includes("refs/heads/main") && runnerBridge.includes("WORKFLOW_PATH"), "OIDC worker must be ready for exact main-branch identity after approved merge");
+assert.ok(runnerWorkflow.includes("id-token: write") && runnerWorkflow.includes("test-github-oidc-live.ts") && liveOidcTest.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && liveOidcTest.includes("handleRequest"), "The exact worker workflow must verify a real GitHub-issued OIDC token without Supabase credentials");
+assert.ok(!liveOidcTest.includes("SUPABASE_SERVICE_ROLE_KEY"), "Live OIDC smoke test must not access service-role credentials");
 assert.ok(runnerWorkflow.includes("vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 'true'") && runnerWorkflow.includes("fetch-depth: 0"), "Automatic source enqueue must be explicitly gated and revision-aware");
 assert.ok(runnerWorkflow.includes("detect-changed-dictionary-sources.mjs") && runnerWorkflow.includes("detect-changed-lesson-sources.mjs") && runnerWorkflow.includes("detect-changed-daily-learning-sources.mjs") && runnerWorkflow.includes("detect-changed-flashcard-sources.mjs"), "Push detector must cover every supported static source category");
 assert.ok(runnerBridge.includes("TRANSLATION_SOURCE_ENQUEUE_ENABLED") && runnerBridge.includes('body.action === "configure_rollout"') && runnerBridge.includes('body.action === "complete_course_scan"') && runnerBridge.includes('body.action === "enqueue_course_database_sources"'), "OIDC bridge must separately gate source enqueue and course onboarding controls");
