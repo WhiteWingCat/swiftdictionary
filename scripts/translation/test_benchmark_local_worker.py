@@ -30,6 +30,10 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn("github.event_name == 'workflow_dispatch' && inputs.run_performance_benchmark",workflow)
   self.assertIn("github.event_name == 'push' && contains(github.event.head_commit.message, '[run-1v10-benchmark]')",workflow)
   self.assertIn("'u3-11-local-translation-benchmark'",workflow)
+  self.assertIn("target_language: [zh, ms, ja]",workflow)
+  self.assertIn("max-parallel: 2",workflow)
+  self.assertIn("if: always()",workflow)
+  self.assertIn("if-no-files-found: ignore",workflow)
  def test_benchmark_reports_throughput_and_includes_dual_review(self):
   benchmark_source=SCRIPT.read_text(encoding="utf-8")
   worker_source=(ROOT/"scripts/translation/local-worker.py").read_text(encoding="utf-8")
