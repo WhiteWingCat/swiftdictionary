@@ -10,6 +10,7 @@ const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-export
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
 const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
+const html = fs.readFileSync("index.html","utf8");
 const test = fs.readFileSync("supabase/tests/u311_translation_bus.sql","utf8");
 
 const openBodies = (migration.match(/as \$function\$/g) || []).length;
@@ -62,7 +63,8 @@ assert.ok(test.includes("plan(21)"), "database contract tests must cover all ass
 assert.ok(test.includes("anonymous users can read published public translations"), "public reader access must be tested");
 assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
 assert.ok(docs.includes("silent developer update"), "update must remain silent");
-assert.ok(docs.includes("Dictionary asset export"), "unfinished dictionary integration must remain disclosed");
+assert.ok(docs.includes("Dictionary source export"), "Dictionary exporter progress must remain documented");
+assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load the catalogue client");
 assert.ok(docs.includes("No remote migration"), "remote deployment must remain gated");
 
 console.log("U3.11 translation infrastructure and Dictionary exporter static checks passed.");
