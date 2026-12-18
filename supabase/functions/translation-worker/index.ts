@@ -65,7 +65,7 @@ async function translate(job:Job,key:string,base:string,model:string) {
   "Return only valid JSON. Preserve every key, identifier, code, array length/order, number, boolean and null exactly.",
   "Translate natural-language values only. Never change answer semantics, correct option IDs, codes, question types or difficulty metadata.",
   "Preserve sense distinctions, register, examples and punctuation. Never invent, omit or summarize content.",
-  job.content_type==="lesson" ? "For lesson content, preserve target-language vocabulary, headwords, phrases, pinyin, pronunciation, answers and learning targets exactly; translate only supporting instructions, explanations and examples." : ""
+  job.content_type==="lesson" ? "For lesson content, preserve target-language vocabulary, headwords, phrases, pinyin, pronunciation, answer values and learning targets exactly; translate titles, summaries, prompts, instructional prose, practice instructions, options, explanations and examples." : ""
  ].join("\n");
  const response=await fetch(base.replace(/\/$/,"")+"/chat/completions",{
   method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
