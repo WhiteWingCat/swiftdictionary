@@ -67,7 +67,7 @@ class TranslationWorkerContracts(unittest.TestCase):
 
     def test_structural_qa_rejects_untranslated_cjk_headword(self):
         source={"headword":"travel","part_of_speech":"noun","definition":"The activity of going from one place to another."}
-        translated={"headword":"\\ntravel","part_of_speech":"名詞","definition":"ある場所から別の場所へ移動する活動。"}
+        translated={"headword":"\ntravel","part_of_speech":"名詞","definition":"ある場所から別の場所へ移動する活動。"}
         errors=worker.structural_errors(source,translated,"en","ja","dictionary_entry")
         self.assertTrue(any("headword is not localized" in error for error in errors))
 
