@@ -977,3 +977,6 @@ The owner explicitly approved the 12 excluded Staging Quiz source revisions (nin
 - Production project `pzymiesazmpyvnfvsbsc` was not modified. No Production migration, merge to `main`, Cloudflare Production deployment, or Japanese course activation occurred.
 
 **Supersedes the prior U3.10 final merge-preparation checkpoint's outstanding gates** for accepting the 12 exclusions, applying Staging migrations and marking PR #58 ready. Remaining owner gate: review the branch preview and authorize merge to `main` and Production deployment separately. Production migration approval remains separate and is required only after Staging verification.
+
+
+**Migration-ledger canonicalization:** the Supabase migration tool initially generated current-time ledger versions. After all 26 SQL migrations succeeded, a guarded, transactional metadata-only update aligned each uniquely named U3.10 ledger row to its exact repository filename version (`20261215100000` through `20261215340000`, including `20261215261000`). Preconditions required exactly one row per expected migration name and no canonical-version collision. Only `version` metadata changed; SQL statements, schema and content were not altered. Post-check: 26 rows, 26 distinct names, 26 distinct canonical versions. Production still has zero U3.10 ledger rows.
