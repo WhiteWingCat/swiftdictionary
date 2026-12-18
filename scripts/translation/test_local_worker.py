@@ -106,6 +106,23 @@ class TranslationWorkerContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"wrong headword"):
             worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",FakeTranslator(),FakeReviewer())
 
+    def test_semantic_approval_cannot_bypass_fluency_rejection(self):
+        class FakeModel:
+            def __init__(self):
+                self.calls = 0
+            def create_chat_completion(self, **kwargs):
+                self.calls += 1
+                verdict = '{"approved":true,"issues":[]}' if self.calls == 1 else '{"approved":false,"issues":["unnatural wording"]}'
+                return {"choices":[{"message":{"content":verdict}}]}
+
+        reviewer = object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model = FakeModel()
+        source = {"headword":"door","part_of_speech":"noun","definition":"A movable part that opens and closes."}
+        target = {"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian bergerak bilik yang membuka dan menutup."}
+        with self.assertRaisesRegex(ValueError, "unnatural wording"):
+            reviewer.review(source,target,"en","ms","dictionary_entry")
+        self.assertEqual(reviewer.model.calls,2)
+
     def test_fluency_reviewer_checks_only_translatable_text_fields(self):
         class FakeModel:
             def __init__(self): self.calls=[]
