@@ -1145,7 +1145,7 @@ def main():
                     raise RuntimeError("Generated translation failed semantic/fluency review for "+
                         record["source_language"]+"->"+dst+": "+json.dumps(verdict["issues"],ensure_ascii=False))
             negative_verdict=verdicts[-1]
-            if negative_verdict["approved"] or "wrong headword" not in [x.strip().lower() for x in negative_verdict["issues"]]:
+            if negative_verdict["approved"] or not any("wrong headword" in x.strip().lower() for x in negative_verdict["issues"]):
                 raise RuntimeError("Batch reviewer failed to reject the deliberately incorrect "+dst+" headword")
             print(json.dumps({
                 "target_language":dst,
