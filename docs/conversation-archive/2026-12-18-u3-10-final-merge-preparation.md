@@ -139,3 +139,12 @@ PR #58 was marked ready for review and its description updated. It remains open,
 
 
 **Migration-ledger canonicalization:** the Supabase migration tool initially generated current-time ledger versions. After all 26 SQL migrations succeeded, a guarded, transactional metadata-only update aligned each uniquely named U3.10 ledger row to its exact repository filename version (`20261215100000` through `20261215340000`, including `20261215261000`). Preconditions required exactly one row per expected migration name and no canonical-version collision. Only `version` metadata changed; SQL statements, schema and content were not altered. Post-check: 26 rows, 26 distinct names, 26 distinct canonical versions. Production still has zero U3.10 ledger rows.
+
+
+## U3.10 merge to main (2026-12-18)
+
+Owner approved the merge to `main`. PR #58 was successfully squash-merged on 2026-12-18. Merge commit: `b6e7522207858507f097d4cd09a03674002d578e`. A follow-up README-only commit finalized the release title/status: `61d2cfcc6183f0be691ddf02f6f439057cb71b95`.
+
+The `data/release-notes.json` What’s New notice for version 3.10.0 is intentionally limited to the exact owner-approved sentence: “Japanese translation will come soon in U4.0.” README retains the detailed technical/product coverage and final counts.
+
+All 26 U3.10 migrations remain applied and verified on Staging only. A post-merge read-only Production ledger check confirms **0 U3.10 migration entries**. No Production database migration was applied. The PR merge may trigger the configured Cloudflare Pages Git integration for `main`; no separate manual Pages deployment was requested. Verify the actual Pages deployment status independently before claiming Production release completion.
