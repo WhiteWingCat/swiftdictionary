@@ -1,0 +1,226 @@
+-- U3.11 course-first onboarding scheduler.
+-- A newly enabled target language can finish one source-language course before
+-- moving to the next. Existing languages remain incremental by default.
+begin;
+
+create table if not exists private.translation_language_rollouts (
+ target_language text primary key references private.translation_language_config(language_code) on delete cascade,
+ rollout_mode text not null default 'incremental' check (rollout_mode in ('incremental','course_first')),
+ source_language_order text[] not null default '{}',
+ active_source_language text,
+ updated_at timestamptz not null default now(),
+ check (active_source_language is null or active_source_language=any(source_language_order))
+);
+
+create table if not exists private.translation_course_scans (
+ target_language text not null references private.translation_language_config(language_code) on delete cascade,
+ source_language text not null references public.languages(code) on delete restrict,
+ expected_source_count integer check (expected_source_count is null or expected_source_count>=0),
+ scan_complete boolean not null default false,
+ completed_at timestamptz,
+ updated_at timestamptz not null default now(),
+ primary key(target_language,source_language),
+ check(target_language<>source_language)
+);
+
+create table if not exists private.translation_course_sources (
+ target_language text not null references private.translation_language_config(language_code) on delete cascade,
+ source_language text not null references public.languages(code) on delete restrict,
+ content_type text not null,
+ source_id text not null,
+ source_revision text not null,
+ source_hash text not null check(source_hash ~ '^[a-f0-9]{64}$'),
+ updated_at timestamptz not null default now(),
+ primary key(target_language,source_language,content_type,source_id),
+ check(target_language<>source_language)
+);
+
+create index if not exists translation_course_sources_lookup_idx
+ on private.translation_course_sources(target_language,source_language,content_type,source_id);
+
+alter table private.translation_language_rollouts enable row level security;
+alter table private.translation_course_scans enable row level security;
+alter table private.translation_course_sources enable row level security;
+revoke all on private.translation_language_rollouts,private.translation_course_scans,private.translation_course_sources from public,anon,authenticated;
+
+create or replace function private.enqueue_translation_jobs(
+ p_content_type text,p_source_id text,p_source_revision text,p_source_language text,
+ p_source_payload jsonb,p_schema_version text default '1',p_prompt_version text default 'u3.11-1'
+) returns integer language plpgsql security definer set search_path='' as $function$
+declare v_hash text; v_count integer:=0; v_inserted integer; v_target text;
+begin
+ if p_content_type !~ '^[a-z][a-z0-9_]{1,63}$' or nullif(btrim(p_source_id),'') is null
+ or nullif(btrim(p_source_revision),'') is null or p_source_payload is null
+ or jsonb_typeof(p_source_payload) not in ('object','array')
+ or octet_length(p_source_payload::text)>64000
+ or not exists(select 1 from public.languages where code=p_source_language)
+ then raise exception 'Invalid translation source envelope' using errcode='22023'; end if;
+ v_hash:=encode(extensions.digest(convert_to(p_source_payload::text,'UTF8'),'sha256'),'hex');
+ for v_target in
+  select c.language_code from private.translation_language_config c
+  where c.enabled and c.language_code<>p_source_language
+  order by c.language_code
+ loop
+  insert into private.translation_course_sources(
+   target_language,source_language,content_type,source_id,source_revision,source_hash
+  ) values(v_target,p_source_language,p_content_type,p_source_id,p_source_revision,v_hash)
+  on conflict(target_language,source_language,content_type,source_id)
+  do update set source_revision=excluded.source_revision,source_hash=excluded.source_hash,updated_at=now();
+
+  insert into private.translation_jobs(
+   content_type,source_id,source_revision,source_language,target_language,
+   source_payload,source_hash,schema_version,prompt_version
+  ) values(
+   p_content_type,p_source_id,p_source_revision,p_source_language,v_target,
+   p_source_payload,v_hash,p_schema_version,p_prompt_version
+  ) on conflict do nothing;
+  get diagnostics v_inserted=row_count;
+  v_count:=v_count+v_inserted;
+ end loop;
+ return v_count;
+end; $function$;
+
+create or replace function public.u311_configure_translation_rollout(
+ p_target_language text,p_mode text,p_source_language_order text[]
+) returns boolean language plpgsql security definer set search_path='' as $function$
+declare v_language text;
+begin
+ if p_mode not in ('incremental','course_first')
+ or not exists(select 1 from private.translation_language_config where language_code=p_target_language)
+ or p_source_language_order is null or cardinality(p_source_language_order)<1
+ or cardinality(p_source_language_order)>20
+ or cardinality(p_source_language_order)<>(select count(distinct x) from unnest(p_source_language_order) x)
+ then raise exception 'Invalid translation rollout configuration' using errcode='22023'; end if;
+ foreach v_language in array p_source_language_order loop
+  if not exists(select 1 from public.languages where code=v_language) or v_language=p_target_language then
+   raise exception 'Invalid source course in rollout order: %',v_language using errcode='22023';
+  end if;
+ end loop;
+ insert into private.translation_language_rollouts(
+  target_language,rollout_mode,source_language_order,active_source_language
+ ) values(p_target_language,p_mode,p_source_language_order,
+   case when p_mode='course_first' then p_source_language_order[1] else null end)
+ on conflict(target_language) do update set
+  rollout_mode=excluded.rollout_mode,
+  source_language_order=excluded.source_language_order,
+  active_source_language=excluded.active_source_language,
+  updated_at=now();
+
+ if p_mode='course_first' then
+  foreach v_language in array p_source_language_order loop
+   insert into private.translation_course_scans(target_language,source_language)
+   values(p_target_language,v_language) on conflict(target_language,source_language) do nothing;
+  end loop;
+ end if;
+ return true;
+end; $function$;
+
+create or replace function public.u311_complete_translation_course_scan(
+ p_target_language text,p_source_language text,p_expected_source_count integer
+) returns boolean language plpgsql security definer set search_path='' as $function$
+declare v_actual integer;
+begin
+ if p_expected_source_count is null or p_expected_source_count<0 then
+  raise exception 'Expected source count must be non-negative' using errcode='22023';
+ end if;
+ if not exists(select 1 from private.translation_language_rollouts r
+  where r.target_language=p_target_language and r.rollout_mode='course_first'
+   and p_source_language=any(r.source_language_order)) then
+  raise exception 'Course-first rollout is not configured for this language pair' using errcode='22023';
+ end if;
+ select count(*)::integer into v_actual from private.translation_course_sources s
+ where s.target_language=p_target_language and s.source_language=p_source_language;
+ if v_actual<>p_expected_source_count then
+  raise exception 'Course scan count mismatch: expected %, registered %',p_expected_source_count,v_actual using errcode='22023';
+ end if;
+ update private.translation_course_scans set
+  expected_source_count=p_expected_source_count,scan_complete=true,completed_at=now(),updated_at=now()
+ where target_language=p_target_language and source_language=p_source_language;
+ if not found then raise exception 'Course scan was not initialized' using errcode='22023'; end if;
+ return true;
+end; $function$;
+
+create or replace function private.claim_translation_jobs(
+ p_worker_id text,p_batch_size integer default 2,p_daily_budget integer default 0
+) returns setof private.translation_jobs language plpgsql security definer set search_path='' as $function$
+declare v_used integer; v_limit integer; v_rollout record; v_course text; v_scan boolean;
+begin
+ if nullif(btrim(p_worker_id),'') is null or p_batch_size not between 1 and 4
+ or p_daily_budget<0 or p_daily_budget>10000
+ then raise exception 'Invalid worker claim parameters' using errcode='22023'; end if;
+ if p_daily_budget=0 then return; end if;
+ perform pg_catalog.pg_advisory_xact_lock(31120261218);
+ select count(*)::integer into v_used from private.translation_attempts
+ where attempted_at>=pg_catalog.date_trunc('day',pg_catalog.now());
+ v_limit:=least(p_batch_size,greatest(0,p_daily_budget-v_used));
+ if v_limit=0 then return; end if;
+
+ -- Keep the active source-language course until every source in its completed
+ -- scan has a published translation matching the latest registered revision.
+ for v_rollout in
+  select * from private.translation_language_rollouts
+  where rollout_mode='course_first' for update
+ loop
+  v_course:=null;
+  foreach v_course in array v_rollout.source_language_order loop
+   select scan_complete into v_scan from private.translation_course_scans
+    where target_language=v_rollout.target_language and source_language=v_course;
+   if not found or not coalesce(v_scan,false) then exit; end if;
+   if exists(
+    select 1 from private.translation_course_sources s
+    where s.target_language=v_rollout.target_language and s.source_language=v_course
+     and not exists(
+      select 1 from private.translation_catalogue c
+      where c.content_type=s.content_type and c.source_id=s.source_id
+       and c.source_revision=s.source_revision and c.source_hash=s.source_hash
+       and c.source_language=s.source_language and c.target_language=s.target_language
+       and c.automated_qa_status='passed'
+     )
+   ) then exit; end if;
+   v_course:=null;
+  end loop;
+  if v_course is null then
+   update private.translation_language_rollouts set
+    rollout_mode='incremental',active_source_language=null,updated_at=now()
+   where target_language=v_rollout.target_language;
+  else
+   update private.translation_language_rollouts set
+    active_source_language=v_course,updated_at=now()
+   where target_language=v_rollout.target_language;
+  end if;
+ end loop;
+
+ return query with picked as (
+  select j.id from private.translation_jobs j
+  join private.translation_language_config c on c.language_code=j.target_language and c.enabled
+  left join private.translation_language_rollouts r on r.target_language=j.target_language
+  where (
+   (j.status in ('queued','failed') and j.available_at<=now())
+   or (j.status='processing' and j.locked_at<now()-interval '10 minutes')
+  )
+  and (
+   r.target_language is null or r.rollout_mode<>'course_first'
+   or (
+    r.active_source_language=j.source_language
+    and exists(select 1 from private.translation_course_scans s
+     where s.target_language=j.target_language and s.source_language=j.source_language and s.scan_complete)
+   )
+  )
+  order by j.available_at,j.created_at,j.id
+  for update of j skip locked limit v_limit
+ ), claimed as (
+  update private.translation_jobs j set status='processing',attempts=j.attempts+1,
+   locked_at=now(),locked_by=p_worker_id,updated_at=now(),last_error=null
+  from picked where j.id=picked.id returning j.*
+ ), logged as (
+  insert into private.translation_attempts(job_id,target_language)
+  select id,target_language from claimed returning job_id
+ ) select claimed.* from claimed join logged on logged.job_id=claimed.id;
+end; $function$;
+
+revoke all on function public.u311_configure_translation_rollout(text,text,text[]) from public,anon,authenticated;
+revoke all on function public.u311_complete_translation_course_scan(text,text,integer) from public,anon,authenticated;
+grant execute on function public.u311_configure_translation_rollout(text,text,text[]) to service_role;
+grant execute on function public.u311_complete_translation_course_scan(text,text,integer) to service_role;
+
+commit;
