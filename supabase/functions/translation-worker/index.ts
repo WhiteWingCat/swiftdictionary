@@ -41,7 +41,7 @@ Deno.serve(async(req:Request)=>{
  const semanticQaEnabled=Deno.env.get("TRANSLATION_SEMANTIC_QA_ENABLED")==="true";
  const qaModel=Deno.env.get("TRANSLATION_SEMANTIC_QA_MODEL");
  const dailyBudget=Math.max(0,Math.min(10000,Number(Deno.env.get("TRANSLATION_MAX_JOBS_PER_DAY")||0)));
- if(!url||!service||!key||!base||!model||!semanticQaEnabled||!qaModel) return reply(503,{error:"Worker configuration incomplete; semantic QA must be explicitly enabled and configured"});
+ if(!url||!service||!key||!base||!model||!semanticQaEnabled||!qaModel||qaModel===model) return reply(503,{error:"Worker configuration incomplete; semantic QA must be explicitly enabled with a distinct reviewer model"});
  if(dailyBudget===0) return reply(503,{error:"A positive daily job budget is required."});
  if(req.headers.get("apikey")!==service) return reply(403,{error:"Service API key required"});
  const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
