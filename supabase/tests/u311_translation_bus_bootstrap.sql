@@ -13,6 +13,14 @@ create table public.languages(code text primary key);
 insert into public.languages(code) values ('en'),('zh'),('ms'),('ja');
 
 create schema if not exists private;
+-- Minimal rowtype required to compile the production Quiz snapshot function in
+-- this isolated migration-contract database. Runtime table behavior is not mocked.
+create table private.quiz_sessions(
+ id uuid,user_id uuid,status text,translation_language_code text,difficulty text,
+ question_count integer,current_position integer,learning_language_code text,
+ source_composition jsonb,started_at timestamptz,completed_at timestamptz,
+ correct_count integer,percentage numeric
+);
 create table private.quiz_question_bank(
  question_id text not null,revision integer not null,status text not null,
  prompt_learning text,explanation_learning text,options jsonb,question_type text,
