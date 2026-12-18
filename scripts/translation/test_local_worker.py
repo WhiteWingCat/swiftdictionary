@@ -20,6 +20,24 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("bahagian pada bilik atau bangunan",prompt)
         self.assertIn("membolehkan orang masuk atau keluar",prompt)
 
+    def test_dictionary_payload_batch_uses_contextual_headword_batch_api(self):
+        class FakeTranslator:
+            def __init__(self): self.headword_batches=[]
+            def translate(self,texts,source,target):
+                return ["Translated: "+value for value in texts]
+            def translate_headwords_batch(self,items,source,target):
+                self.headword_batches.append((items,source,target))
+                return ["pintu" if item["headword"]=="door" else "buku" for item in items]
+        translator=FakeTranslator()
+        sources=[
+            {"headword":"door","part_of_speech":"noun","definition":"A movable entrance."},
+            {"headword":"book","part_of_speech":"noun","definition":"Printed pages joined inside a cover."},
+        ]
+        results=[item[0] for item in worker.translate_payload_batch(sources,"dictionary_entry","en","ms",translator)]
+        self.assertEqual([item["headword"] for item in results],["pintu","buku"])
+        self.assertEqual(len(translator.headword_batches),1)
+        self.assertEqual(len(translator.headword_batches[0][0]),2)
+
     def test_headword_batch_uses_indexed_json_and_restores_order(self):
         class FakeModel:
             def __init__(self): self.calls=[]
