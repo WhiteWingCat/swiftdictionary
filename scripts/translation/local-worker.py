@@ -967,6 +967,7 @@ def run_queue(limit,bridge,model_factory=None):
                 raise
         translator,gate,reviewer=models
         pretranslated={}
+        pre_review={}
         grouped={}
         for candidate in jobs:
             candidate_payload=candidate.get("source_payload")
@@ -975,7 +976,8 @@ def run_queue(limit,bridge,model_factory=None):
             group_key=(candidate.get("content_type"),candidate.get("source_language"),candidate.get("target_language"))
             grouped.setdefault(group_key,[]).append(candidate)
         for (group_kind,group_source,group_target),group_jobs in grouped.items():
-            if len(group_jobs)<2:
+            use_dictionary_batch=(group_kind=="dictionary_entry" and hasattr(reviewer,"review_batch"))
+            if len(group_jobs)<2 and not use_dictionary_batch:
                 continue
             try:
                 batch_started=time.perf_counter()
@@ -988,13 +990,90 @@ def run_queue(limit,bridge,model_factory=None):
                 for item,result in zip(group_jobs,batch_results):
                     pretranslated[item.get("id")]=(result,per_job_elapsed,len(group_jobs))
             except Exception as batch_error:
-                # A failed grouped attempt never publishes partial results. Each
-                # record is retried through the single-record path below so one
-                # problematic payload cannot block its entire claim batch.
                 print(json.dumps({"event":"translation_batch_fallback",
                     "content_type":group_kind,"source_language":group_source,
                     "target_language":group_target,"batch_size":len(group_jobs),
                     "reason":str(batch_error)[:300]}),file=sys.stderr)
+                continue
+            if not use_dictionary_batch:
+                continue
+
+            review_candidates=[]
+            for item,(translated,source_fields,target_fields) in zip(group_jobs,batch_results):
+                job_id=item.get("id")
+                qa_metrics={"structural_qa_ms":0.0,"similarity_screen_ms":0.0,
+                    "semantic_review_ms":0.0,"similarity":None,
+                    "headword_backtranslation_used":False,"headword_backtranslation_ms":0.0,
+                    "semantic_review_batch_size":0}
+                stage=time.perf_counter()
+                errors=structural_errors(item["source_payload"],translated,group_source,group_target,group_kind)
+                qa_metrics["structural_qa_ms"]=round((time.perf_counter()-stage)*1000,3)
+                if errors:
+                    pre_review[job_id]={**qa_metrics,"failed_stage":"structural_qa",
+                        "error":"Structural QA: "+"; ".join(errors[:6])}
+                    continue
+                stage=time.perf_counter()
+                similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+                qa_metrics["similarity_screen_ms"]=round((time.perf_counter()-stage)*1000,3)
+                qa_metrics["similarity"]=round(similarity,4)
+                if similarity<MIN_SIMILARITY:
+                    pre_review[job_id]={**qa_metrics,"failed_stage":"similarity_screen",
+                        "error":f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}."}
+                    continue
+                review_candidates.append({
+                    "job":item,"translated":translated,"similarity":similarity,
+                    "qa_metrics":qa_metrics,
+                })
+            if not review_candidates:
+                continue
+            review_records=[{
+                "source":candidate["job"]["source_payload"],
+                "target":candidate["translated"],
+                "source_language":group_source,"target_language":group_target,
+                "content_type":group_kind,
+            } for candidate in review_candidates]
+            review_started=time.perf_counter()
+            try:
+                verdicts=reviewer.review_batch(review_records)
+                if len(verdicts)!=len(review_candidates):
+                    raise ValueError("Batch reviewer returned an incomplete verdict set")
+            except Exception as batch_review_error:
+                print(json.dumps({"event":"semantic_review_batch_fallback",
+                    "source_language":group_source,"target_language":group_target,
+                    "batch_size":len(review_candidates),"reason":str(batch_review_error)[:300]}),file=sys.stderr)
+                # The per-record path below remains the fail-closed fallback.
+                continue
+            batch_review_ms=(time.perf_counter()-review_started)*1000
+            per_review_ms=round(batch_review_ms/len(review_candidates),3)
+            for candidate,verdict in zip(review_candidates,verdicts):
+                item=candidate["job"]; job_id=item.get("id")
+                qa_metrics={**candidate["qa_metrics"],
+                    "semantic_review_ms":per_review_ms,
+                    "semantic_review_batch_size":len(review_candidates)}
+                if verdict.get("approved") is True:
+                    pre_review[job_id]=qa_metrics
+                    continue
+                issues=verdict.get("issues",[])
+                if set(str(issue).strip().lower() for issue in issues)=={"wrong headword"}:
+                    fallback_started=time.perf_counter()
+                    try:
+                        headword_check=review_with_headword_backtranslation(
+                            item["source_payload"],candidate["translated"],group_source,
+                            group_target,group_kind,translator,reviewer
+                        )
+                        qa_metrics["semantic_review_ms"]=round(
+                            qa_metrics["semantic_review_ms"]+
+                            (time.perf_counter()-fallback_started)*1000,3
+                        )
+                        qa_metrics["headword_backtranslation_used"]=headword_check["used"]
+                        qa_metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
+                        pre_review[job_id]=qa_metrics
+                        continue
+                    except Exception as error:
+                        reason=str(error)
+                else:
+                    reason="Semantic reviewer rejected translation: "+json.dumps(issues,ensure_ascii=False)
+                pre_review[job_id]={**qa_metrics,"failed_stage":"semantic_review","error":reason}
         for job in jobs:
             job_id=job.get("id")
             attempts=max(1,int(job.get("attempts") or 1))
