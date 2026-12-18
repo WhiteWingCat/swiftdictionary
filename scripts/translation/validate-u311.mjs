@@ -75,7 +75,7 @@ for (const value of [
 ]) assert.ok(workerQa.includes(value), "worker QA module missing " + value);
 
 for (const value of [
- "translation_language_rollouts", "translation_course_scans", "translation_course_sources",
+ "translation_language_rollouts", "translation_course_scans", "translation_course_sources", "register_translation_language", "u311_register_translation_language",
  "u311_configure_translation_rollout", "u311_complete_translation_course_scan",
  "source_language_order", "scan_complete", "rollout_mode='incremental'",
  "translation_catalogue c", "for update", "pg_advisory_xact_lock"
