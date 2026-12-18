@@ -1157,3 +1157,13 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Latest exact-head infrastructure validation [50261750767](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50261750767) is in progress. Earlier failed runs are intermediate validation attempts, not final-head evidence.
 - The expanded Qwen3 8B model-smoke run [50260933926](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50260933926) remains in progress after CPU dependency installation and contract tests passed. It has not yet produced a final positive/negative fixture result; do not claim expanded semantic validation passed.
 - No Production/Staging migration, language enablement, source enqueue, claim/publication, secret/flag/budget change, Edge Function deployment, schedule, PR, merge or release occurred.
+
+
+### U3.11 — Qwen3 malformed-verdict handling (2026-12-18)
+
+- Expanded Qwen3 8B adversarial smoke tested 12 language directions. All positive headword fixtures were approved and wrong-headword fixtures were rejected in the observed cases; wrong-definition checks also rejected the observed malformed translations. One Malay-to-Japanese negative fixture returned an empty JSON object. The strict parser correctly failed closed; the expanded smoke run failed rather than publishing.
+- Added one bounded retry only for malformed/contradictory verdict schema responses, using the original invalid output in context and a stricter JSON-only reminder. Explicit semantic rejections are not retried; a second malformed response remains a failure. No invalid response can become approval. QA profile is now u3.11-local-structural-qwen3-8b-labse-7 and the bridge profile is synchronized.
+- The first retry-code commit had a Python string escaping error; it was corrected in commit 5a61f5ab0d1307ac57ce4822640783e6c1952806. A subsequent validator expectation was updated to reflect the new retry path in commit e6236b5336d3be5b8b593b0d5af9b7aab5055ee5.
+- Updated Qwen3 full model-smoke run [50262372309](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262372309) is running after its offline contract tests passed. Do not claim expanded model smoke passed until its final job completes successfully.
+- Full infrastructure validation [50262017374](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262017374) passed all 78 steps before the subsequent Qwen retry/profile updates. The current exact-head infrastructure run [50262618929](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262618929) is in progress.
+- No Production/Staging migration, source enqueue, job claim/publication, language enablement, secret/flag/budget change, Edge Function deployment, schedule, PR, merge or release occurred.
