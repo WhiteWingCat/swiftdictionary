@@ -4,7 +4,7 @@ import {
   generateKeyPair,
   SignJWT,
 } from "npm:jose@5.9.6";
-import { assert, assertEquals } from "jsr:@std/assert@1.0.14";
+import { assertEquals } from "jsr:@std/assert@1.0.14";
 import { handleRequest } from "./index.ts";
 
 const REPOSITORY = "WhiteWingCat/swiftdictionary";
@@ -59,7 +59,7 @@ function mockSupabase(result: unknown = 1, error: unknown = null) {
 
 function dependencies(
   supabase: ReturnType<typeof mockSupabase>,
-  overrides: Record<string, unknown> = {},
+  overrides: { localWorkerEnabled?: boolean; sourceEnqueueEnabled?: boolean; dailyBudget?: number } = {},
 ) {
   return {
     jwks: testJwks as never,
