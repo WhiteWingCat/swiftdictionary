@@ -85,6 +85,47 @@ Deno.serve(async (request) => {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
+  if (body.action === "configure_rollout") {
+    if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true });
+    if (
+      typeof body.target_language !== "string" || !/^[a-z]{2,3}$/.test(body.target_language) ||
+      !["incremental", "course_first"].includes(String(body.mode)) ||
+      !Array.isArray(body.source_languages) || body.source_languages.length < 1 ||
+      body.source_languages.length > 20 ||
+      body.source_languages.some((code) => typeof code !== "string" || !/^[a-z]{2,3}$/.test(code) || code === body.target_language) ||
+      new Set(body.source_languages).size !== body.source_languages.length
+    ) {
+      return json({ ok: false, error: "Invalid language rollout configuration." }, 400);
+    }
+    const { data, error } = await supabase.rpc("u311_configure_translation_rollout", {
+      p_target_language: body.target_language,
+      p_mode: body.mode,
+      p_source_language_order: body.source_languages,
+    });
+    if (error) return json({ ok: false, error: "Language rollout configuration was rejected." }, 502);
+    return json({ ok: true, configured: data === true });
+  }
+
+  if (body.action === "complete_course_scan") {
+    if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true });
+    if (
+      typeof body.target_language !== "string" || !/^[a-z]{2,3}$/.test(body.target_language) ||
+      typeof body.source_language !== "string" || !/^[a-z]{2,3}$/.test(body.source_language) ||
+      body.source_language === body.target_language ||
+      !Number.isInteger(body.expected_source_count) ||
+      Number(body.expected_source_count) < 0 || Number(body.expected_source_count) > 1000000
+    ) {
+      return json({ ok: false, error: "Invalid course scan completion envelope." }, 400);
+    }
+    const { data, error } = await supabase.rpc("u311_complete_translation_course_scan", {
+      p_target_language: body.target_language,
+      p_source_language: body.source_language,
+      p_expected_source_count: body.expected_source_count,
+    });
+    if (error) return json({ ok: false, error: "Course scan completion was rejected." }, 502);
+    return json({ ok: true, completed: data === true, expected_source_count: body.expected_source_count });
+  }
+
   if (body.action === "enqueue") {
     if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true, validated: 0, enqueued: 0 });
     if (!Array.isArray(body.jobs) || body.jobs.length < 1 || body.jobs.length > 20) {
