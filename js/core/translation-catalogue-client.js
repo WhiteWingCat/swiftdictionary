@@ -7,10 +7,14 @@
  const normalise=value=>String(value||"").trim().toLowerCase();
  const validCode=value=>/^[a-z]{2,3}$/.test(value);
  const text=value=>typeof value==="string"&&value.trim()?value.trim():null;
- const slug=value=>String(value||"").normalize("NFKC").toLowerCase().trim()
-  .replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,80)||"entry";
+ function legacySlug(value,language){
+  const valueText=String(value||"").trim();
+  if(language==="zh"||language==="ja")return [...valueText].map(character=>character.codePointAt(0).toString(16)).join("-");
+  return valueText.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
+ }
  function sourceId(entry,language){
-  return text(entry.id)||normalise(language)+".dictionary."+slug(entry.word)+"."+slug(entry.part||"entry");
+  const pos=String(entry.part||"entry").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
+  return text(entry.id)||"legacy."+normalise(language)+".dictionary."+legacySlug(entry.word,language)+"."+pos;
  }
  function sourceRevision(entry){
   return String(entry.sourceMetadata?.revision??entry.revision??entry.schemaVersion??1);
