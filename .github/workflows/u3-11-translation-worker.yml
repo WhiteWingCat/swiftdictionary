@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - u3.11-multilingual-translation-bus
+      - main
     paths:
       - 'data/**'
       - 'js/languages/**'
@@ -35,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: u3.11-multilingual-translation-bus
+          ref: ${{ github.ref }}
           fetch-depth: 0
       - name: Detect and enqueue changed source records
         if: github.event_name == 'push' && vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 'true'
