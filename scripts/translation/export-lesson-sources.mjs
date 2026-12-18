@@ -10,9 +10,10 @@ import vm from "node:vm";
 
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
 const language=arg("--language"),output=arg("--out"),idsFile=arg("--ids-file");
-if(!["en","zh","ms"].includes(language||"")||!output||!idsFile)throw new Error("Usage: node scripts/translation/export-lesson-sources.mjs --language <en|zh|ms> --ids-file <ids.txt> --out <lessons.jsonl>");
-const wanted=new Set(fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
-if(!wanted.size)throw new Error("An explicit non-empty Lesson ID filter is required.");
+const allIds=args.includes("--all-ids")&&process.env.SWIFT_TRANSLATION_DIFF_MODE==="1";
+if(!["en","zh","ms"].includes(language||"")||!output||(!idsFile&&!allIds)||(args.includes("--all-ids")&&!allIds))throw new Error("Usage: node scripts/translation/export-lesson-sources.mjs --language <en|zh|ms> (--ids-file <ids.txt> | --all-ids in internal diff mode) --out <lessons.jsonl>");
+const wanted=allIds?null:new Set(fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
+if(!allIds&&!wanted.size)throw new Error("An explicit non-empty Lesson ID filter is required.");
 const root=process.cwd(),loader=fs.readFileSync(path.join(root,"js/core/content-loader.js"),"utf8");
 const start=loader.indexOf("lessons: Object.freeze({"),end=loader.indexOf("dailyLearning: Object.freeze({",start);
 if(start<0||end<0)throw new Error("Could not locate runtime Lessons asset allow-list.");
@@ -50,7 +51,7 @@ function project(value,key=""){
 const selected=[],seen=new Map();
 for(const record of records){
  if(!record||typeof record!=="object"||typeof record.id!=="string")continue;
- const id=record.id.trim();if(!wanted.has(id))continue;
+ const id=record.id.trim();if(!allIds&&!wanted.has(id))continue;
  if(seen.has(id)){
   if(JSON.stringify(seen.get(id))!==JSON.stringify(record))throw new Error("Conflicting duplicate Lesson source ID: "+id);
   continue;
@@ -73,7 +74,7 @@ for(const record of records){
   sourceLanguage:language,schemaVersion:"lesson-v1",promptVersion:"u3.11-lesson-1",payload
  });
 }
-const missing=[...wanted].filter(id=>!seen.has(id));
+const missing=allIds?[]:[...wanted].filter(id=>!seen.has(id));
 if(missing.length)throw new Error("Requested Lesson IDs were not found: "+missing.slice(0,20).join(", "));
 fs.writeFileSync(output,selected.map(row=>JSON.stringify(row)).join("\n")+(selected.length?"\n":""),"utf8");
 process.stdout.write(JSON.stringify({language,assets:assets.length,loadedLessons:records.length,exportedLessons:selected.length,output})+"\n");
