@@ -457,7 +457,10 @@ def _normalize_headword(value):
 
 def review_with_headword_backtranslation(source,target,source_language,target_language,content_type,translator,reviewer,debug=False):
     try:
-        reviewer.review(source,target,source_language,target_language,content_type,debug=debug)
+        if debug:
+            reviewer.review(source,target,source_language,target_language,content_type,debug=True)
+        else:
+            reviewer.review(source,target,source_language,target_language,content_type)
         return {"used":False,"backtranslation_ms":0.0}
     except ValueError as error:
         prefix="Semantic reviewer rejected translation: "
