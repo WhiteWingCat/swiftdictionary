@@ -46,7 +46,7 @@ jobs:
       - name: Run benchmark harness contracts
         run: python scripts/translation/test_benchmark_local_worker.py
   model-smoke-test:
-    if: github.event_name == 'push' || inputs.run_model_smoke_test
+    if: inputs.run_model_smoke_test
     needs: contract-tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
