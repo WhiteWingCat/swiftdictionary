@@ -45,8 +45,9 @@ try{
   const bridgeUrl=process.env.TRANSLATION_BRIDGE_URL;
   if(!bridgeUrl)throw new Error("TRANSLATION_BRIDGE_URL is required.");
   if(order)await configureRollout(target,order,bridgeUrl);
-  const queued=await enqueue(rows,bridgeUrl);
+  // Validate target-language activation before static enqueue can fan out to any enabled targets.
   const databaseSourceCount=await enqueueDatabaseCourseSources(target,source,bridgeUrl);
+  const queued=await enqueue(rows,bridgeUrl);
   await completeCourseScan(target,source,rows.length+databaseSourceCount,bridgeUrl);
   process.stdout.write(JSON.stringify({...summary,...queued,databaseSourceCount,totalSourceCount:rows.length+databaseSourceCount,scanComplete:true})+"\\n");
  }
