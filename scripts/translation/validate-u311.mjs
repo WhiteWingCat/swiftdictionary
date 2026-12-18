@@ -5,6 +5,13 @@ import assert from "node:assert/strict";
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
 const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
+const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
+const openBodies = (migration.match(/as \\$function\\$/g) || []).length;
+const closeBodies = (migration.match(/\\$function\\$;/g) || []).length;
+assert.equal(openBodies,closeBodies,"SQL function bodies must be dollar-quote balanced");
+assert.match(migration,/returns setof jsonb language sql/,"claim wrapper must return PostgREST-safe JSON");
+assert.match(adapter,/SUPABASE_SERVICE_ROLE_KEY/,"source adapter must use server-side service credentials");
+assert.match(adapter,/u311_enqueue_translation_jobs/,"source adapter must call the restricted enqueue RPC");
 
 for (const [name, pattern] of [
  ["language config starts disabled",/enabled boolean not null default false/],
@@ -31,4 +38,5 @@ assert.match(worker,/u311_publish_translation_job/,"worker must use restricted p
 assert.match(worker,/u311_fail_translation_job/,"worker must retry failed jobs");
 assert.match(docs,/silent developer update/,"update must remain silent");
 assert.match(docs,/No remote migration/,"remote deployment must remain gated");
+assert.match(docs,/Dictionary asset export/,"unfinished dictionary integration must remain disclosed");
 console.log("U3.11 translation infrastructure static checks passed.");
