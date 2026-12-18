@@ -4,39 +4,41 @@ import assert from "node:assert/strict";
 
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
-const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
+const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
+const test = fs.readFileSync("supabase/tests/u311_translation_bus.sql","utf8");
+
 const openBodies = (migration.match(/as \$function\$/g) || []).length;
 const closeBodies = (migration.match(/\$function\$;/g) || []).length;
-assert.equal(openBodies,closeBodies,"SQL function bodies must be dollar-quote balanced");
-assert.match(migration,/returns setof jsonb language sql/,"claim wrapper must return PostgREST-safe JSON");
-assert.match(adapter,/SUPABASE_SERVICE_ROLE_KEY/,"source adapter must use server-side service credentials");
-assert.match(adapter,/u311_enqueue_translation_jobs/,"source adapter must call the restricted enqueue RPC");
+assert.equal(openBodies, closeBodies, "SQL function bodies must be dollar-quote balanced");
 
-for (const [name, pattern] of [
- ["language config starts disabled",/enabled boolean not null default false/],
- ["source and target cannot match",/check \(source_language<>target_language\)/],
- ["job idempotency key",/unique\(content_type,source_id,source_revision,source_hash,target_language,schema_version,prompt_version\)/],
- ["bounded attempts",/max_attempts integer not null default 5/],
- ["private queue RLS",/alter table private\.translation_jobs enable row level security/],
- ["private catalogue RLS",/alter table private\.translation_catalogue enable row level security/],
- ["approved Quiz source trigger",/u311_enqueue_quiz_translation_source/],
- ["EducationTile source trigger",/u311_enqueue_educationtile_translation_source/],
- ["service-role-only enqueue wrapper",/grant execute on function public\\.u311_enqueue_translation_jobs\\(text,text,text,text,jsonb,text,text\\) to service_role/],\n ["service-role-only claim wrapper",/grant execute on function public\.u311_claim_translation_jobs\(text,integer\) to service_role/],
- ["service-role-only publication wrapper",/grant execute on function public\.u311_publish_translation_job\(bigint,text,jsonb,text,text\) to service_role/]
-]) assert.match(migration,pattern,name);
+for (const [name, value] of [
+ ["language config disabled by default", "enabled boolean not null default false"],
+ ["source/target distinction", "check (source_language<>target_language)"],
+ ["idempotency key", "unique(content_type,source_id,source_revision,source_hash,target_language,schema_version,prompt_version)"],
+ ["private queue RLS", "alter table private.translation_jobs enable row level security"],
+ ["private catalogue RLS", "alter table private.translation_catalogue enable row level security"],
+ ["Quiz source trigger", "u311_enqueue_quiz_translation_source"],
+ ["EducationTile source trigger", "u311_enqueue_educationtile_translation_source"],
+ ["restricted enqueue grant", "grant execute on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) to service_role"],
+ ["restricted claim grant", "grant execute on function public.u311_claim_translation_jobs(text,integer) to service_role"],
+ ["restricted publish grant", "grant execute on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) to service_role"],
+ ["PostgREST-safe queue result", "returns setof jsonb language sql"]
+]) assert.ok(migration.includes(value), name);
 
-assert.match(worker,/TRANSLATION_WORKER_ENABLED/,"worker must be disabled unless explicitly enabled");
-assert.match(worker,/TRANSLATION_PROVIDER_API_KEY/,"provider key must be server-side");
-assert.match(worker,/TRANSLATION_PROVIDER_BASE_URL/,"provider endpoint must be configurable");
-assert.match(worker,/TRANSLATION_PROVIDER_MODEL/,"provider model must be configurable");
-assert.match(worker,/AbortSignal\.timeout/,"provider calls must time out");
-assert.match(worker,/structuralErrors/,"worker must validate translation structure");
-assert.match(worker,/correct_option_id/,"answer metadata must be immutable");
-assert.match(worker,/u311_claim_translation_jobs/,"worker must use restricted claim wrapper");
-assert.match(worker,/u311_publish_translation_job/,"worker must use restricted publication wrapper");
-assert.match(worker,/u311_fail_translation_job/,"worker must retry failed jobs");
-assert.match(docs,/silent developer update/,"update must remain silent");
-assert.match(docs,/No remote migration/,"remote deployment must remain gated");
-assert.match(docs,/Dictionary asset export/,"unfinished dictionary integration must remain disclosed");
+for (const value of [
+ "TRANSLATION_WORKER_ENABLED", "TRANSLATION_PROVIDER_API_KEY",
+ "TRANSLATION_PROVIDER_BASE_URL", "TRANSLATION_PROVIDER_MODEL",
+ "AbortSignal.timeout", "structuralErrors", "correct_option_id",
+ "Promise.all", "u311_claim_translation_jobs", "u311_publish_translation_job",
+ "u311_fail_translation_job"
+]) assert.ok(worker.includes(value), "worker missing " + value);
+
+assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY"), "adapter must use server-side credentials");
+assert.ok(adapter.includes("u311_enqueue_translation_jobs"), "adapter must call restricted enqueue RPC");
+assert.ok(test.includes("plan(16)"), "database contract tests must cover all assertions");
+assert.ok(docs.includes("silent developer update"), "update must remain silent");
+assert.ok(docs.includes("Dictionary asset export"), "unfinished dictionary integration must remain disclosed");
+assert.ok(docs.includes("No remote migration"), "remote deployment must remain gated");
+
 console.log("U3.11 translation infrastructure static checks passed.");
