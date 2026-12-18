@@ -287,10 +287,10 @@ commit;
   and c.content_type=p_content_type and c.source_language=p_source_language
   and c.target_language=p_target_language and c.source_id=any(p_source_ids)
   and c.automated_qa_status='passed'
-  and c.translation_revision=(
-   select pg_catalog.max(latest.translation_revision) from private.translation_catalogue latest
+  and c.published_at=(
+   select pg_catalog.max(latest.published_at) from private.translation_catalogue latest
    where latest.content_type=c.content_type and latest.source_id=c.source_id
-    and latest.source_revision=c.source_revision and latest.target_language=c.target_language
+    and latest.target_language=c.target_language and latest.automated_qa_status='passed'
   )
  order by c.source_id;
 $function$;
