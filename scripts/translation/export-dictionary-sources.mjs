@@ -51,8 +51,11 @@ const arrays = language==="en"
  : (Array.isArray(window.SWIFT_MALAY_DICTIONARY)?window.SWIFT_MALAY_DICTIONARY:[]);
 if(!arrays.length) throw new Error("No Dictionary source records were loaded for "+language+".");
 
-const slug=value=>String(value||"").normalize("NFKC").toLowerCase().trim()
- .replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,80)||"entry";
+function legacySlug(value,code){
+ const valueText=String(value||"").trim();
+ if(code==="zh"||code==="ja")return [...valueText].map(character=>character.codePointAt(0).toString(16)).join("-");
+ return valueText.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
+}
 const text=(value)=>typeof value==="string"&&value.trim()?value.trim():null;
 function canonicalDefinition(entry,sense=null){
  if(language==="zh") return text(sense?.definitionZh)||text(sense?.definition)||text(entry.definitionZh)||text(entry.definition);
@@ -85,7 +88,8 @@ const selected=[];
 const seen=new Map();
 for(const entry of arrays){
  if(!entry||typeof entry!=="object"||!text(entry.word)) continue;
- const stableId=text(entry.id)||language+".dictionary."+slug(entry.word)+"."+slug(entry.part||"entry");
+ const pos=String(entry.part||"entry").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
+ const stableId=text(entry.id)||"legacy."+language+".dictionary."+legacySlug(entry.word,language)+"."+pos;
  if(!wantedIds.has(stableId)) continue;
  if(seen.has(stableId)) {
   const prior=JSON.stringify(seen.get(stableId));
