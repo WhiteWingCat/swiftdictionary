@@ -100,7 +100,7 @@ def main():
       "translation_generation_ms":round(translation_ms,3),
       "model_generation_calls":model_generation_calls,
       "structural_qa_ms":round(structural_ms,3),"similarity_screen_ms":round(similarity_ms,3),
-      "dual_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
+      "semantic_fluency_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
       "total_local_processing_ms":round((completed-claimed)*1000,3),
       "qa_passed":len(published),"failed":len(statuses)-len(published),
       "similarity_scores":[round(x,4) for x in similarities],"statuses":statuses,
