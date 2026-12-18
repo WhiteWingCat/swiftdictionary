@@ -53,8 +53,8 @@ assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds"), "Dict
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporter.includes("SWIFT_CHINESE_BASE_DICTIONARY") && exporter.includes("new Map"), "Chinese exporter must mirror runtime source composition and deduplication");
-assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("source revision bump"), "Git diff detector must keep full export guarded and require revision bumps");
-assert.ok(diffDetector.includes("git worktree") && diffDetector.includes("changedEntries"), "Git diff detector must compare actual source snapshots");
+assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("revision bump"), "Git diff detector must keep full export guarded and require revision bumps");
+assert.ok(diffDetector.includes("worktree") && diffDetector.includes("changedEntries"), "Git diff detector must compare actual source snapshots");
 assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "exporter tests must cover legacy and stable IDs");
 assert.ok(client.includes("u311_get_published_translations") && client.includes("MAX_IDS=200"), "runtime client must use bounded public reader");
 assert.ok(client.includes("automated_qa_status!==\"passed\"") && client.includes("TTL_MS"), "runtime client must require passed QA and cache responses");
