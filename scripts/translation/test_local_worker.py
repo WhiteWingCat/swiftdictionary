@@ -71,6 +71,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.LANGS, {"en","zh","ms","ja"})
         self.assertEqual(worker.MAX_BYTES, 65536)
         self.assertEqual(worker.MAX_TOKENS, 512)
+        self.assertEqual(worker.MIN_SIMILARITY, 0.42)
 
 if __name__ == "__main__":
     unittest.main()
