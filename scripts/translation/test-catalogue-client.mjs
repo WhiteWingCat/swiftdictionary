@@ -44,7 +44,7 @@ assert.equal(sourceEntry.senses[0].definitionJa,"新しい意味。");
 const manual={word:"newword",part:"noun",definition:"A newly added word.",definitionJa:"既存の手動翻訳。",examples:["A new example."],examplesJa:["既存の例文。"],headwordJa:"既存"};
 const preserved=await api.applyDictionary([manual],"en","ja");
 assert.equal(preserved.requested,0,"existing translations must not be overwritten");
-const staleEntry={word:"newword",part:"noun",definition:"A newer source revision.",schemaVersion:2};
+const staleEntry={word:"newword",part:"noun",definition:"A newer source revision.",revision:2};
 const stale=await api.applyDictionary([staleEntry],"en","ja");
 assert.equal(stale.stale,1,"stale catalogue revisions must not be applied");
 process.stdout.write("U3.11 catalogue client batching, cache, invalidation and scope tests passed.\n");
