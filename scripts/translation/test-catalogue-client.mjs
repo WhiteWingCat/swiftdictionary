@@ -93,7 +93,7 @@ api.configure({async rpc(name,args){
 const phraseResult=await api.applyFlashcards([englishPhrase],"en","ja");
 assert.equal(phraseResult.applied,1);
 assert.equal(englishPhrase.definitionJa,"決定する");
-assert.deepEqual(englishPhrase.examplesJa,["私たちは決定しました。"]);
+assert.equal(JSON.stringify(englishPhrase.examplesJa),JSON.stringify(["私たちは決定しました。"]));
 const chineseCard={id:"zh-char-516b",word:"八",pinyin:"bā",definitionZh:"数字8。"};
 api.configure({async rpc(name,args){
  return {data:args.p_source_ids.map(id=>({content_type:"flashcard_item",source_id:id,source_revision:"1",source_language:"zh",target_language:"ms",
