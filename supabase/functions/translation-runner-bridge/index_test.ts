@@ -26,10 +26,12 @@ async function makeRequest(
   issuer = ISSUER,
   audience = AUDIENCE,
 ): Promise<Request> {
+  const ref = String(claims.ref ?? REF);
+  const workflowRef = String(claims.workflow_ref ?? `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@${ref}`);
   const token = await new SignJWT({
     repository: REPOSITORY,
-    ref: REF,
-    workflow_ref: WORKFLOW_REF,
+    ref,
+    workflow_ref: workflowRef,
     actor: ACTOR,
     event_name: "push",
     ...claims,
@@ -37,7 +39,7 @@ async function makeRequest(
     .setProtectedHeader({ alg: "RS256", kid: "u311-test-key" })
     .setIssuer(issuer)
     .setAudience(audience)
-    .setSubject(`repo:${REPOSITORY}:ref:${REF}`)
+    .setSubject(`repo:${REPOSITORY}:ref:${ref}`)
     .setIssuedAt()
     .setExpirationTime("5m")
     .sign(privateKey);
@@ -84,6 +86,18 @@ Deno.test("OIDC bridge accepts the exact authorized push identity", async () => 
   assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
 });
 
+Deno.test("OIDC bridge accepts main only with its exact workflow subject after merge", async () => {
+  const supabase = mockSupabase([]);
+  const response = await handleRequest(
+    await makeRequest(
+      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { ref: "refs/heads/main" },
+    ),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(response.status, 200);
+});
+
 Deno.test("OIDC bridge accepts the exact manual-dispatch event", async () => {
   const supabase = mockSupabase([]);
   const response = await handleRequest(
@@ -112,7 +126,7 @@ Deno.test("OIDC bridge rejects incorrect issuer and audience", async () => {
 Deno.test("OIDC bridge rejects wrong actor, ref, workflow and event", async () => {
   const invalidClaims = [
     { actor: "someone-else" },
-    { ref: "refs/heads/main" },
+    { ref: "refs/heads/release" },
     { workflow_ref: "WhiteWingCat/swiftdictionary/.github/workflows/other.yml@refs/heads/u3.11-multilingual-translation-bus" },
     { event_name: "schedule" },
   ];
