@@ -236,7 +236,7 @@ class Translator:
             response=self.model.create_chat_completion(
                 messages=[{"role":"user","content":prompt}],
                 temperature=0.0,top_p=0.6,top_k=20,
-                repeat_penalty=1.05,max_tokens=512,seed=42
+                repeat_penalty=1.05,max_tokens=1024,seed=42
             )
             choices=response.get("choices") or []
             message=choices[0].get("message") if choices else None
