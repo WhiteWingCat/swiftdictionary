@@ -90,6 +90,7 @@ assert.ok(client.includes("applyFlashcards") && contentLoader.includes("applyFla
 assert.ok(client.includes("applyQuizQuestions") && client.includes("applyEducationTileQuestion"), "Published Quiz and EducationTile translation readers must exist");
 assert.ok(quizRuntime.includes("quizApplyPublishedTranslations") && gamesRuntime.includes("applyPublishedEducationTileTranslation"), "Published game translations must be applied to live snapshots");
 assert.ok(gameBridgeMigration.includes("'question_revision',q.question_revision::text") && gameBridgeMigration.includes("'{question_revision}'"), "Game runtime snapshots must expose exact source revisions");
+assert.ok(workflow.includes("20261218130000_u311_game_runtime_catalogue_bridge.sql"), "Game runtime bridge migration must run in disposable PostgreSQL CI");
 
 
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
