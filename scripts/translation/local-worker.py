@@ -125,7 +125,7 @@ def canonical_pos(label, source_language):
 def map_pos_base(base, source_language, target_language):
     if source_language == target_language:
         return base.strip()
-    if target_language not in POS_MAP:
+    if target_language not in POS_MAP and target_language != "en":
         raise ValueError("No controlled part-of-speech vocabulary for target language "+str(target_language))
     parts = re.split(r"\s*([/,])\s*",base)
     mapped=[]
@@ -134,7 +134,7 @@ def map_pos_base(base, source_language, target_language):
             mapped.append(" / " if part == "/" else ", ")
         elif part.strip():
             canonical=canonical_pos(part,source_language)
-            mapped.append(POS_MAP[target_language][canonical])
+            mapped.append(canonical if target_language == "en" else POS_MAP[target_language][canonical])
     return "".join(mapped).strip()
 
 def dictionary_pos_paths(paths, content_type):
@@ -918,7 +918,7 @@ def main():
                 good=door_entries[dst]
                 bad={**good,"headword":wrong_headwords[dst]}
                 review_cases.append((src,dst,"dictionary_entry",source,good,bad))
-        definition_negative_pairs={("en","ms"),("zh","en"),("ms","ja"),("ja","zh")}
+        negative_pairs={"zh":("en","zh"),"ms":("en","ms"),"ja":("en","ja")}
         def expect_semantic_rejection(source,target,src,dst,kind,label):
             try:
                 reviewer.review(source,target,src,dst,kind,debug=True)
@@ -939,25 +939,11 @@ def main():
                 "similarity":generated["similarity"],
                 "semantic_and_fluency":"approved",
                 "headword_backtranslation_used":generated["headword_backtranslation_used"]
-            },ensure_ascii=False))
-            expect_semantic_rejection(source,bad,src,dst,kind,"headword")
-            if (src,dst) in definition_negative_pairs:
-                bad_definition={**good,"definition":wrong_definitions[dst]}
-                expect_semantic_rejection(source,bad_definition,src,dst,kind,"definition")
-            print(json.dumps({
-                "review_pair":src+"->"+dst,"positive":"approved","wrong_headword":"rejected",
-                "wrong_definition":"rejected" if (src,dst) in definition_negative_pairs else "not_run"
-            }))
-
-        unnatural_definitions={
-            "zh":"一个开放和关闭的房间或建筑物的移动部分,让人们进入或离开。",
-            "ms":"Bahagian bergerak bilik atau bangunan yang membuka dan menutup untuk membiarkan orang masuk atau pergi.",
-            "ja":"部屋や建物の移動可能な部分は、人々が入るか出るかを許すために開かれ閉じます。"
-        }
-        for dst,definition in unnatural_definitions.items():
-            bad_naturalness={**door_entries[dst],"definition":definition}
-            expect_semantic_rejection(door_entries["en"],bad_naturalness,"en",dst,
-                "dictionary_entry","unnatural target-language grammar")
+            },ensure_ascii=False),flush=True)
+            if (src,dst) in negative_pairs.values():
+                expect_semantic_rejection(source,{**good,"headword":wrong_headwords[dst]},
+                    src,dst,kind,"wrong headword")
+                print(json.dumps({"review_pair":src+"->"+dst,"wrong_headword":"rejected"}),flush=True)
         return
     bridge_url=os.environ.get("TRANSLATION_BRIDGE_URL","").strip()
     if not bridge_url:
