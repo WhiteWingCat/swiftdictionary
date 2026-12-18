@@ -31,5 +31,7 @@ jobs:
       - run: node --check scripts/translation/export-dictionary-sources.mjs
       - run: node --check scripts/translation/test-dictionary-exporter.mjs
       - run: node scripts/translation/test-dictionary-exporter.mjs
+      - run: node --check js/core/translation-catalogue-client.js
+      - run: node scripts/translation/test-catalogue-client.mjs
       - run: deno check supabase/functions/translation-worker/index.ts
       - run: node scripts/translation/validate-u311.mjs
