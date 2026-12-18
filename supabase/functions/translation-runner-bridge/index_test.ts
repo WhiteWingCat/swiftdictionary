@@ -30,6 +30,8 @@ async function makeRequest(
   const workflowRef = String(claims.workflow_ref ?? `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@${ref}`);
   const token = await new SignJWT({
     repository: REPOSITORY,
+    repository_owner_id: "39023800",
+    repository_id: "1427733644",
     ref,
     workflow_ref: workflowRef,
     actor: ACTOR,
@@ -39,7 +41,7 @@ async function makeRequest(
     .setProtectedHeader({ alg: "RS256", kid: "u311-test-key" })
     .setIssuer(issuer)
     .setAudience(audience)
-    .setSubject(`repo:${REPOSITORY}:ref:${ref}`)
+    .setSubject(`repo:WhiteWingCat@39023800/swiftdictionary@1427733644:ref:${ref}`)
     .setIssuedAt()
     .setExpirationTime("5m")
     .sign(privateKey);
