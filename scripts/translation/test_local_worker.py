@@ -9,7 +9,7 @@ class TranslationWorkerContracts(unittest.TestCase):
     def test_headword_generation_discards_appended_metadata_lines(self):
         class FakeModel:
             def create_chat_completion(self,**kwargs):
-                return {"choices":[{"message":{"content":"门\\n词性：名词\\n定义：可开关的出入口部分。"}}]}
+                return {"choices":[{"message":{"content":"门\n词性：名词\n定义：可开关的出入口部分。"}}]}
         translator=object.__new__(worker.Translator)
         translator.model=FakeModel()
         self.assertEqual(translator.translate_headword("door","noun","A movable entrance.","en","zh"),"门")
