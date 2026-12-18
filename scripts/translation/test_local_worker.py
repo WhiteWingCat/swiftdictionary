@@ -306,6 +306,14 @@ class TranslationWorkerContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid JSON"):
             reviewer.review(source, target, "en", "ms", "dictionary_entry")
 
+    def test_smoke_suite_covers_all_directions_and_adversarial_rejections(self):
+        source = (worker.ROOT / "scripts/translation/local-worker.py").read_text(encoding="utf-8")
+        self.assertIn('for src in ("en","zh","ms","ja"):', source)
+        self.assertIn('for dst in ("en","zh","ms","ja"):', source)
+        self.assertIn("definition_negative_pairs", source)
+        self.assertIn("unnatural_definitions", source)
+        self.assertIn("wrong_headword", source)
+
     def test_payload_limit_and_language_pair_contract(self):
         self.assertEqual(worker.LANGS, {"en","zh","ms","ja"})
         self.assertEqual(worker.MAX_BYTES, 65536)
