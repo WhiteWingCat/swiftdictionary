@@ -22,5 +22,8 @@ assert.throws(()=>validateEnvelope({...valid,payload:{text:"x".repeat(64001)}}),
 assert.throws(()=>deduplicateEnvelopes([
  normalized,{...normalized,payload:{...normalized.payload,title:"Different"}}
 ]),/Conflicting duplicate/);
+assert.throws(()=>deduplicateEnvelopes([
+ normalized,{...normalized,source_revision:"4"}
+]),/Conflicting duplicate/);
 
 process.stdout.write("OIDC source enqueue contract tests passed.\n");
