@@ -343,22 +343,101 @@ class Translator:
             output.extend(translated)
         return output
 
+    @staticmethod
+    def _clean_headword(value,target_language):
+        value=str(value or "").strip().splitlines()[0].strip()
+        value=re.sub(r"^(?:HEADWORD|TRANSLATION|ANSWER)\\s*[:：-]\\s*","",value,flags=re.IGNORECASE).strip()
+        parts=[part.strip() for part in value.split(" - ")]
+        if len(parts)>1:
+            try:
+                canonical_pos(parts[1],target_language)
+                value=parts[0]
+            except ValueError:
+                pass
+        return value.strip(" \\t\\r\\n\\\"'「」『』")
+
+    def _generate_json(self,prompt,max_tokens=256):
+        self.generation_calls=getattr(self,"generation_calls",0)+1
+        response=self.model.create_chat_completion(
+            messages=[{"role":"user","content":prompt}],
+            response_format={"type":"json_object"},
+            temperature=0.0,top_p=0.6,top_k=20,
+            repeat_penalty=1.05,max_tokens=max_tokens,seed=42
+        )
+        choices=response.get("choices") or []
+        message=choices[0].get("message") if choices else None
+        value=message.get("content") if isinstance(message,dict) else None
+        if not isinstance(value,str) or not value.strip():
+            raise ValueError("Hy-MT3 returned an empty structured headword translation.")
+        return value.strip()
+
     def translate_headword(self,headword,part_of_speech,definition,source,target):
         if source not in LANGS or target not in LANGS or source==target:
             raise ValueError("Invalid language pair")
         prompt=(
             "Translate this dictionary headword from "+MODEL_LANGUAGE_NAMES[source]+" into "+MODEL_LANGUAGE_NAMES[target]+". "
             "Use the part of speech and definition to select the correct sense. "
-            "Return only the natural, standard target-language dictionary headword. "
-            "Do not copy the source word, add an explanation, or include a sentence.\n"
+            "Return exactly one JSON object with exactly one key, translation, whose value is ONLY the target-language dictionary headword. "
+            "Do not include labels, explanations, grammatical notes, definitions, or sentences.\n"
             "HEADWORD: "+str(headword)+"\n"
             "PART OF SPEECH: "+str(part_of_speech or "unspecified")+"\n"
             "DEFINITION: "+str(definition or "unspecified")
         )
-        raw=self._generate(prompt,128)
-        value=str(raw or "").strip().splitlines()[0].strip()
-        value=re.sub(r"^(?:HEADWORD|TRANSLATION|ANSWER)\\s*[:：-]\\s*","",value,flags=re.IGNORECASE).strip()
-        return value.strip(" \\t\\r\\n\\\"'「」『』")
+        try:
+            parsed=json.loads(self._generate_json(prompt,128))
+            if not isinstance(parsed,dict) or set(parsed)!={"translation"} or not isinstance(parsed["translation"],str):
+                raise ValueError("Structured headword response has an invalid shape")
+            raw=parsed["translation"]
+        except Exception:
+            raw=self._generate(prompt,128)
+        value=self._clean_headword(raw,target)
+        if not value:
+            raise ValueError("Hy-MT3 returned an empty dictionary headword.")
+        return value
+
+    def translate_headwords_batch(self,items,source,target):
+        if not isinstance(items,list) or not items:
+            raise ValueError("Headword batch must contain at least one item")
+        if source not in LANGS or target not in LANGS or source==target:
+            raise ValueError("Invalid language pair")
+        if len(items)==1:
+            item=items[0]
+            return [self.translate_headword(item["headword"],item.get("part_of_speech",""),
+                item.get("definition",""),source,target)]
+        rows=[]
+        for index,item in enumerate(items):
+            if not isinstance(item,dict) or not isinstance(item.get("headword"),str) or not item["headword"].strip():
+                raise ValueError("Headword batch item is invalid")
+            rows.append({"index":index,"headword":item["headword"],
+                "part_of_speech":item.get("part_of_speech",""),
+                "definition":item.get("definition","")})
+        prompt=(
+            "Translate every indexed Dictionary headword from "+MODEL_LANGUAGE_NAMES[source]+" into "+MODEL_LANGUAGE_NAMES[target]+". "
+            "Use each item's own part of speech and definition to choose the correct sense. "
+            "Translate each item independently; never use another item's context. "
+            "Return exactly one JSON object with one key, translations, containing exactly "+str(len(rows))+
+            " objects. Each object must contain exactly index and translation. The translation must be ONLY the target-language dictionary headword, "
+            "not a label, explanation, grammatical note, definition or sentence. Include each index exactly once.\n"
+            "ITEMS:\n"+json.dumps(rows,ensure_ascii=False)
+        )
+        try:
+            parsed=json.loads(self._generate_json(prompt,max(256,len(rows)*96)))
+            if not isinstance(parsed,dict) or set(parsed)!={"translations"} or not isinstance(parsed["translations"],list) or len(parsed["translations"])!=len(rows):
+                raise ValueError("Structured headword batch has an invalid shape")
+            ordered=[None]*len(rows)
+            for entry in parsed["translations"]:
+                if (not isinstance(entry,dict) or set(entry)!={"index","translation"} or
+                    type(entry["index"]) is not int or not 0<=entry["index"]<len(rows) or
+                    ordered[entry["index"]] is not None or not isinstance(entry["translation"],str) or
+                    not entry["translation"].strip()):
+                    raise ValueError("Structured headword batch contains an invalid item")
+                ordered[entry["index"]]=self._clean_headword(entry["translation"],target)
+            if any(value is None or not value for value in ordered):
+                raise ValueError("Structured headword batch omitted an item")
+            return ordered
+        except Exception:
+            return [self.translate_headword(item["headword"],item.get("part_of_speech",""),
+                item.get("definition",""),source,target) for item in items]
 
 class SimilarityGate:
     def __init__(self):
