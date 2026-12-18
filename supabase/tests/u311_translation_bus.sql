@@ -1,0 +1,18 @@
+begin;
+select plan(14);
+select has_table('private','translation_language_config','language configuration table exists');
+select has_table('private','translation_jobs','translation queue exists');
+select has_table('private','translation_catalogue','translation catalogue exists');
+select ok((select relrowsecurity from pg_class where oid='private.translation_jobs'::regclass),'queue RLS is enabled');
+select ok((select relrowsecurity from pg_class where oid='private.translation_catalogue'::regclass),'catalogue RLS is enabled');
+select ok(not has_table_privilege('anon','private.translation_jobs','SELECT'),'anon cannot read queue');
+select ok(not has_table_privilege('authenticated','private.translation_catalogue','SELECT'),'authenticated cannot read catalogue');
+select ok(not has_function_privilege('anon','public.u311_claim_translation_jobs(text,integer)','EXECUTE'),'anon cannot claim jobs');
+select ok(not has_function_privilege('authenticated','public.u311_publish_translation_job(bigint,text,jsonb,text,text)','EXECUTE'),'authenticated cannot publish translations');
+select ok(has_function_privilege('service_role','public.u311_claim_translation_jobs(text,integer)','EXECUTE'),'service role can claim jobs');
+select ok(has_function_privilege('service_role','public.u311_publish_translation_job(bigint,text,jsonb,text,text)','EXECUTE'),'service role can publish translations');
+select ok(not exists(select 1 from private.translation_language_config where enabled),'all target languages start disabled');
+select ok(exists(select 1 from pg_trigger where tgname='u311_enqueue_quiz_translation_source' and not tgisinternal),'Quiz source trigger installed');
+select ok(exists(select 1 from pg_trigger where tgname='u311_enqueue_educationtile_translation_source' and not tgisinternal),'EducationTile source trigger installed');
+select * from finish();
+rollback;
