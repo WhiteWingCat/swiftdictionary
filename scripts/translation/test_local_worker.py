@@ -67,6 +67,28 @@ class TranslationWorkerContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid verdict types"):
             worker.parse_semantic_verdict('{"approved":"true","issues":[]}')
 
+    def test_reviewer_extracts_and_validates_model_response(self):
+        class FakeModel:
+            def __init__(self, content):
+                self.content = content
+            def create_chat_completion(self, **kwargs):
+                return {"choices": [{"message": {"content": self.content}}]}
+
+        source = {"headword": "door", "part_of_speech": "noun", "definition": "A movable entrance panel."}
+        target = {"headword": "pintu", "part_of_speech": "kata nama", "definition": "Bahagian untuk keluar masuk."}
+
+        reviewer = object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model = FakeModel('{"approved":true,"issues":[]}')
+        self.assertTrue(reviewer.review(source, target, "en", "ms", "dictionary_entry"))
+
+        reviewer.model = FakeModel('{"approved":false,"issues":["wrong headword"]}')
+        with self.assertRaisesRegex(ValueError, "Semantic reviewer rejected translation"):
+            reviewer.review(source, target, "en", "ms", "dictionary_entry")
+
+        reviewer.model = FakeModel("not json")
+        with self.assertRaisesRegex(ValueError, "invalid JSON"):
+            reviewer.review(source, target, "en", "ms", "dictionary_entry")
+
     def test_payload_limit_and_language_pair_contract(self):
         self.assertEqual(worker.LANGS, {"en","zh","ms","ja"})
         self.assertEqual(worker.MAX_BYTES, 65536)
