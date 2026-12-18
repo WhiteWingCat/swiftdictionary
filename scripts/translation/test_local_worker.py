@@ -106,6 +106,26 @@ class TranslationWorkerContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"wrong headword"):
             worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",FakeTranslator(),FakeReviewer())
 
+    def test_fluency_reviewer_checks_only_translatable_text_fields(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"approved":true,"issues":[]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        source={"headword":"door","part_of_speech":"noun","definition":"A movable part that opens and closes.","examples":["Close the door."]}
+        target={"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian pada bilik yang boleh dibuka dan ditutup.","examples":["Tutup pintu."]}
+        self.assertTrue(reviewer.review_fluency(source,target,"ms","dictionary_entry"))
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        fields=reviewer.model.calls[0]["messages"][1]["content"]
+        self.assertIn("strict native-language fluency examiner",prompt)
+        self.assertIn("Bahagian bergerak bilik",prompt)
+        self.assertIn("Bahagian pada bilik",fields)
+        self.assertIn("Tutup pintu.",fields)
+        self.assertNotIn('"headword"',fields)
+        self.assertNotIn("kata nama",fields)
+
     def test_fluency_guidance_has_target_specific_adversarial_examples(self):
         self.assertIn("一个开放和关闭的房间",worker.FLUENCY_GUIDANCE["zh"])
         self.assertIn("Bahagian bergerak bilik",worker.FLUENCY_GUIDANCE["ms"])
