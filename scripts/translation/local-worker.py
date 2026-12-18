@@ -201,7 +201,7 @@ class LocalSemanticReviewer:
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
             "Return a JSON object with exactly two keys: approved (boolean) and issues (array of strings). Never return an empty object {}. "
             "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. "
-            "For a rejected headword, return e.g. {\\"approved\\":false,\\"issues\\":[\\"wrong headword\\"]}. If uncertain about meaning, reject. /no_think"
+            "For a rejected headword, return e.g. {\"approved\":false,\"issues\":[\"wrong headword\"]}. If uncertain about meaning, reject. /no_think"
         )
         messages=[
             {"role":"system","content":system},
