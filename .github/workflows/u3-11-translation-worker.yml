@@ -1,0 +1,51 @@
+name: U3.11 Local Translation Worker
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum jobs to claim (the Supabase daily budget remains the hard cap)
+        required: true
+        type: choice
+        options:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+        default: '2'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: u3-11-local-translation-worker
+  cancel-in-progress: false
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: u3.11-multilingual-translation-bus
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/translation/requirements-local.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: u3-11-models-${{ hashFiles('scripts/translation/local-worker.py') }}
+          restore-keys: |
+            u3-11-models-
+      - name: Install CPU-only local inference dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1
+          python -m pip install -r scripts/translation/requirements-local.txt
+      - name: Process bounded translation batch (local models only)
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_ENABLE_HF_TRANSFER: '0'
+          TOKENIZERS_PARALLELISM: 'false'
+          TRANSLATION_BRIDGE_URL: https://pzymiesazmpyvnfvsbsc.supabase.co/functions/v1/translation-runner-bridge
+        run: python scripts/translation/local-worker.py --run-queue --limit "${{ inputs.limit }}"
