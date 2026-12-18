@@ -24,7 +24,7 @@ const jwtPayloadPart = tokenPayload.value.split(".")[1];
 const jwtPayloadBase64 = jwtPayloadPart.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(jwtPayloadPart.length / 4) * 4, "=");
 const claims = JSON.parse(atob(jwtPayloadBase64));
 console.log("GitHub OIDC claim summary:", JSON.stringify({
-  iss: claims.iss, aud: claims.aud, sub: claims.sub, repository: claims.repository,
+  iss: claims.iss, aud: claims.aud, sub: claims.sub, repository: claims.repository, repository_owner_id: claims.repository_owner_id, repository_id: claims.repository_id,
   ref: claims.ref, workflow_ref: claims.workflow_ref, actor: claims.actor, event_name: claims.event_name,
 }));
 
