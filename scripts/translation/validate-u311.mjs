@@ -16,6 +16,7 @@ const dailyDiff = fs.readFileSync("scripts/translation/detect-changed-daily-lear
 const dailyTest = fs.readFileSync("scripts/translation/test-daily-learning-exporter.mjs","utf8");
 const contentLoader = fs.readFileSync("js/core/content-loader.js","utf8");
 const lessonsRuntime = fs.readFileSync("lessons.js","utf8");
+const dailyRuntime = fs.readFileSync("daily-learning.js","utf8");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
@@ -85,6 +86,7 @@ assert.ok(worker.includes('contentType==="flashcard_item"') && worker.includes("
 assert.ok(client.includes("applyFlashcards") && contentLoader.includes("applyFlashcards"), "Published Flashcards translations must be applied before rendering");
 
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
+assert.ok(dailyRuntime.includes("SWIFT_DAILY_LEARNING_CONTENT.en") && dailyRuntime.includes("applicationExamples: dailyApplicationExamples"), "English Daily Learning sources must be exposed to the dynamic translation reader");
 assert.ok(lessonsRuntime.includes("SWIFT_LESSON_TRANSLATIONS_BY_PAIR"), "Lesson renderer must read the dynamic translation map");
 assert.ok(client.includes("u311_get_published_translations") && client.includes("MAX_IDS=200"), "runtime client must use bounded public reader");
 assert.ok(client.includes("automated_qa_status!==\"passed\"") && client.includes("TTL_MS"), "runtime client must require passed QA and cache responses");
