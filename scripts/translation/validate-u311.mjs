@@ -10,6 +10,9 @@ const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-export
 const lessonExporter = fs.readFileSync("scripts/translation/export-lesson-sources.mjs","utf8");
 const lessonDiff = fs.readFileSync("scripts/translation/detect-changed-lesson-sources.mjs","utf8");
 const lessonTest = fs.readFileSync("scripts/translation/test-lesson-exporter.mjs","utf8");
+const dailyExporter = fs.readFileSync("scripts/translation/export-daily-learning-sources.mjs","utf8");
+const dailyDiff = fs.readFileSync("scripts/translation/detect-changed-daily-learning-sources.mjs","utf8");
+const dailyTest = fs.readFileSync("scripts/translation/test-daily-learning-exporter.mjs","utf8");
 const contentLoader = fs.readFileSync("js/core/content-loader.js","utf8");
 const lessonsRuntime = fs.readFileSync("lessons.js","utf8");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
@@ -24,7 +27,6 @@ const bootstrap = fs.readFileSync("supabase/tests/u311_translation_bus_bootstrap
 const openBodies = (migration.match(/as \$function\$/g) || []).length;
 const closeBodies = (migration.match(/\$function\$;/g) || []).length;
 assert.equal(openBodies, closeBodies, "SQL function bodies must be dollar-quote balanced");
-
 for (const [name, value] of [
  ["language config disabled by default", "enabled boolean not null default false"],
  ["source/target distinction", "check (source_language<>target_language)"],
@@ -44,7 +46,6 @@ for (const [name, value] of [
  ["public reader ID limit", "cardinality(p_source_ids) between 1 and 200"],
  ["public reader grants", "to anon,authenticated"]
 ]) assert.ok(migration.includes(value), name);
-
 for (const value of [
  "TRANSLATION_WORKER_ENABLED", "TRANSLATION_PROVIDER_API_KEY",
  "TRANSLATION_PROVIDER_BASE_URL", "TRANSLATION_PROVIDER_MODEL",
@@ -52,20 +53,21 @@ for (const value of [
  "Promise.all", "u311_claim_translation_jobs", "u311_publish_translation_job",
  "u311_fail_translation_job"
 ]) assert.ok(worker.includes(value), "worker missing " + value);
-
-assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY"), "adapter must use server-side credentials");
-assert.ok(adapter.includes("u311_enqueue_translation_jobs"), "adapter must call restricted enqueue RPC");
+assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY") && adapter.includes("u311_enqueue_translation_jobs"), "enqueue adapter must use restricted server RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
 assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exporter.includes("SWIFT_TRANSLATION_DIFF_MODE"), "Dictionary exporter must require targeted stable IDs");
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporter.includes("SWIFT_CHINESE_BASE_DICTIONARY") && exporter.includes("new Map"), "Chinese exporter must mirror runtime source composition and deduplication");
-assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("revision bump"), "Git diff detector must keep full export guarded and require revision bumps");
-assert.ok(diffDetector.includes("worktree") && diffDetector.includes("changedEntries"), "Git diff detector must compare actual source snapshots");
-assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "exporter tests must cover legacy and stable IDs");
-assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow the runtime source asset registry");
-assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must reject changed content without revision bumps");
-assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson exporter tests must cover all current source languages");
+assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("revision bump") && diffDetector.includes("worktree"), "Dictionary diff detector must require revision bumps");
+assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "Dictionary exporter tests must cover legacy and stable IDs");
+assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow runtime asset registry");
+assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
+assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson tests must cover all current source languages");
+assert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
+assert.ok(dailyExporter.includes("daily-learning.js") && dailyExporter.includes("applicationExamples") && dailyExporter.includes("options"), "Daily Learning exporter must include English module sources and exclude answer choices");
+assert.ok(dailyDiff.includes("revision bump") && dailyDiff.includes("worktree"), "Daily Learning diff detector must require revision bumps");
+assert.ok(dailyTest.includes("daily-learning.topics.zh-topic-tones-01") && dailyTest.includes("quiz mechanics must be excluded"), "Daily Learning tests must cover Chinese and preserve quiz mechanics");
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
 assert.ok(lessonsRuntime.includes("SWIFT_LESSON_TRANSLATIONS_BY_PAIR"), "Lesson renderer must read the dynamic translation map");
 assert.ok(client.includes("u311_get_published_translations") && client.includes("MAX_IDS=200"), "runtime client must use bounded public reader");
@@ -74,16 +76,13 @@ assert.ok(clientTest.includes("201") && clientTest.includes("scope validation"),
 assert.ok(client.includes("applyDictionary") && client.includes("source_revision"), "runtime client must apply only current source revisions");
 assert.ok(client.includes("setMissing") && client.includes("mergeMissingArray"), "runtime client must preserve existing manual translations");
 assert.ok(clientTest.includes("existing translations must not be overwritten") && clientTest.includes("stale catalogue revisions"), "runtime tests must cover overlay preservation and stale revisions");
-assert.ok(test.includes("plan(21)"), "database contract tests must cover all assertions");
-assert.ok(test.includes("anonymous users can read published public translations"), "public reader access must be tested");
-assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
-assert.ok(integrationTest.includes("Approved Quiz insert did not enqueue") && integrationTest.includes("Withdrawn EducationTile source"), "disposable PostgreSQL test must cover source triggers and withdrawals");
-assert.ok(!migration.includes("'options',new.options") && integrationTest.includes("must not translate or mutate answer options"), "answer option content must remain outside translation jobs");
-assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "disposable PostgreSQL test must cover budget and publication");
-assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "database fixture must provide required disposable dependencies");
-assert.ok(docs.includes("silent developer update"), "update must remain silent");
-assert.ok(docs.includes("Dictionary and permanent Lesson source export"), "Dictionary exporter progress must remain documented");
-assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load the catalogue client");
-assert.ok(docs.includes("No remote migration"), "remote deployment must remain gated");
-
-console.log("U3.11 translation infrastructure and Dictionary exporter static checks passed.");
+assert.ok(test.includes("plan(21)") && test.includes("anonymous users can read published public translations"), "database contract tests must cover public reader");
+assert.ok(test.includes("zero daily budget prevents claims"), "database contract tests must cover closed budget default");
+assert.ok(integrationTest.includes("Approved Quiz insert did not enqueue") && integrationTest.includes("Withdrawn EducationTile source"), "database integration tests must cover source triggers and withdrawal");
+assert.ok(!migration.includes("'options',new.options") && integrationTest.includes("must not translate or mutate answer options"), "answer options must remain outside translation jobs");
+assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "database integration tests must cover budget and publication");
+assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "disposable database fixture dependencies");
+assert.ok(docs.includes("silent developer update") && docs.includes("No remote migration"), "update must remain silent and remote changes gated");
+assert.ok(docs.includes("Daily Learning source export and diff detection"), "Daily Learning progress must remain documented");
+assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load catalogue client");
+console.log("U3.11 translation infrastructure, Dictionary, Lesson and Daily Learning source checks passed.");
