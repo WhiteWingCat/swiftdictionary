@@ -1,5 +1,5 @@
 begin;
-select plan(19);
+select plan(21);
 select has_table('private','translation_language_config','language configuration table exists');
 select has_table('private','translation_jobs','translation queue exists');
 select has_table('private','translation_catalogue','translation catalogue exists');
@@ -16,6 +16,8 @@ select ok(not has_function_privilege('authenticated','public.u311_publish_transl
 select ok(has_function_privilege('service_role','public.u311_claim_translation_jobs(text,integer,integer)','EXECUTE'),'service role can claim jobs');
 select is((select count(*)::integer from private.claim_translation_jobs('u311-test',1,0)),0,'zero daily budget prevents claims');
 select ok(has_function_privilege('service_role','public.u311_publish_translation_job(bigint,text,jsonb,text,text)','EXECUTE'),'service role can publish translations');
+select ok(has_function_privilege('anon','public.u311_get_published_translations(text,text,text,text[])','EXECUTE'),'anonymous users can read published public translations');
+select ok(not has_function_privilege('anon','public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text)','EXECUTE'),'anonymous users cannot enqueue through public RPC');
 select ok(not exists(select 1 from private.translation_language_config where enabled),'all target languages start disabled');
 select ok(exists(select 1 from pg_trigger where tgname='u311_enqueue_quiz_translation_source' and not tgisinternal),'Quiz source trigger installed');
 select ok(exists(select 1 from pg_trigger where tgname='u311_enqueue_educationtile_translation_source' and not tgisinternal),'EducationTile source trigger installed');
