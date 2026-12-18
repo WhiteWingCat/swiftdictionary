@@ -21,6 +21,7 @@ LATIN = re.compile(r"[A-Za-z]")
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
 KANA = re.compile(r"[\u3040-\u30ff]")
 MAX_BYTES, MAX_TOKENS, BATCH = 65536, 512, 8
+MIN_SIMILARITY = 0.42
 IMMUTABLE = {"id","code","question_type","difficulty","correct_option_id","expected_boolean","accepted_answers","answer","answer_index","answerIndex","order","level","topicId","topic_id","learning_objective_id","source_lesson_id"}
 DAILY_TEXT = {"title","body","example","definition","tip","category","examples","questions","explanation","q","instruction","summary","prompt","applicationExamples"}
 FLASH_TEXT = {"definition","example","examples"}
@@ -297,7 +298,7 @@ def run_queue(limit,bridge,model_factory=None):
             if errors:
                 raise ValueError("Structural QA: "+"; ".join(errors[:6]))
             similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
-            if similarity<0.42:
+            if similarity<MIN_SIMILARITY:
                 raise ValueError(f"LaBSE similarity {similarity:.3f} is below 0.42.")
             reviewer.review(payload,translated,source,target,kind)
             result=bridge.call({
@@ -339,7 +340,7 @@ def main():
         for src,dst,text in samples:
             out=translator.translate([text],src,dst)[0]; score=gate.score(text,out)
             print(json.dumps({"pair":src+"->"+dst,"output":out,"similarity":round(score,4)},ensure_ascii=False))
-            if not out.strip() or score<0.42: raise RuntimeError("Smoke test failed for "+src+"->"+dst+" at production similarity threshold")
+            if not out.strip() or score<MIN_SIMILARITY: raise RuntimeError("Smoke test failed for "+src+"->"+dst+" at production similarity threshold")
         door_entries={
             "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
             "zh":{"headword":"门","part_of_speech":"名词","definition":"门是房间或建筑物出入口处可以打开和关闭的部分。"},
