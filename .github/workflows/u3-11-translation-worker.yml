@@ -1,5 +1,14 @@
 name: U3.11 Local Translation Worker
 on:
+  push:
+    branches:
+      - u3.11-multilingual-translation-bus
+    paths:
+      - 'data/**'
+      - 'js/core/content-loader.js'
+      - 'lessons.js'
+      - 'daily-learning.js'
+      - 'flashcards.js'
   workflow_dispatch:
     inputs:
       limit:
@@ -26,6 +35,34 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: u3.11-multilingual-translation-bus
+          fetch-depth: 0
+      - name: Detect and enqueue changed source records
+        if: github.event_name == 'push' && vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 'true'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          TRANSLATION_BRIDGE_URL: https://pzymiesazmpyvnfvsbsc.supabase.co/functions/v1/translation-runner-bridge
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/u311-source-diffs
+          BASE="$BASE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="$(git rev-parse "$HEAD_SHA^")"
+          fi
+          for lang in en zh ms; do
+            node scripts/translation/detect-changed-dictionary-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/dict-$lang.jsonl"
+            node scripts/translation/detect-changed-lesson-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/lesson-$lang.jsonl"
+            node scripts/translation/detect-changed-daily-learning-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/daily-$lang.jsonl"
+          done
+          for lang in en zh; do
+            node scripts/translation/detect-changed-flashcard-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/flashcards-$lang.jsonl"
+          done
+          cat /tmp/u311-source-diffs/*.jsonl > /tmp/u311-source-diffs/all.jsonl
+          if [ -s /tmp/u311-source-diffs/all.jsonl ]; then
+            node scripts/translation/enqueue-via-oidc.mjs /tmp/u311-source-diffs/all.jsonl
+          else
+            echo "No new or revised translation sources detected."
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
