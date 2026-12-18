@@ -11,6 +11,7 @@ const workerQaTest = fs.readFileSync("supabase/functions/translation-worker/qa_t
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
 const oidcEnqueue = fs.readFileSync("scripts/translation/enqueue-via-oidc.mjs","utf8");
 const oidcEnqueueTest = fs.readFileSync("scripts/translation/test-enqueue-via-oidc.mjs","utf8");
+const courseScanner = fs.readFileSync("scripts/translation/scan-course-sources.mjs","utf8");
 const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
 const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-exporter.mjs","utf8");
 const lessonExporter = fs.readFileSync("scripts/translation/export-lesson-sources.mjs","utf8");
@@ -84,6 +85,9 @@ assert.ok(courseScheduler.includes("active_source_language=j.source_language"), 
 assert.ok(oidcEnqueue.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && oidcEnqueue.includes("action:\"enqueue\""), "Automatic source enqueue must use short-lived GitHub OIDC identity");
 assert.ok(oidcEnqueue.includes("MAX_BATCH=20") && oidcEnqueue.includes("MAX_RECORD_BYTES=64000"), "OIDC enqueue client must bound batch and payload sizes");
 assert.ok(oidcEnqueueTest.includes("Conflicting duplicate") && oidcEnqueueTest.includes("64 KB limit"), "OIDC enqueue tests must cover duplicates and payload bounds");
+assert.ok(courseScanner.includes("export-dictionary-sources.mjs") && courseScanner.includes("export-lesson-sources.mjs") && courseScanner.includes("export-daily-learning-sources.mjs") && courseScanner.includes("export-flashcard-sources.mjs"), "Course scans must inventory every supported content category");
+assert.ok(courseScanner.includes("completeCourseScan") && courseScanner.includes("sourceRecords:rows.length"), "Course-first progression must be gated by a complete source inventory");
+
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY") && adapter.includes("u311_enqueue_translation_jobs"), "enqueue adapter must use restricted server RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
 assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exporter.includes("SWIFT_TRANSLATION_DIFF_MODE"), "Dictionary exporter must require targeted stable IDs");
