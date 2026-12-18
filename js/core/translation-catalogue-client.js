@@ -10,7 +10,7 @@
  function legacySlug(value,language){
   const valueText=String(value||"").trim();
   if(language==="zh"||language==="ja")return [...valueText].map(character=>character.codePointAt(0).toString(16)).join("-");
-  return valueText.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
+  return valueText.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
  }
  function sourceId(entry,language){
   const pos=String(entry.part||"entry").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
