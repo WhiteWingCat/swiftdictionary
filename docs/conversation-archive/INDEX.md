@@ -1,6 +1,6 @@
 ## 2026-12-18
 
-- [U3.11 silent Multilingual Translation Automation progress](2026-12-18-u3-11-multilingual-translation-bus-progress.md) — records the owner-approved silent/developer-only scope, automatic publication intent, isolated feature branch, private queue/worker, Dictionary and permanent Lesson exporters/runtime reads, passing disposable PostgreSQL CI, disabled worker/zero budget and explicit remote/activation gates.
+- [U3.11 silent Multilingual Translation Automation — Daily Learning, Flashcards and Japanese game overlays](2026-12-18-u3-11-multilingual-translation-bus-progress.md) — records exact-head CI #50230765926, Daily Learning source/runtime integration, built-in Flashcards translation support, QA-passed Japanese Quiz/EducationTile overlay publication, preserved answer mechanics, and the still-closed remote/provider/merge gates.
 
 ## 2026-12-14
 
