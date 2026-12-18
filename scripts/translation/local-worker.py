@@ -186,17 +186,26 @@ class LocalSemanticReviewer:
              "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
              "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)}
         ]
-        inputs=self.tokenizer.apply_chat_template(
-            messages,tokenize=True,add_generation_prompt=True,return_tensors="pt"
+        prompt=self.tokenizer.apply_chat_template(
+            messages,tokenize=False,add_generation_prompt=True
         )
-        if inputs.shape[-1]>8192:
+        inputs=self.tokenizer(
+            prompt,return_tensors="pt",return_attention_mask=True,
+            truncation=False
+        )
+        if inputs["input_ids"].shape[-1]>8192:
             raise ValueError("Semantic-review input exceeds the 8,192-token limit.")
         with self.torch.inference_mode():
             generated=self.model.generate(
-                inputs,max_new_tokens=192,do_sample=False,
-                pad_token_id=self.tokenizer.eos_token_id
+                **inputs,max_new_tokens=192,do_sample=False,
+                pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
+                eos_token_id=self.tokenizer.eos_token_id
             )
-        raw=self.tokenizer.decode(generated[0][inputs.shape[-1]:],skip_special_tokens=True).strip()
+        raw=self.tokenizer.decode(
+            generated[0][inputs["input_ids"].shape[-1]:],skip_special_tokens=True
+        ).strip()
+        if not raw:
+            raise ValueError("Semantic reviewer returned an empty verdict")
         try: verdict=json.loads(raw)
         except Exception as error: raise ValueError("Semantic reviewer returned invalid JSON") from error
         if not isinstance(verdict,dict) or set(verdict)!={"approved","issues"}:
