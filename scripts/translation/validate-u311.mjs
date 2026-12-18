@@ -3,6 +3,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
+const gameOverlayMigration = fs.readFileSync("supabase/migrations/20261218120000_u311_game_overlay_publication.sql","utf8");
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
 const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
@@ -65,6 +66,10 @@ assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.in
 assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
 assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson tests must cover all current source languages");
 assert.ok(worker.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");
+assert.ok(gameOverlayMigration.includes("private.quiz_question_translation_overlays") && gameOverlayMigration.includes("private.educationtile_question_translation_overlays"), "QA-passed Japanese game translations must reach existing private runtime overlays");
+assert.ok(gameOverlayMigration.includes("option_translations,") && gameOverlayMigration.includes("null,'approved','passed','ai_generated'"), "Game overlay publication must leave answer choices untouched");
+assert.ok(gameOverlayMigration.includes("not exists(select 1 from private.quiz_question_translation_overlays") && gameOverlayMigration.includes("not exists(select 1 from private.educationtile_question_translation_overlays"), "Existing approved game translations must not be overwritten");
+
 assert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
 assert.ok(dailyExporter.includes("daily-learning.js") && dailyExporter.includes("applicationExamples") && dailyExporter.includes("options"), "Daily Learning exporter must include English module sources and exclude answer choices");
 assert.ok(dailyDiff.includes("revision bump") && dailyDiff.includes("worktree"), "Daily Learning diff detector must require revision bumps");
@@ -86,4 +91,4 @@ assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && boots
 assert.ok(docs.includes("silent developer update") && docs.includes("No remote migration"), "update must remain silent and remote changes gated");
 assert.ok(docs.includes("Daily Learning now has source export"), "Daily Learning progress must remain documented");
 assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load catalogue client");
-console.log("U3.11 translation infrastructure, Dictionary, Lesson and Daily Learning source checks passed.");
+console.log("U3.11 translation infrastructure, Dictionary, Lesson, Daily Learning and Japanese game overlay checks passed.");
