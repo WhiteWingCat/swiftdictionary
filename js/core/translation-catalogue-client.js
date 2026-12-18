@@ -218,10 +218,37 @@
   }
   return {requested:all.length,applied,stale};
  }
+
+ async function applyFlashcards(records,sourceLanguage,targetLanguage){
+  const source=normalise(sourceLanguage),target=normalise(targetLanguage);
+  if(source===target||!Array.isArray(records)||!records.length)return {requested:0,applied:0,stale:0};
+  if(!validCode(source)||!validCode(target))throw new TypeError("Invalid Flashcards language pair.");
+  const suffix={en:"En",zh:"Zh",ms:"Ms",ja:"Ja"}[target];
+  if(!suffix)return {requested:0,applied:0,stale:0};
+  const cards=records.filter(record=>record&&typeof record==="object"&&text(record.word));
+  const sourceId=record=>{
+   if(source==="zh")return "flashcards.zh.card."+String(record.id||"");
+   const slug=String(record.word).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+   return "flashcards.en.phrase."+slug;
+  };
+  const rows=await fetchBatch("flashcard_item",source,target,cards.map(sourceId));
+  let applied=0,stale=0;
+  for(const record of cards){
+   const row=rows.get(sourceId(record));if(!row)continue;
+   if(String(row.source_revision)!==sourceRevision(record)){stale++;continue;}
+   const translated=row.translated_payload?.text;if(!translated||typeof translated!=="object")continue;
+   let changed=0;
+   changed+=Number(setMissing(record,"definition"+suffix,translated.definition));
+   changed+=Number(setMissing(record,"example"+suffix,translated.example));
+   changed+=mergeMissingArray(record,"examples"+suffix,translated.examples);
+   applied+=Number(changed>0);
+  }
+  return {requested:cards.length,applied,stale};
+ }
  function invalidate(contentType,sourceLanguage,targetLanguage,sourceIdValue){
   const prefix=[contentType,normalise(sourceLanguage),normalise(targetLanguage)].join("|")+"|";
   for(const key of cache.keys()) if(key.startsWith(prefix)&&(!sourceIdValue||key.split("|").at(-1).split(",").includes(sourceIdValue))) cache.delete(key);
  }
- const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,applyLessons,applyDailyLearning,invalidate,clear(){cache.clear();}});
+ const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,applyLessons,applyDailyLearning,applyFlashcards,invalidate,clear(){cache.clear();}});
  window.SWIFT_TRANSLATION_CATALOGUE_CLIENT=api;
 })();
