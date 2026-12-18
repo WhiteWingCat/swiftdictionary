@@ -182,6 +182,16 @@ revoke all on function private.enqueue_translation_jobs(text,text,text,text,json
 
 -- PostgREST-facing wrappers are callable only by service_role. The private schema
 -- remains unexposed and all translation tables remain inaccessible to browser clients.
+create or replace function public.u311_enqueue_translation_jobs(
+ p_content_type text,p_source_id text,p_source_revision text,p_source_language text,
+ p_source_payload jsonb,p_schema_version text default '1',p_prompt_version text default 'u3.11-1'
+) returns integer language sql security definer set search_path='' as $
+ select private.enqueue_translation_jobs(p_content_type,p_source_id,p_source_revision,p_source_language,
+  p_source_payload,p_schema_version,p_prompt_version);
+$;
+revoke all on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
+grant execute on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) to service_role;
+
 create or replace function public.u311_claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
 returns setof private.translation_jobs language sql security definer set search_path='' as $
  select * from private.claim_translation_jobs(p_worker_id,p_batch_size);
