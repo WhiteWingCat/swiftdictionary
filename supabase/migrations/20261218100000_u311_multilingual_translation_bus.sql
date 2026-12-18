@@ -229,6 +229,72 @@ $function$;
 revoke all on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
 grant execute on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) to service_role;
 
+-- Read-only public projection of QA-passed catalogue records. The private table
+-- remains inaccessible; callers must provide explicit IDs and a bounded target set.
+create or replace function public.u311_get_published_translations(
+ p_content_type text,p_source_language text,p_target_language text,p_source_ids text[]
+) returns setof jsonb language sql stable security definer set search_path='' as $function$
+ select pg_catalog.jsonb_build_object(
+  'content_type',c.content_type,'source_id',c.source_id,'source_revision',c.source_revision,
+  'source_hash',c.source_hash,'source_language',c.source_language,'target_language',c.target_language,
+  'translation_revision',c.translation_revision,'translated_payload',c.translated_payload,
+  'published_at',c.published_at
+ )
+ from private.translation_catalogue c
+ where p_content_type ~ '^[a-z][a-z0-9_]{1,63}
+returns setof jsonb language sql security definer set search_path='' as $function$
+ select pg_catalog.to_jsonb(j) from private.claim_translation_jobs(p_worker_id,p_batch_size,p_daily_budget) as j;
+$function$;
+create or replace function public.u311_publish_translation_job(
+ p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
+) returns boolean language sql security definer set search_path='' as $function$
+ select private.publish_translation_job(p_job_id,p_worker_id,p_translated_payload,p_qa_version,p_provider_profile);
+$function$;
+create or replace function public.u311_fail_translation_job(
+ p_job_id bigint,p_worker_id text,p_error text,p_retry_seconds integer default 60
+) returns text language sql security definer set search_path='' as $function$
+ select private.fail_translation_job(p_job_id,p_worker_id,p_error,p_retry_seconds);
+$function$;
+revoke all on function public.u311_claim_translation_jobs(text,integer,integer) from public,anon,authenticated;
+revoke all on function public.u311_get_published_translations(text,text,text,text[]) from public;
+grant execute on function public.u311_get_published_translations(text,text,text,text[]) to anon,authenticated;
+revoke all on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
+revoke all on function public.u311_fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
+grant execute on function public.u311_claim_translation_jobs(text,integer,integer) to service_role;
+grant execute on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) to service_role;
+grant execute on function public.u311_fail_translation_job(bigint,text,text,integer) to service_role;
+
+
+revoke all on function private.claim_translation_jobs(text,integer,integer) from public,anon,authenticated;
+revoke all on function private.publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
+revoke all on function private.fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
+grant execute on function private.claim_translation_jobs(text,integer,integer) to service_role;
+grant execute on function private.publish_translation_job(bigint,text,jsonb,text,text) to service_role;
+grant execute on function private.fail_translation_job(bigint,text,text,integer) to service_role;
+alter table private.translation_language_config enable row level security;
+alter table private.translation_jobs enable row level security;
+alter table private.translation_attempts enable row level security;
+alter table private.translation_catalogue enable row level security;
+revoke all on private.translation_language_config from public,anon,authenticated;
+revoke all on private.translation_jobs from public,anon,authenticated;
+revoke all on private.translation_attempts from public,anon,authenticated;
+revoke all on private.translation_catalogue from public,anon,authenticated;
+comment on table private.translation_jobs is 'Private idempotent background translation queue; no browser access.';
+comment on table private.translation_catalogue is 'Private immutable-by-revision translation catalogue; QA-passed revisions only.';
+commit;
+  and p_source_language<>p_target_language
+  and p_source_ids is not null and pg_catalog.cardinality(p_source_ids) between 1 and 200
+  and c.content_type=p_content_type and c.source_language=p_source_language
+  and c.target_language=p_target_language and c.source_id=any(p_source_ids)
+  and c.automated_qa_status='passed'
+  and c.translation_revision=(
+   select pg_catalog.max(latest.translation_revision) from private.translation_catalogue latest
+   where latest.content_type=c.content_type and latest.source_id=c.source_id
+    and latest.source_revision=c.source_revision and latest.target_language=c.target_language
+  )
+ order by c.source_id;
+$function$;
+
 create or replace function public.u311_claim_translation_jobs(p_worker_id text,p_batch_size integer default 2,p_daily_budget integer default 0)
 returns setof jsonb language sql security definer set search_path='' as $function$
  select pg_catalog.to_jsonb(j) from private.claim_translation_jobs(p_worker_id,p_batch_size,p_daily_budget) as j;
