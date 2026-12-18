@@ -59,12 +59,19 @@
   if(!suffix) return false;
   const senses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
   if(!text(entry["definition"+suffix])) return true;
+  if((language==="ja"||language==="ms")&&!text(entry["headword"+suffix])) return true;
   if((entry.examples||[]).length&&(!Array.isArray(entry["examples"+suffix])||entry["examples"+suffix].length<(entry.examples||[]).length)) return true;
   return senses.some(s=>!text(s["definition"+suffix])||((s.examples||[]).length&&(!Array.isArray(s["examples"+suffix])||s["examples"+suffix].length<(s.examples||[]).length)));
  }
  function setMissing(object,key,value){
   if(value===undefined||value===null||value===""||object[key]!==undefined&&object[key]!==null&&object[key]!=="") return false;
   object[key]=Array.isArray(value)?[...value]:value;return true;
+ }
+ function mergeMissingArray(object,key,value){
+  if(!Array.isArray(value)||!value.length)return 0;
+  const current=Array.isArray(object[key])?[...object[key]]:[];let changed=0;
+  for(let i=0;i<value.length;i++)if((current[i]===undefined||current[i]===null||current[i]==="")&&value[i]!==undefined&&value[i]!==null&&value[i]!==""){current[i]=value[i];changed++;}
+  if(changed)object[key]=current;return changed;
  }
  function applyPayload(entry,payload,target){
   const suffix={en:"En",zh:"Zh",ms:"Ms",ja:"Ja"}[target];
@@ -73,13 +80,13 @@
   changed+=Number(setMissing(entry,"headword"+suffix,payload.headword));
   changed+=Number(setMissing(entry,"part"+suffix,payload.part_of_speech));
   changed+=Number(setMissing(entry,"definition"+suffix,payload.definition));
-  changed+=Number(setMissing(entry,"examples"+suffix,payload.examples));
+  changed+=mergeMissingArray(entry,"examples"+suffix,payload.examples);
   changed+=Number(setMissing(entry,"related"+suffix,payload.related));
   const senses=Array.isArray(entry.senses)&&entry.senses.length?entry.senses:[entry];
   for(let i=0;i<Math.min(senses.length,payload.senses?.length||0);i++){
    const source=senses[i],translated=payload.senses[i];
    changed+=Number(setMissing(source,"definition"+suffix,translated.definition));
-   changed+=Number(setMissing(source,"examples"+suffix,translated.examples));
+   changed+=mergeMissingArray(source,"examples"+suffix,translated.examples);
    if(target==="ja"){
     source.translations={...(source.translations||{})};
     if(!source.translations.ja&&translated.definition){source.translations.ja=translated.definition;changed++;}
