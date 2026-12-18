@@ -1,21 +1,31 @@
 import { structuralErrors, semanticReview } from "./qa.ts";
 
+function assert(condition:unknown,message:string):asserts condition{
+ if(!condition)throw new Error(message);
+}
 const source={prompt:"Choose the correct answer.",explanation:"This explains the greeting.",question_type:"Q",difficulty:"beginner"};
 const good={prompt:"正しい答えを選んでください。",explanation:"これは挨拶についての説明です。",question_type:"Q",difficulty:"beginner"};
-const structural=structuralErrors(source,good,"en","ja","quiz_question");
-if(structural.length)throw new Error("Expected valid Japanese structure: "+structural.join("; "));
-const leaked={...good,prompt:"Choose the correct answer."};
-if(!structuralErrors(source,leaked,"en","ja","quiz_question").some(x=>x.includes("untranslated")))throw new Error("Expected source-language leakage to fail structural QA");
-
 const job={content_type:"quiz_question",source_language:"en",target_language:"ja",source_payload:source};
-const accept=async()=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:true,issues:[]})}}]}),{status:200,headers:{"Content-Type":"application/json"}});
-await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",accept);
-const reject=async()=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:false,issues:["prompt meaning is inaccurate"]})}}]}),{status:200,headers:{"Content-Type":"application/json"}});
-let rejected=false;
-try{await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",reject);}catch(error){rejected=String(error).includes("prompt meaning is inaccurate");}
-if(!rejected)throw new Error("Semantic QA must reject a translation with reported meaning defects");
-const malformed=async()=>new Response(JSON.stringify({choices:[{message:{content:"not json"}}]}),{status:200});
-let malformedRejected=false;
-try{await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",malformed);}catch(error){malformedRejected=String(error).includes("invalid JSON");}
-if(!malformedRejected)throw new Error("Semantic QA must fail closed on malformed reviewer output");
-console.log("U3.11 structural and independent semantic QA tests passed.");
+
+Deno.test("structural QA accepts target-language text and preserves immutable metadata",()=>{
+ const errors=structuralErrors(source,good,"en","ja","quiz_question");
+ assert(errors.length===0,"Expected valid Japanese structure: "+errors.join("; "));
+});
+Deno.test("structural QA rejects untranslated source-language leakage",()=>{
+ const leaked={...good,prompt:"Choose the correct answer."};
+ assert(structuralErrors(source,leaked,"en","ja","quiz_question").some(x=>x.includes("untranslated")),"Expected source-language leakage to fail structural QA");
+});
+Deno.test("independent semantic reviewer approves a clean translation",async()=>{
+ const accept:typeof fetch=async()=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:true,issues:[]})}}]}),{status:200,headers:{"Content-Type":"application/json"}});
+ await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",accept);
+});
+Deno.test("semantic reviewer rejects reported meaning defects and malformed verdicts",async()=>{
+ const reject:typeof fetch=async()=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:false,issues:["prompt meaning is inaccurate"]})}}]}),{status:200});
+ let rejected=false;
+ try{await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",reject);}catch(error){rejected=String(error).includes("prompt meaning is inaccurate");}
+ assert(rejected,"Semantic QA must reject a translation with reported meaning defects");
+ const malformed:typeof fetch=async()=>new Response(JSON.stringify({choices:[{message:{content:"not json"}}]}),{status:200});
+ let malformedRejected=false;
+ try{await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",malformed);}catch(error){malformedRejected=String(error).includes("invalid JSON");}
+ assert(malformedRejected,"Semantic QA must fail closed on malformed reviewer output");
+});
