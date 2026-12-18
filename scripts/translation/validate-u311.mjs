@@ -3,6 +3,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
+const courseScheduler = fs.readFileSync("supabase/migrations/20261218140000_u311_translation_course_scheduler.sql","utf8");
 const gameOverlayMigration = fs.readFileSync("supabase/migrations/20261218120000_u311_game_overlay_publication.sql","utf8");
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
 const workerQa = fs.readFileSync("supabase/functions/translation-worker/qa.ts","utf8");
@@ -69,6 +70,15 @@ for (const value of [
  "appears untranslated", "must preserve its non-text value", "lessonImmutable",
  'contentType==="flashcard_item"'
 ]) assert.ok(workerQa.includes(value), "worker QA module missing " + value);
+
+for (const value of [
+ "translation_language_rollouts", "translation_course_scans", "translation_course_sources",
+ "u311_configure_translation_rollout", "u311_complete_translation_course_scan",
+ "source_language_order", "scan_complete", "rollout_mode='incremental'",
+ "translation_catalogue c", "FOR UPDATE", "pg_advisory_xact_lock"
+]) assert.ok(courseScheduler.includes(value), "Course-first scheduler missing " + value);
+assert.ok(courseScheduler.includes("service_role") && courseScheduler.includes("translation_course_sources"), "Course-first controls must remain service-role-only");
+assert.ok(courseScheduler.includes("active_source_language=j.source_language"), "Queue claims must stay within the active course");
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY") && adapter.includes("u311_enqueue_translation_jobs"), "enqueue adapter must use restricted server RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
 assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exporter.includes("SWIFT_TRANSLATION_DIFF_MODE"), "Dictionary exporter must require targeted stable IDs");
