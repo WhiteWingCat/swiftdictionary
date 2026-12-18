@@ -770,26 +770,39 @@ def translate_payload_batch(payloads,kind,source,target,translator):
                 value+=delimiter+descriptor_values[descriptor_index]
             set_path(result,path,value)
 
-    # Dictionary headwords remain individually contextualized with their own
-    # POS and definition; they are not mixed into the generic field batch.
-    for state in states:
-        path=state["headword_path"]
-        if not path:
-            continue
-        payload=state["payload"]
-        pos_value=payload.get("part_of_speech","")
-        if not pos_value and payload.get("senses"):
-            pos_value=payload["senses"][0].get("part","")
-        definition=payload.get("definition","")
-        if not definition and payload.get("senses"):
-            definition=payload["senses"][0].get("definition","")
-        if hasattr(translator,"translate_headword"):
-            value=translator.translate_headword(
-                get_path(payload,path),pos_value,definition,source,target
-            )
+    # Contextual headwords are translated as one indexed batch when the
+    # pinned translator supports it. Each item retains its own POS/definition.
+    headword_states=[state for state in states if state["headword_path"]]
+    if headword_states:
+        headword_items=[]
+        for state in headword_states:
+            payload=state["payload"]
+            pos_value=payload.get("part_of_speech","")
+            if not pos_value and payload.get("senses"):
+                pos_value=payload["senses"][0].get("part","")
+            definition=payload.get("definition","")
+            if not definition and payload.get("senses"):
+                definition=payload["senses"][0].get("definition","")
+            headword_items.append({
+                "headword":get_path(payload,state["headword_path"]),
+                "part_of_speech":pos_value,
+                "definition":definition,
+            })
+        if hasattr(translator,"translate_headwords_batch"):
+            headword_values=translator.translate_headwords_batch(headword_items,source,target)
         else:
-            value=translator.translate([get_path(payload,path)],source,target)[0]
-        set_path(state["result"],path,value)
+            headword_values=[]
+            for item in headword_items:
+                if hasattr(translator,"translate_headword"):
+                    headword_values.append(translator.translate_headword(
+                        item["headword"],item["part_of_speech"],item["definition"],source,target
+                    ))
+                else:
+                    headword_values.append(translator.translate([item["headword"]],source,target)[0])
+        if len(headword_values)!=len(headword_states):
+            raise ValueError("Model returned wrong contextual headword batch count")
+        for state,value in zip(headword_states,headword_values):
+            set_path(state["result"],state["headword_path"],value)
 
     output=[]
     for state in states:
