@@ -102,3 +102,13 @@ The owner previously approved pursuing GitHub Actions instead of a paid translat
 - Current feature branch head at this checkpoint: `1d48b3b6fa165b49d36f85d1b136ac3e859b476a`.
 - The local worker, OIDC bridge and manual worker workflow remain isolated and undeployed. No jobs claimed/published, no schedule, no secrets/configuration change, no daily budget enablement, no language activation, no remote Supabase change, no merge or release.
 - Do not pass the publication gate until Qwen 7B rejects the deliberately incorrect headword fixtures across the relevant language pairs and the queue integration is tested. If it still fails, choose another licensed reviewer or keep automatic publication disabled; never weaken the adversarial test.
+
+
+## Qwen 7B reviewer test refinement (2026-12-18)
+
+- Current feature head: `450aa6a7f448f97fa4a68c6c32b0bb8bdffbea89`.
+- Qwen 7B Q4_K_M model download and `llama-cpp-python==0.3.38` CPU runtime installation succeeded in run [50248014479](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50248014479). Its 12 M2M100/LaBSE directionality smoke cases passed with similarity scores 0.8905–0.9616.
+- The first semantic review rejected the supposedly positive Malay fixture because its definition translation used unnatural wording (`penghadang`). This is a valid QA catch, not a reason to relax the reviewer. The positive and negative fixtures now use a natural Malaysian Standard Malay definition: `Bahagian yang boleh dibuka dan ditutup untuk keluar masuk ke dalam bilik, rumah atau bangunan.`
+- Current rerun [50248445215](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50248445215) passed Python compile and all seven contract tests; Qwen 7B positive/negative model review is still running.
+- The 1.5B model remains rejected because it approved a deliberately incorrect headword. Only the Qwen 7B candidate is in the current code/profile.
+- No jobs claimed/published, no worker workflow dispatched, no Supabase deployment or configuration, no Production/Staging write, no language activation, no merge or release.
