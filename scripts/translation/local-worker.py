@@ -270,7 +270,7 @@ class Translator:
         if not isinstance(raw,str) or not raw.strip():
             raise ValueError("Hy-MT3 returned an empty batch translation.")
         value=raw.strip()
-        fenced=re.fullmatch(r"```(?:json)?\\s*(.*?)\\s*```",value,re.IGNORECASE|re.DOTALL)
+        fenced=re.fullmatch(r"```(?:json)?\s*(.*?)\s*```",value,re.IGNORECASE|re.DOTALL)
         if fenced:
             value=fenced.group(1).strip()
         try:
