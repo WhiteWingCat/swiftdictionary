@@ -185,7 +185,7 @@ assert.ok(test.includes("zero daily budget prevents claims"), "database contract
 assert.ok(integrationTest.includes("Approved Quiz insert did not enqueue") && integrationTest.includes("Withdrawn EducationTile source"), "database integration tests must cover source triggers and withdrawal");
 assert.ok(!migration.includes("'options',new.options") && integrationTest.includes("must not translate or mutate answer options"), "answer options must remain outside translation jobs");
 assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "database integration tests must cover budget and publication");
-assert.ok(integrationTest.includes("ci-static-removed") && integrationTest.includes("ci-quiz-hard-delete") && integrationTest.includes("ci-tile-hard-delete"), "Database integration must cover static withdrawal and physical database source deletion");
+assert.ok(integrationTest.includes("ci-static-removed") && integrationTest.includes("ci-quiz-hard-delete") && integrationTest.includes("ci-tile-hard-delete") && integrationTest.includes("legacy-ci") && integrationTest.includes("u3.11-local-test"), "Database integration must cover static withdrawal and physical database source deletion");
 assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "disposable database fixture dependencies");
 assert.ok(docs.includes("silent developer update") && docs.includes("No remote migration"), "update must remain silent and remote changes gated");
 assert.ok(docs.includes("Daily Learning source export now covers"), "Daily Learning progress must remain documented");
