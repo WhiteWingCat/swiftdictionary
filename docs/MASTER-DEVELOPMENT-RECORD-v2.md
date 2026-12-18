@@ -1185,3 +1185,11 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Staging `translation-runner-bridge` deployed from current feature-branch source; Supabase confirms ACTIVE version 5. Staging worker settings remain disabled: local worker false, source enqueue false, daily budget zero. No queue processing or catalogue publication.
 - Latest exact-head Infrastructure Validation `50289451932` and Local Translation Model Validation `50289451906` are in progress at this checkpoint. Do not claim they passed until completed.
 - No Production changes, no paid runner/provider, no merge, no release or UI/What's New change. Full details: [U3.11 continuation checkpoint](conversation-archive/2026-12-18-u3-11-translation-bus-continuation-checkpoint.md).
+
+
+## U3.11 — 2026-12-18 one-versus-ten benchmark retest (latest)
+
+- Application branch head `9fd48aeb26e2a6723aca6429f090cde02b3779f7`. Added a guarded one-time benchmark trigger, isolated benchmark concurrency from model smoke tests, and throughput reporting.
+- Exact-head infrastructure validation `50290099811` passed all 80 steps. Exact-head 1-vs-10 benchmark run `50290099810` has passed contract tests and is currently installing CPU-only dependencies; inference benchmark result is pending.
+- Prior automated QA baseline: English→Chinese 1/1 and 10/10; English→Malay 1/1 and 8/10; English→Japanese 1/1 and 10/10. These were automated approvals, not human-certified quality.
+- Staging worker/enqueue flags remain false, daily budget 0, queue empty, catalogue empty; bridge ACTIVE v5. No Production changes, no paid service, no queue processing, no release/merge. See [benchmark retest checkpoint](conversation-archive/2026-12-18-u3-11-translation-bus-benchmark-retest.md).
