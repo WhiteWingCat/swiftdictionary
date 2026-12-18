@@ -191,7 +191,7 @@ class LocalSemanticReviewer:
         response=self.model.create_chat_completion(
             messages=messages,
             response_format={"type":"json_object"},
-            temperature=0.1,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,enable_thinking=False
+            temperature=0.7,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,seed=42,enable_thinking=False
         )
         raw=(response.get("choices") or [{}])[0].get("message",{}).get("content","")
         if not isinstance(raw,str) or not raw.strip():
