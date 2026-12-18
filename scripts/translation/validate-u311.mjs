@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
 const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts","utf8");
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
+const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
+const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-exporter.mjs","utf8");
 const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
 const test = fs.readFileSync("supabase/tests/u311_translation_bus.sql","utf8");
 
@@ -39,10 +41,15 @@ for (const value of [
 
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY"), "adapter must use server-side credentials");
 assert.ok(adapter.includes("u311_enqueue_translation_jobs"), "adapter must call restricted enqueue RPC");
+assert.ok(adapter.includes("--dry-run") && adapter.includes("JSONL"), "adapter must support JSONL validation and dry-run");
+assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds"), "Dictionary exporter must require targeted stable IDs");
+assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
+assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
+assert.ok(exporterTest.includes("en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "exporter tests must cover legacy and stable IDs");
 assert.ok(test.includes("plan(19)"), "database contract tests must cover all assertions");
 assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
 assert.ok(docs.includes("silent developer update"), "update must remain silent");
 assert.ok(docs.includes("Dictionary asset export"), "unfinished dictionary integration must remain disclosed");
 assert.ok(docs.includes("No remote migration"), "remote deployment must remain gated");
 
-console.log("U3.11 translation infrastructure static checks passed.");
+console.log("U3.11 translation infrastructure and Dictionary exporter static checks passed.");
