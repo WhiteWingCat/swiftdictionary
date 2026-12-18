@@ -84,6 +84,7 @@ assert.ok(courseScheduler.includes("service_role") && courseScheduler.includes("
 assert.ok(courseScheduler.includes("active_source_language=j.source_language"), "Queue claims must stay within the active course");
 assert.ok(oidcEnqueue.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && oidcEnqueue.includes("action:\"enqueue\""), "Automatic source enqueue must use short-lived GitHub OIDC identity");
 assert.ok(oidcEnqueue.includes("MAX_BATCH=20") && oidcEnqueue.includes("MAX_RECORD_BYTES=64000"), "OIDC enqueue client must bound batch and payload sizes");
+assert.ok(oidcEnqueue.includes("configureRollout") && oidcEnqueue.includes("completeCourseScan"), "OIDC client must expose guarded course rollout and scan completion actions");
 assert.ok(oidcEnqueueTest.includes("Conflicting duplicate") && oidcEnqueueTest.includes("64 KB limit"), "OIDC enqueue tests must cover duplicates and payload bounds");
 assert.ok(courseScanner.includes("export-dictionary-sources.mjs") && courseScanner.includes("export-lesson-sources.mjs") && courseScanner.includes("export-daily-learning-sources.mjs") && courseScanner.includes("export-flashcard-sources.mjs"), "Course scans must inventory every supported content category");
 assert.ok(courseScanner.includes("completeCourseScan") && courseScanner.includes("sourceRecords:rows.length"), "Course-first progression must be gated by a complete source inventory");
