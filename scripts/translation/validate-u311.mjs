@@ -82,7 +82,7 @@ assert.ok(!migration.includes("'options',new.options") && integrationTest.includ
 assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "disposable PostgreSQL test must cover budget and publication");
 assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "database fixture must provide required disposable dependencies");
 assert.ok(docs.includes("silent developer update"), "update must remain silent");
-assert.ok(docs.includes("Dictionary source export"), "Dictionary exporter progress must remain documented");
+assert.ok(docs.includes("Dictionary and permanent Lesson source export"), "Dictionary exporter progress must remain documented");
 assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load the catalogue client");
 assert.ok(docs.includes("No remote migration"), "remote deployment must remain gated");
 
