@@ -1176,3 +1176,12 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Qwen3 profile-7 local model validation [50262372309](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262372309) has passed offline contract tests and is still running the expanded CPU model-smoke suite. The previous profile-6 smoke rejected the wrong-headword fixtures in the observed pairs but failed on one malformed empty-object response; profile-7 adds one strict schema retry. Do not count the expanded semantic suite as passed until the current model-smoke job completes successfully.
 - The local GitHub Actions worker/OIDC bridge workflow previously passed on the updated bridge profile [50262342053](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50262342053). No Supabase remote deployment or source-enqueue/worker activation was performed.
 - No Production/Staging migration, language enablement, source enqueue, job claim/publication, secret/flag/budget change, schedule, PR, merge, release or UI change occurred.
+
+
+## U3.11 — 2026-12-18 continuation checkpoint (latest)
+
+- Application feature branch `u3.11-multilingual-translation-bus`, latest code head `2a331d09dda28f5759d7e8ca923fc9d2ab21cc88`.
+- Added a regression proving that semantic approval cannot bypass a separate target-language fluency rejection. Made the full six-case CPU performance benchmark manual-dispatch-only and added a contract test for this cost guard.
+- Staging `translation-runner-bridge` deployed from current feature-branch source; Supabase confirms ACTIVE version 5. Staging worker settings remain disabled: local worker false, source enqueue false, daily budget zero. No queue processing or catalogue publication.
+- Latest exact-head Infrastructure Validation `50289451932` and Local Translation Model Validation `50289451906` are in progress at this checkpoint. Do not claim they passed until completed.
+- No Production changes, no paid runner/provider, no merge, no release or UI/What's New change. Full details: [U3.11 continuation checkpoint](conversation-archive/2026-12-18-u3-11-translation-bus-continuation-checkpoint.md).
