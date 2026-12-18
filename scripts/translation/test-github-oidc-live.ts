@@ -20,6 +20,14 @@ if (typeof tokenPayload.value !== "string" || !tokenPayload.value) {
   throw new Error("GitHub OIDC endpoint returned no token.");
 }
 
+const jwtPayloadPart = tokenPayload.value.split(".")[1];
+const jwtPayloadBase64 = jwtPayloadPart.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(jwtPayloadPart.length / 4) * 4, "=");
+const claims = JSON.parse(atob(jwtPayloadBase64));
+console.log("GitHub OIDC claim summary:", JSON.stringify({
+  iss: claims.iss, aud: claims.aud, sub: claims.sub, repository: claims.repository,
+  ref: claims.ref, workflow_ref: claims.workflow_ref, actor: claims.actor, event_name: claims.event_name,
+}));
+
 const calls: string[] = [];
 const supabase = {
   rpc: async (name: string) => {
