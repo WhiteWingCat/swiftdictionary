@@ -406,7 +406,9 @@ def translate_payload(payload,kind,source,target,translator):
     paths=paths_for(payload,kind)
     pos_paths=dictionary_pos_paths(paths,kind)
     model_paths=[path for path in paths if path not in pos_paths]
-    model_values=[get_path(payload,path) for path in model_paths]
+    headword_path=("headword",) if kind=="dictionary_entry" and ("headword",) in model_paths else None
+    text_paths=[path for path in model_paths if path!=headword_path]
+    model_values=[get_path(payload,p) for p in text_paths]
     pos_metadata=[]
     descriptor_values=[]
     for path in pos_paths:
@@ -421,9 +423,9 @@ def translate_payload(payload,kind,source,target,translator):
     all_values=model_values+descriptor_values
     translated=translator.translate(all_values,source,target) if all_values else []
     if len(translated)!=len(all_values): raise ValueError("Model returned wrong field count")
-    for path,value in zip(model_paths,translated[:len(model_paths)]):
+    for path,value in zip(text_paths,translated[:len(text_paths)]):
         set_path(result,path,value)
-    descriptor_translations=translated[len(model_paths):]
+    descriptor_translations=translated[len(text_paths):]
     for path,mapped_base,descriptor_index,delimiter,preserved_descriptor in pos_metadata:
         value=mapped_base
         if preserved_descriptor is not None:
@@ -431,9 +433,56 @@ def translate_payload(payload,kind,source,target,translator):
         elif descriptor_index is not None:
             value+=delimiter+descriptor_translations[descriptor_index]
         set_path(result,path,value)
-    source_fields=[get_path(payload,path) for path in paths]
-    target_fields=[get_path(result,path) for path in paths]
+    if headword_path:
+        pos_value=payload.get("part_of_speech","")
+        if not pos_value and payload.get("senses"):
+            pos_value=payload["senses"][0].get("part","")
+        definition=payload.get("definition","")
+        if not definition and payload.get("senses"):
+            definition=payload["senses"][0].get("definition","")
+        if hasattr(translator,"translate_headword"):
+            translated_headword=translator.translate_headword(
+                get_path(payload,headword_path),pos_value,definition,source,target
+            )
+        else:
+            translated_headword=translator.translate([get_path(payload,headword_path)],source,target)[0]
+        set_path(result,headword_path,translated_headword)
+    source_fields=[get_path(payload,p) for p in paths]
+    target_fields=[get_path(result,p) for p in paths]
     return result,source_fields,target_fields
+
+def _normalize_headword(value):
+    value=unicodedata.normalize("NFKC",str(value or "")).casefold().strip()
+    return re.sub(r"^[^\w]+|[^\w]+$","",value,flags=re.UNICODE)
+
+def review_with_headword_backtranslation(source,target,source_language,target_language,content_type,translator,reviewer,debug=False):
+    try:
+        reviewer.review(source,target,source_language,target_language,content_type,debug=debug)
+        return {"used":False,"backtranslation_ms":0.0}
+    except ValueError as error:
+        prefix="Semantic reviewer rejected translation: "
+        if content_type!="dictionary_entry" or not str(error).startswith(prefix):
+            raise
+        try:
+            issues=json.loads(str(error)[len(prefix):])
+        except Exception:
+            raise error
+        if not isinstance(issues,list) or {str(issue).strip().lower() for issue in issues}!={"wrong headword"}:
+            raise error
+        source_headword=source.get("headword")
+        target_headword=target.get("headword")
+        if not isinstance(source_headword,str) or not isinstance(target_headword,str):
+            raise error
+        stage=time.perf_counter()
+        backtranslation=translator.translate([target_headword],target_language,source_language)[0]
+        elapsed=(time.perf_counter()-stage)*1000
+        if _normalize_headword(backtranslation)!=_normalize_headword(source_headword):
+            raise error
+        reviewer.review(
+            source,target,source_language,target_language,content_type,
+            debug=debug,headword_backtranslation=backtranslation
+        )
+        return {"used":True,"backtranslation_ms":round(elapsed,3),"backtranslation":backtranslation}
 
 class GitHubOidcBridge:
     """Short-lived GitHub OIDC authentication; no Supabase key is stored in Actions."""
