@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - u3.11-multilingual-translation-bus
-      - main
     paths:
       - 'data/**'
       - 'js/languages/**'
@@ -46,7 +45,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
-          TRANSLATION_BRIDGE_URL: https://pzymiesazmpyvnfvsbsc.supabase.co/functions/v1/translation-runner-bridge
+          TRANSLATION_BRIDGE_URL: https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge
         run: |
           set -euo pipefail
           mkdir -p /tmp/u311-source-diffs
@@ -97,7 +96,7 @@ jobs:
           HF_HUB_DISABLE_TELEMETRY: '1'
           HF_HUB_ENABLE_HF_TRANSFER: '0'
           TOKENIZERS_PARALLELISM: 'false'
-          TRANSLATION_BRIDGE_URL: https://pzymiesazmpyvnfvsbsc.supabase.co/functions/v1/translation-runner-bridge
+          TRANSLATION_BRIDGE_URL: https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             LIMIT="${{ inputs.limit }}"
