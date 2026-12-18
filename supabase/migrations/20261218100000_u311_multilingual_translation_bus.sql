@@ -38,6 +38,14 @@ create table if not exists private.translation_jobs (
 create index if not exists translation_jobs_claim_idx
  on private.translation_jobs(status,available_at,created_at) where status in ('queued','failed');
 
+create table if not exists private.translation_attempts (
+ id bigint generated always as identity primary key,
+ job_id bigint not null references private.translation_jobs(id) on delete cascade,
+ target_language text not null references public.languages(code),
+ attempted_at timestamptz not null default now()
+);
+create index if not exists translation_attempts_daily_budget_idx on private.translation_attempts(attempted_at);
+
 create table if not exists private.translation_catalogue (
  content_type text not null, source_id text not null, source_revision text not null,
  source_hash text not null, source_language text not null references public.languages(code),
@@ -139,20 +147,33 @@ create trigger u311_enqueue_educationtile_translation_source
 after insert or update of status,review_status,prompt_learning,hint_learning,explanation_learning,options,question_type,learning_language_code
 on private.educationtile_question_bank for each row execute function private.enqueue_educationtile_translation_source();
 
-create or replace function private.claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
+create or replace function private.claim_translation_jobs(p_worker_id text,p_batch_size integer default 2,p_daily_budget integer default 0)
 returns setof private.translation_jobs language plpgsql security definer set search_path='' as $function$
+declare v_used integer; v_limit integer;
 begin
  if nullif(btrim(p_worker_id),'') is null or p_batch_size not between 1 and 4
+ or p_daily_budget<0 or p_daily_budget>10000
  then raise exception 'Invalid worker claim parameters' using errcode='22023'; end if;
+ if p_daily_budget=0 then return; end if;
+ perform pg_catalog.pg_advisory_xact_lock(31120261218);
+ select count(*)::integer into v_used from private.translation_attempts
+ where attempted_at>=pg_catalog.date_trunc('day',pg_catalog.now());
+ v_limit:=least(p_batch_size,greatest(0,p_daily_budget-v_used));
+ if v_limit=0 then return; end if;
  return query with picked as (
   select j.id from private.translation_jobs j
   join private.translation_language_config c on c.language_code=j.target_language and c.enabled
-  where (j.status in ('queued','failed') and j.available_at<=now())
-    or (j.status='processing' and j.locked_at<now()-interval '10 minutes')
-  order by j.available_at,j.created_at,j.id for update of j skip locked limit p_batch_size
- ) update private.translation_jobs j set status='processing',attempts=j.attempts+1,
- locked_at=now(),locked_by=p_worker_id,updated_at=now(),last_error=null
- from picked where j.id=picked.id returning j.*;
+  where ((j.status in ('queued','failed') and j.available_at<=now())
+    or (j.status='processing' and j.locked_at<now()-interval '10 minutes'))
+  order by j.available_at,j.created_at,j.id for update of j skip locked limit v_limit
+ ), claimed as (
+  update private.translation_jobs j set status='processing',attempts=j.attempts+1,
+   locked_at=now(),locked_by=p_worker_id,updated_at=now(),last_error=null
+  from picked where j.id=picked.id returning j.*
+ ), logged as (
+  insert into private.translation_attempts(job_id,target_language)
+  select id,target_language from claimed returning job_id
+ ) select claimed.* from claimed join logged on logged.job_id=claimed.id;
 end; $function$;
 
 create or replace function private.publish_translation_job(
@@ -205,9 +226,9 @@ $function$;
 revoke all on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
 grant execute on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) to service_role;
 
-create or replace function public.u311_claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
+create or replace function public.u311_claim_translation_jobs(p_worker_id text,p_batch_size integer default 2,p_daily_budget integer default 0)
 returns setof jsonb language sql security definer set search_path='' as $function$
- select pg_catalog.to_jsonb(j) from private.claim_translation_jobs(p_worker_id,p_batch_size) as j;
+ select pg_catalog.to_jsonb(j) from private.claim_translation_jobs(p_worker_id,p_batch_size,p_daily_budget) as j;
 $function$;
 create or replace function public.u311_publish_translation_job(
  p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
@@ -219,25 +240,27 @@ create or replace function public.u311_fail_translation_job(
 ) returns text language sql security definer set search_path='' as $function$
  select private.fail_translation_job(p_job_id,p_worker_id,p_error,p_retry_seconds);
 $function$;
-revoke all on function public.u311_claim_translation_jobs(text,integer) from public,anon,authenticated;
+revoke all on function public.u311_claim_translation_jobs(text,integer,integer) from public,anon,authenticated;
 revoke all on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
 revoke all on function public.u311_fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
-grant execute on function public.u311_claim_translation_jobs(text,integer) to service_role;
+grant execute on function public.u311_claim_translation_jobs(text,integer,integer) to service_role;
 grant execute on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) to service_role;
 grant execute on function public.u311_fail_translation_job(bigint,text,text,integer) to service_role;
 
 
-revoke all on function private.claim_translation_jobs(text,integer) from public,anon,authenticated;
+revoke all on function private.claim_translation_jobs(text,integer,integer) from public,anon,authenticated;
 revoke all on function private.publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
 revoke all on function private.fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
-grant execute on function private.claim_translation_jobs(text,integer) to service_role;
+grant execute on function private.claim_translation_jobs(text,integer,integer) to service_role;
 grant execute on function private.publish_translation_job(bigint,text,jsonb,text,text) to service_role;
 grant execute on function private.fail_translation_job(bigint,text,text,integer) to service_role;
 alter table private.translation_language_config enable row level security;
 alter table private.translation_jobs enable row level security;
+alter table private.translation_attempts enable row level security;
 alter table private.translation_catalogue enable row level security;
 revoke all on private.translation_language_config from public,anon,authenticated;
 revoke all on private.translation_jobs from public,anon,authenticated;
+revoke all on private.translation_attempts from public,anon,authenticated;
 revoke all on private.translation_catalogue from public,anon,authenticated;
 comment on table private.translation_jobs is 'Private idempotent background translation queue; no browser access.';
 comment on table private.translation_catalogue is 'Private immutable-by-revision translation catalogue; QA-passed revisions only.';
