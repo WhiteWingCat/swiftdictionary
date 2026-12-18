@@ -311,3 +311,22 @@ The owner explicitly approved the remaining Staging gates, conditioned on there 
 - The corresponding contract job passed in run [50275841848](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50275841848). Infrastructure validation [50275841852](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50275841852) passed 80/80 steps.
 - The post-POS-fix six-case one-versus-ten CPU benchmark in [50275841848](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50275841848) is still executing; no improved linguistic pass rate is claimed yet.
 - Final direct Staging read-back confirms worker/source-enqueue false, daily budget zero, and zero jobs, attempts, catalogue rows and source-registry rows. The active bridge remains Staging-only version 4. Production remains untouched.
+
+
+## Recovered M2M100 one-versus-ten benchmark artifact (2026-12-18)
+
+Run [50275841848](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50275841848) completed its benchmark step and uploaded `u311-translation-benchmark.zip`; its workflow remained in progress only because GitHub post-job cache cleanup did not finish. The artifact was recovered and inspected locally.
+
+| Target | Batch | QA approvals | Generation | Semantic review | Total local processing |
+|---|---:|---:|---:|---:|---:|
+| Simplified Chinese | 1 | 1/1 | 3.79 s | 41.45 s | 45.66 s |
+| Simplified Chinese | 10 | 10/10 | 20.67 s | 70.38 s | 92.01 s |
+| Malaysian Standard Malay | 1 | 1/1 | 3.25 s | 11.78 s | 15.11 s |
+| Malaysian Standard Malay | 10 | 8/10 | 19.56 s | 84.81 s | 105.12 s |
+| Japanese | 1 | 1/1 | 4.93 s | 11.47 s | 16.48 s |
+| Japanese | 10 | 10/10 | 24.17 s | 75.01 s | 99.90 s |
+
+- These timings are local processing only. Queue wait and publication are simulated in this benchmark and must not be reported as real Supabase queue or publication timings.
+- All six cases used M2M100 418M; the artifact contains the complete translated outputs. Although the semantic reviewer approved all Chinese and Japanese samples, several definitions were visibly unnatural. Malay rejected two samples: the definition of `water` had a meaning mismatch and the headword for `friend` was duplicated as `kawan kawan`.
+- The reviewer accepted several awkward Chinese/Japanese sentences despite the visible fluency defects. This demonstrated that semantic approval alone was not a sufficient publication gate and motivated the Hy-MT3 candidate plus explicit naturalness fixtures.
+- No live Staging jobs were created by this artifact run. It is an in-memory benchmark only.
