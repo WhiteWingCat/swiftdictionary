@@ -39,7 +39,8 @@ POS_MAP = {
         "determiner":"限定詞","numeral":"数詞","particle":"助詞",
         "auxiliary verb":"助動詞","phrase":"句","verb phrase":"動詞句",
         "noun phrase":"名詞句","adjective phrase":"形容詞句",
-        "prepositional phrase":"前置詞句","entry":"項目",
+        "prepositional phrase":"前置詞句","chinese vocabulary":"中国語の語彙",
+        "chinese character":"漢字","pronunciation":"発音","entry":"項目",
     },
     "zh": {
         "noun":"名词","noun plural":"复数名词","proper noun":"专有名词",
@@ -48,7 +49,8 @@ POS_MAP = {
         "determiner":"限定词","numeral":"数词","particle":"助词",
         "auxiliary verb":"助动词","phrase":"短语","verb phrase":"动词短语",
         "noun phrase":"名词短语","adjective phrase":"形容词短语",
-        "prepositional phrase":"介词短语","entry":"词条",
+        "prepositional phrase":"介词短语","chinese vocabulary":"汉语词汇",
+        "chinese character":"汉字","pronunciation":"读音","entry":"词条",
     },
     "ms": {
         "noun":"kata nama","noun plural":"kata nama jamak","proper noun":"kata nama khas",
@@ -68,7 +70,10 @@ POS_ALIASES = {
     "plural noun":"noun plural",
 }
 
-def split_pos_field(value):
+def split_pos_field(value, language=None):
+    reading_prefix={"zh":"读音 ","ja":"発音 ","ms":"sebutan "}.get(language)
+    if reading_prefix and value.startswith(reading_prefix):
+        return reading_prefix.strip(),value[len(reading_prefix):]," "
     for delimiter in (" — "," – "):
         if delimiter in value:
             base, descriptor = value.split(delimiter,1)
@@ -80,6 +85,12 @@ def canonical_pos(label, source_language):
     normalized = POS_ALIASES.get(normalized,normalized)
     if normalized in POS_MAP["ja"]:
         return normalized
+    if source_language=="zh" and normalized=="汉语词汇":
+        return "chinese vocabulary"
+    if source_language=="zh" and normalized=="汉字":
+        return "chinese character"
+    if source_language=="zh" and normalized=="读音":
+        return "pronunciation"
     if source_language in POS_MAP:
         for canonical,localized in POS_MAP[source_language].items():
             if normalized == localized.lower():
@@ -154,8 +165,8 @@ def set_path(obj,path,value):
 def structural_errors(source, translated, source_lang, target_lang, content_type):
     errors=[]
     for path in dictionary_pos_paths(paths_for(source,content_type),content_type):
-        source_base,_,_=split_pos_field(get_path(source,path))
-        target_base,_,_=split_pos_field(get_path(translated,path))
+        source_base,_,_=split_pos_field(get_path(source,path),source_lang)
+        target_base,_,_=split_pos_field(get_path(translated,path),target_lang)
         try:
             expected=map_pos_base(source_base,source_lang,target_lang)
             if target_base != expected:
@@ -334,22 +345,25 @@ def translate_payload(payload,kind,source,target,translator):
     pos_metadata=[]
     descriptor_values=[]
     for path in pos_paths:
-        base,descriptor,delimiter=split_pos_field(get_path(payload,path))
+        base,descriptor,delimiter=split_pos_field(get_path(payload,path),source)
         mapped_base=map_pos_base(base,source,target)
         descriptor_index=None
-        if descriptor:
+        preserve_descriptor=(source=="zh" and base=="读音")
+        if descriptor and not preserve_descriptor:
             descriptor_index=len(descriptor_values)
             descriptor_values.append(descriptor)
-        pos_metadata.append((path,mapped_base,descriptor_index,delimiter))
+        pos_metadata.append((path,mapped_base,descriptor_index,delimiter,descriptor if preserve_descriptor else None))
     all_values=model_values+descriptor_values
     translated=translator.translate(all_values,source,target) if all_values else []
     if len(translated)!=len(all_values): raise ValueError("Model returned wrong field count")
     for path,value in zip(model_paths,translated[:len(model_paths)]):
         set_path(result,path,value)
     descriptor_translations=translated[len(model_paths):]
-    for path,mapped_base,descriptor_index,delimiter in pos_metadata:
+    for path,mapped_base,descriptor_index,delimiter,preserved_descriptor in pos_metadata:
         value=mapped_base
-        if descriptor_index is not None:
+        if preserved_descriptor is not None:
+            value+=delimiter+preserved_descriptor
+        elif descriptor_index is not None:
             value+=delimiter+descriptor_translations[descriptor_index]
         set_path(result,path,value)
     source_fields=[get_path(payload,path) for path in paths]
