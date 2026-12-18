@@ -55,7 +55,7 @@ create table if not exists private.translation_catalogue (
 create or replace function private.enqueue_translation_jobs(
  p_content_type text,p_source_id text,p_source_revision text,p_source_language text,
  p_source_payload jsonb,p_schema_version text default '1',p_prompt_version text default 'u3.11-1'
-) returns integer language plpgsql security definer set search_path='' as $$
+) returns integer language plpgsql security definer set search_path='' as $function$
 declare v_hash text; v_count integer;
 begin
  if p_content_type !~ '^[a-z][a-z0-9_]{1,63}$' or nullif(btrim(p_source_id),'') is null
@@ -70,7 +70,7 @@ begin
  where c.enabled and l.code<>p_source_language
  on conflict do nothing;
  get diagnostics v_count=row_count; return v_count;
-end; $$;
+end; $function$;
 
 
 -- Automatically enqueue approved Quiz and EducationTile source revisions.
@@ -127,7 +127,7 @@ after insert or update of status,review_status,prompt_learning,hint_learning,exp
 on private.educationtile_question_bank for each row execute function private.enqueue_educationtile_translation_source();
 
 create or replace function private.claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
-returns setof private.translation_jobs language plpgsql security definer set search_path='' as $$
+returns setof private.translation_jobs language plpgsql security definer set search_path='' as $function$
 begin
  if nullif(btrim(p_worker_id),'') is null or p_batch_size not between 1 and 4
  then raise exception 'Invalid worker claim parameters' using errcode='22023'; end if;
@@ -140,11 +140,11 @@ begin
  ) update private.translation_jobs j set status='processing',attempts=j.attempts+1,
  locked_at=now(),locked_by=p_worker_id,updated_at=now(),last_error=null
  from picked where j.id=picked.id returning j.*;
-end; $$;
+end; $function$;
 
 create or replace function private.publish_translation_job(
  p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
-) returns boolean language plpgsql security definer set search_path='' as $$
+) returns boolean language plpgsql security definer set search_path='' as $function$
 declare v private.translation_jobs%rowtype; n integer;
 begin
  select * into v from private.translation_jobs where id=p_job_id and status='processing' and locked_by=p_worker_id for update;
@@ -165,10 +165,10 @@ begin
  update private.translation_jobs set status='published',validation_result=jsonb_build_object('passed',true,'qa_version',p_qa_version),
  locked_at=null,locked_by=null,completed_at=now(),updated_at=now() where id=v.id;
  return true;
-end; $$;
+end; $function$;
 
 create or replace function private.fail_translation_job(p_job_id bigint,p_worker_id text,p_error text,p_retry_seconds integer default 60)
-returns text language plpgsql security definer set search_path='' as $$
+returns text language plpgsql security definer set search_path='' as $function$
 declare result text;
 begin
  update private.translation_jobs set status=case when attempts>=max_attempts then 'dead_letter' else 'failed' end,
@@ -176,7 +176,7 @@ begin
  last_error=left(coalesce(p_error,'Translation failed'),2000),locked_at=null,locked_by=null,updated_at=now()
  where id=p_job_id and status='processing' and locked_by=p_worker_id returning status into result;
  return coalesce(result,'not_owned');
-end; $$;
+end; $function$;
 
 revoke all on function private.enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
 
