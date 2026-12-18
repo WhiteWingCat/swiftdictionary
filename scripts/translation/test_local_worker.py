@@ -35,6 +35,82 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(call["temperature"],0.0)
         self.assertEqual(call["seed"],42)
 
+    def test_hymt3_contextual_headword_prompt_uses_definition_and_pos(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self, **kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":"旅行"}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        result=translator.translate_headword("travel","noun","The activity of going from one place to another.","en","ja")
+        self.assertEqual(result,"旅行")
+        prompt=translator.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Japanese",prompt)
+        self.assertIn("noun",prompt)
+        self.assertIn("The activity of going from one place to another.",prompt)
+
+    def test_dictionary_payload_uses_contextual_headword_translation(self):
+        class FakeTranslator:
+            def __init__(self): self.context=None
+            def translate(self,texts,source,target):
+                return ["ある場所から別の場所へ移動する活動。" for _ in texts]
+            def translate_headword(self,headword,part_of_speech,definition,source,target):
+                self.context=(headword,part_of_speech,definition,source,target)
+                return "旅行"
+        source={"headword":"travel","part_of_speech":"noun","definition":"The activity of going from one place to another."}
+        translator=FakeTranslator()
+        translated,_,_=worker.translate_payload(source,"dictionary_entry","en","ja",translator)
+        self.assertEqual(translated["headword"],"旅行")
+        self.assertEqual(translator.context,("travel","noun",source["definition"],"en","ja"))
+        self.assertEqual(worker.structural_errors(source,translated,"en","ja","dictionary_entry"),[])
+
+    def test_structural_qa_rejects_untranslated_cjk_headword(self):
+        source={"headword":"travel","part_of_speech":"noun","definition":"The activity of going from one place to another."}
+        translated={"headword":"\\ntravel","part_of_speech":"名詞","definition":"ある場所から別の場所へ移動する活動。"}
+        errors=worker.structural_errors(source,translated,"en","ja","dictionary_entry")
+        self.assertTrue(any("headword is not localized" in error for error in errors))
+
+    def test_headword_backtranslation_resolves_isolated_reviewer_false_positive(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                self.assertions=(list(texts),source,target)
+                return ["water" for _ in texts]
+        class FakeReviewer:
+            def __init__(self): self.calls=0
+            def review(self,source,target,source_language,target_language,content_type,debug=False,headword_backtranslation=None):
+                self.calls+=1
+                if self.calls==1:
+                    raise ValueError('Semantic reviewer rejected translation: ["wrong headword"]')
+                if headword_backtranslation!="water":
+                    raise ValueError("Missing backtranslation evidence")
+                return True
+        source={"headword":"water","part_of_speech":"noun","definition":"A clear liquid."}
+        target={"headword":"air","part_of_speech":"kata nama","definition":"Cecair jernih."}
+        translator=FakeTranslator()
+        reviewer=FakeReviewer()
+        result=worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",translator,reviewer)
+        self.assertTrue(result["used"])
+        self.assertEqual(result["backtranslation"],"water")
+        self.assertEqual(translator.assertions,(["air"],"ms","en"))
+        self.assertEqual(reviewer.calls,2)
+
+    def test_headword_backtranslation_does_not_override_a_mismatch(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target): return ["sky" for _ in texts]
+        class FakeReviewer:
+            def review(self,*args,**kwargs):
+                raise ValueError('Semantic reviewer rejected translation: ["wrong headword"]')
+        source={"headword":"water"}
+        target={"headword":"air"}
+        with self.assertRaisesRegex(ValueError,"wrong headword"):
+            worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",FakeTranslator(),FakeReviewer())
+
+    def test_fluency_guidance_has_target_specific_adversarial_examples(self):
+        self.assertIn("一个开放和关闭的房间",worker.FLUENCY_GUIDANCE["zh"])
+        self.assertIn("Bahagian bergerak bilik",worker.FLUENCY_GUIDANCE["ms"])
+        self.assertIn("人々が入るか出るか",worker.FLUENCY_GUIDANCE["ja"])
+
     def test_hymt3_translator_rejects_empty_model_output(self):
         class FakeModel:
             def create_chat_completion(self, **kwargs):
@@ -54,15 +130,20 @@ class TranslationWorkerContracts(unittest.TestCase):
         class FakeTranslator:
             def __init__(self):
                 self.received = []
+                self.headword_context = None
             def translate(self, texts, source, target):
                 self.received = list(texts)
-                return ["ドア" if text == "door" else "開くパネルです。" for text in texts]
+                return ["開くパネルです。" for _ in texts]
+            def translate_headword(self,headword,part_of_speech,definition,source,target):
+                self.headword_context=(headword,part_of_speech,definition,source,target)
+                return "ドア"
 
         source = {"headword":"door","part_of_speech":"noun","definition":"A panel that opens."}
         translator = FakeTranslator()
         translated, source_fields, target_fields = worker.translate_payload(source,"dictionary_entry","en","ja",translator)
         self.assertEqual(translated["part_of_speech"],"名詞")
-        self.assertEqual(translator.received,["door","A panel that opens."])
+        self.assertEqual(translator.received,["A panel that opens."])
+        self.assertEqual(translator.headword_context,("door","noun","A panel that opens.","en","ja"))
         self.assertIn("名詞",target_fields)
         self.assertEqual(worker.structural_errors(source,translated,"en","ja","dictionary_entry"),[])
 
