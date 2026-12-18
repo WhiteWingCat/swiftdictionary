@@ -16,6 +16,8 @@ const oidcEnqueue = fs.readFileSync("scripts/translation/enqueue-via-oidc.mjs","
 const oidcEnqueueTest = fs.readFileSync("scripts/translation/test-enqueue-via-oidc.mjs","utf8");
 const courseScanner = fs.readFileSync("scripts/translation/scan-course-sources.mjs","utf8");
 const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
+const dailySourceExporter = fs.readFileSync("scripts/translation/export-daily-learning-sources.mjs","utf8");
+const flashcardSourceExporter = fs.readFileSync("scripts/translation/export-flashcard-sources.mjs","utf8");
 const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-exporter.mjs","utf8");
 const lessonExporter = fs.readFileSync("scripts/translation/export-lesson-sources.mjs","utf8");
 const lessonDiff = fs.readFileSync("scripts/translation/detect-changed-lesson-sources.mjs","utf8");
@@ -125,6 +127,9 @@ assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter m
 assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exporter.includes("SWIFT_TRANSLATION_DIFF_MODE"), "Dictionary exporter must require targeted stable IDs");
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
+assert.ok(exporter.includes('"description","details"') && exporter.includes("localizedText(sense.description)") && exporter.includes("localizedText(sense.details)"), "Dictionary exporter must include entry- and sense-level descriptions/details");
+assert.ok(dailySourceExporter.includes('"description","details"') && flashcardSourceExporter.includes('["description","details"]'), "Daily Learning and Flashcards exporters must include description/detail text fields");
+assert.ok(localWorker.includes('"description","details"') && localWorker.includes('FLASH_TEXT = {"definition","example","examples","description","details"}'), "Local worker must translate description/detail fields");
 assert.ok(exporter.includes("SWIFT_CHINESE_BASE_DICTIONARY") && exporter.includes("new Map"), "Chinese exporter must mirror runtime source composition and deduplication");
 assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("compareSourceRecords") && diffDetector.includes("worktree") && diffUtils.includes("revision bump"), "Dictionary diff detector must require revision bumps");
 assert.ok(diffUtils.includes("removed.push") && diffUtils.includes("old.sourceRevision!==row.sourceRevision"), "Source diff must detect deletions and revision-only changes");
