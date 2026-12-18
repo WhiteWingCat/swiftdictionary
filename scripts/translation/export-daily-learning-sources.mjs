@@ -73,7 +73,7 @@ for(const category of ["topics","applications","discovery"]){
   for(const key of ["word","part","phonetic"])if(typeof item[key]==="string")payload[key]=item[key];
   payload.text=textPayload;
   records.push({contentType:"daily_learning_item",sourceId:"daily-learning."+category+"."+item.id,
-   sourceRevision:String(item.sourceMetadata?.revision??item.revision??content.contentVersion??1),
+   sourceRevision:String(item.sourceMetadata?.revision??item.revision??1),
    sourceLanguage:language,schemaVersion:"daily-learning-v1",promptVersion:"u3.11-daily-learning-1",payload});
  }
 }
