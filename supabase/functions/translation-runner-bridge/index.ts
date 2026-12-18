@@ -157,6 +157,26 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
     return json({ ok: true, completed: data === true, expected_source_count: body.expected_source_count });
   }
 
+  if (body.action === "withdraw") {
+    if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true, withdrawn: 0 });
+    if (!Array.isArray(body.sources) || body.sources.length < 1 || body.sources.length > 20) {
+      return json({ ok: false, error: "Withdrawal batches must contain 1 to 20 source records." }, 400);
+    }
+    const allowedTypes = new Set(["dictionary_entry", "lesson", "daily_learning_item", "flashcard_item", "quiz_question", "educationtile_question"]);
+    for (const item of body.sources) {
+      if (!isRecord(item) || !allowedTypes.has(String(item.content_type)) ||
+        typeof item.source_id !== "string" || !item.source_id.trim() || item.source_id.length > 240 ||
+        typeof item.source_language !== "string" || !/^[a-z]{2,3}$/.test(item.source_language)) {
+        return json({ ok: false, error: "Invalid source withdrawal envelope." }, 400);
+      }
+    }
+    const { data, error } = await supabase.rpc("u311_withdraw_translation_sources", {
+      p_sources: body.sources,
+    });
+    if (error) return json({ ok: false, error: "Source withdrawal RPC rejected the batch." }, 502);
+    return json({ ok: true, withdrawn: Number(data) || 0, records: body.sources.length });
+  }
+
   if (body.action === "enqueue") {
     if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true, validated: 0, enqueued: 0 });
     if (!Array.isArray(body.jobs) || body.jobs.length < 1 || body.jobs.length > 20) {
