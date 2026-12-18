@@ -71,6 +71,9 @@ jobs:
       - uses: denoland/setup-deno@v2
       - run: node --check scripts/translation/enqueue-content.mjs
       - run: node --check scripts/translation/enqueue-via-oidc.mjs
+      - run: node --check scripts/translation/source-diff-utils.mjs
+      - run: node --check scripts/translation/withdraw-via-oidc.mjs
+      - run: node scripts/translation/test-source-withdrawals.mjs
       - run: node --check scripts/translation/scan-course-sources.mjs
       - run: node scripts/translation/scan-course-sources.mjs --target ko --source en --dry-run
       - run: node scripts/translation/test-enqueue-via-oidc.mjs
@@ -132,4 +135,5 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218130000_u311_game_runtime_catalogue_bridge.sql
       # Validate ordered-course onboarding and exact 100% completion before advancing.
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218140000_u311_translation_course_scheduler.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218150000_u311_translation_source_withdrawals.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql
