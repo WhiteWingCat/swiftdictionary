@@ -2,6 +2,7 @@ name: U3.11 Translation Infrastructure Validation
 on:
   pull_request:
     paths:
+      - '.github/workflows/u3-11-translation-infrastructure.yml'
       - 'supabase/migrations/*u311*'
       - 'supabase/functions/translation-worker/**'
       - 'scripts/translation/**'
