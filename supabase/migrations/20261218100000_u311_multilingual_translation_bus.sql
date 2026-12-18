@@ -68,6 +68,7 @@ begin
  if p_content_type !~ '^[a-z][a-z0-9_]{1,63}$' or nullif(btrim(p_source_id),'') is null
  or nullif(btrim(p_source_revision),'') is null or p_source_payload is null
  or jsonb_typeof(p_source_payload) not in ('object','array')
+ or octet_length(p_source_payload::text)>64000
  or not exists(select 1 from public.languages where code=p_source_language)
  then raise exception 'Invalid translation source envelope' using errcode='22023'; end if;
  v_hash:=encode(extensions.digest(convert_to(p_source_payload::text,'UTF8'),'sha256'),'hex');
