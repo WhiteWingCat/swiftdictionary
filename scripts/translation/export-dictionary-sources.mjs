@@ -18,12 +18,13 @@ const arg = name => { const i=args.indexOf(name); return i<0 ? null : args[i+1];
 const language = arg("--language");
 const output = arg("--out");
 const idsFile = arg("--ids-file");
+const allIds = args.includes("--all-ids") && process.env.SWIFT_TRANSLATION_DIFF_MODE === "1";
 const repoRoot = process.cwd();
-if (!["en","zh","ms"].includes(language || "") || !output || !idsFile) {
-  throw new Error("Usage: node scripts/translation/export-dictionary-sources.mjs --language <en|zh|ms> --ids-file <ids.txt> --out <sources.jsonl>");
+if (!["en","zh","ms"].includes(language || "") || !output || (!idsFile && !allIds) || (args.includes("--all-ids") && !allIds)) {
+  throw new Error("Usage: node scripts/translation/export-dictionary-sources.mjs --language <en|zh|ms> (--ids-file <ids.txt> | --all-ids in internal diff mode) --out <sources.jsonl>");
 }
-const wantedIds = new Set(fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
-if (!wantedIds.size) throw new Error("The ID filter is empty; full-catalogue export is intentionally disabled.");
+const wantedIds = allIds ? null : new Set(fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
+if (!allIds && !wantedIds.size) throw new Error("The ID filter is empty; full-catalogue export is intentionally disabled.");
 
 const loader = fs.readFileSync(path.join(repoRoot,"js/core/content-loader.js"),"utf8");
 const start = loader.indexOf("dictionary: Object.freeze({");
@@ -90,7 +91,7 @@ for(const entry of arrays){
  if(!entry||typeof entry!=="object"||!text(entry.word)) continue;
  const pos=String(entry.part||"entry").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
  const stableId=text(entry.id)||"legacy."+language+".dictionary."+legacySlug(entry.word,language)+"."+pos;
- if(!wantedIds.has(stableId)) continue;
+ if(!allIds&&!wantedIds.has(stableId)) continue;
  if(seen.has(stableId)) {
   const prior=JSON.stringify(seen.get(stableId));
   if(prior!==JSON.stringify(entry)) throw new Error("Conflicting duplicate Dictionary source ID: "+stableId);
@@ -105,7 +106,7 @@ for(const entry of arrays){
   schemaVersion:"dictionary-v1",promptVersion:"u3.11-dictionary-1",payload
  });
 }
-const missing=[...wantedIds].filter(id=>!seen.has(id));
+const missing=allIds?[]:[...wantedIds].filter(id=>!seen.has(id));
 if(missing.length) throw new Error("Requested source IDs were not found: "+missing.slice(0,20).join(", "));
 const lines=selected.map(x=>JSON.stringify(x));
 fs.writeFileSync(output,lines.length?lines.join("\n")+"\n":"",{encoding:"utf8",flag:"w"});
