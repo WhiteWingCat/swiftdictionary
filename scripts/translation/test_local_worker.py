@@ -89,6 +89,38 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("noun",prompt)
         self.assertIn("The activity of going from one place to another.",prompt)
 
+    def test_payload_batch_translates_fields_across_records_without_shifting(self):
+        class FakeTranslator:
+            def __init__(self):
+                self.calls=[]
+                self.headwords=[]
+            def translate(self,texts,source,target):
+                self.calls.append((list(texts),source,target))
+                return ["translated:"+text for text in texts]
+            def translate_headword(self,headword,part_of_speech,definition,source,target):
+                self.headwords.append((headword,part_of_speech,definition))
+                return "localized:"+headword
+        payloads=[
+            {"headword":"door","part_of_speech":"noun","definition":"A movable entrance."},
+            {"headword":"book","part_of_speech":"noun","definition":"A set of written pages."},
+            {"headword":"water","part_of_speech":"noun","definition":"A clear liquid."}
+        ]
+        translator=FakeTranslator()
+        results=worker.translate_payload_batch(payloads,"dictionary_entry","en","ja",translator)
+        self.assertEqual(len(translator.calls),1)
+        self.assertEqual(translator.calls[0][0],[
+            "A movable entrance.","A set of written pages.","A clear liquid."
+        ])
+        self.assertEqual([row[0]["headword"] for row in results],[
+            "localized:door","localized:book","localized:water"
+        ])
+        self.assertEqual([row[0]["definition"] for row in results],[
+            "translated:A movable entrance.",
+            "translated:A set of written pages.",
+            "translated:A clear liquid."
+        ])
+        self.assertEqual(len(translator.headwords),3)
+
     def test_dictionary_payload_uses_contextual_headword_translation(self):
         class FakeTranslator:
             def __init__(self): self.context=None
