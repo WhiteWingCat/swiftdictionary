@@ -85,7 +85,7 @@ export async function semanticReview(
  const body=await response.json(),content=body?.choices?.[0]?.message?.content;
  if(typeof content!=="string")throw new Error("Semantic QA returned no content");
  let verdict:unknown;try{verdict=JSON.parse(content);}catch{throw new Error("Semantic QA returned invalid JSON");}
- if(!isObject(verdict)||verdict.approved!==true||!Array.isArray(verdict.issues)||verdict.issues.length!==0){
+ if(!isObject(verdict)||Object.keys(verdict).sort().join("|")!=="approved|issues"||verdict.approved!==true||!Array.isArray(verdict.issues)||verdict.issues.length!==0){
   const issues=isObject(verdict)&&Array.isArray(verdict.issues)?verdict.issues.filter(x=>typeof x==="string").slice(0,5):[];
   throw new Error("Semantic QA rejected translation"+(issues.length?": "+issues.join("; "):" without a valid approval verdict"));
  }
