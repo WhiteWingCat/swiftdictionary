@@ -63,6 +63,9 @@
 - No U3.10 migration was applied to Production or Staging; remote source data was not promoted or changed. Cloudflare Pages automatically created a non-production branch preview at `https://u3-10-japanese-preparation-p.swiftdictionary.pages.dev` through the configured branch integration. This is not a manually reviewed Staging release. No merge to `main` or Production deployment occurred. PR #58 remains draft.
 - Detailed source comparison, CI evidence, and remaining gates: [U3.10 target-only translation and release audit](conversation-archive/2026-12-16-u3-10-target-only-translation-and-release-audit.md).
 
+
+**Malay Japanese Dictionary completion checkpoint (2026-12-18):** The application feature branch now contains source-linked Japanese translations for all **3,848/3,848 Malaysian Standard Malay Dictionary entries** and **3,870/3,870 senses** as authored content. Tranches 51–54 add the final 159 entries. Tranche 50 was also registered in the content loader and both runtime audit scripts after a source-asset omission was discovered. README and in-app release notes now report complete English, Chinese and Malay Japanese Dictionary coverage. A dedicated regression checks the 159 new records against the exact Malay source and asserts full entry/sense coverage. Exact-head U3.10 language foundation and PWA contract checks are queued; do not treat the 100% count as CI-verified until they pass. PR #58 remains draft. No merge, Production deployment, Supabase migration, or Production/Staging data change occurred.
+
 ### U3.6 English Expansion
 
 - The owner confirmed U3.6 English Expansion live on the main website.
