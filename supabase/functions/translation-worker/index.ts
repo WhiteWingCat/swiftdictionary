@@ -11,6 +11,7 @@ function structuralErrors(source:unknown,translated:unknown,sourceLanguage:strin
  const lessonImmutable=new Set(["word","headword","term","targetWord","phrase","pinyin","reading","furigana","pronunciation","phonetic","audio","image","url","answer","answer_index","answerIndex","order","level"]);
  const immutableKey=(key:string)=>key==="id"||key==="code"||key==="question_type"||key==="difficulty"
   ||key==="correct_option_id"||key==="expected_boolean"||key==="accepted_answers"
+  ||(contentType==="daily_learning_item"&&["topicId","part","category",...lessonImmutable].includes(key))
   ||key.endsWith("_id")||key.endsWith("_code")||key.endsWith("_revision")
   ||(contentType==="lesson"&&lessonImmutable.has(key));
  const placeholders=(value:string)=>value.match(/\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>/g)||[];
