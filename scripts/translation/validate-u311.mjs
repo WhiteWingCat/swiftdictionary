@@ -7,6 +7,11 @@ const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts",
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
 const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
 const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-exporter.mjs","utf8");
+const lessonExporter = fs.readFileSync("scripts/translation/export-lesson-sources.mjs","utf8");
+const lessonDiff = fs.readFileSync("scripts/translation/detect-changed-lesson-sources.mjs","utf8");
+const lessonTest = fs.readFileSync("scripts/translation/test-lesson-exporter.mjs","utf8");
+const contentLoader = fs.readFileSync("js/core/content-loader.js","utf8");
+const lessonsRuntime = fs.readFileSync("lessons.js","utf8");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
@@ -58,6 +63,11 @@ assert.ok(exporter.includes("SWIFT_CHINESE_BASE_DICTIONARY") && exporter.include
 assert.ok(diffDetector.includes("SWIFT_TRANSLATION_DIFF_MODE") && diffDetector.includes("revision bump"), "Git diff detector must keep full export guarded and require revision bumps");
 assert.ok(diffDetector.includes("worktree") && diffDetector.includes("changedEntries"), "Git diff detector must compare actual source snapshots");
 assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "exporter tests must cover legacy and stable IDs");
+assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow the runtime source asset registry");
+assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must reject changed content without revision bumps");
+assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson exporter tests must cover all current source languages");
+assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
+assert.ok(lessonsRuntime.includes("SWIFT_LESSON_TRANSLATIONS_BY_PAIR"), "Lesson renderer must read the dynamic translation map");
 assert.ok(client.includes("u311_get_published_translations") && client.includes("MAX_IDS=200"), "runtime client must use bounded public reader");
 assert.ok(client.includes("automated_qa_status!==\"passed\"") && client.includes("TTL_MS"), "runtime client must require passed QA and cache responses");
 assert.ok(clientTest.includes("201") && clientTest.includes("scope validation"), "catalogue client tests must cover paging and response scope");
