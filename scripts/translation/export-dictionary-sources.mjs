@@ -80,7 +80,9 @@ function makePayload(entry){
    id:text(sense.id)||String(index+1),
    part:text(sense.part)||text(entry.part)||"",
    definition:canonicalDefinition(entry,sense),
-   examples:sourceExamples(sense.examples)
+   examples:sourceExamples(sense.examples),
+   ...(localizedText(sense.description)?{description:localizedText(sense.description)}:{}),
+   ...(localizedText(sense.details)?{details:localizedText(sense.details)}:{})
   }))
  };
  for(const key of ["tip","breakdown","description","details"]){
