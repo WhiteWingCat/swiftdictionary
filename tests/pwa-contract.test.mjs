@@ -203,13 +203,13 @@ test('README and in-app release notes describe the same U3.10 Japanese translati
   assert.ok(readme.startsWith('# SwiftDictionary — Update 3.10.0 Release Candidate'), 'README must lead with the current release candidate');
   assert.match(notes.intro, /Japanese as an optional translation target/i);
   assert.match(notes.intro, /English and Simplified Chinese Dictionary translation coverage is complete/i);
-  assert.match(notes.intro, /Malaysian Standard Malay remains partial/i);
+  assert.match(notes.intro, /all three Dictionary courses have complete Japanese translation coverage/i);
   assert.match(readme, /2,414 fully translated entries \/ 2,414/);
   assert.match(readme, /1710 fully translated entries \/ 1,710/);
-  assert.match(readme, /2,889 fully translated entries \/ 3,848/);
+  assert.match(readme, /3,848 fully translated entries \/ 3,848/);
   assert.match(readme, /3,029\/3,029 senses/);
   assert.match(readme, /1849\/1,849 senses/);
-  assert.match(readme, /1,962\/3,870 senses/);
+  assert.match(readme, /3,870\/3,870 senses/);
   const dictionaryCoverage = notes.sections.fixed.find(item => item.includes("fully translated"));
   assert.ok(dictionaryCoverage, "in-app release notes must disclose entry- and sense-level Dictionary coverage");
   assert.ok(dictionaryCoverage.includes("1,710/1,710") || dictionaryCoverage.includes("1,710 fully translated"), "in-app notes must disclose complete Chinese entry coverage");
