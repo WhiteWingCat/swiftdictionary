@@ -84,6 +84,12 @@ for (const value of [
 ]) assert.ok(courseScheduler.includes(value), "Course-first scheduler missing " + value);
 assert.ok(courseScheduler.includes("service_role") && courseScheduler.includes("translation_course_sources"), "Course-first controls must remain service-role-only");
 assert.ok(courseScheduler.includes("active_source_language=j.source_language"), "Queue claims must stay within the active course");
+
+assert.ok(courseScheduler.includes("u311_enqueue_course_database_sources") && courseScheduler.includes("quiz_question") && courseScheduler.includes("educationtile_question"), "Initial course inventory must include approved database-backed Quiz and EducationTile content");
+assert.ok(courseScheduler.includes("bump_quiz_translation_revision") && courseScheduler.includes("bump_educationtile_translation_revision"), "Database source edits must automatically advance source revisions");
+assert.ok(courseScheduler.includes("delete from private.translation_course_sources") && courseScheduler.includes("status='superseded'"), "Withdrawn or replaced database sources must leave the active source registry");
+assert.ok(courseScheduler.includes("join private.translation_course_sources s") && courseScheduler.includes("source_hash=c.source_hash"), "Public catalogue reads must hide translations for obsolete source hashes");
+
 assert.ok(oidcEnqueue.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && oidcEnqueue.includes("action:\"enqueue\""), "Automatic source enqueue must use short-lived GitHub OIDC identity");
 assert.ok(oidcEnqueue.includes("MAX_BATCH=20") && oidcEnqueue.includes("MAX_RECORD_BYTES=64000"), "OIDC enqueue client must bound batch and payload sizes");
 assert.ok(oidcEnqueue.includes("configureRollout") && oidcEnqueue.includes("completeCourseScan"), "OIDC client must expose guarded course rollout and scan completion actions");
