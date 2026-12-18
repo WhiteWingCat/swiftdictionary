@@ -45,7 +45,7 @@ class TranslationWorkerContracts(unittest.TestCase):
                 payload=prompt.split("INPUT ITEMS:",1)[1].strip()
                 values=json.loads(payload)
                 return {"choices":[{"message":{"content":json.dumps(
-                    ["translated:"+value for value in values],ensure_ascii=False)}}]}
+                    [{"index":item["index"],"translation":"translated:"+item["text"]} for item in values],ensure_ascii=False)}}]}
         import json
         translator=object.__new__(worker.Translator)
         translator.model=FakeModel()
@@ -57,6 +57,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         second=json.loads(translator.model.calls[1]["messages"][0]["content"].split("INPUT ITEMS:",1)[1].strip())
         self.assertEqual(len(first),worker.BATCH)
         self.assertEqual(len(second),2)
+        self.assertEqual([item["index"] for item in first],list(range(worker.BATCH)))
 
     def test_hymt3_malformed_batch_falls_back_to_individual_fields(self):
         class FakeModel:
