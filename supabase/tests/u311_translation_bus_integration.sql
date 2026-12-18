@@ -366,10 +366,17 @@ begin
   question_type,difficulty,topic_id,source_lesson_id,learning_language_code
  ) values('ci-quiz-hard-delete',1,'approved','Delete this question?','Deletion test.',
   '[]'::jsonb,'multiple_choice','easy','ci-topic',null,'en');
+ insert into private.quiz_question_translation_overlays(
+  question_id,question_revision,target_language_code,translation_revision,
+  prompt_text,explanation_text,option_translations,status,automated_qa_status,
+  translation_method,automated_qa_version
+ ) values('ci-quiz-hard-delete',1,'ja',1,'Bus prompt','Bus explanation',null,
+  'approved','passed','ai_generated','u3.11-local-test');
  delete from private.quiz_question_bank where question_id='ci-quiz-hard-delete';
  if exists(select 1 from private.translation_course_sources where source_id='ci-quiz-hard-delete')
   or exists(select 1 from private.translation_jobs where source_id='ci-quiz-hard-delete' and status<>'superseded')
-  or exists(select 1 from private.translation_catalogue where source_id='ci-quiz-hard-delete') then
+  or exists(select 1 from private.translation_catalogue where source_id='ci-quiz-hard-delete')
+  or exists(select 1 from private.quiz_question_translation_overlays where question_id='ci-quiz-hard-delete') then
   raise exception 'Hard-deleted Quiz source left translation records behind';
  end if;
 
@@ -378,10 +385,17 @@ begin
   explanation_learning,options,question_type,difficulty,topic_id,learning_language_code
  ) values('ci-tile-hard-delete',1,'approved','approved','Delete this tile?','Deletion test.',
   'A test.','[]'::jsonb,'word','easy','ci-topic','en');
+ insert into private.educationtile_question_translation_overlays(
+  question_id,question_revision,target_language_code,translation_revision,
+  prompt_text,hint_text,explanation_text,option_translations,status,
+  automated_qa_status,translation_method,automated_qa_version
+ ) values('ci-tile-hard-delete',1,'ja',1,'Bus prompt','Bus hint','Bus explanation',null,
+  'approved','passed','ai_generated','u3.11-local-test');
  delete from private.educationtile_question_bank where question_id='ci-tile-hard-delete';
  if exists(select 1 from private.translation_course_sources where source_id='ci-tile-hard-delete')
   or exists(select 1 from private.translation_jobs where source_id='ci-tile-hard-delete' and status<>'superseded')
-  or exists(select 1 from private.translation_catalogue where source_id='ci-tile-hard-delete') then
+  or exists(select 1 from private.translation_catalogue where source_id='ci-tile-hard-delete')
+  or exists(select 1 from private.educationtile_question_translation_overlays where question_id='ci-tile-hard-delete') then
   raise exception 'Hard-deleted EducationTile source left translation records behind';
  end if;
 end;
