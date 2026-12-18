@@ -878,6 +878,7 @@ def main():
     if not args.smoke_test and not args.run_queue:
         parser.error("Choose --smoke-test or --run-queue.")
     if args.smoke_test:
+        print(json.dumps({"event":"generated_translation_quality_smoke_started","directions":12,"gates":["structural","LaBSE","semantic","target_language_fluency"]}),flush=True)
         translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
         door_entries={
             "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
