@@ -6,8 +6,13 @@ const headers = { "Content-Type":"application/json", "Access-Control-Allow-Origi
 const reply = (status:number, body:unknown) => new Response(JSON.stringify(body), {status,headers});
 const isObject = (x:unknown):x is Record<string,unknown> => !!x && typeof x==="object" && !Array.isArray(x);
 
-function structuralErrors(source:unknown, translated:unknown, sourceLanguage:string, targetLanguage:string):string[] {
+function structuralErrors(source:unknown, translated:unknown, sourceLanguage:string, targetLanguage:string, contentType:string):string[] {
  const errors:string[]=[];
+ const lessonImmutable=new Set(["word","headword","term","targetWord","phrase","pinyin","reading","furigana","pronunciation","phonetic","audio","image","url","answer","answer_index","answerIndex","order","level"]);
+ const immutableKey=(key:string)=>key==="id"||key==="code"||key==="question_type"||key==="difficulty"
+  ||key==="correct_option_id"||key==="expected_boolean"||key==="accepted_answers"
+  ||key.endsWith("_id")||key.endsWith("_code")||key.endsWith("_revision")
+  ||(contentType==="lesson"&&lessonImmutable.has(key));
  const walk=(a:unknown,b:unknown,path:string):void=>{
   if(typeof a==="string"){
    if(typeof b!=="string" || !b.trim()){errors.push(path+" must be a non-empty string");return;}
@@ -39,10 +44,8 @@ function structuralErrors(source:unknown, translated:unknown, sourceLanguage:str
  const naturalStrings:string[]=[];
  const collect=(value:unknown,key="")=>{
   if(typeof value==="string"){
-   const immutable=key==="id"||key==="code"||key==="question_type"||key==="difficulty"
-    ||key==="correct_option_id"||key==="expected_boolean"||key==="accepted_answers"
-    ||key.endsWith("_id")||key.endsWith("_code")||key.endsWith("_revision");
-   if(!immutable) naturalStrings.push(value);
+   const immutable=immutableKey(key);
+   if(!immutableKey(key)) naturalStrings.push(value);
   } else if(Array.isArray(value)) value.forEach(item=>collect(item,key));
   else if(isObject(value)) Object.entries(value).forEach(([k,v])=>collect(v,k));
  };
@@ -72,7 +75,7 @@ async function translate(job:Job,key:string,base:string,model:string) {
  const body=await response.json(),content=body?.choices?.[0]?.message?.content;
  if(typeof content!=="string") throw new Error("Provider returned no content");
  let parsed:unknown;try{parsed=JSON.parse(content);}catch{throw new Error("Provider returned invalid JSON");}
- const errors=structuralErrors(job.source_payload,parsed,job.source_language,job.target_language);
+ const errors=structuralErrors(job.source_payload,parsed,job.source_language,job.target_language,job.content_type);
  if(errors.length) throw new Error("Structural QA: "+errors.slice(0,6).join("; "));
  return parsed;
 }
