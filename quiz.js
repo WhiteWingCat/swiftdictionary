@@ -130,6 +130,19 @@
       if(translationLanguage===savedTranslation)return translationLanguage;
       return savedTranslation;
     }
+    const quizU311TranslationRequests=new WeakMap();
+    function quizApplyPublishedTranslations(snapshot){
+      if(!snapshot||!Array.isArray(snapshot.questions)||!window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyQuizQuestions)return;
+      const source=snapshot.learning_language_code||"en";
+      const target=quizEffectiveTranslationCode(snapshot);
+      if(!target||target===source)return;
+      if(quizU311TranslationRequests.has(snapshot))return quizU311TranslationRequests.get(snapshot);
+      const pending=window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyQuizQuestions(snapshot.questions,source,target).then(result=>{
+        if(result?.applied&&quizPageState.session===snapshot&&!quizEl("quizSession").hidden)quizRenderSession();
+      }).catch(error=>console.warn("[SwiftDictionary] Published Quiz translations could not be refreshed; existing question snapshots remain available.",error));
+      quizU311TranslationRequests.set(snapshot,pending);
+      return pending;
+    }
     function quizUpdateTranslationNotice(snapshot){
       const notice=quizEl("quizTranslationNotice");
       if(!notice)return;
@@ -316,6 +329,7 @@
     function quizCurrentQuestion(){const s=quizPageState.session;return s&&Array.isArray(s.questions)?s.questions[(s.current_position||1)-1]:null;}
     function quizRenderSession(transitionDirection=null){
       const s=quizPageState.session;if(!s||!s.questions){quizStatus("The saved Quiz session could not be displayed.",true);return;}
+      void quizApplyPublishedTranslations(s);
       quizPageState.sessionView=true;document.body.classList.add("quiz-focused","quiz-test-active");
       const sessionWasHidden=quizEl("quizSession").hidden;
       quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=false;quizEl("quizResults").hidden=true;quizEl("quizSignedOut").hidden=true;
@@ -336,7 +350,7 @@
       const typedQuestion=window.SwiftQuizTyping?.isTypedQuestion(q)===true;
       const topicLabel=q.topic_id?formatTopicName(q.topic_id):quizT("Mixed-topic question","多主题题目");
       const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,s.learning_language_code):null;
-      const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
+      const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||q.prompt_translation||""):q.prompt_translation;
       const showPromptSupport=showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion);
       const options=(q.options||[]).map((option,index)=>{
         const primaryText=chineseTranslationQuestion?option.translation_text:option.learning_text;
