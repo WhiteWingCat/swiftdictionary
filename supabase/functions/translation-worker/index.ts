@@ -6,55 +6,55 @@ const headers = { "Content-Type":"application/json", "Access-Control-Allow-Origi
 const reply = (status:number, body:unknown) => new Response(JSON.stringify(body), {status,headers});
 const isObject = (x:unknown):x is Record<string,unknown> => !!x && typeof x==="object" && !Array.isArray(x);
 
-function structuralErrors(source:unknown, translated:unknown, sourceLanguage:string, targetLanguage:string, contentType:string):string[] {
+function structuralErrors(source:unknown,translated:unknown,sourceLanguage:string,targetLanguage:string,contentType:string):string[] {
  const errors:string[]=[];
  const lessonImmutable=new Set(["word","headword","term","targetWord","phrase","pinyin","reading","furigana","pronunciation","phonetic","audio","image","url","answer","answer_index","answerIndex","order","level"]);
  const immutableKey=(key:string)=>key==="id"||key==="code"||key==="question_type"||key==="difficulty"
   ||key==="correct_option_id"||key==="expected_boolean"||key==="accepted_answers"
   ||key.endsWith("_id")||key.endsWith("_code")||key.endsWith("_revision")
   ||(contentType==="lesson"&&lessonImmutable.has(key));
- const walk=(a:unknown,b:unknown,path:string):void=>{
-  if(typeof a==="string"){
-   if(typeof b!=="string" || !b.trim()){errors.push(path+" must be a non-empty string");return;}
-   const placeholders=(value:string)=>value.match(/\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>/g)||[];
-   const numbers=(value:string)=>value.match(/\d+(?:[.,]\d+)?/g)||[];
-   if(JSON.stringify([...placeholders(a)].sort())!==JSON.stringify([...placeholders(b)].sort())) errors.push(path+" must preserve placeholders and markup tokens");
-   if(JSON.stringify([...numbers(a)].sort())!==JSON.stringify([...numbers(b)].sort())) errors.push(path+" must preserve numeric values");
-   const substantialSource=[...a].length>=4;
-   const sourceHasLatin=/[A-Za-z]/.test(a);
-   const sourceHasHan=/\p{Script=Han}/u.test(a);
-   if(substantialSource&&(targetLanguage==="ja"||targetLanguage==="zh")&&sourceHasLatin&&!(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(b))) errors.push(path+" appears untranslated for the requested CJK target");
-   if(substantialSource&&(targetLanguage==="en"||targetLanguage==="ms")&&sourceHasHan&&!/[A-Za-z]/.test(b)) errors.push(path+" appears untranslated for the requested Latin-script target");
-   if(substantialSource&&targetLanguage==="ja"&&sourceLanguage==="zh"&&sourceHasHan&&!/[\\p{Script=Hiragana}\\p{Script=Katakana}]/u.test(b)) errors.push(path+" appears untranslated from Chinese into Japanese");
+ const placeholders=(value:string)=>value.match(/\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>/g)||[];
+ const numbers=(value:string)=>value.match(/\d+(?:[.,]\d+)?/g)||[];
+ const walk=(a:unknown,b:unknown,path:string,key=""):void=>{
+  if(immutableKey(key)){
+   if(JSON.stringify(a)!==JSON.stringify(b))errors.push(path+" is immutable metadata");
    return;
   }
-  if(Array.isArray(a)){if(!Array.isArray(b)||a.length!==b.length){errors.push(path+" must preserve array length");return;}a.forEach((v,i)=>walk(v,b[i],path+"["+i+"]"));return;}
-  if(isObject(a)){if(!isObject(b)){errors.push(path+" must remain an object");return;}
-   const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();
-   if(ak.join("|")!==bk.join("|")) errors.push(path+" must preserve exact keys");
-   ak.forEach(k=>{
-    const immutable=immutableKey(k);
-      || k==="correct_option_id" || k==="expected_boolean" || k==="accepted_answers"
-      || k.endsWith("_id") || k.endsWith("_code") || k.endsWith("_revision");
-    if(immutable && JSON.stringify(a[k])!==JSON.stringify(b[k])) errors.push(path+"."+k+" is immutable metadata");
-    else walk(a[k],b[k],path+"."+k);
-   });return;}
+  if(typeof a==="string"){
+   if(typeof b!=="string"||!b.trim()){errors.push(path+" must be a non-empty string");return;}
+   if(JSON.stringify([...placeholders(a)].sort())!==JSON.stringify([...placeholders(b)].sort()))errors.push(path+" must preserve placeholders and markup tokens");
+   if(JSON.stringify([...numbers(a)].sort())!==JSON.stringify([...numbers(b)].sort()))errors.push(path+" must preserve numeric values");
+   const substantial=[...a].length>=4,sourceLatin=/[A-Za-z]/.test(a),sourceHan=/\p{Script=Han}/u.test(a);
+   if(substantial&&(targetLanguage==="ja"||targetLanguage==="zh")&&sourceLatin&&!(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(b)))errors.push(path+" appears untranslated for the requested CJK target");
+   if(substantial&&(targetLanguage==="en"||targetLanguage==="ms")&&sourceHan&&!/[A-Za-z]/.test(b))errors.push(path+" appears untranslated for the requested Latin-script target");
+   if(substantial&&targetLanguage==="ja"&&sourceLanguage==="zh"&&sourceHan&&!/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(b))errors.push(path+" appears untranslated from Chinese into Japanese");
+   return;
+  }
   if(typeof a==="number"||typeof a==="boolean"||a===null){if(a!==b)errors.push(path+" must preserve its non-text value");return;}
-  if(a!==null && typeof a!=="undefined" && typeof b!==typeof a) errors.push(path+" must preserve value type");
+  if(Array.isArray(a)){
+   if(!Array.isArray(b)||a.length!==b.length){errors.push(path+" must preserve array length");return;}
+   a.forEach((value,index)=>walk(value,b[index],path+"["+index+"]",key));return;
+  }
+  if(isObject(a)){
+   if(!isObject(b)){errors.push(path+" must remain an object");return;}
+   const sourceKeys=Object.keys(a).sort(),translatedKeys=Object.keys(b).sort();
+   if(sourceKeys.join("|")!==translatedKeys.join("|"))errors.push(path+" must preserve exact keys");
+   sourceKeys.forEach(childKey=>walk(a[childKey],b[childKey],path+"."+childKey,childKey));return;
+  }
+  if(typeof a!==typeof b)errors.push(path+" must preserve value type");
  };
  walk(source,translated,"payload");
  const naturalStrings:string[]=[];
  const collect=(value:unknown,key="")=>{
-  if(typeof value==="string"){
-   if(!immutableKey(key)) naturalStrings.push(value);
-  } else if(Array.isArray(value)) value.forEach(item=>collect(item,key));
-  else if(isObject(value)) Object.entries(value).forEach(([k,v])=>collect(v,k));
+  if(typeof value==="string"){if(!immutableKey(key))naturalStrings.push(value);}
+  else if(Array.isArray(value))value.forEach(item=>collect(item,key));
+  else if(isObject(value))Object.entries(value).forEach(([childKey,childValue])=>collect(childValue,childKey));
  };
  collect(translated);
  const sample=naturalStrings.join(" ");
- const scriptPattern=targetLanguage==="ja" ? /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
-  : targetLanguage==="zh" ? /[\p{Script=Han}]/u : /[A-Za-z]/;
- if(!scriptPattern.test(sample)) errors.push("Translated natural-language fields do not contain expected target-language script.");
+ const targetScript=targetLanguage==="ja"?/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
+  :targetLanguage==="zh"?/[\p{Script=Han}]/u:/[A-Za-z]/;
+ if(!targetScript.test(sample))errors.push("Translated natural-language fields do not contain expected target-language script.");
  return errors;
 }
 
