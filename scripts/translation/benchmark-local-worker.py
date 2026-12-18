@@ -31,13 +31,15 @@ def main():
  parser=argparse.ArgumentParser()
  parser.add_argument("--output",default="u311-translation-benchmark.json")
  parser.add_argument("--repeats",type=int,default=1)
+ parser.add_argument("--target-language",default="all",choices=("all","zh","ms","ja"))
  args=parser.parse_args()
  if not 1<=args.repeats<=3: parser.error("--repeats must be 1..3")
  translator=worker.Translator()
  similarity=worker.SimilarityGate()
  reviewer=worker.LocalSemanticReviewer()
  results=[]
- for target in ("zh","ms","ja"):
+ targets=("zh","ms","ja") if args.target_language=="all" else (args.target_language,)
+ for target in targets:
   for size in (1,10):
    trial_rows=[]
    for repeat in range(args.repeats):
@@ -88,24 +90,41 @@ def main():
       "repeat":repeat+1,"records":size,"queue_wait_ms_simulated":round(queue_wait,3),
       "translation_generation_ms":round(translation_ms,3),
       "structural_qa_ms":round(structural_ms,3),"similarity_screen_ms":round(similarity_ms,3),
-      "semantic_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
+      "dual_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
       "total_local_processing_ms":round((completed-claimed)*1000,3),
       "qa_passed":len(published),"failed":len(statuses)-len(published),
       "similarity_scores":[round(x,4) for x in similarities],"statuses":statuses,
       "publication_mode":"in-memory simulation; no database write"
     })
-   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","structural_qa_ms","similarity_screen_ms","semantic_review_ms","publication_ms_simulated","total_local_processing_ms"]
+   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","structural_qa_ms","similarity_screen_ms","dual_review_ms","publication_ms_simulated","total_local_processing_ms"]
    summary={k:round(statistics.median(row[k] for row in trial_rows),3) for k in metric_keys}
    summary.update({"target_language":target,"batch_size":size,"repeats":args.repeats,"trials":trial_rows})
    summary["records_per_second"]=round(size/(summary["total_local_processing_ms"]/1000),4) if summary["total_local_processing_ms"]>0 else 0.0
    results.append(summary)
+   # Persist a durable checkpoint after every language/batch-size comparison.
+   checkpoint={
+    "benchmark":"SwiftDictionary U3.11 local translation pipeline",
+    "execution":"CPU-only GitHub Actions runner or local CPU; no hosted inference API; no Supabase connection",
+    "complete":False,
+    "completed_comparisons":len(results),
+    "expected_comparisons":2 if args.target_language!="all" else 6,
+    "results":results
+   }
+   out=Path(args.output)
+   out.write_text(json.dumps(checkpoint,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+   print(json.dumps({"event":"comparison_complete","target_language":target,"batch_size":size,
+     "qa_passed":summary["trials"][0]["qa_passed"],"failed":summary["trials"][0]["failed"],
+     "records_per_second":summary["records_per_second"],"checkpoint":str(out)},ensure_ascii=False),flush=True)
  report={
   "benchmark":"SwiftDictionary U3.11 local translation pipeline",
+  "complete":True,
+  "completed_comparisons":len(results),
+  "expected_comparisons":2 if args.target_language!="all" else 6,
   "execution":"CPU-only GitHub Actions runner or local CPU; no hosted inference API; no Supabase connection",
   "models":{"translator":worker.TRANSLATOR+"@"+worker.TRANSLATOR_REV+":"+worker.TRANSLATOR_FILE+":sha256="+worker.TRANSLATOR_SHA256,
             "similarity":worker.EMBEDDER+"@"+worker.EMBEDDER_REV,
-            "semantic_reviewer":worker.REVIEWER+"@"+worker.REVIEWER_REV},
-  "methodology":"Warm models once, then run English dictionary samples for target zh/ms/ja at sizes 1 and 10. Timings separate translation, deterministic QA, similarity screening, semantic review, and explicitly simulated in-memory queue/publication overhead.",
+            "semantic_reviewer":worker.REVIEWER+"@"+worker.REVIEWER_REV,"fluency_review":"separate target-language fluency review in LocalSemanticReviewer"},
+  "methodology":"Warm models once, then run English dictionary samples for target zh/ms/ja at sizes 1 and 10. Timings separate translation, deterministic QA, similarity screening, combined semantic and target-language fluency review, and explicitly simulated in-memory queue/publication overhead.",
   "limitations":["Queue waiting and publication timings are in-memory simulations, not real Supabase measurements.",
                  "A 10-record sample is a controlled performance comparison, not a representative linguistic quality certification.",
                  "CPU timing depends on GitHub-hosted runner contention and model cache state."],
