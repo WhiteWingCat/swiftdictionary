@@ -128,6 +128,8 @@ Deno.test("OIDC bridge rejects incorrect issuer and audience", async () => {
 Deno.test("OIDC bridge rejects wrong actor, ref, workflow and event", async () => {
   const invalidClaims = [
     { actor: "someone-else" },
+    { repository_id: "999999" },
+    { repository_owner_id: "999999" },
     { ref: "refs/heads/release" },
     { workflow_ref: "WhiteWingCat/swiftdictionary/.github/workflows/other.yml@refs/heads/u3.11-multilingual-translation-bus" },
     { event_name: "schedule" },
