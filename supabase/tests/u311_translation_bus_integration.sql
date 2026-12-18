@@ -71,6 +71,9 @@ begin
  if not exists(select 1 from private.translation_jobs where content_type='educationtile_question' and source_id='ci-educationtile-question' and target_language='ja') then
   raise exception 'Approved EducationTile insert did not enqueue a translation';
  end if;
+ if exists(select 1 from private.translation_jobs where source_id in ('ci-quiz-question','ci-educationtile-question') and source_payload ? 'options') then
+  raise exception 'Learning-content translation payload must not translate or mutate answer options';
+ end if;
 
  select count(*) into v_count from private.claim_translation_jobs('ci-worker',1,0);
  if v_count<>0 then raise exception 'Zero daily budget must block job claims'; end if;
