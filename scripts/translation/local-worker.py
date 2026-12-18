@@ -256,7 +256,7 @@ class GitHubOidcBridge:
             raise RuntimeError("Translation bridge rejected the request: "+str(data)[:400])
         return data
 
-def run_queue(limit,bridge):
+def run_queue(limit,bridge,model_factory=None):
     worker_id=str(uuid.uuid4())
     claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":limit})
     jobs=claim.get("jobs") or []
@@ -265,7 +265,7 @@ def run_queue(limit,bridge):
         print(json.dumps({"summary":totals,"disabled":bool(claim.get("disabled"))}))
         return totals
     try:
-        translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
+        translator,gate,reviewer=(model_factory() if model_factory else (Translator(),SimilarityGate(),LocalSemanticReviewer()))
     except Exception as error:
         for job in jobs:
             try:
