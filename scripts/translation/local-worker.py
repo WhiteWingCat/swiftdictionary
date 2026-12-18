@@ -310,7 +310,7 @@ class Translator:
                 "Keep the original item order. Do not merge, omit, split, summarize, or add content. "
                 "Return ONLY a valid JSON array of strings with exactly "+str(len(chunk))+" elements; "
                 "each array element must contain the translation for the corresponding input item. "
-                "Do not include markdown fences or commentary.\\nINPUT ITEMS:\\n"+
+                "Do not include markdown fences or commentary.\nINPUT ITEMS:\n"+
                 json.dumps(chunk,ensure_ascii=False)
             )
             try:
@@ -323,7 +323,7 @@ class Translator:
                         "Translate the following text into "+target_name+". "
                         "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "
                         "Preserve the full meaning; do not copy source-language word order or leave source text untranslated. "
-                        "Output only the translated result without any additional explanation:\\n\\n"+text
+                        "Output only the translated result without any additional explanation:\n\n"+text
                     )
                     translated.append(self._generate(single_prompt,1024))
             output.extend(translated)
