@@ -5,6 +5,7 @@ on:
       - u3.11-multilingual-translation-bus
     paths:
       - 'data/**'
+      - 'js/languages/**'
       - 'js/core/content-loader.js'
       - 'lessons.js'
       - 'daily-learning.js'
