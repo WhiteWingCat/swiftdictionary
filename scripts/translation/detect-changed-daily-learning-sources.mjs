@@ -4,9 +4,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {spawnSync,execFileSync} from "node:child_process";
+import {compareSourceRecords,jsonl} from "./source-diff-utils.mjs";
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
-const language=arg("--language"),baseRef=arg("--base"),headRef=arg("--head")||"HEAD",output=arg("--out");
-if(!["en","zh","ms"].includes(language||"")||!baseRef||!output)throw new Error("Usage: node scripts/translation/detect-changed-daily-learning-sources.mjs --language <en|zh|ms> --base <git-ref> [--head <git-ref>] --out <changed.jsonl>");
+const language=arg("--language"),baseRef=arg("--base"),headRef=arg("--head")||"HEAD",output=arg("--out"),removedOutput=arg("--removed-out");
+if(!["en","zh","ms"].includes(language||"")||!baseRef||!output||!removedOutput)throw new Error("Usage: node scripts/translation/detect-changed-daily-learning-sources.mjs --language <en|zh|ms> --base <git-ref> [--head <git-ref>] --out <changed.jsonl>");
 const root=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-daily-diff-"));
 const baseDir=path.join(temp,"base"),headDir=path.join(temp,"head"),exporter=path.join(root,"scripts/translation/export-daily-learning-sources.mjs");
 function git(args){return execFileSync("git",args,{cwd:root,encoding:"utf8",stdio:["ignore","pipe","pipe"]});}
@@ -18,16 +19,10 @@ function exportAt(worktree,destination){
 try{
  git(["worktree","add","--detach",baseDir,baseRef]);git(["worktree","add","--detach",headDir,headRef]);
  const base=exportAt(baseDir,path.join(temp,"base.jsonl")),head=exportAt(headDir,path.join(temp,"head.jsonl"));
- const prior=new Map(base.map(row=>[row.sourceId,row])),changed=[];
- for(const row of head){
-  const old=prior.get(row.sourceId);
-  if(!old){changed.push(row);continue;}
-  const same=JSON.stringify(old.payload)===JSON.stringify(row.payload);
-  if(!same&&old.sourceRevision===row.sourceRevision)throw new Error("Daily Learning source changed without a revision bump: "+row.sourceId+". Increment sourceMetadata.revision, revision, or the catalogue contentVersion.");
-  if(!same)changed.push(row);
- }
- fs.writeFileSync(output,changed.map(row=>JSON.stringify(row)).join("\n")+(changed.length?"\n":""),"utf8");
- process.stdout.write(JSON.stringify({language,baseRef,headRef,baseRecords:base.length,headRecords:head.length,changedRecords:changed.length,output})+"\n");
+ const {changed,removed}=compareSourceRecords(base,head,"daily_learning_item",language);
+ fs.writeFileSync(output,jsonl(changed),"utf8");
+ fs.writeFileSync(removedOutput,jsonl(removed),"utf8");
+ process.stdout.write(JSON.stringify({language,baseRef,headRef,baseRecords:base.length,headRecords:head.length,changedRecords:changed.length,removedRecords:removed.length,output})+"\n");
 }finally{
  try{git(["worktree","remove","--force",baseDir]);}catch{}
  try{git(["worktree","remove","--force",headDir]);}catch{}
