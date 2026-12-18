@@ -91,7 +91,7 @@ def main():
        headword_check={"used":False,"backtranslation_ms":0.0}
        if not verdict.get("approved"):
         issues=[str(issue).strip().lower() for issue in verdict.get("issues",[])]
-        if set(issues)=={"wrong headword"}:
+        if issues and all("wrong headword" in issue for issue in issues):
          try:
           headword_check=worker.review_with_headword_backtranslation(
            item["source"],item["payload"],"en",target,"dictionary_entry",translator,reviewer
