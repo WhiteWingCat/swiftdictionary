@@ -24,7 +24,7 @@ class TranslationWorkerContracts(unittest.TestCase):
 
     def test_headword_cleaner_removes_model_labels_and_pos_suffix(self):
         self.assertEqual(worker.Translator._clean_headword("HEADWORD: door - noun - A movable entrance.","en"),"door")
-        self.assertEqual(worker.Translator._clean_headword("门\\n词性：名词\\n定义：可开关的部分。","zh"),"门")
+        self.assertEqual(worker.Translator._clean_headword("门\n词性：名词\n定义：可开关的部分。","zh"),"门")
 
     def test_headword_generation_discards_appended_metadata_lines(self):
         class FakeModel:
