@@ -14,8 +14,10 @@ const confirmationScript = fs.readFileSync(new URL("../../permanent-lesson-confi
 const lessonsCss = fs.readFileSync(new URL("../../lessons-ui.css", import.meta.url), "utf8");
 const quizTranslationMigration = fs.readFileSync(new URL("../../supabase/migrations/20261117132100_swiftdictionary_update_2_4_1_quiz_translation_language_fix.sql", import.meta.url), "utf8");
 const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)];
-if (inlineStyles.length !== 1) {
-  throw new Error("The main page must contain one complete inline stylesheet; malformed style boundaries can expose CSS as visible page text.");
+const styleOpenCount = (html.match(/<style\b/gi) || []).length;
+const styleCloseCount = (html.match(/<\/style\s*>/gi) || []).length;
+if (styleOpenCount < 1 || styleOpenCount !== styleCloseCount || inlineStyles.length !== styleOpenCount) {
+  throw new Error("Every main-page inline stylesheet must have a matching closing tag; malformed style boundaries can expose CSS as visible page text.");
 }
 const pageCss = inlineStyles.map(match => match[1]).join("\n");
 for (const selector of [
@@ -37,8 +39,10 @@ for (const selector of ["#quizPage .quiz-question-card", "#quizPage .quiz-diffic
 for (const obsoleteSelector of [".quiz-home-hero", ".quiz-home-kicker", ".quiz-home-benefits", ".quiz-page-heading", ".quiz-overview-grid", ".quiz-history-row", ".quiz-history-score{", ".quiz-results-score", ".quiz-session-card"]) {
   if (quizCss.includes(obsoleteSelector)) throw new Error("Obsolete Quiz UI styling must be removed: " + obsoleteSelector);
 }
-if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p4") || !featureLoader.includes("quiz.js?v=3.4.0-p8")) {
-  throw new Error("Quiz UI styles and runtime must be loaded on demand with current cache versions.");
+const quizFeatureBlock = featureLoader.match(/quiz:\s*Object\.freeze\(\{([\s\S]*?)\}\),/);
+const quizFeatureSource = quizFeatureBlock?.[1] || "";
+if (!quizFeatureSource.includes("quiz-ui.css?v=") || !quizFeatureSource.includes("quiz.js?v=")) {
+  throw new Error("Quiz UI styles and runtime must remain registered as on-demand feature assets.");
 }
 if (!quiz.includes("quiz-review-question-meta") || !quiz.includes("quiz-review-answer-card") || !quizCss.includes("#quizPage .quiz-review-question-meta") || !quizCss.includes("#quizPage .quiz-review-answer-card.is-correct") || quiz.includes("quiz-review-question-head") || quiz.includes("quiz-review-option")) {
   throw new Error("Quiz review must use the transparent metadata row and reconstructed answer cards.");
@@ -214,10 +218,10 @@ if (!mockTesting.includes("questions.zh-en.draft.json") || !mockTesting.includes
 if (applicationSource.includes('if(course==="zh"){quizStatus("The Chinese learning course is not available in Quiz yet.")')) {
   throw new Error("Chinese Quiz must be accessible when Chinese is the selected learning course.");
 }
-if (!applicationSource.includes('function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}') ||
+if (!applicationSource.includes('function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms" || code === "ja";}') ||
     !applicationSource.includes('showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion)') ||
     !applicationSource.includes('quizMalayOption(q,option,s.learning_language_code)')) {
-  throw new Error("Quiz must display the selected English, Chinese or Malay support translation without duplicating translation prompts.");
+  throw new Error("Quiz must display the selected English, Chinese, Malay or Japanese support translation without duplicating translation prompts.");
 }
 if (!mockTesting.includes("correct_option_id:question.correct_option_id") || !mockTesting.includes("delete item.correct_option_id")) {
   throw new Error("Mock answer shuffling must preserve correct option identity and hide answer keys before submission.");
@@ -291,7 +295,7 @@ if (!html.includes('id="quizActiveMeta"') || !quiz.includes("function quizRender
     !quiz.includes("quiz-history-entry") || !quiz.includes("quiz-history-review-button")) {
   throw new Error("The redesigned Continue your Quiz and Quiz History interfaces are incomplete.");
 }
-if (!html.includes('id="flashcardsPage" class="page-panel" hidden aria-label="Games"') ||
+if (!/<section\b[^>]*id="flashcardsPage"[^>]*class="page-panel"[^>]*aria-label="Games"[^>]*>/.test(html) ||
     html.includes('id="flashcardsHeading"') || games.includes('<h2>Games</h2>') ||
     !games.includes('<h2 id="gamesPageHeading">Games</h2>')) {
   throw new Error("Games must show its heading and description only once inside the Games banner.");

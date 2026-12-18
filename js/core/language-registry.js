@@ -16,7 +16,7 @@
     if (!definition.name || !definition.nativeName || !definition.locale || !definition.adapter) {
       throw new TypeError("Language metadata, locale and adapter identifier are required.");
     }
-    const capabilities = Object.freeze({ dictionary: true, lessons: false, dailyLearning: false, quiz: false, flashcards: false, ...definition.capabilities });
+    const capabilities = Object.freeze({ learningCourse:true, translationTarget:true, dictionary: true, lessons: false, dailyLearning: false, quiz: false, flashcards: false, ...definition.capabilities });
     const record = Object.freeze({
       code, name: String(definition.name), nativeName: String(definition.nativeName),
       locale: String(definition.locale), script: String(definition.script || "Latn"),
@@ -45,6 +45,21 @@
   register({ code:"en", name:"English", nativeName:"English", locale:"en", script:"Latn", adapter:"english", capabilities:{ dictionary:true, lessons:true, dailyLearning:true, quiz:true, flashcards:true, morphology:"english", pronunciation:"ipa", tokenisation:"whitespace" } });
   register({ code:"zh", name:"Simplified Chinese", nativeName:"简体中文", locale:"zh-Hans", script:"Hans", adapter:"chinese", capabilities:{ dictionary:true, lessons:true, dailyLearning:true, quiz:true, flashcards:true, morphology:"chinese", pronunciation:"pinyin", tokenisation:"character-aware", strokeOrder:true, singleCharacterGrid:true } });
   register({ code:"ms", name:"Malay", nativeName:"Bahasa Melayu", locale:"ms-MY", script:"Latn", adapter:"malay", status:"active", capabilities:{ dictionary:true, lessons:true, dailyLearning:true, quiz:true, flashcards:true, morphology:"malay-affixation", pronunciation:"optional", tokenisation:"whitespace" } });
+
+  // Japanese is inactive as a learning course until U4.0, but U3.10 enables
+  // it as a translation target for the existing English, Chinese and Malay
+  // courses. Course and translation-target eligibility are separate roles.
+  register({
+    code:"ja", name:"Japanese", nativeName:"日本語", locale:"ja-JP", script:"Jpan",
+    adapter:"japanese", status:"inactive",
+    capabilities:{
+      learningCourse:false, translationTarget:true,
+      dictionary:false, lessons:false, dailyLearning:false, quiz:false, flashcards:false,
+      morphology:"japanese-inflection", pronunciation:"kana-reading",
+      tokenisation:"intl-segmenter-mixed-script"
+    },
+    metadata:{ launchMilestone:"U4.0", preparationOnly:true }
+  });
 
   const api = Object.freeze({ register, get, has, list, supports, assertSupported, normaliseCode:normalise });
   if (typeof window !== "undefined") window.SWIFT_LANGUAGE_REGISTRY = api;

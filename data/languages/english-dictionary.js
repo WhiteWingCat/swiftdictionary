@@ -11102,7 +11102,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "To change something in order to improve or correct it.",
     "examples": [
       "I revised my resume before applying.",
-      "Rheology helps scientists measure how a gel flows under pressure."
+      "The editor asked me to revise the introduction."
     ],
     "tip": "Revise a document, plan, or understanding.",
     "course": "en",
@@ -11220,7 +11220,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "常规的；例行的",
         "examples": [
           "The doctor arranged a routine check-up.",
-          "The bright colour increases the salience of the warning sign."
+          "The clinic follows a routine procedure for every new patient."
         ]
       }
     ]
@@ -11340,7 +11340,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "获得；争取；固定",
         "examples": [
           "We secured permission to use the room.",
-          "Sedimentology helps reconstruct the history of the river basin."
+          "He secured a place on the team after the trial."
         ]
       }
     ]
@@ -11367,7 +11367,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Understanding your own feelings, habits, and effects on others.",
     "examples": [
       "Being self-aware helped him notice his reaction.",
-      "The course uses semiotics to examine how images communicate meaning."
+      "She became more self-aware after reflecting on her reactions."
     ],
     "tip": "Self-awareness supports reflection and communication.",
     "course": "en",
@@ -11412,7 +11412,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "A series of related events or actions in a particular order.",
     "examples": [
       "The animation sequence needs a smoother transition.",
-      "By serendipity, she found the missing reference while reading another paper."
+      "The final sequence shows the character returning home."
     ],
     "tip": "A sequence has an order; a series may simply be a group.",
     "course": "en",
@@ -12087,7 +12087,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "踉跄；蹒跚的一步",
         "examples": [
           "He took a stagger before catching the rail.",
-          "The actor practised the line until he could say it without a stammer."
+          "She recovered from a brief stagger and continued walking."
         ]
       }
     ]
@@ -12237,7 +12237,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "坚忍的人；斯多葛学派人物",
         "examples": [
           "A true stoic does not complain about every small difficulty.",
-          "Stoichiometry determines the proportions of reactants needed for a chemical reaction."
+          "The stoic accepted the setback without complaint."
         ]
       }
     ]
@@ -12279,7 +12279,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "A plan designed to achieve a goal.",
     "examples": [
       "We need a strategy for reviewing vocabulary.",
-      "The archaeologists used stratigraphy to date the layers of the site."
+      "The team changed its strategy after reviewing the results."
     ],
     "tip": "A strategy is a broad plan; a tactic is a specific action.",
     "course": "en",
@@ -12560,7 +12560,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "激增；浪潮；强烈感受",
         "examples": [
           "A surge of relief washed over her.",
-          "Calling a car “a set of wheels” is an example of synecdoche."
+          "A sudden surge in demand surprised the company."
         ]
       }
     ]
@@ -12616,7 +12616,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "轻敲；轻拍；开发利用",
         "examples": [
           "She tapped his shoulder to get his attention.",
-          "The essay questions whether evolution should be explained in teleological terms."
+          "The technician tapped the screen twice to select the item."
         ]
       },
       {
@@ -12625,7 +12625,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "轻敲；水龙头；阀门",
         "examples": [
           "He gave the screen a quick tap.",
-          "Telemetry sends engine data to the control centre during the flight."
+          "Turn off the tap when you finish washing your hands."
         ]
       }
     ]
@@ -12735,7 +12735,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "使绷紧；使紧张",
         "examples": [
           "His jaw tensed as he listened to the argument.",
-          "Thanatology examines death, dying and related social practices."
+          "The muscles in his neck tensed as he lifted the heavy box."
         ]
       }
     ]
@@ -12777,7 +12777,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "For that reason; as a result.",
     "examples": [
       "The road was closed; therefore, we took another route.",
-      "The second law of thermodynamics concerns the direction of energy transfer."
+      "The evidence was incomplete; therefore, the team delayed its decision."
     ],
     "tip": "Connects a reason to a result.",
     "course": "en",
@@ -12857,7 +12857,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Shy, nervous, or lacking confidence, especially around others.",
     "examples": [
       "The timid child stayed close to her father.",
-      "Signal transduction allows a cell to respond to chemical messages."
+      "He was too timid to speak in front of the group."
     ],
     "tip": "Often describes a cautious manner, voice, smile, or person.",
     "course": "en",
@@ -12872,7 +12872,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "The choice or measurement of when something happens.",
     "examples": [
       "The timing of the joke was perfect.",
-      "The research team took a transdisciplinary approach to urban planning."
+      "The timing of the announcement surprised everyone."
     ],
     "tip": "Timing is crucial in performance, animation, and coordination.",
     "course": "en",
@@ -12887,7 +12887,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Willing to accept differences or endure something unpleasant.",
     "examples": [
       "Our team is tolerant of different working styles.",
-      "Local toponymy preserves clues about the area's history and language."
+      "The teacher was tolerant of occasional mistakes."
     ],
     "tip": "“Tolerant of” is the common pattern.",
     "course": "en",
@@ -12974,7 +12974,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "颤抖；震颤",
         "examples": [
           "There was a tremble in her voice.",
-          "The loss of a predator can affect the entire trophic structure of an ecosystem."
+          "A slight tremble in her voice revealed her nervousness."
         ]
       }
     ]
@@ -13039,7 +13039,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "信任；相信；放心交给",
         "examples": [
           "I trust her to finish the task.",
-          "Heavy rainfall increased the river's turbidity."
+          "You can trust this information because it comes from a reliable source."
         ]
       }
     ]
@@ -13066,7 +13066,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Having the usual qualities of a person, thing, or situation.",
     "examples": [
       "That is a typical response from him.",
-      "Ubiquitination marks some proteins for breakdown inside the cell."
+      "A typical working day begins at nine."
     ],
     "tip": "“Typically” is the adverb form.",
     "course": "en",
@@ -13329,7 +13329,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "平常的事物；惯常的选择",
         "examples": [
           "I'll have my usual, please.",
-          "The agreement granted the family usufruct over the farmland."
+          "She ordered her usual drink at the café."
         ]
       }
     ]
@@ -13424,7 +13424,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
         "definitionZh": "重视；珍视；估价",
         "examples": [
           "We value clear communication in our team.",
-          "The novel's realistic dialogue gives the story a sense of verisimilitude."
+          "Our team values open discussion and honest feedback."
         ]
       }
     ]
@@ -13451,7 +13451,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Several different types of something.",
     "examples": [
       "The course covers various topics.",
-      "Vectorization allowed the software to process many data points at once."
+      "Various students joined the discussion."
     ],
     "tip": "Similar to “different”, often used in formal descriptions.",
     "course": "en",
@@ -13496,7 +13496,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "A particular form of something that differs from others.",
     "examples": [
       "Please send me the latest version of the file.",
-      "The scanner produces a volumetric model of the object."
+      "This version includes the corrected figures."
     ],
     "tip": "Version control helps track changes.",
     "course": "en",
@@ -13871,7 +13871,7 @@ window.SWIFT_ENGLISH_BASE_DICTIONARY = [
     "definition": "Worth the time, effort, or money spent.",
     "examples": [
       "The course was challenging but worthwhile.",
-      "Time is plotted along the x-axis of the graph."
+      "It is worthwhile to review your notes before the exam."
     ],
     "tip": "Often used to describe effort that brings value.",
     "course": "en",

@@ -137,45 +137,116 @@
     for (const src of sources || []) await loadScript(src);
   }
 
-  function translationAssets(code, feature, translationCode) {
-    if (translationCode !== "ms" || code === "ms") return [];
-    if (feature === "dictionary") {
-      const sources = [
-        "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2",
-        "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
-      ];
-      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2", "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3", "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4", "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5", "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7", "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9", "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10", "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11", "data/languages/english-u3-6-malay-translations-15.js?v=3.6.0-p12", "data/languages/english-u3-6-malay-translations-16.js?v=3.6.0-p13", "data/languages/english-u3-6-malay-translations-17.js?v=3.6.0-p14");
-      return sources;
+  const MAX_CONCURRENT_ASSET_LOADS = 4;
+
+  async function loadConcurrent(sources) {
+    // Fetch independent assets in bounded batches. Every batch is appended in
+    // source order with async=false, and the next batch waits for the previous
+    // one to finish so global data scripts retain deterministic execution order.
+    const list = (sources || []).filter(Boolean);
+    for (let offset = 0; offset < list.length; offset += MAX_CONCURRENT_ASSET_LOADS) {
+      const batch = list.slice(offset, offset + MAX_CONCURRENT_ASSET_LOADS);
+      await Promise.all(batch.map(src => loadScript(src)));
     }
-    if (feature === "dailyLearning" && code === "en") return [
-      "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
-      "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms5"
-    ];
-    if (feature === "lessons") return [
-      "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
-      "data/languages/english-lessons-ms-legacy-detail.js?v=3.6.0-ms-legacy1",
-      "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
-      "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
-      "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
-      "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
-      "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
-      "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
-      "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
-      "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
-    ];
-    if (feature === "quiz") return [
-      "data/languages/malay-learning-support-quiz.js?v=3.2.0-p2",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
-    ];
-    if (feature === "flashcards") return [
-      "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p2",
-      "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
-    ];
-    return [];
   }
 
+  // Only directed pairs with shipped supplemental assets belong here; never derive a filename from an arbitrary language code.
+  const translationAssetsByPair = Object.freeze({
+    "en|ms": Object.freeze({
+      dictionary: Object.freeze([
+        "data/languages/malay-dictionary-translations-en.js?v=3.2.0-p2",
+        "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2",
+        "data/languages/english-u3-6-malay-translations.js?v=3.6.0-p2",
+        "data/languages/english-u3-6-malay-translations-08.js?v=3.6.0-p3",
+        "data/languages/english-u3-6-malay-translations-09.js?v=3.6.0-p4",
+        "data/languages/english-u3-6-malay-translations-10.js?v=3.6.0-p5",
+        "data/languages/english-u3-6-malay-translations-11.js?v=3.6.0-p7",
+        "data/languages/english-u3-6-malay-translations-12.js?v=3.6.0-p9",
+        "data/languages/english-u3-6-malay-translations-13.js?v=3.6.0-p10",
+        "data/languages/english-u3-6-malay-translations-14.js?v=3.6.0-p11",
+        "data/languages/english-u3-6-malay-translations-15.js?v=3.6.0-p12",
+        "data/languages/english-u3-6-malay-translations-16.js?v=3.6.0-p13",
+        "data/languages/english-u3-6-malay-translations-17.js?v=3.6.0-p14"
+      ]),
+      dailyLearning: Object.freeze([
+        "data/languages/english-daily-learning-ms-topics-applications.js?v=3.6.0-dlms1",
+        "data/languages/english-daily-learning-ms-discovery.js?v=3.6.0-dlms5"
+      ]),
+      lessons: Object.freeze([
+        "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+        "data/languages/english-lessons-ms-legacy-detail.js?v=3.6.0-ms-legacy1",
+        "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
+        "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
+        "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
+        "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
+        "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
+        "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
+        "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
+        "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      quiz: Object.freeze([
+        "data/languages/malay-learning-support-quiz.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      flashcards: Object.freeze([
+        "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p2",
+        "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ])
+    }),
+    "en|ja": Object.freeze({
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja41"]),
+      lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
+      dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
+    }),
+    "zh|ja": Object.freeze({
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja41", "data/languages/japanese-chinese-dictionary-tranche-01.js?v=3.10.0-ja42", "data/languages/japanese-chinese-dictionary-tranche-02.js?v=3.10.0-ja43", "data/languages/japanese-chinese-dictionary-tranche-03.js?v=3.10.0-ja44", "data/languages/japanese-chinese-dictionary-tranche-04.js?v=3.10.0-ja45", "data/languages/japanese-chinese-dictionary-tranche-05.js?v=3.10.0-ja46", "data/languages/japanese-chinese-dictionary-tranche-06.js?v=3.10.0-ja47", "data/languages/japanese-chinese-dictionary-tranche-07.js?v=3.10.0-ja48", "data/languages/japanese-chinese-dictionary-tranche-08.js?v=3.10.0-ja49",
+        "data/languages/japanese-chinese-dictionary-tranche-09.js?v=3.10.0-ja50",
+        "data/languages/japanese-chinese-dictionary-tranche-09.js?v=3.10.0-ja50", "data/languages/japanese-chinese-dictionary-tranche-10.js?v=3.10.0-ja51",
+        "data/languages/japanese-chinese-dictionary-tranche-11.js?v=3.10.0-ja52"]),
+      lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
+      dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
+    }),
+    "ms|ja": Object.freeze({
+      dictionary: Object.freeze(["data/languages/japanese-dictionary-translations.js?v=3.10.0-ja41", "data/languages/japanese-malay-dictionary-tranche-01.js?v=3.10.0-ja-ms1", "data/languages/japanese-malay-dictionary-tranche-02.js?v=3.10.0-ja-ms2", "data/languages/japanese-malay-dictionary-tranche-03.js?v=3.10.0-ja-ms3", "data/languages/japanese-malay-dictionary-tranche-04.js?v=3.10.0-ja-ms4", "data/languages/japanese-malay-dictionary-tranche-05.js?v=3.10.0-ja-ms5", "data/languages/japanese-malay-dictionary-tranche-06.js?v=3.10.0-ja-ms6", "data/languages/japanese-malay-dictionary-tranche-07.js?v=3.10.0-ja-ms7", "data/languages/japanese-malay-dictionary-tranche-08.js?v=3.10.0-ja-ms8", "data/languages/japanese-malay-dictionary-tranche-09.js?v=3.10.0-ja-ms9", "data/languages/japanese-malay-dictionary-tranche-10.js?v=3.10.0-ja-ms10", "data/languages/japanese-malay-dictionary-tranche-11.js?v=3.10.0-ja-ms11", "data/languages/japanese-malay-dictionary-tranche-12.js?v=3.10.0-ja-ms12", "data/languages/japanese-malay-dictionary-tranche-13.js?v=3.10.0-ja-ms13", "data/languages/japanese-malay-dictionary-tranche-14.js?v=3.10.0-ja-ms14", "data/languages/japanese-malay-dictionary-tranche-15.js?v=3.10.0-ja-ms15", "data/languages/japanese-malay-dictionary-tranche-16.js?v=3.10.0-ja-ms16", "data/languages/japanese-malay-dictionary-tranche-17.js?v=3.10.0-ja-ms17", "data/languages/japanese-malay-dictionary-tranche-18.js?v=3.10.0-ja-ms18", "data/languages/japanese-malay-dictionary-tranche-19.js?v=3.10.0-ja-ms19", "data/languages/japanese-malay-dictionary-tranche-20.js?v=3.10.0-ja-ms20", "data/languages/japanese-malay-dictionary-tranche-21.js?v=3.10.0-ja-ms21", "data/languages/japanese-malay-dictionary-tranche-22.js?v=3.10.0-ja-ms22", "data/languages/japanese-malay-dictionary-tranche-23.js?v=3.10.0-ja-ms23", "data/languages/japanese-malay-dictionary-tranche-24.js?v=3.10.0-ja-ms24", "data/languages/japanese-malay-dictionary-tranche-25.js?v=3.10.0-ja-ms25", "data/languages/japanese-malay-dictionary-tranche-26.js?v=3.10.0-ja-ms26", "data/languages/japanese-malay-dictionary-tranche-27.js?v=3.10.0-ja-ms27", "data/languages/japanese-malay-dictionary-tranche-28.js?v=3.10.0-ja-ms28", "data/languages/japanese-malay-dictionary-tranche-29.js?v=3.10.0-ja-ms29", "data/languages/japanese-malay-dictionary-tranche-30.js?v=3.10.0-ja-ms30", "data/languages/japanese-malay-dictionary-tranche-31.js?v=3.10.0-ja-ms31", "data/languages/japanese-malay-dictionary-tranche-32.js?v=3.10.0-ja-ms32", "data/languages/japanese-malay-dictionary-tranche-33.js?v=3.10.0-ja-ms33", "data/languages/japanese-malay-dictionary-tranche-34.js?v=3.10.0-ja-ms34", "data/languages/japanese-malay-dictionary-tranche-35.js?v=3.10.0-ja-ms35", "data/languages/japanese-malay-dictionary-tranche-36.js?v=3.10.0-ja-ms36", "data/languages/japanese-malay-dictionary-tranche-37.js?v=3.10.0-ja-ms37", "data/languages/japanese-malay-dictionary-tranche-38.js?v=3.10.0-ja-ms38", "data/languages/japanese-malay-dictionary-tranche-39.js?v=3.10.0-ja-ms39", "data/languages/japanese-malay-dictionary-tranche-40.js?v=3.10.0-ja-ms40", "data/languages/japanese-malay-dictionary-tranche-41.js?v=3.10.0-ja-ms41", "data/languages/japanese-malay-dictionary-tranche-42.js?v=3.10.0-ja-ms42", "data/languages/japanese-malay-dictionary-tranche-43.js?v=3.10.0-ja-ms43", "data/languages/japanese-malay-dictionary-tranche-44.js?v=3.10.0-ja-ms44", "data/languages/japanese-malay-dictionary-tranche-45.js?v=3.10.0-ja-ms45", "data/languages/japanese-malay-dictionary-tranche-46.js?v=3.10.0-ja-ms46", "data/languages/japanese-malay-dictionary-tranche-47.js?v=3.10.0-ja-ms47", "data/languages/japanese-malay-dictionary-tranche-48.js?v=3.10.0-ja-ms48", "data/languages/japanese-malay-dictionary-tranche-49.js?v=3.10.0-ja-ms49", "data/languages/japanese-malay-dictionary-tranche-50.js?v=3.10.0-ja-ms50", "data/languages/japanese-malay-dictionary-tranche-51.js?v=3.10.0-ja-ms51", "data/languages/japanese-malay-dictionary-tranche-52.js?v=3.10.0-ja-ms52", "data/languages/japanese-malay-dictionary-tranche-53.js?v=3.10.0-ja-ms53", "data/languages/japanese-malay-dictionary-tranche-54.js?v=3.10.0-ja-ms54"]),
+      lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
+      dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
+    }),
+    "zh|ms": Object.freeze({
+      dictionary: Object.freeze([
+        "data/languages/malay-dictionary-translations-zh.js?v=3.2.0-p2",
+        "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
+      ]),
+      lessons: Object.freeze([
+        "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+        "data/languages/english-lessons-ms-legacy-detail.js?v=3.6.0-ms-legacy1",
+        "data/languages/english-lessons-ms-expansion.js?v=3.6.0-ms-expansion1",
+        "data/languages/english-u3-6-lessons-ms-tranche-01.js?v=3.6.0-l1",
+        "data/languages/english-u3-6-lessons-ms-tranche-02.js?v=3.6.0-l2",
+        "data/languages/english-u3-6-lessons-ms-tranche-03.js?v=3.6.0-l3",
+        "data/languages/english-u3-6-lessons-ms-tranche-04.js?v=3.6.0-l4",
+        "data/languages/english-u3-6-lessons-ms-tranche-05.js?v=3.6.0-l5",
+        "data/languages/english-u3-6-lessons-ms-tranche-06.js?v=3.6.0-l6",
+        "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      quiz: Object.freeze([
+        "data/languages/malay-learning-support-quiz.js?v=3.2.0-p2",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ]),
+      flashcards: Object.freeze([
+        "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p2",
+        "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
+        "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
+      ])
+    })
+  });
+
+  function translationAssets(code, feature, translationCode) {
+    const pair = translationAssetsByPair[code + "|" + translationCode];
+    return pair?.[feature] ? [...pair[feature]] : [];
+  }
   function dictionaryEntries(code) {
     if (code === "en") {
       return [
@@ -218,16 +289,18 @@
     return Array.isArray(window.SWIFT_MALAY_DICTIONARY) ? window.SWIFT_MALAY_DICTIONARY : [];
   }
 
+  const lessonTranslationSourcesByPair = Object.freeze({
+    "en|zh": () => window.SWIFT_ENGLISH_LESSON_TRANSLATIONS,
+    "en|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.en,
+    "zh|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.zh,
+    "en|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.en,
+    "zh|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.zh,
+    "ms|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.ms
+  });
+
   function lessonTranslations(code, translationCode) {
-    if (code === translationCode) return {};
-    if (code === "en" && translationCode === "zh") {
-      return window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
-    }
-    if ((code === "en" || code === "zh") && translationCode === "ms") {
-      return window.SWIFT_LESSON_TRANSLATIONS_MS?.[code] || {};
-    }
-    // Chinese and Malay lesson records carry their own embedded en/zh fields.
-    return {};
+    const source = lessonTranslationSourcesByPair[code + "|" + translationCode];
+    return source ? source() || {} : {};
   }
 
   function mergePackage(code, feature, translationCode) {
@@ -247,6 +320,11 @@
         window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE[code] =
           window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(entries, code) || { complete:false };
       }
+      if (translationCode === "ja") {
+        window.SWIFT_DICTIONARY_JAPANESE_TARGET_COVERAGE ||= {};
+        window.SWIFT_DICTIONARY_JAPANESE_TARGET_COVERAGE[code] =
+          window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.applyJapanese(entries, code) || { complete:false };
+      }
       content.dictionary = { entries };
     } else if (feature === "lessons") {
       const source = code === "en" ? window.SWIFT_ENGLISH_LESSONS
@@ -259,7 +337,7 @@
         (Array.isArray(source?.[difficulty]) ? source[difficulty] : []).map(item => ({
           ...item,
           difficulty: item?.difficulty || difficulty
-        }))
+      }))
       );
       content.lessons = {
         permanent,
@@ -332,6 +410,10 @@
       if (feature === "lessons" && code === "en") {
         await loadSequential(assets.lessons.en.slice(0,1));
         await loadSequential([...assets.lessons.en.slice(1), ...typingAssets, ...translationAssets(code, feature, translationCode)]);
+      } else if (feature === "dictionary" && code === "en") {
+        const sources = assetsFor(code, feature, translationCode);
+        await loadSequential(sources.slice(0,1));
+        await loadConcurrent(sources.slice(1));
       } else {
         await loadSequential(assetsFor(code, feature, translationCode));
       }

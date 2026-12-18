@@ -1,8 +1,11 @@
 'use strict';
 
-const CACHE_NAME = 'swiftdictionary-pwa-shell-v4';
+const CACHE_NAME = 'swiftdictionary-pwa-shell-v9';
 const PRECACHE_URLS = [
   '/offline.html',
+  '/js/core/standalone-language-preference.js?v=3.10.0-ja1',
+  '/js/core/ui-localization-loader.js?v=3.10.0-ja1',
+  '/js/core/ui-localization.js?v=3.10.0-ja4',
   '/manifest.webmanifest',
   '/pwa.css?v=3.9.0-p1',
   '/pwa.js?v=3.9.0-p3',
@@ -46,11 +49,17 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
-      try {
-        return await fetch(request);
-      } catch {
+      const offlineFallback = async () => {
         const cache = await caches.open(CACHE_NAME);
         return (await cache.match('/offline.html')) || Response.error();
+      };
+      // WorkerNavigator.onLine lets us avoid returning a stale browser-cached
+      // HTML document when the browser is already known to be offline.
+      if (self.navigator?.onLine === false) return offlineFallback();
+      try {
+        return await fetch(request, { cache: 'no-store' });
+      } catch {
+        return offlineFallback();
       }
     })());
     return;

@@ -20,19 +20,22 @@
   },
   "packages": {
     "dictionary": {
-      "status": "draft",
+      "status": "production-active",
       "files": [
         "data/languages/malay-dictionary.js"
       ],
       "contentVersion": "u3-ms-dict-0.8.0",
-      "knownHeadwordCount": 650,
-      "knownSenseCount": 672,
+      "knownHeadwordCount": 867,
+      "baselineKnownSenseCount": 672,
+      "senseCountStatus": "Recount required after the U3.7 headword expansion",
+      "sourceComposition": "650 prior headwords plus 217 U3.7 additions; 867 searchable headwords total",
+      "latestExpansion": "U3.7; 217 additional headwords across 113 word families",
       "initialBatch": "01–08",
-      "editorialStatus": "draft",
-      "provenancePolicy": "item-level original-authored; rights review pending"
+      "editorialStatus": "AI-assisted content is live; independent human editorial review is post-release follow-up",
+      "provenancePolicy": "item-level original-authored; source and rights provenance retained"
     },
     "lessons": {
-      "status": "draft",
+      "status": "production-active",
       "files": [
         "data/malay-lessons.js",
         "data/malay-lessons-expansion-02.js",
@@ -46,28 +49,30 @@
         "intermediate": 15,
         "advanced": 15
       },
-      "editorialStatus": "draft",
+      "editorialStatus": "Production-active; gradual independent human review of AI-assisted content is post-release follow-up",
       "totalLessons": 45,
       "expansionBatches": 5
     },
     "dailyLearning": {
-      "status": "draft",
+      "status": "production-active",
       "files": [
         "data/malay-daily-learning.js"
       ],
-      "sourceDependencies": ["dictionary"],
+      "sourceDependencies": [
+        "dictionary"
+      ],
       "runtimeDiscoveryPool": "93 dictionary-derived items with IDs aligned to approved catalogue rotation_order 1–93",
       "contentVersion": "u3-ms-daily-0.4.0",
       "catalogueCounts": {
-        "dailyTopic": 60,
-        "dailyApplication": 60,
+        "dailyTopic": 120,
+        "dailyApplication": 120,
         "dailyDiscovery": 93,
         "dailyRevision": "adaptive"
       },
-      "editorialStatus": "draft"
+      "editorialStatus": "Production-active; post-release quality review is ongoing"
     },
     "quiz": {
-      "status": "staging-release",
+      "status": "production-active",
       "files": [
         "content/quiz/questions.ms-en.draft.json",
         "content/quiz/questions.ms-zh.draft.json",
@@ -80,9 +85,9 @@
         "advanced": 48
       },
       "totalQuestionsPerSupportLanguage": 120,
-      "editorialStatus": "automated-check-passed; independent human review deferred",
+      "editorialStatus": "automated-check-passed; human linguistic review is post-release follow-up, not a release blocker",
       "translationStatus": "machine_assisted_draft",
-      "releaseGate": "Owner-authorized staging-only release after automated accuracy and structure checks; human linguistic review is deferred; production release remains disabled pending separate approval.",
+      "releaseGate": "Production release is active. Deterministic structural and answer-key checks apply to future changes; independent human linguistic review is post-release follow-up, not a development gate.",
       "batch02": {
         "questionsPerSupportLanguage": 36,
         "questionsPerDifficulty": 12
@@ -103,61 +108,69 @@
           "advanced": 16
         }
       },
-      "stagingRelease": {
+      "productionRelease": {
         "questionCountPerSupportLanguage": 120,
         "totalQuestions": 240,
-        "approvedInStaging": true,
-        "productionApproved": false,
-        "humanReview": "deferred"
-      }
+        "approvedInProduction": true,
+        "humanReview": "post-release follow-up; not a release blocker"
+      },
+      "modelLicensingStatus": "identified_cc_by_4.0_attribution_review_pending",
+      "modelLicensingNote": "The exact en_ms-1_9 and zh_en-1_9 packages are identified in the Argos model audit as OPUS-MT CC-BY 4.0. Verify package README/NOTICE attribution and upstream OPUS corpus dataset terms before redistribution; the Argos library MIT/CC0 licence does not replace model-package terms.",
+      "modelLicense": "CC-BY-4.0"
     },
     "flashcards": {
-      "status": "staging-ready",
+      "status": "production-active",
       "files": [
         "data/languages/malay-dictionary.js"
       ],
       "contentVersion": "u3-ms-flashcards-0.1.0",
       "cardSource": "dictionary-derived",
-      "sourceEntryCount": 650,
+      "sourceEntryCount": 867,
       "recallModes": [
         "word",
         "definition",
         "mixed",
         "sentence"
       ],
-      "editorialStatus": "dictionary content remains draft pending human linguistic review"
+      "editorialStatus": "Production-active; gradual independent human review is post-release follow-up"
     }
   },
   "translationTargets": [
     "en",
-    "zh"
+    "zh",
+    "ja"
   ],
   "contentPolicy": [
     "Record authorship/source and licence for every imported or adapted content set.",
-    "Do not use machine translation output as approved content without human linguistic review.",
-    "Do not activate this package until all U3.0 content and application QA gates pass.",
-    "Malay Dictionary batch 01 is independently authored; DBP/PRPM/Kamus Dewan text has not been copied. Human linguistic and rights review remains pending.",
-    "Malay Dictionary batches 01–03 contain original-authored draft entries; all definitions, examples and support translations require human linguistic review before approval.",
-    "Malay Dictionary batch 04 adds 54 additional unique draft headwords; definitions, examples and support translations remain subject to human review.",
-    "Malay Dictionary batch 05 adds 49 additional unique draft headwords; definitions, examples and support translations remain subject to human review.",
-    "Malay Dictionary batch 06 adds 110 additional unique draft headwords across family, education, food, qualities, grammar, home, public services and everyday actions; all content remains subject to human review.",
-    "Malay Dictionary batch 07 adds 110 additional unique draft headwords across agriculture, household tools and materials, clothing, public facilities, transport infrastructure, environmental care, personal qualities, communication and learning vocabulary; all content remains subject to human linguistic, translation and rights review.",
-    "Malay Dictionary batch 08 adds 204 new unique draft headwords, bringing the catalogue to 650 unique headwords and 672 contextual senses; all definitions, examples and English/Simplified Chinese support translations remain subject to human review.",
-    "Malay Lessons expansion batch 05 adds nine original-authored draft lessons; Malay content and EN/ZH support remain subject to staging review."
+    "AI-assisted content may be released after deterministic structure and accuracy screening; independent human linguistic review is post-release follow-up, not a development gate.",
+    "Keep the live Malay package active; future content changes must pass deterministic QA and provenance checks before release, with human review handled after release.",
+    "Malay Dictionary batch 01 is independently authored; DBP/PRPM/Kamus Dewan text has not been copied. Independent linguistic and rights review is post-release follow-up; there is no pre-release human-review gate.",
+    "Malay Dictionary batches 01–03 contain original-authored entries; all definitions, examples and support translations remain eligible for gradual human review after release; this does not block updates.",
+    "Malay Dictionary batch 04 adds 54 additional unique headwords; definitions, examples and support translations remain eligible for gradual post-release human review.",
+    "Malay Dictionary batch 05 adds 49 additional unique draft headwords; definitions, examples and support translations remain eligible for gradual post-release human review.",
+    "Malay Dictionary batch 06 adds 110 additional unique draft headwords across family, education, food, qualities, grammar, home, public services and everyday actions; all content remains eligible for gradual post-release human review.",
+    "Malay Dictionary batch 07 adds 110 additional unique draft headwords across agriculture, household tools and materials, clothing, public facilities, transport infrastructure, environmental care, personal qualities, communication and learning vocabulary; content remains eligible for post-release linguistic and translation review; provenance and rights checks remain required for future imported material.",
+    "Malay Dictionary batch 08 adds 204 new unique headwords, bringing the pre-U3.7 catalogue to 650 unique headwords and 672 contextual senses; U3.7 later expanded the live catalogue to 867 headwords. Definitions, examples and support translations remain eligible for post-release human review.",
+    "Malay Lessons expansion batch 05 adds nine original-authored draft lessons; Malay content and EN/ZH support remain eligible for gradual post-release review."
   ],
   "legalReview": {
-    "malaysiaPDPA": "required before public launch",
-    "internationalPrivacy": "required for global audience",
+    "malaysiaPDPA": "ongoing compliance review for the live service and future changes",
+    "internationalPrivacy": "ongoing compliance review for the global audience",
     "crossBorderTransfers": "review production Tokyo and staging Singapore data flows"
   },
   "notes": [
-    "Malay is selectable only in the isolated U3.0 feature/staging build; do not enable it in production before owner review and release gates.",
-    "Phase 3 initial content pack contains 9 draft lessons and draft Daily Learning content; owner linguistic/translation review is scheduled during staging review.",
-    "Malay Lessons expansion batch 04 adds nine original-authored draft lessons (three per difficulty); all Malay content and EN/ZH support translations remain subject to staging review.",
-    "Malay Quiz draft batch 01 adds 12 independently authored questions per support-language pair (4 per difficulty); content remains draft and the Quiz capability stays disabled until the secure backend and approved inventory are complete.",
-    "Malay Quiz draft batch 03 adds 36 original questions per support-language pair (10 Beginner, 10 Intermediate, 16 Advanced), bringing each pair to 84 questions: 26 Beginner, 26 Intermediate and 32 Advanced. All remain draft; Quiz capability stays disabled until the preferred bank target and review gates are met.",
-    "Malay Quiz draft batch 04 adds 36 original questions per support-language pair (10 Beginner, 10 Intermediate, 16 Advanced), bringing each pair to the preferred inventory target of 36 Beginner, 36 Intermediate and 48 Advanced (120 total). All remain draft; Quiz capability stays disabled pending linguistic approval and staging acceptance.",
-    "Malay Quiz is enabled in the isolated U3.0 staging build only. Its 240 questions passed automated structural, language-field, curriculum-link, unique-option and answer-key consistency checks after targeted corrections. Independent human Malay/translation review is deferred for staging feedback; production remains disabled.",
-    "Malay Flashcards use the 650-entry Malay Dictionary as a source bank; each card includes existing English and Simplified Chinese support definitions. The feature is enabled in staging only."
+    "Malay is active in Production across Dictionary, Lessons, Daily Learning, Quiz and Flashcards.",
+    "U3.7 expanded the Malay Dictionary from 650 to 867 searchable headwords across 113 word families.",
+    "Production Daily Learning contains 120 active Malay Topics, 120 active Malay Applications and 93 Daily Discovery entries.",
+    "The Production Malay Quiz bank contains 240 approved questions: 120 with English support and 120 with Simplified Chinese support.",
+    "AI-assisted Malay content remains eligible for gradual independent human editorial review after release; this is not a development, merge or deployment gate.",
+    "Record authorship, source and licence for any future imported or adapted content; no third-party dictionary text should be copied without rights verification."
+  ],
+  "translationPairs": [
+    {
+      "sourceLanguageCode": "ms",
+      "targetLanguageCode": "ja",
+      "status": "available-for-existing-course"
+    }
   ]
 }

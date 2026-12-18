@@ -82,3 +82,193 @@ test("same-language lesson targets skip self-translation registration",()=>{
  assert.equal(changed.lessons.translations.length,1);
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("en.lesson.one","en","zh").content.title,"Translated title");
 });
+
+test("Japanese legacy headwords receive collision-safe Unicode IDs and directed translation records",()=>{
+ const p=packages.createPackage({
+  languageCode:"ja",translationLanguageCode:"en",contentVersion:"u3.10-preparation-fixture",
+  content:{dictionary:{entries:[{
+   word:"食べる",reading:"たべる",partOfSpeech:["verb"],conjugationClass:"ichidan",
+   furigana:[{surface:"食",reading:"た"},{surface:"べる",reading:"べる"}],
+   jlpt:{band:"N5",classification:"estimated",confidence:"medium",rationale:"Common foundational verb."},
+   forms:[{surface:"食べます",reading:"たべます",formType:"polite"}],
+   examples:[{sentence:"りんごを食べます。",reading:"りんごをたべます。",translations:{en:"I eat an apple.",zh:"我吃苹果。",ms:"Saya makan epal."}}],
+   headwordTranslations:{en:"to eat",zh:"吃",ms:"makan"},
+   provenance:{sourceType:"owner-authored",sourceName:"Owner source",license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"},
+   translationProvenance:{
+    en:{sourceType:"model-assisted",sourceName:"Model output",modelName:"GPT",modelVersion:"test",generatedAt:"2026-12-14",license:"verified-output",licenseStatus:"verified"},
+    zh:{sourceType:"owner-authored",sourceName:"Owner translation",license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"},
+    ms:{sourceType:"owner-authored",sourceName:"Owner translation",license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"}
+   },
+   humanReviewStatus:"post-release-pending",
+   senses:[{definition:"To eat.",translations:{en:"To eat.",zh:"吃",ms:"Makan."}}]
+  }]}}
+ });
+ const entry=p.dictionary.entries[0];
+ assert.equal(entry.id,"legacy.ja.dictionary.98df-3079-308b.entry");
+ assert.equal(entry.headwordTranslations.en,"to eat");
+ assert.equal(entry.word,"食べる");
+ assert.equal(entry.reading,"たべる");
+ assert.equal(entry.pronunciation.system,"kana-reading");
+ assert.equal(entry.pronunciation.value,"たべる");
+ assert.deepEqual(entry.partOfSpeech,["verb"]);
+ assert.equal(entry.conjugationClass,"ichidan");
+ assert.equal(entry.furigana.map(segment=>segment.surface).join(""),"食べる");
+ assert.equal(entry.forms[0].surface,"食べます");
+ assert.equal(entry.examples[0].translations.ms,"Saya makan epal.");
+ assert.equal(entry.jlpt.band,"N5");
+ assert.equal(entry.provenance.sourceName,"Owner source");
+ assert.equal(entry.translationProvenance.en.modelName,"GPT");
+ assert.equal(entry.translationProvenance.ms.sourceType,"owner-authored");
+ assert.equal(entry.humanReviewStatus,"post-release-pending");
+ assert.notEqual(entry.provenance,entry.legacySource.provenance);
+ assert.notEqual(entry.translationProvenance,entry.legacySource.translationProvenance);
+ assert.notEqual(entry.translationProvenance.en,entry.legacySource.translationProvenance.en);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.id,"ja","en").provenance.modelName,"GPT");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.senses[0].id,"ja","ms").provenance.sourceType,"owner-authored");
+ assert.deepEqual(
+  [...new Set(p.dictionary.translations.map(record=>record.targetLanguageCode))].sort(),
+  ["en","ms","zh"]
+ );
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.id,"ja","en").content.headword,"to eat");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entry.senses[0].id,"ja","ms").content.definition,"Makan.");
+ assert.equal(window.SWIFT_LANGUAGE_REGISTRY.get("ja").status,"inactive");
+});
+
+
+test("English Chinese and Malay packages register their directed Japanese headword and sense translations",()=>{
+ const provenance={
+  sourceType:"model-assisted",sourceName:"Japanese translation fixture",
+  modelName:"GPT",modelVersion:"test",generatedAt:"2026-12-14",
+  license:"verified-output",licenseStatus:"verified"
+ };
+ for(const sourceLanguageCode of ["en","zh","ms"]){
+  const p=packages.createPackage({
+   languageCode:sourceLanguageCode,contentVersion:"u3.10-directed-ja-fixture",
+   content:{dictionary:{entries:[{
+    id:"u3.10."+sourceLanguageCode+".ja.headword",
+    word:sourceLanguageCode==="zh"?"吃":sourceLanguageCode==="ms"?"makan":"eat",
+    headwordTranslations:{ja:"食べる"},
+    translationProvenance:{ja:provenance},
+    senses:[{
+     id:"u3.10."+sourceLanguageCode+".ja.sense",
+     definition:"Source-language meaning.",
+     translations:{ja:"食べる"},
+     translationProvenance:{ja:provenance}
+    }]
+   }]}}
+  });
+  const entry=p.dictionary.entries[0];
+  const headword=window.SWIFT_TRANSLATION_REGISTRY.get(entry.id,sourceLanguageCode,"ja");
+  const sense=window.SWIFT_TRANSLATION_REGISTRY.get(entry.senses[0].id,sourceLanguageCode,"ja");
+  assert.equal(headword.content.headword,"食べる",sourceLanguageCode+" headword translation");
+  assert.equal(sense.content.definition,"食べる",sourceLanguageCode+" sense translation");
+  assert.equal(headword.provenance.modelName,"GPT",sourceLanguageCode+" target-specific headword provenance");
+  assert.equal(sense.provenance.modelVersion,"test",sourceLanguageCode+" target-specific sense provenance");
+ }
+});
+
+
+test("Japanese-connected translations reject missing field-level provenance before registering any pair",()=>{
+ const senseProvenance={
+  sourceType:"owner-authored",sourceName:"Owner translation",
+  license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+ };
+ const missingSenseId="u3.10.en.ja.missing-sense-provenance";
+ assert.throws(()=>packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-missing-sense-provenance",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.ja.missing-sense-headword",
+   word:"eat",headwordTranslations:{ja:"食べる"},
+   translationProvenance:{ja:senseProvenance},
+   senses:[{id:missingSenseId,definition:"To eat.",translations:{ja:"食べる"}}]
+  }]}}
+ }),/Japanese-connected sense translations require target-specific provenance/);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.ja.missing-sense-headword","en","ja"),null,
+  "preflight must not leave a headword translation registered when a sense fails");
+
+ assert.throws(()=>packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-missing-headword-provenance",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.ja.missing-headword-provenance",
+   word:"eat",headwordTranslations:{ja:"食べる"},
+   translationProvenance:{
+    sourceType:"owner-authored",sourceName:"Generic but not target-specific",
+    license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+   },
+   senses:[{
+    id:"u3.10.en.ja.sense-provenance",
+    definition:"To eat.",translations:{ja:"食べる"},
+    translationProvenance:{ja:senseProvenance}
+   }]
+  }]}}
+ }),/Japanese-connected headword translations require target-specific provenance/);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.ja.missing-headword-provenance","en","ja"),null);
+});
+
+
+test("legacy single-record provenance remains compatible for non-Japanese translations",()=>{
+ const p=packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-legacy-provenance-fixture",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.zh.legacy-provenance",word:"hello",
+   headwordTranslations:{zh:"你好"},
+   translationProvenance:{
+    sourceType:"owner-authored",sourceName:"Legacy shared translation provenance",
+    license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+   }
+  }]}}
+ });
+ const record=window.SWIFT_TRANSLATION_REGISTRY.get("u3.10.en.zh.legacy-provenance","en","zh");
+ assert.equal(record.provenance.sourceName,"Legacy shared translation provenance");
+});
+
+
+test("Japanese-connected example translations require target-specific provenance",()=>{
+ const exampleId="u3.10.en.ja.example-provenance";
+ const missing=packages.createPackage.bind(packages);
+ assert.throws(()=>missing({
+  languageCode:"en",contentVersion:"u3.10-example-provenance-missing",
+  content:{dictionary:{entries:[{
+   id:"u3.10.en.example-provenance-missing",word:"hello",
+   examples:[{sentence:"Hello.",translations:{ja:"こんにちは。"}}]
+  }]}}
+ }),/Japanese-connected example translations require target-specific provenance/);
+
+ const entryProvenance={
+  ja:{
+   sourceType:"owner-authored",sourceName:"Owner example translation",
+   license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+  }
+ };
+ packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-example-provenance-valid",
+  content:{dictionary:{entries:[{
+   id:exampleId,word:"hello",
+   translationProvenance:entryProvenance,
+   examples:[{sentence:"Hello.",translations:{ja:"こんにちは。"}}]
+  }]}}
+ });
+});
+
+test("Japanese-connected nested sense examples require target-specific provenance before any pair is registered",()=>{
+ const entryId="u3.10.en.ja.nested-example-headword";
+ const senseId="u3.10.en.ja.nested-example-sense";
+ assert.throws(()=>packages.createPackage({
+  languageCode:"en",contentVersion:"u3.10-nested-example-provenance-missing",
+  content:{dictionary:{entries:[{
+   id:entryId,word:"hello",
+   senses:[{
+    id:senseId,definition:"A greeting.",translations:{ja:"挨拶"},
+    translationProvenance:{ja:{
+     sourceType:"owner-authored",sourceName:"Owner sense translation",
+     license:"owner-original",licenseStatus:"owner-original",attribution:"SwiftDictionary"
+    }},
+    examples:[{sentence:"Hello.",translations:{ja:"こんにちは。"}}]
+   }]
+  }]}}
+ }),/Japanese-connected example translations require target-specific provenance/);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(entryId,"en","ja"),null,
+  "no headword translation should be registered for the example-only fixture");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(senseId,"en","ja"),null,
+  "example validation must finish before the sense translation is registered");
+});

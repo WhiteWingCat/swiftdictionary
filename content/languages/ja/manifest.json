@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "languageCode": "ja",
+  "name": "Japanese",
+  "nativeName": "日本語",
+  "locale": "ja-JP",
+  "script": "Jpan",
+  "status": "inactive",
+  "preparationOnly": true,
+  "preparationMilestone": "U3.10",
+  "launchMilestone": "U4.0",
+  "contentVersion": "u3.10-preparation-0.1.0",
+  "capabilities": {
+    "dictionary": false,
+    "lessons": false,
+    "dailyLearning": false,
+    "quiz": false,
+    "flashcards": false,
+    "gridMode": "word",
+    "pronunciation": "kana-reading",
+    "morphology": "japanese-inflection",
+    "tokenisation": "intl-segmenter-mixed-script",
+    "translationTargetForExistingCourses": true,
+    "learningCourse": false,
+    "translationTarget": true
+  },
+  "packages": {
+    "dictionary": {
+      "status": "not-started",
+      "files": [],
+      "knownHeadwordCount": 0
+    },
+    "lessons": {
+      "status": "not-started",
+      "files": [],
+      "permanentLessonCount": 0
+    },
+    "dailyLearning": {
+      "status": "not-started",
+      "files": [],
+      "catalogueCounts": {
+        "dailyTopic": 0,
+        "dailyApplication": 0,
+        "dailyDiscovery": 0,
+        "dailyRevision": "not-started"
+      }
+    },
+    "quiz": {
+      "status": "not-started",
+      "files": [],
+      "questionCount": 0
+    },
+    "flashcards": {
+      "status": "not-started",
+      "files": [],
+      "cardCount": 0
+    }
+  },
+  "translationTargets": [
+    "en",
+    "zh",
+    "ms"
+  ],
+  "translationPairs": [
+    {
+      "sourceLanguageCode": "ja",
+      "targetLanguageCode": "en",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "en",
+      "targetLanguageCode": "ja",
+      "status": "available-for-existing-course"
+    },
+    {
+      "sourceLanguageCode": "ja",
+      "targetLanguageCode": "zh",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "zh",
+      "targetLanguageCode": "ja",
+      "status": "available-for-existing-course"
+    },
+    {
+      "sourceLanguageCode": "ja",
+      "targetLanguageCode": "ms",
+      "status": "planned"
+    },
+    {
+      "sourceLanguageCode": "ms",
+      "targetLanguageCode": "ja",
+      "status": "available-for-existing-course"
+    }
+  ],
+  "linguisticFoundations": {
+    "sourceNormalization": "NFC",
+    "searchNormalization": "NFKC-only-for-search",
+    "tokenisation": "Intl.Segmenter ja-JP word segmentation; no POS, lemma or conjugation analysis",
+    "ime": "composition-aware Dictionary search",
+    "readingFields": [
+      "hiragana",
+      "katakana",
+      "romaji"
+    ],
+    "morphology": "explicit dictionary-form and inflection records to be designed",
+    "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading",
+    "translationProvenance": "required per target language (en, zh, ms); each translation has independent source, licence and attribution metadata"
+  },
+  "provenancePolicy": "No Japanese corpus imported. Each source entry and each en/zh/ms translation requires separate provenance. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
+  "notes": [
+    "Japanese remains inactive as a learning course; its translation-target role is enabled for the three existing courses.",
+    "No Japanese content files, vocabulary, lessons, questions or flashcards are included.",
+    "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
+    "Japanese is inactive as a learning course but available as a translation target for existing English, Chinese and Malay courses in U3.10.",
+    "Reverse Japanese-source translation pairs remain planned for U4.0; no Japanese learning package is included in U3.10."
+  ],
+  "contentContract": "content/languages/ja/README.md",
+  "contentValidator": "scripts/japanese/validate-japanese-content.mjs",
+  "translationPairRequirements": {
+    "ja-to-en-zh-ms": {
+      "headword": "headwordTranslations.{targetLanguageCode}",
+      "sense": "senses[].translations.{targetLanguageCode}",
+      "provenance": "translationProvenance.{targetLanguageCode}",
+      "status": "planned"
+    },
+    "en-zh-ms-to-ja": {
+      "headword": "headwordTranslations.ja",
+      "headwordProvenance": "translationProvenance.ja",
+      "sense": "senses[].translations.ja",
+      "senseProvenance": "senses[].translationProvenance.ja",
+      "status": "planned"
+    }
+  }
+}

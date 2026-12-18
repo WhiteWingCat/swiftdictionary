@@ -389,66 +389,66 @@ Lessons and Quiz use one text anchor and size. */
 </style>
 </head>
 <body>
-  <div id="swiftAuthLoading" class="swift-auth-loading" role="status" aria-live="polite" aria-label="Preparing your SwiftDictionary account">
+  <div id="swiftAuthLoading" class="swift-auth-loading" role="status" aria-live="polite" aria-label="Preparing your SwiftDictionary account" data-i18n-aria-label="loading.account.title">
     <section class="swift-auth-loading-card">
       <span class="swift-auth-spinner" aria-hidden="true"></span>
-      <h2 id="swiftAuthLoadingTitle">Preparing SwiftDictionary</h2>
-      <p id="swiftAuthLoadingMessage">Checking your sign-in and loading your account…</p>
+      <h2 id="swiftAuthLoadingTitle" data-i18n="loading.account.title">Preparing SwiftDictionary</h2>
+      <p id="swiftAuthLoadingMessage" data-i18n="loading.account.message">Checking your sign-in and loading your account…</p>
     </section>
   </div>
   <div id="swiftPageLoading" class="swift-page-loading" hidden aria-hidden="true">
     <section class="swift-auth-loading-card" role="status" aria-live="polite" aria-atomic="true">
       <span class="swift-auth-spinner" aria-hidden="true"></span>
-      <h2 id="swiftPageLoadingTitle">Loading content…</h2>
-      <p id="swiftPageLoadingMessage">Please wait while this section is prepared.</p>
+      <h2 id="swiftPageLoadingTitle" data-i18n="loading.page.title">Loading content…</h2>
+      <p id="swiftPageLoadingMessage" data-i18n="loading.page.message">Please wait while this section is prepared.</p>
     </section>
   </div>
   <header>
     <div class="wrap topbar">
       <div class="brand"><div class="brand-icon">S</div><span>SwiftDictionary</span></div>
-      <div class="top-actions"><div class="course-controls" id="globalCourseControls" aria-label="Learning language settings">
-          <label class="course-selector-wrap course-selector-pill" for="courseSelect"><span class="course-control-icon" aria-hidden="true">📘</span><select id="courseSelect" aria-label="Learning course"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
-          <label class="course-selector-wrap course-selector-pill" for="translationSelect"><span class="course-control-icon" aria-hidden="true">🌐</span><select id="translationSelect" aria-label="Translation language"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
+      <div class="top-actions"><div class="course-controls" id="globalCourseControls" aria-label="Learning language settings" data-i18n-aria-label="shell.learningSettings">
+          <label class="course-selector-wrap course-selector-pill" for="courseSelect"><span class="course-control-icon" aria-hidden="true">📘</span><select id="courseSelect" aria-label="Learning course" data-i18n-aria-label="shell.learningCourse"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
+          <label class="course-selector-wrap course-selector-pill" for="translationSelect"><span class="course-control-icon" aria-hidden="true">🌐</span><select id="translationSelect" aria-label="Translation language" data-i18n-aria-label="shell.translationLanguage"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option><option value="ja">日本語</option></select></label>
         </div>
-        <button id="premiumPlanOpen" class="secondary-button premium-plan-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="premiumPlanDialog">Premium plan</button>
-        <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel">Account</span><span aria-hidden="true">⌄</span></button>
-          <div id="accountMenu" class="account-menu" role="group" aria-label="Account options" hidden>
-            <div id="accountMenuEmail" class="menu-email">Not signed in</div>
-            <button type="button" id="menuPremiumPlanOpen" class="account-menu-premium-trigger">✦ <span>Premium plan</span></button>
-            <button type="button" id="pwaInstallButton"><span aria-hidden="true">↓</span> <span>Install SwiftDictionary</span></button>
-            <span id="pwaStatus" role="status" aria-live="polite">Install SwiftDictionary on this device.</span>
+        <button id="premiumPlanOpen" data-i18n="shell.premiumPlan" class="secondary-button premium-plan-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="premiumPlanDialog">Premium plan</button>
+        <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel" data-i18n="shell.account">Account</span><span aria-hidden="true">⌄</span></button>
+          <div id="accountMenu" class="account-menu" role="group" aria-label="Account options" data-i18n-aria-label="shell.accountOptions" hidden>
+            <div id="accountMenuEmail" class="menu-email" data-i18n="shell.notSignedIn">Not signed in</div>
+            <button type="button" id="menuPremiumPlanOpen" class="account-menu-premium-trigger">✦ <span data-i18n="shell.premiumPlan">Premium plan</span></button>
+            <button type="button" id="pwaInstallButton"><span aria-hidden="true">↓</span> <span data-i18n="shell.install">Install SwiftDictionary</span></button>
+            <span id="pwaStatus" role="status" aria-live="polite" data-i18n="shell.installStatus">Install SwiftDictionary on this device.</span>
             <div class="menu-divider"></div>
             <div class="menu-email">Choose profile icon</div>
-            <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose profile icon">
+            <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose profile icon" data-i18n-aria-label="shell.chooseAvatar">
               <button type="button" class="avatar-choice" data-avatar="🐦" aria-label="Bird icon" aria-pressed="true">🐦</button><button type="button" class="avatar-choice" data-avatar="🐱" aria-label="Cat icon" aria-pressed="false">🐱</button><button type="button" class="avatar-choice" data-avatar="🦊" aria-label="Fox icon" aria-pressed="false">🦊</button><button type="button" class="avatar-choice" data-avatar="🐼" aria-label="Panda icon" aria-pressed="false">🐼</button><button type="button" class="avatar-choice" data-avatar="🐸" aria-label="Frog icon" aria-pressed="false">🐸</button><button type="button" class="avatar-choice" data-avatar="🦉" aria-label="Owl icon" aria-pressed="false">🦉</button><button type="button" class="avatar-choice" data-avatar="🐢" aria-label="Turtle icon" aria-pressed="false">🐢</button><button type="button" class="avatar-choice" data-avatar="🦋" aria-label="Butterfly icon" aria-pressed="false">🦋</button><button type="button" class="avatar-choice" data-avatar="🌿" aria-label="Leaf icon" aria-pressed="false">🌿</button><button type="button" class="avatar-choice" data-avatar="⭐" aria-label="Star icon" aria-pressed="false">⭐</button><button type="button" class="avatar-choice" data-avatar="🌙" aria-label="Moon icon" aria-pressed="false">🌙</button><button type="button" class="avatar-choice" data-avatar="🌸" aria-label="Flower icon" aria-pressed="false">🌸</button>
             </div>
             <div class="menu-divider"></div>
-            <button type="button" id="menuSignIn">↗ <span>Sign in</span></button>
-            <button type="button" id="menuProfile">◉ <span>Dashboard</span></button>
-            <button type="button" id="menuPreferences">⚙ <span>Preferences</span></button>
-            <button type="button" id="menuSwitchAccount">⇄ <span>Switch account</span></button>
-            <button type="button" id="menuSignOut">↪ <span>Sign out</span></button>
+            <button type="button" id="menuSignIn">↗ <span data-i18n="shell.signIn">Sign in</span></button>
+            <button type="button" id="menuProfile">◉ <span data-i18n="shell.dashboard">Dashboard</span></button>
+            <button type="button" id="menuPreferences">⚙ <span data-i18n="shell.preferences">Preferences</span></button>
+            <button type="button" id="menuSwitchAccount">⇄ <span data-i18n="shell.switchAccount">Switch account</span></button>
+            <button type="button" id="menuSignOut">↪ <span data-i18n="shell.signOut">Sign out</span></button>
           </div>
         </div></div>
     </div>
     <nav class="wrap primary-nav" aria-label="Main navigation">
-      <button type="button" data-page="dictionary" aria-current="page"><span class="nav-icon" aria-hidden="true">🔎</span><span>Dictionary</span></button>
-      <button type="button" data-page="lessons"><span class="nav-icon" aria-hidden="true">📖</span><span>Lessons</span></button>
-      <button type="button" data-page="quiz"><span class="nav-icon" aria-hidden="true">🧠</span><span>Quiz</span></button>
-      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🎮</span><span>Games</span></button>
+      <button type="button" data-page="dictionary" aria-current="page"><span class="nav-icon" aria-hidden="true">🔎</span><span data-i18n="nav.dictionary">Dictionary</span></button>
+      <button type="button" data-page="lessons"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="nav.lessons">Lessons</span></button>
+      <button type="button" data-page="quiz"><span class="nav-icon" aria-hidden="true">🧠</span><span data-i18n="nav.quiz">Quiz</span></button>
+      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="nav.games">Games</span></button>
     </nav>
   </header>
 
   <main class="wrap">
     <div id="dictionaryPage" aria-busy="true">
     <section class="hero-banner section-banner" aria-label="Dictionary introduction">
-      <div class="hero-banner-content section-banner-copy"><div class="eyebrow">WORD EXPLORER</div><h1>Dictionary</h1><p>Explore words, discover meanings and examples, and build your vocabulary.</p></div>
+      <div class="hero-banner-content section-banner-copy"><div class="eyebrow" data-i18n="dictionary.eyebrow">WORD EXPLORER</div><h1 data-i18n="dictionary.title">Dictionary</h1><p data-i18n="dictionary.intro">Explore words, discover meanings and examples, and build your vocabulary.</p></div>
     </section>
     <section class="hero">
       <div class="search-row">
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="search" type="search" placeholder="Search a word..." autocomplete="off" aria-label="Search words" disabled>
+          <input id="search" type="search" placeholder="Search a word..." data-i18n-placeholder="dictionary.searchPlaceholder" autocomplete="off" aria-label="Search words" data-i18n-aria-label="dictionary.searchLabel" disabled>
         </label>
         <button id="openDictionaryFilters" class="filter-button" type="button" aria-expanded="false" aria-controls="dictionaryFiltersPanel" disabled>☷ Filters</button>
       </div>
@@ -509,7 +509,7 @@ Lessons and Quiz use one text anchor and size. */
     </section>
     </div>
 
-    <section id="lessonsPage" class="page-panel lessons-page-shell" hidden aria-labelledby="lessonsHeading">
+    <section id="lessonsPage" data-ui-surface="lessons" class="page-panel lessons-page-shell" hidden aria-labelledby="lessonsHeading">
       <section class="learning-banner lessons-banner section-banner" aria-labelledby="lessonsHeading">
         <div class="lessons-banner-copy section-banner-copy"><p class="eyebrow">LEARNING</p><h1 id="lessonsHeading">Lessons</h1><p class="page-intro" id="lessonsBannerDescription">Build language skills through guided explanations, examples and short practice.</p></div>
         <div class="learning-banner-actions"><button type="button" class="lessons-help-tip-button" data-learning-help="lessons" aria-label="Help &amp; tips — Lessons introduction and FAQs" title="Help &amp; tips">?</button></div>
@@ -537,7 +537,7 @@ Lessons and Quiz use one text anchor and size. */
       <article id="lessonReader" class="lesson-detail-reader"><button id="lessonBack" class="secondary-button">← Back to lessons</button><div id="lessonReaderContent"></div></article>
       <p id="lessonStatus" role="status" aria-live="polite"></p>
     </section>
-    <section id="quizPage" class="page-panel" hidden aria-labelledby="quizHeading">
+    <section id="quizPage" data-ui-surface="quiz" class="page-panel" hidden aria-labelledby="quizHeading">
       <section class="learning-banner section-banner quiz-banner" aria-labelledby="quizHeading"><div class="section-banner-copy"><p class="eyebrow">KNOWLEDGE CHECK</p><h1 id="quizHeading">Quiz</h1><p class="page-intro">Test your understanding with mixed-topic questions. There is no timer and no pass or fail.</p></div><div class="learning-banner-actions"><button type="button" class="learning-help-button" data-learning-help="quiz" aria-label="Quiz introduction and FAQs" title="Help &amp; tips">?</button></div></section>
       <div id="quizChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Quiz is unavailable for this learning language</h2><p>Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.</p></div>
       <p id="quizTranslationNotice" class="quiz-translation-notice" hidden role="status"></p>
@@ -563,118 +563,118 @@ Lessons and Quiz use one text anchor and size. */
         <div id="quizResultsContent"></div><div class="quiz-results-actions"><button id="quizResultsHome" class="primary-button" type="button">Back to Quiz</button></div>
       </section>
     </section>
-    <section id="flashcardsPage" class="page-panel" hidden aria-label="Games">
+    <section id="flashcardsPage" data-ui-surface="flashcards" class="page-panel" hidden aria-label="Games">
       <button type="button" id="gamesHelpButton" class="learning-help-button games-page-help" data-learning-help="flashcards" aria-label="Help and tips — Games introduction and FAQs" title="Help and tips">?</button>
       <div id="flashcardsChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Chinese Flashcards are coming soon</h2><p>There is currently no Chinese learning course available in Flashcards. Switch your learning course to English to continue when Flashcards are released.</p></div>
       <div id="flashcardsApp" class="flash-home" aria-live="polite"></div>
     </section>
-    <section id="profilePage" class="page-panel" hidden aria-labelledby="profileHeading">
-      <section class="dashboard-hero-banner"><div class="dashboard-hero-content"><span id="dashboardAvatar" class="dashboard-avatar" aria-hidden="true">🐦</span><div><p class="dashboard-hero-kicker">YOUR LEARNING SPACE</p><h1 id="profileHeading">Your Dashboard</h1><p id="profileWelcome" class="page-intro">Your learning progress and account overview.</p></div></div></section>
-      <div id="profileSignedOut" class="coming-card" hidden><h2>Sign in to view your Dashboard</h2><p class="page-intro" style="margin:0 auto 16px">Your dashboard and learning progress are available after signing in.</p><button type="button" class="primary-button" id="profileSignIn">Sign in</button></div>
+    <section id="profilePage" data-ui-surface="profile" class="page-panel" hidden aria-labelledby="profileHeading">
+      <section class="dashboard-hero-banner"><div class="dashboard-hero-content"><span id="dashboardAvatar" class="dashboard-avatar" aria-hidden="true">🐦</span><div><p class="dashboard-hero-kicker" data-i18n="dashboard.kicker">YOUR LEARNING SPACE</p><h1 id="profileHeading" data-i18n="dashboard.title">Your Dashboard</h1><p id="profileWelcome" class="page-intro" data-i18n="dashboard.intro">Your learning progress and account overview.</p></div></div></section>
+      <div id="profileSignedOut" class="coming-card" hidden><h2 data-i18n="dashboard.signInTitle">Sign in to view your Dashboard</h2><p class="page-intro" style="margin:0 auto 16px" data-i18n="dashboard.signInDescription">Your dashboard and learning progress are available after signing in.</p><button type="button" class="primary-button" id="profileSignIn" data-i18n="shell.signIn">Sign in</button></div>
       <div id="profileContent" hidden>
-        <nav class="dashboard-tab-bar" role="tablist" aria-label="Dashboard sections">
-          <button type="button" class="dashboard-tab is-active" role="tab" aria-selected="true" aria-controls="dashboardTabFavourites" data-dashboard-tab="favourites"><span class="dashboard-tab-icon" aria-hidden="true">★</span><span>Favourites</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabProgress" data-dashboard-tab="progress"><span class="dashboard-tab-icon" aria-hidden="true">↗</span><span>Learning Progress</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAchievements" data-dashboard-tab="achievements"><span class="dashboard-tab-icon" aria-hidden="true">!</span><span>Achievements</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabHistory" data-dashboard-tab="history"><span class="dashboard-tab-icon" aria-hidden="true">◷</span><span>Daily History</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAnalytics" data-dashboard-tab="analytics"><span class="dashboard-tab-icon" aria-hidden="true">▥</span><span>Analytics</span></button>
+        <nav class="dashboard-tab-bar" role="tablist" aria-label="Dashboard sections" data-i18n-aria-label="dashboard.tabsLabel">
+          <button type="button" class="dashboard-tab is-active" role="tab" aria-selected="true" aria-controls="dashboardTabFavourites" data-dashboard-tab="favourites"><span class="dashboard-tab-icon" aria-hidden="true">★</span><span data-i18n="dashboard.favourites">Favourites</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabProgress" data-dashboard-tab="progress"><span class="dashboard-tab-icon" aria-hidden="true">↗</span><span data-i18n="dashboard.learningProgress">Learning Progress</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAchievements" data-dashboard-tab="achievements"><span class="dashboard-tab-icon" aria-hidden="true">!</span><span data-i18n="dashboard.achievements">Achievements</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabHistory" data-dashboard-tab="history"><span class="dashboard-tab-icon" aria-hidden="true">◷</span><span data-i18n="dashboard.dailyHistory">Daily History</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAnalytics" data-dashboard-tab="analytics"><span class="dashboard-tab-icon" aria-hidden="true">▥</span><span data-i18n="dashboard.analytics">Analytics</span></button>
         </nav>
         <section id="dashboardTabFavourites" class="dashboard-tab-panel" role="tabpanel">
-          <section class="profile-card"><h3>Favorite words</h3><p class="muted-note">Words you have saved from the Dictionary, organised by learning course.</p><details><summary>English</summary><div id="favoriteEnglishGrid" class="word-grid favorite-word-grid"></div></details><details><summary>简体中文</summary><div id="favoriteChineseGrid" class="word-grid character-grid favorite-word-grid"></div></details><details><summary>Bahasa Melayu</summary><div id="favoriteMalayGrid" class="word-grid favorite-word-grid"></div></details></section>
+          <section class="profile-card"><h3 data-i18n="dashboard.favoriteWords">Favorite words</h3><p class="muted-note" data-i18n="dashboard.favoriteDescription">Words you have saved from the Dictionary, organised by learning course.</p><details><summary>English</summary><div id="favoriteEnglishGrid" class="word-grid favorite-word-grid"></div></details><details><summary>简体中文</summary><div id="favoriteChineseGrid" class="word-grid character-grid favorite-word-grid"></div></details><details><summary>Bahasa Melayu</summary><div id="favoriteMalayGrid" class="word-grid favorite-word-grid"></div></details></section>
         </section>
         <section id="dashboardTabProgress" class="dashboard-tab-panel" role="tabpanel" hidden>
           <section class="dashboard-progress-shell">
-            <div class="dashboard-section-heading"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h3>Learning Progress</h3><p>Track completed learning activities by course and date. Searches and saved words are not counted as completed learning. Dates follow your profile timezone.</p></div></div>
-            <div class="dashboard-filter-row" role="group" aria-label="Learning progress course filter"><span class="dashboard-filter-label">Course</span>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
+            <div class="dashboard-section-heading"><div><p class="eyebrow" data-i18n="dashboard.learningJourney">YOUR LEARNING JOURNEY</p><h3 data-i18n="dashboard.learningProgress">Learning Progress</h3><p data-i18n="dashboard.progressDescription">Track completed learning activities by course and date. Searches and saved words are not counted as completed learning. Dates follow your profile timezone.</p></div></div>
+            <div class="dashboard-filter-row" role="group" aria-label="Learning progress course filter"><span class="dashboard-filter-label" data-i18n="dashboard.course">Course</span>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="all" aria-pressed="true" data-i18n="dashboard.allCourses">All courses</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">简体中文</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="course" data-filter-value="ms" aria-pressed="false">Bahasa Melayu</button>
             </div>
-            <div class="dashboard-filter-row" role="group" aria-label="Learning progress date filter"><span class="dashboard-filter-label">Date</span>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="90" aria-pressed="false">90 days</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="365" aria-pressed="true">365 days</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="all" aria-pressed="false">All time</button>
+            <div class="dashboard-filter-row" role="group" aria-label="Learning progress date filter"><span class="dashboard-filter-label" data-i18n="dashboard.date">Date</span>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="30" aria-pressed="false" data-i18n="dashboard.days30">30 days</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="90" aria-pressed="false" data-i18n="dashboard.days90">90 days</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="365" aria-pressed="true" data-i18n="dashboard.days365">365 days</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-progress-filter data-filter-group="range" data-filter-value="all" aria-pressed="false" data-i18n="dashboard.allTime">All time</button>
             </div>
-            <div id="dashboardLearningProgress"><p class="muted-note">Loading learning progress…</p></div>
+            <div id="dashboardLearningProgress"><p class="muted-note" data-i18n="dashboard.progressLoading">Loading learning progress…</p></div>
           </section>
-          <section class="profile-card"><h3>Daily allowance</h3><div id="dashboardAllowanceBars" class="dashboard-allowance-grid"></div><p id="allowanceDetails" class="muted-note">Daily allowances will appear here.</p></section>
+          <section class="profile-card"><h3 data-i18n="dashboard.dailyAllowance">Daily allowance</h3><div id="dashboardAllowanceBars" class="dashboard-allowance-grid"></div><p id="allowanceDetails" class="muted-note" data-i18n="dashboard.allowanceLoading">Daily allowances will appear here.</p></section>
         </section>
         <section id="dashboardTabAchievements" class="dashboard-tab-panel" role="tabpanel" hidden>
           <section class="dashboard-achievements-shell">
             <div class="dashboard-section-heading"><div><p class="eyebrow">MILESTONES & MASTERY</p><h3>Achievements</h3><p>Every milestone is measured against completed learning records, not starts or abandoned sessions.</p></div></div>
             <div class="dashboard-filter-row" role="group" aria-label="Achievement filter">
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true">All</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="progress" aria-pressed="false">In progress</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false">Unlocked</button>
-              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="locked" aria-pressed="false">Locked</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true" data-i18n="dashboard.all">All</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="progress" aria-pressed="false" data-i18n="dashboard.inProgress">In progress</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false" data-i18n="dashboard.unlocked">Unlocked</button>
+              <button type="button" class="dashboard-filter-button" data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="locked" aria-pressed="false" data-i18n="dashboard.locked">Locked</button>
             </div>
-            <div id="dashboardAchievementsGrid" class="dashboard-achievement-grid" aria-live="polite"><p class="muted-note">Achievement progress will appear after your records load.</p></div>
-            <p class="dashboard-data-note">Achievement progress is currently derived from existing account records. No separate achievement ledger or new activity tracking is written.</p>
+            <div id="dashboardAchievementsGrid" class="dashboard-achievement-grid" aria-live="polite"><p class="muted-note" data-i18n="dashboard.achievementLoading">Achievement progress will appear after your records load.</p></div>
+            <p class="dashboard-data-note" data-i18n="dashboard.dataNote">Achievement progress is currently derived from existing account records. No separate achievement ledger or new activity tracking is written.</p>
           </section>
         </section>
         <section id="dashboardTabHistory" class="dashboard-tab-panel" role="tabpanel" hidden>
-          <section class="profile-card dashboard-history-shell"><div class="dashboard-history-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Daily History</h3><p class="muted-note">Your completed learning sessions, grouped by activity.</p></div></div><div id="dashboardDailyHistory" class="dashboard-daily-history"><p class="muted-note">Loading today's learning history…</p></div></section>
+          <section class="profile-card dashboard-history-shell"><div class="dashboard-history-heading"><div><p class="eyebrow" data-i18n="dashboard.yourActivity">YOUR ACTIVITY</p><h3 data-i18n="dashboard.dailyHistory">Daily History</h3><p class="muted-note" data-i18n="dashboard.historyDescription">Your completed learning sessions, grouped by activity.</p></div></div><div id="dashboardDailyHistory" class="dashboard-daily-history"><p class="muted-note" data-i18n="dashboard.historyLoading">Loading today's learning history…</p></div></section>
         </section>
         <section id="dashboardTabAnalytics" class="dashboard-tab-panel" role="tabpanel" hidden>
           <section class="dashboard-analytics-shell">
             <div class="dashboard-section-heading"><div><p class="eyebrow">COURSE PERFORMANCE</p><h3>Lessons & Quiz analytics</h3><p>Compare completed Lessons and Quiz sessions across courses and time periods. Date grouping follows your profile timezone.</p></div></div>
-            <div class="dashboard-filter-row" role="group" aria-label="Analytics course filter"><span class="dashboard-filter-label">Course</span>
+            <div class="dashboard-filter-row" role="group" aria-label="Analytics course filter"><span class="dashboard-filter-label" data-i18n="dashboard.course">Course</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">简体中文</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="course" data-filter-value="ms" aria-pressed="false">Bahasa Melayu</button>
             </div>
-            <div class="dashboard-filter-row" role="group" aria-label="Analytics date filter"><span class="dashboard-filter-label">Date</span>
+            <div class="dashboard-filter-row" role="group" aria-label="Analytics date filter"><span class="dashboard-filter-label" data-i18n="dashboard.date">Date</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="range" data-filter-value="365" aria-pressed="false">365 days</button>
               <button type="button" class="dashboard-filter-button" data-dashboard-analytics-filter data-filter-group="range" data-filter-value="all" aria-pressed="false">All time</button>
             </div>
-            <div id="dashboardLessonsQuizAnalytics"><p class="muted-note">Loading course analytics…</p></div>
+            <div id="dashboardLessonsQuizAnalytics"><p class="muted-note" data-i18n="dashboard.analyticsLoading">Loading course analytics…</p></div>
           </section>
           <section class="profile-card dashboard-flashcard-shell" id="dashboardFlashcardSection">
-            <div class="dashboard-section-heading"><div><p class="eyebrow">RECALL PERFORMANCE</p><h3>Flashcards Insights</h3><p>Review recent recall accuracy and the areas that need another pass.</p></div></div>
+            <div class="dashboard-section-heading"><div><p class="eyebrow" data-i18n="dashboard.recallPerformance">RECALL PERFORMANCE</p><h3 data-i18n="dashboard.flashcardsInsights">Flashcards Insights</h3><p data-i18n="dashboard.flashcardsDescription">Review recent recall accuracy and the areas that need another pass.</p></div></div>
             <div class="dashboard-filter-row" role="group" aria-label="Flashcards course filter"><span class="dashboard-filter-label">Course</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">简体中文</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="ms" aria-pressed="false">Bahasa Melayu</button>
             </div>
             <div class="dashboard-filter-row" role="group" aria-label="Flashcards date filter"><span class="dashboard-filter-label">Date</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="365" aria-pressed="false">365 days</button><button type="button" class="dashboard-filter-button" data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="all" aria-pressed="false">All time</button>
             </div>
-            <div class="profile-grid"><div class="stat-card"><strong id="dashboardFlashcardGames">—</strong><span>Games completed</span></div><div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span>Cards reviewed</span></div><div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span>Recall accuracy</span></div></div>
-            <div id="dashboardFlashcardTrend" class="dashboard-mini-chart" aria-live="polite"><p class="muted-note">Loading Flashcards performance…</p></div>
-            <div class="dashboard-flashcard-weak-card"><div class="dashboard-weak-memory-heading"><div><p class="eyebrow">PERSONALISED REVIEW</p><h4>Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review>Review Weak Memory</button></div></div>
-            <p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p>
+            <div class="profile-grid"><div class="stat-card"><strong id="dashboardFlashcardGames">—</strong><span data-i18n="dashboard.gamesCompleted">Games completed</span></div><div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span data-i18n="dashboard.cardsReviewed">Cards reviewed</span></div><div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span data-i18n="dashboard.recallAccuracy">Recall accuracy</span></div></div>
+            <div id="dashboardFlashcardTrend" class="dashboard-mini-chart" aria-live="polite"><p class="muted-note" data-i18n="dashboard.flashcardsLoading">Loading Flashcards performance…</p></div>
+            <div class="dashboard-flashcard-weak-card"><div class="dashboard-weak-memory-heading"><div><p class="eyebrow" data-i18n="dashboard.personalizedReview">PERSONALISED REVIEW</p><h4 data-i18n="dashboard.weakMemory">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review data-i18n="dashboard.reviewWeakMemory">Review Weak Memory</button></div></div>
+            <p id="dashboardFlashcardStatus" class="muted-note" data-i18n="dashboard.flashcardStatus">Statistics are based on your recent completed Flashcard games.</p>
           </section>
           <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection">
-            <div class="dashboard-section-heading"><div><p class="eyebrow">TILE CHALLENGE PERFORMANCE</p><h3>EducationTile Insights</h3><p>Track successful rounds, accuracy and outcomes across your completed challenges.</p></div></div>
+            <div class="dashboard-section-heading"><div><p class="eyebrow" data-i18n="dashboard.tileChallenge">TILE CHALLENGE PERFORMANCE</p><h3 data-i18n="dashboard.educationTileInsights">EducationTile Insights</h3><p data-i18n="dashboard.educationTileDescription">Track successful rounds, accuracy and outcomes across your completed challenges.</p></div></div>
             <div class="dashboard-filter-row" role="group" aria-label="EducationTile course filter"><span class="dashboard-filter-label">Course</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button><button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button><button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">简体中文</button><button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="ms" aria-pressed="false">Bahasa Melayu</button>
             </div>
             <div class="dashboard-filter-row" role="group" aria-label="EducationTile date filter"><span class="dashboard-filter-label">Date</span>
               <button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button><button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button><button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="365" aria-pressed="false">365 days</button><button type="button" class="dashboard-filter-button" data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="all" aria-pressed="false">All time</button>
             </div>
-            <div class="profile-grid"><div class="stat-card"><strong id="dashboardEducationTileGames">—</strong><span>Games completed</span></div><div class="stat-card"><strong id="dashboardEducationTileRounds">—</strong><span>Successful rounds</span></div><div class="stat-card"><strong id="dashboardEducationTileMistakes">—</strong><span>Mistakes made</span></div><div class="stat-card"><strong id="dashboardEducationTileAccuracy">—</strong><span>Answer accuracy</span></div><div class="stat-card"><strong id="dashboardEducationTileWinRate">—</strong><span>Win rate</span></div></div>
-            <div id="dashboardEducationTileTrend" class="dashboard-mini-chart" aria-live="polite"><p class="muted-note">Loading EducationTile performance…</p></div>
-            <h4 class="review-topics-heading">Recent course pairs</h4><div id="dashboardEducationTilePairs" class="dashboard-educationtile-pairs"><p class="muted-note">EducationTile course-pair statistics will appear here.</p></div>
-            <p id="dashboardEducationTileStatus" class="muted-note">Statistics are based on your latest completed EducationTile games.</p>
+            <div class="profile-grid"><div class="stat-card"><strong id="dashboardEducationTileGames">—</strong><span>Games completed</span></div><div class="stat-card"><strong id="dashboardEducationTileRounds">—</strong><span data-i18n="dashboard.successfulRounds">Successful rounds</span></div><div class="stat-card"><strong id="dashboardEducationTileMistakes">—</strong><span data-i18n="dashboard.mistakesMade">Mistakes made</span></div><div class="stat-card"><strong id="dashboardEducationTileAccuracy">—</strong><span data-i18n="dashboard.answerAccuracy">Answer accuracy</span></div><div class="stat-card"><strong id="dashboardEducationTileWinRate">—</strong><span data-i18n="dashboard.winRate">Win rate</span></div></div>
+            <div id="dashboardEducationTileTrend" class="dashboard-mini-chart" aria-live="polite"><p class="muted-note" data-i18n="dashboard.educationTileLoading">Loading EducationTile performance…</p></div>
+            <h4 class="review-topics-heading" data-i18n="dashboard.recentCoursePairs">Recent course pairs</h4><div id="dashboardEducationTilePairs" class="dashboard-educationtile-pairs"><p class="muted-note" data-i18n="dashboard.pairStatsLoading">EducationTile course-pair statistics will appear here.</p></div>
+            <p id="dashboardEducationTileStatus" class="muted-note" data-i18n="dashboard.educationTileStatus">Statistics are based on your latest completed EducationTile games.</p>
           </section>
-          <section class="dashboard-practice-shell"><div class="dashboard-section-heading"><div><p class="eyebrow">LEARNING SIGNALS</p><h3>Practice Insights</h3><p>See how your recent practice is progressing and revisit Quiz questions you missed.</p></div></div>
+          <section class="dashboard-practice-shell"><div class="dashboard-section-heading"><div><p class="eyebrow" data-i18n="dashboard.learningSignals">LEARNING SIGNALS</p><h3 data-i18n="dashboard.practiceInsights">Practice Insights</h3><p data-i18n="dashboard.practiceDescription">See how your recent practice is progressing and revisit Quiz questions you missed.</p></div></div>
             <div class="profile-grid">
-              <div class="stat-card"><strong id="practiceAccuracy">—</strong><span>Recent practice accuracy</span></div>
+              <div class="stat-card"><strong id="practiceAccuracy">—</strong><span data-i18n="dashboard.practiceAccuracy">Recent practice accuracy</span></div>
               
-              <div class="stat-card"><strong id="practiceSummaries">0</strong><span>Recent practice summaries</span></div>
-              <div class="stat-card"><strong id="practiceRetries">0</strong><span>Retry attempts</span></div>
+              <div class="stat-card"><strong id="practiceSummaries">0</strong><span data-i18n="dashboard.practiceSummaries">Recent practice summaries</span></div>
+              <div class="stat-card"><strong id="practiceRetries">0</strong><span data-i18n="dashboard.retryAttempts">Retry attempts</span></div>
             </div>
-            <div class="dashboard-practice-trend-panel"><div class="dashboard-practice-chart-heading"><div><h4>Recent practice sessions</h4><p>First-attempt accuracy across your 10 latest scored activities</p></div><div class="dashboard-practice-legend"><span><i class="is-correct"></i> Correct</span><span><i class="is-incorrect"></i> Missed</span></div></div><div id="dashboardPracticeTrend" class="dashboard-practice-trend" aria-live="polite"><p class="muted-note">Loading practice performance…</p></div><div class="dashboard-practice-totals"><span>Correct first attempts <strong id="practiceCorrectCount">0</strong></span><span>Missed first attempts <strong id="practiceIncorrectCount">0</strong></span></div></div><div id="dashboardPracticeTopicChart" class="dashboard-practice-topic-chart" aria-label="Topic accuracy overview"></div><section class="dashboard-quiz-review-panel" aria-labelledby="practiceQuizReviewHeading"><div class="dashboard-quiz-review-heading"><div><p class="eyebrow">TARGETED PRACTICE</p><h4 id="practiceQuizReviewHeading">Quiz answers to revisit</h4><p>Review missed questions and return to the lesson behind them.</p></div><span class="dashboard-quiz-review-mark" aria-hidden="true">!</span></div><ul id="practiceQuizWrongAnswers" class="practice-quiz-wrong-list"><li class="muted-note">Complete a Quiz to see missed questions and their related lessons.</li></ul></section>
-            <p id="practiceInsightsDetails" class="muted-note">Practice Insights combines recent lesson practice, Daily Learning and completed Quiz results. Quiz answers remain private to your account and can link back to their source lessons.</p><p id="dashboardPracticeSummary" class="muted-note" aria-live="polite"></p>
+            <div class="dashboard-practice-trend-panel"><div class="dashboard-practice-chart-heading"><div><h4 data-i18n="dashboard.recentPracticeSessions">Recent practice sessions</h4><p data-i18n="dashboard.practiceAccuracyDescription">First-attempt accuracy across your 10 latest scored activities</p></div><div class="dashboard-practice-legend"><span><i class="is-correct"></i> <span data-i18n="dashboard.correct">Correct</span></span><span><i class="is-incorrect"></i> <span data-i18n="dashboard.missed">Missed</span></span></div></div><div id="dashboardPracticeTrend" class="dashboard-practice-trend" aria-live="polite"><p class="muted-note" data-i18n="dashboard.practiceLoading">Loading practice performance…</p></div><div class="dashboard-practice-totals"><span><span data-i18n="dashboard.correctFirstAttempts">Correct first attempts</span> <strong id="practiceCorrectCount">0</strong></span><span><span data-i18n="dashboard.missedFirstAttempts">Missed first attempts</span> <strong id="practiceIncorrectCount">0</strong></span></div></div><div id="dashboardPracticeTopicChart" class="dashboard-practice-topic-chart" aria-label="Topic accuracy overview" data-i18n-aria-label="dashboard.topicAccuracy"></div><section class="dashboard-quiz-review-panel" aria-labelledby="practiceQuizReviewHeading"><div class="dashboard-quiz-review-heading"><div><p class="eyebrow" data-i18n="dashboard.targetedPractice">TARGETED PRACTICE</p><h4 id="practiceQuizReviewHeading" data-i18n="dashboard.quizAnswersToRevisit">Quiz answers to revisit</h4><p data-i18n="dashboard.reviewMissed">Review missed questions and return to the lesson behind them.</p></div><span class="dashboard-quiz-review-mark" aria-hidden="true">!</span></div><ul id="practiceQuizWrongAnswers" class="practice-quiz-wrong-list"><li class="muted-note" data-i18n="dashboard.quizReviewEmpty">Complete a Quiz to see missed questions and their related lessons.</li></ul></section>
+            <p id="practiceInsightsDetails" class="muted-note" data-i18n="dashboard.practiceDetails">Practice Insights combines recent lesson practice, Daily Learning and completed Quiz results. Quiz answers remain private to your account and can link back to their source lessons.</p><p id="dashboardPracticeSummary" class="muted-note" aria-live="polite"></p>
           </section>
         </section>
       </div>
       <div id="dashboardReviewOverlay" class="dashboard-review-overlay" hidden>
         <section class="dashboard-review-dialog" role="dialog" aria-modal="true" aria-labelledby="dashboardReviewTitle">
-          <header class="dashboard-review-header"><div><p class="eyebrow">DAILY HISTORY</p><h2 id="dashboardReviewTitle">Activity review</h2></div><button type="button" class="dashboard-review-close" data-dashboard-review-close aria-label="Close review">×</button></header>
+          <header class="dashboard-review-header"><div><p class="eyebrow" data-i18n="dashboard.dailyHistory">DAILY HISTORY</p><h2 id="dashboardReviewTitle" data-i18n="dashboard.activityReview">Activity review</h2></div><button type="button" class="dashboard-review-close" data-dashboard-review-close aria-label="Close review" data-i18n-aria-label="dashboard.closeReview">×</button></header>
           <div id="dashboardReviewContent" class="dashboard-review-content"></div>
         </section>
       </div>
@@ -685,7 +685,7 @@ Lessons and Quiz use one text anchor and size. */
           <form id="preferencesForm" class="preference-form">
             <label>Display name <input id="displayNameInput" type="text" maxlength="80" autocomplete="name" placeholder="Optional display name"></label>
             <label>Learning language <select id="preferenceLearning"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
-            <label>Translation language <select id="preferenceTranslation"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
+            <label>Translation language <select id="preferenceTranslation"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option><option value="ja">日本語</option></select></label>
             <label>Timezone (IANA) <input id="preferenceTimezone" type="text" maxlength="64" placeholder="e.g. Asia/Kuala_Lumpur" required></label>
           </form>
           <div class="profile-actions"><button type="button" id="savePreferences" class="primary-button">Save preferences</button><span id="preferenceStatus" class="muted-note" aria-live="polite"></span></div>
@@ -838,20 +838,20 @@ Lessons and Quiz use one text anchor and size. */
       </div>
     </article>
   </div>
-<div id="accountDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><article class="modal" style="padding:24px;max-width:520px;min-width:min(440px,100%);height:auto;max-height:90dvh;border-radius:18px;margin:auto;transform:none;animation:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="accountTitle">Your SwiftDictionary account</h2><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog">×</button></div><p>Sign in with Google to keep saved words and learning activity linked to your account across devices.</p><button id="googleSignIn" class="primary-button" type="button">Continue with Google</button> <button id="signOutButton" class="secondary-button" type="button" hidden>Sign out</button><p id="accountStatus" class="account-status" aria-live="polite">Account sync needs setup by the site owner. Local saved words still work on this device.</p><p class="tip">Your account feature uses Supabase authentication. Follow the README setup steps before enabling it publicly.</p></article></div>
+<div id="accountDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><article class="modal" style="padding:24px;max-width:520px;min-width:min(440px,100%);height:auto;max-height:90dvh;border-radius:18px;margin:auto;transform:none;animation:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="accountTitle" data-i18n="account.title">Your SwiftDictionary account</h2><button id="accountClose" class="icon-button" type="button" aria-label="Close account dialog" data-i18n-aria-label="account.close">×</button></div><p data-i18n="account.description">Sign in with Google to keep saved words and learning activity linked to your account across devices.</p><button id="googleSignIn" class="primary-button" type="button" data-i18n="account.continueGoogle">Continue with Google</button> <button id="signOutButton" class="secondary-button" type="button" hidden data-i18n="account.signOut">Sign out</button><p id="accountStatus" class="account-status" aria-live="polite">Account sync needs setup by the site owner. Local saved words still work on this device.</p><p class="tip" data-i18n="account.setupTip">Your account feature uses Supabase authentication. Follow the README setup steps before enabling it publicly.</p></article></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <div id="learningIntroBackdrop" class="learning-intro-backdrop" hidden>
     <section class="learning-intro-dialog" role="dialog" aria-modal="true" aria-labelledby="learningIntroTitle">
-      <p class="eyebrow">LEARNING GUIDE</p>
-      <h2 id="learningIntroTitle">Welcome</h2>
+      <p class="eyebrow" data-i18n="intro.eyebrow">LEARNING GUIDE</p>
+      <h2 id="learningIntroTitle" data-i18n="intro.welcome">Welcome</h2>
       <div id="learningIntroContent"></div>
-      <div class="learning-intro-actions"><button type="button" class="primary-button" id="learningIntroDismiss">Dismiss</button></div>
+      <div class="learning-intro-actions"><button type="button" class="primary-button" id="learningIntroDismiss" data-i18n="intro.dismiss">Dismiss</button></div>
     </section>
   </div>
 
   <script src="supabase-config.js"></script>
   <script src="age-gate.js?v=3.1.0-age3"></script>
-  <script src="js/core/language-registry.js?v=3.0.0-ms1"></script>
+  <script src="js/core/language-registry.js?v=3.10.0-ja43"></script>
   <script src="js/core/content-contracts.js?v=3.0.0"></script>
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
   <script src="js/languages/adapters.js?v=3.6.0-p2"></script>
@@ -860,6 +860,7 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/core/content-loader.js?v=3.7.0-p1"></script>
   <script src="js/core/feature-loader.js?v=3.2.1-p88"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p2"></script>
+  <script src="js/core/ui-localization-loader.js?v=3.10.0-ja1"></script>
   <script>
     // Load the isolated mock adapter only for explicit preview test sessions.
     // Normal signed-in Dictionary visits never download this test-only script.
@@ -878,6 +879,7 @@ Lessons and Quiz use one text anchor and size. */
     let storedCoursePreferences = {};
     try { storedCoursePreferences = JSON.parse(localStorage.getItem(preferenceStorageKey) || "{}"); } catch {}
     const activeLanguage = code => window.SWIFT_LANGUAGE_REGISTRY?.get(code)?.status === "active";
+    const activeTranslationLanguage = code => activeLanguage(code) || window.SWIFT_LANGUAGE_REGISTRY?.supports(code,"translationTarget") === true;
     const languageAdapter = code => window.SWIFT_LANGUAGE_ADAPTERS?.get(code) || null;
     const isChineseCourse = (code=course) => languageAdapter(code)?.gridMode === "single-han";
     const isMalayCourse = (code=course) => languageAdapter(code)?.morphology === "malay-affixation";
@@ -889,9 +891,10 @@ Lessons and Quiz use one text anchor and size. */
       return isChineseCourse(code) ? chineseWords : isEnglishCourse(code) ? englishWords : [];
     };
     let course = activeLanguage(storedCoursePreferences.learning_language) ? storedCoursePreferences.learning_language : "en";
-    let translationLanguage = activeLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
+    let translationLanguage = activeTranslationLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
     window.SWIFT_ACTIVE_COURSE = course;
     window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
     let words = dictionaryEntriesFor(course);
     let dictionarySearchIndex = null;
     function ensureDictionarySearchIndex() {
@@ -908,9 +911,9 @@ Lessons and Quiz use one text anchor and size. */
       }
     }
     function syncMalayTargetOptionAvailability() {
-      // All registered learning languages may also be selected as the support language.
-      // In particular, Malay–Malay is a supported same-language pair; do not silently
-      // disable it or rewrite the user's selection to English.
+      // Translation-target availability is independent of learning-course availability.
+      // Japanese is selectable here while remaining unavailable as a learning course.
+      // Preserve supported same-language pairs such as Malay–Malay.
       for (const selectorId of ["translationSelect","preferenceTranslation"]) {
         const option=document.querySelector("#"+selectorId+' option[value="ms"]');
         if(option){
@@ -1324,12 +1327,12 @@ Lessons and Quiz use one text anchor and size. */
       const box = document.createElement("div"); box.className = "visual-lesson";
       const glyph = document.createElement("div"); glyph.className = "visual-glyph"; glyph.textContent = item.word; box.appendChild(glyph);
       const content = document.createElement("div");
-      const title = document.createElement("strong"); title.textContent = "Character structure"; content.appendChild(title);
+      const title = document.createElement("strong"); title.textContent = translationLanguage === "ja" ? "漢字の構成" : "Character structure"; content.appendChild(title);
       const explanation = document.createElement("p"); explanation.className = "tip";
-      explanation.textContent = item.breakdown || "Learn this character as a whole; no component explanation is available yet.";
+      explanation.textContent = translationLanguage === "ja" ? (item.breakdownJa || item.breakdown || "この漢字は全体として覚えましょう。構成要素の説明はまだありません。") : (item.breakdown || "Learn this character as a whole; no component explanation is available yet.");
       content.appendChild(explanation);
       const note = document.createElement("p"); note.className = "stroke-status";
-      note.textContent = "Component hints describe visible structure and common learning associations; they are not necessarily a complete historical etymology.";
+      note.textContent = translationLanguage === "ja" ? "部品のヒントは、見た目の構成や一般的な学習上の関連を示すもので、必ずしも完全な歴史的語源を表すものではありません。" : "Component hints describe visible structure and common learning associations; they are not necessarily a complete historical etymology.";
       content.appendChild(note);
       const parts = document.createElement("div"); parts.className = "visual-parts";
       const componentParts = {
@@ -1466,11 +1469,11 @@ Lessons and Quiz use one text anchor and size. */
       document.getElementById("modalWord").textContent = item.word;
       document.getElementById("modalWord").style.lineHeight = "1.35";
       const wordTranslation = document.getElementById("modalWordTranslation");
-      const translatedHeadword = !isMalayCourse() && translationLanguage === "ms" ? (item.headwordMs || "") : "";
+      const translatedHeadword = translationLanguage === "ja" ? (item.headwordTranslations?.ja || item.headwordJa || "") : !isMalayCourse() && translationLanguage === "ms" ? (item.headwordMs || "") : "";
       wordTranslation.textContent = translatedHeadword;
       wordTranslation.hidden = !translatedHeadword;
-      document.getElementById("modalPart").textContent = item.part;
-      document.getElementById("modalPhonetic").textContent = isChineseCourse() ? `Pinyin: ${item.phonetic}` : item.phonetic;
+      document.getElementById("modalPart").textContent = translationLanguage === "ja" ? (item.partJa || item.part) : item.part;
+      document.getElementById("modalPhonetic").textContent = isChineseCourse() ? ((translationLanguage === "ja" ? "ピンイン" : "Pinyin") + ": " + item.phonetic) : item.phonetic;
       document.getElementById("modalPhonetic").style.display = item.phonetic ? "block" : "none";
       const definitionEl = document.getElementById("modalDefinition");
       definitionEl.replaceChildren();
@@ -1478,11 +1481,13 @@ Lessons and Quiz use one text anchor and size. */
         item.senses.forEach((sense, index) => {
           const block = document.createElement("div"); block.className = "definition-sense";
           const heading = document.createElement("strong");
-          heading.textContent = `${index + 1}. ${sense.part || item.part}`;
+          heading.textContent = `${index + 1}. ${translationLanguage === "ja" ? (sense.partJa || item.partJa || sense.part || item.part) : (sense.part || item.part)}`;
           block.appendChild(heading);
           const text = document.createElement("p");
           text.className = "definition-sense-text";
-          const senseText = isMalayCourse()
+          const senseText = translationLanguage === "ja"
+            ? (sense.translations?.ja || sense.definitionJa || item.definitionJa || "")
+            : isMalayCourse()
             ? translationLanguage === "zh"
               ? (sense.definitionZh || item.definitionZh || "Terjemahan bahasa Cina belum tersedia untuk maksud ini.")
               : translationLanguage === "en"
@@ -1493,16 +1498,17 @@ Lessons and Quiz use one text anchor and size. */
               : translationLanguage === "zh"
                 ? (sense.definitionZh || item.definitionZh || "")
                 : sense.definition;
-          text.textContent = senseText || item.definition;
+          text.textContent = senseText || (translationLanguage === "ja" ? "この意味の日本語訳はまだありません。" : item.definition);
           block.appendChild(text);
           if (Array.isArray(sense.examples) && sense.examples.length) {
             const senseExamples = document.createElement("ul"); senseExamples.className = "sense-examples";
             sense.examples.forEach((example, exampleIndex) => {
               const li = document.createElement("li");
               li.appendChild(renderChineseLine(example,pinyinForSenseExample(example,item.word,sense.part)));
-              const translated = translationLanguage === "zh" ? sense.examplesZh?.[exampleIndex]
+              const translated = translationLanguage === "ja" ? (sense.examplesJa?.[exampleIndex] || sense.examples?.[exampleIndex]?.translations?.ja)
+                : translationLanguage === "zh" ? sense.examplesZh?.[exampleIndex]
                 : translationLanguage === "ms" ? sense.examplesMs?.[exampleIndex] : "";
-              if (translated && !isMalayCourse() && !isChineseCourse()) {
+              if (translated && (translationLanguage === "ja" || (!isMalayCourse() && !isChineseCourse()))) {
                 const translation = document.createElement("div");
                 translation.className = "dictionary-example-translation";
                 if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
@@ -1521,7 +1527,9 @@ Lessons and Quiz use one text anchor and size. */
           definitionEl.appendChild(block);
         });
       } else {
-        const definitionText = isMalayCourse()
+        const definitionText = translationLanguage === "ja"
+          ? (item.definitionJa || item.definitionTranslations?.ja || "")
+          : isMalayCourse()
           ? translationLanguage === "zh"
             ? (item.definitionZh || "该词条的中文翻译尚未提供。")
             : translationLanguage === "en"
@@ -1541,44 +1549,59 @@ Lessons and Quiz use one text anchor and size. */
       examples.innerHTML = "";
       item.examples.forEach((sentence, exampleIndex) => {
         const li = document.createElement("li");
-        if (isChineseCourse()) { li.appendChild(renderChineseLine(sentence)); }
-        else {
-          li.textContent = sentence;
-          const translated = !isMalayCourse() && !isChineseCourse()
+        if (isChineseCourse()) li.appendChild(renderChineseLine(sentence));
+        else li.textContent = sentence;
+        const translated = translationLanguage === "ja"
+          ? (item.examplesJa?.[exampleIndex] || item.examples?.[exampleIndex]?.translations?.ja)
+          : !isMalayCourse() && !isChineseCourse()
             ? translationLanguage === "zh" ? item.examplesZh?.[exampleIndex]
               : translationLanguage === "ms" ? item.examplesMs?.[exampleIndex] : ""
             : "";
-          if (translated) {
-            const translation = document.createElement("div");
-            translation.className = "dictionary-example-translation";
-            if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
-            else translation.textContent = translated;
-            li.appendChild(translation);
-          }
+        if (translated) {
+          const translation = document.createElement("div");
+          translation.className = "dictionary-example-translation";
+          if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
+          else translation.textContent = translated;
+          li.appendChild(translation);
         }
         examples.appendChild(li);
       });
       const structureSection = document.getElementById("structureSection"), relatedSection = document.getElementById("relatedSection"), tenseSection = document.getElementById("tenseSection");
       const relatedEl = document.getElementById("modalRelated"); relatedEl.innerHTML = "";
+      const japaneseDetailHeadings=[
+        ["#structureSection h3","筆順と漢字の構成","Stroke order & character structure"],
+        ["#relatedSection h3","関連語","Related Words"],
+        ["#pinyinFamilySection h3","同じピンインの漢字","Pinyin Family"],
+        ["#tenseSection h3","語形","Word Forms"],
+        ["#englishWordFamilySection h3","語族","Word Family"],
+        ["#malayWordFamilySection h3","語族","Word Family"]
+      ];
+      japaneseDetailHeadings.forEach(([selector,japanese,english])=>{
+        const heading=document.querySelector(selector);
+        if(heading)heading.textContent=translationLanguage==="ja"?japanese:english;
+      });
       if (isChineseCourse()) {
         structureSection.hidden = false; relatedSection.hidden = false; tenseSection.hidden = true;
         renderStructureVisual(item);
         renderStrokeOrder(item.word);
-        const relText = item.related || "";
+        const relText = translationLanguage === "ja" ? (item.relatedJa || item.related || "") : (item.related || "");
         relText.split(/[；;]/).map(part=>part.trim()).filter(Boolean).forEach(part => {
-          const match=part.match(/^([㐀-鿿]+)\s+(.+)$/u);
-          const word=match?match[1]:part;
-          const suppliedPinyin=match?match[2].trim():"";
-          const line=renderChineseLine(word, suppliedPinyin); line.style.padding="5px 0"; relatedEl.appendChild(line);
+          if(translationLanguage==="ja"){
+            const line=document.createElement("div");line.textContent=part;line.style.padding="5px 0";relatedEl.appendChild(line);
+          }else{
+            const match=part.match(/^([㐀-鿿]+)\s+(.+)$/u);
+            const word=match?match[1]:part;
+            const suppliedPinyin=match?match[2].trim():"";
+            const line=renderChineseLine(word,suppliedPinyin);line.style.padding="5px 0";relatedEl.appendChild(line);
+          }
         });
-        if (!relatedEl.childNodes.length) relatedEl.textContent="No related words listed yet.";
-      } else {
+        if (!relatedEl.childNodes.length) relatedEl.textContent=translationLanguage==="ja"?"関連語はまだ登録されていません。":"No related words listed yet.";      } else {
         structureSection.hidden = true; relatedSection.hidden = true;
         const forms = getDictionaryWordForms(item);
         tenseSection.hidden = !forms;
         if (forms) {
           const tenseHeading=document.querySelector("#tenseSection h3");
-          if(tenseHeading)tenseHeading.textContent=translationLanguage==="zh"?"Word Forms · 词形":translationLanguage==="ms"?"Word Forms · Bentuk Kata":"Word Forms";
+          if(tenseHeading)tenseHeading.textContent=translationLanguage==="ja"?"語形":translationLanguage==="zh"?"Word Forms · 词形":translationLanguage==="ms"?"Word Forms · Bentuk Kata":"Word Forms";
           const t=document.getElementById("modalTenses"); t.replaceChildren();
           forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);});
           let wordFormsNote=document.getElementById("modalWordFormsNote");
@@ -1724,6 +1747,7 @@ Lessons and Quiz use one text anchor and size. */
     function rememberCoursePreferences() {
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
       coursePreferenceSelectionVersion++;
       updateGlobalCourseControlLabels();
       const value = { learning_language: course, translation_language: translationLanguage };
@@ -1755,6 +1779,7 @@ Lessons and Quiz use one text anchor and size. */
       course=e.target.value;
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
       syncMalayTargetOptionAvailability();
       updateGlobalCourseControlLabels();
       rememberCoursePreferences();
@@ -1803,6 +1828,7 @@ Lessons and Quiz use one text anchor and size. */
       translationLanguage=requestedLanguage;
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
       syncMalayTargetOptionAvailability();
       selector.value=translationLanguage;
       document.getElementById("preferenceTranslation").value=translationLanguage;
@@ -1856,7 +1882,30 @@ Lessons and Quiz use one text anchor and size. */
       rememberCoursePreferences();
       showPreferenceRefreshToast("translation");
     });
-    search.addEventListener("input", () => { currentPage = 1; render(); updateDictionaryFilterSummary(); });
+    let dictionarySearchComposing = false;
+    let dictionarySearchFinalValue = null;
+    function renderDictionarySearchInput() {
+      currentPage = 1;
+      render();
+      updateDictionaryFilterSummary();
+    }
+    search.addEventListener("compositionstart", () => { dictionarySearchComposing = true; });
+    search.addEventListener("compositionend", () => {
+      dictionarySearchComposing = false;
+      dictionarySearchFinalValue = search.value;
+      renderDictionarySearchInput();
+    });
+    search.addEventListener("input", event => {
+      // Japanese IMEs emit intermediate input while a candidate is still being
+      // composed. Render once at compositionend, regardless of browser event order.
+      if (dictionarySearchComposing || event.isComposing) return;
+      if (dictionarySearchFinalValue === search.value) {
+        dictionarySearchFinalValue = null;
+        return;
+      }
+      dictionarySearchFinalValue = null;
+      renderDictionarySearchInput();
+    });
     categoryButtons.forEach(button => button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
       categoryButtons.forEach(item => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
@@ -2511,18 +2560,21 @@ Lessons and Quiz use one text anchor and size. */
     // Keep the short debounce only for subsequent user-initiated navigation.
     let hasActivatedInitialPage = false;
     function pageLoadingCopy(page) {
-      const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
+      const language = ["zh","ms","ja"].includes(translationLanguage) ? translationLanguage : "en";
       const pageNames = {
         en: { dictionary:"Dictionary", lessons:"Lessons", lessonDetail:"Lesson", quiz:"Quiz", flashcards:"Games", profile:"Dashboard", preferences:"Preferences" },
         zh: { dictionary:"词典", lessons:"课程", lessonDetail:"课程", quiz:"测验", flashcards:"游戏", profile:"个人中心", preferences:"偏好设置" },
-        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Permainan", profile:"Papan pemuka", preferences:"Tetapan" }
+        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Permainan", profile:"Papan pemuka", preferences:"Tetapan" },
+        ja: { dictionary:"辞書", lessons:"レッスン", lessonDetail:"レッスン", quiz:"クイズ", flashcards:"ゲーム", profile:"ダッシュボード", preferences:"設定" }
       };
-      const name = pageNames[language][page] || (language === "zh" ? "内容" : language === "ms" ? "kandungan" : "content");
+      const name = pageNames[language][page] || (language === "zh" ? "内容" : language === "ms" ? "kandungan" : language === "ja" ? "コンテンツ" : "content");
       return language === "zh"
         ? { title:"正在加载" + name + "…", message:"请稍候，正在准备所需内容。" }
         : language === "ms"
           ? { title:"Memuatkan " + name + "…", message:"Sila tunggu sementara kandungan disediakan." }
-          : { title:"Loading " + name + "…", message:"Please wait while the required content is prepared." };
+          : language === "ja"
+            ? { title:name + "を読み込んでいます…", message:"必要なコンテンツを準備しています。しばらくお待ちください。" }
+            : { title:"Loading " + name + "…", message:"Please wait while the required content is prepared." };
     }
     function hidePageLoading(token = pageLoadingState) {
       if (!token || pageLoadingState !== token) return;
@@ -3282,7 +3334,7 @@ Lessons and Quiz use one text anchor and size. */
         const prefs = prefsQ.data || {learning_language:course,translation_language:translationLanguage,timezone:browserTimezone()};
         const preferenceSelectionChanged = preferenceSelectionVersionAtStart !== coursePreferenceSelectionVersion;
         const safeLearningLanguage=activeLanguage(prefs.learning_language)?prefs.learning_language:course;
-        const safeTranslationLanguage=activeLanguage(prefs.translation_language)?prefs.translation_language:translationLanguage;
+        const safeTranslationLanguage=activeTranslationLanguage(prefs.translation_language)?prefs.translation_language:translationLanguage;
         const activeLearningLanguage=preferenceSelectionChanged?course:safeLearningLanguage;
         const effectivePrefs={...prefs,learning_language:safeLearningLanguage,translation_language:safeTranslationLanguage};
         profilePreferences = preferenceSelectionChanged
@@ -3296,6 +3348,7 @@ Lessons and Quiz use one text anchor and size. */
           // hydrated preferences, not only the initial localStorage defaults.
           window.SWIFT_ACTIVE_COURSE = course;
           window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
+      window.dispatchEvent(new CustomEvent("swiftdictionary:translation-changed",{detail:{translationLanguage}}));
           try { localStorage.setItem(preferenceStorageKey, JSON.stringify({learning_language:course,translation_language:translationLanguage})); } catch {}
           words = dictionaryEntriesFor(course);
           document.getElementById("categoryRow").hidden = isChineseCourse();
@@ -3615,7 +3668,7 @@ Lessons and Quiz use one text anchor and size. */
       const translation = document.getElementById("preferenceTranslation").value;
       const timezone = document.getElementById("preferenceTimezone").value.trim();
       try {
-        if(!activeLanguage(learning)||!activeLanguage(translation))throw new Error("Choose an active learning and translation language.");
+        if(!activeLanguage(learning)||!activeTranslationLanguage(translation))throw new Error("Choose an active learning course and a supported translation language.");
 
         new Intl.DateTimeFormat("en-US",{timeZone:timezone});
         status.textContent = "Saving…";
@@ -3655,7 +3708,7 @@ Lessons and Quiz use one text anchor and size. */
     let quizHomeRequestId=0;
     let quizCourseSwitchRequestId=0;
     const quizEl = id => document.getElementById(id);
-    function quizT(en,zh){return translationLanguage==="zh"?zh:en;}
+    function quizT(en,zh){return translationLanguage==="ja"?(window.SWIFT_JAPANESE_QUIZ_UI?.translate?.(en)||window.SwiftUILocalization?.t("quiz."+en,en)||en):translationLanguage==="zh"?zh:en;}
     quizEl("lessonsSignIn").addEventListener("click",()=>{quizEl("menuSignIn").click();});
 
     // Update 2.4.0: persistent introductions, contextual FAQs and explicit
@@ -4026,7 +4079,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
   <script src="account-deletion.js?v=2.6.0-r4"></script>
   <script src="premium-plan.js?v=2.9.0-p4"></script>
 
-  <script src="release-notes.js?v=3.9.0-r1"></script>
+  <script src="release-notes.js?v=3.10.0-r1"></script>
 
 </body>
 </html>

@@ -22,10 +22,10 @@ test("Daily History names Malay learning activities and resolves Malay titles", 
   assert.match(html, /renderGroup\("dailyLearning","Daily Learning"/);
 });
 
-test("Malay support-language selection stays separate from the Malay learning course", () => {
-  assert.match(html, /const available=activeLearningCode!=="ms"/);
-  assert.doesNotMatch(html, /translationSelect: malayDictionaryTargetReady/);
-  assert.doesNotMatch(html, /preferenceTranslation: malayDictionaryTargetReady/);
-  assert.doesNotMatch(html, /translation==="ms" && !malayDictionaryTargetReady/);
-  assert.match(html, /translationLanguage=requestedLanguage==="ms" && course==="ms" \? "en" : requestedLanguage/);
+test("Malay remains selectable as a support language for the Malay learning course", () => {
+  assert.match(html, /function syncMalayTargetOptionAvailability\(\)/);
+  assert.match(html, /Japanese is selectable here while remaining unavailable as a learning course/);
+  assert.match(html, /option\.disabled=false/);
+  assert.match(html, /translationLanguage=requestedLanguage;/);
+  assert.doesNotMatch(html, /translationLanguage=requestedLanguage==="ms"/);
 });

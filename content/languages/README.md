@@ -15,8 +15,16 @@ SwiftDictionary separates shared application infrastructure from independently a
 
 ## Current packages
 
-- `en`: English; active; legacy U2.9.1 content is being wrapped in the U3.0 contract.
-- `zh`: Simplified Chinese; active; retains single-Han-character grid, Pinyin and stroke-order behaviour.
-- `ms`: Malaysian Standard Malay; active only on the isolated U3.0 Phase 3 development/staging branch for Dictionary, Lessons and Daily Learning review. Quiz and Flashcards remain unavailable until their later phases. Do not activate Malay in production until owner staging review, rights/provenance, legal and release gates pass.
+- `en`: English; active in Production.
+- `zh`: Simplified Chinese; active in Production; retains single-Han-character grid, Pinyin and stroke-order behaviour. Malay support exists for Dictionary, Lessons, Quiz and Flashcards; Daily Learning coverage remains feature-specific and must not be inferred from the package-level target list.
+- `ms`: Malaysian Standard Malay; active in Production across Dictionary, Lessons, Daily Learning, Quiz and Flashcards. The live Daily Learning catalogue includes 120 Topics, 120 Applications and 93 Discovery entries; the Dictionary has 867 searchable headwords. AI-assisted content may receive gradual independent human editorial review after release. That review is not a development, merge or deployment gate.
+- `ja`: Japanese; inactive as a learning course and excluded from course selectors. U3.10 enables Japanese as a translation target for existing English, Simplified Chinese and Malaysian Standard Malay courses across the prepared feature overlays. Japanese-source learning packages and reverse `ja→en/zh/ms` pairs remain planned for U4.0; no Japanese source-course corpus has been imported.
 
-See each language's `manifest.json` for source inventory and status.
+## Translation and review rules
+
+- `translationTargets` is a package-level summary, not a guarantee that every feature has complete coverage in every direction. Check the feature-specific source inventory and loader before enabling a pair.
+- Translations are directed records. Do not assume that A→B implies B→A, or silently pivot through a third language.
+- Human linguistic review is post-release quality follow-up. Deterministic structure, source/provenance and rights checks remain development responsibilities, but a human-review queue must not block an update.
+- Record authorship, source and licence for imported or adapted content. Do not imply expert certification before it occurs.
+
+See each language's `manifest.json` for source inventory, feature status, directed pair plans and provenance.

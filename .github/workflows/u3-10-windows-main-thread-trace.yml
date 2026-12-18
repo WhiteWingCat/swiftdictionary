@@ -1,0 +1,66 @@
+name: U3.10 Windows main-thread trace diagnostic
+
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - data/languages/japanese-dictionary-translations.js
+      - data/languages/japanese-*-dictionary-tranche-*.js
+      - data/languages/japanese-lesson-translations.js
+      - data/languages/japanese-daily-learning-translations.js
+      - js/core/ui-localization.js
+      - tests/performance/u3-10-windows-main-thread-trace.mjs
+      - .github/workflows/u3-10-windows-main-thread-trace.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-10-windows-main-thread-trace
+  cancel-in-progress: true
+
+jobs:
+  trace:
+    name: Anonymous Production Google Chrome stable and Edge main-thread trace
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out U3.10 diagnostics
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pinned browser automation
+        shell: pwsh
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chrome msedge
+
+      - name: Record Windows and browser versions
+        shell: pwsh
+        run: |
+          node --version
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          npx playwright --version
+
+      - name: Trace anonymous Production startup
+        shell: pwsh
+        env:
+          TARGET_URL: https://swiftdictionary.pages.dev/
+          OUTPUT_PATH: u3-10-windows-main-thread-trace.json
+        run: |
+          node tests/performance/u3-10-windows-main-thread-trace.mjs
+
+      - name: Upload summarized main-thread trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-10-windows-main-thread-trace
+          path: u3-10-windows-main-thread-trace.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -413,23 +413,88 @@
   const chineseDailyLearning = window.SWIFT_CHINESE_DAILY_LEARNING || {topics:[],applications:[],discovery:[]};
   const isChineseLearningCourse = () => snapshot.learningLanguage === "zh";
   const isMalayLearningCourse = () => snapshot.learningLanguage === "ms";
+  function applyJapaneseDailyLearningTranslations(language,content){
+    const records=window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS?.[language]||{};
+    if(!content||!records)return content;
+    for(const category of ["topics","applications","discovery"]){
+      for(const item of Array.isArray(content[category])?content[category]:[]){
+        const record=records[item?.id];
+        if(!record){
+          if(category==="discovery"&&item?.word){
+            const dictionaryRecord=window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.[language]?.[item.word];
+            if(dictionaryRecord){
+              const firstSense=dictionaryRecord.senses?.[0];
+              item.titleJa=dictionaryRecord.headword||item.word;
+              if(firstSense?.definition)item.definitionJa=firstSense.definition;
+              if(Array.isArray(firstSense?.examples))item.examplesJa=[...firstSense.examples];
+              if(dictionaryRecord.part)item.partJa=dictionaryRecord.part;
+              if(dictionaryRecord.breakdown)item.breakdownJa=dictionaryRecord.breakdown;
+              if(dictionaryRecord.related)item.relatedJa=dictionaryRecord.related;
+            }
+          }
+          continue;
+        }
+        if(record.title)item.titleJa=record.title;
+        if(record.body)item.bodyJa=record.body;
+        if(record.definition)item.definitionJa=record.definition;
+        if(record.example)item.exampleJa=record.example;
+        if(Array.isArray(record.examples))item.examplesJa=[...record.examples];
+        if(record.tip)item.tipJa=record.tip;
+        if(Array.isArray(record.questions)&&Array.isArray(item.questions)){
+          item.questions.forEach((question,index)=>{
+            const translated=record.questions[index];
+            if(!translated)return;
+            if(translated.q)question.qJa=translated.q;
+            if(translated.explanation)question.explanationJa=translated.explanation;
+            if(Array.isArray(translated.options)&&Array.isArray(question.options)){
+              question.options=question.options.map((option,optionIndex)=>{
+                const ja=translated.options[optionIndex];
+                if(ja===undefined)return option;
+                return option&&typeof option==="object"?{...option,ja}:{text:option,ja};
+              });
+            }
+          });
+        }
+      }
+    }
+    for(const [topicId,record] of Object.entries(records.revision||{})){
+      const material=dailyRevisionMaterials[topicId];
+      if(!material)continue;
+      if(record.title)material.titleJa=record.title;
+      if(Array.isArray(record.examples))material.examplesJa=[...record.examples];
+      if(Array.isArray(record.questions))material.questions.forEach((question,index)=>{
+        const translated=record.questions[index];
+        if(!translated)return;
+        if(translated.q)question.qJa=translated.q;
+        if(translated.explanation)question.explanationJa=translated.explanation;
+        if(Array.isArray(translated.options))question.options=question.options.map((option,optionIndex)=>{
+          const ja=translated.options[optionIndex];
+          return ja===undefined?option:(option&&typeof option==="object"?{...option,ja}:{text:option,ja});
+        });
+      });
+    }
+    return content;
+  }
   const dailyContentFor = language => {
     const packageContent=window.SWIFT_CONTENT_PACKAGES?.get(language)?.dailyLearning;
     const hasPackageContent=packageContent && ["topics","applications","discovery"].some(key =>
       Array.isArray(packageContent[key]) && packageContent[key].length>0);
+    let content;
     if(hasPackageContent){
       const unwrap=items=>(items||[]).map(item=>item.legacySource||item);
-      return {topics:unwrap(packageContent.topics),applications:unwrap(packageContent.applications),discovery:unwrap(packageContent.discovery),revision:packageContent.revision};
+      content={topics:unwrap(packageContent.topics),applications:unwrap(packageContent.applications),discovery:unwrap(packageContent.discovery),revision:packageContent.revision};
+    }else{
+      // The package bootstrap runs before this on-demand runtime is requested.
+      // English and Chinese Daily Learning catalogues are owned by this module,
+      // so an empty bootstrap placeholder must not mask the real feature data.
+      const featureContent=window.SWIFT_DAILY_LEARNING_CONTENT?.[language];
+      if(featureContent)content=featureContent;
+      else if(language==="zh")content=window.SWIFT_CHINESE_DAILY_LEARNING||chineseDailyLearning;
+      else if(language==="en")content={topics:dailyTopics,applications:dailyApplications,discovery:dailyDiscoveryVocabulary};
+      else if(language==="ms")content=window.SWIFT_MALAY_DAILY_LEARNING||{topics:[],applications:[],discovery:[]};
+      else throw new Error("Daily Learning content is not available for language: "+language);
     }
-    // The package bootstrap runs before this on-demand runtime is requested.
-    // English and Chinese Daily Learning catalogues are owned by this module,
-    // so an empty bootstrap placeholder must not mask the real feature data.
-    const featureContent=window.SWIFT_DAILY_LEARNING_CONTENT?.[language];
-    if(featureContent)return featureContent;
-    if (language === "zh") return chineseDailyLearning;
-    if (language === "en") return { topics:dailyTopics, applications:dailyApplications, discovery:dailyDiscoveryVocabulary };
-    if (language === "ms") return window.SWIFT_MALAY_DAILY_LEARNING || {topics:[],applications:[],discovery:[]};
-    throw new Error("Daily Learning content is not available for language: " + language);
+    return snapshot.translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,content):content;
   };
   const MALAY_DAILY_DISCOVERY_APPROVED_WORDS = ["ada", "air", "ajar", "anak", "baik", "baca", "bahasa", "bantu", "besar", "boleh", "buku", "datang", "dengan", "kawan", "makan", "minum", "pergi", "rumah", "sekolah", "saya", "tidur", "tolong", "terima-kasih", "untuk", "pejabat", "pekerja", "majikan", "pekerjaan", "wang", "murah", "mahal", "bayaran", "jual", "kedai", "pasar", "pasar-raya", "resit", "bil", "bank", "akaun", "tunai", "pelanggan", "perkhidmatan", "hospital", "klinik", "ubat", "doktor", "jururawat", "polis", "balai-polis", "bomba", "pejabat-pos", "perpustakaan", "universiti", "kolej", "peperiksaan", "soalan", "jawapan", "latihan", "komputer", "telefon", "internet", "surat", "e-mel", "mesyuarat", "cuti", "ribut", "banjir", "kemalangan", "kecemasan", "selamat", "bahaya", "peluang", "tujuan", "sebab", "akibat", "berjaya", "gagal", "kereta", "motosikal", "basikal", "teksi", "tren", "stesen", "lapangan-terbang", "pesawat", "tiket", "perjalanan", "peta", "hotel", "jiran", "kampung", "taman"];
   const malayDailyDiscoverySlug = value => String(value || "")
@@ -490,7 +555,8 @@
     if (language === "ms") candidates.push(unwrap(window.SWIFT_MALAY_DAILY_LEARNING?.discovery));
 
     const valid = candidates.find(pool => pool.length >= 90 && pool.length % 3 === 0);
-    return valid || candidates.sort((a,b) => b.length-a.length)[0] || [];
+    const selected = valid || candidates.sort((a,b) => b.length-a.length)[0] || [];
+    return snapshot.translationLanguage==="ja"?applyJapaneseDailyLearningTranslations(language,{discovery:selected}).discovery:selected;
   };
   window.SWIFT_DAILY_LEARNING_CONTENT = {
     en:{topics:dailyTopics,applications:dailyApplications,discovery:dailyDiscoveryVocabulary},
@@ -578,14 +644,16 @@
     "application-phrasal-meaning-02":"理解语境中的短语动词","application-word-family-02":"识别后缀的含义","application-prefix-02":"选择否定前缀","application-first-conditional-02":"表达真实的未来可能性","application-second-conditional-02":"想象不同的情境",
     "application-modals-02":"用情态动词表达确定性","application-inversion-02":"识别主语与助动词倒装","application-idioms-02":"理解常见表达","application-academic-02":"使用谨慎的学术表达","application-precise-02":"选择准确的表达动词"
   };
-  const dailyUi = (english, chinese) => translationLanguage === "zh" ? chinese : english;
+  // Japanese is a hidden support-language target; missing Japanese content falls back without changing the source learning text.
+const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.SwiftUILocalization?.translateCopy(english)||english) : translationLanguage === "zh" ? chinese : english;
   function dailyLocalizedText(value, language=snapshot.learningLanguage, fallback="") {
     const safeFallback=typeof fallback==="string"||typeof fallback==="number"?String(fallback):"";
     if (value === null || value === undefined) return safeFallback;
     if (typeof value === "string" || typeof value === "number") return String(value);
     if (Array.isArray(value)) return value.map(item=>dailyLocalizedText(item,language,"")).filter(Boolean).join(" ");
     if (typeof value === "object") {
-      const order=language==="ms"?["ms","malay","translation","learning","en","zh"]
+      const order=language==="ja"?["ja","japanese","translation","learning","en","zh","ms"]
+        :language==="ms"?["ms","malay","translation","learning","en","zh"]
         :language==="zh"?["zh","zh-CN","zh-Hans","chinese","translation","learning","en","ms"]
         :["en","english","translation","learning","ms","zh"];
       for (const code of order) {
@@ -612,7 +680,8 @@
   }
   function dailyTitle(item) {
     const primary=dailyLocalizedText(item.title,snapshot.learningLanguage,item.id||"");
-    const candidate=translationLanguage==="ms"?(item.titleMs||item.title)
+    const candidate=translationLanguage==="ja"?(item.titleJa||item.titleTranslations?.ja||dailySupportText(item.title,"ja"))
+      :translationLanguage==="ms"?(item.titleMs||item.title)
       :translationLanguage==="zh"?(item.titleZh||dailyChineseTitles[item.id]||item.title)
       :(isChineseLearningCourse()&&item.titleEn?item.titleEn:item.title);
     return dailyLocalizedText(candidate,translationLanguage,primary);
@@ -627,22 +696,28 @@
       const labels={adjective:"形容词",verb:"动词",noun:"名词",adverb:"副词",preposition:"介词",conjunction:"连词",pronoun:"代词",determiner:"限定词",interjection:"感叹词"};
       return item.partZh||labels[item.part]||"词汇";
     }
+    if(language==="ja"){
+      const labels={adjective:"形容詞",verb:"動詞",noun:"名詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞",pronoun:"代名詞",determiner:"限定詞",interjection:"間投詞"};
+      return item.partJa||labels[item.part]||"語彙";
+    }
     return item.partEn||item.part||"";
   }
   function selectedTranslation(item) {
-    const candidate=translationLanguage==="ms"?(item.bodyMs||item.ms||item.body)
+    const candidate=translationLanguage==="ja"?(item.bodyJa||item.ja||item.bodyTranslations?.ja||dailySupportText(item.body,"ja"))
+      :translationLanguage==="ms"?(item.bodyMs||item.ms||item.body)
       :translationLanguage==="zh"?(item.zh||item.bodyZh||item.body)
       :(item.en||item.bodyEn||item.body);
     const primary=dailyLocalizedText(item.body,snapshot.learningLanguage,"");
     const support=dailyLocalizedText(candidate,translationLanguage,"");
     if (!support || support===primary || translationLanguage===snapshot.learningLanguage) return "";
-    const label=translationLanguage==="ms"?"Bahasa Melayu":translationLanguage==="zh"?"中文说明：":"English support:";
+    const label=translationLanguage==="ja"?"日本語訳：":translationLanguage==="ms"?"Bahasa Melayu":translationLanguage==="zh"?"中文说明：":"English support:";
     return '<p class="daily-translation"><strong>'+esc(label)+'</strong> '+esc(support)+'</p>';
   }
   function dailyQuestionPrompt(question) {
     const source=question?.q??question?.prompt??question?.question??question?.stem??question?.title??"";
     const primary=dailyLocalizedText(source,snapshot.learningLanguage,question?.qMs||question?.qEn||question?.qZh||"");
-    const candidate=translationLanguage==="ms"?(question?.qMs||dailySupportText(source,"ms"))
+    const candidate=translationLanguage==="ja"?(question?.qJa||question?.translations?.ja||dailySupportText(source,"ja"))
+      :translationLanguage==="ms"?(question?.qMs||dailySupportText(source,"ms"))
       :translationLanguage==="zh"?(question?.qZh||dailySupportText(source,"zh"))
       :(question?.qEn||dailySupportText(source,"en"));
     const support=dailyLocalizedText(candidate,translationLanguage,"");
@@ -653,7 +728,8 @@
   }
   function dailyQuestionOption(option) {
     const primary=dailyLocalizedText(option,snapshot.learningLanguage,option&&typeof option==="object"?dailyLocalizedText(option.text,snapshot.learningLanguage,""):"");
-    const candidate=translationLanguage==="ms"?(option?.ms||dailySupportText(option,"ms"))
+    const candidate=translationLanguage==="ja"?(option?.ja||option?.translations?.ja||dailySupportText(option,"ja"))
+      :translationLanguage==="ms"?(option?.ms||dailySupportText(option,"ms"))
       :translationLanguage==="zh"?(option?.zh||dailySupportText(option,"zh"))
       :(option?.en||dailySupportText(option,"en"));
     const support=dailyLocalizedText(candidate,translationLanguage,"");
@@ -666,7 +742,8 @@
   function dailyQuestionExplanation(question) {
     const source=question?.explanation??question?.explanationLearning??question?.explanation_learning??question?.rationale??question?.feedback??"";
     const primary=dailyLocalizedText(source,snapshot.learningLanguage,"");
-    const candidate=translationLanguage==="ms"?(question?.explanationMs||question?.explanation_ms||dailySupportText(source,"ms"))
+    const candidate=translationLanguage==="ja"?(question?.explanationJa||question?.explanation?.ja||question?.translations?.ja||dailySupportText(source,"ja"))
+      :translationLanguage==="ms"?(question?.explanationMs||question?.explanation_ms||dailySupportText(source,"ms"))
       :translationLanguage==="zh"?(question?.zh||question?.explanationZh||dailySupportText(source,"zh"))
       :(question?.explanationEn||question?.explanation_en||dailySupportText(source,"en"));
     const support=dailyLocalizedText(candidate,translationLanguage,"");
@@ -674,19 +751,19 @@
       ?[primary,support].filter(Boolean).join(" "):primary;
   }
   function renderDailyStaticLabels() {
-    const zh = translationLanguage === "zh";
+    const zh = translationLanguage === "zh", ja=translationLanguage==="ja";
     const labels = {
-      dailyLearningEyebrow: zh ? "每日练习" : "DAILY PRACTICE",
-      dailyLearningHeading: zh ? "每日学习" : "Daily Learning",
-      dailyPreferencesLegend: zh ? "我的每日活动" : "My daily activities",
-      dailyPreferencesHeading: zh ? "我的每日活动" : "My daily activities"
+      dailyLearningEyebrow: ja?"毎日の学習":zh ? "每日练习" : "DAILY PRACTICE",
+      dailyLearningHeading: ja?"毎日の学習":zh ? "每日学习" : "Daily Learning",
+      dailyPreferencesLegend: ja?"毎日のアクティビティ":zh ? "我的每日活动" : "My daily activities",
+      dailyPreferencesHeading: ja?"毎日のアクティビティ":zh ? "我的每日活动" : "My daily activities"
     };
     Object.entries(labels).forEach(([id,value]) => { const node=byId(id); if(node) node.textContent=value; });
     const names = {
-      daily_topic: zh ? "每日主题" : "Daily Topic",
-      daily_application: zh ? "每日应用" : "Daily Application",
-      daily_discovery: zh ? "每日发现" : "Daily Discovery",
-      daily_revision: zh ? "每日复习" : "Daily Revision"
+      daily_topic: ja ? "今日のトピック" : zh ? "每日主题" : "Daily Topic",
+      daily_application: ja ? "今日の応用" : zh ? "每日应用" : "Daily Application",
+      daily_discovery: ja ? "今日の発見" : zh ? "每日发现" : "Daily Discovery",
+      daily_revision: ja ? "復習" : zh ? "每日复习" : "Daily Revision"
     };
     document.querySelectorAll("[data-daily-pref-label]").forEach(node => {
       if(names[node.dataset.dailyPrefLabel]) node.textContent=names[node.dataset.dailyPrefLabel];
@@ -699,45 +776,54 @@
     if (!status) return;
     const timezone = snapshot.timezone || "UTC";
     const plan = snapshot.plan === "premium" ? "Premium" : "Free";
-    status.textContent = dailyUi(
-      "Your daily activities reset at midnight (" + timezone + "). Plan: " + plan + ". Learning course: " + (snapshot.learningLanguage === "zh" ? "Simplified Chinese" : snapshot.learningLanguage === "ms" ? "Malay" : "English") + ".",
-      "每日活动于午夜重置（" + timezone + "）。方案：" + plan + "。学习课程：" + (snapshot.learningLanguage === "zh" ? "简体中文" : snapshot.learningLanguage === "ms" ? "马来语" : "英语") + "。"
-    );
-    if (snapshot.timezoneChangePending) status.textContent += dailyUi(
-      " Your preferred timezone (" + snapshot.preferredTimezone + ") will take effect after this allowance day ends.",
-      " 你偏好的时区（" + snapshot.preferredTimezone + "）将在当前额度日结束后生效。"
-    );
-    if (snapshot.courseNeedsEnglish) status.textContent += dailyUi(
-      " Select English as your Learning course to start these activities. Your saved Chinese course preference is not changed by this message.",
-      "请将学习课程切换为 English 后开始这些活动。此提示不会更改你已保存的中文课程偏好。"
-    );
+    const courseNameJa=snapshot.learningLanguage==="zh"?"簡体字中国語":snapshot.learningLanguage==="ms"?"マレー語":"英語";
+    status.textContent = translationLanguage==="ja"
+      ? "毎日のアクティビティは午前0時（"+timezone+"）にリセットされます。プラン："+(snapshot.plan==="premium"?"プレミアム":"無料")+"。学習コース："+courseNameJa+"。"
+      : dailyUi(
+        "Your daily activities reset at midnight (" + timezone + "). Plan: " + plan + ". Learning course: " + (snapshot.learningLanguage === "zh" ? "Simplified Chinese" : snapshot.learningLanguage === "ms" ? "Malay" : "English") + ".",
+        "每日活动于午夜重置（" + timezone + "）。方案：" + plan + "。学习课程：" + (snapshot.learningLanguage === "zh" ? "简体中文" : snapshot.learningLanguage === "ms" ? "马来语" : "英语") + "。"
+      );
+    if (snapshot.timezoneChangePending) status.textContent += translationLanguage==="ja"
+      ? " 希望するタイムゾーン（"+snapshot.preferredTimezone+"）は、現在の利用日が終了した後に適用されます。"
+      : dailyUi(
+        " Your preferred timezone (" + snapshot.preferredTimezone + ") will take effect after this allowance day ends.",
+        " 你偏好的时区（" + snapshot.preferredTimezone + "）将在当前额度日结束后生效。"
+      );
+    if (snapshot.courseNeedsEnglish) status.textContent += translationLanguage==="ja"
+      ? " これらのアクティビティを開始するには、学習コースとして英語を選択してください。このメッセージによって保存済みの中国語コース設定が変更されることはありません。"
+      : dailyUi(
+        " Select English as your Learning course to start these activities. Your saved Chinese course preference is not changed by this message.",
+        "请将学习课程切换为 English 后开始这些活动。此提示不会更改你已保存的中文课程偏好。"
+      );
   }
 
   function makeRevisionContent(topicId, contentId, reason) {
     const chineseCourse = typeof isChineseLearningCourse === "function" && isChineseLearningCourse();
+    const revisionLanguage=isChineseLearningCourse()?"zh":isMalayLearningCourse()?"ms":"en";
+    if(translationLanguage==="ja")applyJapaneseDailyLearningTranslations(revisionLanguage,{topics:[],applications:[],discovery:[]});
     if (isMalayLearningCourse()) {
       const applications = dailyApplicationPool();
       const source = applications.find(item => item.id === String(contentId || "").split(":")[2] && item.topicId === topicId)
         || applications.find(item => item.topicId === topicId) || applications[0];
       if (!source) return null;
-      return {...source,id:contentId,title:"Ulang kaji: "+source.title,titleEn:"Review: "+(source.titleEn || source.title),titleZh:"复习："+(source.titleZh || source.title),
-        body:reason || source.body,questions:(source.questions || []).map(question=>({...question,options:(question.options || []).slice()}))};
+      return {...source,id:contentId,title:"Ulang kaji: "+source.title,titleEn:"Review: "+(source.titleEn || source.title),titleZh:"复习："+(source.titleZh || source.title),titleJa:"復習："+(source.titleJa||source.title),
+        body:reason || source.body,bodyJa:"学習履歴に基づいて選ばれた短い復習です。",examplesJa:source.examplesJa||[],questions:(source.questions || []).map(question=>({...question,options:(question.options || []).slice()}))};
     }
     if (chineseCourse) {
       const applications = typeof dailyApplicationPool === "function" ? dailyApplicationPool() : dailyApplications;
       const sourceId = String(contentId || "").split(":")[2] || null;
       const source = applications.find(item => item.id === sourceId && item.topicId === topicId) || applications.find(item => item.topicId === topicId) || applications[0];
       if (!source) return null;
-      return {...source,id:contentId,topicId:topicId || source.topicId,title:"复习："+source.title,titleZh:"复习："+source.title,titleEn:"Review: "+(source.titleEn || source.title),
-        body:"根据你的学习记录安排的简短复习。",
+      return {...source,id:contentId,topicId:topicId || source.topicId,title:"复习："+source.title,titleZh:"复习："+source.title,titleEn:"Review: "+(source.titleEn || source.title),titleJa:"復習："+(source.titleJa||source.title),
+        body:"根据你的学习记录安排的简短复习。",bodyJa:"学習履歴に基づいて選ばれた短い復習です。",examplesJa:source.examplesJa||[],
         en:reason || source.en || "An adaptive Chinese review selected from your learning history.",
         questions:(source.questions || []).map(question=>({...question,options:(question.options || []).map(option=>({...option}))}))};
     }
     const material = dailyRevisionMaterials[topicId] || dailyRevisionMaterials["sentence-basics"];
     const source = dailyApplications.find(item => item.topicId === topicId) || dailyApplications[0];
-    return {id:contentId,topicId:topicId || source.topicId,difficulty:source.difficulty,title:"Review: "+material.title,titleZh:"复习："+material.titleZh,
-      body:reason || "A short adaptive review selected from your learning history.",zh:"根据你的学习记录安排的简短复习。",
-      examples:material.examples.slice(),questions:material.questions.map(question=>({...question,options:question.options.slice()}))};
+    return {id:contentId,topicId:topicId || source.topicId,difficulty:source.difficulty,title:"Review: "+material.title,titleZh:"复习："+material.titleZh,titleJa:"復習："+(material.titleJa||material.title),
+      body:reason || "A short adaptive review selected from your learning history.",bodyJa:"学習履歴に基づいて選ばれた短い復習です。",zh:"根据你的学习记录安排的简短复习。",
+      examples:material.examples.slice(),examplesJa:material.examplesJa||[],questions:material.questions.map(question=>({...question,options:question.options.slice()}))};
   }
 
   function revisionCandidates(lessonResults, dailyResults, completedToday) {
@@ -1109,7 +1195,7 @@
       const subheading = type === "daily_discovery" ? '<p class="muted-note">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + " · " + esc(dailyLocalizedText(discoveryPart,translationLanguage,"")) + "</p>" : "";
       const reasonText=dailyLocalizedText(content.body,snapshot.learningLanguage,"");
       const reason = type === "daily_revision" ? '<p class="daily-activity-meta"><span class="daily-activity-tag">' + esc(translationLanguage === "zh" ? "根据你的学习记录选择" : reasonText) + "</span></p>" : "";
-      const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,meta.description);
+      const discoveryDefinition=dailyLocalizedText(translationLanguage==="ja"?(content.definitionJa||content.definitionEn||content.definition):translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,meta.description);
       const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
       const discoverySupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
       const primaryPreview=dailyLocalizedText(content.body||content.description,snapshot.learningLanguage,"");
@@ -1336,9 +1422,9 @@
       const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,"");
       const discoveryLearningDefinition=dailyLocalizedText(snapshot.learningLanguage==="ms"?(content.definitionMs||content.definition):snapshot.learningLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),snapshot.learningLanguage,"");
       const discoveryDefinitionSupport=dailyDisplaySupport(discoveryLearningDefinition,discoveryDefinition);
-      const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
+      const discoveryExampleSupport=dailyLocalizedText(translationLanguage==="ja"?(content.exampleJa||(content.examplesJa||[]).join(" / ")):translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
       const discoveryPart=dailyDiscoveryPartLabel(content,translationLanguage);
-      const discoveryTip=dailyLocalizedText(translationLanguage==="zh"&&content.tipZh?content.tipZh:translationLanguage==="ms"&&content.tipMs?content.tipMs:content.tip,snapshot.learningLanguage,"");
+      const discoveryTip=dailyLocalizedText(translationLanguage==="ja"&&content.tipJa?content.tipJa:translationLanguage==="zh"&&content.tipZh?content.tipZh:translationLanguage==="ms"&&content.tipMs?content.tipMs:content.tip,snapshot.learningLanguage,"");
       html = '<div class="modal-head"><div><h2 class="modal-word">' + esc(discoveryWord) + '</h2><div class="modal-pronunciation">' + esc(dailyLocalizedText(content.phonetic,snapshot.learningLanguage,"")) + '</div><span class="part">' + esc(discoveryPart||dailyUi("Vocabulary","词汇")) + '</span></div>' + closeButton + '</div>'
         + '<div class="modal-content">'
         + '<section class="detail-section"><h3>' + esc(dailyUi("Definition","释义")) + '</h3><p class="definition">' + esc(discoveryDefinition) + '</p>' + (discoveryDefinitionSupport ? '<p class="daily-translation-line">' + esc(discoveryDefinitionSupport) + '</p>' : '') + '</section>'
@@ -1364,7 +1450,7 @@
         html += '<section class="daily-reader-example daily-examples-box"><strong>' + esc(dailyUi("Examples","例句")) + '</strong><ul>' + examples.map(example=>'<li>' + esc(example) + '</li>').join("") + '</ul>';
         if (isChineseLearningCourse() && content.examplePinyin) html += '<p class="daily-pinyin-line">' + esc(content.examplePinyin) + '</p>';
         if (isChineseLearningCourse() && translationLanguage === "en" && content.exampleEn) html += '<p class="daily-translation-line">' + esc(content.exampleEn) + '</p>';
-        const topicExampleTranslation=dailyLocalizedText(translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
+        const topicExampleTranslation=dailyLocalizedText(translationLanguage==="ja"?content.exampleJa:translationLanguage==="ms"?content.exampleMs:translationLanguage==="zh"?content.exampleZh:content.exampleEn,translationLanguage,"");
         const topicExampleSupport=dailyDisplaySupport(topicExampleTranslation,examples.join(" / "));
         if(activityType==="daily_topic"&&topicExampleSupport) html += '<p class="daily-translation-line">' + esc(topicExampleSupport) + '</p>';
         html += '</section>';

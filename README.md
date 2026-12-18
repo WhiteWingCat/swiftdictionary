@@ -1,4 +1,39 @@
-# SwiftDictionary — Update 3.9.0 Release
+# SwiftDictionary — Update 3.10.0 Release Candidate
+
+> **Update 3.10.0 — Japanese translation support:** Adds Japanese as an optional translation target for the existing English, Simplified Chinese and Malaysian Standard Malay courses. It does not activate a separate Japanese learning course or add reverse Japanese-source translation pairs.
+
+## What's New in Update 3.10.0
+
+### Added
+- Added Japanese as a translation target in the main translation selector and account translation preference for existing English, Simplified Chinese and Malaysian Standard Malay courses.
+- Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content.
+- Added Japanese Dictionary translation overlays for existing dictionary entries.
+- Expanded source-linked Japanese Dictionary overlays across all three existing courses, completing Japanese translation coverage for **2,414 English**, **1,710 Simplified Chinese** and **3,848 Malaysian Standard Malay** runtime entries while preserving every source sense and example count.
+
+### Changed
+- Kept the selected learning course unchanged when switching the translation target to Japanese.
+- Kept Quiz answer language, canonical question identity and source answer keys unchanged while Japanese translations are displayed.
+- Kept Japanese inactive as a learning course; Japanese-source learning and reverse translation pairs remain outside this update.
+
+### Fixed
+- Improved translation-target loading and source-revision checks so Japanese overlays are used only with the exact supported source content.
+
+### Removed
+- No existing course, approved source question, answer key or learner progress was removed.
+
+### Coverage and limitations
+- Dictionary translation coverage is complete for English and Simplified Chinese; Malaysian Standard Malay coverage is now complete. English has **2,414 fully translated entries / 2,414** (3,029/3,029 senses); Simplified Chinese has **1710 fully translated entries / 1,710** (1849/1,849 senses); Malaysian Standard Malay has **3,848 fully translated entries / 3,848** (3,870/3,870 senses). Missing sense counts are 0 for all three courses. No source entries are missing Japanese translations. These figures come from the full-runtime audit of 101 source assets.
+- Japanese translations are AI-assisted. Learner feedback and corrections are welcome; independent editorial review remains a post-release follow-up.
+- The standalone Japanese learning course and Japanese-to-English/Chinese/Malay translation pairs remain planned for Update 4.0.
+
+### Release-candidate status
+- U3.10 release preparation is complete. The 26 U3.10 migrations are applied and verified on Staging; Production migration and deployment remain separate release actions requiring explicit authorization.
+
+---
+
+## Previous live update — Update 3.9.0
+
+### Update 3.9.0 — Windows PWA (2026-12-14)
 
 > **Update 3.9.0 — Windows PWA:** Adds installable Progressive Web App support for Windows through the SwiftDictionary website. Users can install SwiftDictionary as a standalone app window without Microsoft Store distribution. The service worker caches a limited set of public static assets; offline use of the application and private/account data is not supported. Updates are detected and presented for user-confirmed application. No Supabase migration or database change is required.
 
@@ -579,4 +614,3 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 - The additive production migration widens the existing page-key constraint only; it does not insert or modify user acknowledgement rows. Existing users therefore see the notice on their next signed-in session.
 - Production activity status was checked before promotion: Lessons, Quiz and Games allowance entries are enabled for Free and Premium; the approved EducationTile bank contains **2,160 questions** across all nine English, Malay and Chinese course/translation pairs (60 of each Q/T/L/B type per pair). EducationTile shares the daily Games allowance with Flashcards.
 - The staging preview and all applicable PR checks passed, including 48/48 dedicated Flashcards browser tests, the full Chromium regression, authenticated local-Supabase acknowledgement tests, and the disposable database/RLS checks. See PR #31 and the U3.3.2 MDR archive for detailed run references.
-

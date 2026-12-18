@@ -2,6 +2,9 @@
 (() => {
   "use strict";
   const adapters = Object.create(null);
+  const japaneseSegmenter = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter("ja-JP", { granularity:"word" })
+    : null;
   const registry = () => window.SWIFT_LANGUAGE_REGISTRY;
   function register(code, adapter) {
     if (!registry()?.has(code)) throw new Error("Register language metadata before its adapter: " + code);
@@ -54,6 +57,46 @@
   register("en", english);
   register("zh", chinese);
   register("ms", malay);
+  const japanese = {
+    locale:"ja-JP", script:"Jpan", gridMode:"word", pronunciationLabel:"読み方",
+    morphology:"japanese-inflection", tokenisation:"intl-segmenter",
+    // Keep authored/display text in NFC. Search-only NFKC makes compatibility
+    // forms such as half-width katakana discoverable without rewriting data.
+    normaliseSource(value) { return String(value ?? "").normalize("NFC"); },
+    normaliseSearch(value) {
+      return String(value ?? "").normalize("NFKC").trim().toLocaleLowerCase("ja-JP").replace(/\s+/gu,"");
+    },
+    searchFields(entry) {
+      const forms = [
+        ...(Array.isArray(entry?.forms) ? entry.forms : []),
+        ...(Array.isArray(entry?.morphology?.forms) ? entry.morphology.forms : [])
+      ].flatMap(form => typeof form === "string" ? [form] : [form?.surface, form?.reading]);
+      return [...new Set([
+        entry?.word, entry?.reading, entry?.kana, entry?.hiragana,
+        entry?.katakana, entry?.pronunciation, entry?.phonetic, entry?.romaji,
+        ...(Array.isArray(entry?.searchAliases) ? entry.searchAliases : []),
+        ...(Array.isArray(entry?.searchForms) ? entry.searchForms : []),
+        ...forms
+      ].filter(value => typeof value === "string" && value.trim()))];
+    },
+    matchesSearch(entry, query) {
+      const q=this.normaliseSearch(query);
+      return !q || this.searchFields(entry).some(value=>this.normaliseSearch(value).includes(q));
+    },
+    tokenize(value) {
+      if (!japaneseSegmenter) return null;
+      return [...japaneseSegmenter.segment(String(value ?? ""))].map(part => ({
+        segment:part.segment, index:part.index, isWordLike:Boolean(part.isWordLike)
+      }));
+    },
+    matchesGridEntry(entry) {
+      return Boolean(entry && typeof entry.word === "string" && entry.word.trim());
+    },
+    sort(a,b) { return String(a?.word||"").localeCompare(String(b?.word||""),"ja-JP"); },
+    displayPronunciation(entry) { return entry?.reading || entry?.kana || entry?.pronunciation || ""; },
+    getLabel() { return "日本語"; }
+  };
+  if (registry()?.has("ja")) register("ja", japanese);
   const api = Object.freeze({
     get(code) { return adapters[registry()?.normaliseCode(code)] || null; },
     has(code) { return Boolean(this.get(code)); },

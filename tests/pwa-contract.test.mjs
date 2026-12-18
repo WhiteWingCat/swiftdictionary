@@ -16,6 +16,12 @@ test('PWA manifest declares a stable standalone app identity and required icons'
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'any' && icon.sizes === 'any'));
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
   const worker = await read('service-worker.js');
+  const offline = await read('offline.html');
+  for (const dependency of ['js/core/standalone-language-preference.js?v=3.10.0-ja1', 'js/core/ui-localization-loader.js?v=3.10.0-ja1']) {
+    assert.ok(offline.includes(dependency), 'offline fallback must load its saved-language/localization dependency');
+    assert.ok(worker.includes("'/" + dependency + "'"), 'service worker must precache the exact offline localization dependency');
+  }
+  assert.ok(worker.includes("'/js/core/ui-localization.js?v=3.10.0-ja4'"), 'the Japanese catalogue must be available to the offline lazy loader');
   for (const icon of manifest.icons) {
     const path = icon.src.split('?')[0].replace(/^\//, '');
     assert.match(await read(path), /<svg\b/);
@@ -40,7 +46,7 @@ test('application shell links the manifest, install UI and versioned PWA assets'
   assert.ok(worker.includes("self.addEventListener('message'"), 'worker activation is message-driven');
   const installHandler = worker.split("self.addEventListener('install'")[1].split("self.addEventListener('activate'")[0];
   assert.ok(!installHandler.includes('skipWaiting'), 'a new worker must wait for user-approved activation');
-  assert.match(worker, /CACHE_NAME = 'swiftdictionary-pwa-shell-v4'/);
+  assert.match(worker, /CACHE_NAME = 'swiftdictionary-pwa-shell-v9'/);
   assert.ok(worker.includes("'/pwa.js?v=3.9.0-p3'"));
   assert.ok(!client.includes('registration.update()'), 'avoid a duplicate forced service-worker update check on every page load');
   assert.match(worker, /'\/pwa\.css\?v=3\.9\.0-p1'/);
@@ -71,9 +77,10 @@ test('PWA client and service worker scripts parse as JavaScript', async () => {
 test('service worker caches only explicit public assets and uses a network-only navigation fallback', async () => {
   const source = await read('service-worker.js');
   const handlers = {};
-  const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p3', 'cached pwa js']]);
+  const cacheEntries = new Map([['/offline.html', 'offline fallback'], ['/pwa.js?v=3.9.0-p3', 'cached pwa js'], ['/js/core/standalone-language-preference.js?v=3.10.0-ja1', 'cached language preference'], ['/js/core/ui-localization-loader.js?v=3.10.0-ja1', 'cached localization loader'], ['/js/core/ui-localization.js?v=3.10.0-ja4', 'cached UI localization']]);
   let precached = [];
   let networkCalls = 0;
+  let navigationFetchOptions = null;
   let skipWaitingCalls = 0;
   let claimed = false;
   const cache = {
@@ -89,6 +96,7 @@ test('service worker caches only explicit public assets and uses a network-only 
   };
   const self = {
     location: { origin: 'https://swiftdictionary.pages.dev' },
+    navigator: { onLine: true },
     clients: { claim: async () => { claimed = true; } },
     skipWaiting: () => { skipWaitingCalls += 1; },
     addEventListener: (name, callback) => { handlers[name] = callback; }
@@ -99,7 +107,7 @@ test('service worker caches only explicit public assets and uses a network-only 
     URL,
     Set,
     Promise,
-    fetch: async () => { networkCalls += 1; throw new Error('offline'); },
+    fetch: async (_request, options) => { networkCalls += 1; navigationFetchOptions = options || null; throw new Error('offline'); },
     Response: { error: () => 'network error response' }
   });
   vm.runInContext(source, context);
@@ -107,7 +115,11 @@ test('service worker caches only explicit public assets and uses a network-only 
   let installPromise;
   handlers.install({ waitUntil: (promise) => { installPromise = promise; } });
   await installPromise;
+  assert.equal(new Set(precached).size, precached.length, 'service worker precache URLs must be unique');
   assert.ok(precached.includes('/offline.html'));
+  assert.ok(precached.includes('/js/core/standalone-language-preference.js?v=3.10.0-ja1'));
+  assert.ok(precached.includes('/js/core/ui-localization-loader.js?v=3.10.0-ja1'));
+  assert.ok(precached.includes('/js/core/ui-localization.js?v=3.10.0-ja4'));
   assert.ok(precached.includes('/pwa.js?v=3.9.0-p3'));
   assert.ok(precached.includes('/manifest.webmanifest'));
   assert.ok(!precached.includes('/index.html'), 'the HTML application shell must remain network-only');
@@ -144,6 +156,18 @@ test('service worker caches only explicit public assets and uses a network-only 
   };
   handlers.fetch(assetRequest);
   assert.equal(await assetRequest.responsePromise, 'cached pwa js');
+  const offlineLoaderRequest = {
+    request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/js/core/ui-localization-loader.js?v=3.10.0-ja1' },
+    respondWith(promise) { this.responsePromise = promise; }
+  };
+  handlers.fetch(offlineLoaderRequest);
+  assert.equal(await offlineLoaderRequest.responsePromise, 'cached localization loader');
+  const offlineLocalizationRequest = {
+    request: { method: 'GET', mode: 'cors', url: 'https://swiftdictionary.pages.dev/js/core/ui-localization.js?v=3.10.0-ja4' },
+    respondWith(promise) { this.responsePromise = promise; }
+  };
+  handlers.fetch(offlineLocalizationRequest);
+  assert.equal(await offlineLocalizationRequest.responsePromise, 'cached UI localization');
   assert.equal(networkCalls, 0);
 
   const navigationRequest = {
@@ -153,17 +177,40 @@ test('service worker caches only explicit public assets and uses a network-only 
   handlers.fetch(navigationRequest);
   assert.equal(await navigationRequest.responsePromise, 'offline fallback');
   assert.equal(networkCalls, 1);
+  assert.equal(navigationFetchOptions?.cache, 'no-store', 'navigation must bypass the browser HTTP cache so stale HTML cannot mask the offline fallback');
+
+  self.navigator.onLine = false;
+  const explicitlyOfflineNavigation = {
+    request: { method: 'GET', mode: 'navigate', url: 'https://swiftdictionary.pages.dev/' },
+    respondWith(promise) { this.responsePromise = promise; }
+  };
+  handlers.fetch(explicitlyOfflineNavigation);
+  assert.equal(await explicitlyOfflineNavigation.responsePromise, 'offline fallback');
+  assert.equal(networkCalls, 1, 'known-offline navigation should use the precached fallback without attempting a network fetch');
 });
 
-test('README and in-app release notes describe the same U3.9 release', async () => {
+test('README and in-app release notes describe the same U3.10 Japanese translation release candidate', async () => {
   const notes = JSON.parse(await read('data/release-notes.json'));
   const loader = await read('release-notes.js');
+  const html = await read('index.html');
   const readme = await read('README.md');
-  assert.equal(notes.currentVersion, '3.9.0');
+  assert.equal(notes.currentVersion, '3.10.0');
   for (const section of ['added', 'changed', 'fixed', 'removed']) {
     assert.ok(Array.isArray(notes.sections?.[section]), 'release notes must include the ' + section + ' section');
   }
-  assert.ok(loader.includes('data/release-notes.json?v=3.9.0'), 'release notes loader cache key must match current version');
-  assert.ok(readme.startsWith('# SwiftDictionary — Update 3.9.0 Release'), 'README must lead with the current release');
-  assert.match(notes.intro, /offline application use is not supported/i);
+  assert.ok(loader.includes('data/release-notes.json?v=3.10.0'), 'release notes loader cache key must match current version');
+  assert.ok(html.includes('release-notes.js?v=3.10.0-r1'), 'HTML must load the current release-notes script');
+  assert.ok(readme.startsWith('# SwiftDictionary — Update 3.10.0 Release Candidate'), 'README must lead with the current release candidate');
+  assert.match(notes.intro, /Japanese as an optional translation target/i);
+  assert.match(notes.intro, /all three Dictionary courses have complete Japanese translation coverage/i);
+  assert.match(readme, /2,414 fully translated entries \/ 2,414/);
+  assert.match(readme, /1710 fully translated entries \/ 1,710/);
+  assert.match(readme, /3,848 fully translated entries \/ 3,848/);
+  assert.match(readme, /3,029\/3,029 senses/);
+  assert.match(readme, /1849\/1,849 senses/);
+  assert.match(readme, /3,870\/3,870 senses/);
+  const dictionaryCoverage = notes.sections.fixed.find(item => item.includes("fully translated"));
+  assert.ok(dictionaryCoverage, "in-app release notes must disclose entry- and sense-level Dictionary coverage");
+  assert.ok(dictionaryCoverage.includes("1,710/1,710") || dictionaryCoverage.includes("1,710 fully translated"), "in-app notes must disclose complete Chinese entry coverage");
+  assert.ok(dictionaryCoverage.includes("3,848/3,848") && dictionaryCoverage.includes("3,870/3,870"), "in-app notes must disclose complete Malay entry and sense coverage");
 });

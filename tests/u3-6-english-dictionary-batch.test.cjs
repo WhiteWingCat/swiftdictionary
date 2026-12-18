@@ -156,7 +156,7 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   const manifest = JSON.parse(fs.readFileSync("content/languages/en/manifest.json", "utf8"));
   const loader = fs.readFileSync("js/core/content-loader.js", "utf8");
   const overlay = fs.readFileSync("index.html", "utf8");
-  assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
+  assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms", "ja"]);
   assert.equal(manifest.contentVersion, "u3.6.0-phase6-dictionary-17");
   assert.equal(manifest.packages.dictionary.knownHeadwordCount, 2414);
   assert.deepEqual(manifest.packages.dailyLearning.catalogueCounts, {dailyTopic:56,dailyApplication:50,dailyDiscovery:186,dailyRevision:"adaptive"});
@@ -205,7 +205,10 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   assert.ok(loader.includes("english-u3-6-malay-translations-10.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations-11.js"));
   assert.ok(loader.includes("english-u3-6-malay-translations.js"));
-  assert.ok(loader.includes('data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p2'));
+  assert.ok(loader.includes('"en|ms": Object.freeze({'));
+  assert.ok(loader.includes('"zh|ms": Object.freeze({'));
+  assert.ok(loader.includes("data/languages/malay-dictionary-translations-en.js?v=3.2.0-p2"));
+  assert.ok(loader.includes("data/languages/malay-dictionary-translations-zh.js?v=3.2.0-p2"));
   assert.ok(overlay.includes("item.examplesZh?.[exampleIndex]"));
   assert.ok(overlay.includes("item.examplesMs?.[exampleIndex]"));
 });

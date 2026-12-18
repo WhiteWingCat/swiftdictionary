@@ -251,10 +251,18 @@
   "translationTargets": [
     "en",
     "zh",
-    "ms"
+    "ms",
+    "ja"
   ],
   "notes": [
     "Dictionary search remains free and unlimited.",
     "Existing question approval and server-side answer-key protections must remain intact."
+  ],
+  "translationPairs": [
+    {
+      "sourceLanguageCode": "en",
+      "targetLanguageCode": "ja",
+      "status": "available-for-existing-course"
+    }
   ]
 }

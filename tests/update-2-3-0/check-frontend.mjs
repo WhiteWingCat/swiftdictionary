@@ -120,6 +120,8 @@ const makeRevisionContent = vm.runInNewContext(
   `const dailyApplications = ${JSON.stringify(curated.applications)};
    const dailyRevisionMaterials = ${JSON.stringify(activityMaterials.dailyRevisionMaterials)};
    const isMalayLearningCourse = () => false;
+const isChineseLearningCourse = () => false;
+const translationLanguage = "en";
    ${dailyScript.slice(makeRevisionStart,makeRevisionEnd)}
    makeRevisionContent;`
 );
@@ -182,7 +184,8 @@ const revisionFunction = dailyScript.slice(revisionStart, revisionEnd);
 const fixedNow = Date.parse("2026-11-10T12:00:00.000Z");
 const RevisionDate = class extends Date { static now() { return fixedNow; } };
 const revisionRunner = vm.runInNewContext(
-  `const dailyApplications = ${JSON.stringify(revisionTopicIds.map(topicId => ({ topicId })))};\nconst isMalayLearningCourse = () => false;\n${revisionFunction}\nrevisionCandidates;`,
+  `const dailyApplications = ${JSON.stringify(revisionTopicIds.map(topicId => ({ topicId })))};\nconst isMalayLearningCourse = () => false;
+const isChineseLearningCourse = () => false;\n${revisionFunction}\nrevisionCandidates;`,
   { Date: RevisionDate, Map, Set }
 );
 const revisionRow = (topic_id, correct_count, question_count, daysAgo, id) => ({

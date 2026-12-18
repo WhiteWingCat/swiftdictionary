@@ -1,0 +1,133 @@
+name: U3.10 language foundation regression # branch-push and PR regression
+
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-10-language-foundation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  focused-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse shared language modules
+        run: |
+          node --check js/core/language-registry.js
+          node --check js/languages/adapters.js
+          node --check js/core/content-contracts.js
+          node --check js/core/translation-registry.js
+          node --check js/core/content-packages.js
+          node --check js/core/content-loader.js
+          node --check js/core/dictionary-translation-overlay.js
+          node --check data/languages/japanese-dictionary-translations.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-01.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-02.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-03.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-04.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-05.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-06.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-07.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-08.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-09.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-10.js
+          node --check data/languages/japanese-chinese-dictionary-tranche-11.js
+          node --check data/languages/japanese-malay-dictionary-tranche-01.js
+          node --check data/languages/japanese-malay-dictionary-tranche-02.js
+          node --check data/languages/japanese-malay-dictionary-tranche-03.js
+          node --check data/languages/japanese-malay-dictionary-tranche-04.js
+          node --check data/languages/japanese-malay-dictionary-tranche-05.js
+          node --check data/languages/japanese-malay-dictionary-tranche-06.js
+          node --check data/languages/japanese-malay-dictionary-tranche-07.js
+          node --check data/languages/japanese-malay-dictionary-tranche-08.js
+          node --check data/languages/japanese-malay-dictionary-tranche-09.js
+          node --check data/languages/japanese-malay-dictionary-tranche-10.js
+          node --check data/languages/japanese-malay-dictionary-tranche-11.js
+          node --check data/languages/japanese-malay-dictionary-tranche-12.js
+          node --check data/languages/japanese-malay-dictionary-tranche-13.js
+          node --check data/languages/japanese-malay-dictionary-tranche-14.js
+          node --check data/languages/japanese-malay-dictionary-tranche-15.js
+          node --check data/languages/japanese-malay-dictionary-tranche-16.js
+          node --check data/languages/japanese-malay-dictionary-tranche-17.js
+          node --check data/languages/japanese-malay-dictionary-tranche-18.js
+          node --check data/languages/japanese-malay-dictionary-tranche-19.js
+          node --check data/languages/japanese-malay-dictionary-tranche-20.js
+          node --check data/languages/japanese-malay-dictionary-tranche-21.js
+          node --check data/languages/japanese-malay-dictionary-tranche-22.js
+          node --check data/languages/japanese-malay-dictionary-tranche-23.js
+          node --check data/languages/japanese-malay-dictionary-tranche-24.js
+          node --check data/languages/japanese-malay-dictionary-tranche-25.js
+          node --check data/languages/japanese-malay-dictionary-tranche-26.js
+          node --check data/languages/japanese-malay-dictionary-tranche-27.js
+          node --check data/languages/japanese-malay-dictionary-tranche-28.js
+          node --check data/languages/japanese-malay-dictionary-tranche-29.js
+          node --check data/languages/japanese-malay-dictionary-tranche-30.js
+          node --check data/languages/japanese-malay-dictionary-tranche-31.js
+          node --check data/languages/japanese-malay-dictionary-tranche-32.js
+          node --check data/languages/japanese-malay-dictionary-tranche-33.js
+          node --check data/languages/japanese-malay-dictionary-tranche-34.js
+          node --check data/languages/japanese-malay-dictionary-tranche-35.js
+          node --check data/languages/japanese-malay-dictionary-tranche-36.js
+          node --check data/languages/japanese-malay-dictionary-tranche-37.js
+          node --check data/languages/japanese-malay-dictionary-tranche-38.js
+          node --check data/languages/japanese-malay-dictionary-tranche-39.js
+          node --check data/languages/japanese-malay-dictionary-tranche-40.js
+          node --check data/languages/japanese-malay-dictionary-tranche-41.js
+          node --check data/languages/japanese-malay-dictionary-tranche-42.js
+          node --check data/languages/japanese-malay-dictionary-tranche-43.js
+          node --check data/languages/japanese-malay-dictionary-tranche-44.js
+          node --check data/languages/japanese-malay-dictionary-tranche-45.js
+          node --check data/languages/japanese-malay-dictionary-tranche-46.js
+          node --check data/languages/japanese-malay-dictionary-tranche-47.js
+          node --check data/languages/japanese-malay-dictionary-tranche-48.js
+          node --check data/languages/japanese-malay-dictionary-tranche-49.js
+          node --check data/languages/japanese-malay-dictionary-tranche-50.js
+          node --check data/languages/japanese-malay-dictionary-tranche-51.js
+          node --check data/languages/japanese-malay-dictionary-tranche-52.js
+          node --check data/languages/japanese-malay-dictionary-tranche-53.js
+          node --check data/languages/japanese-malay-dictionary-tranche-54.js
+          node --check data/languages/japanese-lesson-translations.js
+          node --check data/languages/japanese-daily-learning-translations.js
+          node --check dashboard.js
+          node --check lessons.js
+          node --check quiz.js
+          node --check games.js
+          node --check flashcards.js
+          node --check daily-learning.js
+          node --check js/core/ui-localization.js
+          node --check scripts/japanese/validate-japanese-content.mjs
+          node --check scripts/japanese/validate-overlay-migrations.mjs
+          node --check scripts/japanese/audit-runtime-dictionary-coverage.cjs
+      - name: Run focused language and Japanese foundation regression
+        run: node --test tests/multilingual-architecture.test.cjs tests/language-adapters.test.cjs tests/translation-registry.test.cjs tests/content-packages.test.cjs tests/u3-10-japanese-input-foundation.test.cjs tests/u3-10-content-loader-concurrency.test.cjs tests/content-loader.test.cjs tests/u3-10-language-manifest.test.cjs tests/dictionary-search-index.test.cjs tests/u3-10-japanese-content-validator.test.mjs tests/u3-10-japanese-overlay-migration-validator.test.mjs tests/dashboard-achievements.test.cjs tests/dashboard-malay-integration-static.test.cjs tests/u3-10-ui-localization.test.cjs tests/u3-10-japanese-lesson-translations.test.cjs tests/u3-10-japanese-dictionary-translations.test.cjs tests/u3-10-japanese-dictionary-coverage-audit.test.cjs tests/u3-10-japanese-dictionary-tranche-48.test.cjs tests/u3-10-japanese-dictionary-tranche-49.test.cjs tests/u3-10-japanese-dictionary-tranche-50.test.cjs tests/u3-10-japanese-dictionary-tranche-80.test.cjs tests/u3-10-japanese-dictionary-tranche-81.test.cjs tests/u3-10-japanese-dictionary-tranche-82.test.cjs tests/u3-10-japanese-dictionary-tranche-83.test.cjs tests/u3-10-japanese-dictionary-tranche-84.test.cjs tests/u3-10-japanese-dictionary-tranche-85.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-01.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-02.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-03.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-04.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-05.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-06.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-07.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-08.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-09.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-10.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-11.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-12.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-13.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-14.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-15.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-16.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-17.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-18.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-19.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-20.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-21.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-22.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-23.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-24.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-25.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-26.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-27.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-28.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-29.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-30.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-31.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-32.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-33.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-34.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-35.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-36.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-37.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-38.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-39.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-40.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-41.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-42.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-43.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-44.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-45.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-46.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-47.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-48.test.cjs tests/u3-10-japanese-malay-dictionary-tranche-49.test.cjs tests/u3-10-japanese-daily-learning.test.cjs tests/u3-10-japanese-quiz-ui.test.cjs tests/u3-10-japanese-flashcards-support.test.cjs tests/u3-10-japanese-private-overlays.test.cjs tests/u3-10-japanese-translation-target-flashcards.test.cjs tests/u3-10-japanese-educationtile-runtime.test.cjs tests/u3-10-japanese-quiz-runtime.test.cjs tests/u3-10-japanese-educationtile-readiness.test.cjs tests/u3-10-japanese-educationtile-content-batch.test.cjs tests/u3-10-japanese-quiz-content-batch.test.cjs tests/u3-10-japanese-quiz-content-batch-02.test.cjs tests/u3-10-japanese-quiz-content-batch-03.test.cjs tests/u3-10-japanese-quiz-batch-index.test.cjs tests/u3-10-japanese-quiz-content-batch-04.test.cjs tests/u3-10-japanese-quiz-content-batch-05.test.cjs tests/u3-10-japanese-quiz-content-batch-06.test.cjs tests/u3-10-japanese-quiz-content-batch-07.test.cjs tests/u3-10-japanese-quiz-content-batch-08.test.cjs tests/u3-10-japanese-quiz-content-batch-09.test.cjs tests/u3-10-japanese-translation-revision-snapshots.test.cjs tests/u3-10-japanese-target-only-selection.test.cjs tests/u3-10-japanese-sql-terminators.test.cjs tests/u3-10-japanese-source-eligibility.test.cjs tests/u3-10-japanese-educationtile-content-batch-02.test.cjs tests/u3-10-japanese-educationtile-content-batch-03.test.cjs tests/u3-10-japanese-educationtile-content-batch-04.test.cjs tests/u3-10-japanese-educationtile-content-batch-05.test.cjs tests/u3-10-japanese-educationtile-batch-index.test.cjs tests/u3-10-japanese-educationtile-content-batch-06.test.cjs tests/u3-10-japanese-educationtile-content-batch-07.test.cjs tests/u3-10-japanese-educationtile-content-batch-08.test.cjs tests/u3-10-japanese-educationtile-content-batch-09.test.cjs tests/u3-10-japanese-educationtile-content-batch-10.test.cjs tests/pwa-contract.test.mjs tests/u3-10-japanese-malay-dictionary-tranches-51-54.test.cjs
+      - name: Confirm Japanese content validator is ready without a live corpus
+        run: node scripts/japanese/validate-japanese-content.mjs
+      - name: Inspect next untranslated English Dictionary source records
+        if: always()
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs en --dump-missing --limit=20
+      - name: Export next 100 untranslated Malaysian Standard Malay Dictionary source records
+        if: always()
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs ms --dump-missing --offset=0 --limit=100
+      - name: List untranslated Japanese Dictionary headwords
+        if: always()
+        run: node scripts/japanese/list-missing-dictionary-entries.cjs --limit=20
+      - name: Audit Japanese coverage against full runtime Dictionary assets
+        run: node scripts/japanese/audit-runtime-dictionary-coverage.cjs all --limit=12
+      - name: Validate the Japanese Quiz and EducationTile SQL overlays
+        run: node scripts/japanese/validate-overlay-migrations.mjs
+      - name: Validate the Japanese contract fixture (test-only, not shipped content)
+        run: node scripts/japanese/validate-japanese-content.mjs tests/fixtures/japanese-content-valid.json

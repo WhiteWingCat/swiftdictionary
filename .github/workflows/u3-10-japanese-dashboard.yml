@@ -1,0 +1,27 @@
+name: U3.10 Japanese Dashboard localization
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - dashboard.js
+      - tests/dashboard-achievements.test.cjs
+      - .github/workflows/u3-10-japanese-dashboard.yml
+permissions:
+  contents: read
+concurrency:
+  group: u3-10-japanese-dashboard
+  cancel-in-progress: true
+jobs:
+  dashboard-localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse Dashboard module
+        run: node --check dashboard.js
+      - name: Run Dashboard behavior and localization tests
+        run: node --test tests/dashboard-achievements.test.cjs tests/dashboard-malay-integration-static.test.cjs

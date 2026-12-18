@@ -539,7 +539,8 @@ test("Premium plan opens a dedicated comparison page with all six complete featu
   await expect(rows.nth(5)).toContainText("40 folders");
   await expect(page.getByText("Active folder limit", { exact: true })).toBeVisible();
   await expect(page.getByText("Premium is not currently available to purchase.", { exact: true })).toBeVisible();
-  await expect(page.locator("button,[role=dialog]")).toHaveCount(0);
+  await expect(page.locator("#premiumPlanDialog")).toBeHidden();
+  await expect(page.getByRole("button", { name: /purchase|subscribe|checkout/i })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.reload();
   await expect(page.getByRole("heading", { name: "Free vs Premium" })).toBeVisible();

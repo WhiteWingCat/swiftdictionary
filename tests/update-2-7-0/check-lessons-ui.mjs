@@ -17,7 +17,7 @@ const premium=fs.readFileSync("premium-plan.js","utf8");
 const startAllowanceMigration=fs.readFileSync("supabase/migrations/20261122143000_update_2_7_0_lesson_start_allowance.sql","utf8");
 const count=(s,p)=>(s.match(p)||[]).length;
 assert.equal(count(html,/id="dailyPreferencesLegend"/g),1);
-assert(html.includes('<h1>Dictionary</h1>') && html.includes('<div class="eyebrow">WORD EXPLORER</div>'));
+assert(html.includes('data-i18n="dictionary.title">Dictionary</h1>') && html.includes('data-i18n="dictionary.eyebrow">WORD EXPLORER</div>'));
 assert(html.includes('Explore words, discover meanings and examples, and build your vocabulary.'));
 assert(/\.dictionary-filter-pills,\s*#dictionaryFilterColumn\s*\{[^}]*display:flex!important;flex-flow:row nowrap!important/.test(html), "Dictionary filter pills must remain in one horizontal row.");
 assert(css.includes('#lessonsPage #dailyActivityGrid .daily-activity-tabs{') && css.includes('display:flex!important;flex-flow:row nowrap!important'));
@@ -80,7 +80,7 @@ console.log("U2.7.0 Lessons UI structure, expandable content, practice layout, d
 
 assert(!html.includes('daily-learning-heading-mark" aria-hidden="true">✧'));
 assert(!html.includes('permanent-lessons-mark" aria-hidden="true">✦'));
-assert(daily.includes("const chineseDailyLearning = window.SWIFT_CHINESE_DAILY_LEARNING") && daily.includes("const dailyContentFor = language =>") && daily.includes("if (language === \"zh\") return chineseDailyLearning") && daily.includes("const dailyTopicPool = () => dailyContentFor(snapshot.learningLanguage).topics") && daily.includes("const dailyApplicationPool = () => dailyContentFor(snapshot.learningLanguage).applications") && daily.includes("const dailyDiscoveryPool = (language = snapshot.learningLanguage) =>") && daily.includes("window.SWIFT_CHINESE_DAILY_LEARNING?.discovery") && daily.includes("const rebuilt = buildMalayDailyDiscoveryPool()"), "Chinese Daily Learning must be selected through the U3.0 language-owned content package.");
+assert(daily.includes("const chineseDailyLearning = window.SWIFT_CHINESE_DAILY_LEARNING") && daily.includes("const dailyContentFor = language =>") && daily.includes("else if(language===\"zh\")content=window.SWIFT_CHINESE_DAILY_LEARNING||chineseDailyLearning") && daily.includes("const dailyTopicPool = () => dailyContentFor(snapshot.learningLanguage).topics") && daily.includes("const dailyApplicationPool = () => dailyContentFor(snapshot.learningLanguage).applications") && daily.includes("const dailyDiscoveryPool = (language = snapshot.learningLanguage) =>") && daily.includes("window.SWIFT_CHINESE_DAILY_LEARNING?.discovery") && daily.includes("const rebuilt = buildMalayDailyDiscoveryPool()"), "Chinese Daily Learning must be selected through the U3.0 language-owned content package.");
 assert(daily.includes("dailyQuestionPrompt(question)") && daily.includes("dailyQuestionOption(option)"));
 assert(daily.includes("window.requestAnimationFrame(() =>"));
 assert(!css.includes("@keyframes dailyDrawerIn") && !css.includes("@keyframes dailyDrawerOut"), "The drawer should use one transition-based motion system.");
@@ -210,7 +210,7 @@ assert(globalSelectors.includes('"dictionaryTopicSelect"') && globalSelectors.in
 assert(globalSelectors.includes('label.querySelector("span")'));
 assert(globalSelectors.includes('"lessonTopicFilter"') && globalSelectors.includes('control.select.dataset.placeholder'));
 assert(daily.includes("daily-activity-allowance-top") && !daily.includes('class="daily-activity-tab-indicator"') && daily.includes('querySelectorAll(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon")'));
-assert(html.includes("<h1>Dictionary</h1>") && html.includes("Explore words, discover meanings and examples, and build your vocabulary."));
+assert(html.includes('data-i18n="dictionary.title">Dictionary</h1>') && html.includes("Explore words, discover meanings and examples, and build your vocabulary."));
 assert(html.includes("WORD EXPLORER") && html.includes("dataset.learningIntroPage=page"));
 assert(html.includes(`id="learningIntroDismiss"`) && !html.includes(`id="learningIntroClose"`));
 assert(html.includes(".dictionary-filter-pills .sd-language-trigger{") && html.includes(".dictionary-filter-pills .sd-language-listbox{") && html.includes("position:fixed;z-index:1300"));

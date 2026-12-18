@@ -1,0 +1,68 @@
+name: U3.10 Windows Production performance baseline
+
+on:
+  push:
+    branches:
+      - u3.10-japanese-preparation-performance
+    paths:
+      - data/languages/japanese-dictionary-translations.js
+      - data/languages/japanese-*-dictionary-tranche-*.js
+      - data/languages/japanese-lesson-translations.js
+      - data/languages/japanese-daily-learning-translations.js
+      - js/core/ui-localization.js
+      - tests/performance/u3-10-windows-browser-baseline.mjs
+      - .github/workflows/u3-10-windows-production-baseline.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-10-windows-production-baseline
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    name: Anonymous Production cold/warm baseline in Google Chrome stable and Edge
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out U3.10 instrumentation
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pinned browser automation
+        shell: pwsh
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chrome msedge
+
+      - name: Record Windows and browser versions
+        shell: pwsh
+        run: |
+          node --version
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          npx playwright --version
+
+      # Anonymous public-site measurement only. No sign-in, account data, Supabase writes or user credentials.
+      - name: Measure Production without signing in
+        shell: pwsh
+        env:
+          TARGET_URL: https://swiftdictionary.pages.dev/
+          TARGET_LABEL: production-anonymous
+          OUTPUT_PATH: u3-10-windows-production-baseline.json
+        run: |
+          node tests/performance/u3-10-windows-browser-baseline.mjs
+
+      - name: Upload raw Production measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-10-windows-production-baseline
+          path: u3-10-windows-production-baseline.json
+          if-no-files-found: warn
+          retention-days: 30

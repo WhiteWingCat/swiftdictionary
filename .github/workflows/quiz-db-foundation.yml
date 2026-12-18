@@ -133,7 +133,7 @@ jobs:
           # Create the private lesson-exemption helper before the 2.3.x
           # allowance migrations; those later migrations install the current
           # completion-ledger trigger implementation.
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/202611090001_swiftdictionary_personal_lesson_testing_allowlist.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261109101305_swiftdictionary_personal_lesson_testing_allowlist.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261114082303_swiftdictionary_update_2_3_0_saved_words_privilege_hardening.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261114082311_swiftdictionary_update_2_3_0_learning_content_catalog.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261114082324_swiftdictionary_update_2_3_0_completion_based_allowance.sql"
@@ -239,7 +239,7 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261124180000_swiftdictionary_update_2_8_0_chinese_quiz_draft_pinyin_leak_sweep.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261124190000_swiftdictionary_update_2_8_0_chinese_quiz_source_sync.sql"
           # U3.5 selected-support-language functions are required by the current eligibility contract.
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261209154000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/quiz_translation_language_eligibility_fix.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/update_2_8_0_chinese_quiz_content_polish.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/flashcards_chinese_runtime_u2_8_0.sql"
@@ -408,6 +408,33 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261212034318_u36_multilingual_discovery_rotation.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u36_english_catalog.sql"
 
+      - name: Apply U3.10 Japanese translation-target schema and RPC migrations
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          for migration in \
+            20261215100000_u310_japanese_private_translation_overlays.sql \
+            20261215110000_u310_japanese_translation_target_flashcards.sql \
+            20261215120000_u310_japanese_educationtile_runtime.sql \
+            20261215130000_u310_japanese_educationtile_question_selection.sql \
+            20261215140000_u310_japanese_quiz_runtime.sql \
+            20261215150000_u310_japanese_educationtile_readiness.sql \
+            20261215180000_u310_japanese_translation_revision_snapshots.sql
+          do
+            echo "Applying disposable U3.10 schema migration: $migration"
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
+          done
+          # Seed synthetic approved source rows for the exact 345 overlay source revisions.
+          # This fixture contains no production prompts, options or answer keys.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/tests/fixtures/u310-japanese-quiz-source-fixture.sql"
+          # Apply all Japanese Quiz and EducationTile translation batches in timestamp order.
+          # This validates the actual SQL imports, not only their static source fixtures.
+          for migration in "$GITHUB_WORKSPACE"/supabase/migrations/20261215*_u310_japanese_*_translation_batch_*.sql; do
+            echo "Applying disposable U3.10 content migration: $(basename "$migration")"
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u310_japanese_translation_target.sql"
+
       - name: Seed disposable synthetic approved Quiz content
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
@@ -530,7 +557,7 @@ jobs:
           # Quiz allowance is charged on successful session creation in U2.8.0.
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261123140000_swiftdictionary_update_2_8_0_quiz_start_allowance_and_chinese_question_quality.sql
           # U3.5 selected-support-language RPCs are part of the current Chinese Quiz contract.
-          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261209154000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql
           psql -v ON_ERROR_STOP=1 -f supabase/tests/quiz_translation_language_eligibility_fix.sql
 
       - name: Validate and import draft Quiz content in PostgreSQL

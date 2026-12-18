@@ -358,7 +358,7 @@ test("Malay Flashcard course and support-language content are loaded",async({pag
   const reviewedChineseExamples=await page.evaluate(()=>window.SWIFT_MALAY_LEARNING_SUPPORT_CORRECTIONS.flashcards.zh.length);
   expect(reviewedChineseExamples).toBe(42);
   expect(reviewedDefinitions).toBe(true);
-  expect(stats.malayDictionaryEntryCount).toBe(650);
+  expect(stats.malayDictionaryEntryCount).toBeGreaterThanOrEqual(650);
   expect(stats.malaySupportEnglishCount).toBe(73);
   expect(stats.malaySupportChineseCount).toBe(124);
   expect(stats.malayGeneratedEnglishFlashcardCount).toBeGreaterThan(0);

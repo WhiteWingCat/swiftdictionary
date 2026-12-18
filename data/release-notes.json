@@ -1,23 +1,12 @@
 {
-  "currentVersion": "3.9.0",
-  "title": "SwiftDictionary Update 3.9.0",
-  "releasedAt": "2026-12-14",
-  "intro": "Update 3.9.0 makes SwiftDictionary installable as a Windows app directly from the website, with a standalone window and user-confirmed app updates. Offline application use is not supported in this release.",
+  "currentVersion": "3.10.0",
+  "title": "SwiftDictionary Update 3.10.0",
+  "releasedAt": "2026-12-18",
+  "intro": "Japanese translation will come soon in U4.0.",
   "sections": {
-    "added": [
-      "Added Windows-installable Progressive Web App support with a web app manifest, application icons and standalone window presentation.",
-      "Added a limited service-worker cache for allowlisted public static assets and a basic offline fallback page."
-    ],
-    "changed": [
-      "Added update discovery with a visible notification and explicit user confirmation before activating an update and reloading the app.",
-      "Kept private account data, authentication, Supabase traffic and learning progress outside the service-worker cache."
-    ],
-    "fixed": [
-      "Fixed Chinese and Malay Daily Learning to resolve the complete live, language-specific Discovery catalogue even when a content package initializes partially; Malay's 93-word pool is rebuilt from its approved dictionary-backed entries before scheduling.",
-      "Closed a service-worker installation-state race so update notices are not missed when a worker reaches its installed state before the listener is attached.",
-      "Removed duplicate forced service-worker update polling on every page load.",
-      "Added baseline response security headers and regression checks for the production build's required Supabase configuration."
-    ],
+    "added": [],
+    "changed": [],
+    "fixed": [],
     "removed": []
   }
 }
