@@ -2195,6 +2195,12 @@ Lessons and Quiz use one text anchor and size. */
         if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         if (document.getElementById("dictionaryPage")?.hidden) return false;
         words = dictionaryEntriesFor(course);
+        try {
+          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDictionary?.(words, languageCode, translationCode);
+        } catch (translationError) {
+          console.warn("[SwiftDictionary] Published Dictionary translations could not be refreshed; existing overlays remain available.", translationError);
+        }
+        if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         makeAlphabet();
         updateLetterButtons();
         render();
