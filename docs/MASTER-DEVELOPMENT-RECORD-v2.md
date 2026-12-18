@@ -989,3 +989,13 @@ Owner approved the merge to `main`. PR #58 was successfully squash-merged on 202
 The `data/release-notes.json` What’s New notice for version 3.10.0 is intentionally limited to the exact owner-approved sentence: “Japanese translation will come soon in U4.0.” README retains the detailed technical/product coverage and final counts.
 
 All 26 U3.10 migrations remain applied and verified on Staging only. A post-merge read-only Production ledger check confirms **0 U3.10 migration entries**. No Production database migration was applied. The PR merge may trigger the configured Cloudflare Pages Git integration for `main`; no separate manual Pages deployment was requested. Verify the actual Pages deployment status independently before claiming Production release completion.
+
+## U3.11 silent Multilingual Translation Automation (2026-12-18)
+
+Owner approved U3.11 as a **silent developer-only update** and approved automatic publication after automated QA. No user-facing What's New/release note is permitted. Implementation is isolated on feature branch `u3.11-multilingual-translation-bus` (head `216d489ccacca936bbd8f0b6b854965cf7539a55`); CI run [50227778535](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50227778535) passed, including disposable PostgreSQL migration/trigger/publication tests.
+
+Current branch work includes a private idempotent translation queue/catalogue, bounded worker with retries and stale-source protection, zero-default daily budget, approved Quiz/EducationTile source triggers (answer options excluded from provider payloads), a bounded public read-only catalogue RPC, and Dictionary plus permanent Lesson source exporters/runtime readers for English, Simplified Chinese and Malaysian Standard Malay. Git-ref diff detectors require source-revision bumps for edits. Existing static/manual translations are preserved.
+
+**Not a release or activation approval:** no remote Staging/Production migration, provider choice, API secret, paid call, Edge Function deployment, schedule, enabled language config, merge, or deployment has occurred. Worker remains disabled and daily budget remains zero. Japanese source-course export awaits U4.0 source content. Daily Learning, Quiz/EducationTile runtime readers and Flashcards integration remain outstanding. Deterministic QA is not a guarantee of linguistic accuracy.
+
+Detailed checkpoint: [U3.11 silent translation automation progress](conversation-archive/2026-12-18-u3-11-multilingual-translation-bus-progress.md).
