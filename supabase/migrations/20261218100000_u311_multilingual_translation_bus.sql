@@ -75,7 +75,7 @@ end; $$;
 
 -- Automatically enqueue approved Quiz and EducationTile source revisions.
 create or replace function private.enqueue_quiz_translation_source()
-returns trigger language plpgsql security definer set search_path='' as $
+returns trigger language plpgsql security definer set search_path='' as $function$
 begin
  if new.status='approved' then
   if tg_op='INSERT' then
@@ -96,7 +96,7 @@ begin
 end; $;
 
 create or replace function private.enqueue_educationtile_translation_source()
-returns trigger language plpgsql security definer set search_path='' as $
+returns trigger language plpgsql security definer set search_path='' as $function$
 begin
  if private.is_educationtile_source_eligible(new.status,new.review_status) then
   if tg_op='INSERT' then
@@ -185,27 +185,27 @@ revoke all on function private.enqueue_translation_jobs(text,text,text,text,json
 create or replace function public.u311_enqueue_translation_jobs(
  p_content_type text,p_source_id text,p_source_revision text,p_source_language text,
  p_source_payload jsonb,p_schema_version text default '1',p_prompt_version text default 'u3.11-1'
-) returns integer language sql security definer set search_path='' as $
+) returns integer language sql security definer set search_path='' as $function$
  select private.enqueue_translation_jobs(p_content_type,p_source_id,p_source_revision,p_source_language,
   p_source_payload,p_schema_version,p_prompt_version);
-$;
+$function$;
 revoke all on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
 grant execute on function public.u311_enqueue_translation_jobs(text,text,text,text,jsonb,text,text) to service_role;
 
 create or replace function public.u311_claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
-returns setof private.translation_jobs language sql security definer set search_path='' as $
- select * from private.claim_translation_jobs(p_worker_id,p_batch_size);
-$;
+returns setof jsonb language sql security definer set search_path='' as $function$
+ select pg_catalog.to_jsonb(j) from private.claim_translation_jobs(p_worker_id,p_batch_size) as j;
+$function$;
 create or replace function public.u311_publish_translation_job(
  p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
-) returns boolean language sql security definer set search_path='' as $
+) returns boolean language sql security definer set search_path='' as $function$
  select private.publish_translation_job(p_job_id,p_worker_id,p_translated_payload,p_qa_version,p_provider_profile);
-$;
+$function$;
 create or replace function public.u311_fail_translation_job(
  p_job_id bigint,p_worker_id text,p_error text,p_retry_seconds integer default 60
-) returns text language sql security definer set search_path='' as $
+) returns text language sql security definer set search_path='' as $function$
  select private.fail_translation_job(p_job_id,p_worker_id,p_error,p_retry_seconds);
-$;
+$function$;
 revoke all on function public.u311_claim_translation_jobs(text,integer) from public,anon,authenticated;
 revoke all on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
 revoke all on function public.u311_fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
