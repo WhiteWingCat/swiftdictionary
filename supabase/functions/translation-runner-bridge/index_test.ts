@@ -70,9 +70,11 @@ function dependencies(
   return {
     jwks: testJwks as never,
     supabase: supabase.client,
-    localWorkerEnabled: false,
-    sourceEnqueueEnabled: false,
-    dailyBudget: 0,
+    workerSettings: {
+      local_worker_enabled: overrides.localWorkerEnabled ?? false,
+      source_enqueue_enabled: overrides.sourceEnqueueEnabled ?? false,
+      daily_budget: overrides.dailyBudget ?? 0,
+    },
     ...overrides,
   };
 }
@@ -282,6 +284,39 @@ Deno.test("publish and fail actions are bound to validated job and worker identi
   );
   assertEquals(fail.status, 200);
   assertEquals(supabase.calls[1].name, "u311_fail_translation_job");
+});
+
+
+Deno.test("bridge loads fail-closed worker controls from the private settings RPC", async () => {
+  const settings = mockSupabase({
+    local_worker_enabled: false,
+    source_enqueue_enabled: false,
+    daily_budget: 0,
+  });
+  const response = await handleRequest(
+    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
+    { jwks: testJwks as never, supabase: settings.client },
+  );
+  assertEquals(response.status, 200);
+  assertEquals((await response.json()).disabled, true);
+  assertEquals(settings.calls.length, 1);
+  assertEquals(settings.calls[0].name, "u311_get_translation_worker_settings");
+});
+
+Deno.test("bridge fails closed if worker settings are missing or exceed the hard daily cap", async () => {
+  for (const invalid of [
+    null,
+    { local_worker_enabled: true, source_enqueue_enabled: true, daily_budget: 51 },
+    { local_worker_enabled: true, source_enqueue_enabled: true, daily_budget: "50" },
+  ]) {
+    const settings = mockSupabase(invalid);
+    const response = await handleRequest(
+      await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
+      { jwks: testJwks as never, supabase: settings.client },
+    );
+    assertEquals(response.status, 503);
+    assertEquals(settings.calls.length, 1);
+  }
 });
 
 Deno.test("missing authorization is rejected before body processing", async () => {
