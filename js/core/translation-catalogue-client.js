@@ -100,8 +100,13 @@
    entry.headwordTranslations={...(entry.headwordTranslations||{})};
    if(!entry.headwordTranslations.ja){entry.headwordTranslations.ja=payload.headword;changed++;}
   }
-  entry.translationStatus={...(entry.translationStatus||{}),[lang]:entry.translationStatus?.[lang]||"automated_qa_passed"};
-  entry.translationProvenance=entry.translationProvenance||"U3.11 automated structural QA passed.";
+  const priorStatus=entry.translationStatus&&typeof entry.translationStatus==="object"&&!Array.isArray(entry.translationStatus)?entry.translationStatus:{};
+  entry.translationStatus={...priorStatus,[lang]:priorStatus[lang]||"automated_qa_passed"};
+  const priorProvenance=entry.translationProvenance&&typeof entry.translationProvenance==="object"&&!Array.isArray(entry.translationProvenance)
+   ? {...entry.translationProvenance}
+   : entry.translationProvenance ? {legacy:entry.translationProvenance} : {};
+  priorProvenance[lang]=priorProvenance[lang]||{sourceType:"swift-translation-bus",qaStatus:"passed",promptVersion:"u3.11-dictionary-1"};
+  entry.translationProvenance=priorProvenance;
   return changed;
  }
  async function applyDictionary(entries,sourceLanguage,targetLanguage){
