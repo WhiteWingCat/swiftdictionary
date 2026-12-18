@@ -388,7 +388,7 @@ class LocalSemanticReviewer:
         if debug and isinstance(raw,str) and raw.strip():
             print(json.dumps({"semantic_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
         try:
-            return parse_semantic_verdict(raw)
+            parse_semantic_verdict(raw)
         except ValueError as first_error:
             # A malformed/empty reviewer object is never approval. Retry once with
             # the invalid response in context; a second malformed result still fails closed.
