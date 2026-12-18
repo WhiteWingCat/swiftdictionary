@@ -354,7 +354,7 @@ class LocalSemanticReviewer:
             "Only report objective, material defects: mistranslation, omission, addition, hallucination, wrong headword, wrong part of speech, meaning mismatch, serious grammatical error, "
             "untranslated source text or target-language wording that is genuinely unnatural or misleading. For dictionary definitions, reject literal source-language word order, broken collocations, missing grammatical links, malformed clauses, and wording that an educated native speaker would find clearly unnatural or confusing; semantic similarity alone is not enough. A translation that is understandable but teaches incorrect or visibly machine-translated target-language grammar is a material defect. Do NOT report stylistic preferences, optional refinements, alternative wording, "
             "or suggestions when the translation is already accurate and natural. A correct translation MUST be approved with issues=[] even if you can imagine a different phrasing. "
-            "If an independent headword back-translation is supplied, treat it as supporting evidence: an exact match to the source headword means the target word is not wrong solely because it is unfamiliar, but still verify the definition and all other fields. "Judge localized metadata in the target language; never replace a target-language part-of-speech label with English. In Malaysian Standard Malay, 'kata nama' means noun, "
+            "If a round-trip headword back-translation is supplied, treat it as supporting evidence: an exact match to the source headword means the target word is not wrong solely because it is unfamiliar, but still verify the definition and all other fields. "Judge localized metadata in the target language; never replace a target-language part-of-speech label with English. In Malaysian Standard Malay, 'kata nama' means noun, "
             "'kata kerja' means verb, and 'kata sifat' means adjective; these are correct Malay labels. For Malay, require Malaysian Standard Malay rather than Indonesian. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+FLUENCY_GUIDANCE.get(target_language," ")+guidance+
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
@@ -369,7 +369,7 @@ class LocalSemanticReviewer:
              "\nCONTENT TYPE: "+content_type+
              "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
              "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)+
-             ("\n\nINDEPENDENT HEADWORD BACK-TRANSLATION: "+headword_backtranslation+
+             ("\n\nHEADWORD BACK-TRANSLATION CHECK: "+headword_backtranslation+
               " (supporting evidence only; verify it against the source and full definition)." if headword_backtranslation else "")}
         ]
         def generate_verdict(conversation,temperature):
