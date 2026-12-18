@@ -197,15 +197,14 @@ class LocalSemanticReviewer:
             raise ValueError("Semantic-review input exceeds the 8,192-token limit.")
         with self.torch.inference_mode():
             generated=self.model.generate(
-                **inputs,max_new_tokens=192,do_sample=False,
-                pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
-                eos_token_id=self.tokenizer.eos_token_id
+                **inputs,max_new_tokens=96,min_new_tokens=8,do_sample=False,
+                pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id
             )
-        raw=self.tokenizer.decode(
-            generated[0][inputs["input_ids"].shape[-1]:],skip_special_tokens=True
-        ).strip()
+        generated_tokens=generated[0][inputs["input_ids"].shape[-1]:]
+        raw=self.tokenizer.decode(generated_tokens,skip_special_tokens=True).strip()
         if not raw:
-            raise ValueError("Semantic reviewer returned an empty verdict")
+            token_debug=self.tokenizer.decode(generated_tokens,skip_special_tokens=False)
+            raise ValueError("Semantic reviewer returned no ordinary text; generated="+repr(token_debug[:160]))
         try: verdict=json.loads(raw)
         except Exception as error: raise ValueError("Semantic reviewer returned invalid JSON") from error
         if not isinstance(verdict,dict) or set(verdict)!={"approved","issues"}:
