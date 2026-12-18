@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 const migration = fs.readFileSync("supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql","utf8");
 const courseScheduler = fs.readFileSync("supabase/migrations/20261218140000_u311_translation_course_scheduler.sql","utf8");
 const sourceWithdrawals = fs.readFileSync("supabase/migrations/20261218150000_u311_translation_source_withdrawals.sql","utf8");
+const workerSettingsMigration = fs.readFileSync("supabase/migrations/20261218160000_u311_translation_worker_settings.sql","utf8");
+const workerSettingsTest = fs.readFileSync("supabase/tests/u311_translation_worker_settings.sql","utf8");
 const diffUtils = fs.readFileSync("scripts/translation/source-diff-utils.mjs","utf8");
 const withdrawalClient = fs.readFileSync("scripts/translation/withdraw-via-oidc.mjs","utf8");
 const gameOverlayMigration = fs.readFileSync("supabase/migrations/20261218120000_u311_game_overlay_publication.sql","utf8");
@@ -111,7 +113,11 @@ assert.ok(localWorker.includes('while totals["claimed"]<limit') && localWorker.i
 assert.ok(!liveOidcTest.includes("SUPABASE_SERVICE_ROLE_KEY"), "Live OIDC smoke test must not access service-role credentials");
 assert.ok(runnerWorkflow.includes("vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 'true'") && runnerWorkflow.includes("fetch-depth: 0"), "Automatic source enqueue must be explicitly gated and revision-aware");
 assert.ok(runnerWorkflow.includes("detect-changed-dictionary-sources.mjs") && runnerWorkflow.includes("detect-changed-lesson-sources.mjs") && runnerWorkflow.includes("detect-changed-daily-learning-sources.mjs") && runnerWorkflow.includes("detect-changed-flashcard-sources.mjs"), "Push detector must cover every supported static source category");
-assert.ok(runnerBridge.includes("TRANSLATION_SOURCE_ENQUEUE_ENABLED") && runnerBridge.includes('body.action === "configure_rollout"') && runnerBridge.includes('body.action === "complete_course_scan"') && runnerBridge.includes('body.action === "enqueue_course_database_sources"'), "OIDC bridge must separately gate source enqueue and course onboarding controls");
+assert.ok(runnerBridge.includes("u311_get_translation_worker_settings") && runnerBridge.includes('body.action === "configure_rollout"') && runnerBridge.includes('body.action === "complete_course_scan"') && runnerBridge.includes('body.action === "enqueue_course_database_sources"'), "OIDC bridge must separately gate source enqueue and course onboarding controls");
+assert.ok(workerSettingsMigration.includes("translation_worker_settings") && workerSettingsMigration.includes("default false") && workerSettingsMigration.includes("daily_budget between 0 and 50") && workerSettingsMigration.includes("enable row level security"), "Worker settings must be private, fail-closed and capped at 50 jobs/day");
+assert.ok(workerSettingsMigration.includes("u311_get_translation_worker_settings") && workerSettingsMigration.includes("to service_role"), "Only the trusted bridge may read worker activation settings");
+assert.ok(workerSettingsTest.includes("must default to fully disabled") && workerSettingsTest.includes("33") && workerSettingsTest.includes("could not be returned to the disabled state"), "Worker control test must cover disabled defaults, temporary budget and reset");
+assert.ok(runnerBridge.includes("daily_budget") && runnerBridge.includes("Number(data.daily_budget) > 50") && !runnerBridge.includes('Deno.env.get("TRANSLATION_LOCAL_WORKER_ENABLED")'), "Bridge must fail closed on missing or over-limit DB controls");
 assert.ok(runnerBridge.includes("REPOSITORY_OWNER_ID") && runnerBridge.includes("REPOSITORY_ID") && runnerBridge.includes("repository_owner_id") && runnerBridge.includes("repository_id"), "OIDC bridge must bind the immutable GitHub repository and owner IDs");
 assert.ok(runnerBridge.includes('body.action === "withdraw"') && fs.readFileSync("supabase/functions/translation-runner-bridge/index_test.ts","utf8").includes("static source withdrawals"), "OIDC bridge must expose separately gated, tested static-source withdrawals");
 const localQaVersion = localWorker.match(/^QA_VERSION = "([^"]+)"/m)?.[1];
@@ -171,6 +177,7 @@ assert.ok(quizRuntime.includes("quizApplyPublishedTranslations") && gamesRuntime
 assert.ok(gameBridgeMigration.includes("'question_revision',q.question_revision::text") && gameBridgeMigration.includes("'{question_revision}'"), "Game runtime snapshots must expose exact source revisions");
 assert.ok(workflow.includes("20261218130000_u311_game_runtime_catalogue_bridge.sql"), "Game runtime bridge migration must run in disposable PostgreSQL CI");
 assert.ok(workflow.includes("20261218150000_u311_translation_source_withdrawals.sql") && workflow.includes("test-source-withdrawals.mjs"), "Source withdrawal migrations and unit tests must run in CI");
+assert.ok(workflow.includes("20261218160000_u311_translation_worker_settings.sql") && workflow.includes("u311_translation_worker_settings.sql"), "Worker control migration and rollback test must run in CI");
 
 
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
