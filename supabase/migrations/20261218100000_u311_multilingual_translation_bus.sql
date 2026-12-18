@@ -1,0 +1,139 @@
+-- U3.11: additive multilingual translation queue and published catalogue.
+-- No existing runtime tables or user data are changed.
+begin;
+create schema if not exists private;
+create table if not exists private.translation_language_config (
+ language_code text primary key references public.languages(code) on delete restrict,
+ enabled boolean not null default false,
+ max_concurrency integer not null default 2 check (max_concurrency between 1 and 8),
+ updated_at timestamptz not null default now()
+);
+insert into private.translation_language_config(language_code,enabled)
+ select code,false from public.languages on conflict do nothing;
+
+create table if not exists private.translation_jobs (
+ id bigint generated always as identity primary key,
+ content_type text not null check (content_type ~ '^[a-z][a-z0-9_]{1,63}$'),
+ source_id text not null,
+ source_revision text not null,
+ source_language text not null references public.languages(code),
+ target_language text not null references public.languages(code),
+ source_payload jsonb not null check (jsonb_typeof(source_payload) in ('object','array')),
+ source_hash text not null check (source_hash ~ '^[a-f0-9]{64}$'),
+ schema_version text not null default '1',
+ prompt_version text not null default 'u3.11-1',
+ status text not null default 'queued' check (status in ('queued','processing','published','failed','superseded','dead_letter')),
+ attempts integer not null default 0 check (attempts>=0),
+ max_attempts integer not null default 5 check (max_attempts between 1 and 12),
+ available_at timestamptz not null default now(),
+ locked_at timestamptz,
+ locked_by text,
+ last_error text,
+ validation_result jsonb not null default '{}'::jsonb,
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now(),
+ completed_at timestamptz,
+ check (source_language<>target_language),
+ unique(content_type,source_id,source_revision,source_hash,target_language,schema_version,prompt_version)
+);
+create index if not exists translation_jobs_claim_idx
+ on private.translation_jobs(status,available_at,created_at) where status in ('queued','failed');
+
+create table if not exists private.translation_catalogue (
+ content_type text not null, source_id text not null, source_revision text not null,
+ source_hash text not null, source_language text not null references public.languages(code),
+ target_language text not null references public.languages(code),
+ translation_revision integer not null check (translation_revision>0),
+ translated_payload jsonb not null check (jsonb_typeof(translated_payload) in ('object','array')),
+ automated_qa_status text not null check (automated_qa_status='passed'),
+ automated_qa_version text not null, provider_profile text not null, prompt_version text not null,
+ published_at timestamptz not null default now(),
+ primary key(content_type,source_id,source_revision,target_language,translation_revision),
+ check(source_language<>target_language)
+);
+
+create or replace function private.enqueue_translation_jobs(
+ p_content_type text,p_source_id text,p_source_revision text,p_source_language text,
+ p_source_payload jsonb,p_schema_version text default '1',p_prompt_version text default 'u3.11-1'
+) returns integer language plpgsql security definer set search_path='' as $$
+declare v_hash text; v_count integer;
+begin
+ if p_content_type !~ '^[a-z][a-z0-9_]{1,63}$' or nullif(btrim(p_source_id),'') is null
+ or nullif(btrim(p_source_revision),'') is null or p_source_payload is null
+ or jsonb_typeof(p_source_payload) not in ('object','array')
+ or not exists(select 1 from public.languages where code=p_source_language)
+ then raise exception 'Invalid translation source envelope' using errcode='22023'; end if;
+ v_hash:=encode(digest(convert_to(p_source_payload::text,'UTF8'),'sha256'),'hex');
+ insert into private.translation_jobs(content_type,source_id,source_revision,source_language,target_language,source_payload,source_hash,schema_version,prompt_version)
+ select p_content_type,p_source_id,p_source_revision,p_source_language,l.code,p_source_payload,v_hash,p_schema_version,p_prompt_version
+ from private.translation_language_config c join public.languages l on l.code=c.language_code
+ where c.enabled and l.is_active and l.code<>p_source_language
+ on conflict do nothing;
+ get diagnostics v_count=row_count; return v_count;
+end; $$;
+
+create or replace function private.claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
+returns setof private.translation_jobs language plpgsql security definer set search_path='' as $$
+begin
+ if nullif(btrim(p_worker_id),'') is null or p_batch_size not between 1 and 4
+ then raise exception 'Invalid worker claim parameters' using errcode='22023'; end if;
+ return query with picked as (
+  select j.id from private.translation_jobs j
+  join private.translation_language_config c on c.language_code=j.target_language and c.enabled
+  where (j.status in ('queued','failed') and j.available_at<=now())
+    or (j.status='processing' and j.locked_at<now()-interval '10 minutes')
+  order by j.available_at,j.created_at,j.id for update of j skip locked limit p_batch_size
+ ) update private.translation_jobs j set status='processing',attempts=j.attempts+1,
+ locked_at=now(),locked_by=p_worker_id,updated_at=now(),last_error=null
+ from picked where j.id=picked.id returning j.*;
+end; $$;
+
+create or replace function private.publish_translation_job(
+ p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
+) returns boolean language plpgsql security definer set search_path='' as $$
+declare v private.translation_jobs%rowtype; n integer;
+begin
+ select * into v from private.translation_jobs where id=p_job_id and status='processing' and locked_by=p_worker_id for update;
+ if not found then return false; end if;
+ if p_translated_payload is null or jsonb_typeof(p_translated_payload) not in ('object','array')
+ or nullif(btrim(p_qa_version),'') is null or nullif(btrim(p_provider_profile),'') is null
+ then raise exception 'Invalid publication envelope' using errcode='22023'; end if;
+ if exists(select 1 from private.translation_jobs newer where newer.content_type=v.content_type
+ and newer.source_id=v.source_id and newer.target_language=v.target_language
+ and newer.created_at>v.created_at) then
+  update private.translation_jobs set status='superseded',locked_at=null,locked_by=null,updated_at=now() where id=v.id;
+  return false;
+ end if;
+ select coalesce(max(translation_revision),0)+1 into n from private.translation_catalogue
+ where content_type=v.content_type and source_id=v.source_id and source_revision=v.source_revision and target_language=v.target_language;
+ insert into private.translation_catalogue values(v.content_type,v.source_id,v.source_revision,v.source_hash,
+ v.source_language,v.target_language,n,p_translated_payload,'passed',p_qa_version,p_provider_profile,v.prompt_version,now());
+ update private.translation_jobs set status='published',validation_result=jsonb_build_object('passed',true,'qa_version',p_qa_version),
+ locked_at=null,locked_by=null,completed_at=now(),updated_at=now() where id=v.id;
+ return true;
+end; $$;
+
+create or replace function private.fail_translation_job(p_job_id bigint,p_worker_id text,p_error text,p_retry_seconds integer default 60)
+returns text language plpgsql security definer set search_path='' as $$
+declare result text;
+begin
+ update private.translation_jobs set status=case when attempts>=max_attempts then 'dead_letter' else 'failed' end,
+ available_at=now()+make_interval(secs=>greatest(15,least(p_retry_seconds,86400))),
+ last_error=left(coalesce(p_error,'Translation failed'),2000),locked_at=null,locked_by=null,updated_at=now()
+ where id=p_job_id and status='processing' and locked_by=p_worker_id returning status into result;
+ return coalesce(result,'not_owned');
+end; $$;
+
+revoke all on function private.enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
+revoke all on function private.claim_translation_jobs(text,integer) from public,anon,authenticated;
+revoke all on function private.publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
+revoke all on function private.fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
+alter table private.translation_language_config enable row level security;
+alter table private.translation_jobs enable row level security;
+alter table private.translation_catalogue enable row level security;
+revoke all on private.translation_language_config from public,anon,authenticated;
+revoke all on private.translation_jobs from public,anon,authenticated;
+revoke all on private.translation_catalogue from public,anon,authenticated;
+comment on table private.translation_jobs is 'Private idempotent background translation queue; no browser access.';
+comment on table private.translation_catalogue is 'Private immutable-by-revision translation catalogue; QA-passed revisions only.';
+commit;
