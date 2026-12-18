@@ -60,10 +60,11 @@ Deno.serve(async(req:Request)=>{
  const key=Deno.env.get("TRANSLATION_PROVIDER_API_KEY"),base=Deno.env.get("TRANSLATION_PROVIDER_BASE_URL");
  const model=Deno.env.get("TRANSLATION_PROVIDER_MODEL");
  if(!url||!service||!key||!base||!model) return reply(503,{error:"Worker configuration incomplete"});
+ if(req.headers.get("Authorization")!=="Bearer "+service) return reply(403,{error:"Service authorization required"});
  const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
  const workerId=crypto.randomUUID();
  const batch=Math.min(2,Math.max(1,Number(Deno.env.get("TRANSLATION_WORKER_BATCH_SIZE")||1)));
- const {data:jobs,error}=await db.rpc("u311_claim_translation_jobs",{p_worker_id:workerId,p_batch_size:batch});
+ const {data:jobs,error}=await db.rpc("u311_claim_translation_jobs",{p_worker_id:workerId,p_batch_size:batch,p_daily_budget:dailyBudget});
  if(error) return reply(500,{error:"Could not claim jobs"});
  const results=await Promise.all(((jobs||[]) as Job[]).map(async(job)=>{
   try{
