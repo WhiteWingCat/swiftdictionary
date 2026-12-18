@@ -94,6 +94,15 @@ export async function configureRollout(targetLanguage,sourceLanguages,bridgeUrl)
  return result;
 }
 
+export async function enqueueDatabaseCourseSources(targetLanguage,sourceLanguage,bridgeUrl){
+ if(!/^[a-z]{2,3}$/.test(targetLanguage)||! /^[a-z]{2,3}$/.test(sourceLanguage)||targetLanguage===sourceLanguage)
+  throw new Error("Invalid database-backed source-course request.");
+ const result=await bridgeCall({action:"enqueue_course_database_sources",target_language:targetLanguage,source_language:sourceLanguage},bridgeUrl);
+ if(!Number.isInteger(Number(result.source_records))||Number(result.source_records)<0)
+  throw new Error("Database-backed course inventory returned an invalid count.");
+ return Number(result.source_records);
+}
+
 export async function completeCourseScan(targetLanguage,sourceLanguage,expectedSourceCount,bridgeUrl){
  if(!Number.isInteger(expectedSourceCount)||expectedSourceCount<0)throw new Error("Invalid course source count.");
  const result=await bridgeCall({action:"complete_course_scan",target_language:targetLanguage,source_language:sourceLanguage,expected_source_count:expectedSourceCount},bridgeUrl);
