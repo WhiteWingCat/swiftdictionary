@@ -17,6 +17,7 @@ REVIEWER_FILES = [
 QA_VERSION = "u3.11-local-structural-qwen7b-labse-1"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
+LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
 PLACEHOLDER = re.compile(r"\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 LATIN = re.compile(r"[A-Za-z]")
@@ -181,8 +182,8 @@ class LocalSemanticReviewer:
         )
         messages=[
             {"role":"system","content":system},
-            {"role":"user","content":"SOURCE LANGUAGE: "+source_language+
-             "\nTARGET LANGUAGE: "+target_language+
+            {"role":"user","content":"SOURCE LANGUAGE: "+LANGUAGE_NAMES.get(source_language,source_language)+" ("+source_language+")"+
+             "\nTARGET LANGUAGE: "+LANGUAGE_NAMES.get(target_language,target_language)+" ("+target_language+")"+
              "\nCONTENT TYPE: "+content_type+
              "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
              "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)}
@@ -326,9 +327,9 @@ def main():
              {"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian pada bangunan atau kenderaan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar."},
              {"headword":"tingkap","part_of_speech":"kata nama","definition":"Bahagian pada bangunan atau kenderaan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar."}),
             ("ms","ja","dictionary_entry",
-             {"headword":"air","part_of_speech":"kata nama","definition":"Cecair jernih yang diminum oleh manusia."},
-             {"headword":"水","part_of_speech":"名詞","definition":"人が飲む透明な液体。"},
-             {"headword":"火","part_of_speech":"名詞","definition":"人が飲む透明な液体。"}),
+             {"headword":"rumah","part_of_speech":"kata nama","definition":"Bangunan atau tempat yang didiami oleh seseorang atau keluarga."},
+             {"headword":"家","part_of_speech":"名詞","definition":"人や家族が住む建物または場所。"},
+             {"headword":"学校","part_of_speech":"名詞","definition":"人や家族が住む建物または場所。"}),
             ("zh","en","dictionary_entry",
              {"headword":"苹果","part_of_speech":"名词","definition":"一种常见的可食用水果。"},
              {"headword":"apple","part_of_speech":"noun","definition":"A common edible fruit."},
