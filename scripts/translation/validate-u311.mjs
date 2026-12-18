@@ -15,7 +15,7 @@ for (const [name, pattern] of [
  ["private catalogue RLS",/alter table private\.translation_catalogue enable row level security/],
  ["approved Quiz source trigger",/u311_enqueue_quiz_translation_source/],
  ["EducationTile source trigger",/u311_enqueue_educationtile_translation_source/],
- ["service-role-only claim wrapper",/grant execute on function public\.u311_claim_translation_jobs\(text,integer\) to service_role/],
+ ["service-role-only enqueue wrapper",/grant execute on function public\\.u311_enqueue_translation_jobs\\(text,text,text,text,jsonb,text,text\\) to service_role/],\n ["service-role-only claim wrapper",/grant execute on function public\.u311_claim_translation_jobs\(text,integer\) to service_role/],
  ["service-role-only publication wrapper",/grant execute on function public\.u311_publish_translation_job\(bigint,text,jsonb,text,text\) to service_role/]
 ]) assert.match(migration,pattern,name);
 
