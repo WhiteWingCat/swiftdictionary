@@ -502,10 +502,9 @@ class LocalSemanticReviewer:
         if not isinstance(records,list) or not records:
             raise ValueError("Semantic review batch must contain records")
         targets={item.get("target_language") for item in records if isinstance(item,dict)}
-        if len(targets)!=1 or len(records)!=sum(1 for item in records if isinstance(item,dict)):
-            raise ValueError("Semantic review batch must contain objects for one target language")
-        target_language=next(iter(targets))
-        if target_language not in LANGS:
+        if not targets or len(records)!=sum(1 for item in records if isinstance(item,dict)):
+            raise ValueError("Semantic review batch must contain valid target-language records")
+        if not targets.issubset(LANGS):
             raise ValueError("Unsupported target language in semantic review batch")
         content_types={item.get("content_type") for item in records}
         if len(content_types)!=1:
@@ -533,7 +532,7 @@ class LocalSemanticReviewer:
             rows.append({
                 "index":index,
                 "source_language":item.get("source_language"),
-                "target_language":target_language,
+                "target_language":item.get("target_language"),
                 "content_type":content_type,
                 "source":source,
                 "translation":translated,
@@ -1224,40 +1223,50 @@ def main():
                     "structural_and_similarity":"passed",
                 },ensure_ascii=False),flush=True)
 
+        all_records=[]
         for dst,records in prepared_by_target.items():
-            if not records: continue
+            all_records.extend(records)
+        negative_records=[]
+        for dst in ("en","zh","ms","ja"):
             negative_source_language="zh" if dst=="en" else "en"
-            negative_source=door_entries[negative_source_language]
-            negative_target={**door_entries[dst],"headword":wrong_headwords[dst]}
-            review_records=records+[{
-                "source":negative_source,"target":negative_target,
+            negative_records.append({
+                "source":door_entries[negative_source_language],
+                "target":{**door_entries[dst],"headword":wrong_headwords[dst]},
                 "source_language":negative_source_language,"target_language":dst,
                 "content_type":"dictionary_entry",
-            }]
-            verdicts=reviewer.review_batch(review_records,debug=True)
-            if len(verdicts)!=len(review_records):
-                raise RuntimeError("Batch reviewer returned an incomplete target-language result set for "+dst)
-            for index,(record,verdict) in enumerate(zip(records,verdicts)):
-                if verdict["approved"]:
-                    continue
-                if set(issue.strip().lower() for issue in verdict["issues"])=={"wrong headword"}:
-                    review_with_headword_backtranslation(
-                        record["source"],record["target"],record["source_language"],dst,
-                        "dictionary_entry",translator,reviewer,debug=True
-                    )
-                else:
-                    raise RuntimeError("Generated translation failed semantic/fluency review for "+
-                        record["source_language"]+"->"+dst+": "+json.dumps(verdict["issues"],ensure_ascii=False))
-            negative_verdict=verdicts[-1]
-            if negative_verdict["approved"] or not any("wrong headword" in x.strip().lower() for x in negative_verdict["issues"]):
+            })
+        review_records=all_records+negative_records
+        print(json.dumps({"event":"batch_semantic_review_started",
+            "generated_directions":len(all_records),"negative_controls":len(negative_records),
+            "review_inference_calls":1}),flush=True)
+        verdicts=reviewer.review_batch(review_records,debug=True)
+        if len(verdicts)!=len(review_records):
+            raise RuntimeError("Batch reviewer returned an incomplete multilingual verdict set")
+        for record,verdict in zip(all_records,verdicts[:len(all_records)]):
+            if verdict["approved"]:
+                continue
+            issues=[str(issue).strip().lower() for issue in verdict["issues"]]
+            if issues and all("wrong headword" in issue for issue in issues):
+                review_with_headword_backtranslation(
+                    record["source"],record["target"],record["source_language"],
+                    record["target_language"],"dictionary_entry",translator,reviewer,debug=True
+                )
+            else:
+                raise RuntimeError("Generated translation failed semantic/fluency review for "+
+                    record["source_language"]+"->"+record["target_language"]+": "+
+                    json.dumps(verdict["issues"],ensure_ascii=False))
+        for dst,verdict in zip(("en","zh","ms","ja"),verdicts[len(all_records):]):
+            if verdict["approved"] or not any(
+                "wrong headword" in str(issue).strip().lower() for issue in verdict["issues"]
+            ):
                 raise RuntimeError("Batch reviewer failed to reject the deliberately incorrect "+dst+" headword")
-            print(json.dumps({
-                "target_language":dst,
-                "generated_directions_reviewed":len(records),
-                "review_inference_calls":1,
-                "wrong_headword_control":"rejected",
-                "semantic_and_fluency":"passed",
-            }),flush=True)
+            print(json.dumps({"target_language":dst,"wrong_headword_control":"rejected"}),flush=True)
+        print(json.dumps({
+            "generated_directions_reviewed":len(all_records),
+            "review_inference_calls":1,
+            "negative_controls_rejected":len(negative_records),
+            "semantic_and_fluency":"passed",
+        }),flush=True)
         return
     bridge_url=os.environ.get("TRANSLATION_BRIDGE_URL","").strip()
     if not bridge_url:
