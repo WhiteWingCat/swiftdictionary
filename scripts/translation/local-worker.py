@@ -346,7 +346,7 @@ class Translator:
     @staticmethod
     def _clean_headword(value,target_language):
         value=str(value or "").strip().splitlines()[0].strip()
-        value=re.sub(r"^(?:HEADWORD|TRANSLATION|ANSWER)\\s*[:：-]\\s*","",value,flags=re.IGNORECASE).strip()
+        value=re.sub(r"^(?:HEADWORD|TRANSLATION|ANSWER)\s*[:：-]\s*","",value,flags=re.IGNORECASE).strip()
         parts=[part.strip() for part in value.split(" - ")]
         if len(parts)>1:
             try:
@@ -354,7 +354,7 @@ class Translator:
                 value=parts[0]
             except ValueError:
                 pass
-        return value.strip(" \\t\\r\\n\\\"'「」『』")
+        return value.strip(" \t\r\n\"'「」『』")
 
     def _generate_json(self,prompt,max_tokens=256):
         self.generation_calls=getattr(self,"generation_calls",0)+1
