@@ -265,19 +265,68 @@ class Translator:
             raise ValueError("Hy-MT3 returned an empty translation.")
         return value.strip()
 
+    @staticmethod
+    def _parse_batch_response(raw,expected_count):
+        if not isinstance(raw,str) or not raw.strip():
+            raise ValueError("Hy-MT3 returned an empty batch translation.")
+        value=raw.strip()
+        fenced=re.fullmatch(r"```(?:json)?\\s*(.*?)\\s*```",value,re.IGNORECASE|re.DOTALL)
+        if fenced:
+            value=fenced.group(1).strip()
+        try:
+            parsed=json.loads(value)
+        except Exception as error:
+            raise ValueError("Hy-MT3 returned a malformed batch translation.") from error
+        if (not isinstance(parsed,list) or len(parsed)!=expected_count or
+            any(not isinstance(item,str) or not item.strip() for item in parsed)):
+            raise ValueError("Hy-MT3 batch translation did not preserve the exact item count.")
+        return [item.strip() for item in parsed]
+
     def translate(self,texts,source,target):
         if source not in LANGS or target not in LANGS or source==target:
             raise ValueError("Invalid language pair")
+        if any(not isinstance(text,str) or not text.strip() for text in texts):
+            raise ValueError("Translation inputs must be non-empty strings")
         target_name=MODEL_LANGUAGE_NAMES[target]
         output=[]
-        for text in texts:
+        # Translate small groups in one model invocation. If the model fails to
+        # return an exact, parseable array, fall back to the proven single-field
+        # prompt rather than risking shifted or silently dropped field mappings.
+        for offset in range(0,len(texts),BATCH):
+            chunk=texts[offset:offset+BATCH]
+            if len(chunk)==1:
+                prompt=(
+                    "Translate the following text into "+target_name+". "
+                    "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "
+                    "Preserve the full meaning; do not copy source-language word order or leave source text untranslated. "
+                    "Output only the translated result without any additional explanation:\n\n"+chunk[0]
+                )
+                output.append(self._generate(prompt,1024))
+                continue
             prompt=(
-                "Translate the following text into "+target_name+". "
-                "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "
-                "Preserve the full meaning; do not copy source-language word order or leave source text untranslated. "
-                "Output only the translated result without any additional explanation:\n\n"+text
+                "Translate every item below from "+MODEL_LANGUAGE_NAMES[source]+" into "+target_name+". "
+                "Each item is a separate text field from the same dictionary or learning resource. "
+                "Use natural, idiomatic target-language wording and preserve the complete meaning of each item. "
+                "Keep the original item order. Do not merge, omit, split, summarize, or add content. "
+                "Return ONLY a valid JSON array of strings with exactly "+str(len(chunk))+" elements; "
+                "each array element must contain the translation for the corresponding input item. "
+                "Do not include markdown fences or commentary.\\nINPUT ITEMS:\\n"+
+                json.dumps(chunk,ensure_ascii=False)
             )
-            output.append(self._generate(prompt,1024))
+            try:
+                raw=self._generate(prompt,min(4096,max(1024,len(chunk)*MAX_TOKENS)))
+                translated=self._parse_batch_response(raw,len(chunk))
+            except (ValueError,TypeError):
+                translated=[]
+                for text in chunk:
+                    single_prompt=(
+                        "Translate the following text into "+target_name+". "
+                        "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "
+                        "Preserve the full meaning; do not copy source-language word order or leave source text untranslated. "
+                        "Output only the translated result without any additional explanation:\\n\\n"+text
+                    )
+                    translated.append(self._generate(single_prompt,1024))
+            output.extend(translated)
         return output
 
     def translate_headword(self,headword,part_of_speech,definition,source,target):
