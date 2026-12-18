@@ -23,14 +23,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - uses: denoland/setup-deno@v2
       - run: node --check scripts/translation/enqueue-content.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
+      - run: node --check scripts/translation/detect-changed-dictionary-sources.mjs
       - run: node --check scripts/translation/test-dictionary-exporter.mjs
       - run: node scripts/translation/test-dictionary-exporter.mjs
+      - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-changed.jsonl
+      - run: test ! -s /tmp/u311-en-changed.jsonl
       - run: node --check js/core/translation-catalogue-client.js
       - run: node scripts/translation/test-catalogue-client.mjs
       - run: deno check supabase/functions/translation-worker/index.ts
