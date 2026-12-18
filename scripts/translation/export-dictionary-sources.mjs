@@ -83,7 +83,7 @@ function makePayload(entry){
    examples:sourceExamples(sense.examples)
   }))
  };
- for(const key of ["tip","breakdown"]){
+ for(const key of ["tip","breakdown","description","details"]){
   const value=localizedText(entry[key]);
   if(value) payload[key]=value;
  }
