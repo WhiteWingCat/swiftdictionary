@@ -104,5 +104,5 @@ for(const entry of arrays){
 const missing=[...wantedIds].filter(id=>!seen.has(id));
 if(missing.length) throw new Error("Requested source IDs were not found: "+missing.slice(0,20).join(", "));
 const lines=selected.map(x=>JSON.stringify(x));
-fs.writeFileSync(output,lines.length?lines.join("\\n")+"\\n":"",{encoding:"utf8",flag:"w"});
+fs.writeFileSync(output,lines.length?lines.join("\n")+"\n":"",{encoding:"utf8",flag:"w"});
 process.stdout.write(JSON.stringify({language,sourceAssets:assets.length,loadedEntries:arrays.length,exportedEntries:selected.length,output})+"\\n");
