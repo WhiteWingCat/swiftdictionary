@@ -147,7 +147,7 @@ def parse_semantic_verdict(raw):
     if not isinstance(raw,str) or not raw.strip():
         raise ValueError("Semantic reviewer returned an empty verdict")
     raw=raw.strip()
-    fenced=re.fullmatch(r"```(?:json)?\\s*(.*?)\\s*```",raw,re.IGNORECASE|re.DOTALL)
+    fenced=re.fullmatch(r"```(?:json)?\s*(.*?)\s*```",raw,re.IGNORECASE|re.DOTALL)
     if fenced: raw=fenced.group(1).strip()
     try: verdict=json.loads(raw)
     except Exception as error: raise ValueError("Semantic reviewer returned invalid JSON") from error
