@@ -61,7 +61,7 @@ for (const value of [
  "max_tokens:4096", "Promise.all", "u311_claim_translation_jobs",
  "u311_publish_translation_job", "u311_fail_translation_job", "target-language vocabulary", "qaModel===model",
  "semanticReview(job,parsed,key,base,qaModel)", "TRANSLATION_SEMANTIC_QA_ENABLED",
- "TRANSLATION_SEMANTIC_QA_MODEL", "u3.11-structural-semantic-1"
+ "TRANSLATION_SEMANTIC_QA_MODEL", "u3.11-structural-semantic-1", "semantic_qa="
 ]) assert.ok(worker.includes(value), "worker missing " + value);
 for (const value of [
  "structuralErrors", "correct_option_id", "Script=Hiragana",
