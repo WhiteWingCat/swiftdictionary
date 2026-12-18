@@ -67,7 +67,7 @@ assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"
 assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson tests must cover all current source languages");
 assert.ok(worker.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");
 assert.ok(gameOverlayMigration.includes("private.quiz_question_translation_overlays") && gameOverlayMigration.includes("private.educationtile_question_translation_overlays"), "QA-passed Japanese game translations must reach existing private runtime overlays");
-assert.ok(gameOverlayMigration.includes("option_translations,") && gameOverlayMigration.includes("null,'approved','passed','ai_generated'"), "Game overlay publication must leave answer choices untouched");
+assert.ok(gameOverlayMigration.includes("option_translations,") && gameOverlayMigration.includes("p_translated_payload->>'explanation',null") && gameOverlayMigration.includes("'approved','passed','ai_generated'"), "Game overlay publication must leave answer choices untouched");
 assert.ok(gameOverlayMigration.includes("not exists(select 1 from private.quiz_question_translation_overlays") && gameOverlayMigration.includes("not exists(select 1 from private.educationtile_question_translation_overlays"), "Existing approved game translations must not be overwritten");
 
 assert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
