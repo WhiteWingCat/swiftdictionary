@@ -116,6 +116,23 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
     return json({ ok: true, configured: data === true });
   }
 
+  if (body.action === "enqueue_course_database_sources") {
+    if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true, source_records: 0 });
+    if (
+      typeof body.target_language !== "string" || !/^[a-z]{2,3}$/.test(body.target_language) ||
+      typeof body.source_language !== "string" || !/^[a-z]{2,3}$/.test(body.source_language) ||
+      body.source_language === body.target_language
+    ) {
+      return json({ ok: false, error: "Invalid database-backed course inventory request." }, 400);
+    }
+    const { data, error } = await supabase.rpc("u311_enqueue_course_database_sources", {
+      p_target_language: body.target_language,
+      p_source_language: body.source_language,
+    });
+    if (error) return json({ ok: false, error: "Database-backed course inventory was rejected." }, 502);
+    return json({ ok: true, source_records: Number(data) || 0 });
+  }
+
   if (body.action === "complete_course_scan") {
     if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true });
     if (
