@@ -11,7 +11,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-6"
+QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-7"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -199,8 +199,9 @@ class LocalSemanticReviewer:
             "'kata kerja' means verb, and 'kata sifat' means adjective; these are correct Malay labels. For Malay, require Malaysian Standard Malay rather than Indonesian. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+guidance+
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
-            "Return a JSON object with exactly two keys: approved (boolean) and issues (array of strings). "
-            "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. If uncertain about meaning, reject. /no_think"
+            "Return a JSON object with exactly two keys: approved (boolean) and issues (array of strings). Never return an empty object {}. "
+            "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. "
+            "For a rejected headword, return e.g. {\\"approved\\":false,\\"issues\\":[\\"wrong headword\\"]}. If uncertain about meaning, reject. /no_think"
         )
         messages=[
             {"role":"system","content":system},
@@ -210,15 +211,32 @@ class LocalSemanticReviewer:
              "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
              "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)}
         ]
-        response=self.model.create_chat_completion(
-            messages=messages,
-            response_format={"type":"json_object"},
-            temperature=0.7,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,seed=42
-        )
-        raw=(response.get("choices") or [{}])[0].get("message",{}).get("content","")
+        def generate_verdict(conversation,temperature):
+            response=self.model.create_chat_completion(
+                messages=conversation,
+                response_format={"type":"json_object"},
+                temperature=temperature,top_p=0.9,top_k=20,min_p=0.0,max_tokens=256,seed=42
+            )
+            return (response.get("choices") or [{}])[0].get("message",{}).get("content","")
+
+        raw=generate_verdict(messages,0.2)
         if debug and isinstance(raw,str) and raw.strip():
             print(json.dumps({"semantic_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
-        return parse_semantic_verdict(raw)
+        try:
+            return parse_semantic_verdict(raw)
+        except ValueError as first_error:
+            # A malformed/empty reviewer object is never approval. Retry once with
+            # the invalid response in context; a second malformed result still fails closed.
+            if str(first_error).startswith("Semantic reviewer rejected translation:"):
+                raise
+            retry_messages=messages+[
+                {"role":"assistant","content":raw if isinstance(raw,str) else ""},
+                {"role":"user","content":"Your previous response did not contain the required verdict schema. Return exactly one JSON object with keys approved (boolean) and issues (array of concrete strings). Do not return {}. Approve only if there is no objective material defect; otherwise reject and list the defect."}
+            ]
+            retry_raw=generate_verdict(retry_messages,0.0)
+            if debug and isinstance(retry_raw,str) and retry_raw.strip():
+                print(json.dumps({"semantic_reviewer_retry_raw":retry_raw[:300]},ensure_ascii=False),file=sys.stderr)
+            return parse_semantic_verdict(retry_raw)
 
 def translate_payload(payload,kind,source,target,translator):
     import copy
