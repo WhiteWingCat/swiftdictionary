@@ -39,8 +39,8 @@ function structuralErrors(source:unknown, translated:unknown, targetLanguage:str
  };
  collect(translated);
  const sample=naturalStrings.join(" ");
- const scriptPattern=targetLanguage==="ja" ? /[\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Han}]/u
-  : targetLanguage==="zh" ? /[\\p{Script=Han}]/u : /[A-Za-z]/;
+ const scriptPattern=targetLanguage==="ja" ? /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
+  : targetLanguage==="zh" ? /[\p{Script=Han}]/u : /[A-Za-z]/;
  if(!scriptPattern.test(sample)) errors.push("Translated natural-language fields do not contain expected target-language script.");
  return errors;
 }
