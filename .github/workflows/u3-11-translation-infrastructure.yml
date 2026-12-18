@@ -55,6 +55,9 @@ jobs:
       - run: node --check scripts/translation/export-daily-learning-sources.mjs
       - run: node --check scripts/translation/detect-changed-daily-learning-sources.mjs
       - run: node --check scripts/translation/test-daily-learning-exporter.mjs
+      - run: node --check scripts/translation/export-flashcard-sources.mjs
+      - run: node --check scripts/translation/detect-changed-flashcard-sources.mjs
+      - run: node --check scripts/translation/test-flashcard-exporter.mjs
       - run: node --check scripts/translation/detect-changed-lesson-sources.mjs
       - run: node --check scripts/translation/test-lesson-exporter.mjs
       - run: node --check scripts/translation/detect-changed-dictionary-sources.mjs
@@ -62,6 +65,7 @@ jobs:
       - run: node scripts/translation/test-dictionary-exporter.mjs
       - run: node scripts/translation/test-lesson-exporter.mjs
       - run: node scripts/translation/test-daily-learning-exporter.mjs
+      - run: node scripts/translation/test-flashcard-exporter.mjs
       - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-changed.jsonl
       - run: test ! -s /tmp/u311-en-changed.jsonl
       - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-changed.jsonl
@@ -80,6 +84,10 @@ jobs:
       - run: test ! -s /tmp/u311-zh-daily-changed.jsonl
       - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-daily-changed.jsonl
       - run: test ! -s /tmp/u311-ms-daily-changed.jsonl
+      - run: node scripts/translation/detect-changed-flashcard-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-flashcards-changed.jsonl
+      - run: test ! -s /tmp/u311-en-flashcards-changed.jsonl
+      - run: node scripts/translation/detect-changed-flashcard-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-flashcards-changed.jsonl
+      - run: test ! -s /tmp/u311-zh-flashcards-changed.jsonl
       - run: node --check js/core/translation-catalogue-client.js
       - run: node --check js/core/content-loader.js
       - run: node --check lessons.js
