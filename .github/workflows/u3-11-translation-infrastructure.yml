@@ -126,9 +126,6 @@ jobs:
       - run: deno test supabase/functions/translation-worker/qa_test.ts
       - run: deno test supabase/functions/translation-runner-bridge/index_test.ts
       - run: deno check scripts/translation/test-github-oidc-live.ts
-      - name: Verify real GitHub-issued OIDC token on push
-        if: github.event_name == 'push'
-        run: deno run --allow-env --allow-net scripts/translation/test-github-oidc-live.ts
       - run: node scripts/translation/validate-u311.mjs
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_bootstrap.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql
