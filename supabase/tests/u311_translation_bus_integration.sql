@@ -181,6 +181,18 @@ begin
  select value into v_published from public.u311_get_published_translations(
   'dictionary_entry','en','ja',array['ci-stale-reader']) as value;
  if v_published is not null then raise exception 'Public reader exposed a translation for an obsolete source hash'; end if;
+ select count(*) into v_count from private.claim_translation_jobs('ci-stale-worker',1,20);
+ if v_count<>1 then raise exception 'Replacement source revision was not queued'; end if;
+ select id into v_job_id from private.translation_jobs where source_id='ci-stale-reader' and status='processing';
+ if not private.publish_translation_job(v_job_id,'ci-stale-worker',
+  '{"headword":"hello","definition":"Salam mesra."}'::jsonb,'ci-stale-qa','ci-local-model') then
+  raise exception 'Replacement source translation did not publish';
+ end if;
+ select value into v_published from public.u311_get_published_translations(
+  'dictionary_entry','en','ja',array['ci-stale-reader']) as value;
+ if v_published#>>'{translated_payload,definition}'<>'Salam mesra.' then
+  raise exception 'Public reader did not return the translation for the latest source hash';
+ end if;
  if not exists(select 1 from private.translation_jobs where content_type='quiz_question' and source_id='ci-quiz-withdrawn' and status='superseded') then
   raise exception 'Withdrawn Quiz source did not supersede its pending translation';
  end if;
