@@ -13,6 +13,7 @@ on:
       - '.github/workflows/u3-11-translation-worker.yml'
       - 'scripts/translation/test-github-oidc-live.ts'
       - 'scripts/translation/get-worker-settings-via-oidc.mjs'
+      - 'scripts/translation/local-worker.py'
       - 'supabase/functions/translation-runner-bridge/**'
   workflow_dispatch:
     inputs:
