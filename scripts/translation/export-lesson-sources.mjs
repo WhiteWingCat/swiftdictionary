@@ -57,8 +57,11 @@ for(const record of records){
  }
  seen.set(id,record);
  const payload={id,difficulty:record.difficulty||"beginner"};
+ const practiceSource=Array.isArray(record.practices)?record.practices:(record.practice?[record.practice]:[]);
+ const projectedPractices=project(practiceSource);
+ if(projectedPractices.length)payload.practices=projectedPractices;
  for(const [key,value] of Object.entries(record)){
-  if(immutable.has(key)||key==="topicDisplay")continue;
+  if(immutable.has(key)||key==="topicDisplay"||key==="practice"||key==="practices")continue;
   if(key==="topic"&&record.topicDisplay){const topic=project(record.topicDisplay);if(topic)payload.topic=topic;continue;}
   const projected=project(value,key);
   if(projected!==null&&projected!==undefined)payload[key]=projected;
