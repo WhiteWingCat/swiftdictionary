@@ -593,7 +593,11 @@ def run_queue(limit,bridge,model_factory=None):
                 current_stage="semantic_review"
                 stage=time.perf_counter()
                 try:
-                    reviewer.review(payload,translated,source,target,kind)
+                    headword_check=review_with_headword_backtranslation(
+                        payload,translated,source,target,kind,translator,reviewer
+                    )
+                    metrics["headword_backtranslation_used"]=headword_check["used"]
+                    metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
                 finally:
                     metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
                 current_stage="publication"
