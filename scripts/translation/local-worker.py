@@ -143,8 +143,29 @@ class SimilarityGate:
         vectors=self.model.encode([source[:4000],target[:4000]],normalize_embeddings=True,convert_to_numpy=True,show_progress_bar=False)
         return float((vectors[0]*vectors[1]).sum())
 
+def parse_semantic_verdict(raw):
+    if not isinstance(raw,str) or not raw.strip():
+        raise ValueError("Semantic reviewer returned an empty verdict")
+    raw=raw.strip()
+    fenced=re.fullmatch(r"```(?:json)?\\s*(.*?)\\s*```",raw,re.IGNORECASE|re.DOTALL)
+    if fenced: raw=fenced.group(1).strip()
+    try: verdict=json.loads(raw)
+    except Exception as error: raise ValueError("Semantic reviewer returned invalid JSON") from error
+    if not isinstance(verdict,dict) or set(verdict)!={"approved","issues"}:
+        raise ValueError("Semantic reviewer returned an unexpected verdict shape")
+    approved=verdict["approved"]
+    issues=verdict["issues"]
+    if not isinstance(approved,bool) or not isinstance(issues,list) or any(not isinstance(issue,str) or not issue.strip() for issue in issues):
+        raise ValueError("Semantic reviewer returned invalid verdict types")
+    if approved is True and issues==[]:
+        return True
+    if approved is False and issues:
+        raise ValueError("Semantic reviewer rejected translation: "+json.dumps(issues[:5],ensure_ascii=False))
+    raise ValueError("Semantic reviewer returned a contradictory approval/issue combination")
+
+
 class LocalSemanticReviewer:
-    """Independent 7B local reviewer with grammar-constrained JSON output."""
+    """Independent Qwen3 8B local reviewer with grammar-constrained JSON output."""
     def __init__(self):
         from huggingface_hub import snapshot_download
         from llama_cpp import Llama
@@ -193,27 +214,9 @@ class LocalSemanticReviewer:
             response_format={"type":"json_object"},
             temperature=0.7,top_p=0.8,top_k=20,min_p=0.0,max_tokens=192,seed=42
         )
-        raw=(response.get("choices") or [{}])[0].get("message",{}).get("content","")
-        if not isinstance(raw,str) or not raw.strip():
-            raise ValueError("Semantic reviewer returned an empty verdict")
-        raw=raw.strip()
-        fenced=re.fullmatch(r"```(?:json)?\s*(.*?)\s*```",raw,re.IGNORECASE|re.DOTALL)
-        if fenced: raw=fenced.group(1).strip()
-        if debug:
+        if debug and isinstance(raw,str) and raw.strip():
             print(json.dumps({"semantic_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
-        try: verdict=json.loads(raw)
-        except Exception as error: raise ValueError("Semantic reviewer returned invalid JSON") from error
-        if not isinstance(verdict,dict) or set(verdict)!={"approved","issues"}:
-            raise ValueError("Semantic reviewer returned an unexpected verdict shape")
-        approved=verdict["approved"]
-        issues=verdict["issues"]
-        if not isinstance(approved,bool) or not isinstance(issues,list) or any(not isinstance(issue,str) or not issue.strip() for issue in issues):
-            raise ValueError("Semantic reviewer returned invalid verdict types")
-        if approved is True and issues==[]:
-            return True
-        if approved is False and issues:
-            raise ValueError("Semantic reviewer rejected translation: "+json.dumps(issues[:5],ensure_ascii=False))
-        raise ValueError("Semantic reviewer returned a contradictory approval/issue combination")
+        return parse_semantic_verdict(raw)
 
 def translate_payload(payload,kind,source,target,translator):
     import copy
