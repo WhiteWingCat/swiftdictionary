@@ -186,6 +186,14 @@ def set_path(obj,path,value):
 
 def structural_errors(source, translated, source_lang, target_lang, content_type):
     errors=[]
+    if content_type=="dictionary_entry" and isinstance(source.get("headword"),str) and isinstance(translated.get("headword"),str):
+        source_headword=source["headword"].strip()
+        target_headword=translated["headword"].strip()
+        if target_lang in {"zh","ja"} and source_headword and target_headword:
+            if not CJK.search(target_headword):
+                errors.append("dictionary headword is not localized into the required target script")
+            if unicodedata.normalize("NFKC",target_headword).casefold()==unicodedata.normalize("NFKC",source_headword).casefold():
+                errors.append("dictionary headword remains untranslated")
     for path in dictionary_pos_paths(paths_for(source,content_type),content_type):
         source_base,_,_=split_pos_field(get_path(source,path),source_lang)
         target_base,_,_=split_pos_field(get_path(translated,path),target_lang)
