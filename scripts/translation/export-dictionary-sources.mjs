@@ -54,7 +54,7 @@ if(!arrays.length) throw new Error("No Dictionary source records were loaded for
 function legacySlug(value,code){
  const valueText=String(value||"").trim();
  if(code==="zh"||code==="ja")return [...valueText].map(character=>character.codePointAt(0).toString(16)).join("-");
- return valueText.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
+ return valueText.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
 }
 const text=(value)=>typeof value==="string"&&value.trim()?value.trim():null;
 function canonicalDefinition(entry,sense=null){
