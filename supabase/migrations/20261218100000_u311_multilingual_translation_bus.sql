@@ -63,14 +63,68 @@ begin
  or jsonb_typeof(p_source_payload) not in ('object','array')
  or not exists(select 1 from public.languages where code=p_source_language)
  then raise exception 'Invalid translation source envelope' using errcode='22023'; end if;
- v_hash:=encode(digest(convert_to(p_source_payload::text,'UTF8'),'sha256'),'hex');
+ v_hash:=encode(extensions.digest(convert_to(p_source_payload::text,'UTF8'),'sha256'),'hex');
  insert into private.translation_jobs(content_type,source_id,source_revision,source_language,target_language,source_payload,source_hash,schema_version,prompt_version)
  select p_content_type,p_source_id,p_source_revision,p_source_language,l.code,p_source_payload,v_hash,p_schema_version,p_prompt_version
  from private.translation_language_config c join public.languages l on l.code=c.language_code
- where c.enabled and l.is_active and l.code<>p_source_language
+ where c.enabled and l.code<>p_source_language
  on conflict do nothing;
  get diagnostics v_count=row_count; return v_count;
 end; $$;
+
+
+-- Automatically enqueue approved Quiz and EducationTile source revisions.
+create or replace function private.enqueue_quiz_translation_source()
+returns trigger language plpgsql security definer set search_path='' as $
+begin
+ if new.status='approved' then
+  if tg_op='INSERT' then
+   perform private.enqueue_translation_jobs('quiz_question',new.question_id,new.revision::text,new.learning_language_code,
+    jsonb_build_object('prompt',new.prompt_learning,'explanation',new.explanation_learning,
+     'options',new.options,'question_type',new.question_type,'difficulty',new.difficulty,
+     'topic_id',new.topic_id,'source_lesson_id',new.source_lesson_id),'quiz-v1','u3.11-quiz-1');
+  elsif old.status is distinct from new.status or old.prompt_learning is distinct from new.prompt_learning
+   or old.explanation_learning is distinct from new.explanation_learning or old.options is distinct from new.options
+   or old.question_type is distinct from new.question_type then
+   perform private.enqueue_translation_jobs('quiz_question',new.question_id,new.revision::text,new.learning_language_code,
+    jsonb_build_object('prompt',new.prompt_learning,'explanation',new.explanation_learning,
+     'options',new.options,'question_type',new.question_type,'difficulty',new.difficulty,
+     'topic_id',new.topic_id,'source_lesson_id',new.source_lesson_id),'quiz-v1','u3.11-quiz-1');
+  end if;
+ end if;
+ return new;
+end; $;
+
+create or replace function private.enqueue_educationtile_translation_source()
+returns trigger language plpgsql security definer set search_path='' as $
+begin
+ if private.is_educationtile_source_eligible(new.status,new.review_status) then
+  if tg_op='INSERT' then
+   perform private.enqueue_translation_jobs('educationtile_question',new.question_id,new.revision::text,new.learning_language_code,
+    jsonb_build_object('prompt',new.prompt_learning,'hint',new.hint_learning,
+     'explanation',new.explanation_learning,'options',new.options,'question_type',new.question_type,
+     'difficulty',new.difficulty,'topic_id',new.topic_id),'educationtile-v1','u3.11-educationtile-1');
+  elsif old.status is distinct from new.status or old.review_status is distinct from new.review_status
+   or old.prompt_learning is distinct from new.prompt_learning or old.hint_learning is distinct from new.hint_learning
+   or old.explanation_learning is distinct from new.explanation_learning or old.options is distinct from new.options then
+   perform private.enqueue_translation_jobs('educationtile_question',new.question_id,new.revision::text,new.learning_language_code,
+    jsonb_build_object('prompt',new.prompt_learning,'hint',new.hint_learning,
+     'explanation',new.explanation_learning,'options',new.options,'question_type',new.question_type,
+     'difficulty',new.difficulty,'topic_id',new.topic_id),'educationtile-v1','u3.11-educationtile-1');
+  end if;
+ end if;
+ return new;
+end; $;
+
+drop trigger if exists u311_enqueue_quiz_translation_source on private.quiz_question_bank;
+create trigger u311_enqueue_quiz_translation_source
+after insert or update of status,prompt_learning,explanation_learning,options,question_type
+on private.quiz_question_bank for each row execute function private.enqueue_quiz_translation_source();
+
+drop trigger if exists u311_enqueue_educationtile_translation_source on private.educationtile_question_bank;
+create trigger u311_enqueue_educationtile_translation_source
+after insert or update of status,review_status,prompt_learning,hint_learning,explanation_learning,options
+on private.educationtile_question_bank for each row execute function private.enqueue_educationtile_translation_source();
 
 create or replace function private.claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
 returns setof private.translation_jobs language plpgsql security definer set search_path='' as $$
@@ -125,9 +179,37 @@ begin
 end; $$;
 
 revoke all on function private.enqueue_translation_jobs(text,text,text,text,jsonb,text,text) from public,anon,authenticated;
+
+-- PostgREST-facing wrappers are callable only by service_role. The private schema
+-- remains unexposed and all translation tables remain inaccessible to browser clients.
+create or replace function public.u311_claim_translation_jobs(p_worker_id text,p_batch_size integer default 2)
+returns setof private.translation_jobs language sql security definer set search_path='' as $
+ select * from private.claim_translation_jobs(p_worker_id,p_batch_size);
+$;
+create or replace function public.u311_publish_translation_job(
+ p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
+) returns boolean language sql security definer set search_path='' as $
+ select private.publish_translation_job(p_job_id,p_worker_id,p_translated_payload,p_qa_version,p_provider_profile);
+$;
+create or replace function public.u311_fail_translation_job(
+ p_job_id bigint,p_worker_id text,p_error text,p_retry_seconds integer default 60
+) returns text language sql security definer set search_path='' as $
+ select private.fail_translation_job(p_job_id,p_worker_id,p_error,p_retry_seconds);
+$;
+revoke all on function public.u311_claim_translation_jobs(text,integer) from public,anon,authenticated;
+revoke all on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
+revoke all on function public.u311_fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
+grant execute on function public.u311_claim_translation_jobs(text,integer) to service_role;
+grant execute on function public.u311_publish_translation_job(bigint,text,jsonb,text,text) to service_role;
+grant execute on function public.u311_fail_translation_job(bigint,text,text,integer) to service_role;
+
+
 revoke all on function private.claim_translation_jobs(text,integer) from public,anon,authenticated;
 revoke all on function private.publish_translation_job(bigint,text,jsonb,text,text) from public,anon,authenticated;
 revoke all on function private.fail_translation_job(bigint,text,text,integer) from public,anon,authenticated;
+grant execute on function private.claim_translation_jobs(text,integer) to service_role;
+grant execute on function private.publish_translation_job(bigint,text,jsonb,text,text) to service_role;
+grant execute on function private.fail_translation_job(bigint,text,text,integer) to service_role;
 alter table private.translation_language_config enable row level security;
 alter table private.translation_jobs enable row level security;
 alter table private.translation_catalogue enable row level security;
