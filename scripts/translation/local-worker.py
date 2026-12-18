@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """U3.11 offline translation worker. No inference API is called."""
 from __future__ import annotations
-import argparse, copy, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error, uuid
+import argparse, copy, hashlib, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error, uuid
 from datetime import datetime
 from typing import Any
 
-TRANSLATOR = "facebook/m2m100_418M"
-TRANSLATOR_REV = "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636"
+TRANSLATOR = "tencent/Hy-MT3-1.8B-GGUF"
+TRANSLATOR_REV = "0296962"
+TRANSLATOR_FILE = "Hy-MT3-1.8B-Q4_K_M.gguf"
+TRANSLATOR_SHA256 = "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942"
 EMBEDDER = "sentence-transformers/LaBSE"
 EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
@@ -200,34 +202,49 @@ def structural_errors(source, translated, source_lang, target_lang, content_type
     return errors
 
 class Translator:
+    """Pinned Hy-MT3 1.8B Q4_K_M translation model, executed locally through llama.cpp."""
     def __init__(self):
-        import torch
         from huggingface_hub import snapshot_download
-        from transformers import M2M100ForConditionalGeneration, M2M100Tokenizer
-        torch.set_num_threads(min(4,os.cpu_count() or 4))
-        path=snapshot_download(repo_id=TRANSLATOR,revision=TRANSLATOR_REV,allow_patterns=["config.json","generation_config.json","pytorch_model.bin","sentencepiece.bpe.model","special_tokens_map.json","tokenizer_config.json","vocab.json"])
-        self.torch=torch
-        self.tokenizer=M2M100Tokenizer.from_pretrained(path,local_files_only=True)
-        self.model=M2M100ForConditionalGeneration.from_pretrained(path,local_files_only=True,use_safetensors=False).to("cpu").eval()
-        self.opencc=None
+        from llama_cpp import Llama
+        path=snapshot_download(
+            repo_id=TRANSLATOR,revision=TRANSLATOR_REV,
+            allow_patterns=[TRANSLATOR_FILE]
+        )
+        model_path=os.path.join(path,TRANSLATOR_FILE)
+        digest=hashlib.sha256()
+        with open(model_path,"rb") as model_file:
+            for chunk in iter(lambda:model_file.read(8*1024*1024),b""):
+                digest.update(chunk)
+        if digest.hexdigest()!=TRANSLATOR_SHA256:
+            raise RuntimeError("Pinned Hy-MT3 GGUF SHA-256 verification failed.")
+        self.model=Llama(
+            model_path=model_path,n_ctx=8192,n_threads=4,n_batch=512,
+            n_gpu_layers=0,use_mmap=True,verbose=False
+        )
+
     def translate(self,texts,source,target):
-        if source not in LANGS or target not in LANGS or source==target: raise ValueError("Invalid language pair")
-        self.tokenizer.src_lang=source
+        if source not in LANGS or target not in LANGS or source==target:
+            raise ValueError("Invalid language pair")
+        target_name=LANGUAGE_NAMES[target]
         output=[]
-        for offset in range(0,len(texts),BATCH):
-            batch=texts[offset:offset+BATCH]
-            lengths=[len(self.tokenizer.encode(x,add_special_tokens=True)) for x in batch]
-            if any(n>MAX_TOKENS for n in lengths): raise ValueError("Text exceeds 512 tokens")
-            inputs=self.tokenizer(batch,return_tensors="pt",padding=True,truncation=False)
-            with self.torch.inference_mode():
-                generated=self.model.generate(**inputs,forced_bos_token_id=self.tokenizer.get_lang_id(target),num_beams=4,max_new_tokens=min(256,max(48,int(max(lengths)*1.8))),no_repeat_ngram_size=3,early_stopping=True)
-            output.extend(self.tokenizer.batch_decode(generated,skip_special_tokens=True))
-        if target=="zh":
-            if self.opencc is None:
-                from opencc import OpenCC
-                self.opencc=OpenCC("t2s")
-            output=[self.opencc.convert(x) for x in output]
-        return [x.strip() for x in output]
+        for text in texts:
+            prompt=(
+                "Translate the following text into "+target_name+". "
+                "Note that you should only output the translated result without any additional explanation:\\n\\n"
+                +text
+            )
+            response=self.model.create_chat_completion(
+                messages=[{"role":"user","content":prompt}],
+                temperature=0.0,top_p=0.6,top_k=20,
+                repeat_penalty=1.05,max_tokens=512,seed=42
+            )
+            choices=response.get("choices") or []
+            message=choices[0].get("message") if choices else None
+            value=message.get("content") if isinstance(message,dict) else None
+            if not isinstance(value,str) or not value.strip():
+                raise ValueError("Hy-MT3 returned an empty translation.")
+            output.append(value.strip())
+        return output
 
 class SimilarityGate:
     def __init__(self):
