@@ -204,7 +204,7 @@ begin
  -- Course-first onboarding: finish the English course before starting Chinese.
  update private.translation_language_config set enabled=false where language_code='ja';
  update private.translation_language_config set enabled=true where language_code='ko';
- if not public.u311_configure_translation_rollout('ko','course_first',array['en','zh']) then
+ if not public.u311_configure_translation_rollout('ko','course_first',array['en','zh','ms']) then
   raise exception 'Could not configure Korean course-first rollout';
  end if;
  select public.u311_enqueue_translation_jobs(
@@ -217,16 +217,23 @@ begin
   '{"headword":"门","definition":"建筑物入口处可开关的部分。"}'::jsonb,'dictionary-v1','ci-course-test'
  ) into v_count;
  if v_count<>1 then raise exception 'Expected one Korean Chinese-course job, got %',v_count; end if;
+ select public.u311_enqueue_translation_jobs(
+  'dictionary_entry','ci-ko-ms-course','1','ms',
+  '{"headword":"pintu","definition":"Bahagian yang boleh dibuka dan ditutup untuk keluar masuk."}'::jsonb,'dictionary-v1','ci-course-test'
+ ) into v_count;
+ if v_count<>1 then raise exception 'Expected one Korean Malay-course job, got %',v_count; end if;
 
  -- Existing approved database-backed Quiz and EducationTile sources are part of the initial course inventory too.
  insert into private.quiz_question_bank(question_id,revision,status,prompt_learning,explanation_learning,options,question_type,difficulty,topic_id,source_lesson_id,learning_language_code)
  values
   ('ci-ko-en-quiz',1,'approved','Choose a greeting','A greeting is used when meeting someone.','[]'::jsonb,'multiple_choice','easy','greetings','lesson-en','en'),
-  ('ci-ko-zh-quiz',1,'approved','选择问候语','问候语用于与人见面时。','[]'::jsonb,'multiple_choice','easy','greetings','lesson-zh','zh');
+  ('ci-ko-zh-quiz',1,'approved','选择问候语','问候语用于与人见面时。','[]'::jsonb,'multiple_choice','easy','greetings','lesson-zh','zh'),
+  ('ci-ko-ms-quiz',1,'approved','Pilih ucapan salam','Ucapan salam digunakan ketika bertemu seseorang.','[]'::jsonb,'multiple_choice','easy','greetings','lesson-ms','ms');
  insert into private.educationtile_question_bank(question_id,revision,status,review_status,prompt_learning,hint_learning,explanation_learning,options,question_type,difficulty,topic_id,learning_language_code)
  values
   ('ci-ko-en-tile',1,'approved','approved','Find the greeting','A phrase used when meeting someone.','This is a greeting.','[]'::jsonb,'word','easy','greetings','en'),
-  ('ci-ko-zh-tile',1,'approved','approved','找出问候语','与人见面时使用的短语。','这是问候语。','[]'::jsonb,'word','easy','greetings','zh');
+  ('ci-ko-zh-tile',1,'approved','approved','找出问候语','与人见面时使用的短语。','这是问候语。','[]'::jsonb,'word','easy','greetings','zh'),
+  ('ci-ko-ms-tile',1,'approved','approved','Cari ucapan salam','Frasa yang digunakan ketika bertemu seseorang.','Ini ialah ucapan salam.','[]'::jsonb,'word','easy','greetings','ms');
 
  -- Changing translatable fields without manually bumping revision must auto-increment it.
  update private.quiz_question_bank set prompt_learning='Choose the most appropriate greeting'
@@ -241,12 +248,15 @@ begin
  if v_count<>4 then raise exception 'Expected four approved database-backed English course sources, got %',v_count; end if;
  select public.u311_enqueue_course_database_sources('ko','zh') into v_count;
  if v_count<>2 then raise exception 'Expected two database-backed Chinese course sources, got %',v_count; end if;
+ select public.u311_enqueue_course_database_sources('ko','ms') into v_count;
+ if v_count<>2 then raise exception 'Expected two database-backed Malay course sources, got %',v_count; end if;
  perform public.u311_complete_translation_course_scan('ko','en',5);
  perform public.u311_complete_translation_course_scan('ko','zh',3);
+ perform public.u311_complete_translation_course_scan('ko','ms',3);
  select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
  if v_count<>4 then raise exception 'Course-first scheduler must claim the first four English sources only'; end if;
- if exists(select 1 from private.translation_jobs where source_language='zh' and target_language='ko' and status='processing') then
-  raise exception 'Chinese course started before English course reached 100%%';
+ if exists(select 1 from private.translation_jobs where source_language in ('zh','ms') and target_language='ko' and status='processing') then
+  raise exception 'A later course started before English course reached 100%%';
  end if;
  for v_job_id in select id from private.translation_jobs
   where source_language='en' and target_language='ko' and status='processing' order by id
@@ -268,6 +278,9 @@ begin
  end loop;
  select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
  if v_count<>3 then raise exception 'Chinese course did not start after English course completion'; end if;
+ if exists(select 1 from private.translation_jobs where source_language='ms' and target_language='ko' and status='processing') then
+  raise exception 'Malay course started before Chinese course reached 100%%';
+ end if;
  for v_job_id in select id from private.translation_jobs
   where source_language='zh' and target_language='ko' and status='processing' order by id
  loop
@@ -277,7 +290,17 @@ begin
   end if;
  end loop;
  select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
- if v_count<>0 then raise exception 'Completed course-first rollout should have no pending work'; end if;
+ if v_count<>3 then raise exception 'Malay course did not start after Chinese course completion'; end if;
+ for v_job_id in select id from private.translation_jobs
+  where source_language='ms' and target_language='ko' and status='processing' order by id
+ loop
+  if not private.publish_translation_job(v_job_id,'ci-ko-worker',
+   '{"translation":"lulus"}'::jsonb,'ci-course-qa','ci-local-model') then
+   raise exception 'Malay course source % did not publish',v_job_id;
+  end if;
+ end loop;
+ select count(*) into v_count from private.claim_translation_jobs('ci-ko-worker',4,20);
+ if v_count<>0 then raise exception 'Completed three-course rollout should have no pending work'; end if;
  if not exists(select 1 from private.translation_language_rollouts
   where target_language='ko' and rollout_mode='incremental' and active_source_language is null) then
   raise exception 'Scheduler did not switch to incremental mode after all courses reached 100%%';
