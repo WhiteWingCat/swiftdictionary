@@ -1044,3 +1044,13 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Current feature branch head: `1d48b3b6fa165b49d36f85d1b136ac3e859b476a`.
 - Keep automatic publication disabled until Qwen 7B passes adversarial positive/negative multilingual fixtures and queue integration tests. If it fails, select another appropriately licensed reviewer or keep automatic publication disabled; do not weaken QA fixtures.
 - No job claimed/published, no worker dispatch, no Edge Function deployment, no Supabase secret/flag/budget change, no language activation, no remote migration or data write, no merge/release. See the progress archive for the complete checkpoint.
+
+
+### U3.11 — Qwen 7B reviewer fixture refinement (2026-12-18)
+
+- Current application branch head: `450aa6a7f448f97fa4a68c6c32b0bb8bdffbea89`.
+- Qwen 7B Q4_K_M model download and pinned CPU llama.cpp runtime installation passed in run [50248014479](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50248014479). M2M100/LaBSE 12-direction smoke tests also passed there (scores 0.8905–0.9616).
+- The first reviewer run rejected the purportedly positive Malay definition because the fixture used unnatural wording (`penghadang`). This is a valid linguistic QA catch. The fixture was corrected to a natural Malaysian Standard Malay definition; the test is not weakened.
+- Current Qwen 7B positive/negative reviewer rerun [50248445215](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50248445215) has passed Python compile and seven contract tests; model review remains in progress.
+- Qwen 1.5B remains rejected for approving an intentionally incorrect headword. Do not restore it.
+- No jobs claimed/published, no worker dispatch, no Edge Function deployment, no Supabase config/budget/secret changes, no Production/Staging writes, no language activation, no merge or release.
