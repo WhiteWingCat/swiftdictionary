@@ -24,4 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: denoland/setup-deno@v2
+      - run: node --check scripts/translation/enqueue-content.mjs
+      - run: deno check supabase/functions/translation-worker/index.ts
       - run: node scripts/translation/validate-u311.mjs
