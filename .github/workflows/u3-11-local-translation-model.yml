@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/translation/local-worker.py'
       - 'scripts/translation/test_local_worker.py'
+      - 'scripts/translation/requirements-local.txt'
       - '.github/workflows/u3-11-local-translation-model.yml'
   workflow_dispatch:
     inputs:
