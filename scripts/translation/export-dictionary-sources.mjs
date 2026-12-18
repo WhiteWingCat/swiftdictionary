@@ -58,6 +58,13 @@ function legacySlug(value,code){
  return valueText.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"entry";
 }
 const text=(value)=>typeof value==="string"&&value.trim()?value.trim():null;
+function localizedText(value){
+ if(typeof value==="string")return text(value);
+ if(value&&typeof value==="object"&&!Array.isArray(value))
+  return text(value[language])||text(value[language+"Text"])||text(value.text);
+ return null;
+}
+const sourceExamples=value=>Array.isArray(value)?value.map(localizedText).filter(Boolean):[];
 function canonicalDefinition(entry,sense=null){
  if(language==="zh") return text(sense?.definitionZh)||text(sense?.definition)||text(entry.definitionZh)||text(entry.definition);
  return text(sense?.definition)||text(entry.definition);
@@ -68,18 +75,17 @@ function makePayload(entry){
   headword:text(entry.word),
   part_of_speech:text(entry.part),
   definition:canonicalDefinition(entry),
-  examples:Array.isArray(entry.examples)?entry.examples.filter(x=>typeof x==="string"&&x.trim()):[],
+  examples:sourceExamples(entry.examples),
   senses:senses.map((sense,index)=>({
    id:text(sense.id)||String(index+1),
    part:text(sense.part)||text(entry.part)||"",
    definition:canonicalDefinition(entry,sense),
-   examples:Array.isArray(sense.examples)?sense.examples.filter(x=>typeof x==="string"&&x.trim()):[]
+   examples:sourceExamples(sense.examples)
   }))
  };
- for(const key of ["tip","breakdown","related"]){
-  const value=entry[key];
-  if(typeof value==="string"&&value.trim()) payload[key]=value;
-  else if(Array.isArray(value)&&value.length) payload[key]=value;
+ for(const key of ["tip","breakdown"]){
+  const value=localizedText(entry[key]);
+  if(value) payload[key]=value;
  }
  if(!payload.headword||!payload.definition) return null;
  if(payload.senses.some(s=>!s.definition)) return null;
