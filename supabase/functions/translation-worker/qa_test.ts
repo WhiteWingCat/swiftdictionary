@@ -28,4 +28,8 @@ Deno.test("semantic reviewer rejects reported meaning defects and malformed verd
  let malformedRejected=false;
  try{await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",malformed);}catch(error){malformedRejected=String(error).includes("invalid JSON");}
  assert(malformedRejected,"Semantic QA must fail closed on malformed reviewer output");
+ const extraField:typeof fetch=async()=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:true,issues:[],extra:"unexpected"})}}]}),{status:200});
+ let extraRejected=false;
+ try{await semanticReview(job,good,"test-key","https://qa.example.invalid/v1","qa-model",extraField);}catch(error){extraRejected=String(error).includes("without a valid approval verdict");}
+ assert(extraRejected,"Semantic QA must reject verdicts outside the exact approved/issues schema");
 });
