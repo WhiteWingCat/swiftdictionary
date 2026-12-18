@@ -196,7 +196,7 @@ class LocalSemanticReviewer:
         if not isinstance(raw,str) or not raw.strip():
             raise ValueError("Semantic reviewer returned an empty verdict")
         raw=raw.strip()
-        fenced=re.fullmatch(r"```(?:json)?\\s*(.*?)\\s*```",raw,re.IGNORECASE|re.DOTALL)
+        fenced=re.fullmatch(r"```(?:json)?\s*(.*?)\s*```",raw,re.IGNORECASE|re.DOTALL)
         if fenced: raw=fenced.group(1).strip()
         if debug:
             print(json.dumps({"semantic_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
@@ -322,9 +322,9 @@ def main():
             if not out.strip() or score<0.30: raise RuntimeError("Smoke test failed for "+src+"->"+dst)
         review_cases=[
             ("en","ms","dictionary_entry",
-             {"headword":"door","part_of_speech":"noun","definition":"A movable barrier used to open or close an entrance."},
-             {"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian yang boleh dibuka dan ditutup untuk keluar masuk ke dalam bilik, rumah atau bangunan."},
-             {"headword":"tingkap","part_of_speech":"kata nama","definition":"Penghadang yang boleh dibuka atau ditutup untuk laluan masuk."}),
+             {"headword":"door","part_of_speech":"noun","definition":"A part of a building or vehicle that opens and closes to allow people to enter or leave."},
+             {"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian pada bangunan atau kenderaan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar."},
+             {"headword":"tingkap","part_of_speech":"kata nama","definition":"Bahagian pada bangunan atau kenderaan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar."}),
             ("ms","ja","dictionary_entry",
              {"headword":"air","part_of_speech":"kata nama","definition":"Cecair jernih yang diminum oleh manusia."},
              {"headword":"水","part_of_speech":"名詞","definition":"人が飲む透明な液体。"},
@@ -339,9 +339,9 @@ def main():
              {"headword":"狗","part_of_speech":"名词","definition":"一种经常被人们在家中饲养的小动物。"})
         ]
         for src,dst,kind,source,good,bad in review_cases:
-            reviewer.review(source,good,src,dst,kind,debug=True)
+            reviewer.review(source,good,src,dst,kind)
             try:
-                reviewer.review(source,bad,src,dst,kind,debug=True)
+                reviewer.review(source,bad,src,dst,kind)
             except ValueError:
                 pass
             else:
