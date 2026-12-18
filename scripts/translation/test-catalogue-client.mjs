@@ -64,4 +64,23 @@ assert.equal(window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR.en.ja["lesson-manual"].sum
 const staleLesson={id:"lesson-stale",title:"New source title",revision:2};
 const staleLessonResult=await api.applyLessons([staleLesson],"en","ja");
 assert.equal(staleLessonResult.stale,1,"stale Lesson source revisions must be rejected");
+
+const dailyTopic={id:"topic-dynamic",title:"Source title",body:"Source body",questions:[{q:"Source question",explanation:"Source explanation",options:["A","B"],answer:0}]};
+api.configure({async rpc(name,args){
+ assert.equal(args.p_content_type,"daily_learning_item");
+ return {data:args.p_source_ids.map(id=>({
+  content_type:"daily_learning_item",source_id:id,source_revision:"1",source_language:"en",target_language:"ja",
+  automated_qa_status:"passed",translated_payload:{id:"topic-dynamic",category:"topics",text:{
+   title:"動的なタイトル",body:"動的な本文",questions:[{q:"動的な質問",explanation:"動的な解説",options:["選択肢A","選択肢B"]}]
+  }}
+ })),error:null};
+}});
+const dailyResult=await api.applyDailyLearning({topics:[dailyTopic],applications:[],discovery:[]},"en","ja");
+assert.equal(dailyResult.applied,1);
+assert.equal(window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en["topic-dynamic"].title,"動的なタイトル");
+assert.equal(window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS.en["topic-dynamic"].questions[0].q,"動的な質問");
+assert.deepEqual(dailyTopic.questions[0].options,["A","B"],"Daily Learning answer options must remain untouched");
+const dailyStale={id:"topic-dynamic",revision:2,title:"New source"};
+const dailyStaleResult=await api.applyDailyLearning({topics:[dailyStale],applications:[],discovery:[]},"en","ja");
+assert.equal(dailyStaleResult.stale,1,"stale Daily Learning translations must be rejected");
 process.stdout.write("U3.11 catalogue client batching, cache, invalidation and scope tests passed.\n");
