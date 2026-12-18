@@ -331,7 +331,7 @@ class LocalSemanticReviewer:
             n_gpu_layers=0,use_mmap=True,verbose=False
         )
 
-    def review(self,source,target,source_language,target_language,content_type,debug=False):
+    def review(self,source,target,source_language,target_language,content_type,debug=False,headword_backtranslation=None):
         guidance={
             "dictionary_entry":"Review headword, part of speech, every sense, definition, description, details and examples independently. A correct definition MUST NOT excuse an incorrect headword. For example, English 'door' translated as Malay 'tingkap' (window) is wrong and must be rejected even if the definition describes a door.",
             "lesson":"Preserve learning-language vocabulary, headwords, phrases, pinyin, pronunciation, answers and learning targets. Review supporting instruction, explanation and examples; check every translated term independently.",
@@ -348,7 +348,7 @@ class LocalSemanticReviewer:
             "or suggestions when the translation is already accurate and natural. A correct translation MUST be approved with issues=[] even if you can imagine a different phrasing. "
             "Judge localized metadata in the target language; never replace a target-language part-of-speech label with English. In Malaysian Standard Malay, 'kata nama' means noun, "
             "'kata kerja' means verb, and 'kata sifat' means adjective; these are correct Malay labels. For Malay, require Malaysian Standard Malay rather than Indonesian. "
-            "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+guidance+
+            "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+FLUENCY_GUIDANCE.get(target_language," ")+guidance+
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
             "Return a JSON object with exactly two keys: approved (boolean) and issues (array of strings). Never return an empty object {}. "
             "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. "
@@ -360,7 +360,9 @@ class LocalSemanticReviewer:
              "\nTARGET LANGUAGE: "+LANGUAGE_NAMES.get(target_language,target_language)+" ("+target_language+")"+
              "\nCONTENT TYPE: "+content_type+
              "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
-             "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)}
+             "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)+
+             ("\n\nINDEPENDENT HEADWORD BACK-TRANSLATION: "+headword_backtranslation+
+              " (supporting evidence only; verify it against the source and full definition)." if headword_backtranslation else "")}
         ]
         def generate_verdict(conversation,temperature):
             response=self.model.create_chat_completion(
