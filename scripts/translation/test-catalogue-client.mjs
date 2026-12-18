@@ -103,4 +103,27 @@ const chineseCardResult=await api.applyFlashcards([chineseCard],"zh","ms");
 assert.equal(chineseCardResult.applied,1);
 assert.equal(chineseCard.definitionMs,"Nombor lapan.");
 assert.equal(chineseCard.word,"八","Flashcard learning headwords must remain unchanged");
+
+const quizQuestion={question_id:"quiz-source-1",question_revision:"3",prompt_learning:"Choose the correct word."};
+const educationTileQuestion={question_id:"tile-source-1",question_revision:"2",prompt:"Choose a word.",hint:"Read carefully."};
+api.configure({async rpc(name,args){
+ const payload=args.p_content_type==="quiz_question"
+  ?{prompt:"選択してください。",explanation:"説明です。"}
+  :{prompt:"Pilih perkataan.",hint:"Baca dengan teliti.",explanation:"Ini penerangan."};
+ const rev=args.p_content_type==="quiz_question"?"3":"2";
+ return {data:args.p_source_ids.map(id=>({content_type:args.p_content_type,source_id:id,source_revision:rev,
+  source_language:"en",target_language:"ja",automated_qa_status:"passed",translated_payload:payload})),error:null};
+}});
+const quizOverlay=await api.applyQuizQuestions([quizQuestion],"en","ja");
+assert.equal(quizOverlay.applied,1);
+assert.equal(quizQuestion.prompt_translation,"選択してください。");
+assert.equal(quizQuestion.explanation_translation,"説明です。");
+const tileOverlay=await api.applyEducationTileQuestion(educationTileQuestion,"en","ms");
+assert.equal(tileOverlay.applied,1);
+assert.equal(educationTileQuestion.translation_prompt,"Pilih perkataan.");
+assert.equal(educationTileQuestion.translation_hint,"Baca dengan teliti.");
+const staleTile={question_id:"tile-source-1",question_revision:"1"};
+const staleTileResult=await api.applyEducationTileQuestion(staleTile,"en","ms");
+assert.equal(staleTileResult.stale,1,"stale EducationTile source revisions must never be applied");
+
 process.stdout.write("U3.11 catalogue client batching, cache, invalidation and scope tests passed.\n");
