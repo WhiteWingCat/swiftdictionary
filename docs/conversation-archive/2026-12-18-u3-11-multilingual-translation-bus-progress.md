@@ -52,8 +52,8 @@ The passing disposable database test is not evidence of a remote migration or li
 ## Next development work
 
 1. Prepare Japanese source-language support when U4.0 Japanese source content exists.
-2. Add language-specific semantic QA and audit any remaining content categories.
-3. Complete broader end-to-end/runtime verification, then separately request approval before any remote migration, provider/secret activation, scheduled processing, merge or Production release.
+2. After separate provider/secret/cost approval, validate the independent semantic reviewer against real provider responses and enforce the approved daily budget.
+3. Complete broader end-to-end/runtime verification and audit remaining content categories, then separately request approval before any remote migration, scheduled processing, merge or Production release.
 
 ## Guardrails
 
