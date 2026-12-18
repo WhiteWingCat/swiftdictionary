@@ -22,6 +22,9 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn('TRANSLATOR = "tencent/Hy-MT3-1.8B-GGUF"',worker_source)
   self.assertIn("TRANSLATOR_SHA256",worker_source)
   self.assertNotIn("facebook/m2m100_418M",worker_source)
+  self.assertIn("translate_headword",worker_source)
+  self.assertIn("review_with_headword_backtranslation",worker_source)
+  self.assertIn("FLUENCY_GUIDANCE",worker_source)
  def test_target_and_batch_matrix_is_explicit(self):
   source=SCRIPT.read_text(encoding="utf-8")
   for target in ('"zh"','"ms"','"ja"'): self.assertIn(target,source)
