@@ -278,10 +278,19 @@ class Translator:
             parsed=json.loads(value)
         except Exception as error:
             raise ValueError("Hy-MT3 returned a malformed batch translation.") from error
-        if (not isinstance(parsed,list) or len(parsed)!=expected_count or
-            any(not isinstance(item,str) or not item.strip() for item in parsed)):
+        if not isinstance(parsed,list) or len(parsed)!=expected_count:
             raise ValueError("Hy-MT3 batch translation did not preserve the exact item count.")
-        return [item.strip() for item in parsed]
+        ordered=[None]*expected_count
+        for item in parsed:
+            if (not isinstance(item,dict) or set(item)!={"index","translation"} or
+                type(item["index"]) is not int or not 0<=item["index"]<expected_count or
+                not isinstance(item["translation"],str) or not item["translation"].strip() or
+                ordered[item["index"]] is not None):
+                raise ValueError("Hy-MT3 batch translation returned invalid or duplicate item identifiers.")
+            ordered[item["index"]]=item["translation"].strip()
+        if any(item is None for item in ordered):
+            raise ValueError("Hy-MT3 batch translation omitted an item identifier.")
+        return ordered
 
     def translate(self,texts,source,target):
         if source not in LANGS or target not in LANGS or source==target:
@@ -306,13 +315,15 @@ class Translator:
                 continue
             prompt=(
                 "Translate every item below from "+MODEL_LANGUAGE_NAMES[source]+" into "+target_name+". "
-                "Each item is a separate text field from the same dictionary or learning resource. "
+                "Each item is an independent text field; items may come from different source records. "
+                "Translate each item independently. Never borrow meaning or wording from another item. "
                 "Use natural, idiomatic target-language wording and preserve the complete meaning of each item. "
-                "Keep the original item order. Do not merge, omit, split, summarize, or add content. "
-                "Return ONLY a valid JSON array of strings with exactly "+str(len(chunk))+" elements; "
-                "each array element must contain the translation for the corresponding input item. "
+                "Do not merge, omit, split, summarize, or add content. "
+                "Return ONLY a valid JSON array containing exactly "+str(len(chunk))+" objects. "
+                "Each object must have exactly two keys: index (the original zero-based item index) and translation. "
+                "Include every index exactly once; do not change or invent identifiers. "
                 "Do not include markdown fences or commentary.\nINPUT ITEMS:\n"+
-                json.dumps(chunk,ensure_ascii=False)
+                json.dumps([{"index":index,"text":value} for index,value in enumerate(chunk)],ensure_ascii=False)
             )
             try:
                 raw=self._generate(prompt,min(4096,max(1024,len(chunk)*MAX_TOKENS)))
