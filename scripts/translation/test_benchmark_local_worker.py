@@ -1,0 +1,25 @@
+import importlib.machinery, importlib.util, tempfile, unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+SCRIPT=ROOT/"scripts/translation/benchmark-local-worker.py"
+loader=importlib.machinery.SourceFileLoader("u311_benchmark",str(SCRIPT))
+spec=importlib.util.spec_from_loader(loader.name,loader)
+module=importlib.util.module_from_spec(spec)
+loader.exec_module(module)
+
+class BenchmarkContractTests(unittest.TestCase):
+ def test_samples_have_ten_unique_dictionary_entries(self):
+  self.assertEqual(len(module.SAMPLES),10)
+  self.assertEqual(len({word for word,_ in module.SAMPLES}),10)
+  self.assertTrue(all(word and definition for word,definition in module.SAMPLES))
+ def test_benchmark_has_no_database_or_provider_connection(self):
+  source=SCRIPT.read_text(encoding="utf-8")
+  self.assertNotIn("TRANSLATION_BRIDGE_URL",source)
+  self.assertNotIn("createClient",source)
+  self.assertIn("in-memory simulation",source)
+ def test_target_and_batch_matrix_is_explicit(self):
+  source=SCRIPT.read_text(encoding="utf-8")
+  for target in ('"zh"','"ms"','"ja"'): self.assertIn(target,source)
+  self.assertIn("(1,10)",source)
+if __name__=="__main__": unittest.main()
