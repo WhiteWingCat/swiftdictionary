@@ -64,11 +64,16 @@ def main():
      errors,elapsed=timed(lambda: worker.structural_errors(source,payload,"en",target,"dictionary_entry"))
      structural_ms+=elapsed
      field_debug={"source_fields":source_fields,"translated_fields":target_fields}
-     if errors: statuses.append({"status":"failed","stage":"structural","source_id":source["headword"],"issues":errors,**field_debug}); continue
+     if errors:
+      statuses.append({"status":"failed","stage":"structural","source_id":source["headword"],"issues":errors,**field_debug})
+      print(json.dumps({"event":"record_qa_complete","target_language":target,"batch_size":size,"source_id":source["headword"],"status":"failed","stage":"structural"}),flush=True)
+      continue
      score,elapsed=timed(lambda: similarity.score(" ".join(source_fields)," ".join(target_fields)))
      similarity_ms+=elapsed; similarities.append(score)
      if score<worker.MIN_SIMILARITY:
-      statuses.append({"status":"failed","stage":"similarity","source_id":source["headword"],"score":score,**field_debug}); continue
+      statuses.append({"status":"failed","stage":"similarity","source_id":source["headword"],"score":score,**field_debug})
+      print(json.dumps({"event":"record_qa_complete","target_language":target,"batch_size":size,"source_id":source["headword"],"status":"failed","stage":"similarity"}),flush=True)
+      continue
      semantic_start=time.perf_counter()
      try:
       headword_check=worker.review_with_headword_backtranslation(
