@@ -12,6 +12,7 @@ on:
       - 'flashcards.js'
       - '.github/workflows/u3-11-translation-worker.yml'
       - 'scripts/translation/test-github-oidc-live.ts'
+      - 'scripts/translation/get-worker-settings-via-oidc.mjs'
       - 'supabase/functions/translation-runner-bridge/**'
   workflow_dispatch:
     inputs:
@@ -39,9 +40,14 @@ jobs:
           fetch-depth: 0
       - name: Verify real GitHub-issued OIDC identity in the worker workflow
         run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN --allow-net scripts/translation/test-github-oidc-live.ts
+      - name: Read private Staging worker activation controls
+        id: worker_settings
+        env:
+          TRANSLATION_BRIDGE_URL: https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge
+        run: node scripts/translation/get-worker-settings-via-oidc.mjs
 
       - name: Detect and enqueue changed source records
-        if: github.event_name == 'push' && vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 'true'
+        if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
@@ -72,7 +78,7 @@ jobs:
             echo "No new or revised translation sources detected."
           fi
       - uses: actions/setup-python@v5
-        if: vars.TRANSLATION_LOCAL_WORKER_ENABLED == 'true'
+        if: steps.worker_settings.outputs.worker_enabled == 'true'
         with:
           python-version: '3.11'
           cache: pip
