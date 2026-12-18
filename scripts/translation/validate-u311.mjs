@@ -78,7 +78,7 @@ for (const value of [
 
 for (const value of [
  "translation_language_rollouts", "translation_course_scans", "translation_course_sources", "register_translation_language", "u311_register_translation_language",
- "u311_configure_translation_rollout", "u311_complete_translation_course_scan",
+ "u311_configure_translation_rollout", "u311_complete_translation_course_scan", "u311_enqueue_course_database_sources",
  "source_language_order", "scan_complete", "rollout_mode='incremental'",
  "translation_catalogue c", "for update", "pg_advisory_xact_lock"
 ]) assert.ok(courseScheduler.includes(value), "Course-first scheduler missing " + value);
@@ -93,11 +93,11 @@ assert.ok(runnerWorkflow.includes("push:") && runnerWorkflow.includes("data/**")
 assert.ok(runnerWorkflow.includes("- main") && runnerBridge.includes("refs/heads/main") && runnerBridge.includes("WORKFLOW_PATH"), "OIDC worker must be ready for exact main-branch identity after approved merge");
 assert.ok(runnerWorkflow.includes("vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 'true'") && runnerWorkflow.includes("fetch-depth: 0"), "Automatic source enqueue must be explicitly gated and revision-aware");
 assert.ok(runnerWorkflow.includes("detect-changed-dictionary-sources.mjs") && runnerWorkflow.includes("detect-changed-lesson-sources.mjs") && runnerWorkflow.includes("detect-changed-daily-learning-sources.mjs") && runnerWorkflow.includes("detect-changed-flashcard-sources.mjs"), "Push detector must cover every supported static source category");
-assert.ok(runnerBridge.includes("TRANSLATION_SOURCE_ENQUEUE_ENABLED") && runnerBridge.includes('body.action === "configure_rollout"') && runnerBridge.includes('body.action === "complete_course_scan"'), "OIDC bridge must separately gate source enqueue and course onboarding controls");
+assert.ok(runnerBridge.includes("TRANSLATION_SOURCE_ENQUEUE_ENABLED") && runnerBridge.includes('body.action === "configure_rollout"') && runnerBridge.includes('body.action === "complete_course_scan"') && runnerBridge.includes('body.action === "enqueue_course_database_sources"'), "OIDC bridge must separately gate source enqueue and course onboarding controls");
 assert.ok(runnerBridge.includes('"push"') && runnerBridge.includes('"workflow_dispatch"'), "OIDC bridge must authenticate only supported source-push and manual-worker events");
 
 assert.ok(courseScanner.includes("export-dictionary-sources.mjs") && courseScanner.includes("export-lesson-sources.mjs") && courseScanner.includes("export-daily-learning-sources.mjs") && courseScanner.includes("export-flashcard-sources.mjs"), "Course scans must inventory every supported content category");
-assert.ok(courseScanner.includes("completeCourseScan") && courseScanner.includes("sourceRecords:rows.length"), "Course-first progression must be gated by a complete source inventory");
+assert.ok(courseScanner.includes("completeCourseScan") && courseScanner.includes("enqueueDatabaseCourseSources") && courseScanner.includes("sourceRecords:rows.length"), "Course-first progression must be gated by a complete source inventory");
 
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY") && adapter.includes("u311_enqueue_translation_jobs"), "enqueue adapter must use restricted server RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
