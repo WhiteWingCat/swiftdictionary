@@ -154,6 +154,58 @@ begin
  return true;
 end; $function$;
 
+create or replace function public.u311_enqueue_course_database_sources(
+ p_target_language text,p_source_language text
+) returns integer language plpgsql security definer set search_path='' as $function$
+declare v_row record; v_count integer:=0;
+begin
+ if not exists(select 1 from private.translation_language_config
+  where language_code=p_target_language and enabled) then
+  raise exception 'Target language must be explicitly enabled before course inventory scan' using errcode='22023';
+ end if;
+ if not exists(select 1 from private.translation_language_rollouts r
+  where r.target_language=p_target_language and r.rollout_mode='course_first'
+   and p_source_language=any(r.source_language_order)) then
+  raise exception 'Course-first rollout is not configured for this language pair' using errcode='22023';
+ end if;
+ if not exists(select 1 from private.translation_course_scans s
+  where s.target_language=p_target_language and s.source_language=p_source_language) then
+  raise exception 'Course scan was not initialized' using errcode='22023';
+ end if;
+
+ -- Quiz revisions: include only the newest approved revision per question.
+ for v_row in
+  select distinct on(q.question_id) q.question_id,q.revision,q.learning_language_code,
+   jsonb_build_object('prompt',q.prompt_learning,'explanation',q.explanation_learning,
+    'question_type',q.question_type,'difficulty',q.difficulty,
+    'topic_id',q.topic_id,'source_lesson_id',q.source_lesson_id) as payload
+  from private.quiz_question_bank q
+  where q.learning_language_code=p_source_language and q.status='approved'
+  order by q.question_id,q.revision desc
+ loop
+  perform private.enqueue_translation_jobs('quiz_question',v_row.question_id,v_row.revision::text,
+   v_row.learning_language_code,v_row.payload,'quiz-v1','u3.11-quiz-1');
+  v_count:=v_count+1;
+ end loop;
+
+ -- EducationTile source must pass the same approval predicate as its insert/update trigger.
+ for v_row in
+  select e.question_id,e.revision,e.learning_language_code,
+   jsonb_build_object('prompt',e.prompt_learning,'hint',e.hint_learning,
+    'explanation',e.explanation_learning,'question_type',e.question_type,
+    'difficulty',e.difficulty,'topic_id',e.topic_id) as payload
+  from private.educationtile_question_bank e
+  where e.learning_language_code=p_source_language
+   and private.is_educationtile_source_eligible(e.status,e.review_status)
+  order by e.question_id
+ loop
+  perform private.enqueue_translation_jobs('educationtile_question',v_row.question_id,v_row.revision::text,
+   v_row.learning_language_code,v_row.payload,'educationtile-v1','u3.11-educationtile-1');
+  v_count:=v_count+1;
+ end loop;
+ return v_count;
+end; $function$;
+
 create or replace function private.claim_translation_jobs(
  p_worker_id text,p_batch_size integer default 2,p_daily_budget integer default 0
 ) returns setof private.translation_jobs language plpgsql security definer set search_path='' as $function$
@@ -234,7 +286,9 @@ end; $function$;
 
 revoke all on function public.u311_configure_translation_rollout(text,text,text[]) from public,anon,authenticated;
 revoke all on function public.u311_complete_translation_course_scan(text,text,integer) from public,anon,authenticated;
+revoke all on function public.u311_enqueue_course_database_sources(text,text) from public,anon,authenticated;
 grant execute on function public.u311_configure_translation_rollout(text,text,text[]) to service_role;
 grant execute on function public.u311_complete_translation_course_scan(text,text,integer) to service_role;
+grant execute on function public.u311_enqueue_course_database_sources(text,text) to service_role;
 
 commit;
