@@ -119,9 +119,11 @@
     function quizMalayOption(q,option,learningCode){const row=quizMalayQuestion(q,learningCode)?.options?.[option?.id];return q?.question_type==="chinese_translation"?(row?.translation||""):(row?.learning||"");}
     function quizEscape(value){return escapeHTML(value == null ? "" : String(value));}
     function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms" || code === "ja";}
+    const quizU311PublishedTargets=new WeakMap();
     function quizEffectiveTranslationCode(snapshot){
       const learningCode=snapshot?.learning_language_code||"en";
       const savedTranslation=snapshot?.translation_language_code||"en";
+      if(quizU311PublishedTargets.get(snapshot)?.has(translationLanguage))return translationLanguage;
       if(translationLanguage===learningCode)return learningCode;
       if(translationLanguage==="ms"){
         const questions=Array.isArray(snapshot?.questions)?snapshot.questions:[];
@@ -134,12 +136,13 @@
     function quizApplyPublishedTranslations(snapshot){
       if(!snapshot||!Array.isArray(snapshot.questions)||!window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyQuizQuestions)return;
       const source=snapshot.learning_language_code||"en";
-      const target=quizEffectiveTranslationCode(snapshot);
+      const target=translationLanguage||quizEffectiveTranslationCode(snapshot);
       if(!target||target===source)return;
       if(quizU311TranslationRequests.has(snapshot))return quizU311TranslationRequests.get(snapshot);
       const pending=window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyQuizQuestions(snapshot.questions,source,target).then(result=>{
-        if(result?.applied&&quizPageState.session===snapshot&&!quizEl("quizSession").hidden)quizRenderSession();
-        else if(result?.applied&&quizPageState.result===snapshot&&!quizEl("quizResults").hidden)quizRenderResult(snapshot);
+        if(result?.available>0){const targets=quizU311PublishedTargets.get(snapshot)||new Set();targets.add(target);quizU311PublishedTargets.set(snapshot,targets);}
+        if(result?.available>0&&quizPageState.session===snapshot&&!quizEl("quizSession").hidden)quizRenderSession();
+        else if(result?.available>0&&quizPageState.result===snapshot&&!quizEl("quizResults").hidden)quizRenderResult(snapshot);
       }).catch(error=>console.warn("[SwiftDictionary] Published Quiz translations could not be refreshed; existing question snapshots remain available.",error));
       quizU311TranslationRequests.set(snapshot,pending);
       return pending;
@@ -538,7 +541,7 @@
         const isCorrect=typed?q.is_correct===true:!!chosen&&chosen.id===q.correct_option_id;
         const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,data.learning_language_code):null;
         const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
-        const explanationSupport=effectiveTranslation==="ms"?(supportRow?.explanationLearning||""):q.explanation_translation;
+        const explanationSupport=effectiveTranslation==="ms"?(supportRow?.explanationLearning||q.explanation_translation||""):q.explanation_translation;
         const showPromptSupport=showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion);
         const opts=(q.options||[]).map((o,i)=>{
           const correct=o.id===q.correct_option_id,selected=o.id===q.selected_option_id,primaryText=chineseTranslationQuestion?o.translation_text:o.learning_text,secondaryText=effectiveTranslation==="ms"?quizMalayOption(q,o,data.learning_language_code):(chineseTranslationQuestion?(effectiveTranslation==="en"?" · "+o.learning_text:""):(showTranslation?" · "+o.translation_text:""));
