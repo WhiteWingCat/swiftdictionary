@@ -25,6 +25,10 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn("translate_headword",worker_source)
   self.assertIn("review_with_headword_backtranslation",worker_source)
   self.assertIn("FLUENCY_GUIDANCE",worker_source)
+ def test_full_cpu_benchmark_is_manual_opt_in(self):
+  workflow=(ROOT/".github/workflows/u3-11-local-translation-model.yml").read_text(encoding="utf-8")
+  self.assertIn("if: github.event_name == 'workflow_dispatch' && inputs.run_performance_benchmark",workflow)
+  self.assertNotIn("if: github.event_name == 'push' || inputs.run_performance_benchmark",workflow)
  def test_target_and_batch_matrix_is_explicit(self):
   source=SCRIPT.read_text(encoding="utf-8")
   for target in ('"zh"','"ms"','"ja"'): self.assertIn(target,source)
