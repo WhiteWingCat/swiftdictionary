@@ -64,7 +64,7 @@ assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporter
 assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow runtime asset registry");
 assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
 assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson tests must cover all current source languages");
-assert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
+assert.ok(worker.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");\nassert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
 assert.ok(dailyExporter.includes("daily-learning.js") && dailyExporter.includes("applicationExamples") && dailyExporter.includes("options"), "Daily Learning exporter must include English module sources and exclude answer choices");
 assert.ok(dailyDiff.includes("revision bump") && dailyDiff.includes("worktree"), "Daily Learning diff detector must require revision bumps");
 assert.ok(dailyTest.includes("daily-learning.topics.zh-topic-tones-01") && dailyTest.includes("quiz mechanics must be excluded"), "Daily Learning tests must cover Chinese and preserve quiz mechanics");
@@ -83,6 +83,6 @@ assert.ok(!migration.includes("'options',new.options") && integrationTest.includ
 assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "database integration tests must cover budget and publication");
 assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "disposable database fixture dependencies");
 assert.ok(docs.includes("silent developer update") && docs.includes("No remote migration"), "update must remain silent and remote changes gated");
-assert.ok(docs.includes("Daily Learning source export and diff detection"), "Daily Learning progress must remain documented");
+assert.ok(docs.includes("Daily Learning now has source export"), "Daily Learning progress must remain documented");
 assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load catalogue client");
 console.log("U3.11 translation infrastructure, Dictionary, Lesson and Daily Learning source checks passed.");
