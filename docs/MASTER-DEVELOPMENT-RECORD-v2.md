@@ -1109,3 +1109,17 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - The previous Qwen3 8B smoke [50254321453](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50254321453) passed 12 translation-direction checks and four positive/negative semantic pairs. The expanded reviewer suite now tests all 12 ordered en/zh/ms/ja directions with positive and wrong-headword cases plus four wrong-definition cases; latest run is pending.
 - Latest infrastructure validation [50257411231](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50257411231) is in progress.
 - No Supabase remote call/write, Edge Function deployment, flag/secret/budget/language change, enqueue, claim/publication, schedule, PR, merge or release occurred. See [the U3.11 progress archive](conversation-archive/2026-12-18-u3-11-multilingual-translation-bus-progress.md).
+
+
+### U3.11 — three-course scheduler and source-refresh regression passed (2026-12-18)
+
+- Current application branch head: `d65084c55c8884094b846042f300a35f2a2a7a3d`.
+- Infrastructure validation [50259076132](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50259076132) passed: static exporters/detectors, catalogue-client checks, Deno worker/bridge tests, static validation, all four migrations and PostgreSQL integration.
+- The course-first scheduler integration now tests the exact illustrative order English → Chinese → Malay for a Korean target. One static Dictionary source plus two database-backed Quiz/EducationTile sources per course are loaded. It claims four English sources, then the fifth; only after all five publish does it claim three Chinese; only after all three Chinese publish does it claim three Malay; after all eleven publish it switches to incremental. This directly verifies per-course 100% gating.
+- The same SQL suite verifies automatic Quiz/EducationTile revision increments on translatable field edits, superseding old jobs, current source-registry updates, hiding old published translations immediately after source-hash changes, exposing only the newly published matching translation, and removing withdrawn Quiz sources from the public catalogue.
+- The full course inventory now includes approved database-backed Quiz and EducationTile sources alongside static Dictionary/Lessons/Daily Learning/Flashcards. Answer options remain excluded and untouched.
+- Live GitHub OIDC identity validation passed [50257367943](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50257367943) using GitHub's remote JWKS and the actual bridge handler; RPC was mocked, so no Supabase call/write occurred.
+- Worker dependency installation and queue processing are gated by explicit `TRANSLATION_LOCAL_WORKER_ENABLED=true`; push batch limit has a safe default. Source enqueue and worker flags remain disabled.
+- QA profile version 5 strictly accepts only positive approvals with zero issues and valid rejections with at least one concrete issue. Malformed/contradictory verdicts fail closed. Contract tests passed; expanded Qwen3 smoke tests are running across all 12 en/zh/ms/ja directions, with wrong-headword and wrong-definition adversarial cases.
+- No remote Production/Staging migration, Edge Function deployment, secrets/flags/budget/language enablement, enqueue, claim/publication, schedule, PR, merge or release occurred. Korean remains a scheduler test fixture; current worker language support is en/zh/ms/ja.
+- See [the U3.11 progress archive](conversation-archive/2026-12-18-u3-11-multilingual-translation-bus-progress.md).
