@@ -261,10 +261,18 @@ end; $function$;
 create or replace function private.enqueue_quiz_translation_source()
 returns trigger language plpgsql security definer set search_path='' as $function$
 begin
- if tg_op='UPDATE' and (
-  (old.status='approved' and new.status<>'approved') or
-  old.learning_language_code is distinct from new.learning_language_code or
-  old.revision is distinct from new.revision
+ if tg_op='INSERT' then
+  if new.status='approved' then
+   perform private.enqueue_translation_jobs('quiz_question',new.question_id,new.revision::text,new.learning_language_code,
+    jsonb_build_object('prompt',new.prompt_learning,'explanation',new.explanation_learning,
+     'question_type',new.question_type,'difficulty',new.difficulty,
+     'topic_id',new.topic_id,'source_lesson_id',new.source_lesson_id),'quiz-v1','u3.11-quiz-1');
+  end if;
+  return new;
+ end if;
+ if old.status='approved' and (
+  new.status<>'approved' or old.learning_language_code is distinct from new.learning_language_code
+  or old.revision is distinct from new.revision
  ) then
   update private.translation_jobs set status='superseded',locked_at=null,locked_by=null,updated_at=now()
   where content_type='quiz_question' and source_id=old.question_id
@@ -276,8 +284,7 @@ begin
   if new.status<>'approved' then return new; end if;
  end if;
  if new.status='approved' and (
-  tg_op='INSERT' or old.status is distinct from new.status or
-  old.revision is distinct from new.revision or
+  old.status is distinct from new.status or old.revision is distinct from new.revision or
   old.prompt_learning is distinct from new.prompt_learning or
   old.explanation_learning is distinct from new.explanation_learning or
   old.question_type is distinct from new.question_type or
@@ -296,10 +303,20 @@ end; $function$;
 
 create or replace function private.enqueue_educationtile_translation_source()
 returns trigger language plpgsql security definer set search_path='' as $function$
+declare v_old_eligible boolean:=false;
 begin
- if tg_op='UPDATE' and (
-  (private.is_educationtile_source_eligible(old.status,old.review_status)
-   and not private.is_educationtile_source_eligible(new.status,new.review_status)) or
+ if tg_op='INSERT' then
+  if private.is_educationtile_source_eligible(new.status,new.review_status) then
+   perform private.enqueue_translation_jobs('educationtile_question',new.question_id,new.revision::text,new.learning_language_code,
+    jsonb_build_object('prompt',new.prompt_learning,'hint',new.hint_learning,
+     'explanation',new.explanation_learning,'question_type',new.question_type,
+     'difficulty',new.difficulty,'topic_id',new.topic_id),'educationtile-v1','u3.11-educationtile-1');
+  end if;
+  return new;
+ end if;
+ v_old_eligible:=private.is_educationtile_source_eligible(old.status,old.review_status);
+ if v_old_eligible and (
+  not private.is_educationtile_source_eligible(new.status,new.review_status) or
   old.learning_language_code is distinct from new.learning_language_code or
   old.revision is distinct from new.revision
  ) then
@@ -313,9 +330,8 @@ begin
   if not private.is_educationtile_source_eligible(new.status,new.review_status) then return new; end if;
  end if;
  if private.is_educationtile_source_eligible(new.status,new.review_status) and (
-  tg_op='INSERT' or old.status is distinct from new.status or
-  old.review_status is distinct from new.review_status or
-  old.revision is distinct from new.revision or
+  not v_old_eligible or old.revision is distinct from new.revision or
+  old.status is distinct from new.status or old.review_status is distinct from new.review_status or
   old.prompt_learning is distinct from new.prompt_learning or
   old.hint_learning is distinct from new.hint_learning or
   old.explanation_learning is distinct from new.explanation_learning or
