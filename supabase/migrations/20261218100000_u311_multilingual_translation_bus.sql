@@ -234,7 +234,7 @@ grant execute on function public.u311_enqueue_translation_jobs(text,text,text,te
 create or replace function public.u311_get_published_translations(
  p_content_type text,p_source_language text,p_target_language text,p_source_ids text[]
 ) returns setof jsonb language sql stable security definer set search_path='' as $function$
- select pg_catalog.jsonb_build_object(
+ select distinct on (c.source_id) pg_catalog.jsonb_build_object(
   'content_type',c.content_type,'source_id',c.source_id,'source_revision',c.source_revision,
   'source_hash',c.source_hash,'source_language',c.source_language,'target_language',c.target_language,
   'translation_revision',c.translation_revision,'translated_payload',c.translated_payload,
@@ -287,12 +287,7 @@ commit;
   and c.content_type=p_content_type and c.source_language=p_source_language
   and c.target_language=p_target_language and c.source_id=any(p_source_ids)
   and c.automated_qa_status='passed'
-  and c.published_at=(
-   select pg_catalog.max(latest.published_at) from private.translation_catalogue latest
-   where latest.content_type=c.content_type and latest.source_id=c.source_id
-    and latest.target_language=c.target_language and latest.automated_qa_status='passed'
-  )
- order by c.source_id;
+ order by c.source_id,c.published_at desc,c.translation_revision desc;
 $function$;
 
 create or replace function public.u311_claim_translation_jobs(p_worker_id text,p_batch_size integer default 2,p_daily_budget integer default 0)
