@@ -154,6 +154,7 @@
       if(!snapshot){notice.hidden=true;return;}
       const learningCode=snapshot.learning_language_code||"en";
       const savedTranslation=snapshot.translation_language_code||"en";
+      if(quizU311PublishedTargets.get(snapshot)?.has(translationLanguage)){notice.textContent=quizTypingT("Published support text is available for this language. Answer choices and scoring remain unchanged.","此语言的辅助翻译已发布。答案选项和评分保持不变。","Terjemahan sokongan untuk bahasa ini tersedia. Pilihan jawapan dan pemarkahan kekal tidak berubah.");return;}
       if(translationLanguage==="ms"&&quizEffectiveTranslationCode(snapshot)==="ms"){
         notice.textContent="Paparan sokongan Bahasa Melayu tersedia untuk soalan, pilihan jawapan dan penerangan dalam sesi ini.";
       }else if(translationLanguage===learningCode){
