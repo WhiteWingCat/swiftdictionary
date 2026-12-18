@@ -287,6 +287,23 @@ Deno.test("publish and fail actions are bound to validated job and worker identi
 });
 
 
+
+Deno.test("authenticated status reports only bounded operational controls", async () => {
+  const supabase = mockSupabase();
+  const response = await handleRequest(
+    await makeRequest({ action: "status" }),
+    dependencies(supabase, { localWorkerEnabled: true, sourceEnqueueEnabled: false, dailyBudget: 33 }),
+  );
+  assertEquals(response.status, 200);
+  assertEquals(await response.json(), {
+    ok: true,
+    worker_enabled: true,
+    source_enqueue_enabled: false,
+    daily_budget: 33,
+  });
+  assertEquals(supabase.calls.length, 0);
+});
+
 Deno.test("bridge loads fail-closed worker controls from the private settings RPC", async () => {
   const settings = mockSupabase({
     local_worker_enabled: false,
