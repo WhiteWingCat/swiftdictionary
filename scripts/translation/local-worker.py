@@ -323,7 +323,7 @@ def main():
         review_cases=[
             ("en","ms","dictionary_entry",
              {"headword":"door","part_of_speech":"noun","definition":"A movable barrier used to open or close an entrance."},
-             {"headword":"pintu","part_of_speech":"kata nama","definition":"Penghadang yang boleh dibuka atau ditutup untuk laluan masuk."},
+             {"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian yang boleh dibuka dan ditutup untuk keluar masuk ke dalam bilik, rumah atau bangunan."},
              {"headword":"tingkap","part_of_speech":"kata nama","definition":"Penghadang yang boleh dibuka atau ditutup untuk laluan masuk."}),
             ("ms","ja","dictionary_entry",
              {"headword":"air","part_of_speech":"kata nama","definition":"Cecair jernih yang diminum oleh manusia."},
