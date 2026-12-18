@@ -10,7 +10,7 @@ EMBEDDER = "sentence-transformers/LaBSE"
 EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen2.5-1.5B-Instruct"
 REVIEWER_REV = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
-QA_VERSION = "u3.11-local-structural-labse-1"
+QA_VERSION = "u3.11-local-structural-qwen-labse-1"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 PLACEHOLDER = re.compile(r"\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>")
@@ -224,12 +224,101 @@ def translate_payload(payload,kind,source,target,translator):
     for path,value in zip(paths,translated): set_path(result,path,value)
     return result,values,translated
 
+class GitHubOidcBridge:
+    """Short-lived GitHub OIDC authentication; no Supabase key is stored in Actions."""
+    def __init__(self,url):
+        self.url=url.rstrip("/")
+    def _token(self):
+        endpoint=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
+        request_token=os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+        if not endpoint or not request_token:
+            raise RuntimeError("GitHub Actions OIDC is unavailable; refusing static credentials.")
+        separator="&" if "?" in endpoint else "?"
+        url=endpoint+separator+urllib.parse.urlencode({"audience":"https://github.com/WhiteWingCat/swiftdictionary"})
+        request=urllib.request.Request(url,headers={"Authorization":"Bearer "+request_token})
+        with urllib.request.urlopen(request,timeout=20) as response:
+            value=json.loads(response.read().decode("utf-8")).get("value")
+        if not isinstance(value,str) or not value:
+            raise RuntimeError("GitHub did not return an OIDC token.")
+        return value
+    def call(self,payload):
+        request=urllib.request.Request(
+            self.url,
+            data=json.dumps(payload,ensure_ascii=False).encode("utf-8"),
+            headers={"Authorization":"Bearer "+self._token(),"Content-Type":"application/json"},
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(request,timeout=45) as response:
+                data=json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            detail=error.read().decode("utf-8",errors="replace")[:400]
+            raise RuntimeError(f"Translation bridge HTTP {error.code}: {detail}") from error
+        if not isinstance(data,dict) or data.get("ok") is not True:
+            raise RuntimeError("Translation bridge rejected the request: "+str(data)[:400])
+        return data
+
+def run_queue(limit,translator,gate,reviewer,bridge):
+    worker_id=str(uuid.uuid4())
+    claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":limit})
+    jobs=claim.get("jobs") or []
+    totals={"claimed":len(jobs),"published":0,"superseded":0,"failed":0}
+    if claim.get("disabled") or not jobs:
+        print(json.dumps({"summary":totals,"disabled":bool(claim.get("disabled"))}))
+        return totals
+    for job in jobs:
+        job_id=job.get("id")
+        attempts=max(1,int(job.get("attempts") or 1))
+        try:
+            kind=job.get("content_type")
+            source=job.get("source_language")
+            target=job.get("target_language")
+            payload=job.get("source_payload")
+            if not isinstance(payload,dict):
+                raise ValueError("Claimed source payload is not an object.")
+            translated,source_fields,target_fields=translate_payload(
+                payload,kind,source,target,translator
+            )
+            errors=structural_errors(payload,translated,source,target,kind)
+            if errors:
+                raise ValueError("Structural QA: "+"; ".join(errors[:6]))
+            similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+            if similarity<0.42:
+                raise ValueError(f"LaBSE similarity {similarity:.3f} is below 0.42.")
+            reviewer.review(payload,translated,source,target,kind)
+            result=bridge.call({
+                "action":"publish","worker_id":worker_id,
+                "job_id":job_id,"translated_payload":translated
+            })
+            if result.get("published") is True:
+                totals["published"]+=1
+                print(json.dumps({"job":job_id,"status":"published","similarity":round(similarity,4)}))
+            else:
+                totals["superseded"]+=1
+                print(json.dumps({"job":job_id,"status":"superseded","similarity":round(similarity,4)}))
+        except Exception as error:
+            totals["failed"]+=1
+            retry_seconds=min(86400,30*(2**min(attempts,10)))
+            try:
+                bridge.call({
+                    "action":"fail","worker_id":worker_id,"job_id":job_id,
+                    "error":str(error)[:500],"retry_seconds":retry_seconds
+                })
+            except Exception as bridge_error:
+                print(f"Could not record failed job {job_id}: {bridge_error}",file=sys.stderr)
+            print(json.dumps({"job":job_id,"status":"failed","reason":str(error)[:500]}),file=sys.stderr)
+    print(json.dumps({"summary":totals}))
+    return totals
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--smoke-test",action="store_true")
+    parser.add_argument("--run-queue",action="store_true")
     parser.add_argument("--limit",type=int,default=4)
     args=parser.parse_args()
     if not 1<=args.limit<=4: parser.error("--limit must be 1..4")
+    if not args.smoke_test and not args.run_queue:
+        parser.error("Choose --smoke-test or --run-queue.")
     translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
     if args.smoke_test:
         samples=[("en","zh","The weather is nice today."),("zh","en","今天天气很好。"),("en","ms","The weather is nice today."),("ms","en","Cuaca hari ini baik."),("en","ja","The weather is nice today."),("ja","en","今日は天気がいいです。"),("zh","ms","今天天气很好。"),("ms","zh","Cuaca hari ini baik."),("zh","ja","今天天气很好。"),("ja","zh","今日は天気がいいです。"),("ms","ja","Cuaca hari ini baik."),("ja","ms","今日は天気がいいです。")]
@@ -265,7 +354,9 @@ def main():
                 raise RuntimeError("Independent reviewer accepted a deliberately incorrect "+src+"->"+dst+" translation")
             print(json.dumps({"review_pair":src+"->"+dst,"positive":"approved","negative":"rejected"}))
         return
-    print("Offline model smoke test only; bridge execution is intentionally not enabled in this commit.")
-    raise SystemExit(2)
+    bridge_url=os.environ.get("TRANSLATION_BRIDGE_URL","").strip()
+    if not bridge_url:
+        raise RuntimeError("TRANSLATION_BRIDGE_URL is not configured.")
+    run_queue(args.limit,translator,gate,reviewer,GitHubOidcBridge(bridge_url))
 
 if __name__=="__main__": main()
