@@ -29,6 +29,81 @@ FLASH_TEXT = {"definition","example","examples","description","details"}
 QUIZ_TEXT = {"prompt","explanation"}
 TILE_TEXT = {"prompt","hint","explanation"}
 
+# Dictionary POS labels are controlled vocabulary, not free-form translation text.
+# Descriptors after an em dash are translated separately by the local MT model.
+POS_MAP = {
+    "ja": {
+        "noun":"名詞","noun plural":"複数名詞","proper noun":"固有名詞",
+        "verb":"動詞","adjective":"形容詞","adverb":"副詞","pronoun":"代名詞",
+        "preposition":"前置詞","conjunction":"接続詞","interjection":"感動詞",
+        "determiner":"限定詞","numeral":"数詞","particle":"助詞",
+        "auxiliary verb":"助動詞","phrase":"句","verb phrase":"動詞句",
+        "noun phrase":"名詞句","adjective phrase":"形容詞句",
+        "prepositional phrase":"前置詞句","entry":"項目",
+    },
+    "zh": {
+        "noun":"名词","noun plural":"复数名词","proper noun":"专有名词",
+        "verb":"动词","adjective":"形容词","adverb":"副词","pronoun":"代词",
+        "preposition":"介词","conjunction":"连词","interjection":"感叹词",
+        "determiner":"限定词","numeral":"数词","particle":"助词",
+        "auxiliary verb":"助动词","phrase":"短语","verb phrase":"动词短语",
+        "noun phrase":"名词短语","adjective phrase":"形容词短语",
+        "prepositional phrase":"介词短语","entry":"词条",
+    },
+    "ms": {
+        "noun":"kata nama","noun plural":"kata nama jamak","proper noun":"kata nama khas",
+        "verb":"kata kerja","adjective":"kata adjektif","adverb":"kata keterangan",
+        "pronoun":"kata ganti nama","preposition":"kata sendi nama","conjunction":"kata hubung",
+        "interjection":"kata seru","determiner":"penentu","numeral":"kata bilangan",
+        "particle":"partikel","auxiliary verb":"kata kerja bantu","phrase":"frasa",
+        "verb phrase":"frasa kerja","noun phrase":"frasa nama",
+        "adjective phrase":"frasa adjektif","prepositional phrase":"frasa sendi nama",
+        "entry":"entri",
+    },
+}
+POS_ALIASES = {
+    "n":"noun","v":"verb","adj":"adjective","adv":"adverb","pron":"pronoun",
+    "prep":"preposition","conj":"conjunction","interj":"interjection","det":"determiner",
+    "num":"numeral","part":"particle","aux":"auxiliary verb","n plural":"noun plural",
+    "plural noun":"noun plural",
+}
+
+def split_pos_field(value):
+    for delimiter in (" — "," – "):
+        if delimiter in value:
+            base, descriptor = value.split(delimiter,1)
+            return base.strip(), descriptor.strip(), delimiter
+    return value.strip(), None, " — "
+
+def canonical_pos(label, source_language):
+    normalized = re.sub(r"\s+"," ",label.strip().lower()).rstrip(".")
+    normalized = POS_ALIASES.get(normalized,normalized)
+    if normalized in POS_MAP["ja"]:
+        return normalized
+    if source_language in POS_MAP:
+        for canonical,localized in POS_MAP[source_language].items():
+            if normalized == localized.lower():
+                return canonical
+    raise ValueError("Unsupported dictionary part-of-speech label: "+label[:120])
+
+def map_pos_base(base, source_language, target_language):
+    if target_language not in POS_MAP:
+        raise ValueError("No controlled part-of-speech vocabulary for target language "+str(target_language))
+    parts = re.split(r"\s*([/,])\s*",base)
+    mapped=[]
+    for part in parts:
+        if part in {"/",","}:
+            mapped.append(" "+part+" ")
+        elif part.strip():
+            canonical=canonical_pos(part,source_language)
+            mapped.append(POS_MAP[target_language][canonical])
+    return "".join(mapped).strip()
+
+def dictionary_pos_paths(paths, content_type):
+    if content_type != "dictionary_entry":
+        return []
+    return [path for path in paths if path and path[-1] in {"part","part_of_speech"}]
+
 def immutable(content_type, path, key):
     if key in IMMUTABLE or key.endswith(("_id","_code","_revision")): return True
     if content_type == "lesson":
@@ -78,6 +153,15 @@ def set_path(obj,path,value):
 
 def structural_errors(source, translated, source_lang, target_lang, content_type):
     errors=[]
+    for path in dictionary_pos_paths(paths_for(source,content_type),content_type):
+        source_base,_,_=split_pos_field(get_path(source,path))
+        target_base,_,_=split_pos_field(get_path(translated,path))
+        try:
+            expected=map_pos_base(source_base,source_lang,target_lang)
+            if target_base != expected:
+                errors.append(".".join(map(str,path))+" has a non-canonical target part-of-speech label")
+        except ValueError as error:
+            errors.append(".".join(map(str,path))+": "+str(error))
     def walk(a,b,path=()):
         key=str(path[-1]) if path else ""
         label=".".join(map(str,path)) or "payload"
@@ -242,12 +326,35 @@ class LocalSemanticReviewer:
 def translate_payload(payload,kind,source,target,translator):
     import copy
     if len(json.dumps(payload,ensure_ascii=False).encode())>MAX_BYTES: raise ValueError("Source payload exceeds 64 KB")
-    result=copy.deepcopy(payload); paths=paths_for(payload,kind)
-    values=[get_path(payload,p) for p in paths]
-    translated=translator.translate(values,source,target)
-    if len(translated)!=len(paths): raise ValueError("Model returned wrong field count")
-    for path,value in zip(paths,translated): set_path(result,path,value)
-    return result,values,translated
+    result=copy.deepcopy(payload)
+    paths=paths_for(payload,kind)
+    pos_paths=dictionary_pos_paths(paths,kind)
+    model_paths=[path for path in paths if path not in pos_paths]
+    model_values=[get_path(payload,path) for path in model_paths]
+    pos_metadata=[]
+    descriptor_values=[]
+    for path in pos_paths:
+        base,descriptor,delimiter=split_pos_field(get_path(payload,path))
+        mapped_base=map_pos_base(base,source,target)
+        descriptor_index=None
+        if descriptor:
+            descriptor_index=len(descriptor_values)
+            descriptor_values.append(descriptor)
+        pos_metadata.append((path,mapped_base,descriptor_index,delimiter))
+    all_values=model_values+descriptor_values
+    translated=translator.translate(all_values,source,target) if all_values else []
+    if len(translated)!=len(all_values): raise ValueError("Model returned wrong field count")
+    for path,value in zip(model_paths,translated[:len(model_paths)]):
+        set_path(result,path,value)
+    descriptor_translations=translated[len(model_paths):]
+    for path,mapped_base,descriptor_index,delimiter in pos_metadata:
+        value=mapped_base
+        if descriptor_index is not None:
+            value+=delimiter+descriptor_translations[descriptor_index]
+        set_path(result,path,value)
+    source_fields=[get_path(payload,path) for path in paths]
+    target_fields=[get_path(result,path) for path in paths]
+    return result,source_fields,target_fields
 
 class GitHubOidcBridge:
     """Short-lived GitHub OIDC authentication; no Supabase key is stored in Actions."""
@@ -357,8 +464,10 @@ def run_queue(limit,bridge,model_factory=None):
                     raise ValueError(f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}.")
                 current_stage="semantic_review"
                 stage=time.perf_counter()
-                reviewer.review(payload,translated,source,target,kind)
-                metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
+                try:
+                    reviewer.review(payload,translated,source,target,kind)
+                finally:
+                    metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
                 current_stage="publication"
                 stage=time.perf_counter()
                 result=bridge.call({
