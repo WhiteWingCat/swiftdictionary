@@ -27,7 +27,7 @@
 - The standalone Japanese learning course and Japanese-to-English/Chinese/Malay translation pairs remain planned for Update 4.0.
 
 ### Release-candidate status
-- This README and the What's New copy are prepared on the U3.10 feature branch. PR #58 remains a draft; no main merge, Production/Staging migration execution or deployment has occurred.
+- U3.10 release preparation is complete. The 26 U3.10 migrations are applied and verified on Staging; Production migration and deployment remain separate release actions requiring explicit authorization.
 
 ---
 
@@ -614,9 +614,3 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 - The additive production migration widens the existing page-key constraint only; it does not insert or modify user acknowledgement rows. Existing users therefore see the notice on their next signed-in session.
 - Production activity status was checked before promotion: Lessons, Quiz and Games allowance entries are enabled for Free and Premium; the approved EducationTile bank contains **2,160 questions** across all nine English, Malay and Chinese course/translation pairs (60 of each Q/T/L/B type per pair). EducationTile shares the daily Games allowance with Flashcards.
 - The staging preview and all applicable PR checks passed, including 48/48 dedicated Flashcards browser tests, the full Chromium regression, authenticated local-Supabase acknowledgement tests, and the disposable database/RLS checks. See PR #31 and the U3.3.2 MDR archive for detailed run references.
-
-
-
-## U3.10 Japanese Dictionary translation coverage — tranche 54
-
-The Japanese translation-target Dictionary coverage has been expanded by another 75 source-linked entries: 35 Simplified Chinese headwords and 40 Malaysian Standard Malay headwords. Every source sense and example is retained in the Japanese overlay, including both senses of 划 (huà). Japanese part-of-speech labels and Chinese/Malay entry-detail notes are included. Current verified coverage is English 1,111/2,414 fully translated; Simplified Chinese 520/1,710 fully translated plus 11 partially translated (609/1,849 senses); and Malaysian Standard Malay 1,090/3,848 fully translated (1,112/3,870 senses). Japanese remains a translation target only, not an active learning course. Human linguistic review remains a post-release follow-up.
