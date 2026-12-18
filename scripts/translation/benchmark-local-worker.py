@@ -59,36 +59,77 @@ def main():
       "generation_ms":round(translation_ms,3),"model_generation_calls":model_generation_calls}),flush=True)
     structural_ms=similarity_ms=semantic_ms=0.0
     similarities=[]
-    statuses=[]
-    for source,payload,source_fields,target_fields in payloads:
+    statuses=[None]*len(payloads)
+    candidates=[]
+    for index,(source,payload,source_fields,target_fields) in enumerate(payloads):
      errors,elapsed=timed(lambda: worker.structural_errors(source,payload,"en",target,"dictionary_entry"))
      structural_ms+=elapsed
      field_debug={"source_fields":source_fields,"translated_fields":target_fields}
      if errors:
-      statuses.append({"status":"failed","stage":"structural","source_id":source["headword"],"issues":errors,**field_debug})
+      statuses[index]={"status":"failed","stage":"structural","source_id":source["headword"],"issues":errors,**field_debug}
       print(json.dumps({"event":"record_qa_complete","target_language":target,"batch_size":size,"source_id":source["headword"],"status":"failed","stage":"structural"}),flush=True)
       continue
      score,elapsed=timed(lambda: similarity.score(" ".join(source_fields)," ".join(target_fields)))
      similarity_ms+=elapsed; similarities.append(score)
      if score<worker.MIN_SIMILARITY:
-      statuses.append({"status":"failed","stage":"similarity","source_id":source["headword"],"score":score,**field_debug})
+      statuses[index]={"status":"failed","stage":"similarity","source_id":source["headword"],"score":score,**field_debug}
       print(json.dumps({"event":"record_qa_complete","target_language":target,"batch_size":size,"source_id":source["headword"],"status":"failed","stage":"similarity"}),flush=True)
       continue
-     semantic_start=time.perf_counter()
+     candidates.append({"index":index,"source":source,"payload":payload,"score":score,"field_debug":field_debug})
+    semantic_start=time.perf_counter()
+    review_inference_calls=0
+    if candidates:
+     review_records=[{"source":item["source"],"target":item["payload"],
+       "source_language":"en","target_language":target,"content_type":"dictionary_entry"}
+       for item in candidates]
      try:
-      headword_check=worker.review_with_headword_backtranslation(
-       source,payload,"en",target,"dictionary_entry",translator,reviewer
-      )
-     except Exception as error:
-      semantic_ms+=(time.perf_counter()-semantic_start)*1000
-      statuses.append({"status":"failed","stage":"semantic_review","source_id":source["headword"],"score":score,"reason":str(error)[:240],**field_debug})
-     else:
-      semantic_ms+=(time.perf_counter()-semantic_start)*1000
-      statuses.append({"status":"qa_passed","source_id":source["headword"],"score":score,
-       "headword_backtranslation_used":headword_check["used"],
-       "headword_backtranslation_ms":headword_check["backtranslation_ms"],**field_debug})
+      verdicts=reviewer.review_batch(review_records)
+      review_inference_calls+=1
+      if len(verdicts)!=len(candidates):
+       raise ValueError("Batch reviewer returned an incomplete verdict set")
+      for item,verdict in zip(candidates,verdicts):
+       headword_check={"used":False,"backtranslation_ms":0.0}
+       if not verdict.get("approved"):
+        issues=[str(issue).strip().lower() for issue in verdict.get("issues",[])]
+        if set(issues)=={"wrong headword"}:
+         try:
+          headword_check=worker.review_with_headword_backtranslation(
+           item["source"],item["payload"],"en",target,"dictionary_entry",translator,reviewer
+          )
+          review_inference_calls+=1
+         except Exception as error:
+          statuses[item["index"]]={"status":"failed","stage":"semantic_review","source_id":item["source"]["headword"],
+           "score":item["score"],"reason":str(error)[:240],**item["field_debug"]}
+          continue
+        else:
+         statuses[item["index"]]={"status":"failed","stage":"semantic_review","source_id":item["source"]["headword"],
+          "score":item["score"],"reason":json.dumps(verdict.get("issues",[]),ensure_ascii=False)[:240],**item["field_debug"]}
+         continue
+       statuses[item["index"]]={"status":"qa_passed","source_id":item["source"]["headword"],"score":item["score"],
+        "headword_backtranslation_used":headword_check["used"],
+        "headword_backtranslation_ms":headword_check["backtranslation_ms"],**item["field_debug"]}
+     except Exception as batch_error:
+      # A malformed batch verdict never approves records. Fall back to the
+      # proven per-record gate so one response-format issue cannot block a batch.
+      for item in candidates:
+       try:
+        headword_check=worker.review_with_headword_backtranslation(
+         item["source"],item["payload"],"en",target,"dictionary_entry",translator,reviewer
+        )
+        review_inference_calls+=1
+        statuses[item["index"]]={"status":"qa_passed","source_id":item["source"]["headword"],"score":item["score"],
+         "headword_backtranslation_used":headword_check["used"],
+         "headword_backtranslation_ms":headword_check["backtranslation_ms"],**item["field_debug"]}
+       except Exception as error:
+        statuses[item["index"]]={"status":"failed","stage":"semantic_review","source_id":item["source"]["headword"],
+         "score":item["score"],"reason":str(error)[:240],"batch_error":str(batch_error)[:160],**item["field_debug"]}
+    semantic_ms+=(time.perf_counter()-semantic_start)*1000
+    for status in statuses:
+     if status is None:
+      raise RuntimeError("Benchmark did not produce a QA status for every record")
      print(json.dumps({"event":"record_qa_complete","target_language":target,"batch_size":size,
-       "source_id":source["headword"],"status":statuses[-1]["status"]}),flush=True)
+       "source_id":status.get("source_id"),"status":status["status"],"stage":status.get("stage"),
+       "review_inference_calls":review_inference_calls}),flush=True)
     publish_start=time.perf_counter()
     published=[p for p,status in zip(payloads,statuses) if status["status"]=="qa_passed"]
     in_memory_catalogue=[]
@@ -106,7 +147,7 @@ def main():
       "similarity_scores":[round(x,4) for x in similarities],"statuses":statuses,
       "publication_mode":"in-memory simulation; no database write"
     })
-   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","model_generation_calls","structural_qa_ms","similarity_screen_ms","dual_review_ms","publication_ms_simulated","total_local_processing_ms"]
+   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","model_generation_calls","structural_qa_ms","similarity_screen_ms","semantic_fluency_review_ms","publication_ms_simulated","total_local_processing_ms"]
    summary={k:round(statistics.median(row[k] for row in trial_rows),3) for k in metric_keys}
    summary.update({"target_language":target,"batch_size":size,"repeats":args.repeats,"trials":trial_rows})
    summary["records_per_second"]=round(size/(summary["total_local_processing_ms"]/1000),4) if summary["total_local_processing_ms"]>0 else 0.0
@@ -133,7 +174,7 @@ def main():
   "execution":"CPU-only GitHub Actions runner or local CPU; no hosted inference API; no Supabase connection",
   "models":{"translator":worker.TRANSLATOR+"@"+worker.TRANSLATOR_REV+":"+worker.TRANSLATOR_FILE+":sha256="+worker.TRANSLATOR_SHA256,
             "similarity":worker.EMBEDDER+"@"+worker.EMBEDDER_REV,
-            "semantic_reviewer":worker.REVIEWER+"@"+worker.REVIEWER_REV,"fluency_review":"separate target-language fluency review in LocalSemanticReviewer"},
+            "semantic_reviewer":worker.REVIEWER+"@"+worker.REVIEWER_REV,"fluency_review":"single-pass batched semantic and target-language fluency review in LocalSemanticReviewer"},
   "methodology":"Warm models once, then run English dictionary samples for target zh/ms/ja at sizes 1 and 10. Each size uses the same cross-record batching path as a compatible queue claim; text fields are sent in chunks of at most eight with indexed result mapping, while Dictionary headwords retain per-entry POS/definition context. Timings separate translation, Hy-MT3 generation-call count, deterministic QA, similarity screening, combined semantic and target-language fluency review, and explicitly simulated in-memory queue/publication overhead.",
   "translation_batching":"cross-record compatible-job batch; field chunk limit 8; indexed JSON result mapping; single-field fallback on malformed batch output",
   "limitations":["Queue waiting and publication timings are in-memory simulations, not real Supabase measurements.",
