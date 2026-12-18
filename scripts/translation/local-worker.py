@@ -1109,28 +1109,40 @@ def run_queue(limit,bridge,model_factory=None):
                     )
                     metrics["translation_generation_ms"]=round((time.perf_counter()-stage)*1000,3)
                     metrics["translation_batch_size"]=1
-                current_stage="structural_qa"
-                stage=time.perf_counter()
-                errors=structural_errors(payload,translated,source,target,kind)
-                metrics["structural_qa_ms"]=round((time.perf_counter()-stage)*1000,3)
-                if errors:
-                    raise ValueError("Structural QA: "+"; ".join(errors[:6]))
-                current_stage="similarity_screen"
-                stage=time.perf_counter()
-                similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
-                metrics["similarity_screen_ms"]=round((time.perf_counter()-stage)*1000,3)
-                if similarity<MIN_SIMILARITY:
-                    raise ValueError(f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}.")
-                current_stage="semantic_review"
-                stage=time.perf_counter()
-                try:
-                    headword_check=review_with_headword_backtranslation(
-                        payload,translated,source,target,kind,translator,reviewer
-                    )
-                    metrics["headword_backtranslation_used"]=headword_check["used"]
-                    metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
-                finally:
-                    metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
+                cached_review=pre_review.get(job_id)
+                if cached_review is not None:
+                    for key in ("structural_qa_ms","similarity_screen_ms","semantic_review_ms",
+                                "similarity","headword_backtranslation_used",
+                                "headword_backtranslation_ms","semantic_review_batch_size"):
+                        if key in cached_review:
+                            metrics[key]=cached_review[key]
+                    if cached_review.get("error"):
+                        current_stage=cached_review.get("failed_stage","semantic_review")
+                        raise ValueError(cached_review["error"])
+                    similarity=cached_review["similarity"]
+                else:
+                    current_stage="structural_qa"
+                    stage=time.perf_counter()
+                    errors=structural_errors(payload,translated,source,target,kind)
+                    metrics["structural_qa_ms"]=round((time.perf_counter()-stage)*1000,3)
+                    if errors:
+                        raise ValueError("Structural QA: "+"; ".join(errors[:6]))
+                    current_stage="similarity_screen"
+                    stage=time.perf_counter()
+                    similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+                    metrics["similarity_screen_ms"]=round((time.perf_counter()-stage)*1000,3)
+                    if similarity<MIN_SIMILARITY:
+                        raise ValueError(f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}.")
+                    current_stage="semantic_review"
+                    stage=time.perf_counter()
+                    try:
+                        headword_check=review_with_headword_backtranslation(
+                            payload,translated,source,target,kind,translator,reviewer
+                        )
+                        metrics["headword_backtranslation_used"]=headword_check["used"]
+                        metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
+                    finally:
+                        metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
                 current_stage="publication"
                 stage=time.perf_counter()
                 result=bridge.call({
