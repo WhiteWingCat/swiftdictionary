@@ -63,6 +63,19 @@ export function structuralErrors(source:unknown,translated:unknown,sourceLanguag
 export async function semanticReview(
  job:QaJob,translated:unknown,key:string,base:string,model:string,fetcher:typeof fetch=fetch
 ):Promise<void>{
+ const contentGuidance=job.content_type==="dictionary_entry"
+  ? "For Dictionary entries, the headword is a translatable field and must be rendered naturally in the target language. Preserve part of speech, sense IDs/order and source record identity."
+  : job.content_type==="lesson"
+   ? "For Lessons, preserve learning-language vocabulary, headwords, phrases, pinyin, pronunciation, answer values and learning targets exactly; review translated titles, summaries, prompts, instructional prose, explanations and examples."
+   : job.content_type==="daily_learning_item"
+    ? "For Daily Learning, preserve learning-language vocabulary/headwords, parts of speech, phonetic forms, topic/category identifiers and difficulty; review only supporting titles, explanations, examples and prompts."
+    : job.content_type==="flashcard_item"
+     ? "For Flashcards, preserve learning-language words/phrases, Pinyin, parts of speech, difficulty, available modes and card identity; review only definitions and example sentences."
+     : job.content_type==="quiz_question"
+      ? "For Quiz questions, review only prompt and explanation translations. Preserve question type, difficulty, topic/source identifiers and answer semantics; answer options are not part of the translation payload."
+      : job.content_type==="educationtile_question"
+       ? "For EducationTile questions, review only prompt, hint and explanation translations. Preserve question type, difficulty, topic/source identifiers and answer semantics; never invent or translate answer options."
+       : "Preserve all identifiers, answer semantics and non-translatable learning metadata.";
  const system=[
   "You are an independent senior linguistic QA reviewer for multilingual educational content.",
   "Review the translation pair; do not rewrite or return a translation.",
@@ -72,6 +85,7 @@ export async function semanticReview(
   "Reject omissions, additions, hallucinations, mistranslations, unnatural wording, source-language leakage and text that remains untranslated.",
   "Preserve learning-language vocabulary, headwords, pinyin, pronunciation, answer semantics and all immutable identifiers exactly.",
   "For Malay, verify natural Malaysian Standard Malay rather than Indonesian phrasing. For Simplified Chinese, use Simplified Chinese. For Japanese, use natural modern Japanese appropriate to the learner.",
+  contentGuidance,
   "Return only JSON with exactly this shape: {\"approved\":true,\"issues\":[]}. Set approved false and list concise field-specific issues if any material defect exists."
  ].join("\n");
  const response=await fetcher(base.replace(/\/$/,"")+"/chat/completions",{
