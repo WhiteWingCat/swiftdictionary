@@ -121,4 +121,5 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218120000_u311_game_overlay_publication.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218130000_u311_game_runtime_catalogue_bridge.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218140000_u311_translation_course_scheduler.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql
