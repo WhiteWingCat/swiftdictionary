@@ -35,11 +35,11 @@ function isUuid(value: unknown): value is string {
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
-async function authenticate(request: Request): Promise<void> {
+export async function authenticate(request: Request, keySet: typeof jwks = jwks): Promise<void> {
   const authorization = request.headers.get("authorization") ?? "";
   if (!authorization.startsWith("Bearer ")) throw new Error("Missing GitHub OIDC bearer token.");
   const token = authorization.slice("Bearer ".length).trim();
-  const { payload } = await jwtVerify(token, jwks, { issuer: ISSUER, audience: AUDIENCE });
+  const { payload } = await jwtVerify(token, keySet, { issuer: ISSUER, audience: AUDIENCE });
   if (
     payload.sub !== SUBJECT ||
     payload.repository !== REPOSITORY ||
@@ -52,18 +52,26 @@ async function authenticate(request: Request): Promise<void> {
   }
 }
 
-Deno.serve(async (request) => {
+type BridgeDependencies = {
+  jwks?: typeof jwks;
+  supabase?: ReturnType<typeof createClient>;
+  localWorkerEnabled?: boolean;
+  sourceEnqueueEnabled?: boolean;
+  dailyBudget?: number;
+};
+
+export async function handleRequest(request: Request, dependencies: BridgeDependencies = {}): Promise<Response> {
   if (request.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405);
 
   try {
-    await authenticate(request);
+    await authenticate(request, dependencies.jwks ?? jwks);
   } catch (error) {
     return json({ ok: false, error: error instanceof Error ? error.message : "Unauthorized." }, 401);
   }
 
-  const enabled = Deno.env.get("TRANSLATION_LOCAL_WORKER_ENABLED") === "true";
-  const sourceEnqueueEnabled = Deno.env.get("TRANSLATION_SOURCE_ENQUEUE_ENABLED") === "true";
-  const dailyBudget = Number.parseInt(Deno.env.get("TRANSLATION_MAX_JOBS_PER_DAY") ?? "0", 10);
+  const enabled = dependencies.localWorkerEnabled ?? (Deno.env.get("TRANSLATION_LOCAL_WORKER_ENABLED") === "true");
+  const sourceEnqueueEnabled = dependencies.sourceEnqueueEnabled ?? (Deno.env.get("TRANSLATION_SOURCE_ENQUEUE_ENABLED") === "true");
+  const dailyBudget = dependencies.dailyBudget ?? Number.parseInt(Deno.env.get("TRANSLATION_MAX_JOBS_PER_DAY") ?? "0", 10);
 
   let body: unknown;
   try {
@@ -75,15 +83,17 @@ Deno.serve(async (request) => {
     return json({ ok: false, error: "Invalid translation bridge action." }, 400);
   }
 
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!supabaseUrl || !serviceRoleKey) {
-    return json({ ok: false, error: "Translation bridge service configuration is incomplete." }, 503);
+  let supabase = dependencies.supabase;
+  if (!supabase) {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!supabaseUrl || !serviceRoleKey) {
+      return json({ ok: false, error: "Translation bridge service configuration is incomplete." }, 503);
+    }
+    supabase = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
   }
-
-  const supabase = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
 
   if (body.action === "configure_rollout") {
     if (!sourceEnqueueEnabled) return json({ ok: true, disabled: true });
@@ -215,4 +225,6 @@ Deno.serve(async (request) => {
   }
 
   return json({ ok: false, error: "Unsupported translation bridge action." }, 400);
-});
+}
+
+if (import.meta.main) Deno.serve(handleRequest);
