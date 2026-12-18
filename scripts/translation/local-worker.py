@@ -353,22 +353,21 @@ def main():
                 bad={**good,"headword":wrong_headwords[dst]}
                 review_cases.append((src,dst,"dictionary_entry",source,good,bad))
         definition_negative_pairs={("en","ms"),("zh","en"),("ms","ja"),("ja","zh")}
+        def expect_semantic_rejection(source,target,src,dst,kind,label):
+            try:
+                reviewer.review(source,target,src,dst,kind,debug=True)
+            except ValueError as error:
+                if not str(error).startswith("Semantic reviewer rejected translation:"):
+                    raise RuntimeError("Reviewer failed to produce a valid semantic rejection for "+label+" "+src+"->"+dst) from error
+            else:
+                raise RuntimeError("Independent reviewer accepted an incorrect "+label+" for "+src+"->"+dst)
+
         for src,dst,kind,source,good,bad in review_cases:
             reviewer.review(source,good,src,dst,kind,debug=True)
-            try:
-                reviewer.review(source,bad,src,dst,kind,debug=True)
-            except ValueError:
-                pass
-            else:
-                raise RuntimeError("Independent reviewer accepted an incorrect headword for "+src+"->"+dst)
+            expect_semantic_rejection(source,bad,src,dst,kind,"headword")
             if (src,dst) in definition_negative_pairs:
                 bad_definition={**good,"definition":wrong_definitions[dst]}
-                try:
-                    reviewer.review(source,bad_definition,src,dst,kind,debug=True)
-                except ValueError:
-                    pass
-                else:
-                    raise RuntimeError("Independent reviewer accepted an incorrect definition for "+src+"->"+dst)
+                expect_semantic_rejection(source,bad_definition,src,dst,kind,"definition")
             print(json.dumps({
                 "review_pair":src+"->"+dst,"positive":"approved","wrong_headword":"rejected",
                 "wrong_definition":"rejected" if (src,dst) in definition_negative_pairs else "not_run"
