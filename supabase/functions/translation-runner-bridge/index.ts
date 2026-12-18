@@ -2,6 +2,8 @@ import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 
 const REPOSITORY = "WhiteWingCat/swiftdictionary";
+const REPOSITORY_OWNER_ID = "39023800";
+const REPOSITORY_ID = "1427733644";
 const FEATURE_REF = "refs/heads/u3.11-multilingual-translation-bus";
 const ALLOWED_REFS = new Set([FEATURE_REF, "refs/heads/main"]);
 const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@`;
@@ -42,8 +44,10 @@ export async function authenticate(request: Request, keySet: typeof jwks = jwks)
   const { payload } = await jwtVerify(token, keySet, { issuer: ISSUER, audience: AUDIENCE });
   if (
     payload.repository !== REPOSITORY ||
+    payload.repository_owner_id !== REPOSITORY_OWNER_ID ||
+    payload.repository_id !== REPOSITORY_ID ||
     typeof payload.ref !== "string" || !ALLOWED_REFS.has(payload.ref) ||
-    payload.sub !== `repo:${REPOSITORY}:ref:${payload.ref}` ||
+    payload.sub !== `repo:WhiteWingCat@${REPOSITORY_OWNER_ID}/swiftdictionary@${REPOSITORY_ID}:ref:${payload.ref}` ||
     payload.workflow_ref !== `${WORKFLOW_PATH}${payload.ref}` ||
     payload.actor !== ACTOR ||
     !(["workflow_dispatch", "push"].includes(String(payload.event_name)))
