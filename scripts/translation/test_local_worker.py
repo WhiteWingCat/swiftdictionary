@@ -13,8 +13,58 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("run", values)
         self.assertIn("Move quickly.", values)
         self.assertIn("1", values) if False else None
-        translated = {"headword":"correr","part_of_speech":"verbo","definition":"Moverse rápidamente.","examples":["Yo corro."],"senses":[{"id":"1","part":"verbo","definition":"Moverse rápidamente.","examples":["Yo corro."]}]}
+        translated = {"headword":"correr","part_of_speech":"kata kerja","definition":"Moverse rápidamente.","examples":["Yo corro."],"senses":[{"id":"1","part":"kata kerja","definition":"Moverse rápidamente.","examples":["Yo corro."]}]}
         self.assertEqual(worker.structural_errors(source, translated, "en", "ms", "dictionary_entry"), [])
+
+
+    def test_dictionary_pos_uses_canonical_target_vocabulary(self):
+        class FakeTranslator:
+            def __init__(self):
+                self.received = []
+            def translate(self, texts, source, target):
+                self.received = list(texts)
+                return ["ドア" if text == "door" else "開くパネルです。" for text in texts]
+
+        source = {"headword":"door","part_of_speech":"noun","definition":"A panel that opens."}
+        translator = FakeTranslator()
+        translated, source_fields, target_fields = worker.translate_payload(source,"dictionary_entry","en","ja",translator)
+        self.assertEqual(translated["part_of_speech"],"名詞")
+        self.assertEqual(translator.received,["door","A panel that opens."])
+        self.assertIn("名詞",target_fields)
+        self.assertEqual(worker.structural_errors(source,translated,"en","ja","dictionary_entry"),[])
+
+    def test_dictionary_pos_descriptors_are_translated_but_pos_is_fixed(self):
+        class FakeTranslator:
+            def __init__(self):
+                self.received = []
+            def translate(self, texts, source, target):
+                self.received = list(texts)
+                return ["走る" if text == "run" else "速く動く。" if text == "Move fast." else "素早く動く" for text in texts]
+
+        source = {"headword":"run","part_of_speech":"verb — move quickly","definition":"Move fast."}
+        translator = FakeTranslator()
+        translated, _, _ = worker.translate_payload(source,"dictionary_entry","en","ja",translator)
+        self.assertEqual(translated["part_of_speech"],"動詞 — 素早く動く")
+        self.assertNotIn("verb — move quickly",translator.received)
+
+    def test_dictionary_pos_expressions_and_localized_source_labels(self):
+        self.assertEqual(worker.map_pos_base("determiner / pronoun / adverb","en","ja"),"限定詞 / 代名詞 / 副詞")
+        self.assertEqual(worker.map_pos_base("noun / verb","en","zh"),"名词 / 动词")
+        self.assertEqual(worker.map_pos_base("kata nama","ms","ja"),"名詞")
+        self.assertEqual(worker.map_pos_base("noun plural","en","ms"),"kata nama jamak")
+
+    def test_structural_qa_rejects_transliterated_part_of_speech(self):
+        source = {"headword":"door","part_of_speech":"noun","definition":"A panel that opens."}
+        translated = {"headword":"ドア","part_of_speech":"ノウ","definition":"開くパネルです。"}
+        errors = worker.structural_errors(source,translated,"en","ja","dictionary_entry")
+        self.assertTrue(any("non-canonical target part-of-speech" in error for error in errors))
+
+    def test_unknown_dictionary_pos_fails_closed(self):
+        source = {"headword":"x","part_of_speech":"unknown grammar class","definition":"A test."}
+        class FakeTranslator:
+            def translate(self,texts,source,target): return list(texts)
+        with self.assertRaisesRegex(ValueError,"Unsupported dictionary part-of-speech"):
+            worker.translate_payload(source,"dictionary_entry","en","ja",FakeTranslator())
 
     def test_daily_learning_excludes_options_and_headwords(self):
         source = {"id":"topic-1","category":"topics","word":"hello","text":{"title":"Greetings","questions":[{"q":"Choose a greeting","explanation":"This is polite.","options":["Hello","Bye"],"answer":0}]}}
