@@ -38,7 +38,6 @@ on:
       - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
 permissions:
   contents: read
-  id-token: write
 jobs:
   validate:
     runs-on: ubuntu-latest
