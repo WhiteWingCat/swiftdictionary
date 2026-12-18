@@ -461,3 +461,17 @@ The workstream moved to Malaysian Standard Malay after the Chinese course reache
 - Exact-head `U3.10 language foundation regression` run **50046844124** and `U3.10 Japanese missing Dictionary source export` run **50046844223** were both still queued at the time of this checkpoint. Do not mark the 75.04% runtime audit or tests as verified until these complete.
 - The temporary words-only exporter and workflow step have been removed; normal source export and audit steps remain. The coverage audit JSON newline output was restored.
 - No merge, deployment, Supabase migration, or Production/Staging data change occurred.
+
+## Malay Japanese Dictionary tranches 51–54 — complete remaining authored entries (2026-12-18)
+
+- Corrected the earlier coverage checkpoint after inspecting the current feature branch: tranche 50 had already added 50 entries, but js/core/content-loader.js, scripts/japanese/audit-runtime-dictionary-coverage.cjs and scripts/japanese/list-missing-dictionary-entries.cjs stopped at tranche 49. Registered tranche 50 in all three runtime/audit paths and updated the coverage regression. This moved the source-linked count from 3,639 to 3,689 entries (3,711/3,870 senses), with 159 remaining.
+- The source-export workflow was expanded to export all remaining source records as a downloadable artifact. The first export attempt on older head 53802317c6bd470861162c7daea5486c764b66af exposed a JavaScript syntax error in tranche 25; the current tranche 25 asset was subsequently syntax-checked. Export run 50209797138 succeeded and provided the full missing-source JSON artifact. The artifact reflected the pre-tranche-50 audit (3,639 translated / 209 missing); the 50 tranche-50 headwords were excluded from the final worklist, leaving 159 source records.
+- Added Japanese translation content for all 159 remaining source entries in:
+  - data/languages/japanese-malay-dictionary-tranche-51.js — 50 entries;
+  - data/languages/japanese-malay-dictionary-tranche-52.js — 50 entries;
+  - data/languages/japanese-malay-dictionary-tranche-53.js — 50 entries;
+  - data/languages/japanese-malay-dictionary-tranche-54.js — 9 entries.
+- Each new record retains the Malay headword, source sense count and example count; definitions and examples are Japanese drafts, with the source headword retained in the Japanese example. All four files passed JavaScript syntax parsing. Added a focused regression that compares the 159 newly added records against the runtime Malay source and asserts complete 3,848/3,848 entry and 3,870/3,870 sense coverage.
+- Registered tranches 51–54 in the content loader, runtime coverage audit and missing-entry reporter. Updated the U3.10 language-foundation workflow to syntax-check the new assets and run the aggregate tranche regression. Updated README, in-app release notes and PWA release-copy assertions to describe complete Japanese Dictionary coverage for English, Chinese and Malay.
+- Exact-head GitHub Actions verification for the final aggregate regression and PWA contract is pending on feature head 8687881e6d09a19cf33cc2d06b4c74fae8c43e88. The 100% figure is the intended assertion in the new test, not yet an independently confirmed passing runtime audit. Resolve any test or source-parity failures before marking complete.
+- PR #58 remains draft. No merge to main, Production deployment, Supabase migration, or Production/Staging data change occurred.
