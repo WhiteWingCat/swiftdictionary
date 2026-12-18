@@ -199,7 +199,7 @@ assert.ok(!migration.includes("'options',new.options") && integrationTest.includ
 assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "database integration tests must cover budget and publication");
 assert.ok(integrationTest.includes("ci-static-removed") && integrationTest.includes("ci-quiz-hard-delete") && integrationTest.includes("ci-tile-hard-delete") && integrationTest.includes("legacy-ci") && integrationTest.includes("u3.11-local-test"), "Database integration must cover static withdrawal and physical database source deletion");
 assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "disposable database fixture dependencies");
-assert.ok(docs.includes("silent developer update") && docs.includes("No remote migration"), "update must remain silent and remote changes gated");
+assert.ok(docs.includes("silent developer update") && docs.includes("Staging now has all six U3.11 migrations") && docs.includes("Production was not changed"), "update must remain silent, Staging-only and isolated from Production");
 assert.ok(docs.includes("Daily Learning source export now covers"), "Daily Learning progress must remain documented");
 assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load catalogue client");
 console.log("U3.11 translation infrastructure, Dictionary, Lessons, Daily Learning, Flashcards, Quiz, EducationTile and semantic QA checks passed.");
