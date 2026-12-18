@@ -59,6 +59,13 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(len(second),2)
         self.assertEqual([item["index"] for item in first],list(range(worker.BATCH)))
 
+    def test_hymt3_batch_parser_restores_index_order_and_rejects_duplicates(self):
+        raw='[{"index":1,"translation":"second"},{"index":0,"translation":"first"}]'
+        self.assertEqual(worker.Translator._parse_batch_response(raw,2),["first","second"])
+        duplicate='[{"index":0,"translation":"first"},{"index":0,"translation":"again"}]'
+        with self.assertRaisesRegex(ValueError,"invalid or duplicate"):
+            worker.Translator._parse_batch_response(duplicate,2)
+
     def test_hymt3_malformed_batch_falls_back_to_individual_fields(self):
         class FakeModel:
             def __init__(self): self.calls=[]
