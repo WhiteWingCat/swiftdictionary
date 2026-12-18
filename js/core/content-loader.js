@@ -434,6 +434,16 @@
           console.warn("[SwiftDictionary] Published Lesson translations could not be refreshed; existing lesson overlays remain available.", translationError);
         }
       }
+      if (feature === "dailyLearning" && code !== translationCode) {
+        try {
+          const dailySources = code === "en"
+            ? window.SWIFT_DAILY_LEARNING_CONTENT?.en
+            : packageRecord.dailyLearning || window.SWIFT_DAILY_LEARNING_CONTENT?.[code];
+          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDailyLearning?.(dailySources, code, translationCode);
+        } catch (translationError) {
+          console.warn("[SwiftDictionary] Published Daily Learning translations could not be refreshed; existing content remains available.", translationError);
+        }
+      }
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
         detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
       }));
