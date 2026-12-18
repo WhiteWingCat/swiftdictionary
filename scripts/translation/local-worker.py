@@ -60,7 +60,8 @@ POS_MAP = {
         "particle":"partikel","auxiliary verb":"kata kerja bantu","phrase":"frasa",
         "verb phrase":"frasa kerja","noun phrase":"frasa nama",
         "adjective phrase":"frasa adjektif","prepositional phrase":"frasa sendi nama",
-        "entry":"entri",
+        "chinese vocabulary":"kosa kata bahasa Cina","chinese character":"aksara Cina",
+        "pronunciation":"sebutan","entry":"entri",
     },
 }
 POS_ALIASES = {
