@@ -138,13 +138,14 @@
       const source=snapshot.learning_language_code||"en";
       const target=translationLanguage||quizEffectiveTranslationCode(snapshot);
       if(!target||target===source)return;
-      if(quizU311TranslationRequests.has(snapshot))return quizU311TranslationRequests.get(snapshot);
+      const requests=quizU311TranslationRequests.get(snapshot)||new Map();
+      if(requests.has(target))return requests.get(target);
       const pending=window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyQuizQuestions(snapshot.questions,source,target).then(result=>{
         if(result?.available>0){const targets=quizU311PublishedTargets.get(snapshot)||new Set();targets.add(target);quizU311PublishedTargets.set(snapshot,targets);}
         if(result?.available>0&&quizPageState.session===snapshot&&!quizEl("quizSession").hidden)quizRenderSession();
         else if(result?.available>0&&quizPageState.result===snapshot&&!quizEl("quizResults").hidden)quizRenderResult(snapshot);
       }).catch(error=>console.warn("[SwiftDictionary] Published Quiz translations could not be refreshed; existing question snapshots remain available.",error));
-      quizU311TranslationRequests.set(snapshot,pending);
+      requests.set(target,pending);quizU311TranslationRequests.set(snapshot,requests);
       return pending;
     }
     function quizUpdateTranslationNotice(snapshot){
