@@ -24,6 +24,7 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertNotIn("facebook/m2m100_418M",worker_source)
   self.assertIn("translate_headword",worker_source)
   self.assertIn("review_with_headword_backtranslation",worker_source)
+  self.assertIn("translate_headwords_batch",worker_source)
   self.assertIn("FLUENCY_GUIDANCE",worker_source)
  def test_full_cpu_benchmark_is_manual_opt_in(self):
   workflow=(ROOT/".github/workflows/u3-11-local-translation-model.yml").read_text(encoding="utf-8")
@@ -34,7 +35,7 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn("max-parallel: 2",workflow)
   self.assertIn("if: always()",workflow)
   self.assertIn("if-no-files-found: ignore",workflow)
- def test_benchmark_reports_throughput_and_includes_dual_review(self):
+ def test_benchmark_reports_throughput_and_grouped_semantic_fluency_review(self):
   benchmark_source=SCRIPT.read_text(encoding="utf-8")
   worker_source=(ROOT/"scripts/translation/local-worker.py").read_text(encoding="utf-8")
   self.assertIn('"records_per_second"',benchmark_source)
@@ -46,6 +47,8 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn('"comparison_complete"',benchmark_source)
   self.assertIn('"complete":False',benchmark_source)
   self.assertIn('"semantic_fluency_review_ms"',benchmark_source)
+  self.assertIn("reviewer.review_batch",benchmark_source)
+  self.assertIn('"review_inference_calls"',benchmark_source)
   self.assertIn('"expected_comparisons":2 if args.target_language!="all" else 6',benchmark_source)
   self.assertIn("TARGET-LANGUAGE FLUENCY IS A REQUIRED PART",worker_source)
  def test_target_and_batch_matrix_is_explicit(self):
