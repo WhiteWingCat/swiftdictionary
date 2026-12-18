@@ -29,3 +29,13 @@ The one-versus-ten benchmark is a temporary development experiment only. It exis
 - No Production change, merge, release, UI change, What's New entry or public announcement.
 - Staging worker remains disabled, source enqueue remains disabled and daily budget remains zero; no queue processing/publication was performed in this continuation.
 - The benchmark is still temporary and must not become part of the shipped Translation Bus. The measured throughput and linguistic pass rate remain unverified until the new exact-head benchmark artifact is recovered and inspected.
+
+
+## Follow-on verification — exact-head batch contracts and benchmark launch
+
+- Application branch advanced to `8d34583b08418d0b689f6b6613db0604da590bf9`. The final benchmark report now records the cross-record batching method and indexed result mapping.
+- Exact-head contract job in [50297391172](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50297391172) passed: Python compilation, translation safety contracts, queue orchestration contracts (including shared queue batches) and benchmark harness contracts.
+- Exact-head infrastructure validation [50297391077](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50297391077) completed successfully.
+- The same exact-head model-validation run has started the full local CPU model smoke and the temporary 1-vs-10 matrix. At the time of this follow-on note, model smoke and Chinese/Malay benchmark jobs were active; Japanese was queued. No benchmark artifact or quality/throughput result has yet been inspected.
+- The feature-branch course-scan dry run reports **2,816 English static source records** across Dictionary, Lessons, Daily Learning and built-in Flashcards. Quiz and EducationTile sources are inventoried separately from their database-backed records; their counts are not included in 2,816.
+- No source scan was executed against Staging, and no records were enqueued, claimed or published. Worker/source-enqueue controls remain disabled and the daily budget remains zero. Production remains untouched.
