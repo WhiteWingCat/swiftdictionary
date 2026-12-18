@@ -253,6 +253,7 @@ class Translator:
         )
 
     def _generate(self,prompt,max_tokens=1024):
+        self.generation_calls=getattr(self,"generation_calls",0)+1
         response=self.model.create_chat_completion(
             messages=[{"role":"user","content":prompt}],
             temperature=0.0,top_p=0.6,top_k=20,
