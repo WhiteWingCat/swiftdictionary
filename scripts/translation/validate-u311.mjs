@@ -41,7 +41,7 @@ for (const [name, value] of [
 for (const value of [
  "TRANSLATION_WORKER_ENABLED", "TRANSLATION_PROVIDER_API_KEY",
  "TRANSLATION_PROVIDER_BASE_URL", "TRANSLATION_PROVIDER_MODEL",
- "AbortSignal.timeout", "structuralErrors", "correct_option_id", "TRANSLATION_MAX_JOBS_PER_DAY", "Service API key required", "Script=Hiragana", "max_tokens:4096",
+ "AbortSignal.timeout", "structuralErrors", "correct_option_id", "TRANSLATION_MAX_JOBS_PER_DAY", "Service API key required", "Script=Hiragana", "max_tokens:4096", "preserve placeholders and markup tokens", "preserve numeric values", "appears untranslated",
  "Promise.all", "u311_claim_translation_jobs", "u311_publish_translation_job",
  "u311_fail_translation_job"
 ]) assert.ok(worker.includes(value), "worker missing " + value);
