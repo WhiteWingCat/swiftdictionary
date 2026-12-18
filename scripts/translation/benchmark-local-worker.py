@@ -97,7 +97,7 @@ def main():
  report={
   "benchmark":"SwiftDictionary U3.11 local translation pipeline",
   "execution":"CPU-only GitHub Actions runner or local CPU; no hosted inference API; no Supabase connection",
-  "models":{"translator":worker.TRANSLATOR+"@"+worker.TRANSLATOR_REV,
+  "models":{"translator":worker.TRANSLATOR+"@"+worker.TRANSLATOR_REV+":"+worker.TRANSLATOR_FILE+":sha256="+worker.TRANSLATOR_SHA256,
             "similarity":worker.EMBEDDER+"@"+worker.EMBEDDER_REV,
             "semantic_reviewer":worker.REVIEWER+"@"+worker.REVIEWER_REV},
   "methodology":"Warm models once, then run English dictionary samples for target zh/ms/ja at sizes 1 and 10. Timings separate translation, deterministic QA, similarity screening, semantic review, and explicitly simulated in-memory queue/publication overhead.",
