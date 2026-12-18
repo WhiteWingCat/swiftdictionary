@@ -51,7 +51,7 @@ class TranslationWorkerContracts(unittest.TestCase):
 
     def test_semantic_verdict_requires_explicit_approval(self):
         self.assertTrue(worker.parse_semantic_verdict('{"approved":true,"issues":[]}'))
-        self.assertTrue(worker.parse_semantic_verdict('\\`\\`\\`json\\n{"approved":true,"issues":[]}\\n\\`\\`\\`'))
+        self.assertTrue(worker.parse_semantic_verdict('```json\n{"approved":true,"issues":[]}\n```'))
 
     def test_semantic_verdict_rejects_only_with_concrete_issues(self):
         with self.assertRaisesRegex(ValueError, "Semantic reviewer rejected translation"):
