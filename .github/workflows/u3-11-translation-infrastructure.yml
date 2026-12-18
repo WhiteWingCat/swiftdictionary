@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/u3-11-translation-infrastructure.yml'
+      - '.github/workflows/u3-11-translation-worker.yml'
       - 'supabase/migrations/*u311*'
       - 'supabase/tests/u311_*.sql'
       - 'js/core/translation-catalogue-client.js'
@@ -67,6 +68,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - uses: denoland/setup-deno@v2
       - run: node --check scripts/translation/enqueue-content.mjs
+      - run: node --check scripts/translation/enqueue-via-oidc.mjs
+      - run: node scripts/translation/test-enqueue-via-oidc.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
       - run: node --check scripts/translation/export-lesson-sources.mjs
       - run: node --check scripts/translation/export-daily-learning-sources.mjs
