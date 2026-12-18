@@ -7,6 +7,8 @@ const worker = fs.readFileSync("supabase/functions/translation-worker/index.ts",
 const adapter = fs.readFileSync("scripts/translation/enqueue-content.mjs","utf8");
 const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
 const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-exporter.mjs","utf8");
+const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
+const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
 const docs = fs.readFileSync("docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md","utf8");
 const test = fs.readFileSync("supabase/tests/u311_translation_bus.sql","utf8");
 
@@ -49,6 +51,9 @@ assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds"), "Dict
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporterTest.includes("en.dictionary.ability.noun") && exporterTest.includes("ms.dict.ada"), "exporter tests must cover legacy and stable IDs");
+assert.ok(client.includes("u311_get_published_translations") && client.includes("MAX_IDS=200"), "runtime client must use bounded public reader");
+assert.ok(client.includes("automated_qa_status!==\"passed\"") && client.includes("TTL_MS"), "runtime client must require passed QA and cache responses");
+assert.ok(clientTest.includes("201") && clientTest.includes("scope validation"), "catalogue client tests must cover paging and response scope");
 assert.ok(test.includes("plan(21)"), "database contract tests must cover all assertions");
 assert.ok(test.includes("anonymous users can read published public translations"), "public reader access must be tested");
 assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
