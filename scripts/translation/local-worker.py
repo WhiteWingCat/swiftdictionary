@@ -654,6 +654,32 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
         )
         return {"used":True,"backtranslation_ms":round(elapsed,3),"backtranslation":backtranslation}
 
+def validate_generated_dictionary_translation(source,source_language,target_language,translator,gate,reviewer,debug=False):
+    """Run generated Dictionary text through every pre-publication quality gate."""
+    translated,source_fields,target_fields=translate_payload(
+        source,"dictionary_entry",source_language,target_language,translator
+    )
+    errors=structural_errors(
+        source,translated,source_language,target_language,"dictionary_entry"
+    )
+    if errors:
+        raise ValueError("Generated translation failed structural QA: "+"; ".join(errors[:6]))
+    similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+    if similarity<MIN_SIMILARITY:
+        raise ValueError(
+            f"Generated translation failed LaBSE similarity screening: {similarity:.3f} < {MIN_SIMILARITY:.2f}."
+        )
+    review=review_with_headword_backtranslation(
+        source,translated,source_language,target_language,"dictionary_entry",
+        translator,reviewer,debug=debug
+    )
+    return {
+        "translated_payload":translated,
+        "similarity":round(similarity,4),
+        "headword_backtranslation_used":review.get("used",False),
+    }
+
+
 class GitHubOidcBridge:
     """Short-lived GitHub OIDC authentication; no Supabase key is stored in Actions."""
     def __init__(self,url):
@@ -853,11 +879,6 @@ def main():
         parser.error("Choose --smoke-test or --run-queue.")
     if args.smoke_test:
         translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
-        samples=[("en","zh","The weather is nice today."),("zh","en","今天天气很好。"),("en","ms","The weather is nice today."),("ms","en","Cuaca hari ini baik."),("en","ja","The weather is nice today."),("ja","en","今日は天気がいいです。"),("zh","ms","今天天气很好。"),("ms","zh","Cuaca hari ini baik."),("zh","ja","今天天气很好。"),("ja","zh","今日は天気がいいです。"),("ms","ja","Cuaca hari ini baik."),("ja","ms","今日は天気がいいです。")]
-        for src,dst,text in samples:
-            out=translator.translate([text],src,dst)[0]; score=gate.score(text,out)
-            print(json.dumps({"pair":src+"->"+dst,"output":out,"similarity":round(score,4)},ensure_ascii=False))
-            if not out.strip() or score<MIN_SIMILARITY: raise RuntimeError("Smoke test failed for "+src+"->"+dst+" at production similarity threshold")
         door_entries={
             "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
             "zh":{"headword":"门","part_of_speech":"名词","definition":"门是房间或建筑物出入口处可以打开和关闭的部分。"},
@@ -890,7 +911,17 @@ def main():
                 raise RuntimeError("Independent reviewer accepted an incorrect "+label+" for "+src+"->"+dst)
 
         for src,dst,kind,source,good,bad in review_cases:
-            reviewer.review(source,good,src,dst,kind,debug=True)
+            generated=validate_generated_dictionary_translation(
+                source,src,dst,translator,gate,reviewer,debug=True
+            )
+            print(json.dumps({
+                "generated_translation_pair":src+"->"+dst,
+                "generated_headword":generated["translated_payload"].get("headword"),
+                "generated_definition":generated["translated_payload"].get("definition"),
+                "similarity":generated["similarity"],
+                "semantic_and_fluency":"approved",
+                "headword_backtranslation_used":generated["headword_backtranslation_used"]
+            },ensure_ascii=False))
             expect_semantic_rejection(source,bad,src,dst,kind,"headword")
             if (src,dst) in definition_negative_pairs:
                 bad_definition={**good,"definition":wrong_definitions[dst]}
