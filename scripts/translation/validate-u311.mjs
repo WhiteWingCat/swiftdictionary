@@ -29,6 +29,7 @@ const gameBridgeMigration = fs.readFileSync("supabase/migrations/20261218130000_
 const workflow = fs.readFileSync(".github/workflows/u3-11-translation-infrastructure.yml","utf8");
 const runnerWorkflow = fs.readFileSync(".github/workflows/u3-11-translation-worker.yml","utf8");
 const runnerBridge = fs.readFileSync("supabase/functions/translation-runner-bridge/index.ts","utf8");
+const localWorker = fs.readFileSync("scripts/translation/local-worker.py","utf8");
 const liveOidcTest = fs.readFileSync("scripts/translation/test-github-oidc-live.ts","utf8");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
@@ -105,6 +106,10 @@ assert.ok(runnerWorkflow.includes("vars.TRANSLATION_SOURCE_ENQUEUE_ENABLED == 't
 assert.ok(runnerWorkflow.includes("detect-changed-dictionary-sources.mjs") && runnerWorkflow.includes("detect-changed-lesson-sources.mjs") && runnerWorkflow.includes("detect-changed-daily-learning-sources.mjs") && runnerWorkflow.includes("detect-changed-flashcard-sources.mjs"), "Push detector must cover every supported static source category");
 assert.ok(runnerBridge.includes("TRANSLATION_SOURCE_ENQUEUE_ENABLED") && runnerBridge.includes('body.action === "configure_rollout"') && runnerBridge.includes('body.action === "complete_course_scan"') && runnerBridge.includes('body.action === "enqueue_course_database_sources"'), "OIDC bridge must separately gate source enqueue and course onboarding controls");
 assert.ok(runnerBridge.includes("REPOSITORY_OWNER_ID") && runnerBridge.includes("REPOSITORY_ID") && runnerBridge.includes("repository_owner_id") && runnerBridge.includes("repository_id"), "OIDC bridge must bind the immutable GitHub repository and owner IDs");
+const localQaVersion = localWorker.match(/^QA_VERSION = "([^"]+)"/m)?.[1];
+const bridgeQaVersion = runnerBridge.match(/^const QA_VERSION = "([^"]+)"/m)?.[1];
+assert.ok(localQaVersion && localQaVersion === bridgeQaVersion, "Local worker and OIDC bridge QA profile versions must match");
+assert.ok(localWorker.includes('REVIEWER = "Qwen/Qwen3-8B-GGUF"') && localWorker.includes("parse_semantic_verdict") && localWorker.includes("approved is False and issues"), "Local worker must use the pinned Qwen3 reviewer and strict verdict parser");
 assert.ok(runnerBridge.includes('"push"') && runnerBridge.includes('"workflow_dispatch"'), "OIDC bridge must authenticate only supported source-push and manual-worker events");
 
 assert.ok(courseScanner.includes("export-dictionary-sources.mjs") && courseScanner.includes("export-lesson-sources.mjs") && courseScanner.includes("export-daily-learning-sources.mjs") && courseScanner.includes("export-flashcard-sources.mjs"), "Course scans must inventory every supported content category");
