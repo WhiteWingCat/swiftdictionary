@@ -21,6 +21,25 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +47,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - uses: denoland/setup-deno@v2
       - run: node --check scripts/translation/enqueue-content.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
@@ -40,3 +60,6 @@ jobs:
       - run: node scripts/translation/test-catalogue-client.mjs
       - run: deno check supabase/functions/translation-worker/index.ts
       - run: node scripts/translation/validate-u311.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_bootstrap.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql
