@@ -15,7 +15,7 @@ assert.equal(openBodies, closeBodies, "SQL function bodies must be dollar-quote 
 for (const [name, value] of [
  ["language config disabled by default", "enabled boolean not null default false"],
  ["source/target distinction", "check (source_language<>target_language)"],
- ["idempotency key", "unique(content_type,source_id,source_revision,source_hash,target_language,schema_version,prompt_version)"],
+ ["idempotency key", "unique(content_type,source_id,source_revision,source_language,source_hash,target_language,schema_version,prompt_version)"],
  ["private queue RLS", "alter table private.translation_jobs enable row level security"],
  ["private catalogue RLS", "alter table private.translation_catalogue enable row level security"],
  ["Quiz source trigger", "u311_enqueue_quiz_translation_source"],
