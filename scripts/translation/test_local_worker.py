@@ -313,6 +313,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("definition_negative_pairs", source)
         self.assertIn("unnatural_definitions", source)
         self.assertIn("wrong_headword", source)
+        self.assertIn('"wrong_definition":"rejected" if (src,dst) in definition_negative_pairs else "not_run"', source)
 
     def test_payload_limit_and_language_pair_contract(self):
         self.assertEqual(worker.LANGS, {"en","zh","ms","ja"})
