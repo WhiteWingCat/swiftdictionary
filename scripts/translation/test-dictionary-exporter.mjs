@@ -6,8 +6,8 @@ import path from "node:path";
 import {spawnSync} from "node:child_process";
 
 const cases=[
- {language:"en",id:"en.dictionary.ability.noun",word:"ability"},
- {language:"zh",id:"zh.dictionary.一.汉语词汇",word:"一"},
+ {language:"en",id:"legacy.en.dictionary.ability.noun",word:"ability"},
+ {language:"zh",id:"legacy.zh.dictionary.4e00.entry",word:"一"},
  {language:"ms",id:"ms.dict.ada",word:"ada"}
 ];
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-export-"));
