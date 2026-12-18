@@ -25,6 +25,7 @@ function structuralErrors(source:unknown, translated:unknown, sourceLanguage:str
    const sourceHasHan=/\p{Script=Han}/u.test(a);
    if(substantialSource&&(targetLanguage==="ja"||targetLanguage==="zh")&&sourceHasLatin&&!(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(b))) errors.push(path+" appears untranslated for the requested CJK target");
    if(substantialSource&&(targetLanguage==="en"||targetLanguage==="ms")&&sourceHasHan&&!/[A-Za-z]/.test(b)) errors.push(path+" appears untranslated for the requested Latin-script target");
+   if(substantialSource&&targetLanguage==="ja"&&sourceLanguage==="zh"&&sourceHasHan&&!/[\\p{Script=Hiragana}\\p{Script=Katakana}]/u.test(b)) errors.push(path+" appears untranslated from Chinese into Japanese");
    return;
   }
   if(Array.isArray(a)){if(!Array.isArray(b)||a.length!==b.length){errors.push(path+" must preserve array length");return;}a.forEach((v,i)=>walk(v,b[i],path+"["+i+"]"));return;}
@@ -32,19 +33,19 @@ function structuralErrors(source:unknown, translated:unknown, sourceLanguage:str
    const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();
    if(ak.join("|")!==bk.join("|")) errors.push(path+" must preserve exact keys");
    ak.forEach(k=>{
-    const immutable = k==="id" || k==="code" || k==="question_type" || k==="difficulty"
+    const immutable=immutableKey(k);
       || k==="correct_option_id" || k==="expected_boolean" || k==="accepted_answers"
       || k.endsWith("_id") || k.endsWith("_code") || k.endsWith("_revision");
     if(immutable && JSON.stringify(a[k])!==JSON.stringify(b[k])) errors.push(path+"."+k+" is immutable metadata");
     else walk(a[k],b[k],path+"."+k);
    });return;}
+  if(typeof a==="number"||typeof a==="boolean"||a===null){if(a!==b)errors.push(path+" must preserve its non-text value");return;}
   if(a!==null && typeof a!=="undefined" && typeof b!==typeof a) errors.push(path+" must preserve value type");
  };
  walk(source,translated,"payload");
  const naturalStrings:string[]=[];
  const collect=(value:unknown,key="")=>{
   if(typeof value==="string"){
-   const immutable=immutableKey(key);
    if(!immutableKey(key)) naturalStrings.push(value);
   } else if(Array.isArray(value)) value.forEach(item=>collect(item,key));
   else if(isObject(value)) Object.entries(value).forEach(([k,v])=>collect(v,k));
@@ -63,7 +64,8 @@ async function translate(job:Job,key:string,base:string,model:string) {
   "Translate natural-language string values from "+job.source_language+" to "+job.target_language+".",
   "Return only valid JSON. Preserve every key, identifier, code, array length/order, number, boolean and null exactly.",
   "Translate natural-language values only. Never change answer semantics, correct option IDs, codes, question types or difficulty metadata.",
-  "Preserve sense distinctions, register, examples and punctuation. Never invent, omit or summarize content."
+  "Preserve sense distinctions, register, examples and punctuation. Never invent, omit or summarize content.",
+  job.content_type==="lesson" ? "For lesson content, preserve target-language vocabulary, headwords, phrases, pinyin, pronunciation, answers and learning targets exactly; translate only supporting instructions, explanations and examples." : ""
  ].join("\n");
  const response=await fetch(base.replace(/\/$/,"")+"/chat/completions",{
   method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
