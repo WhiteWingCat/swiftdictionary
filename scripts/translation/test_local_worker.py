@@ -120,6 +120,9 @@ class TranslationWorkerContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"empty translation"):
             translator.translate(["A door opens."],"en","ja")
 
+    def test_hymt3_uses_model_familiar_malay_language_name(self):
+        self.assertEqual(worker.MODEL_LANGUAGE_NAMES["ms"],"Malay (Malaysian Standard Malay)")
+
     def test_hymt3_model_is_pinned_and_checksum_verified(self):
         self.assertEqual(worker.TRANSLATOR,"tencent/Hy-MT3-1.8B-GGUF")
         self.assertEqual(worker.TRANSLATOR_REV,"0296962")
