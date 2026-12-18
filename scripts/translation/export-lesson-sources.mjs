@@ -19,7 +19,7 @@ const start=loader.indexOf("lessons: Object.freeze({"),end=loader.indexOf("daily
 if(start<0||end<0)throw new Error("Could not locate runtime Lessons asset allow-list.");
 const block=loader.slice(start,end),match=block.match(new RegExp(language+": Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\)"));
 if(!match)throw new Error("No Lessons assets are registered for "+language+".");
-const assets=[...match[1].matchAll(/"([^"]+\\.js)(?:\\?[^"]*)?"/g)].map(m=>m[1]);
+const assets=[...match[1].matchAll(/"([^"]+\.js)(?:\?[^"]*)?"/g)].map(m=>m[1]);
 const window={};
 const sandbox={window,console:Object.freeze({log(){},warn(){},error(){},info(){},debug(){}})};
 vm.createContext(sandbox,{codeGeneration:{strings:false,wasm:false}});
