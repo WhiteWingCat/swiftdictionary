@@ -253,7 +253,7 @@ class GitHubOidcBridge:
             raise RuntimeError("Translation bridge rejected the request: "+str(data)[:400])
         return data
 
-def run_queue(limit,translator,gate,reviewer,bridge):
+def run_queue(limit,bridge):
     worker_id=str(uuid.uuid4())
     claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":limit})
     jobs=claim.get("jobs") or []
@@ -261,6 +261,16 @@ def run_queue(limit,translator,gate,reviewer,bridge):
     if claim.get("disabled") or not jobs:
         print(json.dumps({"summary":totals,"disabled":bool(claim.get("disabled"))}))
         return totals
+    try:
+        translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
+    except Exception as error:
+        for job in jobs:
+            try:
+                bridge.call({"action":"fail","worker_id":worker_id,"job_id":job.get("id"),
+                    "error":"Local model initialization failed: "+str(error)[:400],"retry_seconds":300})
+            except Exception as bridge_error:
+                print(f"Could not release job {job.get('id')} after model initialization failure: {bridge_error}",file=sys.stderr)
+        raise
     for job in jobs:
         job_id=job.get("id")
         attempts=max(1,int(job.get("attempts") or 1))
@@ -314,8 +324,8 @@ def main():
     if not 1<=args.limit<=4: parser.error("--limit must be 1..4")
     if not args.smoke_test and not args.run_queue:
         parser.error("Choose --smoke-test or --run-queue.")
-    translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
     if args.smoke_test:
+        translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
         samples=[("en","zh","The weather is nice today."),("zh","en","今天天气很好。"),("en","ms","The weather is nice today."),("ms","en","Cuaca hari ini baik."),("en","ja","The weather is nice today."),("ja","en","今日は天気がいいです。"),("zh","ms","今天天气很好。"),("ms","zh","Cuaca hari ini baik."),("zh","ja","今天天气很好。"),("ja","zh","今日は天気がいいです。"),("ms","ja","Cuaca hari ini baik."),("ja","ms","今日は天気がいいです。")]
         for src,dst,text in samples:
             out=translator.translate([text],src,dst)[0]; score=gate.score(text,out)
@@ -352,6 +362,6 @@ def main():
     bridge_url=os.environ.get("TRANSLATION_BRIDGE_URL","").strip()
     if not bridge_url:
         raise RuntimeError("TRANSLATION_BRIDGE_URL is not configured.")
-    run_queue(args.limit,translator,gate,reviewer,GitHubOidcBridge(bridge_url))
+    run_queue(args.limit,GitHubOidcBridge(bridge_url))
 
 if __name__=="__main__": main()
