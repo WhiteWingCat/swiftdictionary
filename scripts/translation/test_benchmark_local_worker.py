@@ -38,6 +38,8 @@ class BenchmarkContractTests(unittest.TestCase):
   benchmark_source=SCRIPT.read_text(encoding="utf-8")
   worker_source=(ROOT/"scripts/translation/local-worker.py").read_text(encoding="utf-8")
   self.assertIn('"records_per_second"',benchmark_source)
+  self.assertIn("translate_payload_batch",benchmark_source)
+  self.assertIn('"model_generation_calls"',benchmark_source)
   self.assertIn('"--target-language"',benchmark_source)
   self.assertIn('"comparison_complete"',benchmark_source)
   self.assertIn('"complete":False',benchmark_source)
