@@ -339,6 +339,15 @@
     }))
   ];
 
+  window.SWIFT_DAILY_LEARNING_CONTENT = window.SWIFT_DAILY_LEARNING_CONTENT || {};
+  window.SWIFT_DAILY_LEARNING_CONTENT.en = {
+    topics: dailyTopics,
+    applications: dailyApplications,
+    applicationExamples: dailyApplicationExamples,
+    discovery: dailyDiscoveryVocabulary,
+    revision: dailyRevisionMaterials
+  };
+
   function applyEnglishDailyLearningMalayTranslations() {
     const translations=window.SWIFT_ENGLISH_DAILY_LEARNING_MS_TRANSLATIONS||{};
     for(const item of dailyTopics) {
