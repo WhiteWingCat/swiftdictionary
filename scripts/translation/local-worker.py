@@ -767,8 +767,8 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
         return {"used":True,"backtranslation_ms":round(elapsed,3),"backtranslation":backtranslation}
 
 # Hy-MT3 smoke and queue publication share this fail-closed generated-payload QA path.
-def validate_generated_dictionary_translation(source,source_language,target_language,translator,gate,reviewer,debug=False):
-    """Run generated Dictionary text through every pre-publication quality gate."""
+def prepare_generated_dictionary_translation(source,source_language,target_language,translator,gate):
+    """Generate a Dictionary translation and run deterministic pre-publication gates."""
     translated,source_fields,target_fields=translate_payload(
         source,"dictionary_entry",source_language,target_language,translator
     )
@@ -782,13 +782,19 @@ def validate_generated_dictionary_translation(source,source_language,target_lang
         raise ValueError(
             f"Generated translation failed LaBSE similarity screening: {similarity:.3f} < {MIN_SIMILARITY:.2f}."
         )
+    return {"translated_payload":translated,"similarity":round(similarity,4)}
+
+def validate_generated_dictionary_translation(source,source_language,target_language,translator,gate,reviewer,debug=False):
+    """Run generated Dictionary text through every pre-publication quality gate."""
+    prepared=prepare_generated_dictionary_translation(
+        source,source_language,target_language,translator,gate
+    )
     review=review_with_headword_backtranslation(
-        source,translated,source_language,target_language,"dictionary_entry",
-        translator,reviewer,debug=debug
+        source,prepared["translated_payload"],source_language,target_language,
+        "dictionary_entry",translator,reviewer,debug=debug
     )
     return {
-        "translated_payload":translated,
-        "similarity":round(similarity,4),
+        **prepared,
         "headword_backtranslation_used":review.get("used",False),
     }
 
@@ -991,7 +997,8 @@ def main():
     if not args.smoke_test and not args.run_queue:
         parser.error("Choose --smoke-test or --run-queue.")
     if args.smoke_test:
-        print(json.dumps({"event":"generated_translation_quality_smoke_started","directions":12,"gates":["structural","LaBSE","semantic","target_language_fluency"]}),flush=True)
+        print(json.dumps({"event":"generated_translation_quality_smoke_started","directions":12,
+            "review_batches":4,"gates":["structural","LaBSE","semantic","target_language_fluency"]}),flush=True)
         translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
         door_entries={
             "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
@@ -1000,46 +1007,61 @@ def main():
             "ja":{"headword":"ドア","part_of_speech":"名詞","definition":"ドアは、部屋や建物に出入りするために開閉する部分です。"}
         }
         wrong_headwords={"en":"window","zh":"窗户","ms":"tingkap","ja":"窓"}
-        wrong_definitions={
-            "en":"A window is an opening in a wall that lets in light and air.",
-            "zh":"窗户是墙上的开口，用于采光和通风。",
-            "ms":"Tingkap ialah bukaan pada dinding yang membolehkan cahaya dan udara masuk.",
-            "ja":"窓は壁にある開口部で、光や風を取り入れるためのものです。"
-        }
-        review_cases=[]
+        prepared_by_target={language:[] for language in LANGS}
         for src in ("en","zh","ms","ja"):
             for dst in ("en","zh","ms","ja"):
                 if src==dst: continue
                 source=door_entries[src]
-                good=door_entries[dst]
-                bad={**good,"headword":wrong_headwords[dst]}
-                review_cases.append((src,dst,"dictionary_entry",source,good,bad))
-        negative_pairs={"zh":("en","zh"),"ms":("en","ms"),"ja":("en","ja")}
-        def expect_semantic_rejection(source,target,src,dst,kind,label):
-            try:
-                reviewer.review(source,target,src,dst,kind,debug=True)
-            except ValueError as error:
-                if not str(error).startswith("Semantic reviewer rejected translation:"):
-                    raise RuntimeError("Reviewer failed to produce a valid semantic rejection for "+label+" "+src+"->"+dst) from error
-            else:
-                raise RuntimeError("Independent reviewer accepted an incorrect "+label+" for "+src+"->"+dst)
+                prepared=prepare_generated_dictionary_translation(
+                    source,src,dst,translator,gate
+                )
+                prepared_by_target[dst].append({
+                    "source":source,"target":prepared["translated_payload"],
+                    "source_language":src,"target_language":dst,
+                    "content_type":"dictionary_entry",
+                })
+                print(json.dumps({
+                    "generated_translation_pair":src+"->"+dst,
+                    "generated_headword":prepared["translated_payload"].get("headword"),
+                    "generated_definition":prepared["translated_payload"].get("definition"),
+                    "similarity":prepared["similarity"],
+                    "structural_and_similarity":"passed",
+                },ensure_ascii=False),flush=True)
 
-        for src,dst,kind,source,good,bad in review_cases:
-            generated=validate_generated_dictionary_translation(
-                source,src,dst,translator,gate,reviewer,debug=True
-            )
+        for dst,records in prepared_by_target.items():
+            if not records: continue
+            negative_source_language="zh" if dst=="en" else "en"
+            negative_source=door_entries[negative_source_language]
+            negative_target={**door_entries[dst],"headword":wrong_headwords[dst]}
+            review_records=records+[{
+                "source":negative_source,"target":negative_target,
+                "source_language":negative_source_language,"target_language":dst,
+                "content_type":"dictionary_entry",
+            }]
+            verdicts=reviewer.review_batch(review_records,debug=True)
+            if len(verdicts)!=len(review_records):
+                raise RuntimeError("Batch reviewer returned an incomplete target-language result set for "+dst)
+            for index,(record,verdict) in enumerate(zip(records,verdicts)):
+                if verdict["approved"]:
+                    continue
+                if set(issue.strip().lower() for issue in verdict["issues"])=={"wrong headword"}:
+                    review_with_headword_backtranslation(
+                        record["source"],record["target"],record["source_language"],dst,
+                        "dictionary_entry",translator,reviewer,debug=True
+                    )
+                else:
+                    raise RuntimeError("Generated translation failed semantic/fluency review for "+
+                        record["source_language"]+"->"+dst+": "+json.dumps(verdict["issues"],ensure_ascii=False))
+            negative_verdict=verdicts[-1]
+            if negative_verdict["approved"] or "wrong headword" not in [x.strip().lower() for x in negative_verdict["issues"]]:
+                raise RuntimeError("Batch reviewer failed to reject the deliberately incorrect "+dst+" headword")
             print(json.dumps({
-                "generated_translation_pair":src+"->"+dst,
-                "generated_headword":generated["translated_payload"].get("headword"),
-                "generated_definition":generated["translated_payload"].get("definition"),
-                "similarity":generated["similarity"],
-                "semantic_and_fluency":"approved",
-                "headword_backtranslation_used":generated["headword_backtranslation_used"]
-            },ensure_ascii=False),flush=True)
-            if (src,dst) in negative_pairs.values():
-                expect_semantic_rejection(source,{**good,"headword":wrong_headwords[dst]},
-                    src,dst,kind,"wrong headword")
-                print(json.dumps({"review_pair":src+"->"+dst,"wrong_headword":"rejected"}),flush=True)
+                "target_language":dst,
+                "generated_directions_reviewed":len(records),
+                "review_inference_calls":1,
+                "wrong_headword_control":"rejected",
+                "semantic_and_fluency":"passed",
+            }),flush=True)
         return
     bridge_url=os.environ.get("TRANSLATION_BRIDGE_URL","").strip()
     if not bridge_url:
