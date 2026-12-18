@@ -45,7 +45,6 @@ begin
  end if;
  for v_item in select value from jsonb_array_elements(p_sources) loop
   if jsonb_typeof(v_item)<>'object'
-   or jsonb_object_length(v_item)<>3
    or not (v_item ?& array['content_type','source_id','source_language'])
    or jsonb_typeof(v_item->'content_type')<>'string'
    or jsonb_typeof(v_item->'source_id')<>'string'
