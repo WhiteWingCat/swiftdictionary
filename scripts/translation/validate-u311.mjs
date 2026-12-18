@@ -51,7 +51,7 @@ for (const value of [
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY"), "adapter must use server-side credentials");
 assert.ok(adapter.includes("u311_enqueue_translation_jobs"), "adapter must call restricted enqueue RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
-assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds"), "Dictionary exporter must require targeted stable IDs");
+assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exporter.includes("SWIFT_TRANSLATION_DIFF_MODE"), "Dictionary exporter must require targeted stable IDs");
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporter.includes("SWIFT_CHINESE_BASE_DICTIONARY") && exporter.includes("new Map"), "Chinese exporter must mirror runtime source composition and deduplication");
