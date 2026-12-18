@@ -168,10 +168,60 @@
   }
   return {requested:lessons.length,applied,stale};
  }
+
+ function applyDailyPayload(record,payload,target){
+  const suffix={en:"En",zh:"Zh",ms:"Ms",ja:"Ja"}[target],textPayload=payload?.text||{};
+  if(!suffix||!textPayload||typeof textPayload!=="object")return 0;
+  let changed=0;
+  for(const key of ["title","body","example","definition","tip","category","summary","instruction","prompt"])
+   changed+=Number(setMissing(record,key+suffix,textPayload[key]));
+  changed+=mergeMissingArray(record,"examples"+suffix,textPayload.examples);
+  if(Array.isArray(record.questions)&&Array.isArray(textPayload.questions)){
+   for(let index=0;index<Math.min(record.questions.length,textPayload.questions.length);index++){
+    const question=record.questions[index],translated=textPayload.questions[index];
+    if(!question||!translated)continue;
+    changed+=Number(setMissing(question,"q"+suffix,translated.q));
+    changed+=Number(setMissing(question,"explanation"+suffix,translated.explanation));
+   }
+  }
+  return changed;
+ }
+ async function applyDailyLearning(content,sourceLanguage,targetLanguage){
+  const source=normalise(sourceLanguage),target=normalise(targetLanguage);
+  if(source===target||!content||typeof content!=="object")return {requested:0,applied:0,stale:0};
+  if(!validCode(source)||!validCode(target))throw new TypeError("Invalid Daily Learning language pair.");
+  const categories=["topics","applications","discovery"];
+  const records=categories.flatMap(category=>(Array.isArray(content[category])?content[category]:[])
+   .filter(record=>record&&typeof record==="object"&&text(record.id))
+   .map(record=>({category,record,sourceId:"daily-learning."+category+"."+record.id})));
+  const revisionRecords=content.revision&&typeof content.revision==="object"
+   ?Object.entries(content.revision).filter(([,record])=>record&&typeof record==="object").map(([topicId,record])=>({category:"revision",record,topicId,sourceId:"daily-learning.revision.revision-"+topicId}))
+   :[];
+  const all=[...records,...revisionRecords];
+  if(!all.length)return {requested:0,applied:0,stale:0};
+  const rows=await fetchBatch("daily_learning_item",source,target,all.map(item=>item.sourceId));
+  const jaRoot=target==="ja"?(window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS||(window.SWIFT_DAILY_LEARNING_JA_TRANSLATIONS={})):null;
+  const jaLanguage=jaRoot?(jaRoot[source]||(jaRoot[source]={})):null;
+  let applied=0,stale=0;
+  for(const item of all){
+   const row=rows.get(item.sourceId);if(!row)continue;
+   if(String(row.source_revision)!==sourceRevision(item.record)){stale++;continue;}
+   const translated=row.translated_payload?.text;
+   if(!translated||typeof translated!=="object")continue;
+   if(target==="ja"){
+    if(item.category==="revision"){
+     const revision=jaLanguage.revision||(jaLanguage.revision={});
+     revision[item.topicId]=mergeMissingDeep(translated,revision[item.topicId]||{});
+    }else jaLanguage[item.record.id]=mergeMissingDeep(translated,jaLanguage[item.record.id]||{});
+    applied++;
+   }else applied+=Number(applyDailyPayload(item.record,row.translated_payload,target)>0);
+  }
+  return {requested:all.length,applied,stale};
+ }
  function invalidate(contentType,sourceLanguage,targetLanguage,sourceIdValue){
   const prefix=[contentType,normalise(sourceLanguage),normalise(targetLanguage)].join("|")+"|";
   for(const key of cache.keys()) if(key.startsWith(prefix)&&(!sourceIdValue||key.split("|").at(-1).split(",").includes(sourceIdValue))) cache.delete(key);
  }
- const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,applyLessons,invalidate,clear(){cache.clear();}});
+ const api=Object.freeze({configure,fetch:fetchBatch,applyDictionary,applyLessons,applyDailyLearning,invalidate,clear(){cache.clear();}});
  window.SWIFT_TRANSLATION_CATALOGUE_CLIENT=api;
 })();
