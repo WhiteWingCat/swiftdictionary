@@ -26,9 +26,11 @@ begin
  where content_type=p_content_type and source_id=p_source_id and source_language=p_source_language;
 
  if p_content_type='quiz_question' then
-  delete from private.quiz_question_translation_overlays where question_id=p_source_id;
+  delete from private.quiz_question_translation_overlays where question_id=p_source_id
+   and automated_qa_version like 'u3.11-local-%';
  elsif p_content_type='educationtile_question' then
-  delete from private.educationtile_question_translation_overlays where question_id=p_source_id;
+  delete from private.educationtile_question_translation_overlays where question_id=p_source_id
+   and automated_qa_version like 'u3.11-local-%';
  end if;
  return v_count;
 end; $function$;
