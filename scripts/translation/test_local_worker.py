@@ -66,7 +66,7 @@ class TranslationWorkerContracts(unittest.TestCase):
                 if "INPUT ITEMS:" in prompt:
                     value="not valid JSON"
                 else:
-                    value="single:"+prompt.rsplit("\\n\\n",1)[-1]
+                    value="single:"+prompt.rsplit("\n\n",1)[-1]
                 return {"choices":[{"message":{"content":value}}]}
         translator=object.__new__(worker.Translator)
         translator.model=FakeModel()
