@@ -75,7 +75,7 @@ for (const value of [
  "translation_language_rollouts", "translation_course_scans", "translation_course_sources",
  "u311_configure_translation_rollout", "u311_complete_translation_course_scan",
  "source_language_order", "scan_complete", "rollout_mode='incremental'",
- "translation_catalogue c", "FOR UPDATE", "pg_advisory_xact_lock"
+ "translation_catalogue c", "for update", "pg_advisory_xact_lock"
 ]) assert.ok(courseScheduler.includes(value), "Course-first scheduler missing " + value);
 assert.ok(courseScheduler.includes("service_role") && courseScheduler.includes("translation_course_sources"), "Course-first controls must remain service-role-only");
 assert.ok(courseScheduler.includes("active_source_language=j.source_language"), "Queue claims must stay within the active course");
