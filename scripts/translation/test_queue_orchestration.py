@@ -45,6 +45,18 @@ class FakeGate:
     def score(self, source, target):
         return 0.95
 
+class FakeBatchReviewer:
+    def __init__(self): self.batches=[]
+    def review_batch(self,records):
+        self.batches.append(records)
+        return [
+            {"approved":record["source"].get("headword")!="reject",
+             "issues":[] if record["source"].get("headword")!="reject" else ["definition meaning mismatch"]}
+            for record in records
+        ]
+    def review(self,*args,**kwargs):
+        raise AssertionError("Dictionary queue should use grouped review when available")
+
 class FakeReviewer:
     def review(self, source, target, source_language, target_language, content_type):
         if source.get("headword") == "reject":
@@ -104,6 +116,27 @@ class TranslationQueueOrchestration(unittest.TestCase):
             "A movable barrier.","Open the door.",
             "A movable barrier.","Open the door."
         ])
+
+    def test_compatible_dictionary_jobs_share_one_semantic_fluency_batch(self):
+        reviewer=FakeBatchReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        bridge=FakeBridge([sample_job(31),sample_job(32,headword="book")])
+        result=worker.run_queue(2,bridge,lambda:models)
+        self.assertEqual(result,{"claimed":2,"published":2,"superseded":0,"failed":0})
+        self.assertEqual(len(reviewer.batches),1)
+        self.assertEqual(len(reviewer.batches[0]),2)
+        self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
+
+    def test_batch_semantic_rejection_fails_only_the_affected_job(self):
+        reviewer=FakeBatchReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        bridge=FakeBridge([sample_job(33),sample_job(34,headword="reject")])
+        result=worker.run_queue(2,bridge,lambda:models)
+        self.assertEqual(result,{"claimed":2,"published":1,"superseded":0,"failed":1})
+        published=[call["job_id"] for call in bridge.calls if call["action"]=="publish"]
+        failed=[call["job_id"] for call in bridge.calls if call["action"]=="fail"]
+        self.assertEqual(published,[33])
+        self.assertEqual(failed,[34])
 
     def test_semantic_rejection_fails_job_without_publication(self):
         bridge = FakeBridge([sample_job(3, "reject")])
