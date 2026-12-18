@@ -93,7 +93,7 @@ begin
   end if;
  end if;
  return new;
-end; $;
+end; $function$;
 
 create or replace function private.enqueue_educationtile_translation_source()
 returns trigger language plpgsql security definer set search_path='' as $function$
@@ -114,7 +114,7 @@ begin
   end if;
  end if;
  return new;
-end; $;
+end; $function$;
 
 drop trigger if exists u311_enqueue_quiz_translation_source on private.quiz_question_bank;
 create trigger u311_enqueue_quiz_translation_source
