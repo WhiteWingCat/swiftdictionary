@@ -307,7 +307,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             reviewer.review(source, target, "en", "ms", "dictionary_entry")
 
     def test_smoke_suite_covers_all_directions_and_adversarial_rejections(self):
-        source = (worker.ROOT / "scripts/translation/local-worker.py").read_text(encoding="utf-8")
+        source = open("scripts/translation/local-worker.py", encoding="utf-8").read()
         self.assertIn('for src in ("en","zh","ms","ja"):', source)
         self.assertIn('for dst in ("en","zh","ms","ja"):', source)
         self.assertIn("definition_negative_pairs", source)
