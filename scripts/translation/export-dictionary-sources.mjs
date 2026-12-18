@@ -37,7 +37,7 @@ const assets=[...languageMatch[1].matchAll(/"([^"]+\.js)(?:\?[^"]*)?"/g)]
 if(!assets.length) throw new Error("No source Dictionary data assets found for "+language+".");
 
 const window={};
-const sandbox={window,console:Object.freeze({log(){},warn(){},error(){}})};
+const sandbox={window,console:Object.freeze({log(){},warn(){},error(){},info(){},debug(){}})};
 vm.createContext(sandbox,{codeGeneration:{strings:false,wasm:false}});
 for(const asset of assets){
  const full=path.join(repoRoot,asset);
