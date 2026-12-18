@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
 import {pathToFileURL} from "node:url";
-import {readEnvelopes,enqueue,configureRollout,completeCourseScan} from "./enqueue-via-oidc.mjs";
+import {readEnvelopes,enqueue,enqueueDatabaseCourseSources,configureRollout,completeCourseScan} from "./enqueue-via-oidc.mjs";
 
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
 const target=arg("--target"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run");
@@ -46,8 +46,9 @@ try{
   if(!bridgeUrl)throw new Error("TRANSLATION_BRIDGE_URL is required.");
   if(order)await configureRollout(target,order,bridgeUrl);
   const queued=await enqueue(rows,bridgeUrl);
-  await completeCourseScan(target,source,rows.length,bridgeUrl);
-  process.stdout.write(JSON.stringify({...summary,...queued,scanComplete:true})+"\\n");
+  const databaseSourceCount=await enqueueDatabaseCourseSources(target,source,bridgeUrl);
+  await completeCourseScan(target,source,rows.length+databaseSourceCount,bridgeUrl);
+  process.stdout.write(JSON.stringify({...summary,...queued,databaseSourceCount,totalSourceCount:rows.length+databaseSourceCount,scanComplete:true})+"\\n");
  }
 }finally{
  fs.rmSync(temp,{recursive:true,force:true});
