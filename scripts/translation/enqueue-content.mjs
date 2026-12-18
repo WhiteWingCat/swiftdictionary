@@ -7,9 +7,10 @@ function validateEnvelope(value) {
   if (typeof value[key] !== "string" || !value[key].trim()) throw new Error(key + " is required.");
  }
  if (!/^[a-z][a-z0-9_]{1,63}$/.test(value.contentType)) throw new Error("contentType must be a stable snake_case identifier.");
- if (!value.payload || typeof value.payload !== "object" || Array.isArray(value.payload) === false && Object.keys(value.payload).length === 0) {
+ if (!value.payload || typeof value.payload !== "object" || (Array.isArray(value.payload) ? value.payload.length === 0 : Object.keys(value.payload).length === 0)) {
   throw new Error("payload must be a non-empty object or array.");
  }
+ if (Buffer.byteLength(JSON.stringify(value.payload),"utf8") > 64000) throw new Error("payload exceeds the 64 KB translation limit.");
  return value;
 }
 
