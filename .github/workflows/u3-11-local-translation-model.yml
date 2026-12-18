@@ -45,6 +45,12 @@ jobs:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: scripts/translation/requirements-local.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: u3-11-models-${{ hashFiles('scripts/translation/local-worker.py') }}
+          restore-keys: |
+            u3-11-models-
       - name: Install CPU-only local inference dependencies
         run: |
           python -m pip install --upgrade pip
