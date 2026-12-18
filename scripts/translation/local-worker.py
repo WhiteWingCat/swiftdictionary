@@ -205,9 +205,15 @@ class LocalSemanticReviewer:
         except Exception as error: raise ValueError("Semantic reviewer returned invalid JSON") from error
         if not isinstance(verdict,dict) or set(verdict)!={"approved","issues"}:
             raise ValueError("Semantic reviewer returned an unexpected verdict shape")
-        if verdict["approved"] is not True or verdict["issues"]!=[]:
-            raise ValueError("Semantic reviewer rejected translation: "+json.dumps(verdict.get("issues",[])[:5],ensure_ascii=False))
-        return True
+        approved=verdict["approved"]
+        issues=verdict["issues"]
+        if not isinstance(approved,bool) or not isinstance(issues,list) or any(not isinstance(issue,str) or not issue.strip() for issue in issues):
+            raise ValueError("Semantic reviewer returned invalid verdict types")
+        if approved is True and issues==[]:
+            return True
+        if approved is False and issues:
+            raise ValueError("Semantic reviewer rejected translation: "+json.dumps(issues[:5],ensure_ascii=False))
+        raise ValueError("Semantic reviewer returned a contradictory approval/issue combination")
 
 def translate_payload(payload,kind,source,target,translator):
     import copy
