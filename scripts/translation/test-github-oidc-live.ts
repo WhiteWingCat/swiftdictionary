@@ -6,6 +6,9 @@ const audience = "https://github.com/WhiteWingCat/swiftdictionary";
 if (!endpoint || !requestToken) throw new Error("GitHub Actions did not provide an OIDC token request endpoint.");
 
 const tokenUrl = new URL(endpoint);
+if (tokenUrl.hostname !== "actions.githubusercontent.com" && !tokenUrl.hostname.endsWith(".actions.githubusercontent.com")) {
+  throw new Error("GitHub supplied an unexpected OIDC token endpoint host.");
+}
 tokenUrl.searchParams.set("audience", audience);
 const tokenResponse = await fetch(tokenUrl, {
   headers: { authorization: `Bearer ${requestToken}` },
