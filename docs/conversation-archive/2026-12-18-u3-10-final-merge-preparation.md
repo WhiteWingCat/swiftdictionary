@@ -125,3 +125,14 @@ The remaining owner gates are:
 PR #58 remains draft. GitHub reports it mergeable. The `main` branch advanced five commits since the PR's original base; no merge conflict is reported. No ready-for-review transition, merge, Production deployment, or Japanese course activation has occurred.
 
 Human linguistic review remains a post-release follow-up, not a development blocker or a claim of automated certification.
+
+
+## Follow-up — owner approvals and Staging deployment (2026-12-18)
+
+Owner approval was received for the 12 skipped Quiz source revisions, the exact 26 U3.10 Staging migrations, and marking PR #58 ready for review. The 12 skipped revisions (nine retired, three missing) were excluded without changing source content.
+
+All 26 U3.10 migrations (7 structural + 19 content batches) were applied successfully to Staging project `ivatvkfrtifgfheeaelj`. The Staging migration ledger records 26 `u310_japanese_*` entries. Verification: 333 approved Quiz overlays and 360 approved EducationTile overlays; all 693 rows passed automated QA; zero orphaned references; Japanese remains inactive as a learning course; both private overlay tables have RLS enabled and no direct anon/authenticated SELECT grants. The private schema is unavailable to anon.
+
+Supabase advisors returned no health findings. Security findings were existing private-schema RLS-without-policy informational notices, one existing age-eligibility SECURITY DEFINER warning, and the existing leaked-password-protection setting warning. Performance findings concerned unrelated existing Paddle/legacy indexes and foreign keys.
+
+PR #58 was marked ready for review and its description updated. It remains open, unmerged and mergeable. Branch preview: https://u3-10-japanese-preparation-p.swiftdictionary.pages.dev/. Production project `pzymiesazmpyvnfvsbsc` remains untouched; no Production migrations, merge, or deployment occurred. The remaining owner gate is preview review and separate authorization for merge and Production deployment.
