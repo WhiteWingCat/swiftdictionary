@@ -40,7 +40,7 @@ const content=language==="en"?window.SWIFT_DAILY_LEARNING_CONTENT?.en:
  language==="zh"?window.SWIFT_CHINESE_DAILY_LEARNING:window.SWIFT_MALAY_DAILY_LEARNING;
 if(!content||typeof content!=="object")throw new Error("Daily Learning source catalogue was not initialized for "+language+".");
 const immutable=new Set(["id","topicId","topic_id","difficulty","level","order","revision","schemaVersion","contentVersion","sourceMetadata","status","editorialStatus","translationStatus","reviewStatus","word","headword","term","targetWord","phrase","part","partOfSpeech","phonetic","pinyin","reading","furigana","pronunciation","audio","image","url","answer","answer_index","answerIndex","correct_option_id","expected_boolean","options","qPinyin","examplePinyin"]);
-const translatable=new Set(["title","body","example","definition","tip","category","examples","questions","explanation","q","instruction","summary","prompt"]);
+const translatable=new Set(["title","body","example","definition","tip","category","examples","questions","explanation","q","instruction","summary","prompt","description","details"]);
 function projectText(value,key=""){
  if(value===null||value===undefined)return undefined;
  if(typeof value==="string")return value.trim()?value:undefined;
