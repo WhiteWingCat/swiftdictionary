@@ -963,3 +963,17 @@ Read and apply this section before other project documents. A newer explicit own
 - **Remaining owner gates:** accept 12 skipped Staging Quiz source revisions (nine retired, three missing); explicitly authorize the exact 26 U3.10 migrations on Staging and separately authorize Production only after Staging verification; review the feature preview and explicitly approve PR #58 ready-for-review, merge to `main`, and Production deployment. PR #58 remains draft/open; GitHub reports mergeable. No merge, Production deployment, or Japanese course activation occurred. Human linguistic review remains post-release follow-up.
 - Details and run IDs: [U3.10 final merge-preparation checkpoint](conversation-archive/2026-12-18-u3-10-final-merge-preparation.md).
 
+
+## U3.10 Staging approval and migration deployment (2026-12-18)
+
+The owner explicitly approved the 12 excluded Staging Quiz source revisions (nine retired, three missing), the exact 26 U3.10 Staging migrations, and marking PR #58 ready for review. The 12 source revisions were not recreated or altered; the prepared migration batches contain only the 333 exact eligible Quiz overlays.
+
+- Applied all **26 U3.10 migrations** to Supabase Staging project `ivatvkfrtifgfheeaelj` on 2026-12-18: seven structural migrations and 19 content batches. The migration ledger contains exactly 26 `u310_japanese_*` entries. Each apply operation returned success.
+- Staging overlay counts: **333/333 Quiz** and **360/360 EducationTile** rows, all approved and with automated QA status passed. Both overlay tables have zero orphaned source references.
+- Japanese language registry row is present with `is_active=false`; the learning-language allowlist remains English/Chinese/Malay. The private schema is not available to `anon`; neither overlay table grants direct SELECT to `anon` or `authenticated`. RLS is enabled on both.
+- Supabase advisor check: no health findings. Security output includes private-schema RLS-without-policy informational notices, one existing `public.confirm_my_age_eligibility()` SECURITY DEFINER warning and the existing Auth leaked-password protection warning. Performance output contains unrelated existing Paddle/legacy FK/index notices. No new exposed-table grants were introduced by U3.10.
+- PR #58 was successfully marked ready for review and its description updated with Staging deployment and verification evidence. PR remains open, unmerged and mergeable.
+- Branch preview: `https://u3-10-japanese-preparation-p.swiftdictionary.pages.dev/`. This is still a branch preview, not a separate manually deployed staging app release.
+- Production project `pzymiesazmpyvnfvsbsc` was not modified. No Production migration, merge to `main`, Cloudflare Production deployment, or Japanese course activation occurred.
+
+**Supersedes the prior U3.10 final merge-preparation checkpoint's outstanding gates** for accepting the 12 exclusions, applying Staging migrations and marking PR #58 ready. Remaining owner gate: review the branch preview and authorize merge to `main` and Production deployment separately. Production migration approval remains separate and is required only after Staging verification.
