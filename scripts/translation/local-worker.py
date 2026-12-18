@@ -182,10 +182,10 @@ class LocalSemanticReviewer:
         messages=[
             {"role":"system","content":system},
             {"role":"user","content":"SOURCE LANGUAGE: "+source_language+
-             "\\nTARGET LANGUAGE: "+target_language+
-             "\\nCONTENT TYPE: "+content_type+
-             "\\nSOURCE JSON:\\n"+json.dumps(source,ensure_ascii=False)+
-             "\\n\\nTRANSLATED JSON:\\n"+json.dumps(target,ensure_ascii=False)}
+             "\nTARGET LANGUAGE: "+target_language+
+             "\nCONTENT TYPE: "+content_type+
+             "\nSOURCE JSON:\n"+json.dumps(source,ensure_ascii=False)+
+             "\n\nTRANSLATED JSON:\n"+json.dumps(target,ensure_ascii=False)}
         ]
         response=self.model.create_chat_completion(
             messages=messages,
