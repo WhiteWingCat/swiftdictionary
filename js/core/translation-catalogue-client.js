@@ -49,7 +49,7 @@
        ||!batch.includes(row.source_id)||!row.translated_payload||row.automated_qa_status!=="passed")
        throw new Error("Published translation response failed client-side scope validation.");
      }
-     cache.set(key,{rows,expiresAt:Date.now()+TTL_MS});
+     cache.set(key,{rows,expiresAt:Date.now()+(rows.length?TTL_MS:30000)});
      return rows;
     })().finally(()=>inflight.delete(key));
     inflight.set(key,pending);
