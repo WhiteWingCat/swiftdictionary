@@ -40,6 +40,8 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn('"records_per_second"',benchmark_source)
   self.assertIn("translate_payload_batch",benchmark_source)
   self.assertIn('"model_generation_calls"',benchmark_source)
+  self.assertIn('"translation_batching"',benchmark_source)
+  self.assertIn("indexed JSON result mapping",benchmark_source)
   self.assertIn('"--target-language"',benchmark_source)
   self.assertIn('"comparison_complete"',benchmark_source)
   self.assertIn('"complete":False',benchmark_source)
