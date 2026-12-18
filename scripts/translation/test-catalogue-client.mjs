@@ -25,7 +25,7 @@ await api.fetch("dictionary_entry","en","ja",ids);
 assert.equal(calls,2,"identical request must use the short-lived cache");
 api.invalidate("dictionary_entry","en","ja","entry-0");
 await api.fetch("dictionary_entry","en","ja",ids);
-assert.equal(calls,4,"invalidated batches must be fetched again");
+assert.equal(calls,3,"only the invalidated 200-ID batch must be fetched again");
 await assert.rejects(()=>api.fetch("dictionary_entry","ja","ja",["x"]),/Distinct supported/);
 api.configure({async rpc(){return {data:[{content_type:"quiz_question",source_id:"bad",source_language:"en",target_language:"ja",automated_qa_status:"passed",translated_payload:{}}],error:null};}});
 await assert.rejects(()=>api.fetch("dictionary_entry","en","ja",["bad"]),/scope validation/);
