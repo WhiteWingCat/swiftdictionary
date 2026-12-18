@@ -100,7 +100,7 @@ for(const entry of arrays){
  seen.set(stableId,entry);
  const payload=makePayload(entry);
  if(!payload) throw new Error("Source entry is missing canonical headword/definition/sense data: "+stableId);
- const sourceRevision=String(entry.sourceMetadata?.revision??entry.revision??entry.schemaVersion??1);
+ const sourceRevision=String(entry.sourceMetadata?.revision??entry.revision??1);
  selected.push({
   contentType:"dictionary_entry",sourceId:stableId,sourceRevision,sourceLanguage:language,
   schemaVersion:"dictionary-v1",promptVersion:"u3.11-dictionary-1",payload
