@@ -109,9 +109,10 @@ jobs:
           HF_HUB_ENABLE_HF_TRANSFER: '0'
           TOKENIZERS_PARALLELISM: 'false'
         run: python scripts/translation/benchmark-local-worker.py --target-language "${{ matrix.target_language }}" --repeats 1 --output "u311-translation-benchmark-${{ matrix.target_language }}.json"
-      - uses: actions/upload-artifact@v4
+      - name: Upload benchmark checkpoint, including partial results on interruption
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: u311-translation-benchmark-${{ matrix.target_language }}
           path: u311-translation-benchmark-${{ matrix.target_language }}.json
           if-no-files-found: ignore
-          if: always()
