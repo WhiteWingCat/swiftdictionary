@@ -159,7 +159,7 @@ class LocalSemanticReviewer:
         import torch
         self.torch=torch
 
-    def review(self,source,target,source_language,target_language,content_type):
+    def review(self,source,target,source_language,target_language,content_type,debug=False):
         guidance={
             "dictionary_entry":"Dictionary headwords and parts of speech are translatable. Preserve sense IDs/order and source identity.",
             "lesson":"Preserve learning-language vocabulary, headwords, phrases, pinyin, pronunciation, answers and learning targets. Review only supporting instruction and explanation text.",
@@ -205,6 +205,8 @@ class LocalSemanticReviewer:
         if not raw:
             token_debug=self.tokenizer.decode(generated_tokens,skip_special_tokens=False)
             raise ValueError("Semantic reviewer returned no ordinary text; generated="+repr(token_debug[:160]))
+        if debug and raw:
+            print(json.dumps({"semantic_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
         try: verdict=json.loads(raw)
         except Exception as error: raise ValueError("Semantic reviewer returned invalid JSON") from error
         if not isinstance(verdict,dict) or set(verdict)!={"approved","issues"}:
@@ -344,9 +346,9 @@ def main():
              {"headword":"狗","part_of_speech":"名词","definition":"一种经常被人们在家中饲养的小动物。"})
         ]
         for src,dst,kind,source,good,bad in review_cases:
-            reviewer.review(source,good,src,dst,kind)
+            reviewer.review(source,good,src,dst,kind,debug=True)
             try:
-                reviewer.review(source,bad,src,dst,kind)
+                reviewer.review(source,bad,src,dst,kind,debug=True)
             except ValueError:
                 pass
             else:
