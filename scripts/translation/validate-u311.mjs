@@ -17,6 +17,9 @@ const dailyTest = fs.readFileSync("scripts/translation/test-daily-learning-expor
 const contentLoader = fs.readFileSync("js/core/content-loader.js","utf8");
 const lessonsRuntime = fs.readFileSync("lessons.js","utf8");
 const dailyRuntime = fs.readFileSync("daily-learning.js","utf8");
+const quizRuntime = fs.readFileSync("quiz.js","utf8");
+const gamesRuntime = fs.readFileSync("games.js","utf8");
+const gameBridgeMigration = fs.readFileSync("supabase/migrations/20261218130000_u311_game_runtime_catalogue_bridge.sql","utf8");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
@@ -84,6 +87,10 @@ assert.ok(flashcardDiff.includes("revision bump") && flashcardDiff.includes("wor
 assert.ok(flashcardTest.includes("zh-char-516b") && flashcardTest.includes("make-a-decision"), "Flashcards fixtures must cover English and Chinese");
 assert.ok(worker.includes('contentType==="flashcard_item"') && worker.includes("For Flashcards"), "Flashcards QA must preserve learning headwords and card mechanics");
 assert.ok(client.includes("applyFlashcards") && contentLoader.includes("applyFlashcards"), "Published Flashcards translations must be applied before rendering");
+assert.ok(client.includes("applyQuizQuestions") && client.includes("applyEducationTileQuestion"), "Published Quiz and EducationTile translation readers must exist");
+assert.ok(quizRuntime.includes("quizApplyPublishedTranslations") && gamesRuntime.includes("applyPublishedEducationTileTranslation"), "Published game translations must be applied to live snapshots");
+assert.ok(gameBridgeMigration.includes("'question_revision',q.question_revision::text") && gameBridgeMigration.includes("'{question_revision}'"), "Game runtime snapshots must expose exact source revisions");
+
 
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
 assert.ok(dailyRuntime.includes("SWIFT_DAILY_LEARNING_CONTENT.en") && dailyRuntime.includes("applicationExamples: dailyApplicationExamples"), "English Daily Learning sources must be exposed to the dynamic translation reader");
