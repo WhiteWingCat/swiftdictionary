@@ -35,6 +35,45 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(call["temperature"],0.0)
         self.assertEqual(call["seed"],42)
 
+    def test_hymt3_batches_fields_in_order_and_respects_batch_limit(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                prompt=kwargs["messages"][0]["content"]
+                payload=prompt.split("INPUT ITEMS:",1)[1].strip()
+                values=json.loads(payload)
+                return {"choices":[{"message":{"content":json.dumps(
+                    ["translated:"+value for value in values],ensure_ascii=False)}}]}
+        import json
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        inputs=["field-"+str(index) for index in range(10)]
+        result=translator.translate(inputs,"en","ja")
+        self.assertEqual(result,["translated:"+value for value in inputs])
+        self.assertEqual(len(translator.model.calls),2)
+        first=json.loads(translator.model.calls[0]["messages"][0]["content"].split("INPUT ITEMS:",1)[1].strip())
+        second=json.loads(translator.model.calls[1]["messages"][0]["content"].split("INPUT ITEMS:",1)[1].strip())
+        self.assertEqual(len(first),worker.BATCH)
+        self.assertEqual(len(second),2)
+
+    def test_hymt3_malformed_batch_falls_back_to_individual_fields(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                prompt=kwargs["messages"][0]["content"]
+                if "INPUT ITEMS:" in prompt:
+                    value="not valid JSON"
+                else:
+                    value="single:"+prompt.rsplit("\\n\\n",1)[-1]
+                return {"choices":[{"message":{"content":value}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        result=translator.translate(["first field","second field"],"en","ms")
+        self.assertEqual(result,["single:first field","single:second field"])
+        self.assertEqual(len(translator.model.calls),3)
+
     def test_hymt3_contextual_headword_prompt_uses_definition_and_pos(self):
         class FakeModel:
             def __init__(self): self.calls=[]
