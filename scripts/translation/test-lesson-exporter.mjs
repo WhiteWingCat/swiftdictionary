@@ -32,5 +32,7 @@ try{
  fs.writeFileSync(empty,"");
  const run=spawnSync(process.execPath,["scripts/translation/export-lesson-sources.mjs","--language","en","--ids-file",empty,"--out",out],{encoding:"utf8"});
  assert.notEqual(run.status,0,"unfiltered Lesson export must be blocked");
+ const unguarded=spawnSync(process.execPath,["scripts/translation/export-lesson-sources.mjs","--language","en","--all-ids","--out",out],{encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"0"}});
+ assert.notEqual(unguarded.status,0,"all-entry Lesson export must require internal diff mode");
  process.stdout.write("U3.11 Lesson exporter fixtures passed for en/zh/ms.\n");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
