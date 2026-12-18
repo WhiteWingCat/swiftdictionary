@@ -315,6 +315,9 @@ begin
  select value into v_published from public.u311_get_published_translations(
   'quiz_question','en','ko',array['ci-ko-en-quiz']) as value;
  if v_published is not null then raise exception 'Public reader exposed a withdrawn Quiz translation'; end if;
+ if not exists(select 1 from private.quiz_question_translation_overlays where question_id='ci-ko-en-quiz' and automated_qa_version='ci-course-qa') then
+  raise exception 'Withdrawal must preserve pre-existing non-U3.11 game overlays';
+ end if;
  if pg_catalog.strpos(pg_catalog.pg_get_functiondef('private.quiz_session_payload(uuid,boolean)'::pg_catalog.regprocedure),'question_revision')=0 then
   raise exception 'Quiz session snapshots must expose the exact pinned source revision';
  end if;
