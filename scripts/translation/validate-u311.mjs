@@ -37,6 +37,7 @@ const workflow = fs.readFileSync(".github/workflows/u3-11-translation-infrastruc
 const runnerWorkflow = fs.readFileSync(".github/workflows/u3-11-translation-worker.yml","utf8");
 const runnerBridge = fs.readFileSync("supabase/functions/translation-runner-bridge/index.ts","utf8");
 const localWorker = fs.readFileSync("scripts/translation/local-worker.py","utf8");
+const localWorkerTests = fs.readFileSync("scripts/translation/test_local_worker.py","utf8");
 const liveOidcTest = fs.readFileSync("scripts/translation/test-github-oidc-live.ts","utf8");
 const settingsClient = fs.readFileSync("scripts/translation/get-worker-settings-via-oidc.mjs","utf8");
 assert.ok(settingsClient.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && settingsClient.includes('action: "status"') && settingsClient.includes("GITHUB_OUTPUT"), "Worker controls must be read using short-lived GitHub OIDC without static Supabase credentials");
