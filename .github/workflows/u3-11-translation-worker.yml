@@ -62,7 +62,11 @@ jobs:
           for lang in en zh; do
             node scripts/translation/detect-changed-flashcard-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/flashcards-$lang.jsonl"
           done
-          cat /tmp/u311-source-diffs/*.jsonl > /tmp/u311-source-diffs/all.jsonl
+          cat /tmp/u311-source-diffs/dict-*.jsonl /tmp/u311-source-diffs/lesson-*.jsonl /tmp/u311-source-diffs/daily-*.jsonl /tmp/u311-source-diffs/flashcards-*.jsonl > /tmp/u311-source-diffs/all.jsonl
+          cat /tmp/u311-source-diffs/*-removed-*.jsonl > /tmp/u311-source-diffs/removed.jsonl
+          if [ -s /tmp/u311-source-diffs/removed.jsonl ]; then
+            node scripts/translation/withdraw-via-oidc.mjs /tmp/u311-source-diffs/removed.jsonl
+          fi
           if [ -s /tmp/u311-source-diffs/all.jsonl ]; then
             node scripts/translation/enqueue-via-oidc.mjs /tmp/u311-source-diffs/all.jsonl
           else
