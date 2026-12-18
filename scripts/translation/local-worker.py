@@ -654,6 +654,7 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
         )
         return {"used":True,"backtranslation_ms":round(elapsed,3),"backtranslation":backtranslation}
 
+# Hy-MT3 smoke and queue publication share this fail-closed generated-payload QA path.
 def validate_generated_dictionary_translation(source,source_language,target_language,translator,gate,reviewer,debug=False):
     """Run generated Dictionary text through every pre-publication quality gate."""
     translated,source_fields,target_fields=translate_payload(
