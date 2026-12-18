@@ -5,6 +5,7 @@ on:
       - u3.10-japanese-preparation-performance
     paths:
       - data/languages/japanese-dictionary-translations.js
+      - data/languages/japanese-*-dictionary-tranche-*.js
       - data/languages/japanese-lesson-translations.js
       - data/languages/japanese-daily-learning-translations.js
       - js/core/ui-localization.js
