@@ -6,7 +6,7 @@ import path from "node:path";
 import {spawnSync,execFileSync} from "node:child_process";
 import {compareSourceRecords,jsonl} from "./source-diff-utils.mjs";
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
-const language=arg("--language"),baseRef=arg("--base"),headRef=arg("--head")||"HEAD",output=arg("--out"),removedOutput=arg("--removed-out");
+const language=arg("--language"),baseRef=arg("--base"),headRef=arg("--head")||"HEAD",output=arg("--out"),removedOutput=arg("--removed-out")||output+".removed";
 if(!["en","zh","ms"].includes(language||"")||!baseRef||!output||!removedOutput)throw new Error("Usage: node scripts/translation/detect-changed-daily-learning-sources.mjs --language <en|zh|ms> --base <git-ref> [--head <git-ref>] --out <changed.jsonl>");
 const root=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-daily-diff-"));
 const baseDir=path.join(temp,"base"),headDir=path.join(temp,"head"),exporter=path.join(root,"scripts/translation/export-daily-learning-sources.mjs");
