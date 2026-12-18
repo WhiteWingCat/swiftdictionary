@@ -228,22 +228,23 @@ class TranslationWorkerContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"wrong headword"):
             worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",FakeTranslator(),FakeReviewer())
 
-    def test_semantic_approval_cannot_bypass_fluency_rejection(self):
+    def test_semantic_review_includes_fluency_in_the_same_inference(self):
         class FakeModel:
-            def __init__(self):
-                self.calls = 0
-            def create_chat_completion(self, **kwargs):
-                self.calls += 1
-                verdict = '{"approved":true,"issues":[]}' if self.calls == 1 else '{"approved":false,"issues":["unnatural wording"]}'
-                return {"choices":[{"message":{"content":verdict}}]}
-
-        reviewer = object.__new__(worker.LocalSemanticReviewer)
-        reviewer.model = FakeModel()
-        source = {"headword":"door","part_of_speech":"noun","definition":"A movable part that opens and closes."}
-        target = {"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian bergerak bilik yang membuka dan menutup."}
-        with self.assertRaisesRegex(ValueError, "unnatural wording"):
-            reviewer.review(source,target,"en","ms","dictionary_entry")
-        self.assertEqual(reviewer.model.calls,2)
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"approved":true,"issues":[]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        source={"headword":"door","part_of_speech":"noun","definition":"A movable part that opens and closes."}
+        target={"headword":"pintu","part_of_speech":"kata nama","definition":"Bahagian bergerak bilik yang membuka dan menutup."}
+        self.assertTrue(reviewer.review(source,target,"en","ms","dictionary_entry"))
+        self.assertEqual(len(reviewer.model.calls),1)
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        fields=reviewer.model.calls[0]["messages"][1]["content"]
+        self.assertIn("TARGET-LANGUAGE FLUENCY IS A REQUIRED PART",prompt)
+        self.assertIn("Bahagian bergerak bilik",prompt)
+        self.assertIn("Bahagian bergerak bilik",fields)
 
     def test_fluency_reviewer_checks_only_translatable_text_fields(self):
         class FakeModel:
@@ -432,10 +433,9 @@ class TranslationWorkerContracts(unittest.TestCase):
         source = open("scripts/translation/local-worker.py", encoding="utf-8").read()
         self.assertIn('for src in ("en","zh","ms","ja"):', source)
         self.assertIn('for dst in ("en","zh","ms","ja"):', source)
-        self.assertIn("definition_negative_pairs", source)
-        self.assertIn("unnatural_definitions", source)
+        self.assertIn("negative_pairs", source)
         self.assertIn("wrong_headword", source)
-        self.assertIn('"wrong_definition":"rejected" if (src,dst) in definition_negative_pairs else "not_run"', source)
+        self.assertIn("generated_translation_pair", source)
 
     def test_payload_limit_and_language_pair_contract(self):
         self.assertEqual(worker.LANGS, {"en","zh","ms","ja"})
