@@ -154,7 +154,7 @@ begin
  then raise exception 'Invalid publication envelope' using errcode='22023'; end if;
  if exists(select 1 from private.translation_jobs newer where newer.content_type=v.content_type
  and newer.source_id=v.source_id and newer.target_language=v.target_language
- and newer.created_at>v.created_at) then
+ and newer.id>v.id) then
   update private.translation_jobs set status='superseded',locked_at=null,locked_by=null,updated_at=now() where id=v.id;
   return false;
  end if;
