@@ -132,7 +132,9 @@ const localQaVersion = localWorker.match(/^QA_VERSION = "([^"]+)"/m)?.[1];
 const bridgeQaVersion = runnerBridge.match(/^const QA_VERSION = "([^"]+)"/m)?.[1];
 assert.ok(localQaVersion && localQaVersion === bridgeQaVersion, "Local worker and OIDC bridge QA profile versions must match");
 assert.ok(localWorker.includes('REVIEWER = "Qwen/Qwen3-8B-GGUF"') && localWorker.includes("parse_semantic_verdict") && localWorker.includes("approved is False and issues"), "Local worker must use the pinned Qwen3 reviewer and strict verdict parser");
-assert.ok(localWorker.includes("retry_messages") && localWorker.includes("Do not return {}") && localWorker.includes("u3.11-local-structural-qwen3-8b-labse-7"), "Malformed Qwen verdicts may retry once but remain fail-closed");
+assert.ok(localWorker.includes("retry_messages") && localWorker.includes("Do not return {}") && localWorker.includes("u3.11-local-hymt3-qwen3-8b-strict-fluency-8"), "Malformed Qwen verdicts may retry once but remain fail-closed under the Hy-MT3 QA profile");
+assert.ok(localWorker.includes('TRANSLATOR = "tencent/Hy-MT3-1.8B-GGUF"') && localWorker.includes("TRANSLATOR_SHA256") && localWorker.includes("create_chat_completion") && !localWorker.includes("facebook/m2m100_418M"), "Local worker must use the pinned, checksum-verified Hy-MT3 GGUF translator");
+assert.ok(localWorker.includes("clearly unnatural or confusing") && localWorker.includes("unnatural target-language grammar") && runnerBridge.includes("tencent/Hy-MT3-1.8B-GGUF@0296962"), "Translation QA must enforce naturalness and the bridge must record the exact Hy-MT3 model provenance");
 assert.ok(localWorker.includes('get("content","")') && localWorker.includes("parse_semantic_verdict(raw)") && localWorker.includes("retry_raw"), "Reviewer response must be extracted, strictly parsed and retried once if malformed");
 assert.ok(runnerBridge.includes('"push"') && runnerBridge.includes('"workflow_dispatch"'), "OIDC bridge must authenticate only supported source-push and manual-worker events");
 
