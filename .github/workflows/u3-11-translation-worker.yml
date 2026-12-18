@@ -62,7 +62,7 @@ jobs:
           for lang in en zh; do
             node scripts/translation/detect-changed-flashcard-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/flashcards-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/flashcards-removed-$lang.jsonl"
           done
-          cat /tmp/u311-source-diffs/dict-*.jsonl /tmp/u311-source-diffs/lesson-*.jsonl /tmp/u311-source-diffs/daily-*.jsonl /tmp/u311-source-diffs/flashcards-*.jsonl > /tmp/u311-source-diffs/all.jsonl
+          cat /tmp/u311-source-diffs/dict-en.jsonl /tmp/u311-source-diffs/dict-zh.jsonl /tmp/u311-source-diffs/dict-ms.jsonl /tmp/u311-source-diffs/lesson-en.jsonl /tmp/u311-source-diffs/lesson-zh.jsonl /tmp/u311-source-diffs/lesson-ms.jsonl /tmp/u311-source-diffs/daily-en.jsonl /tmp/u311-source-diffs/daily-zh.jsonl /tmp/u311-source-diffs/daily-ms.jsonl /tmp/u311-source-diffs/flashcards-en.jsonl /tmp/u311-source-diffs/flashcards-zh.jsonl > /tmp/u311-source-diffs/all.jsonl
           cat /tmp/u311-source-diffs/*-removed-*.jsonl > /tmp/u311-source-diffs/removed.jsonl
           if [ -s /tmp/u311-source-diffs/removed.jsonl ]; then
             node scripts/translation/withdraw-via-oidc.mjs /tmp/u311-source-diffs/removed.jsonl
