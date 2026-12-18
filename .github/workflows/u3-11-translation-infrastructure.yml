@@ -1,0 +1,27 @@
+name: U3.11 Translation Infrastructure Validation
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/*u311*'
+      - 'supabase/functions/translation-worker/**'
+      - 'scripts/translation/**'
+      - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
+  push:
+    branches:
+      - u3.11-multilingual-translation-bus
+    paths:
+      - 'supabase/migrations/*u311*'
+      - 'supabase/functions/translation-worker/**'
+      - 'scripts/translation/**'
+      - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/translation/validate-u311.mjs
