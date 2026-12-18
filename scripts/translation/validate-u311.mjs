@@ -68,6 +68,7 @@ assert.ok(test.includes("plan(21)"), "database contract tests must cover all ass
 assert.ok(test.includes("anonymous users can read published public translations"), "public reader access must be tested");
 assert.ok(test.includes("zero daily budget prevents claims"), "daily budget kill switch must be tested");
 assert.ok(integrationTest.includes("Approved Quiz insert did not enqueue") && integrationTest.includes("Withdrawn EducationTile source"), "disposable PostgreSQL test must cover source triggers and withdrawals");
+assert.ok(!migration.includes("\\x27options\\x27,new.options") && integrationTest.includes("must not translate or mutate answer options"), "answer option content must remain outside translation jobs");
 assert.ok(integrationTest.includes("Daily budget must not be exceeded") && integrationTest.includes("Public reader did not return"), "disposable PostgreSQL test must cover budget and publication");
 assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && bootstrap.includes("is_educationtile_source_eligible"), "database fixture must provide required disposable dependencies");
 assert.ok(docs.includes("silent developer update"), "update must remain silent");
