@@ -156,7 +156,7 @@ begin
  if not exists(select 1 from private.translation_jobs where content_type='educationtile_question' and source_id='ci-educationtile-withdrawn' and status='superseded') then
   raise exception 'Withdrawn EducationTile source did not supersede its pending translation';
  end if;
- if pg_catalog.position('question_revision' in pg_catalog.pg_get_functiondef('private.quiz_session_payload(uuid,boolean)'::pg_catalog.regprocedure))=0 then
+ if pg_catalog.strpos(pg_catalog.pg_get_functiondef('private.quiz_session_payload(uuid,boolean)'::pg_catalog.regprocedure),'question_revision')=0 then
   raise exception 'Quiz session snapshots must expose the exact pinned source revision';
  end if;
  if pg_catalog.position('question_revision' in pg_catalog.pg_get_functiondef('private.apply_japanese_educationtile_translation(jsonb)'::pg_catalog.regprocedure))=0 then
