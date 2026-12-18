@@ -241,10 +241,23 @@ create or replace function public.u311_get_published_translations(
   'automated_qa_status',c.automated_qa_status,'published_at',c.published_at
  )
  from private.translation_catalogue c
- where p_content_type ~ '^[a-z][a-z0-9_]{1,63}
-returns setof jsonb language sql security definer set search_path='' as $function$
- select pg_catalog.to_jsonb(j) from private.claim_translation_jobs(p_worker_id,p_batch_size,p_daily_budget) as j;
+ where p_content_type ~ '^[a-z][a-z0-9_]{1,63}$'
+  and p_source_language is not null and p_target_language is not null
+  and p_source_language<>p_target_language
+  and p_source_ids is not null and pg_catalog.cardinality(p_source_ids) between 1 and 200
+  and c.content_type=p_content_type and c.source_language=p_source_language
+  and c.target_language=p_target_language and c.source_id=any(p_source_ids)
+  and c.automated_qa_status='passed'
+ order by c.source_id,c.published_at desc,c.translation_revision desc;
 $function$;
+
+create or replace function public.u311_claim_translation_jobs(
+ p_worker_id text,p_batch_size integer default 2,p_daily_budget integer default 0
+) returns setof jsonb language sql security definer set search_path='' as $function$
+ select pg_catalog.to_jsonb(j)
+ from private.claim_translation_jobs(p_worker_id,p_batch_size,p_daily_budget) as j;
+$function$;
+
 create or replace function public.u311_publish_translation_job(
  p_job_id bigint,p_worker_id text,p_translated_payload jsonb,p_qa_version text,p_provider_profile text
 ) returns boolean language sql security definer set search_path='' as $function$
