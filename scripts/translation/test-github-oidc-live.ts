@@ -48,7 +48,7 @@ const response = await handleRequest(request, {
 });
 const result = await response.json();
 if (response.status !== 200 || result.ok !== true || !Array.isArray(result.jobs)) {
-  throw new Error(`Real GitHub-issued OIDC token was rejected by bridge handler (HTTP ${response.status}).`);
+  throw new Error(`Real GitHub-issued OIDC token was rejected by bridge handler (HTTP ${response.status}): ${String(result.error ?? "unknown error")}`);
 }
 if (calls.length !== 1 || calls[0] !== "u311_claim_translation_jobs") {
   throw new Error("OIDC bridge did not route the authenticated claim to the expected RPC.");
