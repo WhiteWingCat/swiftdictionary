@@ -1,0 +1,91 @@
+import importlib.util
+import unittest
+
+SPEC = importlib.util.spec_from_file_location("u311_local_worker_queue", "scripts/translation/local-worker.py")
+worker = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(worker)
+
+def sample_job(job_id, headword="door"):
+    return {
+        "id": job_id,
+        "attempts": 1,
+        "content_type": "dictionary_entry",
+        "source_language": "en",
+        "target_language": "ms",
+        "source_payload": {
+            "headword": headword,
+            "part_of_speech": "noun",
+            "definition": "A movable barrier.",
+            "examples": ["Open the door."]
+        }
+    }
+
+class FakeBridge:
+    def __init__(self, jobs, published=None):
+        self.jobs = jobs
+        self.published = published or {}
+        self.calls = []
+    def call(self, payload):
+        self.calls.append(payload)
+        action = payload["action"]
+        if action == "claim":
+            return {"ok": True, "jobs": self.jobs}
+        if action == "publish":
+            return {"ok": True, "published": self.published.get(payload["job_id"], True)}
+        if action == "fail":
+            return {"ok": True, "status": "failed"}
+        raise AssertionError("Unexpected bridge action: " + action)
+
+class FakeTranslator:
+    def translate(self, values, source, target):
+        return ["Terjemahan: " + value for value in values]
+
+class FakeGate:
+    def score(self, source, target):
+        return 0.95
+
+class FakeReviewer:
+    def review(self, source, target, source_language, target_language, content_type):
+        if source.get("headword") == "reject":
+            raise ValueError("Adversarial reviewer rejection")
+        return True
+
+def fake_models():
+    return FakeTranslator(), FakeGate(), FakeReviewer()
+
+class TranslationQueueOrchestration(unittest.TestCase):
+    def test_disabled_or_empty_queue_does_not_initialize_models(self):
+        bridge = FakeBridge([])
+        def forbidden_factory():
+            raise AssertionError("Models must not load when there are no jobs")
+        result = worker.run_queue(2, bridge, forbidden_factory)
+        self.assertEqual(result["claimed"], 0)
+        self.assertEqual(result["published"], 0)
+
+    def test_published_and_superseded_jobs_are_counted(self):
+        bridge = FakeBridge([sample_job(1), sample_job(2)], published={1: True, 2: False})
+        result = worker.run_queue(2, bridge, fake_models)
+        self.assertEqual(result, {"claimed": 2, "published": 1, "superseded": 1, "failed": 0})
+        actions = [call["action"] for call in bridge.calls]
+        self.assertEqual(actions.count("publish"), 2)
+        self.assertNotIn("fail", actions)
+
+    def test_semantic_rejection_fails_job_without_publication(self):
+        bridge = FakeBridge([sample_job(3, "reject")])
+        result = worker.run_queue(1, bridge, fake_models)
+        self.assertEqual(result["failed"], 1)
+        self.assertEqual(result["published"], 0)
+        self.assertIn("fail", [call["action"] for call in bridge.calls])
+        self.assertNotIn("publish", [call["action"] for call in bridge.calls])
+
+    def test_model_initialization_failure_releases_every_claimed_job(self):
+        bridge = FakeBridge([sample_job(4), sample_job(5)])
+        def broken_factory():
+            raise RuntimeError("model download failed")
+        with self.assertRaisesRegex(RuntimeError, "model download failed"):
+            worker.run_queue(2, bridge, broken_factory)
+        failures = [call for call in bridge.calls if call["action"] == "fail"]
+        self.assertEqual({call["job_id"] for call in failures}, {4, 5})
+
+if __name__ == "__main__":
+    unittest.main()
