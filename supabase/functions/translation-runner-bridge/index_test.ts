@@ -88,7 +88,7 @@ Deno.test("OIDC bridge accepts the exact authorized push identity", async () => 
   assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
 });
 
-Deno.test("OIDC bridge accepts main only with its exact workflow subject after merge", async () => {
+Deno.test("OIDC bridge rejects main so this staging worker cannot target production", async () => {
   const supabase = mockSupabase([]);
   const response = await handleRequest(
     await makeRequest(
@@ -97,7 +97,8 @@ Deno.test("OIDC bridge accepts main only with its exact workflow subject after m
     ),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
-  assertEquals(response.status, 200);
+  assertEquals(response.status, 401);
+  assertEquals(supabase.calls.length, 0);
 });
 
 Deno.test("OIDC bridge accepts the exact manual-dispatch event", async () => {
