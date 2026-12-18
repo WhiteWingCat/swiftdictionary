@@ -88,4 +88,5 @@ jobs:
       - run: node scripts/translation/validate-u311.mjs
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_bootstrap.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218120000_u311_game_overlay_publication.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql
