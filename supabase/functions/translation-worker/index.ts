@@ -11,13 +11,13 @@ function structuralErrors(source:unknown, translated:unknown, sourceLanguage:str
  const walk=(a:unknown,b:unknown,path:string):void=>{
   if(typeof a==="string"){
    if(typeof b!=="string" || !b.trim()){errors.push(path+" must be a non-empty string");return;}
-   const placeholders=(value:string)=>value.match(/\\{\\{[^}]+\\}\\}|\\{[A-Za-z0-9_.-]+\\}|%[sd]|<\\/?[A-Za-z][^>]*>/g)||[];
-   const numbers=(value:string)=>value.match(/\\d+(?:[.,]\\d+)?/g)||[];
+   const placeholders=(value:string)=>value.match(/\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][^>]*>/g)||[];
+   const numbers=(value:string)=>value.match(/\d+(?:[.,]\d+)?/g)||[];
    if(JSON.stringify([...placeholders(a)].sort())!==JSON.stringify([...placeholders(b)].sort())) errors.push(path+" must preserve placeholders and markup tokens");
    if(JSON.stringify([...numbers(a)].sort())!==JSON.stringify([...numbers(b)].sort())) errors.push(path+" must preserve numeric values");
    const sourceHasLatin=/[A-Za-z]/.test(a);
-   const sourceHasHan=/\\p{Script=Han}/u.test(a);
-   if((targetLanguage==="ja"||targetLanguage==="zh")&&sourceHasLatin&&!(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}]/u.test(b))) errors.push(path+" appears untranslated for the requested CJK target");
+   const sourceHasHan=/\p{Script=Han}/u.test(a);
+   if((targetLanguage==="ja"||targetLanguage==="zh")&&sourceHasLatin&&!(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(b))) errors.push(path+" appears untranslated for the requested CJK target");
    if((targetLanguage==="en"||targetLanguage==="ms")&&sourceHasHan&&!/[A-Za-z]/.test(b)) errors.push(path+" appears untranslated for the requested Latin-script target");
    return;
   }
