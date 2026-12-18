@@ -74,6 +74,16 @@ assert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporte
 assert.ok(dailyExporter.includes("daily-learning.js") && dailyExporter.includes("applicationExamples") && dailyExporter.includes("options"), "Daily Learning exporter must include English module sources and exclude answer choices");
 assert.ok(dailyDiff.includes("revision bump") && dailyDiff.includes("worktree"), "Daily Learning diff detector must require revision bumps");
 assert.ok(dailyTest.includes("daily-learning.topics.zh-topic-tones-01") && dailyTest.includes("quiz mechanics must be excluded"), "Daily Learning tests must cover Chinese and preserve quiz mechanics");
+assert.ok(fs.existsSync("scripts/translation/export-flashcard-sources.mjs") && fs.existsSync("scripts/translation/detect-changed-flashcard-sources.mjs"), "Built-in Flashcards source tooling must exist");
+const flashcardExporter = fs.readFileSync("scripts/translation/export-flashcard-sources.mjs","utf8");
+const flashcardDiff = fs.readFileSync("scripts/translation/detect-changed-flashcard-sources.mjs","utf8");
+const flashcardTest = fs.readFileSync("scripts/translation/test-flashcard-exporter.mjs","utf8");
+assert.ok(flashcardExporter.includes("flashcards: Object.freeze") && flashcardExporter.includes("curatedEnglishPhrases"), "Flashcards exporter must follow runtime asset ownership");
+assert.ok(flashcardDiff.includes("revision bump") && flashcardDiff.includes("worktree"), "Flashcards diff detector must require revision bumps");
+assert.ok(flashcardTest.includes("zh-char-516b") && flashcardTest.includes("make-a-decision"), "Flashcards fixtures must cover English and Chinese");
+assert.ok(worker.includes('contentType==="flashcard_item"') && worker.includes("For Flashcards"), "Flashcards QA must preserve learning headwords and card mechanics");
+assert.ok(client.includes("applyFlashcards") && contentLoader.includes("applyFlashcards"), "Published Flashcards translations must be applied before rendering");
+
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
 assert.ok(lessonsRuntime.includes("SWIFT_LESSON_TRANSLATIONS_BY_PAIR"), "Lesson renderer must read the dynamic translation map");
 assert.ok(client.includes("u311_get_published_translations") && client.includes("MAX_IDS=200"), "runtime client must use bounded public reader");
@@ -91,4 +101,4 @@ assert.ok(bootstrap.includes("create extension if not exists pgcrypto") && boots
 assert.ok(docs.includes("silent developer update") && docs.includes("No remote migration"), "update must remain silent and remote changes gated");
 assert.ok(docs.includes("Daily Learning now has source export"), "Daily Learning progress must remain documented");
 assert.ok(html.includes("translation-catalogue-client.js") && html.includes("applyDictionary"), "Dictionary runtime must load catalogue client");
-console.log("U3.11 translation infrastructure, Dictionary, Lesson, Daily Learning and Japanese game overlay checks passed.");
+console.log("U3.11 translation infrastructure, Dictionary, Lesson, Daily Learning, Flashcards and Japanese game overlay checks passed.");
