@@ -76,7 +76,7 @@ jobs:
         run: python scripts/translation/local-worker.py --smoke-test
 
   performance-benchmark:
-    if: github.event_name == 'push' || inputs.run_performance_benchmark
+    if: github.event_name == 'workflow_dispatch' && inputs.run_performance_benchmark
     needs: contract-tests
     runs-on: ubuntu-latest
     timeout-minutes: 360
