@@ -205,6 +205,8 @@ class LocalSemanticReviewer:
         if not raw:
             token_debug=self.tokenizer.decode(generated_tokens,skip_special_tokens=False)
             raise ValueError("Semantic reviewer returned no ordinary text; generated="+repr(token_debug[:160]))
+        fenced=re.fullmatch(r"```(?:json)?\s*(.*?)\s*```",raw,re.IGNORECASE|re.DOTALL)
+        if fenced: raw=fenced.group(1).strip()
         if debug and raw:
             print(json.dumps({"semantic_reviewer_raw":raw[:300]},ensure_ascii=False),file=sys.stderr)
         try: verdict=json.loads(raw)
