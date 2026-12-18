@@ -29,6 +29,7 @@ concurrency:
   group: u3-11-local-translation-worker
   cancel-in-progress: false
 jobs:
+  # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap.
   translate:
     runs-on: ubuntu-latest
     timeout-minutes: 360
