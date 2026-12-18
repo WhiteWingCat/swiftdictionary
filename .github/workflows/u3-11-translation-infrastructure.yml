@@ -52,12 +52,16 @@ jobs:
       - run: node --check scripts/translation/enqueue-content.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
       - run: node --check scripts/translation/export-lesson-sources.mjs
+      - run: node --check scripts/translation/export-daily-learning-sources.mjs
+      - run: node --check scripts/translation/detect-changed-daily-learning-sources.mjs
+      - run: node --check scripts/translation/test-daily-learning-exporter.mjs
       - run: node --check scripts/translation/detect-changed-lesson-sources.mjs
       - run: node --check scripts/translation/test-lesson-exporter.mjs
       - run: node --check scripts/translation/detect-changed-dictionary-sources.mjs
       - run: node --check scripts/translation/test-dictionary-exporter.mjs
       - run: node scripts/translation/test-dictionary-exporter.mjs
       - run: node scripts/translation/test-lesson-exporter.mjs
+      - run: node scripts/translation/test-daily-learning-exporter.mjs
       - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-changed.jsonl
       - run: test ! -s /tmp/u311-en-changed.jsonl
       - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-changed.jsonl
@@ -70,6 +74,12 @@ jobs:
       - run: test ! -s /tmp/u311-zh-lessons-changed.jsonl
       - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-lessons-changed.jsonl
       - run: test ! -s /tmp/u311-ms-lessons-changed.jsonl
+      - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-daily-changed.jsonl
+      - run: test ! -s /tmp/u311-en-daily-changed.jsonl
+      - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-daily-changed.jsonl
+      - run: test ! -s /tmp/u311-zh-daily-changed.jsonl
+      - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-daily-changed.jsonl
+      - run: test ! -s /tmp/u311-ms-daily-changed.jsonl
       - run: node --check js/core/translation-catalogue-client.js
       - run: node --check js/core/content-loader.js
       - run: node --check lessons.js
