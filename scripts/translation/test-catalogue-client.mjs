@@ -41,7 +41,7 @@ assert.equal(applied.applied,1);
 assert.equal(sourceEntry.headwordJa,"新語");
 assert.equal(sourceEntry.definitionJa,"新しく追加された語。");
 assert.equal(sourceEntry.senses[0].definitionJa,"新しい意味。");
-const manual={word:"newword",part:"noun",definition:"A newly added word.",definitionJa:"既存の手動翻訳。",examples:["A new example."],headwordJa:"既存"};
+const manual={word:"newword",part:"noun",definition:"A newly added word.",definitionJa:"既存の手動翻訳。",examples:["A new example."],examplesJa:["既存の例文。"],headwordJa:"既存"};
 const preserved=await api.applyDictionary([manual],"en","ja");
 assert.equal(preserved.requested,0,"existing translations must not be overwritten");
 const staleEntry={word:"newword",part:"noun",definition:"A newer source revision.",schemaVersion:2};
