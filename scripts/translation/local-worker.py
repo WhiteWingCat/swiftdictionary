@@ -265,74 +265,87 @@ class GitHubOidcBridge:
         return data
 
 def run_queue(limit,bridge,model_factory=None):
+    if not isinstance(limit,int) or not 1<=limit<=1000:
+        raise ValueError("Queue run limit must be between 1 and 1000.")
     worker_id=str(uuid.uuid4())
-    claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":limit})
-    jobs=claim.get("jobs") or []
-    totals={"claimed":len(jobs),"published":0,"superseded":0,"failed":0}
-    if claim.get("disabled") or not jobs:
-        print(json.dumps({"summary":totals,"disabled":bool(claim.get("disabled"))}))
-        return totals
-    try:
-        translator,gate,reviewer=(model_factory() if model_factory else (Translator(),SimilarityGate(),LocalSemanticReviewer()))
-    except Exception as error:
+    totals={"claimed":0,"published":0,"superseded":0,"failed":0}
+    models=None
+    disabled=False
+    while totals["claimed"]<limit:
+        batch_size=min(4,limit-totals["claimed"])
+        claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":batch_size})
+        if claim.get("disabled"):
+            disabled=True
+            break
+        jobs=claim.get("jobs") or []
+        if not jobs:
+            break
+        if not isinstance(jobs,list) or len(jobs)>batch_size:
+            raise RuntimeError("Bridge returned an invalid or oversized claim batch.")
+        totals["claimed"]+=len(jobs)
+        if models is None:
+            try:
+                models=model_factory() if model_factory else (Translator(),SimilarityGate(),LocalSemanticReviewer())
+            except Exception as error:
+                for job in jobs:
+                    try:
+                        bridge.call({"action":"fail","worker_id":worker_id,"job_id":job.get("id"),
+                            "error":"Local model initialization failed: "+str(error)[:400],"retry_seconds":300})
+                    except Exception as bridge_error:
+                        print(f"Could not release job {job.get('id')} after model initialization failure: {bridge_error}",file=sys.stderr)
+                raise
+        translator,gate,reviewer=models
         for job in jobs:
+            job_id=job.get("id")
+            attempts=max(1,int(job.get("attempts") or 1))
             try:
-                bridge.call({"action":"fail","worker_id":worker_id,"job_id":job.get("id"),
-                    "error":"Local model initialization failed: "+str(error)[:400],"retry_seconds":300})
-            except Exception as bridge_error:
-                print(f"Could not release job {job.get('id')} after model initialization failure: {bridge_error}",file=sys.stderr)
-        raise
-    for job in jobs:
-        job_id=job.get("id")
-        attempts=max(1,int(job.get("attempts") or 1))
-        try:
-            kind=job.get("content_type")
-            source=job.get("source_language")
-            target=job.get("target_language")
-            payload=job.get("source_payload")
-            if not isinstance(payload,dict):
-                raise ValueError("Claimed source payload is not an object.")
-            translated,source_fields,target_fields=translate_payload(
-                payload,kind,source,target,translator
-            )
-            errors=structural_errors(payload,translated,source,target,kind)
-            if errors:
-                raise ValueError("Structural QA: "+"; ".join(errors[:6]))
-            similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
-            if similarity<MIN_SIMILARITY:
-                raise ValueError(f"LaBSE similarity {similarity:.3f} is below 0.42.")
-            reviewer.review(payload,translated,source,target,kind)
-            result=bridge.call({
-                "action":"publish","worker_id":worker_id,
-                "job_id":job_id,"translated_payload":translated
-            })
-            if result.get("published") is True:
-                totals["published"]+=1
-                print(json.dumps({"job":job_id,"status":"published","similarity":round(similarity,4)}))
-            else:
-                totals["superseded"]+=1
-                print(json.dumps({"job":job_id,"status":"superseded","similarity":round(similarity,4)}))
-        except Exception as error:
-            totals["failed"]+=1
-            retry_seconds=min(86400,30*(2**min(attempts,10)))
-            try:
-                bridge.call({
-                    "action":"fail","worker_id":worker_id,"job_id":job_id,
-                    "error":str(error)[:500],"retry_seconds":retry_seconds
+                kind=job.get("content_type")
+                source=job.get("source_language")
+                target=job.get("target_language")
+                payload=job.get("source_payload")
+                if not isinstance(payload,dict):
+                    raise ValueError("Claimed source payload is not an object.")
+                translated,source_fields,target_fields=translate_payload(
+                    payload,kind,source,target,translator
+                )
+                errors=structural_errors(payload,translated,source,target,kind)
+                if errors:
+                    raise ValueError("Structural QA: "+"; ".join(errors[:6]))
+                similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+                if similarity<MIN_SIMILARITY:
+                    raise ValueError(f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}.")
+                reviewer.review(payload,translated,source,target,kind)
+                result=bridge.call({
+                    "action":"publish","worker_id":worker_id,
+                    "job_id":job_id,"translated_payload":translated
                 })
-            except Exception as bridge_error:
-                print(f"Could not record failed job {job_id}: {bridge_error}",file=sys.stderr)
-            print(json.dumps({"job":job_id,"status":"failed","reason":str(error)[:500]}),file=sys.stderr)
-    print(json.dumps({"summary":totals}))
+                if result.get("published") is True:
+                    totals["published"]+=1
+                    print(json.dumps({"job":job_id,"status":"published","similarity":round(similarity,4)}))
+                else:
+                    totals["superseded"]+=1
+                    print(json.dumps({"job":job_id,"status":"superseded","similarity":round(similarity,4)}))
+            except Exception as error:
+                totals["failed"]+=1
+                retry_seconds=min(86400,30*(2**min(attempts,10)))
+                try:
+                    bridge.call({
+                        "action":"fail","worker_id":worker_id,"job_id":job_id,
+                        "error":str(error)[:500],"retry_seconds":retry_seconds
+                    })
+                except Exception as bridge_error:
+                    print(f"Could not record failed job {job_id}: {bridge_error}",file=sys.stderr)
+                print(json.dumps({"job":job_id,"status":"failed","reason":str(error)[:500]}),file=sys.stderr)
+    print(json.dumps({"summary":totals,"disabled":disabled}))
     return totals
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--smoke-test",action="store_true")
     parser.add_argument("--run-queue",action="store_true")
-    parser.add_argument("--limit",type=int,default=4)
+    parser.add_argument("--limit",type=int,default=100)
     args=parser.parse_args()
-    if not 1<=args.limit<=4: parser.error("--limit must be 1..4")
+    if not 1<=args.limit<=1000: parser.error("--limit must be 1..1000")
     if not args.smoke_test and not args.run_queue:
         parser.error("Choose --smoke-test or --run-queue.")
     if args.smoke_test:
