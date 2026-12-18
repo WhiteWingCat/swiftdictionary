@@ -1032,3 +1032,15 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - LaBSE remains only a similarity gate; it is not a semantic reviewer. Qwen must pass calibrated positive/negative multilingual tests before it may be used as the independent reviewer. Queue orchestration tests and end-to-end OIDC claim/publish tests remain required.
 - No queue jobs were claimed or published. No worker workflow was dispatched. The Edge Function has not been deployed; no Supabase secret, environment flag, budget, or language configuration has been changed. No remote migration, Production/Staging data write, merge, release note or UI change occurred.
 - **Deployment/activation approval gate remains:** only after the independent reviewer and end-to-end tests pass should the owner be asked to approve deployment/configuration. Do not enable a schedule, budget, or Japanese translation publication without explicit approval. See [the U3.11 progress archive](conversation-archive/2026-12-18-u3-11-multilingual-translation-bus-progress.md).
+
+
+### U3.11 — semantic reviewer quality gate update (2026-12-18)
+
+- Rejected Qwen2.5-1.5B-Instruct for publication: it approved an adversarial Malay headword mismatch (`door -> tingkap`) despite a correct definition. It must not be used for production semantic QA.
+- Replaced it with official `Qwen/Qwen2.5-7B-Instruct-GGUF`, Q4_K_M, pinned to `bb5d59e06d9551d752d08b292a50eb208b07ab1f`. Official model card declares Apache-2.0 and multilingual coverage over 29 languages, including Chinese, English and Japanese; Malay is not explicitly enumerated in the card and requires testing. Model size is approximately 4.68 GB.
+- Uses `llama-cpp-python==0.3.38` CPU runtime and constrained JSON reviewer output. No inference API/provider is called. The prompt explicitly requires independent headword-vs-definition checks.
+- Updated worker/bridge profile and QA version to Qwen 7B Q4_K_M. No 1.5B profile remains.
+- Model smoke run [50248014479](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50248014479) is in progress at this checkpoint after Python compile and seven contract tests passed. Existing U3.11 infrastructure regression [50248014155](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50248014155) passed, including bridge Deno check and PostgreSQL integration.
+- Current feature branch head: `1d48b3b6fa165b49d36f85d1b136ac3e859b476a`.
+- Keep automatic publication disabled until Qwen 7B passes adversarial positive/negative multilingual fixtures and queue integration tests. If it fails, select another appropriately licensed reviewer or keep automatic publication disabled; do not weaken QA fixtures.
+- No job claimed/published, no worker dispatch, no Edge Function deployment, no Supabase secret/flag/budget change, no language activation, no remote migration or data write, no merge/release. See the progress archive for the complete checkpoint.
