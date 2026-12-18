@@ -64,7 +64,8 @@ assert.ok(exporterTest.includes("legacy.en.dictionary.ability.noun") && exporter
 assert.ok(lessonExporter.includes("lessons: Object.freeze") && lessonExporter.includes("sourceLanguage"), "Lesson exporter must follow runtime asset registry");
 assert.ok(lessonDiff.includes("revision bump") && lessonDiff.includes("worktree"), "Lesson diff detector must require revision bumps");
 assert.ok(lessonTest.includes("zh-b-pinyin-foundations") && lessonTest.includes("ms-b-greetings"), "Lesson tests must cover all current source languages");
-assert.ok(worker.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");\nassert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
+assert.ok(worker.includes('contentType==="daily_learning_item"') && worker.includes("For Daily Learning content"), "Daily Learning QA must preserve vocabulary and identifiers");
+assert.ok(dailyExporter.includes("dailyLearning: Object.freeze") && dailyExporter.includes("vm.Script"), "Daily Learning exporter must follow runtime asset registry in isolated VM");
 assert.ok(dailyExporter.includes("daily-learning.js") && dailyExporter.includes("applicationExamples") && dailyExporter.includes("options"), "Daily Learning exporter must include English module sources and exclude answer choices");
 assert.ok(dailyDiff.includes("revision bump") && dailyDiff.includes("worktree"), "Daily Learning diff detector must require revision bumps");
 assert.ok(dailyTest.includes("daily-learning.topics.zh-topic-tones-01") && dailyTest.includes("quiz mechanics must be excluded"), "Daily Learning tests must cover Chinese and preserve quiz mechanics");
