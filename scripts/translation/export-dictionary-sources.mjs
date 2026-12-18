@@ -47,7 +47,7 @@ for(const asset of assets){
 }
 const arrays = language==="en"
  ? Object.entries(window).filter(([k,v])=>/^SWIFT_ENGLISH_(?:BASE_DICTIONARY|EXPANSION|U36_BATCH_\d+)$/.test(k)&&Array.isArray(v)).flatMap(([,v])=>v)
- : language==="zh" ? ["SWIFT_CHINESE_BASE_DICTIONARY","SWIFT_CHINESE_WORDS"].flatMap(key=>Array.isArray(window[key])?window[key]:[])
+ : language==="zh" ? [...new Map(["SWIFT_CHINESE_BASE_DICTIONARY","SWIFT_CHINESE_WORDS"].flatMap(key=>Array.isArray(window[key])?window[key]:[]).filter(item=>item?.word).map(item=>[String(item.word),item])).values()]
  : (Array.isArray(window.SWIFT_MALAY_DICTIONARY)?window.SWIFT_MALAY_DICTIONARY:[]);
 if(!arrays.length) throw new Error("No Dictionary source records were loaded for "+language+".");
 
