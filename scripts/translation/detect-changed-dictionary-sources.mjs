@@ -12,7 +12,7 @@ import {compareSourceRecords,jsonl} from "./source-diff-utils.mjs";
 
 const args=process.argv.slice(2);
 const arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
-const language=arg("--language"),baseRef=arg("--base"),headRef=arg("--head")||"HEAD",output=arg("--out"),removedOutput=arg("--removed-out");
+const language=arg("--language"),baseRef=arg("--base"),headRef=arg("--head")||"HEAD",output=arg("--out"),removedOutput=arg("--removed-out")||output+".removed";
 if(!["en","zh","ms"].includes(language||"")||!baseRef||!output||!removedOutput){
  throw new Error("Usage: node scripts/translation/detect-changed-dictionary-sources.mjs --language <en|zh|ms> --base <git-ref> [--head <git-ref>] --out <changed.jsonl>");
 }
