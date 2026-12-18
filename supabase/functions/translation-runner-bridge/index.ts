@@ -2,12 +2,12 @@ import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 
 const REPOSITORY = "WhiteWingCat/swiftdictionary";
-const REF = "refs/heads/u3.11-multilingual-translation-bus";
-const WORKFLOW_REF = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@${REF}`;
+const FEATURE_REF = "refs/heads/u3.11-multilingual-translation-bus";
+const ALLOWED_REFS = new Set([FEATURE_REF, "refs/heads/main"]);
+const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@`;
 const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
-const SUBJECT = `repo:${REPOSITORY}:ref:${REF}`;
 const QA_VERSION = "u3.11-local-structural-qwen3-8b-labse-4";
 const PROVIDER_PROFILE =
   "translator=facebook/m2m100_418M@55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636" +
@@ -41,10 +41,10 @@ export async function authenticate(request: Request, keySet: typeof jwks = jwks)
   const token = authorization.slice("Bearer ".length).trim();
   const { payload } = await jwtVerify(token, keySet, { issuer: ISSUER, audience: AUDIENCE });
   if (
-    payload.sub !== SUBJECT ||
     payload.repository !== REPOSITORY ||
-    payload.ref !== REF ||
-    payload.workflow_ref !== WORKFLOW_REF ||
+    typeof payload.ref !== "string" || !ALLOWED_REFS.has(payload.ref) ||
+    payload.sub !== `repo:${REPOSITORY}:ref:${payload.ref}` ||
+    payload.workflow_ref !== `${WORKFLOW_PATH}${payload.ref}` ||
     payload.actor !== ACTOR ||
     !(["workflow_dispatch", "push"].includes(String(payload.event_name)))
   ) {
