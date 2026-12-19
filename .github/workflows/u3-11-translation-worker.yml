@@ -1,0 +1,187 @@
+name: U3.11 Local Translation Worker
+on:
+  push:
+    branches:
+      - u3.11-multilingual-translation-bus
+      - main
+    paths:
+      - 'data/**'
+      - 'js/languages/**'
+      - 'js/core/content-loader.js'
+      - 'lessons.js'
+      - 'daily-learning.js'
+      - 'flashcards.js'
+      - '.github/workflows/u3-11-translation-worker.yml'
+      - 'scripts/translation/test-github-oidc-live.ts'
+      - 'scripts/translation/get-worker-settings-via-oidc.mjs'
+      - 'scripts/translation/local-worker.py'
+      - 'supabase/functions/translation-runner-bridge/**'
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum jobs to process in this run (claimed in batches of ten; Supabase daily budget remains the hard cap)
+        required: true
+        type: number
+        default: 1000
+      scan_course_inventory:
+        description: Run a one-time full static and database-backed course inventory (requires source enqueue enabled)
+        required: true
+        type: boolean
+        default: false
+      scan_target_language:
+        description: Target course language for the one-time inventory
+        required: true
+        type: choice
+        options:
+          - ja
+          - zh
+          - ms
+        default: ja
+      scan_source_language:
+        description: Existing source course language to inventory
+        required: true
+        type: choice
+        options:
+          - en
+          - zh
+          - ms
+        default: en
+      scan_configure_rollout:
+        description: Configure the course-first source order on the first scan for this target only
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: u3-11-local-translation-worker
+  cancel-in-progress: false
+jobs:
+  # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
+  # The budget counts all attempts already made on the current UTC day, including failed attempts.
+  # Synthetic source fixtures are enqueued directly through the service-role RPC; keep source_enqueue_enabled=false for these runs. Production settings default to disabled.
+  # Large U4.0 Japanese dictionary batches must use the same bounded queue and daily-budget safeguards.
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      TRANSLATION_BRIDGE_URL: ${{ github.ref == 'refs/heads/main' && vars.TRANSLATION_PRODUCTION_BRIDGE_URL || 'https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge' }}
+    steps:
+      - uses: denoland/setup-deno@v2
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Verify real GitHub-issued OIDC identity in the worker workflow
+        if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
+        env:
+          TRANSLATION_ALLOWED_REF: ${{ github.ref }}
+        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN,TRANSLATION_ALLOWED_REF --allow-net scripts/translation/test-github-oidc-live.ts
+      - name: Read private environment worker activation controls
+        id: worker_settings
+        if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
+        run: node scripts/translation/get-worker-settings-via-oidc.mjs
+
+      - name: Validate full course inventory language pair
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_target_language == inputs.scan_source_language
+        run: |
+          echo "::error::Source and target languages must be different."
+          exit 1
+
+      - name: Require the first source when configuring course-first rollout
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_configure_rollout && inputs.scan_source_language != 'en'
+        run: |
+          echo "::error::The first course-first inventory must start with English sources. Run later source-language scans with scan_configure_rollout=false."
+          exit 1
+
+      - name: Require explicit source-enqueue activation for full course inventory
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && (github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != '') && steps.worker_settings.outputs.source_enqueue_enabled != 'true'
+        run: |
+          echo "::error::A full course inventory was requested, but private source_enqueue_enabled is false. Enable it explicitly for the selected environment before retrying."
+          exit 1
+
+      - name: Scan and enqueue full course inventory
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        env:
+          SCAN_TARGET_LANGUAGE: ${{ inputs.scan_target_language }}
+          SCAN_SOURCE_LANGUAGE: ${{ inputs.scan_source_language }}
+          SCAN_CONFIGURE_ROLLOUT: ${{ inputs.scan_configure_rollout }}
+        run: |
+          if [ "$SCAN_CONFIGURE_ROLLOUT" = "true" ]; then
+            case "$SCAN_TARGET_LANGUAGE" in
+              ja) SOURCE_ORDER="en,zh,ms" ;;
+              zh) SOURCE_ORDER="en,ms" ;;
+              ms) SOURCE_ORDER="en,zh" ;;
+              *) echo "::error::Unsupported target language for course-first rollout."; exit 1 ;;
+            esac
+            node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE" --configure-order "$SOURCE_ORDER"
+          else
+            node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE"
+          fi
+
+      - name: Detect and enqueue changed source records
+        if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/u311-source-diffs
+          BASE="$BASE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="$(git rev-parse "$HEAD_SHA^")"
+          fi
+          for lang in en zh ms; do
+            node scripts/translation/detect-changed-dictionary-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/dict-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/dict-removed-$lang.jsonl"
+            node scripts/translation/detect-changed-lesson-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/lesson-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/lesson-removed-$lang.jsonl"
+            node scripts/translation/detect-changed-daily-learning-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/daily-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/daily-removed-$lang.jsonl"
+          done
+          for lang in en zh; do
+            node scripts/translation/detect-changed-flashcard-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/flashcards-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/flashcards-removed-$lang.jsonl"
+          done
+          cat /tmp/u311-source-diffs/dict-en.jsonl /tmp/u311-source-diffs/dict-zh.jsonl /tmp/u311-source-diffs/dict-ms.jsonl /tmp/u311-source-diffs/lesson-en.jsonl /tmp/u311-source-diffs/lesson-zh.jsonl /tmp/u311-source-diffs/lesson-ms.jsonl /tmp/u311-source-diffs/daily-en.jsonl /tmp/u311-source-diffs/daily-zh.jsonl /tmp/u311-source-diffs/daily-ms.jsonl /tmp/u311-source-diffs/flashcards-en.jsonl /tmp/u311-source-diffs/flashcards-zh.jsonl > /tmp/u311-source-diffs/all.jsonl
+          cat /tmp/u311-source-diffs/*-removed-*.jsonl > /tmp/u311-source-diffs/removed.jsonl
+          if [ -s /tmp/u311-source-diffs/removed.jsonl ]; then
+            node scripts/translation/withdraw-via-oidc.mjs /tmp/u311-source-diffs/removed.jsonl
+          fi
+          if [ -s /tmp/u311-source-diffs/all.jsonl ]; then
+            node scripts/translation/enqueue-via-oidc.mjs /tmp/u311-source-diffs/all.jsonl
+          else
+            echo "No new or revised translation sources detected."
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.worker_settings.outputs.worker_enabled == 'true'
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/translation/requirements-local.txt
+      - uses: actions/cache@v4
+        if: steps.worker_settings.outputs.worker_enabled == 'true'
+        with:
+          path: ~/.cache/huggingface/hub
+          key: u3-11-models-${{ hashFiles('scripts/translation/local-worker.py') }}
+          restore-keys: |
+            u3-11-models-
+      - name: Install CPU-only local inference dependencies
+        if: steps.worker_settings.outputs.worker_enabled == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1
+          python -m pip install --only-binary=llama-cpp-python -r scripts/translation/requirements-local.txt --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Process bounded translation batch (local models only)
+        if: steps.worker_settings.outputs.worker_enabled == 'true'
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_ENABLE_HF_TRANSFER: '0'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            LIMIT="${{ inputs.limit }}"
+          else
+            LIMIT=1000
+          fi
+          python scripts/translation/local-worker.py --run-queue --limit "$LIMIT"

@@ -149,7 +149,12 @@ async function loadHub({resumeActive=true}={}){
   if(activeUserId()!==accountId||requestSequence!==hubLoadSequence)return;
   if(active){
    if(state.session?.session_id!==active.session_id)state.pendingReplacementKeys.clear();
-   if(resumeActive)enterActiveSession(active);
+   if(resumeActive){
+    const openTile=active.tiles?.find(tile=>tile.state==="question_open"&&tile.question);
+    if(openTile)await applyPublishedEducationTileTranslation(openTile.question,active);
+    if(activeUserId()!==accountId||requestSequence!==hubLoadSequence)return;
+    enterActiveSession(active);
+   }
    else{state.session=active;state.question=null;state.feedback=null;state.questionLeaving=false;state.view="hub";renderHub();}
   }else{
    state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();
@@ -572,12 +577,22 @@ function confirmAbandon(){
  });
  focusDialog(overlay,()=>overlay.querySelector("[data-cancel]")?.click());
 }
+async function applyPublishedEducationTileTranslation(question,session){
+ if(!question||!session||!window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyEducationTileQuestion)return;
+ const source=session.learning_language_code||question.answer_language_code||"en";
+ const target=session.translation_language_code||source;
+ if(source===target)return;
+ try{await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyEducationTileQuestion(question,source,target);}
+ catch(error){console.warn("[SwiftDictionary] Published EducationTile translations could not be refreshed; existing question snapshot remains available.",error);}
+}
 async function present(position){
  if(state.busy||state.question||!state.session)return;
  const accountId=activeUserId(),sessionId=state.session.session_id;
  state.busy=true;state.activePosition=position;state.focusTarget={type:"question"};renderGame();
  try{
   const q=await call("present_my_educationtile_question",{p_session_id:sessionId,p_position:position});
+  if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
+  await applyPublishedEducationTileTranslation(q,state.session);
   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
   if(q.status==="technical_stop"){state.session=null;state.question=null;state.notice="The approved question pool ran out. This session ended without a win/loss or allowance charge.";state.view="hub";await loadHub();return;}
   state.question=q;state.questionLeaving=false;state.focusQuestionOnRender=true;state.answerText="";state.answerChoice=null;state.answerBoolean=null;

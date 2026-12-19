@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {spawnSync} from "node:child_process";
+
+const cases=[
+ {language:"en",id:"legacy.en.dictionary.ability.noun",word:"ability"},
+ {language:"zh",id:"legacy.zh.dictionary.4e00.entry",word:"一"},
+ {language:"ms",id:"ms.dict.ada",word:"ada"}
+];
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-export-"));
+try{
+ for(const item of cases){
+  const ids=path.join(temp,item.language+".ids"),out=path.join(temp,item.language+".jsonl");
+  fs.writeFileSync(ids,item.id+"\n");
+  const run=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language",item.language,"--ids-file",ids,"--out",out],{encoding:"utf8"});
+  assert.equal(run.status,0,item.language+" exporter failed: "+run.stderr);
+  const lines=fs.readFileSync(out,"utf8").trim().split(/\r?\n/);
+  assert.equal(lines.length,1,item.language+" should export exactly one selected entry");
+  const dry=spawnSync(process.execPath,["scripts/translation/enqueue-content.mjs",out,"--dry-run"],{encoding:"utf8"});
+  assert.equal(dry.status,0,item.language+" JSONL enqueue dry-run failed: "+dry.stderr);
+  assert.match(dry.stdout,/"validated":1/);
+  const envelope=JSON.parse(lines[0]);
+  assert.equal(envelope.contentType,"dictionary_entry");
+  assert.equal(envelope.sourceId,item.id);
+  assert.equal(envelope.sourceLanguage,item.language);
+  assert.equal(envelope.payload.headword,item.word);
+  assert.ok(envelope.payload.definition,"canonical source definition is required");
+  assert.ok(Array.isArray(envelope.payload.senses)&&envelope.payload.senses.length>0,"sense structure is required");
+  assert.ok(envelope.payload.senses.every(s=>s.definition&&Array.isArray(s.examples)),"each sense must retain definition and example array");
+ }
+ const ids=path.join(temp,"empty.ids"),out=path.join(temp,"empty.jsonl");
+ fs.writeFileSync(ids,"");
+ const empty=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","en","--ids-file",ids,"--out",out],{encoding:"utf8"});
+ assert.notEqual(empty.status,0,"unfiltered export must stay disabled");
+ const unguarded=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","en","--all-ids","--out",out],{encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"0"}});
+ assert.notEqual(unguarded.status,0,"all-entry export must require the internal diff guard");
+ process.stdout.write("U3.11 Dictionary exporter fixtures passed for en/zh/ms; unfiltered export is blocked.\n");
+}finally{fs.rmSync(temp,{recursive:true,force:true});}

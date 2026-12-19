@@ -119,9 +119,11 @@
     function quizMalayOption(q,option,learningCode){const row=quizMalayQuestion(q,learningCode)?.options?.[option?.id];return q?.question_type==="chinese_translation"?(row?.translation||""):(row?.learning||"");}
     function quizEscape(value){return escapeHTML(value == null ? "" : String(value));}
     function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms" || code === "ja";}
+    const quizU311PublishedTargets=new WeakMap();
     function quizEffectiveTranslationCode(snapshot){
       const learningCode=snapshot?.learning_language_code||"en";
       const savedTranslation=snapshot?.translation_language_code||"en";
+      if(quizU311PublishedTargets.get(snapshot)?.has(translationLanguage))return translationLanguage;
       if(translationLanguage===learningCode)return learningCode;
       if(translationLanguage==="ms"){
         const questions=Array.isArray(snapshot?.questions)?snapshot.questions:[];
@@ -130,12 +132,29 @@
       if(translationLanguage===savedTranslation)return translationLanguage;
       return savedTranslation;
     }
+    const quizU311TranslationRequests=new WeakMap();
+    function quizApplyPublishedTranslations(snapshot){
+      if(!snapshot||!Array.isArray(snapshot.questions)||!window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyQuizQuestions)return;
+      const source=snapshot.learning_language_code||"en";
+      const target=translationLanguage||quizEffectiveTranslationCode(snapshot);
+      if(!target||target===source)return;
+      const requests=quizU311TranslationRequests.get(snapshot)||new Map();
+      if(requests.has(target))return requests.get(target);
+      const pending=window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyQuizQuestions(snapshot.questions,source,target).then(result=>{
+        if(result?.available>0){const targets=quizU311PublishedTargets.get(snapshot)||new Set();targets.add(target);quizU311PublishedTargets.set(snapshot,targets);}
+        if(result?.available>0&&quizPageState.session===snapshot&&!quizEl("quizSession").hidden)quizRenderSession();
+        else if(result?.available>0&&quizPageState.result===snapshot&&!quizEl("quizResults").hidden)quizRenderResult(snapshot);
+      }).catch(error=>console.warn("[SwiftDictionary] Published Quiz translations could not be refreshed; existing question snapshots remain available.",error));
+      requests.set(target,pending);quizU311TranslationRequests.set(snapshot,requests);
+      return pending;
+    }
     function quizUpdateTranslationNotice(snapshot){
       const notice=quizEl("quizTranslationNotice");
       if(!notice)return;
       if(!snapshot){notice.hidden=true;return;}
       const learningCode=snapshot.learning_language_code||"en";
       const savedTranslation=snapshot.translation_language_code||"en";
+      if(quizU311PublishedTargets.get(snapshot)?.has(translationLanguage)){notice.textContent=quizTypingT("Published support text is available for this language. Answer choices and scoring remain unchanged.","此语言的辅助翻译已发布。答案选项和评分保持不变。","Terjemahan sokongan untuk bahasa ini tersedia. Pilihan jawapan dan pemarkahan kekal tidak berubah.");return;}
       if(translationLanguage==="ms"&&quizEffectiveTranslationCode(snapshot)==="ms"){
         notice.textContent="Paparan sokongan Bahasa Melayu tersedia untuk soalan, pilihan jawapan dan penerangan dalam sesi ini.";
       }else if(translationLanguage===learningCode){
@@ -316,6 +335,7 @@
     function quizCurrentQuestion(){const s=quizPageState.session;return s&&Array.isArray(s.questions)?s.questions[(s.current_position||1)-1]:null;}
     function quizRenderSession(transitionDirection=null){
       const s=quizPageState.session;if(!s||!s.questions){quizStatus("The saved Quiz session could not be displayed.",true);return;}
+      void quizApplyPublishedTranslations(s);
       quizPageState.sessionView=true;document.body.classList.add("quiz-focused","quiz-test-active");
       const sessionWasHidden=quizEl("quizSession").hidden;
       quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=false;quizEl("quizResults").hidden=true;quizEl("quizSignedOut").hidden=true;
@@ -336,7 +356,7 @@
       const typedQuestion=window.SwiftQuizTyping?.isTypedQuestion(q)===true;
       const topicLabel=q.topic_id?formatTopicName(q.topic_id):quizT("Mixed-topic question","多主题题目");
       const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,s.learning_language_code):null;
-      const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
+      const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||q.prompt_translation||""):q.prompt_translation;
       const showPromptSupport=showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion);
       const options=(q.options||[]).map((option,index)=>{
         const primaryText=chineseTranslationQuestion?option.translation_text:option.learning_text;
@@ -523,7 +543,7 @@
         const isCorrect=typed?q.is_correct===true:!!chosen&&chosen.id===q.correct_option_id;
         const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,data.learning_language_code):null;
         const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
-        const explanationSupport=effectiveTranslation==="ms"?(supportRow?.explanationLearning||""):q.explanation_translation;
+        const explanationSupport=effectiveTranslation==="ms"?(supportRow?.explanationLearning||q.explanation_translation||""):q.explanation_translation;
         const showPromptSupport=showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion);
         const opts=(q.options||[]).map((o,i)=>{
           const correct=o.id===q.correct_option_id,selected=o.id===q.selected_option_id,primaryText=chineseTranslationQuestion?o.translation_text:o.learning_text,secondaryText=effectiveTranslation==="ms"?quizMalayOption(q,o,data.learning_language_code):(chineseTranslationQuestion?(effectiveTranslation==="en"?" · "+o.learning_text:""):(showTranslation?" · "+o.translation_text:""));
@@ -540,7 +560,7 @@
     }
     function quizRenderResult(data){
       const resultsWereHidden=quizEl("quizResults").hidden;
-      quizPageState.result=data;quizPageState.sessionView=false;document.body.classList.remove("quiz-test-active");document.body.classList.add("quiz-focused");quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=false;
+      quizPageState.result=data;quizPageState.sessionView=false;document.body.classList.remove("quiz-test-active");void quizApplyPublishedTranslations(data);document.body.classList.add("quiz-focused");quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=false;
       if(resultsWereHidden)quizAnimateScreen(quizEl("quizResults"));
       quizUpdateTranslationNotice(data);
       quizEl("quizResultsContent").innerHTML=quizBuildResultMarkup(data);
@@ -553,6 +573,7 @@
         quizStatus(quizT("Loading answer review…","正在加载答案复习…"));
         const {data,error}=await quizCall("get_my_quiz_review",{p_session_id:sessionId});if(error)throw error;
         if(returnPage==="dashboard"){
+          await quizApplyPublishedTranslations(data);
           document.body.classList.add("quiz-focused");
           openDashboardReview(quizT("Quiz review","测验复习"),quizBuildResultMarkup(data));
           quizStatus("");

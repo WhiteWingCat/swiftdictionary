@@ -1,4 +1,4 @@
-# SwiftDictionary — Update 3.10.0 Release
+# SwiftDictionary — Update 3.10.0 Release Candidate
 
 > **Update 3.10.0 — Japanese translation support:** Adds Japanese as an optional translation target for the existing English, Simplified Chinese and Malaysian Standard Malay courses. It does not activate a separate Japanese learning course or add reverse Japanese-source translation pairs.
 
@@ -28,6 +28,10 @@
 
 ### Release-candidate status
 - U3.10 was merged to `main` on 2026-12-18 via PR #58. All 26 U3.10 migrations are applied and verified on Staging. Production database migration remains a separate, unapproved action.
+
+### U3.11 development note (not a live release)
+- The multilingual Translation Bus is being prepared as a silent developer-only system for bulk translation generation, independent semantic/fluency review, revision-aware updates and controlled publication. It is intended to reduce manual translation work as the existing courses expand and as Japanese source content is introduced in U4.0.
+- This work does not add a user-facing feature or What's New entry. Automatic source enqueue and Production processing remain disabled until their separate rollout approvals; no paid inference service is used.
 
 ---
 

@@ -104,6 +104,7 @@
     {word:"take place",definition:"to happen, especially as part of a planned event",definitionZh:"发生；举行，尤指有计划的活动。",examples:["The final presentation will take place on Friday."],course:"en",part:"phrase",cardKind:"phrases"},
     {word:"keep track of",definition:"to continue checking or recording the progress or position of something",definitionZh:"持续记录或掌握某事物的进展或情况。",examples:["Keep track of the new words you learn each week."],course:"en",part:"phrase",cardKind:"phrases"}
   ];
+  window.SWIFT_CURATED_ENGLISH_FLASHCARD_PHRASES = curatedEnglishPhrases;
   const state = {
     ready:false,loading:false,starting:false,finishing:false,ending:false,duration:60,roundRecorded:false,usedQuestionKeys:new Set(),reviewSession:null,data:{collections:[],cards:[],mastery:[],history:[]},
     collectionId:"all",cardSet:"all",mode:"word",difficulty:"beginner",game:null,gameTimer:null,phaseTimer:null,reviewMode:"word",reviewSelected:null,reviewListLimit:40,lastResult:null,historyPage:0,

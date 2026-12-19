@@ -59,6 +59,8 @@
     };
 function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
 function lessonField(x,key){
+  const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
+  if(dynamic&&dynamic[key]!==undefined)return dynamic[key];
   const ja=translationLanguage==="ja"?lessonJaRecord(x):null;
   if(ja&&ja[key]!==undefined)return ja[key];
   const ms=translationLanguage==="ms"&&!isMalayCourse()?lessonMsRecord(x):null;
@@ -69,17 +71,18 @@ function lessonField(x,key){
 }
 function lessonPractice(x){
   const src=x.practices||[x.practice];
+  const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
   // English lessons have a legacy Simplified Chinese practice pack. Keep its
   // prompt/options aligned by source index while applying the shuffled order.
   // Malay target practice is selected only when an explicit per-question
   // translation pack exists; otherwise retain the source-language prompt.
-  const support=translationLanguage==="ja"
+  const support=dynamic?.practices||(translationLanguage==="ja"
     ? lessonJaRecord(x)?.practices
     :translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
       ?lessonZh[x.id]?.practices
       :translationLanguage==="ms"&&!isMalayCourse()
         ?(lessonMsRecord(x)?.practices||lessonMsPractice()[isChineseCourse()?"zh":"en"]?.[x.id])
-        :null;
+        :null);
   const orders=ls.practiceOptionOrders?.[x.id];
   const practiceValue=(source,translated)=>{
     if(translationLanguage==="ms"&&isChineseCourse()&&source&&typeof source==="object"&&typeof source.zh==="string"&&typeof translated==="string"){

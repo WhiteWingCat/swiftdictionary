@@ -1,0 +1,147 @@
+name: U3.11 Translation Infrastructure Validation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/u3-11-translation-infrastructure.yml'
+      - '.github/workflows/u3-11-translation-worker.yml'
+      - 'supabase/migrations/*u311*'
+      - 'supabase/tests/u311_*.sql'
+      - 'js/core/translation-catalogue-client.js'
+      - 'js/core/content-loader.js'
+      - 'quiz.js'
+      - 'games.js'
+      - 'daily-learning.js'
+      - 'flashcards.js'
+      - 'lessons.js'
+      - 'supabase/functions/translation-worker/**'
+      - 'supabase/functions/translation-runner-bridge/**'
+      - 'scripts/translation/**'
+      - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
+  push:
+    branches:
+      - u3.11-multilingual-translation-bus
+    paths:
+      - '.github/workflows/u3-11-translation-infrastructure.yml'
+      - '.github/workflows/u3-11-translation-worker.yml'
+      - 'supabase/migrations/*u311*'
+      - 'supabase/tests/u311_*.sql'
+      - 'js/core/translation-catalogue-client.js'
+      - 'js/core/content-loader.js'
+      - 'quiz.js'
+      - 'games.js'
+      - 'daily-learning.js'
+      - 'flashcards.js'
+      - 'lessons.js'
+      - 'supabase/functions/translation-worker/**'
+      - 'supabase/functions/translation-runner-bridge/**'
+      - 'scripts/translation/**'
+      - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
+permissions:
+  contents: read
+concurrency:
+  group: u3-11-translation-infrastructure-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - uses: denoland/setup-deno@v2
+      - run: node --check scripts/translation/enqueue-content.mjs
+      - run: node --check scripts/translation/enqueue-via-oidc.mjs
+      - run: node --check scripts/translation/source-diff-utils.mjs
+      - run: node --check scripts/translation/withdraw-via-oidc.mjs
+      - run: node scripts/translation/test-source-withdrawals.mjs
+      - run: node --check scripts/translation/scan-course-sources.mjs
+      - run: node scripts/translation/scan-course-sources.mjs --target ko --source en --dry-run
+      - run: node scripts/translation/test-enqueue-via-oidc.mjs
+      - run: node --check scripts/translation/export-dictionary-sources.mjs
+      - run: node --check scripts/translation/export-lesson-sources.mjs
+      - run: node --check scripts/translation/export-daily-learning-sources.mjs
+      - run: node --check scripts/translation/detect-changed-daily-learning-sources.mjs
+      - run: node --check scripts/translation/test-daily-learning-exporter.mjs
+      - run: node --check scripts/translation/export-flashcard-sources.mjs
+      - run: node --check scripts/translation/detect-changed-flashcard-sources.mjs
+      - run: node --check scripts/translation/test-flashcard-exporter.mjs
+      - run: node --check scripts/translation/detect-changed-lesson-sources.mjs
+      - run: node --check scripts/translation/test-lesson-exporter.mjs
+      - run: node --check scripts/translation/detect-changed-dictionary-sources.mjs
+      - run: node --check scripts/translation/test-dictionary-exporter.mjs
+      - run: node scripts/translation/test-dictionary-exporter.mjs
+      - run: node scripts/translation/test-lesson-exporter.mjs
+      - run: node scripts/translation/test-daily-learning-exporter.mjs
+      - run: node scripts/translation/test-flashcard-exporter.mjs
+      - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-changed.jsonl
+      - run: test ! -s /tmp/u311-en-changed.jsonl
+      - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-changed.jsonl
+      - run: test ! -s /tmp/u311-zh-changed.jsonl
+      - run: node scripts/translation/detect-changed-dictionary-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-changed.jsonl
+      - run: test ! -s /tmp/u311-ms-changed.jsonl
+      - run: node scripts/translation/detect-changed-lesson-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-lessons-changed.jsonl
+      - run: test ! -s /tmp/u311-en-lessons-changed.jsonl
+      - run: node scripts/translation/detect-changed-lesson-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-lessons-changed.jsonl
+      - run: test ! -s /tmp/u311-zh-lessons-changed.jsonl
+      - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-lessons-changed.jsonl
+      - run: test ! -s /tmp/u311-ms-lessons-changed.jsonl
+      - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-daily-changed.jsonl
+      - run: test ! -s /tmp/u311-en-daily-changed.jsonl
+      - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-daily-changed.jsonl
+      - run: test ! -s /tmp/u311-zh-daily-changed.jsonl
+      - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-daily-changed.jsonl
+      - run: test ! -s /tmp/u311-ms-daily-changed.jsonl
+      - run: node scripts/translation/detect-changed-flashcard-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-flashcards-changed.jsonl
+      - run: test ! -s /tmp/u311-en-flashcards-changed.jsonl
+      - run: node scripts/translation/detect-changed-flashcard-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-flashcards-changed.jsonl
+      - run: test ! -s /tmp/u311-zh-flashcards-changed.jsonl
+      - run: node --check js/core/translation-catalogue-client.js
+      - run: node --check js/core/content-loader.js
+      - run: node --check lessons.js
+      - run: node --check daily-learning.js
+      - run: node --check quiz.js
+      - run: node --check games.js
+      - run: node scripts/translation/test-catalogue-client.mjs
+      - run: deno check supabase/functions/translation-worker/qa.ts
+      - run: deno check supabase/functions/translation-worker/index.ts
+      - run: deno check supabase/functions/translation-runner-bridge/index.ts
+      - run: deno test supabase/functions/translation-worker/qa_test.ts
+      - run: deno test supabase/functions/translation-runner-bridge/index_test.ts
+      - run: deno check scripts/translation/test-github-oidc-live.ts
+      - run: node scripts/translation/validate-u311.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_bootstrap.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218100000_u311_multilingual_translation_bus.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218120000_u311_game_overlay_publication.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218130000_u311_game_runtime_catalogue_bridge.sql
+      # Validate ordered-course onboarding and exact 100% completion before advancing.
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218140000_u311_translation_course_scheduler.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218150000_u311_translation_source_withdrawals.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218160000_u311_translation_worker_settings.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261219032717_u311_translation_approval_reuse.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261219060000_u311_translation_worker_budget_capacity.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_worker_settings.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_approval_reuse.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql

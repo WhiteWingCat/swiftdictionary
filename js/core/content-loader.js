@@ -426,6 +426,34 @@
       }
 
       const packageRecord = mergePackage(code, feature, translationCode);
+      if (feature === "lessons") {
+        try {
+          const lessonSources = (packageRecord.lessons?.permanent || []).map(record => record.legacySource || record);
+          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyLessons?.(lessonSources, code, translationCode);
+        } catch (translationError) {
+          console.warn("[SwiftDictionary] Published Lesson translations could not be refreshed; existing lesson overlays remain available.", translationError);
+        }
+      }
+      if (feature === "dailyLearning" && code !== translationCode) {
+        try {
+          const dailySources = code === "en"
+            ? window.SWIFT_DAILY_LEARNING_CONTENT?.en
+            : packageRecord.dailyLearning || window.SWIFT_DAILY_LEARNING_CONTENT?.[code];
+          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDailyLearning?.(dailySources, code, translationCode);
+        } catch (translationError) {
+          console.warn("[SwiftDictionary] Published Daily Learning translations could not be refreshed; existing content remains available.", translationError);
+        }
+      }
+      if (feature === "flashcards" && code !== translationCode && (code === "en" || code === "zh")) {
+        try {
+          const flashcardSources = code === "en"
+            ? window.SWIFT_CURATED_ENGLISH_FLASHCARD_PHRASES || []
+            : packageRecord.flashcards?.cards || [];
+          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyFlashcards?.(flashcardSources, code, translationCode);
+        } catch (translationError) {
+          console.warn("[SwiftDictionary] Published Flashcard translations could not be refreshed; existing content remains available.", translationError);
+        }
+      }
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
         detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
       }));
