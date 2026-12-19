@@ -6,6 +6,7 @@ const path = require("node:path");
 const read = relative => fs.readFileSync(path.resolve(__dirname, "..", relative), "utf8");
 const cacheVersion = "3.10.0-ja55";
 const contentLoaderCacheVersion = "3.10.0-ja56";
+const contentPackagesCacheVersion = "3.0.1";
 
 test("U3.10 Japanese translation runtime modules use fresh browser cache keys", () => {
   const html = read("index.html");
@@ -14,12 +15,13 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
   const build = read("build.sh");
 
   for (const asset of [
-    "js/core/content-loader.js",
+    "js/core/content-packages.js",
+  "js/core/content-loader.js",
     "js/core/dictionary-translation-overlay.js",
     "js/core/feature-loader.js",
     "js/core/ui-localization-loader.js"
   ]) {
-    assert.ok(html.includes(asset + "?v=" + (asset.endsWith("content-loader.js") ? contentLoaderCacheVersion : cacheVersion)), asset + " must use the current cache key");
+    assert.ok(html.includes(asset + "?v=" + (asset.endsWith("content-loader.js") ? contentLoaderCacheVersion : asset.endsWith("content-packages.js") ? contentPackagesCacheVersion : cacheVersion)), asset + " must use the current cache key");
   }
 
   assert.ok(localizationLoader.includes("js/core/ui-localization.js?v=" + cacheVersion), "Japanese UI catalogue must use the current cache key");
