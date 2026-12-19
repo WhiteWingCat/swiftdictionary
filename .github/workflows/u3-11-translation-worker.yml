@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - u3.11-multilingual-translation-bus
+      - main
     paths:
       - 'data/**'
       - 'js/languages/**'
@@ -15,6 +16,8 @@ on:
       - 'scripts/translation/get-worker-settings-via-oidc.mjs'
       - 'scripts/translation/local-worker.py'
       - 'supabase/functions/translation-runner-bridge/**'
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       limit:
@@ -29,13 +32,15 @@ concurrency:
   group: u3-11-local-translation-worker
   cancel-in-progress: false
 jobs:
-  # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap.
+  # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
   # The budget counts all attempts already made on the current UTC day, including failed attempts.
-  # Synthetic queue rows are inserted directly; keep source_enqueue_enabled=false for these runs.
+  # Synthetic queue rows are inserted directly; keep source_enqueue_enabled=false for these runs. Production settings default to disabled.
   # Large U4.0 Japanese dictionary batches must use the same bounded queue and daily-budget safeguards.
   translate:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    env:
+      TRANSLATION_BRIDGE_URL: ${{ github.ref == 'refs/heads/main' && vars.TRANSLATION_PRODUCTION_BRIDGE_URL || 'https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge' }}
     steps:
       - uses: denoland/setup-deno@v2
 
@@ -44,11 +49,13 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
       - name: Verify real GitHub-issued OIDC identity in the worker workflow
-        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN --allow-net scripts/translation/test-github-oidc-live.ts
-      - name: Read private Staging worker activation controls
-        id: worker_settings
+        if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
         env:
-          TRANSLATION_BRIDGE_URL: https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge
+          TRANSLATION_ALLOWED_REF: ${{ github.ref }}
+        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN,TRANSLATION_ALLOWED_REF --allow-net scripts/translation/test-github-oidc-live.ts
+      - name: Read private environment worker activation controls
+        id: worker_settings
+        if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
         run: node scripts/translation/get-worker-settings-via-oidc.mjs
 
       - name: Detect and enqueue changed source records
@@ -56,7 +63,6 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
-          TRANSLATION_BRIDGE_URL: https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge
         run: |
           set -euo pipefail
           mkdir -p /tmp/u311-source-diffs
