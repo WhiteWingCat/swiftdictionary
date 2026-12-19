@@ -118,6 +118,14 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Japanese fluency calibration",prompt)
 
 
+    def test_headword_rejection_recognizes_material_reviewer_wording(self):
+        self.assertTrue(worker.is_headword_rejection(["wrong headword"]))
+        self.assertTrue(worker.is_headword_rejection(["headword: incorrect translation"]))
+        self.assertTrue(worker.is_headword_rejection(["headword mismatch with source"]))
+        self.assertFalse(worker.is_headword_rejection(["definition: incorrect translation"]))
+        self.assertFalse(worker.is_headword_rejection(["headword: alternative phrasing"]))
+        self.assertFalse(worker.is_headword_rejection([]))
+
     def test_headword_backtranslation_uses_target_definition_context(self):
         class FakeTranslator:
             def translate_headword(self,headword,part_of_speech,definition,source,target):
