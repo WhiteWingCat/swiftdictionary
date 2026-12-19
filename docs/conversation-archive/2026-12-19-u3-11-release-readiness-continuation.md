@@ -1,0 +1,49 @@
+# U3.11 Translation Bus — 2026-12-19 release-readiness continuation
+
+## Repository and release branch
+
+- Application branch: `u3.11-multilingual-translation-bus`.
+- Latest application head at this checkpoint: `d5d6ab3f9156408378460431d4ff5f1c168ad949`.
+- Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
+- U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
+
+## Work completed in this continuation
+
+1. **Hugging Face transient-download resilience**
+   - Added a bounded six-attempt exponential retry helper for HTTP 429, HTTP 5xx and connection/timeout failures across the pinned Hy-MT3 translator, LaBSE embedder and Qwen3 reviewer snapshots.
+   - Permanent errors (including missing/invalid revisions) fail immediately. Pinned revision identifiers remain fixed and the Hy-MT3 GGUF SHA-256 check remains mandatory.
+   - Added Actions cache coverage for the pinned Hugging Face model snapshots in the local-model smoke and benchmark jobs.
+   - Increased the model-smoke job timeout to allow bounded retry/backoff.
+   - Sequenced the benchmark behind the model-smoke job when smoke is selected, avoiding competing first-time model downloads. Benchmark-only dispatch remains possible when the smoke job is skipped.
+   - Added tests for transient retry, permanent-error no-retry, all three model download call sites, cache configuration and workflow ordering.
+
+2. **Malay Standard Malay generation calibration**
+   - Recovered and inspected the actual benchmark artifacts from run [50443469729](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50443469729).
+   - Prior-profile results: Simplified Chinese passed 1/1 and 10/10. Malay passed 0/1 and 8/10; the semantic/fluency reviewers correctly rejected an unnatural door definition and an awkward book definition. Japanese's one-record comparison passed; its ten-record comparison was interrupted by a later branch push, so that language matrix is incomplete.
+   - Strengthened the Malay generation prompt with explicit natural door/book definition examples and disallowed calques observed in the rejected outputs. Added single-record and batch-prompt regression coverage.
+   - Bumped the worker and bridge QA profile to `u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-29-ms-calibration`. This prevents previously approved outputs under the old prompt profile from being reused as if they had passed the new calibration.
+
+3. **Release preparation**
+   - PR #60 remains draft and records the release gates.
+   - The latest exact-head contract/model and infrastructure runs for application head `d5d6ab3f9156408378460431d4ff5f1c168ad949` are queued at this checkpoint: model validation [50445286169](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445286169), infrastructure validation [50445286166](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445286166). Earlier contract tests passed on a prior intermediate head; do not substitute them for latest-head evidence.
+   - The 1-vs-10 benchmark remains temporary development instrumentation, not a product feature. The benchmark results above are prior-profile results; the new Malay prompt/profile requires a fresh benchmark.
+
+## Staging and Production state (read-only verification)
+
+- Staging Supabase project: `ivatvkfrtifgfheeaelj`.
+- Staging migration history contains seven U3.11 migrations, including approval reuse migration `20261219032717_u311_translation_approval_reuse`.
+- Staging `translation-runner-bridge` is ACTIVE version 6 but still carries the older QA profile `u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-25-malay-lexicon-grounding`. The feature-branch worker/bridge source now uses profile 29. Staging bridge redeployment and controlled post-deployment verification remain pending; do not claim they are synchronized in the live Staging function.
+- Read-only Staging worker settings: `local_worker_enabled=true`, `source_enqueue_enabled=false`, `daily_budget=5`. No setting was changed in this continuation.
+- Staging contains three published synthetic Dictionary test catalogue records (English→Chinese, English→Malay, English→Japanese) created under the older profile 25. No course scan records exist. No new source scan, enqueue, claim or publication occurred in this continuation.
+- No Production migration, Production Edge Function deployment, Production data/settings change, paid service, merge or release occurred.
+
+## Remaining release gates
+
+1. Complete latest-head CI and the retry-enabled 12-direction local model smoke.
+2. Complete and inspect the full Chinese/Malay/Japanese 1-vs-10 benchmark matrix on profile 29; review every failed sample, especially Malay.
+3. After the model/contract gates pass, synchronize the Staging bridge to profile 29 under the previously granted Staging-only validation scope, then verify the deployed function profile and run controlled synthetic negative/positive tests. Keep source enqueue disabled unless a separately confirmed test procedure requires otherwise.
+4. Recheck Staging queue, attempts, catalogue, worker settings and language configuration. Do not treat the three profile-25 synthetic rows as evidence for profile 29.
+5. Complete the catalogue RPC/security-definer review and production migration/deployment plan.
+6. Keep Production untouched until the applicable explicit release approval. No merge or release has occurred.
+
+No paid inference API, paid runner, or paid activation was introduced.
