@@ -48,6 +48,13 @@ test("furigana segments must align to the exact written form and kana reading",(
   assert.ok(result.errors.some(error=>error.includes("furigana readings must concatenate")));
 });
 
+test("kanji-bearing headwords require aligned furigana for expanded learning panels",()=>{
+  const candidate=clone();
+  delete candidate.words.find(item=>item.id==="ja.word.gakkou").furigana;
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("furigana is required for kanji-bearing headwords")));
+});
+
 test("Japanese readings require kana and romaji is kept as a separate Latin-script aid",()=>{
   const candidate=clone();
   candidate.words[0].reading="yama";
