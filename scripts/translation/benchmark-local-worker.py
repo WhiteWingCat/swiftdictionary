@@ -55,6 +55,14 @@ def main():
     ))
     payloads=[(source,*translated) for source,translated in zip(sources,translated_batch)]
     model_generation_calls=getattr(translator,"generation_calls",0)-generation_calls_before
+    generation_metrics={
+     "single_generation_calls":getattr(translator,"single_generation_calls",0),
+     "structured_generation_calls":getattr(translator,"structured_generation_calls",0),
+     "translation_batch_attempts":getattr(translator,"translation_batch_attempts",0),
+     "translation_batch_fallbacks":getattr(translator,"translation_batch_fallbacks",0),
+     "headword_batch_attempts":getattr(translator,"headword_batch_attempts",0),
+     "headword_batch_fallbacks":getattr(translator,"headword_batch_fallbacks",0)
+    }
     print(json.dumps({"event":"translation_complete","target_language":target,"batch_size":size,
       "generation_ms":round(translation_ms,3),"model_generation_calls":model_generation_calls}),flush=True)
     structural_ms=similarity_ms=semantic_ms=0.0
@@ -139,7 +147,7 @@ def main():
     trial_rows.append({
       "repeat":repeat+1,"records":size,"queue_wait_ms_simulated":round(queue_wait,3),
       "translation_generation_ms":round(translation_ms,3),
-      "model_generation_calls":model_generation_calls,
+      "model_generation_calls":model_generation_calls,**generation_metrics,
       "structural_qa_ms":round(structural_ms,3),"similarity_screen_ms":round(similarity_ms,3),
       "semantic_fluency_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
       "total_local_processing_ms":round((completed-claimed)*1000,3),
@@ -147,7 +155,9 @@ def main():
       "similarity_scores":[round(x,4) for x in similarities],"statuses":statuses,
       "publication_mode":"in-memory simulation; no database write"
     })
-   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","model_generation_calls","structural_qa_ms","similarity_screen_ms","semantic_fluency_review_ms","publication_ms_simulated","total_local_processing_ms"]
+   metric_keys=["queue_wait_ms_simulated","translation_generation_ms","model_generation_calls","single_generation_calls",
+    "structured_generation_calls","translation_batch_attempts","translation_batch_fallbacks",
+    "headword_batch_attempts","headword_batch_fallbacks","structural_qa_ms","similarity_screen_ms","semantic_fluency_review_ms","publication_ms_simulated","total_local_processing_ms"]
    summary={k:round(statistics.median(row[k] for row in trial_rows),3) for k in metric_keys}
    summary.update({"target_language":target,"batch_size":size,"repeats":args.repeats,"trials":trial_rows})
    summary["records_per_second"]=round(size/(summary["total_local_processing_ms"]/1000),4) if summary["total_local_processing_ms"]>0 else 0.0
