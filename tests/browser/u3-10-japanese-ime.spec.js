@@ -183,7 +183,6 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
-  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
@@ -204,10 +203,12 @@ test("Japanese target translation is visible in an English Dictionary word detai
 
 test("Japanese target translation is visible in the Chinese Dictionary detail", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
+  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await chooseLanguageValue(page,"courseSelect","zh");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
+  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
@@ -226,10 +227,12 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
 
 test("Japanese target translation is visible in the Malaysian Standard Malay Dictionary detail", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
+  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await chooseLanguageValue(page,"courseSelect","ms");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("ms");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
+  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
