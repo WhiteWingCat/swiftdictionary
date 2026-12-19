@@ -13,6 +13,7 @@ The initial source pilot is `content/languages/ja/dictionary/source-content.json
 - Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit, surface-aligned segment data and is required for kanji-bearing lexical headwords.
 - JLPT bands are estimated N5–N1 curriculum placements, never official exhaustive classifications.
 - Source text is NFC-preserved. Search-only compatibility normalization must not overwrite source strings.
+- Every character and lexical word record has a positive integer `revision`. Increment only the affected record's revision whenever its translatable source payload changes; the Japanese Dictionary exporter uses this revision to invalidate stale Translation Bus output.
 - The release target remains at least 1,000 unique lexical headwords. Character records, senses, examples and relationship edges do not count toward that target.
 
 The U4.0 source-only validator is `scripts/japanese/validate-japanese-source-content.mjs`. It checks character/word identity, kana and romaji fields, contextual kanji readings, furigana alignment, parts of speech, conjugation classes, estimated JLPT bands, provenance, unique headwords and reciprocal character/compound relationships. It rejects embedded translation payloads. Use `--min-headwords=1000` only for final release-candidate validation.
