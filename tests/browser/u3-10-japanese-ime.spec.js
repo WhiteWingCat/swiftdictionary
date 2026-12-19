@@ -187,6 +187,7 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
+  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
 
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
 
@@ -210,6 +211,7 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
+  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.zh?.["上"], { timeout:30000 });
 
   await page.locator("#search").fill("上");
@@ -231,6 +233,7 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
+  await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
 
   await page.locator("#search").fill("baik");
