@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04",
+  "contentVersion": "u4.0-ja-source-batch-05-family-foundation",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -3047,7 +3047,10 @@
       "characterComponents": [
         "ja.kanji.yama"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.kazan",
+        "ja.word.yamamichi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -3079,6 +3082,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.yama"
       ]
     },
     {
@@ -3104,7 +3110,15 @@
         "ja.kanji.kou"
       ],
       "relatedWordIds": [
-        "ja.word.gakusei"
+        "ja.word.gakusei",
+        "ja.word.manabu",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
       ],
       "jlpt": {
         "band": "N5",
@@ -3137,6 +3151,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3161,7 +3178,23 @@
         "ja.kanji.gaku",
         "ja.kanji.sei"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou",
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.seito",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -3193,6 +3226,10 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku",
+        "ja.family.sei"
       ]
     },
     {
@@ -3217,7 +3254,17 @@
       "characterComponents": [
         "ja.kanji.gaku"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -3265,6 +3312,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3289,7 +3339,15 @@
       "characterComponents": [
         "ja.kanji.sei"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.seito",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -3337,6 +3395,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.sei"
       ]
     },
     {
@@ -3360,7 +3421,15 @@
       "characterComponents": [
         "ja.kanji.sei"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.ikiru",
+        "ja.word.sensei",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.seito",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -3393,6 +3462,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.sei"
       ]
     },
     {
@@ -3417,7 +3489,15 @@
         "ja.kanji.saki",
         "ja.kanji.sei"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.seito",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -3449,6 +3529,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.sei"
       ]
     },
     {
@@ -3473,7 +3556,17 @@
         "ja.kanji.dai",
         "ja.kanji.gaku"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -3505,6 +3598,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3534,7 +3630,23 @@
         "ja.kanji.gaku",
         "ja.kanji.sei"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou",
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.seito",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -3566,6 +3678,10 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku",
+        "ja.family.sei"
       ]
     },
     {
@@ -3590,7 +3706,17 @@
         "ja.kanji.gaku",
         "ja.kanji.nen"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -3622,6 +3748,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3646,7 +3775,17 @@
         "ja.kanji.gaku",
         "ja.kanji.shuu"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -3678,6 +3817,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3702,7 +3844,17 @@
         "ja.kanji.nyuu",
         "ja.kanji.gaku"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -3734,6 +3886,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3875,7 +4030,17 @@
         "ja.kanji.gaku",
         "ja.kanji.kou"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.chuugakkou"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -3907,6 +4072,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3936,7 +4104,17 @@
         "ja.kanji.gaku",
         "ja.kanji.kou"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -3968,6 +4146,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.gaku"
       ]
     },
     {
@@ -3992,7 +4173,15 @@
         "ja.kanji.sei",
         "ja.kanji.to"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -4024,6 +4213,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.sei"
       ]
     },
     {
@@ -4048,7 +4240,15 @@
         "ja.kanji.sei",
         "ja.kanji.katsu"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.seito",
+        "ja.word.jinsei"
+      ],
       "jlpt": {
         "band": "N4",
         "classification": "estimated",
@@ -4080,6 +4280,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.sei"
       ]
     },
     {
@@ -4104,7 +4307,15 @@
         "ja.kanji.jin",
         "ja.kanji.sei"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.seito",
+        "ja.word.seikatsu"
+      ],
       "jlpt": {
         "band": "N3",
         "classification": "estimated",
@@ -4136,6 +4347,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.sei"
       ]
     },
     {
@@ -4160,7 +4374,11 @@
         "ja.kanji.ka",
         "ja.kanji.yama"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.yama",
+        "ja.word.yamamichi",
+        "ja.word.kayoubi"
+      ],
       "jlpt": {
         "band": "N3",
         "classification": "estimated",
@@ -4192,6 +4410,10 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.yama",
+        "ja.family.hi"
       ]
     },
     {
@@ -4216,7 +4438,10 @@
         "ja.kanji.yama",
         "ja.kanji.michi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.yama",
+        "ja.word.kazan"
+      ],
       "jlpt": {
         "band": "N3",
         "classification": "estimated",
@@ -4248,6 +4473,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.yama"
       ]
     },
     {
@@ -4318,7 +4546,9 @@
       "characterComponents": [
         "ja.kanji.mizu"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.suiyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -4350,6 +4580,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.mizu"
       ]
     },
     {
@@ -4374,7 +4607,16 @@
         "ja.kanji.nichi",
         "ja.kanji.hon"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -4406,6 +4648,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi"
       ]
     },
     {
@@ -4435,7 +4680,16 @@
         "ja.kanji.hon",
         "ja.kanji.go"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -4467,6 +4721,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi"
       ]
     },
     {
@@ -4761,7 +5018,16 @@
         "ja.kanji.you",
         "ja.kanji.nichi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -4793,6 +5059,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi"
       ]
     },
     {
@@ -4822,7 +5091,17 @@
         "ja.kanji.you",
         "ja.kanji.nichi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.kazan",
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -4854,6 +5133,10 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.hi",
+        "ja.family.nichi"
       ]
     },
     {
@@ -4883,7 +5166,17 @@
         "ja.kanji.you",
         "ja.kanji.nichi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi",
+        "ja.word.mizu"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -4915,6 +5208,10 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi",
+        "ja.family.mizu"
       ]
     },
     {
@@ -4944,7 +5241,16 @@
         "ja.kanji.you",
         "ja.kanji.nichi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -4976,6 +5282,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi"
       ]
     },
     {
@@ -5005,7 +5314,16 @@
         "ja.kanji.you",
         "ja.kanji.nichi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.doyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -5037,6 +5355,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi"
       ]
     },
     {
@@ -5066,7 +5387,16 @@
         "ja.kanji.you",
         "ja.kanji.nichi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -5098,6 +5428,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi"
       ]
     },
     {
@@ -5122,7 +5455,16 @@
         "ja.kanji.mai",
         "ja.kanji.nichi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -5154,6 +5496,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.nichi"
       ]
     },
     {
@@ -5341,7 +5686,9 @@
       "characterComponents": [
         "ja.kanji.ie"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.kazoku"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -5373,6 +5720,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.ie"
       ]
     },
     {
@@ -5397,7 +5747,9 @@
         "ja.kanji.ie",
         "ja.kanji.zoku"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.ie"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -5429,6 +5781,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.ie"
       ]
     },
     {
@@ -5958,7 +6313,9 @@
       "characterComponents": [
         "ja.kanji.kuruma"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.densha"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -5990,6 +6347,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.kuruma"
       ]
     },
     {
@@ -6014,7 +6374,10 @@
         "ja.kanji.den",
         "ja.kanji.kuruma"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.denwa",
+        "ja.word.kuruma"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -6046,6 +6409,10 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.den",
+        "ja.family.kuruma"
       ]
     },
     {
@@ -6121,7 +6488,9 @@
         "ja.kanji.den",
         "ja.kanji.hanashi"
       ],
-      "relatedWordIds": [],
+      "relatedWordIds": [
+        "ja.word.densha"
+      ],
       "jlpt": {
         "band": "N5",
         "classification": "estimated",
@@ -6153,6 +6522,9 @@
       "revision": 1,
       "categories": [
         "daily-life"
+      ],
+      "wordFamilyIds": [
+        "ja.family.den"
       ]
     },
     {
@@ -81316,6 +81688,342 @@
         "generatedAt": "2026-12-19"
       },
       "revision": 1
+    }
+  ],
+  "wordFamilies": [
+    {
+      "id": "ja.family.gaku",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.gaku",
+      "representativeWordId": "ja.word.manabu",
+      "labelJa": "「学」を使う学校・学習の語",
+      "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。",
+      "memberWordIds": [
+        "ja.word.manabu",
+        "ja.word.gakkou",
+        "ja.word.gakusei",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.gakkou",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.gakusei",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.daigaku",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.daigakusei",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.gakunen",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.gakushuu",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.nyuugaku",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.shougakkou",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        },
+        {
+          "fromWordId": "ja.word.manabu",
+          "toWordId": "ja.word.chuugakkou",
+          "relationType": "shares-kanji",
+          "noteJa": "「学」は、学ぶことや学校での学習に関係する語に使われます。読み方は語によって異なります。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.sei",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.sei",
+      "representativeWordId": "ja.word.ikiru",
+      "labelJa": "「生」を使う生命・成長・学習の語",
+      "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。",
+      "memberWordIds": [
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.gakusei",
+        "ja.word.daigakusei",
+        "ja.word.seito",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.ikiru",
+          "toWordId": "ja.word.umareru",
+          "relationType": "shares-kanji",
+          "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。"
+        },
+        {
+          "fromWordId": "ja.word.ikiru",
+          "toWordId": "ja.word.sensei",
+          "relationType": "shares-kanji",
+          "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。"
+        },
+        {
+          "fromWordId": "ja.word.ikiru",
+          "toWordId": "ja.word.gakusei",
+          "relationType": "shares-kanji",
+          "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。"
+        },
+        {
+          "fromWordId": "ja.word.ikiru",
+          "toWordId": "ja.word.daigakusei",
+          "relationType": "shares-kanji",
+          "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。"
+        },
+        {
+          "fromWordId": "ja.word.ikiru",
+          "toWordId": "ja.word.seito",
+          "relationType": "shares-kanji",
+          "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。"
+        },
+        {
+          "fromWordId": "ja.word.ikiru",
+          "toWordId": "ja.word.seikatsu",
+          "relationType": "shares-kanji",
+          "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。"
+        },
+        {
+          "fromWordId": "ja.word.ikiru",
+          "toWordId": "ja.word.jinsei",
+          "relationType": "shares-kanji",
+          "noteJa": "「生」は、生きること・生まれること・人の成長や生活に関係する語に使われます。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.yama",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.yama",
+      "representativeWordId": "ja.word.yama",
+      "labelJa": "「山」を含む地形の語",
+      "noteJa": "「山」は、山そのものや山に関係する地形を表す語に含まれます。",
+      "memberWordIds": [
+        "ja.word.yama",
+        "ja.word.kazan",
+        "ja.word.yamamichi"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.yama",
+          "toWordId": "ja.word.kazan",
+          "relationType": "shares-kanji",
+          "noteJa": "「山」は、山そのものや山に関係する地形を表す語に含まれます。"
+        },
+        {
+          "fromWordId": "ja.word.yama",
+          "toWordId": "ja.word.yamamichi",
+          "relationType": "shares-kanji",
+          "noteJa": "「山」は、山そのものや山に関係する地形を表す語に含まれます。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.ie",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.ie",
+      "representativeWordId": "ja.word.ie",
+      "labelJa": "「家」を含む住まい・家族の語",
+      "noteJa": "「家」は、住まいを表すほか、家族や家庭に関係する複合語にも使われます。",
+      "memberWordIds": [
+        "ja.word.ie",
+        "ja.word.kazoku"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.ie",
+          "toWordId": "ja.word.kazoku",
+          "relationType": "shares-kanji",
+          "noteJa": "「家」は、住まいを表すほか、家族や家庭に関係する複合語にも使われます。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.hi",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.ka",
+      "representativeWordId": "ja.word.kazan",
+      "labelJa": "「火」を含む語",
+      "noteJa": "「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。同じ漢字でも語ごとに意味と読み方が異なります。",
+      "memberWordIds": [
+        "ja.word.kazan",
+        "ja.word.kayoubi"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.kazan",
+          "toWordId": "ja.word.kayoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。同じ漢字でも語ごとに意味と読み方が異なります。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.den",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.den",
+      "representativeWordId": "ja.word.denwa",
+      "labelJa": "「電」を含む電気・通信の語",
+      "noteJa": "「電」は電気を利用する機器や交通手段を表す複合語に使われます。",
+      "memberWordIds": [
+        "ja.word.denwa",
+        "ja.word.densha"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.denwa",
+          "toWordId": "ja.word.densha",
+          "relationType": "shares-kanji",
+          "noteJa": "「電」は電気を利用する機器や交通手段を表す複合語に使われます。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.kuruma",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.kuruma",
+      "representativeWordId": "ja.word.kuruma",
+      "labelJa": "「車」を含む乗り物の語",
+      "noteJa": "「車」は車両を表し、「電車」のような複合語の一部にもなります。",
+      "memberWordIds": [
+        "ja.word.kuruma",
+        "ja.word.densha"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.kuruma",
+          "toWordId": "ja.word.densha",
+          "relationType": "shares-kanji",
+          "noteJa": "「車」は車両を表し、「電車」のような複合語の一部にもなります。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.nichi",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.nichi",
+      "representativeWordId": "ja.word.mainichi",
+      "labelJa": "「日」を含む日付・曜日の語",
+      "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。",
+      "memberWordIds": [
+        "ja.word.mainichi",
+        "ja.word.nihon",
+        "ja.word.nihongo",
+        "ja.word.getsuyoubi",
+        "ja.word.kayoubi",
+        "ja.word.suiyoubi",
+        "ja.word.mokuyoubi",
+        "ja.word.kinyoubi",
+        "ja.word.doyoubi"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.nihon",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        },
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.nihongo",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        },
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.getsuyoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        },
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.kayoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        },
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.suiyoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        },
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.mokuyoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        },
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.kinyoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        },
+        {
+          "fromWordId": "ja.word.mainichi",
+          "toWordId": "ja.word.doyoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「日」は日・毎日・日本や曜日を表す語に使われ、複合語の中で読み方が変わります。"
+        }
+      ]
+    },
+    {
+      "id": "ja.family.mizu",
+      "relationType": "shared-kanji",
+      "characterId": "ja.kanji.mizu",
+      "representativeWordId": "ja.word.mizu",
+      "labelJa": "「水」を含む水・曜日の語",
+      "noteJa": "「水」は水そのものを表し、「水曜日」では曜日名の一部として使われます。",
+      "memberWordIds": [
+        "ja.word.mizu",
+        "ja.word.suiyoubi"
+      ],
+      "relationships": [
+        {
+          "fromWordId": "ja.word.mizu",
+          "toWordId": "ja.word.suiyoubi",
+          "relationType": "shares-kanji",
+          "noteJa": "「水」は水そのものを表し、「水曜日」では曜日名の一部として使われます。"
+        }
+      ]
     }
   ]
 }
