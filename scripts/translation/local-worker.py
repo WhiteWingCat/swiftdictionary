@@ -834,6 +834,21 @@ def _normalize_headword(value):
     value=unicodedata.normalize("NFKC",str(value or "")).casefold().strip()
     return re.sub(r"^[^\w]+|[^\w]+$","",value,flags=re.UNICODE)
 
+def is_headword_rejection(issues):
+    """Recognize clear reviewer wording variants for a rejected dictionary headword."""
+    if not isinstance(issues,list) or not issues:
+        return False
+    for issue in issues:
+        value=re.sub(r"[^a-z]+"," ",str(issue).lower()).strip()
+        if "headword" not in value:
+            return False
+        if not any(term in value for term in (
+            "wrong","incorrect","mismatch","inaccurate","not correct","invalid","mis translated"
+        )):
+            return False
+    return True
+
+
 def review_with_headword_backtranslation(source,target,source_language,target_language,content_type,translator,reviewer,debug=False):
     try:
         if debug:
@@ -849,7 +864,7 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
             issues=json.loads(str(error)[len(prefix):])
         except Exception:
             raise error
-        if not isinstance(issues,list) or not issues or not all("wrong headword" in str(issue).strip().lower() for issue in issues):
+        if not is_headword_rejection(issues):
             raise error
         source_headword=source.get("headword")
         target_headword=target.get("headword")
@@ -1253,7 +1268,7 @@ def main():
                 if verdict["approved"]:
                     continue
                 issues=[str(issue).strip().lower() for issue in verdict["issues"]]
-                if issues and all("wrong headword" in issue for issue in issues):
+                if is_headword_rejection(issues):
                     review_with_headword_backtranslation(
                         record["source"],record["target"],record["source_language"],
                         record["target_language"],"dictionary_entry",translator,reviewer,debug=True
@@ -1263,9 +1278,7 @@ def main():
                         record["source_language"]+"->"+record["target_language"]+": "+
                         json.dumps(verdict["issues"],ensure_ascii=False))
             for record,verdict in zip(negatives,verdicts[len(generated):]):
-                if verdict["approved"] or not any(
-                    "wrong headword" in str(issue).strip().lower() for issue in verdict["issues"]
-                ):
+                if verdict["approved"] or not is_headword_rejection(verdict["issues"]):
                     raise RuntimeError("Batch reviewer failed to reject the deliberately incorrect "+
                         record["target_language"]+" headword")
                 print(json.dumps({"target_language":record["target_language"],
