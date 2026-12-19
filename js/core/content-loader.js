@@ -407,9 +407,14 @@
         await ensure(code, "dictionary", translationCode);
       }
 
-      if (feature === "lessons" && code === "en") {
-        await loadSequential(assets.lessons.en.slice(0,1));
-        await loadSequential([...assets.lessons.en.slice(1), ...typingAssets, ...translationAssets(code, feature, translationCode)]);
+      if (feature === "lessons" && ["en","zh","ms"].includes(code)) {
+        // Lesson catalogues also contain many ordered tranches. Fetch them in
+        // bounded parallel batches while async=false preserves source order;
+        // this lets the target-language package become ready without a long
+        // serial download on Chinese and Malay courses.
+        const sources = [...(assets.lessons[code] || []), ...typingAssets, ...translationAssets(code, feature, translationCode)];
+        await loadSequential(sources.slice(0,1));
+        await loadConcurrent(sources.slice(1));
       } else if (feature === "dictionary" && ["en","zh","ms"].includes(code)) {
         // Every existing Dictionary course can have large supplemental translation
         // bundles. Load the first source asset before bounded concurrent batches,
