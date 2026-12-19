@@ -36,7 +36,7 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
   for (const asset of ["content-loader.js", "feature-loader.js"]) {
     const sedAsset = asset.replace(".js", "[.]js");
     assert.ok(
-      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + cacheVersion),
+      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + (asset === "content-loader.js" ? contentLoaderCacheVersion : cacheVersion)),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
