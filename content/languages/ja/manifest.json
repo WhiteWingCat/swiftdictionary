@@ -9,7 +9,7 @@
   "preparationOnly": true,
   "preparationMilestone": "U3.10",
   "launchMilestone": "U4.0",
-  "contentVersion": "u4.0-ja-source-0.2.0",
+  "contentVersion": "u4.0-ja-source-0.3.0",
   "capabilities": {
     "dictionary": false,
     "lessons": false,
@@ -30,7 +30,7 @@
       "files": [
         "content/languages/ja/dictionary/source-content.json"
       ],
-      "contentVersion": "u4.0-ja-source-0.2.0",
+      "contentVersion": "u4.0-ja-source-0.3.0",
       "knownHeadwordCount": 25,
       "characterRecordCount": 24,
       "targetHeadwordCount": 1000,
