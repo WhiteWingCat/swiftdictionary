@@ -64,6 +64,23 @@ NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 LATIN = re.compile(r"[A-Za-z]")
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
 KANA = re.compile(r"[\u3040-\u30ff]")
+def download_pinned_snapshot(snapshot_download, **kwargs):
+    """Retry transient Hugging Face throttling/network failures without weakening pinning."""
+    attempts=6
+    for attempt in range(attempts):
+        try:
+            return snapshot_download(**kwargs)
+        except Exception as error:
+            response=getattr(error,"response",None)
+            status=getattr(response,"status_code",None)
+            transient=(status==429 or (isinstance(status,int) and 500<=status<600) or
+                isinstance(error,(ConnectionError,TimeoutError)))
+            if not transient or attempt==attempts-1:
+                raise
+            delay=min(120,10*(2**attempt))
+            print(f"Hugging Face transient HTTP/network failure (status={status}); retry {attempt+1}/{attempts} in {delay}s",flush=True)
+            time.sleep(delay)
+
 MAX_BYTES, MAX_TOKENS, BATCH = 65536, 512, 8
 MIN_SIMILARITY = 0.42
 IMMUTABLE = {"id","code","question_type","difficulty","correct_option_id","expected_boolean","accepted_answers","answer","answer_index","answerIndex","order","level","topicId","topic_id","learning_objective_id","source_lesson_id"}
@@ -286,8 +303,8 @@ class Translator:
     def __init__(self):
         from huggingface_hub import snapshot_download
         from llama_cpp import Llama
-        path=snapshot_download(
-            repo_id=TRANSLATOR,revision=TRANSLATOR_REV,
+        path=download_pinned_snapshot(
+            snapshot_download,repo_id=TRANSLATOR,revision=TRANSLATOR_REV,
             allow_patterns=[TRANSLATOR_FILE]
         )
         model_path=os.path.join(path,TRANSLATOR_FILE)
@@ -498,7 +515,7 @@ class SimilarityGate:
     def __init__(self):
         from huggingface_hub import snapshot_download
         from sentence_transformers import SentenceTransformer
-        path=snapshot_download(repo_id=EMBEDDER,revision=EMBEDDER_REV,allow_patterns=["config.json","config_sentence_transformers.json","modules.json","sentence_bert_config.json","tokenizer.json","tokenizer_config.json","special_tokens_map.json","vocab.txt","1_Pooling/config.json","2_Dense/config.json","2_Dense/model.safetensors","model.safetensors"])
+        path=download_pinned_snapshot(snapshot_download,repo_id=EMBEDDER,revision=EMBEDDER_REV,allow_patterns=["config.json","config_sentence_transformers.json","modules.json","sentence_bert_config.json","tokenizer.json","tokenizer_config.json","special_tokens_map.json","vocab.txt","1_Pooling/config.json","2_Dense/config.json","2_Dense/model.safetensors","model.safetensors"])
         self.model=SentenceTransformer(path,device="cpu",local_files_only=True)
         self.model.max_seq_length=256
     def score(self,source,target):
@@ -532,8 +549,8 @@ class LocalSemanticReviewer:
     def __init__(self):
         from huggingface_hub import snapshot_download
         from llama_cpp import Llama
-        path=snapshot_download(
-            repo_id=REVIEWER,revision=REVIEWER_REV,
+        path=download_pinned_snapshot(
+            snapshot_download,repo_id=REVIEWER,revision=REVIEWER_REV,
             allow_patterns=REVIEWER_FILES
         )
         model_path=os.path.join(path,REVIEWER_FILES[0])
