@@ -1226,7 +1226,7 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 
 ## U3.11 — 2026-12-19 release-readiness continuation
 
-- Application branch head: `87224a4459a0f3623c333802c6de5cb9605a990b`; draft PR #60 remains open against `main`, not merged.
+- Application branch head: `ad344f8b13cb702da6ed61faaac979bb7cda06b7`; draft PR #60 remains open against `main`, not merged.
 - Added bounded retry/backoff for transient Hugging Face 429/5xx and requests-style/network failures across all three pinned model downloads, permanent-error no-retry behaviour, pinned model caching, a longer smoke timeout and workflow sequencing to avoid concurrent cold downloads. Hy-MT3 SHA-256 verification remains mandatory. Contract coverage includes retry/permanent errors, all snapshot call sites, cache and workflow order.
 - Recovered the previous benchmark artifacts: Chinese 1/1 and 10/10; Malay 0/1 and 8/10 with the semantic/fluency reviewers rejecting an unnatural door definition and awkward book definition; Japanese 1/1 passed but its ten-record comparison was interrupted. These results are prior-profile evidence, not a quality certification.
 - Strengthened Malay generation calibration with natural door/book definition examples and anti-calque guidance. Bumped worker and bridge source QA profile to `u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-29-ms-calibration` to invalidate approvals from the previous prompt profile. The new-profile benchmark is pending.
@@ -1243,4 +1243,6 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Supabase advisor's remaining U3.11 warning is the intentional public read-only RPC. Existing unrelated warnings include `confirm_my_age_eligibility` and leaked-password protection disabled. Performance advisor identifies unindexed translation-table foreign keys; queue-claim and source-registry lookup indexes exist. No speculative migration was added; large-catalogue query-plan measurement remains part of scale validation.
 - Detailed evidence: [U3.11 release-readiness continuation](conversation-archive/2026-12-19-u3-11-release-readiness-continuation.md).
 
-- Retry hardening follow-up: explicitly recognize requests-style `ConnectionError`/`Timeout` and common HTTPX transport exception classes, with a regression for transient connection reset. Latest-head model and infrastructure runs [50445545581](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445545581) and [50445545504](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445545504) are queued; latest head is `87224a4459a0f3623c333802c6de5cb9605a990b`.
+- Retry hardening follow-up: explicitly recognize requests-style `ConnectionError`/`Timeout` and common HTTPX transport exception classes, with a regression for transient connection reset. Latest-head model and infrastructure runs [50445659696](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659696) and [50445659689](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659689) are queued; latest head is `87224a4459a0f3623c333802c6de5cb9605a990b`.
+
+- Corrected the Malay batch-prompt test fixture to return a valid indexed JSON array, ensuring the regression exercises successful batch parsing rather than the fallback. Latest application head: `ad344f8b13cb702da6ed61faaac979bb7cda06b7`.
