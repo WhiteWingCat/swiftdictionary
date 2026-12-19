@@ -37,6 +37,7 @@
     {id:"i-adjective",label:"い形容詞"},
     {id:"na-adjective",label:"な形容詞"},
     {id:"adverb",label:"副詞"},
+    {id:"conjunction",label:"接続詞"},
     {id:"interjection",label:"感動詞"}
   ];
   const jlptBands = ["all","N5","N4","N3","N2","N1"];
