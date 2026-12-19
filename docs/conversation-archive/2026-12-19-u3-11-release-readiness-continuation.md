@@ -3,7 +3,7 @@
 ## Repository and release branch
 
 - Application branch: `u3.11-multilingual-translation-bus`.
-- Latest application head at this checkpoint: `9d43d79bafdc7fb43218a72b64d6a00f3574893d`.
+- Latest application head at this checkpoint: `2dc54847ee5a32b3accb0db2acfeb2674f9f4fd7`.
 - Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
 - U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
 
@@ -76,3 +76,11 @@ No paid inference API, paid runner, or paid activation was introduced.
 
 - Authenticated bridge status now reports its exact `qa_version`. Before installing local inference dependencies or claiming work, `get-worker-settings-via-oidc.mjs` compares the live bridge profile with the local worker's `QA_VERSION` and fails closed on any missing/mismatched profile. This prevents the current Staging bridge v6/profile25 from publishing under the worker's profile29. The Staging worker run is expected to stop at this handshake until the bridge is redeployed.
 - Latest application head: `9d43d79bafdc7fb43218a72b64d6a00f3574893d`. Latest infrastructure runs [50446205103](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446205103) and [50446200065](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446200065) are queued. The local model workflow [50445659696](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659696) has passed contract tests and is still running its pinned model smoke. The Staging worker workflow [50446200035](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446200035) is pending and will fail closed against the stale deployed profile if it runs before redeployment.
+
+
+## Full-course inventory activation path
+
+- The worker workflow now exposes an explicit manual `scan_course_inventory` dispatch option with target/source selection. It calls the existing complete-course scanner to inventory static Dictionary, Lessons, Daily Learning and Flashcards assets plus approved database-backed Quiz/EducationTile sources, then marks the course scan complete.
+- The full scan is opt-in and fails if private `source_enqueue_enabled` is false; it does not enable or modify any worker flags. It also cannot run until the OIDC worker-settings handshake confirms the deployed bridge QA profile matches the local worker.
+- After initial inventory, Quiz/EducationTile database triggers automatically enqueue approved inserts and relevant source-field edits. Static source changes are detected on main pushes; the six-hour scheduled workflow drains remaining queued jobs within the configured private daily budget.
+- Production URL/allowed-ref configuration and worker settings remain unset/disabled. The latest application branch head is `2dc54847ee5a32b3accb0db2acfeb2674f9f4fd7` (the latest code head is the preceding validator commit `b87b81c7f8ec6099a83d4922b77a3bc07404d62e`; subsequent commit only updates documentation).
