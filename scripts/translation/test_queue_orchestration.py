@@ -31,6 +31,8 @@ class FakeBridge:
         if action == "claim":
             jobs = self.claim_batches.pop(0) if self.claim_batches else []
             return {"ok": True, "jobs": jobs}
+        if action == "reuse":
+            return {"ok": True, "reused": False}
         if action == "publish":
             return {"ok": True, "published": self.published.get(payload["job_id"], True)}
         if action == "fail":
@@ -78,7 +80,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
     def test_published_and_superseded_jobs_are_counted(self):
         bridge = FakeBridge([sample_job(1), sample_job(2)], published={1: True, 2: False})
         result = worker.run_queue(2, bridge, fake_models)
-        self.assertEqual(result, {"claimed": 2, "published": 1, "superseded": 1, "failed": 0})
+        self.assertEqual(result, {"claimed": 2, "published": 1, "reused": 0, "superseded": 1, "failed": 0})
         actions = [call["action"] for call in bridge.calls]
         self.assertEqual(actions.count("publish"), 2)
         self.assertNotIn("fail", actions)
@@ -92,7 +94,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
             jobs[6:],
         ])
         result = worker.run_queue(6, bridge, fake_models)
-        self.assertEqual(result, {"claimed": 6, "published": 6, "superseded": 0, "failed": 0})
+        self.assertEqual(result, {"claimed": 6, "published": 6, "reused": 0, "superseded": 0, "failed": 0})
         claim_sizes = [call["batch_size"] for call in bridge.calls if call["action"] == "claim"]
         self.assertEqual(claim_sizes, [4, 2, 1])
         self.assertEqual(len([call for call in bridge.calls if call["action"] == "publish"]), 6)
@@ -122,7 +124,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
         models=(FakeTranslator(),FakeGate(),reviewer)
         bridge=FakeBridge([sample_job(31),sample_job(32,headword="book")])
         result=worker.run_queue(2,bridge,lambda:models)
-        self.assertEqual(result,{"claimed":2,"published":2,"superseded":0,"failed":0})
+        self.assertEqual(result,{"claimed":2,"published":2,"reused":0,"superseded":0,"failed":0})
         self.assertEqual(len(reviewer.batches),1)
         self.assertEqual(len(reviewer.batches[0]),2)
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
@@ -132,7 +134,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
         models=(FakeTranslator(),FakeGate(),reviewer)
         bridge=FakeBridge([sample_job(33),sample_job(34,headword="reject")])
         result=worker.run_queue(2,bridge,lambda:models)
-        self.assertEqual(result,{"claimed":2,"published":1,"superseded":0,"failed":1})
+        self.assertEqual(result,{"claimed":2,"published":1,"reused":0,"superseded":0,"failed":1})
         published=[call["job_id"] for call in bridge.calls if call["action"]=="publish"]
         failed=[call["job_id"] for call in bridge.calls if call["action"]=="fail"]
         self.assertEqual(published,[33])
