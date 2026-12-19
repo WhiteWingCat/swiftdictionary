@@ -427,31 +427,43 @@
 
       const packageRecord = mergePackage(code, feature, translationCode);
       if (feature === "lessons") {
-        try {
-          const lessonSources = (packageRecord.lessons?.permanent || []).map(record => record.legacySource || record);
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyLessons?.(lessonSources, code, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Lesson translations could not be refreshed; existing lesson overlays remain available.", translationError);
+        const lessonSources = (packageRecord.lessons?.permanent || []).map(record => record.legacySource || record);
+        const applyPublishedLessons = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyLessons;
+        if (typeof applyPublishedLessons === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyLessons(lessonSources, code, translationCode))
+            .then(() => window.SwiftDictionaryLessons?.refreshTranslation?.())
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Lesson translations could not be refreshed; existing lesson overlays remain available.", translationError);
+            });
         }
       }
       if (feature === "dailyLearning" && code !== translationCode) {
-        try {
-          const dailySources = code === "en"
-            ? window.SWIFT_DAILY_LEARNING_CONTENT?.en
-            : packageRecord.dailyLearning || window.SWIFT_DAILY_LEARNING_CONTENT?.[code];
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDailyLearning?.(dailySources, code, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Daily Learning translations could not be refreshed; existing content remains available.", translationError);
+        const dailySources = code === "en"
+          ? window.SWIFT_DAILY_LEARNING_CONTENT?.en
+          : packageRecord.dailyLearning || window.SWIFT_DAILY_LEARNING_CONTENT?.[code];
+        const applyPublishedDailyLearning = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDailyLearning;
+        if (typeof applyPublishedDailyLearning === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyDailyLearning(dailySources, code, translationCode))
+            .then(() => window.refreshDailyLearningTranslation?.())
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Daily Learning translations could not be refreshed; existing content remains available.", translationError);
+            });
         }
       }
       if (feature === "flashcards" && code !== translationCode && (code === "en" || code === "zh")) {
-        try {
-          const flashcardSources = code === "en"
-            ? window.SWIFT_CURATED_ENGLISH_FLASHCARD_PHRASES || []
-            : packageRecord.flashcards?.cards || [];
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyFlashcards?.(flashcardSources, code, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Flashcard translations could not be refreshed; existing content remains available.", translationError);
+        const flashcardSources = code === "en"
+          ? window.SWIFT_CURATED_ENGLISH_FLASHCARD_PHRASES || []
+          : packageRecord.flashcards?.cards || [];
+        const applyPublishedFlashcards = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyFlashcards;
+        if (typeof applyPublishedFlashcards === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyFlashcards(flashcardSources, code, translationCode))
+            .then(() => window.SwiftDictionaryFlashcards?.refreshTranslation?.())
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Flashcard translations could not be refreshed; existing content remains available.", translationError);
+            });
         }
       }
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
