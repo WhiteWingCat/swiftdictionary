@@ -410,7 +410,11 @@
       if (feature === "lessons" && code === "en") {
         await loadSequential(assets.lessons.en.slice(0,1));
         await loadSequential([...assets.lessons.en.slice(1), ...typingAssets, ...translationAssets(code, feature, translationCode)]);
-      } else if (feature === "dictionary" && code === "en") {
+      } else if (feature === "dictionary" && ["en","zh","ms"].includes(code)) {
+        // Every existing Dictionary course can have large supplemental translation
+        // bundles. Load the first source asset before bounded concurrent batches,
+        // preserving deterministic script execution order without serially fetching
+        // dozens of Japanese support-language tranches (especially for Malay).
         const sources = assetsFor(code, feature, translationCode);
         await loadSequential(sources.slice(0,1));
         await loadConcurrent(sources.slice(1));
