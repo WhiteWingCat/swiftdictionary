@@ -149,6 +149,7 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
       continue;
     }
     if (!/^ja\.kanji\.[a-z0-9][a-z0-9._-]*$/i.test(character.id || "")) errors.push(field + ".id must be a stable ja.kanji.-prefixed identifier.");
+    if (!Number.isInteger(character.revision) || character.revision < 1) errors.push(field + ".revision must be a positive integer for Translation Bus source tracking.");
     if (character.id && characterIds.has(character.id)) errors.push(field + ".id duplicates " + character.id + ".");
     if (character.id) {
       characterIds.add(character.id);
@@ -199,6 +200,7 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
       continue;
     }
     if (!/^ja\.word\.[a-z0-9][a-z0-9._-]*$/i.test(word.id||"")) errors.push(field+".id must be a stable ja.word.-prefixed identifier.");
+    if (!Number.isInteger(word.revision) || word.revision < 1) errors.push(field+".revision must be a positive integer for Translation Bus source tracking.");
     if (word.id && wordIds.has(word.id)) errors.push(field+".id duplicates "+word.id+".");
     if (word.id) {
       wordIds.add(word.id);
