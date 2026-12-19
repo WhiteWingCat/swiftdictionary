@@ -1473,7 +1473,7 @@
           "examples": [
             {
               "sentence": "私は今年、二年生です。",
-              "reading": "わたしはことし、にねんせいです",
+              "reading": "わたしはことしにねんせいです",
               "romaji": "Watashi wa kotoshi, ninensei desu."
             }
           ]
@@ -1525,7 +1525,7 @@
           "examples": [
             {
               "sentence": "毎日、日本語を学習します。",
-              "reading": "まいにち、にほんごをがくしゅうします",
+              "reading": "まいにちにほんごをがくしゅうします",
               "romaji": "Mainichi, nihongo o gakushū shimasu."
             }
           ]
@@ -1577,7 +1577,7 @@
           "examples": [
             {
               "sentence": "来年、大学に入学します。",
-              "reading": "らいねん、だいがくににゅうがくします",
+              "reading": "らいねんだいがくににゅうがくします",
               "romaji": "Rainen, daigaku ni nyūgaku shimasu."
             }
           ]
@@ -1629,7 +1629,7 @@
           "examples": [
             {
               "sentence": "姉は今年、大学を卒業します。",
-              "reading": "あねはことし、だいがくをそつぎょうします",
+              "reading": "あねはことしだいがくをそつぎょうします",
               "romaji": "Ane wa kotoshi, daigaku o sotsugyō shimasu."
             }
           ]
@@ -2149,7 +2149,7 @@
           "examples": [
             {
               "sentence": "毎朝、水を飲みます。",
-              "reading": "まいあさ、みずをのみます",
+              "reading": "まいあさみずをのみます",
               "romaji": "Maiasa, mizu o nomimasu."
             }
           ]
