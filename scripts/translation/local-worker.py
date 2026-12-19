@@ -79,8 +79,10 @@ def download_pinned_snapshot(snapshot_download, **kwargs):
         except Exception as error:
             response=getattr(error,"response",None)
             status=getattr(response,"status_code",None)
+            network_names={"ConnectionError","Timeout","TimeoutError","ConnectTimeout","ReadTimeout","ConnectError","TimeoutException","RemoteProtocolError"}
+            network_failure=any(base.__name__ in network_names for base in type(error).__mro__)
             transient=(status==429 or (isinstance(status,int) and 500<=status<600) or
-                isinstance(error,(ConnectionError,TimeoutError)))
+                isinstance(error,(ConnectionError,TimeoutError)) or network_failure)
             if not transient or attempt==attempts-1:
                 raise
             delay=min(120,10*(2**attempt))
