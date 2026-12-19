@@ -78,6 +78,23 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku",prompt)
         self.assertIn("Bahagian boleh bergerak pada bilik atau bangunan",prompt)
 
+    def test_malay_batch_prompt_contains_natural_definition_calibration(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"translations":[{"index":0,"translation":"pintu"},{"index":1,"translation":"Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku."}]}'}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        translator.translate([
+            "A movable part of a room or building that opens and closes to let people enter or leave.",
+            "A set of written or printed pages joined together inside a cover."
+        ],"en","ms")
+        prompt=translator.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Bahagian pada bilik atau bangunan yang boleh dibuka dan ditutup",prompt)
+        self.assertIn("Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku",prompt)
+        self.assertIn("membenarkan orang masuk atau keluar",prompt)
+
     def test_dictionary_payload_batch_uses_contextual_headword_batch_api(self):
         class FakeTranslator:
             def __init__(self): self.headword_batches=[]
