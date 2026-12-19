@@ -91,7 +91,11 @@ test("Japanese Dictionary overlays carry target-specific provenance into the U3.
   assert.equal(entry.senses[0].translationProvenance.ja.sourceName, "SwiftDictionary U3.10 Japanese Dictionary support overlay");
 
   const registered = [];
-  context.window.SWIFT_LANGUAGE_REGISTRY = { list: () => [{code:"en"},{code:"zh"},{code:"ms"},{code:"ja"}], normaliseCode: code => code };
+  context.window.SWIFT_LANGUAGE_REGISTRY = {
+    list: () => [{code:"en"},{code:"zh"},{code:"ms"},{code:"ja"}],
+    normaliseCode: code => code,
+    get: code => ({code,adapter:"legacy",locale:code==="ja"?"ja-JP":"en",capabilities:{}})
+  };
   context.window.SWIFT_CONTENT_CONTRACTS = { validateTranslation: () => [] };
   context.window.SWIFT_TRANSLATION_REGISTRY = {
     get: () => null,
