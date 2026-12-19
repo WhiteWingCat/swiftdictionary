@@ -163,9 +163,15 @@ def main():
    }
    out=Path(args.output)
    out.write_text(json.dumps(checkpoint,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+   failed_records=[
+    {"source_id":status.get("source_id"),"stage":status.get("stage"),"reason":status.get("reason"),
+     "issues":status.get("issues"),"score":status.get("score")}
+    for trial in summary["trials"] for status in trial["statuses"] if status["status"]!="qa_passed"
+   ]
    print(json.dumps({"event":"comparison_complete","target_language":target,"batch_size":size,
      "qa_passed":summary["trials"][0]["qa_passed"],"failed":summary["trials"][0]["failed"],
-     "records_per_second":summary["records_per_second"],"checkpoint":str(out)},ensure_ascii=False),flush=True)
+     "failed_records":failed_records,"records_per_second":summary["records_per_second"],
+     "checkpoint":str(out)},ensure_ascii=False),flush=True)
  report={
   "benchmark":"SwiftDictionary U3.11 local translation pipeline",
   "complete":True,
