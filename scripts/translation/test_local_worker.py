@@ -29,6 +29,21 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(len(calls),3)
         self.assertEqual([call.args[0] for call in sleep.call_args_list],[10,20])
 
+    def test_huggingface_snapshot_download_retries_requests_style_network_errors(self):
+        class ConnectionError(Exception):
+            pass
+        calls=[]
+        def download(**kwargs):
+            calls.append(kwargs)
+            if len(calls)==1:
+                raise ConnectionError("temporary connection reset")
+            return "/cached/model"
+        with unittest.mock.patch.object(worker.time,"sleep") as sleep:
+            result=worker.download_pinned_snapshot(download,repo_id="pinned/model",revision="abc")
+        self.assertEqual(result,"/cached/model")
+        self.assertEqual(len(calls),2)
+        sleep.assert_called_once_with(10)
+
     def test_huggingface_snapshot_download_does_not_retry_permanent_errors(self):
         class NotFoundError(Exception):
             response=type("Response",(),{"status_code":404})()
