@@ -10,7 +10,7 @@ test("U4.0 Japanese source catalogue validates without target-language translati
   const result=validateJapaneseSourceContent(source);
   assert.deepEqual(result,{valid:true,charactersChecked:77,wordsChecked:1794,lexicalHeadwordsChecked:1794,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
-  assert.equal(source.contentVersion,"u4.0-ja-source-batch-04");
+  assert.equal(source.contentVersion,"u4.0-ja-source-batch-05-family-foundation");
   assert.ok(source.words.some(item=>item.id==="ja.word.getsuyoubi"&&item.reading==="げつようび"));
   assert.ok(source.words.some(item=>item.id==="ja.word.kazoku"&&item.characterComponents.includes("ja.kanji.ie")));
   assert.equal(source.characters.find(item=>item.character==="学").readings.length,3);
@@ -147,4 +147,36 @@ test("Japanese Dictionary topic IDs and part-of-speech tags are validated",()=>{
   const result=validateJapaneseSourceContent(candidate);
   assert.ok(result.errors.some(error=>error.includes("unsupported topic filter ID")));
   assert.ok(result.errors.some(error=>error.includes("unsupported Japanese word-class tag")));
+});
+
+test("curated Japanese word families connect real headwords through explicit shared-kanji relationships",()=>{
+  assert.equal(source.wordFamilies.length,9);
+  const byId=new Map(source.words.map(word=>[word.id,word]));
+  for(const family of source.wordFamilies){
+    assert.ok(family.memberWordIds.length>=2);
+    assert.ok(family.memberWordIds.includes(family.representativeWordId));
+    assert.ok(family.relationships.length>0);
+    for(const wordId of family.memberWordIds){
+      const word=byId.get(wordId);
+      assert.ok(word, "missing family member "+wordId);
+      assert.ok(word.wordFamilyIds.includes(family.id));
+      assert.ok(word.relatedWordIds.some(id=>family.memberWordIds.includes(id)&&id!==wordId));
+      assert.ok(word.characterComponents.includes(family.characterId));
+    }
+  }
+});
+
+test("Japanese word-family validator rejects unknown members and invalid shared-kanji edges",()=>{
+  const candidate=clone();
+  candidate.wordFamilies[0].memberWordIds.push("ja.word.not-present");
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("memberWordIds references unknown word")));
+});
+
+test("Japanese word-family validator rejects a member that does not contain the declared kanji",()=>{
+  const candidate=clone();
+  candidate.wordFamilies[0].memberWordIds.push("ja.word.umareru");
+  candidate.words.find(word=>word.id==="ja.word.umareru").wordFamilyIds.push(candidate.wordFamilies[0].id);
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("does not contain the declared shared character")));
 });
