@@ -167,12 +167,12 @@ test("Japanese localization is wired to standalone Terms, Sources, Feedback, Pre
     const html=fs.readFileSync(path.resolve(__dirname,"..",page),"utf8");
     assert.match(html,/<body[^>]*data-ui-surface="standalone"/i,page+" is in the UI localization surface");
     assert.match(html,/standalone-language-preference\.js\?v=3\.10\.0-ja1/,page+" loads the shared saved-preference bridge");
-    assert.match(html,/js\/core\/ui-localization-loader\.js\?v=3\.10\.0-ja1/,page+" loads the lazy Japanese localization loader");
+    assert.match(html,/js\/core\/ui-localization-loader\.js\?v=3\.10\.0-ja55/,page+" loads the lazy Japanese localization loader");
   }
   const loader=fs.readFileSync(path.resolve(__dirname,"../js/core/ui-localization-loader.js"),"utf8");
-  assert.match(loader,/ui-localization\.js\?v=3\.10\.0-ja4/,"lazy loader references the versioned Japanese catalogue");
+  assert.match(loader,/ui-localization\.js\?v=3\.10\.0-ja55/,"lazy loader references the versioned Japanese catalogue");
   const appHtml=fs.readFileSync(path.resolve(__dirname,"../index.html"),"utf8");
-  assert.match(appHtml,/ui-localization-loader\.js\?v=3\.10\.0-ja1/,"application shell uses the lazy localization loader");
+  assert.match(appHtml,/ui-localization-loader\.js\?v=3\.10\.0-ja55/,"application shell uses the lazy localization loader");
   const cases=[
     ["Terms & Conditions","利用規約"],
     ["This page is a publication placeholder, not a contract or a binding set of Terms. No acceptance of Terms is being requested or recorded. A complete version is deferred while the service operator, contact details and data-handling disclosures are confirmed. This page does not claim that legal or privacy review has been completed or that SwiftDictionary is legally approved.","このページは公開準備中であることを示す案内であり、契約または拘束力のある利用規約ではありません。利用規約への同意を求めたり、同意を記録したりすることはありません。サービス運営者、連絡先、データの取扱いに関する開示内容を確認するまで、完全版の公開を延期しています。このページは、法務・プライバシー審査が完了したことや、SwiftDictionaryが法的な承認を受けたことを示すものではありません。"],
