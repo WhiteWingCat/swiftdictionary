@@ -47,3 +47,10 @@
 6. Keep Production untouched until the applicable explicit release approval. No merge or release has occurred.
 
 No paid inference API, paid runner, or paid activation was introduced.
+
+## Follow-up read-only security/performance review
+
+- Staging Supabase advisors were inspected. The only U3.11 security warning is the intentionally public read-only `public.u311_get_published_translations` SECURITY DEFINER RPC. Its function body uses an empty search_path and fully qualified references, accepts only 1–200 source IDs, joins exact source revision/hash against the source registry, and returns only `automated_qa_status='passed'` rows. Its anon/authenticated execute grant is necessary for runtime read access; no permission change was made.
+- All other U3.11 RPCs are executable only by `service_role`. U3.11 private tables have RLS enabled with no browser policies and remain in the non-exposed `private` schema.
+- Other advisor warnings include existing non-U3.11 findings (the age-eligibility SECURITY DEFINER function and leaked-password protection disabled). No Auth settings were changed.
+- Performance advisor identifies unindexed foreign keys on several translation tables. The queue-claim partial index and source-registry lookup index exist. No speculative index migration was added without workload evidence; query plans and large-catalogue lookup performance remain a release-scale verification item.
