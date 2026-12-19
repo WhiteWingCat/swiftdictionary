@@ -2,11 +2,22 @@
   "currentVersion": "3.10.0",
   "title": "SwiftDictionary Update 3.10.0",
   "releasedAt": "2026-12-18",
-  "intro": "Japanese translation will come soon in U4.0.",
+  "intro": "Japanese is now an optional translation target for all three existing Dictionary courses: English, Simplified Chinese and Malaysian Standard Malay. Japanese translations are available across the existing learning activities, and all three Dictionary catalogues have complete Japanese translation coverage. The standalone Japanese learning course and Japanese-source translations are planned for U4.0.",
   "sections": {
-    "added": [],
-    "changed": [],
-    "fixed": [],
-    "removed": []
+    "added": [
+      "Added Japanese as a translation target for the existing English, Simplified Chinese and Malaysian Standard Malay courses.",
+      "Added Japanese translations for existing Lessons, Daily Learning, Quiz, Flashcards and EducationTile content, plus Dictionary translation overlays."
+    ],
+    "changed": [
+      "Kept the selected learning course unchanged when switching the translation target to Japanese.",
+      "Preserved Quiz answer language, canonical question identity and source answer keys while Japanese translations are displayed."
+    ],
+    "fixed": [
+      "Completed Japanese Dictionary translation coverage for all 2,414 English entries (3,029 senses), 1,710 Simplified Chinese entries (1,849 senses) and 3,848 Malaysian Standard Malay entries (3,870 senses), preserving source sense and example counts.",
+      "Improved translation-target loading and source-revision checks so Japanese overlays are used only with the exact supported source content."
+    ],
+    "removed": [
+      "No existing course, approved source question, answer key or learner progress was removed."
+    ]
   }
 }
