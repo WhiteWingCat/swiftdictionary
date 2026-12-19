@@ -49,5 +49,16 @@ try{
  assert.notEqual(empty.status,0,"unfiltered export must stay disabled");
  const unguarded=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","en","--all-ids","--out",out],{encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"0"}});
  assert.notEqual(unguarded.status,0,"all-entry export must require the internal diff guard");
+ const japaneseOut=path.join(temp,"japanese-all.jsonl");
+ const japanese=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","ja","--all-ids","--out",japaneseOut],{
+  encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"1"}
+ });
+ assert.equal(japanese.status,0,"Japanese full source diff export failed: "+japanese.stderr);
+ const japaneseRows=fs.readFileSync(japaneseOut,"utf8").trim().split(/\r?\n/).map(line=>JSON.parse(line));
+ const japaneseSource=JSON.parse(fs.readFileSync("content/languages/ja/dictionary/source-content.json","utf8"));
+ assert.equal(japaneseRows.length,japaneseSource.words.length+japaneseSource.characters.length);
+ assert.equal(japaneseRows.filter(row=>row.payload.record_kind==="lexical_word").length,japaneseSource.words.length);
+ assert.equal(japaneseRows.filter(row=>row.payload.record_kind==="kanji_character").length,japaneseSource.characters.length);
+ assert.ok(japaneseRows.every(row=>row.sourceLanguage==="ja"&&row.sourceRevision==="1"));
  process.stdout.write("Dictionary exporter fixtures passed for en/zh/ms/ja; unfiltered export is blocked.\n");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
