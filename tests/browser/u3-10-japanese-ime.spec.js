@@ -21,6 +21,21 @@ async function logDictionaryState(page,label){
   console.log(label,JSON.stringify(state));
 }
 
+async function holdPublishedTranslationRequests(page){
+  await page.waitForFunction(() => Boolean(window.SWIFT_TRANSLATION_CATALOGUE_CLIENT), { timeout:15000 });
+  await page.evaluate(() => {
+    Object.defineProperty(window,"SWIFT_TRANSLATION_CATALOGUE_CLIENT",{
+      configurable:true,
+      value:{
+        applyDictionary:()=>new Promise(()=>{}),
+        applyLessons:()=>new Promise(()=>{}),
+        applyDailyLearning:()=>new Promise(()=>{}),
+        applyFlashcards:()=>new Promise(()=>{})
+      }
+    });
+  });
+}
+
 async function chooseLanguageValue(page,id,value){
   const trigger=page.locator(`[data-control-for="${id}"] .sd-language-trigger`);
   await expect(trigger).toBeVisible();
@@ -183,6 +198,9 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
+  await holdPublishedTranslationRequests(page);
+  await holdPublishedTranslationRequests(page);
+  await holdPublishedTranslationRequests(page);
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
