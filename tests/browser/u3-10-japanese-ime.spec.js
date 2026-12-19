@@ -168,9 +168,10 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
 
   await page.locator("#search").fill("ability");
-  const card = page.locator("#wordGrid .word-card").filter({hasText:"ability"}).first();
+  const card = page.locator("#wordGrid .word-card:visible").first();
   await expect(card).toBeVisible();
   await card.click();
+  await expect(page.locator("#modalWord")).toHaveText("ability");
   await expect(page.locator("#modalWordTranslation")).toHaveText("能力");
   await expect(page.locator("#modalDefinition")).toContainText("技能や力");
 });
@@ -187,9 +188,10 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.zh?.["上"], { timeout:30000 });
 
   await page.locator("#search").fill("上");
-  const card = page.locator("#wordGrid .word-card").filter({hasText:"上"}).first();
+  const card = page.locator("#wordGrid .word-card:visible").first();
   await expect(card).toBeVisible();
   await card.click();
+  await expect(page.locator("#modalWord")).toHaveText("上");
   await expect(page.locator("#modalWordTranslation")).toHaveText("上（うえ・じょう）");
   await expect(page.locator("#modalDefinition")).toContainText("位置が高い");
 });
@@ -206,9 +208,10 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
 
   await page.locator("#search").fill("baik");
-  const card = page.locator("#wordGrid .word-card").filter({hasText:"baik"}).first();
+  const card = page.locator("#wordGrid .word-card:visible").first();
   await expect(card).toBeVisible();
   await card.click();
+  await expect(page.locator("#modalWord")).toHaveText("baik");
   await expect(page.locator("#modalWordTranslation")).toHaveText("良い・親切な");
   await expect(page.locator("#modalDefinition")).toContainText("品質や状態が良く");
 });
