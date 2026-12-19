@@ -1,13 +1,13 @@
 # Japanese source-course preparation and U4.0 expansion
 
-**Current status:** U3.10 Japanese target-language content is present in Production for the existing English, Simplified Chinese and Malaysian Standard Malay courses. Japanese remains inactive as a separate learning course. U4.0 source-course implementation has started with a small, explicitly non-runtime Dictionary model pilot.
+**Current status:** U3.10 Japanese target-language content is present in Production for the existing English, Simplified Chinese and Malaysian Standard Malay courses. Japanese remains inactive as a separate learning course. U4.0 source-course implementation has started with a in-progress, explicitly non-runtime Japanese Dictionary source catalogue.
 
 ## U4.0 Japanese source-course implementation
 
 The source course is separate from the U3.10 Japanese translations used by existing courses. U4.0 source records are Japanese-only; the Translation Bus reviewer owns English, Simplified Chinese and Malaysian Standard Malay outputs. Do not add reviewer-owned target translations to Japanese source records, and do not manually rewrite rejected reviewer output without explicit owner approval.
 
-The initial source pilot is `content/languages/ja/dictionary/source-content.json`:
-- 24 kanji-character records and 25 lexical word headwords across the initial source-model pilot and first content batch. This is still an in-progress authoring package, not the 1,000-word release catalogue and not runtime content.
+The Japanese source catalogue is `content/languages/ja/dictionary/source-content.json`:
+- 76 kanji-character records and 76 lexical word headwords across the initial model pilot and source batches 01–02. Batch 02 adds everyday time/day vocabulary, family, animals, transport, common actions and descriptions. This remains an in-progress authoring package, not the 1,000-word release catalogue and not runtime content.
 - Character records are distinct from lexical word records. Each character's contextual readings point to example words; compound entries link back through explicit character-component and Related Words edges.
 - A character's grid reading is an explicitly selected contextual reading. It is not presented as the one universal reading of that kanji.
 - Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit, surface-aligned segment data and is required for kanji-bearing lexical headwords.
