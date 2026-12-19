@@ -59,6 +59,8 @@ try{
  assert.equal(japaneseRows.length,japaneseSource.words.length+japaneseSource.characters.length);
  assert.equal(japaneseRows.filter(row=>row.payload.record_kind==="lexical_word").length,japaneseSource.words.length);
  assert.equal(japaneseRows.filter(row=>row.payload.record_kind==="kanji_character").length,japaneseSource.characters.length);
- assert.ok(japaneseRows.every(row=>row.sourceLanguage==="ja"&&row.sourceRevision==="1"));
+ const japaneseRevisions=new Map([...japaneseSource.words,...japaneseSource.characters].map(record=>[record.id,String(record.revision)]));
+ assert.ok(japaneseRows.every(row=>row.sourceLanguage==="ja"&&row.sourceRevision===japaneseRevisions.get(row.sourceId)));
+ assert.ok(japaneseRows.some(row=>row.sourceId==="ja.word.kau"&&row.sourceRevision==="2"),"changed Japanese source records must export their incremented revision");
  process.stdout.write("Dictionary exporter fixtures passed for en/zh/ms/ja; unfiltered export is blocked.\n");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
