@@ -17,6 +17,7 @@ test("Japanese Dictionary publishes topic, word-class, JLPT and writing-system f
   assert.ok(filters.categories.length>=18);
   assert.ok(filters.wordClasses.some(x=>x.id==="noun"));
   assert.ok(filters.wordClasses.some(x=>x.id==="verb"));
+  assert.ok(filters.wordClasses.some(x=>x.id==="conjunction"));
   assert.deepEqual([...filters.jlptBands],["all","N5","N4","N3","N2","N1"]);
   assert.ok(filters.writingSystems.some(x=>x.id==="kanji"));
 });
