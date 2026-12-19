@@ -1186,7 +1186,7 @@ def run_queue(limit,bridge,model_factory=None):
     models=None
     disabled=False
     while totals["claimed"]<limit:
-        batch_size=min(4,limit-totals["claimed"])
+        batch_size=min(10,limit-totals["claimed"])
         claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":batch_size})
         if claim.get("disabled"):
             disabled=True
