@@ -46,10 +46,10 @@ jobs:
       - name: Run benchmark harness contracts
         run: python scripts/translation/test_benchmark_local_worker.py
   model-smoke-test:
-    if: inputs.run_model_smoke_test || (github.event_name == 'push' && contains(github.event.head_commit.message, 'Hy-MT3'))
+    if: inputs.run_model_smoke_test || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-local-model-smoke]'))
     needs: contract-tests
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
