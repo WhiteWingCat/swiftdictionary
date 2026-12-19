@@ -13,7 +13,7 @@
       "Preserved Quiz answer language, canonical question identity and source answer keys while Japanese translations are displayed."
     ],
     "fixed": [
-      "Completed Japanese Dictionary translation coverage: 2,414 fully translated English entries / 2,414 (3,029/3,029 senses); 1,710 fully translated Simplified Chinese entries / 1,710 (1,849/1,849 senses); and 3,848 fully translated Malaysian Standard Malay entries / 3,848 (3,870/3,870 senses).",
+      "Completed Japanese Dictionary translation coverage: English 2,414/2,414 fully translated entries (3,029/3,029 senses); Simplified Chinese 1,710/1,710 fully translated entries (1,849/1,849 senses); and Malaysian Standard Malay 3,848/3,848 fully translated entries (3,870/3,870 senses).",
       "Improved translation-target loading and source-revision checks so Japanese overlays are used only with the exact supported source content."
     ],
     "removed": [
