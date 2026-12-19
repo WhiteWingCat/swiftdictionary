@@ -116,6 +116,19 @@ Deno.test("OIDC bridge rejects main so this staging worker cannot target product
   assertEquals(supabase.calls.length, 0);
 });
 
+Deno.test("OIDC bridge accepts scheduled queue draining only on its configured ref", async () => {
+  const supabase = mockSupabase([]);
+  const response = await handleRequest(
+    await makeRequest(
+      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { ref: "refs/heads/main", event_name: "schedule" },
+    ),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5, allowedRef: "refs/heads/main" }),
+  );
+  assertEquals(response.status, 200);
+  assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
+});
+
 Deno.test("OIDC bridge accepts the exact manual-dispatch event", async () => {
   const supabase = mockSupabase([]);
   const response = await handleRequest(
@@ -148,7 +161,7 @@ Deno.test("OIDC bridge rejects wrong actor, ref, workflow and event", async () =
     { repository_owner_id: "999999" },
     { ref: "refs/heads/release" },
     { workflow_ref: "WhiteWingCat/swiftdictionary/.github/workflows/other.yml@refs/heads/u3.11-multilingual-translation-bus" },
-    { event_name: "schedule" },
+    { event_name: "pull_request" },
   ];
   for (const claims of invalidClaims) {
     const supabase = mockSupabase([]);
