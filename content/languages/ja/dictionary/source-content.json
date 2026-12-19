@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "languageCode": "ja",
+  "contentVersion": "u4.0-ja-source-0.1.0",
+  "releaseStatus": "pilot-not-for-runtime",
+  "characters": [
+    {
+      "id": "ja.kanji.yama",
+      "character": "山",
+      "meaningsJa": ["周囲の土地より高く盛り上がった自然の地形。"],
+      "readings": [
+        {
+          "id": "ja.reading.yama.kun",
+          "kana": "やま",
+          "romaji": "yama",
+          "type": "kun",
+          "contextWordId": "ja.word.yama",
+          "noteJa": "単独の語として使うときの一般的な読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.yama.kun",
+      "standaloneWordId": "ja.word.yama",
+      "relatedWordIds": ["ja.word.yama"],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常会話や初級教材で早い段階から使われる基本的な漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.gaku",
+      "character": "学",
+      "meaningsJa": ["知識や技能を身につけることに関係する漢字。"],
+      "readings": [
+        {
+          "id": "ja.reading.gaku.on",
+          "kana": "がく",
+          "romaji": "gaku",
+          "type": "on",
+          "contextWordId": "ja.word.gakkou",
+          "noteJa": "「学校」や「学生」などの熟語で使われる音読み。"
+        },
+        {
+          "id": "ja.reading.gaku.kun",
+          "kana": "まな",
+          "romaji": "mana",
+          "type": "kun",
+          "contextWordId": "ja.word.manabu",
+          "noteJa": "「学ぶ」で使われる訓読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.gaku.on",
+      "relatedWordIds": ["ja.word.gakkou", "ja.word.gakusei", "ja.word.manabu"],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "学校や学習に関する基本語で頻繁に使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.kou",
+      "character": "校",
+      "meaningsJa": ["学校や教育施設に関係する漢字。"],
+      "readings": [
+        {
+          "id": "ja.reading.kou.on",
+          "kana": "こう",
+          "romaji": "kō",
+          "type": "on",
+          "contextWordId": "ja.word.gakkou",
+          "noteJa": "「学校」などの熟語で使われる音読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.kou.on",
+      "relatedWordIds": ["ja.word.gakkou"],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級の学校生活語彙でよく見かける漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.sei",
+      "character": "生",
+      "meaningsJa": ["命を持つことや、生活、成長に関係する漢字。"],
+      "readings": [
+        {
+          "id": "ja.reading.sei.on",
+          "kana": "せい",
+          "romaji": "sei",
+          "type": "on",
+          "contextWordId": "ja.word.gakusei",
+          "noteJa": "「学生」などの熟語で使われる音読み。"
+        },
+        {
+          "id": "ja.reading.sei.kun",
+          "kana": "い",
+          "romaji": "i",
+          "type": "kun",
+          "contextWordId": "ja.word.ikiru",
+          "noteJa": "「生きる」で使われる訓読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.sei.on",
+      "relatedWordIds": ["ja.word.gakusei", "ja.word.ikiru"],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "人や生活に関する初級語彙で幅広く使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "ja.word.yama",
+      "writtenForm": "山",
+      "reading": "やま",
+      "romaji": "yama",
+      "furigana": [{"surface": "山", "reading": "やま"}],
+      "partOfSpeech": ["noun"],
+      "characterComponents": ["ja.kanji.yama"],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "自然や地理を話す初級の日常会話でよく使う基本語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.yama.1",
+          "definitionJa": "周囲の土地より高く盛り上がった地形。",
+          "examples": [
+            {
+              "sentence": "週末に山へ行きます。",
+              "reading": "しゅうまつにやまへいきます",
+              "romaji": "Shūmatsu ni yama e ikimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.gakkou",
+      "writtenForm": "学校",
+      "reading": "がっこう",
+      "romaji": "gakkō",
+      "furigana": [
+        {"surface": "学", "reading": "がっ"},
+        {"surface": "校", "reading": "こう"}
+      ],
+      "partOfSpeech": ["noun"],
+      "characterComponents": ["ja.kanji.gaku", "ja.kanji.kou"],
+      "relatedWordIds": ["ja.word.gakusei"],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "学校生活を説明する初級の日常語彙として頻繁に使われる。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.gakkou.1",
+          "definitionJa": "子どもや学生が、先生から知識や技能を学ぶ場所。",
+          "examples": [
+            {
+              "sentence": "毎朝、八時に学校へ行きます。",
+              "reading": "まいあさはちじにがっこうへいきます",
+              "romaji": "Maiasa, hachiji ni gakkō e ikimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.gakusei",
+      "writtenForm": "学生",
+      "reading": "がくせい",
+      "romaji": "gakusei",
+      "furigana": [
+        {"surface": "学", "reading": "がく"},
+        {"surface": "生", "reading": "せい"}
+      ],
+      "partOfSpeech": ["noun"],
+      "characterComponents": ["ja.kanji.gaku", "ja.kanji.sei"],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "学校や自己紹介などの初級会話で使う重要な人を表す語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.gakusei.1",
+          "definitionJa": "学校や大学などで勉強している人。",
+          "examples": [
+            {
+              "sentence": "姉は大学の学生です。",
+              "reading": "あねはだいがくのがくせいです",
+              "romaji": "Ane wa daigaku no gakusei desu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.manabu",
+      "writtenForm": "学ぶ",
+      "reading": "まなぶ",
+      "romaji": "manabu",
+      "furigana": [
+        {"surface": "学", "reading": "まな"},
+        {"surface": "ぶ", "reading": "ぶ"}
+      ],
+      "partOfSpeech": ["verb"],
+      "conjugationClass": "godan",
+      "characterComponents": ["ja.kanji.gaku"],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "基本的な「勉強する」より少し広い意味で使う動詞。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.manabu.1",
+          "definitionJa": "知識や技能を身につけるために、勉強したり経験したりする。",
+          "examples": [
+            {
+              "sentence": "新しい言葉を毎日学びます。",
+              "reading": "あたらしいことばをまいにちまなびます",
+              "romaji": "Atarashii kotoba o mainichi manabimasu."
+            }
+          ]
+        }
+      ],
+      "forms": [
+        {"surface": "学びます", "reading": "まなびます", "romaji": "manabimasu", "formType": "polite-present", "usageNoteJa": "丁寧な現在・未来の表現。"},
+        {"surface": "学んだ", "reading": "まなんだ", "romaji": "mananda", "formType": "past", "usageNoteJa": "過去に学習したことを表す。"}
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.ikiru",
+      "writtenForm": "生きる",
+      "reading": "いきる",
+      "romaji": "ikiru",
+      "furigana": [
+        {"surface": "生", "reading": "い"},
+        {"surface": "きる", "reading": "きる"}
+      ],
+      "partOfSpeech": ["verb"],
+      "conjugationClass": "ichidan",
+      "characterComponents": ["ja.kanji.sei"],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "生活や自然について説明するときに使う基本的な動詞。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.ikiru.1",
+          "definitionJa": "命を持つものとして生活し、活動する。",
+          "examples": [
+            {
+              "sentence": "自然の中で生きる動物を観察します。",
+              "reading": "しぜんのなかでいきるどうぶつをかんさつします",
+              "romaji": "Shizen no naka de ikiru dōbutsu o kansatsu shimasu."
+            }
+          ]
+        }
+      ],
+      "forms": [
+        {"surface": "生きます", "reading": "いきます", "romaji": "ikimasu", "formType": "polite-present", "usageNoteJa": "丁寧な現在・未来の表現。"},
+        {"surface": "生きた", "reading": "いきた", "romaji": "ikita", "formType": "past", "usageNoteJa": "過去に生きていたことを表す。"}
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    }
+  ]
+}
