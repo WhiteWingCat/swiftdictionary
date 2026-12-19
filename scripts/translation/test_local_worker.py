@@ -119,12 +119,19 @@ class TranslationWorkerContracts(unittest.TestCase):
 
 
     def test_headword_rejection_recognizes_material_reviewer_wording(self):
-        self.assertTrue(worker.is_headword_rejection(["wrong headword"]))
-        self.assertTrue(worker.is_headword_rejection(["headword: incorrect translation"]))
-        self.assertTrue(worker.is_headword_rejection(["headword mismatch with source"]))
-        self.assertFalse(worker.is_headword_rejection(["definition: incorrect translation"]))
-        self.assertFalse(worker.is_headword_rejection(["headword: alternative phrasing"]))
-        self.assertFalse(worker.is_headword_rejection([]))
+        self.assertTrue(worker.has_headword_rejection(["wrong headword"]))
+        self.assertTrue(worker.has_headword_rejection(["headword: incorrect translation"]))
+        self.assertTrue(worker.has_headword_rejection(["headword mismatch with source"]))
+        self.assertTrue(worker.has_headword_rejection([
+            "headword: incorrect translation","definition: incorrect translation"
+        ]))
+        self.assertFalse(worker.has_headword_rejection(["definition: incorrect translation"]))
+        self.assertFalse(worker.has_headword_rejection(["headword: alternative phrasing"]))
+        self.assertFalse(worker.has_headword_rejection([]))
+        self.assertTrue(worker.is_headword_only_rejection(["wrong headword"]))
+        self.assertFalse(worker.is_headword_only_rejection([
+            "headword: incorrect translation","definition: incorrect translation"
+        ]))
 
     def test_headword_backtranslation_uses_target_definition_context(self):
         class FakeTranslator:
