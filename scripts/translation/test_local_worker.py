@@ -189,6 +189,9 @@ class TranslationWorkerContracts(unittest.TestCase):
         prompt=reviewer.model.calls[0]["messages"][0]["content"]
         self.assertIn("Malaysian Standard Malay",prompt)
         self.assertIn("The Malay headword 'air' means English 'water'",prompt)
+        self.assertIn("Malay 'pintu' and Japanese 'ドア'",prompt)
+        self.assertIn("Malay 'tingkap' and Japanese '窓'",prompt)
+        self.assertIn("target headword meaning 'window' is materially wrong",prompt)
         self.assertIn("literal calques",prompt)
 
     def test_batch_reviewer_supports_mixed_targets_with_language_specific_guidance(self):
@@ -606,6 +609,8 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("fluency_controls",smoke_source)
         self.assertIn("fluency_negative_control",smoke_source)
         self.assertIn("review_fluency_batch",smoke_source)
+        self.assertIn('"review_batches":4',smoke_source)
+        self.assertIn("review_groups=tuple((language,) for language in LANGS)",smoke_source)
         self.assertIn("fluency_review_ms",smoke_source)
         self.assertIn("fluency_verdicts=reviewer.review_fluency_batch(review_records)",smoke_source)
 
