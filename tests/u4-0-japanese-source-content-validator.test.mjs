@@ -10,7 +10,8 @@ test("U4.0 Japanese source pilot validates without target-language translations"
   const result=validateJapaneseSourceContent(source);
   assert.deepEqual(result,{valid:true,charactersChecked:24,wordsChecked:25,lexicalHeadwordsChecked:25,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
-  assert.equal(source.characters.find(item=>item.character==="学").readings.length,2);
+  assert.equal(source.characters.find(item=>item.character==="学").readings.length,3);
+  assert.ok(source.characters.find(item=>item.character==="学").readings.some(item=>item.kana==="がっ"&&item.contextWordId==="ja.word.gakkou"));
 });
 
 test("Japanese source records keep Translation Bus outputs separate",()=>{
