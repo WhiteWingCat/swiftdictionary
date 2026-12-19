@@ -1186,6 +1186,7 @@ def run_queue(limit,bridge,model_factory=None):
     models=None
     disabled=False
     while totals["claimed"]<limit:
+        # Keep claims aligned with the ten-record batch size validated by the CPU benchmark.
         batch_size=min(10,limit-totals["claimed"])
         claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":batch_size})
         if claim.get("disabled"):
