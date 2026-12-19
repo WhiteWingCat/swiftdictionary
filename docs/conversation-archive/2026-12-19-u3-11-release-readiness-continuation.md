@@ -3,7 +3,7 @@
 ## Repository and release branch
 
 - Application branch: `u3.11-multilingual-translation-bus`.
-- Latest application head at this checkpoint: `2dc54847ee5a32b3accb0db2acfeb2674f9f4fd7`.
+- Latest application head at this checkpoint: `aeb1cfeac51a45bbdf1b81e561ebe2d41a1b3cd2`.
 - Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
 - U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
 
@@ -84,3 +84,11 @@ No paid inference API, paid runner, or paid activation was introduced.
 - The full scan is opt-in and fails if private `source_enqueue_enabled` is false; it does not enable or modify any worker flags. It also cannot run until the OIDC worker-settings handshake confirms the deployed bridge QA profile matches the local worker.
 - After initial inventory, Quiz/EducationTile database triggers automatically enqueue approved inserts and relevant source-field edits. Static source changes are detected on main pushes; the six-hour scheduled workflow drains remaining queued jobs within the configured private daily budget.
 - Production URL/allowed-ref configuration and worker settings remain unset/disabled. The latest application branch head is `2dc54847ee5a32b3accb0db2acfeb2674f9f4fd7` (the latest code head is the preceding validator commit `b87b81c7f8ec6099a83d4922b77a3bc07404d62e`; subsequent commit only updates documentation).
+
+
+## Real-model headword false approval and profile-30 correction
+
+- The retry-enabled local-model smoke completed model downloads without HTTP 429. All 12 directions generated translations and passed structural/similarity checks. The semantic batch reviewer rejected the intentionally wrong English and Chinese headword controls, but approved the wrong Malay `tingkap` and Japanese `窓` headwords for a source meaning `door`. Run [50445659696](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659696) failed at this negative control; this is a real quality failure, not a download issue.
+- Added explicit multilingual door/window headword mappings to both batch and per-record semantic prompts and bumped the worker/bridge profile to `u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-30-headword-lexicon`. The smoke now evaluates one target language per batch (four batches, matching queue grouping) in stable en/zh/ms/ja order. Tests cover the glossary and deterministic batch grouping.
+- Latest application head `aeb1cfeac51a45bbdf1b81e561ebe2d41a1b3cd2`; new model validation [50446804792](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446804792) and infrastructure validation [50446804782](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446804782) are queued. The new profile-30 smoke and benchmark must pass before Staging bridge deployment.
+- Staging bridge remains ACTIVE v6/profile25. The worker QA-version handshake prevents any local worker from processing or publishing while this mismatch exists. No Staging bridge redeployment or source scan has occurred yet.
