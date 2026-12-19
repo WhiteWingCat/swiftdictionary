@@ -95,7 +95,8 @@ test("Japanese Dictionary overlays carry target-specific provenance into the U3.
   context.window.SWIFT_CONTENT_CONTRACTS = { validateTranslation: () => [] };
   context.window.SWIFT_TRANSLATION_REGISTRY = {
     get: () => null,
-    register: record => { registered.push(record); return record; }
+    register: record => { registered.push(record); return record; },
+    registerLegacyMap: () => []
   };
   vm.runInNewContext(read("js/core/content-packages.js"), context);
   context.window.SWIFT_CONTENT_PACKAGES.mergePackage({
