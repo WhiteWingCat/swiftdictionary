@@ -84,6 +84,7 @@ def main():
      candidates.append({"index":index,"source":source,"payload":payload,"score":score,"field_debug":field_debug})
     semantic_start=time.perf_counter()
     review_inference_calls=0
+    review_records=[]
     if candidates:
      review_records=[{"source":item["source"],"target":item["payload"],
        "source_language":"en","target_language":target,"content_type":"dictionary_entry"}
@@ -131,29 +132,30 @@ def main():
          "score":item["score"],"reason":str(error)[:240],"batch_error":str(batch_error)[:160],**item["field_debug"]}
     semantic_ms+=(time.perf_counter()-semantic_start)*1000
     fluency_start=time.perf_counter()
-    try:
-     fluency_verdicts=reviewer.review_fluency_batch(review_records)
-     review_inference_calls+=1
-     if len(fluency_verdicts)!=len(candidates):
-      raise ValueError("Fluency reviewer returned an incomplete verdict set")
-     for item,verdict in zip(candidates,fluency_verdicts):
-      status=statuses[item["index"]]
-      if status["status"]=="qa_passed" and verdict.get("approved") is not True:
-       statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
-        "source_id":item["source"]["headword"],"score":item["score"],
-        "reason":json.dumps(verdict.get("issues",[]),ensure_ascii=False)[:240],**item["field_debug"]}
-    except Exception as batch_fluency_error:
-     # A malformed batch verdict never approves records; use the strict single-record gate.
-     for item in candidates:
-      if statuses[item["index"]]["status"]!="qa_passed":
-       continue
-      try:
-       reviewer.review_fluency(item["source"],item["payload"],target,"dictionary_entry")
-       review_inference_calls+=1
-      except Exception as error:
-       statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
-        "source_id":item["source"]["headword"],"score":item["score"],
-        "reason":str(error)[:240],"batch_error":str(batch_fluency_error)[:160],**item["field_debug"]}
+    if candidates:
+     try:
+      fluency_verdicts=reviewer.review_fluency_batch(review_records)
+      review_inference_calls+=1
+      if len(fluency_verdicts)!=len(candidates):
+       raise ValueError("Fluency reviewer returned an incomplete verdict set")
+      for item,verdict in zip(candidates,fluency_verdicts):
+       status=statuses[item["index"]]
+       if status["status"]=="qa_passed" and verdict.get("approved") is not True:
+        statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
+         "source_id":item["source"]["headword"],"score":item["score"],
+         "reason":json.dumps(verdict.get("issues",[]),ensure_ascii=False)[:240],**item["field_debug"]}
+     except Exception as batch_fluency_error:
+      # A malformed batch verdict never approves records; use the strict single-record gate.
+      for item in candidates:
+       if statuses[item["index"]]["status"]!="qa_passed":
+        continue
+       try:
+        reviewer.review_fluency(item["source"],item["payload"],target,"dictionary_entry")
+        review_inference_calls+=1
+       except Exception as error:
+        statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
+         "source_id":item["source"]["headword"],"score":item["score"],
+         "reason":str(error)[:240],"batch_error":str(batch_fluency_error)[:160],**item["field_debug"]}
     fluency_ms=(time.perf_counter()-fluency_start)*1000
     for status in statuses:
      if status is None:
