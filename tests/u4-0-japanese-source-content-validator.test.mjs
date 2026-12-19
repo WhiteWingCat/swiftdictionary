@@ -10,7 +10,7 @@ test("U4.0 Japanese source pilot validates without target-language translations"
   const result=validateJapaneseSourceContent(source);
   assert.deepEqual(result,{valid:true,charactersChecked:76,wordsChecked:76,lexicalHeadwordsChecked:76,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
-  assert.equal(source.contentVersion,"u4.0-ja-source-0.4.0");
+  assert.equal(source.contentVersion,"u4.0-ja-source-0.4.1");
   assert.ok(source.words.some(item=>item.id==="ja.word.getsuyoubi"&&item.reading==="げつようび"));
   assert.ok(source.words.some(item=>item.id==="ja.word.kazoku"&&item.characterComponents.includes("ja.kanji.ie")));
   assert.equal(source.characters.find(item=>item.character==="学").readings.length,3);
