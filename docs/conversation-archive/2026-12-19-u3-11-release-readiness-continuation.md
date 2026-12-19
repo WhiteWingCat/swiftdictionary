@@ -3,7 +3,7 @@
 ## Repository and release branch
 
 - Application branch: `u3.11-multilingual-translation-bus`.
-- Latest application head at this checkpoint: `ad344f8b13cb702da6ed61faaac979bb7cda06b7`.
+- Latest application head at this checkpoint: `258542de1fdef9a14f0f3729c7504857037fe440`.
 - Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
 - U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
 
@@ -61,3 +61,12 @@ No paid inference API, paid runner, or paid activation was introduced.
 - Added explicit recognition of requests-style `ConnectionError`/`Timeout` exception classes (plus common HTTPX transport exception names), not only built-in Python network exceptions and HTTP status codes. Added a regression proving a transient connection reset retries once. Latest application head and CI run IDs are recorded above.
 
 - Corrected the Malay batch-prompt regression fixture to return a valid indexed JSON array (rather than deliberately triggering the fallback) so the test exercises the actual batch success path. Latest head: `ad344f8b13cb702da6ed61faaac979bb7cda06b7`; latest model/infrastructure runs are queued as above.
+
+
+## Production queue-drain readiness
+
+- The local worker workflow now supports the feature branch for Staging and `main` for Production. Main-branch runs use repository variable `TRANSLATION_PRODUCTION_BRIDGE_URL`; when it is unset, OIDC/settings/worker steps are skipped rather than falling back to Staging.
+- The bridge now has a single deployment-configured allowed ref. Staging defaults to `refs/heads/u3.11-multilingual-translation-bus`; Production must set its function environment variable `TRANSLATION_ALLOWED_REF=refs/heads/main`. Tests cover main rejection under the Staging default and explicit Production acceptance.
+- Added a six-hour scheduled queue drain on the default branch. Source-change enqueue remains a separate push action gated by private `source_enqueue_enabled`; scheduled job processing is gated by `local_worker_enabled` and the daily budget. Production settings remain default-disabled and no Production variable/secret/function/migration was configured.
+- Static source exporters currently support active English, Chinese and Malay source courses. The local model supports all 12 pairwise directions among English, Chinese, Malay and Japanese. Japanese-source static export/detection remains U4.0 scope when Japanese course content is introduced.
+- Latest feature-branch infrastructure runs [50445996006](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445996006) and [50445992360](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445992360) were queued at this checkpoint. Local model validation [50445659696](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659696) had contract tests passed and the pinned local model smoke step in progress; the smoke is testing application head `ad344f8b13cb702da6ed61faaac979bb7cda06b7`, which contains the same worker/model code as the current head.
