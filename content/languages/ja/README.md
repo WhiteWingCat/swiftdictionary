@@ -7,7 +7,7 @@
 The source course is separate from the U3.10 Japanese translations used by existing courses. U4.0 source records are Japanese-only; the Translation Bus reviewer owns English, Simplified Chinese and Malaysian Standard Malay outputs. Do not add reviewer-owned target translations to Japanese source records, and do not manually rewrite rejected reviewer output without explicit owner approval.
 
 The initial source pilot is `content/languages/ja/dictionary/source-content.json`:
-- 4 kanji-character records and 5 lexical word headwords. This is a schema/relationship pilot, not the 1,000-word release catalogue and not runtime content.
+- 24 kanji-character records and 25 lexical word headwords across the initial source-model pilot and first content batch. This is still an in-progress authoring package, not the 1,000-word release catalogue and not runtime content.
 - Character records are distinct from lexical word records. Each character's contextual readings point to example words; compound entries link back through explicit character-component and Related Words edges.
 - A character's grid reading is an explicitly selected contextual reading. It is not presented as the one universal reading of that kanji.
 - Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit, surface-aligned segment data and is required for kanji-bearing lexical headwords.
