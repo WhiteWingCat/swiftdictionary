@@ -58,6 +58,7 @@ const response = await handleRequest(request, {
     source_enqueue_enabled: false,
     daily_budget: 1,
   },
+  allowedRef: Deno.env.get("TRANSLATION_ALLOWED_REF"),
 });
 const result = await response.json();
 if (response.status !== 200 || result.ok !== true || !Array.isArray(result.jobs)) {
