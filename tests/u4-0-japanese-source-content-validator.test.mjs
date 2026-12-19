@@ -8,10 +8,22 @@ const clone=()=>structuredClone(source);
 
 test("U4.0 Japanese source pilot validates without target-language translations",()=>{
   const result=validateJapaneseSourceContent(source);
-  assert.deepEqual(result,{valid:true,charactersChecked:24,wordsChecked:25,lexicalHeadwordsChecked:25,minimumHeadwords:0,errors:[]});
+  assert.deepEqual(result,{valid:true,charactersChecked:76,wordsChecked:76,lexicalHeadwordsChecked:76,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
+  assert.equal(source.contentVersion,"u4.0-ja-source-0.4.0");
+  assert.ok(source.words.some(item=>item.id==="ja.word.getsuyoubi"&&item.reading==="げつようび"));
+  assert.ok(source.words.some(item=>item.id==="ja.word.kazoku"&&item.characterComponents.includes("ja.kanji.ie")));
   assert.equal(source.characters.find(item=>item.character==="学").readings.length,3);
   assert.ok(source.characters.find(item=>item.character==="学").readings.some(item=>item.kana==="がっ"&&item.contextWordId==="ja.word.gakkou"));
+});
+
+test("batch 02 includes contextual readings for reused kanji and new character relationships",()=>{
+  const day=source.characters.find(item=>item.character==="日");
+  assert.ok(day.readings.some(item=>item.kana==="び"&&item.contextWordId==="ja.word.getsuyoubi"));
+  assert.ok(day.relatedWordIds.includes("ja.word.mainichi"));
+  const home=source.characters.find(item=>item.character==="家");
+  assert.ok(home.readings.some(item=>item.kana==="いえ"&&item.contextWordId==="ja.word.ie"));
+  assert.ok(home.readings.some(item=>item.kana==="か"&&item.contextWordId==="ja.word.kazoku"));
 });
 
 test("Japanese source records keep Translation Bus outputs separate",()=>{
