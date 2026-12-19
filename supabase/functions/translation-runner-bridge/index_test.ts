@@ -346,14 +346,14 @@ Deno.test("authenticated status reports only bounded operational controls", asyn
   const supabase = mockSupabase();
   const response = await handleRequest(
     await makeRequest({ action: "status" }),
-    dependencies(supabase, { localWorkerEnabled: true, sourceEnqueueEnabled: false, dailyBudget: 33 }),
+    dependencies(supabase, { localWorkerEnabled: true, sourceEnqueueEnabled: false, dailyBudget: 500 }),
   );
   assertEquals(response.status, 200);
   assertEquals(await response.json(), {
     ok: true,
     worker_enabled: true,
     source_enqueue_enabled: false,
-    daily_budget: 33,
+    daily_budget: 500,
     qa_version: "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-31-deterministic-headword-guard",
   });
   assertEquals(supabase.calls.length, 0);
@@ -378,8 +378,8 @@ Deno.test("bridge loads fail-closed worker controls from the private settings RP
 Deno.test("bridge fails closed if worker settings are missing or exceed the hard daily cap", async () => {
   for (const invalid of [
     null,
-    { local_worker_enabled: true, source_enqueue_enabled: true, daily_budget: 51 },
-    { local_worker_enabled: true, source_enqueue_enabled: true, daily_budget: "50" },
+    { local_worker_enabled: true, source_enqueue_enabled: true, daily_budget: 501 },
+    { local_worker_enabled: true, source_enqueue_enabled: true, daily_budget: "500" },
   ]) {
     const settings = mockSupabase(invalid);
     const response = await handleRequest(
