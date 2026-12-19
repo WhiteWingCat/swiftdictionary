@@ -92,6 +92,15 @@ test("Japanese target Lesson translation is visible in the Malay course without 
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await page.waitForFunction(() => Boolean(window.SWIFT_LESSON_TRANSLATIONS_JA?.ms?.["ms-b-greetings"]), { timeout:30000 });
+  console.log("[Japanese Malay Lesson diagnostic]", JSON.stringify(await page.evaluate(() => ({
+    activeCourse:window.SWIFT_ACTIVE_COURSE,
+    activeTranslation:window.SWIFT_ACTIVE_TRANSLATION,
+    lexicalCourse:typeof course!=="undefined"?course:null,
+    lexicalTranslation:typeof translationLanguage!=="undefined"?translationLanguage:null,
+    staticJapaneseTitle:window.SWIFT_LESSON_TRANSLATIONS_JA?.ms?.["ms-b-greetings"]?.title||null,
+    dynamicJapaneseTitle:window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.ms?.ja?.["ms-b-greetings"]?.title||null,
+    visibleTitle:document.querySelector('#lessonCards [data-lesson-id="ms-b-greetings"] h3')?.textContent||null
+  }))));
   const card=page.locator('#lessonCards [data-lesson-id="ms-b-greetings"]');
   await expect(card).toBeVisible({timeout:15000});
   await expect(card.locator("h3")).toHaveText("あいさつをして人に声をかける");
