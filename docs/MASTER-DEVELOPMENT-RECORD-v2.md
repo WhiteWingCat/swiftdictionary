@@ -1246,3 +1246,11 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Retry hardening follow-up: explicitly recognize requests-style `ConnectionError`/`Timeout` and common HTTPX transport exception classes, with a regression for transient connection reset. Latest-head model and infrastructure runs [50445659696](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659696) and [50445659689](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659689) are queued; latest head is `87224a4459a0f3623c333802c6de5cb9605a990b`.
 
 - Corrected the Malay batch-prompt test fixture to return a valid indexed JSON array, ensuring the regression exercises successful batch parsing rather than the fallback. Latest application head: `ad344f8b13cb702da6ed61faaac979bb7cda06b7`.
+
+
+### U3.11 — Production queue-drain readiness (code only, 2026-12-19)
+
+- The local worker workflow supports feature-branch Staging and main-branch Production identities. Main uses repository variable `TRANSLATION_PRODUCTION_BRIDGE_URL`; if unset, the main workflow skips OIDC/settings/worker steps and cannot fall back to Staging.
+- The bridge defaults to the Staging feature ref. Production must explicitly set Supabase function environment variable `TRANSLATION_ALLOWED_REF=refs/heads/main`; tests cover rejection by default and explicit main-ref acceptance. A six-hour scheduled queue drain is added on the default branch; source-change enqueue remains separately gated.
+- Production worker settings remain default-disabled. No Production bridge URL, secret, migration, function deployment or activation has been configured. Japanese-source exporters/detectors remain U4.0 work; local model supports all 12 pairwise directions across en/zh/ms/ja.
+- Current evidence and remaining gates: [U3.11 release-readiness continuation](conversation-archive/2026-12-19-u3-11-release-readiness-continuation.md).
