@@ -57,6 +57,13 @@ jobs:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: scripts/translation/requirements-local.txt
+      - name: Cache pinned local inference models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: hf-u311-${{ runner.os }}-hy-mt3-0296962-labse-836121a-qwen3-7c41481
+          restore-keys: |
+            hf-u311-${{ runner.os }}-
       - name: Install CPU-only local inference dependencies
         run: |
           python -m pip install --upgrade pip
@@ -86,6 +93,13 @@ jobs:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: scripts/translation/requirements-local.txt
+      - name: Cache pinned local inference models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: hf-u311-${{ runner.os }}-hy-mt3-0296962-labse-836121a-qwen3-7c41481
+          restore-keys: |
+            hf-u311-${{ runner.os }}-
       - name: Install CPU-only local inference dependencies
         run: |
           python -m pip install --upgrade pip
