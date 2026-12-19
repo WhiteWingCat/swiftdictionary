@@ -137,6 +137,7 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       worker_enabled: enabled,
       source_enqueue_enabled: sourceEnqueueEnabled,
       daily_budget: dailyBudget,
+      qa_version: QA_VERSION,
     });
   }
 
