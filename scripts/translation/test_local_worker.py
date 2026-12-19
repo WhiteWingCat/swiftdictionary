@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location("u311_local_worker", "scripts/translation/local-worker.py")
 worker = importlib.util.module_from_spec(SPEC)
@@ -368,6 +369,11 @@ class TranslationWorkerContracts(unittest.TestCase):
         errors=worker.structural_errors(source,translated,"en","ja","quiz_question")
         self.assertTrue(any("lacks Japanese kana" in error for error in errors))
 
+    def test_structural_qa_accepts_japanese_prose_from_chinese_source(self):
+        source={"definition":"位于中央并且可以从两侧进入的建筑部分。"}
+        translated={"definition":"中央に位置し、両側から出入りできる建物の部分です。"}
+        self.assertEqual(worker.structural_errors(source,translated,"zh","ja","lesson"),[])
+
     def test_structural_qa_rejects_chinese_prose_as_japanese_even_for_chinese_source(self):
         source={"definition":"位于中央并且可以从两侧进入的建筑部分。"}
         translated={"definition":"位于中央并且可以从两侧进入的建筑部分。"}
@@ -618,7 +624,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             reviewer.review(source, target, "en", "ms", "dictionary_entry")
 
     def test_smoke_suite_covers_all_directions_and_adversarial_rejections(self):
-        source = open("scripts/translation/local-worker.py", encoding="utf-8").read()
+        source = Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
         self.assertIn('for src in ("en","zh","ms","ja"):', source)
         self.assertIn('for dst in ("en","zh","ms","ja"):', source)
         self.assertIn("review_batch(review_records", source)
