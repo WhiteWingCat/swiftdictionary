@@ -25,7 +25,6 @@
     {id:"sports",label:"スポーツ・運動"},
     {id:"grammar",label:"文法・接続表現"},
     {id:"qualities",label:"性質・感情・様子"},
-    {id:"actions",label:"動作・行動"},
     {id:"verbs",label:"動作・行動（動詞）"},
     {id:"onomatopoeia",label:"擬音語・擬態語"},
     {id:"interjections",label:"あいさつ・感動詞"}
