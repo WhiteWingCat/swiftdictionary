@@ -113,7 +113,7 @@
     ],
     "morphology": "explicit dictionary-form and inflection records to be designed",
     "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading",
-    "translationProvenance": "separate per-target-language Translation Bus records keyed by Japanese source identity and revision; never embedded into immutable Japanese source records"
+    "translationProvenance": "separate per target language Translation Bus records keyed by Japanese source identity and revision; never embedded into immutable Japanese source records"
   },
   "provenancePolicy": "Each Japanese source entry has independent source provenance. en/zh/ms translations are separate Translation Bus reviewer records with independent provenance, licence and review status. Do not embed target-language outputs in the immutable Japanese source package.",
   "notes": [
