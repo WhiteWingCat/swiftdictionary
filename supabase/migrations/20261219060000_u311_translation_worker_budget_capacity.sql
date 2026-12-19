@@ -7,7 +7,7 @@ alter table private.translation_worker_settings
 
 alter table private.translation_worker_settings
   add constraint translation_worker_settings_daily_budget_check
-  check (daily_budget between 0 and 500);
+  check (daily_budget between 0 and 1000);
 
 -- Match the local worker's tested ten-record review batches. The worker remains
 -- bounded and the private daily budget continues to cap total attempts.
