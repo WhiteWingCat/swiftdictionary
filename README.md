@@ -1,4 +1,4 @@
-# SwiftDictionary — Update 3.10.0 Release
+# SwiftDictionary — Update 3.10.0 Release Candidate
 
 > **Update 3.10.0 — Japanese translation support:** Adds Japanese as an optional translation target for the existing English, Simplified Chinese and Malaysian Standard Malay courses. It does not activate a separate Japanese learning course or add reverse Japanese-source translation pairs.
 
