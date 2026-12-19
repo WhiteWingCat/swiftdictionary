@@ -122,7 +122,7 @@ if (!loader.includes("data/languages/malay-dictionary-translations-en.js?v=3.2.0
 if (!loader.includes('en: "u3.6.0-phase6-dictionary-17"')) failures.push("English content loader cache version is stale.");
 if (!adapters.includes("entry?.searchAliases") || !adapters.includes("entry?.variants?.uk?.spelling") || !adapters.includes("entry?.variants?.us?.spelling")) failures.push("English dictionary search does not index linked spelling aliases.");
 if (!app.includes("item.examplesZh?.[exampleIndex]") || !app.includes("item.examplesMs?.[exampleIndex]")) failures.push("Dictionary example translations are not rendered for the selected support language.");
-if (!app.includes("js/core/content-loader.js?v=3.10.0-ja55") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.10.0-ja55")) failures.push("Changed English runtime scripts are not cache-busted.");
+if (!app.includes("js/core/content-loader.js?v=3.10.0-ja56") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.10.0-ja55")) failures.push("Changed English runtime scripts are not cache-busted.");
 
 const report = {
   update: "U3.6 Phase 2",
