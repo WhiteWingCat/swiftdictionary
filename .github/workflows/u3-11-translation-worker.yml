@@ -32,6 +32,7 @@ jobs:
   # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap.
   # The budget counts all attempts already made on the current UTC day, including failed attempts.
   # Synthetic queue rows are inserted directly; keep source_enqueue_enabled=false for these runs.
+  # Large U4.0 Japanese dictionary batches must use the same bounded queue and daily-budget safeguards.
   translate:
     runs-on: ubuntu-latest
     timeout-minutes: 360
