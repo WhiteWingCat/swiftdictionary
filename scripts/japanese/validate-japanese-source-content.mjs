@@ -195,6 +195,8 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
     validateProvenance(character.provenance,field+".provenance",errors);
   }
 
+  const wordFamilyIdsByWord = new Map();
+
   for (const [index,word] of words.entries()) {
     const field="words["+index+"]";
     if (!word || typeof word!=="object" || Array.isArray(word)) {
@@ -237,6 +239,8 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
     for (const category of categories) if (!CATEGORY_IDS.has(category)) errors.push(field+".categories contains unsupported topic filter ID "+category+".");
     const components=validateStringIdList(word.characterComponents,field+".characterComponents",errors);
     const related=validateStringIdList(word.relatedWordIds,field+".relatedWordIds",errors);
+    const familyIds=word.wordFamilyIds===undefined?[]:validateStringIdList(word.wordFamilyIds,field+".wordFamilyIds",errors);
+    wordFamilyIdsByWord.set(word.id,familyIds);
 
     if (!Array.isArray(word.senses)||!word.senses.length) errors.push(field+".senses must contain at least one sense.");
     else for (const [senseIndex,sense] of word.senses.entries()) {
@@ -313,6 +317,58 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
     }
     for (const relatedId of related) if (!wordIds.has(relatedId) && !words.some(candidate=>candidate?.id===relatedId)) {
       errors.push(field+".relatedWordIds references unknown word "+relatedId+".");
+    }
+  }
+
+  const wordFamilies = Array.isArray(sourcePackage.wordFamilies) ? sourcePackage.wordFamilies : [];
+  if (!Array.isArray(sourcePackage.wordFamilies)) errors.push("wordFamilies must be an array.");
+  const familyIds = new Set();
+  const familyById = new Map();
+  const familyRelationTypes = new Set(["shares-kanji","derived-from","compound-of","semantic-related","inflection-of"]);
+  for (const [index,family] of wordFamilies.entries()) {
+    const field="wordFamilies["+index+"]";
+    if (!family||typeof family!=="object"||Array.isArray(family)) {
+      errors.push(field+" must be an object.");
+      continue;
+    }
+    if (!/^ja\\.family\\.[a-z0-9][a-z0-9._-]*$/i.test(family.id||"")) errors.push(field+".id must be a stable ja.family.-prefixed identifier.");
+    if (family.id&&familyIds.has(family.id)) errors.push(field+".id duplicates "+family.id+".");
+    if (family.id) { familyIds.add(family.id); familyById.set(family.id,family); }
+    if (!["shared-kanji","derivational","semantic"].includes(family.relationType)) errors.push(field+".relationType must be shared-kanji, derivational or semantic.");
+    checkJapaneseText(family.labelJa,field+".labelJa",errors);
+    checkJapaneseText(family.noteJa,field+".noteJa",errors);
+    const members=validateStringIdList(family.memberWordIds,field+".memberWordIds",errors);
+    if (members.length<2) errors.push(field+".memberWordIds must contain at least two distinct lexical headwords.");
+    if (!members.includes(family.representativeWordId)) errors.push(field+".representativeWordId must be one of the family members.");
+    for (const wordId of members) {
+      const member=wordById.get(wordId)||words.find(item=>item?.id===wordId);
+      if (!member) errors.push(field+".memberWordIds references unknown word "+wordId+".");
+      else if (!(wordFamilyIdsByWord.get(wordId)||[]).includes(family.id)) errors.push(field+".memberWordIds word "+wordId+" must declare this family in wordFamilyIds.");
+      if (member&&family.relationType==="shared-kanji") {
+        const character=characterById.get(family.characterId);
+        if (!character) errors.push(field+".characterId must reference a known kanji character for shared-kanji families.");
+        else if (!member.characterComponents?.includes(family.characterId)) errors.push(field+".memberWordIds word "+wordId+" does not contain the declared shared character.");
+      }
+    }
+    if (family.relationType!=="shared-kanji"&&family.characterId!==undefined&&!characterById.has(family.characterId)) errors.push(field+".characterId references an unknown character.");
+    const relationships=Array.isArray(family.relationships)?family.relationships:[];
+    if (!Array.isArray(family.relationships)||!relationships.length) errors.push(field+".relationships must contain at least one explicit curated relationship.");
+    for (const [relationshipIndex,relationship] of relationships.entries()) {
+      const relationshipField=field+".relationships["+relationshipIndex+"]";
+      if (!relationship||typeof relationship!=="object"||Array.isArray(relationship)) {
+        errors.push(relationshipField+" must be an object.");
+        continue;
+      }
+      if (!members.includes(relationship.fromWordId)||!members.includes(relationship.toWordId)||relationship.fromWordId===relationship.toWordId) errors.push(relationshipField+" must connect two different members of this family.");
+      if (!familyRelationTypes.has(relationship.relationType)) errors.push(relationshipField+".relationType is unsupported.");
+      checkJapaneseText(relationship.noteJa,relationshipField+".noteJa",errors);
+    }
+  }
+  for (const [wordId,ids] of wordFamilyIdsByWord.entries()) {
+    for (const familyId of ids) {
+      const family=familyById.get(familyId);
+      if (!family) errors.push("word "+wordId+".wordFamilyIds references unknown family "+familyId+".");
+      else if (!family.memberWordIds?.includes(wordId)) errors.push("word "+wordId+".wordFamilyIds references a family that does not include this word.");
     }
   }
 
