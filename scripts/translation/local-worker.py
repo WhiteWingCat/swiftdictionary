@@ -595,7 +595,6 @@ class LocalSemanticReviewer:
             "Headword cross-check examples: English 'door' corresponds to Chinese '门', Malay 'pintu' and Japanese 'ドア' or '扉'; "
             "English 'window' corresponds to Chinese '窗户', Malay 'tingkap' and Japanese '窓'. "
             "These are distinct meanings: if a source headword means 'door', a target headword meaning 'window' is materially wrong even when the definition text describes a door. "
-            "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+" ".join(
                 LANGUAGE_NAMES.get(language,language)+": "+FLUENCY_GUIDANCE.get(language,"")
                 for language in sorted(targets) if FLUENCY_GUIDANCE.get(language)
@@ -1452,7 +1451,7 @@ def main():
             "ja":{"headword":"ドア","part_of_speech":"名詞","definition":"ドアは、部屋や建物に出入りするために開閉する部分です。"}
         }
         wrong_headwords={"en":"window","zh":"窗户","ms":"tingkap","ja":"窓"}
-        prepared_by_target={language:[] for language in LANGS}
+        prepared_by_target={language:[] for language in ("en","zh","ms","ja")}
         for src in ("en","zh","ms","ja"):
             for dst in ("en","zh","ms","ja"):
                 if src==dst: continue
@@ -1474,8 +1473,8 @@ def main():
                 },ensure_ascii=False),flush=True)
 
         all_records=[]
-        for records in prepared_by_target.values():
-            all_records.extend(records)
+        for language in ("en","zh","ms","ja"):
+            all_records.extend(prepared_by_target[language])
         negative_records=[]
         for dst in ("en","zh","ms","ja"):
             negative_source_language="zh" if dst=="en" else "en"
@@ -1485,7 +1484,7 @@ def main():
                 "source_language":negative_source_language,"target_language":dst,
                 "content_type":"dictionary_entry",
             })
-        review_groups=tuple((language,) for language in LANGS)
+        review_groups=tuple((language,) for language in ("en","zh","ms","ja"))
         for group in review_groups:
             generated=[record for record in all_records if record["target_language"] in group]
             negatives=[record for record in negative_records if record["target_language"] in group]
