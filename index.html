@@ -2195,10 +2195,24 @@ Lessons and Quiz use one text anchor and size. */
         if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         if (document.getElementById("dictionaryPage")?.hidden) return false;
         words = dictionaryEntriesFor(course);
-        try {
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDictionary?.(words, languageCode, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Dictionary translations could not be refreshed; existing overlays remain available.", translationError);
+        // Local U3.10 overlays are sufficient to render the selected support language.
+        // U3.11 published rows are optional enrichment and must never hold the Dictionary
+        // bootstrap/loading surface open while a remote RPC is slow or unavailable.
+        const applyPublishedDictionary = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDictionary;
+        if (typeof applyPublishedDictionary === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyDictionary(words, languageCode, translationCode))
+            .then(result => {
+              if (!(Number(result?.applied) > 0) ||
+                  request !== dictionaryLoadSequence ||
+                  languageCode !== course ||
+                  translationCode !== translationLanguage) return;
+              render();
+              if (activeWord && backdrop.classList.contains("open")) openWord(activeWord);
+            })
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Dictionary translations could not be refreshed; existing overlays remain available.", translationError);
+            });
         }
         if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         makeAlphabet();
