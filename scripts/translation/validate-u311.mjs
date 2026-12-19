@@ -43,6 +43,7 @@ const benchmarkTests = fs.readFileSync("scripts/translation/test_benchmark_local
 const liveOidcTest = fs.readFileSync("scripts/translation/test-github-oidc-live.ts","utf8");
 const settingsClient = fs.readFileSync("scripts/translation/get-worker-settings-via-oidc.mjs","utf8");
 assert.ok(settingsClient.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && settingsClient.includes('action: "status"') && settingsClient.includes("GITHUB_OUTPUT"), "Worker controls must be read using short-lived GitHub OIDC without static Supabase credentials");
+assert.ok(settingsClient.includes("expectedQaVersion") && settingsClient.includes("QA profile mismatch") && runnerBridge.includes("qa_version: QA_VERSION"), "Worker must refuse to process queue jobs when the deployed bridge QA profile is stale or mismatched");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
