@@ -17,6 +17,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         translator.translate(["A movable part of a building."],"en","ms")
         prompt=translator.model.calls[0]["messages"][0]["content"]
         self.assertIn("standard Malaysian grammar and vocabulary, not Indonesian",prompt)
+        self.assertIn("The English headword 'water' translates as Malay 'air'",prompt)
         self.assertIn("bahagian pada bilik atau bangunan",prompt)
         self.assertIn("membolehkan orang masuk atau keluar",prompt)
 
@@ -92,6 +93,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(len(reviewer.model.calls),1)
         prompt=reviewer.model.calls[0]["messages"][0]["content"]
         self.assertIn("Malaysian Standard Malay",prompt)
+        self.assertIn("The Malay headword 'air' means English 'water'",prompt)
         self.assertIn("literal calques",prompt)
 
     def test_batch_reviewer_supports_mixed_targets_with_language_specific_guidance(self):
