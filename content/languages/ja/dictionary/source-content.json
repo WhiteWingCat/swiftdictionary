@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-0.4.0",
+  "contentVersion": "u4.0-ja-source-0.4.1",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -6250,9 +6250,9 @@
           "definitionJa": "話し手や基準となる場所の方へ移動する。",
           "examples": [
             {
-              "sentence": "友達が午後に家へ来ます。",
-              "reading": "ともだちがごごにいえへきます",
-              "romaji": "Tomodachi ga gogo ni ie e kimasu."
+              "sentence": "友達が午後に家に来ます。",
+              "reading": "ともだちがごごにいえにきます",
+              "romaji": "Tomodachi ga gogo ni ie ni kimasu."
             }
           ]
         }
@@ -6266,7 +6266,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.miru",
@@ -6568,9 +6568,9 @@
           "definitionJa": "お金を払って物やサービスを手に入れる。",
           "examples": [
             {
-              "sentence": "駅の店で水を買います。",
-              "reading": "えきのみせでみずをかいます",
-              "romaji": "Eki no mise de mizu o kaimasu."
+              "sentence": "駅の売店で水を買います。",
+              "reading": "えきのばいてんでみずをかいます",
+              "romaji": "Eki no baiten de mizu o kaimasu."
             }
           ]
         }
@@ -6584,7 +6584,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.matsu",
