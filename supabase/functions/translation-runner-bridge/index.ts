@@ -10,7 +10,7 @@ const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.
 const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
-const QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-23-two-stage-mixed-batch";
+const QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-24-headword-control-classification";
 const PROVIDER_PROFILE =
   "translator=tencent/Hy-MT3-1.8B-GGUF@0296962:Hy-MT3-1.8B-Q4_K_M.gguf:sha256=bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942" +
   "|semantic_reviewer=Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974:q4_k_m" +
