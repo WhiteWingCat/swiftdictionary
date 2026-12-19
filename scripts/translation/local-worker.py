@@ -272,7 +272,7 @@ def structural_errors(source, translated, source_lang, target_lang, content_type
             # Japanese prose needs kana even when the source is Chinese (where
             # source and target can otherwise share kanji). Kanji-only headwords
             # remain valid and POS metadata is checked separately.
-            if CJK.search(target_text) and not KANA.search(target_text):
+            if (LATIN.search(source_text) or CJK.search(target_text)) and not KANA.search(target_text):
                 errors.append(field+" lacks Japanese kana and may be Chinese-only output")
         elif target_lang in {"en","ms"} and CJK.search(source_text):
             if not LATIN.search(target_text) or CJK.search(target_text):
