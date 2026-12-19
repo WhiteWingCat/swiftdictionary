@@ -1354,10 +1354,13 @@ def run_queue(limit,bridge,model_factory=None):
                         metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
                     finally:
                         metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
-                current_stage="target_language_fluency"
-                stage=time.perf_counter()
-                reviewer.review_fluency(payload,translated,target,kind)
-                metrics["fluency_review_ms"]=round((time.perf_counter()-stage)*1000,3)
+                if cached_review is None:
+                    # Batch review failed or was unavailable; the per-record fallback
+                    # must independently pass fluency before publication.
+                    current_stage="target_language_fluency"
+                    stage=time.perf_counter()
+                    reviewer.review_fluency(payload,translated,target,kind)
+                    metrics["fluency_review_ms"]=round((time.perf_counter()-stage)*1000,3)
                 current_stage="publication"
                 stage=time.perf_counter()
                 result=bridge.call({
