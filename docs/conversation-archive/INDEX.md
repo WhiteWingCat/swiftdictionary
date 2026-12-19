@@ -1,3 +1,6 @@
+- [U4.0 Japanese Expansion implementation plan](development-plans/U4.0-Japanese-Expansion-Plan.md) — defines the 1,000+ Japanese lexical headword target, character-centred Dictionary and Related Words, Japanese display preferences, source/reviewer Translation Bus boundary, course activity scope, responsive UI and release gates.
+- [U4.0 Japanese Expansion planning kickoff (2026-12-19)](2026-12-19-u4-0-japanese-expansion-planning.md) — records owner decisions, verified U3.11 merge baseline, Japanese source-content foundations, translation quality measurement requirement and planning-only approval boundary.
+
 ## 2026-12-18
 
 - [U3.11 silent Multilingual Translation Automation — game runtime and independent semantic QA checkpoint](2026-12-18-u3-11-multilingual-translation-bus-progress.md) — records exact-head CI #50234752859, all six content-domain runtime integrations, exact session-pinned Quiz/EducationTile revisions, fail-closed two-model QA with five Deno tests, zero-budget/disabled worker, and the still-closed remote/provider/merge gates.
