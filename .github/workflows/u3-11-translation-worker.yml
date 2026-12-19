@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Maximum jobs to process in this run (claimed in batches of four; Supabase daily budget remains the hard cap)
+        description: Maximum jobs to process in this run (claimed in batches of ten; Supabase daily budget remains the hard cap)
         required: true
         type: number
         default: 1000
@@ -62,7 +62,7 @@ concurrency:
 jobs:
   # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
   # The budget counts all attempts already made on the current UTC day, including failed attempts.
-  # Synthetic queue rows are inserted directly; keep source_enqueue_enabled=false for these runs. Production settings default to disabled.
+  # Synthetic source fixtures are enqueued directly through the service-role RPC; keep source_enqueue_enabled=false for these runs. Production settings default to disabled.
   # Large U4.0 Japanese dictionary batches must use the same bounded queue and daily-budget safeguards.
   translate:
     runs-on: ubuntu-latest
