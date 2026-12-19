@@ -267,7 +267,7 @@
           "noteJa": "この語で使われる代表的な読み方。"
         },
         {
-          "id": "ja.reading.undefined.u4b02.2",
+          "id": "ja.reading.dai.u4b02.1",
           "kana": "おお",
           "romaji": "ō",
           "type": "kun",
@@ -536,7 +536,7 @@
           "noteJa": "この語で使われる代表的な読み方。"
         },
         {
-          "id": "ja.reading.undefined.u4b02.2",
+          "id": "ja.reading.shou.u4b02.2",
           "kana": "ちい",
           "romaji": "chii",
           "type": "kun",
@@ -842,7 +842,7 @@
           "noteJa": "この語で使われる代表的な読み方。"
         },
         {
-          "id": "ja.reading.undefined.u4b02.2",
+          "id": "ja.reading.mizu.u4b02.3",
           "kana": "すい",
           "romaji": "sui",
           "type": "on",
@@ -888,7 +888,7 @@
           "noteJa": "この語で使われる代表的な読み方。"
         },
         {
-          "id": "ja.reading.undefined.u4b02.2",
+          "id": "ja.reading.nichi.u4b02.4",
           "kana": "び",
           "romaji": "bi",
           "type": "kun",
@@ -896,7 +896,7 @@
           "noteJa": "「月曜日」で使われる、この語の文脈に沿った読み。"
         },
         {
-          "id": "ja.reading.undefined.u4b02.3",
+          "id": "ja.reading.nichi.u4b02.5",
           "kana": "にち",
           "romaji": "nichi",
           "type": "on",
@@ -4632,7 +4632,7 @@
       "characterComponents": [
         "ja.kanji.tsuki",
         "ja.kanji.you",
-        "ja.kanji.unknown"
+        "ja.kanji.nichi"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -4688,8 +4688,9 @@
         "noun"
       ],
       "characterComponents": [
-        "ja.kanji.unknown",
-        "ja.kanji.you"
+        "ja.kanji.ka",
+        "ja.kanji.you",
+        "ja.kanji.nichi"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -4745,8 +4746,9 @@
         "noun"
       ],
       "characterComponents": [
-        "ja.kanji.unknown",
-        "ja.kanji.you"
+        "ja.kanji.mizu",
+        "ja.kanji.you",
+        "ja.kanji.nichi"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -4804,7 +4806,7 @@
       "characterComponents": [
         "ja.kanji.ki",
         "ja.kanji.you",
-        "ja.kanji.unknown"
+        "ja.kanji.nichi"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -4862,7 +4864,7 @@
       "characterComponents": [
         "ja.kanji.kin",
         "ja.kanji.you",
-        "ja.kanji.unknown"
+        "ja.kanji.nichi"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -4920,7 +4922,7 @@
       "characterComponents": [
         "ja.kanji.tsuchi",
         "ja.kanji.you",
-        "ja.kanji.unknown"
+        "ja.kanji.nichi"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -4973,7 +4975,7 @@
       ],
       "characterComponents": [
         "ja.kanji.mai",
-        "ja.kanji.unknown"
+        "ja.kanji.nichi"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -6816,7 +6818,7 @@
       ],
       "conjugationClass": "i-adjective",
       "characterComponents": [
-        "ja.kanji.unknown"
+        "ja.kanji.dai"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -6869,7 +6871,7 @@
       ],
       "conjugationClass": "i-adjective",
       "characterComponents": [
-        "ja.kanji.unknown"
+        "ja.kanji.shou"
       ],
       "relatedWordIds": [],
       "jlpt": {
