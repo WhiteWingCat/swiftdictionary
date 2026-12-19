@@ -201,7 +201,7 @@ assert.ok(quizRuntime.includes("quizApplyPublishedTranslations") && gamesRuntime
 assert.ok(gameBridgeMigration.includes("'question_revision',q.question_revision::text") && gameBridgeMigration.includes("'{question_revision}'"), "Game runtime snapshots must expose exact source revisions");
 assert.ok(workflow.includes("20261218130000_u311_game_runtime_catalogue_bridge.sql"), "Game runtime bridge migration must run in disposable PostgreSQL CI");
 assert.ok(workflow.includes("20261218150000_u311_translation_source_withdrawals.sql") && workflow.includes("test-source-withdrawals.mjs"), "Source withdrawal migrations and unit tests must run in CI");
-assert.ok(workflow.includes("20261218160000_u311_translation_worker_settings.sql") && workflow.includes("u311_translation_worker_settings.sql"), "Worker control migration and rollback test must run in CI");
+assert.ok(workflow.includes("20261218160000_u311_translation_worker_settings.sql") && workflow.includes("20261219060000_u311_translation_worker_budget_capacity.sql") && workflow.includes("u311_translation_worker_settings.sql"), "Worker control migration and rollback test must run in CI");
 
 
 assert.ok(client.includes("applyLessons") && contentLoader.includes("applyLessons"), "published Lesson translations must be applied before package-ready rendering");
