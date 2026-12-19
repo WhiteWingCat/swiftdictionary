@@ -9,6 +9,7 @@
     {id:"daily-life",label:"日常生活"},
     {id:"food",label:"食べ物・飲み物"},
     {id:"home",label:"住まい・生活用品"},
+    {id:"objects",label:"道具・素材・身の回りの品"},
     {id:"people",label:"人・家族・関係"},
     {id:"time",label:"時間・日付・数量"},
     {id:"places",label:"場所・施設"},
