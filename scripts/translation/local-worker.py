@@ -16,7 +16,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-26-malay-naturalness-negative"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-27"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -711,6 +711,102 @@ class LocalSemanticReviewer:
             parse_semantic_verdict(retry_raw)
         return True
 
+    def review_fluency_batch(self,records,debug=False):
+        """Run the independent target-language fluency gate once for a compatible record batch."""
+        if not isinstance(records,list) or not records:
+            raise ValueError("Fluency review batch must contain records")
+        if any(not isinstance(item,dict) for item in records):
+            raise ValueError("Fluency review batch must contain valid records")
+        targets={item.get("target_language") for item in records}
+        content_types={item.get("content_type") for item in records}
+        if len(targets)!=1 or not targets.issubset(FLUENCY_GUIDANCE):
+            raise ValueError("Fluency review batch must contain one supported target language")
+        if len(content_types)!=1:
+            raise ValueError("Fluency review batch must contain one content type")
+        target_language=next(iter(targets))
+        content_type=next(iter(content_types))
+        ignored={"headword","part","part_of_speech","pinyin","pronunciation","phonetic"}
+        rows=[]
+        for index,item in enumerate(records):
+            source=item.get("source"); target=item.get("target")
+            if not isinstance(source,dict) or not isinstance(target,dict):
+                raise ValueError("Fluency review source and target must be objects")
+            fields=[]
+            for path in paths_for(source,content_type):
+                if path and str(path[-1]) in ignored:
+                    continue
+                value=get_path(target,path)
+                if isinstance(value,str) and value.strip():
+                    fields.append({"field":".".join(map(str,path)),"text":value})
+            rows.append({"index":index,"fields":fields})
+        if not any(row["fields"] for row in rows):
+            return [{"approved":True,"issues":[]} for _ in rows]
+        system=(
+            "You are a strict native-language fluency examiner for "+LANGUAGE_NAMES[target_language]+". "
+            "Evaluate ONLY grammar, naturalness, idiomaticity and register of the supplied translated text fields. "
+            "A sentence can be understandable and semantically close yet still fail if its grammar or collocations are unnatural. "
+            "Reject clear machine-translation calques, malformed syntax, unnatural noun chains, missing required prepositions or function words, "
+            "and word choices that native speakers would not use in this context. Do not assess headword correctness or semantic fidelity; "
+            "the separate semantic reviewer handles those. Do not reject equally natural alternative phrasings. "+
+            FLUENCY_GUIDANCE[target_language]+
+            " Review every indexed record independently. Return exactly one JSON object with a 'reviews' array. "
+            "Each item must contain exactly index (integer), approved (boolean), and issues (array of concrete strings). "
+            "Include every index exactly once. Approve only if every supplied text field is natural standard "+
+            LANGUAGE_NAMES[target_language]+". /no_think"
+        )
+        messages=[
+            {"role":"system","content":system},
+            {"role":"user","content":"TARGET LANGUAGE: "+LANGUAGE_NAMES[target_language]+
+             "\nCONTENT TYPE: "+content_type+
+             "\nTRANSLATED TEXT FIELDS BY RECORD:\n"+json.dumps(rows,ensure_ascii=False)}
+        ]
+        def generate(conversation):
+            response=self.model.create_chat_completion(
+                messages=conversation,response_format={"type":"json_object"},
+                temperature=0.0,top_p=0.9,top_k=20,min_p=0.0,
+                max_tokens=max(256,len(records)*96),seed=42
+            )
+            return (response.get("choices") or [{}])[0].get("message",{}).get("content","")
+        def parse(raw):
+            if not isinstance(raw,str) or not raw.strip():
+                raise ValueError("Fluency batch reviewer returned an empty verdict")
+            try:
+                parsed=json.loads(raw.strip())
+            except Exception as error:
+                raise ValueError("Fluency batch reviewer returned invalid JSON") from error
+            if not isinstance(parsed,dict) or set(parsed)!={"reviews"} or not isinstance(parsed["reviews"],list) or len(parsed["reviews"])!=len(records):
+                raise ValueError("Fluency batch reviewer returned an unexpected result shape")
+            ordered=[None]*len(records)
+            for verdict in parsed["reviews"]:
+                if (not isinstance(verdict,dict) or set(verdict)!={"index","approved","issues"} or
+                    type(verdict["index"]) is not int or not 0<=verdict["index"]<len(records) or
+                    ordered[verdict["index"]] is not None or type(verdict["approved"]) is not bool or
+                    not isinstance(verdict["issues"],list) or
+                    any(not isinstance(issue,str) or not issue.strip() for issue in verdict["issues"])):
+                    raise ValueError("Fluency batch reviewer returned invalid or duplicate verdict identifiers")
+                if verdict["approved"] is True and verdict["issues"]!=[]:
+                    raise ValueError("Fluency batch reviewer returned contradictory approval and issues")
+                if verdict["approved"] is False and not verdict["issues"]:
+                    raise ValueError("Fluency batch reviewer rejected without a concrete issue")
+                ordered[verdict["index"]]={"approved":verdict["approved"],"issues":verdict["issues"]}
+            if any(value is None for value in ordered):
+                raise ValueError("Fluency batch reviewer omitted a verdict")
+            return ordered
+        raw=generate(messages)
+        if debug and isinstance(raw,str) and raw.strip():
+            print(json.dumps({"fluency_batch_reviewer_raw":raw[:1200]},ensure_ascii=False),file=sys.stderr)
+        try:
+            return parse(raw)
+        except ValueError:
+            retry_messages=messages+[
+                {"role":"assistant","content":raw if isinstance(raw,str) else ""},
+                {"role":"user","content":"Your previous response was invalid. Return exactly one JSON object with a reviews array containing exactly "+str(len(records))+" items. Include each index once and use only index, approved and issues. Reject clearly unnatural grammar."}
+            ]
+            retry_raw=generate(retry_messages)
+            if debug and isinstance(retry_raw,str) and retry_raw.strip():
+                print(json.dumps({"fluency_batch_reviewer_retry_raw":retry_raw[:1200]},ensure_ascii=False),file=sys.stderr)
+            return parse(retry_raw)
+
     def review_fluency(self,source,target,target_language,content_type,debug=False):
         if target_language not in FLUENCY_GUIDANCE:
             return True
@@ -1132,35 +1228,56 @@ def run_queue(limit,bridge,model_factory=None):
                 continue
             batch_review_ms=(time.perf_counter()-review_started)*1000
             per_review_ms=round(batch_review_ms/len(review_candidates),3)
-            for candidate,verdict in zip(review_candidates,verdicts):
+            fluency_started=time.perf_counter()
+            try:
+                fluency_verdicts=reviewer.review_fluency_batch(review_records)
+                if len(fluency_verdicts)!=len(review_candidates):
+                    raise ValueError("Fluency reviewer returned an incomplete verdict set")
+            except Exception as batch_fluency_error:
+                print(json.dumps({"event":"fluency_review_batch_fallback",
+                    "source_language":group_source,"target_language":group_target,
+                    "batch_size":len(review_candidates),"reason":str(batch_fluency_error)[:300]}),file=sys.stderr)
+                # The per-record fallback below must pass both independent review gates.
+                continue
+            batch_fluency_ms=(time.perf_counter()-fluency_started)*1000
+            per_fluency_ms=round(batch_fluency_ms/len(review_candidates),3)
+            for candidate,verdict,fluency_verdict in zip(review_candidates,verdicts,fluency_verdicts):
                 item=candidate["job"]; job_id=item.get("id")
                 qa_metrics={**candidate["qa_metrics"],
                     "semantic_review_ms":per_review_ms,
-                    "semantic_review_batch_size":len(review_candidates)}
-                if verdict.get("approved") is True:
-                    pre_review[job_id]=qa_metrics
-                    continue
-                issues=verdict.get("issues",[])
-                if group_kind=="dictionary_entry" and set(str(issue).strip().lower() for issue in issues)=={"wrong headword"}:
-                    fallback_started=time.perf_counter()
-                    try:
-                        headword_check=review_with_headword_backtranslation(
-                            item["source_payload"],candidate["translated"],group_source,
-                            group_target,group_kind,translator,reviewer
-                        )
-                        qa_metrics["semantic_review_ms"]=round(
-                            qa_metrics["semantic_review_ms"]+
-                            (time.perf_counter()-fallback_started)*1000,3
-                        )
-                        qa_metrics["headword_backtranslation_used"]=headword_check["used"]
-                        qa_metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
-                        pre_review[job_id]=qa_metrics
-                        continue
-                    except Exception as error:
-                        reason=str(error)
+                    "semantic_review_batch_size":len(review_candidates),
+                    "fluency_review_ms":per_fluency_ms,
+                    "fluency_review_batch_size":len(review_candidates)}
+                semantic_error=None
+                if verdict.get("approved") is not True:
+                    issues=verdict.get("issues",[])
+                    if group_kind=="dictionary_entry" and set(str(issue).strip().lower() for issue in issues)=={"wrong headword"}:
+                        fallback_started=time.perf_counter()
+                        try:
+                            headword_check=review_with_headword_backtranslation(
+                                item["source_payload"],candidate["translated"],group_source,
+                                group_target,group_kind,translator,reviewer
+                            )
+                            qa_metrics["semantic_review_ms"]=round(
+                                qa_metrics["semantic_review_ms"]+
+                                (time.perf_counter()-fallback_started)*1000,3
+                            )
+                            qa_metrics["headword_backtranslation_used"]=headword_check["used"]
+                            qa_metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
+                        except Exception as error:
+                            semantic_error=str(error)
+                    else:
+                        semantic_error="Semantic reviewer rejected translation: "+json.dumps(issues,ensure_ascii=False)
+                fluency_error=None
+                if fluency_verdict.get("approved") is not True:
+                    fluency_error="Target-language fluency reviewer rejected translation: "+json.dumps(
+                        fluency_verdict.get("issues",[]),ensure_ascii=False)
+                if semantic_error:
+                    pre_review[job_id]={**qa_metrics,"failed_stage":"semantic_review","error":semantic_error}
+                elif fluency_error:
+                    pre_review[job_id]={**qa_metrics,"failed_stage":"target_language_fluency","error":fluency_error}
                 else:
-                    reason="Semantic reviewer rejected translation: "+json.dumps(issues,ensure_ascii=False)
-                pre_review[job_id]={**qa_metrics,"failed_stage":"semantic_review","error":reason}
+                    pre_review[job_id]=qa_metrics
         for job in jobs:
             job_id=job.get("id")
             attempts=max(1,int(job.get("attempts") or 1))
@@ -1168,7 +1285,7 @@ def run_queue(limit,bridge,model_factory=None):
             current_stage="payload_validation"
             metrics={"queue_wait_ms":None,"translation_generation_ms":None,
                 "structural_qa_ms":None,"similarity_screen_ms":None,
-                "semantic_review_ms":None,"publication_ms":None}
+                "semantic_review_ms":None,"fluency_review_ms":None,"publication_ms":None}
             try:
                 created=job.get("created_at")
                 locked=job.get("locked_at")
@@ -1199,8 +1316,9 @@ def run_queue(limit,bridge,model_factory=None):
                 cached_review=pre_review.get(job_id)
                 if cached_review is not None:
                     for key in ("structural_qa_ms","similarity_screen_ms","semantic_review_ms",
-                                "similarity","headword_backtranslation_used",
-                                "headword_backtranslation_ms","semantic_review_batch_size"):
+                                "fluency_review_ms","similarity","headword_backtranslation_used",
+                                "headword_backtranslation_ms","semantic_review_batch_size",
+                                "fluency_review_batch_size"):
                         if key in cached_review:
                             metrics[key]=cached_review[key]
                     if cached_review.get("error"):
@@ -1230,6 +1348,10 @@ def run_queue(limit,bridge,model_factory=None):
                         metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
                     finally:
                         metrics["semantic_review_ms"]=round((time.perf_counter()-stage)*1000,3)
+                current_stage="target_language_fluency"
+                stage=time.perf_counter()
+                reviewer.review_fluency(payload,translated,target,kind)
+                metrics["fluency_review_ms"]=round((time.perf_counter()-stage)*1000,3)
                 current_stage="publication"
                 stage=time.perf_counter()
                 result=bridge.call({
@@ -1363,7 +1485,12 @@ def main():
             target={"headword":"door","part_of_speech":"noun","definition":bad_translation}
             rejected=False
             try:
-                reviewer.review_fluency(source,target,language,"dictionary_entry",debug=True)
+                verdicts=reviewer.review_fluency_batch([{
+                    "source":source,"target":target,"source_language":"en",
+                    "target_language":language,"content_type":"dictionary_entry"
+                }],debug=True)
+                if verdicts[0].get("approved") is not False:
+                    raise RuntimeError("Fluency batch reviewer did not reject the known unnatural "+language+" fixture")
             except ValueError as error:
                 if not str(error).startswith("Semantic reviewer rejected translation:"):
                     raise
