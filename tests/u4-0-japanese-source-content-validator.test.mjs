@@ -6,7 +6,7 @@ import { validateJapaneseSourceContent } from "../scripts/japanese/validate-japa
 const source=JSON.parse(fs.readFileSync("content/languages/ja/dictionary/source-content.json","utf8"));
 const clone=()=>structuredClone(source);
 
-test("U4.0 Japanese source pilot validates without target-language translations",()=>{
+test("U4.0 Japanese source catalogue validates without target-language translations",()=>{
   const result=validateJapaneseSourceContent(source);
   assert.deepEqual(result,{valid:true,charactersChecked:76,wordsChecked:1794,lexicalHeadwordsChecked:1794,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
