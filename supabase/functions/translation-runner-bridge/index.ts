@@ -10,7 +10,7 @@ const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.
 function configuredAllowedRef(): string {
   try {
     const configured = Deno.env.get("TRANSLATION_ALLOWED_REF")?.trim();
-    if (configured && /^refs\\/heads\\/[A-Za-z0-9._/-]+$/.test(configured)) return configured;
+    if (configured && /^refs\/heads\/[A-Za-z0-9._/-]+$/.test(configured)) return configured;
   } catch {
     // Local tests without environment permission retain the Staging-only default.
   }
