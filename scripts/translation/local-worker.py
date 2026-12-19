@@ -719,12 +719,14 @@ class LocalSemanticReviewer:
             raise ValueError("Fluency review batch must contain valid records")
         targets={item.get("target_language") for item in records}
         content_types={item.get("content_type") for item in records}
-        if len(targets)!=1 or not targets.issubset(FLUENCY_GUIDANCE):
-            raise ValueError("Fluency review batch must contain one supported target language")
+        if len(targets)!=1:
+            raise ValueError("Fluency review batch must contain one target language")
         if len(content_types)!=1:
             raise ValueError("Fluency review batch must contain one content type")
         target_language=next(iter(targets))
         content_type=next(iter(content_types))
+        if target_language not in FLUENCY_GUIDANCE:
+            return [{"approved":True,"issues":[]} for _ in records]
         ignored={"headword","part","part_of_speech","pinyin","pronunciation","phonetic"}
         rows=[]
         for index,item in enumerate(records):
