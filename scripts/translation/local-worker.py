@@ -33,7 +33,13 @@ TRANSLATION_STYLE_GUIDANCE = {
         "Avoid literal English noun chains. When describing a component belonging to a room or building, preserve the relation marker "
         "with wording such as 'bahagian pada bilik atau bangunan'. Prefer the natural door collocation "
         "'membolehkan orang masuk atau keluar' and clauses such as 'bahagian yang boleh dibuka dan ditutup'. "
-        "Do not produce calques such as 'bahagian boleh bergerak dalam bilik' or 'membenarkan orang masuk atau pergi'."
+        "Do not produce calques such as 'bahagian boleh bergerak dalam bilik', 'Bahagian boleh bergerak pada bilik atau bangunan', " 
+        "'membenarkan orang masuk atau keluar', or 'Set halaman tulisan atau cetak yang disatukan di dalam kulit'. "
+        "For the source definition 'A movable part of a room or building that opens and closes to let people enter or leave', "
+        "use the natural pattern 'Bahagian pada bilik atau bangunan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar.' "
+        "For 'A set of written or printed pages joined together inside a cover', prefer "
+        "'Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku.' "
+        "These are meaning-preserving style examples; do not copy them when the source meaning differs."
     ),
 }
 FLUENCY_GUIDANCE = {
