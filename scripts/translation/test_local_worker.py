@@ -8,6 +8,10 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_all_pinned_model_snapshots_use_transient_download_retry(self):
+        source=Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
+        self.assertEqual(source.count("path=download_pinned_snapshot("),3)
+        self.assertIn("TRANSLATOR_SHA256",source)
     def test_huggingface_snapshot_download_retries_rate_limit(self):
         class RateLimitError(Exception):
             response=type("Response",(),{"status_code":429})()
