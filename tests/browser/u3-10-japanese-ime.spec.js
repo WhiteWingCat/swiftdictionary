@@ -208,3 +208,11 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await expect(page.locator("#modalWordTranslation")).toHaveText("良い・親切な");
   await expect(page.locator("#modalDefinition")).toContainText("品質や状態が良く");
 });
+
+test("Japanese interface copy is applied when selected as the translation language", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("ja");
+  await expect(page.locator('[data-i18n="nav.dictionary"]')).toHaveText("辞書");
+});
