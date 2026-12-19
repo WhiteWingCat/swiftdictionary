@@ -9,7 +9,7 @@
   "preparationOnly": true,
   "preparationMilestone": "U3.10",
   "launchMilestone": "U4.0",
-  "contentVersion": "u4.0-ja-source-batch-04",
+  "contentVersion": "u4.0-ja-source-batch-05-family-foundation",
   "capabilities": {
     "dictionary": false,
     "lessons": false,
@@ -30,7 +30,7 @@
       "files": [
         "content/languages/ja/dictionary/source-content.json"
       ],
-      "contentVersion": "u4.0-ja-source-batch-04",
+      "contentVersion": "u4.0-ja-source-batch-05-family-foundation",
       "knownHeadwordCount": 1794,
       "characterRecordCount": 77,
       "targetHeadwordCount": 1000,
@@ -91,6 +91,17 @@
           "jlpt.band",
           "writtenForm"
         ]
+      },
+      "wordFamilies": {
+        "status": "curated-source-data",
+        "count": 9,
+        "memberHeadwords": 34,
+        "relationshipTypes": [
+          "shared-kanji"
+        ],
+        "sourceField": "wordFamilyIds",
+        "groupField": "wordFamilies",
+        "notes": "Curated links only; never infer family membership from substring matching."
       }
     },
     "lessons": {
@@ -176,7 +187,8 @@
     "The Japanese source package contains 1,794 lexical headwords (76 pilot/batch-01/02 entries, 574 batch-03 entries and 1,144 batch-04 entries) plus 77 character records; it remains in-progress and non-runtime.",
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
     "Japanese-source ja-to-en/zh/ms outputs remain planned for the U4.0 Translation Bus integration and are separate from the existing en/zh/ms-to-ja target overlays.",
-    "Japanese Dictionary filter metadata covers topics, parts of speech, estimated JLPT bands and writing systems. The filter UI implementation remains dormant until the Japanese source Dictionary is activated; existing-course Japanese translation overlays are unaffected."
+    "Japanese Dictionary filter metadata covers topics, parts of speech, estimated JLPT bands and writing systems. The filter UI implementation remains dormant until the Japanese source Dictionary is activated; existing-course Japanese translation overlays are unaffected.",
+    "The Japanese source package now includes nine curated shared-kanji word families linking 34 existing headwords; these relationships supplement rather than inflate the lexical headword count."
   ],
   "contentContract": "content/languages/ja/README.md",
   "contentValidator": "scripts/japanese/validate-japanese-source-content.mjs",
