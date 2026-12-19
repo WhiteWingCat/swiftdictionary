@@ -85,7 +85,7 @@ test("same-language lesson targets skip self-translation registration",()=>{
 
 test("Japanese legacy headwords receive collision-safe Unicode IDs and directed translation records",()=>{
  const p=packages.createPackage({
-  languageCode:"ja",translationLanguageCode:"en",contentVersion:"u3.10-preparation-fixture",
+  languageCode:"ja",contentVersion:"u3.10-preparation-fixture",
   content:{dictionary:{entries:[{
    word:"食べる",reading:"たべる",partOfSpeech:["verb"],conjugationClass:"ichidan",
    furigana:[{surface:"食",reading:"た"},{surface:"べる",reading:"べる"}],
