@@ -70,7 +70,7 @@ The overlay validator reported **19 content batch files / 705 rows**; all **26 U
 ## Japanese Dictionary filters
 
 The source catalogue now carries stable `categories` topic IDs on every lexical entry. The prepared filter module `japanese-category-filters.js` exposes four independent facets:
-- **Topics:** daily life, food, home/objects, people, time, places, nature, health, education, communication, work, culture, technology, travel, finance, sports, grammar, qualities, actions/verbs, onomatopoeia and interjections.
+- **Topics:** daily life, food, home/objects, people, time, places, nature, health, education, communication, work, culture, technology, travel, finance, sports, grammar, qualities, verbs, onomatopoeia and interjections.
 - **Part of speech:** nouns, verbs, i-adjectives, na-adjectives, adverbs, conjunctions and interjections.
 - **JLPT curriculum band:** estimated N5 through N1; never presented as official exhaustive vocabulary classification.
 - **Writing system:** kanji-containing, kana-only and katakana entries.
