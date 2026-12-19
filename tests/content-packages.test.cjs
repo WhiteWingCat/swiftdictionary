@@ -272,3 +272,21 @@ test("Japanese-connected nested sense examples require target-specific provenanc
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(senseId,"en","ja"),null,
   "example validation must finish before the sense translation is registered");
 });
+
+test("selected Dictionary target registers only that target instead of eagerly processing every language",()=>{
+ const provenance={sourceType:"model-assisted",sourceName:"Selected-target test",modelName:"GPT",modelVersion:"test",generatedAt:"2026-12-19",license:"verified-output",licenseStatus:"verified"};
+ const p=packages.createPackage({
+  languageCode:"en",translationLanguageCode:"ja",contentVersion:"u4.0-selected-target-test",
+  content:{dictionary:{entries:[{
+   id:"u4.0.selected-target.headword",word:"learn",
+   headwordTranslations:{ja:"学ぶ",zh:"学习",ms:"belajar"},
+   translationProvenance:{ja:provenance},
+   senses:[{id:"u4.0.selected-target.sense",definition:"To gain knowledge.",translations:{ja:"知識や技能を身につける。"},translationProvenance:{ja:provenance}}]
+  }]}}
+ });
+ assert.deepEqual([...new Set(p.dictionary.translations.map(record=>record.targetLanguageCode))],["ja"]);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.headword","en","ja").content.headword,"学ぶ");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.sense","en","ja").content.definition,"知識や技能を身につける。");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.headword","en","zh"),null);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.headword","en","ms"),null);
+});
