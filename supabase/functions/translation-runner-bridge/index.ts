@@ -117,7 +117,7 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       typeof data.local_worker_enabled !== "boolean" ||
       typeof data.source_enqueue_enabled !== "boolean" ||
       !Number.isInteger(data.daily_budget) ||
-      Number(data.daily_budget) < 0 || Number(data.daily_budget) > 500
+      Number(data.daily_budget) < 0 || Number(data.daily_budget) > 1000
     ) {
       return json({ ok: false, error: "Translation worker controls are unavailable or invalid; processing is disabled." }, 503);
     }
