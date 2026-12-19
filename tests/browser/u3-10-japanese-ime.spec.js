@@ -152,12 +152,15 @@ test("Japanese is selectable as a translation target without enabling a Japanese
 test("Japanese target translation is visible in an English Dictionary word detail", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await page.locator("#courseSelect").selectOption("en");
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
 
+  await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
   await page.waitForFunction(() => {
-    const entry = window.SWIFT_ENGLISH_BASE_DICTIONARY?.find(item => item.word === "ability");
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("en")?.dictionary?.entries?.find(item => item.word === "ability");
     return entry?.headwordJa === "能力" && entry?.definitionJa?.includes("技能や力");
   }, { timeout:30000 });
 
@@ -172,30 +175,35 @@ test("Japanese target translation is visible in an English Dictionary word detai
 test("Japanese target translation is visible in the Chinese Dictionary detail", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("zh")?.dictionary?.entries?.find(item => item.word === "联");
-    return entry?.headwordJa === "連なる・結び付ける・連合する";
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("zh")?.dictionary?.entries?.find(item => item.word === "上");
+    return entry?.headwordJa === "上（うえ・じょう）";
   }, { timeout:30000 });
 
-  await page.locator("#search").fill("联");
+  await page.locator("#search").fill("上");
   const card = page.locator("#wordGrid .word-card").first();
   await expect(card).toBeVisible();
   await card.click();
-  await expect(page.locator("#modalWordTranslation")).toHaveText("連なる・結び付ける・連合する");
-  await expect(page.locator("#modalDefinition")).toContainText("人や組織");
+  await expect(page.locator("#modalWordTranslation")).toHaveText("上（うえ・じょう）");
+  await expect(page.locator("#modalDefinition")).toContainText("位置が高い");
 });
 
 test("Japanese target translation is visible in the Malaysian Standard Malay Dictionary detail", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await page.locator("#courseSelect").selectOption("ms");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("ms");
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
   await page.waitForFunction(() => {
     const entry = window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.find(item => item.word === "baik");
     return entry?.headwordJa === "良い・親切な";
