@@ -104,7 +104,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             def __init__(self): self.calls=[]
             def create_chat_completion(self,**kwargs):
                 self.calls.append(kwargs)
-                return {"choices":[{"message":{"content":'{"translations":[{"index":0,"translation":"pintu"},{"index":1,"translation":"Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku."}]}'}}]}
+                return {"choices":[{"message":{"content":'[{"index":0,"translation":"pintu"},{"index":1,"translation":"Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku."}]'}}]}
         translator=object.__new__(worker.Translator)
         translator.model=FakeModel()
         translator.translate([
