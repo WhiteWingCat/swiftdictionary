@@ -356,6 +356,25 @@ class TranslationWorkerContracts(unittest.TestCase):
         errors=worker.structural_errors(source,translated,"en","ja","dictionary_entry")
         self.assertTrue(any("headword is not localized" in error for error in errors))
 
+    def test_structural_qa_checks_each_field_not_only_aggregate_script(self):
+        source={"headword":"door","part_of_speech":"noun","definition":"A movable part of a building that opens and closes."}
+        translated={"headword":"ドア","part_of_speech":"名詞","definition":"A movable part of a building that opens and closes."}
+        errors=worker.structural_errors(source,translated,"en","ja","dictionary_entry")
+        self.assertTrue(any("definition lacks Japanese kana" in error for error in errors))
+
+    def test_structural_qa_rejects_chinese_only_prose_for_japanese_target(self):
+        source={"prompt":"Explain why the door is important for a building."}
+        translated={"prompt":"说明门对建筑物为什么很重要。"}
+        errors=worker.structural_errors(source,translated,"en","ja","quiz_question")
+        self.assertTrue(any("lacks Japanese kana" in error for error in errors))
+
+    def test_structural_qa_accepts_natural_japanese_and_chinese_script(self):
+        source={"definition":"A movable part of a building that opens and closes."}
+        japanese={"definition":"建物に出入りするために開閉する部分です。"}
+        chinese={"definition":"建筑物中可以开关、供人进出的活动部分。"}
+        self.assertEqual(worker.structural_errors(source,japanese,"en","ja","lesson"),[])
+        self.assertEqual(worker.structural_errors(source,chinese,"en","zh","lesson"),[])
+
     def test_headword_backtranslation_resolves_isolated_reviewer_false_positive(self):
         class FakeTranslator:
             def translate(self,texts,source,target):
