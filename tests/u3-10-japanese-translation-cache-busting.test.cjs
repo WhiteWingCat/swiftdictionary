@@ -9,15 +9,19 @@ const cacheVersion = "3.10.0-ja55";
 test("U3.10 Japanese translation runtime modules use fresh browser cache keys", () => {
   const html = read("index.html");
   const featureLoader = read("js/core/feature-loader.js");
+  const localizationLoader = read("js/core/ui-localization-loader.js");
   const build = read("build.sh");
 
   for (const asset of [
     "js/core/content-loader.js",
     "js/core/dictionary-translation-overlay.js",
-    "js/core/feature-loader.js"
+    "js/core/feature-loader.js",
+    "js/core/ui-localization-loader.js"
   ]) {
     assert.ok(html.includes(asset + "?v=" + cacheVersion), asset + " must use the current cache key");
   }
+
+  assert.ok(localizationLoader.includes("js/core/ui-localization.js?v=" + cacheVersion), "Japanese UI catalogue must use the current cache key");
 
   for (const asset of ["dashboard.js", "daily-learning.js", "flashcards.js", "games.js", "quiz.js", "lessons.js"]) {
     assert.ok(featureLoader.includes(asset + "?v=" + cacheVersion), asset + " must use the current cache key");
