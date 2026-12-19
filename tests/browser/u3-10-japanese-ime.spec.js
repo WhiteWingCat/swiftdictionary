@@ -267,7 +267,7 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await card.click();
   await expect(page.locator("#modalWord")).toHaveText("baik");
   await expect(page.locator("#modalWordTranslation")).toHaveText("良い・親切な");
-  await expect(page.locator("#modalDefinition")).toContainText("品質や状態が良く");
+  await expect(page.locator("#modalDefinition")).toContainText("品質が良く、状態が満足できること");
 });
 
 test("Japanese interface copy is applied when selected as the translation language", async ({ page }) => {
