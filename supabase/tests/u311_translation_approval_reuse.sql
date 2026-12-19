@@ -54,9 +54,17 @@ begin
   raise exception 'Tampered translation must not be reused';
  end if;
 
- -- A changed QA profile must invalidate the old approval.
+ -- A changed QA profile must invalidate an otherwise intact approval.
  select public.u311_enqueue_translation_jobs(
-  'dictionary_entry','ci-approval-reuse-door','4','en',v_payload,'dict-v1','ci-reuse-prompt'
+  'dictionary_entry','ci-approval-reuse-qa','1','en',v_payload,'dict-v1','ci-reuse-prompt'
+ ) into v_count;
+ select id into v_qa_mismatch_job from private.claim_translation_jobs('ci-reuse-worker',1,20);
+ if v_qa_mismatch_job is null then raise exception 'QA-profile fixture was not claimable'; end if;
+ if not private.publish_translation_job(v_qa_mismatch_job,'ci-reuse-worker',v_translation,'ci-reuse-qa','ci-local-model') then
+  raise exception 'QA-profile fixture did not publish';
+ end if;
+ select public.u311_enqueue_translation_jobs(
+  'dictionary_entry','ci-approval-reuse-qa','2','en',v_payload,'dict-v1','ci-reuse-prompt'
  ) into v_count;
  select id into v_qa_mismatch_job from private.claim_translation_jobs('ci-reuse-worker',1,20);
  if v_qa_mismatch_job is null then raise exception 'QA-mismatch job was not claimable'; end if;
