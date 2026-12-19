@@ -199,8 +199,6 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await holdPublishedTranslationRequests(page);
-  await holdPublishedTranslationRequests(page);
-  await holdPublishedTranslationRequests(page);
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
@@ -227,6 +225,7 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
+  await holdPublishedTranslationRequests(page);
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
@@ -251,6 +250,7 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("ms");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
+  await holdPublishedTranslationRequests(page);
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
