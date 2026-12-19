@@ -39,7 +39,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: u3-11-translation-infrastructure-${{ github.ref }}
+  group: u3-11-translation-infrastructure-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: false
 jobs:
   validate:
