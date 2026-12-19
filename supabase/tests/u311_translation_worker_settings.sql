@@ -27,6 +27,16 @@ begin
   null;
  end;
 
+ begin
+  perform 1 from private.claim_translation_jobs('batch-cap-test',10,0);
+  begin
+   perform 1 from private.claim_translation_jobs('batch-cap-test',11,0);
+   raise exception 'Worker claim batch must reject values above 10';
+  exception when invalid_parameter_value then
+   null;
+  end;
+ end;
+
  update private.translation_worker_settings
  set local_worker_enabled=false,source_enqueue_enabled=false,daily_budget=0,updated_at=now()
  where singleton;
