@@ -62,6 +62,9 @@ function lessonField(x,key){
   const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
   if(dynamic&&dynamic[key]!==undefined)return dynamic[key];
   const ja=translationLanguage==="ja"?lessonJaRecord(x):null;
+  if(course==="ms"&&translationLanguage==="ja"&&x?.id==="ms-b-greetings"){
+    console.log("[Japanese Lesson field diagnostic]",JSON.stringify({course,translationLanguage,id:x.id,jaRecord:ja,dynamicRecord:dynamic,field:key,sourceValue:x[key]}));
+  }
   if(ja&&ja[key]!==undefined)return ja[key];
   const ms=translationLanguage==="ms"&&!isMalayCourse()?lessonMsRecord(x):null;
   if(ms&&ms[key]!==undefined)return ms[key];
