@@ -150,7 +150,6 @@ jobs:
           HF_HUB_DISABLE_TELEMETRY: '1'
           HF_HUB_ENABLE_HF_TRANSFER: '0'
           TOKENIZERS_PARALLELISM: 'false'
-          TRANSLATION_BRIDGE_URL: https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             LIMIT="${{ inputs.limit }}"
