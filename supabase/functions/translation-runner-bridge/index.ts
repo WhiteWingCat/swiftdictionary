@@ -59,7 +59,7 @@ export async function authenticate(request: Request, keySet: typeof jwks = jwks,
     payload.sub !== `repo:WhiteWingCat@${REPOSITORY_OWNER_ID}/swiftdictionary@${REPOSITORY_ID}:ref:${payload.ref}` ||
     payload.workflow_ref !== `${WORKFLOW_PATH}${payload.ref}` ||
     payload.actor !== ACTOR ||
-    !(["workflow_dispatch", "push"].includes(String(payload.event_name)))
+    !(["workflow_dispatch", "push", "schedule"].includes(String(payload.event_name)))
   ) {
     throw new Error("GitHub workflow identity is not authorized for this translation worker.");
   }
