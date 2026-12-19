@@ -49,7 +49,7 @@ if (language === "ja") {
  const dictionaryBlock=loader.slice(start,end);
  const languageMatch=dictionaryBlock.match(new RegExp(language+": Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\)"));
  if(!languageMatch) throw new Error("No Dictionary assets are registered for "+language+".");
- assets=[...languageMatch[1].matchAll(/"([^"]+\\.js)(?:\\?[^"]*)?"/g)]
+ assets=[...languageMatch[1].matchAll(/"([^"]+\.js)(?:\?[^"]*)?"/g)]
   .map(m=>m[1]).filter(p=>!p.endsWith("-detail.js"));
  if(!assets.length) throw new Error("No source Dictionary data assets found for "+language+".");
  const window={};
@@ -62,7 +62,7 @@ if (language === "ja") {
   new vm.Script(source,{filename:asset}).runInContext(sandbox,{timeout:5000});
  }
  arrays = language==="en"
-  ? Object.entries(window).filter(([k,v])=>/^SWIFT_ENGLISH_(?:BASE_DICTIONARY|EXPANSION|U36_BATCH_\\d+)$/.test(k)&&Array.isArray(v)).flatMap(([,v])=>v)
+  ? Object.entries(window).filter(([k,v])=>/^SWIFT_ENGLISH_(?:BASE_DICTIONARY|EXPANSION|U36_BATCH_\d+)$/.test(k)&&Array.isArray(v)).flatMap(([,v])=>v)
   : language==="zh" ? [...new Map(["SWIFT_CHINESE_BASE_DICTIONARY","SWIFT_CHINESE_WORDS"].flatMap(key=>Array.isArray(window[key])?window[key]:[]).filter(item=>item?.word).map(item=>[String(item.word),item])).values()]
   : (Array.isArray(window.SWIFT_MALAY_DICTIONARY)?window.SWIFT_MALAY_DICTIONARY:[]);
 }
