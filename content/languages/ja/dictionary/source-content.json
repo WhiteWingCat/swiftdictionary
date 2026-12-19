@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-0.1.0",
-  "releaseStatus": "pilot-not-for-runtime",
+  "contentVersion": "u4.0-ja-source-0.2.0",
+  "releaseStatus": "in-progress",
   "characters": [
     {
       "id": "ja.kanji.yama",
@@ -18,12 +18,22 @@
           "type": "kun",
           "contextWordId": "ja.word.yama",
           "noteJa": "単独の語として使うときの一般的な読み。"
+        },
+        {
+          "id": "ja.reading.yama.zan",
+          "kana": "ざん",
+          "romaji": "zan",
+          "type": "on",
+          "contextWordId": "ja.word.kazan",
+          "noteJa": "「火山」などの熟語で使われる音読み。"
         }
       ],
       "gridReadingId": "ja.reading.yama.kun",
       "standaloneWordId": "ja.word.yama",
       "relatedWordIds": [
-        "ja.word.yama"
+        "ja.word.yama",
+        "ja.word.kazan",
+        "ja.word.yamamichi"
       ],
       "jlpt": {
         "band": "N5",
@@ -63,13 +73,28 @@
           "type": "kun",
           "contextWordId": "ja.word.manabu",
           "noteJa": "「学ぶ」で使われる訓読み。"
+        },
+        {
+          "id": "ja.reading.gaku.gakko",
+          "kana": "がっ",
+          "romaji": "gak",
+          "type": "on",
+          "contextWordId": "ja.word.gakkou",
+          "noteJa": "「学校」などで促音を伴って現れる読み。"
         }
       ],
       "gridReadingId": "ja.reading.gaku.on",
       "relatedWordIds": [
         "ja.word.gakkou",
         "ja.word.gakusei",
-        "ja.word.manabu"
+        "ja.word.manabu",
+        "ja.word.daigaku",
+        "ja.word.daigakusei",
+        "ja.word.gakunen",
+        "ja.word.gakushuu",
+        "ja.word.nyuugaku",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
       ],
       "jlpt": {
         "band": "N5",
@@ -105,7 +130,10 @@
       ],
       "gridReadingId": "ja.reading.kou.on",
       "relatedWordIds": [
-        "ja.word.gakkou"
+        "ja.word.gakkou",
+        "ja.word.koukou",
+        "ja.word.shougakkou",
+        "ja.word.chuugakkou"
       ],
       "jlpt": {
         "band": "N5",
@@ -145,12 +173,26 @@
           "type": "kun",
           "contextWordId": "ja.word.ikiru",
           "noteJa": "「生きる」で使われる訓読み。"
+        },
+        {
+          "id": "ja.reading.sei.u",
+          "kana": "う",
+          "romaji": "u",
+          "type": "kun",
+          "contextWordId": "ja.word.umareru",
+          "noteJa": "「生まれる」で使われる訓読み。"
         }
       ],
       "gridReadingId": "ja.reading.sei.on",
       "relatedWordIds": [
         "ja.word.gakusei",
-        "ja.word.ikiru"
+        "ja.word.ikiru",
+        "ja.word.umareru",
+        "ja.word.sensei",
+        "ja.word.daigakusei",
+        "ja.word.seito",
+        "ja.word.seikatsu",
+        "ja.word.jinsei"
       ],
       "jlpt": {
         "band": "N5",
@@ -162,6 +204,729 @@
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
         "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.saki",
+      "character": "先",
+      "meaningsJa": [
+        "時間や順序で、ほかのものより前にあることを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.saki.on",
+          "kana": "せん",
+          "romaji": "sen",
+          "type": "on",
+          "contextWordId": "ja.word.sensei",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.saki.on",
+      "relatedWordIds": [
+        "ja.word.sensei"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.dai",
+      "character": "大",
+      "meaningsJa": [
+        "大きさや程度がほかより大きいことを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.dai.on",
+          "kana": "だい",
+          "romaji": "dai",
+          "type": "on",
+          "contextWordId": "ja.word.daigaku",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.dai.on",
+      "relatedWordIds": [
+        "ja.word.daigaku",
+        "ja.word.daigakusei"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.nen",
+      "character": "年",
+      "meaningsJa": [
+        "時間の単位である一年や、年齢に関係する漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.nen.on",
+          "kana": "ねん",
+          "romaji": "nen",
+          "type": "on",
+          "contextWordId": "ja.word.gakunen",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.nen.on",
+      "relatedWordIds": [
+        "ja.word.gakunen"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.shuu",
+      "character": "習",
+      "meaningsJa": [
+        "繰り返し行って、知識や技能を身につけることを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.shuu.on",
+          "kana": "しゅう",
+          "romaji": "shū",
+          "type": "on",
+          "contextWordId": "ja.word.gakushuu",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.shuu.on",
+      "relatedWordIds": [
+        "ja.word.gakushuu"
+      ],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.nyuu",
+      "character": "入",
+      "meaningsJa": [
+        "外から中へはいることを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.nyuu.on",
+          "kana": "にゅう",
+          "romaji": "nyū",
+          "type": "on",
+          "contextWordId": "ja.word.nyuugaku",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.nyuu.on",
+      "relatedWordIds": [
+        "ja.word.nyuugaku"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.sotsu",
+      "character": "卒",
+      "meaningsJa": [
+        "学校などの課程を終えることに関係する漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.sotsu.on",
+          "kana": "そつ",
+          "romaji": "sotsu",
+          "type": "on",
+          "contextWordId": "ja.word.sotsugyou",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.sotsu.on",
+      "relatedWordIds": [
+        "ja.word.sotsugyou"
+      ],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.gyou",
+      "character": "業",
+      "meaningsJa": [
+        "仕事や学問、学校で行う活動などを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.gyou.on",
+          "kana": "ぎょう",
+          "romaji": "gyō",
+          "type": "on",
+          "contextWordId": "ja.word.sotsugyou",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.gyou.on",
+      "relatedWordIds": [
+        "ja.word.sotsugyou"
+      ],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.taka",
+      "character": "高",
+      "meaningsJa": [
+        "高さや程度が上であることを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.taka.on",
+          "kana": "こう",
+          "romaji": "kō",
+          "type": "on",
+          "contextWordId": "ja.word.koukou",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.taka.on",
+      "relatedWordIds": [
+        "ja.word.koukou"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.shou",
+      "character": "小",
+      "meaningsJa": [
+        "大きさや程度が小さいことを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.shou.on",
+          "kana": "しょう",
+          "romaji": "shō",
+          "type": "on",
+          "contextWordId": "ja.word.shougakkou",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.shou.on",
+      "relatedWordIds": [
+        "ja.word.shougakkou"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.chuu",
+      "character": "中",
+      "meaningsJa": [
+        "二つの端の間や、内部にあることを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.chuu.on",
+          "kana": "ちゅう",
+          "romaji": "chū",
+          "type": "on",
+          "contextWordId": "ja.word.chuugakkou",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.chuu.on",
+      "relatedWordIds": [
+        "ja.word.chuugakkou"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.to",
+      "character": "徒",
+      "meaningsJa": [
+        "学ぶ人や仲間などを表す語に使われる漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.to.on",
+          "kana": "と",
+          "romaji": "to",
+          "type": "on",
+          "contextWordId": "ja.word.seito",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.to.on",
+      "relatedWordIds": [
+        "ja.word.seito"
+      ],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.katsu",
+      "character": "活",
+      "meaningsJa": [
+        "生き生きと活動することや、働きを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.katsu.on",
+          "kana": "かつ",
+          "romaji": "katsu",
+          "type": "on",
+          "contextWordId": "ja.word.seikatsu",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.katsu.on",
+      "relatedWordIds": [
+        "ja.word.seikatsu"
+      ],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.jin",
+      "character": "人",
+      "meaningsJa": [
+        "人間や人を数えることに関係する漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.jin.on",
+          "kana": "じん",
+          "romaji": "jin",
+          "type": "on",
+          "contextWordId": "ja.word.jinsei",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.jin.on",
+      "relatedWordIds": [
+        "ja.word.jinsei"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.ka",
+      "character": "火",
+      "meaningsJa": [
+        "燃えるときに光や熱を出す火を表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.ka.on",
+          "kana": "か",
+          "romaji": "ka",
+          "type": "on",
+          "contextWordId": "ja.word.kazan",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.ka.on",
+      "relatedWordIds": [
+        "ja.word.kazan"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.michi",
+      "character": "道",
+      "meaningsJa": [
+        "人や車などが通る道や、進む方法を表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.michi.kun",
+          "kana": "みち",
+          "romaji": "michi",
+          "type": "kun",
+          "contextWordId": "ja.word.yamamichi",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.michi.kun",
+      "relatedWordIds": [
+        "ja.word.yamamichi"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.kawa",
+      "character": "川",
+      "meaningsJa": [
+        "水が地表を流れる川を表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.kawa.kun",
+          "kana": "かわ",
+          "romaji": "kawa",
+          "type": "kun",
+          "contextWordId": "ja.word.kawa",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.kawa.kun",
+      "relatedWordIds": [
+        "ja.word.kawa"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.mizu",
+      "character": "水",
+      "meaningsJa": [
+        "飲んだり洗ったりするために使う水を表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.mizu.kun",
+          "kana": "みず",
+          "romaji": "mizu",
+          "type": "kun",
+          "contextWordId": "ja.word.mizu",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.mizu.kun",
+      "relatedWordIds": [
+        "ja.word.mizu"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.nichi",
+      "character": "日",
+      "meaningsJa": [
+        "太陽や一日、日にちに関係する漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.nichi.other",
+          "kana": "に",
+          "romaji": "ni",
+          "type": "other",
+          "contextWordId": "ja.word.nihon",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.nichi.other",
+      "relatedWordIds": [
+        "ja.word.nihon",
+        "ja.word.nihongo"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.hon",
+      "character": "本",
+      "meaningsJa": [
+        "物事のもとや中心、書物などを表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.hon.on",
+          "kana": "ほん",
+          "romaji": "hon",
+          "type": "on",
+          "contextWordId": "ja.word.nihon",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.hon.on",
+      "relatedWordIds": [
+        "ja.word.nihon",
+        "ja.word.nihongo"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.kanji.go",
+      "character": "語",
+      "meaningsJa": [
+        "言葉や言語を表す漢字。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.go.on",
+          "kana": "ご",
+          "romaji": "go",
+          "type": "on",
+          "contextWordId": "ja.word.nihongo",
+          "noteJa": "この語で使われる代表的な読み方。"
+        }
+      ],
+      "gridReadingId": "ja.reading.go.on",
+      "relatedWordIds": [
+        "ja.word.nihongo"
+      ],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常生活の基本的な語彙や表現でよく使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
         "licenseStatus": "verified",
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
@@ -453,6 +1218,1056 @@
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese pilot content",
         "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.umareru",
+      "writtenForm": "生まれる",
+      "reading": "うまれる",
+      "romaji": "umareru",
+      "furigana": [
+        {
+          "surface": "生",
+          "reading": "う"
+        },
+        {
+          "surface": "まれる",
+          "reading": "まれる"
+        }
+      ],
+      "partOfSpeech": [
+        "verb"
+      ],
+      "characterComponents": [
+        "ja.kanji.sei"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "家族や生い立ちについて話すときに使う重要な動詞。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.umareru.1",
+          "definitionJa": "母親のおなかから子どもがこの世に出てくる。",
+          "examples": [
+            {
+              "sentence": "妹は春に生まれました。",
+              "reading": "いもうとははるにうまれました",
+              "romaji": "Imōto wa haru ni umaremashita."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      },
+      "conjugationClass": "ichidan"
+    },
+    {
+      "id": "ja.word.sensei",
+      "writtenForm": "先生",
+      "reading": "せんせい",
+      "romaji": "sensei",
+      "furigana": [
+        {
+          "surface": "先",
+          "reading": "せん"
+        },
+        {
+          "surface": "生",
+          "reading": "せい"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.saki",
+        "ja.kanji.sei"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.sensei.1",
+          "definitionJa": "学校などで人に知識や技能を教える人。また、敬意を表して呼びかける語。",
+          "examples": [
+            {
+              "sentence": "先生に質問をしました。",
+              "reading": "せんせいにしつもんをしました",
+              "romaji": "Sensei ni shitsumon o shimashita."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.daigaku",
+      "writtenForm": "大学",
+      "reading": "だいがく",
+      "romaji": "daigaku",
+      "furigana": [
+        {
+          "surface": "大",
+          "reading": "だい"
+        },
+        {
+          "surface": "学",
+          "reading": "がく"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.dai",
+        "ja.kanji.gaku"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.daigaku.1",
+          "definitionJa": "高校などを卒業した人が、専門的な学問や研究を行う高等教育機関。",
+          "examples": [
+            {
+              "sentence": "姉は大学で日本語を学んでいます。",
+              "reading": "あねはだいがくでにほんごをまなんでいます",
+              "romaji": "Ane wa daigaku de nihongo o manande imasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.daigakusei",
+      "writtenForm": "大学生",
+      "reading": "だいがくせい",
+      "romaji": "daigakusei",
+      "furigana": [
+        {
+          "surface": "大",
+          "reading": "だい"
+        },
+        {
+          "surface": "学",
+          "reading": "がく"
+        },
+        {
+          "surface": "生",
+          "reading": "せい"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.dai",
+        "ja.kanji.gaku",
+        "ja.kanji.sei"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.daigakusei.1",
+          "definitionJa": "大学に在籍して勉強している人。",
+          "examples": [
+            {
+              "sentence": "兄は大学生です。",
+              "reading": "あにはだいがくせいです",
+              "romaji": "Ani wa daigakusei desu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.gakunen",
+      "writtenForm": "学年",
+      "reading": "がくねん",
+      "romaji": "gakunen",
+      "furigana": [
+        {
+          "surface": "学",
+          "reading": "がく"
+        },
+        {
+          "surface": "年",
+          "reading": "ねん"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.gaku",
+        "ja.kanji.nen"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.gakunen.1",
+          "definitionJa": "学校で、入学した時期や学習の進み具合によって分けられた一年ごとの区分。",
+          "examples": [
+            {
+              "sentence": "私は今年、二年生です。",
+              "reading": "わたしはことし、にねんせいです",
+              "romaji": "Watashi wa kotoshi, ninensei desu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.gakushuu",
+      "writtenForm": "学習",
+      "reading": "がくしゅう",
+      "romaji": "gakushū",
+      "furigana": [
+        {
+          "surface": "学",
+          "reading": "がく"
+        },
+        {
+          "surface": "習",
+          "reading": "しゅう"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.gaku",
+        "ja.kanji.shuu"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.gakushuu.1",
+          "definitionJa": "知識や技能を身につけるために、繰り返し学ぶこと。",
+          "examples": [
+            {
+              "sentence": "毎日、日本語を学習します。",
+              "reading": "まいにち、にほんごをがくしゅうします",
+              "romaji": "Mainichi, nihongo o gakushū shimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.nyuugaku",
+      "writtenForm": "入学",
+      "reading": "にゅうがく",
+      "romaji": "nyūgaku",
+      "furigana": [
+        {
+          "surface": "入",
+          "reading": "にゅう"
+        },
+        {
+          "surface": "学",
+          "reading": "がく"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.nyuu",
+        "ja.kanji.gaku"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.nyuugaku.1",
+          "definitionJa": "学校や大学などに入り、正式にその学生になること。",
+          "examples": [
+            {
+              "sentence": "来年、大学に入学します。",
+              "reading": "らいねん、だいがくににゅうがくします",
+              "romaji": "Rainen, daigaku ni nyūgaku shimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.sotsugyou",
+      "writtenForm": "卒業",
+      "reading": "そつぎょう",
+      "romaji": "sotsugyō",
+      "furigana": [
+        {
+          "surface": "卒",
+          "reading": "そつ"
+        },
+        {
+          "surface": "業",
+          "reading": "ぎょう"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.sotsu",
+        "ja.kanji.gyou"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.sotsugyou.1",
+          "definitionJa": "決められた課程を終えて、学校などを正式に修了すること。",
+          "examples": [
+            {
+              "sentence": "姉は今年、大学を卒業します。",
+              "reading": "あねはことし、だいがくをそつぎょうします",
+              "romaji": "Ane wa kotoshi, daigaku o sotsugyō shimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.koukou",
+      "writtenForm": "高校",
+      "reading": "こうこう",
+      "romaji": "kōkō",
+      "furigana": [
+        {
+          "surface": "高",
+          "reading": "こう"
+        },
+        {
+          "surface": "校",
+          "reading": "こう"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.taka",
+        "ja.kanji.kou"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.koukou.1",
+          "definitionJa": "高等学校を短く言った語。中学校を卒業した後に通う学校。",
+          "examples": [
+            {
+              "sentence": "高校で新しい友達ができました。",
+              "reading": "こうこうであたらしいともだちができました",
+              "romaji": "Kōkō de atarashii tomodachi ga dekimashita."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.shougakkou",
+      "writtenForm": "小学校",
+      "reading": "しょうがっこう",
+      "romaji": "shōgakkō",
+      "furigana": [
+        {
+          "surface": "小",
+          "reading": "しょう"
+        },
+        {
+          "surface": "学",
+          "reading": "がっ"
+        },
+        {
+          "surface": "校",
+          "reading": "こう"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.shou",
+        "ja.kanji.gaku",
+        "ja.kanji.kou"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.shougakkou.1",
+          "definitionJa": "子どもが初めに通う、基本的な教育を受ける学校。",
+          "examples": [
+            {
+              "sentence": "妹は小学校に通っています。",
+              "reading": "いもうとはしょうがっこうにかよっています",
+              "romaji": "Imōto wa shōgakkō ni kayotte imasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.chuugakkou",
+      "writtenForm": "中学校",
+      "reading": "ちゅうがっこう",
+      "romaji": "chūgakkō",
+      "furigana": [
+        {
+          "surface": "中",
+          "reading": "ちゅう"
+        },
+        {
+          "surface": "学",
+          "reading": "がっ"
+        },
+        {
+          "surface": "校",
+          "reading": "こう"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.chuu",
+        "ja.kanji.gaku",
+        "ja.kanji.kou"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.chuugakkou.1",
+          "definitionJa": "小学校を卒業した後に通う、通常三年間の学校。",
+          "examples": [
+            {
+              "sentence": "兄は中学校で勉強しています。",
+              "reading": "あにはちゅうがっこうでべんきょうしています",
+              "romaji": "Ani wa chūgakkō de benkyō shite imasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.seito",
+      "writtenForm": "生徒",
+      "reading": "せいと",
+      "romaji": "seito",
+      "furigana": [
+        {
+          "surface": "生",
+          "reading": "せい"
+        },
+        {
+          "surface": "徒",
+          "reading": "と"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.sei",
+        "ja.kanji.to"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.seito.1",
+          "definitionJa": "学校などで教えを受け、勉強している人。",
+          "examples": [
+            {
+              "sentence": "生徒たちは教室にいます。",
+              "reading": "せいとたちはきょうしつにいます",
+              "romaji": "Seito-tachi wa kyōshitsu ni imasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.seikatsu",
+      "writtenForm": "生活",
+      "reading": "せいかつ",
+      "romaji": "seikatsu",
+      "furigana": [
+        {
+          "surface": "生",
+          "reading": "せい"
+        },
+        {
+          "surface": "活",
+          "reading": "かつ"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.sei",
+        "ja.kanji.katsu"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.seikatsu.1",
+          "definitionJa": "毎日の暮らしや、そこで行う活動全体。",
+          "examples": [
+            {
+              "sentence": "新しい町での生活に慣れました。",
+              "reading": "あたらしいまちでのせいかつになれました",
+              "romaji": "Atarashii machi de no seikatsu ni naremashita."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.jinsei",
+      "writtenForm": "人生",
+      "reading": "じんせい",
+      "romaji": "jinsei",
+      "furigana": [
+        {
+          "surface": "人",
+          "reading": "じん"
+        },
+        {
+          "surface": "生",
+          "reading": "せい"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.jin",
+        "ja.kanji.sei"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.jinsei.1",
+          "definitionJa": "人が生まれてから死ぬまでの一生。また、その間の経験や歩み。",
+          "examples": [
+            {
+              "sentence": "人生にはいろいろな出会いがあります。",
+              "reading": "じんせいにはいろいろなであいがあります",
+              "romaji": "Jinsei ni wa iroiro na deai ga arimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.kazan",
+      "writtenForm": "火山",
+      "reading": "かざん",
+      "romaji": "kazan",
+      "furigana": [
+        {
+          "surface": "火",
+          "reading": "か"
+        },
+        {
+          "surface": "山",
+          "reading": "ざん"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.ka",
+        "ja.kanji.yama"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.kazan.1",
+          "definitionJa": "地下のマグマや火山ガスなどが地表に出る活動をする山。",
+          "examples": [
+            {
+              "sentence": "この島には火山があります。",
+              "reading": "このしまにはかざんがあります",
+              "romaji": "Kono shima ni wa kazan ga arimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.yamamichi",
+      "writtenForm": "山道",
+      "reading": "やまみち",
+      "romaji": "yamamichi",
+      "furigana": [
+        {
+          "surface": "山",
+          "reading": "やま"
+        },
+        {
+          "surface": "道",
+          "reading": "みち"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.yama",
+        "ja.kanji.michi"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.yamamichi.1",
+          "definitionJa": "山の中や斜面を通る道。",
+          "examples": [
+            {
+              "sentence": "山道をゆっくり歩きました。",
+              "reading": "やまみちをゆっくりあるきました",
+              "romaji": "Yamamichi o yukkuri arukimashita."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.kawa",
+      "writtenForm": "川",
+      "reading": "かわ",
+      "romaji": "kawa",
+      "furigana": [
+        {
+          "surface": "川",
+          "reading": "かわ"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.kawa"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.kawa.1",
+          "definitionJa": "雨水や地下水などが集まり、地表を流れていく水の道。",
+          "examples": [
+            {
+              "sentence": "子どもたちは川の近くで遊んでいます。",
+              "reading": "こどもたちはかわのちかくであそんでいます",
+              "romaji": "Kodomo-tachi wa kawa no chikaku de asonde imasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.mizu",
+      "writtenForm": "水",
+      "reading": "みず",
+      "romaji": "mizu",
+      "furigana": [
+        {
+          "surface": "水",
+          "reading": "みず"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.mizu"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.mizu.1",
+          "definitionJa": "透明で、飲んだり洗ったりするために使う液体。",
+          "examples": [
+            {
+              "sentence": "毎朝、水を飲みます。",
+              "reading": "まいあさ、みずをのみます",
+              "romaji": "Maiasa, mizu o nomimasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.nihon",
+      "writtenForm": "日本",
+      "reading": "にほん",
+      "romaji": "Nihon",
+      "furigana": [
+        {
+          "surface": "日",
+          "reading": "に"
+        },
+        {
+          "surface": "本",
+          "reading": "ほん"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.nichi",
+        "ja.kanji.hon"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.nihon.1",
+          "definitionJa": "東アジアの島々からなる国の名前。",
+          "examples": [
+            {
+              "sentence": "私は日本に住んでいます。",
+              "reading": "わたしはにほんにすんでいます",
+              "romaji": "Watashi wa Nihon ni sunde imasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "ja.word.nihongo",
+      "writtenForm": "日本語",
+      "reading": "にほんご",
+      "romaji": "Nihongo",
+      "furigana": [
+        {
+          "surface": "日",
+          "reading": "に"
+        },
+        {
+          "surface": "本",
+          "reading": "ほん"
+        },
+        {
+          "surface": "語",
+          "reading": "ご"
+        }
+      ],
+      "partOfSpeech": [
+        "noun"
+      ],
+      "characterComponents": [
+        "ja.kanji.nichi",
+        "ja.kanji.hon",
+        "ja.kanji.go"
+      ],
+      "relatedWordIds": [],
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な場面で使われる基本的な語彙として学ぶ価値が高い語。"
+      },
+      "senses": [
+        {
+          "id": "ja.sense.nihongo.1",
+          "definitionJa": "日本で使われている言語。",
+          "examples": [
+            {
+              "sentence": "日本語を毎日勉強しています。",
+              "reading": "にほんごをまいにちべんきょうしています",
+              "romaji": "Nihongo o mainichi benkyō shite imasu."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese content batch 01",
+        "license": "Original AI-assisted Japanese text; no third-party corpus text included",
         "licenseStatus": "verified",
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
