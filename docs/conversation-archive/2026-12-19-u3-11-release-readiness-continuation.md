@@ -99,3 +99,8 @@ No paid inference API, paid runner, or paid activation was introduced.
 - Current exact-head infrastructure validation [50447196631](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447196631) is pending; local model validation [50446804792](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446804792) remains queued for profile 30. Staging worker run [50447176082](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447176082) is queued and will fail closed against the deployed profile25 until Staging bridge deployment.
 
 - The first profile-30 contract run exposed a Python quoting syntax error in the new deterministic smoke-group assertion (not in production code); the assertion was corrected to use single-quoted outer text. The corrected exact-head model and infrastructure runs [50447351276](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447351276) and [50447351273](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447351273) are queued. No pass is claimed yet.
+
+
+## Live Staging stale-profile guard verified
+
+- Worker workflow run [50447176082](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447176082) reached the OIDC bridge status handshake and failed closed before Python/model setup or queue claim. It expected profile 30 but the deployed Staging bridge v6 returned no `qa_version` (older profile25). This is the intended safe failure and proves the worker cannot process/publish while the bridge is stale. Staging bridge redeployment remains pending profile-30 model and infrastructure CI.
