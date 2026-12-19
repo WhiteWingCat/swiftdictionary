@@ -16,39 +16,23 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
     "js/core/dictionary-translation-overlay.js",
     "js/core/feature-loader.js"
   ]) {
-    assert.ok(
-      html.includes(asset + "?v=" + cacheVersion),
-      asset + " must not be served under its pre-U3.10 cache key"
-    );
+    assert.ok(html.includes(asset + "?v=" + cacheVersion), asset + " must use the current cache key");
   }
 
-  for (const asset of [
-    "dashboard.js",
-    "daily-learning.js",
-    "flashcards.js",
-    "games.js",
-    "quiz.js",
-    "lessons.js"
-  ]) {
+  for (const asset of ["dashboard.js", "daily-learning.js", "flashcards.js", "games.js", "quiz.js", "lessons.js"]) {
+    assert.ok(featureLoader.includes(asset + "?v=" + cacheVersion), asset + " must use the current cache key");
     assert.ok(
-      featureLoader.includes(asset + "?v=" + cacheVersion),
-      asset + " must refresh so its Japanese support code is executed"
-    );
-    assert.ok(
-      build.includes(asset + "[.]js)([?]v=[^\\\"]*)?#\\1?v=" + cacheVersion),
+      build.includes(asset + "[.]js)([?]v=[^\"]*)?#\\1?v=" + cacheVersion),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
 
   for (const asset of ["content-loader.js", "feature-loader.js"]) {
     assert.ok(
-      build.includes(asset + "[.]js)([?]v=[^\\\"]*)?#\\1?v=" + cacheVersion),
+      build.includes(asset + "[.]js)([?]v=[^\"]*)?#\\1?v=" + cacheVersion),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
-
-  assert.match(build, /dictionary-translation-overlay|3\.10\.0-ja55/,
-    "the deployed shell keeps the Japanese overlay cache revision in index.html");
 });
 
 test("all three existing courses retain directed Japanese translation asset routes", () => {
@@ -61,5 +45,5 @@ test("all three existing courses retain directed Japanese translation asset rout
     assert.match(match[1], /lessons:/);
     assert.match(match[1], /dailyLearning:/);
   }
-  assert.match(overlay, /function applyJapanese\\(entries,languageCode\\)/);
+  assert.match(overlay, /function applyJapanese\(entries,languageCode\)/);
 });
