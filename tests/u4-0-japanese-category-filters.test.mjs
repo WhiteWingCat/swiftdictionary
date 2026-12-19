@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const source=fs.readFileSync(path.join(root,"japanese-category-filters.js"),"utf8");
+const catalog=JSON.parse(fs.readFileSync(path.join(root,"content/languages/ja/dictionary/source-content.json"),"utf8"));
 const context={window:{},Set,Array,String};
 vm.createContext(context);
 vm.runInContext(source,context);
@@ -37,4 +38,10 @@ test("Japanese filter categories and word classes are stable and unique",()=>{
   assert.equal(filters.scriptMatches({writtenForm:"学校"},"kanji"),true);
   assert.equal(filters.scriptMatches({writtenForm:"ねこ"},"kana"),true);
   assert.equal(filters.scriptMatches({writtenForm:"テレビ"},"katakana"),true);
+});
+
+test("every source topic tag has a Japanese filter definition",()=>{
+  const sourceTopics=[...new Set(catalog.words.flatMap(item=>item.categories||[]))];
+  const filterTopics=filters.categories.map(item=>item.id);
+  assert.deepEqual(sourceTopics.filter(id=>!filterTopics.includes(id)),[]);
 });
