@@ -148,3 +148,23 @@ test("Japanese is selectable as a translation target without enabling a Japanese
     return translations && Object.keys(translations).length>0;
   }, { timeout:30000 });
 });
+
+test("Japanese target translation is visible in an English Dictionary word detail", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+
+  await page.waitForFunction(() => {
+    const entry = window.SWIFT_ENGLISH_BASE_DICTIONARY?.find(item => item.word === "ability");
+    return entry?.headwordJa === "能力" && entry?.definitionJa?.includes("技能や力");
+  }, { timeout:30000 });
+
+  await page.locator("#search").fill("ability");
+  const card = page.locator('#wordGrid .word-card[aria-label="Learn ability"]');
+  await expect(card).toHaveCount(1);
+  await card.click();
+  await expect(page.locator("#modalWordTranslation")).toHaveText("能力");
+  await expect(page.locator("#modalDefinition")).toContainText("技能や力");
+});
