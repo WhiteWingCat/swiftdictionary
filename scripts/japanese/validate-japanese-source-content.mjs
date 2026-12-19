@@ -8,7 +8,7 @@ const VERB_CONJUGATION_CLASSES = new Set(["godan","ichidan","irregular","suru","
 const JAPANESE_SCRIPT = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 const HAN_CHARACTER = /^\p{Script=Han}$/u;
 const KANA_READING = /^[\p{Script=Hiragana}\p{Script=Katakana}ーゝゞヽヾ・]+$/u;
-const ROMAJI = /^[\p{Script=Latin}\p{M}\s'’.-]+$/u;
+const ROMAJI = /^[\p{Script=Latin}\p{M}\s,'’.-]+$/u;
 const PLACEHOLDER = /^(?:todo|tbd|n\/a|pending|placeholder)$/i;
 const TRANSLATION_KEYS = new Set([
   "translation","translations","translationprovenance","translationstatus",
@@ -300,8 +300,8 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
       if (!characterById.has(componentId)) errors.push(field+".characterComponents references unknown character "+componentId+".");
       else if (!word.writtenForm.includes(characterById.get(componentId).character)) errors.push(field+".characterComponents includes "+componentId+" but its glyph is not present in writtenForm.");
     }
-    for (const relatedId of related) if (!wordIds.has(related) && !words.some(candidate=>candidate?.id===related)) {
-      errors.push(field+".relatedWordIds references unknown word "+related+".");
+    for (const relatedId of related) if (!wordIds.has(relatedId) && !words.some(candidate=>candidate?.id===relatedId)) {
+      errors.push(field+".relatedWordIds references unknown word "+relatedId+".");
     }
   }
 
