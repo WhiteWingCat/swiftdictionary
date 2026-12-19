@@ -42,6 +42,6 @@ test("Japanese filter categories and word classes are stable and unique",()=>{
 
 test("every source topic tag has a Japanese filter definition",()=>{
   const sourceTopics=[...new Set(catalog.words.flatMap(item=>item.categories||[]))];
-  const filterTopics=filters.categories.map(item=>item.id);
+  const filterTopics=[...filters.categories].map(item=>item.id);
   assert.deepEqual(sourceTopics.filter(id=>!filterTopics.includes(id)),[]);
 });
