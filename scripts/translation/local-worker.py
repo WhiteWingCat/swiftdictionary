@@ -20,6 +20,11 @@ LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
 MODEL_LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malay (Malaysian Standard Malay)","ja":"Japanese"}
 TRANSLATION_STYLE_GUIDANCE = {
+    "ja": (
+        "For modern Japanese dictionary definitions, use concise natural Japanese rather than translating English syntax. "
+        "Prefer the natural pattern 部屋や建物に出入りするために開閉する部分です。 for a door definition. "
+        "Avoid literal causative constructions such as 人々が入るか出るかを許すために and 移動可能な部分. "
+    ),
     "ms": (
         "For Malaysian Standard Malay, use natural standard Malaysian grammar and vocabulary, not Indonesian. "
         "The English headword 'water' translates as Malay 'air'; Malay 'udara' means English 'air'. "
@@ -311,7 +316,7 @@ class Translator:
         if any(not isinstance(text,str) or not text.strip() for text in texts):
             raise ValueError("Translation inputs must be non-empty strings")
         target_name=MODEL_LANGUAGE_NAMES[target]
-        target_style=TRANSLATION_STYLE_GUIDANCE.get(target,"")
+        target_style=" ".join(part for part in (TRANSLATION_STYLE_GUIDANCE.get(target,""), FLUENCY_GUIDANCE.get(target,"")) if part)
         output=[]
         # Translate small groups in one model invocation. If the model fails to
         # return an exact, parseable array, fall back to the proven single-field
@@ -349,7 +354,7 @@ class Translator:
                 for text in chunk:
                     single_prompt=(
                         "Translate the following text into "+target_name+". "
-                        "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "
+                        "Use natural, idiomatic wording appropriate for a dictionary or learning resource. "+target_style+" "
                         "Preserve the full meaning; do not copy source-language word order or leave source text untranslated. "
                         "Output only the translated result without any additional explanation:\n\n"+text
                     )
