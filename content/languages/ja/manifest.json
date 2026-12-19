@@ -9,7 +9,7 @@
   "preparationOnly": true,
   "preparationMilestone": "U3.10",
   "launchMilestone": "U4.0",
-  "contentVersion": "u4.0-ja-source-0.4.1",
+  "contentVersion": "u4.0-ja-source-batch-03",
   "capabilities": {
     "dictionary": false,
     "lessons": false,
@@ -30,8 +30,8 @@
       "files": [
         "content/languages/ja/dictionary/source-content.json"
       ],
-      "contentVersion": "u4.0-ja-source-0.4.1",
-      "knownHeadwordCount": 76,
+      "contentVersion": "u4.0-ja-source-batch-03",
+      "knownHeadwordCount": 650,
       "characterRecordCount": 76,
       "targetHeadwordCount": 1000,
       "sourceModel": "separate kanji-character records and lexical-word records",
@@ -118,7 +118,7 @@
   "provenancePolicy": "Each Japanese source entry has independent source provenance. en/zh/ms translations are separate Translation Bus reviewer records with independent provenance, licence and review status. Do not embed target-language outputs in the immutable Japanese source package.",
   "notes": [
     "Japanese remains inactive as a learning course; its translation-target role is available for existing English, Chinese and Malay courses.",
-    "The U4.0 Japanese source package contains 76 lexical headwords and 76 character records across the pilot and two source batches; it remains in-progress and non-runtime.",
+    "The Japanese source package contains 650 lexical headwords (76 pilot/batch-01/02 entries plus 574 entries in batch 03) and 76 character records; it remains in-progress and non-runtime.",
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
     "Japanese-source ja-to-en/zh/ms outputs remain planned for the U4.0 Translation Bus integration and are separate from the existing en/zh/ms-to-ja target overlays."
   ],
