@@ -65,7 +65,7 @@ function mockSupabase(result: unknown = 1, error: unknown = null) {
 
 function dependencies(
   supabase: ReturnType<typeof mockSupabase>,
-  overrides: { localWorkerEnabled?: boolean; sourceEnqueueEnabled?: boolean; dailyBudget?: number } = {},
+  overrides: { localWorkerEnabled?: boolean; sourceEnqueueEnabled?: boolean; dailyBudget?: number; allowedRef?: string } = {},
 ) {
   return {
     jwks: testJwks as never,
@@ -87,6 +87,19 @@ Deno.test("OIDC bridge accepts the exact authorized push identity", async () => 
   );
   assertEquals(response.status, 200);
   assertEquals((await response.json()).ok, true);
+  assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
+});
+
+Deno.test("OIDC bridge accepts main only when explicitly configured for Production", async () => {
+  const supabase = mockSupabase([]);
+  const response = await handleRequest(
+    await makeRequest(
+      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { ref: "refs/heads/main" },
+    ),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5, allowedRef: "refs/heads/main" }),
+  );
+  assertEquals(response.status, 200);
   assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
 });
 
