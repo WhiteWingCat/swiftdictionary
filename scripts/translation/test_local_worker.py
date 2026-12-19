@@ -8,6 +8,13 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_smoke_batches_target_languages_separately_and_deterministically(self):
+        source=Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
+        self.assertIn('review_groups=tuple((language,) for language in ("en","zh","ms","ja"))',source)
+        self.assertIn("Malay 'pintu' and Japanese 'ドア'",source)
+        self.assertIn("Malay 'tingkap' and Japanese '窓'",source)
+        self.assertIn('"review_batches":4',source)
+
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
         self.assertTrue(worker.QA_VERSION.endswith("-30-headword-lexicon"))
     def test_all_pinned_model_snapshots_use_transient_download_retry(self):
