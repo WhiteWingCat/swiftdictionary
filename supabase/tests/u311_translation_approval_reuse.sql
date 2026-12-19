@@ -61,13 +61,17 @@ begin
   where question_id='ci-approval-reuse-quiz' and question_revision=1 and target_language_code='ja') then
   raise exception 'Fresh Quiz publication did not mirror its Japanese overlay';
  end if;
- update private.quiz_question_bank set revision=2,options=options where question_id='ci-approval-reuse-quiz';
+ insert into private.quiz_question_bank(
+  question_id,revision,status,prompt_learning,explanation_learning,options,
+  question_type,difficulty,topic_id,source_lesson_id,learning_language_code
+ ) values('ci-approval-reuse-quiz',2,'approved','Choose the greeting','A greeting is used when meeting someone.',
+  '[]'::jsonb,'multiple_choice','easy','greetings','lesson-en','en');
  if not exists(select 1 from private.quiz_question_bank where question_id='ci-approval-reuse-quiz' and revision=2) then
-  raise exception 'Quiz revision-only edit did not create source revision two';
+  raise exception 'Quiz unchanged-content revision two was not inserted';
  end if;
  select id into v_quiz_job2 from private.translation_jobs
  where content_type='quiz_question' and source_id='ci-approval-reuse-quiz' and source_revision='2' and status='queued';
- if v_quiz_job2 is null then raise exception 'Quiz revision-only edit did not enqueue revision two'; end if;
+ if v_quiz_job2 is null then raise exception 'Quiz unchanged-content revision two was not enqueued'; end if;
  select id into v_quiz_job2 from private.claim_translation_jobs('ci-reuse-worker',1,20);
  if v_quiz_job2 is null then raise exception 'Quiz revision two was not claimable'; end if;
  if not private.reuse_translation_job(v_quiz_job2,'ci-reuse-worker','ci-reuse-qa','ci-local-model') then
