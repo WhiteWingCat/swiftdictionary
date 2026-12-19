@@ -138,3 +138,13 @@ test("batch 04 adds 1,144 tagged entries and source filter metadata",()=>{
   assert.ok(batch.some(item=>item.partOfSpeech.includes("interjection")));
   assert.ok(batch.every(item=>item.categories.every(category=>typeof category==="string")));
 });
+
+
+test("Japanese Dictionary topic IDs and part-of-speech tags are validated",()=>{
+  const candidate=clone();
+  candidate.words[0].categories=["not-a-japanese-topic"];
+  candidate.words[0].partOfSpeech=["unknown-class"];
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("unsupported topic filter ID")));
+  assert.ok(result.errors.some(error=>error.includes("unsupported Japanese word-class tag")));
+});
