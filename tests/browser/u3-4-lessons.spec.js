@@ -60,7 +60,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await prepareLessonsShell(page);
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p25"]')).toHaveCount(1);
-  await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.4.0-p14"]')).toHaveCount(1);
+  await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.10.0-ja55"]')).toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const tabs=page.locator("#dailyActivityGrid .daily-activity-tabs"),panel=page.locator("#dailyActivityPanel");
   const topic=page.locator("#dailyTab-daily_topic"),application=page.locator("#dailyTab-daily_application");
