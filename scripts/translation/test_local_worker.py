@@ -7,6 +7,34 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_huggingface_snapshot_download_retries_rate_limit(self):
+        class RateLimitError(Exception):
+            response=type("Response",(),{"status_code":429})()
+        calls=[]
+        def download(**kwargs):
+            calls.append(kwargs)
+            if len(calls)<3:
+                raise RateLimitError("rate limited")
+            return "/cached/model"
+        with unittest.mock.patch.object(worker.time,"sleep") as sleep:
+            result=worker.download_pinned_snapshot(download,repo_id="pinned/model",revision="abc")
+        self.assertEqual(result,"/cached/model")
+        self.assertEqual(len(calls),3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list],[10,20])
+
+    def test_huggingface_snapshot_download_does_not_retry_permanent_errors(self):
+        class NotFoundError(Exception):
+            response=type("Response",(),{"status_code":404})()
+        calls=[]
+        def download(**kwargs):
+            calls.append(kwargs)
+            raise NotFoundError("not found")
+        with unittest.mock.patch.object(worker.time,"sleep") as sleep:
+            with self.assertRaises(NotFoundError):
+                worker.download_pinned_snapshot(download,repo_id="pinned/model",revision="bad")
+        self.assertEqual(len(calls),1)
+        sleep.assert_not_called()
+
     def test_exact_approval_reuse_skips_model_initialization_and_inference(self):
         class FakeBridge:
             def __init__(self):
