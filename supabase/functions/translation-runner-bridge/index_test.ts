@@ -82,12 +82,13 @@ function dependencies(
 Deno.test("OIDC bridge accepts the exact authorized push identity", async () => {
   const supabase = mockSupabase([]);
   const response = await handleRequest(
-    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
+    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 10 }),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
   assertEquals(response.status, 200);
   assertEquals((await response.json()).ok, true);
   assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
+  assertEquals(supabase.calls[0].args.p_batch_size, 10);
 });
 
 Deno.test("OIDC bridge accepts main only when explicitly configured for Production", async () => {
@@ -316,7 +317,7 @@ Deno.test("disabled worker never claims jobs; enabled worker enforces batch limi
   assertEquals(supabase.calls.length, 0);
 
   const invalidBatch = await handleRequest(
-    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 5 }),
+    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 11 }),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
   assertEquals(invalidBatch.status, 400);
