@@ -232,6 +232,9 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
       }
     }
     validateJlpt(word.jlpt,field+".jlpt",errors);
+    const categories=validateStringIdList(word.categories,field+".categories",errors);
+    if (!categories.length) errors.push(field+".categories must contain at least one Japanese Dictionary topic filter ID.");
+    for (const category of categories) if (!CATEGORY_IDS.has(category)) errors.push(field+".categories contains unsupported topic filter ID "+category+".");
     const components=validateStringIdList(word.characterComponents,field+".characterComponents",errors);
     const related=validateStringIdList(word.relatedWordIds,field+".relatedWordIds",errors);
 
