@@ -262,6 +262,20 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
     return json({ ok: true, jobs: Array.isArray(data) ? data : [] });
   }
 
+  if (body.action === "reuse") {
+    if (!isUuid(body.worker_id) || !/^[1-9][0-9]{0,17}$/.test(String(body.job_id))) {
+      return json({ ok: false, error: "Invalid reuse identity." }, 400);
+    }
+    const { data, error } = await supabase.rpc("u311_reuse_translation_job", {
+      p_job_id: String(body.job_id),
+      p_worker_id: body.worker_id,
+      p_qa_version: QA_VERSION,
+      p_provider_profile: PROVIDER_PROFILE,
+    });
+    if (error) return json({ ok: false, error: "Translation approval reuse was rejected." }, 502);
+    return json({ ok: true, reused: data === true });
+  }
+
   if (body.action === "publish") {
     if (!isUuid(body.worker_id) || !/^[1-9][0-9]{0,17}$/.test(String(body.job_id))) {
       return json({ ok: false, error: "Invalid publication identity." }, 400);
