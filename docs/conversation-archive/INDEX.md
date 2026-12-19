@@ -1,4 +1,5 @@
 - [U4.0 Japanese Expansion implementation plan](development-plans/U4.0-Japanese-Expansion-Plan.md) — defines the 1,000+ Japanese lexical headword target, character-centred Dictionary and Related Words, Japanese display preferences, source/reviewer Translation Bus boundary, course activity scope, responsive UI and release gates.
+- [U4.0 Japanese Expansion implementation kickoff (2026-12-19)](2026-12-19-u4-0-implementation-kickoff.md) — records owner authorization, the U3.10 live Japanese target-translation visibility/cache diagnosis, read-only Production overlay audit, PR #61 and the initial Japanese source-only validator/pilot.
 - [U4.0 Japanese Expansion planning kickoff (2026-12-19)](2026-12-19-u4-0-japanese-expansion-planning.md) — records owner decisions, verified U3.11 merge baseline, Japanese source-content foundations, translation quality measurement requirement and planning-only approval boundary.
 
 ## 2026-12-18
