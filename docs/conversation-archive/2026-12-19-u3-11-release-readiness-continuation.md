@@ -3,7 +3,7 @@
 ## Repository and release branch
 
 - Application branch: `u3.11-multilingual-translation-bus`.
-- Latest application head at this checkpoint: `87224a4459a0f3623c333802c6de5cb9605a990b`.
+- Latest application head at this checkpoint: `ad344f8b13cb702da6ed61faaac979bb7cda06b7`.
 - Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
 - U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
 
@@ -59,3 +59,5 @@ No paid inference API, paid runner, or paid activation was introduced.
 ### Retry classification follow-up
 
 - Added explicit recognition of requests-style `ConnectionError`/`Timeout` exception classes (plus common HTTPX transport exception names), not only built-in Python network exceptions and HTTP status codes. Added a regression proving a transient connection reset retries once. Latest application head and CI run IDs are recorded above.
+
+- Corrected the Malay batch-prompt regression fixture to return a valid indexed JSON array (rather than deliberately triggering the fallback) so the test exercises the actual batch success path. Latest head: `ad344f8b13cb702da6ed61faaac979bb7cda06b7`; latest model/infrastructure runs are queued as above.
