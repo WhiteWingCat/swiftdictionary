@@ -250,7 +250,12 @@ def structural_errors(source, translated, source_lang, target_lang, content_type
     if target_lang in {"en","ms"} and re.search(r"[\u3400-\u9fff]",src) and not LATIN.search(dst): errors.append("Expected Latin output is missing")
     # Validate each translatable field independently. Aggregate script checks can
     # be fooled when one translated headword masks an untranslated definition.
+    pos_paths=set(dictionary_pos_paths(paths_for(source,content_type),content_type))
     for path in paths_for(source,content_type):
+        # POS labels (including Chinese pinyin metadata) have their own exact
+        # deterministic validator above; they are not prose and need no kana.
+        if path in pos_paths:
+            continue
         source_value=get_path(source,path)
         target_value=get_path(translated,path)
         if not isinstance(source_value,str) or not isinstance(target_value,str):
@@ -263,9 +268,11 @@ def structural_errors(source, translated, source_lang, target_lang, content_type
         if target_lang=="zh" and LATIN.search(source_text):
             if not CJK.search(target_text) or KANA.search(target_text):
                 errors.append(field+" does not use the expected Simplified Chinese script")
-        elif target_lang=="ja" and LATIN.search(source_text):
-            # Japanese prose needs kana; kanji-only output can be Chinese-only.
-            if not KANA.search(target_text):
+        elif target_lang=="ja" and source_lang!="ja" and path[-1]!="headword":
+            # Japanese prose needs kana even when the source is Chinese (where
+            # source and target can otherwise share kanji). Kanji-only headwords
+            # remain valid and POS metadata is checked separately.
+            if CJK.search(target_text) and not KANA.search(target_text):
                 errors.append(field+" lacks Japanese kana and may be Chinese-only output")
         elif target_lang in {"en","ms"} and CJK.search(source_text):
             if not LATIN.search(target_text) or CJK.search(target_text):
