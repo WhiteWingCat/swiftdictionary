@@ -610,7 +610,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("fluency_negative_control",smoke_source)
         self.assertIn("review_fluency_batch",smoke_source)
         self.assertIn('"review_batches":4',smoke_source)
-        self.assertIn("review_groups=tuple((language,) for language in LANGS)",smoke_source)
+        self.assertIn("review_groups=tuple((language,) for language in ("en","zh","ms","ja"))",smoke_source)
         self.assertIn("fluency_review_ms",smoke_source)
         self.assertIn("fluency_verdicts=reviewer.review_fluency_batch(review_records)",smoke_source)
 
