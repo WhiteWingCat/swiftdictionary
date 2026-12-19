@@ -38,6 +38,9 @@ on:
       - 'docs/U3.11-MULTILINGUAL-TRANSLATION-BUS.md'
 permissions:
   contents: read
+concurrency:
+  group: u3-11-translation-infrastructure-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
