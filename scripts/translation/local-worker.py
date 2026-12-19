@@ -265,7 +265,7 @@ def structural_errors(source, translated, source_lang, target_lang, content_type
         if len(source_text)<8 or len(target_text)<4:
             continue
         field=".".join(map(str,path)) or "payload"
-        if target_lang=="zh" and LATIN.search(source_text):
+        if target_lang=="zh" and source_lang!="zh":
             if not CJK.search(target_text) or KANA.search(target_text):
                 errors.append(field+" does not use the expected Simplified Chinese script")
         elif target_lang=="ja" and source_lang!="ja" and path[-1]!="headword":
