@@ -1875,7 +1875,14 @@ Lessons and Quiz use one text anchor and size. */
           :"Translation updated. This lesson has been refreshed.";
       }
       if(typeof window.SwiftDictionaryFlashcards?.refreshTranslation==="function")window.SwiftDictionaryFlashcards.refreshTranslation();
-      void refreshActiveRouteContent().catch(error => console.warn("Could not refresh active language content:", error));
+      void refreshActiveRouteContent().then(() => {
+        // The selected target-language assets may finish loading after the
+        // immediate refresh above. Re-render the visible Lessons library once
+        // the active route's content packages are ready, even if the route
+        // resolver selected another visible shell panel during navigation.
+        window.SwiftDictionaryLessons?.refreshTranslation?.();
+        window.refreshDailyLearningTranslation?.();
+      }).catch(error => console.warn("Could not refresh active language content:", error));
     }
     document.getElementById("translationSelect").addEventListener("change", e => {
       refreshTranslationViews(e.target.value);
