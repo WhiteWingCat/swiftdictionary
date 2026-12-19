@@ -495,6 +495,16 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertNotIn('"headword"',fields)
         self.assertNotIn("kata nama",fields)
 
+    def test_fluency_batch_skips_model_for_english_target(self):
+        class FakeModel:
+            def create_chat_completion(self,**kwargs):
+                raise AssertionError("English does not need a target-language fluency model call")
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        record={"source":{"definition":"A door opens."},"target":{"definition":"A door opens."},
+                "target_language":"en","content_type":"lesson"}
+        self.assertEqual(reviewer.review_fluency_batch([record]),[{"approved":True,"issues":[]}])
+
     def test_fluency_batch_rejects_malformed_verdicts_after_one_retry(self):
         class FakeModel:
             def __init__(self): self.calls=0
@@ -519,6 +529,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("fluency_negative_control",smoke_source)
         self.assertIn("review_fluency_batch",smoke_source)
         self.assertIn("fluency_review_ms",smoke_source)
+        self.assertIn("fluency_verdicts=reviewer.review_fluency_batch(review_records)",smoke_source)
 
 
     def test_hymt3_translator_rejects_empty_model_output(self):
