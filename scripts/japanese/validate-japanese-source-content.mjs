@@ -316,6 +316,9 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
       } else {
         const contextWord=wordById.get(reading.contextWordId)||words.find(word=>word?.id===reading.contextWordId);
         if (contextWord&&!contextWord.characterComponents?.includes(character.id)) errors.push(field+".readings context word must include this character in characterComponents.");
+        if (contextWord&&!contextWord.furigana?.some(segment=>segment.surface===character.character&&segment.reading===reading.kana)) {
+          errors.push(field+".readings contextual kana must match an aligned furigana segment in contextWordId "+reading.contextWordId+".");
+        }
       }
     }
     for (const wordId of Array.isArray(character.relatedWordIds)?character.relatedWordIds:[]) {
