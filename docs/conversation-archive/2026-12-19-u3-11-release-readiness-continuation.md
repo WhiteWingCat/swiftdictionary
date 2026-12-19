@@ -3,14 +3,14 @@
 ## Repository and release branch
 
 - Application branch: `u3.11-multilingual-translation-bus`.
-- Latest application head at this checkpoint: `d5d6ab3f9156408378460431d4ff5f1c168ad949`.
+- Latest application head at this checkpoint: `87224a4459a0f3623c333802c6de5cb9605a990b`.
 - Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
 - U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
 
 ## Work completed in this continuation
 
 1. **Hugging Face transient-download resilience**
-   - Added a bounded six-attempt exponential retry helper for HTTP 429, HTTP 5xx and connection/timeout failures across the pinned Hy-MT3 translator, LaBSE embedder and Qwen3 reviewer snapshots.
+   - Added a bounded six-attempt exponential retry helper for HTTP 429, HTTP 5xx, requests-style connection/timeout and other recognized transient network failures across the pinned Hy-MT3 translator, LaBSE embedder and Qwen3 reviewer snapshots.
    - Permanent errors (including missing/invalid revisions) fail immediately. Pinned revision identifiers remain fixed and the Hy-MT3 GGUF SHA-256 check remains mandatory.
    - Added Actions cache coverage for the pinned Hugging Face model snapshots in the local-model smoke and benchmark jobs.
    - Increased the model-smoke job timeout to allow bounded retry/backoff.
@@ -54,3 +54,8 @@ No paid inference API, paid runner, or paid activation was introduced.
 - All other U3.11 RPCs are executable only by `service_role`. U3.11 private tables have RLS enabled with no browser policies and remain in the non-exposed `private` schema.
 - Other advisor warnings include existing non-U3.11 findings (the age-eligibility SECURITY DEFINER function and leaked-password protection disabled). No Auth settings were changed.
 - Performance advisor identifies unindexed foreign keys on several translation tables. The queue-claim partial index and source-registry lookup index exist. No speculative index migration was added without workload evidence; query plans and large-catalogue lookup performance remain a release-scale verification item.
+
+
+### Retry classification follow-up
+
+- Added explicit recognition of requests-style `ConnectionError`/`Timeout` exception classes (plus common HTTPX transport exception names), not only built-in Python network exceptions and HTTP status codes. Added a regression proving a transient connection reset retries once. Latest application head and CI run IDs are recorded above.
