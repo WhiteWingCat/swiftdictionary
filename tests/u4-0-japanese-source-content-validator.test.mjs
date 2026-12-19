@@ -8,9 +8,9 @@ const clone=()=>structuredClone(source);
 
 test("U4.0 Japanese source pilot validates without target-language translations",()=>{
   const result=validateJapaneseSourceContent(source);
-  assert.deepEqual(result,{valid:true,charactersChecked:76,wordsChecked:76,lexicalHeadwordsChecked:76,minimumHeadwords:0,errors:[]});
+  assert.deepEqual(result,{valid:true,charactersChecked:76,wordsChecked:1794,lexicalHeadwordsChecked:1794,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
-  assert.equal(source.contentVersion,"u4.0-ja-source-0.4.1");
+  assert.equal(source.contentVersion,"u4.0-ja-source-batch-04");
   assert.ok(source.words.some(item=>item.id==="ja.word.getsuyoubi"&&item.reading==="げつようび"));
   assert.ok(source.words.some(item=>item.id==="ja.word.kazoku"&&item.characterComponents.includes("ja.kanji.ie")));
   assert.equal(source.characters.find(item=>item.character==="学").readings.length,3);
@@ -33,10 +33,11 @@ test("Japanese source records keep Translation Bus outputs separate",()=>{
   assert.ok(result.errors.some(error=>error.includes("translations must be stored separately")));
 });
 
-test("the 1,000 lexical-headword release target is enforced only when requested",()=>{
+test("the 1,000 lexical-headword release target passes at the current source count",()=>{
   assert.equal(validateJapaneseSourceContent(source).valid,true);
   const result=validateJapaneseSourceContent(source,{minimumHeadwords:1000});
-  assert.ok(result.errors.some(error=>error.includes("below the required minimum of 1000")));
+  assert.equal(result.valid,true);
+  assert.equal(result.lexicalHeadwordsChecked,1794);
 });
 
 test("kanji in a lexical headword must have character records and reciprocal relationships",()=>{
@@ -122,4 +123,17 @@ test("standalone character word links must point to the exact standalone lexical
   candidate.characters.find(item=>item.id==="ja.kanji.yama").standaloneWordId="ja.word.gakkou";
   const result=validateJapaneseSourceContent(candidate);
   assert.ok(result.errors.some(error=>error.includes("standaloneWordId must reference the standalone lexical entry")));
+});
+
+
+test("batch 04 adds 1,144 tagged entries and source filter metadata",()=>{
+  const batch=source.words.filter(item=>item.provenance?.sourceName==="SwiftDictionary U4.0 original Japanese vocabulary batch 04");
+  assert.equal(batch.length,1144);
+  assert.ok(source.words.every(item=>Array.isArray(item.categories)&&item.categories.length>0));
+  assert.ok(batch.some(item=>item.partOfSpeech.includes("verb")));
+  assert.ok(batch.some(item=>item.partOfSpeech.includes("i-adjective")));
+  assert.ok(batch.some(item=>item.partOfSpeech.includes("na-adjective")));
+  assert.ok(batch.some(item=>item.partOfSpeech.includes("adverb")));
+  assert.ok(batch.some(item=>item.partOfSpeech.includes("interjection")));
+  assert.ok(batch.every(item=>item.categories.every(category=>typeof category==="string")));
 });
