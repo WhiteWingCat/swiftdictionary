@@ -16,7 +16,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-25-malay-lexicon-grounding"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-26-malay-naturalness-negative"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -50,6 +50,8 @@ FLUENCY_GUIDANCE = {
         "and 'membiarkan orang masuk atau pergi' is a literal calque rather than the natural door collocation 'membolehkan orang masuk atau keluar'. "
         "This candidate MUST be rejected even though its meaning can be guessed. A natural form is "
         "'Bahagian pada bilik atau bangunan yang boleh dibuka dan ditutup untuk membolehkan orang masuk atau keluar.'"
+        "The exact phrase 'Bahagian yang boleh bergerak pada bilik atau bangunan yang membuka dan menutup untuk membenarkan orang masuk atau keluar.' "
+        "is also unnatural: reject the awkward 'boleh bergerak pada bilik' construction and prefer the natural phrase above."
     ),
     "ja": (
         "Japanese fluency calibration: reject literal English syntax and unnatural causative phrasing. "
@@ -1348,6 +1350,28 @@ def main():
                         record["target_language"]+" headword")
                 print(json.dumps({"target_language":record["target_language"],
                     "wrong_headword_control":"rejected"}),flush=True)
+        fluency_controls=[
+            ("zh","A door is a movable part of a room or building that opens and closes to let people enter or leave.",
+             "一个开放和关闭的房间或建筑物的移动部分,让人们进入或离开。"),
+            ("ms","A door is a movable part of a room or building that opens and closes to let people enter or leave.",
+             "Bahagian yang boleh bergerak pada bilik atau bangunan yang membuka dan menutup untuk membenarkan orang masuk atau keluar."),
+            ("ja","A door is a movable part of a room or building that opens and closes to let people enter or leave.",
+             "部屋や建物の移動可能な部分は、人々が入るか出るかを許すために開かれます。"),
+        ]
+        for language,source_definition,bad_translation in fluency_controls:
+            source={"headword":"door","part_of_speech":"noun","definition":source_definition}
+            target={"headword":"door","part_of_speech":"noun","definition":bad_translation}
+            rejected=False
+            try:
+                reviewer.review_fluency(source,target,language,"dictionary_entry",debug=True)
+            except ValueError as error:
+                if not str(error).startswith("Semantic reviewer rejected translation:"):
+                    raise
+                rejected=True
+            if not rejected:
+                raise RuntimeError("Target-language fluency reviewer approved a known unnatural "+language+" fixture")
+            print(json.dumps({"target_language":language,"fluency_negative_control":"rejected"}),flush=True)
+
         print(json.dumps({
             "generated_directions_reviewed":len(all_records),
             "review_inference_calls":len(review_groups),
