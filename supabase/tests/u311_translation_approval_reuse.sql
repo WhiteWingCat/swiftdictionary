@@ -61,7 +61,7 @@ begin
   where question_id='ci-approval-reuse-quiz' and question_revision=1 and target_language_code='ja') then
   raise exception 'Fresh Quiz publication did not mirror its Japanese overlay';
  end if;
- update private.quiz_question_bank set revision=2 where question_id='ci-approval-reuse-quiz';
+ update private.quiz_question_bank set revision=2,options=options where question_id='ci-approval-reuse-quiz';
  if not exists(select 1 from private.quiz_question_bank where question_id='ci-approval-reuse-quiz' and revision=2) then
   raise exception 'Quiz revision-only edit did not create source revision two';
  end if;
