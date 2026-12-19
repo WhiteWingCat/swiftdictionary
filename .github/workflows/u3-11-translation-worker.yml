@@ -38,7 +38,6 @@ on:
           - ja
           - zh
           - ms
-          - en
         default: ja
       scan_source_language:
         description: Existing source course language to inventory
@@ -81,6 +80,12 @@ jobs:
         id: worker_settings
         if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
         run: node scripts/translation/get-worker-settings-via-oidc.mjs
+
+      - name: Validate full course inventory language pair
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_target_language == inputs.scan_source_language
+        run: |
+          echo "::error::Source and target languages must be different."
+          exit 1
 
       - name: Require explicit source-enqueue activation for full course inventory
         if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && (github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != '') && steps.worker_settings.outputs.source_enqueue_enabled != 'true'
