@@ -592,3 +592,14 @@ test("Japanese target translation is visible in an English Lessons card",async({
   await expect(card.locator("h3")).toHaveText("わかりやすい基本文を作る");
   await expect(card.locator("p")).toContainText("英語の基本的な文");
 });
+
+test("Japanese target translation is visible in Daily Learning cards",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.locator("#dailyTab-daily_topic").click();
+  const heading=page.locator("#dailyActivityPanel .daily-activity-card h3").first();
+  await expect(heading).toBeVisible();
+  await expect.poll(()=>heading.textContent()).toMatch(/[\u3040-\u30ff\u3400-\u9fff]/);
+});
