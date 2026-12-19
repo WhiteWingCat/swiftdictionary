@@ -1222,3 +1222,15 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Full CPU model smoke and the temporary one-versus-ten matrix have started; no result/artifact is yet claimed.
 - The English static full-course dry run inventories 2,816 records across Dictionary, Lessons, Daily Learning and built-in Flashcards. Database-backed Quiz/EducationTile inventory is separate and not included in this count. No remote scan or enqueue occurred.
 - The one-versus-ten benchmark remains temporary development instrumentation, not a product feature. Staging worker/enqueue remain disabled, daily budget zero, no queue publication, no Production changes. Details: [Translation throughput and batch-safety checkpoint](conversation-archive/2026-12-18-u3-11-translation-throughput-batching.md).
+
+
+## U3.11 — 2026-12-19 release-readiness continuation
+
+- Application branch head: `d5d6ab3f9156408378460431d4ff5f1c168ad949`; draft PR #60 remains open against `main`, not merged.
+- Added bounded retry/backoff for transient Hugging Face 429/5xx/network failures across all three pinned model downloads, permanent-error no-retry behaviour, pinned model caching, a longer smoke timeout and workflow sequencing to avoid concurrent cold downloads. Hy-MT3 SHA-256 verification remains mandatory. Contract coverage includes retry/permanent errors, all snapshot call sites, cache and workflow order.
+- Recovered the previous benchmark artifacts: Chinese 1/1 and 10/10; Malay 0/1 and 8/10 with the semantic/fluency reviewers rejecting an unnatural door definition and awkward book definition; Japanese 1/1 passed but its ten-record comparison was interrupted. These results are prior-profile evidence, not a quality certification.
+- Strengthened Malay generation calibration with natural door/book definition examples and anti-calque guidance. Bumped worker and bridge source QA profile to `u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-29-ms-calibration` to invalidate approvals from the previous prompt profile. The new-profile benchmark is pending.
+- Latest-head model and infrastructure workflows [50445286169](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445286169) and [50445286166](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445286166) were queued at this checkpoint. Earlier intermediate-head contract tests passed, but latest-head gates remain outstanding.
+- Staging read-only inspection: seven U3.11 migrations present; bridge ACTIVE v6 still runs profile 25; worker controls are `local_worker_enabled=true`, `source_enqueue_enabled=false`, `daily_budget=5`; three synthetic profile-25 Dictionary translations are published; zero course scan records. No Staging settings changed or new scan/enqueue/publication occurred in this continuation.
+- Production remains untouched. No paid service, merge, or release. U3.11 remains silent with no UI/What's New changes.
+- Remaining gates and detailed evidence: [U3.11 release-readiness continuation](conversation-archive/2026-12-19-u3-11-release-readiness-continuation.md).
