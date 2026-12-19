@@ -1234,3 +1234,11 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Staging read-only inspection: seven U3.11 migrations present; bridge ACTIVE v6 still runs profile 25; worker controls are `local_worker_enabled=true`, `source_enqueue_enabled=false`, `daily_budget=5`; three synthetic profile-25 Dictionary translations are published; zero course scan records. No Staging settings changed or new scan/enqueue/publication occurred in this continuation.
 - Production remains untouched. No paid service, merge, or release. U3.11 remains silent with no UI/What's New changes.
 - Remaining gates and detailed evidence: [U3.11 release-readiness continuation](conversation-archive/2026-12-19-u3-11-release-readiness-continuation.md).
+
+
+### U3.11 — Staging catalogue RPC security review completed (2026-12-19)
+
+- Read-only review confirmed `public.u311_get_published_translations` is intentionally executable by `anon` and `authenticated` for runtime catalogue reads. It is `SECURITY DEFINER` with an empty `search_path`, fully qualified private/catalogue references, a strict 1–200 source-ID bound, an exact source-registry revision/hash join, and an `automated_qa_status='passed'` filter. No browser write or worker-control RPC is exposed.
+- All other U3.11 RPCs are `service_role`-only. U3.11 private tables have RLS enabled and no browser policies, remaining in the non-exposed `private` schema. No permission changes were made.
+- Supabase advisor's remaining U3.11 warning is the intentional public read-only RPC. Existing unrelated warnings include `confirm_my_age_eligibility` and leaked-password protection disabled. Performance advisor identifies unindexed translation-table foreign keys; queue-claim and source-registry lookup indexes exist. No speculative migration was added; large-catalogue query-plan measurement remains part of scale validation.
+- Detailed evidence: [U3.11 release-readiness continuation](conversation-archive/2026-12-19-u3-11-release-readiness-continuation.md).
