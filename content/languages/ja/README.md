@@ -7,7 +7,7 @@
 The source course is separate from the U3.10 Japanese translations used by existing courses. U4.0 source records are Japanese-only; the Translation Bus reviewer owns English, Simplified Chinese and Malaysian Standard Malay outputs. Do not add reviewer-owned target translations to Japanese source records, and do not manually rewrite rejected reviewer output without explicit owner approval.
 
 The Japanese source catalogue is `content/languages/ja/dictionary/source-content.json`:
-- 76 kanji-character records and 650 lexical word headwords across the initial model pilot and source batches 01–03. Batch 03 adds 574 headwords spanning food, home, people, time, transport, nature, health, work, society and abstract/specialist vocabulary. This remains an in-progress authoring package, not the 1,000-word release catalogue and not runtime content.
+- 76 kanji-character records and 1,794 lexical word headwords across the initial model pilot and source batches 01–04. Batch 03 adds 574 headwords; batch 04 adds 1,144 headwords across food, home, people, time, places, nature, health, education, communication, work, culture, technology, travel, finance, sports, grammar, adjectives, verbs, interjections and onomatopoeia. This remains an in-progress authoring package, not runtime content.
 - Character records are distinct from lexical word records. Each character's contextual readings point to example words; compound entries link back through explicit character-component and Related Words edges.
 - A character's grid reading is an explicitly selected contextual reading. It is not presented as the one universal reading of that kanji.
 - Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit, surface-aligned segment data and is required for kanji-bearing lexical headwords.
@@ -64,6 +64,18 @@ The overlay validator reported **19 content batch files / 705 rows**; all **26 U
 ## Japanese source expansion batches
 
 - Batch 03 adds 574 lexical records (650 total in the current authoring package, including the original 76 pilot entries). This is an in-progress source-only expansion; the new entries contain no reviewer-owned English, Chinese or Malay translations and are not runtime-enabled. Linguistic review and Translation Bus output remain separate follow-up work.
+
+
+
+## Japanese Dictionary filters
+
+The source catalogue now carries stable `categories` topic IDs on every lexical entry. The prepared filter module `japanese-category-filters.js` exposes four independent facets:
+- **Topics:** daily life, food, home/objects, people, time, places, nature, health, education, communication, work, culture, technology, travel, finance, sports, grammar, qualities, actions/verbs, onomatopoeia and interjections.
+- **Part of speech:** nouns, verbs, i-adjectives, na-adjectives, adverbs and interjections.
+- **JLPT curriculum band:** estimated N5 through N1; never presented as official exhaustive vocabulary classification.
+- **Writing system:** kanji-containing, kana-only and katakana entries.
+
+The source validator now enforces the allowed topic IDs and word-class tags. The filter module is intentionally **prepared but not runtime-loaded** while Japanese remains inactive as a separate learning course. This avoids affecting the existing English, Chinese and Malay course interfaces or their U3.10 Japanese translation overlays. It can be activated with the Japanese Dictionary source exporter/runtime integration.
 
 ## JLPT alignment
 
