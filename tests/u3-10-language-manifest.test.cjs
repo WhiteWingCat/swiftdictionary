@@ -31,7 +31,7 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  }
  assert.equal(ja.packages.dictionary.status,"pilot-not-for-runtime");
  assert.deepEqual(ja.packages.dictionary.files,["content/languages/ja/dictionary/source-content.json"]);
- assert.equal(ja.packages.dictionary.knownHeadwordCount,76);
+ assert.equal(ja.packages.dictionary.knownHeadwordCount,1794);
  assert.equal(ja.packages.dictionary.characterRecordCount,77);
  assert.equal(ja.packages.dictionary.targetHeadwordCount,1000);
  for(const [name,feature] of Object.entries(ja.packages)){
