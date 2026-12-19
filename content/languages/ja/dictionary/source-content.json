@@ -1498,14 +1498,14 @@
       "revision": 1
     },
     {
-      "id": "ja.kanji.go",
+      "id": "ja.kanji.gozen",
       "character": "午",
       "meaningsJa": [
         "時刻を表す語、特に正午の前後に関係する漢字。"
       ],
       "readings": [
         {
-          "id": "ja.reading.go.u4b02.1",
+          "id": "ja.reading.gozen.u4b02.1",
           "kana": "ご",
           "romaji": "go",
           "type": "on",
@@ -1513,7 +1513,7 @@
           "noteJa": "「午前」で使われる、この語の文脈に沿った読み。"
         }
       ],
-      "gridReadingId": "ja.reading.go.u4b02.1",
+      "gridReadingId": "ja.reading.gozen.u4b02.1",
       "relatedWordIds": [
         "ja.word.gozen",
         "ja.word.gogo"
@@ -4324,7 +4324,7 @@
       "characterComponents": [
         "ja.kanji.nichi",
         "ja.kanji.hon",
-        "ja.kanji.go"
+        "ja.kanji.gozen"
       ],
       "relatedWordIds": [],
       "jlpt": {
@@ -5080,7 +5080,7 @@
         "noun"
       ],
       "characterComponents": [
-        "ja.kanji.go",
+        "ja.kanji.gozen",
         "ja.kanji.mae"
       ],
       "relatedWordIds": [],
@@ -5133,7 +5133,7 @@
         "noun"
       ],
       "characterComponents": [
-        "ja.kanji.go",
+        "ja.kanji.gozen",
         "ja.kanji.ato"
       ],
       "relatedWordIds": [],
