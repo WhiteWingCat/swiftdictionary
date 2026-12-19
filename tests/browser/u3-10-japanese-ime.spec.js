@@ -168,3 +168,43 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await expect(page.locator("#modalWordTranslation")).toHaveText("能力");
   await expect(page.locator("#modalDefinition")).toContainText("技能や力");
 });
+
+test("Japanese target translation is visible in the Chinese Dictionary detail", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await page.locator("#courseSelect").selectOption("zh");
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(() => {
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("zh")?.dictionary?.entries?.find(item => item.word === "联");
+    return entry?.headwordJa === "連なる・結び付ける・連合する";
+  }, { timeout:30000 });
+
+  await page.locator("#search").fill("联");
+  const card = page.locator("#wordGrid .word-card").first();
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect(page.locator("#modalWordTranslation")).toHaveText("連なる・結び付ける・連合する");
+  await expect(page.locator("#modalDefinition")).toContainText("人や組織");
+});
+
+test("Japanese target translation is visible in the Malaysian Standard Malay Dictionary detail", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeEnabled({ timeout:30000 });
+  await page.locator("#courseSelect").selectOption("ms");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("ms");
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(() => {
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.find(item => item.word === "kritikan");
+    return entry?.headwordJa === "批評・批判";
+  }, { timeout:30000 });
+
+  await page.locator("#search").fill("kritikan");
+  const card = page.locator('#wordGrid .word-card[aria-label="Learn kritikan"]');
+  await expect(card).toHaveCount(1);
+  await card.click();
+  await expect(page.locator("#modalWordTranslation")).toHaveText("批評・批判");
+  await expect(page.locator("#modalDefinition")).toContainText("ある事柄の長所や短所");
+});
