@@ -92,6 +92,12 @@ jobs:
           echo "::error::Source and target languages must be different."
           exit 1
 
+      - name: Require the first source when configuring course-first rollout
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_configure_rollout && inputs.scan_source_language != 'en'
+        run: |
+          echo "::error::The first course-first inventory must start with English sources. Run later source-language scans with scan_configure_rollout=false."
+          exit 1
+
       - name: Require explicit source-enqueue activation for full course inventory
         if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && (github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != '') && steps.worker_settings.outputs.source_enqueue_enabled != 'true'
         run: |
