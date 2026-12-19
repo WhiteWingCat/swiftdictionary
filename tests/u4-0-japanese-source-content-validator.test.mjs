@@ -30,7 +30,7 @@ test("kanji in a lexical headword must have character records and reciprocal rel
   const candidate=clone();
   candidate.words.find(item=>item.id==="ja.word.gakkou").characterComponents=["ja.kanji.gaku"];
   const result=validateJapaneseSourceContent(candidate);
-  assert.ok(result.errors.some(error=>error.includes("writtenForm contains kanji 校 without a character record")===false));
+  assert.ok(!result.errors.some(error=>error.includes("writtenForm contains kanji 校 without a character record")));
   assert.ok(result.errors.some(error=>error.includes("characterComponents is missing ja.kanji.kou")));
 });
 
