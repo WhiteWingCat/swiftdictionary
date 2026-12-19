@@ -168,7 +168,8 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
 
   await page.locator("#search").fill("ability");
-  const card = page.locator("#wordGrid .word-card:visible").first();
+  await expect(page.locator("#count")).toContainText("word");
+  const card = page.locator("#wordGrid .word-card").first();
   await expect(card).toBeVisible();
   await card.click();
   await expect(page.locator("#modalWord")).toHaveText("ability");
@@ -188,7 +189,7 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.zh?.["上"], { timeout:30000 });
 
   await page.locator("#search").fill("上");
-  const card = page.locator("#wordGrid .word-card:visible").first();
+  const card = page.locator("#wordGrid .word-card").first();
   await expect(card).toBeVisible();
   await card.click();
   await expect(page.locator("#modalWord")).toHaveText("上");
@@ -208,7 +209,7 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
 
   await page.locator("#search").fill("baik");
-  const card = page.locator("#wordGrid .word-card:visible").first();
+  const card = page.locator("#wordGrid .word-card").first();
   await expect(card).toBeVisible();
   await card.click();
   await expect(page.locator("#modalWord")).toHaveText("baik");
