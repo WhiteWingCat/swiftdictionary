@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 const JLPT_BANDS = new Set(["N5","N4","N3","N2","N1"]);
 const POS_WITH_CONJUGATION = new Set(["verb","i-adjective","na-adjective"]);
+const POS_TAGS = new Set(["noun","verb","i-adjective","na-adjective","adverb","interjection"]);
+const CATEGORY_IDS = new Set(["daily-life","food","home","people","time","places","nature","health","education","communication","work","culture","technology","travel","finance","sports","grammar","qualities","actions","verbs","onomatopoeia","interjections","objects"]);
 const VERB_CONJUGATION_CLASSES = new Set(["godan","ichidan","irregular","suru","kuru"]);
 const JAPANESE_SCRIPT = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 const HAN_CHARACTER = /^\p{Script=Han}$/u;
@@ -219,6 +221,8 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
 
     if (!Array.isArray(word.partOfSpeech)||!word.partOfSpeech.length||word.partOfSpeech.some(tag=>!nonEmpty(tag))) {
       errors.push(field+".partOfSpeech must contain at least one tag.");
+    } else if (word.partOfSpeech.some(tag=>!POS_TAGS.has(tag))) {
+      errors.push(field+".partOfSpeech contains an unsupported Japanese word-class tag.");
     } else if (word.partOfSpeech.some(tag=>POS_WITH_CONJUGATION.has(tag))) {
       if (!nonEmpty(word.conjugationClass)) errors.push(field+".conjugationClass is required for verbs and adjectives.");
       else {
