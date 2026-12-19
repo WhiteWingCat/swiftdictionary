@@ -472,6 +472,11 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("一个开放和关闭的房间",worker.FLUENCY_GUIDANCE["zh"])
         self.assertIn("Bahagian bergerak bilik",worker.FLUENCY_GUIDANCE["ms"])
         self.assertIn("人々が入るか出るか",worker.FLUENCY_GUIDANCE["ja"])
+        self.assertIn("boleh bergerak pada bilik",worker.FLUENCY_GUIDANCE["ms"])
+        smoke_source=Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
+        self.assertIn("fluency_controls",smoke_source)
+        self.assertIn("fluency_negative_control",smoke_source)
+
 
     def test_hymt3_translator_rejects_empty_model_output(self):
         class FakeModel:
