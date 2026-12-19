@@ -50,19 +50,17 @@ def main():
     claimed=time.perf_counter()
     queue_wait=(claimed-enqueued)*1000
     generation_calls_before=getattr(translator,"generation_calls",0)
+    counter_names=("single_generation_calls","structured_generation_calls",
+     "translation_batch_attempts","translation_batch_fallbacks",
+     "headword_batch_attempts","headword_batch_fallbacks")
+    generation_counters_before={name:getattr(translator,name,0) for name in counter_names}
     translated_batch,translation_ms=timed(lambda: worker.translate_payload_batch(
      sources,"dictionary_entry","en",target,translator
     ))
     payloads=[(source,*translated) for source,translated in zip(sources,translated_batch)]
     model_generation_calls=getattr(translator,"generation_calls",0)-generation_calls_before
-    generation_metrics={
-     "single_generation_calls":getattr(translator,"single_generation_calls",0),
-     "structured_generation_calls":getattr(translator,"structured_generation_calls",0),
-     "translation_batch_attempts":getattr(translator,"translation_batch_attempts",0),
-     "translation_batch_fallbacks":getattr(translator,"translation_batch_fallbacks",0),
-     "headword_batch_attempts":getattr(translator,"headword_batch_attempts",0),
-     "headword_batch_fallbacks":getattr(translator,"headword_batch_fallbacks",0)
-    }
+    generation_metrics={name:getattr(translator,name,0)-before
+     for name,before in generation_counters_before.items()}
     print(json.dumps({"event":"translation_complete","target_language":target,"batch_size":size,
       "generation_ms":round(translation_ms,3),"model_generation_calls":model_generation_calls}),flush=True)
     structural_ms=similarity_ms=semantic_ms=0.0
