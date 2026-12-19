@@ -48,12 +48,22 @@ class FakeGate:
         return 0.95
 
 class FakeBatchReviewer:
-    def __init__(self): self.batches=[]
+    def __init__(self,reject_fluency=None):
+        self.batches=[]
+        self.fluency_batches=[]
+        self.reject_fluency=set(reject_fluency or [])
     def review_batch(self,records):
         self.batches.append(records)
         return [
             {"approved":record["source"].get("headword")!="reject",
              "issues":[] if record["source"].get("headword")!="reject" else ["definition meaning mismatch"]}
+            for record in records
+        ]
+    def review_fluency_batch(self,records):
+        self.fluency_batches.append(records)
+        return [
+            {"approved":record["source"].get("headword") not in self.reject_fluency,
+             "issues":[] if record["source"].get("headword") not in self.reject_fluency else ["unnatural wording"]}
             for record in records
         ]
     def review(self,*args,**kwargs):
@@ -63,6 +73,8 @@ class FakeReviewer:
     def review(self, source, target, source_language, target_language, content_type):
         if source.get("headword") == "reject":
             raise ValueError("Adversarial reviewer rejection")
+        return True
+    def review_fluency(self, source, target, target_language, content_type):
         return True
 
 def fake_models():
@@ -127,7 +139,20 @@ class TranslationQueueOrchestration(unittest.TestCase):
         self.assertEqual(result,{"claimed":2,"published":2,"reused":0,"superseded":0,"failed":0})
         self.assertEqual(len(reviewer.batches),1)
         self.assertEqual(len(reviewer.batches[0]),2)
+        self.assertEqual(len(reviewer.fluency_batches),1)
+        self.assertEqual(len(reviewer.fluency_batches[0]),2)
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
+
+    def test_batch_fluency_rejection_fails_only_the_affected_job(self):
+        reviewer=FakeBatchReviewer(reject_fluency={"bad"})
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        bridge=FakeBridge([sample_job(35),sample_job(36,headword="bad")])
+        result=worker.run_queue(2,bridge,lambda:models)
+        self.assertEqual(result,{"claimed":2,"published":1,"reused":0,"superseded":0,"failed":1})
+        published=[call["job_id"] for call in bridge.calls if call["action"]=="publish"]
+        failed=[call["job_id"] for call in bridge.calls if call["action"]=="fail"]
+        self.assertEqual(published,[35])
+        self.assertEqual(failed,[36])
 
     def test_batch_semantic_rejection_fails_only_the_affected_job(self):
         reviewer=FakeBatchReviewer()
