@@ -10,7 +10,7 @@ The initial source pilot is `content/languages/ja/dictionary/source-content.json
 - 4 kanji-character records and 5 lexical word headwords. This is a schema/relationship pilot, not the 1,000-word release catalogue and not runtime content.
 - Character records are distinct from lexical word records. Each character's contextual readings point to example words; compound entries link back through explicit character-component and Related Words edges.
 - A character's grid reading is an explicitly selected contextual reading. It is not presented as the one universal reading of that kanji.
-- Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit aligned segment data.
+- Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit, surface-aligned segment data and is required for kanji-bearing lexical headwords.
 - JLPT bands are estimated N5–N1 curriculum placements, never official exhaustive classifications.
 - Source text is NFC-preserved. Search-only compatibility normalization must not overwrite source strings.
 - The release target remains at least 1,000 unique lexical headwords. Character records, senses, examples and relationship edges do not count toward that target.
