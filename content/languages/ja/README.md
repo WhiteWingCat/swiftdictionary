@@ -135,4 +135,4 @@ For a release-candidate package, add `--min-headwords=1000`. The older `tests/fi
 
 The source package now contains nine curated shared-kanji word families linking 34 existing lexical headwords. Each family identifies a representative word, the shared character, member headword IDs, and explicit Japanese relationship notes. The word links are also exposed through each member's `wordFamilyIds` and `relatedWordIds` so a future Japanese detail panel can present them in the same discoverable Related Words pattern used elsewhere in SwiftDictionary. Families are curated explicitly; membership is never inferred from substring matching. Family links do not count toward the unique lexical headword total.
 
-Current source content version: `u4.0-ja-source-batch-05-family-foundation`.
+Current source content version: `u4.0-ja-source-batch-04-family-01`.
