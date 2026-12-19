@@ -25,6 +25,30 @@ on:
         required: true
         type: number
         default: 1000
+      scan_course_inventory:
+        description: Run a one-time full static and database-backed course inventory (requires source enqueue enabled)
+        required: true
+        type: boolean
+        default: false
+      scan_target_language:
+        description: Target course language for the one-time inventory
+        required: true
+        type: choice
+        options:
+          - ja
+          - zh
+          - ms
+          - en
+        default: ja
+      scan_source_language:
+        description: Existing source course language to inventory
+        required: true
+        type: choice
+        options:
+          - en
+          - zh
+          - ms
+        default: en
 permissions:
   contents: read
   id-token: write
@@ -57,6 +81,19 @@ jobs:
         id: worker_settings
         if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
         run: node scripts/translation/get-worker-settings-via-oidc.mjs
+
+      - name: Require explicit source-enqueue activation for full course inventory
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && (github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != '') && steps.worker_settings.outputs.source_enqueue_enabled != 'true'
+        run: |
+          echo "::error::A full course inventory was requested, but private source_enqueue_enabled is false. Enable it explicitly for the selected environment before retrying."
+          exit 1
+
+      - name: Scan and enqueue full course inventory
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        env:
+          SCAN_TARGET_LANGUAGE: ${{ inputs.scan_target_language }}
+          SCAN_SOURCE_LANGUAGE: ${{ inputs.scan_source_language }}
+        run: node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE"
 
       - name: Detect and enqueue changed source records
         if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
