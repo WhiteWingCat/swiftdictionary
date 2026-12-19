@@ -5,8 +5,17 @@ const REPOSITORY = "WhiteWingCat/swiftdictionary";
 const REPOSITORY_OWNER_ID = "39023800";
 const REPOSITORY_ID = "1427733644";
 const FEATURE_REF = "refs/heads/u3.11-multilingual-translation-bus";
-const ALLOWED_REFS = new Set([FEATURE_REF]);
 const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@`;
+
+function configuredAllowedRef(): string {
+  try {
+    const configured = Deno.env.get("TRANSLATION_ALLOWED_REF")?.trim();
+    if (configured && /^refs\\/heads\\/[A-Za-z0-9._/-]+$/.test(configured)) return configured;
+  } catch {
+    // Local tests without environment permission retain the Staging-only default.
+  }
+  return FEATURE_REF;
+}
 const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
@@ -37,7 +46,7 @@ function isUuid(value: unknown): value is string {
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
-export async function authenticate(request: Request, keySet: typeof jwks = jwks): Promise<void> {
+export async function authenticate(request: Request, keySet: typeof jwks = jwks, allowedRef: string = configuredAllowedRef()): Promise<void> {
   const authorization = request.headers.get("authorization") ?? "";
   if (!authorization.startsWith("Bearer ")) throw new Error("Missing GitHub OIDC bearer token.");
   const token = authorization.slice("Bearer ".length).trim();
@@ -46,7 +55,7 @@ export async function authenticate(request: Request, keySet: typeof jwks = jwks)
     payload.repository !== REPOSITORY ||
     payload.repository_owner_id !== REPOSITORY_OWNER_ID ||
     payload.repository_id !== REPOSITORY_ID ||
-    typeof payload.ref !== "string" || !ALLOWED_REFS.has(payload.ref) ||
+    typeof payload.ref !== "string" || payload.ref !== allowedRef ||
     payload.sub !== `repo:WhiteWingCat@${REPOSITORY_OWNER_ID}/swiftdictionary@${REPOSITORY_ID}:ref:${payload.ref}` ||
     payload.workflow_ref !== `${WORKFLOW_PATH}${payload.ref}` ||
     payload.actor !== ACTOR ||
@@ -61,7 +70,7 @@ type BridgeDependencies = {
   supabase?: ReturnType<typeof createClient>;
   localWorkerEnabled?: boolean;
   sourceEnqueueEnabled?: boolean;
-  dailyBudget?: number;
+  dailyBudget?: number;\n  allowedRef?: string;
   workerSettings?: {
     local_worker_enabled: boolean;
     source_enqueue_enabled: boolean;
@@ -73,7 +82,7 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
   if (request.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405);
 
   try {
-    await authenticate(request, dependencies.jwks ?? jwks);
+    await authenticate(request, dependencies.jwks ?? jwks, dependencies.allowedRef);
   } catch (error) {
     return json({ ok: false, error: error instanceof Error ? error.message : "Unauthorized." }, 401);
   }
