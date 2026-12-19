@@ -61,6 +61,10 @@ The overlay validator reported **19 content batch files / 705 rows**; all **26 U
 - Optional furigana segments must concatenate exactly to the headword and full kana reading. Example sentences and inflected forms, when present, require NFC text, readings and all three support-language translations for examples.
 - Source `provenance`: source type, source name, licence and licence status for the Japanese entry itself. Each target-language translation has its own `translationProvenance` entry using the same schema. Third-party/model-assisted material requires verified rights and source/attribution or model-version metadata before it can enter a content package. In particular, do not assume that a source dictionary's rights extend to its non-English translations.
 
+## Japanese source expansion batches
+
+- Batch 03 adds 574 lexical records (650 total in the current authoring package, including the original 76 pilot entries). This is an in-progress source-only expansion; the new entries contain no reviewer-owned English, Chinese or Malay translations and are not runtime-enabled. Linguistic review and Translation Bus output remain separate follow-up work.
+
 ## JLPT alignment
 
 The JLPT has five levels (N5–N1), but the official FAQ explains that the vocabulary/kanji/grammar `Test Content Specifications` lists are no longer published after the 2010 revision. Therefore:
