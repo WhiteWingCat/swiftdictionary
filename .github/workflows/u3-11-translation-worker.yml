@@ -48,6 +48,11 @@ on:
           - zh
           - ms
         default: en
+      scan_configure_rollout:
+        description: Configure the course-first source order on the first scan for this target only
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
   id-token: write
@@ -98,7 +103,19 @@ jobs:
         env:
           SCAN_TARGET_LANGUAGE: ${{ inputs.scan_target_language }}
           SCAN_SOURCE_LANGUAGE: ${{ inputs.scan_source_language }}
-        run: node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE"
+          SCAN_CONFIGURE_ROLLOUT: ${{ inputs.scan_configure_rollout }}
+        run: |
+          if [ "$SCAN_CONFIGURE_ROLLOUT" = "true" ]; then
+            case "$SCAN_TARGET_LANGUAGE" in
+              ja) SOURCE_ORDER="en,zh,ms" ;;
+              zh) SOURCE_ORDER="en,ms" ;;
+              ms) SOURCE_ORDER="en,zh" ;;
+              *) echo "::error::Unsupported target language for course-first rollout."; exit 1 ;;
+            esac
+            node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE" --configure-order "$SOURCE_ORDER"
+          else
+            node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE"
+          fi
 
       - name: Detect and enqueue changed source records
         if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
