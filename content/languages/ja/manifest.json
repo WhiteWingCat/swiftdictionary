@@ -113,23 +113,21 @@
     ],
     "morphology": "explicit dictionary-form and inflection records to be designed",
     "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading",
-    "translationProvenance": "required per target language (en, zh, ms); each translation has independent source, licence and attribution metadata"
+    "translationProvenance": "separate per-target-language Translation Bus records keyed by Japanese source identity and revision; never embedded into immutable Japanese source records"
   },
-  "provenancePolicy": "No Japanese corpus imported. Each source entry and each en/zh/ms translation requires separate provenance. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
+  "provenancePolicy": "Each Japanese source entry has independent source provenance. en/zh/ms translations are separate Translation Bus reviewer records with independent provenance, licence and review status. Do not embed target-language outputs in the immutable Japanese source package.",
   "notes": [
-    "Japanese remains inactive as a learning course; its translation-target role is enabled for the three existing courses.",
-    "No Japanese content files, vocabulary, lessons, questions or flashcards are included.",
+    "Japanese remains inactive as a learning course; its translation-target role is available for existing English, Chinese and Malay courses.",
+    "The U4.0 source package currently contains only a non-runtime schema pilot; no Japanese learning package is activated.",
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
-    "Japanese is inactive as a learning course but available as a translation target for existing English, Chinese and Malay courses in U3.10.",
-    "Reverse Japanese-source translation pairs remain planned for U4.0; no Japanese learning package is included in U3.10."
+    "Japanese-source ja-to-en/zh/ms outputs remain planned for the U4.0 Translation Bus integration and are separate from the existing en/zh/ms-to-ja target overlays."
   ],
   "contentContract": "content/languages/ja/README.md",
-  "contentValidator": "scripts/japanese/validate-japanese-content.mjs",
+  "contentValidator": "scripts/japanese/validate-japanese-source-content.mjs",
   "translationPairRequirements": {
     "ja-to-en-zh-ms": {
-      "headword": "headwordTranslations.{targetLanguageCode}",
-      "sense": "senses[].translations.{targetLanguageCode}",
-      "provenance": "translationProvenance.{targetLanguageCode}",
+      "storage": "separate revision-aware Translation Bus output records keyed by sourceRecordId, sourceRevision and targetLanguageCode",
+      "provenance": "independent provenance and reviewer status on each target translation record",
       "status": "planned"
     },
     "en-zh-ms-to-ja": {
@@ -137,7 +135,7 @@
       "headwordProvenance": "translationProvenance.ja",
       "sense": "senses[].translations.ja",
       "senseProvenance": "senses[].translationProvenance.ja",
-      "status": "planned"
+      "status": "available-for-existing-course"
     }
   },
   "dictionaryDesign": {
@@ -153,5 +151,7 @@
     "supplementaryFormsLocation": "expanded-word-panel",
     "compoundLearning": "Related Words explains how characters combine into complete lexical vocabulary",
     "mobileGrid": "reuse existing responsive Dictionary breakpoints and compact tile dimensions"
-  }
+  },
+  "implementationMilestone": "U4.0",
+  "legacyTranslationFixtureValidator": "scripts/japanese/validate-japanese-content.mjs"
 }
