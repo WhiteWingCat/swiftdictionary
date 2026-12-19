@@ -31,7 +31,7 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
 new vm.Script(flashcards,{filename:"flashcards.js"});
 new vm.Script(mock,{filename:"mock-testing.js"});
 if(inlineCount<1)throw new Error("No inline application script was syntax-checked.");
-if(!featureLoader.includes('flashcards.js?v=3.2.1-p58')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
+if(!featureLoader.includes('flashcards.js?v=3.10.0-ja55')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
 if(!flashcards.includes('classList.toggle("flashcards-active-game",!!state.game)'))throw new Error("The global site header must be hidden only while a Flashcards game session is active.");
 if(/<script\b[^>]*\bsrc=["']flashcards\.js(?:\?[^"']*)?["']/i.test(html))throw new Error("Flashcards runtime must not be eagerly loaded by index.html.");
 if(!/id=["']flashcardsApp["']/.test(html))throw new Error("Flashcards page mount is missing.");
