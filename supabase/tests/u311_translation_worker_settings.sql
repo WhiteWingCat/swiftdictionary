@@ -11,18 +11,18 @@ begin
  end if;
 
  update private.translation_worker_settings
- set local_worker_enabled=true,source_enqueue_enabled=true,daily_budget=500,updated_at=now()
+ set local_worker_enabled=true,source_enqueue_enabled=true,daily_budget=1000,updated_at=now()
  where singleton;
  select public.u311_get_translation_worker_settings() into v;
  if v->>'local_worker_enabled'<>'true'
   or v->>'source_enqueue_enabled'<>'true'
-  or (v->>'daily_budget')::integer<>500 then
+  or (v->>'daily_budget')::integer<>1000 then
   raise exception 'Worker settings RPC did not return the operator-controlled budget';
  end if;
 
  begin
-  update private.translation_worker_settings set daily_budget=501 where singleton;
-  raise exception 'Worker daily budget must reject values above 500';
+  update private.translation_worker_settings set daily_budget=1001 where singleton;
+  raise exception 'Worker daily budget must reject values above 1000';
  exception when check_violation then
   null;
  end;
