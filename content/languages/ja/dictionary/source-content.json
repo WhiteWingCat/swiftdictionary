@@ -33237,7 +33237,7 @@
             {
               "sentence": "みせでみるくてぃーをちゅうもんしました。",
               "reading": "みせでみるくてぃーをちゅうもんしました",
-              "romaji": "misedemirukuteeochuumonshimashita"
+              "romaji": "misedemirukutiiochuumonshimashita"
             }
           ]
         }
@@ -36032,7 +36032,7 @@
             {
               "sentence": "へやにてぃっしゅがあります。",
               "reading": "へやにてぃっしゅがあります",
-              "romaji": "heyanitesshugaarimasu"
+              "romaji": "heyanitisshugaarimasu"
             }
           ]
         }
@@ -57489,7 +57489,7 @@
             {
               "sentence": "あたらしいすまーとふぉんについてしらべています。",
               "reading": "あたらしいすまーとふぉんについてしらべています",
-              "romaji": "atarashiisumaatofunnitsuiteshirabeteimasu"
+              "romaji": "atarashiisumaatofonnitsuiteshirabeteimasu"
             }
           ]
         }
@@ -57618,7 +57618,7 @@
             {
               "sentence": "あたらしいでぃすぷれいについてしらべています。",
               "reading": "あたらしいでぃすぷれいについてしらべています",
-              "romaji": "atarashiidesupureinitsuiteshirabeteimasu"
+              "romaji": "atarashiidisupureinitsuiteshirabeteimasu"
             }
           ]
         }
@@ -58478,7 +58478,7 @@
             {
               "sentence": "あたらしいそふとうぇあについてしらべています。",
               "reading": "あたらしいそふとうぇあについてしらべています",
-              "romaji": "atarashiisofutouanitsuiteshirabeteimasu"
+              "romaji": "atarashiisofutoweanitsuiteshirabeteimasu"
             }
           ]
         }
@@ -58521,7 +58521,7 @@
             {
               "sentence": "あたらしいはーどうぇあについてしらべています。",
               "reading": "あたらしいはーどうぇあについてしらべています",
-              "romaji": "atarashiihaadouanitsuiteshirabeteimasu"
+              "romaji": "atarashiihaadoweanitsuiteshirabeteimasu"
             }
           ]
         }
@@ -58564,7 +58564,7 @@
             {
               "sentence": "あたらしいおぺれーてぃんぐしすてむについてしらべています。",
               "reading": "あたらしいおぺれーてぃんぐしすてむについてしらべています",
-              "romaji": "atarashiiopereetengushisutemunitsuiteshirabeteimasu"
+              "romaji": "atarashiiopereetingushisutemunitsuiteshirabeteimasu"
             }
           ]
         }
@@ -58650,7 +58650,7 @@
             {
               "sentence": "あたらしいふぁいるについてしらべています。",
               "reading": "あたらしいふぁいるについてしらべています",
-              "romaji": "atarashiifuirunitsuiteshirabeteimasu"
+              "romaji": "atarashiifairunitsuiteshirabeteimasu"
             }
           ]
         }
@@ -58693,7 +58693,7 @@
             {
               "sentence": "あたらしいふぉるだーについてしらべています。",
               "reading": "あたらしいふぉるだーについてしらべています",
-              "romaji": "atarashiifurudaanitsuiteshirabeteimasu"
+              "romaji": "atarashiiforudaanitsuiteshirabeteimasu"
             }
           ]
         }
@@ -58951,7 +58951,7 @@
             {
               "sentence": "あたらしいせきゅりてぃについてしらべています。",
               "reading": "あたらしいせきゅりてぃについてしらべています",
-              "romaji": "atarashiisekyuritenitsuiteshirabeteimasu"
+              "romaji": "atarashiisekyuritinitsuiteshirabeteimasu"
             }
           ]
         }
@@ -59080,7 +59080,7 @@
             {
               "sentence": "あたらしいうぇぶさいとについてしらべています。",
               "reading": "あたらしいうぇぶさいとについてしらべています",
-              "romaji": "atarashiiubusaitonitsuiteshirabeteimasu"
+              "romaji": "atarashiiwebusaitonitsuiteshirabeteimasu"
             }
           ]
         }
@@ -65530,7 +65530,7 @@
             {
               "sentence": "しゅうまつにぴらてぃすをします。",
               "reading": "しゅうまつにぴらてぃすをします",
-              "romaji": "shuumatsunipiratesuoshimasu"
+              "romaji": "shuumatsunipiratisuoshimasu"
             }
           ]
         }
@@ -66326,7 +66326,7 @@
       "reading": "つまり",
       "romaji": "tsumari",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66369,7 +66369,7 @@
       "reading": "たとえば",
       "romaji": "tatoeba",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66412,7 +66412,7 @@
       "reading": "それで",
       "romaji": "sorede",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66455,7 +66455,7 @@
       "reading": "それに",
       "romaji": "soreni",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66498,7 +66498,7 @@
       "reading": "それでも",
       "romaji": "soredemo",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66541,7 +66541,7 @@
       "reading": "ところが",
       "romaji": "tokoroga",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66584,7 +66584,7 @@
       "reading": "しかし",
       "romaji": "shikashi",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66627,7 +66627,7 @@
       "reading": "けれど",
       "romaji": "keredo",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66670,7 +66670,7 @@
       "reading": "けれども",
       "romaji": "keredomo",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66713,7 +66713,7 @@
       "reading": "だから",
       "romaji": "dakara",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66756,7 +66756,7 @@
       "reading": "したがって",
       "romaji": "shitagatte",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66799,7 +66799,7 @@
       "reading": "そのため",
       "romaji": "sonotame",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66842,7 +66842,7 @@
       "reading": "なぜなら",
       "romaji": "nazenara",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66885,7 +66885,7 @@
       "reading": "なお",
       "romaji": "nao",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66928,7 +66928,7 @@
       "reading": "また",
       "romaji": "mata",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -66971,7 +66971,7 @@
       "reading": "さらに",
       "romaji": "sarani",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -67014,7 +67014,7 @@
       "reading": "そして",
       "romaji": "soshite",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -67057,7 +67057,7 @@
       "reading": "それから",
       "romaji": "sorekara",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -67100,7 +67100,7 @@
       "reading": "まず",
       "romaji": "mazu",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -67143,7 +67143,7 @@
       "reading": "つぎに",
       "romaji": "tsugini",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -67186,7 +67186,7 @@
       "reading": "さいごに",
       "romaji": "saigoni",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -67229,7 +67229,7 @@
       "reading": "いっぽう",
       "romaji": "ippou",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -67272,7 +67272,7 @@
       "reading": "たとえ",
       "romaji": "tatoe",
       "partOfSpeech": [
-        "adverb"
+        "conjunction"
       ],
       "characterComponents": [],
       "relatedWordIds": [],
@@ -70604,10 +70604,10 @@
       "conjugationClass": "i-adjective"
     },
     {
-      "id": "ja.word.kashikokunai-b04",
-      "writtenForm": "かしこくない",
-      "reading": "かしこくない",
-      "romaji": "kashikokunai",
+      "id": "ja.word.subarashii-b04",
+      "writtenForm": "すばらしい",
+      "reading": "すばらしい",
+      "romaji": "subarashii",
       "partOfSpeech": [
         "i-adjective"
       ],
@@ -70624,13 +70624,13 @@
       },
       "senses": [
         {
-          "id": "ja.sense.kashikokunai-b04.1",
+          "id": "ja.sense.subarashii-b04.1",
           "definitionJa": "性質、感情、評価や状態を表す語。",
           "examples": [
             {
-              "sentence": "このへやはかしこくないです。",
-              "reading": "このへやはかしこくないです",
-              "romaji": "konoheyahakashikokunaidesu"
+              "sentence": "このへやはすばらしいです。",
+              "reading": "このへやはすばらしいです",
+              "romaji": "konoheyahasubarashiidesu"
             }
           ]
         }
