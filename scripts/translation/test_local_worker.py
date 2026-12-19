@@ -468,6 +468,47 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertNotIn('"headword"',fields)
         self.assertNotIn("kata nama",fields)
 
+    def test_fluency_batch_preserves_indexed_verdicts_and_excludes_metadata(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":1,"approved":false,"issues":["unnatural wording"]},{"index":0,"approved":true,"issues":[]}]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        records=[
+            {"source":{"headword":"door","part_of_speech":"noun","definition":"A movable part that opens."},
+             "target":{"headword":"pintu","part_of_speech":"kata nama","definition":"Pintu boleh dibuka dan ditutup."},
+             "target_language":"ms","content_type":"dictionary_entry"},
+            {"source":{"headword":"window","part_of_speech":"noun","definition":"An opening in a wall."},
+             "target":{"headword":"tingkap","part_of_speech":"kata nama","definition":"Bahagian ini sangat tidak semula jadi."},
+             "target_language":"ms","content_type":"dictionary_entry"},
+        ]
+        verdicts=reviewer.review_fluency_batch(records)
+        self.assertEqual(verdicts[0]["approved"],True)
+        self.assertEqual(verdicts[1]["approved"],False)
+        self.assertEqual(len(reviewer.model.calls),1)
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        fields=reviewer.model.calls[0]["messages"][1]["content"]
+        self.assertIn("strict native-language fluency examiner",prompt)
+        self.assertIn("Bahagian ini sangat tidak semula jadi.",fields)
+        self.assertNotIn('"headword"',fields)
+        self.assertNotIn("kata nama",fields)
+
+    def test_fluency_batch_rejects_malformed_verdicts_after_one_retry(self):
+        class FakeModel:
+            def __init__(self): self.calls=0
+            def create_chat_completion(self,**kwargs):
+                self.calls+=1
+                return {"choices":[{"message":{"content":"{}"}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        record={"source":{"definition":"A door opens."},"target":{"definition":"Pintu dibuka."},
+                "target_language":"ms","content_type":"lesson"}
+        with self.assertRaisesRegex(ValueError,"unexpected result shape"):
+            reviewer.review_fluency_batch([record])
+        self.assertEqual(reviewer.model.calls,2)
+
     def test_fluency_guidance_has_target_specific_adversarial_examples(self):
         self.assertIn("一个开放和关闭的房间",worker.FLUENCY_GUIDANCE["zh"])
         self.assertIn("Bahagian bergerak bilik",worker.FLUENCY_GUIDANCE["ms"])
@@ -476,6 +517,8 @@ class TranslationWorkerContracts(unittest.TestCase):
         smoke_source=Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
         self.assertIn("fluency_controls",smoke_source)
         self.assertIn("fluency_negative_control",smoke_source)
+        self.assertIn("review_fluency_batch",smoke_source)
+        self.assertIn("fluency_review_ms",smoke_source)
 
 
     def test_hymt3_translator_rejects_empty_model_output(self):
