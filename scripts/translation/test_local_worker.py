@@ -8,6 +8,8 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_malay_calibration_uses_a_new_qa_profile_version(self):
+        self.assertTrue(worker.QA_VERSION.endswith("-29-ms-calibration"))
     def test_all_pinned_model_snapshots_use_transient_download_retry(self):
         source=Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
         self.assertEqual(source.count("path=download_pinned_snapshot("),3)
