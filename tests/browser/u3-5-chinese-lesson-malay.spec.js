@@ -47,3 +47,27 @@ test("Chinese Lesson topic, title and summary render in Malaysian Malay when Mal
   await expect(card.locator("h3")).toHaveText("Asas Pinyin dan empat nada");
   await expect(card.locator("p")).toHaveText("Pelajari fungsi Hanyu Pinyin, empat nada dan nada neutral, kemudian berlatih membaca suku kata lazim dengan tepat.");
 });
+
+test("Japanese target lesson content is visible in English, Chinese and Malay courses", async ({ page }) => {
+  await openLessons(page);
+  const cases = [
+    { course:"en", id:"b-sentence", title:"わかりやすい基本文を作る", summary:"英語の基本的な文で一般的な語順を学びます。" },
+    { course:"zh", id:"zh-b-pinyin-foundations", title:"ピンインの基礎と四つの声調", summary:"漢語拼音の役割、四つの声調と軽声を学び、よく使う音節を正確に発音する練習をします。" },
+    { course:"ms", id:"ms-b-greetings", title:"あいさつをして人に声をかける", summary:"よく使うあいさつ、お礼の言葉、丁寧な返答を学びます。" }
+  ];
+
+  for (const item of cases) {
+    await page.locator("#courseSelect").selectOption(item.course);
+    await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe(item.course);
+    await page.locator("#translationSelect").selectOption("ja");
+    await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+    await page.waitForFunction(({ course, id }) =>
+      Boolean(window.SWIFT_LESSON_TRANSLATIONS_JA?.[course]?.[id]), item, { timeout:30000 });
+
+    const card = page.locator("#lessonCards [data-lesson-id='" + item.id + "']");
+    await expect(card).toBeVisible({ timeout:15000 });
+    await expect(card.locator("h3")).toHaveText(item.title);
+    await expect(card.locator("p")).toHaveText(item.summary);
+  }
+});
+
