@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+import unittest.mock
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location("u311_local_worker", "scripts/translation/local-worker.py")
