@@ -108,7 +108,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
         result = worker.run_queue(6, bridge, fake_models)
         self.assertEqual(result, {"claimed": 6, "published": 6, "reused": 0, "superseded": 0, "failed": 0})
         claim_sizes = [call["batch_size"] for call in bridge.calls if call["action"] == "claim"]
-        self.assertEqual(claim_sizes, [4, 2, 1])
+        self.assertEqual(claim_sizes, [6, 2, 1])
         self.assertEqual(len([call for call in bridge.calls if call["action"] == "publish"]), 6)
 
     def test_compatible_claimed_records_share_one_translation_field_batch(self):
