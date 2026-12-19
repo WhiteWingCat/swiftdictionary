@@ -16,7 +16,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-29-ms-calibration"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-30-headword-lexicon"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -592,6 +592,10 @@ class LocalSemanticReviewer:
             "For Quiz and EducationTile, assess question wording only; answer options and answer mechanics are not translation targets. "
             "For Malaysian Standard Malay, require natural Malaysian Malay, not Indonesian; 'kata nama' means noun and 'kata kerja' means verb. "
             "The Malay headword 'air' means English 'water'; 'udara' means English 'air'. "
+            "Headword cross-check examples: English 'door' corresponds to Chinese '门', Malay 'pintu' and Japanese 'ドア' or '扉'; "
+            "English 'window' corresponds to Chinese '窗户', Malay 'tingkap' and Japanese '窓'. "
+            "These are distinct meanings: if a source headword means 'door', a target headword meaning 'window' is materially wrong even when the definition text describes a door. "
+            "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+" ".join(
                 LANGUAGE_NAMES.get(language,language)+": "+FLUENCY_GUIDANCE.get(language,"")
                 for language in sorted(targets) if FLUENCY_GUIDANCE.get(language)
@@ -680,6 +684,9 @@ class LocalSemanticReviewer:
             "If a round-trip headword back-translation is supplied, treat it as supporting evidence: an exact match to the source headword means the target word is not wrong solely because it is unfamiliar, but still verify the definition and all other fields. "
             "Judge localized metadata in the target language; never replace a target-language part-of-speech label with English. In Malaysian Standard Malay, 'air' means water and 'udara' means air; 'kata nama' means noun, "
             "'kata kerja' means verb, and 'kata sifat' means adjective; these are correct Malay labels. For Malay, require Malaysian Standard Malay rather than Indonesian. "
+            "Headword cross-check examples: English 'door' corresponds to Chinese '门', Malay 'pintu' and Japanese 'ドア' or '扉'; "
+            "English 'window' corresponds to Chinese '窗户', Malay 'tingkap' and Japanese '窓'. "
+            "A source headword meaning 'door' must never be approved with a target headword meaning 'window', even if the definition describes a door. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+FLUENCY_GUIDANCE.get(target_language," ")+guidance+
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
             "Return a JSON object with exactly two keys: approved (boolean) and issues (array of strings). Never return an empty object {}. "
@@ -1436,7 +1443,7 @@ def main():
         parser.error("Choose --smoke-test or --run-queue.")
     if args.smoke_test:
         print(json.dumps({"event":"generated_translation_quality_smoke_started","directions":12,
-            "review_batches":2,"gates":["structural","LaBSE","semantic","target_language_fluency"]}),flush=True)
+            "review_batches":4,"gates":["structural","LaBSE","semantic","target_language_fluency"]}),flush=True)
         translator=Translator(); gate=SimilarityGate(); reviewer=LocalSemanticReviewer()
         door_entries={
             "en":{"headword":"door","part_of_speech":"noun","definition":"A door is a movable part of a room or building that opens and closes to let people enter or leave."},
@@ -1478,7 +1485,7 @@ def main():
                 "source_language":negative_source_language,"target_language":dst,
                 "content_type":"dictionary_entry",
             })
-        review_groups=(("en","zh"),("ms","ja"))
+        review_groups=tuple((language,) for language in LANGS)
         for group in review_groups:
             generated=[record for record in all_records if record["target_language"] in group]
             negatives=[record for record in negative_records if record["target_language"] in group]
