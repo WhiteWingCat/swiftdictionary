@@ -56,3 +56,55 @@ test("all three existing courses retain directed Japanese translation asset rout
   }
   assert.match(overlay, /function applyJapanese\(entries,languageCode\)/);
 });
+
+
+test("Japanese Dictionary overlays carry target-specific provenance into the U3.11 registry", () => {
+  const vm = require("node:vm");
+  const context = {
+    window: {
+      SWIFT_DICTIONARY_JA_TRANSLATIONS: {
+        provenance: "Machine-assisted Japanese translation draft; human linguistic review follows release.",
+        languages: {
+          en: {
+            ability: {
+              headword: "能力",
+              senses: [{ definition: "何かを行うための技能や力。" }]
+            }
+          }
+        }
+      }
+    }
+  };
+  vm.runInNewContext(read("js/core/dictionary-translation-overlay.js"), context);
+  const entry = {
+    word: "ability",
+    part: "noun",
+    definition: "A skill or power.",
+    senses: [{ definition: "A skill or power.", part: "noun" }]
+  };
+  const coverage = context.window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.applyJapanese([entry], "en");
+  assert.equal(coverage.translatedEntries, 1);
+  assert.equal(entry.headwordTranslations.ja, "能力");
+  assert.equal(entry.headwordTranslationStatus.ja, "machine_assisted_draft");
+  assert.equal(entry.translationProvenance.ja.sourceType, "machine-assisted");
+  assert.equal(entry.senses[0].translations.ja, "何かを行うための技能や力。");
+  assert.equal(entry.senses[0].translationProvenance.ja.sourceName, "SwiftDictionary U3.10 Japanese Dictionary support overlay");
+
+  const registered = [];
+  context.window.SWIFT_LANGUAGE_REGISTRY = { list: () => [{code:"en"},{code:"zh"},{code:"ms"},{code:"ja"}], normaliseCode: code => code };
+  context.window.SWIFT_CONTENT_CONTRACTS = { validateTranslation: () => [] };
+  context.window.SWIFT_TRANSLATION_REGISTRY = {
+    get: () => null,
+    register: record => { registered.push(record); return record; }
+  };
+  vm.runInNewContext(read("js/core/content-packages.js"), context);
+  context.window.SWIFT_CONTENT_PACKAGES.mergePackage({
+    languageCode: "en",
+    translationLanguageCode: "ja",
+    contentVersion: "test",
+    content: { dictionary: { entries: [entry] } }
+  });
+  assert.equal(registered.length, 2);
+  assert.ok(registered.every(record => record.targetLanguageCode === "ja"));
+  assert.ok(registered.every(record => record.status === "machine_assisted_draft"));
+});
