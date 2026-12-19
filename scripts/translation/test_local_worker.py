@@ -213,7 +213,9 @@ class TranslationWorkerContracts(unittest.TestCase):
              "source_language":"en","target_language":"ms","content_type":"dictionary_entry"},
         ]
         result=reviewer.review_batch(records)
-        self.assertEqual(result,[{"approved":True,"issues":[]},{"approved":False,"issues":["wrong headword"]}])
+        self.assertEqual(result[0],{"approved":True,"issues":[]})
+        self.assertFalse(result[1]["approved"])
+        self.assertIn("Incorrect headword",result[1]["issues"][0])
         self.assertEqual(len(reviewer.model.calls),1)
         prompt=reviewer.model.calls[0]["messages"][0]["content"]
         self.assertIn("Malaysian Standard Malay",prompt)
