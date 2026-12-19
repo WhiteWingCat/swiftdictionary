@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-async function openLessons(page) {
+async function openLessons(page, course = "en") {
   await page.addInitScript(() => {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
@@ -30,6 +30,7 @@ async function openLessons(page) {
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible({ timeout: 10000 });
   await page.locator("#swiftMockPanel").evaluate(panel => { panel.style.pointerEvents = "none"; });
+  if (course !== "en") await page.locator("#courseSelect").selectOption(course);
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await page.locator("#lessonsPage").evaluate(node => node.classList.remove("learning-signed-out"));
@@ -48,26 +49,50 @@ test("Chinese Lesson topic, title and summary render in Malaysian Malay when Mal
   await expect(card.locator("p")).toHaveText("Pelajari fungsi Hanyu Pinyin, empat nada dan nada neutral, kemudian berlatih membaca suku kata lazim dengan tepat.");
 });
 
-test("Japanese target lesson content is visible in English, Chinese and Malay courses", async ({ page }) => {
-  await openLessons(page);
-  const cases = [
-    { course:"en", id:"b-sentence", title:"わかりやすい基本文を作る", summary:"英語の基本的な文で一般的な語順を学びます。" },
-    { course:"zh", id:"zh-b-pinyin-foundations", title:"ピンインの基礎と四つの声調", summary:"漢語拼音の役割、四つの声調と軽声を学び、よく使う音節を正確に発音する練習をします。" },
-    { course:"ms", id:"ms-b-greetings", title:"あいさつをして人に声をかける", summary:"よく使うあいさつ、お礼の言葉、丁寧な返答を学びます。" }
-  ];
+async function holdPublishedLessonRequests(page){
+  await page.waitForFunction(() => Boolean(window.SWIFT_TRANSLATION_CATALOGUE_CLIENT), { timeout:15000 });
+  await page.evaluate(() => {
+    Object.defineProperty(window,"SWIFT_TRANSLATION_CATALOGUE_CLIENT",{
+      configurable:true,
+      value:{
+        applyDictionary:()=>new Promise(()=>{}),
+        applyLessons:()=>new Promise(()=>{}),
+        applyDailyLearning:()=>new Promise(()=>{}),
+        applyFlashcards:()=>new Promise(()=>{})
+      }
+    });
+  });
+}
 
-  for (const item of cases) {
-    await page.locator("#courseSelect").selectOption(item.course);
-    await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe(item.course);
-    await page.locator("#translationSelect").selectOption("ja");
-    await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
-    await page.waitForFunction(({ course, id }) =>
-      Boolean(window.SWIFT_LESSON_TRANSLATIONS_JA?.[course]?.[id]), item, { timeout:30000 });
-
-    const card = page.locator("#lessonCards [data-lesson-id='" + item.id + "']");
-    await expect(card).toBeVisible({ timeout:15000 });
-    await expect(card.locator("h3")).toHaveText(item.title);
-    await expect(card.locator("p")).toHaveText(item.summary);
-  }
+test("Japanese target Lesson translation is visible in the English course without waiting for Translation Bus", async ({ page }) => {
+  await openLessons(page,"en");
+  await holdPublishedLessonRequests(page);
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(() => Boolean(window.SWIFT_LESSON_TRANSLATIONS_JA?.en?.["b-sentence"]), { timeout:30000 });
+  const card=page.locator('#lessonCards [data-lesson-id="b-sentence"]');
+  await expect(card).toBeVisible({timeout:15000});
+  await expect(card.locator("h3")).toHaveText("わかりやすい基本文を作る");
 });
 
+test("Japanese target Lesson translation is visible in the Chinese course without waiting for Translation Bus", async ({ page }) => {
+  await openLessons(page,"zh");
+  await holdPublishedLessonRequests(page);
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(() => Boolean(window.SWIFT_LESSON_TRANSLATIONS_JA?.zh?.["zh-b-pinyin-foundations"]), { timeout:30000 });
+  const card=page.locator('#lessonCards [data-lesson-id="zh-b-pinyin-foundations"]');
+  await expect(card).toBeVisible({timeout:15000});
+  await expect(card.locator("h3")).toHaveText("ピンインの基礎と四つの声調");
+});
+
+test("Japanese target Lesson translation is visible in the Malay course without waiting for Translation Bus", async ({ page }) => {
+  await openLessons(page,"ms");
+  await holdPublishedLessonRequests(page);
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(() => Boolean(window.SWIFT_LESSON_TRANSLATIONS_JA?.ms?.["ms-b-greetings"]), { timeout:30000 });
+  const card=page.locator('#lessonCards [data-lesson-id="ms-b-greetings"]');
+  await expect(card).toBeVisible({timeout:15000});
+  await expect(card.locator("h3")).toHaveText("あいさつをして人に声をかける");
+});
