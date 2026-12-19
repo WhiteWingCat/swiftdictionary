@@ -16,7 +16,29 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn('"review_batches":4',source)
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-30-headword-lexicon"))
+        self.assertTrue(worker.QA_VERSION.endswith("-31-deterministic-headword-guard"))
+
+    def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
+        records=[
+            {"content_type":"dictionary_entry","source_language":"en","target_language":"ms",
+             "source":{"headword":"door"},"target":{"headword":"tingkap"}},
+            {"content_type":"dictionary_entry","source_language":"en","target_language":"ms",
+             "source":{"headword":"water"},"target":{"headword":"udara"}},
+            {"content_type":"dictionary_entry","source_language":"en","target_language":"ja",
+             "source":{"headword":"door"},"target":{"headword":"扉"}},
+        ]
+        approved=[{"approved":True,"issues":[]} for _ in records]
+        checked=worker.enforce_known_headword_consistency(records,approved)
+        self.assertFalse(checked[0]["approved"])
+        self.assertFalse(checked[1]["approved"])
+        self.assertTrue(checked[2]["approved"])
+
+    def test_headword_guard_leaves_unknown_vocabulary_to_semantic_reviewer(self):
+        record={"content_type":"dictionary_entry","source_language":"en","target_language":"ms",
+                "source":{"headword":"photosynthesis"},"target":{"headword":"fotosintesis"}}
+        verdict=worker.enforce_known_headword_consistency([record],[{"approved":True,"issues":[]}])[0]
+        self.assertTrue(verdict["approved"])
+
     def test_all_pinned_model_snapshots_use_transient_download_retry(self):
         source=Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
         self.assertEqual(source.count("path=download_pinned_snapshot("),3)
