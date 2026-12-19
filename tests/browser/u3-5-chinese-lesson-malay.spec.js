@@ -92,16 +92,7 @@ test("Japanese target Lesson translation is visible in the Malay course without 
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await page.waitForFunction(() => Boolean(window.SWIFT_LESSON_TRANSLATIONS_JA?.ms?.["ms-b-greetings"]), { timeout:30000 });
-  console.log("[Japanese Malay refresh state]",JSON.stringify(await page.evaluate(()=>({
-    course:window.SWIFT_ACTIVE_COURSE,translation:window.SWIFT_ACTIVE_TRANSLATION,
-    runtime:typeof window.SwiftDictionaryLessons,
-    refresh:typeof window.SwiftDictionaryLessons?.refreshTranslation,
-    pageHidden:document.getElementById("lessonsPage")?.hidden,
-    detailHidden:document.getElementById("lessonDetailPage")?.hidden
-  }))));
-  await page.evaluate(()=>window.SwiftDictionaryLessons?.refreshTranslation?.());
-  console.log("[Japanese Malay after explicit refresh]",await page.locator('#lessonCards [data-lesson-id="ms-b-greetings"] h3').textContent());
   const card=page.locator('#lessonCards [data-lesson-id="ms-b-greetings"]');
   await expect(card).toBeVisible({timeout:15000});
-  await expect(card.locator("h3")).toHaveText("あいさつをして人に声をかける");
+  await expect(card.locator("h3")).toHaveText("あいさつをして人に声をかける",{timeout:15000});
 });
