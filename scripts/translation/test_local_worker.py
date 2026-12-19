@@ -29,7 +29,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             raise AssertionError("Previously approved translations should bypass model loading")
         totals=worker.run_queue(2,bridge,model_factory=forbidden_model_factory)
         self.assertEqual(totals,{"claimed":2,"published":2,"reused":2,"superseded":0,"failed":0})
-        self.assertEqual(bridge.actions,["claim","reuse","reuse","claim"])
+        self.assertEqual(bridge.actions,["claim","reuse","reuse"])
 
     def test_malay_generation_prompt_uses_malaysian_standard_style_guidance(self):
         class FakeModel:
