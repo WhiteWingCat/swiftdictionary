@@ -248,6 +248,28 @@ def structural_errors(source, translated, source_lang, target_lang, content_type
     if not dst.strip(): errors.append("No translated natural-language text")
     if target_lang in {"ja","zh"} and LATIN.search(src) and not CJK.search(dst): errors.append("Expected CJK output is missing")
     if target_lang in {"en","ms"} and re.search(r"[\u3400-\u9fff]",src) and not LATIN.search(dst): errors.append("Expected Latin output is missing")
+    # Validate each translatable field independently. Aggregate script checks can
+    # be fooled when one translated headword masks an untranslated definition.
+    for path in paths_for(source,content_type):
+        source_value=get_path(source,path)
+        target_value=get_path(translated,path)
+        if not isinstance(source_value,str) or not isinstance(target_value,str):
+            continue
+        source_text=source_value.strip()
+        target_text=target_value.strip()
+        if len(source_text)<8 or len(target_text)<4:
+            continue
+        field=".".join(map(str,path)) or "payload"
+        if target_lang=="zh" and LATIN.search(source_text):
+            if not CJK.search(target_text) or KANA.search(target_text):
+                errors.append(field+" does not use the expected Simplified Chinese script")
+        elif target_lang=="ja" and LATIN.search(source_text):
+            # Japanese prose needs kana; kanji-only output can be Chinese-only.
+            if not KANA.search(target_text):
+                errors.append(field+" lacks Japanese kana and may be Chinese-only output")
+        elif target_lang in {"en","ms"} and CJK.search(source_text):
+            if not LATIN.search(target_text) or CJK.search(target_text):
+                errors.append(field+" does not use the expected Latin-script target")
     return errors
 
 class Translator:
