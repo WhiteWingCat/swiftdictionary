@@ -16,10 +16,50 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-30-headword-lexicon"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-31-deterministic-headword-guard"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
+
+# Small deterministic safety net for high-confidence headword confusions. The model
+# reviewer remains responsible for open-vocabulary terms; this only rejects a
+# known headword when it maps to a different established concept in another language.
+HEADWORD_CONCEPTS = {
+    "en": {"door":"door", "window":"window", "water":"water", "air":"air"},
+    "zh": {"门":"door", "窗户":"window", "水":"water", "空气":"air"},
+    "ms": {"pintu":"door", "tingkap":"window", "air":"water", "udara":"air"},
+    "ja": {"ドア":"door", "扉":"door", "窓":"window", "水":"water", "空気":"air"},
+}
+
+def known_headword_contradiction(record):
+    if not isinstance(record,dict) or record.get("content_type") != "dictionary_entry":
+        return None
+    source=record.get("source"); target=record.get("target")
+    if not isinstance(source,dict) or not isinstance(target,dict):
+        return None
+    source_language=record.get("source_language"); target_language=record.get("target_language")
+    source_aliases=HEADWORD_CONCEPTS.get(source_language,{})
+    target_aliases=HEADWORD_CONCEPTS.get(target_language,{})
+    source_headword=unicodedata.normalize("NFC",str(source.get("headword", "")).strip()).casefold()
+    target_headword=unicodedata.normalize("NFC",str(target.get("headword", "")).strip()).casefold()
+    source_concept=source_aliases.get(source_headword)
+    target_concept=target_aliases.get(target_headword)
+    if source_concept and target_concept and source_concept != target_concept:
+        return "Incorrect headword: '"+str(target.get("headword"))+"' does not match source concept '"+source_concept+"'"
+    return None
+
+def enforce_known_headword_consistency(records, verdicts):
+    """Override model approval only for a high-confidence known concept conflict."""
+    if len(records) != len(verdicts):
+        raise ValueError("Headword consistency check received mismatched record/verdict counts")
+    checked=[]
+    for record, verdict in zip(records, verdicts):
+        issue=known_headword_contradiction(record)
+        result=dict(verdict)
+        if issue:
+            result={"approved":False,"issues":[issue]}
+        checked.append(result)
+    return checked
 MODEL_LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malay (Malaysian Standard Malay)","ja":"Japanese"}
 TRANSLATION_STYLE_GUIDANCE = {
     "ja": (
@@ -654,7 +694,7 @@ class LocalSemanticReviewer:
                 raise ValueError("Semantic batch reviewer omitted a verdict")
             return ordered
         try:
-            return parse(raw)
+            return enforce_known_headword_consistency(records,parse(raw))
         except ValueError as first_error:
             retry_messages=messages+[
                 {"role":"assistant","content":raw if isinstance(raw,str) else ""},
@@ -663,7 +703,7 @@ class LocalSemanticReviewer:
             retry_raw=generate(retry_messages)
             if debug and isinstance(retry_raw,str) and retry_raw.strip():
                 print(json.dumps({"semantic_batch_reviewer_retry_raw":retry_raw[:1200]},ensure_ascii=False),file=sys.stderr)
-            return parse(retry_raw)
+            return enforce_known_headword_consistency(records,parse(retry_raw))
 
     def review(self,source,target,source_language,target_language,content_type,debug=False,headword_backtranslation=None):
         guidance={
