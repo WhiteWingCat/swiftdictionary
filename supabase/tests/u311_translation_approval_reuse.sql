@@ -11,6 +11,8 @@ declare
  v_second_job bigint;
  v_tampered_job bigint;
  v_qa_mismatch_job bigint;
+ v_quiz_job1 bigint;
+ v_quiz_job2 bigint;
  v_payload jsonb := '{"headword":"door","definition":"A movable entrance panel."}'::jsonb;
  v_translation jsonb := '{"headword":"ドア","definition":"出入りするために開閉する部分。"}'::jsonb;
 begin
@@ -39,6 +41,44 @@ begin
    and source_revision='2' and translated_payload=v_translation
    and automated_qa_version='ci-reuse-qa' and provider_profile='ci-local-model') then
   raise exception 'Reuse did not materialize the approved translation for the new source revision';
+ end if;
+
+ -- Reuse must also preserve the existing Japanese Quiz overlay publication path.
+ insert into private.quiz_question_bank(
+  question_id,revision,status,prompt_learning,explanation_learning,options,
+  question_type,difficulty,topic_id,source_lesson_id,learning_language_code
+ ) values('ci-approval-reuse-quiz',1,'approved','Choose the greeting','A greeting is used when meeting someone.',
+  '[]'::jsonb,'multiple_choice','easy','greetings','lesson-en','en');
+ select id into v_quiz_job1 from private.translation_jobs
+ where content_type='quiz_question' and source_id='ci-approval-reuse-quiz' and source_revision='1' and status='queued';
+ if v_quiz_job1 is null then raise exception 'Quiz source trigger did not enqueue revision one'; end if;
+ select id into v_quiz_job1 from private.claim_translation_jobs('ci-reuse-worker',1,20);
+ if v_quiz_job1 is null then raise exception 'Quiz revision one was not claimable'; end if;
+ if not private.publish_translation_job(v_quiz_job1,'ci-reuse-worker',
+  '{"prompt":"问候时应选择哪一句？","explanation":"问候语用于与人见面时。"}'::jsonb,
+  'ci-reuse-qa','ci-local-model') then raise exception 'Quiz revision one did not publish'; end if;
+ if not exists(select 1 from private.quiz_question_translation_overlays
+  where question_id='ci-approval-reuse-quiz' and question_revision=1 and target_language_code='ja') then
+  raise exception 'Fresh Quiz publication did not mirror its Japanese overlay';
+ end if;
+ update private.quiz_question_bank set options='[
+  {"id":"A","text":"こんにちは"},{"id":"B","text":"さようなら"},
+  {"id":"C","text":"ありがとう"},{"id":"D","text":"すみません"}
+ ]'::jsonb where question_id='ci-approval-reuse-quiz';
+ if not exists(select 1 from private.quiz_question_bank where question_id='ci-approval-reuse-quiz' and revision=2) then
+  raise exception 'Quiz option-only edit did not create source revision two';
+ end if;
+ select id into v_quiz_job2 from private.translation_jobs
+ where content_type='quiz_question' and source_id='ci-approval-reuse-quiz' and source_revision='2' and status='queued';
+ if v_quiz_job2 is null then raise exception 'Quiz option-only edit did not enqueue revision two'; end if;
+ select id into v_quiz_job2 from private.claim_translation_jobs('ci-reuse-worker',1,20);
+ if v_quiz_job2 is null then raise exception 'Quiz revision two was not claimable'; end if;
+ if not private.reuse_translation_job(v_quiz_job2,'ci-reuse-worker','ci-reuse-qa','ci-local-model') then
+  raise exception 'Quiz option-only edit should reuse unchanged prompt/explanation translation';
+ end if;
+ if not exists(select 1 from private.quiz_question_translation_overlays
+  where question_id='ci-approval-reuse-quiz' and question_revision=2 and target_language_code='ja') then
+  raise exception 'Reused Quiz translation did not mirror the Japanese overlay for revision two';
  end if;
 
  -- A tampered catalogue payload must fail its stored digest check.
