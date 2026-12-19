@@ -368,6 +368,12 @@ class TranslationWorkerContracts(unittest.TestCase):
         errors=worker.structural_errors(source,translated,"en","ja","quiz_question")
         self.assertTrue(any("lacks Japanese kana" in error for error in errors))
 
+    def test_structural_qa_rejects_chinese_prose_as_japanese_even_for_chinese_source(self):
+        source={"definition":"位于中央并且可以从两侧进入的建筑部分。"}
+        translated={"definition":"位于中央并且可以从两侧进入的建筑部分。"}
+        errors=worker.structural_errors(source,translated,"zh","ja","lesson")
+        self.assertTrue(any("lacks Japanese kana" in error for error in errors))
+
     def test_structural_qa_accepts_natural_japanese_and_chinese_script(self):
         source={"definition":"A movable part of a building that opens and closes."}
         japanese={"definition":"建物に出入りするために開閉する部分です。"}
