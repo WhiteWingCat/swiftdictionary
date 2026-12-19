@@ -1573,6 +1573,7 @@ def main():
                 }],debug=True)
                 if verdicts[0].get("approved") is not False:
                     raise RuntimeError("Fluency batch reviewer did not reject the known unnatural "+language+" fixture")
+                rejected=True
             except ValueError as error:
                 if not str(error).startswith("Semantic reviewer rejected translation:"):
                     raise
