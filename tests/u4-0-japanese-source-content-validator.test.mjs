@@ -89,6 +89,14 @@ test("source provenance is mandatory and model-assisted material must be traceab
   assert.ok(result.errors.some(error=>error.includes("modelVersion is required")));
 });
 
+test("kanji readings must match the furigana in their stated context word",()=>{
+  const candidate=clone();
+  candidate.characters.find(item=>item.id==="ja.kanji.yama").readings[0].kana="さん";
+  candidate.characters.find(item=>item.id==="ja.kanji.yama").readings[0].romaji="san";
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("contextual kana must match an aligned furigana segment")));
+});
+
 test("character grid reading is an explicitly selected contextual reading",()=>{
   const candidate=clone();
   candidate.characters.find(item=>item.id==="ja.kanji.gaku").gridReadingId="ja.reading.not-owned";
