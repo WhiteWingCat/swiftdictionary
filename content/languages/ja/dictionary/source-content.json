@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-0.2.0",
+  "contentVersion": "u4.0-ja-source-0.3.0",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -49,7 +49,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.gaku",
@@ -110,7 +111,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.kou",
@@ -149,7 +151,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.sei",
@@ -208,7 +211,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.saki",
@@ -244,7 +248,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.dai",
@@ -281,7 +286,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.nen",
@@ -317,7 +323,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.shuu",
@@ -353,7 +360,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.nyuu",
@@ -389,7 +397,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.sotsu",
@@ -425,7 +434,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.gyou",
@@ -461,7 +471,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.taka",
@@ -497,7 +508,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.shou",
@@ -533,7 +545,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.chuu",
@@ -569,7 +582,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.to",
@@ -605,7 +619,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.katsu",
@@ -641,7 +656,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.jin",
@@ -677,7 +693,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.ka",
@@ -713,7 +730,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.michi",
@@ -749,7 +767,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.kawa",
@@ -785,7 +804,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.mizu",
@@ -821,7 +841,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.nichi",
@@ -858,7 +879,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.hon",
@@ -895,7 +917,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.kanji.go",
@@ -931,7 +954,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     }
   ],
   "words": [
@@ -980,7 +1004,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.gakkou",
@@ -1034,7 +1059,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.gakusei",
@@ -1086,7 +1112,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.manabu",
@@ -1154,7 +1181,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.ikiru",
@@ -1222,7 +1250,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.umareru",
@@ -1274,7 +1303,8 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "conjugationClass": "ichidan"
+      "conjugationClass": "ichidan",
+      "revision": 1
     },
     {
       "id": "ja.word.sensei",
@@ -1326,7 +1356,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.daigaku",
@@ -1378,7 +1409,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.daigakusei",
@@ -1435,7 +1467,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.gakunen",
@@ -1487,7 +1520,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.gakushuu",
@@ -1539,7 +1573,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.nyuugaku",
@@ -1591,7 +1626,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.sotsugyou",
@@ -1643,7 +1679,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.koukou",
@@ -1695,7 +1732,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.shougakkou",
@@ -1752,7 +1790,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.chuugakkou",
@@ -1809,7 +1848,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.seito",
@@ -1861,7 +1901,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.seikatsu",
@@ -1913,7 +1954,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.jinsei",
@@ -1965,7 +2007,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.kazan",
@@ -2017,7 +2060,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.yamamichi",
@@ -2069,7 +2113,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.kawa",
@@ -2116,7 +2161,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.mizu",
@@ -2163,7 +2209,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.nihon",
@@ -2215,7 +2262,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     },
     {
       "id": "ja.word.nihongo",
@@ -2272,7 +2320,8 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
-      }
+      },
+      "revision": 1
     }
   ]
 }
