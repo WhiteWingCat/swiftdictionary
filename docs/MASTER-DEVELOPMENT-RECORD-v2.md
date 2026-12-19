@@ -1268,3 +1268,5 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Profile-30 contract run exposed a Python quoting syntax error in the deterministic smoke-group test assertion; the assertion was fixed and the new exact-head model/infrastructure runs [50447351276](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447351276) and [50447351273](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447351273) are queued. No pass is claimed.
 
 - Live Staging worker run [50447176082](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447176082) verified the stale-profile guard: before Python/model setup or queue claim, it rejected the deployed bridge v6 (profile25/no `qa_version`) because the worker expects profile30. This is an intended fail-closed result; no queue work was processed. Staging bridge redeployment awaits profile-30 model and infrastructure CI.
+
+- Latest profile-30 exact-head contract tests passed in [50447351276](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50447351276); the retry-enabled model smoke is in progress, with benchmark pending.
