@@ -24,7 +24,7 @@ const data = await response.json().catch(() => ({}));
 if (!response.ok || data.ok !== true ||
   typeof data.worker_enabled !== "boolean" ||
   typeof data.source_enqueue_enabled !== "boolean" ||
-  !Number.isInteger(data.daily_budget) || data.daily_budget < 0 || data.daily_budget > 50) {
+  !Number.isInteger(data.daily_budget) || data.daily_budget < 0 || data.daily_budget > 1000) {
   throw new Error("Environment translation bridge returned invalid operational controls: " + response.status);
 }
 const workerSource = fs.readFileSync(new URL("./local-worker.py", import.meta.url), "utf8");
