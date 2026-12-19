@@ -130,6 +130,31 @@ def main():
         statuses[item["index"]]={"status":"failed","stage":"semantic_review","source_id":item["source"]["headword"],
          "score":item["score"],"reason":str(error)[:240],"batch_error":str(batch_error)[:160],**item["field_debug"]}
     semantic_ms+=(time.perf_counter()-semantic_start)*1000
+    fluency_start=time.perf_counter()
+    try:
+     fluency_verdicts=reviewer.review_fluency_batch(review_records)
+     review_inference_calls+=1
+     if len(fluency_verdicts)!=len(candidates):
+      raise ValueError("Fluency reviewer returned an incomplete verdict set")
+     for item,verdict in zip(candidates,fluency_verdicts):
+      status=statuses[item["index"]]
+      if status["status"]=="qa_passed" and verdict.get("approved") is not True:
+       statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
+        "source_id":item["source"]["headword"],"score":item["score"],
+        "reason":json.dumps(verdict.get("issues",[]),ensure_ascii=False)[:240],**item["field_debug"]}
+    except Exception as batch_fluency_error:
+     # A malformed batch verdict never approves records; use the strict single-record gate.
+     for item in candidates:
+      if statuses[item["index"]]["status"]!="qa_passed":
+       continue
+      try:
+       reviewer.review_fluency(item["source"],item["payload"],target,"dictionary_entry")
+       review_inference_calls+=1
+      except Exception as error:
+       statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
+        "source_id":item["source"]["headword"],"score":item["score"],
+        "reason":str(error)[:240],"batch_error":str(batch_fluency_error)[:160],**item["field_debug"]}
+    fluency_ms=(time.perf_counter()-fluency_start)*1000
     for status in statuses:
      if status is None:
       raise RuntimeError("Benchmark did not produce a QA status for every record")
@@ -147,7 +172,8 @@ def main():
       "translation_generation_ms":round(translation_ms,3),
       "model_generation_calls":model_generation_calls,**generation_metrics,
       "structural_qa_ms":round(structural_ms,3),"similarity_screen_ms":round(similarity_ms,3),
-      "semantic_fluency_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
+      "semantic_review_ms":round(semantic_ms,3),"fluency_review_ms":round(fluency_ms,3),
+      "semantic_fluency_review_ms":round(semantic_ms+fluency_ms,3),"publication_ms_simulated":round(publication_ms,3),
       "total_local_processing_ms":round((completed-claimed)*1000,3),
       "qa_passed":len(published),"failed":len(statuses)-len(published),
       "similarity_scores":[round(x,4) for x in similarities],"statuses":statuses,
@@ -155,7 +181,7 @@ def main():
     })
    metric_keys=["queue_wait_ms_simulated","translation_generation_ms","model_generation_calls","single_generation_calls",
     "structured_generation_calls","translation_batch_attempts","translation_batch_fallbacks",
-    "headword_batch_attempts","headword_batch_fallbacks","structural_qa_ms","similarity_screen_ms","semantic_fluency_review_ms","publication_ms_simulated","total_local_processing_ms"]
+    "headword_batch_attempts","headword_batch_fallbacks","structural_qa_ms","similarity_screen_ms","semantic_review_ms","fluency_review_ms","semantic_fluency_review_ms","publication_ms_simulated","total_local_processing_ms"]
    summary={k:round(statistics.median(row[k] for row in trial_rows),3) for k in metric_keys}
    summary.update({"target_language":target,"batch_size":size,"repeats":args.repeats,"trials":trial_rows})
    summary["records_per_second"]=round(size/(summary["total_local_processing_ms"]/1000),4) if summary["total_local_processing_ms"]>0 else 0.0
