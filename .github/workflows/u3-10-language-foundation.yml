@@ -111,6 +111,7 @@ jobs:
           node --check flashcards.js
           node --check daily-learning.js
           node --check js/core/ui-localization.js
+          node --check js/core/ui-localization-loader.js
           node --check scripts/japanese/validate-japanese-content.mjs
           node --check scripts/japanese/validate-japanese-source-content.mjs
           node --check scripts/japanese/validate-overlay-migrations.mjs
