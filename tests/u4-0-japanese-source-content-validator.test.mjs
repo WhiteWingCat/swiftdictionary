@@ -134,6 +134,7 @@ test("batch 04 adds 1,144 tagged entries and source filter metadata",()=>{
   assert.ok(batch.some(item=>item.partOfSpeech.includes("i-adjective")));
   assert.ok(batch.some(item=>item.partOfSpeech.includes("na-adjective")));
   assert.ok(batch.some(item=>item.partOfSpeech.includes("adverb")));
+  assert.ok(batch.some(item=>item.partOfSpeech.includes("conjunction")));
   assert.ok(batch.some(item=>item.partOfSpeech.includes("interjection")));
   assert.ok(batch.every(item=>item.categories.every(category=>typeof category==="string")));
 });
