@@ -255,6 +255,8 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
       }
     }
 
+    const containsKanji=Array.from(word.writtenForm||"").some(glyph=>HAN_CHARACTER.test(glyph));
+    if (containsKanji&&word.furigana===undefined) errors.push(field+".furigana is required for kanji-bearing headwords.");
     if (word.furigana!==undefined) {
       if (!Array.isArray(word.furigana)||!word.furigana.length) errors.push(field+".furigana must be a non-empty aligned segment array when supplied.");
       else {
