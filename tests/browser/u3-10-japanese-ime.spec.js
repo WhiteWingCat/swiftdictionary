@@ -160,8 +160,8 @@ test("Japanese target translation is visible in an English Dictionary word detai
 
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
   await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("en")?.dictionary?.entries?.find(item => item.word === "ability");
-    return entry?.headwordJa === "能力" && entry?.definitionJa?.includes("技能や力");
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("en")?.dictionary?.entries?.find(item => item.headword === "ability");
+    return entry?.headwordTranslations?.ja === "能力" && entry?.senses?.[0]?.translations?.ja?.includes("技能や力");
   }, { timeout:30000 });
 
   await page.locator("#search").fill("ability");
@@ -182,8 +182,8 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("zh")?.dictionary?.entries?.find(item => item.word === "上");
-    return entry?.headwordJa === "上（うえ・じょう）";
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("zh")?.dictionary?.entries?.find(item => item.headword === "上");
+    return entry?.headwordTranslations?.ja === "上（うえ・じょう）";
   }, { timeout:30000 });
 
   await page.locator("#search").fill("上");
@@ -205,8 +205,8 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
   await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.find(item => item.word === "baik");
-    return entry?.headwordJa === "良い・親切な";
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.find(item => item.headword === "baik");
+    return entry?.headwordTranslations?.ja === "良い・親切な";
   }, { timeout:30000 });
 
   await page.locator("#search").fill("baik");
