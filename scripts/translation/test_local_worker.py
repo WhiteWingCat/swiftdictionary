@@ -6,6 +6,31 @@ worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 
 class TranslationWorkerContracts(unittest.TestCase):
+    def test_exact_approval_reuse_skips_model_initialization_and_inference(self):
+        class FakeBridge:
+            def __init__(self):
+                self.claims=0
+                self.actions=[]
+            def call(self,payload):
+                self.actions.append(payload["action"])
+                if payload["action"]=="claim":
+                    self.claims+=1
+                    if self.claims==1:
+                        return {"jobs":[
+                            {"id":11,"source_id":"entry-1","target_language":"ja"},
+                            {"id":12,"source_id":"entry-2","target_language":"ja"},
+                        ]}
+                    return {"jobs":[]}
+                if payload["action"]=="reuse":
+                    return {"reused":True}
+                raise AssertionError("Model work should not be reached for reusable approvals")
+        bridge=FakeBridge()
+        def forbidden_model_factory():
+            raise AssertionError("Previously approved translations should bypass model loading")
+        totals=worker.run_queue(2,bridge,model_factory=forbidden_model_factory)
+        self.assertEqual(totals,{"claimed":2,"published":2,"reused":2,"superseded":0,"failed":0})
+        self.assertEqual(bridge.actions,["claim","reuse","reuse","claim"])
+
     def test_malay_generation_prompt_uses_malaysian_standard_style_guidance(self):
         class FakeModel:
             def __init__(self): self.calls=[]
