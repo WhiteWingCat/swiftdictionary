@@ -1,5 +1,26 @@
 const { test, expect } = require("@playwright/test");
 
+async function logDictionaryState(page,label){
+  const state=await page.evaluate(()=>{
+    const section=document.querySelector("#dictionaryPage"),grid=document.querySelector("#wordGrid");
+    return {
+      activePage:window.SWIFT_ACTIVE_PAGE||window.activePage||null,
+      course:window.SWIFT_ACTIVE_COURSE||null,
+      translation:window.SWIFT_ACTIVE_TRANSLATION||null,
+      sectionHidden:section?.hidden,
+      sectionClass:section?.className,
+      sectionDisplay:section?getComputedStyle(section).display:null,
+      gridHidden:grid?.hidden,
+      gridClass:grid?.className,
+      gridDisplay:grid?getComputedStyle(grid).display:null,
+      count:document.querySelector("#count")?.textContent||null,
+      search:document.querySelector("#search")?.value||null,
+      cards:[...(grid?.querySelectorAll(".word-card")||[])].slice(0,8).map(card=>({text:card.innerText,hidden:card.hidden,display:getComputedStyle(card).display,aria:card.getAttribute("aria-label")}))
+    };
+  });
+  console.log(label,JSON.stringify(state));
+}
+
 async function chooseLanguageValue(page,id,value){
   const trigger=page.locator(`[data-control-for="${id}"] .sd-language-trigger`);
   await expect(trigger).toBeVisible();
@@ -168,6 +189,7 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
 
   await page.locator("#search").fill("ability");
+  await logDictionaryState(page,"EN dictionary after search");
   await expect(page.locator("#count")).toContainText("word");
   const card = page.locator("#wordGrid .word-card").first();
   await expect(card).toBeVisible();
@@ -189,6 +211,7 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.zh?.["上"], { timeout:30000 });
 
   await page.locator("#search").fill("上");
+  await logDictionaryState(page,"ZH dictionary after search");
   const card = page.locator("#wordGrid .word-card").first();
   await expect(card).toBeVisible();
   await card.click();
@@ -209,6 +232,7 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
 
   await page.locator("#search").fill("baik");
+  await logDictionaryState(page,"MS dictionary after search");
   const card = page.locator("#wordGrid .word-card").first();
   await expect(card).toBeVisible();
   await card.click();
