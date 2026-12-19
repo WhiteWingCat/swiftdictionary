@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.resolve(__dirname, "..", relative), "utf8");
 const cacheVersion = "3.10.0-ja55";
-const contentLoaderCacheVersion = "3.10.0-ja56";
+const contentLoaderCacheVersion = "3.10.0-ja58";
 const dictionaryOverlayCacheVersion = "3.10.0-ja57";
 const contentPackagesCacheVersion = "3.0.1";
 
