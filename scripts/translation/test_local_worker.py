@@ -75,6 +75,8 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("The English headword 'water' translates as Malay 'air'",prompt)
         self.assertIn("bahagian pada bilik atau bangunan",prompt)
         self.assertIn("membolehkan orang masuk atau keluar",prompt)
+        self.assertIn("Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku",prompt)
+        self.assertIn("Bahagian boleh bergerak pada bilik atau bangunan",prompt)
 
     def test_dictionary_payload_batch_uses_contextual_headword_batch_api(self):
         class FakeTranslator:
