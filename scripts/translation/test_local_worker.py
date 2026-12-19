@@ -495,6 +495,13 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertNotIn('"headword"',fields)
         self.assertNotIn("kata nama",fields)
 
+    def test_fluency_batch_rejects_unknown_target_language(self):
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        record={"source":{"definition":"Source text."},"target":{"definition":"Target text."},
+                "target_language":"xx","content_type":"lesson"}
+        with self.assertRaisesRegex(ValueError,"Unsupported target language"):
+            reviewer.review_fluency_batch([record])
+
     def test_fluency_batch_skips_model_for_english_target(self):
         class FakeModel:
             def create_chat_completion(self,**kwargs):
