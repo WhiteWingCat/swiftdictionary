@@ -3,7 +3,7 @@
 ## Repository and release branch
 
 - Application branch: `u3.11-multilingual-translation-bus`.
-- Latest application head at this checkpoint: `aeb1cfeac51a45bbdf1b81e561ebe2d41a1b3cd2`.
+- Latest application head at this checkpoint: `2a27fc615808343387cc62c3899f142ae6cdb90c`.
 - Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
 - U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
 
@@ -92,3 +92,5 @@ No paid inference API, paid runner, or paid activation was introduced.
 - Added explicit multilingual door/window headword mappings to both batch and per-record semantic prompts and bumped the worker/bridge profile to `u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-30-headword-lexicon`. The smoke now evaluates one target language per batch (four batches, matching queue grouping) in stable en/zh/ms/ja order. Tests cover the glossary and deterministic batch grouping.
 - Latest application head `aeb1cfeac51a45bbdf1b81e561ebe2d41a1b3cd2`; new model validation [50446804792](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446804792) and infrastructure validation [50446804782](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446804782) are queued. The new profile-30 smoke and benchmark must pass before Staging bridge deployment.
 - Staging bridge remains ACTIVE v6/profile25. The worker QA-version handshake prevents any local worker from processing or publishing while this mismatch exists. No Staging bridge redeployment or source scan has occurred yet.
+
+- Read-only Staging language config confirms translation targets `ja`, `zh`, and `ms` are enabled while `en` is disabled. The manual full-scan workflow now offers only those enabled targets, supports source courses `en/zh/ms`, and rejects identical source/target pairs. Production language targets remain disabled by default.
