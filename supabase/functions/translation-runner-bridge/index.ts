@@ -261,8 +261,8 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
   if (body.action === "claim") {
     if (!isUuid(body.worker_id)) return json({ ok: false, error: "Invalid worker identity." }, 400);
     const batchSize = Number(body.batch_size);
-    if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 4) {
-      return json({ ok: false, error: "Batch size must be between 1 and 4." }, 400);
+    if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 10) {
+      return json({ ok: false, error: "Batch size must be between 1 and 10." }, 400);
     }
     const { data, error } = await supabase.rpc("u311_claim_translation_jobs", {
       p_worker_id: body.worker_id,
