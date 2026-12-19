@@ -969,7 +969,7 @@ def run_queue(limit,bridge,model_factory=None):
     if not isinstance(limit,int) or not 1<=limit<=1000:
         raise ValueError("Queue run limit must be between 1 and 1000.")
     worker_id=str(uuid.uuid4())
-    totals={"claimed":0,"published":0,"superseded":0,"failed":0}
+    totals={"claimed":0,"published":0,"reused":0,"superseded":0,"failed":0}
     models=None
     disabled=False
     while totals["claimed"]<limit:
@@ -984,6 +984,25 @@ def run_queue(limit,bridge,model_factory=None):
         if not isinstance(jobs,list) or len(jobs)>batch_size:
             raise RuntimeError("Bridge returned an invalid or oversized claim batch.")
         totals["claimed"]+=len(jobs)
+        pending_jobs=[]
+        for job in jobs:
+            try:
+                reuse=bridge.call({"action":"reuse","worker_id":worker_id,"job_id":job.get("id")})
+                if reuse.get("reused") is True:
+                    totals["published"]+=1
+                    totals["reused"]+=1
+                    print(json.dumps({"job":job.get("id"),"source_id":job.get("source_id"),
+                        "target_language":job.get("target_language"),"status":"published_reused",
+                        "qa_reused":True,"model_inference_skipped":True}))
+                    continue
+            except Exception as reuse_error:
+                # A reuse lookup failure must not block a fresh, fully validated translation.
+                print(json.dumps({"event":"approval_reuse_lookup_failed",
+                    "job":job.get("id"),"reason":str(reuse_error)[:300]}),file=sys.stderr)
+            pending_jobs.append(job)
+        jobs=pending_jobs
+        if not jobs:
+            continue
         if models is None:
             try:
                 models=model_factory() if model_factory else (Translator(),SimilarityGate(),LocalSemanticReviewer())
