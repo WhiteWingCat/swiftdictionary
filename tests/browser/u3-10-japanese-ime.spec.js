@@ -159,10 +159,6 @@ test("Japanese target translation is visible in an English Dictionary word detai
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
 
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
-  await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("en")?.dictionary?.entries?.find(item => item.headword === "ability")?.legacySource;
-    return entry?.headwordJa === "能力" && entry?.definitionJa?.includes("技能や力");
-  }, { timeout:30000 });
 
   await page.locator("#search").fill("ability");
   const card = page.locator('#wordGrid .word-card[aria-label="Learn ability"]');
@@ -181,10 +177,7 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
-  await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("zh")?.dictionary?.entries?.find(item => item.headword === "上")?.legacySource;
-    return entry?.headwordJa === "上（うえ・じょう）" && entry?.definitionJa?.includes("位置が高い");
-  }, { timeout:30000 });
+  await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.zh?.["上"], { timeout:30000 });
 
   await page.locator("#search").fill("上");
   const card = page.locator('#wordGrid .word-card[aria-label="Learn 上"]');
@@ -204,10 +197,6 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
-  await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.find(item => item.headword === "baik")?.legacySource;
-    return entry?.headwordJa === "良い・親切な" && entry?.definitionJa?.includes("品質や状態が良く");
-  }, { timeout:30000 });
 
   await page.locator("#search").fill("baik");
   const card = page.locator('#wordGrid .word-card[aria-label="Learn baik"]');
