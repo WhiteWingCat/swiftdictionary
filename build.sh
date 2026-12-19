@@ -24,7 +24,7 @@ fi
 
 # Refresh browser caches for U3.10 release notes, U3.7 content registration, U3.1 Lesson typing and on-demand feature assets.
 if [[ -f index.html ]]; then
-  sed -i -E 's#(content-loader[.]js)([?]v=[^"]*)?#\1?v=3.10.0-ja58#g' index.html
+  sed -i -E 's#(content-loader[.]js)([?]v=[^"]*)?#\1?v=3.10.0-ja59#g' index.html
   sed -i -E 's#(age-gate[.]js)([?]v=[^"]*)?#\1?v=3.1.0-age3#g' index.html
   sed -i -E 's#(release-notes[.]js)([?]v=[^"]*)?#\1?v=3.10.0-r1#g' index.html
   sed -i -E 's#(account-deletion[.]js)([?]v=[^"]*)?#\1?v=2.6.0-r5#g' index.html
