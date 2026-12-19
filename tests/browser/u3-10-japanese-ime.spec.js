@@ -187,7 +187,7 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   }, { timeout:30000 });
 
   await page.locator("#search").fill("上");
-  const card = page.locator("#wordGrid .word-card").first();
+  const card = page.locator('#wordGrid .word-card[aria-label="Learn 上"]');
   await expect(card).toBeVisible();
   await card.click();
   await expect(page.locator("#modalWordTranslation")).toHaveText("上（うえ・じょう）");
