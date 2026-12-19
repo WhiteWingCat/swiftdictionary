@@ -197,14 +197,14 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await page.locator("#translationSelect").selectOption("ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await page.waitForFunction(() => {
-    const entry = window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.find(item => item.word === "kritikan");
-    return entry?.headwordJa === "批評・批判";
+    const entry = window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dictionary?.entries?.find(item => item.word === "baik");
+    return entry?.headwordJa === "良い・親切な";
   }, { timeout:30000 });
 
-  await page.locator("#search").fill("kritikan");
-  const card = page.locator('#wordGrid .word-card[aria-label="Learn kritikan"]');
+  await page.locator("#search").fill("baik");
+  const card = page.locator('#wordGrid .word-card[aria-label="Learn baik"]');
   await expect(card).toHaveCount(1);
   await card.click();
-  await expect(page.locator("#modalWordTranslation")).toHaveText("批評・批判");
-  await expect(page.locator("#modalDefinition")).toContainText("ある事柄の長所や短所");
+  await expect(page.locator("#modalWordTranslation")).toHaveText("良い・親切な");
+  await expect(page.locator("#modalDefinition")).toContainText("品質や状態が良く");
 });
