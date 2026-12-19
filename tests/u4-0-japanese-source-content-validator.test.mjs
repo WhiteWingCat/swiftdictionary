@@ -1,0 +1,97 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { validateJapaneseSourceContent } from "../scripts/japanese/validate-japanese-source-content.mjs";
+
+const source=JSON.parse(fs.readFileSync("content/languages/ja/dictionary/source-content.json","utf8"));
+const clone=()=>structuredClone(source);
+
+test("U4.0 Japanese source pilot validates without target-language translations",()=>{
+  const result=validateJapaneseSourceContent(source);
+  assert.deepEqual(result,{valid:true,charactersChecked:4,wordsChecked:5,lexicalHeadwordsChecked:5,minimumHeadwords:0,errors:[]});
+  assert.equal(source.releaseStatus,"pilot-not-for-runtime");
+  assert.equal(source.characters.find(item=>item.character==="学").readings.length,2);
+});
+
+test("Japanese source records keep Translation Bus outputs separate",()=>{
+  const candidate=clone();
+  candidate.words[0].senses[0].translations={en:"mountain",zh:"山",ms:"gunung"};
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("translations must be stored separately")));
+});
+
+test("the 1,000 lexical-headword release target is enforced only when requested",()=>{
+  assert.equal(validateJapaneseSourceContent(source).valid,true);
+  const result=validateJapaneseSourceContent(source,{minimumHeadwords:1000});
+  assert.ok(result.errors.some(error=>error.includes("below the required minimum of 1000")));
+});
+
+test("kanji in a lexical headword must have character records and reciprocal relationships",()=>{
+  const candidate=clone();
+  candidate.words.find(item=>item.id==="ja.word.gakkou").characterComponents=["ja.kanji.gaku"];
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("writtenForm contains kanji 校 without a character record")===false));
+  assert.ok(result.errors.some(error=>error.includes("characterComponents is missing ja.kanji.kou")));
+});
+
+test("character readings must resolve to a real word context containing that character",()=>{
+  const candidate=clone();
+  candidate.characters.find(item=>item.id==="ja.kanji.gaku").readings[0].contextWordId="ja.word.missing";
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("contextWordId references unknown word ja.word.missing")));
+});
+
+test("furigana segments must align to the exact written form and kana reading",()=>{
+  const candidate=clone();
+  candidate.words.find(item=>item.id==="ja.word.gakkou").furigana[0].reading="がく";
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("furigana readings must concatenate")));
+});
+
+test("Japanese readings require kana and romaji is kept as a separate Latin-script aid",()=>{
+  const candidate=clone();
+  candidate.words[0].reading="yama";
+  candidate.words[0].romaji="やま";
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("words[0].reading must contain a kana reading")));
+  assert.ok(result.errors.some(error=>error.includes("words[0].romaji must contain a Latin-script romaji reading")));
+});
+
+test("JLPT levels are explicitly estimated with a rationale",()=>{
+  const candidate=clone();
+  candidate.words[0].jlpt.band="N6";
+  candidate.words[0].jlpt.classification="official";
+  candidate.words[0].jlpt.rationale="TODO";
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("band must be N5")));
+  assert.ok(result.errors.some(error=>error.includes("classification must be estimated")));
+  assert.ok(result.errors.some(error=>error.includes("rationale must explain")));
+});
+
+test("verbs and adjectives require a matching Japanese conjugation class",()=>{
+  const candidate=clone();
+  delete candidate.words.find(item=>item.id==="ja.word.manabu").conjugationClass;
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("conjugationClass is required")));
+});
+
+test("source provenance is mandatory and model-assisted material must be traceable",()=>{
+  const candidate=clone();
+  delete candidate.words[0].provenance.modelVersion;
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("modelVersion is required")));
+});
+
+test("character grid reading is an explicitly selected contextual reading",()=>{
+  const candidate=clone();
+  candidate.characters.find(item=>item.id==="ja.kanji.gaku").gridReadingId="ja.reading.not-owned";
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("gridReadingId must reference one of this character's readings")));
+});
+
+test("standalone character word links must point to the exact standalone lexical entry",()=>{
+  const candidate=clone();
+  candidate.characters.find(item=>item.id==="ja.kanji.yama").standaloneWordId="ja.word.gakkou";
+  const result=validateJapaneseSourceContent(candidate);
+  assert.ok(result.errors.some(error=>error.includes("standaloneWordId must reference the standalone lexical entry")));
+});
