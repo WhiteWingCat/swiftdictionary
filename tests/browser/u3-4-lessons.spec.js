@@ -581,3 +581,14 @@ test("Chinese Lessons refresh English, Chinese and Malay translations without st
   await expect(card.locator("h3")).toContainText("家庭成员与亲属称呼");
   await expect(page.locator("#lessonCards [data-lesson-id]")).toHaveCount(24);
 });
+
+test("Japanese target translation is visible in an English Lessons card",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(()=>window.SWIFT_LESSON_TRANSLATIONS_JA?.en?.["b-sentence"]?.title==="わかりやすい基本文を作る",{timeout:30000});
+  const card=page.locator('#lessonCards .lesson-card[data-lesson-id="b-sentence"]');
+  await expect(card).toBeVisible();
+  await expect(card.locator("h3")).toHaveText("わかりやすい基本文を作る");
+  await expect(card.locator("p")).toContainText("英語の基本的な文");
+});
