@@ -33,6 +33,8 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn("'u3-11-local-translation-benchmark'",workflow)
   self.assertIn("target_language: [zh, ms, ja]",workflow)
   self.assertIn("max-parallel: 2",workflow)
+  self.assertIn("needs: [contract-tests, model-smoke-test]",workflow)
+  self.assertIn("needs.model-smoke-test.result == 'success' || needs.model-smoke-test.result == 'skipped'",workflow)
   self.assertIn("if: always()",workflow)
   self.assertIn("if-no-files-found: ignore",workflow)
  def test_benchmark_reports_throughput_and_grouped_semantic_fluency_review(self):
