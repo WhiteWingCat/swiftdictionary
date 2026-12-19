@@ -856,11 +856,11 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
   <script src="js/languages/adapters.js?v=3.6.0-p2"></script>
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
-  <script src="js/core/content-packages.js?v=3.0.0"></script>
-  <script src="js/core/content-loader.js?v=3.7.0-p1"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p88"></script>
+  <script src="js/core/content-packages.js?v=3.0.1"></script>
+  <script src="js/core/content-loader.js?v=3.10.0-ja59"></script>
+  <script src="js/core/feature-loader.js?v=3.10.0-ja55"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p2"></script>
-  <script src="js/core/ui-localization-loader.js?v=3.10.0-ja1"></script>
+  <script src="js/core/ui-localization-loader.js?v=3.10.0-ja55"></script>
   <script>
     // Load the isolated mock adapter only for explicit preview test sessions.
     // Normal signed-in Dictionary visits never download this test-only script.
@@ -868,7 +868,7 @@ Lessons and Quiz use one text anchor and size. */
       document.write('<script src="mock-testing.js?v=2.8.0-r4"><\/script>');
     }
   </script>
-  <script src="js/core/dictionary-translation-overlay.js?v=3.6.0-p2"></script>
+  <script src="js/core/dictionary-translation-overlay.js?v=3.10.0-ja57"></script>
   <script src="js/core/translation-catalogue-client.js?v=3.11.0-p1"></script>
   <script src="js/core/global-language-selectors.js?v=3.4.0-p3"></script>
   <script>
@@ -1875,7 +1875,16 @@ Lessons and Quiz use one text anchor and size. */
           :"Translation updated. This lesson has been refreshed.";
       }
       if(typeof window.SwiftDictionaryFlashcards?.refreshTranslation==="function")window.SwiftDictionaryFlashcards.refreshTranslation();
-      void refreshActiveRouteContent().catch(error => console.warn("Could not refresh active language content:", error));
+      void refreshActiveRouteContent().catch(error => {
+        console.warn("Could not refresh active language content:", error);
+      }).finally(() => {
+        // The selected target-language assets may finish loading after the
+        // immediate refresh above. Always refresh static Lesson/Daily Learning
+        // overlays when the route refresh settles, including a partial failure
+        // in an unrelated feature loader.
+        window.SwiftDictionaryLessons?.refreshTranslation?.();
+        window.refreshDailyLearningTranslation?.();
+      });
     }
     document.getElementById("translationSelect").addEventListener("change", e => {
       refreshTranslationViews(e.target.value);
@@ -2195,10 +2204,24 @@ Lessons and Quiz use one text anchor and size. */
         if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         if (document.getElementById("dictionaryPage")?.hidden) return false;
         words = dictionaryEntriesFor(course);
-        try {
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDictionary?.(words, languageCode, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Dictionary translations could not be refreshed; existing overlays remain available.", translationError);
+        // Local U3.10 overlays are sufficient to render the selected support language.
+        // U3.11 published rows are optional enrichment and must never hold the Dictionary
+        // bootstrap/loading surface open while a remote RPC is slow or unavailable.
+        const applyPublishedDictionary = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDictionary;
+        if (typeof applyPublishedDictionary === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyDictionary(words, languageCode, translationCode))
+            .then(result => {
+              if (!(Number(result?.applied) > 0) ||
+                  request !== dictionaryLoadSequence ||
+                  languageCode !== course ||
+                  translationCode !== translationLanguage) return;
+              render();
+              if (activeWord && backdrop.classList.contains("open")) openWord(activeWord);
+            })
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Dictionary translations could not be refreshed; existing overlays remain available.", translationError);
+            });
         }
         if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         makeAlphabet();

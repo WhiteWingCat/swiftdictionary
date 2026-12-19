@@ -57,7 +57,7 @@ test("Japanese UI catalogue is lazy-loaded only when Japanese is selected",()=>{
   window.SWIFT_ACTIVE_TRANSLATION="ja";
   listeners["swiftdictionary:translation-changed"]();
   assert.equal(scripts.length,1);
-  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=3.10.0-ja4");
+  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=3.10.0-ja55");
   assert.equal(scripts[0].async,false);
   let applied=0;
   window.SwiftUILocalization={apply(){applied+=1;}};
@@ -75,7 +75,7 @@ test("Japanese UI loader honors a saved Japanese preference before app initializ
   const source=fs.readFileSync(path.resolve(__dirname,"../js/core/ui-localization-loader.js"),"utf8");
   vm.runInNewContext(source,{window,document,localStorage},{filename:"ui-localization-loader.js"});
   assert.equal(scripts.length,1,"saved Japanese UI preference should load the catalogue on initial page setup");
-  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=3.10.0-ja4");
+  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=3.10.0-ja55");
 });
 
 test("Japanese UI localization translates keyed shell copy and restores original copy",()=>{
@@ -167,12 +167,12 @@ test("Japanese localization is wired to standalone Terms, Sources, Feedback, Pre
     const html=fs.readFileSync(path.resolve(__dirname,"..",page),"utf8");
     assert.match(html,/<body[^>]*data-ui-surface="standalone"/i,page+" is in the UI localization surface");
     assert.match(html,/standalone-language-preference\.js\?v=3\.10\.0-ja1/,page+" loads the shared saved-preference bridge");
-    assert.match(html,/js\/core\/ui-localization-loader\.js\?v=3\.10\.0-ja1/,page+" loads the lazy Japanese localization loader");
+    assert.match(html,/js\/core\/ui-localization-loader\.js\?v=3\.10\.0-ja55/,page+" loads the lazy Japanese localization loader");
   }
   const loader=fs.readFileSync(path.resolve(__dirname,"../js/core/ui-localization-loader.js"),"utf8");
-  assert.match(loader,/ui-localization\.js\?v=3\.10\.0-ja4/,"lazy loader references the versioned Japanese catalogue");
+  assert.match(loader,/ui-localization\.js\?v=3\.10\.0-ja55/,"lazy loader references the versioned Japanese catalogue");
   const appHtml=fs.readFileSync(path.resolve(__dirname,"../index.html"),"utf8");
-  assert.match(appHtml,/ui-localization-loader\.js\?v=3\.10\.0-ja1/,"application shell uses the lazy localization loader");
+  assert.match(appHtml,/ui-localization-loader\.js\?v=3\.10\.0-ja55/,"application shell uses the lazy localization loader");
   const cases=[
     ["Terms & Conditions","利用規約"],
     ["This page is a publication placeholder, not a contract or a binding set of Terms. No acceptance of Terms is being requested or recorded. A complete version is deferred while the service operator, contact details and data-handling disclosures are confirmed. This page does not claim that legal or privacy review has been completed or that SwiftDictionary is legally approved.","このページは公開準備中であることを示す案内であり、契約または拘束力のある利用規約ではありません。利用規約への同意を求めたり、同意を記録したりすることはありません。サービス運営者、連絡先、データの取扱いに関する開示内容を確認するまで、完全版の公開を延期しています。このページは、法務・プライバシー審査が完了したことや、SwiftDictionaryが法的な承認を受けたことを示すものではありません。"],

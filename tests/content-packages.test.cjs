@@ -85,7 +85,7 @@ test("same-language lesson targets skip self-translation registration",()=>{
 
 test("Japanese legacy headwords receive collision-safe Unicode IDs and directed translation records",()=>{
  const p=packages.createPackage({
-  languageCode:"ja",translationLanguageCode:"en",contentVersion:"u3.10-preparation-fixture",
+  languageCode:"ja",contentVersion:"u3.10-preparation-fixture",
   content:{dictionary:{entries:[{
    word:"食べる",reading:"たべる",partOfSpeech:["verb"],conjugationClass:"ichidan",
    furigana:[{surface:"食",reading:"た"},{surface:"べる",reading:"べる"}],
@@ -271,4 +271,22 @@ test("Japanese-connected nested sense examples require target-specific provenanc
   "no headword translation should be registered for the example-only fixture");
  assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get(senseId,"en","ja"),null,
   "example validation must finish before the sense translation is registered");
+});
+
+test("selected Dictionary target registers only that target instead of eagerly processing every language",()=>{
+ const provenance={sourceType:"model-assisted",sourceName:"Selected-target test",modelName:"GPT",modelVersion:"test",generatedAt:"2026-12-19",license:"verified-output",licenseStatus:"verified"};
+ const p=packages.createPackage({
+  languageCode:"en",translationLanguageCode:"ja",contentVersion:"u4.0-selected-target-test",
+  content:{dictionary:{entries:[{
+   id:"u4.0.selected-target.headword",word:"learn",
+   headwordTranslations:{ja:"学ぶ",zh:"学习",ms:"belajar"},
+   translationProvenance:{ja:provenance},
+   senses:[{id:"u4.0.selected-target.sense",definition:"To gain knowledge.",translations:{ja:"知識や技能を身につける。"},translationProvenance:{ja:provenance}}]
+  }]}}
+ });
+ assert.deepEqual([...new Set(p.dictionary.translations.map(record=>record.targetLanguageCode))],["ja"]);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.headword","en","ja").content.headword,"学ぶ");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.sense","en","ja").content.definition,"知識や技能を身につける。");
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.headword","en","zh"),null);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("u4.0.selected-target.headword","en","ms"),null);
 });

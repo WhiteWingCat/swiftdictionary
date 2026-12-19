@@ -8,7 +8,9 @@ import {spawnSync} from "node:child_process";
 const cases=[
  {language:"en",id:"legacy.en.dictionary.ability.noun",word:"ability"},
  {language:"zh",id:"legacy.zh.dictionary.4e00.entry",word:"一"},
- {language:"ms",id:"ms.dict.ada",word:"ada"}
+ {language:"ms",id:"ms.dict.ada",word:"ada"},
+ {language:"ja",id:"ja.word.yama",word:"山",kind:"lexical_word"},
+ {language:"ja",id:"ja.kanji.yama",word:"山",kind:"kanji_character"}
 ];
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-export-"));
 try{
@@ -30,6 +32,16 @@ try{
   assert.ok(envelope.payload.definition,"canonical source definition is required");
   assert.ok(Array.isArray(envelope.payload.senses)&&envelope.payload.senses.length>0,"sense structure is required");
   assert.ok(envelope.payload.senses.every(s=>s.definition&&Array.isArray(s.examples)),"each sense must retain definition and example array");
+  if(item.language==="ja"){
+   assert.equal(envelope.payload.record_kind,item.kind,"Japanese source record kind must remain explicit");
+   if(item.kind==="lexical_word"){
+    assert.ok(envelope.payload.reading&&envelope.payload.romaji,"Japanese lexical readings must be exported");
+    assert.ok(Array.isArray(envelope.payload.furigana)&&envelope.payload.furigana.length,"Japanese furigana alignment must be exported");
+   }else{
+    assert.ok(Array.isArray(envelope.payload.readings)&&envelope.payload.readings.length,"kanji contextual readings must be exported");
+    assert.ok(envelope.payload.grid_reading_id,"the selected character-grid reading must be exported");
+   }
+  }
  }
  const ids=path.join(temp,"empty.ids"),out=path.join(temp,"empty.jsonl");
  fs.writeFileSync(ids,"");
@@ -37,5 +49,18 @@ try{
  assert.notEqual(empty.status,0,"unfiltered export must stay disabled");
  const unguarded=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","en","--all-ids","--out",out],{encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"0"}});
  assert.notEqual(unguarded.status,0,"all-entry export must require the internal diff guard");
- process.stdout.write("U3.11 Dictionary exporter fixtures passed for en/zh/ms; unfiltered export is blocked.\n");
+ const japaneseOut=path.join(temp,"japanese-all.jsonl");
+ const japanese=spawnSync(process.execPath,["scripts/translation/export-dictionary-sources.mjs","--language","ja","--all-ids","--out",japaneseOut],{
+  encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"1"}
+ });
+ assert.equal(japanese.status,0,"Japanese full source diff export failed: "+japanese.stderr);
+ const japaneseRows=fs.readFileSync(japaneseOut,"utf8").trim().split(/\r?\n/).map(line=>JSON.parse(line));
+ const japaneseSource=JSON.parse(fs.readFileSync("content/languages/ja/dictionary/source-content.json","utf8"));
+ assert.equal(japaneseRows.length,japaneseSource.words.length+japaneseSource.characters.length);
+ assert.equal(japaneseRows.filter(row=>row.payload.record_kind==="lexical_word").length,japaneseSource.words.length);
+ assert.equal(japaneseRows.filter(row=>row.payload.record_kind==="kanji_character").length,japaneseSource.characters.length);
+ const japaneseRevisions=new Map([...japaneseSource.words,...japaneseSource.characters].map(record=>[record.id,String(record.revision)]));
+ assert.ok(japaneseRows.every(row=>row.sourceLanguage==="ja"&&row.sourceRevision===japaneseRevisions.get(row.sourceId)));
+ assert.ok(japaneseRows.some(row=>row.sourceId==="ja.word.kau"&&row.sourceRevision==="2"),"changed Japanese source records must export their incremented revision");
+ process.stdout.write("Dictionary exporter fixtures passed for en/zh/ms/ja; unfiltered export is blocked.\n");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

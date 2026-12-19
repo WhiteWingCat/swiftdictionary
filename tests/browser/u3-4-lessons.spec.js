@@ -60,7 +60,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await prepareLessonsShell(page);
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p25"]')).toHaveCount(1);
-  await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.4.0-p14"]')).toHaveCount(1);
+  await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.10.0-ja55"]')).toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const tabs=page.locator("#dailyActivityGrid .daily-activity-tabs"),panel=page.locator("#dailyActivityPanel");
   const topic=page.locator("#dailyTab-daily_topic"),application=page.locator("#dailyTab-daily_application");
@@ -580,4 +580,15 @@ test("Chinese Lessons refresh English, Chinese and Malay translations without st
   await page.locator("#translationSelect").selectOption("zh");
   await expect(card.locator("h3")).toContainText("家庭成员与亲属称呼");
   await expect(page.locator("#lessonCards [data-lesson-id]")).toHaveCount(24);
+});
+
+test("Japanese target translation is visible in an English Lessons card",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator("#translationSelect").selectOption("ja");
+  await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
+  await page.waitForFunction(()=>window.SWIFT_LESSON_TRANSLATIONS_JA?.en?.["b-sentence"]?.title==="わかりやすい基本文を作る",{timeout:30000});
+  const card=page.locator('#lessonCards .lesson-card[data-lesson-id="b-sentence"]');
+  await expect(card).toBeVisible();
+  await expect(card.locator("h3")).toHaveText("わかりやすい基本文を作る");
+  await expect(card.locator("p")).toContainText("英語の基本的な文");
 });
