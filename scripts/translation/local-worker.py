@@ -725,6 +725,10 @@ class LocalSemanticReviewer:
             raise ValueError("Fluency review batch must contain one content type")
         target_language=next(iter(targets))
         content_type=next(iter(content_types))
+        if target_language not in LANGS:
+            raise ValueError("Unsupported target language in fluency review batch")
+        if content_type not in {"dictionary_entry","lesson","daily_learning_item","flashcard_item","quiz_question","educationtile_question"}:
+            raise ValueError("Unsupported content type in fluency review batch")
         if target_language not in FLUENCY_GUIDANCE:
             return [{"approved":True,"issues":[]} for _ in records]
         ignored={"headword","part","part_of_speech","pinyin","pronunciation","phonetic"}
