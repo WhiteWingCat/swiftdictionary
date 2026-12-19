@@ -19,7 +19,7 @@ LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.4.0-p26'
 LESSONS_STYLE_BUILD='lessons-ui.css?v=3.4.0-p27'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.10.0-ja55"></script>'
-CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=3.10.0-ja56"></script>'
+CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=3.10.0-ja58"></script>'
 RELEASE_NOTES_SCRIPT='release-notes.js?v=3.10.0-r1'
 DAILY_LEARNING_SCRIPT='daily-learning.js?v=3.10.0-ja55'
 failed=0
