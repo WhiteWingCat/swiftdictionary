@@ -7612,7 +7612,7 @@
     },
     {
       "id": "ja.word.banana",
-      "writtenForm": "ばなな",
+      "writtenForm": "バナナ",
       "reading": "ばなな",
       "romaji": "banana",
       "partOfSpeech": [
@@ -7629,10 +7629,10 @@
       "senses": [
         {
           "id": "ja.sense.banana.1",
-          "definitionJa": "ばなな。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "バナナ。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「ばなな」という言葉を覚えました。",
+              "sentence": "「バナナ」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -7852,7 +7852,7 @@
     },
     {
       "id": "ja.word.tomato",
-      "writtenForm": "とまと",
+      "writtenForm": "トマト",
       "reading": "とまと",
       "romaji": "tomato",
       "partOfSpeech": [
@@ -7869,10 +7869,10 @@
       "senses": [
         {
           "id": "ja.sense.tomato.1",
-          "definitionJa": "とまと。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "トマト。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「とまと」という言葉を覚えました。",
+              "sentence": "「トマト」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -8132,7 +8132,7 @@
     },
     {
       "id": "ja.word.kyabetsu",
-      "writtenForm": "きゃべつ",
+      "writtenForm": "キャベツ",
       "reading": "きゃべつ",
       "romaji": "kyabetsu",
       "partOfSpeech": [
@@ -8149,10 +8149,10 @@
       "senses": [
         {
           "id": "ja.sense.kyabetsu.1",
-          "definitionJa": "きゃべつ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "キャベツ。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「きゃべつ」という言葉を覚えました。",
+              "sentence": "「キャベツ」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -8812,7 +8812,7 @@
     },
     {
       "id": "ja.word.raamen",
-      "writtenForm": "らーめん",
+      "writtenForm": "ラーメン",
       "reading": "らーめん",
       "romaji": "raamen",
       "partOfSpeech": [
@@ -8829,10 +8829,10 @@
       "senses": [
         {
           "id": "ja.sense.raamen.1",
-          "definitionJa": "らーめん。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "ラーメン。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「らーめん」という言葉を覚えました。",
+              "sentence": "「ラーメン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -8852,7 +8852,7 @@
     },
     {
       "id": "ja.word.pan",
-      "writtenForm": "ぱん",
+      "writtenForm": "パン",
       "reading": "ぱん",
       "romaji": "pan",
       "partOfSpeech": [
@@ -8869,10 +8869,10 @@
       "senses": [
         {
           "id": "ja.sense.pan.1",
-          "definitionJa": "ぱん。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "パン。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「ぱん」という言葉を覚えました。",
+              "sentence": "「パン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -8892,7 +8892,7 @@
     },
     {
       "id": "ja.word.bataa",
-      "writtenForm": "ばたー",
+      "writtenForm": "バター",
       "reading": "ばたー",
       "romaji": "bataa",
       "partOfSpeech": [
@@ -8909,10 +8909,10 @@
       "senses": [
         {
           "id": "ja.sense.bataa.1",
-          "definitionJa": "ばたー。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "バター。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「ばたー」という言葉を覚えました。",
+              "sentence": "「バター」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -8932,7 +8932,7 @@
     },
     {
       "id": "ja.word.chiizu",
-      "writtenForm": "ちーず",
+      "writtenForm": "チーズ",
       "reading": "ちーず",
       "romaji": "chiizu",
       "partOfSpeech": [
@@ -8949,10 +8949,10 @@
       "senses": [
         {
           "id": "ja.sense.chiizu.1",
-          "definitionJa": "ちーず。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "チーズ。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「ちーず」という言葉を覚えました。",
+              "sentence": "「チーズ」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -8972,7 +8972,7 @@
     },
     {
       "id": "ja.word.keeki",
-      "writtenForm": "けーき",
+      "writtenForm": "ケーキ",
       "reading": "けーき",
       "romaji": "keeki",
       "partOfSpeech": [
@@ -8989,10 +8989,10 @@
       "senses": [
         {
           "id": "ja.sense.keeki.1",
-          "definitionJa": "けーき。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "ケーキ。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「けーき」という言葉を覚えました。",
+              "sentence": "「ケーキ」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -9012,7 +9012,7 @@
     },
     {
       "id": "ja.word.aisukuriimu",
-      "writtenForm": "あいすくりーむ",
+      "writtenForm": "アイスクリーム",
       "reading": "あいすくりーむ",
       "romaji": "aisukuriimu",
       "partOfSpeech": [
@@ -9029,10 +9029,10 @@
       "senses": [
         {
           "id": "ja.sense.aisukuriimu.1",
-          "definitionJa": "あいすくりーむ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "アイスクリーム。食事や飲み物として口にするもの、または食事に関係する語。",
           "examples": [
             {
-              "sentence": "「あいすくりーむ」という言葉を覚えました。",
+              "sentence": "「アイスクリーム」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -9452,7 +9452,7 @@
     },
     {
       "id": "ja.word.beranda",
-      "writtenForm": "べらんだ",
+      "writtenForm": "ベランダ",
       "reading": "べらんだ",
       "romaji": "beranda",
       "partOfSpeech": [
@@ -9469,10 +9469,10 @@
       "senses": [
         {
           "id": "ja.sense.beranda.1",
-          "definitionJa": "べらんだ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ベランダ。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「べらんだ」という言葉を覚えました。",
+              "sentence": "「ベランダ」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -9612,7 +9612,7 @@
     },
     {
       "id": "ja.word.beddo",
-      "writtenForm": "べっど",
+      "writtenForm": "ベッド",
       "reading": "べっど",
       "romaji": "beddo",
       "partOfSpeech": [
@@ -9629,10 +9629,10 @@
       "senses": [
         {
           "id": "ja.sense.beddo.1",
-          "definitionJa": "べっど。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ベッド。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「べっど」という言葉を覚えました。",
+              "sentence": "「ベッド」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -10052,7 +10052,7 @@
     },
     {
       "id": "ja.word.eakon",
-      "writtenForm": "えあこん",
+      "writtenForm": "エアコン",
       "reading": "えあこん",
       "romaji": "eakon",
       "partOfSpeech": [
@@ -10069,10 +10069,10 @@
       "senses": [
         {
           "id": "ja.sense.eakon.1",
-          "definitionJa": "えあこん。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "エアコン。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「えあこん」という言葉を覚えました。",
+              "sentence": "「エアコン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -10372,7 +10372,7 @@
     },
     {
       "id": "ja.word.furaipan",
-      "writtenForm": "ふらいぱん",
+      "writtenForm": "フライパン",
       "reading": "ふらいぱん",
       "romaji": "furaipan",
       "partOfSpeech": [
@@ -10389,10 +10389,10 @@
       "senses": [
         {
           "id": "ja.sense.furaipan.1",
-          "definitionJa": "ふらいぱん。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "フライパン。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「ふらいぱん」という言葉を覚えました。",
+              "sentence": "「フライパン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -10532,7 +10532,7 @@
     },
     {
       "id": "ja.word.supuun",
-      "writtenForm": "すぷーん",
+      "writtenForm": "スプーン",
       "reading": "すぷーん",
       "romaji": "supuun",
       "partOfSpeech": [
@@ -10549,10 +10549,10 @@
       "senses": [
         {
           "id": "ja.sense.supuun.1",
-          "definitionJa": "すぷーん。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "スプーン。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「すぷーん」という言葉を覚えました。",
+              "sentence": "「スプーン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -10572,7 +10572,7 @@
     },
     {
       "id": "ja.word.fooku",
-      "writtenForm": "ふぉーく",
+      "writtenForm": "フォーク",
       "reading": "ふぉーく",
       "romaji": "fooku",
       "partOfSpeech": [
@@ -10589,10 +10589,10 @@
       "senses": [
         {
           "id": "ja.sense.fooku.1",
-          "definitionJa": "ふぉーく。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "フォーク。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「ふぉーく」という言葉を覚えました。",
+              "sentence": "「フォーク」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -10612,7 +10612,7 @@
     },
     {
       "id": "ja.word.koppu",
-      "writtenForm": "こっぷ",
+      "writtenForm": "コップ",
       "reading": "こっぷ",
       "romaji": "koppu",
       "partOfSpeech": [
@@ -10629,10 +10629,10 @@
       "senses": [
         {
           "id": "ja.sense.koppu.1",
-          "definitionJa": "こっぷ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "コップ。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「こっぷ」という言葉を覚えました。",
+              "sentence": "「コップ」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -10652,7 +10652,7 @@
     },
     {
       "id": "ja.word.magukappu",
-      "writtenForm": "まぐかっぷ",
+      "writtenForm": "マグカップ",
       "reading": "まぐかっぷ",
       "romaji": "magukappu",
       "partOfSpeech": [
@@ -10669,10 +10669,10 @@
       "senses": [
         {
           "id": "ja.sense.magukappu.1",
-          "definitionJa": "まぐかっぷ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "マグカップ。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「まぐかっぷ」という言葉を覚えました。",
+              "sentence": "「マグカップ」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -10692,7 +10692,7 @@
     },
     {
       "id": "ja.word.kaban",
-      "writtenForm": "かばん",
+      "writtenForm": "カバン",
       "reading": "かばん",
       "romaji": "kaban",
       "partOfSpeech": [
@@ -10709,10 +10709,10 @@
       "senses": [
         {
           "id": "ja.sense.kaban.1",
-          "definitionJa": "かばん。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "カバン。家や日常生活で使う物、場所、生活動作に関係する語。",
           "examples": [
             {
-              "sentence": "「かばん」という言葉を覚えました。",
+              "sentence": "「カバン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -16172,7 +16172,7 @@
     },
     {
       "id": "ja.word.basu",
-      "writtenForm": "ばす",
+      "writtenForm": "バス",
       "reading": "ばす",
       "romaji": "basu",
       "partOfSpeech": [
@@ -16189,10 +16189,10 @@
       "senses": [
         {
           "id": "ja.sense.basu.1",
-          "definitionJa": "ばす。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "バス。場所、建物、交通手段、移動や旅行に関係する語。",
           "examples": [
             {
-              "sentence": "「ばす」という言葉を覚えました。",
+              "sentence": "「バス」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -16212,7 +16212,7 @@
     },
     {
       "id": "ja.word.takushii",
-      "writtenForm": "たくしー",
+      "writtenForm": "タクシー",
       "reading": "たくしー",
       "romaji": "takushii",
       "partOfSpeech": [
@@ -16229,10 +16229,10 @@
       "senses": [
         {
           "id": "ja.sense.takushii.1",
-          "definitionJa": "たくしー。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "タクシー。場所、建物、交通手段、移動や旅行に関係する語。",
           "examples": [
             {
-              "sentence": "「たくしー」という言葉を覚えました。",
+              "sentence": "「タクシー」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -16292,7 +16292,7 @@
     },
     {
       "id": "ja.word.baiku",
-      "writtenForm": "ばいく",
+      "writtenForm": "バイク",
       "reading": "ばいく",
       "romaji": "baiku",
       "partOfSpeech": [
@@ -16309,10 +16309,10 @@
       "senses": [
         {
           "id": "ja.sense.baiku.1",
-          "definitionJa": "ばいく。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "バイク。場所、建物、交通手段、移動や旅行に関係する語。",
           "examples": [
             {
-              "sentence": "「ばいく」という言葉を覚えました。",
+              "sentence": "「バイク」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -17052,7 +17052,7 @@
     },
     {
       "id": "ja.word.hoteru",
-      "writtenForm": "ほてる",
+      "writtenForm": "ホテル",
       "reading": "ほてる",
       "romaji": "hoteru",
       "partOfSpeech": [
@@ -17069,10 +17069,10 @@
       "senses": [
         {
           "id": "ja.sense.hoteru.1",
-          "definitionJa": "ほてる。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "ホテル。場所、建物、交通手段、移動や旅行に関係する語。",
           "examples": [
             {
-              "sentence": "「ほてる」という言葉を覚えました。",
+              "sentence": "「ホテル」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -17132,7 +17132,7 @@
     },
     {
       "id": "ja.word.kyanpujou",
-      "writtenForm": "きゃんぷじょう",
+      "writtenForm": "キャンプ場",
       "reading": "きゃんぷじょう",
       "romaji": "kyanpujou",
       "partOfSpeech": [
@@ -17149,10 +17149,10 @@
       "senses": [
         {
           "id": "ja.sense.kyanpujou.1",
-          "definitionJa": "きゃんぷじょう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "キャンプ場。場所、建物、交通手段、移動や旅行に関係する語。",
           "examples": [
             {
-              "sentence": "「きゃんぷじょう」という言葉を覚えました。",
+              "sentence": "「キャンプ場」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -23332,7 +23332,7 @@
     },
     {
       "id": "ja.word.pen",
-      "writtenForm": "ぺん",
+      "writtenForm": "ペン",
       "reading": "ぺん",
       "romaji": "pen",
       "partOfSpeech": [
@@ -23349,10 +23349,10 @@
       "senses": [
         {
           "id": "ja.sense.pen.1",
-          "definitionJa": "ぺん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "ペン。仕事、勉強、技術、道具、情報に関係する語。",
           "examples": [
             {
-              "sentence": "「ぺん」という言葉を覚えました。",
+              "sentence": "「ペン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -23452,7 +23452,7 @@
     },
     {
       "id": "ja.word.nooto",
-      "writtenForm": "のーと",
+      "writtenForm": "ノート",
       "reading": "のーと",
       "romaji": "nooto",
       "partOfSpeech": [
@@ -23469,10 +23469,10 @@
       "senses": [
         {
           "id": "ja.sense.nooto.1",
-          "definitionJa": "のーと。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "ノート。仕事、勉強、技術、道具、情報に関係する語。",
           "examples": [
             {
-              "sentence": "「のーと」という言葉を覚えました。",
+              "sentence": "「ノート」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -23572,7 +23572,7 @@
     },
     {
       "id": "ja.word.pasokon",
-      "writtenForm": "ぱそこん",
+      "writtenForm": "パソコン",
       "reading": "ぱそこん",
       "romaji": "pasokon",
       "partOfSpeech": [
@@ -23589,10 +23589,10 @@
       "senses": [
         {
           "id": "ja.sense.pasokon.1",
-          "definitionJa": "ぱそこん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "パソコン。仕事、勉強、技術、道具、情報に関係する語。",
           "examples": [
             {
-              "sentence": "「ぱそこん」という言葉を覚えました。",
+              "sentence": "「パソコン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -23612,7 +23612,7 @@
     },
     {
       "id": "ja.word.kiiboodo",
-      "writtenForm": "きーぼーど",
+      "writtenForm": "キーボード",
       "reading": "きーぼーど",
       "romaji": "kiiboodo",
       "partOfSpeech": [
@@ -23629,10 +23629,10 @@
       "senses": [
         {
           "id": "ja.sense.kiiboodo.1",
-          "definitionJa": "きーぼーど。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "キーボード。仕事、勉強、技術、道具、情報に関係する語。",
           "examples": [
             {
-              "sentence": "「きーぼーど」という言葉を覚えました。",
+              "sentence": "「キーボード」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -23652,7 +23652,7 @@
     },
     {
       "id": "ja.word.mausu",
-      "writtenForm": "まうす",
+      "writtenForm": "マウス",
       "reading": "まうす",
       "romaji": "mausu",
       "partOfSpeech": [
@@ -23669,10 +23669,10 @@
       "senses": [
         {
           "id": "ja.sense.mausu.1",
-          "definitionJa": "まうす。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "マウス。仕事、勉強、技術、道具、情報に関係する語。",
           "examples": [
             {
-              "sentence": "「まうす」という言葉を覚えました。",
+              "sentence": "「マウス」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -23692,7 +23692,7 @@
     },
     {
       "id": "ja.word.sumaatofon",
-      "writtenForm": "すまーとふぉん",
+      "writtenForm": "スマートフォン",
       "reading": "すまーとふぉん",
       "romaji": "sumaatofon",
       "partOfSpeech": [
@@ -23709,10 +23709,10 @@
       "senses": [
         {
           "id": "ja.sense.sumaatofon.1",
-          "definitionJa": "すまーとふぉん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "スマートフォン。仕事、勉強、技術、道具、情報に関係する語。",
           "examples": [
             {
-              "sentence": "「すまーとふぉん」という言葉を覚えました。",
+              "sentence": "「スマートフォン」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -25012,7 +25012,7 @@
     },
     {
       "id": "ja.word.borantea",
-      "writtenForm": "ぼらんてぃあ",
+      "writtenForm": "ボランティア",
       "reading": "ぼらんてぃあ",
       "romaji": "borantea",
       "partOfSpeech": [
@@ -25029,10 +25029,10 @@
       "senses": [
         {
           "id": "ja.sense.borantea.1",
-          "definitionJa": "ぼらんてぃあ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "ボランティア。社会生活、文化、情報交換、制度、公共生活に関係する語。",
           "examples": [
             {
-              "sentence": "「ぼらんてぃあ」という言葉を覚えました。",
+              "sentence": "「ボランティア」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
@@ -25492,7 +25492,7 @@
     },
     {
       "id": "ja.word.meeru",
-      "writtenForm": "めーる",
+      "writtenForm": "メール",
       "reading": "めーる",
       "romaji": "meeru",
       "partOfSpeech": [
@@ -25509,10 +25509,10 @@
       "senses": [
         {
           "id": "ja.sense.meeru.1",
-          "definitionJa": "めーる。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "メール。社会生活、文化、情報交換、制度、公共生活に関係する語。",
           "examples": [
             {
-              "sentence": "「めーる」という言葉を覚えました。",
+              "sentence": "「メール」という言葉を覚えました。",
               "reading": "ということばをおぼえました",
               "romaji": "to iu kotoba o oboemashita"
             }
