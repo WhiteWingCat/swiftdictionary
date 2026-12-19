@@ -25,6 +25,8 @@
     {id:"grammar",label:"文法・接続表現"},
     {id:"qualities",label:"性質・感情・様子"},
     {id:"actions",label:"動作・行動"},
+    {id:"verbs",label:"動作・行動（動詞）"},
+    {id:"onomatopoeia",label:"擬音語・擬態語"},
     {id:"interjections",label:"あいさつ・感動詞"}
   ];
   const wordClasses = [
@@ -60,9 +62,9 @@
   function scriptMatches(item, selected) {
     if (!selected || selected === "all") return true;
     const text = String(item?.writtenForm || item?.word || "");
-    if (selected === "kanji") return /\\p{Script=Han}/u.test(text);
-    if (selected === "katakana") return /\\p{Script=Katakana}/u.test(text);
-    if (selected === "kana") return !/\\p{Script=Han}|\\p{Script=Katakana}/u.test(text) && /\\p{Script=Hiragana}/u.test(text);
+    if (selected === "kanji") return /\p{Script=Han}/u.test(text);
+    if (selected === "katakana") return /\p{Script=Katakana}/u.test(text);
+    if (selected === "kana") return !/\p{Script=Han}|\p{Script=Katakana}/u.test(text) && /\p{Script=Hiragana}/u.test(text);
     return true;
   }
   function matches(item, selected = {}) {
