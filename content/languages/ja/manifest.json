@@ -9,15 +9,15 @@
   "preparationOnly": true,
   "preparationMilestone": "U3.10",
   "launchMilestone": "U4.0",
-  "contentVersion": "u3.10-preparation-0.1.0",
+  "contentVersion": "u4.0-ja-source-0.1.0",
   "capabilities": {
     "dictionary": false,
     "lessons": false,
     "dailyLearning": false,
     "quiz": false,
     "flashcards": false,
-    "gridMode": "word",
-    "pronunciation": "kana-reading",
+    "gridMode": "character-centred-kanji",
+    "pronunciation": "romaji-below-japanese-text-default-on",
     "morphology": "japanese-inflection",
     "tokenisation": "intl-segmenter-mixed-script",
     "translationTargetForExistingCourses": true,
@@ -26,9 +26,17 @@
   },
   "packages": {
     "dictionary": {
-      "status": "not-started",
-      "files": [],
-      "knownHeadwordCount": 0
+      "status": "pilot-not-for-runtime",
+      "files": [
+        "content/languages/ja/dictionary/source-content.json"
+      ],
+      "contentVersion": "u4.0-ja-source-0.1.0",
+      "knownHeadwordCount": 5,
+      "characterRecordCount": 4,
+      "targetHeadwordCount": 1000,
+      "sourceModel": "separate kanji-character records and lexical-word records",
+      "relationshipModel": "curated characterComponents and Related Words edges",
+      "translationOwnership": "Japanese source records are translation-independent; en/zh/ms outputs are separate Translation Bus reviewer records"
     },
     "lessons": {
       "status": "not-started",
@@ -131,5 +139,19 @@
       "senseProvenance": "senses[].translationProvenance.ja",
       "status": "planned"
     }
+  },
+  "dictionaryDesign": {
+    "gridModel": "character-centred-kanji",
+    "gridDisplay": "canonical Japanese character or written form",
+    "pronunciation": "romaji directly below Japanese text when enabled",
+    "pronunciationDefaultEnabled": true,
+    "supplementaryForms": [
+      "hiragana",
+      "katakana",
+      "furigana"
+    ],
+    "supplementaryFormsLocation": "expanded-word-panel",
+    "compoundLearning": "Related Words explains how characters combine into complete lexical vocabulary",
+    "mobileGrid": "reuse existing responsive Dictionary breakpoints and compact tile dimensions"
   }
 }
