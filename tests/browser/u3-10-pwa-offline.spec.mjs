@@ -26,7 +26,7 @@ try {
   });
 
   const cachedPaths = await page.evaluate(async () => {
-    const cache = await caches.open("swiftdictionary-pwa-shell-v10");
+    const cache = await caches.open("swiftdictionary-pwa-shell-v11");
     return (await cache.keys()).map(request => {
       const url = new URL(request.url);
       return url.pathname + url.search;
@@ -62,7 +62,7 @@ try {
       localizationLanguage:window.SwiftUILocalization?.language || null,
       scripts:[...document.scripts].map(script=>({src:script.src,loaded:Boolean(script.dataset.loaded)})),
       cacheKeys:await caches.keys(),
-      cachedLocalization:(await caches.open("swiftdictionary-pwa-shell-v10")).keys().then(keys=>keys.map(key=>new URL(key.url).pathname+new URL(key.url).search))
+      cachedLocalization:(await caches.open("swiftdictionary-pwa-shell-v11")).keys().then(keys=>keys.map(key=>new URL(key.url).pathname+new URL(key.url).search))
     }));
     throw new Error(error.message + "\nOffline fallback diagnostic: " + JSON.stringify(diagnostic));
   }
