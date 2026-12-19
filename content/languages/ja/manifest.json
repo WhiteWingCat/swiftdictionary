@@ -32,7 +32,7 @@
       ],
       "contentVersion": "u4.0-ja-source-batch-04",
       "knownHeadwordCount": 1794,
-      "characterRecordCount": 76,
+      "characterRecordCount": 77,
       "targetHeadwordCount": 1000,
       "sourceModel": "separate kanji-character records and lexical-word records",
       "relationshipModel": "curated characterComponents and Related Words edges",
@@ -174,7 +174,7 @@
   "provenancePolicy": "Each Japanese source entry has independent source provenance. en/zh/ms translations are separate Translation Bus reviewer records with independent provenance, licence and review status. Do not embed target-language outputs in the immutable Japanese source package.",
   "notes": [
     "Japanese remains inactive as a learning course; its translation-target role is available for existing English, Chinese and Malay courses.",
-    "The Japanese source package contains 1,794 lexical headwords (76 pilot/batch-01/02 entries, 574 batch-03 entries and 1,144 batch-04 entries) plus 76 character records; it remains in-progress and non-runtime.",
+    "The Japanese source package contains 1,794 lexical headwords (76 pilot/batch-01/02 entries, 574 batch-03 entries and 1,144 batch-04 entries) plus 77 character records; it remains in-progress and non-runtime.",
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
     "Japanese-source ja-to-en/zh/ms outputs remain planned for the U4.0 Translation Bus integration and are separate from the existing en/zh/ms-to-ja target overlays.",
     "Japanese Dictionary filter metadata covers topics, parts of speech, estimated JLPT bands and writing systems. The filter UI implementation remains dormant until the Japanese source Dictionary is activated; existing-course Japanese translation overlays are unaffected."
