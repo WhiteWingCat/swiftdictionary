@@ -4,6 +4,8 @@ begin;
 
 alter table private.translation_catalogue
  add column if not exists translation_hash text;
+alter table private.translation_catalogue
+ add column if not exists schema_version text not null default '1';
 
 update private.translation_catalogue
  set translation_hash=encode(extensions.digest(convert_to(translated_payload::text,'UTF8'),'sha256'),'hex')
@@ -43,9 +45,9 @@ begin
  insert into private.translation_catalogue(
   content_type,source_id,source_revision,source_hash,source_language,target_language,
   translation_revision,translated_payload,automated_qa_status,automated_qa_version,
-  provider_profile,prompt_version,published_at,translation_hash
+  provider_profile,prompt_version,published_at,translation_hash,schema_version
  ) values(v.content_type,v.source_id,v.source_revision,v.source_hash,v.source_language,v.target_language,
- n,p_translated_payload,'passed',p_qa_version,p_provider_profile,v.prompt_version,now(),v_translation_hash);
+ n,p_translated_payload,'passed',p_qa_version,p_provider_profile,v.prompt_version,now(),v_translation_hash,v.schema_version);
  update private.translation_jobs set status='published',
   validation_result=jsonb_build_object('passed',true,'qa_version',p_qa_version,'translation_hash',v_translation_hash),
   locked_at=null,locked_by=null,completed_at=now(),updated_at=now() where id=v.id;
@@ -64,7 +66,7 @@ begin
  where c.content_type=v.content_type and c.source_id=v.source_id
   and c.source_revision=v.source_revision and c.source_hash=v.source_hash
   and c.source_language=v.source_language and c.target_language=v.target_language
-  and c.prompt_version=v.prompt_version and c.automated_qa_status='passed'
+  and c.prompt_version=v.prompt_version and c.schema_version=v.schema_version and c.automated_qa_status='passed'
   and c.automated_qa_version=p_qa_version and c.provider_profile=p_provider_profile
   and c.translation_hash=encode(extensions.digest(convert_to(c.translated_payload::text,'UTF8'),'sha256'),'hex')
  order by c.published_at desc,c.translation_revision desc limit 1;
