@@ -197,13 +197,13 @@ test("Japanese is selectable as a translation target without enabling a Japanese
 test("Japanese target translation is visible in an English Dictionary word detail", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
-  await logDictionaryState(page,"after Japanese selection before grid ready");
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
   await holdPublishedTranslationRequests(page);
   await chooseLanguageValue(page,"translationSelect","ja");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
+  await logDictionaryState(page,"after Japanese selection before grid ready");
 
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.en?.ability, { timeout:30000 });
 
@@ -231,6 +231,7 @@ test("Japanese target translation is visible in the Chinese Dictionary detail", 
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
+  await logDictionaryState(page,"after Japanese selection before grid ready");
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.zh?.["上"], { timeout:30000 });
 
   await page.locator("#search").fill("上");
@@ -256,6 +257,7 @@ test("Japanese target translation is visible in the Malaysian Standard Malay Dic
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_TRANSLATION)).toBe("ja");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:30000});
   await expect(page.locator("#wordGrid")).not.toHaveClass(/dictionary-grid-pending/,{timeout:30000});
+  await logDictionaryState(page,"after Japanese selection before grid ready");
   await page.waitForFunction(() => !!window.SWIFT_DICTIONARY_JA_TRANSLATIONS?.languages?.ms?.baik, { timeout:30000 });
 
   await page.locator("#search").fill("baik");
