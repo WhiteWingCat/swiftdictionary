@@ -22,6 +22,7 @@ MODEL_LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malay (Ma
 TRANSLATION_STYLE_GUIDANCE = {
     "ms": (
         "For Malaysian Standard Malay, use natural standard Malaysian grammar and vocabulary, not Indonesian. "
+        "The English headword 'water' translates as Malay 'air'; Malay 'udara' means English 'air'. "
         "Avoid literal English noun chains. When describing a component belonging to a room or building, preserve the relation marker "
         "with wording such as 'bahagian pada bilik atau bangunan'. Prefer the natural door collocation "
         "'membolehkan orang masuk atau keluar' and clauses such as 'bahagian yang boleh dibuka dan ditutup'. "
@@ -265,6 +266,7 @@ class Translator:
 
     def _generate(self,prompt,max_tokens=1024):
         self.generation_calls=getattr(self,"generation_calls",0)+1
+        self.single_generation_calls=getattr(self,"single_generation_calls",0)+1
         response=self.model.create_chat_completion(
             messages=[{"role":"user","content":prompt}],
             temperature=0.0,top_p=0.6,top_k=20,
@@ -338,9 +340,11 @@ class Translator:
                 json.dumps([{"index":index,"text":value} for index,value in enumerate(chunk)],ensure_ascii=False)
             )
             try:
+                self.translation_batch_attempts=getattr(self,"translation_batch_attempts",0)+1
                 raw=self._generate(prompt,min(4096,max(1024,len(chunk)*MAX_TOKENS)))
                 translated=self._parse_batch_response(raw,len(chunk))
             except (ValueError,TypeError):
+                self.translation_batch_fallbacks=getattr(self,"translation_batch_fallbacks",0)+1
                 translated=[]
                 for text in chunk:
                     single_prompt=(
@@ -368,6 +372,7 @@ class Translator:
 
     def _generate_json(self,prompt,max_tokens=256):
         self.generation_calls=getattr(self,"generation_calls",0)+1
+        self.structured_generation_calls=getattr(self,"structured_generation_calls",0)+1
         response=self.model.create_chat_completion(
             messages=[{"role":"user","content":prompt}],
             response_format={"type":"json_object"},
@@ -431,6 +436,7 @@ class Translator:
             "ITEMS:\n"+json.dumps(rows,ensure_ascii=False)
         )
         try:
+            self.headword_batch_attempts=getattr(self,"headword_batch_attempts",0)+1
             parsed=json.loads(self._generate_json(prompt,max(256,len(rows)*96)))
             if not isinstance(parsed,dict) or set(parsed)!={"translations"} or not isinstance(parsed["translations"],list) or len(parsed["translations"])!=len(rows):
                 raise ValueError("Structured headword batch has an invalid shape")
@@ -446,6 +452,7 @@ class Translator:
                 raise ValueError("Structured headword batch omitted an item")
             return ordered
         except Exception:
+            self.headword_batch_fallbacks=getattr(self,"headword_batch_fallbacks",0)+1
             return [self.translate_headword(item["headword"],item.get("part_of_speech",""),
                 item.get("definition",""),source,target) for item in items]
 
@@ -521,6 +528,7 @@ class LocalSemanticReviewer:
             "For Lessons and Daily Learning, preserve the instructional intent and level. For Flashcards, preserve the learning target and concise card wording. "
             "For Quiz and EducationTile, assess question wording only; answer options and answer mechanics are not translation targets. "
             "For Malaysian Standard Malay, require natural Malaysian Malay, not Indonesian; 'kata nama' means noun and 'kata kerja' means verb. "
+            "The Malay headword 'air' means English 'water'; 'udara' means English 'air'. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+" ".join(
                 LANGUAGE_NAMES.get(language,language)+": "+FLUENCY_GUIDANCE.get(language,"")
                 for language in sorted(targets) if FLUENCY_GUIDANCE.get(language)
@@ -607,7 +615,7 @@ class LocalSemanticReviewer:
             "untranslated source text or target-language wording that is genuinely unnatural or misleading. For dictionary definitions, reject literal source-language word order, broken collocations, missing grammatical links, malformed clauses, and wording that an educated native speaker would find clearly unnatural or confusing; semantic similarity alone is not enough. A translation that is understandable but teaches incorrect or visibly machine-translated target-language grammar is a material defect. Do NOT report stylistic preferences, optional refinements, alternative wording, "
             "or suggestions when the translation is already accurate and natural. A correct translation MUST be approved with issues=[] even if you can imagine a different phrasing. "
             "If a round-trip headword back-translation is supplied, treat it as supporting evidence: an exact match to the source headword means the target word is not wrong solely because it is unfamiliar, but still verify the definition and all other fields. "
-            "Judge localized metadata in the target language; never replace a target-language part-of-speech label with English. In Malaysian Standard Malay, 'kata nama' means noun, "
+            "Judge localized metadata in the target language; never replace a target-language part-of-speech label with English. In Malaysian Standard Malay, 'air' means water and 'udara' means air; 'kata nama' means noun, "
             "'kata kerja' means verb, and 'kata sifat' means adjective; these are correct Malay labels. For Malay, require Malaysian Standard Malay rather than Indonesian. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+FLUENCY_GUIDANCE.get(target_language," ")+guidance+
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
