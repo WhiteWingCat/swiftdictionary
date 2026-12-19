@@ -37,6 +37,9 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn("needs.model-smoke-test.result == 'success' || needs.model-smoke-test.result == 'skipped'",workflow)
   self.assertIn("if: always()",workflow)
   self.assertIn("if-no-files-found: ignore",workflow)
+ def test_model_smoke_has_room_for_rate_limit_backoff(self):
+  workflow=(ROOT/".github/workflows/u3-11-local-translation-model.yml").read_text(encoding="utf-8")
+  self.assertIn("timeout-minutes: 35",workflow)
  def test_pinned_model_cache_is_configured_for_cpu_jobs(self):
   workflow=(ROOT/".github/workflows/u3-11-local-translation-model.yml").read_text(encoding="utf-8")
   self.assertEqual(workflow.count("uses: actions/cache@v4"),2)
