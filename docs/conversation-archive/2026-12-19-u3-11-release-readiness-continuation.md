@@ -3,7 +3,7 @@
 ## Repository and release branch
 
 - Application branch: `u3.11-multilingual-translation-bus`.
-- Latest application head at this checkpoint: `258542de1fdef9a14f0f3729c7504857037fe440`.
+- Latest application head at this checkpoint: `9d43d79bafdc7fb43218a72b64d6a00f3574893d`.
 - Draft PR: [#60](https://github.com/WhiteWingCat/swiftdictionary/pull/60), base `main`; not merged.
 - U3.11 remains a silent technical update. No UI/What's New announcement is authorized or required.
 
@@ -70,3 +70,9 @@ No paid inference API, paid runner, or paid activation was introduced.
 - Added a six-hour scheduled queue drain on the default branch. Source-change enqueue remains a separate push action gated by private `source_enqueue_enabled`; scheduled job processing is gated by `local_worker_enabled` and the daily budget. Production settings remain default-disabled and no Production variable/secret/function/migration was configured.
 - Static source exporters currently support active English, Chinese and Malay source courses. The local model supports all 12 pairwise directions among English, Chinese, Malay and Japanese. Japanese-source static export/detection remains U4.0 scope when Japanese course content is introduced.
 - Latest feature-branch infrastructure runs [50445996006](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445996006) and [50445992360](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445992360) were queued at this checkpoint. Local model validation [50445659696](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659696) had contract tests passed and the pinned local model smoke step in progress; the smoke is testing application head `ad344f8b13cb702da6ed61faaac979bb7cda06b7`, which contains the same worker/model code as the current head.
+
+
+## Stale-bridge protection and current CI
+
+- Authenticated bridge status now reports its exact `qa_version`. Before installing local inference dependencies or claiming work, `get-worker-settings-via-oidc.mjs` compares the live bridge profile with the local worker's `QA_VERSION` and fails closed on any missing/mismatched profile. This prevents the current Staging bridge v6/profile25 from publishing under the worker's profile29. The Staging worker run is expected to stop at this handshake until the bridge is redeployed.
+- Latest application head: `9d43d79bafdc7fb43218a72b64d6a00f3574893d`. Latest infrastructure runs [50446205103](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446205103) and [50446200065](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446200065) are queued. The local model workflow [50445659696](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50445659696) has passed contract tests and is still running its pinned model smoke. The Staging worker workflow [50446200035](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/50446200035) is pending and will fail closed against the stale deployed profile if it runs before redeployment.
