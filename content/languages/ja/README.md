@@ -1,10 +1,34 @@
-# Japanese content preparation contract
+# Japanese source-course preparation and U4.0 expansion
 
-**Status:** U3.10 target-only support. Japanese remains inactive and hidden as a learning course; it is available as a translation target for the existing English, Simplified Chinese and Malaysian Standard Malay courses. This directory contains Japanese source-course metadata only; no Japanese learning-course dictionary or lesson package is shipped.
+**Current status:** U3.10 Japanese target-language content is present in Production for the existing English, Simplified Chinese and Malaysian Standard Malay courses. Japanese remains inactive as a separate learning course. U4.0 source-course implementation has started with a small, explicitly non-runtime Dictionary model pilot.
+
+## U4.0 Japanese source-course implementation
+
+The source course is separate from the U3.10 Japanese translations used by existing courses. U4.0 source records are Japanese-only; the Translation Bus reviewer owns English, Simplified Chinese and Malaysian Standard Malay outputs. Do not add reviewer-owned target translations to Japanese source records, and do not manually rewrite rejected reviewer output without explicit owner approval.
+
+The initial source pilot is `content/languages/ja/dictionary/source-content.json`:
+- 4 kanji-character records and 5 lexical word headwords. This is a schema/relationship pilot, not the 1,000-word release catalogue and not runtime content.
+- Character records are distinct from lexical word records. Each character's contextual readings point to example words; compound entries link back through explicit character-component and Related Words edges.
+- A character's grid reading is an explicitly selected contextual reading. It is not presented as the one universal reading of that kanji.
+- Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit aligned segment data.
+- JLPT bands are estimated N5–N1 curriculum placements, never official exhaustive classifications.
+- Source text is NFC-preserved. Search-only compatibility normalization must not overwrite source strings.
+- The release target remains at least 1,000 unique lexical headwords. Character records, senses, examples and relationship edges do not count toward that target.
+
+The U4.0 source-only validator is `scripts/japanese/validate-japanese-source-content.mjs`. It checks character/word identity, kana and romaji fields, contextual kanji readings, furigana alignment, parts of speech, conjugation classes, estimated JLPT bands, provenance, unique headwords and reciprocal character/compound relationships. It rejects embedded translation payloads. Use `--min-headwords=1000` only for final release-candidate validation.
+
+Japanese Dictionary presentation direction:
+- Character-centred compact grid, with meaningful standalone kanji records as tiles and complete compound vocabulary explored through Related Words.
+- Keep full compound headwords independently searchable.
+- Display the canonical Japanese written form regardless of supplementary display preferences.
+- When romaji assistance is enabled, place it directly below the Japanese text.
+- Show supplementary hiragana, katakana and furigana in the expanded word panel according to user preferences.
+- Reuse the existing SwiftDictionary page appearance and responsive Dictionary grid conventions; do not introduce a Japanese-only visual theme.
+
 
 ## U3.10 Japanese support for existing courses
 
-U3.10 implements Japanese as a **translation/support language** for the existing English, Simplified Chinese and Malaysian Standard Malay courses. This is separate from the Japanese source-course package described by this directory. The support overlays live in the application content assets under `data/languages/japanese-*.js` and in private Quiz/EducationTile migration files; they do not add Japanese as a learning course or make this `ja` source package selectable. The separate translation-target selector exposes Japanese only as the explanation/support language for the three existing courses.
+U3.10 implements Japanese as a **translation/support language** for the existing English, Simplified Chinese and Malaysian Standard Malay courses. This is separate from the Japanese source-course package described by this directory. Dictionary, Lessons, Daily Learning and UI-localization assets are in `data/languages/japanese-*.js`; Quiz and EducationTile use private approved translation overlays. These do not add Japanese as a learning course. A client-side cache-version defect meant some browsers could show the Japanese selector while running pre-U3.10 renderers. U4.0 PR #61 refreshes the affected asset URLs and Cloudflare Pages rewrite rules; the fix requires no translation regeneration or database migration.
 
 Latest verified feature-branch content checkpoint (U3.10 Japanese Dictionary completion; application branch `u3.10-japanese-preparation-performance`, 2026-12-18):
 
@@ -20,11 +44,11 @@ Latest verified feature-branch content checkpoint (U3.10 Japanese Dictionary com
 
 The earlier English and Simplified Chinese completion tranches are retained in the history below. The final Malay completion checkpoint supersedes the earlier partial Malay counts. Exact-head U3.10 language foundation run **50211216102** passed **454/454 tests**, zero failures and zero skips, on application commit `35928d9c1e200589a1c4f0c9b4652f8faa8fc800`; its full-runtime audit confirms zero missing or partial Dictionary records across all three courses. The PWA contract passed on run **50210913644**, including service-worker/offline fallback and Cloudflare Pages preview smoke checks. The latest exact-head language-foundation rerun on commit `eefbfd5ecab5d21db55a3b020eaf70842de0177c` also passed **454/454 tests** in run **50212766053**. Subsequent changes are limited to CI path coverage and removal of a duplicate test assertion; the new exact-head regression suite is rerunning.
 
-The overlay validator reported **19 content batch files / 705 rows**; all **26 U3.10 migration files** passed migration/content validation with no duplicate versions or content errors. The local Supabase/Auth/RPC integration previously passed on a disposable Staging-bootstrap schema, applying all seven structural migrations and 19 content batches, then passing Japanese overlay SQL assertions and authenticated Chromium Quiz, signed-out Flashcards/Preferences, Lessons allowance and Chinese Dictionary regressions (run `49747737296`). These are feature-branch preparation results only: the remote migrations remain unapplied. Japanese remains inactive as a learning course, while its translation-target selection and overlays are prepared for U3.10 after separately authorized Staging and Production database migration execution. No Staging or Production application content has been changed. AI-assisted translation and automated QA do not constitute human linguistic certification; human review remains post-release follow-up.
+The overlay validator reported **19 content batch files / 705 rows**; all **26 U3.10 migration files** passed migration/content validation with no duplicate versions or content errors. The local Supabase/Auth/RPC integration previously passed on a disposable Staging-bootstrap schema. A read-only Production audit on 2026-12-19 confirmed that all active approved Japanese Quiz overlays have exact source revisions: English 117, Chinese 120 and Malay 108. The 34 additional stale Chinese Quiz overlay rows belong only to retired source questions. EducationTile has 120 active approved overlays per course (30 per Q/T/L/B type), all matching current source revisions. No database write or migration is needed to repair the client cache defect. Japanese remains inactive as a learning course; its translation-target records are already present in Production. The Translation Bus source enqueue remains disabled, and no paid provider activation was used. AI-assisted translation and automated QA do not constitute human linguistic certification; human review remains post-release follow-up.
 
 ## Record requirements
 
-The deterministic validator is `scripts/japanese/validate-japanese-content.mjs`. A future JSON content file should contain an `entries` array. Each entry requires:
+**Legacy U3.10 fixture contract only — not the U4.0 Japanese source schema.** The deterministic validator `scripts/japanese/validate-japanese-content.mjs` preserves the earlier translation-required preparation fixture. Do not use this en/zh/ms-required structure for U4.0 source-course authoring. U4.0 source records use `scripts/japanese/validate-japanese-source-content.mjs` and the source-only package above. The legacy fixture validator's historical requirements were:
 
 - A stable `ja.`-prefixed ID, NFC-preserved Japanese `word`, and a kana `reading`.
 - One or more part-of-speech tags. Verbs and adjectives require an explicit conjugation class.
@@ -81,10 +105,10 @@ When evidence is uncertain, lower the confidence and record the uncertainty inst
 - Human linguistic review is post-release follow-up. The validator does not require a human-review approval status and rejects only misleading pre-release review-gate metadata.
 - No third-party corpus or translation model may be imported without recording the exact source/version and verifying the applicable licence, attribution and redistribution terms.
 
-Run the validator against a future content file with:
+Run the U4.0 source validator with:
 
 ```sh
-node scripts/japanese/validate-japanese-content.mjs path/to/japanese-content.json
+node scripts/japanese/validate-japanese-source-content.mjs content/languages/ja/dictionary/source-content.json
 ```
 
-The test fixture under `tests/fixtures` exists only to validate this contract and is not shipped as Japanese course content.
+For a release-candidate package, add `--min-headwords=1000`. The older `tests/fixtures/japanese-content-valid.json` fixture validates only the legacy U3.10 translation-required contract and is not shipped as Japanese course content.
