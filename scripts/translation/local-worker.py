@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""U3.11 offline translation worker. No inference API is called."""
+"""U3.11 offline translation worker. No inference API is called.
+Staging synthetic retry runs use the same UTC-day attempt budget.
+"""
 from __future__ import annotations
 import argparse, copy, hashlib, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, urllib.error, uuid
 from datetime import datetime
