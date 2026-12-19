@@ -148,6 +148,34 @@ Deno.test("OIDC bridge rejects wrong actor, ref, workflow and event", async () =
   }
 });
 
+Deno.test("approval reuse delegates exact certificate checks to the guarded RPC", async () => {
+  const supabase = mockSupabase(true);
+  const response = await handleRequest(
+    await makeRequest({
+      action: "reuse",
+      worker_id: "123e4567-e89b-42d3-a456-426614174000",
+      job_id: 42,
+    }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(response.status, 200);
+  assertEquals((await response.json()).reused, true);
+  assertEquals(supabase.calls[0].name, "u311_reuse_translation_job");
+  assertEquals(supabase.calls[0].args.p_job_id, "42");
+  assertEquals(typeof supabase.calls[0].args.p_qa_version, "string");
+  assertEquals(typeof supabase.calls[0].args.p_provider_profile, "string");
+});
+
+Deno.test("approval reuse rejects malformed identities before database access", async () => {
+  const supabase = mockSupabase(true);
+  const response = await handleRequest(
+    await makeRequest({ action: "reuse", worker_id: "invalid", job_id: 0 }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(response.status, 400);
+  assertEquals(supabase.calls.length, 0);
+});
+
 Deno.test("source enqueue remains disabled unless its separate flag is enabled", async () => {
   const supabase = mockSupabase(2);
   const envelope = {
