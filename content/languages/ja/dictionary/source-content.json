@@ -2990,6 +2990,43 @@
         "generatedAt": "2026-12-19"
       },
       "revision": 1
+    },
+    {
+      "id": "ja.kanji.jou",
+      "character": "場",
+      "meaningsJa": [
+        "人や物が集まったり、活動したりする場所。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.jou.on",
+          "kana": "じょう",
+          "romaji": "jou",
+          "type": "on",
+          "contextWordId": "ja.word.kyanpujou",
+          "noteJa": "「キャンプ場」などの熟語で使われる音読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.jou.on",
+      "relatedWordIds": [
+        "ja.word.kyanpujou"
+      ],
+      "jlpt": {
+        "band": "N4",
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "場所や施設を表す基本的な熟語で使われる漢字。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese vocabulary batch 03 character enrichment",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-19"
+      },
+      "revision": 1
     }
   ],
   "words": [
@@ -18125,7 +18162,9 @@
       "partOfSpeech": [
         "noun"
       ],
-      "characterComponents": [],
+      "characterComponents": [
+        "ja.kanji.jou"
+      ],
       "relatedWordIds": [],
       "jlpt": {
         "band": "N5",
@@ -18136,12 +18175,12 @@
       "senses": [
         {
           "id": "ja.sense.kyanpujou.1",
-          "definitionJa": "キャンプ場。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "テントを張って泊まり、屋外で過ごすために整備された場所。",
           "examples": [
             {
-              "sentence": "「キャンプ場」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "キャンプ場でテントを張りました。",
+              "reading": "きゃんぷじょうでてんとをはりました",
+              "romaji": "kyanpujou de tento o harimashita."
             }
           ]
         }
@@ -18157,7 +18196,18 @@
       },
       "revision": 1,
       "categories": [
-        "daily-life"
+        "travel",
+        "places"
+      ],
+      "furigana": [
+        {
+          "surface": "キャンプ",
+          "reading": "きゃんぷ"
+        },
+        {
+          "surface": "場",
+          "reading": "じょう"
+        }
       ]
     },
     {
