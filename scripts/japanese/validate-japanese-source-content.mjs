@@ -331,7 +331,7 @@ export function validateJapaneseSourceContent(sourcePackage, options = {}) {
       errors.push(field+" must be an object.");
       continue;
     }
-    if (!/^ja\\.family\\.[a-z0-9][a-z0-9._-]*$/i.test(family.id||"")) errors.push(field+".id must be a stable ja.family.-prefixed identifier.");
+    if (!/^ja\.family\.[a-z0-9][a-z0-9._-]*$/i.test(family.id||"")) errors.push(field+".id must be a stable ja.family.-prefixed identifier.");
     if (family.id&&familyIds.has(family.id)) errors.push(field+".id duplicates "+family.id+".");
     if (family.id) { familyIds.add(family.id); familyById.set(family.id,family); }
     if (!["shared-kanji","derivational","semantic"].includes(family.relationType)) errors.push(field+".relationType must be shared-kanji, derivational or semantic.");
