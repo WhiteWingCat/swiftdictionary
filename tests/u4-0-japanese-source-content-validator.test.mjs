@@ -8,8 +8,8 @@ const clone=()=>structuredClone(source);
 
 test("U4.0 Japanese source pilot validates without target-language translations",()=>{
   const result=validateJapaneseSourceContent(source);
-  assert.deepEqual(result,{valid:true,charactersChecked:4,wordsChecked:5,lexicalHeadwordsChecked:5,minimumHeadwords:0,errors:[]});
-  assert.equal(source.releaseStatus,"pilot-not-for-runtime");
+  assert.deepEqual(result,{valid:true,charactersChecked:24,wordsChecked:25,lexicalHeadwordsChecked:25,minimumHeadwords:0,errors:[]});
+  assert.equal(source.releaseStatus,"in-progress");
   assert.equal(source.characters.find(item=>item.character==="学").readings.length,2);
 });
 
