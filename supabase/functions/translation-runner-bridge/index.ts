@@ -70,7 +70,8 @@ type BridgeDependencies = {
   supabase?: ReturnType<typeof createClient>;
   localWorkerEnabled?: boolean;
   sourceEnqueueEnabled?: boolean;
-  dailyBudget?: number;\n  allowedRef?: string;
+  dailyBudget?: number;
+  allowedRef?: string;
   workerSettings?: {
     local_worker_enabled: boolean;
     source_enqueue_enabled: boolean;
