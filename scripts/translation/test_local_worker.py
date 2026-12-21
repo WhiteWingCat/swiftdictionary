@@ -491,6 +491,13 @@ class TranslationWorkerContracts(unittest.TestCase):
         errors=worker.structural_errors(source,translated,"en","ja","dictionary_entry")
         self.assertTrue(any("headword is not localized" in error for error in errors))
 
+    def test_structural_qa_allows_shared_han_headword_between_japanese_and_chinese(self):
+        source={"headword":"山","part_of_speech":"noun","definition":"周囲より高く盛り上がった地形。"}
+        translated={"headword":"山","part_of_speech":"名词","definition":"周围土地上隆起的自然地形。"}
+        errors=worker.structural_errors(source,translated,"ja","zh","dictionary_entry")
+        self.assertFalse(any("headword remains untranslated" in error for error in errors))
+        self.assertFalse(any("headword is not localized" in error for error in errors))
+
     def test_structural_qa_checks_each_field_not_only_aggregate_script(self):
         source={"headword":"door","part_of_speech":"noun","definition":"A movable part of a building that opens and closes."}
         translated={"headword":"ドア","part_of_speech":"名詞","definition":"A movable part of a building that opens and closes."}
