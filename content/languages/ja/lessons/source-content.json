@@ -3723,19 +3723,19 @@
         {
           "phrase": "これは調査の一部にすぎません。",
           "reading": "これはちょうさのいちぶにすぎません。",
-          "romaji": "kore wa chousa no ichibu ni suぎません.",
+          "romaji": "kore wa chousa no ichibu ni sugimasen.",
           "usageNote": "全体ではなく一部分だと限定する。"
         },
         {
           "phrase": "私は事実を説明したにすぎません。",
           "reading": "わたしはじじつをせつめいしたにすぎません。",
-          "romaji": "watashi wa jijitsu o setsumei shita ni suぎません.",
+          "romaji": "watashi wa jijitsu o setsumei shita ni sugimasen.",
           "usageNote": "行動を必要以上に大きく評価しない。"
         },
         {
           "phrase": "この数字は参考にすぎないため、最終判断には使えません。",
           "reading": "このすうじはさんこうにすぎないため、さいしゅうはんだんにはつかえません。",
-          "romaji": "kono suuji wa sankou ni suぎない tame, saishuu handan ni wa tsukaemasen.",
+          "romaji": "kono suuji wa sankou ni suginai tame, saishuu handan ni wa tsukaemasen.",
           "usageNote": "限定的な価値を示す。"
         }
       ],
