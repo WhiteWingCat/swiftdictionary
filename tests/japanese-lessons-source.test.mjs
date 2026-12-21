@@ -8,8 +8,8 @@ const manifest=JSON.parse(fs.readFileSync("content/languages/ja/manifest.json","
 test("Japanese lesson package has valid source-only records",()=>{
  const result=validateJapaneseLessons(pkg,{minLessons:10});
  assert.equal(result.valid,true,JSON.stringify(result.errors,null,2));
- assert.equal(result.lessonsChecked,66);
- assert.equal(result.bandCounts.N5,10);
+ assert.equal(result.lessonsChecked,71);
+ assert.equal(result.bandCounts.N5,15);
  assert.equal(result.bandCounts.N4,10);
  assert.equal(result.bandCounts.N3,16);
  assert.equal(result.bandCounts.N2,20);
