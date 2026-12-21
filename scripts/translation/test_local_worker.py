@@ -306,6 +306,35 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Japanese fluency calibration",prompt)
 
 
+    def test_batch_reviewer_splits_by_actual_tokenizer_context(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def tokenize(self,text): return [0]*(len(text)//2)
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                content=kwargs["messages"][1]["content"].split("RECORDS:\\n",1)[1]
+                rows=json.loads(content)
+                reviews=[{"index":row["index"],"approved":True,"issues":[]} for row in rows]
+                return {"choices":[{"message":{"content":json.dumps({"reviews":reviews})}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        records=[]
+        for index in range(10):
+            records.append({
+                "source":{"headword":"学校","definition":"日本語の説明文です。"*45},
+                "target":{"headword":"school","definition":"A place for learning. "*45},
+                "source_language":"ja","target_language":("en","zh","ms")[index%3],
+                "content_type":"dictionary_entry",
+            })
+        result=reviewer.review_batch(records)
+        self.assertEqual(len(result),10)
+        self.assertTrue(all(item=={"approved":True,"issues":[]} for item in result))
+        self.assertEqual(len(reviewer.model.calls),2)
+        self.assertEqual([
+            len(json.loads(call["messages"][1]["content"].split("RECORDS:\\n",1)[1]))
+            for call in reviewer.model.calls
+        ],[5,5])
+
     def test_headword_rejection_recognizes_material_reviewer_wording(self):
         self.assertTrue(worker.has_headword_rejection(["wrong headword"]))
         self.assertTrue(worker.has_headword_rejection(["headword: incorrect translation"]))
