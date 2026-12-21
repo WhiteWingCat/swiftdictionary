@@ -16,7 +16,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-32-shared-han-headword"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-33-japanese-kanji-preservation"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -109,6 +109,7 @@ PLACEHOLDER = re.compile(r"\{\{[^}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|<\/?[A-Za-z][
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 LATIN = re.compile(r"[A-Za-z]")
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
+HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 KANA = re.compile(r"[\u3040-\u30ff]")
 def download_pinned_snapshot(snapshot_download, **kwargs):
     """Retry transient Hugging Face throttling/network failures without weakening pinning."""
@@ -273,6 +274,34 @@ def set_path(obj,path,value):
     for key in path[:-1]: obj=obj[key]
     obj[path[-1]]=value
 
+def preserved_japanese_han(source, source_lang, content_type):
+    """Allow only explicitly referenced Kanji glyphs in Japanese Dictionary translations."""
+    if source_lang != "ja" or content_type != "dictionary_entry" or not isinstance(source,dict):
+        return set()
+    allowed=set(HAN.findall(str(source.get("headword",""))))
+    families=source.get("word_families")
+    if not isinstance(families,list):
+        return allowed
+    for family in families:
+        if not isinstance(family,dict):
+            continue
+        texts=[family.get("label"),family.get("note")]
+        relationships=family.get("relationships")
+        if isinstance(relationships,list):
+            texts.extend(item.get("note") for item in relationships if isinstance(item,dict))
+        for value in texts:
+            if not isinstance(value,str):
+                continue
+            # Japanese source notes quote the exact shared Kanji (e.g. 「生」).
+            # Preserve a single quoted Han glyph, but never whitelist surrounding prose.
+            for quoted in re.findall(r"[「『]([^「」『』]+)[」』]",value):
+                token=quoted.strip()
+                glyphs=HAN.findall(token)
+                if len(glyphs)==1 and token==glyphs[0]:
+                    allowed.add(glyphs[0])
+    return allowed
+
+
 def structural_errors(source, translated, source_lang, target_lang, content_type):
     errors=[]
     if content_type=="dictionary_entry" and isinstance(source.get("headword"),str) and isinstance(translated.get("headword"),str):
@@ -344,7 +373,9 @@ def structural_errors(source, translated, source_lang, target_lang, content_type
             if (LATIN.search(source_text) or CJK.search(target_text)) and not KANA.search(target_text):
                 errors.append(field+" lacks Japanese kana and may be Chinese-only output")
         elif target_lang in {"en","ms"} and CJK.search(source_text):
-            if not LATIN.search(target_text) or CJK.search(target_text):
+            preserved_han=preserved_japanese_han(source,source_lang,content_type)
+            unexpected_han=set(HAN.findall(target_text))-preserved_han
+            if not LATIN.search(target_text) or KANA.search(target_text) or unexpected_han:
                 errors.append(field+" does not use the expected Latin-script target")
     return errors
 
