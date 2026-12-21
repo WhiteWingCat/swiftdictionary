@@ -47,7 +47,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-33-japanese-kanji-preservation"))
+        self.assertTrue(worker.QA_VERSION.endswith("-34-japanese-kanji-preservation"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
