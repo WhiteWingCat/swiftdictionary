@@ -15,6 +15,28 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Malay 'tingkap' and Japanese '窓'",source)
         self.assertIn('"review_batches":4',source)
 
+    def test_japanese_dictionary_detail_fields_are_translated_but_ids_and_readings_are_immutable(self):
+        source={
+            "headword":"学ぶ","reading":"まなぶ","romaji":"manabu","record_kind":"lexical_word",
+            "part_of_speech":"verb","definition":"学習すること。",
+            "jlpt_rationale":"初級でよく使う基本語。",
+            "forms":[{"surface":"学びます","reading":"まなびます","romaji":"manabimasu","form_type":"polite","usage_note":"丁寧な表現。"}],
+            "word_families":[{"id":"ja.family.gaku","relation_type":"shared-kanji","label":"学習に関係する語","note":"学を使う語。","member_word_ids":["ja.word.manabu"]}],
+            "readings":[{"id":"ja.reading.gaku","kana":"がく","romaji":"gaku","type":"on","note":"熟語で使う読み。"}],
+            "senses":[{"id":"ja.sense.manabu.1","part":"verb","definition":"知識を身につける。","examples":["毎日学ぶ。"],"usage_note":"学習の文脈で使う。"}],
+            "character_components":["ja.kanji.gaku"],"related_word_ids":["ja.word.gakkou"]
+        }
+        paths=worker.paths_for(source,"dictionary_entry")
+        labels={".".join(map(str,path)) for path in paths}
+        self.assertIn("jlpt_rationale",labels)
+        self.assertIn("forms.0.usage_note",labels)
+        self.assertIn("word_families.0.label",labels)
+        self.assertIn("word_families.0.note",labels)
+        self.assertIn("readings.0.note",labels)
+        self.assertIn("senses.0.usage_note",labels)
+        for immutable_path in [("reading",),("romaji",),("forms",0,"surface"),("forms",0,"reading"),("forms",0,"romaji"),("word_families",0,"member_word_ids"),("readings",0,"kana"),("character_components",)]:
+            self.assertFalse(any(path[:len(immutable_path)]==immutable_path for path in paths),str(immutable_path))
+
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
         self.assertTrue(worker.QA_VERSION.endswith("-31-deterministic-headword-guard"))
 
