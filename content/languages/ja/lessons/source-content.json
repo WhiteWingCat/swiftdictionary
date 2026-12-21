@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-batch-04",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-batch-05",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -2405,6 +2405,386 @@
           ],
           "answerIndex": 0,
           "explanation": "「はずだったのに」は期待と現実の食い違いを表せます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.no-need",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な説明、意見、変化の記述で使う中級前半の表現として配置。",
+        "level": "N3"
+      },
+      "topic": "不要・必要性",
+      "title": "「ことはない」で必要がないと伝える",
+      "summary": "ある行動をする必要がないことを、相手に安心させるように伝えます。",
+      "explanation": "「ことはない」は、ある行動をする必要がないという意味を表します。「心配することはありません」のように、相手を安心させるときにも使います。「わざわざ来ることはない」は、そこまでする必要はないという意味です。",
+      "points": [
+        "そんなに急ぐことはありません。",
+        "一人で全部することはないですよ。",
+        "分からなければ、無理に答えることはありません。"
+      ],
+      "examples": [
+        {
+          "phrase": "まだ時間がありますから、急ぐことはありません。",
+          "reading": "まだじかんがありますから、いそぐことはありません。",
+          "romaji": "mada jikan ga arimasu kara, isogu koto wa arimasen.",
+          "usageNote": "急ぐ必要がないことを伝える。"
+        },
+        {
+          "phrase": "心配することはないですよ。",
+          "reading": "しんぱいすることはないですよ。",
+          "romaji": "shinpai suru koto wa nai desu yo.",
+          "usageNote": "相手を安心させる。"
+        },
+        {
+          "phrase": "わざわざ駅まで迎えに来ることはありません。",
+          "reading": "わざわざえきまでむかえにくることはありません。",
+          "romaji": "wazawaza eki made mukae ni kuru koto wa arimasen.",
+          "usageNote": "迎えに来る必要がないと伝える。"
+        }
+      ],
+      "mistakes": [
+        "「ことはない」は必要性がないことを表し、能力がないという意味ではありません。",
+        "「ことがない」は経験や頻度を表す別の文型になることがあります。"
+      ],
+      "practices": [
+        {
+          "question": "「心配する必要はありません」に合う表現はどれですか。",
+          "options": [
+            "心配することはありません",
+            "心配したことがあります",
+            "心配することになりました"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ことはありません」は行動する必要がないことを表します。"
+        },
+        {
+          "question": "「無理に買う必要はない」に合う形はどれですか。",
+          "options": [
+            "買うことはありません",
+            "買ったことがあります",
+            "買うことにしました"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ことはない」は不要を表します。"
+        },
+        {
+          "question": "必要がないという意味で使われているのはどれですか。",
+          "options": [
+            "急ぐことはない",
+            "急いだことがある",
+            "急ぐようになった"
+          ],
+          "answerIndex": 0,
+          "explanation": "「急ぐことはない」は急ぐ必要がないという意味です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.logical-conclusion",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な説明、意見、変化の記述で使う中級前半の表現として配置。",
+        "level": "N3"
+      },
+      "topic": "論理的な結論",
+      "title": "「わけだ」で理由から分かることを説明する",
+      "summary": "情報や理由を受けて、納得できる結論を述べます。",
+      "explanation": "「わけだ」は、前に示された理由や情報から、そうなるのが当然だと理解したことを表します。「毎日練習しているのですね。上手なわけです」のように、理由を聞いて納得した気持ちを示せます。「わけではない」は、必ずしもそうとは限らないと部分的に否定する形です。",
+      "points": [
+        "毎日練習しているのですね。上手なわけです。",
+        "道が混んでいたのですか。遅れたわけですね。",
+        "高いからといって、必ず品質がいいわけではありません。"
+      ],
+      "examples": [
+        {
+          "phrase": "毎日練習しているのですね。上手なわけです。",
+          "reading": "まいにちれんしゅうしているのですね。じょうずなわけです。",
+          "romaji": "mainichi renshuu shite iru no desu ne. jouzu na wake desu.",
+          "usageNote": "理由を聞いて納得する。"
+        },
+        {
+          "phrase": "電車が止まっていたのですか。遅れたわけですね。",
+          "reading": "でんしゃがとまっていたのですか。おくれたわけですね。",
+          "romaji": "densha ga tomatte ita no desu ka. okureta wake desu ne.",
+          "usageNote": "状況から結果を理解する。"
+        },
+        {
+          "phrase": "日本料理が好きですが、毎日食べるわけではありません。",
+          "reading": "にほんりょうりがすきですが、まいにちたべるわけではありません。",
+          "romaji": "nihon ryouri ga suki desu ga, mainichi taberu wake dewa arimasen.",
+          "usageNote": "部分的な否定を表す。"
+        }
+      ],
+      "mistakes": [
+        "「わけだ」は理由から導かれる納得や結論を表し、単なる未来の予定ではありません。",
+        "「わけではない」は全面否定ではなく、必ずしもそうではないという意味です。"
+      ],
+      "practices": [
+        {
+          "question": "理由を聞いて納得したときの表現はどれですか。",
+          "options": [
+            "上手なわけです",
+            "上手になるためです",
+            "上手なところです"
+          ],
+          "answerIndex": 0,
+          "explanation": "「わけです」は理由から理解した結論を表します。"
+        },
+        {
+          "question": "「好きだが、いつもするとは限らない」に合うのはどれですか。",
+          "options": [
+            "するわけです",
+            "するわけではありません",
+            "することになりました"
+          ],
+          "answerIndex": 1,
+          "explanation": "「わけではない」は部分的な否定です。"
+        },
+        {
+          "question": "「道が混んでいた。だから遅れたのですね」に合うのはどれですか。",
+          "options": [
+            "遅れたわけですね",
+            "遅れたばかりですね",
+            "遅れるようですね"
+          ],
+          "answerIndex": 0,
+          "explanation": "理由から理解した結果に「わけですね」を使えます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.even-if",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な説明、意見、変化の記述で使う中級前半の表現として配置。",
+        "level": "N3"
+      },
+      "topic": "譲歩条件",
+      "title": "「たとえ～ても」で条件に関係なく述べる",
+      "summary": "ある条件があっても結果や意思が変わらないことを表します。",
+      "explanation": "「たとえ～ても」は、ある条件を仮定しても、後ろの結果や意思が変わらないことを表します。「たとえ雨が降っても行きます」のように使います。前の節には動詞や形容詞のて形、名詞・な形容詞には「でも」を使います。",
+      "points": [
+        "たとえ雨が降っても、試合をします。",
+        "たとえ高くても、必要なら買います。",
+        "たとえ一人でも、最後まで頑張ります。"
+      ],
+      "examples": [
+        {
+          "phrase": "たとえ雨が降っても、試合は行われます。",
+          "reading": "たとえあめがふっても、しあいはおこなわれます。",
+          "romaji": "tatoe ame ga futte mo, shiai wa okonawaremasu.",
+          "usageNote": "条件があっても結果が変わらない。"
+        },
+        {
+          "phrase": "たとえ難しくても、最後まで挑戦します。",
+          "reading": "たとえむずかしくても、さいごまでちょうせんします。",
+          "romaji": "tatoe muzukashikute mo, saigo made chousen shimasu.",
+          "usageNote": "困難でも意思を保つ。"
+        },
+        {
+          "phrase": "たとえ少しだけでも、毎日練習しましょう。",
+          "reading": "たとえすこしだけでも、まいにちれんしゅうしましょう。",
+          "romaji": "tatoe sukoshi dake demo, mainichi renshuu shimashou.",
+          "usageNote": "量が少なくても行うことを勧める。"
+        }
+      ],
+      "mistakes": [
+        "い形容詞は「高くても」のように「くても」にします。",
+        "名詞・な形容詞には「でも」を使います。"
+      ],
+      "practices": [
+        {
+          "question": "「たとえ寒い」の自然な続きはどれですか。",
+          "options": [
+            "寒くても",
+            "寒いでも",
+            "寒くてでも"
+          ],
+          "answerIndex": 0,
+          "explanation": "い形容詞は「くても」にします。"
+        },
+        {
+          "question": "名詞「学生」を使う場合の形はどれですか。",
+          "options": [
+            "学生くても",
+            "学生でも",
+            "学生ても"
+          ],
+          "answerIndex": 1,
+          "explanation": "名詞には「でも」を使います。"
+        },
+        {
+          "question": "条件に関係なく意思が変わらない文はどれですか。",
+          "options": [
+            "雨が降るので行きません",
+            "たとえ雨が降っても行きます",
+            "雨が降ったばかりです"
+          ],
+          "answerIndex": 1,
+          "explanation": "「たとえ～ても」は条件があっても結果や意思が変わらないことを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.proportional-change",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な説明、意見、変化の記述で使う中級前半の表現として配置。",
+        "level": "N3"
+      },
+      "topic": "比例・変化",
+      "title": "「につれて」で一緒に変化することを表す",
+      "summary": "一つの変化に伴って、別のことも変わる様子を説明します。",
+      "explanation": "「につれて」は、一つの変化が進むのと一緒に、別の変化も進むことを表します。前には動詞の辞書形や名詞を置きます。「年を取るにつれて、考え方が変わりました」のように使います。段階的な変化や傾向を説明するのに適しています。",
+      "points": [
+        "年を取るにつれて、考え方が変わります。",
+        "気温が上がるにつれて、氷が溶けます。",
+        "町が発展するにつれて、人口も増えました。"
+      ],
+      "examples": [
+        {
+          "phrase": "日本語を勉強するにつれて、日本の文化にも興味が出てきました。",
+          "reading": "にほんごをべんきょうするにつれて、にほんのぶんかにもきょうみがでてきました。",
+          "romaji": "nihongo o benkyou suru ni tsurete, nihon no bunka ni mo kyoumi ga dete kimashita.",
+          "usageNote": "学習の進行と興味の変化。"
+        },
+        {
+          "phrase": "年を取るにつれて、朝早く起きるようになりました。",
+          "reading": "としをとるにつれて、あさはやくおきるようになりました。",
+          "romaji": "toshi o toru ni tsurete, asa hayaku okiru you ni narimashita.",
+          "usageNote": "時間とともに生活習慣が変化する。"
+        },
+        {
+          "phrase": "経験を重ねるにつれて、自信がついてきます。",
+          "reading": "けいけんをかさねるにつれて、じしんがついてきます。",
+          "romaji": "keiken o kasaneru ni tsurete, jishin ga tsuite kimasu.",
+          "usageNote": "経験の増加に伴う自信の変化。"
+        }
+      ],
+      "mistakes": [
+        "「につれて」は二つの変化が連動して進む場合に使い、単発の一回限りの出来事には通常使いません。",
+        "前の動詞は辞書形にします。"
+      ],
+      "practices": [
+        {
+          "question": "「経験が増える」と一緒に自信も増えることを表すのはどれですか。",
+          "options": [
+            "経験が増えるにつれて、自信がつきます",
+            "経験が増えたばかり、自信がつきます",
+            "経験が増えるために、自信がつきます"
+          ],
+          "answerIndex": 0,
+          "explanation": "「につれて」は連動して進む変化を表します。"
+        },
+        {
+          "question": "「年を取る」の後ろに自然につながるのはどれですか。",
+          "options": [
+            "につれて",
+            "てしまって",
+            "ことにして"
+          ],
+          "answerIndex": 0,
+          "explanation": "変化に伴う別の変化を表すときに使います。"
+        },
+        {
+          "question": "「につれて」の基本的な意味はどれですか。",
+          "options": [
+            "同時に変化する",
+            "過去を後悔する",
+            "許可を求める"
+          ],
+          "answerIndex": 0,
+          "explanation": "一つの変化に伴い、別の変化も進むことを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.in-other-words",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常的な説明、意見、変化の記述で使う中級前半の表現として配置。",
+        "level": "N3"
+      },
+      "topic": "説明・言い換え",
+      "title": "「ということだ」で内容をまとめる",
+      "summary": "情報を言い換えたり、聞いた内容を要約して伝えたりします。",
+      "explanation": "「ということだ」は、前の内容をまとめて説明したり、聞いた情報を伝聞として紹介したりするときに使います。「つまり、来週は休みということです」のように、結論を言い換えることができます。伝聞では「そうだ」と似た働きをする場合がありますが、文章や文脈に合わせて使います。",
+      "points": [
+        "つまり、今日は休みということです。",
+        "説明によると、この道は通れないということです。",
+        "彼は参加しないということでした。"
+      ],
+      "examples": [
+        {
+          "phrase": "このボタンを押すと、電源が切れるということです。",
+          "reading": "このボタンをおすと、でんげんがきれるということです。",
+          "romaji": "kono botan o osu to, dengen ga kireru to iu koto desu.",
+          "usageNote": "操作の意味を説明する。"
+        },
+        {
+          "phrase": "つまり、申込期限は明日までということですね。",
+          "reading": "つまり、もうしこみきげんはあしたまでということですね。",
+          "romaji": "tsumari, moushikomi kigen wa ashita made to iu koto desu ne.",
+          "usageNote": "情報を要約して確認する。"
+        },
+        {
+          "phrase": "ニュースでは、来月から料金が変わるということです。",
+          "reading": "ニュースでは、らいげつからりょうきんがかわるということです。",
+          "romaji": "nyuusu de wa, raigetsu kara ryoukin ga kawaru to iu koto desu.",
+          "usageNote": "聞いた情報を伝える。"
+        }
+      ],
+      "mistakes": [
+        "「ということだ」は内容の要約・説明にも伝聞にも使われるため、文脈で意味を判断します。",
+        "引用する内容は普通形にします。"
+      ],
+      "practices": [
+        {
+          "question": "前の説明をまとめる表現はどれですか。",
+          "options": [
+            "ということです",
+            "たばかりです",
+            "ようにします"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ということです」は内容をまとめたり言い換えたりできます。"
+        },
+        {
+          "question": "「料金が変わる」と聞いた情報を伝える形はどれですか。",
+          "options": [
+            "料金が変わるということです",
+            "料金が変わるなことです",
+            "料金が変わることにしました"
+          ],
+          "answerIndex": 0,
+          "explanation": "普通形に「ということです」を付けます。"
+        },
+        {
+          "question": "「ということだ」の役割として正しいものはどれですか。",
+          "options": [
+            "要約や伝聞",
+            "比較だけ",
+            "命令だけ"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ということだ」は要約・説明や伝聞に使われます。"
         }
       ],
       "revision": 1,
