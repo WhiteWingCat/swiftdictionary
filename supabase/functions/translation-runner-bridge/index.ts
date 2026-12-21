@@ -22,11 +22,12 @@ function configuredAllowedRefs(): string[] {
 const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
-const QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-34-japanese-kanji-preservation";
+const QA_VERSION = "u3.11-local-hymt3-qwen3-4b-single-pass-semantic-fluency-35-japanese-kanji-preservation";
 const PROVIDER_PROFILE =
   "translator=tencent/Hy-MT3-1.8B-GGUF@0296962:Hy-MT3-1.8B-Q4_K_M.gguf:sha256=bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942" +
-  "|semantic_reviewer=Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974:q4_k_m" +
+  "|semantic_reviewer=Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b:Qwen3-4B-Q4_K_M.gguf:sha256=7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5" +
   "|review_mode=single-pass-semantic-fluency" +
+  "|review_batch=mixed-target-context-bounded" +
   "|similarity=sentence-transformers/LaBSE@836121a0533e5664b21c7aacc5d22951f2b8b25b" +
   "|runtime=github-actions-cpu";
 
