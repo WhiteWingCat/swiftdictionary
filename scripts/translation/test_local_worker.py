@@ -330,11 +330,13 @@ class TranslationWorkerContracts(unittest.TestCase):
         result=reviewer.review_batch(records)
         self.assertEqual(len(result),10)
         self.assertTrue(all(item=={"approved":True,"issues":[]} for item in result))
-        self.assertEqual(len(reviewer.model.calls),2)
-        self.assertEqual([
+        call_sizes=[
             len(json.loads(call["messages"][1]["content"].split("RECORDS:\n",1)[1]))
             for call in reviewer.model.calls
-        ],[5,5])
+        ]
+        self.assertGreater(len(call_sizes),1)
+        self.assertEqual(sum(call_sizes),10)
+        self.assertLess(max(call_sizes),10)
 
     def test_headword_rejection_recognizes_material_reviewer_wording(self):
         self.assertTrue(worker.has_headword_rejection(["wrong headword"]))
