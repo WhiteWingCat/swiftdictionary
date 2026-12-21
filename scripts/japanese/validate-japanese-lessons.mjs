@@ -57,6 +57,7 @@ export function validateJapaneseLessons(pkg,options={}){
     else l.points.forEach((v,j)=>checkText(v,f+".points["+j+"]",errors));
     if(!Array.isArray(l.examples)||l.examples.length<2)errors.push(f+".examples must contain at least two examples.");
     else for(const [j,e] of l.examples.entries()){
+      if(!e||typeof e!=="object"||Array.isArray(e)){errors.push(f+".examples["+j+"] must be an object.");continue;}
       checkText(e.phrase,f+".examples["+j+"].phrase",errors);
       if(!nonEmpty(e.reading)||!KANA.test(e.reading))errors.push(f+".examples["+j+"].reading must be kana with Japanese punctuation only.");
       if(!nonEmpty(e.romaji)||!ROMAJI.test(e.romaji)||!/[A-Za-z]/.test(e.romaji))errors.push(f+".examples["+j+"].romaji must be Latin-script pronunciation support.");
@@ -66,10 +67,12 @@ export function validateJapaneseLessons(pkg,options={}){
     else l.mistakes.forEach((v,j)=>checkText(v,f+".mistakes["+j+"]",errors));
     if(!Array.isArray(l.practices)||l.practices.length<3)errors.push(f+".practices must contain at least three questions.");
     else for(const [j,q] of l.practices.entries()){
+      if(!q||typeof q!=="object"||Array.isArray(q)){errors.push(f+".practices["+j+"] must be an object.");continue;}
       checkText(q.question,f+".practices["+j+"].question",errors);
-      if(!Array.isArray(q.options)||q.options.length<2)errors.push(f+".practices["+j+"].options must contain at least two choices.");
-      else q.options.forEach((v,k)=>checkText(v,f+".practices["+j+"].options["+k+"]",errors));
-      if(!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=q.options.length)errors.push(f+".practices["+j+"].answerIndex is outside the option list.");
+      const options=Array.isArray(q.options)?q.options:[];
+      if(options.length<2)errors.push(f+".practices["+j+"].options must contain at least two choices.");
+      else options.forEach((v,k)=>checkText(v,f+".practices["+j+"].options["+k+"]",errors));
+      if(!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=options.length)errors.push(f+".practices["+j+"].answerIndex is outside the option list.");
       checkText(q.explanation,f+".practices["+j+"].explanation",errors);
     }
   }
