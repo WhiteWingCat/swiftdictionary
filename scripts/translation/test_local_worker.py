@@ -37,6 +37,11 @@ class TranslationWorkerContracts(unittest.TestCase):
         for immutable_path in [("reading",),("romaji",),("forms",0,"surface"),("forms",0,"reading"),("forms",0,"romaji"),("word_families",0,"member_word_ids"),("readings",0,"kana"),("character_components",)]:
             self.assertFalse(any(path[:len(immutable_path)]==immutable_path for path in paths),str(immutable_path))
 
+    def test_japanese_adjective_pos_labels_map_to_each_target(self):
+        self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","en"),"i-adjective / na-adjective")
+        self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","zh"),"い形容词 / な形容词")
+        self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","ms"),"kata adjektif-i / kata adjektif-na")
+
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
         self.assertTrue(worker.QA_VERSION.endswith("-31-deterministic-headword-guard"))
 
