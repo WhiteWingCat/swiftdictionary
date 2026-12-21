@@ -4,17 +4,17 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 const REPOSITORY = "WhiteWingCat/swiftdictionary";
 const REPOSITORY_OWNER_ID = "39023800";
 const REPOSITORY_ID = "1427733644";
-const FEATURE_REF = "refs/heads/u3.11-multilingual-translation-bus";
+const FEATURE_REFS = ["refs/heads/u3.11-multilingual-translation-bus", "refs/heads/u4.0-japanese-expansion"];
 const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@`;
 
-function configuredAllowedRef(): string {
+function configuredAllowedRefs(): string[] {
   try {
     const configured = Deno.env.get("TRANSLATION_ALLOWED_REF")?.trim();
-    if (configured && /^refs\/heads\/[A-Za-z0-9._/-]+$/.test(configured)) return configured;
+    if (configured) {\n      const refs = configured.split(",").map(ref => ref.trim()).filter(Boolean);\n      if (refs.length && refs.every(ref => /^refs\\/heads\\/[A-Za-z0-9._/-]+$/.test(ref))) return refs;\n    }
   } catch {
     // Local tests without environment permission retain the Staging-only default.
   }
-  return FEATURE_REF;
+  return FEATURE_REFS;
 }
 const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
@@ -46,7 +46,7 @@ function isUuid(value: unknown): value is string {
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
-export async function authenticate(request: Request, keySet: typeof jwks = jwks, allowedRef: string = configuredAllowedRef()): Promise<void> {
+export async function authenticate(request: Request, keySet: typeof jwks = jwks, allowedRef: string | string[] = configuredAllowedRefs()): Promise<void> {
   const authorization = request.headers.get("authorization") ?? "";
   if (!authorization.startsWith("Bearer ")) throw new Error("Missing GitHub OIDC bearer token.");
   const token = authorization.slice("Bearer ".length).trim();
@@ -55,7 +55,7 @@ export async function authenticate(request: Request, keySet: typeof jwks = jwks,
     payload.repository !== REPOSITORY ||
     payload.repository_owner_id !== REPOSITORY_OWNER_ID ||
     payload.repository_id !== REPOSITORY_ID ||
-    typeof payload.ref !== "string" || payload.ref !== allowedRef ||
+    typeof payload.ref !== "string" || !(Array.isArray(allowedRef) ? allowedRef.includes(payload.ref) : payload.ref === allowedRef) ||
     payload.sub !== `repo:WhiteWingCat@${REPOSITORY_OWNER_ID}/swiftdictionary@${REPOSITORY_ID}:ref:${payload.ref}` ||
     payload.workflow_ref !== `${WORKFLOW_PATH}${payload.ref}` ||
     payload.actor !== ACTOR ||
