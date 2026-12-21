@@ -72,6 +72,17 @@ begin
  )) into v_count;
  if v_count<>0 then raise exception 'Batched enqueue must be idempotent, got %',v_count; end if;
 
+ -- Remove batch-enqueue fixtures after their idempotency assertions so they do
+ -- not alter the deterministic job-claim order used by the later integration checks.
+ select public.u311_withdraw_translation_sources(jsonb_build_array(
+  jsonb_build_object('content_type','dictionary_entry','source_id','ci-batch-1','source_language','en'),
+  jsonb_build_object('content_type','dictionary_entry','source_id','ci-batch-2','source_language','en')
+ )) into v_count;
+ if exists(select 1 from private.translation_jobs
+  where source_id in ('ci-batch-1','ci-batch-2') and status<>'superseded') then
+  raise exception 'Batch enqueue test fixtures must be withdrawn before worker-claim assertions';
+ end if;
+
  select public.u311_enqueue_translation_jobs(
   'dictionary_entry','ci-self-translation','1','ja',
   '{"headword":"こんにちは","definition":"挨拶"}'::jsonb,'dictionary-v1','ci-test'
