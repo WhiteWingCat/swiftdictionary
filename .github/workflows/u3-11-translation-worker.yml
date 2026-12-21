@@ -118,9 +118,9 @@ jobs:
           if [ "$SCAN_CONFIGURE_ROLLOUT" = "true" ]; then
             case "$SCAN_TARGET_LANGUAGE" in
               ja) SOURCE_ORDER="en,zh,ms" ;;
-              en) SOURCE_ORDER="ja" ;;
-              zh) SOURCE_ORDER="en,ms" ;;
-              ms) SOURCE_ORDER="en,zh" ;;
+              en) SOURCE_ORDER="ja,zh,ms" ;;
+              zh) SOURCE_ORDER="ja,en,ms" ;;
+              ms) SOURCE_ORDER="ja,en,zh" ;;
               *) echo "::error::Unsupported target language for course-first rollout."; exit 1 ;;
             esac
             node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE" --configure-order "$SOURCE_ORDER"
