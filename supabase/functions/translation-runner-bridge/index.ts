@@ -228,7 +228,7 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       return json({ ok: false, error: "Enqueue batches must contain 1 to 20 source records." }, 400);
     }
     const allowedTypes = new Set(["dictionary_entry", "lesson", "daily_learning_item", "flashcard_item"]);
-    let enqueued = 0;
+    const normalizedJobs: Record<string, unknown>[] = [];
     for (const item of body.jobs) {
       if (!isRecord(item) || !allowedTypes.has(String(item.content_type))) {
         return json({ ok: false, error: "Unsupported source content envelope." }, 400);
@@ -242,19 +242,21 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       ) {
         return json({ ok: false, error: "Invalid or oversized source record." }, 400);
       }
-      const { data, error } = await supabase.rpc("u311_enqueue_translation_jobs", {
-        p_content_type: item.content_type,
-        p_source_id: item.source_id,
-        p_source_revision: item.source_revision,
-        p_source_language: item.source_language,
-        p_source_payload: item.payload,
-        p_schema_version: typeof item.schema_version === "string" ? item.schema_version.slice(0, 64) : "1",
-        p_prompt_version: typeof item.prompt_version === "string" ? item.prompt_version.slice(0, 64) : "u3.11-1",
+      normalizedJobs.push({
+        content_type: item.content_type,
+        source_id: item.source_id,
+        source_revision: item.source_revision,
+        source_language: item.source_language,
+        payload: item.payload,
+        schema_version: typeof item.schema_version === "string" ? item.schema_version.slice(0, 64) : "1",
+        prompt_version: typeof item.prompt_version === "string" ? item.prompt_version.slice(0, 64) : "u3.11-1",
       });
-      if (error) return json({ ok: false, error: "Source enqueue RPC rejected a record." }, 502);
-      enqueued += Number(data) || 0;
     }
-    return json({ ok: true, validated: body.jobs.length, enqueued });
+    const { data, error } = await supabase.rpc("u311_enqueue_translation_jobs_batch", {
+      p_jobs: normalizedJobs,
+    });
+    if (error) return json({ ok: false, error: "Batched source enqueue RPC rejected the request." }, 502);
+    return json({ ok: true, validated: normalizedJobs.length, enqueued: Number(data) || 0 });
   }
 
   if (!enabled || !Number.isInteger(dailyBudget) || dailyBudget <= 0) {
