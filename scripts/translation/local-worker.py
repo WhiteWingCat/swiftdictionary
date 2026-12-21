@@ -1252,7 +1252,7 @@ def run_queue(limit,bridge,model_factory=None):
     while totals["claimed"]<limit:
         # Keep claims aligned with the ten-record batch size validated by the CPU benchmark.
         batch_size=min(10,limit-totals["claimed"])
-        claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":batch_size})
+        claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":batch_size,"qa_version":QA_VERSION})
         if claim.get("disabled"):
             disabled=True
             break
@@ -1265,7 +1265,7 @@ def run_queue(limit,bridge,model_factory=None):
         pending_jobs=[]
         for job in jobs:
             try:
-                reuse=bridge.call({"action":"reuse","worker_id":worker_id,"job_id":job.get("id")})
+                reuse=bridge.call({"action":"reuse","worker_id":worker_id,"job_id":job.get("id"),"qa_version":QA_VERSION})
                 if reuse.get("reused") is True:
                     totals["published"]+=1
                     totals["reused"]+=1
@@ -1492,7 +1492,7 @@ def run_queue(limit,bridge,model_factory=None):
                 current_stage="publication"
                 stage=time.perf_counter()
                 result=bridge.call({
-                    "action":"publish","worker_id":worker_id,
+                    "action":"publish","worker_id":worker_id,"qa_version":QA_VERSION,
                     "job_id":job_id,"translated_payload":translated
                 })
                 metrics["publication_ms"]=round((time.perf_counter()-stage)*1000,3)
