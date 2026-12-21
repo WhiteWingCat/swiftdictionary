@@ -17,8 +17,8 @@ REVIEWER = "Qwen/Qwen3-4B-GGUF"
 REVIEWER_REV = "bc640142c66e1fdd12af0bd68f40445458f3869b"
 REVIEWER_FILES = ["Qwen3-4B-Q4_K_M.gguf"]
 REVIEWER_SHA256 = "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
-QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-36-japanese-kanji-preservation"
-PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
+QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-batch10-split-fallback-37-japanese-kanji-preservation"
+PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass-max10|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
 CPU_THREADS = max(1, min(2, os.cpu_count() or 2))
@@ -732,7 +732,7 @@ class LocalSemanticReviewer:
                 ))
             except Exception:
                 prompt_tokens=0
-            if prompt_tokens>7200:
+            if prompt_tokens>6600:
                 midpoint=max(1,len(records)//2)
                 print(json.dumps({"event":"review_batch_context_split",
                     "records":len(records),"estimated_prompt_tokens":prompt_tokens,
@@ -1403,19 +1403,31 @@ def run_queue(limit,bridge,model_factory=None):
 
         # The reviewer supports mixed target languages with per-record language
         # metadata and target-specific fluency guidance. Combine target groups
-        # into one bounded inference to avoid repeating the same 8B model setup
+        # into one bounded inference to avoid repeating the same 4B model setup
         # and prompt overhead three times for a ten-job claim.
         for (review_kind,review_source),review_candidates in review_candidates_by_group.items():
-            # Keep each mixed-target reviewer prompt comfortably below the
-            # 8K context window. Five typical dictionary records fit; larger
-            # records split earlier by serialized source+target size.
+            # Size chunks from the exact translatable-field projection sent to the
+            # reviewer, not the full source objects containing immutable metadata.
+            # A ten-job claim can use one inference when it fits; the model-token
+            # guard below still splits any oversized prompt safely.
             review_chunks=[]; current_chunk=[]; current_chars=0
             for candidate in review_candidates:
-                record_chars=(
-                    len(json.dumps(candidate["job"]["source_payload"],ensure_ascii=False))+
-                    len(json.dumps(candidate["translated"],ensure_ascii=False))
-                )
-                if current_chunk and (len(current_chunk)>=5 or current_chars+record_chars>20000):
+                source_payload=candidate["job"]["source_payload"]
+                translated_payload=candidate["translated"]
+                review_fields=[]
+                for path in paths_for(source_payload,review_kind):
+                    review_fields.append({
+                        "path":".".join(map(str,path)),
+                        "source":get_path(source_payload,path),
+                        "translation":get_path(translated_payload,path),
+                    })
+                record_chars=len(json.dumps({
+                    "source_language":candidate["source_language"],
+                    "target_language":candidate["target_language"],
+                    "content_type":review_kind,
+                    "fields":review_fields,
+                },ensure_ascii=False))
+                if current_chunk and (len(current_chunk)>=10 or current_chars+record_chars>30000):
                     review_chunks.append(current_chunk)
                     current_chunk=[]; current_chars=0
                 current_chunk.append(candidate); current_chars+=record_chars

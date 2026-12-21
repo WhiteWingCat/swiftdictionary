@@ -179,7 +179,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
         with mock.patch.object(worker,"structural_errors",return_value=[]):
             result=worker.run_queue(10,bridge,lambda:models)
         self.assertEqual(result["published"],10)
-        self.assertEqual([len(batch) for batch in reviewer.batches],[5,5])
+        self.assertEqual([len(batch) for batch in reviewer.batches],[10])
         batch_targets=[{record["target_language"] for record in batch} for batch in reviewer.batches]
         self.assertEqual(set().union(*batch_targets),{"en","zh","ms"})
         self.assertTrue(any(len(targets)>1 for targets in batch_targets))
