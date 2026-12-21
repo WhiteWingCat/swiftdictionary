@@ -79,6 +79,7 @@ jobs:
       - run: node scripts/translation/test-source-withdrawals.mjs
       - run: node --check scripts/translation/scan-course-sources.mjs
       - run: node scripts/translation/scan-course-sources.mjs --target ko --source en --dry-run
+      - run: node scripts/translation/scan-course-sources.mjs --target en --source ja --dry-run
       - run: node scripts/translation/test-enqueue-via-oidc.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
       - run: node --check scripts/translation/export-lesson-sources.mjs
