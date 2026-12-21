@@ -240,7 +240,8 @@ Deno.test("source enqueue remains disabled unless its separate flag is enabled",
   );
   assertEquals(enabled.status, 200);
   assertEquals((await enabled.json()).enqueued, 2);
-  assertEquals(supabase.calls[0].name, "u311_enqueue_translation_jobs");
+  assertEquals(supabase.calls[0].name, "u311_enqueue_translation_jobs_batch");
+  assertEquals((supabase.calls[0].args.p_jobs as unknown[]).length, 1);
 });
 
 Deno.test("source enqueue rejects oversized batches and unsupported content types", async () => {
