@@ -109,16 +109,16 @@
       "files": [
         "content/languages/ja/lessons/source-content.json"
       ],
-      "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-batch-06",
+      "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-batch-07",
       "curriculum": "JLPT-aligned everyday Japanese; N5–N1 bands are estimated curriculum placements, not official exhaustive lists",
       "lessonCounts": {
         "N5": 10,
         "N4": 10,
         "N3": 16,
-        "N2": 10,
+        "N2": 20,
         "N1": 0
       },
-      "totalLessons": 46,
+      "totalLessons": 56,
       "releaseStatus": "in-progress",
       "runtimeEnabled": false,
       "translationOwnership": "Japanese lesson source records are source-only; en/zh/ms translations are separate revision-aware Translation Bus reviewer outputs",
@@ -204,7 +204,7 @@
     "Japanese-source ja-to-en/zh/ms outputs remain planned for the U4.0 Translation Bus integration and are separate from the existing en/zh/ms-to-ja target overlays.",
     "Japanese Dictionary filter metadata covers topics, parts of speech, estimated JLPT bands and writing systems. The filter UI implementation remains dormant until the Japanese source Dictionary is activated; existing-course Japanese translation overlays are unaffected.",
     "The Japanese source package now includes nine curated shared-kanji word families linking 34 existing headwords; these relationships supplement rather than inflate the lexical headword count.",
-    "Japanese Lessons authoring contains 46 source lessons (10 estimated N5, 10 estimated N4, 16 estimated N3 and 10 estimated N2) with 138 practice questions; the package remains in-progress and is not runtime-enabled."
+    "Japanese Lessons authoring contains 56 source lessons (10 estimated N5, 10 estimated N4, 16 estimated N3 and 20 estimated N2) with 168 practice questions; the package remains in-progress and is not runtime-enabled."
   ],
   "contentContract": "content/languages/ja/README.md",
   "contentValidator": "scripts/japanese/validate-japanese-source-content.mjs",
