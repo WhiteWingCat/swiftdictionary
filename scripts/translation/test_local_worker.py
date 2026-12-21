@@ -828,6 +828,14 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.TRANSLATOR_FILE,"Hy-MT3-1.8B-Q4_K_M.gguf")
         self.assertEqual(len(worker.TRANSLATOR_SHA256),64)
 
+    def test_reviewer_model_is_pinned_to_qwen3_4b(self):
+        self.assertEqual(worker.REVIEWER,"Qwen/Qwen3-4B-GGUF")
+        self.assertEqual(worker.REVIEWER_REV,"bc640142c66e1fdd12af0bd68f40445458f3869b")
+        self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
+        self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
+        self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
+        self.assertIn("qwen3-4b-single-pass-semantic-fluency-35",worker.QA_VERSION)
+
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
             def __init__(self):
