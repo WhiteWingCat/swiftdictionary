@@ -640,6 +640,31 @@ class TranslationWorkerContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"wrong headword"):
             worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",FakeTranslator(),FakeReviewer())
 
+    def test_known_batch_headword_rejection_skips_redundant_first_review(self):
+        class FakeTranslator:
+            def __init__(self): self.calls=[]
+            def translate_headword(self,headword,part_of_speech,definition,source,target):
+                self.calls.append((headword,part_of_speech,definition,source,target))
+                return "water"
+        class FakeReviewer:
+            def __init__(self): self.calls=[]
+            def review(self,*args,**kwargs):
+                self.calls.append(kwargs.get("headword_backtranslation"))
+                if kwargs.get("headword_backtranslation")!="water":
+                    raise AssertionError("Known batch rejection should go straight to contextual review")
+                return True
+        source={"headword":"water","part_of_speech":"noun","definition":"A clear liquid."}
+        target={"headword":"air","part_of_speech":"kata nama","definition":"Cecair jernih."}
+        issues=["Headword tidak tepat: 'air' merujuk kepada 'air' (udara), bukan air minuman."]
+        translator=FakeTranslator(); reviewer=FakeReviewer()
+        result=worker.review_with_headword_backtranslation(
+            source,target,"en","ms","dictionary_entry",translator,reviewer,
+            known_rejection_issues=issues
+        )
+        self.assertTrue(result["used"])
+        self.assertEqual(reviewer.calls,["water"])
+        self.assertEqual(len(translator.calls),1)
+
     def test_semantic_review_includes_fluency_in_the_same_inference(self):
         class FakeModel:
             def __init__(self): self.calls=[]
