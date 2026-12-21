@@ -16,7 +16,7 @@ EMBEDDER_REV = "836121a0533e5664b21c7aacc5d22951f2b8b25b"
 REVIEWER = "Qwen/Qwen3-8B-GGUF"
 REVIEWER_REV = "7c41481f57cb95916b40956ab2f0b139b296d974"
 REVIEWER_FILES = ["Qwen3-8B-Q4_K_M.gguf"]
-QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-33-japanese-kanji-preservation"
+QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-34-japanese-kanji-preservation"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:q4_k_m|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -1328,39 +1328,31 @@ def run_queue(limit,bridge,model_factory=None):
                 "source_language":group_source,"target_language":group_target,
                 "content_type":group_kind,
             } for candidate in review_candidates]
+            # review_batch already checks semantic fidelity AND target-language fluency
+            # in one independent Qwen inference (see LocalSemanticReviewer.review).
+            # Calling review_fluency_batch again duplicated the same 8B CPU inference
+            # for every compatible group without adding an independent model or signal.
             review_started=time.perf_counter()
             try:
                 verdicts=reviewer.review_batch(review_records)
                 if len(verdicts)!=len(review_candidates):
                     raise ValueError("Batch reviewer returned an incomplete verdict set")
             except Exception as batch_review_error:
-                print(json.dumps({"event":"semantic_review_batch_fallback",
+                print(json.dumps({"event":"semantic_fluency_review_batch_fallback",
                     "source_language":group_source,"target_language":group_target,
                     "batch_size":len(review_candidates),"reason":str(batch_review_error)[:300]}),file=sys.stderr)
-                # The per-record path below remains the fail-closed fallback.
+                # The per-record path below remains the fail-closed fallback and
+                # still runs both semantic and fluency checks before publication.
                 continue
             batch_review_ms=(time.perf_counter()-review_started)*1000
             per_review_ms=round(batch_review_ms/len(review_candidates),3)
-            fluency_started=time.perf_counter()
-            try:
-                fluency_verdicts=reviewer.review_fluency_batch(review_records)
-                if len(fluency_verdicts)!=len(review_candidates):
-                    raise ValueError("Fluency reviewer returned an incomplete verdict set")
-            except Exception as batch_fluency_error:
-                print(json.dumps({"event":"fluency_review_batch_fallback",
-                    "source_language":group_source,"target_language":group_target,
-                    "batch_size":len(review_candidates),"reason":str(batch_fluency_error)[:300]}),file=sys.stderr)
-                # The per-record fallback below must pass both independent review gates.
-                continue
-            batch_fluency_ms=(time.perf_counter()-fluency_started)*1000
-            per_fluency_ms=round(batch_fluency_ms/len(review_candidates),3)
-            for candidate,verdict,fluency_verdict in zip(review_candidates,verdicts,fluency_verdicts):
+            for candidate,verdict in zip(review_candidates,verdicts):
                 item=candidate["job"]; job_id=item.get("id")
                 qa_metrics={**candidate["qa_metrics"],
                     "semantic_review_ms":per_review_ms,
                     "semantic_review_batch_size":len(review_candidates),
-                    "fluency_review_ms":per_fluency_ms,
-                    "fluency_review_batch_size":len(review_candidates)}
+                    "semantic_fluency_review_ms":per_review_ms,
+                    "fluency_review_mode":"included_in_semantic_review"}
                 semantic_error=None
                 if verdict.get("approved") is not True:
                     issues=verdict.get("issues",[])
@@ -1371,24 +1363,21 @@ def run_queue(limit,bridge,model_factory=None):
                                 item["source_payload"],candidate["translated"],group_source,
                                 group_target,group_kind,translator,reviewer
                             )
+                            extra_review_ms=round((time.perf_counter()-fallback_started)*1000,3)
                             qa_metrics["semantic_review_ms"]=round(
-                                qa_metrics["semantic_review_ms"]+
-                                (time.perf_counter()-fallback_started)*1000,3
+                                qa_metrics["semantic_review_ms"]+extra_review_ms,3
+                            )
+                            qa_metrics["semantic_fluency_review_ms"]=round(
+                                qa_metrics["semantic_fluency_review_ms"]+extra_review_ms,3
                             )
                             qa_metrics["headword_backtranslation_used"]=headword_check["used"]
                             qa_metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
                         except Exception as error:
                             semantic_error=str(error)
                     else:
-                        semantic_error="Semantic reviewer rejected translation: "+json.dumps(issues,ensure_ascii=False)
-                fluency_error=None
-                if fluency_verdict.get("approved") is not True:
-                    fluency_error="Target-language fluency reviewer rejected translation: "+json.dumps(
-                        fluency_verdict.get("issues",[]),ensure_ascii=False)
+                        semantic_error="Semantic/fluency reviewer rejected translation: "+json.dumps(issues,ensure_ascii=False)
                 if semantic_error:
                     pre_review[job_id]={**qa_metrics,"failed_stage":"semantic_review","error":semantic_error}
-                elif fluency_error:
-                    pre_review[job_id]={**qa_metrics,"failed_stage":"target_language_fluency","error":fluency_error}
                 else:
                     pre_review[job_id]=qa_metrics
         for job in jobs:
