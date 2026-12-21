@@ -284,9 +284,14 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertTrue(worker.has_headword_rejection(["wrong headword"]))
         self.assertTrue(worker.has_headword_rejection(["headword: incorrect translation"]))
         self.assertTrue(worker.has_headword_rejection(["headword mismatch with source"]))
+        self.assertTrue(worker.has_headword_rejection(["Headword tidak tepat: 'gunung' merujuk kepada 'mountain' dalam bahasa Melayu."]))
+        self.assertTrue(worker.has_headword_rejection(["見出し語が間違っています"]))
+        self.assertTrue(worker.has_headword_rejection(["词头不正确"]))
         self.assertTrue(worker.has_headword_rejection([
             "headword: incorrect translation","definition: incorrect translation"
         ]))
+        self.assertTrue(worker.is_headword_only_rejection(["Headword tidak tepat: 'gunung' merujuk kepada 'mountain' juga."]))
+        self.assertTrue(worker.is_headword_only_rejection(["見出し語が間違っています"]))
         self.assertFalse(worker.has_headword_rejection(["definition: incorrect translation"]))
         self.assertFalse(worker.has_headword_rejection(["headword: alternative phrasing"]))
         self.assertFalse(worker.has_headword_rejection([]))
