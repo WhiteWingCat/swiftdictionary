@@ -18,7 +18,7 @@ class TranslationWorkerContracts(unittest.TestCase):
     def test_japanese_dictionary_detail_fields_are_translated_but_ids_and_readings_are_immutable(self):
         source={
             "headword":"学ぶ","reading":"まなぶ","romaji":"manabu","record_kind":"lexical_word",
-            "part_of_speech":"verb","definition":"学習すること。",
+            "part_of_speech":"verb","conjugation_class":"godan-verb","definition":"学習すること。",
             "jlpt_rationale":"初級でよく使う基本語。",
             "forms":[{"surface":"学びます","reading":"まなびます","romaji":"manabimasu","form_type":"polite","usage_note":"丁寧な表現。"}],
             "word_families":[{"id":"ja.family.gaku","relation_type":"shared-kanji","label":"学習に関係する語","note":"学を使う語。","member_word_ids":["ja.word.manabu"]}],
@@ -29,6 +29,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         paths=worker.paths_for(source,"dictionary_entry")
         labels={".".join(map(str,path)) for path in paths}
         self.assertIn("jlpt_rationale",labels)
+        self.assertIn("conjugation_class",labels)
         self.assertIn("forms.0.usage_note",labels)
         self.assertIn("word_families.0.label",labels)
         self.assertIn("word_families.0.note",labels)
