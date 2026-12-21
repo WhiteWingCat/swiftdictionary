@@ -39,15 +39,6 @@ test("Japanese lesson manifest counts and activation state match source package"
  assert.equal(manifest.packages.lessons.totalLessons,pkg.lessons.length);
  assert.equal(manifest.packages.lessons.contentVersion,pkg.contentVersion);
  assert.equal(manifest.packages.lessons.runtimeEnabled,false);
- const html=fs.readFileSync("index.html","utf8");
- assert.ok(html.includes('id="lessonJlptFilter"'));
- assert.ok(runtime.includes("const availableLevels=jlptOrder.filter"));
- assert.ok(runtime.includes("item.jlpt?.level===ls.jlptLevel"));
- const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
- assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja1"));
- assert.ok(featureLoader.includes("lessons-ui.css?v=4.0.0-ja1"));
- assert.ok(html.includes("js/core/content-loader.js?v=4.0.0-ja1"));
- assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja1"));
 });
 
 test("runtime exporter maps JLPT bands to existing Lessons tabs",()=>{
@@ -83,6 +74,15 @@ test("Japanese runtime asset is wired without activating the course",()=>{
  const loader=fs.readFileSync("js/core/content-loader.js","utf8");
  const runtime=fs.readFileSync("lessons.js","utf8");
  const registry=fs.readFileSync("js/core/language-registry.js","utf8");
+ const html=fs.readFileSync("index.html","utf8");
+ assert.ok(html.includes('id="lessonJlptFilter"'));
+ assert.ok(runtime.includes("const availableLevels=jlptOrder.filter"));
+ assert.ok(runtime.includes("item.jlpt?.level===ls.jlptLevel"));
+ const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
+ assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja1"));
+ assert.ok(featureLoader.includes("lessons-ui.css?v=4.0.0-ja1"));
+ assert.ok(html.includes("js/core/content-loader.js?v=4.0.0-ja1"));
+ assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja1"));
  assert.ok(loader.includes("data/japanese-lessons-u4.0.js?v=4.0.0-ja1"));
  assert.equal(manifest.packages.lessons.runtimeAsset,"data/japanese-lessons-u4.0.js");
  assert.equal(manifest.packages.lessons.runtimeEnabled,false);
