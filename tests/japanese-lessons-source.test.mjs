@@ -58,7 +58,7 @@ test("runtime exporter preserves Japanese readings and adapts practice answer fi
  assert.ok(lesson);
  assert.equal(lesson.examples[0].phrase,"おはようございます。");
  assert.equal(lesson.examples[0].reading,"おはようございます。");
- assert.equal(typeof lesson.examples[0].romaji,"string");
+ assert.equal(typeof lesson.examples[0].pronunciation,"string");
  assert.equal(typeof lesson.practices[0].q,"string");
  assert.ok(Array.isArray(lesson.practices[0].options));
  assert.equal(Number.isInteger(lesson.practices[0].answer),true);
