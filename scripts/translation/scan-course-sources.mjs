@@ -8,7 +8,7 @@ import {pathToFileURL} from "node:url";
 import {readEnvelopes,enqueue,enqueueDatabaseCourseSources,configureRollout,completeCourseScan} from "./enqueue-via-oidc.mjs";
 
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
-const target=arg("--target"),targetsRaw=arg("--targets"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run");
+const target=arg("--target"),targetsRaw=arg("--targets"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run"),skipStaticEnqueue=args.includes("--skip-static-enqueue");
 const supported=["en","zh","ms","ja"];
 const targets=targetsRaw?targetsRaw.split(",").map(x=>x.trim()).filter(Boolean):[target];
 if(!targets.length||targets.length>20||new Set(targets).size!==targets.length||
@@ -63,7 +63,7 @@ try{
   for(const language of targets){
    databaseSourceCounts[language]=await enqueueDatabaseCourseSources(language,source,bridgeUrl);
   }
-  const queued=await enqueue(rows,bridgeUrl);
+  const queued=skipStaticEnqueue?{validated:rows.length,enqueued:0,staticEnqueueSkipped:true}:await enqueue(rows,bridgeUrl);
   const scanResults={};
   for(const language of targets){
    const totalSourceCount=rows.length+databaseSourceCounts[language];
