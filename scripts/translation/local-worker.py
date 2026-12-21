@@ -131,7 +131,7 @@ def download_pinned_snapshot(snapshot_download, **kwargs):
 
 MAX_BYTES, MAX_TOKENS, BATCH = 65536, 512, 8
 MIN_SIMILARITY = 0.42
-IMMUTABLE = {"id","code","reading","romaji","surface","form_type","relation_type","question_type","difficulty","correct_option_id","expected_boolean","accepted_answers","answer","answer_index","answerIndex","order","level","topicId","topic_id","learning_objective_id","source_lesson_id"}
+IMMUTABLE = {"id","code","reading","romaji","surface","form_type","relation_type","type","jlpt_band","record_kind","classification","confidence","sourceType","sourceName","license","modelName","modelVersion","generatedAt","question_type","difficulty","correct_option_id","expected_boolean","accepted_answers","answer","answer_index","answerIndex","order","level","topicId","topic_id","learning_objective_id","source_lesson_id"}
 DAILY_TEXT = {"title","body","example","definition","tip","category","examples","questions","explanation","q","instruction","summary","prompt","applicationExamples","description","details"}
 FLASH_TEXT = {"definition","example","examples","description","details"}
 QUIZ_TEXT = {"prompt","explanation"}
@@ -227,7 +227,7 @@ def dictionary_pos_paths(paths, content_type):
     return [path for path in paths if path and path[-1] in {"part","part_of_speech"}]
 
 def immutable(content_type, path, key):
-    if key in IMMUTABLE or key.endswith(("_id","_code","_revision")): return True
+    if key in IMMUTABLE or key.endswith(("_id","_ids","_code","_revision","_components")): return True
     if content_type == "lesson":
         return key in {"word","headword","term","targetWord","phrase","pinyin","reading","furigana","pronunciation","phonetic","audio","image","url"}
     if content_type == "daily_learning_item":
