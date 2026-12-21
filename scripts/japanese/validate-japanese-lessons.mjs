@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const BANDS = new Set(["N5","N4","N3","N2","N1"]);
 const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ーゝゞヽヾ・。、！？「」『』（）\s]+$/u;
-const ROMAJI = /^[\p{Script=Latin}\p{M}\\s,'’.-]+$/u;
+const ROMAJI = /^[\p{Script=Latin}\p{M}\s,'’.-]+$/u;
 const TRANSLATION_KEYS = new Set(["translation","translations","translationprovenance","translationstatus","headwordtranslations"]);
 const REQUIRED_TEXT = ["topic","title","summary","explanation"];
 
