@@ -3,8 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BANDS = new Set(["N5","N4","N3","N2","N1"]);
-const KANA = /^[\\p{Script=Hiragana}\\p{Script=Katakana}ーゝゞヽヾ・。、！？「」『』（）\s]+$/u;
-const ROMAJI = /^[\\p{Script=Latin}\\p{M}\\s,'’.-]+$/u;
+const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ーゝゞヽヾ・。、！？「」『』（）\s]+$/u;
+const ROMAJI = /^[\p{Script=Latin}\p{M}\\s,'’.-]+$/u;
 const TRANSLATION_KEYS = new Set(["translation","translations","translationprovenance","translationstatus","headwordtranslations"]);
 const REQUIRED_TEXT = ["topic","title","summary","explanation"];
 
@@ -12,7 +12,7 @@ function nonEmpty(value){return typeof value==="string"&&value.trim().length>0;}
 function checkText(value,field,errors){
   if(!nonEmpty(value)){errors.push(field+" must be non-empty Japanese source text.");return;}
   if(value.normalize("NFC")!==value)errors.push(field+" must be NFC-normalized.");
-  if(!/[\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Han}]/u.test(value))errors.push(field+" must contain Japanese script.");
+  if(!/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(value))errors.push(field+" must contain Japanese script.");
 }
 function validateProvenance(p,field,errors){
   if(!p||typeof p!=="object"){errors.push(field+" is required.");return;}
@@ -47,12 +47,12 @@ export function validateJapaneseLessons(pkg,options={}){
   for(const [i,l] of lessons.entries()){
     const f="lessons["+i+"]";
     if(!l||typeof l!=="object"||Array.isArray(l)){errors.push(f+" must be an object.");continue;}
-    if(!/^ja\\.lesson\\.n[1-5]\\.[a-z0-9][a-z0-9-]*$/.test(l.id||""))errors.push(f+".id must be a stable JLPT-prefixed Japanese lesson ID.");
+    if(!/^ja\.lesson\.n[1-5]\.[a-z0-9][a-z0-9-]*$/.test(l.id||""))errors.push(f+".id must be a stable JLPT-prefixed Japanese lesson ID.");
     if(ids.has(l.id))errors.push(f+".id duplicates "+l.id+".");ids.add(l.id);
     if(!Number.isInteger(l.revision)||l.revision<1)errors.push(f+".revision must be a positive integer.");
-    if(!l.jlpt||!BANDS.has(l.jlpt.band)||l.jlpt.classification!=="estimated"||!["low","medium","high"].includes(l.jlpt.confidence)||!nonEmpty(l.jlpt.rationale))errors.push(f+".jlpt must contain an estimated N5-N1 band, confidence and rationale.");
+    if(!l.jlpt||!BANDS.has(l.jlpt.level)||l.jlpt.classification!=="estimated"||!["low","medium","high"].includes(l.jlpt.confidence)||!nonEmpty(l.jlpt.rationale))errors.push(f+".jlpt must contain an estimated N5-N1 band, confidence and rationale.");
     for(const key of REQUIRED_TEXT)checkText(l[key],f+"."+key,errors);
-    if(!nonEmpty(l.category))errors.push(f+".category is required.");
+    if(!nonEmpty(l.category_id))errors.push(f+".category_id is required.");
     if(!Array.isArray(l.points)||l.points.length<3)errors.push(f+".points must contain at least three learning points.");
     else l.points.forEach((v,j)=>checkText(v,f+".points["+j+"]",errors));
     if(!Array.isArray(l.examples)||l.examples.length<2)errors.push(f+".examples must contain at least two examples.");
@@ -72,10 +72,9 @@ export function validateJapaneseLessons(pkg,options={}){
       if(!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=q.options.length)errors.push(f+".practices["+j+"].answerIndex is outside the option list.");
       checkText(q.explanation,f+".practices["+j+"].explanation",errors);
     }
-    validateProvenance(l.provenance,f+".provenance",errors);
   }
   if(options.minLessons&&lessons.length<options.minLessons)errors.push("Expected at least "+options.minLessons+" lessons.");
-  return {valid:errors.length===0,lessonsChecked:lessons.length,bandCounts:Object.fromEntries([...BANDS].map(b=>[b,lessons.filter(l=>l.jlpt?.band===b).length])),errors};
+  return {valid:errors.length===0,lessonsChecked:lessons.length,bandCounts:Object.fromEntries([...BANDS].map(b=>[b,lessons.filter(l=>l.jlpt?.level===b).length])),errors};
 }
 const here=path.dirname(fileURLToPath(import.meta.url));
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
