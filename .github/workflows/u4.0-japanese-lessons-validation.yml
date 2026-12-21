@@ -6,6 +6,7 @@ on:
       - u4.0-japanese-expansion
     paths:
       - "content/languages/ja/lessons/**"
+      - "content/languages/ja/manifest.json"
       - "scripts/japanese/validate-japanese-lessons.mjs"
       - "scripts/japanese/export-japanese-lessons.mjs"
       - "scripts/translation/export-lesson-sources.mjs"
@@ -24,6 +25,7 @@ on:
       - u4.0-japanese-expansion
     paths:
       - "content/languages/ja/lessons/**"
+      - "content/languages/ja/manifest.json"
       - "scripts/japanese/validate-japanese-lessons.mjs"
       - "scripts/japanese/export-japanese-lessons.mjs"
       - "scripts/translation/export-lesson-sources.mjs"
