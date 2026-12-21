@@ -1089,10 +1089,18 @@ def _normalize_headword(value):
     return re.sub(r"^[^\w]+|[^\w]+$","",value,flags=re.UNICODE)
 
 def is_headword_issue(issue):
-    value=re.sub(r"[^a-z]+"," ",str(issue).lower()).strip()
-    return "headword" in value and any(term in value for term in (
-        "wrong","incorrect","mismatch","inaccurate","not correct","invalid","mis translated"
-    ))
+    # The semantic reviewer may describe a headword defect in the target language.
+    # Normalize Unicode but retain non-Latin scripts so Chinese/Japanese verdicts
+    # are recognized instead of silently bypassing contextual back-translation.
+    value=unicodedata.normalize("NFKC",str(issue)).casefold()
+    headword_markers=("headword","head word","kata utama","perkataan utama","词头","词条","見出し語")
+    incorrect_markers=(
+        "wrong","incorrect","mismatch","inaccurate","not correct","invalid","mis translated",
+        "not accurate","not match","tidak tepat","tidak betul","salah","keliru",
+        "错误","不正确","不匹配","不准确","間違","誤り","不適切"
+    )
+    return (any(marker in value for marker in headword_markers) and
+            any(term in value for term in incorrect_markers))
 
 
 def has_headword_rejection(issues):
@@ -1356,7 +1364,7 @@ def run_queue(limit,bridge,model_factory=None):
                 semantic_error=None
                 if verdict.get("approved") is not True:
                     issues=verdict.get("issues",[])
-                    if group_kind=="dictionary_entry" and set(str(issue).strip().lower() for issue in issues)=={"wrong headword"}:
+                    if group_kind=="dictionary_entry" and is_headword_only_rejection(issues):
                         fallback_started=time.perf_counter()
                         try:
                             headword_check=review_with_headword_backtranslation(
