@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-08",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-09",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -5065,6 +5065,386 @@
           ],
           "answerIndex": 0,
           "explanation": "何かが強い反応や結果を生み出すことを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n5.existence",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "初級の生活場面で早期に必要となる基本的な存在・助詞・希望・進行・範囲表現として配置。",
+        "level": "N5"
+      },
+      "topic": "存在・場所",
+      "title": "「あります」「います」で存在を伝える",
+      "summary": "物や植物と、人・動物がどこにいるかを説明します。",
+      "explanation": "物や植物の存在には「あります」、人や動物の存在には「います」を使います。場所を表す「に」と一緒に使い、「机の上に本があります」「公園に子どもがいます」のように言います。存在するものを話題にするときは「は」を使うこともあります。",
+      "points": [
+        "本は机の上にあります。",
+        "猫は部屋にいます。",
+        "公園に木があります。"
+      ],
+      "examples": [
+        {
+          "phrase": "部屋に机と椅子があります。",
+          "reading": "へやにつくえといすがあります。",
+          "romaji": "heya ni tsukue to isu ga arimasu.",
+          "usageNote": "物が存在することを伝える。"
+        },
+        {
+          "phrase": "公園に子どもがいます。",
+          "reading": "こうえんにこどもがいます。",
+          "romaji": "kouen ni kodomo ga imasu.",
+          "usageNote": "人がいる場所を伝える。"
+        },
+        {
+          "phrase": "駅の前にコンビニがあります。",
+          "reading": "えきのまえにコンビニがあります。",
+          "romaji": "eki no mae ni konbini ga arimasu.",
+          "usageNote": "施設の存在と場所を説明する。"
+        }
+      ],
+      "mistakes": [
+        "人や動物には基本的に「います」、物や植物には「あります」を使います。",
+        "存在する場所には「に」を使い、動作が行われる場所の「で」と区別します。"
+      ],
+      "practices": [
+        {
+          "question": "猫がいることを表す文はどれですか。",
+          "options": [
+            "猫があります",
+            "猫がいます",
+            "猫をいます"
+          ],
+          "answerIndex": 1,
+          "explanation": "動物の存在には「います」を使います。"
+        },
+        {
+          "question": "机の上に本があることを表す文はどれですか。",
+          "options": [
+            "机の上に本があります",
+            "机の上で本があります",
+            "机の上を本がいます"
+          ],
+          "answerIndex": 0,
+          "explanation": "物の存在には「あります」を使います。"
+        },
+        {
+          "question": "存在する場所を示す助詞はどれですか。",
+          "options": [
+            "に",
+            "を",
+            "と"
+          ],
+          "answerIndex": 0,
+          "explanation": "存在する場所には「に」を使います。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n5.object-particle",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "初級の生活場面で早期に必要となる基本的な存在・助詞・希望・進行・範囲表現として配置。",
+        "level": "N5"
+      },
+      "topic": "目的語・助詞",
+      "title": "「を」で動作の対象を示す",
+      "summary": "食べる、読む、見るなどの動作が向かう対象を表します。",
+      "explanation": "助詞「を」は、動詞の動作が向かう対象を示します。「水を飲みます」「本を読みます」のように使います。発音は「お」ですが、ひらがなでは「を」と書きます。場所を移動する「公園を歩きます」のような使い方もあります。",
+      "points": [
+        "水を飲みます。",
+        "新聞を読みます。",
+        "公園を散歩します。"
+      ],
+      "examples": [
+        {
+          "phrase": "毎朝、パンを食べます。",
+          "reading": "まいあさ、パンをたべます。",
+          "romaji": "maiasa, pan o tabemasu.",
+          "usageNote": "食べる対象を示す。"
+        },
+        {
+          "phrase": "図書館で本を読みます。",
+          "reading": "としょかんでほんをよみます。",
+          "romaji": "toshokan de hon o yomimasu.",
+          "usageNote": "読む対象を示す。"
+        },
+        {
+          "phrase": "週末に公園を歩きます。",
+          "reading": "しゅうまつにこうえんをあるきます。",
+          "romaji": "shuumatsu ni kouen o arukimasu.",
+          "usageNote": "移動する場所・経路を示す「を」。"
+        }
+      ],
+      "mistakes": [
+        "「を」は対象を示すことが多いですが、移動する場所や経路を示す場合もあります。",
+        "「を」は「お」と発音しますが、表記は「を」です。"
+      ],
+      "practices": [
+        {
+          "question": "「水を飲みます」で動作の対象を示す助詞はどれですか。",
+          "options": [
+            "は",
+            "を",
+            "に"
+          ],
+          "answerIndex": 1,
+          "explanation": "飲む対象の「水」に「を」を付けます。"
+        },
+        {
+          "question": "「本を読む」の自然な形はどれですか。",
+          "options": [
+            "本に読みます",
+            "本を読みます",
+            "本で読みます"
+          ],
+          "answerIndex": 1,
+          "explanation": "読む対象には「を」を使います。"
+        },
+        {
+          "question": "公園の中を歩くことを表す文はどれですか。",
+          "options": [
+            "公園を歩きます",
+            "公園に歩きます",
+            "公園が歩きます"
+          ],
+          "answerIndex": 0,
+          "explanation": "移動する場所・経路には「を」を使うことがあります。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n5.desire",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "初級の生活場面で早期に必要となる基本的な存在・助詞・希望・進行・範囲表現として配置。",
+        "level": "N5"
+      },
+      "topic": "希望・願望",
+      "title": "「たいです」で希望する行動を伝える",
+      "summary": "自分がしたいことや、希望する行動を丁寧に表します。",
+      "explanation": "動詞のます形から「ます」を取って「たいです」を付けると、自分がしたい行動を表せます。「食べます」は「食べたいです」、「行きます」は「行きたいです」になります。否定は「たくないです」です。他の人の希望を直接断定するときは、文脈や「たがっています」などの表現に注意します。",
+      "points": [
+        "日本へ行きたいです。",
+        "水を飲みたいです。",
+        "今日は外へ出たくないです。"
+      ],
+      "examples": [
+        {
+          "phrase": "週末に映画を見たいです。",
+          "reading": "しゅうまつにえいがをみたいです。",
+          "romaji": "shuumatsu ni eiga o mitai desu.",
+          "usageNote": "希望する活動を伝える。"
+        },
+        {
+          "phrase": "新しい自転車を買いたいです。",
+          "reading": "あたらしいじてんしゃをかいたいです。",
+          "romaji": "atarashii jitensha o kaitai desu.",
+          "usageNote": "買いたい物を伝える。"
+        },
+        {
+          "phrase": "今日は何も食べたくないです。",
+          "reading": "きょうはなにもたべたくないです。",
+          "romaji": "kyou wa nani mo tabetakunai desu.",
+          "usageNote": "希望しない行動を表す。"
+        }
+      ],
+      "mistakes": [
+        "「たいです」の前は動詞のます形の語幹です。",
+        "否定は「たくないです」で、「たいません」とは言いません。"
+      ],
+      "practices": [
+        {
+          "question": "「飲みます」の希望形はどれですか。",
+          "options": [
+            "飲みたいです",
+            "飲みますたいです",
+            "飲みたです"
+          ],
+          "answerIndex": 0,
+          "explanation": "「飲みます」から「ます」を取って「たいです」を付けます。"
+        },
+        {
+          "question": "「行きたくない」を丁寧に言う形はどれですか。",
+          "options": [
+            "行きませんたいです",
+            "行きたくないです",
+            "行きたいません"
+          ],
+          "answerIndex": 1,
+          "explanation": "希望の否定は「たくないです」です。"
+        },
+        {
+          "question": "「たいです」が表すものはどれですか。",
+          "options": [
+            "希望する行動",
+            "過去の行動",
+            "禁止"
+          ],
+          "answerIndex": 0,
+          "explanation": "「たいです」は話し手がしたいことを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n5.ongoing-action",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "初級の生活場面で早期に必要となる基本的な存在・助詞・希望・進行・範囲表現として配置。",
+        "level": "N5"
+      },
+      "topic": "進行・習慣",
+      "title": "「ています」で進行中の行動を表す",
+      "summary": "今していることや、続いている習慣を説明します。",
+      "explanation": "動詞のて形に「います」を付けると、今進行中の動作や、継続している状態・習慣を表せます。「今、本を読んでいます」は現在の動作、「毎日日本語を勉強しています」は習慣です。動詞によっては結果が続く状態を表すこともあります。",
+      "points": [
+        "今、ご飯を食べています。",
+        "毎日、日本語を勉強しています。",
+        "母は東京に住んでいます。"
+      ],
+      "examples": [
+        {
+          "phrase": "今、友達と話しています。",
+          "reading": "いま、ともだちとはなしています。",
+          "romaji": "ima, tomodachi to hanashite imasu.",
+          "usageNote": "今進行中の動作。"
+        },
+        {
+          "phrase": "毎朝、六時に起きています。",
+          "reading": "まいあさ、ろくじにおきています。",
+          "romaji": "maiasa, rokuji ni okite imasu.",
+          "usageNote": "繰り返し続けている習慣。"
+        },
+        {
+          "phrase": "姉は大阪に住んでいます。",
+          "reading": "あねはおおさかにすんでいます。",
+          "romaji": "ane wa oosaka ni sunde imasu.",
+          "usageNote": "続いている状態を表す。"
+        }
+      ],
+      "mistakes": [
+        "「ています」は今の動作だけでなく、習慣や継続状態も表します。",
+        "動詞のて形を正しく作ってから「います」を付けます。"
+      ],
+      "practices": [
+        {
+          "question": "「読む」の「ています」の形はどれですか。",
+          "options": [
+            "読んでいます",
+            "読みています",
+            "読むています"
+          ],
+          "answerIndex": 0,
+          "explanation": "「読む」のて形は「読んで」です。"
+        },
+        {
+          "question": "今、食事をしていることを表す文はどれですか。",
+          "options": [
+            "食べています",
+            "食べました",
+            "食べたいです"
+          ],
+          "answerIndex": 0,
+          "explanation": "進行中の動作には「ています」を使います。"
+        },
+        {
+          "question": "「大阪に住んでいます」が表すものはどれですか。",
+          "options": [
+            "継続している状態",
+            "これからの予定",
+            "過去の一回の行動"
+          ],
+          "answerIndex": 0,
+          "explanation": "「住んでいます」は今も続く居住状態を表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n5.from-until",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "初級の生活場面で早期に必要となる基本的な存在・助詞・希望・進行・範囲表現として配置。",
+        "level": "N5"
+      },
+      "topic": "起点・終点",
+      "title": "「から」「まで」で時間や場所の範囲を示す",
+      "summary": "始まりと終わり、出発点と到着点を説明します。",
+      "explanation": "「から」は時間や場所の始まり・出発点を示し、「まで」は終わり・到着点を示します。「九時から五時まで働きます」「駅から学校まで歩きます」のように使います。「から」と「まで」は一緒に使うことも、それぞれ単独で使うこともできます。",
+      "points": [
+        "九時から五時まで働きます。",
+        "家から駅まで歩きます。",
+        "月曜日から金曜日まで学校があります。"
+      ],
+      "examples": [
+        {
+          "phrase": "授業は八時から始まります。",
+          "reading": "じゅぎょうははちじからはじまります。",
+          "romaji": "jugyou wa hachiji kara hajimarimasu.",
+          "usageNote": "時間の始まりを示す。"
+        },
+        {
+          "phrase": "駅から会社までバスで行きます。",
+          "reading": "えきからかいしゃまでバスでいきます。",
+          "romaji": "eki kara kaisha made basu de ikimasu.",
+          "usageNote": "出発点と到着点を示す。"
+        },
+        {
+          "phrase": "図書館は午後六時まで開いています。",
+          "reading": "としょかんはごごろくじまであいています。",
+          "romaji": "toshokan wa gogo rokuji made aite imasu.",
+          "usageNote": "時間の終わりを示す。"
+        }
+      ],
+      "mistakes": [
+        "「から」は始まり、「まで」は終わりを示します。",
+        "「まで」は「までに」と異なり、範囲の終点を表します。"
+      ],
+      "practices": [
+        {
+          "question": "「九時に始まり、五時に終わる」の範囲を表す形はどれですか。",
+          "options": [
+            "九時まで五時から",
+            "九時から五時まで",
+            "九時に五時に"
+          ],
+          "answerIndex": 1,
+          "explanation": "始まりに「から」、終わりに「まで」を使います。"
+        },
+        {
+          "question": "出発点を示す助詞はどれですか。",
+          "options": [
+            "まで",
+            "から",
+            "より"
+          ],
+          "answerIndex": 1,
+          "explanation": "「から」は時間や場所の起点を示します。"
+        },
+        {
+          "question": "「駅から家まで」の「まで」が示すものはどれですか。",
+          "options": [
+            "出発点",
+            "到着点",
+            "理由"
+          ],
+          "answerIndex": 1,
+          "explanation": "「まで」は終点・到着点を示します。"
         }
       ],
       "revision": 1,
