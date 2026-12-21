@@ -68,7 +68,7 @@ try{
 assert.ok(japaneseRows.some(row=>Array.isArray(row.payload.forms)&&row.payload.forms.length),"full Japanese inventory must include conjugated form details");
 assert.ok(japaneseRows.some(row=>Array.isArray(row.payload.word_families)&&row.payload.word_families.length),"full Japanese inventory must include word-family details");
 assert.ok(japaneseRows.some(row=>row.payload.jlpt_rationale),"full Japanese inventory must include JLPT rationale details");
-assert.ok(japaneseRows.some(row=>row.payload.senses.some(sense=>sense.usage_note)),"full Japanese inventory must include sense usage notes");
+assert.ok(japaneseRows.some(row=>row.payload.forms.some(form=>form.usage_note)),"full Japanese inventory must include conjugated-form usage notes");
 assert.ok(japaneseRows.filter(row=>row.payload.record_kind==="kanji_character").some(row=>row.payload.readings.some(reading=>reading.note)),"full Japanese inventory must include contextual kanji reading notes");
  assert.ok(japaneseRows.some(row=>row.sourceId==="ja.word.kau"&&row.sourceRevision==="2"),"changed Japanese source records must export their incremented revision");
  process.stdout.write("Dictionary exporter fixtures passed for en/zh/ms/ja; unfiltered export is blocked.\n");
