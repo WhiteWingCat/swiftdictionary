@@ -1636,9 +1636,9 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--smoke-test",action="store_true")
     parser.add_argument("--run-queue",action="store_true")
-    parser.add_argument("--limit",type=int,default=9000)
+    parser.add_argument("--limit",type=int,default=1000)
     args=parser.parse_args()
-    if not 1<=args.limit<=9000: parser.error("--limit must be 1..9000")
+    if not 1<=args.limit<=1000: parser.error("--limit must be 1..1000")
     if not args.smoke_test and not args.run_queue:
         parser.error("Choose --smoke-test or --run-queue.")
     if args.smoke_test:

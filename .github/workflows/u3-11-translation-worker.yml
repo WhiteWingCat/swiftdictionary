@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Maximum jobs to process in this run (claimed in batches of ten; Supabase daily budget remains the hard cap)
+        description: Maximum jobs to process in this run (1-1000; claimed in batches of ten; Supabase daily budget remains the hard cap)
         required: true
         type: number
         default: 1000
@@ -214,6 +214,16 @@ jobs:
             fi
           else
             echo "No full Japanese Lessons inventory request in this push."
+          fi
+
+      - name: Validate bounded worker run limit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REQUESTED_LIMIT: ${{ inputs.limit }}
+        run: |
+          if ! [[ "$REQUESTED_LIMIT" =~ ^[0-9]+$ ]] || (( REQUESTED_LIMIT < 1 || REQUESTED_LIMIT > 1000 )); then
+            echo "::error::Per-run limit must be between 1 and 1000. The daily Staging budget is configured separately."
+            exit 1
           fi
 
       - uses: actions/setup-python@v5
