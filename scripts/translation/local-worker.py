@@ -241,7 +241,7 @@ def immutable(content_type, path, key):
 
 def allowed(content_type, path, key):
     if content_type == "dictionary_entry":
-        if not path: return key in {"headword","part_of_speech","definition","examples","senses","tip","breakdown","description","details","jlpt_rationale","word_families","forms","readings"}
+        if not path: return key in {"headword","part_of_speech","definition","examples","senses","tip","breakdown","description","details","jlpt_rationale","word_families","forms","readings","conjugation_class"}
         if path == ("senses",): return key in {"id","part","definition","examples","description","details","usage_note"}
         if len(path) == 2 and path[0] == "senses": return key in {"id","part","definition","examples","description","details","usage_note"}
         return True
