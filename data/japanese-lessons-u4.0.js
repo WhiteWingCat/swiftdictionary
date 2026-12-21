@@ -17,19 +17,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "私は日本語で簡単な会話をすることができます。",
           "reading": "わたしはにほんごでかんたんなかいわをすることができます。",
-          "romaji": "watashi wa nihongo de kantan na kaiwa o suru koto ga dekimasu.",
+          "pronunciation": "watashi wa nihongo de kantan na kaiwa o suru koto ga dekimasu.",
           "usageNote": "できる能力を説明する。"
         },
         {
           "phrase": "ここでは写真を撮ることができません。",
           "reading": "ここではしゃしんをとることができません。",
-          "romaji": "koko de wa shashin o toru koto ga dekimasen.",
+          "pronunciation": "koko de wa shashin o toru koto ga dekimasen.",
           "usageNote": "規則や状況による不可能を表す。"
         },
         {
           "phrase": "一人で料理を作ることができますか。",
           "reading": "ひとりでりょうりをつくることができますか。",
-          "romaji": "hitori de ryouri o tsukuru koto ga dekimasu ka.",
+          "pronunciation": "hitori de ryouri o tsukuru koto ga dekimasu ka.",
           "usageNote": "能力を尋ねる。"
         }
       ],
@@ -99,19 +99,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "疲れているなら、少し休んだほうがいいです。",
           "reading": "つかれているなら、すこしやすんだほうがいいです。",
-          "romaji": "tsukarete iru nara, sukoshi yasunda hou ga ii desu.",
+          "pronunciation": "tsukarete iru nara, sukoshi yasunda hou ga ii desu.",
           "usageNote": "休むことを勧める。"
         },
         {
           "phrase": "大切な書類は、よく確認したほうがいいです。",
           "reading": "たいせつなしょるいは、よくかくにんしたほうがいいです。",
-          "romaji": "taisetsu na shorui wa, yoku kakunin shita hou ga ii desu.",
+          "pronunciation": "taisetsu na shorui wa, yoku kakunin shita hou ga ii desu.",
           "usageNote": "確認することを勧める。"
         },
         {
           "phrase": "夜遅くにコーヒーを飲まないほうがいいです。",
           "reading": "よるおそくにコーヒーをのまないほうがいいです。",
-          "romaji": "yoru osoku ni koohii o nomanai hou ga ii desu.",
+          "pronunciation": "yoru osoku ni koohii o nomanai hou ga ii desu.",
           "usageNote": "飲まないことを勧める。"
         }
       ],
@@ -182,19 +182,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "電車よりバスのほうが安いです。",
           "reading": "でんしゃよりバスのほうがやすいです。",
-          "romaji": "densha yori basu no hou ga yasui desu.",
+          "pronunciation": "densha yori basu no hou ga yasui desu.",
           "usageNote": "二つの交通手段を比較する。"
         },
         {
           "phrase": "この町で春がいちばん好きです。",
           "reading": "このまちではるがいちばんすきです。",
-          "romaji": "kono machi de haru ga ichiban suki desu.",
+          "pronunciation": "kono machi de haru ga ichiban suki desu.",
           "usageNote": "好みを最上級で表す。"
         },
         {
           "phrase": "コーヒーとお茶とどちらが好きですか。",
           "reading": "コーヒーとおちゃとどちらがすきですか。",
-          "romaji": "koohii to ocha to dochira ga suki desu ka.",
+          "pronunciation": "koohii to ocha to dochira ga suki desu ka.",
           "usageNote": "二つから選ぶ質問。"
         }
       ],
@@ -265,19 +265,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "りんごを三個買いました。",
           "reading": "りんごをさんこかいました。",
-          "romaji": "ringo o san-ko kaimashita.",
+          "pronunciation": "ringo o san-ko kaimashita.",
           "usageNote": "個で果物の個数を数える。"
         },
         {
           "phrase": "教室に学生が二十人います。",
           "reading": "きょうしつにがくせいがにじゅうにんいます。",
-          "romaji": "kyoushitsu ni gakusei ga nijuu-nin imasu.",
+          "pronunciation": "kyoushitsu ni gakusei ga nijuu-nin imasu.",
           "usageNote": "人で人数を数える。"
         },
         {
           "phrase": "切符を二枚ください。",
           "reading": "きっぷをにまいください。",
-          "romaji": "kippu o ni-mai kudasai.",
+          "pronunciation": "kippu o ni-mai kudasai.",
           "usageNote": "枚で薄い物を数える。"
         }
       ],
@@ -347,19 +347,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "私は北海道へ行ったことがあります。",
           "reading": "わたしはほっかいどうへいったことがあります。",
-          "romaji": "watashi wa Hokkaidou e itta koto ga arimasu.",
+          "pronunciation": "watashi wa Hokkaidou e itta koto ga arimasu.",
           "usageNote": "過去の旅行経験を表す。"
         },
         {
           "phrase": "納豆を食べたことがありません。",
           "reading": "なっとうをたべたことがありません。",
-          "romaji": "nattou o tabeta koto ga arimasen.",
+          "pronunciation": "nattou o tabeta koto ga arimasen.",
           "usageNote": "経験がないことを表す。"
         },
         {
           "phrase": "一人で飛行機に乗ったことがありますか。",
           "reading": "ひとりでひこうきにのったことがありますか。",
-          "romaji": "hitori de hikouki ni notta koto ga arimasu ka.",
+          "pronunciation": "hitori de hikouki ni notta koto ga arimasu ka.",
           "usageNote": "過去の経験を尋ねる。"
         }
       ],
@@ -430,19 +430,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "私は妹に本をあげました。",
           "reading": "わたしはいもうとにほんをあげました。",
-          "romaji": "watashi wa imouto ni hon o agemashita.",
+          "pronunciation": "watashi wa imouto ni hon o agemashita.",
           "usageNote": "自分から妹へ渡す。"
         },
         {
           "phrase": "友達が私に写真をくれました。",
           "reading": "ともだちがわたしにしゃしんをくれました。",
-          "romaji": "tomodachi ga watashi ni shashin o kuremashita.",
+          "pronunciation": "tomodachi ga watashi ni shashin o kuremashita.",
           "usageNote": "友達から自分へ渡す。"
         },
         {
           "phrase": "私は先生に辞書をもらいました。",
           "reading": "わたしはせんせいにじしょをもらいました。",
-          "romaji": "watashi wa sensei ni jisho o moraimashita.",
+          "pronunciation": "watashi wa sensei ni jisho o moraimashita.",
           "usageNote": "自分が受け取ったことを中心に話す。"
         }
       ],
@@ -512,19 +512,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "この書類は今日出さなくてもいいです。",
           "reading": "このしょるいはきょうださなくてもいいです。",
-          "romaji": "kono shorui wa kyou dasanakute mo ii desu.",
+          "pronunciation": "kono shorui wa kyou dasanakute mo ii desu.",
           "usageNote": "提出する必要がない。"
         },
         {
           "phrase": "靴を脱がなくてもいいですよ。",
           "reading": "くつをぬがなくてもいいですよ。",
-          "romaji": "kutsu o nuganakute mo ii desu yo.",
+          "pronunciation": "kutsu o nuganakute mo ii desu yo.",
           "usageNote": "靴を脱ぐ必要がない。"
         },
         {
           "phrase": "全部覚えなくても大丈夫です。",
           "reading": "ぜんぶおぼえなくてもだいじょうぶです。",
-          "romaji": "zenbu oboenakute mo daijoubu desu.",
+          "pronunciation": "zenbu oboenakute mo daijoubu desu.",
           "usageNote": "すべて覚える必要はない。"
         }
       ],
@@ -594,19 +594,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "今日は三十分しか勉強できませんでした。",
           "reading": "きょうはさんじゅっぷんしかべんきょうできませんでした。",
-          "romaji": "kyou wa sanjuppun shika benkyou dekimasen deshita.",
+          "pronunciation": "kyou wa sanjuppun shika benkyou dekimasen deshita.",
           "usageNote": "時間が限られていることを強調する。"
         },
         {
           "phrase": "冷蔵庫には卵しかありません。",
           "reading": "れいぞうこにはたまごしかありません。",
-          "romaji": "reizouko ni wa tamago shika arimasen.",
+          "pronunciation": "reizouko ni wa tamago shika arimasen.",
           "usageNote": "ある物が卵だけだと示す。"
         },
         {
           "phrase": "会議には五人しか参加しませんでした。",
           "reading": "かいぎにはごにんしかさんかしませんでした。",
-          "romaji": "kaigi ni wa gonin shika sanka shimasen deshita.",
+          "pronunciation": "kaigi ni wa gonin shika sanka shimasen deshita.",
           "usageNote": "参加者が少ないことを強調する。"
         }
       ],
@@ -677,19 +677,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "明日は雨が降ると思います。",
           "reading": "あしたはあめがふるとおもいます。",
-          "romaji": "ashita wa ame ga furu to omoimasu.",
+          "pronunciation": "ashita wa ame ga furu to omoimasu.",
           "usageNote": "予想を伝える。"
         },
         {
           "phrase": "この店は便利だと思います。",
           "reading": "このみせはべんりだとおもいます。",
-          "romaji": "kono mise wa benri da to omoimasu.",
+          "pronunciation": "kono mise wa benri da to omoimasu.",
           "usageNote": "な形容詞を使った意見。"
         },
         {
           "phrase": "彼は学生だと思います。",
           "reading": "かれはがくせいだとおもいます。",
-          "romaji": "kare wa gakusei da to omoimasu.",
+          "pronunciation": "kare wa gakusei da to omoimasu.",
           "usageNote": "名詞を使った推測。"
         }
       ],
@@ -760,19 +760,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "昨日、図書館へ行きました。",
           "reading": "きのう、としょかんへいきました。",
-          "romaji": "kinou, toshokan e ikimashita.",
+          "pronunciation": "kinou, toshokan e ikimashita.",
           "usageNote": "昨日した行動を丁寧に伝える。"
         },
         {
           "phrase": "旅行は楽しかったです。",
           "reading": "りょこうはたのしかったです。",
-          "romaji": "ryokou wa tanoshikatta desu.",
+          "pronunciation": "ryokou wa tanoshikatta desu.",
           "usageNote": "い形容詞の過去形。"
         },
         {
           "phrase": "日曜日は仕事ではありませんでした。",
           "reading": "にちようびはしごとではありませんでした。",
-          "romaji": "nichiyoubi wa shigoto dewa arimasen deshita.",
+          "pronunciation": "nichiyoubi wa shigoto dewa arimasen deshita.",
           "usageNote": "名詞の過去否定。"
         }
       ],
@@ -843,19 +843,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "週末は友達に会う。",
           "reading": "しゅうまつはともだちにあう。",
-          "romaji": "shuumatsu wa tomodachi ni au.",
+          "pronunciation": "shuumatsu wa tomodachi ni au.",
           "usageNote": "普通形で予定や習慣を話す。"
         },
         {
           "phrase": "今日は学校へ行かない。",
           "reading": "きょうはがっこうへいかない。",
-          "romaji": "kyou wa gakkou e ikanai.",
+          "pronunciation": "kyou wa gakkou e ikanai.",
           "usageNote": "普通形の否定。"
         },
         {
           "phrase": "昨日、その本を読んだ。",
           "reading": "きのう、そのほんをよんだ。",
-          "romaji": "kinou, sono hon o yonda.",
+          "pronunciation": "kinou, sono hon o yonda.",
           "usageNote": "普通形の過去。"
         }
       ],
@@ -925,19 +925,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "旅行の前に、ホテルを予約しておきます。",
           "reading": "りょこうのまえに、ホテルをよやくしておきます。",
-          "romaji": "ryokou no mae ni, hoteru o yoyaku shite okimasu.",
+          "pronunciation": "ryokou no mae ni, hoteru o yoyaku shite okimasu.",
           "usageNote": "後で困らないように予約する。"
         },
         {
           "phrase": "明日のために、食べ物を買っておきました。",
           "reading": "あしたのために、たべものをかっておきました。",
-          "romaji": "ashita no tame ni, tabemono o katte okimashita.",
+          "pronunciation": "ashita no tame ni, tabemono o katte okimashita.",
           "usageNote": "将来の必要に備えて買う。"
         },
         {
           "phrase": "帰る前に、電気を消しておいてください。",
           "reading": "かえるまえに、でんきをけしておいてください。",
-          "romaji": "kaeru mae ni, denki o keshite oite kudasai.",
+          "pronunciation": "kaeru mae ni, denki o keshite oite kudasai.",
           "usageNote": "後のために必要な状態にしておく。"
         }
       ],
@@ -1008,19 +1008,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "ここで走らないでください。",
           "reading": "ここではしらないでください。",
-          "romaji": "koko de hashiranaide kudasai.",
+          "pronunciation": "koko de hashiranaide kudasai.",
           "usageNote": "安全のための丁寧な依頼。"
         },
         {
           "phrase": "この部屋に入らないでください。",
           "reading": "このへやにはいらないでください。",
-          "romaji": "kono heya ni hairanaide kudasai.",
+          "pronunciation": "kono heya ni hairanaide kudasai.",
           "usageNote": "立ち入りを控えるよう頼む。"
         },
         {
           "phrase": "授業中に携帯電話を使ってはいけません。",
           "reading": "じゅぎょうちゅうにけいたいでんわをつかってはいけません。",
-          "romaji": "jugyou-chuu ni keitai denwa o tsukatte wa ikemasen.",
+          "pronunciation": "jugyou-chuu ni keitai denwa o tsukatte wa ikemasen.",
           "usageNote": "規則として禁止する。"
         }
       ],
@@ -1091,19 +1091,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "雨が降っているから、出かけません。",
           "reading": "あめがふっているから、でかけません。",
-          "romaji": "ame ga futte iru kara, dekakemasen.",
+          "pronunciation": "ame ga futte iru kara, dekakemasen.",
           "usageNote": "理由を直接伝える。"
         },
         {
           "phrase": "今日は忙しいので、後で電話します。",
           "reading": "きょうはいそがしいので、あとででんわします。",
-          "romaji": "kyou wa isogashii node, ato de denwa shimasu.",
+          "pronunciation": "kyou wa isogashii node, ato de denwa shimasu.",
           "usageNote": "理由をやわらかく説明する。"
         },
         {
           "phrase": "日曜日なので、銀行は休みです。",
           "reading": "にちようびなので、ぎんこうはやすみです。",
-          "romaji": "nichiyoubi na node, ginkou wa yasumi desu.",
+          "pronunciation": "nichiyoubi na node, ginkou wa yasumi desu.",
           "usageNote": "名詞に「なので」を付ける。"
         }
       ],
@@ -1174,19 +1174,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "休みの日は本を読んだり、映画を見たりします。",
           "reading": "やすみのひはほんをよんだり、えいがをみたりします。",
-          "romaji": "yasumi no hi wa hon o yondari, eiga o mitari shimasu.",
+          "pronunciation": "yasumi no hi wa hon o yondari, eiga o mitari shimasu.",
           "usageNote": "休日の活動を例示する。"
         },
         {
           "phrase": "昨日、掃除したり、洗濯したりしました。",
           "reading": "きのう、そうじしたり、せんたくしたりしました。",
-          "romaji": "kinou, souji shitari, sentaku shitari shimashita.",
+          "pronunciation": "kinou, souji shitari, sentaku shitari shimashita.",
           "usageNote": "過去の行動を例示する。"
         },
         {
           "phrase": "週末は料理をしたり、散歩したりします。",
           "reading": "しゅうまつはりょうりをしたり、さんぽしたりします。",
-          "romaji": "shuumatsu wa ryouri o shitari, sanpo shitari shimasu.",
+          "pronunciation": "shuumatsu wa ryouri o shitari, sanpo shitari shimasu.",
           "usageNote": "複数の習慣を挙げる。"
         }
       ],
@@ -1257,19 +1257,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "この店の料理はおいしいです。",
           "reading": "このみせのりょうりはおいしいです。",
-          "romaji": "kono mise no ryouri wa oishii desu.",
+          "pronunciation": "kono mise no ryouri wa oishii desu.",
           "usageNote": "い形容詞で料理の特徴を説明する。"
         },
         {
           "phrase": "駅の近くに静かな公園があります。",
           "reading": "えきのちかくにしずかなこうえんがあります。",
-          "romaji": "eki no chikaku ni shizuka na kouen ga arimasu.",
+          "pronunciation": "eki no chikaku ni shizuka na kouen ga arimasu.",
           "usageNote": "な形容詞は名詞の前で「な」を付ける。"
         },
         {
           "phrase": "このかばんはあまり大きくないです。",
           "reading": "このかばんはあまりおおきくないです。",
-          "romaji": "kono kaban wa amari ookiku nai desu.",
+          "pronunciation": "kono kaban wa amari ookiku nai desu.",
           "usageNote": "い形容詞の否定形。"
         }
       ],
@@ -1340,19 +1340,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "わたしは学生です。",
           "reading": "わたしはがくせいです。",
-          "romaji": "watashi wa gakusei desu.",
+          "pronunciation": "watashi wa gakusei desu.",
           "usageNote": "名詞文の肯定形。"
         },
         {
           "phrase": "田中さんは先生ではありません。",
           "reading": "たなかさんはせんせいではありません。",
-          "romaji": "Tanaka-san wa sensei dewa arimasen.",
+          "pronunciation": "Tanaka-san wa sensei dewa arimasen.",
           "usageNote": "名詞文の丁寧な否定形。"
         },
         {
           "phrase": "あなたは会社員ですか。",
           "reading": "あなたはかいしゃいんですか。",
-          "romaji": "anata wa kaishain desu ka.",
+          "pronunciation": "anata wa kaishain desu ka.",
           "usageNote": "文末の「か」で丁寧な質問を作る。"
         }
       ],
@@ -1422,19 +1422,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "週末に映画を見たいです。",
           "reading": "しゅうまつにえいがをみたいです。",
-          "romaji": "shuumatsu ni eiga o mitai desu.",
+          "pronunciation": "shuumatsu ni eiga o mitai desu.",
           "usageNote": "希望する活動を伝える。"
         },
         {
           "phrase": "新しい自転車を買いたいです。",
           "reading": "あたらしいじてんしゃをかいたいです。",
-          "romaji": "atarashii jitensha o kaitai desu.",
+          "pronunciation": "atarashii jitensha o kaitai desu.",
           "usageNote": "買いたい物を伝える。"
         },
         {
           "phrase": "今日は何も食べたくないです。",
           "reading": "きょうはなにもたべたくないです。",
-          "romaji": "kyou wa nani mo tabetakunai desu.",
+          "pronunciation": "kyou wa nani mo tabetakunai desu.",
           "usageNote": "希望しない行動を表す。"
         }
       ],
@@ -1504,19 +1504,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "部屋に机と椅子があります。",
           "reading": "へやにつくえといすがあります。",
-          "romaji": "heya ni tsukue to isu ga arimasu.",
+          "pronunciation": "heya ni tsukue to isu ga arimasu.",
           "usageNote": "物が存在することを伝える。"
         },
         {
           "phrase": "公園に子どもがいます。",
           "reading": "こうえんにこどもがいます。",
-          "romaji": "kouen ni kodomo ga imasu.",
+          "pronunciation": "kouen ni kodomo ga imasu.",
           "usageNote": "人がいる場所を伝える。"
         },
         {
           "phrase": "駅の前にコンビニがあります。",
           "reading": "えきのまえにコンビニがあります。",
-          "romaji": "eki no mae ni konbini ga arimasu.",
+          "pronunciation": "eki no mae ni konbini ga arimasu.",
           "usageNote": "施設の存在と場所を説明する。"
         }
       ],
@@ -1586,19 +1586,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "授業は八時から始まります。",
           "reading": "じゅぎょうははちじからはじまります。",
-          "romaji": "jugyou wa hachiji kara hajimarimasu.",
+          "pronunciation": "jugyou wa hachiji kara hajimarimasu.",
           "usageNote": "時間の始まりを示す。"
         },
         {
           "phrase": "駅から会社までバスで行きます。",
           "reading": "えきからかいしゃまでバスでいきます。",
-          "romaji": "eki kara kaisha made basu de ikimasu.",
+          "pronunciation": "eki kara kaisha made basu de ikimasu.",
           "usageNote": "出発点と到着点を示す。"
         },
         {
           "phrase": "図書館は午後六時まで開いています。",
           "reading": "としょかんはごごろくじまであいています。",
-          "romaji": "toshokan wa gogo rokuji made aite imasu.",
+          "pronunciation": "toshokan wa gogo rokuji made aite imasu.",
           "usageNote": "時間の終わりを示す。"
         }
       ],
@@ -1669,19 +1669,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "おはようございます。",
           "reading": "おはようございます。",
-          "romaji": "ohayou gozaimasu",
+          "pronunciation": "ohayou gozaimasu",
           "usageNote": "朝に使う丁寧なあいさつ。"
         },
         {
           "phrase": "こんにちは。お元気ですか。",
           "reading": "こんにちは。おげんきですか。",
-          "romaji": "konnichiwa. ogenki desu ka.",
+          "pronunciation": "konnichiwa. ogenki desu ka.",
           "usageNote": "日中のあいさつと、相手の様子を尋ねる表現。"
         },
         {
           "phrase": "ありがとうございます。助かりました。",
           "reading": "ありがとうございます。たすかりました。",
-          "romaji": "arigatou gozaimasu. tasukarimashita.",
+          "pronunciation": "arigatou gozaimasu. tasukarimashita.",
           "usageNote": "感謝を伝える丁寧な表現。"
         }
       ],
@@ -1752,19 +1752,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "これは何ですか。",
           "reading": "これはなんですか。",
-          "romaji": "kore wa nan desu ka.",
+          "pronunciation": "kore wa nan desu ka.",
           "usageNote": "近くの物の名前を尋ねる。"
         },
         {
           "phrase": "そのかばんはあなたのですか。",
           "reading": "そのかばんはあなたのですか。",
-          "romaji": "sono kaban wa anata no desu ka.",
+          "pronunciation": "sono kaban wa anata no desu ka.",
           "usageNote": "聞き手の近くにあるかばんを指す。"
         },
         {
           "phrase": "あの建物は図書館です。",
           "reading": "あのたてものはとしょかんです。",
-          "romaji": "ano tatemono wa toshokan desu.",
+          "pronunciation": "ano tatemono wa toshokan desu.",
           "usageNote": "両者から離れた建物を指す。"
         }
       ],
@@ -1836,19 +1836,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "毎晩、本を読みます。",
           "reading": "まいばん、ほんをよみます。",
-          "romaji": "maiban, hon o yomimasu.",
+          "pronunciation": "maiban, hon o yomimasu.",
           "usageNote": "習慣を表すます形。"
         },
         {
           "phrase": "昨日、映画を見ました。",
           "reading": "きのう、えいがをみました。",
-          "romaji": "kinou, eiga o mimashita.",
+          "pronunciation": "kinou, eiga o mimashita.",
           "usageNote": "過去の肯定形。"
         },
         {
           "phrase": "今日はコーヒーを飲みません。",
           "reading": "きょうはコーヒーをのみません。",
-          "romaji": "kyou wa koohii o nomimasen.",
+          "pronunciation": "kyou wa koohii o nomimasen.",
           "usageNote": "現在・未来の否定形。"
         }
       ],
@@ -1918,19 +1918,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "毎朝、パンを食べます。",
           "reading": "まいあさ、パンをたべます。",
-          "romaji": "maiasa, pan o tabemasu.",
+          "pronunciation": "maiasa, pan o tabemasu.",
           "usageNote": "食べる対象を示す。"
         },
         {
           "phrase": "図書館で本を読みます。",
           "reading": "としょかんでほんをよみます。",
-          "romaji": "toshokan de hon o yomimasu.",
+          "pronunciation": "toshokan de hon o yomimasu.",
           "usageNote": "読む対象を示す。"
         },
         {
           "phrase": "週末に公園を歩きます。",
           "reading": "しゅうまつにこうえんをあるきます。",
-          "romaji": "shuumatsu ni kouen o arukimasu.",
+          "pronunciation": "shuumatsu ni kouen o arukimasu.",
           "usageNote": "移動する場所・経路を示す「を」。"
         }
       ],
@@ -2000,19 +2000,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "今、友達と話しています。",
           "reading": "いま、ともだちとはなしています。",
-          "romaji": "ima, tomodachi to hanashite imasu.",
+          "pronunciation": "ima, tomodachi to hanashite imasu.",
           "usageNote": "今進行中の動作。"
         },
         {
           "phrase": "毎朝、六時に起きています。",
           "reading": "まいあさ、ろくじにおきています。",
-          "romaji": "maiasa, rokuji ni okite imasu.",
+          "pronunciation": "maiasa, rokuji ni okite imasu.",
           "usageNote": "繰り返し続けている習慣。"
         },
         {
           "phrase": "姉は大阪に住んでいます。",
           "reading": "あねはおおさかにすんでいます。",
-          "romaji": "ane wa oosaka ni sunde imasu.",
+          "pronunciation": "ane wa oosaka ni sunde imasu.",
           "usageNote": "続いている状態を表す。"
         }
       ],
@@ -2083,19 +2083,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "友だちは学校にいます。",
           "reading": "ともだちはがっこうにいます。",
-          "romaji": "tomodachi wa gakkou ni imasu.",
+          "pronunciation": "tomodachi wa gakkou ni imasu.",
           "usageNote": "人が存在する場所を「に」で示す。"
         },
         {
           "phrase": "図書館で日本語を勉強します。",
           "reading": "としょかんでにほんごをべんきょうします。",
-          "romaji": "toshokan de nihongo o benkyou shimasu.",
+          "pronunciation": "toshokan de nihongo o benkyou shimasu.",
           "usageNote": "勉強する動作の場所を「で」で示す。"
         },
         {
           "phrase": "机の上に本があります。",
           "reading": "つくえのうえにほんがあります。",
-          "romaji": "tsukue no ue ni hon ga arimasu.",
+          "pronunciation": "tsukue no ue ni hon ga arimasu.",
           "usageNote": "物が存在する場所を「に」で示す。"
         }
       ],
@@ -2166,19 +2166,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "週末に映画を見たいです。",
           "reading": "しゅうまつにえいがをみたいです。",
-          "romaji": "shuumatsu ni eiga o mitai desu.",
+          "pronunciation": "shuumatsu ni eiga o mitai desu.",
           "usageNote": "自分の希望を伝える。"
         },
         {
           "phrase": "一緒に昼ごはんを食べませんか。",
           "reading": "いっしょにひるごはんをたべませんか。",
-          "romaji": "issho ni hirugohan o tabemasen ka.",
+          "pronunciation": "issho ni hirugohan o tabemasen ka.",
           "usageNote": "相手を丁寧に誘う表現。"
         },
         {
           "phrase": "いつ京都へ行きますか。",
           "reading": "いつきょうとへいきますか。",
-          "romaji": "itsu Kyouto e ikimasu ka.",
+          "pronunciation": "itsu Kyouto e ikimasu ka.",
           "usageNote": "予定の時期を尋ねる。"
         }
       ],
@@ -2249,19 +2249,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "もう一度言ってください。",
           "reading": "もういちどいってください。",
-          "romaji": "mou ichido itte kudasai.",
+          "pronunciation": "mou ichido itte kudasai.",
           "usageNote": "繰り返しをお願いする丁寧な依頼。"
         },
         {
           "phrase": "ここに座ってもいいですか。",
           "reading": "ここにすわってもいいですか。",
-          "romaji": "koko ni suwatte mo ii desu ka.",
+          "pronunciation": "koko ni suwatte mo ii desu ka.",
           "usageNote": "座る許可を尋ねる表現。"
         },
         {
           "phrase": "ここで写真を撮ってはいけません。",
           "reading": "ここでしゃしんをとってはいけません。",
-          "romaji": "koko de shashin o totte wa ikemasen.",
+          "pronunciation": "koko de shashin o totte wa ikemasen.",
           "usageNote": "写真撮影の禁止を伝える。"
         }
       ],
@@ -2332,19 +2332,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "わたしは田中です。",
           "reading": "わたしはたなかです。",
-          "romaji": "watashi wa Tanaka desu.",
+          "pronunciation": "watashi wa Tanaka desu.",
           "usageNote": "名前を伝える基本の自己紹介。"
         },
         {
           "phrase": "マレーシアから来ました。",
           "reading": "マレーシアからきました。",
-          "romaji": "Mareeshia kara kimashita.",
+          "pronunciation": "Mareeshia kara kimashita.",
           "usageNote": "出身地を伝える表現。"
         },
         {
           "phrase": "大学の学生です。よろしくお願いします。",
           "reading": "だいがくのがくせいです。よろしくおねがいします。",
-          "romaji": "daigaku no gakusei desu. yoroshiku onegaishimasu.",
+          "pronunciation": "daigaku no gakusei desu. yoroshiku onegaishimasu.",
           "usageNote": "所属と初対面のあいさつ。"
         }
       ],
@@ -2415,19 +2415,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "毎朝六時に起きます。",
           "reading": "まいあさろくじにおきます。",
-          "romaji": "maiasa rokuji ni okimasu.",
+          "pronunciation": "maiasa rokuji ni okimasu.",
           "usageNote": "毎朝の習慣と具体的な時刻。"
         },
         {
           "phrase": "朝ごはんを七時半に食べます。",
           "reading": "あさごはんをしちじはんにたべます。",
-          "romaji": "asagohan o shichiji han ni tabemasu.",
+          "pronunciation": "asagohan o shichiji han ni tabemasu.",
           "usageNote": "「七時半」は七時三十分を表す。"
         },
         {
           "phrase": "明日は八時に学校へ行きます。",
           "reading": "あしたははちじにがっこうへいきます。",
-          "romaji": "ashita wa hachiji ni gakkou e ikimasu.",
+          "pronunciation": "ashita wa hachiji ni gakkou e ikimasu.",
           "usageNote": "「明日」には「に」を付けず、時刻に「に」を付ける。"
         }
       ],
@@ -2500,19 +2500,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "先生は学生に作文を書かせました。",
           "reading": "せんせいはがくせいにさくぶんをかかせました。",
-          "romaji": "sensei wa gakusei ni sakubun o kakasemashita.",
+          "pronunciation": "sensei wa gakusei ni sakubun o kakasemashita.",
           "usageNote": "学生に書く行動をさせた。"
         },
         {
           "phrase": "母は子どもに野菜を食べさせます。",
           "reading": "はははこどもにやさいをたべさせます。",
-          "romaji": "haha wa kodomo ni yasai o tabesasemasu.",
+          "pronunciation": "haha wa kodomo ni yasai o tabesasemasu.",
           "usageNote": "食べるようにさせる。"
         },
         {
           "phrase": "部長は私を会議に出席させました。",
           "reading": "ぶちょうはわたしをかいぎにしゅっせきさせました。",
-          "romaji": "buchou wa watashi o kaigi ni shusseki sasemashita.",
+          "pronunciation": "buchou wa watashi o kaigi ni shusseki sasemashita.",
           "usageNote": "人を目的の場所・活動に参加させる。"
         }
       ],
@@ -2583,19 +2583,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "子どものころ、毎日野菜を食べさせられました。",
           "reading": "こどものころ、まいにちやさいをたべさせられました。",
-          "romaji": "kodomo no koro, mainichi yasai o tabesaseraremashita.",
+          "pronunciation": "kodomo no koro, mainichi yasai o tabesaseraremashita.",
           "usageNote": "望まない食事をするよう求められた経験。"
         },
         {
           "phrase": "会議で長い報告書を書かせられました。",
           "reading": "かいぎでながいほうこくしょをかかせられました。",
-          "romaji": "kaigi de nagai houkokusho o kakaseraremashita.",
+          "pronunciation": "kaigi de nagai houkokusho o kakaseraremashita.",
           "usageNote": "書くことを強いられた経験。"
         },
         {
           "phrase": "休日なのに会社へ来させられました。",
           "reading": "きゅうじつなのにかいしゃへこさせられました。",
-          "romaji": "kyuujitsu na noni kaisha e kosaseraremashita.",
+          "pronunciation": "kyuujitsu na noni kaisha e kosaseraremashita.",
           "usageNote": "来ることを求められた負担。"
         }
       ],
@@ -2665,19 +2665,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "電気がついているから、誰か家にいるに違いありません。",
           "reading": "でんきがついているから、だれかいえにいるにちがいありません。",
-          "romaji": "denki ga tsuite iru kara, dareka ie ni iru ni chigai arimasen.",
+          "pronunciation": "denki ga tsuite iru kara, dareka ie ni iru ni chigai arimasen.",
           "usageNote": "状況を根拠に強く推測する。"
         },
         {
           "phrase": "毎日練習しているので、彼は上手になるに違いない。",
           "reading": "まいにちれんしゅうしているので、かれはじょうずになるにちがいない。",
-          "romaji": "mainichi renshuu shite iru node, kare wa jouzu ni naru ni chigai nai.",
+          "pronunciation": "mainichi renshuu shite iru node, kare wa jouzu ni naru ni chigai nai.",
           "usageNote": "努力を根拠に結果を強く予想する。"
         },
         {
           "phrase": "あの制服を着ている人は駅員に違いありません。",
           "reading": "あのせいふくをきているひとはえきいんにちがいありません。",
-          "romaji": "ano seifuku o kite iru hito wa ekiin ni chigai arimasen.",
+          "pronunciation": "ano seifuku o kite iru hito wa ekiin ni chigai arimasen.",
           "usageNote": "見た目を根拠に強く判断する。"
         }
       ],
@@ -2748,19 +2748,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "春になると、花が咲きます。",
           "reading": "はるになると、はながさきます。",
-          "romaji": "haru ni naru to, hana ga sakimasu.",
+          "pronunciation": "haru ni naru to, hana ga sakimasu.",
           "usageNote": "自然に繰り返される結果。"
         },
         {
           "phrase": "時間があれば、手伝います。",
           "reading": "じかんがあれば、てつだいます。",
-          "romaji": "jikan ga areba, tetsudaimasu.",
+          "pronunciation": "jikan ga areba, tetsudaimasu.",
           "usageNote": "条件が満たされた場合。"
         },
         {
           "phrase": "駅に着いたら、電話してください。",
           "reading": "えきについたら、でんわしてください。",
-          "romaji": "eki ni tsuitara, denwa shite kudasai.",
+          "pronunciation": "eki ni tsuitara, denwa shite kudasai.",
           "usageNote": "特定の行動の後にする依頼。"
         }
       ],
@@ -2830,19 +2830,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "早く寝たのに、朝起きられませんでした。",
           "reading": "はやくねたのに、あさおきられませんでした。",
-          "romaji": "hayaku neta noni, asa okiraremasen deshita.",
+          "pronunciation": "hayaku neta noni, asa okiraremasen deshita.",
           "usageNote": "期待と違う結果。"
         },
         {
           "phrase": "彼は約束したくせに、来ませんでした。",
           "reading": "かれはやくそくしたくせに、きませんでした。",
-          "romaji": "kare wa yakusoku shita kuse ni, kimasen deshita.",
+          "pronunciation": "kare wa yakusoku shita kuse ni, kimasen deshita.",
           "usageNote": "非難を含む言い方。"
         },
         {
           "phrase": "この仕事は大変な一方で、やりがいがあります。",
           "reading": "このしごとはたいへんないっぽうで、やりがいがあります。",
-          "romaji": "kono shigoto wa taihen na ippou de, yarigai ga arimasu.",
+          "pronunciation": "kono shigoto wa taihen na ippou de, yarigai ga arimasu.",
           "usageNote": "二つの側面を対比する。"
         }
       ],
@@ -2912,19 +2912,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "たとえ雨が降っても、試合は行われます。",
           "reading": "たとえあめがふっても、しあいはおこなわれます。",
-          "romaji": "tatoe ame ga futte mo, shiai wa okonawaremasu.",
+          "pronunciation": "tatoe ame ga futte mo, shiai wa okonawaremasu.",
           "usageNote": "条件があっても結果が変わらない。"
         },
         {
           "phrase": "たとえ難しくても、最後まで挑戦します。",
           "reading": "たとえむずかしくても、さいごまでちょうせんします。",
-          "romaji": "tatoe muzukashikute mo, saigo made chousen shimasu.",
+          "pronunciation": "tatoe muzukashikute mo, saigo made chousen shimasu.",
           "usageNote": "困難でも意思を保つ。"
         },
         {
           "phrase": "たとえ少しだけでも、毎日練習しましょう。",
           "reading": "たとえすこしだけでも、まいにちれんしゅうしましょう。",
-          "romaji": "tatoe sukoshi dake demo, mainichi renshuu shimashou.",
+          "pronunciation": "tatoe sukoshi dake demo, mainichi renshuu shimashou.",
           "usageNote": "量が少なくても行うことを勧める。"
         }
       ],
@@ -2994,19 +2994,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "電車は九時に着くはずです。",
           "reading": "でんしゃはくじにつくはずです。",
-          "romaji": "densha wa kuji ni tsuku hazu desu.",
+          "pronunciation": "densha wa kuji ni tsuku hazu desu.",
           "usageNote": "時刻表などの情報に基づく予想。"
         },
         {
           "phrase": "田中さんは今日、会社にいるはずです。",
           "reading": "たなかさんはきょう、かいしゃにいるはずです。",
-          "romaji": "Tanaka-san wa kyou, kaisha ni iru hazu desu.",
+          "pronunciation": "Tanaka-san wa kyou, kaisha ni iru hazu desu.",
           "usageNote": "予定や知識から当然と考える。"
         },
         {
           "phrase": "鍵は机の上にあるはずだったのに、見つかりません。",
           "reading": "かぎはつくえのうえにあるはずだったのに、みつかりません。",
-          "romaji": "kagi wa tsukue no ue ni aru hazu datta noni, mitsukarimasen.",
+          "pronunciation": "kagi wa tsukue no ue ni aru hazu datta noni, mitsukarimasen.",
           "usageNote": "期待した事実と実際の違い。"
         }
       ],
@@ -3077,19 +3077,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "先生はもうお帰りになりました。",
           "reading": "せんせいはもうおかえりになりました。",
-          "romaji": "sensei wa mou okaeri ni narimashita.",
+          "pronunciation": "sensei wa mou okaeri ni narimashita.",
           "usageNote": "先生の行動を尊敬語で表す。"
         },
         {
           "phrase": "明日、こちらから伺います。",
           "reading": "あした、こちらからうかがいます。",
-          "romaji": "ashita, kochira kara ukagaimasu.",
+          "pronunciation": "ashita, kochira kara ukagaimasu.",
           "usageNote": "自分が訪問することを謙譲語で表す。"
         },
         {
           "phrase": "社長はいらっしゃいますか。",
           "reading": "しゃちょうはいらっしゃいますか。",
-          "romaji": "shachou wa irasshaimasu ka.",
+          "pronunciation": "shachou wa irasshaimasu ka.",
           "usageNote": "相手側の人の所在を尊敬語で尋ねる。"
         }
       ],
@@ -3159,19 +3159,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "このボタンを押すと、電源が切れるということです。",
           "reading": "このボタンをおすと、でんげんがきれるということです。",
-          "romaji": "kono botan o osu to, dengen ga kireru to iu koto desu.",
+          "pronunciation": "kono botan o osu to, dengen ga kireru to iu koto desu.",
           "usageNote": "操作の意味を説明する。"
         },
         {
           "phrase": "つまり、申込期限は明日までということですね。",
           "reading": "つまり、もうしこみきげんはあしたまでということですね。",
-          "romaji": "tsumari, moushikomi kigen wa ashita made to iu koto desu ne.",
+          "pronunciation": "tsumari, moushikomi kigen wa ashita made to iu koto desu ne.",
           "usageNote": "情報を要約して確認する。"
         },
         {
           "phrase": "ニュースでは、来月から料金が変わるということです。",
           "reading": "ニュースでは、らいげつからりょうきんがかわるということです。",
-          "romaji": "nyuusu de wa, raigetsu kara ryoukin ga kawaru to iu koto desu.",
+          "pronunciation": "nyuusu de wa, raigetsu kara ryoukin ga kawaru to iu koto desu.",
           "usageNote": "聞いた情報を伝える。"
         }
       ],
@@ -3242,19 +3242,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "田中さんは明日休むと言っていました。",
           "reading": "たなかさんはあしたやすむといっていました。",
-          "romaji": "Tanaka-san wa ashita yasumu to itte imashita.",
+          "pronunciation": "Tanaka-san wa ashita yasumu to itte imashita.",
           "usageNote": "他の人の発言を伝える。"
         },
         {
           "phrase": "会議が何時に始まるか知っていますか。",
           "reading": "かいぎがなんじにはじまるかしっていますか。",
-          "romaji": "kaigi ga nanji ni hajimaru ka shitte imasu ka.",
+          "pronunciation": "kaigi ga nanji ni hajimaru ka shitte imasu ka.",
           "usageNote": "疑問詞を含む内容を文に入れる。"
         },
         {
           "phrase": "彼が来るかどうか、まだ分かりません。",
           "reading": "かれがくるかどうか、まだわかりません。",
-          "romaji": "kare ga kuru ka dou ka, mada wakarimasen.",
+          "pronunciation": "kare ga kuru ka dou ka, mada wakarimasen.",
           "usageNote": "来るか来ないかが不明であることを表す。"
         }
       ],
@@ -3324,19 +3324,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "毎日練習しているのですね。上手なわけです。",
           "reading": "まいにちれんしゅうしているのですね。じょうずなわけです。",
-          "romaji": "mainichi renshuu shite iru no desu ne. jouzu na wake desu.",
+          "pronunciation": "mainichi renshuu shite iru no desu ne. jouzu na wake desu.",
           "usageNote": "理由を聞いて納得する。"
         },
         {
           "phrase": "電車が止まっていたのですか。遅れたわけですね。",
           "reading": "でんしゃがとまっていたのですか。おくれたわけですね。",
-          "romaji": "densha ga tomatte ita no desu ka. okureta wake desu ne.",
+          "pronunciation": "densha ga tomatte ita no desu ka. okureta wake desu ne.",
           "usageNote": "状況から結果を理解する。"
         },
         {
           "phrase": "日本料理が好きですが、毎日食べるわけではありません。",
           "reading": "にほんりょうりがすきですが、まいにちたべるわけではありません。",
-          "romaji": "nihon ryouri ga suki desu ga, mainichi taberu wake dewa arimasen.",
+          "pronunciation": "nihon ryouri ga suki desu ga, mainichi taberu wake dewa arimasen.",
           "usageNote": "部分的な否定を表す。"
         }
       ],
@@ -3406,19 +3406,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "まだ時間がありますから、急ぐことはありません。",
           "reading": "まだじかんがありますから、いそぐことはありません。",
-          "romaji": "mada jikan ga arimasu kara, isogu koto wa arimasen.",
+          "pronunciation": "mada jikan ga arimasu kara, isogu koto wa arimasen.",
           "usageNote": "急ぐ必要がないことを伝える。"
         },
         {
           "phrase": "心配することはないですよ。",
           "reading": "しんぱいすることはないですよ。",
-          "romaji": "shinpai suru koto wa nai desu yo.",
+          "pronunciation": "shinpai suru koto wa nai desu yo.",
           "usageNote": "相手を安心させる。"
         },
         {
           "phrase": "わざわざ駅まで迎えに来ることはありません。",
           "reading": "わざわざえきまでむかえにくることはありません。",
-          "romaji": "wazawaza eki made mukae ni kuru koto wa arimasen.",
+          "pronunciation": "wazawaza eki made mukae ni kuru koto wa arimasen.",
           "usageNote": "迎えに来る必要がないと伝える。"
         }
       ],
@@ -3488,19 +3488,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "日本語を勉強するにつれて、日本の文化にも興味が出てきました。",
           "reading": "にほんごをべんきょうするにつれて、にほんのぶんかにもきょうみがでてきました。",
-          "romaji": "nihongo o benkyou suru ni tsurete, nihon no bunka ni mo kyoumi ga dete kimashita.",
+          "pronunciation": "nihongo o benkyou suru ni tsurete, nihon no bunka ni mo kyoumi ga dete kimashita.",
           "usageNote": "学習の進行と興味の変化。"
         },
         {
           "phrase": "年を取るにつれて、朝早く起きるようになりました。",
           "reading": "としをとるにつれて、あさはやくおきるようになりました。",
-          "romaji": "toshi o toru ni tsurete, asa hayaku okiru you ni narimashita.",
+          "pronunciation": "toshi o toru ni tsurete, asa hayaku okiru you ni narimashita.",
           "usageNote": "時間とともに生活習慣が変化する。"
         },
         {
           "phrase": "経験を重ねるにつれて、自信がついてきます。",
           "reading": "けいけんをかさねるにつれて、じしんがついてきます。",
-          "romaji": "keiken o kasaneru ni tsurete, jishin ga tsuite kimasu.",
+          "pronunciation": "keiken o kasaneru ni tsurete, jishin ga tsuite kimasu.",
           "usageNote": "経験の増加に伴う自信の変化。"
         }
       ],
@@ -3571,19 +3571,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "友達のおかげで、新しい仕事が見つかりました。",
           "reading": "ともだちのおかげで、あたらしいしごとがみつかりました。",
-          "romaji": "tomodachi no okage de, atarashii shigoto ga mitsukarimashita.",
+          "pronunciation": "tomodachi no okage de, atarashii shigoto ga mitsukarimashita.",
           "usageNote": "助けによる良い結果。"
         },
         {
           "phrase": "渋滞のせいで、会議に遅れました。",
           "reading": "じゅうたいのせいで、かいぎにおくれました。",
-          "romaji": "juutai no sei de, kaigi ni okuremashita.",
+          "pronunciation": "juutai no sei de, kaigi ni okuremashita.",
           "usageNote": "望ましくない原因と結果。"
         },
         {
           "phrase": "毎日練習したおかげで、上手になりました。",
           "reading": "まいにちれんしゅうしたおかげで、じょうずになりました。",
-          "romaji": "mainichi renshuu shita okage de, jouzu ni narimashita.",
+          "pronunciation": "mainichi renshuu shita okage de, jouzu ni narimashita.",
           "usageNote": "努力による良い結果。"
         }
       ],
@@ -3654,19 +3654,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "傘を持ってくればよかったです。",
           "reading": "かさをもってくればよかったです。",
-          "romaji": "kasa o motte kureba yokatta desu.",
+          "pronunciation": "kasa o motte kureba yokatta desu.",
           "usageNote": "持ってこなかったことへの後悔。"
         },
         {
           "phrase": "昨日、もっと勉強すればよかった。",
           "reading": "きのう、もっとべんきょうすればよかった。",
-          "romaji": "kinou, motto benkyou sureba yokatta.",
+          "pronunciation": "kinou, motto benkyou sureba yokatta.",
           "usageNote": "勉強が足りなかったという後悔。"
         },
         {
           "phrase": "あんなに急いで買わなければよかった。",
           "reading": "あんなにいそいでかわなければよかった。",
-          "romaji": "anna ni isoide kawanakereba yokatta.",
+          "pronunciation": "anna ni isoide kawanakereba yokatta.",
           "usageNote": "買ったことへの後悔。"
         }
       ],
@@ -3737,19 +3737,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "一人で電車に乗れるようになりました。",
           "reading": "ひとりででんしゃにのれるようになりました。",
-          "romaji": "hitori de densha ni noreru you ni narimashita.",
+          "pronunciation": "hitori de densha ni noreru you ni narimashita.",
           "usageNote": "能力が変化したことを表す。"
         },
         {
           "phrase": "毎朝、ニュースを聞くようにしています。",
           "reading": "まいあさ、ニュースをきくようにしています。",
-          "romaji": "maiasa, nyuusu o kiku you ni shite imasu.",
+          "pronunciation": "maiasa, nyuusu o kiku you ni shite imasu.",
           "usageNote": "意識して続ける習慣。"
         },
         {
           "phrase": "健康のため、甘い飲み物を飲まないようにしています。",
           "reading": "けんこうのため、あまいのみものをのまないようにしています。",
-          "romaji": "kenkou no tame, amai nomimono o nomanai you ni shite imasu.",
+          "pronunciation": "kenkou no tame, amai nomimono o nomanai you ni shite imasu.",
           "usageNote": "避ける努力を続ける。"
         }
       ],
@@ -3821,19 +3821,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "彼女は医師として働くかたわら、研究も続けています。",
           "reading": "かのじょはいしとしてはたらくかたわら、けんきゅうもつづけています。",
-          "romaji": "kanojo wa ishi toshite hataraku katawara, kenkyuu mo tsuzukete imasu.",
+          "pronunciation": "kanojo wa ishi toshite hataraku katawara, kenkyuu mo tsuzukete imasu.",
           "usageNote": "主な仕事と並行する研究活動。"
         },
         {
           "phrase": "父は農業のかたわら、小さな店を経営しています。",
           "reading": "ちちはのうぎょうのかたわら、ちいさなみせをけいえいしています。",
-          "romaji": "chichi wa nougyou no katawara, chiisana mise o keiei shite imasu.",
+          "pronunciation": "chichi wa nougyou no katawara, chiisana mise o keiei shite imasu.",
           "usageNote": "農業と店の経営を並行する。"
         },
         {
           "phrase": "子育てのかたわら、資格取得の勉強をしています。",
           "reading": "こそだてのかたわら、しかくしゅとくのべんきょうをしています。",
-          "romaji": "kosodate no katawara, shikaku shutoku no benkyou o shite imasu.",
+          "pronunciation": "kosodate no katawara, shikaku shutoku no benkyou o shite imasu.",
           "usageNote": "家庭の役割と学習を両立する。"
         }
       ],
@@ -3903,19 +3903,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "その映画の結末を聞いて、涙を流さずにはいられませんでした。",
           "reading": "そのえいがのけつまつをきいて、なみだをながさずにはいられませんでした。",
-          "romaji": "sono eiga no ketsumatsu o kiite, namida o nagasazu ni wa iraremasen deshita.",
+          "pronunciation": "sono eiga no ketsumatsu o kiite, namida o nagasazu ni wa iraremasen deshita.",
           "usageNote": "感情を抑えられず泣いてしまう。"
         },
         {
           "phrase": "彼の努力を見て、応援せずにはいられません。",
           "reading": "かれのどりょくをみて、おうえんせずにはいられません。",
-          "romaji": "kare no doryoku o mite, ouen sezu ni wa iraremasen.",
+          "pronunciation": "kare no doryoku o mite, ouen sezu ni wa iraremasen.",
           "usageNote": "応援したい気持ちを抑えられない。"
         },
         {
           "phrase": "新しい結果が発表されると、すぐに確認せずにはいられません。",
           "reading": "あたらしいけっかがはっぴょうされると、すぐにかくにんせずにはいられません。",
-          "romaji": "atarashii kekka ga happyou sareru to, sugu ni kakunin sezu ni wa iraremasen.",
+          "pronunciation": "atarashii kekka ga happyou sareru to, sugu ni kakunin sezu ni wa iraremasen.",
           "usageNote": "強い関心から確認してしまう。"
         }
       ],
@@ -3985,19 +3985,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "本人の努力と周囲の支援が相まって、目標を達成できました。",
           "reading": "ほんにんのどりょくとしゅういのしえんがあいまって、もくひょうをたっせいできました。",
-          "romaji": "honnin no doryoku to shuui no shien ga aimatte, mokuhyou o tassei dekimashita.",
+          "pronunciation": "honnin no doryoku to shuui no shien ga aimatte, mokuhyou o tassei dekimashita.",
           "usageNote": "複数の良い要因が組み合わさる。"
         },
         {
           "phrase": "休日と好天が相まって、公園には多くの人が集まりました。",
           "reading": "きゅうじつとこうてんがあいまって、こうえんにはおおくのひとがあつまりました。",
-          "romaji": "kyuujitsu to kouten ga aimatte, kouen ni wa ooku no hito ga atsumarimashita.",
+          "pronunciation": "kyuujitsu to kouten ga aimatte, kouen ni wa ooku no hito ga atsumarimashita.",
           "usageNote": "複数の条件が混雑を生む。"
         },
         {
           "phrase": "経験と新しい知識が相まって、判断の精度が高まりました。",
           "reading": "けいけんとあたらしいちしきがあいまって、はんだんのせいどがたかまりました。",
-          "romaji": "keiken to atarashii chishiki ga aimatte, handan no seido ga takamarimashita.",
+          "pronunciation": "keiken to atarashii chishiki ga aimatte, handan no seido ga takamarimashita.",
           "usageNote": "異なる要因が組み合わさって効果を高める。"
         }
       ],
@@ -4067,19 +4067,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "大雨の影響で、イベントの延期を余儀なくされました。",
           "reading": "おおあめのえいきょうで、イベントのえんきをよぎなくされました。",
-          "romaji": "ooame no eikyou de, ibento no enki o yoginaku saremashita.",
+          "pronunciation": "ooame no eikyou de, ibento no enki o yoginaku saremashita.",
           "usageNote": "外部の状況による延期。"
         },
         {
           "phrase": "部品の不足により、生産の停止を余儀なくされました。",
           "reading": "ぶひんのふそくにより、せいさんのていしをよぎなくされました。",
-          "romaji": "buhin no fusoku ni yori, seisan no teishi o yoginaku saremashita.",
+          "pronunciation": "buhin no fusoku ni yori, seisan no teishi o yoginaku saremashita.",
           "usageNote": "供給上の問題で停止する。"
         },
         {
           "phrase": "利用者の減少を受け、店舗は営業時間の短縮を余儀なくされました。",
           "reading": "りようしゃのげんしょうをうけ、てんぽはえいぎょうじかんのたんしゅくをよぎなくされました。",
-          "romaji": "riyousha no genshou o uke, tenpo wa eigyou jikan no tanshuku o yoginaku saremashita.",
+          "pronunciation": "riyousha no genshou o uke, tenpo wa eigyou jikan no tanshuku o yoginaku saremashita.",
           "usageNote": "状況によって営業方針を変更する。"
         }
       ],
@@ -4149,19 +4149,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "地域の実情に即して、支援の方法を決めます。",
           "reading": "ちいきのじつじょうにそくして、しえんのほうほうをきめます。",
-          "romaji": "chiiki no jitsujou ni sokushite, shien no houhou o kimemasu.",
+          "pronunciation": "chiiki no jitsujou ni sokushite, shien no houhou o kimemasu.",
           "usageNote": "現実の状況に合わせて方法を決める。"
         },
         {
           "phrase": "法律に即した手続きを進める必要があります。",
           "reading": "ほうりつにそくしたてつづきをすすめるひつようがあります。",
-          "romaji": "houritsu ni sokushita tetsuzuki o susumeru hitsuyou ga arimasu.",
+          "pronunciation": "houritsu ni sokushita tetsuzuki o susumeru hitsuyou ga arimasu.",
           "usageNote": "法律に沿った手続き。"
         },
         {
           "phrase": "利用者の目的に即して、必要な情報を提供します。",
           "reading": "りようしゃのもくてきにそくして、ひつようなじょうほうをていきょうします。",
-          "romaji": "riyousha no mokuteki ni sokushite, hitsuyou na jouhou o teikyou shimasu.",
+          "pronunciation": "riyousha no mokuteki ni sokushite, hitsuyou na jouhou o teikyou shimasu.",
           "usageNote": "目的に合う情報を提供する。"
         }
       ],
@@ -4231,19 +4231,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "この映画は、多くの人を深く感動させずにはおきません。",
           "reading": "このえいがは、おおくのひとをふかくかんどうさせずにはおきません。",
-          "romaji": "kono eiga wa, ooku no hito o fukaku kandou sasezu ni wa okimasen.",
+          "pronunciation": "kono eiga wa, ooku no hito o fukaku kandou sasezu ni wa okimasen.",
           "usageNote": "作品が強い感情を必ず引き起こすと述べる。"
         },
         {
           "phrase": "その提案は、社内で大きな議論を巻き起こさずにはおきません。",
           "reading": "そのていあんは、しゃないでおおきなぎろんをまきおこさずにはおきません。",
-          "romaji": "sono teian wa, shanai de ookina giron o makiokosazu ni wa okimasen.",
+          "pronunciation": "sono teian wa, shanai de ookina giron o makiokosazu ni wa okimasen.",
           "usageNote": "提案が強い反応を引き起こすと予想する。"
         },
         {
           "phrase": "今回の決定は、地域社会に大きな変化をもたらさずにはおきません。",
           "reading": "こんかいのけっていは、ちいきしゃかいにおおきなへんかをもたらさずにはおきません。",
-          "romaji": "konkai no kettei wa, chiiki shakai ni ookina henka o motarasazu ni wa okimasen.",
+          "pronunciation": "konkai no kettei wa, chiiki shakai ni ookina henka o motarasazu ni wa okimasen.",
           "usageNote": "決定が社会に影響を生むことを強調する。"
         }
       ],
@@ -4313,19 +4313,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "近いとはいえ、歩いて行くには少し遠いです。",
           "reading": "ちかいとはいえ、あるいていくにはすこしとおいです。",
-          "romaji": "chikai to wa ie, aruite iku ni wa sukoshi tooi desu.",
+          "pronunciation": "chikai to wa ie, aruite iku ni wa sukoshi tooi desu.",
           "usageNote": "近さを認めながら制限を加える。"
         },
         {
           "phrase": "専門家とはいえ、すべてを知っているわけではありません。",
           "reading": "せんもんかとはいえ、すべてをしっているわけではありません。",
-          "romaji": "senmonka to wa ie, subete o shitte iru wake dewa arimasen.",
+          "pronunciation": "senmonka to wa ie, subete o shitte iru wake dewa arimasen.",
           "usageNote": "専門家である事実と限界を示す。"
         },
         {
           "phrase": "自由に選べるとはいえ、予算を考える必要があります。",
           "reading": "じゆうにえらべるとはいえ、よさんをかんがえるひつようがあります。",
-          "romaji": "jiyuu ni eraberu to wa ie, yosan o kangaeru hitsuyou ga arimasu.",
+          "pronunciation": "jiyuu ni eraberu to wa ie, yosan o kangaeru hitsuyou ga arimasu.",
           "usageNote": "自由を認めながら条件を補足する。"
         }
       ],
@@ -4395,19 +4395,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "国籍にかかわらず、誰でも申し込めます。",
           "reading": "こくせきにかかわらず、だれでももうしこめます。",
-          "romaji": "kokuseki ni kakawarazu, dare demo moushikomemasu.",
+          "pronunciation": "kokuseki ni kakawarazu, dare demo moushikomemasu.",
           "usageNote": "国籍という条件に左右されない。"
         },
         {
           "phrase": "経験の有無にかかわらず、研修に参加してください。",
           "reading": "けいけんのうむにかかわらず、けんしゅうにさんかしてください。",
-          "romaji": "keiken no umu ni kakawarazu, kenshuu ni sanka shite kudasai.",
+          "pronunciation": "keiken no umu ni kakawarazu, kenshuu ni sanka shite kudasai.",
           "usageNote": "経験があってもなくても同じ扱い。"
         },
         {
           "phrase": "結果にかかわらず、最後まで努力したいです。",
           "reading": "けっかにかかわらず、さいごまでどりょくしたいです。",
-          "romaji": "kekka ni kakawarazu, saigo made doryoku shitai desu.",
+          "pronunciation": "kekka ni kakawarazu, saigo made doryoku shitai desu.",
           "usageNote": "結果に左右されない意思。"
         }
       ],
@@ -4477,19 +4477,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "現場の状況を踏まえて、作業手順を見直しました。",
           "reading": "げんばのじょうきょうをふまえて、さぎょうてじゅんをみなおしました。",
-          "romaji": "genba no joukyou o fumaete, sagyou tejun o minaoshimashita.",
+          "pronunciation": "genba no joukyou o fumaete, sagyou tejun o minaoshimashita.",
           "usageNote": "現場の事実を考慮して手順を変更する。"
         },
         {
           "phrase": "前回の反省を踏まえた対策を考えています。",
           "reading": "ぜんかいのはんせいをふまえたたいさくをかんがえています。",
-          "romaji": "zenkai no hansei o fumaeta taisaku o kangaete imasu.",
+          "pronunciation": "zenkai no hansei o fumaeta taisaku o kangaete imasu.",
           "usageNote": "過去の反省を土台に対策を立てる。"
         },
         {
           "phrase": "専門家の意見を踏まえて、最終案を作成します。",
           "reading": "せんもんかのいけんをふまえて、さいしゅうあんをさくせいします。",
-          "romaji": "senmonka no iken o fumaete, saishuuan o sakusei shimasu.",
+          "pronunciation": "senmonka no iken o fumaete, saishuuan o sakusei shimasu.",
           "usageNote": "意見を考慮したうえで案を作る。"
         }
       ],
@@ -4559,19 +4559,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "何度も検討を重ねた結果、計画の中止に至りました。",
           "reading": "なんどもけんとうをかさねたけっか、けいかくのちゅうしにいたりました。",
-          "romaji": "nando mo kentou o kasaneta kekka, keikaku no chuushi ni itarimashita.",
+          "pronunciation": "nando mo kentou o kasaneta kekka, keikaku no chuushi ni itarimashita.",
           "usageNote": "検討の経過から最終的な決定に達した。"
         },
         {
           "phrase": "話し合いを続けた末、双方の合意に至りました。",
           "reading": "はなしあいをつづけたすえ、そうほうのごういにいたりました。",
-          "romaji": "hanashiai o tsuzuketa sue, souhou no goui ni itarimashita.",
+          "pronunciation": "hanashiai o tsuzuketa sue, souhou no goui ni itarimashita.",
           "usageNote": "交渉の結果として合意した。"
         },
         {
           "phrase": "小さな不注意が大きな事故に至ることもあります。",
           "reading": "ちいさなふちゅういがおおきなじこにいたることもあります。",
-          "romaji": "chiisana fuchuui ga ookina jiko ni itaru koto mo arimasu.",
+          "pronunciation": "chiisana fuchuui ga ookina jiko ni itaru koto mo arimasu.",
           "usageNote": "ある行動が重大な結果につながる可能性。"
         }
       ],
@@ -4641,19 +4641,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "会社の成長に伴って、社員の数も増えました。",
           "reading": "かいしゃのせいちょうにともなって、しゃいんのかずもふえました。",
-          "romaji": "kaisha no seichou ni tomonatte, shain no kazu mo fuemashita.",
+          "pronunciation": "kaisha no seichou ni tomonatte, shain no kazu mo fuemashita.",
           "usageNote": "成長に付随する変化。"
         },
         {
           "phrase": "引っ越しに伴い、住所変更の手続きが必要です。",
           "reading": "ひっこしにともない、じゅうしょへんこうのてつづきがひつようです。",
-          "romaji": "hikkoshi ni tomonai, juusho henkou no tetsuzuki ga hitsuyou desu.",
+          "pronunciation": "hikkoshi ni tomonai, juusho henkou no tetsuzuki ga hitsuyou desu.",
           "usageNote": "出来事に伴う必要な手続き。"
         },
         {
           "phrase": "気温の上昇に伴って、電気の使用量が増えています。",
           "reading": "きおんのじょうしょうにともなって、でんきのしようりょうがふえています。",
-          "romaji": "kion no joushou ni tomonatte, denki no shiyouryou ga fuete imasu.",
+          "pronunciation": "kion no joushou ni tomonatte, denki no shiyouryou ga fuete imasu.",
           "usageNote": "変化に伴う影響。"
         }
       ],
@@ -4723,19 +4723,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "参加者の年齢に応じて、説明の内容を変えます。",
           "reading": "さんかしゃのねんれいにおうじて、せつめいのないようをかえます。",
-          "romaji": "sankasha no nenrei ni oujite, setsumei no naiyou o kaemasu.",
+          "pronunciation": "sankasha no nenrei ni oujite, setsumei no naiyou o kaemasu.",
           "usageNote": "年齢という基準に合わせる。"
         },
         {
           "phrase": "お客様の希望に応じて、料理を用意します。",
           "reading": "おきゃくさまのきぼうにおうじて、りょうりをよういします。",
-          "romaji": "okyakusama no kibou ni oujite, ryouri o youi shimasu.",
+          "pronunciation": "okyakusama no kibou ni oujite, ryouri o youi shimasu.",
           "usageNote": "希望に合わせた対応。"
         },
         {
           "phrase": "天候に応じて、イベントの場所を変更します。",
           "reading": "てんこうにおうじて、イベントのばしょをへんこうします。",
-          "romaji": "tenkou ni oujite, ibento no basho o henkou shimasu.",
+          "pronunciation": "tenkou ni oujite, ibento no basho o henkou shimasu.",
           "usageNote": "状況に合わせて変更する。"
         }
       ],
@@ -4805,19 +4805,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "何度も話し合った末に、新しいルールを決めました。",
           "reading": "なんどもはなしあったすえに、あたらしいルールをきめました。",
-          "romaji": "nando mo hanashiatta sue ni, atarashii ruuru o kimemashita.",
+          "pronunciation": "nando mo hanashiatta sue ni, atarashii ruuru o kimemashita.",
           "usageNote": "話し合いを重ねた結果。"
         },
         {
           "phrase": "長い研究の末に、新しい薬が開発されました。",
           "reading": "ながいけんきゅうのすえに、あたらしいくすりがかいはつされました。",
-          "romaji": "nagai kenkyuu no sue ni, atarashii kusuri ga kaihatsu saremashita.",
+          "pronunciation": "nagai kenkyuu no sue ni, atarashii kusuri ga kaihatsu saremashita.",
           "usageNote": "研究を続けた後の成果。"
         },
         {
           "phrase": "十分に検討した末、今回は参加しないことにしました。",
           "reading": "じゅうぶんにけんとうしたすえ、こんかいはさんかしないことにしました。",
-          "romaji": "juubun ni kentou shita sue, konkai wa sanka shinai koto ni shimashita.",
+          "pronunciation": "juubun ni kentou shita sue, konkai wa sanka shinai koto ni shimashita.",
           "usageNote": "検討の過程を経た最終判断。"
         }
       ],
@@ -4887,19 +4887,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "新しいパソコンを買ったものの、使い方にまだ慣れていません。",
           "reading": "あたらしいパソコンをかったものの、つかいかたにまだなれていません。",
-          "romaji": "atarashii pasokon o katta mono no, tsukaikata ni mada narete imasen.",
+          "pronunciation": "atarashii pasokon o katta mono no, tsukaikata ni mada narete imasen.",
           "usageNote": "購入した事実と現在の問題を対比する。"
         },
         {
           "phrase": "この方法は簡単なものの、時間がかかります。",
           "reading": "このほうほうはかんたんなものの、じかんがかかります。",
-          "romaji": "kono houhou wa kantan na mono no, jikan ga kakarimasu.",
+          "pronunciation": "kono houhou wa kantan na mono no, jikan ga kakarimasu.",
           "usageNote": "長所を認めながら別の問題を述べる。"
         },
         {
           "phrase": "予約したものの、行けるかどうか分かりません。",
           "reading": "よやくしたものの、いけるかどうかわかりません。",
-          "romaji": "yoyaku shita mono no, ikeru ka dou ka wakarimasen.",
+          "pronunciation": "yoyaku shita mono no, ikeru ka dou ka wakarimasen.",
           "usageNote": "予約したが実現するか不明な状況。"
         }
       ],
@@ -4969,19 +4969,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "このホテルは高いだけあって、サービスがとても丁寧です。",
           "reading": "このホテルはたかいだけあって、サービスがとてもていねいです。",
-          "romaji": "kono hoteru wa takai dake atte, saabisu ga totemo teinei desu.",
+          "pronunciation": "kono hoteru wa takai dake atte, saabisu ga totemo teinei desu.",
           "usageNote": "価格にふさわしいサービスを評価する。"
         },
         {
           "phrase": "彼は専門家だけあって、説明が正確です。",
           "reading": "かれはせんもんかだけあって、せつめいがせいかくです。",
-          "romaji": "kare wa senmonka dake atte, setsumei ga seikaku desu.",
+          "pronunciation": "kare wa senmonka dake atte, setsumei ga seikaku desu.",
           "usageNote": "専門性にふさわしい能力を評価する。"
         },
         {
           "phrase": "人気の店だけあって、昼は行列ができています。",
           "reading": "にんきのみせだけあって、ひるはぎょうれつができています。",
-          "romaji": "ninki no mise dake atte, hiru wa gyouretsu ga dekite imasu.",
+          "pronunciation": "ninki no mise dake atte, hiru wa gyouretsu ga dekite imasu.",
           "usageNote": "人気にふさわしい混雑を説明する。"
         }
       ],
@@ -5051,19 +5051,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "集めたデータに基づいて、報告書を作成しました。",
           "reading": "あつめたデータにもとづいて、ほうこくしょをさくせいしました。",
-          "romaji": "atsumeta deeta ni motozuite, houkokusho o sakusei shimashita.",
+          "pronunciation": "atsumeta deeta ni motozuite, houkokusho o sakusei shimashita.",
           "usageNote": "データを根拠に報告書を作る。"
         },
         {
           "phrase": "この判断は、十分な証拠に基づいています。",
           "reading": "このはんだんは、じゅうぶんなしょうこにもとづいています。",
-          "romaji": "kono handan wa, juubun na shouko ni motozuite imasu.",
+          "pronunciation": "kono handan wa, juubun na shouko ni motozuite imasu.",
           "usageNote": "判断の根拠を説明する。"
         },
         {
           "phrase": "規則に基づく対応をお願いします。",
           "reading": "きそくにもとづくたいおうをおねがいします。",
-          "romaji": "kisoku ni motozuku taiou o onegai shimasu.",
+          "pronunciation": "kisoku ni motozuku taiou o onegai shimasu.",
           "usageNote": "規則を根拠とする対応。"
         }
       ],
@@ -5133,19 +5133,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "この地域は雨が多いことから、緑が豊かです。",
           "reading": "このちいきはあめがおおいことから、みどりがゆたかです。",
-          "romaji": "kono chiiki wa ame ga ooi koto kara, midori ga yutaka desu.",
+          "pronunciation": "kono chiiki wa ame ga ooi koto kara, midori ga yutaka desu.",
           "usageNote": "気候を理由として特徴を説明する。"
         },
         {
           "phrase": "形が星に似ていることから、この名前が付けられました。",
           "reading": "かたちがほしににていることから、このなまえがつけられました。",
-          "romaji": "katachi ga hoshi ni nite iru koto kara, kono namae ga tsukeraremashita.",
+          "pronunciation": "katachi ga hoshi ni nite iru koto kara, kono namae ga tsukeraremashita.",
           "usageNote": "名前の由来を説明する。"
         },
         {
           "phrase": "利用者が増えていることから、営業時間を延長します。",
           "reading": "りようしゃがふえていることから、えいぎょうじかんをえんちょうします。",
-          "romaji": "riyousha ga fuete iru koto kara, eigyou jikan o enchou shimasu.",
+          "pronunciation": "riyousha ga fuete iru koto kara, eigyou jikan o enchou shimasu.",
           "usageNote": "事実を根拠に決定を説明する。"
         }
       ],
@@ -5215,19 +5215,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "休日なのに休めるどころか、仕事が増えてしまいました。",
           "reading": "きゅうじつなのにやすめるどころか、しごとがふえてしまいました。",
-          "romaji": "kyuujitsu na noni yasumeru dokoro ka, shigoto ga fuete shimaimashita.",
+          "pronunciation": "kyuujitsu na noni yasumeru dokoro ka, shigoto ga fuete shimaimashita.",
           "usageNote": "期待と反対の結果を示す。"
         },
         {
           "phrase": "彼は疲れているどころか、まだ走り続けています。",
           "reading": "かれはつかれているどころか、まだはしりつづけています。",
-          "romaji": "kare wa tsukarete iru dokoro ka, mada hashiritsuzukete imasu.",
+          "pronunciation": "kare wa tsukarete iru dokoro ka, mada hashiritsuzukete imasu.",
           "usageNote": "予想と反対の状態を強調する。"
         },
         {
           "phrase": "彼女は英語どころか、日本語も十分に話せます。",
           "reading": "かのじょはえいごどころか、にほんごもじゅうぶんにはなせます。",
-          "romaji": "kanojo wa eigo dokoro ka, nihongo mo juubun ni hanasemasu.",
+          "pronunciation": "kanojo wa eigo dokoro ka, nihongo mo juubun ni hanasemasu.",
           "usageNote": "想定より程度が高いことを示す。"
         }
       ],
@@ -5297,19 +5297,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "できるものなら、子どものころに戻りたいです。",
           "reading": "できるものなら、こどものころにもどりたいです。",
-          "romaji": "dekiru mono nara, kodomo no koro ni modoritai desu.",
+          "pronunciation": "dekiru mono nara, kodomo no koro ni modoritai desu.",
           "usageNote": "実現が難しい願望。"
         },
         {
           "phrase": "休めるものなら、今日は一日中寝ていたいです。",
           "reading": "やすめるものなら、きょうはいちにちじゅうねていたいです。",
-          "romaji": "yasumeru mono nara, kyou wa ichinichijuu nete itai desu.",
+          "pronunciation": "yasumeru mono nara, kyou wa ichinichijuu nete itai desu.",
           "usageNote": "難しい条件を仮定した願望。"
         },
         {
           "phrase": "今ここで大声を出そうものなら、周りに迷惑がかかります。",
           "reading": "いまここでおおごえをだそうものなら、まわりにめいわくがかかります。",
-          "romaji": "ima koko de oogoe o dasou mono nara, mawari ni meiwaku ga kakarimasu.",
+          "pronunciation": "ima koko de oogoe o dasou mono nara, mawari ni meiwaku ga kakarimasu.",
           "usageNote": "行動した場合の悪い結果を警告する。"
         }
       ],
@@ -5379,19 +5379,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "説明をよく読んだうえで、申し込んでください。",
           "reading": "せつめいをよくよんだうえで、もうしこんでください。",
-          "romaji": "setsumei o yoku yonda ue de, moushikonde kudasai.",
+          "pronunciation": "setsumei o yoku yonda ue de, moushikonde kudasai.",
           "usageNote": "読むことを先に行い、その後申し込む。"
         },
         {
           "phrase": "十分に話し合ったうえで、結論を出しました。",
           "reading": "じゅうぶんにはなしあったうえで、けつろんをだしました。",
-          "romaji": "juubun ni hanashiatta ue de, ketsuron o dashimashita.",
+          "pronunciation": "juubun ni hanashiatta ue de, ketsuron o dashimashita.",
           "usageNote": "話し合いを前提に結論を出す。"
         },
         {
           "phrase": "費用のうえで、この計画には問題があります。",
           "reading": "ひようのうえで、このけいかくにはもんだいがあります。",
-          "romaji": "hiyou no ue de, kono keikaku ni wa mondai ga arimasu.",
+          "pronunciation": "hiyou no ue de, kono keikaku ni wa mondai ga arimasu.",
           "usageNote": "費用という観点から評価する。"
         }
       ],
@@ -5461,19 +5461,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "これは調査の一部にすぎません。",
           "reading": "これはちょうさのいちぶにすぎません。",
-          "romaji": "kore wa chousa no ichibu ni sugimasen.",
+          "pronunciation": "kore wa chousa no ichibu ni sugimasen.",
           "usageNote": "全体ではなく一部分だと限定する。"
         },
         {
           "phrase": "私は事実を説明したにすぎません。",
           "reading": "わたしはじじつをせつめいしたにすぎません。",
-          "romaji": "watashi wa jijitsu o setsumei shita ni sugimasen.",
+          "pronunciation": "watashi wa jijitsu o setsumei shita ni sugimasen.",
           "usageNote": "行動を必要以上に大きく評価しない。"
         },
         {
           "phrase": "この数字は参考にすぎないため、最終判断には使えません。",
           "reading": "このすうじはさんこうにすぎないため、さいしゅうはんだんにはつかえません。",
-          "romaji": "kono suuji wa sankou ni suginai tame, saishuu handan ni wa tsukaemasen.",
+          "pronunciation": "kono suuji wa sankou ni suginai tame, saishuu handan ni wa tsukaemasen.",
           "usageNote": "限定的な価値を示す。"
         }
       ],
@@ -5543,19 +5543,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "電車が止まったので、タクシーを使わざるを得ませんでした。",
           "reading": "でんしゃがとまったので、タクシーをつかわざるをえませんでした。",
-          "romaji": "densha ga tomatta node, takushii o tsukawazaru o emasen deshita.",
+          "pronunciation": "densha ga tomatta node, takushii o tsukawazaru o emasen deshita.",
           "usageNote": "事情によって別の手段を選ぶ。"
         },
         {
           "phrase": "締め切りが近いので、残業せざるを得ません。",
           "reading": "しめきりがちかいので、ざんぎょうせざるをえません。",
-          "romaji": "shimekiri ga chikai node, zangyou sezaru o emasen.",
+          "pronunciation": "shimekiri ga chikai node, zangyou sezaru o emasen.",
           "usageNote": "避けられない仕事上の行動。"
         },
         {
           "phrase": "悪天候のため、旅行を中止せざるを得ませんでした。",
           "reading": "あくてんこうのため、りょこうをちゅうしせざるをえませんでした。",
-          "romaji": "akutenkou no tame, ryokou o chuushi sezaru o emasen deshita.",
+          "pronunciation": "akutenkou no tame, ryokou o chuushi sezaru o emasen deshita.",
           "usageNote": "事情によるやむを得ない決定。"
         }
       ],
@@ -5625,19 +5625,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "毎日練習すれば、必ず上手になるとは限りません。",
           "reading": "まいにちれんしゅうすれば、かならずじょうずになるとはかぎりません。",
-          "romaji": "mainichi renshuu sureba, kanarazu jouzu ni naru to wa kagirimasen.",
+          "pronunciation": "mainichi renshuu sureba, kanarazu jouzu ni naru to wa kagirimasen.",
           "usageNote": "一般的な期待に例外があることを示す。"
         },
         {
           "phrase": "外国で暮らした経験があっても、その国の文化を全部知っているとは限りません。",
           "reading": "がいこくでくらしたけいけんがあっても、そのくにのぶんかをぜんぶしっているとはかぎりません。",
-          "romaji": "gaikoku de kurashita keiken ga atte mo, sono kuni no bunka o zenbu shitte iru to wa kagirimasen.",
+          "pronunciation": "gaikoku de kurashita keiken ga atte mo, sono kuni no bunka o zenbu shitte iru to wa kagirimasen.",
           "usageNote": "経験が必ず知識を保証するわけではない。"
         },
         {
           "phrase": "安い商品が品質の悪い商品だとは限りません。",
           "reading": "やすいしょうひんがひんしつのわるいしょうひんだとはかぎりません。",
-          "romaji": "yasui shouhin ga hinshitsu no warui shouhin da to wa kagirimasen.",
+          "pronunciation": "yasui shouhin ga hinshitsu no warui shouhin da to wa kagirimasen.",
           "usageNote": "価格と品質の関係に例外がある。"
         }
       ],
@@ -5707,19 +5707,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "彼女は日本語ばかりか、韓国語も話せます。",
           "reading": "かのじょはにほんごばかりか、かんこくごもはなせます。",
-          "romaji": "kanojo wa nihongo bakari ka, kankokugo mo hanasemasu.",
+          "pronunciation": "kanojo wa nihongo bakari ka, kankokugo mo hanasemasu.",
           "usageNote": "一つの能力に加えて別の能力も示す。"
         },
         {
           "phrase": "このアプリは便利なばかりか、使い方も簡単です。",
           "reading": "このアプリはべんりなばかりか、つかいかたもかんたんです。",
-          "romaji": "kono apuri wa benri na bakari ka, tsukaikata mo kantan desu.",
+          "pronunciation": "kono apuri wa benri na bakari ka, tsukaikata mo kantan desu.",
           "usageNote": "長所を追加して強調する。"
         },
         {
           "phrase": "彼は遅刻したばかりか、連絡もしませんでした。",
           "reading": "かれはちこくしたばかりか、れんらくもしませんでした。",
-          "romaji": "kare wa chikoku shita bakari ka, renraku mo shimasen deshita.",
+          "pronunciation": "kare wa chikoku shita bakari ka, renraku mo shimasen deshita.",
           "usageNote": "望ましくない事実を追加する。"
         }
       ],
@@ -5789,19 +5789,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "今回の成功は、チーム全員の協力の結果にほかなりません。",
           "reading": "こんかいのせいこうは、チームぜんいんのきょうりょくのけっかにほかなりません。",
-          "romaji": "konkai no seikou wa, chiimu zenin no kyouryoku no kekka ni hoka narimasen.",
+          "pronunciation": "konkai no seikou wa, chiimu zenin no kyouryoku no kekka ni hoka narimasen.",
           "usageNote": "成功の本質的な理由を強調する。"
         },
         {
           "phrase": "この変化は、社会の努力の成果にほかなりません。",
           "reading": "このへんかは、しゃかいのどりょくのせいかにほかなりません。",
-          "romaji": "kono henka wa, shakai no doryoku no seika ni hoka narimasen.",
+          "pronunciation": "kono henka wa, shakai no doryoku no seika ni hoka narimasen.",
           "usageNote": "成果の原因を強く示す。"
         },
         {
           "phrase": "彼の沈黙は、反対の意思表示にほかなりません。",
           "reading": "かれのちんもくは、はんたいのいしひょうじにほかなりません。",
-          "romaji": "kare no chinmoku wa, hantai no ishi hyouji ni hoka narimasen.",
+          "pronunciation": "kare no chinmoku wa, hantai no ishi hyouji ni hoka narimasen.",
           "usageNote": "行動の意味を強く解釈する。"
         }
       ],
@@ -5871,19 +5871,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "新製品の発売に先立って、説明会が開かれました。",
           "reading": "しんせいひんのはつばいにさきだって、せつめいかいがひらかれました。",
-          "romaji": "shinseihin no hatsubai ni sakidatte, setsumeikai ga hirakaremashita.",
+          "pronunciation": "shinseihin no hatsubai ni sakidatte, setsumeikai ga hirakaremashita.",
           "usageNote": "発売前の準備イベント。"
         },
         {
           "phrase": "試験に先立ち、受験者へ注意事項を説明します。",
           "reading": "しけんにさきだち、じゅけんしゃへちゅういじこうをせつめいします。",
-          "romaji": "shiken ni sakidachi, jukensha e chuui jikou o setsumei shimasu.",
+          "pronunciation": "shiken ni sakidachi, jukensha e chuui jikou o setsumei shimasu.",
           "usageNote": "試験前に行う説明。"
         },
         {
           "phrase": "出発に先立って、全員の名前を確認しました。",
           "reading": "しゅっぱつにさきだって、ぜんいんのなまえをかくにんしました。",
-          "romaji": "shuppatsu ni sakidatte, zenin no namae o kakunin shimashita.",
+          "pronunciation": "shuppatsu ni sakidatte, zenin no namae o kakunin shimashita.",
           "usageNote": "出発前の確認。"
         }
       ],
@@ -5953,19 +5953,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "新しいサービスに関して、ご意見をお聞かせください。",
           "reading": "あたらしいサービスにかんして、ごいけんをおきかせください。",
-          "romaji": "atarashii saabisu ni kanshite, goiken o okikase kudasai.",
+          "pronunciation": "atarashii saabisu ni kanshite, goiken o okikase kudasai.",
           "usageNote": "サービスを話題として意見を求める。"
         },
         {
           "phrase": "健康に関する情報を集めています。",
           "reading": "けんこうにかんするじょうほうをあつめています。",
-          "romaji": "kenkou ni kansuru jouhou o atsumete imasu.",
+          "pronunciation": "kenkou ni kansuru jouhou o atsumete imasu.",
           "usageNote": "名詞を修飾する形。"
         },
         {
           "phrase": "この問題に関して、もう少し説明してください。",
           "reading": "このもんだいにかんして、もうすこしせつめいしてください。",
-          "romaji": "kono mondai ni kanshite, mou sukoshi setsumei shite kudasai.",
+          "pronunciation": "kono mondai ni kanshite, mou sukoshi setsumei shite kudasai.",
           "usageNote": "特定の問題について説明を求める。"
         }
       ],
@@ -6035,19 +6035,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "十分に確認しないと、大きなミスにつながりかねません。",
           "reading": "じゅうぶんにかくにんしないと、おおきなミスにつながりかねません。",
-          "romaji": "juubun ni kakunin shinai to, ookina misu ni tsunagari kanemasen.",
+          "pronunciation": "juubun ni kakunin shinai to, ookina misu ni tsunagari kanemasen.",
           "usageNote": "確認不足による悪い結果を警告する。"
         },
         {
           "phrase": "この表現は相手を傷つけかねないので、注意してください。",
           "reading": "このひょうげんはあいてをきずつけかねないので、ちゅういしてください。",
-          "romaji": "kono hyougen wa aite o kizutsuke kanenai node, chuui shite kudasai.",
+          "pronunciation": "kono hyougen wa aite o kizutsuke kanenai node, chuui shite kudasai.",
           "usageNote": "言葉が与える悪影響の可能性。"
         },
         {
           "phrase": "古い情報を使うと、判断を誤りかねません。",
           "reading": "ふるいじょうほうをつかうと、はんだんをあやまりかねません。",
-          "romaji": "furui jouhou o tsukau to, handan o ayamari kanemasen.",
+          "pronunciation": "furui jouhou o tsukau to, handan o ayamari kanemasen.",
           "usageNote": "誤った判断の可能性を示す。"
         }
       ],
@@ -6117,19 +6117,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "現場を確認しないことには、正しい判断ができません。",
           "reading": "げんばをかくにんしないことには、ただしいはんだんができません。",
-          "romaji": "genba o kakunin shinai koto ni wa, tadashii handan ga dekimasen.",
+          "pronunciation": "genba o kakunin shinai koto ni wa, tadashii handan ga dekimasen.",
           "usageNote": "確認が判断の必要条件。"
         },
         {
           "phrase": "実際に会ってみないことには、その人のことは分かりません。",
           "reading": "じっさいにあってみないことには、そのひとのことはわかりません。",
-          "romaji": "jissai ni atte minai koto ni wa, sono hito no koto wa wakarimasen.",
+          "pronunciation": "jissai ni atte minai koto ni wa, sono hito no koto wa wakarimasen.",
           "usageNote": "会うことが理解の必要条件。"
         },
         {
           "phrase": "必要な書類がそろわないことには、申請を受け付けられません。",
           "reading": "ひつようなしょるいがそろわないことには、しんせいをうけつけられません。",
-          "romaji": "hitsuyou na shorui ga sorowanai koto ni wa, shinsei o uketsukeraremasen.",
+          "pronunciation": "hitsuyou na shorui ga sorowanai koto ni wa, shinsei o uketsukeraremasen.",
           "usageNote": "書類がそろうことが受付の条件。"
         }
       ],
@@ -6199,19 +6199,19 @@ window.SWIFT_JAPANESE_LESSONS = {
         {
           "phrase": "窓口で確認したところ、申請はオンラインでもできるそうです。",
           "reading": "まどぐちでかくにんしたところ、しんせいはオンラインでもできるそうです。",
-          "romaji": "madoguchi de kakunin shita tokoro, shinsei wa onrain demo dekiru sou desu.",
+          "pronunciation": "madoguchi de kakunin shita tokoro, shinsei wa onrain demo dekiru sou desu.",
           "usageNote": "確認した結果、新しい情報を得た。"
         },
         {
           "phrase": "病院へ行ったところ、すぐに診察してもらえました。",
           "reading": "びょういんへいったところ、すぐにしんさつしてもらえました。",
-          "romaji": "byouin e itta tokoro, sugu ni shinsatsu shite moraemashita.",
+          "pronunciation": "byouin e itta tokoro, sugu ni shinsatsu shite moraemashita.",
           "usageNote": "行動した結果の状況。"
         },
         {
           "phrase": "資料を調べたところ、数字に間違いがあることが分かりました。",
           "reading": "しりょうをしらべたところ、すうじにまちがいがあることがわかりました。",
-          "romaji": "shiryou o shirabeta tokoro, suuji ni machigai ga aru koto ga wakarimashita.",
+          "pronunciation": "shiryou o shirabeta tokoro, suuji ni machigai ga aru koto ga wakarimashita.",
           "usageNote": "調査の結果、問題が判明した。"
         }
       ],
