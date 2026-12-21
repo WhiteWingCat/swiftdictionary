@@ -750,7 +750,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn('"review_batches":4',smoke_source)
         self.assertIn('review_groups=tuple((language,) for language in ("en","zh","ms","ja"))',smoke_source)
         self.assertIn("fluency_review_ms",smoke_source)
-        self.assertIn("fluency_verdicts=reviewer.review_fluency_batch(review_records)",smoke_source)
+        self.assertIn("reviewer.review_fluency_batch([",smoke_source)
 
 
     def test_hymt3_translator_rejects_empty_model_output(self):
