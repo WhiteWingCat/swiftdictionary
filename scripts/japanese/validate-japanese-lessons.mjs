@@ -81,7 +81,8 @@ export function validateJapaneseLessons(pkg,options={}){
 }
 const here=path.dirname(fileURLToPath(import.meta.url));
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const file=process.argv[2]||path.resolve(here,"../../content/languages/ja/lessons/source-content.json");
+  const fileArg=process.argv.slice(2).find(x=>!x.startsWith("--"));
+  const file=fileArg||path.resolve(here,"../../content/languages/ja/lessons/source-content.json");
   const minArg=process.argv.find(x=>x.startsWith("--min-lessons="));
   const minLessons=minArg?Number(minArg.split("=")[1]):0;
   const pkg=JSON.parse(fs.readFileSync(file,"utf8"));
