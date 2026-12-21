@@ -9,7 +9,7 @@ import {readEnvelopes,enqueue,enqueueDatabaseCourseSources,configureRollout,comp
 
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
 const target=arg("--target"),targetsRaw=arg("--targets"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run"),skipStaticEnqueue=args.includes("--skip-static-enqueue");
-const supported=["en","zh","ms","ja"];
+const supported=["en","zh","ms","ja","ko"];
 const targets=targetsRaw?targetsRaw.split(",").map(x=>x.trim()).filter(Boolean):[target];
 if(!targets.length||targets.length>20||new Set(targets).size!==targets.length||
  targets.some(x=>!supported.includes(x)||x===source)||!supported.includes(source||""))
