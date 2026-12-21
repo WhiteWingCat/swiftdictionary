@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {validateJapaneseLessons} from "../scripts/japanese/validate-japanese-lessons.mjs";
+import {buildJapaneseLessonsCatalogue,renderJapaneseLessonsAsset} from "../scripts/japanese/export-japanese-lessons.mjs";
 
 const pkg=JSON.parse(fs.readFileSync("content/languages/ja/lessons/source-content.json","utf8"));
 const manifest=JSON.parse(fs.readFileSync("content/languages/ja/manifest.json","utf8"));
@@ -38,4 +39,33 @@ test("Japanese lesson manifest counts and activation state match source package"
  assert.equal(manifest.packages.lessons.totalLessons,pkg.lessons.length);
  assert.equal(manifest.packages.lessons.contentVersion,pkg.contentVersion);
  assert.equal(manifest.packages.lessons.runtimeEnabled,false);
+});
+
+test("runtime exporter maps JLPT bands to existing Lessons tabs",()=>{
+ const groups=buildJapaneseLessonsCatalogue(pkg);
+ assert.equal(groups.beginner.length,30);
+ assert.equal(groups.intermediate.length,16);
+ assert.equal(groups.advanced.length,30);
+ assert.equal(groups.beginner.filter(x=>x.jlpt.level==="N5").length,15);
+ assert.equal(groups.beginner.filter(x=>x.jlpt.level==="N4").length,15);
+ assert.equal(groups.intermediate.filter(x=>x.jlpt.level==="N3").length,16);
+ assert.equal(groups.advanced.filter(x=>x.jlpt.level==="N2").length,20);
+ assert.equal(groups.advanced.filter(x=>x.jlpt.level==="N1").length,10);
+});
+test("runtime exporter preserves Japanese readings and adapts practice answer fields",()=>{
+ const groups=buildJapaneseLessonsCatalogue(pkg);
+ const lesson=groups.beginner.find(x=>x.id==="ja.lesson.n5.greetings");
+ assert.ok(lesson);
+ assert.equal(lesson.examples[0].phrase,"おはようございます。");
+ assert.equal(lesson.examples[0].reading,"おはようございます。");
+ assert.equal(typeof lesson.examples[0].romaji,"string");
+ assert.equal(typeof lesson.practices[0].q,"string");
+ assert.ok(Array.isArray(lesson.practices[0].options));
+ assert.equal(Number.isInteger(lesson.practices[0].answer),true);
+ assert.equal(lesson.revision,1);
+ assert.equal(lesson.sourceMetadata.languageCode,"ja");
+});
+test("generated Japanese Lessons runtime asset matches the canonical source package",()=>{
+ const actual=fs.readFileSync("data/japanese-lessons-u4.0.js","utf8");
+ assert.equal(actual,renderJapaneseLessonsAsset(pkg),"Regenerate the runtime asset after changing Japanese lesson source content.");
 });
