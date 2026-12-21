@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-batch-03",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-batch-04",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -2253,6 +2253,158 @@
           ],
           "answerIndex": 1,
           "explanation": "過去に別の行動を選べばよかったという気持ちを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.certainty",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "根拠に基づく推量や期待を日常会話・説明で使う中級前半の表現として配置。",
+        "level": "N3"
+      },
+      "topic": "確信と推量",
+      "title": "「に違いない」で強い確信を伝える",
+      "summary": "根拠をもとに、ほぼ間違いないと思うことを表します。",
+      "explanation": "「に違いない」は、話し手が根拠を持って強く確信していることを表します。動詞やい形容詞の普通形、名詞・な形容詞には「である」などを伴う形で接続します。日常会話では「きっと」などと一緒に使うこともありますが、確信の強さを表すため、根拠のない断定には注意します。",
+      "points": [
+        "彼はもう家に着いたに違いありません。",
+        "この店は人気があるに違いない。",
+        "あの人は先生に違いありません。"
+      ],
+      "examples": [
+        {
+          "phrase": "電気がついているから、誰か家にいるに違いありません。",
+          "reading": "でんきがついているから、だれかいえにいるにちがいありません。",
+          "romaji": "denki ga tsuite iru kara, dareka ie ni iru ni chigai arimasen.",
+          "usageNote": "状況を根拠に強く推測する。"
+        },
+        {
+          "phrase": "毎日練習しているので、彼は上手になるに違いない。",
+          "reading": "まいにちれんしゅうしているので、かれはじょうずになるにちがいない。",
+          "romaji": "mainichi renshuu shite iru node, kare wa jouzu ni naru ni chigai nai.",
+          "usageNote": "努力を根拠に結果を強く予想する。"
+        },
+        {
+          "phrase": "あの制服を着ている人は駅員に違いありません。",
+          "reading": "あのせいふくをきているひとはえきいんにちがいありません。",
+          "romaji": "ano seifuku o kite iru hito wa ekiin ni chigai arimasen.",
+          "usageNote": "見た目を根拠に強く判断する。"
+        }
+      ],
+      "mistakes": [
+        "「に違いない」は強い確信を示すため、単なる可能性には「かもしれない」などを使います。",
+        "名詞・な形容詞の接続は「先生に違いない」「静かな場所に違いない」など、語の種類に注意します。"
+      ],
+      "practices": [
+        {
+          "question": "強い確信を表す表現はどれですか。",
+          "options": [
+            "かもしれない",
+            "に違いない",
+            "そうにない"
+          ],
+          "answerIndex": 1,
+          "explanation": "「に違いない」は根拠に基づく強い確信を表します。"
+        },
+        {
+          "question": "「彼は医者だ」と強く推測する自然な形はどれですか。",
+          "options": [
+            "医者に違いない",
+            "医者なに違いない",
+            "医者だに違いない"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞には「に違いない」を直接続けます。"
+        },
+        {
+          "question": "可能性が低い断定ではなく、強い確信を表すのはどれですか。",
+          "options": [
+            "彼は来るかもしれない",
+            "彼は来るに違いない",
+            "彼は来るようにする"
+          ],
+          "answerIndex": 1,
+          "explanation": "「に違いない」は「かもしれない」より確信が強い表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.expectation",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "根拠に基づく推量や期待を日常会話・説明で使う中級前半の表現として配置。",
+        "level": "N3"
+      },
+      "topic": "当然・期待",
+      "title": "「はずだ」で当然だと思うことを表す",
+      "summary": "知識や予定、状況から当然だと考えることを伝えます。",
+      "explanation": "「はずだ」は、知っている情報や予定、論理的な理由から、そうなるのが当然だと考えることを表します。「はずがない」は、その可能性がないと強く考える表現です。実際の事実と話し手の予想が違ったときは「はずだったのに」の形も使います。",
+      "points": [
+        "彼はもう到着しているはずです。",
+        "今日は店が休みのはずです。",
+        "そんなことはあるはずがありません。"
+      ],
+      "examples": [
+        {
+          "phrase": "電車は九時に着くはずです。",
+          "reading": "でんしゃはくじにつくはずです。",
+          "romaji": "densha wa kuji ni tsuku hazu desu.",
+          "usageNote": "時刻表などの情報に基づく予想。"
+        },
+        {
+          "phrase": "田中さんは今日、会社にいるはずです。",
+          "reading": "たなかさんはきょう、かいしゃにいるはずです。",
+          "romaji": "Tanaka-san wa kyou, kaisha ni iru hazu desu.",
+          "usageNote": "予定や知識から当然と考える。"
+        },
+        {
+          "phrase": "鍵は机の上にあるはずだったのに、見つかりません。",
+          "reading": "かぎはつくえのうえにあるはずだったのに、みつかりません。",
+          "romaji": "kagi wa tsukue no ue ni aru hazu datta noni, mitsukarimasen.",
+          "usageNote": "期待した事実と実際の違い。"
+        }
+      ],
+      "mistakes": [
+        "「はずだ」は根拠や情報に基づく期待で、単なる願望とは異なります。",
+        "名詞・な形容詞には「のはず」「なはず」など、接続する形を確認します。"
+      ],
+      "practices": [
+        {
+          "question": "予定から当然そうなると考える表現はどれですか。",
+          "options": [
+            "はずだ",
+            "たばかり",
+            "ことにする"
+          ],
+          "answerIndex": 0,
+          "explanation": "「はずだ」は情報や予定に基づく期待を表します。"
+        },
+        {
+          "question": "「そんなことは絶対に起こらないと思う」に合うのはどれですか。",
+          "options": [
+            "あるはずだ",
+            "あるはずがない",
+            "あるようになる"
+          ],
+          "answerIndex": 1,
+          "explanation": "「はずがない」は強い否定の予想です。"
+        },
+        {
+          "question": "期待したのに実際は違ったことを表す形はどれですか。",
+          "options": [
+            "はずだったのに",
+            "はずにする",
+            "はずながら"
+          ],
+          "answerIndex": 0,
+          "explanation": "「はずだったのに」は期待と現実の食い違いを表せます。"
         }
       ],
       "revision": 1,
