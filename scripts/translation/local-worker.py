@@ -17,8 +17,8 @@ REVIEWER = "Qwen/Qwen3-4B-GGUF"
 REVIEWER_REV = "bc640142c66e1fdd12af0bd68f40445458f3869b"
 REVIEWER_FILES = ["Qwen3-4B-Q4_K_M.gguf"]
 REVIEWER_SHA256 = "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
-QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-batch10-split-fallback-37-japanese-kanji-preservation"
-PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass-max10|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
+QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-36-japanese-kanji-preservation"
+PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
 CPU_THREADS = max(1, min(2, os.cpu_count() or 2))
