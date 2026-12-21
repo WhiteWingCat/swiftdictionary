@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+from unittest import mock
 
 SPEC = importlib.util.spec_from_file_location("u311_local_worker_queue", "scripts/translation/local-worker.py")
 worker = importlib.util.module_from_spec(SPEC)
@@ -149,6 +150,22 @@ class TranslationQueueOrchestration(unittest.TestCase):
         self.assertEqual(len(reviewer.batches[0]),2)
         self.assertEqual(reviewer.fluency_batches,[])
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
+
+    def test_mixed_targets_share_one_semantic_fluency_batch(self):
+        reviewer=FakeBatchReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        jobs=[sample_job(37),sample_job(38),sample_job(39)]
+        for job,target in zip(jobs,("en","zh","ms")):
+            job["source_language"]="ja"
+            job["target_language"]=target
+        bridge=FakeBridge(jobs)
+        with mock.patch.object(worker,"structural_errors",return_value=[]):
+            result=worker.run_queue(3,bridge,lambda:models)
+        self.assertEqual(result,{"claimed":3,"published":3,"reused":0,"superseded":0,"failed":0})
+        self.assertEqual(len(reviewer.batches),1)
+        self.assertEqual({record["target_language"] for record in reviewer.batches[0]},{"en","zh","ms"})
+        self.assertEqual(reviewer.fluency_batches,[])
+        self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),3)
 
     def test_batch_fluency_rejection_fails_only_the_affected_job(self):
         reviewer=FakeBatchReviewer(reject_fluency={"bad"})
