@@ -91,6 +91,20 @@ Deno.test("OIDC bridge accepts the exact authorized push identity", async () => 
   assertEquals(supabase.calls[0].args.p_batch_size, 10);
 });
 
+Deno.test("OIDC bridge accepts the U4.0 Japanese expansion branch for Staging", async () => {
+  const supabase = mockSupabase([]);
+  const ref = "refs/heads/u4.0-japanese-expansion";
+  const response = await handleRequest(
+    await makeRequest(
+      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { ref },
+    ),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(response.status, 200);
+  assertEquals((await response.json()).ok, true);
+});
+
 Deno.test("OIDC bridge accepts main only when explicitly configured for Production", async () => {
   const supabase = mockSupabase([]);
   const response = await handleRequest(
