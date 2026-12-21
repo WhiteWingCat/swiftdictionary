@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-batch-01",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-batch-02",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -791,6 +791,776 @@
           ],
           "answerIndex": 1,
           "explanation": "「いつ」は時間や時期を尋ねます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.past-events",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "過去の出来事",
+      "title": "過去のことを話す",
+      "summary": "動詞と形容詞の過去形を使って、昨日や先週の出来事を説明します。",
+      "explanation": "過去の出来事を丁寧に話すとき、動詞の「ます」は「ました」に、「ません」は「ませんでした」になります。い形容詞は「い」を「かったです」に変えます。な形容詞と名詞は「でした」を使います。過去の時点を示す「昨日」「先週」「先月」などと一緒に練習しましょう。",
+      "points": [
+        "動詞：行きます → 行きました。",
+        "動詞の過去否定：食べません → 食べませんでした。",
+        "い形容詞：楽しいです → 楽しかったです。",
+        "な形容詞・名詞：静かです → 静かでした。"
+      ],
+      "examples": [
+        {
+          "phrase": "昨日、図書館へ行きました。",
+          "reading": "きのう、としょかんへいきました。",
+          "romaji": "kinou, toshokan e ikimashita.",
+          "usageNote": "昨日した行動を丁寧に伝える。"
+        },
+        {
+          "phrase": "旅行は楽しかったです。",
+          "reading": "りょこうはたのしかったです。",
+          "romaji": "ryokou wa tanoshikatta desu.",
+          "usageNote": "い形容詞の過去形。"
+        },
+        {
+          "phrase": "日曜日は仕事ではありませんでした。",
+          "reading": "にちようびはしごとではありませんでした。",
+          "romaji": "nichiyoubi wa shigoto dewa arimasen deshita.",
+          "usageNote": "名詞の過去否定。"
+        }
+      ],
+      "mistakes": [
+        "い形容詞の過去形は「楽しいでした」ではなく「楽しかったです」です。",
+        "「行きました」は過去の丁寧形で、「行った」は普通形です。"
+      ],
+      "practices": [
+        {
+          "question": "「食べます」の丁寧な過去形はどれですか。",
+          "options": [
+            "食べました",
+            "食べますでした",
+            "食べていました"
+          ],
+          "answerIndex": 0,
+          "explanation": "動詞のます形は、過去にすると「ました」になります。"
+        },
+        {
+          "question": "「高いです」の過去形はどれですか。",
+          "options": [
+            "高いでした",
+            "高かったです",
+            "高くです"
+          ],
+          "answerIndex": 1,
+          "explanation": "い形容詞は「い」を「かった」に変えます。"
+        },
+        {
+          "question": "「静かです」の過去形はどれですか。",
+          "options": [
+            "静かかったです",
+            "静かでした",
+            "静かます"
+          ],
+          "answerIndex": 1,
+          "explanation": "な形容詞は「でした」を使います。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.plain-forms",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "普通形",
+      "title": "普通形で話す・書く",
+      "summary": "動詞の普通形を会話や文の中で使う基本を学びます。",
+      "explanation": "普通形は、友人との会話や、文の中で内容を引用・説明するときに使います。動詞の現在肯定は「行く」、現在否定は「行かない」、過去肯定は「行った」、過去否定は「行かなかった」です。丁寧形と普通形は相手や文の組み立てに合わせて使い分けます。",
+      "points": [
+        "現在肯定：読む。",
+        "現在否定：読まない。",
+        "過去肯定：読んだ。",
+        "過去否定：読まなかった。"
+      ],
+      "examples": [
+        {
+          "phrase": "週末は友達に会う。",
+          "reading": "しゅうまつはともだちにあう。",
+          "romaji": "shuumatsu wa tomodachi ni au.",
+          "usageNote": "普通形で予定や習慣を話す。"
+        },
+        {
+          "phrase": "今日は学校へ行かない。",
+          "reading": "きょうはがっこうへいかない。",
+          "romaji": "kyou wa gakkou e ikanai.",
+          "usageNote": "普通形の否定。"
+        },
+        {
+          "phrase": "昨日、その本を読んだ。",
+          "reading": "きのう、そのほんをよんだ。",
+          "romaji": "kinou, sono hon o yonda.",
+          "usageNote": "普通形の過去。"
+        }
+      ],
+      "mistakes": [
+        "「行かない」は否定形で、「行きない」とは言いません。",
+        "普通形は常に失礼という意味ではありませんが、相手との関係や場面に注意します。"
+      ],
+      "practices": [
+        {
+          "question": "「飲みます」の普通形・現在肯定はどれですか。",
+          "options": [
+            "飲む",
+            "飲まない",
+            "飲んだ"
+          ],
+          "answerIndex": 0,
+          "explanation": "「飲みます」の普通形は「飲む」です。"
+        },
+        {
+          "question": "「書く」の普通形・否定はどれですか。",
+          "options": [
+            "書きない",
+            "書かない",
+            "書かなかったです"
+          ],
+          "answerIndex": 1,
+          "explanation": "五段動詞「書く」の否定形は「書かない」です。"
+        },
+        {
+          "question": "「見る」の普通形・過去はどれですか。",
+          "options": [
+            "見た",
+            "見ない",
+            "見ますた"
+          ],
+          "answerIndex": 0,
+          "explanation": "一段動詞「見る」の過去形は「見た」です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.comparisons",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "比較",
+      "title": "物や人を比べる",
+      "summary": "「より」「のほうが」「いちばん」を使って比較します。",
+      "explanation": "二つのものを比べるときは「AよりBのほうが～です」を使います。複数の中で最も程度が高いものを表すときは「～の中でAがいちばん～です」と言います。質問では「AとBとどちらが～ですか」の形がよく使われます。",
+      "points": [
+        "Bのほうが～：BがAよりその性質を強く持つ。",
+        "AよりB：比較の基準を「より」で示す。",
+        "いちばん：グループ内で最も程度が高いことを示す。",
+        "質問には「どちら」を使える。"
+      ],
+      "examples": [
+        {
+          "phrase": "電車よりバスのほうが安いです。",
+          "reading": "でんしゃよりバスのほうがやすいです。",
+          "romaji": "densha yori basu no hou ga yasui desu.",
+          "usageNote": "二つの交通手段を比較する。"
+        },
+        {
+          "phrase": "この町で春がいちばん好きです。",
+          "reading": "このまちではるがいちばんすきです。",
+          "romaji": "kono machi de haru ga ichiban suki desu.",
+          "usageNote": "好みを最上級で表す。"
+        },
+        {
+          "phrase": "コーヒーとお茶とどちらが好きですか。",
+          "reading": "コーヒーとおちゃとどちらがすきですか。",
+          "romaji": "koohii to ocha to dochira ga suki desu ka.",
+          "usageNote": "二つから選ぶ質問。"
+        }
+      ],
+      "mistakes": [
+        "「AよりBのほうが～」では、比較されるBに「のほうが」を付けます。",
+        "「いちばん」は比較対象となるグループを意識して使います。"
+      ],
+      "practices": [
+        {
+          "question": "「AよりBのほうが大きい」は何を表しますか。",
+          "options": [
+            "Aのほうが大きい",
+            "Bのほうが大きい",
+            "AとBは同じ"
+          ],
+          "answerIndex": 1,
+          "explanation": "「より」で示したAと比べ、Bの程度が高いという意味です。"
+        },
+        {
+          "question": "グループで最も高い山を表す語はどれですか。",
+          "options": [
+            "もっと",
+            "いちばん",
+            "どちら"
+          ],
+          "answerIndex": 1,
+          "explanation": "「いちばん」は最上級を表します。"
+        },
+        {
+          "question": "二つの選択肢を尋ねる表現はどれですか。",
+          "options": [
+            "どちら",
+            "どこ",
+            "いつ"
+          ],
+          "answerIndex": 0,
+          "explanation": "「どちら」は二つのものから選ぶ質問に使います。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.counters",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "助数詞と数量",
+      "title": "数や個数を伝える",
+      "summary": "よく使う助数詞と数量の尋ね方を練習します。",
+      "explanation": "日本語では、数えるものの種類に応じて助数詞を使います。一般的な小さな物には「個」、人には「人」、薄い物には「枚」、本や細長い物などにはそれぞれ別の助数詞を使います。数量を尋ねるときは「いくつ」「何人」「何枚」のように言います。助数詞によって読み方が変わる場合があります。",
+      "points": [
+        "小さな物：一個、二個。",
+        "人：一人、二人、三人。",
+        "薄い物：一枚、二枚。",
+        "数量の質問：いくつ、何人、何枚。"
+      ],
+      "examples": [
+        {
+          "phrase": "りんごを三個買いました。",
+          "reading": "りんごをさんこかいました。",
+          "romaji": "ringo o san-ko kaimashita.",
+          "usageNote": "個で果物の個数を数える。"
+        },
+        {
+          "phrase": "教室に学生が二十人います。",
+          "reading": "きょうしつにがくせいがにじゅうにんいます。",
+          "romaji": "kyoushitsu ni gakusei ga nijuu-nin imasu.",
+          "usageNote": "人で人数を数える。"
+        },
+        {
+          "phrase": "切符を二枚ください。",
+          "reading": "きっぷをにまいください。",
+          "romaji": "kippu o ni-mai kudasai.",
+          "usageNote": "枚で薄い物を数える。"
+        }
+      ],
+      "mistakes": [
+        "「一人」は「いちにん」ではなく「ひとり」、「二人」は「ふたり」と読みます。",
+        "助数詞は数える物によって変わるため、数字だけで済ませないようにします。"
+      ],
+      "practices": [
+        {
+          "question": "人を数える助数詞はどれですか。",
+          "options": [
+            "個",
+            "人",
+            "枚"
+          ],
+          "answerIndex": 1,
+          "explanation": "人の人数には「人」を使います。"
+        },
+        {
+          "question": "紙を三枚数えるときの表現はどれですか。",
+          "options": [
+            "三個",
+            "三人",
+            "三枚"
+          ],
+          "answerIndex": 2,
+          "explanation": "薄い物には「枚」を使います。"
+        },
+        {
+          "question": "「二人」の読み方はどれですか。",
+          "options": [
+            "ににん",
+            "ふたり",
+            "にじん"
+          ],
+          "answerIndex": 1,
+          "explanation": "「二人」は特別な読み方で「ふたり」です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.giving-receiving",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "授受表現",
+      "title": "あげる・くれる・もらう",
+      "summary": "物のやり取りを視点に合わせて説明します。",
+      "explanation": "物のやり取りでは、誰の立場から話すかによって動詞を選びます。自分や自分側の人から相手へ渡すときは「あげる」、相手が自分や自分側の人に渡すときは「くれる」、受け取る側を主語にするときは「もらう」を使います。相手との関係や敬意に応じて「くださる」「いただく」などの形もあります。",
+      "points": [
+        "あげる：話し手側から相手へ渡す。",
+        "くれる：相手から話し手側へ渡す。",
+        "もらう：受け取る人を中心に述べる。",
+        "「くれる」は話し手側が恩恵を受ける視点を含む。"
+      ],
+      "examples": [
+        {
+          "phrase": "私は妹に本をあげました。",
+          "reading": "わたしはいもうとにほんをあげました。",
+          "romaji": "watashi wa imouto ni hon o agemashita.",
+          "usageNote": "自分から妹へ渡す。"
+        },
+        {
+          "phrase": "友達が私に写真をくれました。",
+          "reading": "ともだちがわたしにしゃしんをくれました。",
+          "romaji": "tomodachi ga watashi ni shashin o kuremashita.",
+          "usageNote": "友達から自分へ渡す。"
+        },
+        {
+          "phrase": "私は先生に辞書をもらいました。",
+          "reading": "わたしはせんせいにじしょをもらいました。",
+          "romaji": "watashi wa sensei ni jisho o moraimashita.",
+          "usageNote": "自分が受け取ったことを中心に話す。"
+        }
+      ],
+      "mistakes": [
+        "「くれる」は話し手側に物が来る場合に使い、単に相手が誰かに渡す場合には使いません。",
+        "「あげる」と「もらう」は同じ出来事でも視点が異なります。"
+      ],
+      "practices": [
+        {
+          "question": "友達が自分に本を渡したことを表すのはどれですか。",
+          "options": [
+            "友達が本をあげました",
+            "友達が本をくれました",
+            "私は友達に本をあげました"
+          ],
+          "answerIndex": 1,
+          "explanation": "相手から話し手へ渡すときは「くれる」です。"
+        },
+        {
+          "question": "自分が姉に花を渡したことを表すのはどれですか。",
+          "options": [
+            "姉に花をあげました",
+            "姉に花をもらいました",
+            "姉が花をくれました"
+          ],
+          "answerIndex": 0,
+          "explanation": "自分から相手へ渡すときは「あげる」です。"
+        },
+        {
+          "question": "受け取った側を主語にする動詞はどれですか。",
+          "options": [
+            "あげる",
+            "くれる",
+            "もらう"
+          ],
+          "answerIndex": 2,
+          "explanation": "「もらう」は受け取る側の視点です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.tari-tari",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "動作の例示",
+      "title": "いくつかの行動を例に挙げる",
+      "summary": "「たり～たりする」で複数の行動例を示します。",
+      "explanation": "「たり～たりします」は、いくつかの行動を例として挙げる表現です。動詞をた形にして「り」を付け、最後に「します」を置きます。挙げた行動だけに限定するとは限らず、代表的な活動を示します。過去の習慣や行動を述べるときは「たり～たりしました」と言います。",
+      "points": [
+        "動詞のた形＋りを作る。",
+        "複数の行動を「たり～たりします」でつなぐ。",
+        "例示なので、ほかの行動がある可能性も含む。",
+        "過去は最後を「しました」にする。"
+      ],
+      "examples": [
+        {
+          "phrase": "休みの日は本を読んだり、映画を見たりします。",
+          "reading": "やすみのひはほんをよんだり、えいがをみたりします。",
+          "romaji": "yasumi no hi wa hon o yondari, eiga o mitari shimasu.",
+          "usageNote": "休日の活動を例示する。"
+        },
+        {
+          "phrase": "昨日、掃除したり、洗濯したりしました。",
+          "reading": "きのう、そうじしたり、せんたくしたりしました。",
+          "romaji": "kinou, souji shitari, sentaku shitari shimashita.",
+          "usageNote": "過去の行動を例示する。"
+        },
+        {
+          "phrase": "週末は料理をしたり、散歩したりします。",
+          "reading": "しゅうまつはりょうりをしたり、さんぽしたりします。",
+          "romaji": "shuumatsu wa ryouri o shitari, sanpo shitari shimasu.",
+          "usageNote": "複数の習慣を挙げる。"
+        }
+      ],
+      "mistakes": [
+        "「たり」の前は辞書形ではなく、た形を使います。",
+        "「たり～たり」は行動をすべて列挙する表現とは限りません。"
+      ],
+      "practices": [
+        {
+          "question": "「読む」を「たり」の形にするとどれですか。",
+          "options": [
+            "読みたり",
+            "読んだり",
+            "読むたり"
+          ],
+          "answerIndex": 1,
+          "explanation": "「読む」のた形は「読んだ」です。"
+        },
+        {
+          "question": "複数の行動例を挙げる形はどれですか。",
+          "options": [
+            "読んで見ます",
+            "読んだり見たりします",
+            "読むます見ます"
+          ],
+          "answerIndex": 1,
+          "explanation": "た形＋りを並べ、最後に「します」を置きます。"
+        },
+        {
+          "question": "過去の行動例を表す最後の形はどれですか。",
+          "options": [
+            "しました",
+            "します",
+            "してです"
+          ],
+          "answerIndex": 0,
+          "explanation": "過去の例示では最後を「しました」にします。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.ability",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "能力・可能",
+      "title": "できることを説明する",
+      "summary": "「ことができる」を使って能力や可能性を伝えます。",
+      "explanation": "動詞の辞書形に「ことができます」を付けると、能力や可能性を丁寧に表せます。「泳ぐことができます」は泳ぐ能力があるという意味です。名詞には「ができます」を使うこともあります。「できます」は状況によって、能力だけでなく、準備や完成を表す場合もあります。",
+      "points": [
+        "動詞辞書形＋ことができます。",
+        "否定は「ことができません」。",
+        "質問は「ことができますか」。",
+        "能力か状況上の可能性かは文脈で判断する。"
+      ],
+      "examples": [
+        {
+          "phrase": "私は日本語で簡単な会話をすることができます。",
+          "reading": "わたしはにほんごでかんたんなかいわをすることができます。",
+          "romaji": "watashi wa nihongo de kantan na kaiwa o suru koto ga dekimasu.",
+          "usageNote": "できる能力を説明する。"
+        },
+        {
+          "phrase": "ここでは写真を撮ることができません。",
+          "reading": "ここではしゃしんをとることができません。",
+          "romaji": "koko de wa shashin o toru koto ga dekimasen.",
+          "usageNote": "規則や状況による不可能を表す。"
+        },
+        {
+          "phrase": "一人で料理を作ることができますか。",
+          "reading": "ひとりでりょうりをつくることができますか。",
+          "romaji": "hitori de ryouri o tsukuru koto ga dekimasu ka.",
+          "usageNote": "能力を尋ねる。"
+        }
+      ],
+      "mistakes": [
+        "「ことができます」の前は動詞の辞書形です。",
+        "可能の意味と、実際に行う習慣を混同しないようにします。"
+      ],
+      "practices": [
+        {
+          "question": "「泳ぎます」を「ことができます」にするとどれですか。",
+          "options": [
+            "泳ぐことができます",
+            "泳ぎことができます",
+            "泳いだことができます"
+          ],
+          "answerIndex": 0,
+          "explanation": "辞書形「泳ぐ」に「ことができます」を付けます。"
+        },
+        {
+          "question": "できないことを丁寧に表すのはどれですか。",
+          "options": [
+            "ことができます",
+            "ことができません",
+            "ことをします"
+          ],
+          "answerIndex": 1,
+          "explanation": "否定は「できません」です。"
+        },
+        {
+          "question": "能力を尋ねる表現はどれですか。",
+          "options": [
+            "話すことができますか",
+            "話しましたか",
+            "話したいですか"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ことができますか」で能力や可能性を尋ねます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.opinions",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "意見・引用",
+      "title": "考えや意見を伝える",
+      "summary": "普通形＋「と思います」で自分の考えを表します。",
+      "explanation": "自分の意見や予想を柔らかく伝えるときは、普通形に「と思います」を付けます。い形容詞や動詞は普通形のまま接続します。名詞やな形容詞の肯定では「だ」を使い、「便利だと思います」「学生だと思います」と言います。丁寧な文章の中でも、引用する部分は普通形になることがあります。",
+      "points": [
+        "動詞普通形＋と思います。",
+        "い形容詞普通形＋と思います。",
+        "名詞・な形容詞の肯定は「だと思います」。",
+        "意見や予想を断定しすぎずに伝えられる。"
+      ],
+      "examples": [
+        {
+          "phrase": "明日は雨が降ると思います。",
+          "reading": "あしたはあめがふるとおもいます。",
+          "romaji": "ashita wa ame ga furu to omoimasu.",
+          "usageNote": "予想を伝える。"
+        },
+        {
+          "phrase": "この店は便利だと思います。",
+          "reading": "このみせはべんりだとおもいます。",
+          "romaji": "kono mise wa benri da to omoimasu.",
+          "usageNote": "な形容詞を使った意見。"
+        },
+        {
+          "phrase": "彼は学生だと思います。",
+          "reading": "かれはがくせいだとおもいます。",
+          "romaji": "kare wa gakusei da to omoimasu.",
+          "usageNote": "名詞を使った推測。"
+        }
+      ],
+      "mistakes": [
+        "名詞・な形容詞の肯定形では、基本的に「だ」を入れて「だと思います」とします。",
+        "「と思います」は話し手の考えを示し、客観的な事実の保証ではありません。"
+      ],
+      "practices": [
+        {
+          "question": "「明日は晴れます」を意見として述べる形はどれですか。",
+          "options": [
+            "明日は晴れると思います",
+            "明日は晴れますと思います",
+            "明日は晴れたと思います"
+          ],
+          "answerIndex": 0,
+          "explanation": "引用する内容は普通形「晴れる」にします。"
+        },
+        {
+          "question": "「便利です」を「と思います」に接続する基本形はどれですか。",
+          "options": [
+            "便利と思います",
+            "便利だと思います",
+            "便利なと思います"
+          ],
+          "answerIndex": 1,
+          "explanation": "な形容詞の肯定は「だと思います」です。"
+        },
+        {
+          "question": "「学生です」を接続する基本形はどれですか。",
+          "options": [
+            "学生だと思います",
+            "学生なと思います",
+            "学生ですと思います"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞の肯定は「学生だと思います」です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.reasons",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "理由",
+      "title": "理由を説明する",
+      "summary": "「から」と「ので」を使って理由を伝えます。",
+      "explanation": "理由を表す「から」は、理由を比較的はっきり述べるときによく使います。「ので」は理由をやわらかく説明し、丁寧な印象になることがあります。動詞やい形容詞には普通形＋「から／ので」を使います。名詞やな形容詞は「だから」「なので」の形に注意します。",
+      "points": [
+        "普通形＋から：理由を明確に示す。",
+        "普通形＋ので：理由をやわらかく示す。",
+        "名詞・な形容詞＋なので。",
+        "場面や話し手の意図で自然な選択が変わる。"
+      ],
+      "examples": [
+        {
+          "phrase": "雨が降っているから、出かけません。",
+          "reading": "あめがふっているから、でかけません。",
+          "romaji": "ame ga futte iru kara, dekakemasen.",
+          "usageNote": "理由を直接伝える。"
+        },
+        {
+          "phrase": "今日は忙しいので、後で電話します。",
+          "reading": "きょうはいそがしいので、あとででんわします。",
+          "romaji": "kyou wa isogashii node, ato de denwa shimasu.",
+          "usageNote": "理由をやわらかく説明する。"
+        },
+        {
+          "phrase": "日曜日なので、銀行は休みです。",
+          "reading": "にちようびなので、ぎんこうはやすみです。",
+          "romaji": "nichiyoubi na node, ginkou wa yasumi desu.",
+          "usageNote": "名詞に「なので」を付ける。"
+        }
+      ],
+      "mistakes": [
+        "名詞やな形容詞に「ので」を付けるときは「なので」です。",
+        "「から」と「ので」は常に完全に同じ印象になるわけではありません。"
+      ],
+      "practices": [
+        {
+          "question": "名詞「休み」に理由の「ので」を付けた形はどれですか。",
+          "options": [
+            "休みので",
+            "休みなので",
+            "休みだので"
+          ],
+          "answerIndex": 1,
+          "explanation": "名詞には「なので」を使います。"
+        },
+        {
+          "question": "理由を比較的直接的に述べる助詞はどれですか。",
+          "options": [
+            "から",
+            "まで",
+            "しか"
+          ],
+          "answerIndex": 0,
+          "explanation": "「から」は理由を明確に示します。"
+        },
+        {
+          "question": "「忙しい」を理由にする自然な形はどれですか。",
+          "options": [
+            "忙しいなので",
+            "忙しいので",
+            "忙しいだので"
+          ],
+          "answerIndex": 1,
+          "explanation": "い形容詞は普通形のまま「ので」に接続します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.prohibition",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半で学ぶ文型・表現を使い、日常会話や身近な説明の幅を広げる内容として配置。",
+        "level": "N4"
+      },
+      "topic": "依頼・注意",
+      "title": "丁寧に注意や禁止を伝える",
+      "summary": "「ないでください」などで行動を控えるよう頼みます。",
+      "explanation": "相手に何かをしないよう丁寧に頼むときは、動詞のない形に「でください」を付けます。「ここで写真を撮らないでください」のように使います。規則や強い禁止を示す「てはいけません」とは強さや場面が異なります。公共の場では、理由や代わりの行動を添えると、より分かりやすく丁寧です。",
+      "points": [
+        "動詞ない形＋でください：しないように依頼する。",
+        "「てはいけません」：禁止・規則を示す。",
+        "依頼と規則の強さを場面に合わせる。",
+        "理由を添えると意図が伝わりやすい。"
+      ],
+      "examples": [
+        {
+          "phrase": "ここで走らないでください。",
+          "reading": "ここではしらないでください。",
+          "romaji": "koko de hashiranaide kudasai.",
+          "usageNote": "安全のための丁寧な依頼。"
+        },
+        {
+          "phrase": "この部屋に入らないでください。",
+          "reading": "このへやにはいらないでください。",
+          "romaji": "kono heya ni hairanaide kudasai.",
+          "usageNote": "立ち入りを控えるよう頼む。"
+        },
+        {
+          "phrase": "授業中に携帯電話を使ってはいけません。",
+          "reading": "じゅぎょうちゅうにけいたいでんわをつかってはいけません。",
+          "romaji": "jugyou-chuu ni keitai denwa o tsukatte wa ikemasen.",
+          "usageNote": "規則として禁止する。"
+        }
+      ],
+      "mistakes": [
+        "「ないでください」は動詞のない形を使います。",
+        "依頼の「ないでください」と規則の「てはいけません」は使い分けます。"
+      ],
+      "practices": [
+        {
+          "question": "「話します」の「ないでください」の形はどれですか。",
+          "options": [
+            "話さないでください",
+            "話しないでください",
+            "話してないください"
+          ],
+          "answerIndex": 0,
+          "explanation": "「話す」のない形は「話さない」です。"
+        },
+        {
+          "question": "相手に丁寧に静かにするよう頼む表現はどれですか。",
+          "options": [
+            "静かにしないでください",
+            "静かにしてください",
+            "静かにしてはいけませんか"
+          ],
+          "answerIndex": 0,
+          "explanation": "質問の意図に合わせて、行動を控える依頼には「ないでください」を使います。"
+        },
+        {
+          "question": "規則として禁止を表す形はどれですか。",
+          "options": [
+            "てもいいです",
+            "てはいけません",
+            "たいです"
+          ],
+          "answerIndex": 1,
+          "explanation": "「てはいけません」は禁止を表します。"
         }
       ],
       "revision": 1,
