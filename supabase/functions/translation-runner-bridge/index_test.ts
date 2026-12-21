@@ -134,7 +134,7 @@ Deno.test("OIDC bridge accepts the U4.0 Japanese expansion branch for Staging", 
   const ref = "refs/heads/u4.0-japanese-expansion";
   const response = await handleRequest(
     await makeRequest(
-      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
       { ref },
     ),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
@@ -147,7 +147,7 @@ Deno.test("OIDC bridge accepts main only when explicitly configured for Producti
   const supabase = mockSupabase([]);
   const response = await handleRequest(
     await makeRequest(
-      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
       { ref: "refs/heads/main" },
     ),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5, allowedRef: "refs/heads/main" }),
@@ -160,7 +160,7 @@ Deno.test("OIDC bridge rejects main so this staging worker cannot target product
   const supabase = mockSupabase([]);
   const response = await handleRequest(
     await makeRequest(
-      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
       { ref: "refs/heads/main" },
     ),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
@@ -173,7 +173,7 @@ Deno.test("OIDC bridge accepts scheduled queue draining only on its configured r
   const supabase = mockSupabase([]);
   const response = await handleRequest(
     await makeRequest(
-      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
       { ref: "refs/heads/main", event_name: "schedule" },
     ),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5, allowedRef: "refs/heads/main" }),
@@ -186,7 +186,7 @@ Deno.test("OIDC bridge accepts the exact manual-dispatch event", async () => {
   const supabase = mockSupabase([]);
   const response = await handleRequest(
     await makeRequest(
-      { action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
       { event_name: "workflow_dispatch" },
     ),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
@@ -219,7 +219,7 @@ Deno.test("OIDC bridge rejects wrong actor, ref, workflow and event", async () =
   for (const claims of invalidClaims) {
     const supabase = mockSupabase([]);
     const response = await handleRequest(
-      await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }, claims),
+      await makeRequest({ action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }, claims),
       dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
     );
     assertEquals(response.status, 401);
@@ -249,7 +249,7 @@ Deno.test("approval reuse delegates exact certificate checks to the guarded RPC"
 Deno.test("approval reuse rejects malformed identities before database access", async () => {
   const supabase = mockSupabase(true);
   const response = await handleRequest(
-    await makeRequest({ action: "reuse", worker_id: "invalid", job_id: 0 }),
+    await makeRequest({ action: "reuse", qa_version: QA_VERSION, worker_id: "invalid", job_id: 0 }),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
   assertEquals(response.status, 400);
@@ -365,13 +365,13 @@ Deno.test("static source withdrawals are separately gated and bounded", async ()
 
 Deno.test("disabled worker never claims jobs; enabled worker enforces batch limits", async () => {
   const supabase = mockSupabase([]);
-  const request = await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 5 });
+  const request = await makeRequest({ action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 5 });
   const disabled = await handleRequest(request, dependencies(supabase));
   assertEquals((await disabled.json()).disabled, true);
   assertEquals(supabase.calls.length, 0);
 
   const invalidBatch = await handleRequest(
-    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 11 }),
+    await makeRequest({ action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 11 }),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
   assertEquals(invalidBatch.status, 400);
@@ -421,7 +421,7 @@ Deno.test("bridge loads fail-closed worker controls from the private settings RP
     daily_budget: 0,
   });
   const response = await handleRequest(
-    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
+    await makeRequest({ action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
     { jwks: testJwks as never, supabase: settings.client },
   );
   assertEquals(response.status, 200);
@@ -438,7 +438,7 @@ Deno.test("bridge fails closed if worker settings are missing or exceed the hard
   ]) {
     const settings = mockSupabase(invalid);
     const response = await handleRequest(
-      await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
+      await makeRequest({ action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 }),
       { jwks: testJwks as never, supabase: settings.client },
     );
     assertEquals(response.status, 503);
