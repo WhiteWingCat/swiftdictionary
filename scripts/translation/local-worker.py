@@ -713,7 +713,7 @@ class LocalSemanticReviewer:
                 ))
             except Exception:
                 prompt_tokens=0
-            if prompt_tokens>6400:
+            if prompt_tokens>7200:
                 midpoint=max(1,len(records)//2)
                 print(json.dumps({"event":"review_batch_context_split",
                     "records":len(records),"estimated_prompt_tokens":prompt_tokens,
@@ -726,7 +726,7 @@ class LocalSemanticReviewer:
             response=self.model.create_chat_completion(
                 messages=conversation,response_format={"type":"json_object"},
                 temperature=0.0,top_p=0.9,top_k=20,min_p=0.0,
-                max_tokens=max(256,len(records)*96),seed=42
+                max_tokens=max(256,len(records)*72),seed=42
             )
             return (response.get("choices") or [{}])[0].get("message",{}).get("content","")
         raw=generate(messages)
