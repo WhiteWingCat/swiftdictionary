@@ -169,9 +169,7 @@ jobs:
           BASE="$BASE_SHA"
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="$(git rev-parse "$HEAD_SHA^")"; fi
           if git diff --name-only "$BASE" "$HEAD_SHA" | grep -Fxq "content/languages/ja/dictionary/translation-inventory-request.json"; then
-            for target in en zh ms; do
-              node scripts/translation/scan-course-sources.mjs --target "$target" --source ja --configure-order ja
-            done
+            node scripts/translation/scan-course-sources.mjs --targets en,zh,ms --source ja --configure-order auto
           else
             echo "No full Japanese inventory request in this push."
           fi
