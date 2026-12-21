@@ -48,7 +48,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-34-japanese-kanji-preservation"))
+        self.assertTrue(worker.QA_VERSION.endswith("-36-japanese-kanji-preservation"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -989,6 +989,30 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.MAX_BYTES, 65536)
         self.assertEqual(worker.MAX_TOKENS, 512)
         self.assertEqual(worker.MIN_SIMILARITY, 0.42)
+
+    def test_batch_reviewer_uses_compact_translatable_fields_and_equivalence_calibration(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]}]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        source={"headword":"山","reading":"やま","romaji":"yama","id":"ja.word.yama","part_of_speech":"noun",
+                "definition":"自然にできた高い地形。","word_families":[{"id":"ja.family.yama","label":"山に関係する語","note":"山を使う語。","member_word_ids":["ja.word.yama"]}]}
+        target={"headword":"gunung","reading":"やま","romaji":"yama","id":"ja.word.yama","part_of_speech":"kata nama",
+                "definition":"Bentuk muka bumi yang tinggi dan terbentuk secara semula jadi.",
+                "word_families":[{"id":"ja.family.yama","label":"Perkataan berkaitan gunung","note":"Perkataan yang menggunakan aksara 山.","member_word_ids":["ja.word.yama"]}]}
+        result=reviewer.review_batch([{"source":source,"target":target,"source_language":"ja","target_language":"ms","content_type":"dictionary_entry"}])
+        self.assertTrue(result[0]["approved"])
+        prompt=reviewer.model.calls[0]["messages"][1]["content"]
+        self.assertIn('"path": "headword"',prompt)
+        self.assertIn('"path": "word_families.0.note"',prompt)
+        self.assertNotIn("ja.word.yama",prompt)
+        self.assertNotIn('"romaji"',prompt)
+        guidance=reviewer.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Japanese '山' translated as Malay 'gunung' is correct",guidance)
+        self.assertIn("do not invent a semantic distinction",guidance)
 
 if __name__ == "__main__":
     unittest.main()

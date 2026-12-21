@@ -225,5 +225,22 @@ class TranslationQueueOrchestration(unittest.TestCase):
         failures = [call for call in bridge.calls if call["action"] == "fail"]
         self.assertEqual({call["job_id"] for call in failures}, {4, 5})
 
+    def test_batch_review_failure_splits_and_uses_single_pass_without_duplicate_fluency(self):
+        class SplitReviewer(FakeBatchReviewer):
+            def review_batch(self,records):
+                self.batches.append(records)
+                if len(records)>1:
+                    raise ValueError("simulated malformed grouped response")
+                return [{"approved":True,"issues":[]} for _ in records]
+        reviewer=SplitReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        bridge=FakeBridge([sample_job(71),sample_job(72,headword="book")])
+        result=worker.run_queue(2,bridge,lambda:models)
+        self.assertEqual(result,{"claimed":2,"published":2,"reused":0,"superseded":0,"failed":0})
+        self.assertEqual([len(batch) for batch in reviewer.batches],[2,1,1])
+        self.assertEqual(reviewer.fluency_batches,[])
+        self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
+        self.assertEqual(len([call for call in bridge.calls if call["action"]=="fail"]),0)
+
 if __name__ == "__main__":
     unittest.main()
