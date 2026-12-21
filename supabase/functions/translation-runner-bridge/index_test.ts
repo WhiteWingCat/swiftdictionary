@@ -370,7 +370,7 @@ Deno.test("authenticated status reports only bounded operational controls", asyn
     worker_enabled: true,
     source_enqueue_enabled: false,
     daily_budget: 1000,
-    qa_version: "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-31-deterministic-headword-guard",
+    qa_version: "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-32-shared-han-headword",
   });
   assertEquals(supabase.calls.length, 0);
 });
