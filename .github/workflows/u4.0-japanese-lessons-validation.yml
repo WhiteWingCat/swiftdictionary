@@ -1,0 +1,42 @@
+name: U4.0 Japanese Lessons source validation
+
+on:
+  push:
+    branches:
+      - u4.0-japanese-expansion
+    paths:
+      - "content/languages/ja/lessons/**"
+      - "scripts/japanese/validate-japanese-lessons.mjs"
+      - "tests/japanese-lessons-source.test.mjs"
+      - ".github/workflows/u4.0-japanese-lessons-validation.yml"
+  pull_request:
+    branches:
+      - u4.0-japanese-expansion
+    paths:
+      - "content/languages/ja/lessons/**"
+      - "scripts/japanese/validate-japanese-lessons.mjs"
+      - "tests/japanese-lessons-source.test.mjs"
+      - ".github/workflows/u4.0-japanese-lessons-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u4.0-japanese-lessons-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Japanese lesson source package
+        run: node scripts/japanese/validate-japanese-lessons.mjs --min-lessons=10
+      - name: Run Japanese lesson source regression tests
+        run: node --test tests/japanese-lessons-source.test.mjs
