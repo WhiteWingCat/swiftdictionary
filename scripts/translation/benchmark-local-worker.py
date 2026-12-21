@@ -101,7 +101,8 @@ def main():
         if issues and all("wrong headword" in issue for issue in issues):
          try:
           headword_check=worker.review_with_headword_backtranslation(
-           item["source"],item["payload"],"en",target,"dictionary_entry",translator,reviewer
+           item["source"],item["payload"],"en",target,"dictionary_entry",translator,reviewer,
+           known_rejection_issues=verdict.get("issues",[])
           )
           review_inference_calls+=1
          except Exception as error:
