@@ -7,9 +7,10 @@ const pkg=JSON.parse(fs.readFileSync("content/languages/ja/lessons/source-conten
 test("Japanese lesson package has valid source-only records",()=>{
  const result=validateJapaneseLessons(pkg,{minLessons:10});
  assert.equal(result.valid,true,JSON.stringify(result.errors,null,2));
- assert.equal(result.lessonsChecked,20);
+ assert.equal(result.lessonsChecked,29);
  assert.equal(result.bandCounts.N5,10);
  assert.equal(result.bandCounts.N4,10);
+ assert.equal(result.bandCounts.N3,9);
 });
 test("validator rejects an invalid practice answer index",()=>{
  const copy=structuredClone(pkg);
