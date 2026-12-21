@@ -30,7 +30,7 @@ export function buildJapaneseLessonsCatalogue(pkg){
    examples:source.examples.map(example=>({
     phrase:example.phrase,
     reading:example.reading,
-    romaji:example.romaji,
+    pronunciation:example.romaji,
     usageNote:example.usageNote
    })),
    mistakes:source.mistakes.slice(),
