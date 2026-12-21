@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-batch-06",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-batch-07",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -3545,6 +3545,766 @@
           ],
           "answerIndex": 0,
           "explanation": "判断や行動の根拠を示す表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.not-only",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "追加・強調",
+      "title": "「ばかりか」で予想以上の内容を加える",
+      "summary": "一つだけでなく、それ以上のことも当てはまると強調します。",
+      "explanation": "「ばかりか」は「だけでなく」に近く、前の内容に加えて、さらに意外性のある内容を示します。後ろに「も」「まで」などを伴うことがあります。名詞、動詞、形容詞などに接続します。",
+      "points": [
+        "彼は英語ばかりか、中国語も話せます。",
+        "この店は料理がおいしいばかりか、値段も手頃です。",
+        "雨が降ったばかりか、風まで強くなりました。"
+      ],
+      "examples": [
+        {
+          "phrase": "彼女は日本語ばかりか、韓国語も話せます。",
+          "reading": "かのじょはにほんごばかりか、かんこくごもはなせます。",
+          "romaji": "kanojo wa nihongo bakari ka, kankokugo mo hanasemasu.",
+          "usageNote": "一つの能力に加えて別の能力も示す。"
+        },
+        {
+          "phrase": "このアプリは便利なばかりか、使い方も簡単です。",
+          "reading": "このアプリはべんりなばかりか、つかいかたもかんたんです。",
+          "romaji": "kono apuri wa benri na bakari ka, tsukaikata mo kantan desu.",
+          "usageNote": "長所を追加して強調する。"
+        },
+        {
+          "phrase": "彼は遅刻したばかりか、連絡もしませんでした。",
+          "reading": "かれはちこくしたばかりか、れんらくもしませんでした。",
+          "romaji": "kare wa chikoku shita bakari ka, renraku mo shimasen deshita.",
+          "usageNote": "望ましくない事実を追加する。"
+        }
+      ],
+      "mistakes": [
+        "「ばかりか」は前の内容を強める追加表現で、単に「ばかり」とは異なります。",
+        "な形容詞の接続では「便利なばかりか」のように「な」を使います。"
+      ],
+      "practices": [
+        {
+          "question": "「英語だけでなく中国語も話せる」に合う表現はどれですか。",
+          "options": [
+            "英語ばかりか、中国語も話せます",
+            "英語ばかり、中国語を話せます",
+            "英語のばかりか、中国語も話せます"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ばかりか」は前の内容にさらに情報を加えます。"
+        },
+        {
+          "question": "な形容詞「便利」と自然につながる形はどれですか。",
+          "options": [
+            "便利ばかりか",
+            "便利なばかりか",
+            "便利だばかりか"
+          ],
+          "answerIndex": 1,
+          "explanation": "な形容詞は「なばかりか」と接続します。"
+        },
+        {
+          "question": "「ばかりか」の意味に近いものはどれですか。",
+          "options": [
+            "だけでなく、さらに",
+            "少しだけ",
+            "必ずしも"
+          ],
+          "answerIndex": 0,
+          "explanation": "追加・強調を表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.far-from",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "強い対比",
+      "title": "「どころか」で実際は反対だと示す",
+      "summary": "予想と大きく違う事実や、反対の状況を強調します。",
+      "explanation": "「どころか」は、予想や期待とは大きく異なる事実を示す表現です。「忙しいどころか、時間が余っています」のように、前の内容を否定して、実際の状況が反対またはさらに極端であることを表します。名詞や普通形に接続します。",
+      "points": [
+        "休むどころか、仕事が増えました。",
+        "彼は疲れているどころか、とても元気です。",
+        "漢字どころか、ひらがなも読めません。"
+      ],
+      "examples": [
+        {
+          "phrase": "休日なのに休めるどころか、仕事が増えてしまいました。",
+          "reading": "きゅうじつなのにやすめるどころか、しごとがふえてしまいました。",
+          "romaji": "kyuujitsu na noni yasumeru dokoro ka, shigoto ga fuete shimaimashita.",
+          "usageNote": "期待と反対の結果を示す。"
+        },
+        {
+          "phrase": "彼は疲れているどころか、まだ走り続けています。",
+          "reading": "かれはつかれているどころか、まだはしりつづけています。",
+          "romaji": "kare wa tsukarete iru dokoro ka, mada hashiritsuzukete imasu.",
+          "usageNote": "予想と反対の状態を強調する。"
+        },
+        {
+          "phrase": "彼女は英語どころか、日本語も十分に話せます。",
+          "reading": "かのじょはえいごどころか、にほんごもじゅうぶんにはなせます。",
+          "romaji": "kanojo wa eigo dokoro ka, nihongo mo juubun ni hanasemasu.",
+          "usageNote": "想定より程度が高いことを示す。"
+        }
+      ],
+      "mistakes": [
+        "「どころか」は単なる逆接ではなく、予想との差が大きいことを強調します。",
+        "文脈によって、前の内容を否定する場合と、さらに強い内容を追加する場合があります。"
+      ],
+      "practices": [
+        {
+          "question": "「休むと思ったが、実際は仕事が増えた」に合うのはどれですか。",
+          "options": [
+            "休むどころか、仕事が増えました",
+            "休むために、仕事が増えました",
+            "休んだ末に、仕事が増えました"
+          ],
+          "answerIndex": 0,
+          "explanation": "「どころか」は予想と反対の結果を強調します。"
+        },
+        {
+          "question": "予想よりずっと元気だと示す表現はどれですか。",
+          "options": [
+            "疲れているどころか元気です",
+            "疲れているばかりです",
+            "疲れている末です"
+          ],
+          "answerIndex": 0,
+          "explanation": "「どころか」は予想を大きく覆す事実を示します。"
+        },
+        {
+          "question": "「どころか」の主な働きはどれですか。",
+          "options": [
+            "強い対比・予想との違い",
+            "丁寧な依頼",
+            "経験の回数"
+          ],
+          "answerIndex": 0,
+          "explanation": "予想や期待と大きく違う状況を示します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.merely",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "限定・評価",
+      "title": "「にすぎない」で範囲を限定する",
+      "summary": "それ以上ではない、単なる一例・程度だと説明します。",
+      "explanation": "「にすぎない」は、あるものが特別なものではなく、限られた範囲や程度にとどまることを表します。「一つの例にすぎません」のように使います。名詞や動詞の普通形に接続し、改まった文章や説明でよく使われます。",
+      "points": [
+        "これは一つの例にすぎません。",
+        "彼は自分の意見を述べたにすぎません。",
+        "数字は目安にすぎないので、状況も確認してください。"
+      ],
+      "examples": [
+        {
+          "phrase": "これは調査の一部にすぎません。",
+          "reading": "これはちょうさのいちぶにすぎません。",
+          "romaji": "kore wa chousa no ichibu ni suぎません.",
+          "usageNote": "全体ではなく一部分だと限定する。"
+        },
+        {
+          "phrase": "私は事実を説明したにすぎません。",
+          "reading": "わたしはじじつをせつめいしたにすぎません。",
+          "romaji": "watashi wa jijitsu o setsumei shita ni suぎません.",
+          "usageNote": "行動を必要以上に大きく評価しない。"
+        },
+        {
+          "phrase": "この数字は参考にすぎないため、最終判断には使えません。",
+          "reading": "このすうじはさんこうにすぎないため、さいしゅうはんだんにはつかえません。",
+          "romaji": "kono suuji wa sankou ni suぎない tame, saishuu handan ni wa tsukaemasen.",
+          "usageNote": "限定的な価値を示す。"
+        }
+      ],
+      "mistakes": [
+        "「にすぎない」は「ただ～だけだ」という限定を表します。",
+        "「に過ぎない」は漢字でも書きますが、学習では接続と意味を優先します。"
+      ],
+      "practices": [
+        {
+          "question": "「これは一つの例だけだ」に合う表現はどれですか。",
+          "options": [
+            "一つの例にすぎません",
+            "一つの例に応じます",
+            "一つの例に伴います"
+          ],
+          "answerIndex": 0,
+          "explanation": "「にすぎない」は範囲を限定します。"
+        },
+        {
+          "question": "行動を大きく評価せず「説明しただけ」と言う形はどれですか。",
+          "options": [
+            "説明したにすぎない",
+            "説明した末に",
+            "説明したばかりか"
+          ],
+          "answerIndex": 0,
+          "explanation": "動詞の普通形＋にすぎないで限定します。"
+        },
+        {
+          "question": "「にすぎない」の意味はどれですか。",
+          "options": [
+            "それ以上ではない",
+            "必ずそうなる",
+            "反対の結果になる"
+          ],
+          "answerIndex": 0,
+          "explanation": "範囲や程度が限られていることを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.nothing-but",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "強調・断定",
+      "title": "「にほかならない」で本質を強調する",
+      "summary": "ある結果や理由が、まさにそれであると強く述べます。",
+      "explanation": "「にほかならない」は、あるものがまさにその理由・原因・本質であると強調する表現です。「成功の理由は努力にほかなりません」のように使います。改まった文章やスピーチでよく使われます。",
+      "points": [
+        "成功の理由は、皆の努力にほかなりません。",
+        "これは長年の経験の結果にほかなりません。",
+        "彼の発言は警告にほかなりません。"
+      ],
+      "examples": [
+        {
+          "phrase": "今回の成功は、チーム全員の協力の結果にほかなりません。",
+          "reading": "こんかいのせいこうは、チームぜんいんのきょうりょくのけっかにほかなりません。",
+          "romaji": "konkai no seikou wa, chiimu zenin no kyouryoku no kekka ni hoka narimasen.",
+          "usageNote": "成功の本質的な理由を強調する。"
+        },
+        {
+          "phrase": "この変化は、社会の努力の成果にほかなりません。",
+          "reading": "このへんかは、しゃかいのどりょくのせいかにほかなりません。",
+          "romaji": "kono henka wa, shakai no doryoku no seika ni hoka narimasen.",
+          "usageNote": "成果の原因を強く示す。"
+        },
+        {
+          "phrase": "彼の沈黙は、反対の意思表示にほかなりません。",
+          "reading": "かれのちんもくは、はんたいのいしひょうじにほかなりません。",
+          "romaji": "kare no chinmoku wa, hantai no ishi hyouji ni hoka narimasen.",
+          "usageNote": "行動の意味を強く解釈する。"
+        }
+      ],
+      "mistakes": [
+        "「にほかならない」は強い断定・強調で、単なる可能性を表す表現ではありません。",
+        "「にすぎない」と意味が反対方向になることがあるため、区別します。"
+      ],
+      "practices": [
+        {
+          "question": "「成功の理由は努力だ」と強く述べる表現はどれですか。",
+          "options": [
+            "努力にほかなりません",
+            "努力にすぎません",
+            "努力に応じます"
+          ],
+          "answerIndex": 0,
+          "explanation": "「にほかならない」は本質や理由を強く断定します。"
+        },
+        {
+          "question": "「にすぎない」と対照的に強い本質を示す表現はどれですか。",
+          "options": [
+            "にほかならない",
+            "とは限らない",
+            "ざるを得ない"
+          ],
+          "answerIndex": 0,
+          "explanation": "「にほかならない」はまさにそれだと強調します。"
+        },
+        {
+          "question": "「にほかならない」の意味に近いものはどれですか。",
+          "options": [
+            "まさにそれである",
+            "それだけにとどまる",
+            "そうとは限らない"
+          ],
+          "answerIndex": 0,
+          "explanation": "本質・理由を強く示す表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.prior-to",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "事前準備",
+      "title": "「に先立って」で事前の行動を説明する",
+      "summary": "大切な出来事の前に行う準備や手続きを述べます。",
+      "explanation": "「に先立って」は、ある出来事や行動より前に、準備や別の行動を行うことを表します。式典、会議、発売、開始など、改まった場面でよく使います。名詞や動詞の辞書形に接続し、「に先立ち」と短くすることもできます。",
+      "points": [
+        "会議に先立って、資料を配ります。",
+        "発売に先立ち、説明会を開きます。",
+        "出発に先立って、荷物を確認してください。"
+      ],
+      "examples": [
+        {
+          "phrase": "新製品の発売に先立って、説明会が開かれました。",
+          "reading": "しんせいひんのはつばいにさきだって、せつめいかいがひらかれました。",
+          "romaji": "shinseihin no hatsubai ni sakidatte, setsumeikai ga hirakaremashita.",
+          "usageNote": "発売前の準備イベント。"
+        },
+        {
+          "phrase": "試験に先立ち、受験者へ注意事項を説明します。",
+          "reading": "しけんにさきだち、じゅけんしゃへちゅういじこうをせつめいします。",
+          "romaji": "shiken ni sakidachi, jukensha e chuui jikou o setsumei shimasu.",
+          "usageNote": "試験前に行う説明。"
+        },
+        {
+          "phrase": "出発に先立って、全員の名前を確認しました。",
+          "reading": "しゅっぱつにさきだって、ぜんいんのなまえをかくにんしました。",
+          "romaji": "shuppatsu ni sakidatte, zenin no namae o kakunin shimashita.",
+          "usageNote": "出発前の確認。"
+        }
+      ],
+      "mistakes": [
+        "「に先立って」は重要な出来事より前に行う準備などを表します。",
+        "日常の単純な時間順序では「前に」の方が自然な場合があります。"
+      ],
+      "practices": [
+        {
+          "question": "発売前に説明会を行う表現はどれですか。",
+          "options": [
+            "発売に先立って",
+            "発売の末に",
+            "発売に応じて"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に先立って」は重要な出来事の前を表します。"
+        },
+        {
+          "question": "「試験に先立ち」の意味はどれですか。",
+          "options": [
+            "試験の後で",
+            "試験の前に",
+            "試験と同時に"
+          ],
+          "answerIndex": 1,
+          "explanation": "「に先立ち」は事前の準備や行動を示します。"
+        },
+        {
+          "question": "改まった場面で出発前の確認を表すのはどれですか。",
+          "options": [
+            "出発に先立って確認する",
+            "出発に伴って確認する",
+            "出発にすぎて確認する"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に先立って」は出発より前の行動です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.in-doing",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "手順・前提",
+      "title": "「うえで」で手順や判断の前提を示す",
+      "summary": "ある行動をしてから次の行動をする、または判断の前提を示します。",
+      "explanation": "「うえで」には二つのよく使う用法があります。動詞のた形＋「うえで」は、ある行動をした後で次の行動をすることを表します。名詞＋「のうえで」は、ある観点や条件を判断の前提として示します。文脈によって意味を区別します。",
+      "points": [
+        "内容を確認したうえで、署名してください。",
+        "実際に使ったうえで、感想を教えてください。",
+        "安全のうえで、重要な問題があります。"
+      ],
+      "examples": [
+        {
+          "phrase": "説明をよく読んだうえで、申し込んでください。",
+          "reading": "せつめいをよくよんだうえで、もうしこんでください。",
+          "romaji": "setsumei o yoku yonda ue de, moushikonde kudasai.",
+          "usageNote": "読むことを先に行い、その後申し込む。"
+        },
+        {
+          "phrase": "十分に話し合ったうえで、結論を出しました。",
+          "reading": "じゅうぶんにはなしあったうえで、けつろんをだしました。",
+          "romaji": "juubun ni hanashiatta ue de, ketsuron o dashimashita.",
+          "usageNote": "話し合いを前提に結論を出す。"
+        },
+        {
+          "phrase": "費用のうえで、この計画には問題があります。",
+          "reading": "ひようのうえで、このけいかくにはもんだいがあります。",
+          "romaji": "hiyou no ue de, kono keikaku ni wa mondai ga arimasu.",
+          "usageNote": "費用という観点から評価する。"
+        }
+      ],
+      "mistakes": [
+        "動詞のた形＋うえでと、名詞＋のうえででは意味が異なる場合があります。",
+        "単なる時間の前後だけでなく、次の行動の前提・手順を示します。"
+      ],
+      "practices": [
+        {
+          "question": "「説明を読んでから申し込む」に合う形はどれですか。",
+          "options": [
+            "読んだうえで申し込む",
+            "読むうえで申し込む",
+            "読んでいるうえで申し込む"
+          ],
+          "answerIndex": 0,
+          "explanation": "動詞のた形＋うえでで、先に行う手順を示します。"
+        },
+        {
+          "question": "「費用という観点から」の意味に近いのはどれですか。",
+          "options": [
+            "費用のうえで",
+            "費用したうえで",
+            "費用をうえで"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞＋のうえでで観点を示せます。"
+        },
+        {
+          "question": "「うえで」の役割として正しいものはどれですか。",
+          "options": [
+            "手順や判断の前提",
+            "過去の後悔だけ",
+            "禁止だけ"
+          ],
+          "answerIndex": 0,
+          "explanation": "行動の手順や判断の前提を示します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.based-on-fact",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "理由・根拠",
+      "title": "「ことから」で理由や判断の根拠を示す",
+      "summary": "観察した事実や特徴から、理由や結論を説明します。",
+      "explanation": "「ことから」は、ある事実や特徴を根拠として、理由や判断を説明するときに使います。名前の由来や判断の根拠を述べる文章にもよく使われます。「形が似ていることから、この名前が付けられました」のように使います。",
+      "points": [
+        "色が赤いことから、この花は「赤花」と呼ばれています。",
+        "利用者が増えていることから、サービスを拡大します。",
+        "声が似ていることから、兄弟だと思われています。"
+      ],
+      "examples": [
+        {
+          "phrase": "この地域は雨が多いことから、緑が豊かです。",
+          "reading": "このちいきはあめがおおいことから、みどりがゆたかです。",
+          "romaji": "kono chiiki wa ame ga ooi koto kara, midori ga yutaka desu.",
+          "usageNote": "気候を理由として特徴を説明する。"
+        },
+        {
+          "phrase": "形が星に似ていることから、この名前が付けられました。",
+          "reading": "かたちがほしににていることから、このなまえがつけられました。",
+          "romaji": "katachi ga hoshi ni nite iru koto kara, kono namae ga tsukeraremashita.",
+          "usageNote": "名前の由来を説明する。"
+        },
+        {
+          "phrase": "利用者が増えていることから、営業時間を延長します。",
+          "reading": "りようしゃがふえていることから、えいぎょうじかんをえんちょうします。",
+          "romaji": "riyousha ga fuete iru koto kara, eigyou jikan o enchou shimasu.",
+          "usageNote": "事実を根拠に決定を説明する。"
+        }
+      ],
+      "mistakes": [
+        "「ことから」は事実や特徴を理由・根拠として示します。",
+        "単なる個人的な希望より、説明可能な根拠を示す文脈に適しています。"
+      ],
+      "practices": [
+        {
+          "question": "名前の由来を事実から説明する表現はどれですか。",
+          "options": [
+            "似ていることから",
+            "似ている末に",
+            "似ているどころか"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ことから」は由来や理由の根拠を示します。"
+        },
+        {
+          "question": "利用者が増えた事実を根拠に計画を変える文はどれですか。",
+          "options": [
+            "増えていることから計画を変えます",
+            "増えているばかり計画を変えます",
+            "増えているうえに計画を変えます"
+          ],
+          "answerIndex": 0,
+          "explanation": "事実＋ことからで理由を説明します。"
+        },
+        {
+          "question": "「ことから」の主な役割はどれですか。",
+          "options": [
+            "根拠・理由",
+            "禁止",
+            "比較"
+          ],
+          "answerIndex": 0,
+          "explanation": "事実や特徴を根拠に理由や判断を述べます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.unless",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "必要条件",
+      "title": "「ないことには」で必要な条件を示す",
+      "summary": "ある条件が満たされなければ、次のことができないと述べます。",
+      "explanation": "「ないことには」は、前の条件が満たされなければ、後ろのことが成立しないという意味を表します。「実際に見てみないことには、判断できません」のように使います。前には動詞のない形などを置きます。",
+      "points": [
+        "実際に使ってみないことには、良さが分かりません。",
+        "本人に聞かないことには、理由は分かりません。",
+        "準備ができないことには、出発できません。"
+      ],
+      "examples": [
+        {
+          "phrase": "現場を確認しないことには、正しい判断ができません。",
+          "reading": "げんばをかくにんしないことには、ただしいはんだんができません。",
+          "romaji": "genba o kakunin shinai koto ni wa, tadashii handan ga dekimasen.",
+          "usageNote": "確認が判断の必要条件。"
+        },
+        {
+          "phrase": "実際に会ってみないことには、その人のことは分かりません。",
+          "reading": "じっさいにあってみないことには、そのひとのことはわかりません。",
+          "romaji": "jissai ni atte minai koto ni wa, sono hito no koto wa wakarimasen.",
+          "usageNote": "会うことが理解の必要条件。"
+        },
+        {
+          "phrase": "必要な書類がそろわないことには、申請を受け付けられません。",
+          "reading": "ひつようなしょるいがそろわないことには、しんせいをうけつけられません。",
+          "romaji": "hitsuyou na shorui ga sorowanai koto ni wa, shinsei o uketsukeraremasen.",
+          "usageNote": "書類がそろうことが受付の条件。"
+        }
+      ],
+      "mistakes": [
+        "「ないことには」は必要条件を表し、単なる否定ではありません。",
+        "後ろには「できない」「分からない」など、条件が満たされない場合の不可能を述べることが多いです。"
+      ],
+      "practices": [
+        {
+          "question": "実際に試さなければ良さが分からないことを表すのはどれですか。",
+          "options": [
+            "試してみないことには分かりません",
+            "試してみた末に分かりません",
+            "試してみるに先立って分かりません"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ないことには」は必要条件を表します。"
+        },
+        {
+          "question": "必要な書類がなければ申請できない文はどれですか。",
+          "options": [
+            "書類がないことには申請できません",
+            "書類があるばかりか申請できません",
+            "書類がないうえで申請できます"
+          ],
+          "answerIndex": 0,
+          "explanation": "条件が満たされなければ成立しないことを示します。"
+        },
+        {
+          "question": "「ないことには」の意味はどれですか。",
+          "options": [
+            "～しなければ",
+            "～した後で",
+            "～するだけで"
+          ],
+          "answerIndex": 0,
+          "explanation": "必要な条件が満たされないと後件が成立しない表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.as-expected",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "評価・当然",
+      "title": "「だけあって」で期待に合う結果を述べる",
+      "summary": "経験や評判、能力などにふさわしい結果を説明します。",
+      "explanation": "「だけあって」は、経験・能力・評判などがあるからこそ、結果がそれにふさわしいと評価するときに使います。「人気があるだけあって、いつも混んでいます」のように使います。良い評価にも、文脈によっては否定的な結果にも使えます。",
+      "points": [
+        "有名な店だけあって、料理がおいしいです。",
+        "長年練習しただけあって、演奏が上手です。",
+        "経験が豊富なだけあって、説明が分かりやすいです。"
+      ],
+      "examples": [
+        {
+          "phrase": "このホテルは高いだけあって、サービスがとても丁寧です。",
+          "reading": "このホテルはたかいだけあって、サービスがとてもていねいです。",
+          "romaji": "kono hoteru wa takai dake atte, saabisu ga totemo teinei desu.",
+          "usageNote": "価格にふさわしいサービスを評価する。"
+        },
+        {
+          "phrase": "彼は専門家だけあって、説明が正確です。",
+          "reading": "かれはせんもんかだけあって、せつめいがせいかくです。",
+          "romaji": "kare wa senmonka dake atte, setsumei ga seikaku desu.",
+          "usageNote": "専門性にふさわしい能力を評価する。"
+        },
+        {
+          "phrase": "人気の店だけあって、昼は行列ができています。",
+          "reading": "にんきのみせだけあって、ひるはぎょうれつができています。",
+          "romaji": "ninki no mise dake atte, hiru wa gyouretsu ga dekite imasu.",
+          "usageNote": "人気にふさわしい混雑を説明する。"
+        }
+      ],
+      "mistakes": [
+        "「だけあって」は前の特徴と後ろの結果に納得できる関係があることを示します。",
+        "単なる原因を述べる「ので」とは評価・納得の含みが異なります。"
+      ],
+      "practices": [
+        {
+          "question": "専門家なので説明が正確だと評価する表現はどれですか。",
+          "options": [
+            "専門家だけあって",
+            "専門家の末に",
+            "専門家にすぎず"
+          ],
+          "answerIndex": 0,
+          "explanation": "「だけあって」は特徴にふさわしい結果を評価します。"
+        },
+        {
+          "question": "人気があるため混んでいるという納得を示すのはどれですか。",
+          "options": [
+            "人気の店だけあって混んでいます",
+            "人気の店に先立って混んでいます",
+            "人気の店とは限りません混んでいます"
+          ],
+          "answerIndex": 0,
+          "explanation": "人気という特徴に納得できる結果を続けます。"
+        },
+        {
+          "question": "「だけあって」の働きはどれですか。",
+          "options": [
+            "特徴にふさわしい結果を評価する",
+            "必要条件を否定する",
+            "時間の前後を示す"
+          ],
+          "answerIndex": 0,
+          "explanation": "経験や評判などに見合った結果を述べます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.if-possible",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "説明文・仕事・社会的な場面で用いられる中上級表現として配置。",
+        "level": "N2"
+      },
+      "topic": "仮定・願望",
+      "title": "「ものなら」で実現が難しい仮定を表す",
+      "summary": "実現が難しいことを仮定したり、強い願望を表したりします。",
+      "explanation": "「ものなら」は、実現が難しいことを仮定するときに使います。「できるものなら、もう一度やり直したい」のように、実現したいが難しいという気持ちを含むことがあります。また「そんなことをしようものなら」のように、ある行動をすれば悪い結果になるという警告にも使います。",
+      "points": [
+        "できるものなら、世界中を旅行したいです。",
+        "戻れるものなら、あの日に戻りたいです。",
+        "そんなことを言おうものなら、皆が驚くでしょう。"
+      ],
+      "examples": [
+        {
+          "phrase": "できるものなら、子どものころに戻りたいです。",
+          "reading": "できるものなら、こどものころにもどりたいです。",
+          "romaji": "dekiru mono nara, kodomo no koro ni modoritai desu.",
+          "usageNote": "実現が難しい願望。"
+        },
+        {
+          "phrase": "休めるものなら、今日は一日中寝ていたいです。",
+          "reading": "やすめるものなら、きょうはいちにちじゅうねていたいです。",
+          "romaji": "yasumeru mono nara, kyou wa ichinichijuu nete itai desu.",
+          "usageNote": "難しい条件を仮定した願望。"
+        },
+        {
+          "phrase": "今ここで大声を出そうものなら、周りに迷惑がかかります。",
+          "reading": "いまここでおおごえをだそうものなら、まわりにめいわくがかかります。",
+          "romaji": "ima koko de oogoe o dasou mono nara, mawari ni meiwaku ga kakarimasu.",
+          "usageNote": "行動した場合の悪い結果を警告する。"
+        }
+      ],
+      "mistakes": [
+        "「ものなら」は実現が難しい仮定や、行動による強い結果を示します。",
+        "「できるものなら」の願望用法と「しようものなら」の警告用法を区別します。"
+      ],
+      "practices": [
+        {
+          "question": "実現が難しい願望を表すのはどれですか。",
+          "options": [
+            "できるものなら旅行したい",
+            "できたばかり旅行したい",
+            "できる末に旅行したい"
+          ],
+          "answerIndex": 0,
+          "explanation": "「できるものなら」は実現が難しい願望を表します。"
+        },
+        {
+          "question": "ある行動をしたら悪い結果になると警告する形はどれですか。",
+          "options": [
+            "言おうものなら",
+            "言ったものの",
+            "言うにすぎない"
+          ],
+          "answerIndex": 0,
+          "explanation": "意志形＋ものならで、行動した場合の結果を強く警告できます。"
+        },
+        {
+          "question": "「ものなら」の働きとして正しいものはどれですか。",
+          "options": [
+            "難しい仮定や願望",
+            "単純な比較",
+            "丁寧な依頼"
+          ],
+          "answerIndex": 0,
+          "explanation": "実現が難しい仮定や強い願望・警告を表します。"
         }
       ],
       "revision": 1,
