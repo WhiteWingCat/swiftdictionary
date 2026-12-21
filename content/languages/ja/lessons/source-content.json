@@ -28,12 +28,11 @@
     {
       "id": "ja.lesson.n5.greetings",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "daily-life",
       "topic": "あいさつと基本表現",
       "title": "毎日のあいさつを使う",
       "summary": "時間帯や場面に合ったあいさつと、短い返事を練習します。",
@@ -101,25 +100,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "daily-life"
     },
     {
       "id": "ja.lesson.n5.self-introduction",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "people",
       "topic": "自己紹介",
       "title": "自分の名前や出身を伝える",
       "summary": "名前、出身、所属を「です」と基本的な助詞で紹介します。",
@@ -187,25 +177,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "people"
     },
     {
       "id": "ja.lesson.n5.copula",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "grammar",
       "topic": "名詞文と「です」",
       "title": "「です」と「ではありません」を使う",
       "summary": "名詞や身分を肯定・否定・疑問の形で伝えます。",
@@ -273,25 +254,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "grammar"
     },
     {
       "id": "ja.lesson.n5.kore-sore",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "daily-life",
       "topic": "指示語",
       "title": "「これ・それ・あれ」で物を指す",
       "summary": "話し手と聞き手からの距離に合わせて物を指し示します。",
@@ -359,25 +331,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "daily-life"
     },
     {
       "id": "ja.lesson.n5.particles-ni-de",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "grammar",
       "topic": "場所を表す助詞",
       "title": "「に」と「で」で場所を表す",
       "summary": "存在する場所と動作をする場所を区別します。",
@@ -445,25 +408,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "grammar"
     },
     {
       "id": "ja.lesson.n5.time",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "time",
       "topic": "時間と日課",
       "title": "時刻と毎日の予定を言う",
       "summary": "時刻に「に」を付け、日課を簡単な文で説明します。",
@@ -531,25 +485,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "time"
     },
     {
       "id": "ja.lesson.n5.mas-form",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "verbs",
       "topic": "ます形",
       "title": "丁寧な動作を「ます形」で表す",
       "summary": "基本動詞のます形を使って、肯定・否定・過去を伝えます。",
@@ -618,25 +563,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "verbs"
     },
     {
       "id": "ja.lesson.n5.adjectives",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "qualities",
       "topic": "形容詞",
       "title": "物や場所の特徴を説明する",
       "summary": "い形容詞とな形容詞を使って、人や物の様子を説明します。",
@@ -704,25 +640,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "qualities"
     },
     {
       "id": "ja.lesson.n5.requests",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "communication",
       "topic": "依頼と許可",
       "title": "丁寧にお願いし、許可を尋ねる",
       "summary": "「ください」「てもいいですか」「てはいけません」を使います。",
@@ -790,25 +717,16 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "communication"
     },
     {
       "id": "ja.lesson.n5.plans",
       "jlpt": {
-        "band": "N5",
         "classification": "estimated",
         "confidence": "high",
-        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。",
+        "level": "N5"
       },
-      "category": "daily-life",
       "topic": "予定と希望",
       "title": "したいことや予定を伝える",
       "summary": "「たいです」と「ませんか」で希望や誘いを表します。",
@@ -876,15 +794,7 @@
         }
       ],
       "revision": 1,
-      "provenance": {
-        "sourceType": "model-assisted",
-        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
-        "license": "Original generated instructional text; no third-party lesson text included",
-        "licenseStatus": "verified",
-        "modelName": "ChatGPT",
-        "modelVersion": "GPT-6",
-        "generatedAt": "2026-12-21"
-      }
+      "category_id": "daily-life"
     }
   ]
 }
