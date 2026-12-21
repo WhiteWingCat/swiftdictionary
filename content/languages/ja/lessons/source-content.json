@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "languageCode": "ja",
+  "contentVersion": "u4.0-ja-lessons-n5-batch-01",
+  "releaseStatus": "in-progress",
+  "curriculum": {
+    "organization": "JLPT-aligned everyday Japanese",
+    "bands": [
+      "N5",
+      "N4",
+      "N3",
+      "N2",
+      "N1"
+    ],
+    "classification": "estimated",
+    "note": "JLPT bands are internal curriculum estimates, not official exhaustive vocabulary or grammar lists."
+  },
+  "provenance": {
+    "sourceType": "model-assisted",
+    "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+    "license": "Original generated instructional text; no third-party lesson text included",
+    "licenseStatus": "verified",
+    "modelName": "ChatGPT",
+    "modelVersion": "GPT-6",
+    "generatedAt": "2026-12-21"
+  },
+  "lessons": [
+    {
+      "id": "ja.lesson.n5.greetings",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "daily-life",
+      "topic": "あいさつと基本表現",
+      "title": "毎日のあいさつを使う",
+      "summary": "時間帯や場面に合ったあいさつと、短い返事を練習します。",
+      "explanation": "日本語のあいさつは、時間帯や相手との関係によって使い分けます。朝は「おはようございます」、日中は「こんにちは」、夜に会ったときは「こんばんは」と言います。別れるときの「さようなら」は、長く会わない場合や改まった場面でも使われます。日常では「またね」「じゃあ、また」のような表現もよく使います。感謝には「ありがとうございます」、謝罪には「すみません」を使います。「すみません」は人に声をかけるときにも使える便利な表現です。",
+      "points": [
+        "朝に会ったときは「おはようございます」と言います。",
+        "「こんにちは」は日中のあいさつです。「こんばんは」は夜に会ったときに使います。",
+        "「ありがとうございます」は丁寧な感謝、「ありがとう」は親しい相手への感謝です。",
+        "「すみません」は軽い謝罪や呼びかけにも使えます。"
+      ],
+      "examples": [
+        {
+          "phrase": "おはようございます。",
+          "reading": "おはようございます。",
+          "romaji": "ohayou gozaimasu",
+          "usageNote": "朝に使う丁寧なあいさつ。"
+        },
+        {
+          "phrase": "こんにちは。お元気ですか。",
+          "reading": "こんにちは。おげんきですか。",
+          "romaji": "konnichiwa. ogenki desu ka.",
+          "usageNote": "日中のあいさつと、相手の様子を尋ねる表現。"
+        },
+        {
+          "phrase": "ありがとうございます。助かりました。",
+          "reading": "ありがとうございます。たすかりました。",
+          "romaji": "arigatou gozaimasu. tasukarimashita.",
+          "usageNote": "感謝を伝える丁寧な表現。"
+        }
+      ],
+      "mistakes": [
+        "「こんにちは」と「こんばんは」は、最後の「は」を「わ」と読みます。",
+        "初対面や目上の人には、短縮した表現より丁寧な形を選びます。"
+      ],
+      "practices": [
+        {
+          "question": "朝、先生に会ったときの丁寧なあいさつはどれですか。",
+          "options": [
+            "こんばんは。",
+            "おはようございます。",
+            "おやすみなさい。"
+          ],
+          "answerIndex": 1,
+          "explanation": "朝の丁寧なあいさつは「おはようございます」です。"
+        },
+        {
+          "question": "日中に人と会ったときに使う表現はどれですか。",
+          "options": [
+            "こんにちは。",
+            "おやすみなさい。",
+            "さようなら。"
+          ],
+          "answerIndex": 0,
+          "explanation": "「こんにちは」は日中のあいさつです。"
+        },
+        {
+          "question": "丁寧に感謝を伝える表現はどれですか。",
+          "options": [
+            "すみません。",
+            "ありがとうございます。",
+            "またね。"
+          ],
+          "answerIndex": 1,
+          "explanation": "「ありがとうございます」は丁寧な感謝の表現です。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.self-introduction",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "people",
+      "topic": "自己紹介",
+      "title": "自分の名前や出身を伝える",
+      "summary": "名前、出身、所属を「です」と基本的な助詞で紹介します。",
+      "explanation": "自己紹介では「わたしは～です」という形を使います。「は」は話題を示す助詞で、書くときは「は」、助詞として読むときは「わ」と発音します。名前の後に「です」を置くと丁寧な文になります。出身を伝えるときは「～から来ました」、所属を伝えるときは「～の学生です」のように言えます。初対面では、最後に「よろしくお願いします」を添えると自然です。",
+      "points": [
+        "「わたしは名前です」は名前を伝える基本の形です。",
+        "助詞「は」は話題を示し、「わ」と読みます。",
+        "「～から来ました」は出身地や来た場所を伝えます。",
+        "「よろしくお願いします」は初対面のあいさつとして使います。"
+      ],
+      "examples": [
+        {
+          "phrase": "わたしは田中です。",
+          "reading": "わたしはたなかです。",
+          "romaji": "watashi wa Tanaka desu.",
+          "usageNote": "名前を伝える基本の自己紹介。"
+        },
+        {
+          "phrase": "マレーシアから来ました。",
+          "reading": "マレーシアからきました。",
+          "romaji": "Mareeshia kara kimashita.",
+          "usageNote": "出身地を伝える表現。"
+        },
+        {
+          "phrase": "大学の学生です。よろしくお願いします。",
+          "reading": "だいがくのがくせいです。よろしくおねがいします。",
+          "romaji": "daigaku no gakusei desu. yoroshiku onegaishimasu.",
+          "usageNote": "所属と初対面のあいさつ。"
+        }
+      ],
+      "mistakes": [
+        "助詞「は」は、文の中で話題を示すとき「わ」と読みます。",
+        "「わたしです田中」ではなく「わたしは田中です」と言います。"
+      ],
+      "practices": [
+        {
+          "question": "「わたし ___ アミです。」に入る助詞はどれですか。",
+          "options": [
+            "を",
+            "は",
+            "に"
+          ],
+          "answerIndex": 1,
+          "explanation": "「は」は話題を示す助詞です。"
+        },
+        {
+          "question": "出身地を伝える文はどれですか。",
+          "options": [
+            "マレーシアから来ました。",
+            "マレーシアを来ました。",
+            "マレーシアで来ました。"
+          ],
+          "answerIndex": 0,
+          "explanation": "出発点や出身を表すとき「から」を使えます。"
+        },
+        {
+          "question": "初対面の自己紹介の最後に自然な表現はどれですか。",
+          "options": [
+            "いただきます。",
+            "よろしくお願いします。",
+            "おかえりなさい。"
+          ],
+          "answerIndex": 1,
+          "explanation": "「よろしくお願いします」は初対面でよく使う丁寧な表現です。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.copula",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "grammar",
+      "topic": "名詞文と「です」",
+      "title": "「です」と「ではありません」を使う",
+      "summary": "名詞や身分を肯定・否定・疑問の形で伝えます。",
+      "explanation": "名詞の後に「です」を置くと、丁寧な肯定文になります。否定文は「ではありません」または会話でよく使う「じゃありません」です。疑問文は文末に「か」を付けます。日本語では英語のように主語を毎回言う必要はありません。話題が分かっているときは「学生です」のように主語を省略できます。",
+      "points": [
+        "名詞＋です：学生です。",
+        "名詞＋ではありません：先生ではありません。",
+        "名詞＋ですか：会社員ですか。",
+        "会話では「ではありません」の代わりに「じゃありません」も使われます。"
+      ],
+      "examples": [
+        {
+          "phrase": "わたしは学生です。",
+          "reading": "わたしはがくせいです。",
+          "romaji": "watashi wa gakusei desu.",
+          "usageNote": "名詞文の肯定形。"
+        },
+        {
+          "phrase": "田中さんは先生ではありません。",
+          "reading": "たなかさんはせんせいではありません。",
+          "romaji": "Tanaka-san wa sensei dewa arimasen.",
+          "usageNote": "名詞文の丁寧な否定形。"
+        },
+        {
+          "phrase": "あなたは会社員ですか。",
+          "reading": "あなたはかいしゃいんですか。",
+          "romaji": "anata wa kaishain desu ka.",
+          "usageNote": "文末の「か」で丁寧な質問を作る。"
+        }
+      ],
+      "mistakes": [
+        "「ですか」の質問にするとき、文末の「か」を忘れないようにします。",
+        "「ではありません」は丁寧な否定形です。「じゃない」はよりくだけた形です。"
+      ],
+      "practices": [
+        {
+          "question": "「わたしは学生です」の否定文はどれですか。",
+          "options": [
+            "わたしは学生ではありません。",
+            "わたしは学生ですか。",
+            "わたしは学生をありません。"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞文の丁寧な否定は「ではありません」です。"
+        },
+        {
+          "question": "丁寧な質問を選んでください。",
+          "options": [
+            "先生です。",
+            "先生ですか。",
+            "先生ではありません。"
+          ],
+          "answerIndex": 1,
+          "explanation": "文末に「か」を付けると質問になります。"
+        },
+        {
+          "question": "会話で「ではありません」と同じように使われる形はどれですか。",
+          "options": [
+            "じゃありません",
+            "じゃあります",
+            "ではです"
+          ],
+          "answerIndex": 0,
+          "explanation": "「じゃありません」は「ではありません」の会話的な形です。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.kore-sore",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "daily-life",
+      "topic": "指示語",
+      "title": "「これ・それ・あれ」で物を指す",
+      "summary": "話し手と聞き手からの距離に合わせて物を指し示します。",
+      "explanation": "「これ」は話し手の近くにある物、「それ」は聞き手の近くにある物、「あれ」は話し手と聞き手の両方から離れた物を指します。名詞の前で使うときは「この本」「そのかばん」「あの人」のように「この・その・あの」を使います。「これは何ですか」は物の名前を尋ねる基本表現です。",
+      "points": [
+        "これ：話し手の近くにある物。",
+        "それ：聞き手の近くにある物。",
+        "あれ：話し手と聞き手の両方から遠い物。",
+        "名詞の前では「この・その・あの」を使います。"
+      ],
+      "examples": [
+        {
+          "phrase": "これは何ですか。",
+          "reading": "これはなんですか。",
+          "romaji": "kore wa nan desu ka.",
+          "usageNote": "近くの物の名前を尋ねる。"
+        },
+        {
+          "phrase": "そのかばんはあなたのですか。",
+          "reading": "そのかばんはあなたのですか。",
+          "romaji": "sono kaban wa anata no desu ka.",
+          "usageNote": "聞き手の近くにあるかばんを指す。"
+        },
+        {
+          "phrase": "あの建物は図書館です。",
+          "reading": "あのたてものはとしょかんです。",
+          "romaji": "ano tatemono wa toshokan desu.",
+          "usageNote": "両者から離れた建物を指す。"
+        }
+      ],
+      "mistakes": [
+        "「これ本」ではなく「この本」と言います。名詞の前では「この・その・あの」を使います。",
+        "「これ・それ・あれ」は単独で物を指す代名詞として使います。"
+      ],
+      "practices": [
+        {
+          "question": "話し手の近くにある物を指す語はどれですか。",
+          "options": [
+            "それ",
+            "あれ",
+            "これ"
+          ],
+          "answerIndex": 2,
+          "explanation": "話し手の近くにある物は「これ」です。"
+        },
+        {
+          "question": "名詞の前で「that bag near you」を表す形はどれですか。",
+          "options": [
+            "それかばん",
+            "そのかばん",
+            "あのかばん"
+          ],
+          "answerIndex": 1,
+          "explanation": "聞き手の近くの名詞には「その」を使います。"
+        },
+        {
+          "question": "正しい表現を選んでください。",
+          "options": [
+            "この本",
+            "これ本",
+            "このは本"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞の前では「この＋名詞」の形です。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.particles-ni-de",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "grammar",
+      "topic": "場所を表す助詞",
+      "title": "「に」と「で」で場所を表す",
+      "summary": "存在する場所と動作をする場所を区別します。",
+      "explanation": "場所を表す「に」と「で」は役割が異なります。「に」は人や物が存在する場所を示し、「います」「あります」とよく一緒に使います。「で」は動作や出来事が行われる場所を示します。「図書館にいます」は図書館に存在すること、「図書館で勉強します」は図書館で勉強という動作をすることを表します。",
+      "points": [
+        "存在する場所には「に」を使います。",
+        "動作が行われる場所には「で」を使います。",
+        "人や動物には「います」、物には「あります」を使います。",
+        "場所の名詞の後に助詞を置きます。"
+      ],
+      "examples": [
+        {
+          "phrase": "友だちは学校にいます。",
+          "reading": "ともだちはがっこうにいます。",
+          "romaji": "tomodachi wa gakkou ni imasu.",
+          "usageNote": "人が存在する場所を「に」で示す。"
+        },
+        {
+          "phrase": "図書館で日本語を勉強します。",
+          "reading": "としょかんでにほんごをべんきょうします。",
+          "romaji": "toshokan de nihongo o benkyou shimasu.",
+          "usageNote": "勉強する動作の場所を「で」で示す。"
+        },
+        {
+          "phrase": "机の上に本があります。",
+          "reading": "つくえのうえにほんがあります。",
+          "romaji": "tsukue no ue ni hon ga arimasu.",
+          "usageNote": "物が存在する場所を「に」で示す。"
+        }
+      ],
+      "mistakes": [
+        "動作を表す文で、場所にいつも「に」を使うわけではありません。動作の場所は「で」です。",
+        "「います」は人や動物、「あります」は物や植物などに使います。"
+      ],
+      "practices": [
+        {
+          "question": "「学校 ___ 勉強します。」に入る助詞はどれですか。",
+          "options": [
+            "に",
+            "で",
+            "を"
+          ],
+          "answerIndex": 1,
+          "explanation": "勉強する動作が行われる場所なので「で」です。"
+        },
+        {
+          "question": "「猫が部屋 ___ います。」に入る助詞はどれですか。",
+          "options": [
+            "で",
+            "を",
+            "に"
+          ],
+          "answerIndex": 2,
+          "explanation": "存在する場所には「に」を使います。"
+        },
+        {
+          "question": "物の存在を表す動詞はどれですか。",
+          "options": [
+            "あります",
+            "います",
+            "します"
+          ],
+          "answerIndex": 0,
+          "explanation": "「あります」は物の存在を表します。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.time",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "time",
+      "topic": "時間と日課",
+      "title": "時刻と毎日の予定を言う",
+      "summary": "時刻に「に」を付け、日課を簡単な文で説明します。",
+      "explanation": "時刻を表すときは、数字の後に「時」と「分」を付けます。たとえば「七時半」は七時三十分です。具体的な時刻に動作を行う場合は「七時に起きます」のように「に」を付けます。「毎日」「今日」「明日」のような時間表現には、通常「に」を付けません。日課は動詞のます形で簡潔に説明できます。",
+      "points": [
+        "時刻は「時」と「分」で表します。",
+        "具体的な時刻には「に」を付けます。",
+        "「毎日」「今日」「明日」には通常「に」を付けません。",
+        "日課は「起きます」「食べます」「行きます」のようなます形で表せます。"
+      ],
+      "examples": [
+        {
+          "phrase": "毎朝六時に起きます。",
+          "reading": "まいあさろくじにおきます。",
+          "romaji": "maiasa rokuji ni okimasu.",
+          "usageNote": "毎朝の習慣と具体的な時刻。"
+        },
+        {
+          "phrase": "朝ごはんを七時半に食べます。",
+          "reading": "あさごはんをしちじはんにたべます。",
+          "romaji": "asagohan o shichiji han ni tabemasu.",
+          "usageNote": "「七時半」は七時三十分を表す。"
+        },
+        {
+          "phrase": "明日は八時に学校へ行きます。",
+          "reading": "あしたははちじにがっこうへいきます。",
+          "romaji": "ashita wa hachiji ni gakkou e ikimasu.",
+          "usageNote": "「明日」には「に」を付けず、時刻に「に」を付ける。"
+        }
+      ],
+      "mistakes": [
+        "「毎日」は時間を表しますが、通常「毎日に」とは言いません。",
+        "「七時半」は「七時三十分」と同じ時刻です。"
+      ],
+      "practices": [
+        {
+          "question": "「六時 ___ 起きます。」に入る助詞はどれですか。",
+          "options": [
+            "を",
+            "に",
+            "で"
+          ],
+          "answerIndex": 1,
+          "explanation": "具体的な時刻には「に」を付けます。"
+        },
+        {
+          "question": "自然な表現を選んでください。",
+          "options": [
+            "毎日に勉強します。",
+            "毎日勉強します。",
+            "毎日で勉強します。"
+          ],
+          "answerIndex": 1,
+          "explanation": "「毎日」には通常「に」を付けません。"
+        },
+        {
+          "question": "「七時半」は何時ですか。",
+          "options": [
+            "七時十五分",
+            "七時三十分",
+            "七時四十五分"
+          ],
+          "answerIndex": 1,
+          "explanation": "「半」は三十分を表します。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.mas-form",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "verbs",
+      "topic": "ます形",
+      "title": "丁寧な動作を「ます形」で表す",
+      "summary": "基本動詞のます形を使って、肯定・否定・過去を伝えます。",
+      "explanation": "動詞のます形は、日常の丁寧な会話でよく使われます。現在や未来の肯定は「食べます」、否定は「食べません」、過去は「食べました」、過去の否定は「食べませんでした」です。日本語の動詞は、主語が「わたし」でも「友だち」でも形が変わりません。文脈で分かる主語は省略できます。",
+      "points": [
+        "肯定：読みます。",
+        "否定：読みません。",
+        "過去：読みました。",
+        "過去の否定：読みませんでした。",
+        "動詞は主語の人称によって変化しません。"
+      ],
+      "examples": [
+        {
+          "phrase": "毎晩、本を読みます。",
+          "reading": "まいばん、ほんをよみます。",
+          "romaji": "maiban, hon o yomimasu.",
+          "usageNote": "習慣を表すます形。"
+        },
+        {
+          "phrase": "昨日、映画を見ました。",
+          "reading": "きのう、えいがをみました。",
+          "romaji": "kinou, eiga o mimashita.",
+          "usageNote": "過去の肯定形。"
+        },
+        {
+          "phrase": "今日はコーヒーを飲みません。",
+          "reading": "きょうはコーヒーをのみません。",
+          "romaji": "kyou wa koohii o nomimasen.",
+          "usageNote": "現在・未来の否定形。"
+        }
+      ],
+      "mistakes": [
+        "「ませんでした」は過去の否定です。「ません」と混同しないようにします。",
+        "日本語の動詞は英語のように三人称単数の語尾を付けません。"
+      ],
+      "practices": [
+        {
+          "question": "「食べます」の否定形はどれですか。",
+          "options": [
+            "食べません",
+            "食べました",
+            "食べませんでした"
+          ],
+          "answerIndex": 0,
+          "explanation": "ます形の現在・未来の否定は「ません」です。"
+        },
+        {
+          "question": "「見ます」の過去形はどれですか。",
+          "options": [
+            "見ません",
+            "見ました",
+            "見ませんでした"
+          ],
+          "answerIndex": 1,
+          "explanation": "過去の肯定形は「ました」です。"
+        },
+        {
+          "question": "「飲みませんでした」の意味に合うものはどれですか。",
+          "options": [
+            "飲みます",
+            "飲みません",
+            "飲みませんでした（過去の否定）"
+          ],
+          "answerIndex": 2,
+          "explanation": "「ませんでした」は過去にしなかったことを表します。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.adjectives",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "qualities",
+      "topic": "形容詞",
+      "title": "物や場所の特徴を説明する",
+      "summary": "い形容詞とな形容詞を使って、人や物の様子を説明します。",
+      "explanation": "日本語の形容詞には、基本的に「い形容詞」と「な形容詞」があります。い形容詞は「大きい」「おいしい」のように「い」で終わる形が多く、名詞の前にそのまま置けます。な形容詞は「静か」「便利」のように、名詞の前では「な」を付けます。文末では「この町は静かです」のように「です」を使えます。否定形は、い形容詞なら「大きくないです」、な形容詞なら「静かではありません」のように作ります。",
+      "points": [
+        "い形容詞は名詞の前にそのまま置きます：大きい家。",
+        "な形容詞は名詞の前で「な」を付けます：静かな町。",
+        "い形容詞の否定は「～くないです」です。",
+        "な形容詞の否定は「～ではありません」などです。"
+      ],
+      "examples": [
+        {
+          "phrase": "この店の料理はおいしいです。",
+          "reading": "このみせのりょうりはおいしいです。",
+          "romaji": "kono mise no ryouri wa oishii desu.",
+          "usageNote": "い形容詞で料理の特徴を説明する。"
+        },
+        {
+          "phrase": "駅の近くに静かな公園があります。",
+          "reading": "えきのちかくにしずかなこうえんがあります。",
+          "romaji": "eki no chikaku ni shizuka na kouen ga arimasu.",
+          "usageNote": "な形容詞は名詞の前で「な」を付ける。"
+        },
+        {
+          "phrase": "このかばんはあまり大きくないです。",
+          "reading": "このかばんはあまりおおきくないです。",
+          "romaji": "kono kaban wa amari ookiku nai desu.",
+          "usageNote": "い形容詞の否定形。"
+        }
+      ],
+      "mistakes": [
+        "「静か公園」ではなく「静かな公園」と言います。",
+        "「おいしい」の否定は「おいしくないです」で、「おいしいくない」ではありません。"
+      ],
+      "practices": [
+        {
+          "question": "名詞の前で正しい形を選んでください。",
+          "options": [
+            "静か町",
+            "静かな町",
+            "静かの町"
+          ],
+          "answerIndex": 1,
+          "explanation": "な形容詞は名詞の前で「な」を付けます。"
+        },
+        {
+          "question": "「高い」の否定形はどれですか。",
+          "options": [
+            "高いくないです",
+            "高くないです",
+            "高いではありません"
+          ],
+          "answerIndex": 1,
+          "explanation": "い形容詞の「い」を「くない」に変えます。"
+        },
+        {
+          "question": "い形容詞を使った文はどれですか。",
+          "options": [
+            "この部屋はきれいです。",
+            "この部屋は静かです。",
+            "この部屋は広いです。"
+          ],
+          "answerIndex": 2,
+          "explanation": "「広い」はい形容詞です。「きれい」「静か」はな形容詞です。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.requests",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "communication",
+      "topic": "依頼と許可",
+      "title": "丁寧にお願いし、許可を尋ねる",
+      "summary": "「ください」「てもいいですか」「てはいけません」を使います。",
+      "explanation": "相手に何かを頼むときは、動詞のて形に「ください」を付けます。「見てください」「待ってください」のように使います。許可を尋ねるときは「～てもいいですか」と言います。禁止を伝えるときは「～てはいけません」を使います。依頼は命令より柔らかく丁寧に伝えることが大切です。",
+      "points": [
+        "依頼：動詞のて形＋ください。",
+        "許可：動詞のて形＋もいいですか。",
+        "禁止：動詞のて形＋はいけません。",
+        "「ください」は丁寧な依頼に使いますが、相手や状況に合わせて表現を選びます。"
+      ],
+      "examples": [
+        {
+          "phrase": "もう一度言ってください。",
+          "reading": "もういちどいってください。",
+          "romaji": "mou ichido itte kudasai.",
+          "usageNote": "繰り返しをお願いする丁寧な依頼。"
+        },
+        {
+          "phrase": "ここに座ってもいいですか。",
+          "reading": "ここにすわってもいいですか。",
+          "romaji": "koko ni suwatte mo ii desu ka.",
+          "usageNote": "座る許可を尋ねる表現。"
+        },
+        {
+          "phrase": "ここで写真を撮ってはいけません。",
+          "reading": "ここでしゃしんをとってはいけません。",
+          "romaji": "koko de shashin o totte wa ikemasen.",
+          "usageNote": "写真撮影の禁止を伝える。"
+        }
+      ],
+      "mistakes": [
+        "「ください」の前は動詞のて形です。「言いますください」とは言いません。",
+        "許可を尋ねる「てもいいですか」と禁止の「てはいけません」を区別します。"
+      ],
+      "practices": [
+        {
+          "question": "丁寧に「wait, please」と頼む表現はどれですか。",
+          "options": [
+            "待ってください。",
+            "待ちますください。",
+            "待ってはいけません。"
+          ],
+          "answerIndex": 0,
+          "explanation": "依頼はて形＋くださいです。"
+        },
+        {
+          "question": "許可を尋ねる表現はどれですか。",
+          "options": [
+            "ここに座ってはいけませんか。",
+            "ここに座ってもいいですか。",
+            "ここに座ってください。"
+          ],
+          "answerIndex": 1,
+          "explanation": "許可を尋ねるときは「てもいいですか」を使います。"
+        },
+        {
+          "question": "禁止を表す文はどれですか。",
+          "options": [
+            "入ってもいいです。",
+            "入ってください。",
+            "入ってはいけません。"
+          ],
+          "answerIndex": 2,
+          "explanation": "「てはいけません」は禁止を表します。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ja.lesson.n5.plans",
+      "jlpt": {
+        "band": "N5",
+        "classification": "estimated",
+        "confidence": "high",
+        "rationale": "日常の基本的なやり取りで頻繁に使われ、初級学習者が早い段階で身につける文型と表現。"
+      },
+      "category": "daily-life",
+      "topic": "予定と希望",
+      "title": "したいことや予定を伝える",
+      "summary": "「たいです」と「ませんか」で希望や誘いを表します。",
+      "explanation": "自分の希望を伝えるときは、動詞のます形から「ます」を取り、「たいです」を付けます。「食べます」は「食べたいです」、「行きます」は「行きたいです」になります。相手を誘うときは「一緒に行きませんか」のように否定疑問の形を使うと、丁寧で自然な誘いになります。予定を尋ねるときは「いつ行きますか」のように疑問詞を使います。",
+      "points": [
+        "希望：動詞のます形の語幹＋たいです。",
+        "誘い：「一緒に～ませんか」と言います。",
+        "予定を尋ねるときは「いつ」「どこで」などを使います。",
+        "「たいです」は主に話し手自身の希望を表します。"
+      ],
+      "examples": [
+        {
+          "phrase": "週末に映画を見たいです。",
+          "reading": "しゅうまつにえいがをみたいです。",
+          "romaji": "shuumatsu ni eiga o mitai desu.",
+          "usageNote": "自分の希望を伝える。"
+        },
+        {
+          "phrase": "一緒に昼ごはんを食べませんか。",
+          "reading": "いっしょにひるごはんをたべませんか。",
+          "romaji": "issho ni hirugohan o tabemasen ka.",
+          "usageNote": "相手を丁寧に誘う表現。"
+        },
+        {
+          "phrase": "いつ京都へ行きますか。",
+          "reading": "いつきょうとへいきますか。",
+          "romaji": "itsu Kyouto e ikimasu ka.",
+          "usageNote": "予定の時期を尋ねる。"
+        }
+      ],
+      "mistakes": [
+        "「食べたいです」は自分の希望に使う基本形です。",
+        "「ませんか」は否定の意味だけでなく、丁寧な誘いにも使われます。"
+      ],
+      "practices": [
+        {
+          "question": "「行きます」の希望形はどれですか。",
+          "options": [
+            "行きたいです",
+            "行きてです",
+            "行きますたいです"
+          ],
+          "answerIndex": 0,
+          "explanation": "ますを取り「たいです」を付けます。"
+        },
+        {
+          "question": "相手を丁寧に誘う表現はどれですか。",
+          "options": [
+            "一緒に行きませんか。",
+            "一緒に行きませんでした。",
+            "一緒に行ってはいけません。"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ませんか」は丁寧な誘いに使えます。"
+        },
+        {
+          "question": "予定の時期を尋ねる疑問詞はどれですか。",
+          "options": [
+            "だれ",
+            "いつ",
+            "どれ"
+          ],
+          "answerIndex": 1,
+          "explanation": "「いつ」は時間や時期を尋ねます。"
+        }
+      ],
+      "revision": 1,
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
+        "license": "Original generated instructional text; no third-party lesson text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-21"
+      }
+    }
+  ]
+}
