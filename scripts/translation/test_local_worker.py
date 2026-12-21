@@ -47,7 +47,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-31-deterministic-headword-guard"))
+        self.assertTrue(worker.QA_VERSION.endswith("-32-shared-han-headword"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
