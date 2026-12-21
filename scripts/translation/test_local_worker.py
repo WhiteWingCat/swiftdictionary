@@ -176,6 +176,32 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku",prompt)
         self.assertIn("membenarkan orang masuk atau keluar",prompt)
 
+    def test_japanese_dictionary_detail_translation_preserves_only_quoted_kanji(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":"Words related to learning and school."}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        translator.translate(["「学」は、学ぶことや学校での学習に関係する語に使われます。"],"ja","en")
+        prompt=translator.model.calls[0]["messages"][0]["content"]
+        self.assertIn("preserve only the exact single Kanji character",prompt)
+        self.assertIn("Never leave Japanese kana or full Japanese clauses untranslated",prompt)
+
+    def test_japanese_to_chinese_prompt_requires_chinese_prose_not_japanese_kana(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":"与学习有关的词语。"}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        translator.translate(["学ぶことに関係する語です。"],"ja","zh")
+        prompt=translator.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Translate Japanese kana and Japanese sentence structure",prompt)
+        self.assertIn("Do not leave Japanese kana or Japanese prose",prompt)
+
     def test_dictionary_payload_batch_uses_contextual_headword_batch_api(self):
         class FakeTranslator:
             def __init__(self): self.headword_batches=[]
