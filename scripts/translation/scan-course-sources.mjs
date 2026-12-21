@@ -9,7 +9,7 @@ import {readEnvelopes,enqueue,enqueueDatabaseCourseSources,configureRollout,comp
 
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
 const target=arg("--target"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run");
-const supported=["en","zh","ms"];
+const supported=["en","zh","ms","ja"];
 if(!/^[a-z]{2,3}$/.test(target||"")||!supported.includes(source||"")||target===source)
  throw new Error("Usage: node scripts/translation/scan-course-sources.mjs --target <target> --source <en|zh|ms> [--configure-order en,zh,ms] [--dry-run]");
 const order=orderRaw?orderRaw.split(",").map(x=>x.trim()).filter(Boolean):null;
@@ -18,8 +18,8 @@ if(order&&(order.length<1||order.length>20||new Set(order).size!==order.length||
 const root=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-course-scan-"));
 const exporters=[
  ["dictionary","scripts/translation/export-dictionary-sources.mjs",supported],
- ["lessons","scripts/translation/export-lesson-sources.mjs",supported],
- ["daily","scripts/translation/export-daily-learning-sources.mjs",supported],
+ ["lessons","scripts/translation/export-lesson-sources.mjs",["en","zh","ms"]],
+ ["daily","scripts/translation/export-daily-learning-sources.mjs",["en","zh","ms"]],
  ["flashcards","scripts/translation/export-flashcard-sources.mjs",["en","zh"]]
 ];
 function runExporter(name,script,output){
