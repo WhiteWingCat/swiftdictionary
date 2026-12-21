@@ -131,32 +131,10 @@ def main():
         statuses[item["index"]]={"status":"failed","stage":"semantic_review","source_id":item["source"]["headword"],
          "score":item["score"],"reason":str(error)[:240],"batch_error":str(batch_error)[:160],**item["field_debug"]}
     semantic_ms+=(time.perf_counter()-semantic_start)*1000
-    fluency_start=time.perf_counter()
-    if candidates:
-     try:
-      fluency_verdicts=reviewer.review_fluency_batch(review_records)
-      review_inference_calls+=1
-      if len(fluency_verdicts)!=len(candidates):
-       raise ValueError("Fluency reviewer returned an incomplete verdict set")
-      for item,verdict in zip(candidates,fluency_verdicts):
-       status=statuses[item["index"]]
-       if status["status"]=="qa_passed" and verdict.get("approved") is not True:
-        statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
-         "source_id":item["source"]["headword"],"score":item["score"],
-         "reason":json.dumps(verdict.get("issues",[]),ensure_ascii=False)[:240],**item["field_debug"]}
-     except Exception as batch_fluency_error:
-      # A malformed batch verdict never approves records; use the strict single-record gate.
-      for item in candidates:
-       if statuses[item["index"]]["status"]!="qa_passed":
-        continue
-       try:
-        reviewer.review_fluency(item["source"],item["payload"],target,"dictionary_entry")
-        review_inference_calls+=1
-       except Exception as error:
-        statuses[item["index"]]={"status":"failed","stage":"target_language_fluency",
-         "source_id":item["source"]["headword"],"score":item["score"],
-         "reason":str(error)[:240],"batch_error":str(batch_fluency_error)[:160],**item["field_debug"]}
-    fluency_ms=(time.perf_counter()-fluency_start)*1000
+    # The semantic batch reviewer already includes an explicit target-language
+    # grammar, idiomaticity and register assessment in the same inference.
+    # Do not run a duplicate Qwen pass here; benchmark the production queue path.
+    fluency_ms=0.0
     for status in statuses:
      if status is None:
       raise RuntimeError("Benchmark did not produce a QA status for every record")
@@ -175,7 +153,7 @@ def main():
       "model_generation_calls":model_generation_calls,**generation_metrics,
       "structural_qa_ms":round(structural_ms,3),"similarity_screen_ms":round(similarity_ms,3),
       "semantic_review_ms":round(semantic_ms,3),"fluency_review_ms":round(fluency_ms,3),
-      "semantic_fluency_review_ms":round(semantic_ms+fluency_ms,3),"publication_ms_simulated":round(publication_ms,3),
+      "semantic_fluency_review_ms":round(semantic_ms,3),"publication_ms_simulated":round(publication_ms,3),
       "total_local_processing_ms":round((completed-claimed)*1000,3),
       "qa_passed":len(published),"failed":len(statuses)-len(published),
       "similarity_scores":[round(x,4) for x in similarities],"statuses":statuses,
