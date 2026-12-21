@@ -142,7 +142,7 @@ TILE_TEXT = {"prompt","hint","explanation"}
 POS_MAP = {
     "ja": {
         "noun":"名詞","noun plural":"複数名詞","proper noun":"固有名詞",
-        "verb":"動詞","adjective":"形容詞","adverb":"副詞","pronoun":"代名詞",
+        "verb":"動詞","adjective":"形容詞","i-adjective":"い形容詞","na-adjective":"な形容詞","adverb":"副詞","pronoun":"代名詞",
         "preposition":"前置詞","conjunction":"接続詞","interjection":"感動詞",
         "determiner":"限定詞","numeral":"数詞","particle":"助詞",
         "auxiliary verb":"助動詞","phrase":"句","verb phrase":"動詞句",
@@ -152,7 +152,7 @@ POS_MAP = {
     },
     "zh": {
         "noun":"名词","noun plural":"复数名词","proper noun":"专有名词",
-        "verb":"动词","adjective":"形容词","adverb":"副词","pronoun":"代词",
+        "verb":"动词","adjective":"形容词","i-adjective":"い形容词","na-adjective":"な形容词","adverb":"副词","pronoun":"代词",
         "preposition":"介词","conjunction":"连词","interjection":"感叹词",
         "determiner":"限定词","numeral":"数词","particle":"助词",
         "auxiliary verb":"助动词","phrase":"短语","verb phrase":"动词短语",
@@ -162,7 +162,7 @@ POS_MAP = {
     },
     "ms": {
         "noun":"kata nama","noun plural":"kata nama jamak","proper noun":"kata nama khas",
-        "verb":"kata kerja","adjective":"kata adjektif","adverb":"kata keterangan",
+        "verb":"kata kerja","adjective":"kata adjektif","i-adjective":"kata adjektif-i","na-adjective":"kata adjektif-na","adverb":"kata keterangan",
         "pronoun":"kata ganti nama","preposition":"kata sendi nama","conjunction":"kata hubung",
         "interjection":"kata seru","determiner":"penentu","numeral":"kata bilangan",
         "particle":"partikel","auxiliary verb":"kata kerja bantu","phrase":"frasa",
