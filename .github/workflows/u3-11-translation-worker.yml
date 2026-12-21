@@ -61,7 +61,9 @@ permissions:
   contents: read
   id-token: write
 concurrency:
-  group: u3-11-local-translation-worker
+  # Keep the U4.0 staging worker independent from the earlier long-running
+  # U3.11 run. Supabase claims are row-locked and the daily attempt budget is shared.
+  group: ${{ github.ref == 'refs/heads/u4.0-japanese-expansion' && 'u3-11-local-translation-worker-u4' || 'u3-11-local-translation-worker' }}
   cancel-in-progress: false
 jobs:
   # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
