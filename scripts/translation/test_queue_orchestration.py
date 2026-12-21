@@ -167,6 +167,23 @@ class TranslationQueueOrchestration(unittest.TestCase):
         self.assertEqual(reviewer.fluency_batches,[])
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),3)
 
+    def test_mixed_target_reviewer_batches_are_context_bounded(self):
+        reviewer=FakeBatchReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        jobs=[sample_job(50+i) for i in range(10)]
+        targets=("en","zh","ms")
+        for index,job in enumerate(jobs):
+            job["source_language"]="ja"
+            job["target_language"]=targets[index%len(targets)]
+        bridge=FakeBridge(jobs)
+        with mock.patch.object(worker,"structural_errors",return_value=[]):
+            result=worker.run_queue(10,bridge,lambda:models)
+        self.assertEqual(result["published"],10)
+        self.assertEqual([len(batch) for batch in reviewer.batches],[5,5])
+        self.assertTrue(all({record["target_language"] for record in batch}=={"en","zh","ms"}
+                            for batch in reviewer.batches))
+        self.assertEqual(reviewer.fluency_batches,[])
+
     def test_batch_fluency_rejection_fails_only_the_affected_job(self):
         reviewer=FakeBatchReviewer(reject_fluency={"bad"})
         models=(FakeTranslator(),FakeGate(),reviewer)
