@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-09",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -5445,6 +5445,386 @@
           ],
           "answerIndex": 1,
           "explanation": "「まで」は終点・到着点を示します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.experience",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半の日常生活・学習・準備場面で頻繁に使う経験・助言・限定の表現として配置。",
+        "level": "N4"
+      },
+      "topic": "経験",
+      "title": "「たことがある」で経験を伝える",
+      "summary": "過去に一度以上した経験があることを説明します。",
+      "explanation": "動詞のた形に「ことがある」を付けると、過去の経験を表します。「日本へ行ったことがあります」のように使います。特定の一回の出来事を詳しく述べる場合は、過去形だけを使うこともあります。経験がない場合は「たことがありません」です。",
+      "points": [
+        "日本へ行ったことがあります。",
+        "馬に乗ったことがありません。",
+        "この料理を食べたことがありますか。"
+      ],
+      "examples": [
+        {
+          "phrase": "私は北海道へ行ったことがあります。",
+          "reading": "わたしはほっかいどうへいったことがあります。",
+          "romaji": "watashi wa Hokkaidou e itta koto ga arimasu.",
+          "usageNote": "過去の旅行経験を表す。"
+        },
+        {
+          "phrase": "納豆を食べたことがありません。",
+          "reading": "なっとうをたべたことがありません。",
+          "romaji": "nattou o tabeta koto ga arimasen.",
+          "usageNote": "経験がないことを表す。"
+        },
+        {
+          "phrase": "一人で飛行機に乗ったことがありますか。",
+          "reading": "ひとりでひこうきにのったことがありますか。",
+          "romaji": "hitori de hikouki ni notta koto ga arimasu ka.",
+          "usageNote": "過去の経験を尋ねる。"
+        }
+      ],
+      "mistakes": [
+        "「たことがある」は経験を表し、過去の特定の一回の出来事とは区別します。",
+        "「た」の前には動詞のた形を使います。"
+      ],
+      "practices": [
+        {
+          "question": "「行きます」の経験表現はどれですか。",
+          "options": [
+            "行ったことがあります",
+            "行くことがあります",
+            "行きたことがあります"
+          ],
+          "answerIndex": 0,
+          "explanation": "経験には動詞のた形＋ことがあるを使います。"
+        },
+        {
+          "question": "経験がないことを表す形はどれですか。",
+          "options": [
+            "食べることがありません",
+            "食べたことがありません",
+            "食べてことがありません"
+          ],
+          "answerIndex": 1,
+          "explanation": "経験の否定は「たことがありません」です。"
+        },
+        {
+          "question": "過去の経験を尋ねる形はどれですか。",
+          "options": [
+            "見たことがありますか",
+            "見ることがありますか",
+            "見ていますか"
+          ],
+          "answerIndex": 0,
+          "explanation": "「たことがありますか」で経験を尋ねます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.prepare-in-advance",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半の日常生活・学習・準備場面で頻繁に使う経験・助言・限定の表現として配置。",
+        "level": "N4"
+      },
+      "topic": "事前準備",
+      "title": "「ておく」で前もって準備する",
+      "summary": "後で必要になることを、あらかじめ行うと説明します。",
+      "explanation": "動詞のて形に「おく」を付けると、後のために前もって行動することを表します。「旅行の前にホテルを予約しておきます」のように使います。会話では「ておく」が「とく」と短くなることがありますが、まず基本形を覚えましょう。",
+      "points": [
+        "明日の会議の資料を印刷しておきます。",
+        "出かける前に、窓を閉めておいてください。",
+        "必要な物を買っておきました。"
+      ],
+      "examples": [
+        {
+          "phrase": "旅行の前に、ホテルを予約しておきます。",
+          "reading": "りょこうのまえに、ホテルをよやくしておきます。",
+          "romaji": "ryokou no mae ni, hoteru o yoyaku shite okimasu.",
+          "usageNote": "後で困らないように予約する。"
+        },
+        {
+          "phrase": "明日のために、食べ物を買っておきました。",
+          "reading": "あしたのために、たべものをかっておきました。",
+          "romaji": "ashita no tame ni, tabemono o katte okimashita.",
+          "usageNote": "将来の必要に備えて買う。"
+        },
+        {
+          "phrase": "帰る前に、電気を消しておいてください。",
+          "reading": "かえるまえに、でんきをけしておいてください。",
+          "romaji": "kaeru mae ni, denki o keshite oite kudasai.",
+          "usageNote": "後のために必要な状態にしておく。"
+        }
+      ],
+      "mistakes": [
+        "「ておく」は準備や前もって行う行動を表します。",
+        "「ている」は進行・状態、「ておく」は事前準備という違いがあります。"
+      ],
+      "practices": [
+        {
+          "question": "「予約します」を事前準備の形にするとどれですか。",
+          "options": [
+            "予約しておきます",
+            "予約しています",
+            "予約してありますです"
+          ],
+          "answerIndex": 0,
+          "explanation": "て形＋おくで前もって行うことを表します。"
+        },
+        {
+          "question": "明日のために食べ物を買ったことを表すのはどれですか。",
+          "options": [
+            "買っておきました",
+            "買っています",
+            "買いたいでした"
+          ],
+          "answerIndex": 0,
+          "explanation": "準備が完了したことを「ておきました」で表します。"
+        },
+        {
+          "question": "「ておく」の主な意味はどれですか。",
+          "options": [
+            "前もって準備する",
+            "過去の経験",
+            "許可を求める"
+          ],
+          "answerIndex": 0,
+          "explanation": "後で必要になることをあらかじめ行います。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.not-necessary",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半の日常生活・学習・準備場面で頻繁に使う経験・助言・限定の表現として配置。",
+        "level": "N4"
+      },
+      "topic": "不要・許可",
+      "title": "「なくてもいい」で必要がないと伝える",
+      "summary": "ある行動をしなくても問題ないことを説明します。",
+      "explanation": "動詞のない形から「ない」を取って「なくてもいいです」を付けると、その行動をしなくてもよい、つまり必要がないことを表します。「明日は来なくてもいいです」のように使います。「てはいけません」は禁止なので、意味を区別しましょう。",
+      "points": [
+        "明日は学校へ来なくてもいいです。",
+        "全部食べなくてもいいですよ。",
+        "急がなくても大丈夫です。"
+      ],
+      "examples": [
+        {
+          "phrase": "この書類は今日出さなくてもいいです。",
+          "reading": "このしょるいはきょうださなくてもいいです。",
+          "romaji": "kono shorui wa kyou dasanakute mo ii desu.",
+          "usageNote": "提出する必要がない。"
+        },
+        {
+          "phrase": "靴を脱がなくてもいいですよ。",
+          "reading": "くつをぬがなくてもいいですよ。",
+          "romaji": "kutsu o nuganakute mo ii desu yo.",
+          "usageNote": "靴を脱ぐ必要がない。"
+        },
+        {
+          "phrase": "全部覚えなくても大丈夫です。",
+          "reading": "ぜんぶおぼえなくてもだいじょうぶです。",
+          "romaji": "zenbu oboenakute mo daijoubu desu.",
+          "usageNote": "すべて覚える必要はない。"
+        }
+      ],
+      "mistakes": [
+        "「なくてもいい」は不要を表し、「てはいけない」は禁止を表します。",
+        "動詞のない形を正しく作ってから「なくてもいい」を付けます。"
+      ],
+      "practices": [
+        {
+          "question": "「来ます」を「来なくてもいい」にするとどれですか。",
+          "options": [
+            "来ないてもいい",
+            "来なくてもいい",
+            "来なくてはいけない"
+          ],
+          "answerIndex": 1,
+          "explanation": "「来る」のない形は「来ない」です。"
+        },
+        {
+          "question": "行動する必要がないことを表すのはどれですか。",
+          "options": [
+            "食べなくてもいい",
+            "食べてはいけない",
+            "食べなければならない"
+          ],
+          "answerIndex": 0,
+          "explanation": "「なくてもいい」はしなくてもよいという意味です。"
+        },
+        {
+          "question": "禁止を表す形はどれですか。",
+          "options": [
+            "しなくてもいい",
+            "してはいけない",
+            "したことがある"
+          ],
+          "answerIndex": 1,
+          "explanation": "「てはいけない」は禁止です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.advice",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半の日常生活・学習・準備場面で頻繁に使う経験・助言・限定の表現として配置。",
+        "level": "N4"
+      },
+      "topic": "助言",
+      "title": "「ほうがいい」で助言する",
+      "summary": "相手にとって望ましい行動を、やわらかく勧めます。",
+      "explanation": "動詞のた形＋「ほうがいいです」は、そうすることを勧める表現です。ない形＋「ほうがいいです」は、しないことを勧めます。「早く寝たほうがいいです」「無理をしないほうがいいです」のように使います。相手に強く命令するのではなく、助言として使います。",
+      "points": [
+        "早く寝たほうがいいです。",
+        "病院へ行ったほうがいいですよ。",
+        "そんなに心配しないほうがいいです。"
+      ],
+      "examples": [
+        {
+          "phrase": "疲れているなら、少し休んだほうがいいです。",
+          "reading": "つかれているなら、すこしやすんだほうがいいです。",
+          "romaji": "tsukarete iru nara, sukoshi yasunda hou ga ii desu.",
+          "usageNote": "休むことを勧める。"
+        },
+        {
+          "phrase": "大切な書類は、よく確認したほうがいいです。",
+          "reading": "たいせつなしょるいは、よくかくにんしたほうがいいです。",
+          "romaji": "taisetsu na shorui wa, yoku kakunin shita hou ga ii desu.",
+          "usageNote": "確認することを勧める。"
+        },
+        {
+          "phrase": "夜遅くにコーヒーを飲まないほうがいいです。",
+          "reading": "よるおそくにコーヒーをのまないほうがいいです。",
+          "romaji": "yoru osoku ni koohii o nomanai hou ga ii desu.",
+          "usageNote": "飲まないことを勧める。"
+        }
+      ],
+      "mistakes": [
+        "肯定の助言はた形＋ほうがいい、否定の助言はない形＋ほうがいいです。",
+        "「ほうがいい」は命令ではなく、助言や勧めとして使います。"
+      ],
+      "practices": [
+        {
+          "question": "「休みます」の助言の形はどれですか。",
+          "options": [
+            "休むほうがいい",
+            "休んだほうがいい",
+            "休んでほうがいい"
+          ],
+          "answerIndex": 1,
+          "explanation": "肯定の助言にはた形＋ほうがいいを使います。"
+        },
+        {
+          "question": "夜更かしを避ける助言はどれですか。",
+          "options": [
+            "夜更かししたほうがいい",
+            "夜更かししないほうがいい",
+            "夜更かししてもいい"
+          ],
+          "answerIndex": 1,
+          "explanation": "しないことを勧めるときはない形＋ほうがいいです。"
+        },
+        {
+          "question": "「ほうがいい」の働きはどれですか。",
+          "options": [
+            "助言する",
+            "禁止する",
+            "過去の経験を述べる"
+          ],
+          "answerIndex": 0,
+          "explanation": "望ましい行動を助言します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n4.only-left",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "初級後半の日常生活・学習・準備場面で頻繁に使う経験・助言・限定の表現として配置。",
+        "level": "N4"
+      },
+      "topic": "限定",
+      "title": "「しか～ない」で残りの範囲を限定する",
+      "summary": "ある数量や選択肢だけで、それ以外がないことを強調します。",
+      "explanation": "「しか」は後ろに否定形を伴い、ある数量・範囲・選択肢だけで、それ以外がないことを表します。「百円しかありません」は百円だけ持っているという意味です。「だけ」は肯定文にも使えますが、「しか」は基本的に否定形と一緒に使います。",
+      "points": [
+        "財布に百円しかありません。",
+        "今日は水しか飲みませんでした。",
+        "一人しか来ませんでした。"
+      ],
+      "examples": [
+        {
+          "phrase": "今日は三十分しか勉強できませんでした。",
+          "reading": "きょうはさんじゅっぷんしかべんきょうできませんでした。",
+          "romaji": "kyou wa sanjuppun shika benkyou dekimasen deshita.",
+          "usageNote": "時間が限られていることを強調する。"
+        },
+        {
+          "phrase": "冷蔵庫には卵しかありません。",
+          "reading": "れいぞうこにはたまごしかありません。",
+          "romaji": "reizouko ni wa tamago shika arimasen.",
+          "usageNote": "ある物が卵だけだと示す。"
+        },
+        {
+          "phrase": "会議には五人しか参加しませんでした。",
+          "reading": "かいぎにはごにんしかさんかしませんでした。",
+          "romaji": "kaigi ni wa gonin shika sanka shimasen deshita.",
+          "usageNote": "参加者が少ないことを強調する。"
+        }
+      ],
+      "mistakes": [
+        "「しか」は基本的に否定形と一緒に使います。",
+        "「だけ」と「しか～ない」は意味が近くても、文の形が異なります。"
+      ],
+      "practices": [
+        {
+          "question": "「百円だけ持っています」に合う「しか」の形はどれですか。",
+          "options": [
+            "百円しかあります",
+            "百円しかありません",
+            "百円だけありません"
+          ],
+          "answerIndex": 1,
+          "explanation": "「しか」は否定形と一緒に使います。"
+        },
+        {
+          "question": "「一人だけ来た」を「しか」で表すとどれですか。",
+          "options": [
+            "一人しか来ませんでした",
+            "一人しか来ました",
+            "一人だけ来ませんでした"
+          ],
+          "answerIndex": 0,
+          "explanation": "数量を限定するときは「しか＋否定形」です。"
+        },
+        {
+          "question": "「しか」の後ろに基本的に必要な形はどれですか。",
+          "options": [
+            "肯定形",
+            "否定形",
+            "命令形"
+          ],
+          "answerIndex": 1,
+          "explanation": "「しか」は基本的に否定形と一緒に使います。"
         }
       ],
       "revision": 1,
