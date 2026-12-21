@@ -28,7 +28,7 @@ const rolloutOrders=Object.fromEntries(targets.map(language=>[language,orderFor(
 const root=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-course-scan-"));
 const exporters=[
  ["dictionary","scripts/translation/export-dictionary-sources.mjs",supported],
- ["lessons","scripts/translation/export-lesson-sources.mjs",["en","zh","ms"]],
+ ["lessons","scripts/translation/export-lesson-sources.mjs",["en","zh","ms","ja"]],
  ["daily","scripts/translation/export-daily-learning-sources.mjs",["en","zh","ms"]],
  ["flashcards","scripts/translation/export-flashcard-sources.mjs",["en","zh"]]
 ];
