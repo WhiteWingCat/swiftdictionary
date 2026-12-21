@@ -1361,64 +1361,81 @@ def run_queue(limit,bridge,model_factory=None):
         # into one bounded inference to avoid repeating the same 8B model setup
         # and prompt overhead three times for a ten-job claim.
         for (review_kind,review_source),review_candidates in review_candidates_by_group.items():
-            review_records=[{
-                "source":candidate["job"]["source_payload"],
-                "target":candidate["translated"],
-                "source_language":review_source,
-                "target_language":candidate["target_language"],
-                "content_type":review_kind,
-            } for candidate in review_candidates]
-            review_started=time.perf_counter()
-            try:
-                verdicts=reviewer.review_batch(review_records)
-                if len(verdicts)!=len(review_candidates):
-                    raise ValueError("Batch reviewer returned an incomplete verdict set")
-            except Exception as batch_review_error:
-                print(json.dumps({"event":"semantic_fluency_review_batch_fallback",
+            # Keep each mixed-target reviewer prompt comfortably below the
+            # 8K context window. Five typical dictionary records fit; larger
+            # records split earlier by serialized source+target size.
+            review_chunks=[]; current_chunk=[]; current_chars=0
+            for candidate in review_candidates:
+                record_chars=(
+                    len(json.dumps(candidate["job"]["source_payload"],ensure_ascii=False))+
+                    len(json.dumps(candidate["translated"],ensure_ascii=False))
+                )
+                if current_chunk and (len(current_chunk)>=5 or current_chars+record_chars>20000):
+                    review_chunks.append(current_chunk)
+                    current_chunk=[]; current_chars=0
+                current_chunk.append(candidate); current_chars+=record_chars
+            if current_chunk:
+                review_chunks.append(current_chunk)
+
+            for review_chunk in review_chunks:
+                review_records=[{
+                    "source":candidate["job"]["source_payload"],
+                    "target":candidate["translated"],
                     "source_language":review_source,
-                    "target_languages":sorted({candidate["target_language"] for candidate in review_candidates}),
-                    "batch_size":len(review_candidates),"reason":str(batch_review_error)[:300]}),file=sys.stderr)
-                # The per-record path below remains the fail-closed fallback and
-                # still runs both semantic and fluency checks before publication.
-                continue
-            batch_review_ms=(time.perf_counter()-review_started)*1000
-            per_review_ms=round(batch_review_ms/len(review_candidates),3)
-            for candidate,verdict in zip(review_candidates,verdicts):
-                item=candidate["job"]; job_id=item.get("id")
-                target_language=candidate["target_language"]
-                qa_metrics={**candidate["qa_metrics"],
-                    "semantic_review_ms":per_review_ms,
-                    "semantic_review_batch_size":len(review_candidates),
-                    "semantic_fluency_review_ms":per_review_ms,
-                    "fluency_review_mode":"included_in_semantic_review"}
-                semantic_error=None
-                if verdict.get("approved") is not True:
-                    issues=verdict.get("issues",[])
-                    if review_kind=="dictionary_entry" and is_headword_only_rejection(issues):
-                        fallback_started=time.perf_counter()
-                        try:
-                            headword_check=review_with_headword_backtranslation(
-                                item["source_payload"],candidate["translated"],review_source,
-                                target_language,review_kind,translator,reviewer,
-                                known_rejection_issues=issues
-                            )
-                            extra_review_ms=round((time.perf_counter()-fallback_started)*1000,3)
-                            qa_metrics["semantic_review_ms"]=round(
-                                qa_metrics["semantic_review_ms"]+extra_review_ms,3
-                            )
-                            qa_metrics["semantic_fluency_review_ms"]=round(
-                                qa_metrics["semantic_fluency_review_ms"]+extra_review_ms,3
-                            )
-                            qa_metrics["headword_backtranslation_used"]=headword_check["used"]
-                            qa_metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
-                        except Exception as error:
-                            semantic_error=str(error)
+                    "target_language":candidate["target_language"],
+                    "content_type":review_kind,
+                } for candidate in review_chunk]
+                review_started=time.perf_counter()
+                try:
+                    verdicts=reviewer.review_batch(review_records)
+                    if len(verdicts)!=len(review_chunk):
+                        raise ValueError("Batch reviewer returned an incomplete verdict set")
+                except Exception as batch_review_error:
+                    print(json.dumps({"event":"semantic_fluency_review_batch_fallback",
+                        "source_language":review_source,
+                        "target_languages":sorted({candidate["target_language"] for candidate in review_chunk}),
+                        "batch_size":len(review_chunk),"reason":str(batch_review_error)[:300]}),file=sys.stderr)
+                    # The per-record path below remains the fail-closed fallback and
+                    # still runs both semantic and fluency checks before publication.
+                    continue
+                batch_review_ms=(time.perf_counter()-review_started)*1000
+                per_review_ms=round(batch_review_ms/len(review_chunk),3)
+                for candidate,verdict in zip(review_chunk,verdicts):
+                    item=candidate["job"]; job_id=item.get("id")
+                    target_language=candidate["target_language"]
+                    qa_metrics={**candidate["qa_metrics"],
+                        "semantic_review_ms":per_review_ms,
+                        "semantic_review_batch_size":len(review_chunk),
+                        "semantic_fluency_review_ms":per_review_ms,
+                        "fluency_review_mode":"included_in_semantic_review"}
+                    semantic_error=None
+                    if verdict.get("approved") is not True:
+                        issues=verdict.get("issues",[])
+                        if review_kind=="dictionary_entry" and is_headword_only_rejection(issues):
+                            fallback_started=time.perf_counter()
+                            try:
+                                headword_check=review_with_headword_backtranslation(
+                                    item["source_payload"],candidate["translated"],review_source,
+                                    target_language,review_kind,translator,reviewer,
+                                    known_rejection_issues=issues
+                                )
+                                extra_review_ms=round((time.perf_counter()-fallback_started)*1000,3)
+                                qa_metrics["semantic_review_ms"]=round(
+                                    qa_metrics["semantic_review_ms"]+extra_review_ms,3
+                                )
+                                qa_metrics["semantic_fluency_review_ms"]=round(
+                                    qa_metrics["semantic_fluency_review_ms"]+extra_review_ms,3
+                                )
+                                qa_metrics["headword_backtranslation_used"]=headword_check["used"]
+                                qa_metrics["headword_backtranslation_ms"]=headword_check["backtranslation_ms"]
+                            except Exception as error:
+                                semantic_error=str(error)
+                        else:
+                            semantic_error="Semantic/fluency reviewer rejected translation: "+json.dumps(issues,ensure_ascii=False)
+                    if semantic_error:
+                        pre_review[job_id]={**qa_metrics,"failed_stage":"semantic_review","error":semantic_error}
                     else:
-                        semantic_error="Semantic/fluency reviewer rejected translation: "+json.dumps(issues,ensure_ascii=False)
-                if semantic_error:
-                    pre_review[job_id]={**qa_metrics,"failed_stage":"semantic_review","error":semantic_error}
-                else:
-                    pre_review[job_id]=qa_metrics
+                        pre_review[job_id]=qa_metrics
         for job in jobs:
             job_id=job.get("id")
             attempts=max(1,int(job.get("attempts") or 1))
