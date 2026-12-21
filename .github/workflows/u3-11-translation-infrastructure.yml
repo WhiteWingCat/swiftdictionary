@@ -94,6 +94,7 @@ jobs:
       - run: node --check scripts/translation/detect-changed-dictionary-sources.mjs
       - run: node --check scripts/translation/test-dictionary-exporter.mjs
       - run: node scripts/translation/test-dictionary-exporter.mjs
+      - run: python -m unittest scripts/translation/test_local_worker.py
       - run: node scripts/translation/test-lesson-exporter.mjs
       - run: node scripts/translation/test-daily-learning-exporter.mjs
       - run: node scripts/translation/test-flashcard-exporter.mjs
