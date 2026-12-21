@@ -1131,11 +1131,11 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
     if known_rejection_issues is not None:
         # A grouped review has already made this exact headword-only rejection.
         # Repeating the same 8B inference before back-translation adds latency but
-        # no evidence. Validate the supplied reason, then perform the contextual
-        # round-trip and one final reviewer check.
+        # no evidence. Validate the supplied reason, then perform one final review.
         if content_type!="dictionary_entry" or not is_headword_only_rejection(known_rejection_issues):
             raise ValueError("Known reviewer rejection is not a headword-only dictionary issue")
-        error=ValueError(prefix+json.dumps(known_rejection_issues,ensure_ascii=False))
+        issues=known_rejection_issues
+        error=ValueError(prefix+json.dumps(issues,ensure_ascii=False))
     else:
         try:
             if debug:
@@ -1153,33 +1153,27 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
                 raise error
             if not is_headword_only_rejection(issues):
                 raise error
-    try:
-        issues=json.loads(str(error)[len(prefix):])
-    except Exception:
-        raise error
-    if not is_headword_only_rejection(issues):
-        raise error
     source_headword=source.get("headword")
-        target_headword=target.get("headword")
-        if not isinstance(source_headword,str) or not isinstance(target_headword,str):
-            raise error
-        stage=time.perf_counter()
-        target_pos=target.get("part_of_speech","")
-        target_definition=target.get("definition","")
-        if hasattr(translator,"translate_headword"):
-            backtranslation=translator.translate_headword(
-                target_headword,target_pos,target_definition,target_language,source_language
-            )
-        else:
-            backtranslation=translator.translate([target_headword],target_language,source_language)[0]
-        elapsed=(time.perf_counter()-stage)*1000
-        if _normalize_headword(backtranslation)!=_normalize_headword(source_headword):
-            raise error
-        reviewer.review(
-            source,target,source_language,target_language,content_type,
-            debug=debug,headword_backtranslation=backtranslation
+    target_headword=target.get("headword")
+    if not isinstance(source_headword,str) or not isinstance(target_headword,str):
+        raise error
+    stage=time.perf_counter()
+    target_pos=target.get("part_of_speech","")
+    target_definition=target.get("definition","")
+    if hasattr(translator,"translate_headword"):
+        backtranslation=translator.translate_headword(
+            target_headword,target_pos,target_definition,target_language,source_language
         )
-        return {"used":True,"backtranslation_ms":round(elapsed,3),"backtranslation":backtranslation}
+    else:
+        backtranslation=translator.translate([target_headword],target_language,source_language)[0]
+    elapsed=(time.perf_counter()-stage)*1000
+    if _normalize_headword(backtranslation)!=_normalize_headword(source_headword):
+        raise error
+    reviewer.review(
+        source,target,source_language,target_language,content_type,
+        debug=debug,headword_backtranslation=backtranslation
+    )
+    return {"used":True,"backtranslation_ms":round(elapsed,3),"backtranslation":backtranslation}
 
 # Hy-MT3 smoke and queue publication share this fail-closed generated-payload QA path.
 def prepare_generated_dictionary_translation(source,source_language,target_language,translator,gate):
