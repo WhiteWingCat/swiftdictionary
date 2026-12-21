@@ -15,7 +15,8 @@
   const versions = Object.freeze({
     en: "u3.6.0-phase6-dictionary-17",
     zh: "u3.5.0-p7",
-    ms: "u3-ms-dict-0.9.0"
+    ms: "u3-ms-dict-0.9.0",
+    ja: "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10"
   });
 
   const assets = Object.freeze({
@@ -87,6 +88,9 @@
         "data/malay-lessons-expansion-06.js?v=3.0.0-p6",
         "data/malay-lessons-expansion-07.js?v=3.0.0-p7",
         "data/malay-lessons-expansion-08.js?v=3.0.0-p8"
+      ]),
+      ja: Object.freeze([
+        "data/japanese-lessons-u4.0.js?v=4.0.0-ja1"
       ])
     }),
     dailyLearning: Object.freeze({
@@ -329,7 +333,9 @@
     } else if (feature === "lessons") {
       const source = code === "en" ? window.SWIFT_ENGLISH_LESSONS
         : code === "zh" ? window.SWIFT_CHINESE_LESSONS
-        : window.SWIFT_MALAY_LESSONS;
+        : code === "ms" ? window.SWIFT_MALAY_LESSONS
+        : code === "ja" ? window.SWIFT_JAPANESE_LESSONS
+        : null;
       // Preserve the source difficulty when converting the legacy grouped
       // catalogues into the flat package schema. Lessons filters the package
       // records by this field when rendering each difficulty tab.
