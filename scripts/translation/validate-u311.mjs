@@ -50,6 +50,7 @@ const runnerBridgeTest = fs.readFileSync("supabase/functions/translation-runner-
 assert.ok(settingsClient.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && settingsClient.includes('action: "status"') && settingsClient.includes("GITHUB_OUTPUT"), "Worker controls must be read using short-lived GitHub OIDC without static Supabase credentials");
 assert.ok(settingsClient.includes("expectedQaVersion") && settingsClient.includes("QA profile mismatch") && settingsClient.includes("data.daily_budget > 9000") && runnerBridge.includes("qa_version: QA_VERSION"), "Worker must refuse to process queue jobs when the deployed bridge QA profile is stale or mismatched");
 assert.ok(workerLeaseMigration.includes("create or replace function private.claim_translation_jobs") && workerLeaseMigration.includes("interval '60 minutes'") && workerLeaseMigration.includes("for update of j skip locked"), "Translation job leases must outlast long CPU reviewer batches while retaining safe row-lock claiming");
+assert.ok(workflow.includes("20261221120000_u311_translation_daily_budget_scale.sql"), "CI must apply the 9000-attempt daily budget scale before testing worker settings");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
