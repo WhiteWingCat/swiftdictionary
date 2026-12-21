@@ -312,7 +312,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             def tokenize(self,text): return [0]*(len(text)//2)
             def create_chat_completion(self,**kwargs):
                 self.calls.append(kwargs)
-                content=kwargs["messages"][1]["content"].split("RECORDS:\\n",1)[1]
+                content=kwargs["messages"][1]["content"].split("RECORDS:\n",1)[1]
                 rows=json.loads(content)
                 reviews=[{"index":row["index"],"approved":True,"issues":[]} for row in rows]
                 return {"choices":[{"message":{"content":json.dumps({"reviews":reviews})}}]}
@@ -331,7 +331,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertTrue(all(item=={"approved":True,"issues":[]} for item in result))
         self.assertEqual(len(reviewer.model.calls),2)
         self.assertEqual([
-            len(json.loads(call["messages"][1]["content"].split("RECORDS:\\n",1)[1]))
+            len(json.loads(call["messages"][1]["content"].split("RECORDS:\n",1)[1]))
             for call in reviewer.model.calls
         ],[5,5])
 
