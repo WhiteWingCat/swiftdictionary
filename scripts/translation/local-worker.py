@@ -131,7 +131,7 @@ def download_pinned_snapshot(snapshot_download, **kwargs):
 
 MAX_BYTES, MAX_TOKENS, BATCH = 65536, 512, 8
 MIN_SIMILARITY = 0.42
-IMMUTABLE = {"id","code","question_type","difficulty","correct_option_id","expected_boolean","accepted_answers","answer","answer_index","answerIndex","order","level","topicId","topic_id","learning_objective_id","source_lesson_id"}
+IMMUTABLE = {"id","code","reading","romaji","surface","form_type","relation_type","question_type","difficulty","correct_option_id","expected_boolean","accepted_answers","answer","answer_index","answerIndex","order","level","topicId","topic_id","learning_objective_id","source_lesson_id"}
 DAILY_TEXT = {"title","body","example","definition","tip","category","examples","questions","explanation","q","instruction","summary","prompt","applicationExamples","description","details"}
 FLASH_TEXT = {"definition","example","examples","description","details"}
 QUIZ_TEXT = {"prompt","explanation"}
@@ -241,9 +241,9 @@ def immutable(content_type, path, key):
 
 def allowed(content_type, path, key):
     if content_type == "dictionary_entry":
-        if not path: return key in {"headword","part_of_speech","definition","examples","senses","tip","breakdown","description","details"}
-        if path == ("senses",): return key in {"id","part","definition","examples","description","details"}
-        if len(path) == 2 and path[0] == "senses": return key in {"id","part","definition","examples"}
+        if not path: return key in {"headword","part_of_speech","definition","examples","senses","tip","breakdown","description","details","jlpt_rationale","word_families","forms"}
+        if path == ("senses",): return key in {"id","part","definition","examples","description","details","usage_note"}
+        if len(path) == 2 and path[0] == "senses": return key in {"id","part","definition","examples","description","details","usage_note"}
         return True
     if content_type == "daily_learning_item": return (not path and key == "text") or (bool(path) and key in DAILY_TEXT)
     if content_type == "flashcard_item": return (not path and key == "text") or (bool(path) and key in FLASH_TEXT)
