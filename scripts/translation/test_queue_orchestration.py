@@ -101,6 +101,9 @@ class TranslationQueueOrchestration(unittest.TestCase):
         actions = [call["action"] for call in bridge.calls]
         self.assertEqual(actions.count("publish"), 2)
         self.assertNotIn("fail", actions)
+        for action in ("claim","reuse","publish"):
+            self.assertTrue(all(call.get("qa_version")==worker.QA_VERSION
+                                for call in bridge.calls if call["action"]==action))
 
     def test_worker_claims_multiple_bounded_batches_until_run_limit(self):
         jobs = [sample_job(i) for i in range(10, 16)]
