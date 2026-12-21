@@ -39,6 +39,10 @@ test("Japanese lesson manifest counts and activation state match source package"
  assert.equal(manifest.packages.lessons.totalLessons,pkg.lessons.length);
  assert.equal(manifest.packages.lessons.contentVersion,pkg.contentVersion);
  assert.equal(manifest.packages.lessons.runtimeEnabled,false);
+ const html=fs.readFileSync("index.html","utf8");
+ assert.ok(html.includes('id="lessonJlptFilter"'));
+ assert.ok(runtime.includes("const availableLevels=jlptOrder.filter"));
+ assert.ok(runtime.includes("item.jlpt?.level===ls.jlptLevel"));
 });
 
 test("runtime exporter maps JLPT bands to existing Lessons tabs",()=>{
