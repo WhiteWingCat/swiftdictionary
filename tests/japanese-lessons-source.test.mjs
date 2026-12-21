@@ -69,3 +69,15 @@ test("generated Japanese Lessons runtime asset matches the canonical source pack
  const actual=fs.readFileSync("data/japanese-lessons-u4.0.js","utf8");
  assert.equal(actual,renderJapaneseLessonsAsset(pkg),"Regenerate the runtime asset after changing Japanese lesson source content.");
 });
+
+test("Japanese runtime asset is wired without activating the course",()=>{
+ const loader=fs.readFileSync("js/core/content-loader.js","utf8");
+ const runtime=fs.readFileSync("lessons.js","utf8");
+ const registry=fs.readFileSync("js/core/language-registry.js","utf8");
+ assert.ok(loader.includes("data/japanese-lessons-u4.0.js?v=4.0.0-ja1"));
+ assert.ok(loader.includes('code === "ja" ? window.SWIFT_JAPANESE_LESSONS'));
+ assert.ok(runtime.includes('course==="ja"&&value&&typeof value==="object"&&typeof value.phrase==="string"'));
+ assert.ok(runtime.includes('return x.examples.map((example,index)=>'));
+ assert.ok(registry.includes('learningCourse:false, translationTarget:true'));
+ assert.ok(registry.includes('lessons:false, dailyLearning:false, quiz:false, flashcards:false'));
+});
