@@ -136,3 +136,17 @@ For a release-candidate package, add `--min-headwords=1000`. The older `tests/fi
 The source package now contains nine curated shared-kanji word families linking 34 existing lexical headwords. Each family identifies a representative word, the shared character, member headword IDs, and explicit Japanese relationship notes. The word links are also exposed through each member's `wordFamilyIds` and `relatedWordIds` so a future Japanese detail panel can present them in the same discoverable Related Words pattern used elsewhere in SwiftDictionary. Families are curated explicitly; membership is never inferred from substring matching. Family links do not count toward the unique lexical headword total.
 
 Current source content version: `u4.0-ja-source-batch-04-family-01`.
+
+
+## U4.0 Japanese Lessons
+
+The Japanese Lessons source package is `content/languages/ja/lessons/source-content.json`.
+
+- The first authoring batch contains 10 everyday Japanese N5 lessons and 30 practice questions. Topics cover greetings, self-introduction, noun sentences, demonstratives, location particles, time and routines, polite verb forms, adjectives, requests/permission and plans/invitations.
+- The curriculum is organized across estimated JLPT N5–N1 bands. These are internal teaching placements, not official exhaustive JLPT grammar or vocabulary lists.
+- Each lesson has a stable `ja.lesson.n5.*` ID, positive source `revision`, topic/category metadata, Japanese explanations, key points, examples with kana readings and romaji assistance, common mistakes, and deterministic multiple-choice answer indexes.
+- Japanese example phrases, readings and romaji are learning-source material. Translation Bus outputs for English, Simplified Chinese and Malaysian Standard Malay must remain separate reviewer-owned records; do not embed translations into the Japanese source package.
+- Source provenance is recorded at package level and per lesson. The validator checks NFC Japanese text, kana readings, romaji format, answer indexes, lesson identity, estimated JLPT bands, provenance and the source-only translation boundary.
+- This first batch is authoring content only. It is not loaded into the runtime and does not activate Japanese as a learning course.
+
+Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `node --test tests/japanese-lessons-source.test.mjs`.
