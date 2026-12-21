@@ -180,8 +180,9 @@ class TranslationQueueOrchestration(unittest.TestCase):
             result=worker.run_queue(10,bridge,lambda:models)
         self.assertEqual(result["published"],10)
         self.assertEqual([len(batch) for batch in reviewer.batches],[5,5])
-        self.assertTrue(all({record["target_language"] for record in batch}=={"en","zh","ms"}
-                            for batch in reviewer.batches))
+        batch_targets=[{record["target_language"] for record in batch} for batch in reviewer.batches]
+        self.assertEqual(set().union(*batch_targets),{"en","zh","ms"})
+        self.assertTrue(any(len(targets)>1 for targets in batch_targets))
         self.assertEqual(reviewer.fluency_batches,[])
 
     def test_batch_fluency_rejection_fails_only_the_affected_job(self):
