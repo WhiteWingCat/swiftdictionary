@@ -242,8 +242,9 @@ jobs:
         if: steps.worker_settings.outputs.worker_enabled == 'true'
         with:
           path: ~/.cache/huggingface/hub
-          key: u3-11-models-${{ hashFiles('scripts/translation/local-worker.py') }}
+          key: u3-11-models-${{ runner.os }}-hy-mt3-0296962-labse-836121a-qwen3-bc640142
           restore-keys: |
+            u3-11-models-${{ runner.os }}-
             u3-11-models-
       - name: Install CPU-only local inference dependencies
         if: steps.worker_settings.outputs.worker_enabled == 'true'
