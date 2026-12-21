@@ -1418,9 +1418,9 @@ def run_queue(limit,bridge,model_factory=None):
                 cached_review=pre_review.get(job_id)
                 if cached_review is not None:
                     for key in ("structural_qa_ms","similarity_screen_ms","semantic_review_ms",
-                                "fluency_review_ms","similarity","headword_backtranslation_used",
-                                "headword_backtranslation_ms","semantic_review_batch_size",
-                                "fluency_review_batch_size"):
+                                "fluency_review_ms","semantic_fluency_review_ms","fluency_review_mode",
+                                "similarity","headword_backtranslation_used","headword_backtranslation_ms",
+                                "semantic_review_batch_size","fluency_review_batch_size"):
                         if key in cached_review:
                             metrics[key]=cached_review[key]
                     if cached_review.get("error"):
