@@ -37,6 +37,10 @@ try{
    if(item.kind==="lexical_word"){
     assert.ok(envelope.payload.reading&&envelope.payload.romaji,"Japanese lexical readings must be exported");
     assert.ok(Array.isArray(envelope.payload.furigana)&&envelope.payload.furigana.length,"Japanese furigana alignment must be exported");
+    assert.ok(Array.isArray(envelope.payload.forms),"Japanese conjugated forms must be exported");
+    assert.ok(Array.isArray(envelope.payload.word_families),"Japanese word-family relationships must be exported");
+    assert.ok("jlpt_rationale" in envelope.payload,"JLPT rationale detail must be exported");
+    assert.ok(envelope.payload.senses.every(s=>!("usage_note" in s)||s.usage_note),"Japanese usage notes must be retained");
    }else{
     assert.ok(Array.isArray(envelope.payload.readings)&&envelope.payload.readings.length,"kanji contextual readings must be exported");
     assert.ok(envelope.payload.grid_reading_id,"the selected character-grid reading must be exported");
