@@ -28,6 +28,7 @@ if (!allIds && !wantedIds.size) throw new Error("The ID filter is empty; full-ca
 
 let assets = [];
 let arrays = [];
+let japaneseFamilyById = new Map();
 if (language === "ja") {
  const sourcePath = "content/languages/ja/dictionary/source-content.json";
  const fullPath = path.join(repoRoot,sourcePath);
@@ -37,6 +38,7 @@ if (language === "ja") {
   throw new Error("Japanese source Dictionary package has an invalid top-level schema.");
  }
  assets = [sourcePath];
+ japaneseFamilyById = new Map((sourcePackage.wordFamilies || []).map(family => [family.id, family]));
  arrays = [
   ...sourcePackage.words.map(entry=>({...entry,_sourceRecordKind:"word"})),
   ...sourcePackage.characters.map(entry=>({...entry,_sourceRecordKind:"character"}))
@@ -84,6 +86,29 @@ function canonicalDefinition(entry,sense=null){
  if(language==="zh") return text(sense?.definitionZh)||text(sense?.definition)||text(entry.definitionZh)||text(entry.definition);
  return text(sense?.definition)||text(entry.definition);
 }
+function japaneseFamilyPayload(family){
+ return {
+  id:text(family.id),
+  relation_type:text(family.relationType),
+  character_id:text(family.characterId),
+  representative_word_id:text(family.representativeWordId),
+  label:text(family.labelJa),
+  note:text(family.noteJa),
+  member_word_ids:Array.isArray(family.memberWordIds)?family.memberWordIds.slice():[],
+  relationships:(Array.isArray(family.relationships)?family.relationships:[]).map(relation=>({
+   from_word_id:text(relation.fromWordId),
+   to_word_id:text(relation.toWordId),
+   relation_type:text(relation.relationType),
+   note:text(relation.noteJa)
+  }))
+ };
+}
+function japaneseFamiliesFor(entry,isCharacter=false){
+ const families=[...japaneseFamilyById.values()].filter(family=>isCharacter
+  ? family.characterId===entry.id
+  : (entry.wordFamilyIds||[]).includes(family.id));
+ return families.map(japaneseFamilyPayload);
+}
 function makePayload(entry){
  if(language==="ja"){
   const isCharacter=entry._sourceRecordKind==="character";
@@ -96,8 +121,10 @@ function makePayload(entry){
    const senses=[{id:entry.id+".sense.1",part:"kanji-character",definition,examples:[]}];
    if(!text(entry.character)||!definition||!readings.length)return null;
    return {
-    record_kind:"kanji_character",headword:text(entry.character),part_of_speech:"kanji-character",
+    record_kind:"kanji_character",headword:text(entry.character),part_of_speech:"",
     definition,examples:[],readings,senses,
+    jlpt_rationale:text(entry.jlpt?.rationale)||"",
+    word_families:japaneseFamiliesFor(entry,true),
     grid_reading_id:text(entry.gridReadingId)||"",
     standalone_word_id:text(entry.standaloneWordId)||"",
     related_word_ids:Array.isArray(entry.relatedWordIds)?entry.relatedWordIds.slice():[],
@@ -109,7 +136,7 @@ function makePayload(entry){
    part:Array.isArray(entry.partOfSpeech)?entry.partOfSpeech.join(", "):"",
    definition:text(sense.definitionJa),
    examples:(Array.isArray(sense.examples)?sense.examples:[]).map(example=>text(example?.sentence)).filter(Boolean),
-   ...(text(sense.usageNotesJa)?{usage_notes:text(sense.usageNotesJa)}:{})
+   ...(text(sense.usageNotesJa)?{usage_note:text(sense.usageNotesJa)}:{})
   }));
   const payload={
    record_kind:"lexical_word",headword:text(entry.writtenForm),
@@ -119,6 +146,12 @@ function makePayload(entry){
    examples:senses.flatMap(sense=>sense.examples),
    senses,
    furigana:Array.isArray(entry.furigana)?entry.furigana.map(segment=>({surface:text(segment.surface),reading:text(segment.reading)})):[],
+   forms:(Array.isArray(entry.forms)?entry.forms:[]).map(form=>({
+    surface:text(form.surface),reading:text(form.reading),romaji:text(form.romaji),
+    form_type:text(form.formType),usage_note:text(form.usageNoteJa)
+   })),
+   jlpt_rationale:text(entry.jlpt?.rationale)||"",
+   word_families:japaneseFamiliesFor(entry,false),
    character_components:Array.isArray(entry.characterComponents)?entry.characterComponents.slice():[],
    related_word_ids:Array.isArray(entry.relatedWordIds)?entry.relatedWordIds.slice():[],
    jlpt_band:text(entry.jlpt?.band)||"",
