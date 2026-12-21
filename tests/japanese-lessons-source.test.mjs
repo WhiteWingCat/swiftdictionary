@@ -75,6 +75,8 @@ test("Japanese runtime asset is wired without activating the course",()=>{
  const runtime=fs.readFileSync("lessons.js","utf8");
  const registry=fs.readFileSync("js/core/language-registry.js","utf8");
  assert.ok(loader.includes("data/japanese-lessons-u4.0.js?v=4.0.0-ja1"));
+ assert.equal(manifest.packages.lessons.runtimeAsset,"data/japanese-lessons-u4.0.js");
+ assert.equal(manifest.packages.lessons.runtimeEnabled,false);
  assert.ok(loader.includes('code === "ja" ? window.SWIFT_JAPANESE_LESSONS'));
  assert.ok(runtime.includes('course==="ja"&&value&&typeof value==="object"&&typeof value.phrase==="string"'));
  assert.ok(runtime.includes('return x.examples.map((example,index)=>'));
