@@ -9,7 +9,8 @@ import {readEnvelopes,enqueue,enqueueDatabaseCourseSources,configureRollout,comp
 
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
 const target=arg("--target"),targetsRaw=arg("--targets"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run"),skipStaticEnqueue=args.includes("--skip-static-enqueue");
-const supported=["en","zh","ms","ja"]; // Only currently seeded and enabled language courses; add ko when its course is activated.
+const supported=["en","zh","ms","ja","ko"];
+const configured=["en","zh","ms","ja"]; // Current staging languages; keep future targets out of automatic source order until registered.
 const targets=targetsRaw?targetsRaw.split(",").map(x=>x.trim()).filter(Boolean):[target];
 if(!targets.length||targets.length>20||new Set(targets).size!==targets.length||
  targets.some(x=>!supported.includes(x)||x===source)||!supported.includes(source||""))
@@ -17,7 +18,7 @@ if(!targets.length||targets.length>20||new Set(targets).size!==targets.length||
 if(targetsRaw&&target)throw new Error("Use either --target or --targets, not both.");
 function orderFor(targetLanguage){
  if(!orderRaw)return null;
- if(orderRaw==="auto")return [source,...supported.filter(code=>code!==source&&code!==targetLanguage)];
+ if(orderRaw==="auto")return [source,...configured.filter(code=>code!==source&&code!==targetLanguage)];
  const order=orderRaw.split(",").map(x=>x.trim()).filter(Boolean);
  if(order.length<1||order.length>20||new Set(order).size!==order.length||
   order.some(x=>!supported.includes(x)||x===targetLanguage)||!order.includes(source))
