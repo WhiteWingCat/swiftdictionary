@@ -7,10 +7,10 @@
 ### Japanese Lessons source package
 
 The in-progress Japanese Lessons catalogue is `content/languages/ja/lessons/source-content.json`:
-- 36 original source lessons: 10 estimated N5, 10 estimated N4 and 16 estimated N3.
-- 108 practice questions, with three answer-keyed questions per lesson.
+- 46 original source lessons: 10 estimated N5, 10 estimated N4, 16 estimated N3 and 10 estimated N2.
+- 138 practice questions, with three answer-keyed questions per lesson.
 - N5 foundations include greetings, self-introduction, core sentence patterns, demonstratives, location particles, time, polite verbs, adjectives, requests and plans.
-- N4 expansion covers past events, plain forms, comparisons, counters, giving/receiving, action examples, ability, opinions, reasons and polite prohibitions. N3 expansion covers conditionals, causative and causative-passive forms, honorifics, indirect quotation, cause and effect, contrast, changing habits, regret, certainty, expectations, necessity, logical conclusions, concessions, proportional change and paraphrasing.
+- N4 expansion covers past events, plain forms, comparisons, counters, giving/receiving, action examples, ability, opinions, reasons and polite prohibitions. N3 expansion covers conditionals, causative and causative-passive forms, honorifics, indirect quotation, cause and effect, contrast, changing habits, regret, certainty, expectations, necessity, logical conclusions, concessions, proportional change and paraphrasing. N2 expansion covers formal concession, partial negation, unavoidable action, conditional response, topic scope, accompanying change, discovered results, risk, outcomes after long processes and evidence-based reasoning.
 - Each lesson includes Japanese explanations, key points, examples with kana readings and romaji, common learner mistakes, and practice explanations.
 - JLPT bands are internal curriculum estimates, not official exhaustive classifications. The package is source-only and is not runtime-enabled; en/zh/ms lesson translations remain separate reviewer-owned Translation Bus records.
 
