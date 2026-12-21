@@ -146,7 +146,7 @@ The Japanese Lessons source package is `content/languages/ja/lessons/source-cont
 - The curriculum is organized across estimated JLPT N5–N1 bands. These are internal teaching placements, not official exhaustive JLPT grammar or vocabulary lists.
 - Each lesson has a stable `ja.lesson.n5.*` ID, positive source `revision`, topic/category metadata, Japanese explanations, key points, examples with kana readings and romaji assistance, common mistakes, and deterministic multiple-choice answer indexes.
 - Japanese example phrases, readings and romaji are learning-source material. Translation Bus outputs for English, Simplified Chinese and Malaysian Standard Malay must remain separate reviewer-owned records; do not embed translations into the Japanese source package.
-- Source provenance is recorded at package level and per lesson. The validator checks NFC Japanese text, kana readings, romaji format, answer indexes, lesson identity, estimated JLPT bands, provenance and the source-only translation boundary.
+- Package-level source provenance is recorded alongside a positive revision on each lesson. The validator checks NFC Japanese text, kana readings, romaji format, answer indexes, lesson identity, estimated JLPT bands, provenance and the source-only translation boundary.
 - This first batch is authoring content only. It is not loaded into the runtime and does not activate Japanese as a learning course.
 
 Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `node --test tests/japanese-lessons-source.test.mjs`.
