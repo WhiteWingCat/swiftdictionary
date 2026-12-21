@@ -86,7 +86,7 @@ jobs:
         if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
         env:
           TRANSLATION_ALLOWED_REF: ${{ github.ref }}
-        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN,TRANSLATION_ALLOWED_REF --allow-net scripts/translation/test-github-oidc-live.ts
+        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN,TRANSLATION_ALLOWED_REF --allow-net --allow-read=scripts/translation/local-worker.py scripts/translation/test-github-oidc-live.ts
       - name: Read private environment worker activation controls
         id: worker_settings
         if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
