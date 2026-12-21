@@ -834,7 +834,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
         self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
         self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
-        self.assertIn("qwen3-4b-single-pass-semantic-fluency-35",worker.QA_VERSION)
+        self.assertIn("qwen3-4b-compact-context-split-fallback-36",worker.QA_VERSION)
 
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
@@ -1012,7 +1012,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertNotIn('"romaji"',prompt)
         guidance=reviewer.model.calls[0]["messages"][0]["content"]
         self.assertIn("Japanese '山' translated as Malay 'gunung' is correct",guidance)
-        self.assertIn("do not invent a semantic distinction",guidance)
+        self.assertIn("never invent a semantic distinction",guidance)
 
 if __name__ == "__main__":
     unittest.main()
