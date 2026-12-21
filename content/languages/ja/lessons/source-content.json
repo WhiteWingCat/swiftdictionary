@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-batch-05",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-batch-06",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -2785,6 +2785,766 @@
           ],
           "answerIndex": 0,
           "explanation": "「ということだ」は要約・説明や伝聞に使われます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.although",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "逆接・譲歩",
+      "title": "「ものの」で予想と違う状況を説明する",
+      "summary": "ある事実を認めながら、期待とは異なる結果を続けて述べます。",
+      "explanation": "「ものの」は「けれども」に近い逆接表現で、前の事実を認めたうえで、予想や期待と異なる結果を述べます。書き言葉や改まった説明でよく使われます。前には普通形を置きますが、名詞・な形容詞では「であるものの」などの形になります。",
+      "points": [
+        "資格は取ったものの、まだ仕事で使う機会がありません。",
+        "便利なものの、料金が高いです。",
+        "説明を読んだものの、よく分かりませんでした。"
+      ],
+      "examples": [
+        {
+          "phrase": "新しいパソコンを買ったものの、使い方にまだ慣れていません。",
+          "reading": "あたらしいパソコンをかったものの、つかいかたにまだなれていません。",
+          "romaji": "atarashii pasokon o katta mono no, tsukaikata ni mada narete imasen.",
+          "usageNote": "購入した事実と現在の問題を対比する。"
+        },
+        {
+          "phrase": "この方法は簡単なものの、時間がかかります。",
+          "reading": "このほうほうはかんたんなものの、じかんがかかります。",
+          "romaji": "kono houhou wa kantan na mono no, jikan ga kakarimasu.",
+          "usageNote": "長所を認めながら別の問題を述べる。"
+        },
+        {
+          "phrase": "予約したものの、行けるかどうか分かりません。",
+          "reading": "よやくしたものの、いけるかどうかわかりません。",
+          "romaji": "yoyaku shita mono no, ikeru ka dou ka wakarimasen.",
+          "usageNote": "予約したが実現するか不明な状況。"
+        }
+      ],
+      "mistakes": [
+        "「ものの」は前の事実を否定するのではなく、認めたうえで逆の内容を続けます。",
+        "な形容詞や名詞では「便利なものの」「学生であるものの」のように接続を確認します。"
+      ],
+      "practices": [
+        {
+          "question": "「買ったけれど、使っていない」に近い表現はどれですか。",
+          "options": [
+            "買ったものの、使っていません",
+            "買うものの、使っていません",
+            "買ったために、使っていません"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ものの」は前の事実を認めながら逆の結果を述べます。"
+        },
+        {
+          "question": "な形容詞「便利」と自然につながる形はどれですか。",
+          "options": [
+            "便利ものの",
+            "便利なものの",
+            "便利だものの"
+          ],
+          "answerIndex": 1,
+          "explanation": "な形容詞は「なものの」と接続します。"
+        },
+        {
+          "question": "「ものの」の主な働きはどれですか。",
+          "options": [
+            "逆接",
+            "依頼",
+            "経験"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ものの」は譲歩・逆接を表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.not-necessarily",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "部分否定",
+      "title": "「とは限らない」で例外を示す",
+      "summary": "一般的な考えが、すべての場合に当てはまるわけではないと説明します。",
+      "explanation": "「とは限らない」は、ある考えや傾向が必ずしも正しいとは言えないことを表します。全体を否定するのではなく、例外があることを示す部分否定です。「高い物が必ず良いとは限りません」のように使います。",
+      "points": [
+        "高い物が必ず良いとは限りません。",
+        "早く出発すれば、必ず早く着くとは限りません。",
+        "有名な店が一番おいしいとは限らない。"
+      ],
+      "examples": [
+        {
+          "phrase": "毎日練習すれば、必ず上手になるとは限りません。",
+          "reading": "まいにちれんしゅうすれば、かならずじょうずになるとはかぎりません。",
+          "romaji": "mainichi renshuu sureba, kanarazu jouzu ni naru to wa kagirimasen.",
+          "usageNote": "一般的な期待に例外があることを示す。"
+        },
+        {
+          "phrase": "外国で暮らした経験があっても、その国の文化を全部知っているとは限りません。",
+          "reading": "がいこくでくらしたけいけんがあっても、そのくにのぶんかをぜんぶしっているとはかぎりません。",
+          "romaji": "gaikoku de kurashita keiken ga atte mo, sono kuni no bunka o zenbu shitte iru to wa kagirimasen.",
+          "usageNote": "経験が必ず知識を保証するわけではない。"
+        },
+        {
+          "phrase": "安い商品が品質の悪い商品だとは限りません。",
+          "reading": "やすいしょうひんがひんしつのわるいしょうひんだとはかぎりません。",
+          "romaji": "yasui shouhin ga hinshitsu no warui shouhin da to wa kagirimasen.",
+          "usageNote": "価格と品質の関係に例外がある。"
+        }
+      ],
+      "mistakes": [
+        "「とは限らない」は完全否定ではなく、必ずそうだとは言えないという意味です。",
+        "「必ず」と一緒に使うと、一般化への例外を強調できます。"
+      ],
+      "practices": [
+        {
+          "question": "「必ず成功するわけではない」に合うのはどれですか。",
+          "options": [
+            "成功するに違いない",
+            "成功するとは限らない",
+            "成功することにした"
+          ],
+          "answerIndex": 1,
+          "explanation": "「とは限らない」は必ずそうなるわけではないという部分否定です。"
+        },
+        {
+          "question": "「高い物はいつも良い」と断定しない表現はどれですか。",
+          "options": [
+            "高い物が良いとは限りません",
+            "高い物が良いに決まっています",
+            "高い物が良くなりました"
+          ],
+          "answerIndex": 0,
+          "explanation": "一般的な傾向に例外があることを表します。"
+        },
+        {
+          "question": "「とは限らない」の意味はどれですか。",
+          "options": [
+            "絶対に違う",
+            "必ずそうとは言えない",
+            "必ずそうなる"
+          ],
+          "answerIndex": 1,
+          "explanation": "一部の例外を認める部分否定です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.no-choice",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "不可避・義務",
+      "title": "「ざるを得ない」で避けられない行動を表す",
+      "summary": "事情があって、ほかに選択肢がないことを説明します。",
+      "explanation": "「ざるを得ない」は、望んでいなくても事情によってその行動をするしかないことを表します。動詞のない形から「ない」を取り、「ざるを得ない」を付けます。「する」は特別に「せざるを得ない」です。改まった説明や書き言葉でよく使われます。",
+      "points": [
+        "予定を変更せざるを得ません。",
+        "証拠があるので、事実だと認めざるを得ません。",
+        "「する」は「せざるを得ない」。"
+      ],
+      "examples": [
+        {
+          "phrase": "電車が止まったので、タクシーを使わざるを得ませんでした。",
+          "reading": "でんしゃがとまったので、タクシーをつかわざるをえませんでした。",
+          "romaji": "densha ga tomatta node, takushii o tsukawazaru o emasen deshita.",
+          "usageNote": "事情によって別の手段を選ぶ。"
+        },
+        {
+          "phrase": "締め切りが近いので、残業せざるを得ません。",
+          "reading": "しめきりがちかいので、ざんぎょうせざるをえません。",
+          "romaji": "shimekiri ga chikai node, zangyou sezaru o emasen.",
+          "usageNote": "避けられない仕事上の行動。"
+        },
+        {
+          "phrase": "悪天候のため、旅行を中止せざるを得ませんでした。",
+          "reading": "あくてんこうのため、りょこうをちゅうしせざるをえませんでした。",
+          "romaji": "akutenkou no tame, ryokou o chuushi sezaru o emasen deshita.",
+          "usageNote": "事情によるやむを得ない決定。"
+        }
+      ],
+      "mistakes": [
+        "「ざるを得ない」は自分の希望ではなく、事情による不可避性を表します。",
+        "「する」は「しざるを得ない」ではなく「せざるを得ない」です。"
+      ],
+      "practices": [
+        {
+          "question": "「する」の正しい形はどれですか。",
+          "options": [
+            "しざるを得ない",
+            "せざるを得ない",
+            "さざるを得ない"
+          ],
+          "answerIndex": 1,
+          "explanation": "「する」は特別に「せざるを得ない」になります。"
+        },
+        {
+          "question": "避けられないので予定を変える表現はどれですか。",
+          "options": [
+            "予定を変えざるを得ない",
+            "予定を変えるようにする",
+            "予定を変えたばかり"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ざるを得ない」は事情による不可避な行動です。"
+        },
+        {
+          "question": "「ざるを得ない」の意味に近いものはどれですか。",
+          "options": [
+            "したい",
+            "するしかない",
+            "してはいけない"
+          ],
+          "answerIndex": 1,
+          "explanation": "ほかに選択肢がなく、そうするしかないことを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.according-to",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "基準・対応",
+      "title": "「に応じて」で条件に合わせる",
+      "summary": "状況や希望、程度に合わせて対応が変わることを説明します。",
+      "explanation": "「に応じて」は、条件・状況・希望などに合わせて、対応や内容が変わることを表します。「年齢に応じて内容を変える」のように使います。名詞に直接接続し、少し改まった説明でよく使われます。",
+      "points": [
+        "経験に応じて、仕事を任せます。",
+        "希望に応じて、部屋を選べます。",
+        "状況に応じて、予定を変更してください。"
+      ],
+      "examples": [
+        {
+          "phrase": "参加者の年齢に応じて、説明の内容を変えます。",
+          "reading": "さんかしゃのねんれいにおうじて、せつめいのないようをかえます。",
+          "romaji": "sankasha no nenrei ni oujite, setsumei no naiyou o kaemasu.",
+          "usageNote": "年齢という基準に合わせる。"
+        },
+        {
+          "phrase": "お客様の希望に応じて、料理を用意します。",
+          "reading": "おきゃくさまのきぼうにおうじて、りょうりをよういします。",
+          "romaji": "okyakusama no kibou ni oujite, ryouri o youi shimasu.",
+          "usageNote": "希望に合わせた対応。"
+        },
+        {
+          "phrase": "天候に応じて、イベントの場所を変更します。",
+          "reading": "てんこうにおうじて、イベントのばしょをへんこうします。",
+          "romaji": "tenkou ni oujite, ibento no basho o henkou shimasu.",
+          "usageNote": "状況に合わせて変更する。"
+        }
+      ],
+      "mistakes": [
+        "「に応じて」は基準や条件に合わせて変化・対応する意味です。",
+        "単なる同時進行には「につれて」など別の表現が適しています。"
+      ],
+      "practices": [
+        {
+          "question": "希望に合わせて対応する表現はどれですか。",
+          "options": [
+            "希望に応じて",
+            "希望の末に",
+            "希望に違いない"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に応じて」は条件や希望に合わせる意味です。"
+        },
+        {
+          "question": "「年齢に合わせて内容を変える」に合う形はどれですか。",
+          "options": [
+            "年齢に応じて",
+            "年齢を応じて",
+            "年齢の応じて"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞に「に応じて」を直接付けます。"
+        },
+        {
+          "question": "「に応じて」の意味はどれですか。",
+          "options": [
+            "条件に合わせて",
+            "過去に戻って",
+            "理由を否定して"
+          ],
+          "answerIndex": 0,
+          "explanation": "条件・状況・希望などに合わせる表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.regarding",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "話題・範囲",
+      "title": "「に関して」で話題を明確にする",
+      "summary": "あるテーマや対象について、改まった言い方で説明します。",
+      "explanation": "「に関して」は「について」と似ており、話題や関連する対象を示します。書き言葉や仕事上の説明、案内文などでよく使われます。「に関する＋名詞」の形にもできます。",
+      "points": [
+        "新しい制度に関して、質問があります。",
+        "環境問題に関する記事を読みました。",
+        "契約に関して、担当者に確認します。"
+      ],
+      "examples": [
+        {
+          "phrase": "新しいサービスに関して、ご意見をお聞かせください。",
+          "reading": "あたらしいサービスにかんして、ごいけんをおきかせください。",
+          "romaji": "atarashii saabisu ni kanshite, goiken o okikase kudasai.",
+          "usageNote": "サービスを話題として意見を求める。"
+        },
+        {
+          "phrase": "健康に関する情報を集めています。",
+          "reading": "けんこうにかんするじょうほうをあつめています。",
+          "romaji": "kenkou ni kansuru jouhou o atsumete imasu.",
+          "usageNote": "名詞を修飾する形。"
+        },
+        {
+          "phrase": "この問題に関して、もう少し説明してください。",
+          "reading": "このもんだいにかんして、もうすこしせつめいしてください。",
+          "romaji": "kono mondai ni kanshite, mou sukoshi setsumei shite kudasai.",
+          "usageNote": "特定の問題について説明を求める。"
+        }
+      ],
+      "mistakes": [
+        "「に関して」は話題や関連対象を示し、原因を示す「によって」とは異なります。",
+        "名詞を修飾するときは「に関する＋名詞」にします。"
+      ],
+      "practices": [
+        {
+          "question": "「環境問題についての記事」に合う形はどれですか。",
+          "options": [
+            "環境問題に関する記事",
+            "環境問題を関する記事",
+            "環境問題で関する記事"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞を修飾するときは「に関する」を使います。"
+        },
+        {
+          "question": "改まった場面で「契約について」を表すのはどれですか。",
+          "options": [
+            "契約に関して",
+            "契約に応じて",
+            "契約に伴って"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に関して」は話題や対象を示します。"
+        },
+        {
+          "question": "「に関して」の意味に近いものはどれですか。",
+          "options": [
+            "について",
+            "の代わりに",
+            "の結果として"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に関して」は「について」と近い表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.accompanying",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "変化・付随",
+      "title": "「に伴って」で変化に伴う影響を述べる",
+      "summary": "一つの変化や出来事と一緒に起こる別の変化を説明します。",
+      "explanation": "「に伴って」は、ある変化・出来事が起こるのと同時に、別の変化や影響が生じることを表します。「人口の増加に伴って、交通量も増えた」のように使います。「につれて」と似ていますが、「に伴って」は出来事や制度変更に付随する影響を述べる改まった文脈でもよく使われます。",
+      "points": [
+        "人口の増加に伴って、住宅の需要も高まりました。",
+        "制度の変更に伴い、手続きが変わります。",
+        "技術の進歩に伴って、仕事の方法も変化しています。"
+      ],
+      "examples": [
+        {
+          "phrase": "会社の成長に伴って、社員の数も増えました。",
+          "reading": "かいしゃのせいちょうにともなって、しゃいんのかずもふえました。",
+          "romaji": "kaisha no seichou ni tomonatte, shain no kazu mo fuemashita.",
+          "usageNote": "成長に付随する変化。"
+        },
+        {
+          "phrase": "引っ越しに伴い、住所変更の手続きが必要です。",
+          "reading": "ひっこしにともない、じゅうしょへんこうのてつづきがひつようです。",
+          "romaji": "hikkoshi ni tomonai, juusho henkou no tetsuzuki ga hitsuyou desu.",
+          "usageNote": "出来事に伴う必要な手続き。"
+        },
+        {
+          "phrase": "気温の上昇に伴って、電気の使用量が増えています。",
+          "reading": "きおんのじょうしょうにともなって、でんきのしようりょうがふえています。",
+          "romaji": "kion no joushou ni tomonatte, denki no shiyouryou ga fuete imasu.",
+          "usageNote": "変化に伴う影響。"
+        }
+      ],
+      "mistakes": [
+        "「に伴って」は一つの変化や出来事に付随する別の変化・影響を表します。",
+        "「につれて」より改まった説明や制度・社会的変化の文脈でもよく使われます。"
+      ],
+      "practices": [
+        {
+          "question": "制度変更と一緒に手続きも変わることを表すのはどれですか。",
+          "options": [
+            "制度の変更に伴って",
+            "制度の変更を伴って",
+            "制度の変更の末に"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に伴って」は変化に付随する影響を表します。"
+        },
+        {
+          "question": "「引っ越しに伴い」の意味に近いものはどれですか。",
+          "options": [
+            "引っ越しと一緒に起こることとして",
+            "引っ越しを避けて",
+            "引っ越しの代わりに"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に伴い」は出来事に付随することを示します。"
+        },
+        {
+          "question": "「に伴って」がよく使われる話題はどれですか。",
+          "options": [
+            "制度や社会の変化",
+            "過去の経験だけ",
+            "単純な依頼"
+          ],
+          "answerIndex": 0,
+          "explanation": "制度変更や社会的な変化に伴う影響の説明に適しています。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.when-tried",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "結果・発見",
+      "title": "「たところ」で行動の結果を伝える",
+      "summary": "実際に行動してみて分かった結果や発見を説明します。",
+      "explanation": "「たところ」は、ある行動を実際に行った結果、どのようなことが分かったかを述べる表現です。「店に電話したところ、今日は休みだと分かりました」のように使います。単なる時間の順序ではなく、行動の結果として得られた情報や状況を示します。",
+      "points": [
+        "店に電話したところ、今日は休みでした。",
+        "調べたところ、別の方法が見つかりました。",
+        "先生に聞いたところ、来週試験があるそうです。"
+      ],
+      "examples": [
+        {
+          "phrase": "窓口で確認したところ、申請はオンラインでもできるそうです。",
+          "reading": "まどぐちでかくにんしたところ、しんせいはオンラインでもできるそうです。",
+          "romaji": "madoguchi de kakunin shita tokoro, shinsei wa onrain demo dekiru sou desu.",
+          "usageNote": "確認した結果、新しい情報を得た。"
+        },
+        {
+          "phrase": "病院へ行ったところ、すぐに診察してもらえました。",
+          "reading": "びょういんへいったところ、すぐにしんさつしてもらえました。",
+          "romaji": "byouin e itta tokoro, sugu ni shinsatsu shite moraemashita.",
+          "usageNote": "行動した結果の状況。"
+        },
+        {
+          "phrase": "資料を調べたところ、数字に間違いがあることが分かりました。",
+          "reading": "しりょうをしらべたところ、すうじにまちがいがあることがわかりました。",
+          "romaji": "shiryou o shirabeta tokoro, suuji ni machigai ga aru koto ga wakarimashita.",
+          "usageNote": "調査の結果、問題が判明した。"
+        }
+      ],
+      "mistakes": [
+        "「たところ」は行動の結果や発見を示し、単なる「その場所」という意味ではありません。",
+        "前には動詞のた形を使います。"
+      ],
+      "practices": [
+        {
+          "question": "調べた結果、問題が分かったことを表すのはどれですか。",
+          "options": [
+            "調べるところ",
+            "調べたところ",
+            "調べているところ"
+          ],
+          "answerIndex": 1,
+          "explanation": "行動の結果には動詞のた形＋ところを使います。"
+        },
+        {
+          "question": "「電話してみた結果、予約できた」に合うのはどれですか。",
+          "options": [
+            "電話したところ、予約できました",
+            "電話するところ、予約できました",
+            "電話しているところ、予約できました"
+          ],
+          "answerIndex": 0,
+          "explanation": "実際に行動した結果を「たところ」で示します。"
+        },
+        {
+          "question": "「たところ」の働きはどれですか。",
+          "options": [
+            "行動の結果を述べる",
+            "行動を禁止する",
+            "比較する"
+          ],
+          "answerIndex": 0,
+          "explanation": "「たところ」は行動の結果や発見を示します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.risk",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "危険・可能性",
+      "title": "「かねない」で悪い結果の可能性を示す",
+      "summary": "望ましくない結果が起こる可能性を警告します。",
+      "explanation": "「かねない」は、ある行動や状況から望ましくない結果が起こる可能性があることを表します。特に注意や警告をするときに使います。動詞のます形から「ます」を取った形に接続します。「誤解を招きかねない」のように使います。",
+      "points": [
+        "その言い方は誤解を招きかねません。",
+        "無理をすると、体を壊しかねません。",
+        "情報を確認しないと、間違った判断をしかねません。"
+      ],
+      "examples": [
+        {
+          "phrase": "十分に確認しないと、大きなミスにつながりかねません。",
+          "reading": "じゅうぶんにかくにんしないと、おおきなミスにつながりかねません。",
+          "romaji": "juubun ni kakunin shinai to, ookina misu ni tsunagari kanemasen.",
+          "usageNote": "確認不足による悪い結果を警告する。"
+        },
+        {
+          "phrase": "この表現は相手を傷つけかねないので、注意してください。",
+          "reading": "このひょうげんはあいてをきずつけかねないので、ちゅういしてください。",
+          "romaji": "kono hyougen wa aite o kizutsuke kanenai node, chuui shite kudasai.",
+          "usageNote": "言葉が与える悪影響の可能性。"
+        },
+        {
+          "phrase": "古い情報を使うと、判断を誤りかねません。",
+          "reading": "ふるいじょうほうをつかうと、はんだんをあやまりかねません。",
+          "romaji": "furui jouhou o tsukau to, handan o ayamari kanemasen.",
+          "usageNote": "誤った判断の可能性を示す。"
+        }
+      ],
+      "mistakes": [
+        "「かねない」は主に望ましくない結果の可能性に使います。",
+        "前には動詞のます形の語幹を置きます。"
+      ],
+      "practices": [
+        {
+          "question": "悪い結果が起こる可能性を警告する表現はどれですか。",
+          "options": [
+            "かねない",
+            "かねる",
+            "かねている"
+          ],
+          "answerIndex": 0,
+          "explanation": "「かねない」は望ましくない結果の可能性を示します。"
+        },
+        {
+          "question": "「誤解を招く」の「かねない」の形はどれですか。",
+          "options": [
+            "誤解を招きかねない",
+            "誤解を招くかねない",
+            "誤解を招いてかねない"
+          ],
+          "answerIndex": 0,
+          "explanation": "「招きます」から「ます」を取って「招きかねない」にします。"
+        },
+        {
+          "question": "「かねない」が通常表すのはどれですか。",
+          "options": [
+            "良い結果の保証",
+            "悪い結果の可能性",
+            "過去の完了"
+          ],
+          "answerIndex": 1,
+          "explanation": "警告や注意を表す文脈で使われます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.after-long-effort",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "経過・結末",
+      "title": "「末に」で長い過程の結論を述べる",
+      "summary": "時間や努力を重ねた後に出た結果を説明します。",
+      "explanation": "「末に」は、長い時間や努力、話し合いなどの過程を経て、最終的にある結果になったことを表します。良い結果にも悪い結果にも使えます。「何度も相談した末に、計画を変更しました」のように使います。名詞には「の末に」を付けます。",
+      "points": [
+        "長い話し合いの末に、結論が出ました。",
+        "努力した末に、目標を達成しました。",
+        "検討を重ねた末、計画を中止しました。"
+      ],
+      "examples": [
+        {
+          "phrase": "何度も話し合った末に、新しいルールを決めました。",
+          "reading": "なんどもはなしあったすえに、あたらしいルールをきめました。",
+          "romaji": "nando mo hanashiatta sue ni, atarashii ruuru o kimemashita.",
+          "usageNote": "話し合いを重ねた結果。"
+        },
+        {
+          "phrase": "長い研究の末に、新しい薬が開発されました。",
+          "reading": "ながいけんきゅうのすえに、あたらしいくすりがかいはつされました。",
+          "romaji": "nagai kenkyuu no sue ni, atarashii kusuri ga kaihatsu saremashita.",
+          "usageNote": "研究を続けた後の成果。"
+        },
+        {
+          "phrase": "十分に検討した末、今回は参加しないことにしました。",
+          "reading": "じゅうぶんにけんとうしたすえ、こんかいはさんかしないことにしました。",
+          "romaji": "juubun ni kentou shita sue, konkai wa sanka shinai koto ni shimashita.",
+          "usageNote": "検討の過程を経た最終判断。"
+        }
+      ],
+      "mistakes": [
+        "「末に」は長い過程の後の結論を表し、単なる直後の出来事には使いません。",
+        "名詞には「の末に」、動詞にはた形＋「末に」を使います。"
+      ],
+      "practices": [
+        {
+          "question": "長い努力の後に成功したことを表すのはどれですか。",
+          "options": [
+            "努力した末に成功しました",
+            "努力する末に成功しました",
+            "努力している末に成功しました"
+          ],
+          "answerIndex": 0,
+          "explanation": "動詞のた形＋末にで、過程を経た結果を表します。"
+        },
+        {
+          "question": "名詞「話し合い」と自然につながる形はどれですか。",
+          "options": [
+            "話し合い末に",
+            "話し合いの末に",
+            "話し合いで末に"
+          ],
+          "answerIndex": 1,
+          "explanation": "名詞には「の末に」を付けます。"
+        },
+        {
+          "question": "「末に」の意味に近いものはどれですか。",
+          "options": [
+            "長い過程を経た後で",
+            "始める前に",
+            "同時に"
+          ],
+          "answerIndex": 0,
+          "explanation": "時間や努力を重ねた後の結論を表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n2.based-on",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "仕事・社会・説明文で使われる中上級の文型として配置し、実用的な場面例で導入。",
+        "level": "N2"
+      },
+      "topic": "根拠・資料",
+      "title": "「に基づいて」で根拠を示す",
+      "summary": "判断や行動がどの資料・事実を根拠にしているか説明します。",
+      "explanation": "「に基づいて」は、ある資料・事実・規則・経験などを根拠として、判断や行動を行うことを表します。「調査結果に基づいて計画を作る」のように使います。名詞に接続し、「に基づく＋名詞」の形にもできます。",
+      "points": [
+        "調査結果に基づいて、計画を立てます。",
+        "法律に基づく手続きが必要です。",
+        "事実に基づいて判断してください。"
+      ],
+      "examples": [
+        {
+          "phrase": "集めたデータに基づいて、報告書を作成しました。",
+          "reading": "あつめたデータにもとづいて、ほうこくしょをさくせいしました。",
+          "romaji": "atsumeta deeta ni motozuite, houkokusho o sakusei shimashita.",
+          "usageNote": "データを根拠に報告書を作る。"
+        },
+        {
+          "phrase": "この判断は、十分な証拠に基づいています。",
+          "reading": "このはんだんは、じゅうぶんなしょうこにもとづいています。",
+          "romaji": "kono handan wa, juubun na shouko ni motozuite imasu.",
+          "usageNote": "判断の根拠を説明する。"
+        },
+        {
+          "phrase": "規則に基づく対応をお願いします。",
+          "reading": "きそくにもとづくたいおうをおねがいします。",
+          "romaji": "kisoku ni motozuku taiou o onegai shimasu.",
+          "usageNote": "規則を根拠とする対応。"
+        }
+      ],
+      "mistakes": [
+        "「に基づいて」は根拠を示し、単に話題を示す「に関して」とは異なります。",
+        "名詞を修飾するときは「に基づく＋名詞」にします。"
+      ],
+      "practices": [
+        {
+          "question": "資料を根拠に計画を作る表現はどれですか。",
+          "options": [
+            "資料に基づいて",
+            "資料に関して",
+            "資料に応じて"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に基づいて」は根拠・基盤を示します。"
+        },
+        {
+          "question": "「法律を根拠とする手続き」の形はどれですか。",
+          "options": [
+            "法律に基づく手続き",
+            "法律を基づく手続き",
+            "法律で基づく手続き"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞を修飾するときは「に基づく」を使います。"
+        },
+        {
+          "question": "「に基づいて」の意味はどれですか。",
+          "options": [
+            "根拠として",
+            "反対して",
+            "同時に"
+          ],
+          "answerIndex": 0,
+          "explanation": "判断や行動の根拠を示す表現です。"
         }
       ],
       "revision": 1,
