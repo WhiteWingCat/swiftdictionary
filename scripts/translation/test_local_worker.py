@@ -47,7 +47,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-32-shared-han-headword"))
+        self.assertTrue(worker.QA_VERSION.endswith("-33-japanese-kanji-preservation"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -484,6 +484,44 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(translated["headword"],"旅行")
         self.assertEqual(translator.context,("travel","noun",source["definition"],"en","ja"))
         self.assertEqual(worker.structural_errors(source,translated,"en","ja","dictionary_entry"),[])
+
+    def test_structural_qa_allows_referenced_kanji_in_japanese_word_family_translation(self):
+        source={
+            "headword":"学ぶ",
+            "word_families":[{
+                "label":"「学」を使う学習関連語",
+                "note":"「学」は学習に関係する語です。",
+                "relationships":[{"note":"「学」は学習に関係する語です。"}]
+            }]
+        }
+        translated={
+            "headword":"study",
+            "word_families":[{
+                "label":"Words using 学",
+                "note":"The character 学 appears in words related to study.",
+                "relationships":[{"note":"The character 学 appears in words related to study."}]
+            }]
+        }
+        self.assertEqual(worker.structural_errors(source,translated,"ja","en","dictionary_entry"),[])
+        self.assertEqual(worker.structural_errors(source,translated,"ja","ms","dictionary_entry"),[])
+
+    def test_structural_qa_still_rejects_untranslated_japanese_around_preserved_kanji(self):
+        source={
+            "headword":"学ぶ",
+            "word_families":[{
+                "label":"「学」を使う学習関連語",
+                "note":"「学」は学習に関係する語です。"
+            }]
+        }
+        translated={
+            "headword":"study",
+            "word_families":[{
+                "label":"Words using 学",
+                "note":"The character 学 appears in words related to study 学習"
+            }]
+        }
+        errors=worker.structural_errors(source,translated,"ja","en","dictionary_entry")
+        self.assertTrue(any("word_families.0.note does not use the expected Latin-script target" in error for error in errors))
 
     def test_structural_qa_rejects_untranslated_cjk_headword(self):
         source={"headword":"travel","part_of_speech":"noun","definition":"The activity of going from one place to another."}
