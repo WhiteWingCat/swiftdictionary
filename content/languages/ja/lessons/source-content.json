@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-batch-02",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-batch-03",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -1561,6 +1561,698 @@
           ],
           "answerIndex": 1,
           "explanation": "「てはいけません」は禁止を表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.conditionals",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "条件表現",
+      "title": "条件を使って話す",
+      "summary": "「と」「ば」「たら」「なら」の基本的な使い分けを学びます。",
+      "explanation": "日本語には複数の条件表現があります。「と」は自然に起こる結果や決まった関係に使われます。「ば」は条件と結果の関係を一般的に述べるときに使えます。「たら」は特定の状況や時間の前後関係にも使えます。「なら」は相手が示した話題や前提を受けて提案するときによく使います。",
+      "points": [
+        "春になると、花が咲きます。",
+        "時間があれば、手伝います。",
+        "駅に着いたら、電話してください。",
+        "京都へ行くなら、秋がおすすめです。"
+      ],
+      "examples": [
+        {
+          "phrase": "春になると、花が咲きます。",
+          "reading": "はるになると、はながさきます。",
+          "romaji": "haru ni naru to, hana ga sakimasu.",
+          "usageNote": "自然に繰り返される結果。"
+        },
+        {
+          "phrase": "時間があれば、手伝います。",
+          "reading": "じかんがあれば、てつだいます。",
+          "romaji": "jikan ga areba, tetsudaimasu.",
+          "usageNote": "条件が満たされた場合。"
+        },
+        {
+          "phrase": "駅に着いたら、電話してください。",
+          "reading": "えきについたら、でんわしてください。",
+          "romaji": "eki ni tsuitara, denwa shite kudasai.",
+          "usageNote": "特定の行動の後にする依頼。"
+        }
+      ],
+      "mistakes": [
+        "「と」は話し手の意志や依頼を表す後件には通常使いません。",
+        "「なら」は相手の話題や前提を受ける用法が多く、単純な時間順序とは異なります。"
+      ],
+      "practices": [
+        {
+          "question": "自然な結果を表す文はどれですか。",
+          "options": [
+            "冬になると、雪が降ります。",
+            "冬になると、窓を開けてください。",
+            "冬になると、旅行しましょう。"
+          ],
+          "answerIndex": 0,
+          "explanation": "「と」は自然な結果や決まった関係によく使います。"
+        },
+        {
+          "question": "「駅に着いた後で電話してください」に合う形はどれですか。",
+          "options": [
+            "着くと",
+            "着けば",
+            "着いたら"
+          ],
+          "answerIndex": 2,
+          "explanation": "「たら」は特定の行動の後の依頼に使えます。"
+        },
+        {
+          "question": "相手が北海道へ行くと言ったときの提案に自然なのはどれですか。",
+          "options": [
+            "北海道へ行くなら、冬もいいですよ。",
+            "北海道へ行くと、冬もいいですよ。",
+            "北海道へ行けば、冬もいいですよ。"
+          ],
+          "answerIndex": 0,
+          "explanation": "「なら」は相手の話題を受けた提案に適しています。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.causative",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "使役",
+      "title": "人に何かをしてもらう・させる",
+      "summary": "使役形で、誰かに行動をさせる状況を説明します。",
+      "explanation": "使役形は、ある人が別の人に行動をさせることを表します。五段動詞は語尾をあ段に変えて「せる」、一段動詞は「させる」を付けます。「子どもに野菜を食べさせます」のように、行動する人に「に」を使うことがあります。文脈によって、許可・指示・強制の意味合いが変わります。",
+      "points": [
+        "読む → 読ませる。",
+        "食べる → 食べさせる。",
+        "する → させる。",
+        "来る → 来させる。"
+      ],
+      "examples": [
+        {
+          "phrase": "先生は学生に作文を書かせました。",
+          "reading": "せんせいはがくせいにさくぶんをかかせました。",
+          "romaji": "sensei wa gakusei ni sakubun o kakasemashita.",
+          "usageNote": "学生に書く行動をさせた。"
+        },
+        {
+          "phrase": "母は子どもに野菜を食べさせます。",
+          "reading": "はははこどもにやさいをたべさせます。",
+          "romaji": "haha wa kodomo ni yasai o tabesasemasu.",
+          "usageNote": "食べるようにさせる。"
+        },
+        {
+          "phrase": "部長は私を会議に出席させました。",
+          "reading": "ぶちょうはわたしをかいぎにしゅっせきさせました。",
+          "romaji": "buchou wa watashi o kaigi ni shusseki sasemashita.",
+          "usageNote": "人を目的の場所・活動に参加させる。"
+        }
+      ],
+      "mistakes": [
+        "使役形と受け身形を混同しないようにします。",
+        "使役文の助詞は動詞の種類や文型によって「に」「を」などが変わります。"
+      ],
+      "practices": [
+        {
+          "question": "「読む」の使役形はどれですか。",
+          "options": [
+            "読ませる",
+            "読まれる",
+            "読める"
+          ],
+          "answerIndex": 0,
+          "explanation": "五段動詞「読む」は「読ませる」になります。"
+        },
+        {
+          "question": "「食べる」の使役形はどれですか。",
+          "options": [
+            "食べれる",
+            "食べさせる",
+            "食べられる"
+          ],
+          "answerIndex": 1,
+          "explanation": "一段動詞は「させる」を付けます。"
+        },
+        {
+          "question": "「する」の使役形はどれですか。",
+          "options": [
+            "しさせる",
+            "される",
+            "させる"
+          ],
+          "answerIndex": 2,
+          "explanation": "不規則動詞「する」の使役形は「させる」です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.causative-passive",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "使役受け身",
+      "title": "したくない行動をさせられたと話す",
+      "summary": "使役受け身で、望まない行動を強いられた経験を表します。",
+      "explanation": "使役受け身は、他の人から何かをするように言われ、自分がその行動をする立場になったことを表します。「長い時間待たされました」のように、迷惑や負担を感じた経験を述べることが多い表現です。五段動詞には短い形「書かされる」などもありますが、まず標準的な形を覚えましょう。",
+      "points": [
+        "書く → 書かせられる。",
+        "食べる → 食べさせられる。",
+        "する → させられる。",
+        "来る → 来させられる。"
+      ],
+      "examples": [
+        {
+          "phrase": "子どものころ、毎日野菜を食べさせられました。",
+          "reading": "こどものころ、まいにちやさいをたべさせられました。",
+          "romaji": "kodomo no koro, mainichi yasai o tabesaseraremashita.",
+          "usageNote": "望まない食事をするよう求められた経験。"
+        },
+        {
+          "phrase": "会議で長い報告書を書かせられました。",
+          "reading": "かいぎでながいほうこくしょをかかせられました。",
+          "romaji": "kaigi de nagai houkokusho o kakaseraremashita.",
+          "usageNote": "書くことを強いられた経験。"
+        },
+        {
+          "phrase": "休日なのに会社へ来させられました。",
+          "reading": "きゅうじつなのにかいしゃへこさせられました。",
+          "romaji": "kyuujitsu na noni kaisha e kosaseraremashita.",
+          "usageNote": "来ることを求められた負担。"
+        }
+      ],
+      "mistakes": [
+        "使役受け身は「させる」と「られる」の組み合わせで、単なる受け身とは意味が異なります。",
+        "「来る」の使役受け身は「来させられる」と読みます。"
+      ],
+      "practices": [
+        {
+          "question": "「食べる」の使役受け身はどれですか。",
+          "options": [
+            "食べられる",
+            "食べさせられる",
+            "食べさせる"
+          ],
+          "answerIndex": 1,
+          "explanation": "「食べさせる」に受け身の形を加えます。"
+        },
+        {
+          "question": "「する」の使役受け身はどれですか。",
+          "options": [
+            "させられる",
+            "される",
+            "しられる"
+          ],
+          "answerIndex": 0,
+          "explanation": "「する」の使役受け身は「させられる」です。"
+        },
+        {
+          "question": "望まない仕事を強いられたことを表すのはどれですか。",
+          "options": [
+            "仕事をさせました",
+            "仕事をさせられました",
+            "仕事をしました"
+          ],
+          "answerIndex": 1,
+          "explanation": "「させられました」は他者から行動を求められた意味になります。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.honorifics",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "尊敬語・謙譲語",
+      "title": "相手を立てて丁寧に話す",
+      "summary": "尊敬語と謙譲語の基本的な役割と形を学びます。",
+      "explanation": "敬語は相手や話題の人物との関係に合わせて使います。尊敬語は相手や話題の人物の行動を高めて表します。謙譲語は自分や自分側の行動を低く表し、相手への敬意を示します。「いらっしゃる」は尊敬語、「伺う」は謙譲語です。丁寧語の「です・ます」と役割を区別しましょう。",
+      "points": [
+        "尊敬語：相手の行動を高める。",
+        "謙譲語：自分側の行動を低く表す。",
+        "行く・来る・いる → いらっしゃる（尊敬語）。",
+        "行く・聞く → 伺う（謙譲語）。"
+      ],
+      "examples": [
+        {
+          "phrase": "先生はもうお帰りになりました。",
+          "reading": "せんせいはもうおかえりになりました。",
+          "romaji": "sensei wa mou okaeri ni narimashita.",
+          "usageNote": "先生の行動を尊敬語で表す。"
+        },
+        {
+          "phrase": "明日、こちらから伺います。",
+          "reading": "あした、こちらからうかがいます。",
+          "romaji": "ashita, kochira kara ukagaimasu.",
+          "usageNote": "自分が訪問することを謙譲語で表す。"
+        },
+        {
+          "phrase": "社長はいらっしゃいますか。",
+          "reading": "しゃちょうはいらっしゃいますか。",
+          "romaji": "shachou wa irasshaimasu ka.",
+          "usageNote": "相手側の人の所在を尊敬語で尋ねる。"
+        }
+      ],
+      "mistakes": [
+        "尊敬語と謙譲語は、誰の行動を表すかによって選びます。",
+        "自分の行動に尊敬語を使ったり、相手の行動に謙譲語を使ったりしないようにします。"
+      ],
+      "practices": [
+        {
+          "question": "自分が先生の研究室を訪ねるときの表現はどれですか。",
+          "options": [
+            "伺います",
+            "いらっしゃいます",
+            "お帰りになります"
+          ],
+          "answerIndex": 0,
+          "explanation": "自分の訪問には謙譲語「伺います」を使います。"
+        },
+        {
+          "question": "先生が来ることを尊敬語で表すのはどれですか。",
+          "options": [
+            "先生が参ります",
+            "先生がいらっしゃいます",
+            "先生が伺います"
+          ],
+          "answerIndex": 1,
+          "explanation": "相手側の行動には尊敬語を使います。"
+        },
+        {
+          "question": "相手の行動を高める敬語はどれですか。",
+          "options": [
+            "謙譲語",
+            "尊敬語",
+            "丁寧語だけ"
+          ],
+          "answerIndex": 1,
+          "explanation": "尊敬語は相手や話題の人物の行動を高めます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.indirect-quotation",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "間接引用",
+      "title": "人の発言や考えを伝える",
+      "summary": "「と言っていました」「かどうか」で発言や疑問を伝えます。",
+      "explanation": "誰かの発言を伝えるときは、引用する内容に普通形を使い「と言っていました」を付けます。質問の内容を文に入れるときは「かどうか」や疑問詞＋かを使います。「来るかどうか分かりません」は、来るか来ないかが分からないという意味です。",
+      "points": [
+        "普通形＋と言っていました。",
+        "はい・いいえで答える疑問は「かどうか」。",
+        "疑問詞を含む疑問は「何時に来るか」のようにする。",
+        "引用部分は文の中で普通形になる。"
+      ],
+      "examples": [
+        {
+          "phrase": "田中さんは明日休むと言っていました。",
+          "reading": "たなかさんはあしたやすむといっていました。",
+          "romaji": "Tanaka-san wa ashita yasumu to itte imashita.",
+          "usageNote": "他の人の発言を伝える。"
+        },
+        {
+          "phrase": "会議が何時に始まるか知っていますか。",
+          "reading": "かいぎがなんじにはじまるかしっていますか。",
+          "romaji": "kaigi ga nanji ni hajimaru ka shitte imasu ka.",
+          "usageNote": "疑問詞を含む内容を文に入れる。"
+        },
+        {
+          "phrase": "彼が来るかどうか、まだ分かりません。",
+          "reading": "かれがくるかどうか、まだわかりません。",
+          "romaji": "kare ga kuru ka dou ka, mada wakarimasen.",
+          "usageNote": "来るか来ないかが不明であることを表す。"
+        }
+      ],
+      "mistakes": [
+        "引用する内容は、丁寧形ではなく普通形にするのが基本です。",
+        "疑問詞がある場合は「かどうか」ではなく、疑問詞＋かを使います。"
+      ],
+      "practices": [
+        {
+          "question": "「明日行きます」と言ったことを伝える形はどれですか。",
+          "options": [
+            "明日行くと言っていました",
+            "明日行きますと言いましたでした",
+            "明日行ったと言っていました"
+          ],
+          "answerIndex": 0,
+          "explanation": "引用部分を普通形「行く」にします。"
+        },
+        {
+          "question": "来るか来ないか不明なときの表現はどれですか。",
+          "options": [
+            "来るかどうか分かりません",
+            "来る何時か分かりません",
+            "来るので分かりません"
+          ],
+          "answerIndex": 0,
+          "explanation": "はい・いいえの疑問は「かどうか」で表せます。"
+        },
+        {
+          "question": "開始時刻を尋ねた内容を文に入れる形はどれですか。",
+          "options": [
+            "何時に始まるか",
+            "何時に始まるかどうか",
+            "何時に始まりますですか"
+          ],
+          "answerIndex": 0,
+          "explanation": "疑問詞を含む内容は「疑問詞＋か」にします。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.purpose-result",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "結果・目的",
+      "title": "「おかげで」「せいで」で原因と結果を表す",
+      "summary": "良い結果と悪い結果の原因を評価とともに説明します。",
+      "explanation": "「おかげで」は人や物事の助けによって良い結果になったことを表します。「せいで」は原因のために望ましくない結果になったという評価を含みます。どちらも名詞や普通形に接続します。原因そのものだけでなく、話し手が結果をどう評価しているかを伝える表現です。",
+      "points": [
+        "先生のおかげで、合格できました。",
+        "雨のせいで、試合が中止になりました。",
+        "良い結果には「おかげで」を使う。",
+        "悪い結果には「せいで」を使うことが多い。"
+      ],
+      "examples": [
+        {
+          "phrase": "友達のおかげで、新しい仕事が見つかりました。",
+          "reading": "ともだちのおかげで、あたらしいしごとがみつかりました。",
+          "romaji": "tomodachi no okage de, atarashii shigoto ga mitsukarimashita.",
+          "usageNote": "助けによる良い結果。"
+        },
+        {
+          "phrase": "渋滞のせいで、会議に遅れました。",
+          "reading": "じゅうたいのせいで、かいぎにおくれました。",
+          "romaji": "juutai no sei de, kaigi ni okuremashita.",
+          "usageNote": "望ましくない原因と結果。"
+        },
+        {
+          "phrase": "毎日練習したおかげで、上手になりました。",
+          "reading": "まいにちれんしゅうしたおかげで、じょうずになりました。",
+          "romaji": "mainichi renshuu shita okage de, jouzu ni narimashita.",
+          "usageNote": "努力による良い結果。"
+        }
+      ],
+      "mistakes": [
+        "「おかげで」は皮肉として使われる場合もありますが、基本は良い結果への感謝です。",
+        "「せいで」は原因への否定的な評価を含みます。"
+      ],
+      "practices": [
+        {
+          "question": "助けへの感謝を表す表現はどれですか。",
+          "options": [
+            "おかげで",
+            "せいで",
+            "ところで"
+          ],
+          "answerIndex": 0,
+          "explanation": "「おかげで」は良い結果への感謝を表します。"
+        },
+        {
+          "question": "雨が原因で試合が中止になったことを表すのはどれですか。",
+          "options": [
+            "雨のおかげで",
+            "雨のせいで",
+            "雨のために良かった"
+          ],
+          "answerIndex": 1,
+          "explanation": "望ましくない結果の原因には「せいで」を使えます。"
+        },
+        {
+          "question": "「先生の助けで合格した」に自然なのはどれですか。",
+          "options": [
+            "先生のせいで合格しました",
+            "先生のおかげで合格しました",
+            "先生のところで合格しました"
+          ],
+          "answerIndex": 1,
+          "explanation": "助けによる良い結果なので「おかげで」です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.contrast",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "逆接・対比",
+      "title": "予想と違う結果を伝える",
+      "summary": "「のに」「くせに」「一方で」で対比や意外な結果を表します。",
+      "explanation": "「のに」は予想や期待に反する結果を表します。「くせに」は相手への非難や不満を含みやすい表現なので、使う相手に注意が必要です。「一方で」は二つの側面や対照的な事実を並べます。似た意味でも、感情や場面の強さが異なります。",
+      "points": [
+        "勉強したのに、試験に落ちました。",
+        "知っているくせに、教えてくれません。",
+        "この町は便利な一方で、家賃が高いです。"
+      ],
+      "examples": [
+        {
+          "phrase": "早く寝たのに、朝起きられませんでした。",
+          "reading": "はやくねたのに、あさおきられませんでした。",
+          "romaji": "hayaku neta noni, asa okiraremasen deshita.",
+          "usageNote": "期待と違う結果。"
+        },
+        {
+          "phrase": "彼は約束したくせに、来ませんでした。",
+          "reading": "かれはやくそくしたくせに、きませんでした。",
+          "romaji": "kare wa yakusoku shita kuse ni, kimasen deshita.",
+          "usageNote": "非難を含む言い方。"
+        },
+        {
+          "phrase": "この仕事は大変な一方で、やりがいがあります。",
+          "reading": "このしごとはたいへんないっぽうで、やりがいがあります。",
+          "romaji": "kono shigoto wa taihen na ippou de, yarigai ga arimasu.",
+          "usageNote": "二つの側面を対比する。"
+        }
+      ],
+      "mistakes": [
+        "「くせに」は非難の響きが強いため、丁寧な場面では避ける方が安全です。",
+        "「一方で」は単なる逆接だけでなく、異なる側面を並べることもできます。"
+      ],
+      "practices": [
+        {
+          "question": "予想と違う結果を表すのはどれですか。",
+          "options": [
+            "のに",
+            "ので",
+            "ために"
+          ],
+          "answerIndex": 0,
+          "explanation": "「のに」は期待に反する結果を表します。"
+        },
+        {
+          "question": "非難の気持ちを含みやすい表現はどれですか。",
+          "options": [
+            "一方で",
+            "くせに",
+            "おかげで"
+          ],
+          "answerIndex": 1,
+          "explanation": "「くせに」は相手への不満や非難を含むことがあります。"
+        },
+        {
+          "question": "良い面と悪い面を並べるのに適した表現はどれですか。",
+          "options": [
+            "一方で",
+            "たばかり",
+            "ことにする"
+          ],
+          "answerIndex": 0,
+          "explanation": "「一方で」は異なる側面を対比できます。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.tendency",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "傾向・変化",
+      "title": "「ようになる」「ようにする」を使い分ける",
+      "summary": "能力や習慣の変化と、意識的な努力を区別します。",
+      "explanation": "「ようになる」は能力や状況が変化して、ある行動ができる・起こる状態になったことを表します。「ようにする」は話し手が意識して行動を続けたり、避けたりする努力を表します。「漢字が読めるようになりました」は能力の変化、「毎日読むようにしています」は習慣への努力です。",
+      "points": [
+        "日本語の新聞が読めるようになりました。",
+        "毎日少しずつ復習するようにしています。",
+        "夜遅くコーヒーを飲まないようにしています。",
+        "変化は「ようになる」、意識的な努力は「ようにする」。"
+      ],
+      "examples": [
+        {
+          "phrase": "一人で電車に乗れるようになりました。",
+          "reading": "ひとりででんしゃにのれるようになりました。",
+          "romaji": "hitori de densha ni noreru you ni narimashita.",
+          "usageNote": "能力が変化したことを表す。"
+        },
+        {
+          "phrase": "毎朝、ニュースを聞くようにしています。",
+          "reading": "まいあさ、ニュースをきくようにしています。",
+          "romaji": "maiasa, nyuusu o kiku you ni shite imasu.",
+          "usageNote": "意識して続ける習慣。"
+        },
+        {
+          "phrase": "健康のため、甘い飲み物を飲まないようにしています。",
+          "reading": "けんこうのため、あまいのみものをのまないようにしています。",
+          "romaji": "kenkou no tame, amai nomimono o nomanai you ni shite imasu.",
+          "usageNote": "避ける努力を続ける。"
+        }
+      ],
+      "mistakes": [
+        "「ようになる」は変化、「ようにする」は意識的な努力を中心に表します。",
+        "「ようにする」の前は辞書形やない形などを使います。"
+      ],
+      "practices": [
+        {
+          "question": "以前はできなかったが、今は泳げるという変化に合うのはどれですか。",
+          "options": [
+            "泳ぐようにしました",
+            "泳げるようになりました",
+            "泳がないようになりました"
+          ],
+          "answerIndex": 1,
+          "explanation": "能力の変化は可能形＋ようになるで表せます。"
+        },
+        {
+          "question": "毎日運動する努力を表すのはどれですか。",
+          "options": [
+            "運動するようにしています",
+            "運動するようになりました",
+            "運動したばかりです"
+          ],
+          "answerIndex": 0,
+          "explanation": "意識的な習慣には「ようにしています」を使います。"
+        },
+        {
+          "question": "甘い物を控える努力を表す形はどれですか。",
+          "options": [
+            "食べるようにしています",
+            "食べないようにしています",
+            "食べたようになっています"
+          ],
+          "answerIndex": 1,
+          "explanation": "避ける習慣はない形＋ようにするです。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n3.regret",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "日常の出来事・意見・社会的なやり取りを説明する中級前半の文法項目として配置。",
+        "level": "N3"
+      },
+      "topic": "後悔・反省",
+      "title": "「ばよかった」で後悔を表す",
+      "summary": "過去にしなかったことや、別の選択をすればよかった気持ちを表します。",
+      "explanation": "「ばよかった」は、過去を振り返って別の行動をすればよかったと後悔する表現です。否定形の「なければよかった」は、してしまった行動をしなければよかったという意味になります。自分の経験や判断を振り返るときによく使います。",
+      "points": [
+        "もっと早く出発すればよかったです。",
+        "あんなことを言わなければよかった。",
+        "肯定の後悔：ばよかった。",
+        "否定の後悔：なければよかった。"
+      ],
+      "examples": [
+        {
+          "phrase": "傘を持ってくればよかったです。",
+          "reading": "かさをもってくればよかったです。",
+          "romaji": "kasa o motte kureba yokatta desu.",
+          "usageNote": "持ってこなかったことへの後悔。"
+        },
+        {
+          "phrase": "昨日、もっと勉強すればよかった。",
+          "reading": "きのう、もっとべんきょうすればよかった。",
+          "romaji": "kinou, motto benkyou sureba yokatta.",
+          "usageNote": "勉強が足りなかったという後悔。"
+        },
+        {
+          "phrase": "あんなに急いで買わなければよかった。",
+          "reading": "あんなにいそいでかわなければよかった。",
+          "romaji": "anna ni isoide kawanakereba yokatta.",
+          "usageNote": "買ったことへの後悔。"
+        }
+      ],
+      "mistakes": [
+        "「ばよかった」は過去の行動を変えられるという意味ではなく、後悔を表します。",
+        "「なければよかった」は行動しなければよかったという反対の後悔です。"
+      ],
+      "practices": [
+        {
+          "question": "もっと寝るべきだったという後悔に合うのはどれですか。",
+          "options": [
+            "もっと寝ればよかった",
+            "もっと寝ないでよかった",
+            "もっと寝るようです"
+          ],
+          "answerIndex": 0,
+          "explanation": "「ばよかった」はしなかった行動への後悔です。"
+        },
+        {
+          "question": "買ってしまったことを後悔し、買わなければよかったと言う形はどれですか。",
+          "options": [
+            "買えばよかった",
+            "買わなければよかった",
+            "買うようになった"
+          ],
+          "answerIndex": 1,
+          "explanation": "否定形＋ばよかったで、しなければよかったという後悔です。"
+        },
+        {
+          "question": "「ばよかった」が表すものはどれですか。",
+          "options": [
+            "未来の予定",
+            "過去への後悔",
+            "許可"
+          ],
+          "answerIndex": 1,
+          "explanation": "過去に別の行動を選べばよかったという気持ちを表します。"
         }
       ],
       "revision": 1,
