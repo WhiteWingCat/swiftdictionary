@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {validateJapaneseLessons} from "../scripts/japanese/validate-japanese-lessons.mjs";
+
+const pkg=JSON.parse(fs.readFileSync("content/languages/ja/lessons/source-content.json","utf8"));
+test("Japanese lesson package has valid source-only records",()=>{
+ const result=validateJapaneseLessons(pkg,{minLessons:10});
+ assert.equal(result.valid,true,JSON.stringify(result.errors,null,2));
+ assert.equal(result.lessonsChecked,10);
+ assert.equal(result.bandCounts.N5,10);
+});
+test("validator rejects an invalid practice answer index",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].practices[0].answerIndex=99;
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("answerIndex")));
+});
+test("validator rejects embedded reviewer translations",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].translation={en:"translation"};
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("must remain outside")));
+});
+test("validator rejects a non-kana reading",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].examples[0].reading="ohayou";
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("must be kana")));
+});
