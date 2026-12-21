@@ -8,6 +8,7 @@ const sourceWithdrawals = fs.readFileSync("supabase/migrations/20261218150000_u3
 const workerSettingsMigration = fs.readFileSync("supabase/migrations/20261218160000_u311_translation_worker_settings.sql","utf8");
 const workerCapacityMigration = fs.readFileSync("supabase/migrations/20261219060000_u311_translation_worker_budget_capacity.sql","utf8");
 const workerDailyBudgetMigration = fs.readFileSync("supabase/migrations/20261221120000_u311_translation_daily_budget_scale.sql","utf8");
+const workerLeaseMigration = fs.readFileSync("supabase/migrations/20261221170000_u311_translation_worker_lease_window.sql","utf8");
 const batchEnqueueMigration = fs.readFileSync("supabase/migrations/20261221100000_u311_translation_batch_enqueue.sql","utf8");
 const workerSettingsTest = fs.readFileSync("supabase/tests/u311_translation_worker_settings.sql","utf8");
 const diffUtils = fs.readFileSync("scripts/translation/source-diff-utils.mjs","utf8");
@@ -48,6 +49,7 @@ const settingsClient = fs.readFileSync("scripts/translation/get-worker-settings-
 const runnerBridgeTest = fs.readFileSync("supabase/functions/translation-runner-bridge/index_test.ts","utf8");
 assert.ok(settingsClient.includes("ACTIONS_ID_TOKEN_REQUEST_URL") && settingsClient.includes('action: "status"') && settingsClient.includes("GITHUB_OUTPUT"), "Worker controls must be read using short-lived GitHub OIDC without static Supabase credentials");
 assert.ok(settingsClient.includes("expectedQaVersion") && settingsClient.includes("QA profile mismatch") && settingsClient.includes("data.daily_budget > 9000") && runnerBridge.includes("qa_version: QA_VERSION"), "Worker must refuse to process queue jobs when the deployed bridge QA profile is stale or mismatched");
+assert.ok(workerLeaseMigration.includes("create or replace function private.claim_translation_jobs") && workerLeaseMigration.includes("interval '60 minutes'") && workerLeaseMigration.includes("for update of j skip locked"), "Translation job leases must outlast long CPU reviewer batches while retaining safe row-lock claiming");
 const diffDetector = fs.readFileSync("scripts/translation/detect-changed-dictionary-sources.mjs","utf8");
 const client = fs.readFileSync("js/core/translation-catalogue-client.js","utf8");
 const clientTest = fs.readFileSync("scripts/translation/test-catalogue-client.mjs","utf8");
