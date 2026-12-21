@@ -111,6 +111,8 @@ jobs:
       - run: test ! -s /tmp/u311-zh-lessons-changed.jsonl
       - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-lessons-changed.jsonl
       - run: test ! -s /tmp/u311-ms-lessons-changed.jsonl
+      - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ja --base HEAD^ --head HEAD --out /tmp/u311-ja-lessons-changed.jsonl
+      - run: test ! -s /tmp/u311-ja-lessons-changed.jsonl
       - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-daily-changed.jsonl
       - run: test ! -s /tmp/u311-en-daily-changed.jsonl
       - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-daily-changed.jsonl
