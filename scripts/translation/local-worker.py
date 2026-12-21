@@ -1126,24 +1126,40 @@ def is_headword_only_rejection(issues):
     )
 
 
-def review_with_headword_backtranslation(source,target,source_language,target_language,content_type,translator,reviewer,debug=False):
-    try:
-        if debug:
-            reviewer.review(source,target,source_language,target_language,content_type,debug=True)
-        else:
-            reviewer.review(source,target,source_language,target_language,content_type)
-        return {"used":False,"backtranslation_ms":0.0}
-    except ValueError as error:
-        prefix="Semantic reviewer rejected translation: "
-        if content_type!="dictionary_entry" or not str(error).startswith(prefix):
-            raise
+def review_with_headword_backtranslation(source,target,source_language,target_language,content_type,translator,reviewer,debug=False,known_rejection_issues=None):
+    prefix="Semantic reviewer rejected translation: "
+    if known_rejection_issues is not None:
+        # A grouped review has already made this exact headword-only rejection.
+        # Repeating the same 8B inference before back-translation adds latency but
+        # no evidence. Validate the supplied reason, then perform the contextual
+        # round-trip and one final reviewer check.
+        if content_type!="dictionary_entry" or not is_headword_only_rejection(known_rejection_issues):
+            raise ValueError("Known reviewer rejection is not a headword-only dictionary issue")
+        error=ValueError(prefix+json.dumps(known_rejection_issues,ensure_ascii=False))
+    else:
         try:
-            issues=json.loads(str(error)[len(prefix):])
-        except Exception:
-            raise error
-        if not is_headword_only_rejection(issues):
-            raise error
-        source_headword=source.get("headword")
+            if debug:
+                reviewer.review(source,target,source_language,target_language,content_type,debug=True)
+            else:
+                reviewer.review(source,target,source_language,target_language,content_type)
+            return {"used":False,"backtranslation_ms":0.0}
+        except ValueError as caught:
+            error=caught
+            if content_type!="dictionary_entry" or not str(error).startswith(prefix):
+                raise
+            try:
+                issues=json.loads(str(error)[len(prefix):])
+            except Exception:
+                raise error
+            if not is_headword_only_rejection(issues):
+                raise error
+    try:
+        issues=json.loads(str(error)[len(prefix):])
+    except Exception:
+        raise error
+    if not is_headword_only_rejection(issues):
+        raise error
+    source_headword=source.get("headword")
         target_headword=target.get("headword")
         if not isinstance(source_headword,str) or not isinstance(target_headword,str):
             raise error
@@ -1382,7 +1398,8 @@ def run_queue(limit,bridge,model_factory=None):
                         try:
                             headword_check=review_with_headword_backtranslation(
                                 item["source_payload"],candidate["translated"],group_source,
-                                group_target,group_kind,translator,reviewer
+                                group_target,group_kind,translator,reviewer,
+                                known_rejection_issues=issues
                             )
                             extra_review_ms=round((time.perf_counter()-fallback_started)*1000,3)
                             qa_metrics["semantic_review_ms"]=round(
@@ -1586,7 +1603,8 @@ def main():
                 if is_headword_only_rejection(issues):
                     review_with_headword_backtranslation(
                         record["source"],record["target"],record["source_language"],
-                        record["target_language"],"dictionary_entry",translator,reviewer,debug=True
+                        record["target_language"],"dictionary_entry",translator,reviewer,
+                        debug=True,known_rejection_issues=issues
                     )
                 else:
                     raise RuntimeError("Generated translation failed semantic/fluency review for "+
