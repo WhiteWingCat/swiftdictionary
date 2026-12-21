@@ -8,13 +8,23 @@ import {pathToFileURL} from "node:url";
 import {readEnvelopes,enqueue,enqueueDatabaseCourseSources,configureRollout,completeCourseScan} from "./enqueue-via-oidc.mjs";
 
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
-const target=arg("--target"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run");
+const target=arg("--target"),targetsRaw=arg("--targets"),source=arg("--source"),orderRaw=arg("--configure-order"),dryRun=args.includes("--dry-run");
 const supported=["en","zh","ms","ja"];
-if(!/^[a-z]{2,3}$/.test(target||"")||!supported.includes(source||"")||target===source)
- throw new Error("Usage: node scripts/translation/scan-course-sources.mjs --target <target> --source <en|zh|ms> [--configure-order en,zh,ms] [--dry-run]");
-const order=orderRaw?orderRaw.split(",").map(x=>x.trim()).filter(Boolean):null;
-if(order&&(order.length<1||order.length>20||new Set(order).size!==order.length||order.some(x=>!supported.includes(x)||x===target)||!order.includes(source)))
- throw new Error("--configure-order must be a unique ordered list of supported source courses and include --source.");
+const targets=targetsRaw?targetsRaw.split(",").map(x=>x.trim()).filter(Boolean):[target];
+if(!targets.length||targets.length>20||new Set(targets).size!==targets.length||
+ targets.some(x=>!supported.includes(x)||x===source)||!supported.includes(source||""))
+ throw new Error("Usage: node scripts/translation/scan-course-sources.mjs (--target <target> | --targets en,zh,ms) --source <en|zh|ms|ja> [--configure-order en,zh,ms|auto] [--dry-run]");
+if(targetsRaw&&target)throw new Error("Use either --target or --targets, not both.");
+function orderFor(targetLanguage){
+ if(!orderRaw)return null;
+ if(orderRaw==="auto")return [source,...supported.filter(code=>code!==source&&code!==targetLanguage)];
+ const order=orderRaw.split(",").map(x=>x.trim()).filter(Boolean);
+ if(order.length<1||order.length>20||new Set(order).size!==order.length||
+  order.some(x=>!supported.includes(x)||x===targetLanguage)||!order.includes(source))
+  throw new Error("--configure-order must include the source and exclude each target language.");
+ return order;
+}
+const rolloutOrders=Object.fromEntries(targets.map(language=>[language,orderFor(language)]));
 const root=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u311-course-scan-"));
 const exporters=[
  ["dictionary","scripts/translation/export-dictionary-sources.mjs",supported],
@@ -38,18 +48,29 @@ try{
  }
  const rows=readEnvelopes(files);
  if(rows.some(row=>row.source_language!==source))throw new Error("Full-course scan contains a source-language mismatch.");
- const summary={target,source,sourceRecords:rows.length,contentTypes:[...new Set(rows.map(row=>row.content_type))].sort()};
+ const summary={targets,source,sourceRecords:rows.length,contentTypes:[...new Set(rows.map(row=>row.content_type))].sort()};
  if(dryRun){
   process.stdout.write(JSON.stringify({dryRun:true,...summary})+"\\n");
  }else{
   const bridgeUrl=process.env.TRANSLATION_BRIDGE_URL;
   if(!bridgeUrl)throw new Error("TRANSLATION_BRIDGE_URL is required.");
-  if(order)await configureRollout(target,order,bridgeUrl);
-  // Validate target-language activation before static enqueue can fan out to any enabled targets.
-  const databaseSourceCount=await enqueueDatabaseCourseSources(target,source,bridgeUrl);
+  for(const language of targets){
+   const order=rolloutOrders[language];
+   if(order)await configureRollout(language,order,bridgeUrl);
+  }
+  // Register database-backed records per target, then enqueue the static source envelope once.
+  const databaseSourceCounts={};
+  for(const language of targets){
+   databaseSourceCounts[language]=await enqueueDatabaseCourseSources(language,source,bridgeUrl);
+  }
   const queued=await enqueue(rows,bridgeUrl);
-  await completeCourseScan(target,source,rows.length+databaseSourceCount,bridgeUrl);
-  process.stdout.write(JSON.stringify({...summary,...queued,databaseSourceCount,totalSourceCount:rows.length+databaseSourceCount,scanComplete:true})+"\\n");
+  const scanResults={};
+  for(const language of targets){
+   const totalSourceCount=rows.length+databaseSourceCounts[language];
+   await completeCourseScan(language,source,totalSourceCount,bridgeUrl);
+   scanResults[language]={databaseSourceCount:databaseSourceCounts[language],totalSourceCount,scanComplete:true};
+  }
+  process.stdout.write(JSON.stringify({...summary,...queued,scanResults})+"\\n");
  }
 }finally{
  fs.rmSync(temp,{recursive:true,force:true});
