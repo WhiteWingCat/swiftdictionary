@@ -13,6 +13,7 @@ const WORKFLOW_REF = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.y
 const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
+const QA_VERSION = "u3.11-local-hymt3-qwen3-8b-single-pass-semantic-fluency-34-japanese-kanji-preservation";
 const { publicKey, privateKey } = await generateKeyPair("RS256");
 const publicJwk = await exportJWK(publicKey);
 publicJwk.kid = "u311-test-key";
@@ -82,13 +83,50 @@ function dependencies(
 Deno.test("OIDC bridge accepts the exact authorized push identity", async () => {
   const supabase = mockSupabase([]);
   const response = await handleRequest(
-    await makeRequest({ action: "claim", worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 10 }),
+    await makeRequest({ action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 10 }),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
   assertEquals(response.status, 200);
   assertEquals((await response.json()).ok, true);
   assertEquals(supabase.calls[0].name, "u311_claim_translation_jobs");
   assertEquals(supabase.calls[0].args.p_batch_size, 10);
+});
+
+Deno.test("bridge rejects missing or stale QA profiles before claiming work", async () => {
+  for (const qaVersion of [undefined, "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-32-shared-han-headword"]) {
+    const supabase = mockSupabase([]);
+    const body: Record<string, unknown> = {
+      action: "claim",
+      worker_id: "123e4567-e89b-42d3-a456-426614174000",
+      batch_size: 1,
+    };
+    if (qaVersion !== undefined) body.qa_version = qaVersion;
+    const response = await handleRequest(
+      await makeRequest(body),
+      dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+    );
+    assertEquals(response.status, 409);
+    assertEquals(supabase.calls.length, 0);
+  }
+});
+
+Deno.test("bridge rejects stale QA profiles for approval reuse and publication", async () => {
+  for (const action of ["reuse", "publish"]) {
+    const supabase = mockSupabase(true);
+    const body = {
+      action,
+      qa_version: "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-32-shared-han-headword",
+      worker_id: "123e4567-e89b-42d3-a456-426614174000",
+      job_id: "42",
+      translated_payload: { headword: "pintu" },
+    };
+    const response = await handleRequest(
+      await makeRequest(body),
+      dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
+    );
+    assertEquals(response.status, 409);
+    assertEquals(supabase.calls.length, 0);
+  }
 });
 
 Deno.test("OIDC bridge accepts the U4.0 Japanese expansion branch for Staging", async () => {
@@ -194,6 +232,7 @@ Deno.test("approval reuse delegates exact certificate checks to the guarded RPC"
   const response = await handleRequest(
     await makeRequest({
       action: "reuse",
+      qa_version: QA_VERSION,
       worker_id: "123e4567-e89b-42d3-a456-426614174000",
       job_id: 42,
     }),
@@ -343,7 +382,7 @@ Deno.test("publish and fail actions are bound to validated job and worker identi
   const supabase = mockSupabase(true);
   const workerId = "123e4567-e89b-42d3-a456-426614174000";
   const publish = await handleRequest(
-    await makeRequest({ action: "publish", worker_id: workerId, job_id: "42", translated_payload: { headword: "pintu" } }),
+    await makeRequest({ action: "publish", qa_version: QA_VERSION, worker_id: workerId, job_id: "42", translated_payload: { headword: "pintu" } }),
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
   assertEquals(publish.status, 200);
@@ -370,7 +409,7 @@ Deno.test("authenticated status reports only bounded operational controls", asyn
     worker_enabled: true,
     source_enqueue_enabled: false,
     daily_budget: 1000,
-    qa_version: "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-32-shared-han-headword",
+    qa_version: QA_VERSION,
   });
   assertEquals(supabase.calls.length, 0);
 });
