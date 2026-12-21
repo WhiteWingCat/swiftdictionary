@@ -21,6 +21,12 @@ on:
     paths:
       - "content/languages/ja/lessons/**"
       - "scripts/japanese/validate-japanese-lessons.mjs"
+      - "scripts/japanese/export-japanese-lessons.mjs"
+      - "data/japanese-lessons-u4.0.js"
+      - "js/core/content-loader.js"
+      - "lessons.js"
+      - "lessons-ui.css"
+      - "js/core/language-registry.js"
       - "tests/japanese-lessons-source.test.mjs"
       - ".github/workflows/u4.0-japanese-lessons-validation.yml"
 
@@ -44,5 +50,7 @@ jobs:
           node-version: 22
       - name: Validate Japanese lesson source package
         run: node scripts/japanese/validate-japanese-lessons.mjs --min-lessons=10
+      - name: Verify generated Japanese Lessons runtime asset
+        run: node scripts/japanese/export-japanese-lessons.mjs --check
       - name: Run Japanese lesson source regression tests
         run: node --test tests/japanese-lessons-source.test.mjs
