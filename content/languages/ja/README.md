@@ -18,7 +18,7 @@ The dedicated validator is `scripts/japanese/validate-japanese-lessons.mjs`; its
 
 The runtime adapter is prepared but deliberately not activated:
 - `scripts/japanese/export-japanese-lessons.mjs` converts the canonical source package into the existing three-tab Lessons contract.
-- `data/japanese-lessons-u4.0.js` is generated from the source package; N5/N4 map to beginner, N3 to intermediate, and N2/N1 to advanced. Each practice record is adapted to the runtime's `q/options/answer` shape while retaining the source answer index.
+- `data/japanese-lessons-u4.0.js` is generated from the source package; N5/N4 map to beginner, N3 to intermediate, and N2/N1 to advanced. The existing difficulty tabs are retained, with a Japanese-only JLPT level filter so learners can select N5 through N1 directly. Each practice record is adapted to the runtime's `q/options/answer` shape while retaining the source answer index.
 - `js/core/content-loader.js` registers the Japanese Lessons asset and source package. Japanese example cards preserve the original Japanese phrase and display its kana reading underneath; a reviewer translation can appear below those lines.
 - The Japanese language registry and manifest still mark the learning course inactive and Lessons runtime-disabled. This is preparation for integration testing, not permission to expose Japanese as an active course.
 - Run `node scripts/japanese/export-japanese-lessons.mjs --check` to verify that the generated runtime asset exactly matches the canonical source package.
