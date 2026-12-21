@@ -448,6 +448,19 @@ class Translator:
             raise ValueError("Translation inputs must be non-empty strings")
         target_name=MODEL_LANGUAGE_NAMES[target]
         target_style=" ".join(part for part in (TRANSLATION_STYLE_GUIDANCE.get(target,""), FLUENCY_GUIDANCE.get(target,"")) if part)
+        if source=="ja" and target in {"en","ms"}:
+            target_style += (
+                " Japanese source fields must be fully translated into natural "+MODEL_LANGUAGE_NAMES[target]+". "
+                "For Japanese shared-Kanji word-family notes, preserve only the exact single Kanji character explicitly enclosed in Japanese quotation marks "
+                "(for example 「学」); translate every surrounding word and sentence. Never leave Japanese kana or full Japanese clauses untranslated. "
+                "A quoted single Kanji is a learning reference, not a reason to retain the Japanese explanation."
+            )
+        elif source=="ja" and target=="zh":
+            target_style += (
+                " Translate Japanese kana and Japanese sentence structure into natural Simplified Chinese. "
+                "Do not leave Japanese kana or Japanese prose in the Chinese result. Use established Simplified Chinese vocabulary, "
+                "while retaining a shared Han headword only when it is also a valid natural Chinese headword."
+            )
         output=[]
         # Translate small groups in one model invocation. If the model fails to
         # return an exact, parseable array, fall back to the proven single-field
