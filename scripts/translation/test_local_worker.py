@@ -41,6 +41,9 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","en"),"i-adjective / na-adjective")
         self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","zh"),"い形容词 / な形容词")
         self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","ms"),"kata adjektif-i / kata adjektif-na")
+        self.assertEqual(worker.map_pos_base("kanji-character","ja","en"),"kanji-character")
+        self.assertEqual(worker.map_pos_base("kanji-character","ja","zh"),"汉字词条")
+        self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
         self.assertTrue(worker.QA_VERSION.endswith("-31-deterministic-headword-guard"))
