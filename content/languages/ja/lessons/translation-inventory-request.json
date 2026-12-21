@@ -1,5 +1,5 @@
 {
-  "request": "u4.0-japanese-lessons-translation-inventory-20261221-r2",
+  "request": "u4.0-japanese-lessons-translation-inventory-20261221-r3",
   "sourceLanguage": "ja",
   "targetLanguages": [
     "en",
@@ -15,9 +15,9 @@
     "practice-questions",
     "answer-explanations"
   ],
-  "requestedAt": "2026-12-21T07:31:00Z",
+  "requestedAt": "2026-12-21T07:32:00Z",
   "purpose": "One-time full source inventory for the U4.0 Japanese Lessons package. Translation publication requires the Translation Bus QA and reviewer approval.",
   "staticSourcesAlreadyEnqueued": false,
   "expectedSourceRecords": 76,
-  "requestRevision": 2
+  "requestRevision": 3
 }
