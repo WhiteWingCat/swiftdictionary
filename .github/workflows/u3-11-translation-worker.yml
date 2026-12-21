@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - u3.11-multilingual-translation-bus
+      - u4.0-japanese-expansion
       - main
     paths:
       - 'data/**'
@@ -35,6 +36,7 @@ on:
         required: true
         type: choice
         options:
+          - en
           - ja
           - zh
           - ms
@@ -45,6 +47,7 @@ on:
         type: choice
         options:
           - en
+          - ja
           - zh
           - ms
         default: en
@@ -93,9 +96,9 @@ jobs:
           exit 1
 
       - name: Require the first source when configuring course-first rollout
-        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_configure_rollout && inputs.scan_source_language != 'en'
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_configure_rollout && inputs.scan_source_language != 'en' && inputs.scan_source_language != 'ja'
         run: |
-          echo "::error::The first course-first inventory must start with English sources. Run later source-language scans with scan_configure_rollout=false."
+          echo "::error::Configure the first scan with the first source course in the chosen rollout order."
           exit 1
 
       - name: Require explicit source-enqueue activation for full course inventory
@@ -135,7 +138,7 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
             BASE="$(git rev-parse "$HEAD_SHA^")"
           fi
-          for lang in en zh ms; do
+          for lang in en zh ms ja; do
             node scripts/translation/detect-changed-dictionary-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/dict-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/dict-removed-$lang.jsonl"
             node scripts/translation/detect-changed-lesson-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/lesson-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/lesson-removed-$lang.jsonl"
             node scripts/translation/detect-changed-daily-learning-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/daily-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/daily-removed-$lang.jsonl"
@@ -143,7 +146,7 @@ jobs:
           for lang in en zh; do
             node scripts/translation/detect-changed-flashcard-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/flashcards-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/flashcards-removed-$lang.jsonl"
           done
-          cat /tmp/u311-source-diffs/dict-en.jsonl /tmp/u311-source-diffs/dict-zh.jsonl /tmp/u311-source-diffs/dict-ms.jsonl /tmp/u311-source-diffs/lesson-en.jsonl /tmp/u311-source-diffs/lesson-zh.jsonl /tmp/u311-source-diffs/lesson-ms.jsonl /tmp/u311-source-diffs/daily-en.jsonl /tmp/u311-source-diffs/daily-zh.jsonl /tmp/u311-source-diffs/daily-ms.jsonl /tmp/u311-source-diffs/flashcards-en.jsonl /tmp/u311-source-diffs/flashcards-zh.jsonl > /tmp/u311-source-diffs/all.jsonl
+          cat /tmp/u311-source-diffs/dict-en.jsonl /tmp/u311-source-diffs/dict-zh.jsonl /tmp/u311-source-diffs/dict-ms.jsonl /tmp/u311-source-diffs/dict-ja.jsonl /tmp/u311-source-diffs/lesson-en.jsonl /tmp/u311-source-diffs/lesson-zh.jsonl /tmp/u311-source-diffs/lesson-ms.jsonl /tmp/u311-source-diffs/daily-en.jsonl /tmp/u311-source-diffs/daily-zh.jsonl /tmp/u311-source-diffs/daily-ms.jsonl /tmp/u311-source-diffs/flashcards-en.jsonl /tmp/u311-source-diffs/flashcards-zh.jsonl > /tmp/u311-source-diffs/all.jsonl
           cat /tmp/u311-source-diffs/*-removed-*.jsonl > /tmp/u311-source-diffs/removed.jsonl
           if [ -s /tmp/u311-source-diffs/removed.jsonl ]; then
             node scripts/translation/withdraw-via-oidc.mjs /tmp/u311-source-diffs/removed.jsonl
