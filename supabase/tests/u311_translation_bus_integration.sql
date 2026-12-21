@@ -48,6 +48,30 @@ begin
  ) into v_count;
  if v_count<>0 then raise exception 'Duplicate source envelope was not idempotent'; end if;
 
+ select public.u311_enqueue_translation_jobs_batch(jsonb_build_array(
+  jsonb_build_object(
+   'content_type','dictionary_entry','source_id','ci-batch-1','source_revision','1',
+   'source_language','en','schema_version','dictionary-v1','prompt_version','ci-batch',
+   'payload',jsonb_build_object('headword','door','part_of_speech','noun','definition','An entrance.')),
+  jsonb_build_object(
+   'content_type','dictionary_entry','source_id','ci-batch-2','source_revision','1',
+   'source_language','en','schema_version','dictionary-v1','prompt_version','ci-batch',
+   'payload',jsonb_build_object('headword','window','part_of_speech','noun','definition','An opening.'))
+ )) into v_count;
+ if v_count<>2 then raise exception 'Expected two jobs from batched enqueue, got %',v_count; end if;
+
+ select public.u311_enqueue_translation_jobs_batch(jsonb_build_array(
+  jsonb_build_object(
+   'content_type','dictionary_entry','source_id','ci-batch-1','source_revision','1',
+   'source_language','en','schema_version','dictionary-v1','prompt_version','ci-batch',
+   'payload',jsonb_build_object('headword','door','part_of_speech','noun','definition','An entrance.')),
+  jsonb_build_object(
+   'content_type','dictionary_entry','source_id','ci-batch-2','source_revision','1',
+   'source_language','en','schema_version','dictionary-v1','prompt_version','ci-batch',
+   'payload',jsonb_build_object('headword','window','part_of_speech','noun','definition','An opening.'))
+ )) into v_count;
+ if v_count<>0 then raise exception 'Batched enqueue must be idempotent, got %',v_count; end if;
+
  select public.u311_enqueue_translation_jobs(
   'dictionary_entry','ci-self-translation','1','ja',
   '{"headword":"こんにちは","definition":"挨拶"}'::jsonb,'dictionary-v1','ci-test'
