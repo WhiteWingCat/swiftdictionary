@@ -7,6 +7,12 @@ on:
     paths:
       - "content/languages/ja/lessons/**"
       - "scripts/japanese/validate-japanese-lessons.mjs"
+      - "scripts/japanese/export-japanese-lessons.mjs"
+      - "data/japanese-lessons-u4.0.js"
+      - "js/core/content-loader.js"
+      - "lessons.js"
+      - "lessons-ui.css"
+      - "js/core/language-registry.js"
       - "tests/japanese-lessons-source.test.mjs"
       - ".github/workflows/u4.0-japanese-lessons-validation.yml"
   pull_request:
