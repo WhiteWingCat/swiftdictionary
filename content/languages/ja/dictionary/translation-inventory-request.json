@@ -1,5 +1,5 @@
 {
-  "request": "u4.0-japanese-dictionary-full-inventory-run-2",
+  "request": "u4.0-japanese-dictionary-full-inventory-run-3",
   "sourceLanguage": "ja",
   "targetLanguages": [
     "en",
@@ -18,6 +18,6 @@
     "word-families",
     "contextual-readings"
   ],
-  "requestedAt": "2026-12-21T04:18:00Z",
+  "requestedAt": "2026-12-21T04:24:00Z",
   "purpose": "One-time full source inventory through the Staging translation bus. Queue and QA approval are required before any translation is considered complete."
 }
