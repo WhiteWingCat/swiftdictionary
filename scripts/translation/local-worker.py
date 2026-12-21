@@ -713,7 +713,7 @@ class LocalSemanticReviewer:
                 ))
             except Exception:
                 prompt_tokens=0
-            if prompt_tokens>7200:
+            if prompt_tokens>7600:
                 midpoint=max(1,len(records)//2)
                 print(json.dumps({"event":"review_batch_context_split",
                     "records":len(records),"estimated_prompt_tokens":prompt_tokens,
