@@ -7,10 +7,10 @@
 ### Japanese Lessons source package
 
 The in-progress Japanese Lessons catalogue is `content/languages/ja/lessons/source-content.json`:
-- 29 original source lessons: 10 estimated N5, 10 estimated N4 and 9 estimated N3.
-- 87 practice questions, with three answer-keyed questions per lesson.
+- 31 original source lessons: 10 estimated N5, 10 estimated N4 and 11 estimated N3.
+- 93 practice questions, with three answer-keyed questions per lesson.
 - N5 foundations include greetings, self-introduction, core sentence patterns, demonstratives, location particles, time, polite verbs, adjectives, requests and plans.
-- N4 expansion covers past events, plain forms, comparisons, counters, giving/receiving, action examples, ability, opinions, reasons and polite prohibitions. N3 expansion covers conditionals, causative and causative-passive forms, honorifics, indirect quotation, cause and effect, contrast, changing habits and regret.
+- N4 expansion covers past events, plain forms, comparisons, counters, giving/receiving, action examples, ability, opinions, reasons and polite prohibitions. N3 expansion covers conditionals, causative and causative-passive forms, honorifics, indirect quotation, cause and effect, contrast, changing habits, regret, certainty and expectations.
 - Each lesson includes Japanese explanations, key points, examples with kana readings and romaji, common learner mistakes, and practice explanations.
 - JLPT bands are internal curriculum estimates, not official exhaustive classifications. The package is source-only and is not runtime-enabled; en/zh/ms lesson translations remain separate reviewer-owned Translation Bus records.
 
