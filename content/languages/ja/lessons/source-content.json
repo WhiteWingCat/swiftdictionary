@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-batch-07",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-08",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -4305,6 +4305,766 @@
           ],
           "answerIndex": 0,
           "explanation": "実現が難しい仮定や強い願望・警告を表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.to-the-point",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "到達・結果",
+      "title": "「に至る」で経過の末の結果を述べる",
+      "summary": "さまざまな過程を経て、ある段階や結論に達したことを説明します。",
+      "explanation": "「に至る」は、時間や経過、検討などを経て、最終的にある状態・段階・結論に達したことを表します。「協議を重ねた結果、合意に至りました」のように使います。名詞や動詞の辞書形に接続し、改まった説明や報告でよく使われます。",
+      "points": [
+        "長い協議の末、合意に至りました。",
+        "調査の結果、計画の見直しに至りました。",
+        "事故に至る可能性があるため、確認が必要です。"
+      ],
+      "examples": [
+        {
+          "phrase": "何度も検討を重ねた結果、計画の中止に至りました。",
+          "reading": "なんどもけんとうをかさねたけっか、けいかくのちゅうしにいたりました。",
+          "romaji": "nando mo kentou o kasaneta kekka, keikaku no chuushi ni itarimashita.",
+          "usageNote": "検討の経過から最終的な決定に達した。"
+        },
+        {
+          "phrase": "話し合いを続けた末、双方の合意に至りました。",
+          "reading": "はなしあいをつづけたすえ、そうほうのごういにいたりました。",
+          "romaji": "hanashiai o tsuzuketa sue, souhou no goui ni itarimashita.",
+          "usageNote": "交渉の結果として合意した。"
+        },
+        {
+          "phrase": "小さな不注意が大きな事故に至ることもあります。",
+          "reading": "ちいさなふちゅういがおおきなじこにいたることもあります。",
+          "romaji": "chiisana fuchuui ga ookina jiko ni itaru koto mo arimasu.",
+          "usageNote": "ある行動が重大な結果につながる可能性。"
+        }
+      ],
+      "mistakes": [
+        "「に至る」は単なる予定ではなく、経過を経た到達点を示します。",
+        "「に至って」は到達した段階を、「に至るまで」は範囲や程度を示すことがあります。"
+      ],
+      "practices": [
+        {
+          "question": "協議の結果、合意したことを改まって述べる表現はどれですか。",
+          "options": [
+            "合意に至りました",
+            "合意にすぎません",
+            "合意に応じました"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に至る」は経過の末の到達点を表します。"
+        },
+        {
+          "question": "「に至る」の意味に近いものはどれですか。",
+          "options": [
+            "ある段階・結果に達する",
+            "事前に準備する",
+            "一部だけに限定する"
+          ],
+          "answerIndex": 0,
+          "explanation": "経過を経てある結果や段階に達する意味です。"
+        },
+        {
+          "question": "事故の可能性を述べる自然な形はどれですか。",
+          "options": [
+            "事故に至る可能性",
+            "事故に至ったばかり",
+            "事故に至るものの"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に至る可能性」で結果につながる危険を示します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.forced-to",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "強制・不可避",
+      "title": "「を余儀なくされる」で避けられない変更を表す",
+      "summary": "外部の事情によって、望まない対応や変更を強いられたことを説明します。",
+      "explanation": "「を余儀なくされる」は、外部の事情や避けられない状況によって、ある行動・変更をせざるを得なくなったことを表す硬い表現です。「計画の変更を余儀なくされた」のように名詞に接続します。ニュースや報告、改まった説明でよく使われます。",
+      "points": [
+        "悪天候により、試合の中止を余儀なくされました。",
+        "資材不足で、計画の変更を余儀なくされました。",
+        "会社は方針の見直しを余儀なくされました。"
+      ],
+      "examples": [
+        {
+          "phrase": "大雨の影響で、イベントの延期を余儀なくされました。",
+          "reading": "おおあめのえいきょうで、イベントのえんきをよぎなくされました。",
+          "romaji": "ooame no eikyou de, ibento no enki o yoginaku saremashita.",
+          "usageNote": "外部の状況による延期。"
+        },
+        {
+          "phrase": "部品の不足により、生産の停止を余儀なくされました。",
+          "reading": "ぶひんのふそくにより、せいさんのていしをよぎなくされました。",
+          "romaji": "buhin no fusoku ni yori, seisan no teishi o yoginaku saremashita.",
+          "usageNote": "供給上の問題で停止する。"
+        },
+        {
+          "phrase": "利用者の減少を受け、店舗は営業時間の短縮を余儀なくされました。",
+          "reading": "りようしゃのげんしょうをうけ、てんぽはえいぎょうじかんのたんしゅくをよぎなくされました。",
+          "romaji": "riyousha no genshou o uke, tenpo wa eigyou jikan no tanshuku o yoginaku saremashita.",
+          "usageNote": "状況によって営業方針を変更する。"
+        }
+      ],
+      "mistakes": [
+        "「を余儀なくされる」は外部の事情による強制・不可避性を表します。",
+        "自分の意思で決めたことには「ことにする」などを使います。"
+      ],
+      "practices": [
+        {
+          "question": "悪天候のため試合を中止せざるを得なかったことを硬く表すのはどれですか。",
+          "options": [
+            "試合の中止を余儀なくされた",
+            "試合の中止にすぎない",
+            "試合の中止に先立った"
+          ],
+          "answerIndex": 0,
+          "explanation": "「を余儀なくされる」は外部事情による不可避な変更を表します。"
+        },
+        {
+          "question": "「を余儀なくされる」の意味に近いものはどれですか。",
+          "options": [
+            "望まないがそうするしかない",
+            "自分で自由に選ぶ",
+            "過去を後悔する"
+          ],
+          "answerIndex": 0,
+          "explanation": "外部事情で選択を強いられる意味です。"
+        },
+        {
+          "question": "自分で進んで変更した場合に最も適切なのはどれですか。",
+          "options": [
+            "変更を余儀なくされた",
+            "変更することにした",
+            "変更を余儀なくさせられた"
+          ],
+          "answerIndex": 1,
+          "explanation": "自分の意思による決定は「ことにした」が自然です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.taking-into-account",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "考慮・判断",
+      "title": "「を踏まえて」で事実を考慮した判断を示す",
+      "summary": "経験やデータ、意見などを考慮したうえで方針を決めることを表します。",
+      "explanation": "「を踏まえて」は、ある事実・経験・意見などを十分に考慮し、それを判断や行動の土台にすることを表します。「調査結果を踏まえて、方針を決定します」のように使います。仕事や公的な説明でよく使われます。",
+      "points": [
+        "調査結果を踏まえて、計画を修正します。",
+        "利用者の意見を踏まえた改善が必要です。",
+        "これまでの経験を踏まえて判断してください。"
+      ],
+      "examples": [
+        {
+          "phrase": "現場の状況を踏まえて、作業手順を見直しました。",
+          "reading": "げんばのじょうきょうをふまえて、さぎょうてじゅんをみなおしました。",
+          "romaji": "genba no joukyou o fumaete, sagyou tejun o minaoshimashita.",
+          "usageNote": "現場の事実を考慮して手順を変更する。"
+        },
+        {
+          "phrase": "前回の反省を踏まえた対策を考えています。",
+          "reading": "ぜんかいのはんせいをふまえたたいさくをかんがえています。",
+          "romaji": "zenkai no hansei o fumaeta taisaku o kangaete imasu.",
+          "usageNote": "過去の反省を土台に対策を立てる。"
+        },
+        {
+          "phrase": "専門家の意見を踏まえて、最終案を作成します。",
+          "reading": "せんもんかのいけんをふまえて、さいしゅうあんをさくせいします。",
+          "romaji": "senmonka no iken o fumaete, saishuuan o sakusei shimasu.",
+          "usageNote": "意見を考慮したうえで案を作る。"
+        }
+      ],
+      "mistakes": [
+        "「を踏まえて」は情報を単に話題にするのではなく、判断の基礎として考慮する意味です。",
+        "「に関して」との違いを意識します。"
+      ],
+      "practices": [
+        {
+          "question": "調査結果を考慮して方針を決める表現はどれですか。",
+          "options": [
+            "調査結果を踏まえて",
+            "調査結果に先立って",
+            "調査結果にすぎず"
+          ],
+          "answerIndex": 0,
+          "explanation": "「を踏まえて」は情報を判断の基礎にします。"
+        },
+        {
+          "question": "「前回の反省を土台にした対策」に合う形はどれですか。",
+          "options": [
+            "反省を踏まえた対策",
+            "反省に伴った対策",
+            "反省を余儀なくした対策"
+          ],
+          "answerIndex": 0,
+          "explanation": "「を踏まえた」は考慮したことを示します。"
+        },
+        {
+          "question": "「を踏まえて」の働きはどれですか。",
+          "options": [
+            "情報や経験を考慮する",
+            "情報を否定する",
+            "時間を限定する"
+          ],
+          "answerIndex": 0,
+          "explanation": "判断や行動の基礎として考慮する表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.combined-with",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "複合要因",
+      "title": "「と相まって」で複数の要因の影響を表す",
+      "summary": "二つ以上の要素が組み合わさり、結果を強めることを説明します。",
+      "explanation": "「と相まって」は、ある要素が別の要素と組み合わさり、互いに影響して結果を生み出すことを表します。「努力と才能が相まって、成功につながった」のように使います。改まった説明や文章でよく使われます。",
+      "points": [
+        "経験と努力が相まって、成果につながりました。",
+        "晴天と休日が相まって、観光地は混雑しました。",
+        "新しい技術と工夫が相まって、作業が効率化しました。"
+      ],
+      "examples": [
+        {
+          "phrase": "本人の努力と周囲の支援が相まって、目標を達成できました。",
+          "reading": "ほんにんのどりょくとしゅういのしえんがあいまって、もくひょうをたっせいできました。",
+          "romaji": "honnin no doryoku to shuui no shien ga aimatte, mokuhyou o tassei dekimashita.",
+          "usageNote": "複数の良い要因が組み合わさる。"
+        },
+        {
+          "phrase": "休日と好天が相まって、公園には多くの人が集まりました。",
+          "reading": "きゅうじつとこうてんがあいまって、こうえんにはおおくのひとがあつまりました。",
+          "romaji": "kyuujitsu to kouten ga aimatte, kouen ni wa ooku no hito ga atsumarimashita.",
+          "usageNote": "複数の条件が混雑を生む。"
+        },
+        {
+          "phrase": "経験と新しい知識が相まって、判断の精度が高まりました。",
+          "reading": "けいけんとあたらしいちしきがあいまって、はんだんのせいどがたかまりました。",
+          "romaji": "keiken to atarashii chishiki ga aimatte, handan no seido ga takamarimashita.",
+          "usageNote": "異なる要因が組み合わさって効果を高める。"
+        }
+      ],
+      "mistakes": [
+        "「と相まって」は複数の要因が組み合わさる意味で、単なる同時進行とは異なります。",
+        "「相まって」はひらがなで「相まって」と書きます。"
+      ],
+      "practices": [
+        {
+          "question": "努力と支援が組み合わさって成功したことを表すのはどれですか。",
+          "options": [
+            "努力と支援が相まって",
+            "努力と支援にすぎず",
+            "努力と支援に先立って"
+          ],
+          "answerIndex": 0,
+          "explanation": "複数の要因が組み合わさるときに使います。"
+        },
+        {
+          "question": "「と相まって」の意味に近いものはどれですか。",
+          "options": [
+            "組み合わさって影響する",
+            "一つだけに限定する",
+            "事前に準備する"
+          ],
+          "answerIndex": 0,
+          "explanation": "複数の要素が互いに影響し合うことを表します。"
+        },
+        {
+          "question": "二つの条件が重なり、結果を強めた文はどれですか。",
+          "options": [
+            "好天と休日が相まって混雑した",
+            "好天にすぎて混雑した",
+            "好天を踏まえて混雑した"
+          ],
+          "answerIndex": 0,
+          "explanation": "「相まって」は複数要因の組み合わせです。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.in-line-with",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "適合・基準",
+      "title": "「に即して」で実情や基準に合わせる",
+      "summary": "現実の状況や規則、方針に沿って行動することを表します。",
+      "explanation": "「に即して」は、現実の状況・事実・規則・方針などにぴったり合わせて判断や行動をすることを表します。「実情に即して対応する」のように使います。改まった文章や仕事上の説明で使われます。",
+      "points": [
+        "現場の実情に即して対応します。",
+        "規則に即した手続きを行ってください。",
+        "目的に即して方法を選びます。"
+      ],
+      "examples": [
+        {
+          "phrase": "地域の実情に即して、支援の方法を決めます。",
+          "reading": "ちいきのじつじょうにそくして、しえんのほうほうをきめます。",
+          "romaji": "chiiki no jitsujou ni sokushite, shien no houhou o kimemasu.",
+          "usageNote": "現実の状況に合わせて方法を決める。"
+        },
+        {
+          "phrase": "法律に即した手続きを進める必要があります。",
+          "reading": "ほうりつにそくしたてつづきをすすめるひつようがあります。",
+          "romaji": "houritsu ni sokushita tetsuzuki o susumeru hitsuyou ga arimasu.",
+          "usageNote": "法律に沿った手続き。"
+        },
+        {
+          "phrase": "利用者の目的に即して、必要な情報を提供します。",
+          "reading": "りようしゃのもくてきにそくして、ひつようなじょうほうをていきょうします。",
+          "romaji": "riyousha no mokuteki ni sokushite, hitsuyou na jouhou o teikyou shimasu.",
+          "usageNote": "目的に合う情報を提供する。"
+        }
+      ],
+      "mistakes": [
+        "「に即して」は実情や規則に適合させる意味で、単なる話題の「に関して」と異なります。",
+        "名詞に直接接続し、「に即した＋名詞」の形にもなります。"
+      ],
+      "practices": [
+        {
+          "question": "実際の状況に合わせて対応する表現はどれですか。",
+          "options": [
+            "実情に即して",
+            "実情にすぎず",
+            "実情に先立って"
+          ],
+          "answerIndex": 0,
+          "explanation": "「に即して」は現実の状況や基準に合わせる意味です。"
+        },
+        {
+          "question": "「法律に沿った手続き」に合う形はどれですか。",
+          "options": [
+            "法律に即した手続き",
+            "法律に即する手続き",
+            "法律を即した手続き"
+          ],
+          "answerIndex": 0,
+          "explanation": "名詞を修飾する場合は「に即した」を使います。"
+        },
+        {
+          "question": "「に即して」の意味に近いものはどれですか。",
+          "options": [
+            "～に合わせて・沿って",
+            "～に反して",
+            "～の代わりに"
+          ],
+          "answerIndex": 0,
+          "explanation": "状況や基準に適合させる表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.regardless",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "無条件・範囲",
+      "title": "「にかかわらず」で条件に左右されないことを示す",
+      "summary": "ある条件が違っていても、結果や扱いが変わらないことを説明します。",
+      "explanation": "「にかかわらず」は、ある条件や違いに左右されず、同じことが当てはまると表す表現です。「年齢にかかわらず参加できます」のように使います。名詞や「かどうか」などに接続し、案内・規則・説明でよく使われます。",
+      "points": [
+        "経験の有無にかかわらず応募できます。",
+        "天候にかかわらず、イベントを開催します。",
+        "参加するかどうかにかかわらず、返事をしてください。"
+      ],
+      "examples": [
+        {
+          "phrase": "国籍にかかわらず、誰でも申し込めます。",
+          "reading": "こくせきにかかわらず、だれでももうしこめます。",
+          "romaji": "kokuseki ni kakawarazu, dare demo moushikomemasu.",
+          "usageNote": "国籍という条件に左右されない。"
+        },
+        {
+          "phrase": "経験の有無にかかわらず、研修に参加してください。",
+          "reading": "けいけんのうむにかかわらず、けんしゅうにさんかしてください。",
+          "romaji": "keiken no umu ni kakawarazu, kenshuu ni sanka shite kudasai.",
+          "usageNote": "経験があってもなくても同じ扱い。"
+        },
+        {
+          "phrase": "結果にかかわらず、最後まで努力したいです。",
+          "reading": "けっかにかかわらず、さいごまでどりょくしたいです。",
+          "romaji": "kekka ni kakawarazu, saigo made doryoku shitai desu.",
+          "usageNote": "結果に左右されない意思。"
+        }
+      ],
+      "mistakes": [
+        "「にかかわらず」は条件による違いを無視して同じ扱いにする意味です。",
+        "「に関わらず」と漢字で書くこともありますが、学習では意味を優先します。"
+      ],
+      "practices": [
+        {
+          "question": "年齢が違っても参加できる表現はどれですか。",
+          "options": [
+            "年齢にかかわらず参加できます",
+            "年齢に応じて参加できます",
+            "年齢に先立って参加できます"
+          ],
+          "answerIndex": 0,
+          "explanation": "「にかかわらず」は条件に左右されないことを示します。"
+        },
+        {
+          "question": "経験があってもなくても同じ扱いを表すのはどれですか。",
+          "options": [
+            "経験の有無にかかわらず",
+            "経験の有無に基づいて",
+            "経験の有無の末に"
+          ],
+          "answerIndex": 0,
+          "explanation": "「有無にかかわらず」は有る場合も無い場合も同じという意味です。"
+        },
+        {
+          "question": "「にかかわらず」の意味に近いものはどれですか。",
+          "options": [
+            "条件に左右されず",
+            "条件に合わせて",
+            "条件が終わった後で"
+          ],
+          "answerIndex": 0,
+          "explanation": "条件の違いに関係なく成立することを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.nevertheless",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "譲歩・補足",
+      "title": "「とはいえ」で事実を認めながら補足する",
+      "summary": "前の内容を認めつつ、別の見方や制限を付け加えます。",
+      "explanation": "「とはいえ」は、前に述べた事実を認めながら、それだけでは言い切れない事情や反対の内容を続ける表現です。「便利とはいえ、使い方には注意が必要です」のように使います。会話でも文章でも使えますが、やや改まった響きがあります。",
+      "points": [
+        "便利とはいえ、使い方には注意が必要です。",
+        "経験があるとはいえ、まだ学ぶことは多いです。",
+        "春とはいえ、朝晩は冷えます。"
+      ],
+      "examples": [
+        {
+          "phrase": "近いとはいえ、歩いて行くには少し遠いです。",
+          "reading": "ちかいとはいえ、あるいていくにはすこしとおいです。",
+          "romaji": "chikai to wa ie, aruite iku ni wa sukoshi tooi desu.",
+          "usageNote": "近さを認めながら制限を加える。"
+        },
+        {
+          "phrase": "専門家とはいえ、すべてを知っているわけではありません。",
+          "reading": "せんもんかとはいえ、すべてをしっているわけではありません。",
+          "romaji": "senmonka to wa ie, subete o shitte iru wake dewa arimasen.",
+          "usageNote": "専門家である事実と限界を示す。"
+        },
+        {
+          "phrase": "自由に選べるとはいえ、予算を考える必要があります。",
+          "reading": "じゆうにえらべるとはいえ、よさんをかんがえるひつようがあります。",
+          "romaji": "jiyuu ni eraberu to wa ie, yosan o kangaeru hitsuyou ga arimasu.",
+          "usageNote": "自由を認めながら条件を補足する。"
+        }
+      ],
+      "mistakes": [
+        "「とはいえ」は前の内容を完全に否定せず、認めたうえで補足します。",
+        "「とはいえ」と「とは限らない」は役割が異なります。"
+      ],
+      "practices": [
+        {
+          "question": "便利だと認めながら注意点を加える表現はどれですか。",
+          "options": [
+            "便利とはいえ",
+            "便利にすぎず",
+            "便利に先立って"
+          ],
+          "answerIndex": 0,
+          "explanation": "「とはいえ」は事実を認めつつ補足します。"
+        },
+        {
+          "question": "「専門家だが、すべて知っているわけではない」に合うのはどれですか。",
+          "options": [
+            "専門家とはいえ",
+            "専門家に応じて",
+            "専門家の末に"
+          ],
+          "answerIndex": 0,
+          "explanation": "前の事実を認めて別の見方を加えます。"
+        },
+        {
+          "question": "「とはいえ」の働きはどれですか。",
+          "options": [
+            "譲歩・補足",
+            "事前準備",
+            "強制"
+          ],
+          "answerIndex": 0,
+          "explanation": "前の内容を認めながら補足する表現です。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.alongside",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "並行・両立",
+      "title": "「かたわら」で二つの活動を並行して行う",
+      "summary": "主な仕事や役割を続けながら、別の活動も行うことを説明します。",
+      "explanation": "「かたわら」は、ある仕事や活動を主に行いながら、同時に別の活動も続けていることを表します。「会社で働くかたわら、大学で勉強しています」のように使います。継続的な二つの活動を述べる改まった表現です。",
+      "points": [
+        "会社で働くかたわら、大学院で研究しています。",
+        "家事のかたわら、地域活動にも参加しています。",
+        "教師を務めるかたわら、作家としても活動しています。"
+      ],
+      "examples": [
+        {
+          "phrase": "彼女は医師として働くかたわら、研究も続けています。",
+          "reading": "かのじょはいしとしてはたらくかたわら、けんきゅうもつづけています。",
+          "romaji": "kanojo wa ishi toshite hataraku katawara, kenkyuu mo tsuzukete imasu.",
+          "usageNote": "主な仕事と並行する研究活動。"
+        },
+        {
+          "phrase": "父は農業のかたわら、小さな店を経営しています。",
+          "reading": "ちちはのうぎょうのかたわら、ちいさなみせをけいえいしています。",
+          "romaji": "chichi wa nougyou no katawara, chiisana mise o keiei shite imasu.",
+          "usageNote": "農業と店の経営を並行する。"
+        },
+        {
+          "phrase": "子育てのかたわら、資格取得の勉強をしています。",
+          "reading": "こそだてのかたわら、しかくしゅとくのべんきょうをしています。",
+          "romaji": "kosodate no katawara, shikaku shutoku no benkyou o shite imasu.",
+          "usageNote": "家庭の役割と学習を両立する。"
+        }
+      ],
+      "mistakes": [
+        "「かたわら」は一時的な同時動作より、継続的な二つの活動を表します。",
+        "名詞には「のかたわら」、動詞には辞書形＋「かたわら」を使います。"
+      ],
+      "practices": [
+        {
+          "question": "仕事をしながら長期的に勉強していることを表すのはどれですか。",
+          "options": [
+            "働くかたわら、勉強しています",
+            "働いたかたわら、勉強しました",
+            "働く末に、勉強しています"
+          ],
+          "answerIndex": 0,
+          "explanation": "継続的な二つの活動には「かたわら」を使えます。"
+        },
+        {
+          "question": "名詞「農業」と自然につながる形はどれですか。",
+          "options": [
+            "農業かたわら",
+            "農業のかたわら",
+            "農業にかたわら"
+          ],
+          "answerIndex": 1,
+          "explanation": "名詞には「のかたわら」を付けます。"
+        },
+        {
+          "question": "「かたわら」の意味に近いものはどれですか。",
+          "options": [
+            "主な活動と並行して",
+            "活動をやめてから",
+            "活動する前に"
+          ],
+          "answerIndex": 0,
+          "explanation": "継続的に別の活動も行うことを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.cannot-help",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "抑えられない感情",
+      "title": "「ずにはいられない」で感情や行動を抑えられないと表す",
+      "summary": "気持ちや状況から、どうしても行動してしまうことを説明します。",
+      "explanation": "「ずにはいられない」は、気持ちや状況のために、その行動をせずにはいられない、つまりどうしてもしてしまうことを表します。動詞のない形から「ない」を取り「ずにはいられない」を付けます。「する」は「せずにはいられない」です。",
+      "points": [
+        "その話を聞いて、笑わずにはいられませんでした。",
+        "困っている人を見ると、助けずにはいられません。",
+        "結果が気になって、確認せずにはいられません。"
+      ],
+      "examples": [
+        {
+          "phrase": "その映画の結末を聞いて、涙を流さずにはいられませんでした。",
+          "reading": "そのえいがのけつまつをきいて、なみだをながさずにはいられませんでした。",
+          "romaji": "sono eiga no ketsumatsu o kiite, namida o nagasazu ni wa iraremasen deshita.",
+          "usageNote": "感情を抑えられず泣いてしまう。"
+        },
+        {
+          "phrase": "彼の努力を見て、応援せずにはいられません。",
+          "reading": "かれのどりょくをみて、おうえんせずにはいられません。",
+          "romaji": "kare no doryoku o mite, ouen sezu ni wa iraremasen.",
+          "usageNote": "応援したい気持ちを抑えられない。"
+        },
+        {
+          "phrase": "新しい結果が発表されると、すぐに確認せずにはいられません。",
+          "reading": "あたらしいけっかがはっぴょうされると、すぐにかくにんせずにはいられません。",
+          "romaji": "atarashii kekka ga happyou sareru to, sugu ni kakunin sezu ni wa iraremasen.",
+          "usageNote": "強い関心から確認してしまう。"
+        }
+      ],
+      "mistakes": [
+        "「ずにはいられない」は感情や衝動を抑えられないことを表します。",
+        "「する」は「しずには」ではなく「せずには」になります。"
+      ],
+      "practices": [
+        {
+          "question": "「する」の正しい形はどれですか。",
+          "options": [
+            "しずにはいられない",
+            "せずにはいられない",
+            "さずにはいられない"
+          ],
+          "answerIndex": 1,
+          "explanation": "「する」は「せずにはいられない」です。"
+        },
+        {
+          "question": "感動して泣いてしまう気持ちを表すのはどれですか。",
+          "options": [
+            "泣かずにはいられない",
+            "泣くことはない",
+            "泣いた末に"
+          ],
+          "answerIndex": 0,
+          "explanation": "抑えられない感情や衝動に使います。"
+        },
+        {
+          "question": "「ずにはいられない」の意味はどれですか。",
+          "options": [
+            "どうしてもしてしまう",
+            "する必要がない",
+            "する前に"
+          ],
+          "answerIndex": 0,
+          "explanation": "気持ちや状況から行動を抑えられないことを表します。"
+        }
+      ],
+      "revision": 1,
+      "category_id": "daily-life"
+    },
+    {
+      "id": "ja.lesson.n1.inevitable-reaction",
+      "jlpt": {
+        "classification": "estimated",
+        "confidence": "medium",
+        "rationale": "公的説明・職業的な文章・複雑な議論で使われる上級表現として配置。",
+        "level": "N1"
+      },
+      "topic": "強い反応・影響",
+      "title": "「ないではおかない」で必ず起こる反応を表す",
+      "summary": "ある行動や出来事が、強い反応や結果を引き起こすことを説明します。",
+      "explanation": "「ないではおかない」は、ある行動や出来事が、必ず何らかの反応・結果を引き起こすことを表します。人の感情や社会的な影響などについて、強い確信を持って述べるときに使います。やや硬い表現で、書き言葉や評論などに見られます。",
+      "points": [
+        "この作品は見る人を感動させないではおきません。",
+        "その発言は議論を引き起こさないではおきません。",
+        "彼の行動は周囲に影響を与えないではおきません。"
+      ],
+      "examples": [
+        {
+          "phrase": "この映画は、多くの人に深い感動を与えないではおきません。",
+          "reading": "このえいがは、おおくのひとにふかいかんどうをあたえないではおきません。",
+          "romaji": "kono eiga wa, ooku no hito ni fukai kandou o ataenai de wa okimasen.",
+          "usageNote": "作品が強い感情を必ず引き起こすと述べる。"
+        },
+        {
+          "phrase": "その提案は、社内で大きな議論を呼び起こさないではおきません。",
+          "reading": "そのていあんは、しゃないでおおきなぎろんをよびおこさないではおきません。",
+          "romaji": "sono teian wa, shanai de ookina giron o yobiokosanai de wa okimasen.",
+          "usageNote": "提案が反応を引き起こすと予想する。"
+        },
+        {
+          "phrase": "今回の決定は、地域社会に変化をもたらさないではおきません。",
+          "reading": "こんかいのけっていは、ちいきしゃかいにへんかをもたらさないではおきません。",
+          "romaji": "konkai no kettei wa, chiiki shakai ni henka o motarasanai de wa okimasen.",
+          "usageNote": "決定が影響を生むことを強調する。"
+        }
+      ],
+      "mistakes": [
+        "「ないではおかない」は話し手が何かをする衝動ではなく、対象が反応や結果を引き起こす意味です。",
+        "「ずにはいられない」と主語・意味の違いを区別します。"
+      ],
+      "practices": [
+        {
+          "question": "作品が人々に必ず感動を与えると強調するのはどれですか。",
+          "options": [
+            "感動を与えないではおきません",
+            "感動せずにはいられません",
+            "感動することはありません"
+          ],
+          "answerIndex": 0,
+          "explanation": "対象が反応を引き起こす意味では「ないではおかない」を使います。"
+        },
+        {
+          "question": "自分が笑うのを抑えられない表現はどれですか。",
+          "options": [
+            "笑わせないではおかない",
+            "笑わずにはいられない",
+            "笑うにすぎない"
+          ],
+          "answerIndex": 1,
+          "explanation": "自分の衝動には「ずにはいられない」を使います。"
+        },
+        {
+          "question": "「ないではおかない」の意味に近いものはどれですか。",
+          "options": [
+            "必ず反応や結果を引き起こす",
+            "行動する必要がない",
+            "条件に関係なく同じ"
+          ],
+          "answerIndex": 0,
+          "explanation": "何かが強い反応や結果を生み出すことを表します。"
         }
       ],
       "revision": 1,
