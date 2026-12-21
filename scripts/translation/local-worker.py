@@ -649,6 +649,12 @@ class LocalSemanticReviewer:
             allow_patterns=REVIEWER_FILES
         )
         model_path=os.path.join(path,REVIEWER_FILES[0])
+        digest=hashlib.sha256()
+        with open(model_path,"rb") as model_file:
+            for chunk in iter(lambda:model_file.read(8*1024*1024),b""):
+                digest.update(chunk)
+        if digest.hexdigest()!=REVIEWER_SHA256:
+            raise RuntimeError("Pinned Qwen3-4B GGUF SHA-256 verification failed.")
         self.model=Llama(
             model_path=model_path,n_ctx=8192,n_threads=4,n_batch=512,
             n_gpu_layers=0,use_mmap=True,verbose=False
