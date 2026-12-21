@@ -61,10 +61,10 @@ permissions:
   contents: read
   id-token: write
 concurrency:
-  # Replace stale U4.0 workers when the QA profile changes. Main/production has
-  # a separate group; Supabase row locks and the shared staging budget protect retries.
-  group: ${{ github.ref == 'refs/heads/u4.0-japanese-expansion' && 'u3-11-local-translation-worker' || 'u3-11-local-translation-worker-main' }}
-  cancel-in-progress: true
+  # U4.0 uses its own staging worker slot; database row locks and the shared
+  # daily budget safely coordinate bounded parallel workers. Main stays separate.
+  group: ${{ github.ref == 'refs/heads/u4.0-japanese-expansion' && 'u3-11-local-translation-worker-u4' || 'u3-11-local-translation-worker-main' }}
+  cancel-in-progress: false
 jobs:
   # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
   # The budget counts all attempts already made on the current UTC day, including failed attempts.
