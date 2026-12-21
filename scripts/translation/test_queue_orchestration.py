@@ -54,11 +54,16 @@ class FakeBatchReviewer:
         self.reject_fluency=set(reject_fluency or [])
     def review_batch(self,records):
         self.batches.append(records)
-        return [
-            {"approved":record["source"].get("headword")!="reject",
-             "issues":[] if record["source"].get("headword")!="reject" else ["definition meaning mismatch"]}
-            for record in records
-        ]
+        verdicts=[]
+        for record in records:
+            headword=record["source"].get("headword")
+            if headword=="reject":
+                verdicts.append({"approved":False,"issues":["definition meaning mismatch"]})
+            elif headword in self.reject_fluency:
+                verdicts.append({"approved":False,"issues":["unnatural wording"]})
+            else:
+                verdicts.append({"approved":True,"issues":[]})
+        return verdicts
     def review_fluency_batch(self,records):
         self.fluency_batches.append(records)
         return [
@@ -139,8 +144,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
         self.assertEqual(result,{"claimed":2,"published":2,"reused":0,"superseded":0,"failed":0})
         self.assertEqual(len(reviewer.batches),1)
         self.assertEqual(len(reviewer.batches[0]),2)
-        self.assertEqual(len(reviewer.fluency_batches),1)
-        self.assertEqual(len(reviewer.fluency_batches[0]),2)
+        self.assertEqual(reviewer.fluency_batches,[])
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
 
     def test_batch_fluency_rejection_fails_only_the_affected_job(self):
@@ -149,6 +153,8 @@ class TranslationQueueOrchestration(unittest.TestCase):
         bridge=FakeBridge([sample_job(35),sample_job(36,headword="bad")])
         result=worker.run_queue(2,bridge,lambda:models)
         self.assertEqual(result,{"claimed":2,"published":1,"reused":0,"superseded":0,"failed":1})
+        self.assertEqual(len(reviewer.batches),1)
+        self.assertEqual(reviewer.fluency_batches,[])
         published=[call["job_id"] for call in bridge.calls if call["action"]=="publish"]
         failed=[call["job_id"] for call in bridge.calls if call["action"]=="fail"]
         self.assertEqual(published,[35])
