@@ -4,6 +4,18 @@
 
 ## U4.0 Japanese source-course implementation
 
+### Japanese Lessons source package
+
+The in-progress Japanese Lessons catalogue is `content/languages/ja/lessons/source-content.json`:
+- 20 original source lessons: 10 estimated N5 and 10 estimated N4.
+- 60 practice questions, with three answer-keyed questions per lesson.
+- N5 foundations include greetings, self-introduction, core sentence patterns, demonstratives, location particles, time, polite verbs, adjectives, requests and plans.
+- N4 expansion covers past events, plain forms, comparisons, counters, giving/receiving, action examples, ability, opinions, reasons and polite prohibitions.
+- Each lesson includes Japanese explanations, key points, examples with kana readings and romaji, common learner mistakes, and practice explanations.
+- JLPT bands are internal curriculum estimates, not official exhaustive classifications. The package is source-only and is not runtime-enabled; en/zh/ms lesson translations remain separate reviewer-owned Translation Bus records.
+
+The dedicated validator is `scripts/japanese/validate-japanese-lessons.mjs`; its regression suite is `tests/japanese-lessons-source.test.mjs`. The workflow `.github/workflows/u4.0-japanese-lessons-validation.yml` validates the source package and answer keys on relevant branch changes.
+
 The source course is separate from the U3.10 Japanese translations used by existing courses. U4.0 source records are Japanese-only; the Translation Bus reviewer owns English, Simplified Chinese and Malaysian Standard Malay outputs. Do not add reviewer-owned target translations to Japanese source records, and do not manually rewrite rejected reviewer output without explicit owner approval.
 
 The Japanese source catalogue is `content/languages/ja/dictionary/source-content.json`:
