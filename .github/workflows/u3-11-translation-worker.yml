@@ -26,7 +26,7 @@ on:
         description: Maximum jobs to process in this run (claimed in batches of ten; Supabase daily budget remains the hard cap)
         required: true
         type: number
-        default: 9000
+        default: 1000
       scan_course_inventory:
         description: Run a one-time full static and database-backed course inventory (requires source enqueue enabled)
         required: true
@@ -64,7 +64,7 @@ concurrency:
   # U4.0 uses its own staging worker slot; database row locks and the shared
   # daily budget safely coordinate bounded parallel workers. Main stays separate.
   group: ${{ github.ref == 'refs/heads/u4.0-japanese-expansion' && 'u3-11-local-translation-worker-u4' || 'u3-11-local-translation-worker-main' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
   # The budget counts all attempts already made on the current UTC day, including failed attempts.
@@ -245,6 +245,6 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             LIMIT="${{ inputs.limit }}"
           else
-            LIMIT=9000
+            LIMIT=1000
           fi
           python scripts/translation/local-worker.py --run-queue --limit "$LIMIT"
