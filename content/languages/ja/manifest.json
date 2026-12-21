@@ -122,7 +122,9 @@
       "releaseStatus": "in-progress",
       "runtimeEnabled": false,
       "translationOwnership": "Japanese lesson source records are source-only; en/zh/ms translations are separate revision-aware Translation Bus reviewer outputs",
-      "editorialStatus": "Original model-assisted instructional drafts; deterministic source and answer-key validation applies; independent human linguistic review remains post-release follow-up"
+      "editorialStatus": "Original model-assisted instructional drafts; deterministic source and answer-key validation applies; independent human linguistic review remains post-release follow-up",
+      "runtimeAsset": "data/japanese-lessons-u4.0.js",
+      "runtimeAdapter": "scripts/japanese/export-japanese-lessons.mjs"
     },
     "dailyLearning": {
       "status": "not-started",
