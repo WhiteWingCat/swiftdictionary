@@ -1302,6 +1302,7 @@ def run_queue(limit,bridge,model_factory=None):
                 continue
             group_key=(candidate.get("content_type"),candidate.get("source_language"),candidate.get("target_language"))
             grouped.setdefault(group_key,[]).append(candidate)
+        review_candidates_by_group={}
         for (group_kind,group_source,group_target),group_jobs in grouped.items():
             use_dictionary_batch=hasattr(reviewer,"review_batch")
             if len(group_jobs)<2 and not use_dictionary_batch:
@@ -1325,7 +1326,7 @@ def run_queue(limit,bridge,model_factory=None):
             if not use_dictionary_batch:
                 continue
 
-            review_candidates=[]
+            group_candidates=[]
             for item,(translated,source_fields,target_fields) in zip(group_jobs,batch_results):
                 job_id=item.get("id")
                 qa_metrics={"structural_qa_ms":0.0,"similarity_screen_ms":0.0,
@@ -1347,22 +1348,26 @@ def run_queue(limit,bridge,model_factory=None):
                     pre_review[job_id]={**qa_metrics,"failed_stage":"similarity_screen",
                         "error":f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}."}
                     continue
-                review_candidates.append({
+                group_candidates.append({
                     "job":item,"translated":translated,"similarity":similarity,
-                    "qa_metrics":qa_metrics,
+                    "qa_metrics":qa_metrics,"source_language":group_source,
+                    "target_language":group_target,"content_type":group_kind,
                 })
-            if not review_candidates:
-                continue
+            if group_candidates:
+                review_candidates_by_group.setdefault((group_kind,group_source),[]).extend(group_candidates)
+
+        # The reviewer supports mixed target languages with per-record language
+        # metadata and target-specific fluency guidance. Combine target groups
+        # into one bounded inference to avoid repeating the same 8B model setup
+        # and prompt overhead three times for a ten-job claim.
+        for (review_kind,review_source),review_candidates in review_candidates_by_group.items():
             review_records=[{
                 "source":candidate["job"]["source_payload"],
                 "target":candidate["translated"],
-                "source_language":group_source,"target_language":group_target,
-                "content_type":group_kind,
+                "source_language":review_source,
+                "target_language":candidate["target_language"],
+                "content_type":review_kind,
             } for candidate in review_candidates]
-            # review_batch already checks semantic fidelity AND target-language fluency
-            # in one independent Qwen inference (see LocalSemanticReviewer.review).
-            # Calling review_fluency_batch again duplicated the same 8B CPU inference
-            # for every compatible group without adding an independent model or signal.
             review_started=time.perf_counter()
             try:
                 verdicts=reviewer.review_batch(review_records)
@@ -1370,7 +1375,8 @@ def run_queue(limit,bridge,model_factory=None):
                     raise ValueError("Batch reviewer returned an incomplete verdict set")
             except Exception as batch_review_error:
                 print(json.dumps({"event":"semantic_fluency_review_batch_fallback",
-                    "source_language":group_source,"target_language":group_target,
+                    "source_language":review_source,
+                    "target_languages":sorted({candidate["target_language"] for candidate in review_candidates}),
                     "batch_size":len(review_candidates),"reason":str(batch_review_error)[:300]}),file=sys.stderr)
                 # The per-record path below remains the fail-closed fallback and
                 # still runs both semantic and fluency checks before publication.
@@ -1379,6 +1385,7 @@ def run_queue(limit,bridge,model_factory=None):
             per_review_ms=round(batch_review_ms/len(review_candidates),3)
             for candidate,verdict in zip(review_candidates,verdicts):
                 item=candidate["job"]; job_id=item.get("id")
+                target_language=candidate["target_language"]
                 qa_metrics={**candidate["qa_metrics"],
                     "semantic_review_ms":per_review_ms,
                     "semantic_review_batch_size":len(review_candidates),
@@ -1387,12 +1394,12 @@ def run_queue(limit,bridge,model_factory=None):
                 semantic_error=None
                 if verdict.get("approved") is not True:
                     issues=verdict.get("issues",[])
-                    if group_kind=="dictionary_entry" and is_headword_only_rejection(issues):
+                    if review_kind=="dictionary_entry" and is_headword_only_rejection(issues):
                         fallback_started=time.perf_counter()
                         try:
                             headword_check=review_with_headword_backtranslation(
-                                item["source_payload"],candidate["translated"],group_source,
-                                group_target,group_kind,translator,reviewer,
+                                item["source_payload"],candidate["translated"],review_source,
+                                target_language,review_kind,translator,reviewer,
                                 known_rejection_issues=issues
                             )
                             extra_review_ms=round((time.perf_counter()-fallback_started)*1000,3)
