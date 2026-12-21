@@ -238,6 +238,7 @@ jobs:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: scripts/translation/requirements-local.txt
+          cache-dependency-path: scripts/translation/requirements-local.txt
       - uses: actions/cache@v4
         if: steps.worker_settings.outputs.worker_enabled == 'true'
         with:
