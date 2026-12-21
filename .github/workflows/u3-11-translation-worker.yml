@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'data/**'
+      - 'content/languages/**'
       - 'js/languages/**'
       - 'js/core/content-loader.js'
       - 'lessons.js'
@@ -138,11 +139,12 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
             BASE="$(git rev-parse "$HEAD_SHA^")"
           fi
-          for lang in en zh ms ja; do
+          for lang in en zh ms; do
             node scripts/translation/detect-changed-dictionary-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/dict-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/dict-removed-$lang.jsonl"
             node scripts/translation/detect-changed-lesson-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/lesson-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/lesson-removed-$lang.jsonl"
             node scripts/translation/detect-changed-daily-learning-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/daily-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/daily-removed-$lang.jsonl"
           done
+          node scripts/translation/detect-changed-dictionary-sources.mjs --language ja --base "$BASE" --head "$HEAD_SHA" --out /tmp/u311-source-diffs/dict-ja.jsonl --removed-out /tmp/u311-source-diffs/dict-removed-ja.jsonl
           for lang in en zh; do
             node scripts/translation/detect-changed-flashcard-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/flashcards-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/flashcards-removed-$lang.jsonl"
           done
