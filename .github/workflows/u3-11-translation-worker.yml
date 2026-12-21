@@ -71,6 +71,12 @@ jobs:
   # Synthetic source fixtures are enqueued directly through the service-role RPC; keep source_enqueue_enabled=false for these runs. Production settings default to disabled.
   # Large U4.0 Japanese dictionary batches must use the same bounded queue and daily-budget safeguards.
   translate:
+    name: Local translation worker ${{ matrix.worker_slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        worker_slot: ${{ fromJSON(github.ref == 'refs/heads/u4.0-japanese-expansion' && '[1,2,3]' || '[1]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
