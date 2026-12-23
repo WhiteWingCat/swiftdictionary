@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-01",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -7666,12 +7666,12 @@
       "senses": [
         {
           "id": "ja.sense.gohan.1",
-          "definitionJa": "ごはん。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "ごはんは、米を炊いた食べ物です。朝食や昼食などの食事全体を指すこともあります。",
           "examples": [
             {
-              "sentence": "「ごはん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさごはんにごはんとみそしるをたべます。",
+              "reading": "あさごはんにごはんとみそしるをたべます。",
+              "romaji": "asagohan ni gohan to misoshiru o tabemasu"
             }
           ]
         }
@@ -7685,7 +7685,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -7709,12 +7709,12 @@
       "senses": [
         {
           "id": "ja.sense.mizu-b03.1",
-          "definitionJa": "みず。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "水は、飲んだり料理に使ったりする、色や味がほとんどない液体です。",
           "examples": [
             {
-              "sentence": "「みず」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "のどがかわいたのでみずをのみます。",
+              "reading": "のどがかわいたのでみずをのみます。",
+              "romaji": "nodo ga kawaita node mizu o nomimasu"
             }
           ]
         }
@@ -7728,7 +7728,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -7752,12 +7752,12 @@
       "senses": [
         {
           "id": "ja.sense.ocha.1",
-          "definitionJa": "おちゃ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "お茶は、茶葉を湯で煮出した飲み物です。日常会話では緑茶を指すことが多い語です。",
           "examples": [
             {
-              "sentence": "「おちゃ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しょくじのあとでおちゃをのみます。",
+              "reading": "しょくじのあとでおちゃをのみます。",
+              "romaji": "shokuji no ato de ocha o nomimasu"
             }
           ]
         }
@@ -7771,7 +7771,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -7795,12 +7795,12 @@
       "senses": [
         {
           "id": "ja.sense.koucha.1",
-          "definitionJa": "こうちゃ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "紅茶は、茶葉を発酵させて作る、赤褐色の香り高いお茶です。",
           "examples": [
             {
-              "sentence": "「こうちゃ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさはミルクをいれたこうちゃをのみます。",
+              "reading": "あさはみるくをいれたこうちゃをのみます。",
+              "romaji": "asa wa miruku o ireta koucha o nomimasu"
             }
           ]
         }
@@ -7814,7 +7814,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -7838,12 +7838,12 @@
       "senses": [
         {
           "id": "ja.sense.gyuunyuu.1",
-          "definitionJa": "ぎゅうにゅう。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "牛乳は、牛から搾った乳を加工した飲み物で、料理や菓子にも使われます。",
           "examples": [
             {
-              "sentence": "「ぎゅうにゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいあさコップいっぱいのぎゅうにゅうをのみます。",
+              "reading": "まいあさこっぷいっぱいのぎゅうにゅうをのみます。",
+              "romaji": "mai asa koppu ippai no gyuunyuu o nomimasu"
             }
           ]
         }
@@ -7857,7 +7857,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -7881,12 +7881,12 @@
       "senses": [
         {
           "id": "ja.sense.satou.1",
-          "definitionJa": "さとう。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "砂糖は、甘味をつけるために食品や飲み物に加える甘い調味料です。",
           "examples": [
             {
-              "sentence": "「さとう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうちゃにさとうをすこしいれます。",
+              "reading": "こうちゃにさとうをすこしいれます。",
+              "romaji": "koucha ni satou o sukoshi iremasu"
             }
           ]
         }
@@ -7900,7 +7900,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -7924,12 +7924,12 @@
       "senses": [
         {
           "id": "ja.sense.shio.1",
-          "definitionJa": "しお。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "塩は、料理の味付けに使う、塩辛い味の調味料です。",
           "examples": [
             {
-              "sentence": "「しお」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "スープにしおをすこしくわえます。",
+              "reading": "すーぷにしおをすこしくわえます。",
+              "romaji": "suupu ni shio o sukoshi kuwaemasu"
             }
           ]
         }
@@ -7943,7 +7943,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -7967,12 +7967,12 @@
       "senses": [
         {
           "id": "ja.sense.shouyu.1",
-          "definitionJa": "しょうゆ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "しょうゆは、大豆や小麦などを発酵させて作る、日本で広く使われる液体の調味料です。",
           "examples": [
             {
-              "sentence": "「しょうゆ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さしみにしょうゆをつけてたべます。",
+              "reading": "さしみにしょうゆをつけてたべます。",
+              "romaji": "sashimi ni shouyu o tsukete tabemasu"
             }
           ]
         }
@@ -7986,7 +7986,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8010,12 +8010,12 @@
       "senses": [
         {
           "id": "ja.sense.miso.1",
-          "definitionJa": "みそ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "みそは、大豆などを発酵させて作る、日本の伝統的な調味料です。みそ汁や料理に使います。",
           "examples": [
             {
-              "sentence": "「みそ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はははみそしるをつくっています。",
+              "reading": "はははみそしるをつくっています。",
+              "romaji": "haha wa misoshiru o tsukutte imasu"
             }
           ]
         }
@@ -8029,7 +8029,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8053,12 +8053,12 @@
       "senses": [
         {
           "id": "ja.sense.sushi.1",
-          "definitionJa": "すし。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "すしは、酢を混ぜたご飯に魚介類や野菜などを組み合わせた日本料理です。",
           "examples": [
             {
-              "sentence": "「すし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゅうまつにかぞくとすしをたべました。",
+              "reading": "しゅうまつにかぞくとすしをたべました。",
+              "romaji": "shuumatsu ni kazoku to sushi o tabemashita"
             }
           ]
         }
@@ -8072,7 +8072,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8096,12 +8096,12 @@
       "senses": [
         {
           "id": "ja.sense.sashimi.1",
-          "definitionJa": "さしみ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "刺身は、新鮮な魚介類などを生のまま薄く切って食べる日本料理です。",
           "examples": [
             {
-              "sentence": "「さしみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しんせんなさかなでさしみをつくります。",
+              "reading": "しんせんなさかなでさしみをつくります。",
+              "romaji": "shinsen na sakana de sashimi o tsukurimasu"
             }
           ]
         }
@@ -8115,7 +8115,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -8139,12 +8139,12 @@
       "senses": [
         {
           "id": "ja.sense.yasai.1",
-          "definitionJa": "やさい。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "野菜は、食用にする植物やその葉、茎、根、実などの総称です。",
           "examples": [
             {
-              "sentence": "「やさい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいにちやさいをたくさんたべます。",
+              "reading": "まいにちやさいをたくさんたべます。",
+              "romaji": "mainichi yasai o takusan tabemasu"
             }
           ]
         }
@@ -8158,7 +8158,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8182,12 +8182,12 @@
       "senses": [
         {
           "id": "ja.sense.kudamono.1",
-          "definitionJa": "くだもの。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "果物は、木や草になる果実のうち、甘みがあり生で食べることが多い食品です。",
           "examples": [
             {
-              "sentence": "「くだもの」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさごはんにくだものをたべます。",
+              "reading": "あさごはんにくだものをたべます。",
+              "romaji": "asagohan ni kudamono o tabemasu"
             }
           ]
         }
@@ -8201,7 +8201,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8225,12 +8225,12 @@
       "senses": [
         {
           "id": "ja.sense.ringo.1",
-          "definitionJa": "りんご。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "りんごは、丸い形をした果物で、甘みと酸味があり、生食や菓子作りに使われます。",
           "examples": [
             {
-              "sentence": "「りんご」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りんごをふたつかいました。",
+              "reading": "りんごをふたつかいました。",
+              "romaji": "ringo o futatsu kaimashita"
             }
           ]
         }
@@ -8244,7 +8244,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8268,12 +8268,12 @@
       "senses": [
         {
           "id": "ja.sense.mikan.1",
-          "definitionJa": "みかん。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "みかんは、皮を手でむいて食べられる、小さな柑橘類の果物です。",
           "examples": [
             {
-              "sentence": "「みかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ふゆになるとみかんをよくたべます。",
+              "reading": "ふゆになるとみかんをよくたべます。",
+              "romaji": "fuyu ni naru to mikan o yoku tabemasu"
             }
           ]
         }
@@ -8287,7 +8287,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8311,12 +8311,12 @@
       "senses": [
         {
           "id": "ja.sense.banana.1",
-          "definitionJa": "バナナ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "バナナは、黄色い皮をむいて食べる、細長くて甘い果物です。",
           "examples": [
             {
-              "sentence": "「バナナ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "バナナをいっぽんください。",
+              "reading": "ばななをいっぽんください。",
+              "romaji": "banana o ippon kudasai"
             }
           ]
         }
@@ -8330,7 +8330,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8354,12 +8354,12 @@
       "senses": [
         {
           "id": "ja.sense.ichigo.1",
-          "definitionJa": "いちご。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "いちごは、小さな種のような粒が表面にあり、赤く熟すことが多い甘酸っぱい果物です。",
           "examples": [
             {
-              "sentence": "「いちご」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "いちごにれんにゅうをかけてたべます。",
+              "reading": "いちごにれんにゅうをかけてたべます。",
+              "romaji": "ichigo ni rennyuu o kakete tabemasu"
             }
           ]
         }
@@ -8373,7 +8373,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8397,12 +8397,12 @@
       "senses": [
         {
           "id": "ja.sense.budou.1",
-          "definitionJa": "ぶどう。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "ぶどうは、房になって実り、丸い実を生で食べたり加工したりする果物です。",
           "examples": [
             {
-              "sentence": "「ぶどう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "れいぞうこにぶどうがあります。",
+              "reading": "れいぞうこにぶどうがあります。",
+              "romaji": "reizouko ni budou ga arimasu"
             }
           ]
         }
@@ -8416,7 +8416,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8440,12 +8440,12 @@
       "senses": [
         {
           "id": "ja.sense.momo.1",
-          "definitionJa": "もも。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "ももは、やわらかい果肉と甘い香りが特徴の、夏に旬を迎える果物です。",
           "examples": [
             {
-              "sentence": "「もも」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なつにあまいももをたべました。",
+              "reading": "なつにあまいももをたべました。",
+              "romaji": "natsu ni amai momo o tabemashita"
             }
           ]
         }
@@ -8459,7 +8459,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8483,12 +8483,12 @@
       "senses": [
         {
           "id": "ja.sense.nashi.1",
-          "definitionJa": "なし。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "なしは、水分が多く、しゃりしゃりした食感とさっぱりした甘みが特徴の果物です。",
           "examples": [
             {
-              "sentence": "「なし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なしはみずぶんがおおいくだものです。",
+              "reading": "なしはみずぶんがおおいくだものです。",
+              "romaji": "nashi wa mizubun ga ooi kudamono desu"
             }
           ]
         }
@@ -8502,7 +8502,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -8526,12 +8526,12 @@
       "senses": [
         {
           "id": "ja.sense.suika.1",
-          "definitionJa": "すいか。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "すいかは、緑色の皮と水分の多い赤い果肉を持つ、夏によく食べられる果物です。",
           "examples": [
             {
-              "sentence": "「すいか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あついひにすいかをたべます。",
+              "reading": "あついひにすいかをたべます。",
+              "romaji": "atsui hi ni suika o tabemasu"
             }
           ]
         }
@@ -8545,7 +8545,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8569,12 +8569,12 @@
       "senses": [
         {
           "id": "ja.sense.tomato.1",
-          "definitionJa": "トマト。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "トマトは、赤く熟すことが多く、みずみずしい果肉を持つ野菜です。",
           "examples": [
             {
-              "sentence": "「トマト」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "トマトをきってサラダにいれます。",
+              "reading": "とまとをきってさらだにいれます。",
+              "romaji": "tomato o kitte sarada ni iremasu"
             }
           ]
         }
@@ -8588,7 +8588,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -8612,12 +8612,12 @@
       "senses": [
         {
           "id": "ja.sense.kyuuri.1",
-          "definitionJa": "きゅうり。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "きゅうりは、細長く緑色をした野菜で、生のままサラダや漬物などに使われます。",
           "examples": [
             {
-              "sentence": "「きゅうり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きゅうりをうすくきります。",
+              "reading": "きゅうりをうすくきります。",
+              "romaji": "kyuuri o usuku kirimasu"
             }
           ]
         }
@@ -8631,7 +8631,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8655,12 +8655,12 @@
       "senses": [
         {
           "id": "ja.sense.ninjin.1",
-          "definitionJa": "にんじん。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "にんじんは、オレンジ色の根を食べる野菜で、煮物やスープ、サラダなどに使われます。",
           "examples": [
             {
-              "sentence": "「にんじん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "にんじんをこまかくきってスープにいれます。",
+              "reading": "にんじんをこまかくきってすーぷにいれます。",
+              "romaji": "ninjin o komakaku kitte suupu ni iremasu"
             }
           ]
         }
@@ -8674,7 +8674,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8698,12 +8698,12 @@
       "senses": [
         {
           "id": "ja.sense.tamanegi.1",
-          "definitionJa": "たまねぎ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "たまねぎは、薄い皮に包まれた丸い野菜で、切ったり加熱したりして料理に使います。",
           "examples": [
             {
-              "sentence": "「たまねぎ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たまねぎをいためてカレーにいれます。",
+              "reading": "たまねぎをいためてかれーにいれます。",
+              "romaji": "tamanegi o itamete karee ni iremasu"
             }
           ]
         }
@@ -8717,7 +8717,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8741,12 +8741,12 @@
       "senses": [
         {
           "id": "ja.sense.jagaimo.1",
-          "definitionJa": "じゃがいも。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "じゃがいもは、地下にできるいもを食べる野菜で、煮る、焼く、揚げるなどして調理します。",
           "examples": [
             {
-              "sentence": "「じゃがいも」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じゃがいもをゆでてからつぶします。",
+              "reading": "じゃがいもをゆでてからつぶします。",
+              "romaji": "jagaimo o yudete kara tsubushimasu"
             }
           ]
         }
@@ -8760,7 +8760,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8784,12 +8784,12 @@
       "senses": [
         {
           "id": "ja.sense.daikon.1",
-          "definitionJa": "だいこん。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "だいこんは、白く太い根を食べる野菜で、煮物や汁物、漬物などに使われます。",
           "examples": [
             {
-              "sentence": "「だいこん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "だいこんをうすくきってみそしるにいれます。",
+              "reading": "だいこんをうすくきってみそしるにいれます。",
+              "romaji": "daikon o usuku kitte misoshiru ni iremasu"
             }
           ]
         }
@@ -8803,7 +8803,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8827,12 +8827,12 @@
       "senses": [
         {
           "id": "ja.sense.hakusai.1",
-          "definitionJa": "はくさい。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "はくさいは、葉が重なって大きな球状になる野菜で、鍋料理や漬物によく使われます。",
           "examples": [
             {
-              "sentence": "「はくさい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はくさいをなべにいれてにます。",
+              "reading": "はくさいをなべにいれてにます。",
+              "romaji": "hakusai o nabe ni irete nimasu"
             }
           ]
         }
@@ -8846,7 +8846,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -8870,12 +8870,12 @@
       "senses": [
         {
           "id": "ja.sense.kyabetsu.1",
-          "definitionJa": "キャベツ。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "キャベツは、葉が重なって球状になる野菜で、生食や炒め物、煮込み料理などに使われます。",
           "examples": [
             {
-              "sentence": "「キャベツ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "キャベツをせんぎりにします。",
+              "reading": "きゃべつをせんぎりにします。",
+              "romaji": "kyabetsu o sengiri ni shimasu"
             }
           ]
         }
@@ -8889,7 +8889,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -8913,12 +8913,12 @@
       "senses": [
         {
           "id": "ja.sense.hourensou.1",
-          "definitionJa": "ほうれんそう。食事や飲み物として口にするもの、または食事に関係する語。",
+          "definitionJa": "ほうれんそうは、濃い緑色の葉を食べる野菜で、おひたしや炒め物などに使われます。",
           "examples": [
             {
-              "sentence": "「ほうれんそう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ほうれんそうをゆでてたべます。",
+              "reading": "ほうれんそうをゆでてたべます。",
+              "romaji": "hourensou o yudete tabemasu"
             }
           ]
         }
@@ -8932,7 +8932,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
