@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-21",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-22",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -42062,9 +42062,9 @@
     },
     {
       "id": "ja.word.kenchousho-b04",
-      "writtenForm": "けんちょうしょ",
-      "reading": "けんちょうしょ",
-      "romaji": "kenchousho",
+      "writtenForm": "県庁舎",
+      "reading": "けんちょうしゃ",
+      "romaji": "kenchousha",
       "partOfSpeech": [
         "noun"
       ],
@@ -42101,7 +42101,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shiyakusho-b04",
