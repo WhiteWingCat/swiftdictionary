@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-17",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-18",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -72767,7 +72767,7 @@
           "examples": [
             {
               "sentence": "子どもたちは公園で元気に遊んでいます。",
-              "reading": "こどもたちはこうえんでげんきにあそんでいます。",
+              "reading": "こどもたちはこうえんでげんきにあそんでいます",
               "romaji": "Kodomo tachi wa kouen de genki ni asonde imasu."
             }
           ]
@@ -72782,7 +72782,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -72811,7 +72811,7 @@
           "examples": [
             {
               "sentence": "駅まで歩いて行きました。",
-              "reading": "えきまであるいていきました。",
+              "reading": "えきまであるいていきました",
               "romaji": "Eki made aruite ikimashita."
             }
           ]
@@ -72826,7 +72826,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -72855,7 +72855,7 @@
           "examples": [
             {
               "sentence": "遅刻しそうになり、駅まで走りました。",
-              "reading": "ちこくしそうになり、えきまではしりました。",
+              "reading": "ちこくしそうになりえきまではしりました",
               "romaji": "Chikoku shisou ni nari, eki made hashirimashita."
             }
           ]
@@ -72870,7 +72870,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -72899,7 +72899,7 @@
           "examples": [
             {
               "sentence": "夏休みに海で泳ぎました。",
-              "reading": "なつやすみにうみでおよぎました。",
+              "reading": "なつやすみにうみでおよぎました",
               "romaji": "Natsuyasumi ni umi de oyogimashita."
             }
           ]
@@ -72914,7 +72914,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -72943,7 +72943,7 @@
           "examples": [
             {
               "sentence": "祭りで友達と踊りました。",
-              "reading": "まつりでともだちとおどりました。",
+              "reading": "まつりでともだちとおどりました",
               "romaji": "Matsuri de tomodachi to odorimashita."
             }
           ]
@@ -72958,7 +72958,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -72987,7 +72987,7 @@
           "examples": [
             {
               "sentence": "みんなで誕生日の歌を歌いました。",
-              "reading": "みんなでたんじょうびのうたをうたいました。",
+              "reading": "みんなでたんじょうびのうたをうたいました",
               "romaji": "Minna de tanjoubi no uta o utaimashita."
             }
           ]
@@ -73002,7 +73002,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73031,7 +73031,7 @@
           "examples": [
             {
               "sentence": "彼の冗談を聞いて、思わず笑いました。",
-              "reading": "かれのじょうだんをきいて、おもわずわらいました。",
+              "reading": "かれのじょうだんをきいておもわずわらいました",
               "romaji": "Kare no joudan o kiite, omowazu waraimashita."
             }
           ]
@@ -73046,7 +73046,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73163,7 +73163,7 @@
           "examples": [
             {
               "sentence": "出かける前に鍵を持つのを忘れました。",
-              "reading": "でかけるまえにかぎをもつのをわすれました。",
+              "reading": "でかけるまえにかぎをもつのをわすれました",
               "romaji": "Dekakeru mae ni kagi o motsu no o wasuremashita."
             }
           ]
@@ -73178,7 +73178,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73207,7 +73207,7 @@
           "examples": [
             {
               "sentence": "新しい漢字をノートに書いて覚えます。",
-              "reading": "あたらしいかんじをのーとにかいておぼえます。",
+              "reading": "あたらしいかんじをのーとにかいておぼえます",
               "romaji": "Atarashii kanji o nooto ni kaite oboemasu."
             }
           ]
@@ -73222,7 +73222,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73251,7 +73251,7 @@
           "examples": [
             {
               "sentence": "答えを出す前に、よく考えてください。",
-              "reading": "こたえをだすまえに、よくかんがえてください。",
+              "reading": "こたえをだすまえによくかんがえてください",
               "romaji": "Kotae o dasu mae ni, yoku kangaete kudasai."
             }
           ]
@@ -73266,7 +73266,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73295,7 +73295,7 @@
           "examples": [
             {
               "sentence": "大学で日本の歴史を学んでいます。",
-              "reading": "だいがくでにほんのれきしをまなんでいます。",
+              "reading": "だいがくでにほんのれきしをまなんでいます",
               "romaji": "Daigaku de Nihon no rekishi o manande imasu."
             }
           ]
@@ -73310,7 +73310,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73339,7 +73339,7 @@
           "examples": [
             {
               "sentence": "毎週、先生からピアノを習っています。",
-              "reading": "まいしゅう、せんせいからぴあのをならっています。",
+              "reading": "まいしゅうせんせいからぴあのをならっています",
               "romaji": "Maishuu, sensei kara piano o naratte imasu."
             }
           ]
@@ -73354,7 +73354,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73383,7 +73383,7 @@
           "examples": [
             {
               "sentence": "兄が私に自転車の乗り方を教えてくれました。",
-              "reading": "あにがわたしにじてんしゃののりかたをおしえてくれました。",
+              "reading": "あにがわたしにじてんしゃののりかたをおしえてくれました",
               "romaji": "Ani ga watashi ni jitensha no norikata o oshiete kuremashita."
             }
           ]
@@ -73398,7 +73398,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73471,7 +73471,7 @@
           "examples": [
             {
               "sentence": "名前を呼ばれたので、はっきり答えました。",
-              "reading": "なまえをよばれたので、はっきりこたえました。",
+              "reading": "なまえをよばれたのではっきりこたえました",
               "romaji": "Namae o yobareta node, hakkiri kotaemashita."
             }
           ]
@@ -73486,7 +73486,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73515,7 +73515,7 @@
           "examples": [
             {
               "sentence": "分からない言葉を辞書で調べました。",
-              "reading": "わからないことばをじしょでしらべました。",
+              "reading": "わからないことばをじしょでしらべました",
               "romaji": "Wakaranai kotoba o jisho de shirabemashita."
             }
           ]
@@ -73530,7 +73530,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73559,7 +73559,7 @@
           "examples": [
             {
               "sentence": "二つの商品の値段を比べました。",
-              "reading": "ふたつのしょうひんのねだんをくらべました。",
+              "reading": "ふたつのしょうひんのねだんをくらべました",
               "romaji": "Futatsu no shouhin no nedan o kurabemashita."
             }
           ]
@@ -73574,7 +73574,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73603,7 +73603,7 @@
           "examples": [
             {
               "sentence": "好きな色を一つ選んでください。",
-              "reading": "すきないろをひとつえらんでください。",
+              "reading": "すきないろをひとつえらんでください",
               "romaji": "Suki na iro o hitotsu erande kudasai."
             }
           ]
@@ -73618,7 +73618,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73647,7 +73647,7 @@
           "examples": [
             {
               "sentence": "家族と相談して旅行の日を決めました。",
-              "reading": "かぞくとそうだんしてりょこうのひをきめました。",
+              "reading": "かぞくとそうだんしてりょこうのひをきめました",
               "romaji": "Kazoku to soudan shite ryokou no hi o kimemashita."
             }
           ]
@@ -73662,7 +73662,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73691,7 +73691,7 @@
           "examples": [
             {
               "sentence": "毎日少しずつ日本語の勉強を続けています。",
-              "reading": "まいにちすこしずつにほんごのべんきょうをつづけています。",
+              "reading": "まいにちすこしずつにほんごのべんきょうをつづけています",
               "romaji": "Mainichi sukoshi zutsu Nihongo no benkyou o tsuzukete imasu."
             }
           ]
@@ -73706,7 +73706,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73735,7 +73735,7 @@
           "examples": [
             {
               "sentence": "体調が悪くなったので、運動をやめました。",
-              "reading": "たいちょうがわるくなったので、うんどうをやめました。",
+              "reading": "たいちょうがわるくなったのでうんどうをやめました",
               "romaji": "Taichou ga waruku natta node, undou o yamemashita."
             }
           ]
@@ -73750,7 +73750,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73779,7 +73779,7 @@
           "examples": [
             {
               "sentence": "来月から新しい仕事を始めます。",
-              "reading": "らいげつからあたらしいしごとをはじめます。",
+              "reading": "らいげつからあたらしいしごとをはじめます",
               "romaji": "Raigetsu kara atarashii shigoto o hajimemasu."
             }
           ]
@@ -73794,7 +73794,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73823,7 +73823,7 @@
           "examples": [
             {
               "sentence": "宿題を終えてからテレビを見ました。",
-              "reading": "しゅくだいをおえてからてれびをみました。",
+              "reading": "しゅくだいをおえてからてれびをみました",
               "romaji": "Shukudai o oete kara terebi o mimashita."
             }
           ]
@@ -73838,7 +73838,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73867,7 +73867,7 @@
           "examples": [
             {
               "sentence": "間違った漢字を辞書で調べて直しました。",
-              "reading": "まちがったかんじをじしょでしらべてなおしました。",
+              "reading": "まちがったかんじをじしょでしらべてなおしました",
               "romaji": "Machigatta kanji o jisho de shirabete naoshimashita."
             }
           ]
@@ -73882,7 +73882,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73911,7 +73911,7 @@
           "examples": [
             {
               "sentence": "風邪が治って、学校に戻りました。",
-              "reading": "かぜがなおって、がっこうにもどりました。",
+              "reading": "かぜがなおってがっこうにもどりました",
               "romaji": "Kaze ga naotte, gakkou ni modorimashita."
             }
           ]
@@ -73926,7 +73926,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73955,7 +73955,7 @@
           "examples": [
             {
               "sentence": "強い風で古い看板が壊れました。",
-              "reading": "つよいかぜでふるいかんばんがこわれました。",
+              "reading": "つよいかぜでふるいかんばんがこわれました",
               "romaji": "Tsuyoi kaze de furui kanban ga kowaremashita."
             }
           ]
@@ -73970,7 +73970,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -73999,7 +73999,7 @@
           "examples": [
             {
               "sentence": "子どもがおもちゃを壊してしまいました。",
-              "reading": "こどもがおもちゃをこわしてしまいました。",
+              "reading": "こどもがおもちゃをこわしてしまいました",
               "romaji": "Kodomo ga omocha o kowashite shimaimashita."
             }
           ]
@@ -74014,7 +74014,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -74043,7 +74043,7 @@
           "examples": [
             {
               "sentence": "週末に友達とカレーを作りました。",
-              "reading": "しゅうまつにともだちとかれーをつくりました。",
+              "reading": "しゅうまつにともだちとかれーをつくりました",
               "romaji": "Shuumatsu ni tomodachi to karee o tsukurimashita."
             }
           ]
@@ -74058,7 +74058,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -74087,7 +74087,7 @@
           "examples": [
             {
               "sentence": "このはさみは紙を切るときに使います。",
-              "reading": "このはさみはかみをきるときにつかいます。",
+              "reading": "このはさみはかみをきるときにつかいます",
               "romaji": "Kono hasami wa kami o kiru toki ni tsukaimasu."
             }
           ]
@@ -74102,7 +74102,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -74131,7 +74131,7 @@
           "examples": [
             {
               "sentence": "古い新聞をまとめて捨てました。",
-              "reading": "ふるいしんぶんをまとめてすてました。",
+              "reading": "ふるいしんぶんをまとめてすてました",
               "romaji": "Furui shinbun o matomete sutemashita."
             }
           ]
@@ -74146,7 +74146,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -74175,7 +74175,7 @@
           "examples": [
             {
               "sentence": "道に落ちていた財布を拾って交番に届けました。",
-              "reading": "みちにおちていたさいふをひろってこうばんにとどけました。",
+              "reading": "みちにおちていたさいふをひろってこうばんにとどけました",
               "romaji": "Michi ni ochite ita saifu o hirotte kouban ni todokemashita."
             }
           ]
@@ -74190,7 +74190,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
