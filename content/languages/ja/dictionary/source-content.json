@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-22",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-23",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -39932,12 +39932,12 @@
       "senses": [
         {
           "id": "ja.sense.asagata-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "朝方は、夜が明けるころから朝の早い時間帯までを指します。",
           "examples": [
             {
-              "sentence": "あさがたにえきでまちあわせます。",
-              "reading": "あさがたにえきでまちあわせます",
-              "romaji": "asagataniekidemachiawasemasu"
+              "sentence": "朝方に鳥の声で目が覚めました。",
+              "reading": "あさがたにとりのこえでめがさめました",
+              "romaji": "Asagata ni tori no koe de me ga samemashita."
             }
           ]
         }
@@ -39951,7 +39951,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hiruma-b04",
@@ -39975,12 +39975,12 @@
       "senses": [
         {
           "id": "ja.sense.hiruma-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "昼間は、朝から夕方までの日中の時間帯を指します。",
           "examples": [
             {
-              "sentence": "ひるまにえきでまちあわせます。",
-              "reading": "ひるまにえきでまちあわせます",
-              "romaji": "hirumaniekidemachiawasemasu"
+              "sentence": "昼間は日差しが強いので帽子をかぶります。",
+              "reading": "ひるまはひざしがつよいのでぼうしをかぶります",
+              "romaji": "Hiruma wa hizashi ga tsuyoi node boushi o kaburimasu."
             }
           ]
         }
@@ -39994,7 +39994,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yuugata-b04",
@@ -40018,12 +40018,12 @@
       "senses": [
         {
           "id": "ja.sense.yuugata-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "夕方は、昼過ぎから日が暮れるころまでの時間帯を指します。",
           "examples": [
             {
-              "sentence": "ゆうがたにえきでまちあわせます。",
-              "reading": "ゆうがたにえきでまちあわせます",
-              "romaji": "yuugataniekidemachiawasemasu"
+              "sentence": "夕方にスーパーへ買い物に行きました。",
+              "reading": "ゆうがたにすーぱーへかいものにいきました",
+              "romaji": "Yuugata ni suupaa e kaimono ni ikimashita."
             }
           ]
         }
@@ -40037,7 +40037,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yonaka-b04",
@@ -40061,12 +40061,12 @@
       "senses": [
         {
           "id": "ja.sense.yonaka-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "夜中は、夜が深まった時間帯で、一般に人が寝ていることの多い時刻を指します。",
           "examples": [
             {
-              "sentence": "よなかにえきでまちあわせます。",
-              "reading": "よなかにえきでまちあわせます",
-              "romaji": "yonakaniekidemachiawasemasu"
+              "sentence": "夜中に目が覚めて水を飲みました。",
+              "reading": "よなかにめがさめてみずをのみました",
+              "romaji": "Yonaka ni me ga samete mizu o nomimashita."
             }
           ]
         }
@@ -40080,7 +40080,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mayonaka-b04",
@@ -40104,12 +40104,12 @@
       "senses": [
         {
           "id": "ja.sense.mayonaka-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "真夜中は、夜の最も深い時間帯で、だいたい午前零時前後を指します。",
           "examples": [
             {
-              "sentence": "まよなかにえきでまちあわせます。",
-              "reading": "まよなかにえきでまちあわせます",
-              "romaji": "mayonakaniekidemachiawasemasu"
+              "sentence": "真夜中まで本を読んでいました。",
+              "reading": "まよなかまでほんをよんでいました",
+              "romaji": "Mayonaka made hon o yonde imashita."
             }
           ]
         }
@@ -40123,7 +40123,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinya-b04",
@@ -40147,12 +40147,12 @@
       "senses": [
         {
           "id": "ja.sense.shinya-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "深夜は、夜遅くから夜明け前までの時間帯を指し、特に遅い時刻を表します。",
           "examples": [
             {
-              "sentence": "しんやにえきでまちあわせます。",
-              "reading": "しんやにえきでまちあわせます",
-              "romaji": "shinyaniekidemachiawasemasu"
+              "sentence": "深夜の道路は車が少なく静かです。",
+              "reading": "しんやのどうろはくるまがすくなくしずかです",
+              "romaji": "Shinya no douro wa kuruma ga sukunaku shizuka desu."
             }
           ]
         }
@@ -40166,7 +40166,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuuake-b04",
@@ -40190,12 +40190,12 @@
       "senses": [
         {
           "id": "ja.sense.shuuake-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "週明けは、週末が終わって新しい週が始まるころ、特に月曜日ごろを指します。",
           "examples": [
             {
-              "sentence": "しゅうあけにえきでまちあわせます。",
-              "reading": "しゅうあけにえきでまちあわせます",
-              "romaji": "shuuakeniekidemachiawasemasu"
+              "sentence": "週明けに新しい仕事が始まります。",
+              "reading": "しゅうあけにあたらしいしごとがはじまります",
+              "romaji": "Shuuake ni atarashii shigoto ga hajimarimasu."
             }
           ]
         }
@@ -40209,7 +40209,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.getsumatsu-b04",
@@ -40233,12 +40233,12 @@
       "senses": [
         {
           "id": "ja.sense.getsumatsu-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "月末は、一か月の最後の日や、その前後の時期を指します。",
           "examples": [
             {
-              "sentence": "げつまつにえきでまちあわせます。",
-              "reading": "げつまつにえきでまちあわせます",
-              "romaji": "getsumatsuniekidemachiawasemasu"
+              "sentence": "月末までに家賃を支払ってください。",
+              "reading": "げつまつまでにやちんをしはらってください",
+              "romaji": "Getsumatsu made ni yachin o shiharatte kudasai."
             }
           ]
         }
@@ -40252,7 +40252,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nenmatsu-b04",
@@ -40276,12 +40276,12 @@
       "senses": [
         {
           "id": "ja.sense.nenmatsu-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "年末は、一年の終わりに当たる時期で、一般に十二月の終わりごろを指します。",
           "examples": [
             {
-              "sentence": "ねんまつにえきでまちあわせます。",
-              "reading": "ねんまつにえきでまちあわせます",
-              "romaji": "nenmatsuniekidemachiawasemasu"
+              "sentence": "年末は家族と大掃除をします。",
+              "reading": "ねんまつはかぞくとおおそうじをします",
+              "romaji": "Nenmatsu wa kazoku to oosouji o shimasu."
             }
           ]
         }
@@ -40295,7 +40295,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nendo-b04",
@@ -40319,12 +40319,12 @@
       "senses": [
         {
           "id": "ja.sense.nendo-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "年度は、行政や学校、会社などが予算や事業を区切るために定める一年間の期間です。",
           "examples": [
             {
-              "sentence": "ねんどにえきでまちあわせます。",
-              "reading": "ねんどにえきでまちあわせます",
-              "romaji": "nendoniekidemachiawasemasu"
+              "sentence": "日本の多くの学校や会社では年度が四月に始まります。",
+              "reading": "にほんのおおくのがっこうやかいしゃではねんどがしがつにはじまります",
+              "romaji": "Nihon no ooku no gakkou ya kaisha de wa nendo ga shigatsu ni hajimarimasu."
             }
           ]
         }
@@ -40338,7 +40338,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hannichi-b04",
@@ -40362,12 +40362,12 @@
       "senses": [
         {
           "id": "ja.sense.hannichi-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "半日は、一日の半分に当たる時間、または午前か午後のどちらかの時間帯を指します。",
           "examples": [
             {
-              "sentence": "はんにちにえきでまちあわせます。",
-              "reading": "はんにちにえきでまちあわせます",
-              "romaji": "hannichiniekidemachiawasemasu"
+              "sentence": "半日かけて部屋を片づけました。",
+              "reading": "はんにちかけてへやをかたづけました",
+              "romaji": "Hannichi kakete heya o katazukemashita."
             }
           ]
         }
@@ -40381,7 +40381,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.isshuukan-b04",
@@ -40405,12 +40405,12 @@
       "senses": [
         {
           "id": "ja.sense.isshuukan-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "一週間は、月曜日から日曜日までなど、七日間続く期間です。",
           "examples": [
             {
-              "sentence": "いっしゅうかんにえきでまちあわせます。",
-              "reading": "いっしゅうかんにえきでまちあわせます",
-              "romaji": "isshuukanniekidemachiawasemasu"
+              "sentence": "一週間の旅行に必要な服を準備しました。",
+              "reading": "いっしゅうかんのりょこうにひつようなふくをじゅんびしました",
+              "romaji": "Isshuukan no ryokou ni hitsuyou na fuku o junbi shimashita."
             }
           ]
         }
@@ -40424,7 +40424,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nishuukan-b04",
@@ -40448,12 +40448,12 @@
       "senses": [
         {
           "id": "ja.sense.nishuukan-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "二週間は、十四日間続く期間です。",
           "examples": [
             {
-              "sentence": "にしゅうかんにえきでまちあわせます。",
-              "reading": "にしゅうかんにえきでまちあわせます",
-              "romaji": "nishuukanniekidemachiawasemasu"
+              "sentence": "二週間後に日本語の試験があります。",
+              "reading": "にしゅうかんごににほんごのしけんがあります",
+              "romaji": "Nishuukan go ni Nihongo no shiken ga arimasu."
             }
           ]
         }
@@ -40467,7 +40467,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ikkagetsu-b04",
@@ -40491,12 +40491,12 @@
       "senses": [
         {
           "id": "ja.sense.ikkagetsu-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "一か月は、ある月の初めから終わりまで、または約一か月分の期間を指します。",
           "examples": [
             {
-              "sentence": "いっかげつにえきでまちあわせます。",
-              "reading": "いっかげつにえきでまちあわせます",
-              "romaji": "ikkagetsuniekidemachiawasemasu"
+              "sentence": "一か月でこの本を読み終えました。",
+              "reading": "いっかげつでこのほんをよみおえました",
+              "romaji": "Ikkagetsu de kono hon o yomioemashita."
             }
           ]
         }
@@ -40510,7 +40510,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ichinen-b04",
@@ -40534,12 +40534,12 @@
       "senses": [
         {
           "id": "ja.sense.ichinen-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "一年は、通常十二か月、または三百六十五日からなる期間です。",
           "examples": [
             {
-              "sentence": "いちねんにえきでまちあわせます。",
-              "reading": "いちねんにえきでまちあわせます",
-              "romaji": "ichinenniekidemachiawasemasu"
+              "sentence": "一年かけて日本語を勉強しました。",
+              "reading": "いちねんかけてにほんごをべんきょうしました",
+              "romaji": "Ichinen kakete Nihongo o benkyou shimashita."
             }
           ]
         }
@@ -40553,7 +40553,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.juunen-b04",
@@ -40577,12 +40577,12 @@
       "senses": [
         {
           "id": "ja.sense.juunen-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "十年は、十年間続く期間で、百二十か月に当たります。",
           "examples": [
             {
-              "sentence": "じゅうねんにえきでまちあわせます。",
-              "reading": "じゅうねんにえきでまちあわせます",
-              "romaji": "juunenniekidemachiawasemasu"
+              "sentence": "十年ぶりに母校を訪ねました。",
+              "reading": "じゅうねんぶりにぼこうをたずねました",
+              "romaji": "Juunen buri ni bokou o tazunemashita."
             }
           ]
         }
@@ -40596,7 +40596,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sennen-b04",
@@ -40620,12 +40620,12 @@
       "senses": [
         {
           "id": "ja.sense.sennen-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "千年は、千年間続く非常に長い期間です。",
           "examples": [
             {
-              "sentence": "せんねんにえきでまちあわせます。",
-              "reading": "せんねんにえきでまちあわせます",
-              "romaji": "sennenniekidemachiawasemasu"
+              "sentence": "千年の歴史を持つ寺を見学しました。",
+              "reading": "せんねんのれきしをもつてらをけんがくしました",
+              "romaji": "Sennen no rekishi o motsu tera o kengaku shimashita."
             }
           ]
         }
@@ -40639,7 +40639,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.isshun-b04",
@@ -40663,12 +40663,12 @@
       "senses": [
         {
           "id": "ja.sense.isshun-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "一瞬は、時間のごく短いひとときや、ほんのわずかな間を指します。",
           "examples": [
             {
-              "sentence": "いっしゅんにえきでまちあわせます。",
-              "reading": "いっしゅんにえきでまちあわせます",
-              "romaji": "isshunniekidemachiawasemasu"
+              "sentence": "一瞬だけ電気が消えました。",
+              "reading": "いっしゅんだけでんきがきえました",
+              "romaji": "Isshun dake denki ga kiemashita."
             }
           ]
         }
@@ -40682,7 +40682,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shibaraku-b04",
@@ -40706,12 +40706,12 @@
       "senses": [
         {
           "id": "ja.sense.shibaraku-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "しばらくは、短くはないものの、はっきりした長さを定めない時間を表します。",
           "examples": [
             {
-              "sentence": "しばらくにえきでまちあわせます。",
-              "reading": "しばらくにえきでまちあわせます",
-              "romaji": "shibarakuniekidemachiawasemasu"
+              "sentence": "しばらくここでお待ちください。",
+              "reading": "しばらくここでおまちください",
+              "romaji": "Shibaraku koko de omachi kudasai."
             }
           ]
         }
@@ -40725,7 +40725,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shibashiba-b04",
@@ -40749,12 +40749,12 @@
       "senses": [
         {
           "id": "ja.sense.shibashiba-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "しばしばは、同じことが何度も起こる頻度が高い様子を表す、やや改まった言い方です。",
           "examples": [
             {
-              "sentence": "しばしばにえきでまちあわせます。",
-              "reading": "しばしばにえきでまちあわせます",
-              "romaji": "shibashibaniekidemachiawasemasu"
+              "sentence": "彼はしばしば図書館で勉強しています。",
+              "reading": "かれはしばしばとしょかんでべんきょうしています",
+              "romaji": "Kare wa shibashiba toshokan de benkyou shite imasu."
             }
           ]
         }
@@ -40768,7 +40768,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tokidoki-b04",
@@ -40792,12 +40792,12 @@
       "senses": [
         {
           "id": "ja.sense.tokidoki-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "ときどきは、いつもではないが、ある程度の間隔をおいて物事が起こる様子を表します。",
           "examples": [
             {
-              "sentence": "ときどきにえきでまちあわせます。",
-              "reading": "ときどきにえきでまちあわせます",
-              "romaji": "tokidokiniekidemachiawasemasu"
+              "sentence": "私はときどき公園を走ります。",
+              "reading": "わたしはときどきこうえんをはしります",
+              "romaji": "Watashi wa tokidoki kouen o hashirimasu."
             }
           ]
         }
@@ -40811,7 +40811,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tamani-b04",
@@ -40835,12 +40835,12 @@
       "senses": [
         {
           "id": "ja.sense.tamani-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "たまには、頻度が低く、まれに物事が起こる様子を表します。",
           "examples": [
             {
-              "sentence": "たまににえきでまちあわせます。",
-              "reading": "たまににえきでまちあわせます",
-              "romaji": "tamaniniekidemachiawasemasu"
+              "sentence": "たまに昔の友人と電話で話します。",
+              "reading": "たまにむかしのゆうじんとでんわではなします",
+              "romaji": "Tama ni mukashi no yuujin to denwa de hanashimasu."
             }
           ]
         }
@@ -40854,7 +40854,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.itsumo-b04",
@@ -40878,12 +40878,12 @@
       "senses": [
         {
           "id": "ja.sense.itsumo-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "いつもは、例外がほとんどなく、普段から同じ状態や行動が続く様子を表します。",
           "examples": [
             {
-              "sentence": "いつもにえきでまちあわせます。",
-              "reading": "いつもにえきでまちあわせます",
-              "romaji": "itsumoniekidemachiawasemasu"
+              "sentence": "彼女はいつも約束の時間を守ります。",
+              "reading": "かのじょはいつもやくそくのじかんをまもります",
+              "romaji": "Kanojo wa itsumo yakusoku no jikan o mamorimasu."
             }
           ]
         }
@@ -40897,7 +40897,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fudan-b04",
@@ -40921,12 +40921,12 @@
       "senses": [
         {
           "id": "ja.sense.fudan-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "ふだんは、特別な場合ではない普通のときや、日常の習慣を表します。",
           "examples": [
             {
-              "sentence": "ふだんにえきでまちあわせます。",
-              "reading": "ふだんにえきでまちあわせます",
-              "romaji": "fudanniekidemachiawasemasu"
+              "sentence": "ふだんは電車で通勤しています。",
+              "reading": "ふだんはでんしゃでつうきんしています",
+              "romaji": "Fudan wa densha de tsuukin shite imasu."
             }
           ]
         }
@@ -40940,7 +40940,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsuneni-b04",
@@ -40964,12 +40964,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuneni-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "常には、例外なくいつも続いている状態や、絶えず行われる様子を表します。",
           "examples": [
             {
-              "sentence": "つねににえきでまちあわせます。",
-              "reading": "つねににえきでまちあわせます",
-              "romaji": "tsuneniniekidemachiawasemasu"
+              "sentence": "緊急時には常に落ち着いて行動してください。",
+              "reading": "きんきゅうじにはつねにおちついてこうどうしてください",
+              "romaji": "Kinkyuuji ni wa tsune ni ochitsuite koudou shite kudasai."
             }
           ]
         }
@@ -40983,7 +40983,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mamonaku-b04",
@@ -41007,12 +41007,12 @@
       "senses": [
         {
           "id": "ja.sense.mamonaku-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "まもなくは、現在からあまり時間がたたないうちに、物事が起こることを表します。",
           "examples": [
             {
-              "sentence": "まもなくにえきでまちあわせます。",
-              "reading": "まもなくにえきでまちあわせます",
-              "romaji": "mamonakuniekidemachiawasemasu"
+              "sentence": "電車はまもなく到着します。",
+              "reading": "でんしゃはまもなくとうちゃくします",
+              "romaji": "Densha wa mamonaku touchaku shimasu."
             }
           ]
         }
@@ -41026,7 +41026,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sorosoro-b04",
@@ -41050,12 +41050,12 @@
       "senses": [
         {
           "id": "ja.sense.sorosoro-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "そろそろは、ある時期や行動を始める時が近づいている様子を表します。",
           "examples": [
             {
-              "sentence": "そろそろにえきでまちあわせます。",
-              "reading": "そろそろにえきでまちあわせます",
-              "romaji": "sorosoroniekidemachiawasemasu"
+              "sentence": "そろそろ出発する時間です。",
+              "reading": "そろそろしゅっぱつするじかんです",
+              "romaji": "Sorosoro shuppatsu suru jikan desu."
             }
           ]
         }
@@ -41069,7 +41069,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sudeni-b04",
@@ -41093,12 +41093,12 @@
       "senses": [
         {
           "id": "ja.sense.sudeni-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "すでには、ある時点より前に物事が完了している様子を表します。",
           "examples": [
             {
-              "sentence": "すでににえきでまちあわせます。",
-              "reading": "すでににえきでまちあわせます",
-              "romaji": "sudeniniekidemachiawasemasu"
+              "sentence": "その知らせはすでに全員に届いています。",
+              "reading": "そのしらせはすでにぜんいんにとどいています",
+              "romaji": "Sono shirase wa sudeni zenin ni todoite imasu."
             }
           ]
         }
@@ -41112,7 +41112,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mada-b04",
@@ -41136,12 +41136,12 @@
       "senses": [
         {
           "id": "ja.sense.mada-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "まだは、ある状態や動作が現在も続いていること、または実現していないことを表します。",
           "examples": [
             {
-              "sentence": "まだにえきでまちあわせます。",
-              "reading": "まだにえきでまちあわせます",
-              "romaji": "madaniekidemachiawasemasu"
+              "sentence": "まだ宿題が終わっていません。",
+              "reading": "まだしゅくだいがおわっていません",
+              "romaji": "Mada shukudai ga owatte imasen."
             }
           ]
         }
@@ -41155,7 +41155,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mou-b04",
@@ -41179,12 +41179,12 @@
       "senses": [
         {
           "id": "ja.sense.mou-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "もうは、ある時点までに物事が完了したことや、時間が進んで次の段階に入ったことを表します。",
           "examples": [
             {
-              "sentence": "もうにえきでまちあわせます。",
-              "reading": "もうにえきでまちあわせます",
-              "romaji": "mouniekidemachiawasemasu"
+              "sentence": "もう夕食の時間なので帰りましょう。",
+              "reading": "もうゆうしょくのじかんなのでかえりましょう",
+              "romaji": "Mou yuushoku no jikan na node kaerimashou."
             }
           ]
         }
@@ -41198,7 +41198,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sakihodo-b04",
@@ -41222,12 +41222,12 @@
       "senses": [
         {
           "id": "ja.sense.sakihodo-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "先ほどは、今から少し前の時刻を指す、丁寧で改まった言い方です。",
           "examples": [
             {
-              "sentence": "さきほどにえきでまちあわせます。",
-              "reading": "さきほどにえきでまちあわせます",
-              "romaji": "sakihodoniekidemachiawasemasu"
+              "sentence": "先ほど担当者から電話がありました。",
+              "reading": "さきほどたんとうしゃからでんわがありました",
+              "romaji": "Sakihodo tantousha kara denwa ga arimashita."
             }
           ]
         }
@@ -41241,7 +41241,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sakki-b04",
@@ -41265,12 +41265,12 @@
       "senses": [
         {
           "id": "ja.sense.sakki-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "さっきは、今から少し前の時刻を指す、日常会話で使うくだけた言い方です。",
           "examples": [
             {
-              "sentence": "さっきにえきでまちあわせます。",
-              "reading": "さっきにえきでまちあわせます",
-              "romaji": "sakkiniekidemachiawasemasu"
+              "sentence": "さっき駅で先生に会いました。",
+              "reading": "さっきえきでせんせいにあいました",
+              "romaji": "Sakki eki de sensei ni aimashita."
             }
           ]
         }
@@ -41284,7 +41284,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.atode-b04",
@@ -41308,12 +41308,12 @@
       "senses": [
         {
           "id": "ja.sense.atode-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "あとでは、今の時点や現在の作業が終わった後の時間を表します。",
           "examples": [
             {
-              "sentence": "あとでにえきでまちあわせます。",
-              "reading": "あとでにえきでまちあわせます",
-              "romaji": "atodeniekidemachiawasemasu"
+              "sentence": "買い物のあとで図書館に寄ります。",
+              "reading": "かいもののあとでとしょかんによります",
+              "romaji": "Kaimono no ato de toshokan ni yorimasu."
             }
           ]
         }
@@ -41327,7 +41327,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nochihodo-b04",
@@ -41351,12 +41351,12 @@
       "senses": [
         {
           "id": "ja.sense.nochihodo-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "のちほどは、今から少し時間がたった後を指す、丁寧な言い方です。",
           "examples": [
             {
-              "sentence": "のちほどにえきでまちあわせます。",
-              "reading": "のちほどにえきでまちあわせます",
-              "romaji": "nochihodoniekidemachiawasemasu"
+              "sentence": "詳細はのちほどメールでお知らせします。",
+              "reading": "しょうさいはのちほどめーるでおしらせします",
+              "romaji": "Shousai wa nochihodo meeru de oshirase shimasu."
             }
           ]
         }
@@ -41370,7 +41370,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tadaima-b04",
@@ -41394,12 +41394,12 @@
       "senses": [
         {
           "id": "ja.sense.tadaima-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "ただいまは、現在の時点や、ほんの少し前の時刻を表す丁寧な言い方です。",
           "examples": [
             {
-              "sentence": "ただいまにえきでまちあわせます。",
-              "reading": "ただいまにえきでまちあわせます",
-              "romaji": "tadaimaniekidemachiawasemasu"
+              "sentence": "担当者がただいま確認しております。",
+              "reading": "たんとうしゃがただいまかくにんしております",
+              "romaji": "Tantousha ga tadaima kakunin shite orimasu."
             }
           ]
         }
@@ -41413,7 +41413,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.imagoro-b04",
@@ -41437,12 +41437,12 @@
       "senses": [
         {
           "id": "ja.sense.imagoro-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "今ごろは、現在とほぼ同じ時刻や、今の時点で予想される状況を表します。",
           "examples": [
             {
-              "sentence": "いまごろにえきでまちあわせます。",
-              "reading": "いまごろにえきでまちあわせます",
-              "romaji": "imagoroniekidemachiawasemasu"
+              "sentence": "今ごろ彼は飛行機の中にいるでしょう。",
+              "reading": "いまごろかれはひこうきのなかにいるでしょう",
+              "romaji": "Imagoro kare wa hikouki no naka ni iru deshou."
             }
           ]
         }
@@ -41456,7 +41456,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kondo-b04",
@@ -41480,12 +41480,12 @@
       "senses": [
         {
           "id": "ja.sense.kondo-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "今度は、現在に近い機会や、次に訪れる機会を指す言葉です。",
           "examples": [
             {
-              "sentence": "こんどにえきでまちあわせます。",
-              "reading": "こんどにえきでまちあわせます",
-              "romaji": "kondoniekidemachiawasemasu"
+              "sentence": "今度の休みに家族と旅行します。",
+              "reading": "こんどのやすみにかぞくとりょこうします",
+              "romaji": "Kondo no yasumi ni kazoku to ryokou shimasu."
             }
           ]
         }
@@ -41499,13 +41499,13 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsugikai-b04",
-      "writtenForm": "つぎかい",
-      "reading": "つぎかい",
-      "romaji": "tsugikai",
+      "writtenForm": "次回",
+      "reading": "じかい",
+      "romaji": "jikai",
       "partOfSpeech": [
         "noun"
       ],
@@ -41523,12 +41523,12 @@
       "senses": [
         {
           "id": "ja.sense.tsugikai-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "次回は、現在の機会の次に行われる回や、次の機会を指します。",
           "examples": [
             {
-              "sentence": "つぎかいにえきでまちあわせます。",
-              "reading": "つぎかいにえきでまちあわせます",
-              "romaji": "tsugikainiekidemachiawasemasu"
+              "sentence": "次回の授業は来週の月曜日です。",
+              "reading": "じかいのじゅぎょうはらいしゅうのげつようびです",
+              "romaji": "Jikai no jugyou wa raishuu no getsuyoubi desu."
             }
           ]
         }
@@ -41542,7 +41542,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.maemotte-b04",
@@ -41566,12 +41566,12 @@
       "senses": [
         {
           "id": "ja.sense.maemotte-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "前もっては、ある出来事や行動が起こる前に、準備や連絡をしておく様子を表します。",
           "examples": [
             {
-              "sentence": "まえもってにえきでまちあわせます。",
-              "reading": "まえもってにえきでまちあわせます",
-              "romaji": "maemotteniekidemachiawasemasu"
+              "sentence": "出発に必要な書類を前もって用意しました。",
+              "reading": "しゅっぱつにひつようなしょるいをまえもってよういしました",
+              "romaji": "Shuppatsu ni hitsuyou na shorui o maemotte youi shimashita."
             }
           ]
         }
@@ -41585,7 +41585,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jizen-b04",
@@ -41609,12 +41609,12 @@
       "senses": [
         {
           "id": "ja.sense.jizen-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "事前は、予定されている出来事や手続きが始まる前の時点を表します。",
           "examples": [
             {
-              "sentence": "じぜんにえきでまちあわせます。",
-              "reading": "じぜんにえきでまちあわせます",
-              "romaji": "jizenniekidemachiawasemasu"
+              "sentence": "会議の前に事前の説明を受けました。",
+              "reading": "かいぎのまえにじぜんのせつめいをうけました",
+              "romaji": "Kaigi no mae ni jizen no setsumei o ukemashita."
             }
           ]
         }
@@ -41628,7 +41628,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jigo-b04",
@@ -41652,12 +41652,12 @@
       "senses": [
         {
           "id": "ja.sense.jigo-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "事後は、ある出来事や手続きが終わった後の時点を表します。",
           "examples": [
             {
-              "sentence": "じごにえきでまちあわせます。",
-              "reading": "じごにえきでまちあわせます",
-              "romaji": "jigoniekidemachiawasemasu"
+              "sentence": "手続きの事後報告を明日提出します。",
+              "reading": "てつづきのじごほうこくをあしたていしゅつします",
+              "romaji": "Tetsuzuki no jigo houkoku o ashita teishutsu shimasu."
             }
           ]
         }
@@ -41671,7 +41671,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kigen-b04",
@@ -41695,12 +41695,12 @@
       "senses": [
         {
           "id": "ja.sense.kigen-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "期限は、決められた手続きや作業を完了しなければならない最終の時点です。",
           "examples": [
             {
-              "sentence": "きげんにえきでまちあわせます。",
-              "reading": "きげんにえきでまちあわせます",
-              "romaji": "kigenniekidemachiawasemasu"
+              "sentence": "申込書の提出期限は金曜日です。",
+              "reading": "もうしこみしょのていしゅつきげんはきんようびです",
+              "romaji": "Moushikomisho no teishutsu kigen wa kinyoubi desu."
             }
           ]
         }
@@ -41714,7 +41714,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shimekiri-b04",
@@ -41738,12 +41738,12 @@
       "senses": [
         {
           "id": "ja.sense.shimekiri-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "締め切りは、申込みや提出などを受け付ける最終の日時です。",
           "examples": [
             {
-              "sentence": "しめきりにえきでまちあわせます。",
-              "reading": "しめきりにえきでまちあわせます",
-              "romaji": "shimekiriniekidemachiawasemasu"
+              "sentence": "レポートの締め切りは来週の火曜日です。",
+              "reading": "れぽーとのしめきりはらいしゅうのかようびです",
+              "romaji": "Repooto no shimekiri wa raishuu no kayoubi desu."
             }
           ]
         }
@@ -41757,7 +41757,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yoteibi-b04",
@@ -41781,12 +41781,12 @@
       "senses": [
         {
           "id": "ja.sense.yoteibi-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "予定日は、行事や作業などを実施する日として、あらかじめ決められた日です。",
           "examples": [
             {
-              "sentence": "よていびにえきでまちあわせます。",
-              "reading": "よていびにえきでまちあわせます",
-              "romaji": "yoteibiniekidemachiawasemasu"
+              "sentence": "工事の予定日は来月一日です。",
+              "reading": "こうじのよていびはらいげつついたちです",
+              "romaji": "Kouji no yoteibi wa raigetsu tsuitachi desu."
             }
           ]
         }
@@ -41800,7 +41800,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyuujitsu-b04",
@@ -41824,12 +41824,12 @@
       "senses": [
         {
           "id": "ja.sense.kyuujitsu-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "休日は、仕事や学校などが休みになる日です。",
           "examples": [
             {
-              "sentence": "きゅうじつにえきでまちあわせます。",
-              "reading": "きゅうじつにえきでまちあわせます",
-              "romaji": "kyuujitsuniekidemachiawasemasu"
+              "sentence": "休日は家族と公園で過ごします。",
+              "reading": "きゅうじつはかぞくとこうえんですごします",
+              "romaji": "Kyuujitsu wa kazoku to kouen de sugoshimasu."
             }
           ]
         }
@@ -41843,7 +41843,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kinenbi-b04",
@@ -41867,12 +41867,12 @@
       "senses": [
         {
           "id": "ja.sense.kinenbi-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "記念日は、出来事や節目を記憶し、祝ったり振り返ったりするために定めた日です。",
           "examples": [
             {
-              "sentence": "きねんびにえきでまちあわせます。",
-              "reading": "きねんびにえきでまちあわせます",
-              "romaji": "kinenbiniekidemachiawasemasu"
+              "sentence": "結婚記念日に二人で食事をしました。",
+              "reading": "けっこんきねんびにふたりでしょくじをしました",
+              "romaji": "Kekkon kinenbi ni futari de shokuji o shimashita."
             }
           ]
         }
@@ -41886,7 +41886,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyuukeijikan-b04",
@@ -41910,12 +41910,12 @@
       "senses": [
         {
           "id": "ja.sense.kyuukeijikan-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "休憩時間は、仕事や授業などの途中で、作業を止めて休むために設けられた時間です。",
           "examples": [
             {
-              "sentence": "きゅうけいじかんにえきでまちあわせます。",
-              "reading": "きゅうけいじかんにえきでまちあわせます",
-              "romaji": "kyuukeijikanniekidemachiawasemasu"
+              "sentence": "午後三時から三十分の休憩時間があります。",
+              "reading": "ごごさんじからさんじゅっぷんのきゅうけいじかんがあります",
+              "romaji": "Gogo sanji kara sanjuppun no kyuukei jikan ga arimasu."
             }
           ]
         }
@@ -41929,7 +41929,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuppatsujikoku-b04",
@@ -41953,12 +41953,12 @@
       "senses": [
         {
           "id": "ja.sense.shuppatsujikoku-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "出発時刻は、乗り物や人が目的地へ向けて出発する予定の時刻です。",
           "examples": [
             {
-              "sentence": "しゅっぱつじこくにえきでまちあわせます。",
-              "reading": "しゅっぱつじこくにえきでまちあわせます",
-              "romaji": "shuppatsujikokuniekidemachiawasemasu"
+              "sentence": "時刻表で列車の出発時刻を確認しました。",
+              "reading": "じこくひょうでれっしゃのしゅっぱつじこくをかくにんしました",
+              "romaji": "Jikokuhyou de ressha no shuppatsu jikoku o kakunin shimashita."
             }
           ]
         }
@@ -41972,7 +41972,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.touchakujikoku-b04",
@@ -41996,12 +41996,12 @@
       "senses": [
         {
           "id": "ja.sense.touchakujikoku-b04.1",
-          "definitionJa": "時刻、期間、頻度、順序や予定を表す語。",
+          "definitionJa": "到着時刻は、乗り物や人が目的地に着く予定の時刻です。",
           "examples": [
             {
-              "sentence": "とうちゃくじこくにえきでまちあわせます。",
-              "reading": "とうちゃくじこくにえきでまちあわせます",
-              "romaji": "touchakujikokuniekidemachiawasemasu"
+              "sentence": "到着時刻が遅れる場合は連絡してください。",
+              "reading": "とうちゃくじこくがおくれるばあいはれんらくしてください",
+              "romaji": "Touchaku jikoku ga okureru baai wa renraku shite kudasai."
             }
           ]
         }
@@ -42015,7 +42015,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kouminkan-b04",
