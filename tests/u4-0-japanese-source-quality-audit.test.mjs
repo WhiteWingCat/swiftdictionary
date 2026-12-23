@@ -5,7 +5,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const source = JSON.parse(fs.readFileSync(path.join(root, "content/languages/ja/dictionary/source-content.json"), "utf8"));
-const genericExample = /(?:という言葉を覚えました|^きょうは.+をかんさつしました。$|^けんこうのために.+にきをつけます。$|^じゅぎょうのあとで.+をふくしゅうします。$|^あとで.+をおくります。$|^しごとで.+をかくにんします。$|^しゅうまつに.+をたのしみます。$)/;
+const genericExample = /(?:という言葉を覚えました|^きょうは.+をかんさつしました。$|^けんこうのために.+にきをつけます。$|^じゅぎょうのあとで.+をふくしゅうします。$|^あとで.+をおくります。$|^しごとで.+をかくにんします。$|^しゅうまつに.+をたのしみます。$|^りょこうのまえに.+をかくにんしました。$|^しはらいのまえに.+をかくにんします。$|^しゅうまつに.+をします。$)/;
 const genericDefinition = /(?:に関係する語|専門的な議論、公共的な課題、分析や運営に関係する語)\。?$/;
 
 test("Japanese dictionary quality audit detects generic definitions and placeholder examples", () => {
@@ -19,7 +19,7 @@ test("Japanese dictionary quality audit detects generic definitions and placehol
   }
   assert.equal(source.words.length, 1794);
   assert.equal(definitions, 478);
-  assert.equal(examples, 423);
+  assert.equal(examples, 533);
 });
 
 test("Japanese dictionary audit never treats a category label as a lexical definition", () => {
@@ -35,6 +35,9 @@ test("Japanese dictionary audit detects repeated category-based example template
     "あとであいづちをおくります。",
     "しごとできんむをかくにんします。",
     "しゅうまつにびじゅつをたのしみます。",
+    "りょこうのまえににもつをかくにんしました。",
+    "しはらいのまえにげんきんをかくにんします。",
+    "しゅうまつにすぽーつをします。",
   ];
   for (const sentence of templates) assert.equal(genericExample.test(sentence), true);
 });
