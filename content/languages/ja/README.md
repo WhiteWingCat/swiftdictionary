@@ -27,6 +27,7 @@ The runtime adapter is prepared but deliberately not activated:
 The source course is separate from the U3.10 Japanese translations used by existing courses. U4.0 source records are Japanese-only; the Translation Bus reviewer owns English, Simplified Chinese and Malaysian Standard Malay outputs. Do not add reviewer-owned target translations to Japanese source records, and do not manually rewrite rejected reviewer output without explicit owner approval.
 
 The Japanese source catalogue is `content/languages/ja/dictionary/source-content.json`:
+- Quality remediation batch 14 repairs 30 additional batch-04 food and meal vocabulary records with precise Japanese definitions and contextual example sentences. Kana readings and romaji are aligned, and each affected source revision is incremented. The catalogue version is `u4.0-ja-source-batch-04-family-01-quality-batch-14`.
 - Quality remediation batch 13 repairs 110 additional batch-04 travel, finance and sports records with precise definitions and contextual examples. The quality audit now finds no generic definitions or placeholder examples remaining in batch 04. Root and example romanization are synchronized. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-13`.
 - Quality remediation batch 12 replaces 150 generic definitions across arts, technology and travel with lexical meanings and contextual examples; it also corrects the nonstandard `こえんそう` headword to `えんそう` and repairs the related `えんそうか` definition. Romanization and readings are synchronized. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-12`.
 - Quality remediation batch 11 corrects the malformed `しゅつせき` reading, separates `しゅっせき` (attendance) from `しゅっせきりつ` (attendance rate), and replaces both generic definitions and examples. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-11`.
@@ -167,7 +168,7 @@ For a release-candidate package, add `--min-headwords=1000`. The older `tests/fi
 
 The source package now contains nine curated shared-kanji word families linking 34 existing lexical headwords. Each family identifies a representative word, the shared character, member headword IDs, and explicit Japanese relationship notes. The word links are also exposed through each member's `wordFamilyIds` and `relatedWordIds` so a future Japanese detail panel can present them in the same discoverable Related Words pattern used elsewhere in SwiftDictionary. Families are curated explicitly; membership is never inferred from substring matching. Family links do not count toward the unique lexical headword total.
 
-Current source content version: `u4.0-ja-source-batch-04-family-01`.
+Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-14`.
 
 
 ## U4.0 Japanese Lessons
