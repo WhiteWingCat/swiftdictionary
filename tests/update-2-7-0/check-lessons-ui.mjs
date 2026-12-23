@@ -171,7 +171,7 @@ assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
 assert.match(featureLoader,/lessons-ui\.css\?v=4\.0\.0-ja1/);
 assert(build.includes("daily-learning[.]js") && /3.10.0-ja55/.test(build));
-assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=4\.0.0-ja1/.test(line)));
+assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=3\.10\.0-ja55/.test(line)));
 assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css") && /v=4\.0\.0-ja1/.test(line)));
 assert(build.split("\n").some(line=>line.includes("feature-loader[.]js") && /v=4\.0.0-ja1/.test(line)));
 assert(build.includes("feature-loader[.]js") && /4\.0\.0-ja1/.test(build));
