@@ -57,7 +57,7 @@ test("Japanese UI catalogue is lazy-loaded only when Japanese is selected",()=>{
   window.SWIFT_ACTIVE_TRANSLATION="ja";
   listeners["swiftdictionary:translation-changed"]();
   assert.equal(scripts.length,1);
-  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=3.10.0-ja55");
+  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=4.0.0-ja1");
   assert.equal(scripts[0].async,false);
   let applied=0;
   window.SwiftUILocalization={apply(){applied+=1;}};
@@ -75,7 +75,7 @@ test("Japanese UI loader honors a saved Japanese preference before app initializ
   const source=fs.readFileSync(path.resolve(__dirname,"../js/core/ui-localization-loader.js"),"utf8");
   vm.runInNewContext(source,{window,document,localStorage},{filename:"ui-localization-loader.js"});
   assert.equal(scripts.length,1,"saved Japanese UI preference should load the catalogue on initial page setup");
-  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=3.10.0-ja55");
+  assert.equal(scripts[0].src,"js/core/ui-localization.js?v=4.0.0-ja1");
 });
 
 test("Japanese UI localization translates keyed shell copy and restores original copy",()=>{
