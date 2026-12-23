@@ -351,6 +351,27 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Japanese fluency calibration",prompt)
 
 
+    def test_batch_reviewer_uses_source_context_for_japanese_kana_homophones(self):
+        class FakeModel:
+            def __init__(self):
+                self.calls=[]
+            def create_chat_completion(self, **kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":json.dumps({"reviews":[{"index":0,"approved":True,"issues":[]}]})}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        records=[{
+            "source_language":"ja","target_language":"en","content_type":"dictionary_entry",
+            "source":{"headword":"ねんざ","part_of_speech":"noun","definition":"関節や靱帯などをひねって傷めること。","examples":["足首をねんざしました。"]},
+            "target":{"headword":"sprain","part_of_speech":"noun","definition":"An injury caused by twisting a joint or ligament.","examples":["I sprained my ankle."]}
+        }]
+        self.assertEqual(reviewer.review_batch(records),[{"approved":True,"issues":[]}])
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Japanese kana-only headwords may be homophones",prompt)
+        self.assertIn("paired source definition, senses and examples",prompt)
+        self.assertIn("does not distinguish a homophone",prompt)
+        self.assertIn("do not guess a different kanji meaning",prompt)
+
     def test_batch_reviewer_splits_by_actual_tokenizer_context(self):
         class FakeModel:
             def __init__(self): self.calls=[]
