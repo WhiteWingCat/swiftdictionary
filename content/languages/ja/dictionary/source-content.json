@@ -49589,7 +49589,7 @@
       "id": "ja.word.shutsuseki-b04",
       "writtenForm": "しゅっせき",
       "reading": "しゅっせき",
-      "romaji": "shutsuseki",
+      "romaji": "shusseki",
       "partOfSpeech": [
         "noun"
       ],
@@ -49626,7 +49626,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kesseki-b04",
@@ -55265,7 +55265,7 @@
       "id": "ja.word.shusseki-b04",
       "writtenForm": "しゅっせきりつ",
       "reading": "しゅっせきりつ",
-      "romaji": "shusseki",
+      "romaji": "shussekiritsu",
       "partOfSpeech": [
         "noun"
       ],
@@ -55302,7 +55302,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.shuuryou-b04",
@@ -56168,7 +56168,7 @@
       "id": "ja.word.koensou-b04",
       "writtenForm": "えんそう",
       "reading": "えんそう",
-      "romaji": "koensou",
+      "romaji": "ensou",
       "partOfSpeech": [
         "noun"
       ],
@@ -56205,7 +56205,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ongakutai-b04",
@@ -58017,7 +58017,7 @@
       "id": "ja.word.desupurei-b04",
       "writtenForm": "でぃすぷれい",
       "reading": "でぃすぷれい",
-      "romaji": "desupurei",
+      "romaji": "disupurei",
       "partOfSpeech": [
         "noun"
       ],
@@ -58054,7 +58054,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.monitaa-b04",
@@ -58877,7 +58877,7 @@
       "id": "ja.word.sofutoua-b04",
       "writtenForm": "そふとうぇあ",
       "reading": "そふとうぇあ",
-      "romaji": "sofutoua",
+      "romaji": "sofutowea",
       "partOfSpeech": [
         "noun"
       ],
@@ -58914,13 +58914,13 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.haadoua-b04",
       "writtenForm": "はーどうぇあ",
       "reading": "はーどうぇあ",
-      "romaji": "haadoua",
+      "romaji": "haadowea",
       "partOfSpeech": [
         "noun"
       ],
@@ -58957,13 +58957,13 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.opereetengushisutemu-b04",
       "writtenForm": "おぺれーてぃんぐしすてむ",
       "reading": "おぺれーてぃんぐしすてむ",
-      "romaji": "opereetengushisutemu",
+      "romaji": "opereetingushisutemu",
       "partOfSpeech": [
         "noun"
       ],
@@ -59000,7 +59000,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.deetabeesu-b04",
@@ -59350,7 +59350,7 @@
       "id": "ja.word.sekyurite-b04",
       "writtenForm": "せきゅりてぃ",
       "reading": "せきゅりてぃ",
-      "romaji": "sekyurite",
+      "romaji": "sekyuriti",
       "partOfSpeech": [
         "noun"
       ],
@@ -59387,7 +59387,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.puraibashii-b04",
@@ -59479,7 +59479,7 @@
       "id": "ja.word.ubusaito-b04",
       "writtenForm": "うぇぶさいと",
       "reading": "うぇぶさいと",
-      "romaji": "ubusaito",
+      "romaji": "webusaito",
       "partOfSpeech": [
         "noun"
       ],
@@ -59500,9 +59500,9 @@
           "definitionJa": "うぇぶさいとは、インターネット上で、複数のウェブページや情報をまとめて公開する場所です。",
           "examples": [
             {
-              "sentence": "うぇぶさいとにしんしいじょうをこうしんしました。",
-              "reading": "うぇぶさいとにしんしいじょうをこうしんしました",
-              "romaji": "webusaitonishinshiijouokoushinshimashita"
+              "sentence": "うぇぶさいとにあたらしいじょうほうをこうしんしました。",
+              "reading": "うぇぶさいとにあたらしいじょうほうをこうしんしました",
+              "romaji": "webusaitoniatarashiijouhouokoushinshimashita"
             }
           ]
         }
@@ -59516,7 +59516,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 4
     },
     {
       "id": "ja.word.burauzaa-b04",
@@ -60726,7 +60726,7 @@
       "id": "ja.word.chikkuin-b04",
       "writtenForm": "ちぇっくいん",
       "reading": "ちぇっくいん",
-      "romaji": "chikkuin",
+      "romaji": "chekkuin",
       "partOfSpeech": [
         "noun"
       ],
@@ -60763,13 +60763,13 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chikkuauto-b04",
       "writtenForm": "ちぇっくあうと",
       "reading": "ちぇっくあうと",
-      "romaji": "chikkuauto",
+      "romaji": "chekkuauto",
       "partOfSpeech": [
         "noun"
       ],
@@ -60806,7 +60806,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.furonto-b04",
@@ -61050,7 +61050,7 @@
             {
               "sentence": "すいーとるーむには、ひろいりびんぐがありました。",
               "reading": "すいーとるーむにはひろいりびんぐがありました",
-              "romaji": "suiitoruumunihahiroiribingugaarimashita"
+              "romaji": "suiitoruumuniwahiroiribingugaarimashita"
             }
           ]
         }
@@ -61064,7 +61064,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.asashoku-b04",
@@ -65929,7 +65929,7 @@
       "id": "ja.word.piratesu-b04",
       "writtenForm": "ぴらてぃす",
       "reading": "ぴらてぃす",
-      "romaji": "piratesu",
+      "romaji": "piratisu",
       "partOfSpeech": [
         "noun"
       ],
@@ -65966,7 +65966,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taikai-b04",
