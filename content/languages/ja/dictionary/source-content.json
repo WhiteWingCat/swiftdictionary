@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-24",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-25",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -38053,12 +38053,12 @@
       "senses": [
         {
           "id": "ja.sense.aniki-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "兄貴は、自分より年上の男性の兄を指すくだけた言い方で、親しい先輩や年長の男性への呼びかけにも使われます。",
           "examples": [
             {
-              "sentence": "あとであにきにあいます。",
-              "reading": "あとであにきにあいます",
-              "romaji": "atodeanikiniaimasu"
+              "sentence": "兄貴が新しい自転車の乗り方を教えてくれました。",
+              "reading": "あにきがあたらしいじてんしゃののりかたをおしえてくれました",
+              "romaji": "Aniki ga atarashii jitensha no norikata o oshiete kuremashita."
             }
           ]
         }
@@ -38072,7 +38072,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.anego-b04",
@@ -38096,12 +38096,12 @@
       "senses": [
         {
           "id": "ja.sense.anego-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "姉御は、姉を敬って呼ぶ語で、姉のように頼りにされる年長の女性や、文脈によっては女親分を指します。",
           "examples": [
             {
-              "sentence": "あとであねごにあいます。",
-              "reading": "あとであねごにあいます",
-              "romaji": "atodeanegoniaimasu"
+              "sentence": "みんなは面倒見のよい彼女を姉御と呼んでいます。",
+              "reading": "みんなはめんどうみのよいかのじょをあねごとよんでいます",
+              "romaji": "Minna wa mendoumi no yoi kanojo o anego to yonde imasu."
             }
           ]
         }
@@ -38115,7 +38115,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.itoko-b04",
@@ -38139,12 +38139,12 @@
       "senses": [
         {
           "id": "ja.sense.itoko-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "いとこは、自分の親の兄弟姉妹の子どもに当たる親族です。",
           "examples": [
             {
-              "sentence": "あとでいとこにあいます。",
-              "reading": "あとでいとこにあいます",
-              "romaji": "atodeitokoniaimasu"
+              "sentence": "夏休みにいとこの家へ遊びに行きました。",
+              "reading": "なつやすみにいとこのいえへあそびにいきました",
+              "romaji": "Natsuyasumi ni itoko no ie e asobi ni ikimashita."
             }
           ]
         }
@@ -38158,7 +38158,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oi-b04",
@@ -38182,12 +38182,12 @@
       "senses": [
         {
           "id": "ja.sense.oi-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "甥は、自分の兄弟姉妹の息子に当たる親族です。",
           "examples": [
             {
-              "sentence": "あとでおいにあいます。",
-              "reading": "あとでおいにあいます",
-              "romaji": "atodeoiniaimasu"
+              "sentence": "甥の誕生日に絵本を贈りました。",
+              "reading": "おいのたんじょうびにえほんをおくりました",
+              "romaji": "Oi no tanjoubi ni ehon o okurimashita."
             }
           ]
         }
@@ -38201,7 +38201,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mei-b04",
@@ -38225,12 +38225,12 @@
       "senses": [
         {
           "id": "ja.sense.mei-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "姪は、自分の兄弟姉妹の娘に当たる親族です。",
           "examples": [
             {
-              "sentence": "あとでめいにあいます。",
-              "reading": "あとでめいにあいます",
-              "romaji": "atodemeiniaimasu"
+              "sentence": "姪と一緒に動物園へ行きました。",
+              "reading": "めいといっしょにどうぶつえんへいきました",
+              "romaji": "Mei to issho ni doubutsuen e ikimashita."
             }
           ]
         }
@@ -38244,7 +38244,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.girinohaha-b04",
@@ -38268,12 +38268,12 @@
       "senses": [
         {
           "id": "ja.sense.girinohaha-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "義理の母は、結婚相手の母親、または養子縁組などによって親子関係になった母親を指します。",
           "examples": [
             {
-              "sentence": "あとでぎりのははにあいます。",
-              "reading": "あとでぎりのははにあいます",
-              "romaji": "atodegirinohahaniaimasu"
+              "sentence": "結婚して初めて、義理の母と一緒に旅行しました。",
+              "reading": "けっこんしてはじめてぎりのははといっしょにりょこうしました",
+              "romaji": "Kekkon shite hajimete giri no haha to issho ni ryokou shimashita."
             }
           ]
         }
@@ -38287,7 +38287,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.girinochichi-b04",
@@ -38311,12 +38311,12 @@
       "senses": [
         {
           "id": "ja.sense.girinochichi-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "義理の父は、結婚相手の父親、または養子縁組などによって親子関係になった父親を指します。",
           "examples": [
             {
-              "sentence": "あとでぎりのちちにあいます。",
-              "reading": "あとでぎりのちちにあいます",
-              "romaji": "atodegirinochichiniaimasu"
+              "sentence": "義理の父に新しい仕事のことを相談しました。",
+              "reading": "ぎりのちちにあたらしいしごとのことをそうだんしました",
+              "romaji": "Giri no chichi ni atarashii shigoto no koto o soudan shimashita."
             }
           ]
         }
@@ -38330,7 +38330,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.girinoani-b04",
@@ -38354,12 +38354,12 @@
       "senses": [
         {
           "id": "ja.sense.girinoani-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "義理の兄は、配偶者の兄や、結婚などによって兄に当たる関係になった男性を指します。",
           "examples": [
             {
-              "sentence": "あとでぎりのあににあいます。",
-              "reading": "あとでぎりのあににあいます",
-              "romaji": "atodegirinoaniniaimasu"
+              "sentence": "義理の兄が引っ越しを手伝ってくれました。",
+              "reading": "ぎりのあにがひっこしをてつだってくれました",
+              "romaji": "Giri no ani ga hikkoshi o tetsudatte kuremashita."
             }
           ]
         }
@@ -38373,7 +38373,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.girinoane-b04",
@@ -38397,12 +38397,12 @@
       "senses": [
         {
           "id": "ja.sense.girinoane-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "義理の姉は、配偶者の姉や、結婚などによって姉に当たる関係になった女性を指します。",
           "examples": [
             {
-              "sentence": "あとでぎりのあねにあいます。",
-              "reading": "あとでぎりのあねにあいます",
-              "romaji": "atodegirinoaneniaimasu"
+              "sentence": "義理の姉から手作りのケーキをもらいました。",
+              "reading": "ぎりのあねからてづくりのけーきをもらいました",
+              "romaji": "Giri no ane kara tezukuri no keeki o moraimashita."
             }
           ]
         }
@@ -38416,7 +38416,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.girinootouto-b04",
@@ -38440,12 +38440,12 @@
       "senses": [
         {
           "id": "ja.sense.girinootouto-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "義理の弟は、配偶者の弟や、結婚などによって弟に当たる関係になった男性を指します。",
           "examples": [
             {
-              "sentence": "あとでぎりのおとうとにあいます。",
-              "reading": "あとでぎりのおとうとにあいます",
-              "romaji": "atodegirinootoutoniaimasu"
+              "sentence": "義理の弟と週末にサッカーをしました。",
+              "reading": "ぎりのおとうととしゅうまつにさっかーをしました",
+              "romaji": "Giri no otouto to shuumatsu ni sakkaa o shimashita."
             }
           ]
         }
@@ -38459,7 +38459,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.girinoimouto-b04",
@@ -38483,12 +38483,12 @@
       "senses": [
         {
           "id": "ja.sense.girinoimouto-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "義理の妹は、配偶者の妹や、結婚などによって妹に当たる関係になった女性を指します。",
           "examples": [
             {
-              "sentence": "あとでぎりのいもうとにあいます。",
-              "reading": "あとでぎりのいもうとにあいます",
-              "romaji": "atodegirinoimoutoniaimasu"
+              "sentence": "義理の妹に赤ちゃんの服をプレゼントしました。",
+              "reading": "ぎりのいもうとにあかちゃんのふくをぷれぜんとしました",
+              "romaji": "Giri no imouto ni akachan no fuku o purezento shimashita."
             }
           ]
         }
@@ -38502,7 +38502,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.magomusuko-b04",
@@ -38526,12 +38526,12 @@
       "senses": [
         {
           "id": "ja.sense.magomusuko-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "孫息子は、自分の子どもの息子、つまり男の孫を指します。",
           "examples": [
             {
-              "sentence": "あとでまごむすこにあいます。",
-              "reading": "あとでまごむすこにあいます",
-              "romaji": "atodemagomusukoniaimasu"
+              "sentence": "孫息子と公園でキャッチボールをしました。",
+              "reading": "まごむすことこうえんできゃっちぼーるをしました",
+              "romaji": "Mago musuko to kouen de kyatchibooru o shimashita."
             }
           ]
         }
@@ -38545,7 +38545,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.magomusume-b04",
@@ -38569,12 +38569,12 @@
       "senses": [
         {
           "id": "ja.sense.magomusume-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "孫娘は、自分の子どもの娘、つまり女の孫を指します。",
           "examples": [
             {
-              "sentence": "あとでまごむすめにあいます。",
-              "reading": "あとでまごむすめにあいます",
-              "romaji": "atodemagomusumeniaimasu"
+              "sentence": "孫娘に絵を描いたカードを渡しました。",
+              "reading": "まごむすめにえをかいたかーどをわたしました",
+              "romaji": "Mago musume ni e o kaita kaado o watashimashita."
             }
           ]
         }
@@ -38588,7 +38588,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fuufu-b04",
@@ -38612,12 +38612,12 @@
       "senses": [
         {
           "id": "ja.sense.fuufu-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "夫婦は、結婚している男女、または婚姻関係にある二人を指します。",
           "examples": [
             {
-              "sentence": "あとでふうふにあいます。",
-              "reading": "あとでふうふにあいます",
-              "romaji": "atodefuufuniaimasu"
+              "sentence": "その夫婦は毎朝一緒に散歩しています。",
+              "reading": "そのふうふはまいあさいっしょにさんぽしています",
+              "romaji": "Sono fuufu wa maiasa issho ni sanpo shite imasu."
             }
           ]
         }
@@ -38631,7 +38631,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinyuu-b04",
@@ -38655,12 +38655,12 @@
       "senses": [
         {
           "id": "ja.sense.shinyuu-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "親友は、互いに深く信頼し、特に親しく付き合っている友人です。",
           "examples": [
             {
-              "sentence": "あとでしんゆうにあいます。",
-              "reading": "あとでしんゆうにあいます",
-              "romaji": "atodeshinyuuniaimasu"
+              "sentence": "親友に悩みを打ち明けました。",
+              "reading": "しんゆうになやみをうちあけました",
+              "romaji": "Shinyuu ni nayami o uchiakemashita."
             }
           ]
         }
@@ -38674,7 +38674,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nakama-b04",
@@ -38698,12 +38698,12 @@
       "senses": [
         {
           "id": "ja.sense.nakama-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "仲間は、同じ目的や活動を共有し、一緒に行動する人たちの一人を指します。",
           "examples": [
             {
-              "sentence": "あとでなかまにあいます。",
-              "reading": "あとでなかまにあいます",
-              "romaji": "atodenakamaniaimasu"
+              "sentence": "仲間と協力して大会の準備をしました。",
+              "reading": "なかまときょうりょくしてたいかいのじゅんびをしました",
+              "romaji": "Nakama to kyouryoku shite taikai no junbi o shimashita."
             }
           ]
         }
@@ -38717,7 +38717,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.aite-b04",
@@ -38741,12 +38741,12 @@
       "senses": [
         {
           "id": "ja.sense.aite-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "相手は、会話や競争、取引などで、自分と向き合う立場にある人や側を指します。",
           "examples": [
             {
-              "sentence": "あとであいてにあいます。",
-              "reading": "あとであいてにあいます",
-              "romaji": "atodeaiteniaimasu"
+              "sentence": "試合の相手は全国大会で優勝した選手です。",
+              "reading": "しあいのあいてはぜんこくたいかいでゆうしょうしたせんしゅです",
+              "romaji": "Shiai no aite wa zenkoku taikai de yuushou shita senshu desu."
             }
           ]
         }
@@ -38760,13 +38760,13 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tonaribito-b04",
-      "writtenForm": "となりびと",
-      "reading": "となりびと",
-      "romaji": "tonaribito",
+      "writtenForm": "となりのひと",
+      "reading": "となりのひと",
+      "romaji": "Tonari no hito",
       "partOfSpeech": [
         "noun"
       ],
@@ -38784,12 +38784,12 @@
       "senses": [
         {
           "id": "ja.sense.tonaribito-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "となりの人は、自分のすぐ横の場所に住んでいる人や、近くにいる人を指します。",
           "examples": [
             {
-              "sentence": "あとでとなりびとにあいます。",
-              "reading": "あとでとなりびとにあいます",
-              "romaji": "atodetonaribitoniaimasu"
+              "sentence": "となりの人に引っ越しのあいさつをしました。",
+              "reading": "となりのひとにひっこしのあいさつをしました",
+              "romaji": "Tonari no hito ni hikkoshi no aisatsu o shimashita."
             }
           ]
         }
@@ -38803,7 +38803,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kinjonohito-b04",
@@ -38827,12 +38827,12 @@
       "senses": [
         {
           "id": "ja.sense.kinjonohito-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "近所の人は、自分の家の近くに住んでいる地域の住民を指します。",
           "examples": [
             {
-              "sentence": "あとできんじょのひとにあいます。",
-              "reading": "あとできんじょのひとにあいます",
-              "romaji": "atodekinjonohitoniaimasu"
+              "sentence": "近所の人と町内会の行事について話しました。",
+              "reading": "きんじょのひととちょうないかいのぎょうじについてはなしました",
+              "romaji": "Kinjo no hito to chounaikai no gyouji ni tsuite hanashimashita."
             }
           ]
         }
@@ -38846,7 +38846,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.doukyuusei-b04",
@@ -38870,12 +38870,12 @@
       "senses": [
         {
           "id": "ja.sense.doukyuusei-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "同級生は、同じ学年や同じクラスで学んだ人を指します。",
           "examples": [
             {
-              "sentence": "あとでどうきゅうせいにあいます。",
-              "reading": "あとでどうきゅうせいにあいます",
-              "romaji": "atodedoukyuuseiniaimasu"
+              "sentence": "同級生と卒業後に久しぶりに会いました。",
+              "reading": "どうきゅうせいとそつぎょうごにひさしぶりにあいました",
+              "romaji": "Doukyuusei to sotsugyougo ni hisashiburi ni aimashita."
             }
           ]
         }
@@ -38889,7 +38889,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sotsugyousei-b04",
@@ -38913,12 +38913,12 @@
       "senses": [
         {
           "id": "ja.sense.sotsugyousei-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "卒業生は、学校や教育課程を修了して卒業した人を指します。",
           "examples": [
             {
-              "sentence": "あとでそつぎょうせいにあいます。",
-              "reading": "あとでそつぎょうせいにあいます",
-              "romaji": "atodesotsugyouseiniaimasu"
+              "sentence": "卒業生が母校を訪れて後輩に講演しました。",
+              "reading": "そつぎょうせいがぼこうをおとずれてこうはいにこうえんしました",
+              "romaji": "Sotsugyousei ga bokou o otozurete kouhai ni kouen shimashita."
             }
           ]
         }
@@ -38932,7 +38932,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinnyuusei-b04",
@@ -38956,12 +38956,12 @@
       "senses": [
         {
           "id": "ja.sense.shinnyuusei-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "新入生は、学校や団体に新しく入った学生や生徒を指します。",
           "examples": [
             {
-              "sentence": "あとでしんにゅうせいにあいます。",
-              "reading": "あとでしんにゅうせいにあいます",
-              "romaji": "atodeshinnyuuseiniaimasu"
+              "sentence": "新入生に図書館の使い方を説明しました。",
+              "reading": "しんにゅうせいにとしょかんのつかいかたをせつめいしました",
+              "romaji": "Shinnyuusei ni toshokan no tsukaikata o setsumei shimashita."
             }
           ]
         }
@@ -38975,7 +38975,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryuugakusei-b04",
@@ -38999,12 +38999,12 @@
       "senses": [
         {
           "id": "ja.sense.ryuugakusei-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "留学生は、母国以外の国の学校や大学で学ぶために滞在している学生です。",
           "examples": [
             {
-              "sentence": "あとでりゅうがくせいにあいます。",
-              "reading": "あとでりゅうがくせいにあいます",
-              "romaji": "atoderyuugakuseiniaimasu"
+              "sentence": "留学生と日本語で昼食を食べながら話しました。",
+              "reading": "りゅうがくせいとにほんごでちゅうしょくをたべながらはなしました",
+              "romaji": "Ryuugakusei to Nihongo de chuushoku o tabenagara hanashimashita."
             }
           ]
         }
@@ -39018,7 +39018,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kenkyuusha-b04",
@@ -39042,12 +39042,12 @@
       "senses": [
         {
           "id": "ja.sense.kenkyuusha-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "研究者は、専門分野について調査や実験、分析を行い、新しい知識を明らかにする人です。",
           "examples": [
             {
-              "sentence": "あとでけんきゅうしゃにあいます。",
-              "reading": "あとでけんきゅうしゃにあいます",
-              "romaji": "atodekenkyuushaniaimasu"
+              "sentence": "研究者が新しい実験の結果を発表しました。",
+              "reading": "けんきゅうしゃがあたらしいじっけんのけっかをはっぴょうしました",
+              "romaji": "Kenkyuusha ga atarashii jikken no kekka o happyou shimashita."
             }
           ]
         }
@@ -39061,7 +39061,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.senmonka-b04",
@@ -39085,12 +39085,12 @@
       "senses": [
         {
           "id": "ja.sense.senmonka-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "専門家は、特定の分野について深い知識や高度な技術を持つ人です。",
           "examples": [
             {
-              "sentence": "あとでせんもんかにあいます。",
-              "reading": "あとでせんもんかにあいます",
-              "romaji": "atodesenmonkaniaimasu"
+              "sentence": "専門家に機械の安全性を確認してもらいました。",
+              "reading": "せんもんかにきかいのあんぜんせいをかくにんしてもらいました",
+              "romaji": "Senmonka ni kikai no anzensei o kakunin shite moraimashita."
             }
           ]
         }
@@ -39104,7 +39104,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanja-b04",
@@ -39128,12 +39128,12 @@
       "senses": [
         {
           "id": "ja.sense.kanja-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "患者は、病気やけがのために医師の診察や治療を受けている人です。",
           "examples": [
             {
-              "sentence": "あとでかんじゃにあいます。",
-              "reading": "あとでかんじゃにあいます",
-              "romaji": "atodekanjaniaimasu"
+              "sentence": "医師は患者に薬の飲み方を説明しました。",
+              "reading": "いしはかんじゃにくすりののみかたをせつめいしました",
+              "romaji": "Ishi wa kanja ni kusuri no nomikata o setsumei shimashita."
             }
           ]
         }
@@ -39147,7 +39147,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hoikushi-b04",
@@ -39171,12 +39171,12 @@
       "senses": [
         {
           "id": "ja.sense.hoikushi-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "保育士は、保育所などで子どもの保育や発達の支援を専門に行う資格を持つ職員です。",
           "examples": [
             {
-              "sentence": "あとでほいくしにあいます。",
-              "reading": "あとでほいくしにあいます",
-              "romaji": "atodehoikushiniaimasu"
+              "sentence": "保育士が子どもたちと一緒に歌を歌いました。",
+              "reading": "ほいくしがこどもたちといっしょにうたをうたいました",
+              "romaji": "Hoikushi ga kodomotachi to issho ni uta o utaimashita."
             }
           ]
         }
@@ -39190,7 +39190,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bengoshi-b04",
@@ -39214,12 +39214,12 @@
       "senses": [
         {
           "id": "ja.sense.bengoshi-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "弁護士は、法律の専門知識を使い、依頼人の権利を守ったり法的な手続きを代理したりする人です。",
           "examples": [
             {
-              "sentence": "あとでべんごしにあいます。",
-              "reading": "あとでべんごしにあいます",
-              "romaji": "atodebengoshiniaimasu"
+              "sentence": "弁護士に契約書の内容を確認してもらいました。",
+              "reading": "べんごしにけいやくしょのないようをかくにんしてもらいました",
+              "romaji": "Bengoshi ni keiyakusho no naiyou o kakunin shite moraimashita."
             }
           ]
         }
@@ -39233,7 +39233,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kenchikuka-b04",
@@ -39257,12 +39257,12 @@
       "senses": [
         {
           "id": "ja.sense.kenchikuka-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "建築家は、建物の設計やデザインを専門に行い、機能や安全性、景観などを考えて計画する人です。",
           "examples": [
             {
-              "sentence": "あとでけんちくかにあいます。",
-              "reading": "あとでけんちくかにあいます",
-              "romaji": "atodekenchikukaniaimasu"
+              "sentence": "建築家が新しい図書館の設計を担当しました。",
+              "reading": "けんちくかがあたらしいとしょかんのせっけいをたんとうしました",
+              "romaji": "Kenchikuka ga atarashii toshokan no sekkei o tantou shimashita."
             }
           ]
         }
@@ -39276,7 +39276,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sekkeishi-b04",
@@ -39300,12 +39300,12 @@
       "senses": [
         {
           "id": "ja.sense.sekkeishi-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "設計士は、建物や製品、設備などの形や構造を具体的に設計する専門職の人です。",
           "examples": [
             {
-              "sentence": "あとでせっけいしにあいます。",
-              "reading": "あとでせっけいしにあいます",
-              "romaji": "atodesekkeishiniaimasu"
+              "sentence": "設計士が住宅の間取りを提案しました。",
+              "reading": "せっけいしがじゅうたくのまどりをていあんしました",
+              "romaji": "Sekkeishi ga juutaku no madori o teian shimashita."
             }
           ]
         }
@@ -39319,7 +39319,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ensouka-b04",
@@ -39386,12 +39386,12 @@
       "senses": [
         {
           "id": "ja.sense.henshuusha-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "編集者は、本や雑誌、記事などの内容を企画し、文章や構成を整えて出版や公開につなげる人です。",
           "examples": [
             {
-              "sentence": "あとでへんしゅうしゃにあいます。",
-              "reading": "あとでへんしゅうしゃにあいます",
-              "romaji": "atodehenshuushaniaimasu"
+              "sentence": "編集者が原稿を読み、分かりやすい表現に直しました。",
+              "reading": "へんしゅうしゃがげんこうをよみわかりやすいひょうげんになおしました",
+              "romaji": "Henshuusha ga genkou o yomi wakariyasui hyougen ni naoshimashita."
             }
           ]
         }
@@ -39405,7 +39405,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kisha-b04",
@@ -39429,12 +39429,12 @@
       "senses": [
         {
           "id": "ja.sense.kisha-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "記者は、事件や出来事を取材し、新聞や雑誌、放送などを通じて情報を伝える報道関係者です。",
           "examples": [
             {
-              "sentence": "あとできしゃにあいます。",
-              "reading": "あとできしゃにあいます",
-              "romaji": "atodekishaniaimasu"
+              "sentence": "記者が会見で市長に質問しました。",
+              "reading": "きしゃがかいけんでしちょうにしつもんしました",
+              "romaji": "Kisha ga kaiken de shichou ni shitsumon shimashita."
             }
           ]
         }
@@ -39448,7 +39448,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.houdoukankeisha-b04",
@@ -39472,12 +39472,12 @@
       "senses": [
         {
           "id": "ja.sense.houdoukankeisha-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "報道関係者は、新聞、テレビ、ラジオ、通信社などで取材や報道に携わる人をまとめて指します。",
           "examples": [
             {
-              "sentence": "あとでほうどうかんけいしゃにあいます。",
-              "reading": "あとでほうどうかんけいしゃにあいます",
-              "romaji": "atodehoudoukankeishaniaimasu"
+              "sentence": "報道関係者が会場の外で発表を待っています。",
+              "reading": "ほうどうかんけいしゃがかいじょうのそとではっぴょうをまっています",
+              "romaji": "Houdou kankeisha ga kaijou no soto de happyou o matte imasu."
             }
           ]
         }
@@ -39491,7 +39491,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shouboushi-b04",
@@ -39515,12 +39515,12 @@
       "senses": [
         {
           "id": "ja.sense.shouboushi-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "消防士は、火災の消火や救助、災害時の人命救助などを行う消防職員です。",
           "examples": [
             {
-              "sentence": "あとでしょうぼうしにあいます。",
-              "reading": "あとでしょうぼうしにあいます",
-              "romaji": "atodeshouboushiniaimasu"
+              "sentence": "消防士が訓練で高い建物から人を救助しました。",
+              "reading": "しょうぼうしがくんれんでたかいたてものからひとをきゅうじょしました",
+              "romaji": "Shouboushi ga kunren de takai tatemono kara hito o kyuujo shimashita."
             }
           ]
         }
@@ -39534,7 +39534,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keibiin-b04",
@@ -39558,12 +39558,12 @@
       "senses": [
         {
           "id": "ja.sense.keibiin-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "警備員は、施設やイベント会場などで人や物の安全を守り、出入りの確認や巡回を行う人です。",
           "examples": [
             {
-              "sentence": "あとでけいびいんにあいます。",
-              "reading": "あとでけいびいんにあいます",
-              "romaji": "atodekeibiinniaimasu"
+              "sentence": "警備員が入口で来場者の手荷物を確認しています。",
+              "reading": "けいびいんがいりぐちでらいじょうしゃのてにもつをかくにんしています",
+              "romaji": "Keibiin ga iriguchi de raijousha no tenimotsu o kakunin shite imasu."
             }
           ]
         }
@@ -39577,7 +39577,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tenchou-b04",
@@ -39601,12 +39601,12 @@
       "senses": [
         {
           "id": "ja.sense.tenchou-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "店長は、店の運営を管理し、従業員の仕事や商品の販売などを取りまとめる責任者です。",
           "examples": [
             {
-              "sentence": "あとでてんちょうにあいます。",
-              "reading": "あとでてんちょうにあいます",
-              "romaji": "atodetenchouniaimasu"
+              "sentence": "店長が新しい商品の説明をしています。",
+              "reading": "てんちょうがあたらしいしょうひんのせつめいをしています",
+              "romaji": "Tenchou ga atarashii shouhin no setsumei o shite imasu."
             }
           ]
         }
@@ -39620,7 +39620,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryourichou-b04",
@@ -39644,12 +39644,12 @@
       "senses": [
         {
           "id": "ja.sense.ryourichou-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "料理長は、飲食店や厨房で調理全体を取りまとめ、料理の品質や調理担当者を管理する責任者です。",
           "examples": [
             {
-              "sentence": "あとでりょうりちょうにあいます。",
-              "reading": "あとでりょうりちょうにあいます",
-              "romaji": "atoderyourichouniaimasu"
+              "sentence": "料理長が今日の特別メニューを考えました。",
+              "reading": "りょうりちょうがきょうのとくべつめにゅーをかんがえました",
+              "romaji": "Ryouri chou ga kyou no tokubetsu menyuu o kangaemashita."
             }
           ]
         }
@@ -39663,7 +39663,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.uribatantou-b04",
@@ -39687,12 +39687,12 @@
       "senses": [
         {
           "id": "ja.sense.uribatantou-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "売り場担当は、店の売り場で商品の陳列や案内、販売などを受け持つ従業員です。",
           "examples": [
             {
-              "sentence": "あとでうりばたんとうにあいます。",
-              "reading": "あとでうりばたんとうにあいます",
-              "romaji": "atodeuribatantouniaimasu"
+              "sentence": "売り場担当に商品の在庫を尋ねました。",
+              "reading": "うりばたんとうにしょうひんのざいこをたずねました",
+              "romaji": "Uriba tantou ni shouhin no zaiko o tazunemashita."
             }
           ]
         }
@@ -39706,7 +39706,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soumutantou-b04",
@@ -39730,12 +39730,12 @@
       "senses": [
         {
           "id": "ja.sense.soumutantou-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "総務担当は、職場の備品管理や施設管理、社内手続きなどの総務業務を受け持つ人です。",
           "examples": [
             {
-              "sentence": "あとでそうむたんとうにあいます。",
-              "reading": "あとでそうむたんとうにあいます",
-              "romaji": "atodesoumutantouniaimasu"
+              "sentence": "総務担当に会議室の予約をお願いしました。",
+              "reading": "そうむたんとうにかいぎしつのよやくをおねがいしました",
+              "romaji": "Soumu tantou ni kaigishitsu no yoyaku o onegai shimashita."
             }
           ]
         }
@@ -39749,7 +39749,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keiritantou-b04",
@@ -39773,12 +39773,12 @@
       "senses": [
         {
           "id": "ja.sense.keiritantou-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "経理担当は、会社や団体の売上、支出、請求書、会計記録などを扱う人です。",
           "examples": [
             {
-              "sentence": "あとでけいりたんとうにあいます。",
-              "reading": "あとでけいりたんとうにあいます",
-              "romaji": "atodekeiritantouniaimasu"
+              "sentence": "経理担当が今月の請求書を確認しました。",
+              "reading": "けいりたんとうがこんげつのせいきゅうしょをかくにんしました",
+              "romaji": "Keiri tantou ga kongetsu no seikyuusho o kakunin shimashita."
             }
           ]
         }
@@ -39792,7 +39792,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shufu-b04",
@@ -39816,12 +39816,12 @@
       "senses": [
         {
           "id": "ja.sense.shufu-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "主婦は、家庭の家事や家族の生活管理を主な役割とする女性を指す語です。",
           "examples": [
             {
-              "sentence": "あとでしゅふにあいます。",
-              "reading": "あとでしゅふにあいます",
-              "romaji": "atodeshufuniaimasu"
+              "sentence": "主婦として家計を管理しながら、家族の食事を準備しています。",
+              "reading": "しゅふとしてかけいをかんりしながらかぞくのしょくじをじゅんびしています",
+              "romaji": "Shufu to shite kakei o kanri shinagara kazoku no shokuji o junbi shite imasu."
             }
           ]
         }
@@ -39835,7 +39835,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hitorigurashi-b04",
@@ -39848,7 +39848,7 @@
       "characterComponents": [],
       "relatedWordIds": [],
       "categories": [
-        "people"
+        "daily-life"
       ],
       "jlpt": {
         "band": "N5",
@@ -39859,12 +39859,12 @@
       "senses": [
         {
           "id": "ja.sense.hitorigurashi-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "一人暮らしは、家族などと同居せず、一人で住居を借りたり所有したりして生活することです。",
           "examples": [
             {
-              "sentence": "あとでひとりぐらしにあいます。",
-              "reading": "あとでひとりぐらしにあいます",
-              "romaji": "atodehitorigurashiniaimasu"
+              "sentence": "大学に入ってから、初めて一人暮らしを始めました。",
+              "reading": "だいがくにはいってからはじめてひとりぐらしをはじめました",
+              "romaji": "Daigaku ni haitte kara hajimete hitorigurashi o hajimemashita."
             }
           ]
         }
@@ -39878,7 +39878,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.setai-b04",
@@ -39891,7 +39891,7 @@
       "characterComponents": [],
       "relatedWordIds": [],
       "categories": [
-        "people"
+        "daily-life"
       ],
       "jlpt": {
         "band": "N5",
@@ -39902,12 +39902,12 @@
       "senses": [
         {
           "id": "ja.sense.setai-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "世帯は、同じ住居で生活し、生計を共にする人々のまとまりを指します。",
           "examples": [
             {
-              "sentence": "あとでせたいにあいます。",
-              "reading": "あとでせたいにあいます",
-              "romaji": "atodesetainiaimasu"
+              "sentence": "この地域では一つの世帯に二人以上が住む家が多いです。",
+              "reading": "このちいきではひとつのせたいにふたりいじょうがすむいえがおおいです",
+              "romaji": "Kono chiiki de wa hitotsu no setai ni futari ijou ga sumu ie ga ooi desu."
             }
           ]
         }
@@ -39921,7 +39921,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokuin-b04",
@@ -39945,12 +39945,12 @@
       "senses": [
         {
           "id": "ja.sense.shokuin-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "職員は、学校や役所、会社などの組織で、決められた仕事を担当して働く人です。",
           "examples": [
             {
-              "sentence": "あとでしょくいんにあいます。",
-              "reading": "あとでしょくいんにあいます",
-              "romaji": "atodeshokuinniaimasu"
+              "sentence": "職員が窓口で申請の手続きを案内しました。",
+              "reading": "しょくいんがまどぐちでしんせいのてつづきをあんないしました",
+              "romaji": "Shokuin ga madoguchi de shinsei no tetsuzuki o annai shimashita."
             }
           ]
         }
@@ -39964,7 +39964,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiyounin-b04",
@@ -39988,12 +39988,12 @@
       "senses": [
         {
           "id": "ja.sense.shiyounin-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "使用人は、雇い主のために家事や雑務などの仕事をする人を指す、やや古風で上下関係を伴いやすい語です。",
           "examples": [
             {
-              "sentence": "あとでしようにんにあいます。",
-              "reading": "あとでしようにんにあいます",
-              "romaji": "atodeshiyouninniaimasu"
+              "sentence": "昔の物語には、主人の家で働く使用人が登場します。",
+              "reading": "むかしのものがたりにはしゅじんのいえではたらくしようにんがとうじょうします",
+              "romaji": "Mukashi no monogatari ni wa shujin no ie de hataraku shiyounin ga toujou shimasu."
             }
           ]
         }
@@ -40007,7 +40007,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuunin-b04",
@@ -40020,7 +40020,7 @@
       "characterComponents": [],
       "relatedWordIds": [],
       "categories": [
-        "people"
+        "work"
       ],
       "jlpt": {
         "band": "N5",
@@ -40031,12 +40031,12 @@
       "senses": [
         {
           "id": "ja.sense.shuunin-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "就任は、選任や任命などによって、ある役職や任務に正式に就くことです。",
           "examples": [
             {
-              "sentence": "あとでしゅうにんにあいます。",
-              "reading": "あとでしゅうにんにあいます",
-              "romaji": "atodeshuuninniaimasu"
+              "sentence": "彼は来月、新しい部長に就任します。",
+              "reading": "かれはらいげつあたらしいぶちょうにしゅうにんします",
+              "romaji": "Kare wa raigetsu atarashii buchou ni shuunin shimasu."
             }
           ]
         }
@@ -40050,7 +40050,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tantousha-b04",
@@ -40074,12 +40074,12 @@
       "senses": [
         {
           "id": "ja.sense.tantousha-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "担当者は、特定の仕事や案件を受け持ち、その進行や対応に責任を持つ人です。",
           "examples": [
             {
-              "sentence": "あとでたんとうしゃにあいます。",
-              "reading": "あとでたんとうしゃにあいます",
-              "romaji": "atodetantoushaniaimasu"
+              "sentence": "担当者に問い合わせて、商品の到着日を確認しました。",
+              "reading": "たんとうしゃにといあわせてしょうひんのとうちゃくびをかくにんしました",
+              "romaji": "Tantousha ni toiawasete shouhin no touchakubi o kakunin shimashita."
             }
           ]
         }
@@ -40093,7 +40093,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.asagata-b04",
