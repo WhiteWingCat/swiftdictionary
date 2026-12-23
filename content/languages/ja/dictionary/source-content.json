@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-01",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-02",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -9859,12 +9859,12 @@
       "senses": [
         {
           "id": "ja.sense.heya.1",
-          "definitionJa": "へや。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "へやは、人が過ごしたり、寝たり、仕事をしたりするために区切られた建物の中の空間です。",
           "examples": [
             {
-              "sentence": "「へや」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きょうはへやをそうじします。",
+              "reading": "きょうはへやをそうじします。",
+              "romaji": "kyou wa heya o souji shimasu"
             }
           ]
         }
@@ -9878,7 +9878,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -9902,12 +9902,12 @@
       "senses": [
         {
           "id": "ja.sense.ie-b03.1",
-          "definitionJa": "いえ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "いえは、人が住むために建てられた建物です。家族が暮らす場所という意味でも使います。",
           "examples": [
             {
-              "sentence": "「いえ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいいえにひっこしました。",
+              "reading": "あたらしいいえにひっこしました。",
+              "romaji": "atarashii ie ni hikkoshimashita"
             }
           ]
         }
@@ -9921,7 +9921,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -9945,12 +9945,12 @@
       "senses": [
         {
           "id": "ja.sense.daidokoro.1",
-          "definitionJa": "だいどころ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "だいどころは、食事を作るために、調理台や流し台などを備えた家の中の場所です。",
           "examples": [
             {
-              "sentence": "「だいどころ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はははだいどころでりょうりをしています。",
+              "reading": "はははだいどころでりょうりをしています。",
+              "romaji": "haha wa daidokoro de ryouri o shite imasu"
             }
           ]
         }
@@ -9964,7 +9964,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -9988,12 +9988,12 @@
       "senses": [
         {
           "id": "ja.sense.genkan.1",
-          "definitionJa": "げんかん。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "げんかんは、家や建物の出入り口にある場所で、靴を脱いだり履いたりする所です。",
           "examples": [
             {
-              "sentence": "「げんかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "げんかんでくつをぬいでください。",
+              "reading": "げんかんでくつをぬいでください。",
+              "romaji": "genkan de kutsu o nuide kudasai"
             }
           ]
         }
@@ -10007,7 +10007,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10031,12 +10031,12 @@
       "senses": [
         {
           "id": "ja.sense.mado.1",
-          "definitionJa": "まど。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "まどは、外の光や風を取り入れたり、外を見るために壁や屋根に設けられた開口部です。",
           "examples": [
             {
-              "sentence": "「まど」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさになったらまどをあけます。",
+              "reading": "あさになったらまどをあけます。",
+              "romaji": "asa ni nattara mado o akemasu"
             }
           ]
         }
@@ -10050,7 +10050,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10074,12 +10074,12 @@
       "senses": [
         {
           "id": "ja.sense.tobira.1",
-          "definitionJa": "とびら。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "とびらは、部屋や建物などの出入り口を開け閉めするための板状の部分です。",
           "examples": [
             {
-              "sentence": "「とびら」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "つよいかぜでとびらがしまった。",
+              "reading": "つよいかぜでとびらがしまった。",
+              "romaji": "tsuyoi kaze de tobira ga shimatta"
             }
           ]
         }
@@ -10093,7 +10093,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10117,12 +10117,12 @@
       "senses": [
         {
           "id": "ja.sense.kabe.1",
-          "definitionJa": "かべ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "かべは、部屋や建物の内側や外側を仕切ったり囲んだりする垂直な構造物です。",
           "examples": [
             {
-              "sentence": "「かべ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かべにえをかけました。",
+              "reading": "かべにえをかけました。",
+              "romaji": "kabe ni e o kakemashita"
             }
           ]
         }
@@ -10136,7 +10136,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10160,12 +10160,12 @@
       "senses": [
         {
           "id": "ja.sense.yuka.1",
-          "definitionJa": "ゆか。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ゆかは、部屋の下側にあり、人が立ったり歩いたりする平らな面です。",
           "examples": [
             {
-              "sentence": "「ゆか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ゆかにかばんをおかないでください。",
+              "reading": "ゆかにかばんをおかないでください。",
+              "romaji": "yuka ni kaban o okanaide kudasai"
             }
           ]
         }
@@ -10179,7 +10179,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10203,12 +10203,12 @@
       "senses": [
         {
           "id": "ja.sense.tenjou.1",
-          "definitionJa": "てんじょう。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "てんじょうは、部屋の上部を覆う内側の面です。",
           "examples": [
             {
-              "sentence": "「てんじょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "てんじょうにライトがついています。",
+              "reading": "てんじょうにらいとがついています。",
+              "romaji": "tenjou ni raito ga tsuite imasu"
             }
           ]
         }
@@ -10222,7 +10222,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -10246,12 +10246,12 @@
       "senses": [
         {
           "id": "ja.sense.niwa.1",
-          "definitionJa": "にわ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "にわは、家や建物の外に設けられ、植物を育てたり休んだりするための空間です。",
           "examples": [
             {
-              "sentence": "「にわ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "にわにきれいなはながさいています。",
+              "reading": "にわにきれいなはながさいています。",
+              "romaji": "niwa ni kirei na hana ga saite imasu"
             }
           ]
         }
@@ -10265,7 +10265,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10289,12 +10289,12 @@
       "senses": [
         {
           "id": "ja.sense.beranda.1",
-          "definitionJa": "ベランダ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ベランダは、建物の外側に張り出した、手すりのある屋外のスペースです。",
           "examples": [
             {
-              "sentence": "「ベランダ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "べらんだでせんたくものをほします。",
+              "reading": "べらんだでせんたくものをほします。",
+              "romaji": "beranda de sentakumono o hoshimasu"
             }
           ]
         }
@@ -10308,7 +10308,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -10332,12 +10332,12 @@
       "senses": [
         {
           "id": "ja.sense.furo.1",
-          "definitionJa": "ふろ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ふろは、湯を入れた浴槽や、そこで体を洗ったり温まったりする入浴のことです。",
           "examples": [
             {
-              "sentence": "「ふろ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいばんふろにはいります。",
+              "reading": "まいばんふろにはいります。",
+              "romaji": "maiban furo ni hairimasu"
             }
           ]
         }
@@ -10351,7 +10351,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10375,12 +10375,12 @@
       "senses": [
         {
           "id": "ja.sense.toire.1",
-          "definitionJa": "といれ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "トイレは、排せつをするための設備や、その設備がある部屋を指します。",
           "examples": [
             {
-              "sentence": "「といれ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "といれをつかったあとでてをあらいます。",
+              "reading": "といれをつかったあとでてをあらいます。",
+              "romaji": "toire o tsukatta ato de te o araimasu"
             }
           ]
         }
@@ -10394,7 +10394,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10418,12 +10418,12 @@
       "senses": [
         {
           "id": "ja.sense.senmenjo.1",
-          "definitionJa": "せんめんじょ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "せんめんじょは、顔や手を洗ったり、歯を磨いたりするための洗面台がある場所です。",
           "examples": [
             {
-              "sentence": "「せんめんじょ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさはせんめんじょでかおをあらいます。",
+              "reading": "あさはせんめんじょでかおをあらいます。",
+              "romaji": "asa wa senmenjo de kao o araimasu"
             }
           ]
         }
@@ -10437,7 +10437,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -10461,12 +10461,12 @@
       "senses": [
         {
           "id": "ja.sense.beddo.1",
-          "definitionJa": "ベッド。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ベッドは、寝るときに体を横たえるための家具です。",
           "examples": [
             {
-              "sentence": "「ベッド」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねるまえにベッドをととのえます。",
+              "reading": "ねるまえにべっどをととのえます。",
+              "romaji": "neru mae ni beddo o totonoemasu"
             }
           ]
         }
@@ -10480,7 +10480,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10504,12 +10504,12 @@
       "senses": [
         {
           "id": "ja.sense.futon.1",
-          "definitionJa": "ふとん。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ふとんは、床や畳に敷いて寝るための寝具で、掛けるものと敷くものがあります。",
           "examples": [
             {
-              "sentence": "「ふとん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさになったらふとんをたたみます。",
+              "reading": "あさになったらふとんをたたみます。",
+              "romaji": "asa ni nattara futon o tatamimasu"
             }
           ]
         }
@@ -10523,7 +10523,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10547,12 +10547,12 @@
       "senses": [
         {
           "id": "ja.sense.makura.1",
-          "definitionJa": "まくら。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "まくらは、寝るときに頭を支えるために使う寝具です。",
           "examples": [
             {
-              "sentence": "「まくら」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まくらをたかくしてねます。",
+              "reading": "まくらをたかくしてねます。",
+              "romaji": "makura o takaku shite nemasu"
             }
           ]
         }
@@ -10566,7 +10566,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10590,12 +10590,12 @@
       "senses": [
         {
           "id": "ja.sense.isu.1",
-          "definitionJa": "いす。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "いすは、人が座るための家具で、通常は座面と脚があります。",
           "examples": [
             {
-              "sentence": "「いす」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "いすにすわってほんをよみます。",
+              "reading": "いすにすわってほんをよみます。",
+              "romaji": "isu ni suwatte hon o yomimasu"
             }
           ]
         }
@@ -10609,7 +10609,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10633,12 +10633,12 @@
       "senses": [
         {
           "id": "ja.sense.tsukue.1",
-          "definitionJa": "つくえ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "つくえは、勉強や仕事、書き物などをするために使う台です。",
           "examples": [
             {
-              "sentence": "「つくえ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "つくえのうえでしゅくだいをします。",
+              "reading": "つくえのうえでしゅくだいをします。",
+              "romaji": "tsukue no ue de shukudai o shimasu"
             }
           ]
         }
@@ -10652,7 +10652,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10676,12 +10676,12 @@
       "senses": [
         {
           "id": "ja.sense.tana.1",
-          "definitionJa": "たな。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "たなは、物を置いたり並べたりするために、壁や家具などに取り付けた平らな部分です。",
           "examples": [
             {
-              "sentence": "「たな」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たなにほんをならべました。",
+              "reading": "たなにほんをならべました。",
+              "romaji": "tana ni hon o narabemashita"
             }
           ]
         }
@@ -10695,7 +10695,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10719,12 +10719,12 @@
       "senses": [
         {
           "id": "ja.sense.hondana.1",
-          "definitionJa": "ほんだな。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ほんだなは、本を整理して置いておくための棚や家具です。",
           "examples": [
             {
-              "sentence": "「ほんだな」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ほんだなからじしょをとりました。",
+              "reading": "ほんだなからじしょをとりました。",
+              "romaji": "hondana kara jisho o torimashita"
             }
           ]
         }
@@ -10738,7 +10738,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -10762,12 +10762,12 @@
       "senses": [
         {
           "id": "ja.sense.kagami.1",
-          "definitionJa": "かがみ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "かがみは、光を反射して、人や物の姿を映す道具です。",
           "examples": [
             {
-              "sentence": "「かがみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かがみをみてかみをとかします。",
+              "reading": "かがみをみてかみをとかします。",
+              "romaji": "kagami o mite kami o tokashimasu"
             }
           ]
         }
@@ -10781,7 +10781,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10805,12 +10805,12 @@
       "senses": [
         {
           "id": "ja.sense.tokei.1",
-          "definitionJa": "とけい。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "とけいは、時刻や時間の経過を示すための道具です。腕につけるものや、壁に掛けるものなどがあります。",
           "examples": [
             {
-              "sentence": "「とけい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "とけいをみてじかんをかくにんします。",
+              "reading": "とけいをみてじかんをかくにんします。",
+              "romaji": "tokei o mite jikan o kakunin shimasu"
             }
           ]
         }
@@ -10824,7 +10824,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10848,12 +10848,12 @@
       "senses": [
         {
           "id": "ja.sense.denki.1",
-          "definitionJa": "でんき。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "でんきは、電気そのものを指すほか、家庭では照明や電気器具を指すこともあります。",
           "examples": [
             {
-              "sentence": "「でんき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "へやのでんきをけしてください。",
+              "reading": "へやのでんきをけしてください。",
+              "romaji": "heya no denki o keshite kudasai"
             }
           ]
         }
@@ -10867,7 +10867,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -10934,12 +10934,12 @@
       "senses": [
         {
           "id": "ja.sense.eakon.1",
-          "definitionJa": "エアコン。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "エアコンは、室内の温度や湿度を調整するための空調機器です。",
           "examples": [
             {
-              "sentence": "「エアコン」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あついのでエアコンをつけました。",
+              "reading": "あついのでえあこんをつけました。",
+              "romaji": "atsui node eakon o tsukemashita"
             }
           ]
         }
@@ -10953,7 +10953,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -10977,12 +10977,12 @@
       "senses": [
         {
           "id": "ja.sense.senpuuki.1",
-          "definitionJa": "せんぷうき。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "せんぷうきは、羽根を回して風を起こし、空気を動かす電気器具です。",
           "examples": [
             {
-              "sentence": "「せんぷうき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねるまえにせんぷうきをつけます。",
+              "reading": "ねるまえにせんぷうきをつけます。",
+              "romaji": "neru mae ni senpuuki o tsukemasu"
             }
           ]
         }
@@ -10996,7 +10996,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -11020,12 +11020,12 @@
       "senses": [
         {
           "id": "ja.sense.reizouko.1",
-          "definitionJa": "れいぞうこ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "れいぞうこは、食品や飲み物を低い温度に保ち、冷やして保存する電気器具です。",
           "examples": [
             {
-              "sentence": "「れいぞうこ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "れいぞうこにやさいをいれました。",
+              "reading": "れいぞうこにやさいをいれました。",
+              "romaji": "reizouko ni yasai o iremashita"
             }
           ]
         }
@@ -11039,7 +11039,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -11063,12 +11063,12 @@
       "senses": [
         {
           "id": "ja.sense.sentakuki.1",
-          "definitionJa": "せんたくき。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "せんたくきは、水と洗剤を使って衣類などの汚れを落とす機械です。",
           "examples": [
             {
-              "sentence": "「せんたくき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさせんたくきをまわしました。",
+              "reading": "あさせんたくきをまわしました。",
+              "romaji": "asa sentakuki o mawashimashita"
             }
           ]
         }
@@ -11082,7 +11082,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -11106,12 +11106,12 @@
       "senses": [
         {
           "id": "ja.sense.soujiki.1",
-          "definitionJa": "そうじき。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "そうじきは、空気と一緒にほこりやごみを吸い取って掃除する機械です。",
           "examples": [
             {
-              "sentence": "「そうじき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいしゅうどようびにそうじきをかけます。",
+              "reading": "まいしゅうどようびにそうじきをかけます。",
+              "romaji": "maishuu doyoubi ni soujiki o kakemasu"
             }
           ]
         }
@@ -11125,7 +11125,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -11149,12 +11149,12 @@
       "senses": [
         {
           "id": "ja.sense.denshirenji.1",
-          "definitionJa": "でんしれんじ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "でんしれんじは、電磁波を使って食品を温めたり調理したりする電気器具です。",
           "examples": [
             {
-              "sentence": "「でんしれんじ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんしレンジでスープをあたためます。",
+              "reading": "でんしれんじですーぷをあたためます。",
+              "romaji": "denshi renji de suupu o atatamemasu"
             }
           ]
         }
@@ -11168,7 +11168,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
