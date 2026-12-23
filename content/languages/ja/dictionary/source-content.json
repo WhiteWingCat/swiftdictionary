@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-04",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-05",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -7670,7 +7670,7 @@
           "examples": [
             {
               "sentence": "あさごはんにごはんとみそしるをたべます。",
-              "reading": "あさごはんにごはんとみそしるをたべます。",
+              "reading": "あさごはんにごはんとみそしるをたべます",
               "romaji": "asagohan ni gohan to misoshiru o tabemasu"
             }
           ]
@@ -7685,7 +7685,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -7713,7 +7713,7 @@
           "examples": [
             {
               "sentence": "のどがかわいたのでみずをのみます。",
-              "reading": "のどがかわいたのでみずをのみます。",
+              "reading": "のどがかわいたのでみずをのみます",
               "romaji": "nodo ga kawaita node mizu o nomimasu"
             }
           ]
@@ -7728,7 +7728,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -7756,7 +7756,7 @@
           "examples": [
             {
               "sentence": "しょくじのあとでおちゃをのみます。",
-              "reading": "しょくじのあとでおちゃをのみます。",
+              "reading": "しょくじのあとでおちゃをのみます",
               "romaji": "shokuji no ato de ocha o nomimasu"
             }
           ]
@@ -7771,7 +7771,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -7799,7 +7799,7 @@
           "examples": [
             {
               "sentence": "あさはミルクをいれたこうちゃをのみます。",
-              "reading": "あさはみるくをいれたこうちゃをのみます。",
+              "reading": "あさはみるくをいれたこうちゃをのみます",
               "romaji": "asa wa miruku o ireta koucha o nomimasu"
             }
           ]
@@ -7814,7 +7814,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -7842,7 +7842,7 @@
           "examples": [
             {
               "sentence": "まいあさコップいっぱいのぎゅうにゅうをのみます。",
-              "reading": "まいあさこっぷいっぱいのぎゅうにゅうをのみます。",
+              "reading": "まいあさこっぷいっぱいのぎゅうにゅうをのみます",
               "romaji": "mai asa koppu ippai no gyuunyuu o nomimasu"
             }
           ]
@@ -7857,7 +7857,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -7885,7 +7885,7 @@
           "examples": [
             {
               "sentence": "こうちゃにさとうをすこしいれます。",
-              "reading": "こうちゃにさとうをすこしいれます。",
+              "reading": "こうちゃにさとうをすこしいれます",
               "romaji": "koucha ni satou o sukoshi iremasu"
             }
           ]
@@ -7900,7 +7900,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -7928,7 +7928,7 @@
           "examples": [
             {
               "sentence": "スープにしおをすこしくわえます。",
-              "reading": "すーぷにしおをすこしくわえます。",
+              "reading": "すーぷにしおをすこしくわえます",
               "romaji": "suupu ni shio o sukoshi kuwaemasu"
             }
           ]
@@ -7943,7 +7943,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -7971,7 +7971,7 @@
           "examples": [
             {
               "sentence": "さしみにしょうゆをつけてたべます。",
-              "reading": "さしみにしょうゆをつけてたべます。",
+              "reading": "さしみにしょうゆをつけてたべます",
               "romaji": "sashimi ni shouyu o tsukete tabemasu"
             }
           ]
@@ -7986,7 +7986,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8014,7 +8014,7 @@
           "examples": [
             {
               "sentence": "はははみそしるをつくっています。",
-              "reading": "はははみそしるをつくっています。",
+              "reading": "はははみそしるをつくっています",
               "romaji": "haha wa misoshiru o tsukutte imasu"
             }
           ]
@@ -8029,7 +8029,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8057,7 +8057,7 @@
           "examples": [
             {
               "sentence": "しゅうまつにかぞくとすしをたべました。",
-              "reading": "しゅうまつにかぞくとすしをたべました。",
+              "reading": "しゅうまつにかぞくとすしをたべました",
               "romaji": "shuumatsu ni kazoku to sushi o tabemashita"
             }
           ]
@@ -8072,7 +8072,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8100,7 +8100,7 @@
           "examples": [
             {
               "sentence": "しんせんなさかなでさしみをつくります。",
-              "reading": "しんせんなさかなでさしみをつくります。",
+              "reading": "しんせんなさかなでさしみをつくります",
               "romaji": "shinsen na sakana de sashimi o tsukurimasu"
             }
           ]
@@ -8115,7 +8115,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "health"
       ]
@@ -8143,7 +8143,7 @@
           "examples": [
             {
               "sentence": "まいにちやさいをたくさんたべます。",
-              "reading": "まいにちやさいをたくさんたべます。",
+              "reading": "まいにちやさいをたくさんたべます",
               "romaji": "mainichi yasai o takusan tabemasu"
             }
           ]
@@ -8158,7 +8158,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8186,7 +8186,7 @@
           "examples": [
             {
               "sentence": "あさごはんにくだものをたべます。",
-              "reading": "あさごはんにくだものをたべます。",
+              "reading": "あさごはんにくだものをたべます",
               "romaji": "asagohan ni kudamono o tabemasu"
             }
           ]
@@ -8201,7 +8201,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8229,7 +8229,7 @@
           "examples": [
             {
               "sentence": "りんごをふたつかいました。",
-              "reading": "りんごをふたつかいました。",
+              "reading": "りんごをふたつかいました",
               "romaji": "ringo o futatsu kaimashita"
             }
           ]
@@ -8244,7 +8244,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8272,7 +8272,7 @@
           "examples": [
             {
               "sentence": "ふゆになるとみかんをよくたべます。",
-              "reading": "ふゆになるとみかんをよくたべます。",
+              "reading": "ふゆになるとみかんをよくたべます",
               "romaji": "fuyu ni naru to mikan o yoku tabemasu"
             }
           ]
@@ -8287,7 +8287,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8315,7 +8315,7 @@
           "examples": [
             {
               "sentence": "バナナをいっぽんください。",
-              "reading": "ばななをいっぽんください。",
+              "reading": "ばななをいっぽんください",
               "romaji": "banana o ippon kudasai"
             }
           ]
@@ -8330,7 +8330,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8358,7 +8358,7 @@
           "examples": [
             {
               "sentence": "いちごにれんにゅうをかけてたべます。",
-              "reading": "いちごにれんにゅうをかけてたべます。",
+              "reading": "いちごにれんにゅうをかけてたべます",
               "romaji": "ichigo ni rennyuu o kakete tabemasu"
             }
           ]
@@ -8373,7 +8373,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8401,7 +8401,7 @@
           "examples": [
             {
               "sentence": "れいぞうこにぶどうがあります。",
-              "reading": "れいぞうこにぶどうがあります。",
+              "reading": "れいぞうこにぶどうがあります",
               "romaji": "reizouko ni budou ga arimasu"
             }
           ]
@@ -8416,7 +8416,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8444,7 +8444,7 @@
           "examples": [
             {
               "sentence": "なつにあまいももをたべました。",
-              "reading": "なつにあまいももをたべました。",
+              "reading": "なつにあまいももをたべました",
               "romaji": "natsu ni amai momo o tabemashita"
             }
           ]
@@ -8459,7 +8459,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8487,7 +8487,7 @@
           "examples": [
             {
               "sentence": "なしはみずぶんがおおいくだものです。",
-              "reading": "なしはみずぶんがおおいくだものです。",
+              "reading": "なしはみずぶんがおおいくだものです",
               "romaji": "nashi wa mizubun ga ooi kudamono desu"
             }
           ]
@@ -8502,7 +8502,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "health"
       ]
@@ -8530,7 +8530,7 @@
           "examples": [
             {
               "sentence": "あついひにすいかをたべます。",
-              "reading": "あついひにすいかをたべます。",
+              "reading": "あついひにすいかをたべます",
               "romaji": "atsui hi ni suika o tabemasu"
             }
           ]
@@ -8545,7 +8545,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8573,7 +8573,7 @@
           "examples": [
             {
               "sentence": "トマトをきってサラダにいれます。",
-              "reading": "とまとをきってさらだにいれます。",
+              "reading": "とまとをきってさらだにいれます",
               "romaji": "tomato o kitte sarada ni iremasu"
             }
           ]
@@ -8588,7 +8588,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -8616,7 +8616,7 @@
           "examples": [
             {
               "sentence": "きゅうりをうすくきります。",
-              "reading": "きゅうりをうすくきります。",
+              "reading": "きゅうりをうすくきります",
               "romaji": "kyuuri o usuku kirimasu"
             }
           ]
@@ -8631,7 +8631,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8659,7 +8659,7 @@
           "examples": [
             {
               "sentence": "にんじんをこまかくきってスープにいれます。",
-              "reading": "にんじんをこまかくきってすーぷにいれます。",
+              "reading": "にんじんをこまかくきってすーぷにいれます",
               "romaji": "ninjin o komakaku kitte suupu ni iremasu"
             }
           ]
@@ -8674,7 +8674,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8702,7 +8702,7 @@
           "examples": [
             {
               "sentence": "たまねぎをいためてカレーにいれます。",
-              "reading": "たまねぎをいためてかれーにいれます。",
+              "reading": "たまねぎをいためてかれーにいれます",
               "romaji": "tamanegi o itamete karee ni iremasu"
             }
           ]
@@ -8717,7 +8717,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8745,7 +8745,7 @@
           "examples": [
             {
               "sentence": "じゃがいもをゆでてからつぶします。",
-              "reading": "じゃがいもをゆでてからつぶします。",
+              "reading": "じゃがいもをゆでてからつぶします",
               "romaji": "jagaimo o yudete kara tsubushimasu"
             }
           ]
@@ -8760,7 +8760,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8788,7 +8788,7 @@
           "examples": [
             {
               "sentence": "だいこんをうすくきってみそしるにいれます。",
-              "reading": "だいこんをうすくきってみそしるにいれます。",
+              "reading": "だいこんをうすくきってみそしるにいれます",
               "romaji": "daikon o usuku kitte misoshiru ni iremasu"
             }
           ]
@@ -8803,7 +8803,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8831,7 +8831,7 @@
           "examples": [
             {
               "sentence": "はくさいをなべにいれてにます。",
-              "reading": "はくさいをなべにいれてにます。",
+              "reading": "はくさいをなべにいれてにます",
               "romaji": "hakusai o nabe ni irete nimasu"
             }
           ]
@@ -8846,7 +8846,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "nature"
       ]
@@ -8874,7 +8874,7 @@
           "examples": [
             {
               "sentence": "キャベツをせんぎりにします。",
-              "reading": "きゃべつをせんぎりにします。",
+              "reading": "きゃべつをせんぎりにします",
               "romaji": "kyabetsu o sengiri ni shimasu"
             }
           ]
@@ -8889,7 +8889,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8917,7 +8917,7 @@
           "examples": [
             {
               "sentence": "ほうれんそうをゆでてたべます。",
-              "reading": "ほうれんそうをゆでてたべます。",
+              "reading": "ほうれんそうをゆでてたべます",
               "romaji": "hourensou o yudete tabemasu"
             }
           ]
@@ -8932,7 +8932,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -8960,7 +8960,7 @@
           "examples": [
             {
               "sentence": "ラーメンにねぎをきざんでのせます。",
-              "reading": "らーめんにねぎをきざんでのせます。",
+              "reading": "らーめんにねぎをきざんでのせます",
               "romaji": "raamen ni negi o kizande nosemasu"
             }
           ]
@@ -8975,7 +8975,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9003,7 +9003,7 @@
           "examples": [
             {
               "sentence": "あきになるときのこをつかったりょうりをよくつくります。",
-              "reading": "あきになるときのこをつかったりょうりをよくつくります。",
+              "reading": "あきになるときのこをつかったりょうりをよくつくります",
               "romaji": "aki ni naru to kinoko o tsukatta ryouri o yoku tsukurimasu"
             }
           ]
@@ -9018,7 +9018,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9046,7 +9046,7 @@
           "examples": [
             {
               "sentence": "たまごをふたつわってボウルにいれます。",
-              "reading": "たまごをふたつわってぼうるにいれます。",
+              "reading": "たまごをふたつわってぼうるにいれます",
               "romaji": "tamago o futatsu watte bouru ni iremasu"
             }
           ]
@@ -9061,7 +9061,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9089,7 +9089,7 @@
           "examples": [
             {
               "sentence": "にくをやいてゆうしょくにだします。",
-              "reading": "にくをやいてゆうしょくにだします。",
+              "reading": "にくをやいてゆうしょくにだします",
               "romaji": "niku o yaite yuushoku ni dashimasu"
             }
           ]
@@ -9104,7 +9104,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9132,7 +9132,7 @@
           "examples": [
             {
               "sentence": "ぎゅうにくをやさいといっしょにいためます。",
-              "reading": "ぎゅうにくをやさいといっしょにいためます。",
+              "reading": "ぎゅうにくをやさいといっしょにいためます",
               "romaji": "gyuuniku o yasai to issho ni itamemasu"
             }
           ]
@@ -9147,7 +9147,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9175,7 +9175,7 @@
           "examples": [
             {
               "sentence": "ぶたにくをしょうがといっしょにやきます。",
-              "reading": "ぶたにくをしょうがといっしょにやきます。",
+              "reading": "ぶたにくをしょうがといっしょにやきます",
               "romaji": "butaniku o shouga to issho ni yakimasu"
             }
           ]
@@ -9190,7 +9190,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9218,7 +9218,7 @@
           "examples": [
             {
               "sentence": "とりにくにしっかりひをとおしてたべます。",
-              "reading": "とりにくにしっかりひをとおしてたべます。",
+              "reading": "とりにくにしっかりひをとおしてたべます",
               "romaji": "toriniku ni shikkari hi o tooshite tabemasu"
             }
           ]
@@ -9233,7 +9233,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9261,7 +9261,7 @@
           "examples": [
             {
               "sentence": "さかなをかってゆうしょくにやきます。",
-              "reading": "さかなをかってゆうしょくにやきます。",
+              "reading": "さかなをかってゆうしょくにやきます",
               "romaji": "sakana o katte yuushoku ni yakimasu"
             }
           ]
@@ -9276,7 +9276,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9304,7 +9304,7 @@
           "examples": [
             {
               "sentence": "えびをゆでてサラダにいれます。",
-              "reading": "えびをゆでてさらだにいれます。",
+              "reading": "えびをゆでてさらだにいれます",
               "romaji": "ebi o yudete sarada ni iremasu"
             }
           ]
@@ -9319,7 +9319,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9347,7 +9347,7 @@
           "examples": [
             {
               "sentence": "りょこうさきでかにをたべました。",
-              "reading": "りょこうさきでかにをたべました。",
+              "reading": "りょこうさきでかにをたべました",
               "romaji": "ryokousaki de kani o tabemashita"
             }
           ]
@@ -9362,7 +9362,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9390,7 +9390,7 @@
           "examples": [
             {
               "sentence": "みそしるにとうふをいれます。",
-              "reading": "みそしるにとうふをいれます。",
+              "reading": "みそしるにとうふをいれます",
               "romaji": "misoshiru ni toufu o iremasu"
             }
           ]
@@ -9405,7 +9405,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9433,7 +9433,7 @@
           "examples": [
             {
               "sentence": "あさごはんになっとうとごはんをたべます。",
-              "reading": "あさごはんになっとうとごはんをたべます。",
+              "reading": "あさごはんになっとうとごはんをたべます",
               "romaji": "asagohan ni nattou to gohan o tabemasu"
             }
           ]
@@ -9448,7 +9448,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9476,7 +9476,7 @@
           "examples": [
             {
               "sentence": "めんをゆでてスープにいれます。",
-              "reading": "めんをゆでてすーぷにいれます。",
+              "reading": "めんをゆでてすーぷにいれます",
               "romaji": "men o yudete suupu ni iremasu"
             }
           ]
@@ -9491,7 +9491,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9519,7 +9519,7 @@
           "examples": [
             {
               "sentence": "さむいひにあたたかいうどんをたべます。",
-              "reading": "さむいひにあたたかいうどんをたべます。",
+              "reading": "さむいひにあたたかいうどんをたべます",
               "romaji": "samui hi ni atatakai udon o tabemasu"
             }
           ]
@@ -9534,7 +9534,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9562,7 +9562,7 @@
           "examples": [
             {
               "sentence": "ひるごはんにそばをたべました。",
-              "reading": "ひるごはんにそばをたべました。",
+              "reading": "ひるごはんにそばをたべました",
               "romaji": "hirugohan ni soba o tabemashita"
             }
           ]
@@ -9577,7 +9577,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9605,7 +9605,7 @@
           "examples": [
             {
               "sentence": "このみせのラーメンはとてもにんきがあります。",
-              "reading": "このみせのらーめんはとてもにんきがあります。",
+              "reading": "このみせのらーめんはとてもにんきがあります",
               "romaji": "kono mise no raamen wa totemo ninki ga arimasu"
             }
           ]
@@ -9620,7 +9620,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9648,7 +9648,7 @@
           "examples": [
             {
               "sentence": "まいあさパンにバターをぬります。",
-              "reading": "まいあさぱんにばたーをぬります。",
+              "reading": "まいあさぱんにばたーをぬります",
               "romaji": "mai asa pan ni bataa o nurimasu"
             }
           ]
@@ -9663,7 +9663,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -9691,7 +9691,7 @@
           "examples": [
             {
               "sentence": "パンにバターをぬってたべます。",
-              "reading": "ぱんにばたーをぬってたべます。",
+              "reading": "ぱんにばたーをぬってたべます",
               "romaji": "pan ni bataa o nutte tabemasu"
             }
           ]
@@ -9706,7 +9706,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9734,7 +9734,7 @@
           "examples": [
             {
               "sentence": "チーズをパンにはさんでたべます。",
-              "reading": "ちーずをぱんにはさんでたべます。",
+              "reading": "ちーずをぱんにはさんでたべます",
               "romaji": "chiizu o pan ni hasande tabemasu"
             }
           ]
@@ -9749,7 +9749,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9777,7 +9777,7 @@
           "examples": [
             {
               "sentence": "たんじょうびにケーキをたべました。",
-              "reading": "たんじょうびにけーきをたべました。",
+              "reading": "たんじょうびにけーきをたべました",
               "romaji": "tanjoubi ni keeki o tabemashita"
             }
           ]
@@ -9792,7 +9792,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9820,7 +9820,7 @@
           "examples": [
             {
               "sentence": "あついひにアイスクリームをたべます。",
-              "reading": "あついひにあいすくりーむをたべます。",
+              "reading": "あついひにあいすくりーむをたべます",
               "romaji": "atsui hi ni aisukuriimu o tabemasu"
             }
           ]
@@ -9835,7 +9835,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -9863,7 +9863,7 @@
           "examples": [
             {
               "sentence": "きょうはへやをそうじします。",
-              "reading": "きょうはへやをそうじします。",
+              "reading": "きょうはへやをそうじします",
               "romaji": "kyou wa heya o souji shimasu"
             }
           ]
@@ -9878,7 +9878,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -9906,7 +9906,7 @@
           "examples": [
             {
               "sentence": "あたらしいいえにひっこしました。",
-              "reading": "あたらしいいえにひっこしました。",
+              "reading": "あたらしいいえにひっこしました",
               "romaji": "atarashii ie ni hikkoshimashita"
             }
           ]
@@ -9921,7 +9921,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -9949,7 +9949,7 @@
           "examples": [
             {
               "sentence": "はははだいどころでりょうりをしています。",
-              "reading": "はははだいどころでりょうりをしています。",
+              "reading": "はははだいどころでりょうりをしています",
               "romaji": "haha wa daidokoro de ryouri o shite imasu"
             }
           ]
@@ -9964,7 +9964,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -9992,7 +9992,7 @@
           "examples": [
             {
               "sentence": "げんかんでくつをぬいでください。",
-              "reading": "げんかんでくつをぬいでください。",
+              "reading": "げんかんでくつをぬいでください",
               "romaji": "genkan de kutsu o nuide kudasai"
             }
           ]
@@ -10007,7 +10007,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10035,7 +10035,7 @@
           "examples": [
             {
               "sentence": "あさになったらまどをあけます。",
-              "reading": "あさになったらまどをあけます。",
+              "reading": "あさになったらまどをあけます",
               "romaji": "asa ni nattara mado o akemasu"
             }
           ]
@@ -10050,7 +10050,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10078,7 +10078,7 @@
           "examples": [
             {
               "sentence": "つよいかぜでとびらがしまった。",
-              "reading": "つよいかぜでとびらがしまった。",
+              "reading": "つよいかぜでとびらがしまった",
               "romaji": "tsuyoi kaze de tobira ga shimatta"
             }
           ]
@@ -10093,7 +10093,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10121,7 +10121,7 @@
           "examples": [
             {
               "sentence": "かべにえをかけました。",
-              "reading": "かべにえをかけました。",
+              "reading": "かべにえをかけました",
               "romaji": "kabe ni e o kakemashita"
             }
           ]
@@ -10136,7 +10136,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10164,7 +10164,7 @@
           "examples": [
             {
               "sentence": "ゆかにかばんをおかないでください。",
-              "reading": "ゆかにかばんをおかないでください。",
+              "reading": "ゆかにかばんをおかないでください",
               "romaji": "yuka ni kaban o okanaide kudasai"
             }
           ]
@@ -10179,7 +10179,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10207,7 +10207,7 @@
           "examples": [
             {
               "sentence": "てんじょうにライトがついています。",
-              "reading": "てんじょうにらいとがついています。",
+              "reading": "てんじょうにらいとがついています",
               "romaji": "tenjou ni raito ga tsuite imasu"
             }
           ]
@@ -10222,7 +10222,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "health"
       ]
@@ -10250,7 +10250,7 @@
           "examples": [
             {
               "sentence": "にわにきれいなはながさいています。",
-              "reading": "にわにきれいなはながさいています。",
+              "reading": "にわにきれいなはながさいています",
               "romaji": "niwa ni kirei na hana ga saite imasu"
             }
           ]
@@ -10265,7 +10265,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10293,7 +10293,7 @@
           "examples": [
             {
               "sentence": "べらんだでせんたくものをほします。",
-              "reading": "べらんだでせんたくものをほします。",
+              "reading": "べらんだでせんたくものをほします",
               "romaji": "beranda de sentakumono o hoshimasu"
             }
           ]
@@ -10308,7 +10308,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -10336,7 +10336,7 @@
           "examples": [
             {
               "sentence": "まいばんふろにはいります。",
-              "reading": "まいばんふろにはいります。",
+              "reading": "まいばんふろにはいります",
               "romaji": "maiban furo ni hairimasu"
             }
           ]
@@ -10351,7 +10351,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10379,7 +10379,7 @@
           "examples": [
             {
               "sentence": "といれをつかったあとでてをあらいます。",
-              "reading": "といれをつかったあとでてをあらいます。",
+              "reading": "といれをつかったあとでてをあらいます",
               "romaji": "toire o tsukatta ato de te o araimasu"
             }
           ]
@@ -10394,7 +10394,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10422,7 +10422,7 @@
           "examples": [
             {
               "sentence": "あさはせんめんじょでかおをあらいます。",
-              "reading": "あさはせんめんじょでかおをあらいます。",
+              "reading": "あさはせんめんじょでかおをあらいます",
               "romaji": "asa wa senmenjo de kao o araimasu"
             }
           ]
@@ -10437,7 +10437,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -10465,7 +10465,7 @@
           "examples": [
             {
               "sentence": "ねるまえにベッドをととのえます。",
-              "reading": "ねるまえにべっどをととのえます。",
+              "reading": "ねるまえにべっどをととのえます",
               "romaji": "neru mae ni beddo o totonoemasu"
             }
           ]
@@ -10480,7 +10480,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10508,7 +10508,7 @@
           "examples": [
             {
               "sentence": "あさになったらふとんをたたみます。",
-              "reading": "あさになったらふとんをたたみます。",
+              "reading": "あさになったらふとんをたたみます",
               "romaji": "asa ni nattara futon o tatamimasu"
             }
           ]
@@ -10523,7 +10523,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10551,7 +10551,7 @@
           "examples": [
             {
               "sentence": "まくらをたかくしてねます。",
-              "reading": "まくらをたかくしてねます。",
+              "reading": "まくらをたかくしてねます",
               "romaji": "makura o takaku shite nemasu"
             }
           ]
@@ -10566,7 +10566,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10594,7 +10594,7 @@
           "examples": [
             {
               "sentence": "いすにすわってほんをよみます。",
-              "reading": "いすにすわってほんをよみます。",
+              "reading": "いすにすわってほんをよみます",
               "romaji": "isu ni suwatte hon o yomimasu"
             }
           ]
@@ -10609,7 +10609,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10637,7 +10637,7 @@
           "examples": [
             {
               "sentence": "つくえのうえでしゅくだいをします。",
-              "reading": "つくえのうえでしゅくだいをします。",
+              "reading": "つくえのうえでしゅくだいをします",
               "romaji": "tsukue no ue de shukudai o shimasu"
             }
           ]
@@ -10652,7 +10652,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10680,7 +10680,7 @@
           "examples": [
             {
               "sentence": "たなにほんをならべました。",
-              "reading": "たなにほんをならべました。",
+              "reading": "たなにほんをならべました",
               "romaji": "tana ni hon o narabemashita"
             }
           ]
@@ -10695,7 +10695,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10723,7 +10723,7 @@
           "examples": [
             {
               "sentence": "ほんだなからじしょをとりました。",
-              "reading": "ほんだなからじしょをとりました。",
+              "reading": "ほんだなからじしょをとりました",
               "romaji": "hondana kara jisho o torimashita"
             }
           ]
@@ -10738,7 +10738,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -10766,7 +10766,7 @@
           "examples": [
             {
               "sentence": "かがみをみてかみをとかします。",
-              "reading": "かがみをみてかみをとかします。",
+              "reading": "かがみをみてかみをとかします",
               "romaji": "kagami o mite kami o tokashimasu"
             }
           ]
@@ -10781,7 +10781,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10809,7 +10809,7 @@
           "examples": [
             {
               "sentence": "とけいをみてじかんをかくにんします。",
-              "reading": "とけいをみてじかんをかくにんします。",
+              "reading": "とけいをみてじかんをかくにんします",
               "romaji": "tokei o mite jikan o kakunin shimasu"
             }
           ]
@@ -10824,7 +10824,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10852,7 +10852,7 @@
           "examples": [
             {
               "sentence": "へやのでんきをけしてください。",
-              "reading": "へやのでんきをけしてください。",
+              "reading": "へやのでんきをけしてください",
               "romaji": "heya no denki o keshite kudasai"
             }
           ]
@@ -10867,7 +10867,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -10938,7 +10938,7 @@
           "examples": [
             {
               "sentence": "あついのでエアコンをつけました。",
-              "reading": "あついのでえあこんをつけました。",
+              "reading": "あついのでえあこんをつけました",
               "romaji": "atsui node eakon o tsukemashita"
             }
           ]
@@ -10953,7 +10953,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -10981,7 +10981,7 @@
           "examples": [
             {
               "sentence": "ねるまえにせんぷうきをつけます。",
-              "reading": "ねるまえにせんぷうきをつけます。",
+              "reading": "ねるまえにせんぷうきをつけます",
               "romaji": "neru mae ni senpuuki o tsukemasu"
             }
           ]
@@ -10996,7 +10996,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11024,7 +11024,7 @@
           "examples": [
             {
               "sentence": "れいぞうこにやさいをいれました。",
-              "reading": "れいぞうこにやさいをいれました。",
+              "reading": "れいぞうこにやさいをいれました",
               "romaji": "reizouko ni yasai o iremashita"
             }
           ]
@@ -11039,7 +11039,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11067,7 +11067,7 @@
           "examples": [
             {
               "sentence": "あさせんたくきをまわしました。",
-              "reading": "あさせんたくきをまわしました。",
+              "reading": "あさせんたくきをまわしました",
               "romaji": "asa sentakuki o mawashimashita"
             }
           ]
@@ -11082,7 +11082,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11110,7 +11110,7 @@
           "examples": [
             {
               "sentence": "まいしゅうどようびにそうじきをかけます。",
-              "reading": "まいしゅうどようびにそうじきをかけます。",
+              "reading": "まいしゅうどようびにそうじきをかけます",
               "romaji": "maishuu doyoubi ni soujiki o kakemasu"
             }
           ]
@@ -11125,7 +11125,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11153,7 +11153,7 @@
           "examples": [
             {
               "sentence": "でんしレンジでスープをあたためます。",
-              "reading": "でんしれんじですーぷをあたためます。",
+              "reading": "でんしれんじですーぷをあたためます",
               "romaji": "denshi renji de suupu o atatamemasu"
             }
           ]
@@ -11168,7 +11168,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11196,7 +11196,7 @@
           "examples": [
             {
               "sentence": "すいはんきでごはんをたきます。",
-              "reading": "すいはんきでごはんをたきます。",
+              "reading": "すいはんきでごはんをたきます",
               "romaji": "suihanki de gohan o takimasu"
             }
           ]
@@ -11211,7 +11211,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11239,7 +11239,7 @@
           "examples": [
             {
               "sentence": "なべにやさいとにくをいれてにます。",
-              "reading": "なべにやさいとにくをいれてにます。",
+              "reading": "なべにやさいとにくをいれてにます",
               "romaji": "nabe ni yasai to niku o irete nimasu"
             }
           ]
@@ -11254,7 +11254,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11282,7 +11282,7 @@
           "examples": [
             {
               "sentence": "フライパンでたまごをやきます。",
-              "reading": "ふらいぱんでたまごをやきます。",
+              "reading": "ふらいぱんでたまごをやきます",
               "romaji": "furaipan de tamago o yakimasu"
             }
           ]
@@ -11297,7 +11297,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -11325,7 +11325,7 @@
           "examples": [
             {
               "sentence": "さらをテーブルにならべてください。",
-              "reading": "さらをてーぶるにならべてください。",
+              "reading": "さらをてーぶるにならべてください",
               "romaji": "sara o teeburu ni narabete kudasai"
             }
           ]
@@ -11340,7 +11340,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11368,7 +11368,7 @@
           "examples": [
             {
               "sentence": "ちゃわんにごはんをよそいます。",
-              "reading": "ちゃわんにごはんをよそいます。",
+              "reading": "ちゃわんにごはんをよそいます",
               "romaji": "chawan ni gohan o yosoimasu"
             }
           ]
@@ -11383,7 +11383,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11454,7 +11454,7 @@
           "examples": [
             {
               "sentence": "スプーンでスープをのみます。",
-              "reading": "すぷーんですーぷをのみます。",
+              "reading": "すぷーんですーぷをのみます",
               "romaji": "supuun de suupu o nomimasu"
             }
           ]
@@ -11469,7 +11469,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11497,7 +11497,7 @@
           "examples": [
             {
               "sentence": "フォークでパスタをたべます。",
-              "reading": "ふぉーくでぱすたをたべます。",
+              "reading": "ふぉーくでぱすたをたべます",
               "romaji": "fooku de pasuta o tabemasu"
             }
           ]
@@ -11512,7 +11512,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11540,7 +11540,7 @@
           "examples": [
             {
               "sentence": "コップにみずをいれてください。",
-              "reading": "こっぷにみずをいれてください。",
+              "reading": "こっぷにみずをいれてください",
               "romaji": "koppu ni mizu o irete kudasai"
             }
           ]
@@ -11555,7 +11555,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11583,7 +11583,7 @@
           "examples": [
             {
               "sentence": "お気に入りのマグカップでコーヒーをのみます。",
-              "reading": "おきにいりのまぐかっぷでこーひーをのみます。",
+              "reading": "おきにいりのまぐかっぷでこーひーをのみます",
               "romaji": "okiniiri no magukappu de koohii o nomimasu"
             }
           ]
@@ -11598,7 +11598,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11626,7 +11626,7 @@
           "examples": [
             {
               "sentence": "でかけるまえにカバンのなかをかくにんします。",
-              "reading": "でかけるまえにかばんのなかをかくにんします。",
+              "reading": "でかけるまえにかばんのなかをかくにんします",
               "romaji": "dekakeru mae ni kaban no naka o kakunin shimasu"
             }
           ]
@@ -11641,7 +11641,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11669,7 +11669,7 @@
           "examples": [
             {
               "sentence": "さいふにおかねをいれました。",
-              "reading": "さいふにおかねをいれました。",
+              "reading": "さいふにおかねをいれました",
               "romaji": "saifu ni okane o iremashita"
             }
           ]
@@ -11684,7 +11684,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11712,7 +11712,7 @@
           "examples": [
             {
               "sentence": "でかけるときはかぎをわすれないでください。",
-              "reading": "でかけるときはかぎをわすれないでください。",
+              "reading": "でかけるときはかぎをわすれないでください",
               "romaji": "dekakeru toki wa kagi o wasurenaide kudasai"
             }
           ]
@@ -11727,7 +11727,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11755,7 +11755,7 @@
           "examples": [
             {
               "sentence": "あめがふりそうなのでかさをもっていきます。",
-              "reading": "あめがふりそうなのでかさをもっていきます。",
+              "reading": "あめがふりそうなのでかさをもっていきます",
               "romaji": "ame ga furisou na node kasa o motte ikimasu"
             }
           ]
@@ -11770,7 +11770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11798,7 +11798,7 @@
           "examples": [
             {
               "sentence": "あたらしいくつをはいてさんぽしました。",
-              "reading": "あたらしいくつをはいてさんぽしました。",
+              "reading": "あたらしいくつをはいてさんぽしました",
               "romaji": "atarashii kutsu o haite sanpo shimashita"
             }
           ]
@@ -11813,7 +11813,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11841,7 +11841,7 @@
           "examples": [
             {
               "sentence": "くつをはくまえにくつしたをはきます。",
-              "reading": "くつをはくまえにくつしたをはきます。",
+              "reading": "くつをはくまえにくつしたをはきます",
               "romaji": "kutsu o haku mae ni kutsushita o hakimasu"
             }
           ]
@@ -11856,7 +11856,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "food"
       ]
@@ -11884,7 +11884,7 @@
           "examples": [
             {
               "sentence": "さむいのであたたかいふくをきます。",
-              "reading": "さむいのであたたかいふくをきます。",
+              "reading": "さむいのであたたかいふくをきます",
               "romaji": "samui node atatakai fuku o kimasu"
             }
           ]
@@ -11899,7 +11899,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "objects"
       ]
@@ -11927,7 +11927,7 @@
           "examples": [
             {
               "sentence": "そとにでるときはぼうしをかぶります。",
-              "reading": "そとにでるときはぼうしをかぶります。",
+              "reading": "そとにでるときはぼうしをかぶります",
               "romaji": "soto ni deru toki wa boushi o kaburimasu"
             }
           ]
@@ -11942,7 +11942,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -11970,7 +11970,7 @@
           "examples": [
             {
               "sentence": "ほんをよむときはめがねをかけます。",
-              "reading": "ほんをよむときはめがねをかけます。",
+              "reading": "ほんをよむときはめがねをかけます",
               "romaji": "hon o yomu toki wa megane o kakemasu"
             }
           ]
@@ -11985,7 +11985,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "health"
       ]
@@ -12013,7 +12013,7 @@
           "examples": [
             {
               "sentence": "あのひとはえきのまえでともだちをまっています。",
-              "reading": "あのひとはえきのまえでともだちをまっています。",
+              "reading": "あのひとはえきのまえでともだちをまっています",
               "romaji": "ano hito wa eki no mae de tomodachi o matte imasu"
             }
           ]
@@ -12028,7 +12028,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12056,7 +12056,7 @@
           "examples": [
             {
               "sentence": "あのひとはおとこのひとです。",
-              "reading": "あのひとはおとこのひとです。",
+              "reading": "あのひとはおとこのひとです",
               "romaji": "ano hito wa otoko no hito desu"
             }
           ]
@@ -12071,7 +12071,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12099,7 +12099,7 @@
           "examples": [
             {
               "sentence": "あのひとはおんなのひとです。",
-              "reading": "あのひとはおんなのひとです。",
+              "reading": "あのひとはおんなのひとです",
               "romaji": "ano hito wa onna no hito desu"
             }
           ]
@@ -12114,7 +12114,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12142,7 +12142,7 @@
           "examples": [
             {
               "sentence": "おとこのこがこうえんでボールであそんでいます。",
-              "reading": "おとこのこがこうえんでぼーるであそんでいます。",
+              "reading": "おとこのこがこうえんでぼーるであそんでいます",
               "romaji": "otokonoko ga kouen de booru de asonde imasu"
             }
           ]
@@ -12157,7 +12157,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12185,7 +12185,7 @@
           "examples": [
             {
               "sentence": "おんなのこがはなにみずをあげています。",
-              "reading": "おんなのこがはなにみずをあげています。",
+              "reading": "おんなのこがはなにみずをあげています",
               "romaji": "onnanoko ga hana ni mizu o agete imasu"
             }
           ]
@@ -12200,7 +12200,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12228,7 +12228,7 @@
           "examples": [
             {
               "sentence": "あかちゃんがすやすやねています。",
-              "reading": "あかちゃんがすやすやねています。",
+              "reading": "あかちゃんがすやすやねています",
               "romaji": "akachan ga suyasuya nete imasu"
             }
           ]
@@ -12243,7 +12243,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -12271,7 +12271,7 @@
           "examples": [
             {
               "sentence": "こどもたちはこうえんでげんきにあそんでいます。",
-              "reading": "こどもたちはこうえんでげんきにあそんでいます。",
+              "reading": "こどもたちはこうえんでげんきにあそんでいます",
               "romaji": "kodomotachi wa kouen de genki ni asonde imasu"
             }
           ]
@@ -12286,7 +12286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12314,7 +12314,7 @@
           "examples": [
             {
               "sentence": "おとなになったらじぶんでせきにんをもちます。",
-              "reading": "おとなになったらじぶんでせきにんをもちます。",
+              "reading": "おとなになったらじぶんでせきにんをもちます",
               "romaji": "otona ni nattara jibun de sekinin o mochimasu"
             }
           ]
@@ -12329,7 +12329,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -12357,7 +12357,7 @@
           "examples": [
             {
               "sentence": "おとうさんはまいあさしごとにいきます。",
-              "reading": "おとうさんはまいあさしごとにいきます。",
+              "reading": "おとうさんはまいあさしごとにいきます",
               "romaji": "otousan wa mai asa shigoto ni ikimasu"
             }
           ]
@@ -12372,7 +12372,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12400,7 +12400,7 @@
           "examples": [
             {
               "sentence": "おかあさんがばんごはんをつくっています。",
-              "reading": "おかあさんがばんごはんをつくっています。",
+              "reading": "おかあさんがばんごはんをつくっています",
               "romaji": "okaasan ga bangohan o tsukutte imasu"
             }
           ]
@@ -12415,7 +12415,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12443,7 +12443,7 @@
           "examples": [
             {
               "sentence": "おじいさんはまいにちこうえんをさんぽします。",
-              "reading": "おじいさんはまいにちこうえんをさんぽします。",
+              "reading": "おじいさんはまいにちこうえんをさんぽします",
               "romaji": "ojiisan wa mainichi kouen o sanpo shimasu"
             }
           ]
@@ -12458,7 +12458,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12486,7 +12486,7 @@
           "examples": [
             {
               "sentence": "おばあさんがにわではなにみずをあげています。",
-              "reading": "おばあさんがにわではなにみずをあげています。",
+              "reading": "おばあさんがにわではなにみずをあげています",
               "romaji": "obaasan ga niwa de hana ni mizu o agete imasu"
             }
           ]
@@ -12501,7 +12501,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12529,7 +12529,7 @@
           "examples": [
             {
               "sentence": "おじはとなりのまちにすんでいます。",
-              "reading": "おじはとなりのまちにすんでいます。",
+              "reading": "おじはとなりのまちにすんでいます",
               "romaji": "oji wa tonari no machi ni sunde imasu"
             }
           ]
@@ -12544,7 +12544,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -12572,7 +12572,7 @@
           "examples": [
             {
               "sentence": "おばがたんじょうびのプレゼントをおくってくれました。",
-              "reading": "おばがたんじょうびのぷれぜんとをおくってくれました。",
+              "reading": "おばがたんじょうびのぷれぜんとをおくってくれました",
               "romaji": "oba ga tanjoubi no purezento o okutte kuremashita"
             }
           ]
@@ -12587,7 +12587,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -12615,7 +12615,7 @@
           "examples": [
             {
               "sentence": "わたしのおっとはりょうりがとくいです。",
-              "reading": "わたしのおっとはりょうりがとくいです。",
+              "reading": "わたしのおっとはりょうりがとくいです",
               "romaji": "watashi no otto wa ryouri ga tokui desu"
             }
           ]
@@ -12630,7 +12630,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -12658,7 +12658,7 @@
           "examples": [
             {
               "sentence": "つまはまいにちほんをよんでいます。",
-              "reading": "つまはまいにちほんをよんでいます。",
+              "reading": "つまはまいにちほんをよんでいます",
               "romaji": "tsuma wa mainichi hon o yonde imasu"
             }
           ]
@@ -12673,7 +12673,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -12787,7 +12787,7 @@
           "examples": [
             {
               "sentence": "むすこはらいねんしょうがっこうにはいります。",
-              "reading": "むすこはらいねんしょうがっこうにはいります。",
+              "reading": "むすこはらいねんしょうがっこうにはいります",
               "romaji": "musuko wa rainen shougakkou ni hairimasu"
             }
           ]
@@ -12802,7 +12802,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12830,7 +12830,7 @@
           "examples": [
             {
               "sentence": "むすめはピアノをならっています。",
-              "reading": "むすめはぴあのをならっています。",
+              "reading": "むすめはぴあのをならっています",
               "romaji": "musume wa piano o naratte imasu"
             }
           ]
@@ -12845,7 +12845,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12873,7 +12873,7 @@
           "examples": [
             {
               "sentence": "わたしにはふたりのきょうだいがいます。",
-              "reading": "わたしにはふたりのきょうだいがいます。",
+              "reading": "わたしにはふたりのきょうだいがいます",
               "romaji": "watashi ni wa futari no kyoudai ga imasu"
             }
           ]
@@ -12888,7 +12888,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -12916,7 +12916,7 @@
           "examples": [
             {
               "sentence": "しまいでいっしょにりょこうをしました。",
-              "reading": "しまいでいっしょにりょこうをしました。",
+              "reading": "しまいでいっしょにりょこうをしました",
               "romaji": "shimai de issho ni ryokou o shimashita"
             }
           ]
@@ -12931,7 +12931,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "nature"
       ]
@@ -12959,7 +12959,7 @@
           "examples": [
             {
               "sentence": "りょうしんにでんわをかけました。",
-              "reading": "りょうしんにでんわをかけました。",
+              "reading": "りょうしんにでんわをかけました",
               "romaji": "ryoushin ni denwa o kakemashita"
             }
           ]
@@ -12974,7 +12974,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
