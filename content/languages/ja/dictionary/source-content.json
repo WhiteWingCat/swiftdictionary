@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-20",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-21",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -42039,12 +42039,12 @@
       "senses": [
         {
           "id": "ja.sense.kouminkan-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "公民館は、地域の住民が集まり、講座や会議、文化活動などを行うための公共施設です。",
           "examples": [
             {
-              "sentence": "こうみんかんでしゃしんをとりました。",
-              "reading": "こうみんかんでしゃしんをとりました",
-              "romaji": "kouminkandeshashinotorimashita"
+              "sentence": "公民館で地域の人たちが料理教室を開きました。",
+              "reading": "こうみんかんでちいきのひとたちがりょうりきょうしつをひらきました",
+              "romaji": "Kouminkan de chiiki no hitotachi ga ryouri kyoushitsu o hirakimashita."
             }
           ]
         }
@@ -42058,7 +42058,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kenchousho-b04",
@@ -42082,12 +42082,12 @@
       "senses": [
         {
           "id": "ja.sense.kenchousho-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "県庁舎は、都道府県の行政機関である県庁が業務を行う建物です。",
           "examples": [
             {
-              "sentence": "けんちょうしょでしゃしんをとりました。",
-              "reading": "けんちょうしょでしゃしんをとりました",
-              "romaji": "kenchoushodeshashinotorimashita"
+              "sentence": "県庁舎の前で職員が来庁者を案内していました。",
+              "reading": "けんちょうしゃのまえでしょくいんがらいちょうしゃをあんないしていました",
+              "romaji": "Kenchousha no mae de shokuin ga raichousha o annai shite imashita."
             }
           ]
         }
@@ -42101,7 +42101,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiyakusho-b04",
@@ -42125,12 +42125,12 @@
       "senses": [
         {
           "id": "ja.sense.shiyakusho-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "市役所は、市の行政事務を行い、住民登録や各種申請などを受け付ける地方公共団体の庁舎です。",
           "examples": [
             {
-              "sentence": "しやくしょでしゃしんをとりました。",
-              "reading": "しやくしょでしゃしんをとりました",
-              "romaji": "shiyakushodeshashinotorimashita"
+              "sentence": "市役所で住民票の写しを申請しました。",
+              "reading": "しやくしょでじゅうみんひょうのうつしをしんせいしました",
+              "romaji": "Shiyakusho de juuminhyou no utsushi o shinsei shimashita."
             }
           ]
         }
@@ -42144,7 +42144,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kuyakusho-b04",
@@ -42168,12 +42168,12 @@
       "senses": [
         {
           "id": "ja.sense.kuyakusho-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "区役所は、区の住民に対して、戸籍や住民登録、福祉などの行政サービスを提供する役所です。",
           "examples": [
             {
-              "sentence": "くやくしょでしゃしんをとりました。",
-              "reading": "くやくしょでしゃしんをとりました",
-              "romaji": "kuyakushodeshashinotorimashita"
+              "sentence": "区役所で転入届を提出しました。",
+              "reading": "くやくしょでてんにゅうとどけをていしゅつしました",
+              "romaji": "Kuyakusho de tennyuu todoke o teishutsu shimashita."
             }
           ]
         }
@@ -42187,7 +42187,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keisatsusho-b04",
@@ -42211,12 +42211,12 @@
       "senses": [
         {
           "id": "ja.sense.keisatsusho-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "警察署は、一定の地域を担当し、犯罪の捜査や交通安全、地域の治安維持を行う警察の拠点です。",
           "examples": [
             {
-              "sentence": "けいさつしょでしゃしんをとりました。",
-              "reading": "けいさつしょでしゃしんをとりました",
-              "romaji": "keisatsushodeshashinotorimashita"
+              "sentence": "警察署に落とし物を届けました。",
+              "reading": "けいさつしょにおとしものをとどけました",
+              "romaji": "Keisatsusho ni otoshimono o todokemashita."
             }
           ]
         }
@@ -42230,7 +42230,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hokenjo-b04",
@@ -42254,12 +42254,12 @@
       "senses": [
         {
           "id": "ja.sense.hokenjo-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "保健所は、地域住民の健康を守るため、感染症対策や健康相談、食品衛生などを扱う公的機関です。",
           "examples": [
             {
-              "sentence": "ほけんじょでしゃしんをとりました。",
-              "reading": "ほけんじょでしゃしんをとりました",
-              "romaji": "hokenjodeshashinotorimashita"
+              "sentence": "保健所で健康相談を受けました。",
+              "reading": "ほけんじょでけんこうそうだんをうけました",
+              "romaji": "Hokenjo de kenkou soudan o ukemashita."
             }
           ]
         }
@@ -42273,7 +42273,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hoikuen-b04",
@@ -42297,12 +42297,12 @@
       "senses": [
         {
           "id": "ja.sense.hoikuen-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "保育園は、保護者が仕事などで保育できない乳幼児を、日中に預かって世話をする児童福祉施設です。",
           "examples": [
             {
-              "sentence": "ほいくえんでしゃしんをとりました。",
-              "reading": "ほいくえんでしゃしんをとりました",
-              "romaji": "hoikuendeshashinotorimashita"
+              "sentence": "保育園に子どもを迎えに行きました。",
+              "reading": "ほいくえんにこどもをむかえにいきました",
+              "romaji": "Hoikuen ni kodomo o mukae ni ikimashita."
             }
           ]
         }
@@ -42316,7 +42316,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.youchien-b04",
@@ -42340,12 +42340,12 @@
       "senses": [
         {
           "id": "ja.sense.youchien-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "幼稚園は、小学校に入る前の幼児に、遊びや集団生活を通して教育を行う学校です。",
           "examples": [
             {
-              "sentence": "ようちえんでしゃしんをとりました。",
-              "reading": "ようちえんでしゃしんをとりました",
-              "romaji": "youchiendeshashinotorimashita"
+              "sentence": "幼稚園の庭で子どもたちが遊んでいます。",
+              "reading": "ようちえんのにわでこどもたちがあそんでいます",
+              "romaji": "Youchien no niwa de kodomotachi ga asonde imasu."
             }
           ]
         }
@@ -42359,7 +42359,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.daigakuin-b04",
@@ -42383,12 +42383,12 @@
       "senses": [
         {
           "id": "ja.sense.daigakuin-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "大学院は、大学卒業後などに、専門分野の研究や高度な教育を行う高等教育機関です。",
           "examples": [
             {
-              "sentence": "だいがくいんでしゃしんをとりました。",
-              "reading": "だいがくいんでしゃしんをとりました",
-              "romaji": "daigakuindeshashinotorimashita"
+              "sentence": "大学院で環境工学を研究しています。",
+              "reading": "だいがくいんでかんきょうこうがくをけんきゅうしています",
+              "romaji": "Daigakuin de kankyou kougaku o kenkyuu shite imasu."
             }
           ]
         }
@@ -42402,7 +42402,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.senmongakkou-b04",
@@ -42426,12 +42426,12 @@
       "senses": [
         {
           "id": "ja.sense.senmongakkou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "専門学校は、特定の職業や分野に必要な知識と実践的な技術を学ぶための教育機関です。",
           "examples": [
             {
-              "sentence": "せんもんがっこうでしゃしんをとりました。",
-              "reading": "せんもんがっこうでしゃしんをとりました",
-              "romaji": "senmongakkoudeshashinotorimashita"
+              "sentence": "専門学校で調理技術を学びました。",
+              "reading": "せんもんがっこうでちょうりぎじゅつをまなびました",
+              "romaji": "Senmongakkou de chouri gijutsu o manabimashita."
             }
           ]
         }
@@ -42445,7 +42445,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koutougakkou-b04",
@@ -42469,12 +42469,12 @@
       "senses": [
         {
           "id": "ja.sense.koutougakkou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "高等学校は、中学校を卒業した人などが、通常三年間の課程で一般教育や専門教育を受ける学校です。",
           "examples": [
             {
-              "sentence": "こうとうがっこうでしゃしんをとりました。",
-              "reading": "こうとうがっこうでしゃしんをとりました",
-              "romaji": "koutougakkoudeshashinotorimashita"
+              "sentence": "高等学校の図書室で試験勉強をしました。",
+              "reading": "こうとうがっこうのとしょしつでしけんべんきょうをしました",
+              "romaji": "Koutou gakkou no toshoshitsu de shiken benkyou o shimashita."
             }
           ]
         }
@@ -42488,7 +42488,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taiikukan-b04",
@@ -42512,12 +42512,12 @@
       "senses": [
         {
           "id": "ja.sense.taiikukan-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "体育館は、屋内で球技や体操、集会などを行うために設けられた広い建物や施設です。",
           "examples": [
             {
-              "sentence": "たいいくかんでしゃしんをとりました。",
-              "reading": "たいいくかんでしゃしんをとりました",
-              "romaji": "taiikukandeshashinotorimashita"
+              "sentence": "体育館でバスケットボールの練習をしています。",
+              "reading": "たいいくかんでばすけっとぼーるのれんしゅうをしています",
+              "romaji": "Taiikukan de basukettobooru no renshuu o shite imasu."
             }
           ]
         }
@@ -42531,7 +42531,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.undoujou-b04",
@@ -42555,12 +42555,12 @@
       "senses": [
         {
           "id": "ja.sense.undoujou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "運動場は、走る競技や球技、体育の授業などを行うために整備された屋外の広場です。",
           "examples": [
             {
-              "sentence": "うんどうじょうでしゃしんをとりました。",
-              "reading": "うんどうじょうでしゃしんをとりました",
-              "romaji": "undoujoudeshashinotorimashita"
+              "sentence": "運動場で生徒たちがリレーを走りました。",
+              "reading": "うんどうじょうでせいとたちがりれーをはしりました",
+              "romaji": "Undoujou de seitotachi ga riree o hashirimashita."
             }
           ]
         }
@@ -42574,7 +42574,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.puuru-b04",
@@ -42598,12 +42598,12 @@
       "senses": [
         {
           "id": "ja.sense.puuru-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "プールは、水をためて、水泳や水遊びをするために作られた施設です。",
           "examples": [
             {
-              "sentence": "ぷーるでしゃしんをとりました。",
-              "reading": "ぷーるでしゃしんをとりました",
-              "romaji": "puurudeshashinotorimashita"
+              "sentence": "夏休みに市民プールで泳ぎました。",
+              "reading": "なつやすみにしみんぷーるでおよぎました",
+              "romaji": "Natsuyasumi ni shimin puuru de oyogimashita."
             }
           ]
         }
@@ -42617,7 +42617,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hodou-b04",
@@ -42641,12 +42641,12 @@
       "senses": [
         {
           "id": "ja.sense.hodou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "歩道は、道路の端などに設けられ、歩行者が車道と分かれて安全に通行するための部分です。",
           "examples": [
             {
-              "sentence": "ほどうでしゃしんをとりました。",
-              "reading": "ほどうでしゃしんをとりました",
-              "romaji": "hodoudeshashinotorimashita"
+              "sentence": "歩道を歩くときは自転車に気をつけてください。",
+              "reading": "ほどうをあるくときはじてんしゃにきをつけてください",
+              "romaji": "Hodou o aruku toki wa jitensha ni ki o tsukete kudasai."
             }
           ]
         }
@@ -42660,7 +42660,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shadou-b04",
@@ -42684,12 +42684,12 @@
       "senses": [
         {
           "id": "ja.sense.shadou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "車道は、自動車や自転車などの車両が通行するための道路部分で、歩道と区別されています。",
           "examples": [
             {
-              "sentence": "しゃどうでしゃしんをとりました。",
-              "reading": "しゃどうでしゃしんをとりました",
-              "romaji": "shadoudeshashinotorimashita"
+              "sentence": "車道には出ず歩道を通ってください。",
+              "reading": "しゃどうにはでずほどうをとおってください",
+              "romaji": "Shadou ni wa dezu hodou o tootte kudasai."
             }
           ]
         }
@@ -42703,7 +42703,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oudanhodou-b04",
@@ -42727,12 +42727,12 @@
       "senses": [
         {
           "id": "ja.sense.oudanhodou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "横断歩道は、歩行者が道路を横切るために設けられ、標示などで示された通行場所です。",
           "examples": [
             {
-              "sentence": "おうだんほどうでしゃしんをとりました。",
-              "reading": "おうだんほどうでしゃしんをとりました",
-              "romaji": "oudanhodoudeshashinotorimashita"
+              "sentence": "横断歩道を渡る前に左右を確認しました。",
+              "reading": "おうだんほどうをわたるまえにさゆうをかくにんしました",
+              "romaji": "Oudan hodou o wataru mae ni sayuu o kakunin shimashita."
             }
           ]
         }
@@ -42746,7 +42746,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rittaikousa-b04",
@@ -42770,12 +42770,12 @@
       "senses": [
         {
           "id": "ja.sense.rittaikousa-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "立体交差は、道路や鉄道などが高架橋や地下道を使い、同じ高さで交わらないようにした構造です。",
           "examples": [
             {
-              "sentence": "りったいこうさでしゃしんをとりました。",
-              "reading": "りったいこうさでしゃしんをとりました",
-              "romaji": "rittaikousadeshashinotorimashita"
+              "sentence": "立体交差の下を通って反対側の道路に出ました。",
+              "reading": "りったいこうさのしたをとおってはんたいがわのどうろにでました",
+              "romaji": "Rittai kousa no shita o tootte hantai gawa no douro ni demashita."
             }
           ]
         }
@@ -42789,7 +42789,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chikagai-b04",
@@ -42813,12 +42813,12 @@
       "senses": [
         {
           "id": "ja.sense.chikagai-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "地下街は、道路や建物の地下に設けられ、店舗や通路が集まっている商業エリアです。",
           "examples": [
             {
-              "sentence": "ちかがいでしゃしんをとりました。",
-              "reading": "ちかがいでしゃしんをとりました",
-              "romaji": "chikagaideshashinotorimashita"
+              "sentence": "地下街で昼食を食べてから買い物をしました。",
+              "reading": "ちかがいでちゅうしょくをたべてからかいものをしました",
+              "romaji": "Chikagai de chuushoku o tabete kara kaimono o shimashita."
             }
           ]
         }
@@ -42832,7 +42832,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chikashitsu-b04",
@@ -42856,12 +42856,12 @@
       "senses": [
         {
           "id": "ja.sense.chikashitsu-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "地下室は、建物の地面より低い階に設けられた部屋で、収納や設備室などに使われます。",
           "examples": [
             {
-              "sentence": "ちかしつでしゃしんをとりました。",
-              "reading": "ちかしつでしゃしんをとりました",
-              "romaji": "chikashitsudeshashinotorimashita"
+              "sentence": "地下室に冬用の道具を保管しています。",
+              "reading": "ちかしつにふゆようのどうぐをほかんしています",
+              "romaji": "Chikashitsu ni fuyuyou no dougu o hokan shite imasu."
             }
           ]
         }
@@ -42875,7 +42875,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jitenshaokiba-b04",
@@ -42899,12 +42899,12 @@
       "senses": [
         {
           "id": "ja.sense.jitenshaokiba-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "自転車置き場は、自転車を駐車し、決められた場所に並べて保管するためのスペースです。",
           "examples": [
             {
-              "sentence": "じてんしゃおきばでしゃしんをとりました。",
-              "reading": "じてんしゃおきばでしゃしんをとりました",
-              "romaji": "jitenshaokibadeshashinotorimashita"
+              "sentence": "駅前の自転車置き場に自転車を止めました。",
+              "reading": "えきまえのじてんしゃおきばにじてんしゃをとめました",
+              "romaji": "Ekimae no jitensha okiba ni jitensha o tomemashita."
             }
           ]
         }
@@ -42918,7 +42918,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.basunoriba-b04",
@@ -42942,12 +42942,12 @@
       "senses": [
         {
           "id": "ja.sense.basunoriba-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "バス乗り場は、乗客がバスを待ち、指定された場所から乗車するための停留スペースです。",
           "examples": [
             {
-              "sentence": "ばすのりばでしゃしんをとりました。",
-              "reading": "ばすのりばでしゃしんをとりました",
-              "romaji": "basunoribadeshashinotorimashita"
+              "sentence": "バス乗り場で次の便を待っています。",
+              "reading": "ばすのりばでつぎのびんをまっています",
+              "romaji": "Basu noriba de tsugi no bin o matte imasu."
             }
           ]
         }
@@ -42961,7 +42961,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.takushiinoriba-b04",
@@ -42985,12 +42985,12 @@
       "senses": [
         {
           "id": "ja.sense.takushiinoriba-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "タクシー乗り場は、客がタクシーに乗るために設けられた待機場所や乗車場所です。",
           "examples": [
             {
-              "sentence": "たくしーのりばでしゃしんをとりました。",
-              "reading": "たくしーのりばでしゃしんをとりました",
-              "romaji": "takushiinoribadeshashinotorimashita"
+              "sentence": "タクシー乗り場で空車を探しました。",
+              "reading": "たくしーのりばでくうしゃをさがしました",
+              "romaji": "Takushii noriba de kuusha o sagashimashita."
             }
           ]
         }
@@ -43004,7 +43004,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kouenguchi-b04",
@@ -43028,12 +43028,12 @@
       "senses": [
         {
           "id": "ja.sense.kouenguchi-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "公園口は、公園へ出入りするために設けられた入口や、その入口付近を指します。",
           "examples": [
             {
-              "sentence": "こうえんぐちでしゃしんをとりました。",
-              "reading": "こうえんぐちでしゃしんをとりました",
-              "romaji": "kouenguchideshashinotorimashita"
+              "sentence": "公園口で友達と待ち合わせました。",
+              "reading": "こうえんぐちでともだちとまちあわせました",
+              "romaji": "Kouen guchi de tomodachi to machiawasemashita."
             }
           ]
         }
@@ -43047,7 +43047,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hinanguchi-b04",
@@ -43071,12 +43071,12 @@
       "senses": [
         {
           "id": "ja.sense.hinanguchi-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "避難口は、火災や地震などの緊急時に、人が建物や場所から安全に避難するための出口です。",
           "examples": [
             {
-              "sentence": "ひなんぐちでしゃしんをとりました。",
-              "reading": "ひなんぐちでしゃしんをとりました",
-              "romaji": "hinanguchideshashinotorimashita"
+              "sentence": "火災が起きたら非常口から避難してください。",
+              "reading": "かさいがおきたらひじょうぐちからひなんしてください",
+              "romaji": "Kasai ga okitara hijouguchi kara hinan shite kudasai."
             }
           ]
         }
@@ -43090,7 +43090,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaidan-b04",
@@ -43114,12 +43114,12 @@
       "senses": [
         {
           "id": "ja.sense.kaidan-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "階段は、段差を連ねて、異なる高さの床や階を上り下りできるようにした設備です。",
           "examples": [
             {
-              "sentence": "かいだんでしゃしんをとりました。",
-              "reading": "かいだんでしゃしんをとりました",
-              "romaji": "kaidandeshashinotorimashita"
+              "sentence": "階段を使って三階まで上がりました。",
+              "reading": "かいだんをつかってさんがいまであがりました",
+              "romaji": "Kaidan o tsukatte sangai made agarimashita."
             }
           ]
         }
@@ -43133,7 +43133,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rouka-b04",
@@ -43157,12 +43157,12 @@
       "senses": [
         {
           "id": "ja.sense.rouka-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "廊下は、建物の中で部屋や出入口をつなぎ、人が通行するための細長い通路です。",
           "examples": [
             {
-              "sentence": "ろうかでしゃしんをとりました。",
-              "reading": "ろうかでしゃしんをとりました",
-              "romaji": "roukadeshashinotorimashita"
+              "sentence": "廊下に荷物を置かないでください。",
+              "reading": "ろうかににもつをおかないでください",
+              "romaji": "Rouka ni nimotsu o okanaide kudasai."
             }
           ]
         }
@@ -43176,7 +43176,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.erebeetaa-b04",
@@ -43200,12 +43200,12 @@
       "senses": [
         {
           "id": "ja.sense.erebeetaa-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "エレベーターは、人や荷物を乗せた箱を上下に動かし、建物の異なる階へ運ぶ昇降設備です。",
           "examples": [
             {
-              "sentence": "えれべーたーでしゃしんをとりました。",
-              "reading": "えれべーたーでしゃしんをとりました",
-              "romaji": "erebeetaadeshashinotorimashita"
+              "sentence": "エレベーターで荷物を上の階に運びました。",
+              "reading": "えれべーたーでにもつをうえのかいにはこびました",
+              "romaji": "Erebeetaa de nimotsu o ue no kai ni hakobimashita."
             }
           ]
         }
@@ -43219,7 +43219,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.esukareetaa-b04",
@@ -43243,12 +43243,12 @@
       "senses": [
         {
           "id": "ja.sense.esukareetaa-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "エスカレーターは、階段状の踏み板が連続して動き、人を上下の階へ運ぶ装置です。",
           "examples": [
             {
-              "sentence": "えすかれーたーでしゃしんをとりました。",
-              "reading": "えすかれーたーでしゃしんをとりました",
-              "romaji": "esukareetaadeshashinotorimashita"
+              "sentence": "エスカレーターでは歩かずに立ってください。",
+              "reading": "えすかれーたーではあるかずにたってください",
+              "romaji": "Esukareetaa de wa arukazu ni tatte kudasai."
             }
           ]
         }
@@ -43262,7 +43262,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.uketsuke-b04",
@@ -43286,12 +43286,12 @@
       "senses": [
         {
           "id": "ja.sense.uketsuke-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "受付は、施設や会社などで、来訪者の案内や手続き、申込みなどを取り扱う窓口や担当場所です。",
           "examples": [
             {
-              "sentence": "うけつけでしゃしんをとりました。",
-              "reading": "うけつけでしゃしんをとりました",
-              "romaji": "uketsukedeshashinotorimashita"
+              "sentence": "受付で予約した名前を伝えました。",
+              "reading": "うけつけでよやくしたなまえをつたえました",
+              "romaji": "Uketsuke de yoyaku shita namae o tsutaemashita."
             }
           ]
         }
@@ -43305,7 +43305,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.madoguchi-b04",
@@ -43329,12 +43329,12 @@
       "senses": [
         {
           "id": "ja.sense.madoguchi-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "窓口は、役所や銀行などで、職員と利用者が対面して相談や申請、支払いなどを行う場所です。",
           "examples": [
             {
-              "sentence": "まどぐちでしゃしんをとりました。",
-              "reading": "まどぐちでしゃしんをとりました",
-              "romaji": "madoguchideshashinotorimashita"
+              "sentence": "窓口で申請書を提出しました。",
+              "reading": "まどぐちでしんせいしょをていしゅつしました",
+              "romaji": "Madoguchi de shinseisho o teishutsu shimashita."
             }
           ]
         }
@@ -43348,7 +43348,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaigishitsu-b04",
@@ -43372,12 +43372,12 @@
       "senses": [
         {
           "id": "ja.sense.kaigishitsu-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "会議室は、仕事や団体活動などの会議、打ち合わせ、話し合いを行うための部屋です。",
           "examples": [
             {
-              "sentence": "かいぎしつでしゃしんをとりました。",
-              "reading": "かいぎしつでしゃしんをとりました",
-              "romaji": "kaigishitsudeshashinotorimashita"
+              "sentence": "会議室に資料を並べて準備しました。",
+              "reading": "かいぎしつにしりょうをならべてじゅんびしました",
+              "romaji": "Kaigishitsu ni shiryou o narabete junbi shimashita."
             }
           ]
         }
@@ -43391,7 +43391,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokudou-b04",
@@ -43415,12 +43415,12 @@
       "senses": [
         {
           "id": "ja.sense.shokudou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "食堂は、多くの人が食事をするために設けられた施設や部屋で、学校や職場などにあります。",
           "examples": [
             {
-              "sentence": "しょくどうでしゃしんをとりました。",
-              "reading": "しょくどうでしゃしんをとりました",
-              "romaji": "shokudoudeshashinotorimashita"
+              "sentence": "学校の食堂で温かい昼食を食べました。",
+              "reading": "がっこうのしょくどうであたたかいちゅうしょくをたべました",
+              "romaji": "Gakkou no shokudou de atatakai chuushoku o tabemashita."
             }
           ]
         }
@@ -43434,7 +43434,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyuukeishitsu-b04",
@@ -43458,12 +43458,12 @@
       "senses": [
         {
           "id": "ja.sense.kyuukeishitsu-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "休憩室は、仕事や作業の合間に、座ったり飲食したりして休むための部屋です。",
           "examples": [
             {
-              "sentence": "きゅうけいしつでしゃしんをとりました。",
-              "reading": "きゅうけいしつでしゃしんをとりました",
-              "romaji": "kyuukeishitsudeshashinotorimashita"
+              "sentence": "休憩室で同僚とお茶を飲みました。",
+              "reading": "きゅうけいしつでどうりょうとおちゃをのみました",
+              "romaji": "Kyuukeishitsu de douryou to ocha o nomimashita."
             }
           ]
         }
@@ -43477,7 +43477,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokuinshitsu-b04",
@@ -43501,12 +43501,12 @@
       "senses": [
         {
           "id": "ja.sense.shokuinshitsu-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "職員室は、学校で教職員が仕事をしたり、教材を準備したりするための部屋です。",
           "examples": [
             {
-              "sentence": "しょくいんしつでしゃしんをとりました。",
-              "reading": "しょくいんしつでしゃしんをとりました",
-              "romaji": "shokuinshitsudeshashinotorimashita"
+              "sentence": "職員室で先生に質問しました。",
+              "reading": "しょくいんしつでせんせいにしつもんしました",
+              "romaji": "Shokuinshitsu de sensei ni shitsumon shimashita."
             }
           ]
         }
@@ -43520,7 +43520,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koudou-b04",
@@ -43544,12 +43544,12 @@
       "senses": [
         {
           "id": "ja.sense.koudou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "講堂は、学校や公共施設などに設けられ、式典や講演、集会などを行う大きな部屋です。",
           "examples": [
             {
-              "sentence": "こうどうでしゃしんをとりました。",
-              "reading": "こうどうでしゃしんをとりました",
-              "romaji": "koudoudeshashinotorimashita"
+              "sentence": "講堂で卒業式が行われました。",
+              "reading": "こうどうでそつぎょうしきがおこなわれました",
+              "romaji": "Koudou de sotsugyoushiki ga okonawaremashita."
             }
           ]
         }
@@ -43563,7 +43563,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jimushitsu-b04",
@@ -43587,12 +43587,12 @@
       "senses": [
         {
           "id": "ja.sense.jimushitsu-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "事務室は、書類の作成や管理、連絡などの事務作業を行うための部屋です。",
           "examples": [
             {
-              "sentence": "じむしつでしゃしんをとりました。",
-              "reading": "じむしつでしゃしんをとりました",
-              "romaji": "jimushitsudeshashinotorimashita"
+              "sentence": "事務室で必要な書類を印刷しました。",
+              "reading": "じむしつでひつようなしょるいをいんさつしました",
+              "romaji": "Jimushitsu de hitsuyou na shorui o insatsu shimashita."
             }
           ]
         }
@@ -43606,7 +43606,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.souko-b04",
@@ -43630,12 +43630,12 @@
       "senses": [
         {
           "id": "ja.sense.souko-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "倉庫は、商品や道具、資材などを保管しておくための建物や部屋です。",
           "examples": [
             {
-              "sentence": "そうこでしゃしんをとりました。",
-              "reading": "そうこでしゃしんをとりました",
-              "romaji": "soukodeshashinotorimashita"
+              "sentence": "倉庫に使わなくなった机を保管しています。",
+              "reading": "そうこにつかわなくなったつくえをほかんしています",
+              "romaji": "Souko ni tsukawanaku natta tsukue o hokan shite imasu."
             }
           ]
         }
@@ -43649,7 +43649,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kensetsugenba-b04",
@@ -43673,12 +43673,12 @@
       "senses": [
         {
           "id": "ja.sense.kensetsugenba-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "建設現場は、建物や道路、橋などを新しく造る工事が行われている場所です。",
           "examples": [
             {
-              "sentence": "けんせつげんばでしゃしんをとりました。",
-              "reading": "けんせつげんばでしゃしんをとりました",
-              "romaji": "kensetsugenbadeshashinotorimashita"
+              "sentence": "建設現場では安全ヘルメットを着用してください。",
+              "reading": "けんせつげんばではあんぜんへるめっとをちゃくようしてください",
+              "romaji": "Kensetsu genba de wa anzen herumetto o chakuyou shite kudasai."
             }
           ]
         }
@@ -43692,7 +43692,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koujigenba-b04",
@@ -43716,12 +43716,12 @@
       "senses": [
         {
           "id": "ja.sense.koujigenba-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "工事現場は、建物や道路、設備などの建設、修理、改修作業が行われている場所です。",
           "examples": [
             {
-              "sentence": "こうじげんばでしゃしんをとりました。",
-              "reading": "こうじげんばでしゃしんをとりました",
-              "romaji": "koujigenbadeshashinotorimashita"
+              "sentence": "工事現場の周辺は通行止めになっています。",
+              "reading": "こうじげんばのしゅうへんはつうこうどめになっています",
+              "romaji": "Kouji genba no shuuhen wa tsuukoudome ni natte imasu."
             }
           ]
         }
@@ -43735,7 +43735,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.minatoguchi-b04",
@@ -43759,12 +43759,12 @@
       "senses": [
         {
           "id": "ja.sense.minatoguchi-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "港口は、港の出入口や、船が港へ出入りするための水路の入口を指します。",
           "examples": [
             {
-              "sentence": "みなとぐちでしゃしんをとりました。",
-              "reading": "みなとぐちでしゃしんをとりました",
-              "romaji": "minatoguchideshashinotorimashita"
+              "sentence": "港口で船の出入りを確認しました。",
+              "reading": "みなとぐちでふねのでいりをかくにんしました",
+              "romaji": "Minato guchi de fune no deiri o kakunin shimashita."
             }
           ]
         }
@@ -43778,7 +43778,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaigan-b04",
@@ -43802,12 +43802,12 @@
       "senses": [
         {
           "id": "ja.sense.kaigan-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "海岸は、海と陸地が接する場所で、砂浜や岩場などを含む海辺の地域です。",
           "examples": [
             {
-              "sentence": "かいがんでしゃしんをとりました。",
-              "reading": "かいがんでしゃしんをとりました",
-              "romaji": "kaigandeshashinotorimashita"
+              "sentence": "海岸で貝殻を拾いました。",
+              "reading": "かいがんでかいがらをひろいました",
+              "romaji": "Kaigan de kaigara o hiroimashita."
             }
           ]
         }
@@ -43821,7 +43821,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sakamichi-b04",
@@ -43845,12 +43845,12 @@
       "senses": [
         {
           "id": "ja.sense.sakamichi-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "坂道は、平らではなく、上りや下りの傾斜がある道路や小道です。",
           "examples": [
             {
-              "sentence": "さかみちでしゃしんをとりました。",
-              "reading": "さかみちでしゃしんをとりました",
-              "romaji": "sakamichideshashinotorimashita"
+              "sentence": "坂道を自転車で下るときは速度を落としてください。",
+              "reading": "さかみちをじてんしゃでくだるときはそくどをおとしてください",
+              "romaji": "Sakamichi o jitensha de kudaru toki wa sokudo o otoshite kudasai."
             }
           ]
         }
@@ -43864,7 +43864,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hosomichi-b04",
@@ -43888,12 +43888,12 @@
       "senses": [
         {
           "id": "ja.sense.hosomichi-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "細道は、道幅が狭く、車や人がすれ違うのに余裕が少ない道です。",
           "examples": [
             {
-              "sentence": "ほそみちでしゃしんをとりました。",
-              "reading": "ほそみちでしゃしんをとりました",
-              "romaji": "hosomichideshashinotorimashita"
+              "sentence": "細道を通って駅の裏側に出ました。",
+              "reading": "ほそみちをとおってえきのうらがわにでました",
+              "romaji": "Hosomichi o tootte eki no uragawa ni demashita."
             }
           ]
         }
@@ -43907,7 +43907,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nukemichi-b04",
@@ -43931,12 +43931,12 @@
       "senses": [
         {
           "id": "ja.sense.nukemichi-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "抜け道は、混雑した道や大通りを避けて、目的地へ近道できる別の道です。",
           "examples": [
             {
-              "sentence": "ぬけみちでしゃしんをとりました。",
-              "reading": "ぬけみちでしゃしんをとりました",
-              "romaji": "nukemichideshashinotorimashita"
+              "sentence": "抜け道を使うと渋滞を避けられます。",
+              "reading": "ぬけみちをつかうとじゅうたいをさけられます",
+              "romaji": "Nukemichi o tsukau to juutai o sakeraremasu."
             }
           ]
         }
@@ -43950,7 +43950,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chuuou-b04",
@@ -43974,12 +43974,12 @@
       "senses": [
         {
           "id": "ja.sense.chuuou-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "中央は、物や場所の端ではなく、真ん中に当たる部分や位置を指します。",
           "examples": [
             {
-              "sentence": "ちゅうおうでしゃしんをとりました。",
-              "reading": "ちゅうおうでしゃしんをとりました",
-              "romaji": "chuuoudeshashinotorimashita"
+              "sentence": "建物の中央に大きな吹き抜けがあります。",
+              "reading": "たてもののちゅうおうにおおきなふきぬけがあります",
+              "romaji": "Tatemono no chuuou ni ookina fukinuke ga arimasu."
             }
           ]
         }
@@ -43993,7 +43993,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chikaku-b04",
@@ -44017,12 +44017,12 @@
       "senses": [
         {
           "id": "ja.sense.chikaku-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "近くは、ある場所や物から距離があまり離れていない範囲を指します。",
           "examples": [
             {
-              "sentence": "ちかくでしゃしんをとりました。",
-              "reading": "ちかくでしゃしんをとりました",
-              "romaji": "chikakudeshashinotorimashita"
+              "sentence": "駅の近くに新しい病院ができました。",
+              "reading": "えきのちかくにあたらしいびょういんができました",
+              "romaji": "Eki no chikaku ni atarashii byouin ga dekimashita."
             }
           ]
         }
@@ -44036,7 +44036,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mawari-b04",
@@ -44060,12 +44060,12 @@
       "senses": [
         {
           "id": "ja.sense.mawari-b04.1",
-          "definitionJa": "人が利用する施設、移動経路または地理的な場所を表す語。",
+          "definitionJa": "周りは、ある物や場所を取り囲む部分や、その周辺の範囲を指します。",
           "examples": [
             {
-              "sentence": "まわりでしゃしんをとりました。",
-              "reading": "まわりでしゃしんをとりました",
-              "romaji": "mawarideshashinotorimashita"
+              "sentence": "家の周りを毎朝散歩しています。",
+              "reading": "いえのまわりをまいあささんぽしています",
+              "romaji": "Ie no mawari o maiasa sanpo shite imasu."
             }
           ]
         }
@@ -44079,7 +44079,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hinata-b04",
