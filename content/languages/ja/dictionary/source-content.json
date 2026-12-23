@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-03",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-04",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -11622,12 +11622,12 @@
       "senses": [
         {
           "id": "ja.sense.kaban.1",
-          "definitionJa": "カバン。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "カバンは、物を入れて持ち運ぶための袋や箱状の入れ物です。",
           "examples": [
             {
-              "sentence": "「カバン」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でかけるまえにカバンのなかをかくにんします。",
+              "reading": "でかけるまえにかばんのなかをかくにんします。",
+              "romaji": "dekakeru mae ni kaban no naka o kakunin shimasu"
             }
           ]
         }
@@ -11641,7 +11641,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -11665,12 +11665,12 @@
       "senses": [
         {
           "id": "ja.sense.saifu.1",
-          "definitionJa": "さいふ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "さいふは、お金やカードなどを入れて持ち歩くための小さな入れ物です。",
           "examples": [
             {
-              "sentence": "「さいふ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さいふにおかねをいれました。",
+              "reading": "さいふにおかねをいれました。",
+              "romaji": "saifu ni okane o iremashita"
             }
           ]
         }
@@ -11684,7 +11684,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -11708,12 +11708,12 @@
       "senses": [
         {
           "id": "ja.sense.kagi.1",
-          "definitionJa": "かぎ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "かぎは、錠を開けたり閉めたりするために使う金属などでできた道具です。",
           "examples": [
             {
-              "sentence": "「かぎ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でかけるときはかぎをわすれないでください。",
+              "reading": "でかけるときはかぎをわすれないでください。",
+              "romaji": "dekakeru toki wa kagi o wasurenaide kudasai"
             }
           ]
         }
@@ -11727,7 +11727,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -11751,12 +11751,12 @@
       "senses": [
         {
           "id": "ja.sense.kasa.1",
-          "definitionJa": "かさ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "かさは、雨や日差しを防ぐために、頭の上などに広げて使う道具です。",
           "examples": [
             {
-              "sentence": "「かさ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめがふりそうなのでかさをもっていきます。",
+              "reading": "あめがふりそうなのでかさをもっていきます。",
+              "romaji": "ame ga furisou na node kasa o motte ikimasu"
             }
           ]
         }
@@ -11770,7 +11770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -11794,12 +11794,12 @@
       "senses": [
         {
           "id": "ja.sense.kutsu.1",
-          "definitionJa": "くつ。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "くつは、足を保護するために履くもので、底や甲の部分があります。",
           "examples": [
             {
-              "sentence": "「くつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいくつをはいてさんぽしました。",
+              "reading": "あたらしいくつをはいてさんぽしました。",
+              "romaji": "atarashii kutsu o haite sanpo shimashita"
             }
           ]
         }
@@ -11813,7 +11813,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -11837,12 +11837,12 @@
       "senses": [
         {
           "id": "ja.sense.kutsushita.1",
-          "definitionJa": "くつした。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "くつしたは、足に直接履き、靴の中で足を保護したり汗を吸ったりする衣類です。",
           "examples": [
             {
-              "sentence": "「くつした」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "くつをはくまえにくつしたをはきます。",
+              "reading": "くつをはくまえにくつしたをはきます。",
+              "romaji": "kutsu o haku mae ni kutsushita o hakimasu"
             }
           ]
         }
@@ -11856,7 +11856,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -11880,12 +11880,12 @@
       "senses": [
         {
           "id": "ja.sense.fuku.1",
-          "definitionJa": "ふく。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ふくは、体に着たり身につけたりする布製などの品で、体を覆い保護するものです。",
           "examples": [
             {
-              "sentence": "「ふく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さむいのであたたかいふくをきます。",
+              "reading": "さむいのであたたかいふくをきます。",
+              "romaji": "samui node atatakai fuku o kimasu"
             }
           ]
         }
@@ -11899,7 +11899,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -11923,12 +11923,12 @@
       "senses": [
         {
           "id": "ja.sense.boushi.1",
-          "definitionJa": "ぼうし。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "ぼうしは、頭にかぶるもので、日差しや寒さを防いだり装いを整えたりします。",
           "examples": [
             {
-              "sentence": "「ぼうし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そとにでるときはぼうしをかぶります。",
+              "reading": "そとにでるときはぼうしをかぶります。",
+              "romaji": "soto ni deru toki wa boushi o kaburimasu"
             }
           ]
         }
@@ -11942,7 +11942,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -11966,12 +11966,12 @@
       "senses": [
         {
           "id": "ja.sense.megane.1",
-          "definitionJa": "めがね。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "めがねは、レンズを通して見え方を補正したり、目を保護したりするために顔にかける道具です。",
           "examples": [
             {
-              "sentence": "「めがね」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ほんをよむときはめがねをかけます。",
+              "reading": "ほんをよむときはめがねをかけます。",
+              "romaji": "hon o yomu toki wa megane o kakemasu"
             }
           ]
         }
@@ -11985,7 +11985,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -12009,12 +12009,12 @@
       "senses": [
         {
           "id": "ja.sense.hito.1",
-          "definitionJa": "ひと。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "ひとは、人間を一人ずつ数えたり、特定の人物を指したりするときに使う語です。",
           "examples": [
             {
-              "sentence": "「ひと」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あのひとはえきのまえでともだちをまっています。",
+              "reading": "あのひとはえきのまえでともだちをまっています。",
+              "romaji": "ano hito wa eki no mae de tomodachi o matte imasu"
             }
           ]
         }
@@ -12028,7 +12028,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12052,12 +12052,12 @@
       "senses": [
         {
           "id": "ja.sense.otoko.1",
-          "definitionJa": "おとこ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おとこは、男性を指す語です。人の性別や人物について述べるときに使います。",
           "examples": [
             {
-              "sentence": "「おとこ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あのひとはおとこのひとです。",
+              "reading": "あのひとはおとこのひとです。",
+              "romaji": "ano hito wa otoko no hito desu"
             }
           ]
         }
@@ -12071,7 +12071,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12095,12 +12095,12 @@
       "senses": [
         {
           "id": "ja.sense.onna.1",
-          "definitionJa": "おんな。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おんなは、女性を指す語です。人の性別や人物について述べるときに使います。",
           "examples": [
             {
-              "sentence": "「おんな」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あのひとはおんなのひとです。",
+              "reading": "あのひとはおんなのひとです。",
+              "romaji": "ano hito wa onna no hito desu"
             }
           ]
         }
@@ -12114,7 +12114,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12138,12 +12138,12 @@
       "senses": [
         {
           "id": "ja.sense.otokonoko.1",
-          "definitionJa": "おとこのこ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おとこのこは、男の子どもを指す語です。",
           "examples": [
             {
-              "sentence": "「おとこのこ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おとこのこがこうえんでボールであそんでいます。",
+              "reading": "おとこのこがこうえんでぼーるであそんでいます。",
+              "romaji": "otokonoko ga kouen de booru de asonde imasu"
             }
           ]
         }
@@ -12157,7 +12157,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12181,12 +12181,12 @@
       "senses": [
         {
           "id": "ja.sense.onnanoko.1",
-          "definitionJa": "おんなのこ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おんなのこは、女の子どもを指す語です。",
           "examples": [
             {
-              "sentence": "「おんなのこ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おんなのこがはなにみずをあげています。",
+              "reading": "おんなのこがはなにみずをあげています。",
+              "romaji": "onnanoko ga hana ni mizu o agete imasu"
             }
           ]
         }
@@ -12200,7 +12200,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12224,12 +12224,12 @@
       "senses": [
         {
           "id": "ja.sense.akachan.1",
-          "definitionJa": "あかちゃん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "あかちゃんは、生まれて間もない小さな子どもを指す語です。",
           "examples": [
             {
-              "sentence": "「あかちゃん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あかちゃんがすやすやねています。",
+              "reading": "あかちゃんがすやすやねています。",
+              "romaji": "akachan ga suyasuya nete imasu"
             }
           ]
         }
@@ -12243,7 +12243,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -12267,12 +12267,12 @@
       "senses": [
         {
           "id": "ja.sense.kodomo.1",
-          "definitionJa": "こども。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "こどもは、大人になる前の年齢の人を指す語です。",
           "examples": [
             {
-              "sentence": "「こども」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こどもたちはこうえんでげんきにあそんでいます。",
+              "reading": "こどもたちはこうえんでげんきにあそんでいます。",
+              "romaji": "kodomotachi wa kouen de genki ni asonde imasu"
             }
           ]
         }
@@ -12286,7 +12286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12310,12 +12310,12 @@
       "senses": [
         {
           "id": "ja.sense.otona.1",
-          "definitionJa": "おとな。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おとなは、成長して一人前になった人を指す語です。",
           "examples": [
             {
-              "sentence": "「おとな」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おとなになったらじぶんでせきにんをもちます。",
+              "reading": "おとなになったらじぶんでせきにんをもちます。",
+              "romaji": "otona ni nattara jibun de sekinin o mochimasu"
             }
           ]
         }
@@ -12329,7 +12329,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -12353,12 +12353,12 @@
       "senses": [
         {
           "id": "ja.sense.otousan.1",
-          "definitionJa": "おとうさん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おとうさんは、父親を親しみや敬意を込めて呼ぶときに使う語です。",
           "examples": [
             {
-              "sentence": "「おとうさん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おとうさんはまいあさしごとにいきます。",
+              "reading": "おとうさんはまいあさしごとにいきます。",
+              "romaji": "otousan wa mai asa shigoto ni ikimasu"
             }
           ]
         }
@@ -12372,7 +12372,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12396,12 +12396,12 @@
       "senses": [
         {
           "id": "ja.sense.okaasan.1",
-          "definitionJa": "おかあさん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おかあさんは、母親を親しみや敬意を込めて呼ぶときに使う語です。",
           "examples": [
             {
-              "sentence": "「おかあさん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おかあさんがばんごはんをつくっています。",
+              "reading": "おかあさんがばんごはんをつくっています。",
+              "romaji": "okaasan ga bangohan o tsukutte imasu"
             }
           ]
         }
@@ -12415,7 +12415,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12439,12 +12439,12 @@
       "senses": [
         {
           "id": "ja.sense.ojiisan.1",
-          "definitionJa": "おじいさん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おじいさんは、祖父を呼ぶ語で、年配の男性への敬意を込めた呼びかけにも使います。",
           "examples": [
             {
-              "sentence": "「おじいさん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おじいさんはまいにちこうえんをさんぽします。",
+              "reading": "おじいさんはまいにちこうえんをさんぽします。",
+              "romaji": "ojiisan wa mainichi kouen o sanpo shimasu"
             }
           ]
         }
@@ -12458,7 +12458,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12482,12 +12482,12 @@
       "senses": [
         {
           "id": "ja.sense.obaasan.1",
-          "definitionJa": "おばあさん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おばあさんは、祖母を呼ぶ語で、年配の女性への敬意を込めた呼びかけにも使います。",
           "examples": [
             {
-              "sentence": "「おばあさん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おばあさんがにわではなにみずをあげています。",
+              "reading": "おばあさんがにわではなにみずをあげています。",
+              "romaji": "obaasan ga niwa de hana ni mizu o agete imasu"
             }
           ]
         }
@@ -12501,7 +12501,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12525,12 +12525,12 @@
       "senses": [
         {
           "id": "ja.sense.oji.1",
-          "definitionJa": "おじ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おじは、自分の親の兄弟である男性、つまり叔父または伯父を指す語です。",
           "examples": [
             {
-              "sentence": "「おじ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おじはとなりのまちにすんでいます。",
+              "reading": "おじはとなりのまちにすんでいます。",
+              "romaji": "oji wa tonari no machi ni sunde imasu"
             }
           ]
         }
@@ -12544,7 +12544,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -12568,12 +12568,12 @@
       "senses": [
         {
           "id": "ja.sense.oba.1",
-          "definitionJa": "おば。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おばは、自分の親の兄弟である女性、つまり叔母または伯母を指す語です。",
           "examples": [
             {
-              "sentence": "「おば」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おばがたんじょうびのプレゼントをおくってくれました。",
+              "reading": "おばがたんじょうびのぷれぜんとをおくってくれました。",
+              "romaji": "oba ga tanjoubi no purezento o okutte kuremashita"
             }
           ]
         }
@@ -12587,7 +12587,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -12611,12 +12611,12 @@
       "senses": [
         {
           "id": "ja.sense.otto.1",
-          "definitionJa": "おっと。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "おっとは、結婚している女性が自分の男性の配偶者を指すときに使う語です。",
           "examples": [
             {
-              "sentence": "「おっと」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "わたしのおっとはりょうりがとくいです。",
+              "reading": "わたしのおっとはりょうりがとくいです。",
+              "romaji": "watashi no otto wa ryouri ga tokui desu"
             }
           ]
         }
@@ -12630,7 +12630,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -12654,12 +12654,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuma.1",
-          "definitionJa": "つま。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "つまは、結婚している男性が自分の女性の配偶者を指すときに使う語です。",
           "examples": [
             {
-              "sentence": "「つま」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "つまはまいにちほんをよんでいます。",
+              "reading": "つまはまいにちほんをよんでいます。",
+              "romaji": "tsuma wa mainichi hon o yonde imasu"
             }
           ]
         }
@@ -12673,7 +12673,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -12783,12 +12783,12 @@
       "senses": [
         {
           "id": "ja.sense.musuko.1",
-          "definitionJa": "むすこ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "むすこは、自分の男の子どもを指す語です。",
           "examples": [
             {
-              "sentence": "「むすこ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "むすこはらいねんしょうがっこうにはいります。",
+              "reading": "むすこはらいねんしょうがっこうにはいります。",
+              "romaji": "musuko wa rainen shougakkou ni hairimasu"
             }
           ]
         }
@@ -12802,7 +12802,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12826,12 +12826,12 @@
       "senses": [
         {
           "id": "ja.sense.musume.1",
-          "definitionJa": "むすめ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "むすめは、自分の女の子どもを指す語です。",
           "examples": [
             {
-              "sentence": "「むすめ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "むすめはピアノをならっています。",
+              "reading": "むすめはぴあのをならっています。",
+              "romaji": "musume wa piano o naratte imasu"
             }
           ]
         }
@@ -12845,7 +12845,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12869,12 +12869,12 @@
       "senses": [
         {
           "id": "ja.sense.kyoudai.1",
-          "definitionJa": "きょうだい。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "きょうだいは、同じ親から生まれた人どうし、つまり兄弟や姉妹をまとめて指す語です。",
           "examples": [
             {
-              "sentence": "「きょうだい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "わたしにはふたりのきょうだいがいます。",
+              "reading": "わたしにはふたりのきょうだいがいます。",
+              "romaji": "watashi ni wa futari no kyoudai ga imasu"
             }
           ]
         }
@@ -12888,7 +12888,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -12912,12 +12912,12 @@
       "senses": [
         {
           "id": "ja.sense.shimai.1",
-          "definitionJa": "しまい。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "しまいは、姉妹、つまり同じ親を持つ女のきょうだいを指す語です。",
           "examples": [
             {
-              "sentence": "「しまい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しまいでいっしょにりょこうをしました。",
+              "reading": "しまいでいっしょにりょこうをしました。",
+              "romaji": "shimai de issho ni ryokou o shimashita"
             }
           ]
         }
@@ -12931,7 +12931,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -12955,12 +12955,12 @@
       "senses": [
         {
           "id": "ja.sense.ryoushin.1",
-          "definitionJa": "りょうしん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "りょうしんは、自分の父と母の二人をまとめて指す語です。",
           "examples": [
             {
-              "sentence": "「りょうしん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りょうしんにでんわをかけました。",
+              "reading": "りょうしんにでんわをかけました。",
+              "romaji": "ryoushin ni denwa o kakemashita"
             }
           ]
         }
@@ -12974,7 +12974,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
