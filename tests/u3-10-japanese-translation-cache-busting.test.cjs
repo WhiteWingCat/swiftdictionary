@@ -5,9 +5,12 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.resolve(__dirname, "..", relative), "utf8");
 const cacheVersion = "3.10.0-ja55";
-const contentLoaderCacheVersion = "3.10.0-ja59";
-const dictionaryOverlayCacheVersion = "3.10.0-ja57";
+const contentLoaderCacheVersion = "4.0.0-ja1";
+const dictionaryOverlayCacheVersion = "4.0.0-ja1";
 const contentPackagesCacheVersion = "3.0.1";
+const featureLoaderCacheVersion = "4.0.0-ja1";
+const localizationCacheVersion = "4.0.0-ja1";
+const lessonsCacheVersion = "4.0.0-ja1";
 
 test("U3.10 Japanese translation runtime modules use fresh browser cache keys", () => {
   const html = read("index.html");
@@ -25,25 +28,29 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
     const expectedVersion = asset.endsWith("content-loader.js") ? contentLoaderCacheVersion
       : asset.endsWith("content-packages.js") ? contentPackagesCacheVersion
       : asset.endsWith("dictionary-translation-overlay.js") ? dictionaryOverlayCacheVersion
+      : asset.endsWith("feature-loader.js") ? featureLoaderCacheVersion
+      : asset.endsWith("ui-localization-loader.js") ? localizationCacheVersion
       : cacheVersion;
     assert.ok(html.includes(asset + "?v=" + expectedVersion), asset + " must use the current cache key");
   }
 
-  assert.ok(localizationLoader.includes("js/core/ui-localization.js?v=" + cacheVersion), "Japanese UI catalogue must use the current cache key");
+  assert.ok(localizationLoader.includes("js/core/ui-localization.js?v=" + localizationCacheVersion), "Japanese UI catalogue must use the current cache key");
 
   for (const asset of ["dashboard.js", "daily-learning.js", "flashcards.js", "games.js", "quiz.js", "lessons.js"]) {
-    assert.ok(featureLoader.includes(asset + "?v=" + cacheVersion), asset + " must use the current cache key");
+    const expectedVersion = asset === "lessons.js" ? lessonsCacheVersion : cacheVersion;
+    assert.ok(featureLoader.includes(asset + "?v=" + expectedVersion), asset + " must use the current cache key");
     const sedAsset = asset.replace(".js", "[.]js");
     assert.ok(
-      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + (asset === "content-loader.js" ? contentLoaderCacheVersion : cacheVersion)),
+      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + expectedVersion),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
 
   for (const asset of ["content-loader.js", "feature-loader.js"]) {
+    const expectedVersion = asset === "content-loader.js" ? contentLoaderCacheVersion : featureLoaderCacheVersion;
     const sedAsset = asset.replace(".js", "[.]js");
     assert.ok(
-      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + (asset === "content-loader.js" ? contentLoaderCacheVersion : cacheVersion)),
+      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + expectedVersion),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
