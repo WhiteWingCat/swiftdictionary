@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-05",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-06",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -12998,12 +12998,12 @@
       "senses": [
         {
           "id": "ja.sense.sofu.1",
-          "definitionJa": "そふ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "そふは、自分の父または母の父親、つまり祖父を指す語です。",
           "examples": [
             {
-              "sentence": "「そふ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そふはまいあさしんぶんをよみます。",
+              "reading": "そふはまいあさしんぶんをよみます。",
+              "romaji": "sofu wa mai asa shinbun o yomimasu"
             }
           ]
         }
@@ -13017,7 +13017,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13041,12 +13041,12 @@
       "senses": [
         {
           "id": "ja.sense.sobo.1",
-          "definitionJa": "そぼ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "そぼは、自分の父または母の母親、つまり祖母を指す語です。",
           "examples": [
             {
-              "sentence": "「そぼ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そぼはにわではなをそだてています。",
+              "reading": "そぼはにわではなをそだてています。",
+              "romaji": "sobo wa niwa de hana o sodatete imasu"
             }
           ]
         }
@@ -13060,7 +13060,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13084,12 +13084,12 @@
       "senses": [
         {
           "id": "ja.sense.mago.1",
-          "definitionJa": "まご。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "まごは、自分の子どもの子ども、つまり孫を指す語です。",
           "examples": [
             {
-              "sentence": "「まご」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まごとこうえんであそびました。",
+              "reading": "まごとこうえんであそびました。",
+              "romaji": "mago to kouen de asobimashita"
             }
           ]
         }
@@ -13103,7 +13103,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13127,12 +13127,12 @@
       "senses": [
         {
           "id": "ja.sense.shinseki.1",
-          "definitionJa": "しんせき。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "しんせきは、血縁や婚姻によってつながっている親族をまとめて指す語です。",
           "examples": [
             {
-              "sentence": "「しんせき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しんせきがしゅうまつにあつまります。",
+              "reading": "しんせきがしゅうまつにあつまります。",
+              "romaji": "shinseki ga shuumatsu ni atsumarimasu"
             }
           ]
         }
@@ -13146,7 +13146,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13170,12 +13170,12 @@
       "senses": [
         {
           "id": "ja.sense.tomodachi-b03.1",
-          "definitionJa": "ともだち。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "ともだちは、親しく付き合い、互いに信頼している相手を指す語です。",
           "examples": [
             {
-              "sentence": "「ともだち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ともだちとえいがをみにいきます。",
+              "reading": "ともだちとえいがをみにいきます。",
+              "romaji": "tomodachi to eiga o mi ni ikimasu"
             }
           ]
         }
@@ -13189,7 +13189,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13213,12 +13213,12 @@
       "senses": [
         {
           "id": "ja.sense.yuujin.1",
-          "definitionJa": "ゆうじん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "ゆうじんは、親しく付き合っている友人を指す、やや改まった言い方です。",
           "examples": [
             {
-              "sentence": "「ゆうじん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ゆうじんからてがみがとどきました。",
+              "reading": "ゆうじんからてがみがとどきました。",
+              "romaji": "yuujin kara tegami ga todokimashita"
             }
           ]
         }
@@ -13232,7 +13232,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13256,12 +13256,12 @@
       "senses": [
         {
           "id": "ja.sense.senpai.1",
-          "definitionJa": "せんぱい。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "せんぱいは、同じ学校や職場、集団などで、自分より先に入った人や経験のある人を指します。",
           "examples": [
             {
-              "sentence": "「せんぱい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんぱいにしごとのやりかたをおしえてもらいました。",
+              "reading": "せんぱいにしごとのやりかたをおしえてもらいました。",
+              "romaji": "senpai ni shigoto no yarikata o oshiete moraimashita"
             }
           ]
         }
@@ -13275,7 +13275,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13299,12 +13299,12 @@
       "senses": [
         {
           "id": "ja.sense.kouhai.1",
-          "definitionJa": "こうはい。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "こうはいは、同じ学校や職場、集団などで、自分より後から入った人や経験の浅い人を指します。",
           "examples": [
             {
-              "sentence": "「こうはい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうはいにしりょうをわたしました。",
+              "reading": "こうはいにしりょうをわたしました。",
+              "romaji": "kouhai ni shiryou o watashimashita"
             }
           ]
         }
@@ -13318,7 +13318,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13342,12 +13342,12 @@
       "senses": [
         {
           "id": "ja.sense.douryou.1",
-          "definitionJa": "どうりょう。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "どうりょうは、同じ職場で一緒に働く人、つまり同僚を指す語です。",
           "examples": [
             {
-              "sentence": "「どうりょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "どうりょうといっしょにひるごはんをたべます。",
+              "reading": "どうりょうといっしょにひるごはんをたべます。",
+              "romaji": "douryou to issho ni hirugohan o tabemasu"
             }
           ]
         }
@@ -13361,7 +13361,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13385,12 +13385,12 @@
       "senses": [
         {
           "id": "ja.sense.joushi.1",
-          "definitionJa": "じょうし。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "じょうしは、職場などで自分より上の立場にあり、仕事を指示したり管理したりする人です。",
           "examples": [
             {
-              "sentence": "「じょうし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じょうしにしんちょくをほうこくしました。",
+              "reading": "じょうしにしんちょくをほうこくしました。",
+              "romaji": "joushi ni shinchoku o houkoku shimashita"
             }
           ]
         }
@@ -13404,7 +13404,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13428,12 +13428,12 @@
       "senses": [
         {
           "id": "ja.sense.buka.1",
-          "definitionJa": "ぶか。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "ぶかは、組織や職場で、自分より上の立場にある人の下で働く人を指します。",
           "examples": [
             {
-              "sentence": "「ぶか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ぶかにしごとをおねがいしました。",
+              "reading": "ぶかにしごとをおねがいしました。",
+              "romaji": "buka ni shigoto o onegai shimashita"
             }
           ]
         }
@@ -13447,7 +13447,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13471,12 +13471,12 @@
       "senses": [
         {
           "id": "ja.sense.sensei-b03.1",
-          "definitionJa": "せんせい。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "せんせいは、学問や技術などを教える人を敬って呼ぶ語で、医師などへの敬称にも使います。",
           "examples": [
             {
-              "sentence": "「せんせい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんせいにしつもんをしました。",
+              "reading": "せんせいにしつもんをしました。",
+              "romaji": "sensei ni shitsumon o shimashita"
             }
           ]
         }
@@ -13490,7 +13490,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13514,12 +13514,12 @@
       "senses": [
         {
           "id": "ja.sense.gakusei-b03.1",
-          "definitionJa": "がくせい。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "がくせいは、学校や大学などで学んでいる人を指す語です。",
           "examples": [
             {
-              "sentence": "「がくせい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "がくせいはとしょかんでべんきょうしています。",
+              "reading": "がくせいはとしょかんでべんきょうしています。",
+              "romaji": "gakusei wa toshokan de benkyou shite imasu"
             }
           ]
         }
@@ -13533,7 +13533,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13557,12 +13557,12 @@
       "senses": [
         {
           "id": "ja.sense.seito-b03.1",
-          "definitionJa": "せいと。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "せいとは、学校などで先生から教えを受けて学ぶ人を指します。",
           "examples": [
             {
-              "sentence": "「せいと」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せいとはきょうしつでせんせいのはなしをききます。",
+              "reading": "せいとはきょうしつでせんせいのはなしをききます。",
+              "romaji": "seito wa kyoushitsu de sensei no hanashi o kikimasu"
             }
           ]
         }
@@ -13576,7 +13576,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13600,12 +13600,12 @@
       "senses": [
         {
           "id": "ja.sense.isha.1",
-          "definitionJa": "いしゃ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "いしゃは、病気やけがを診察し、治療や健康管理を行う専門家です。",
           "examples": [
             {
-              "sentence": "「いしゃ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "いしゃにみてもらいました。",
+              "reading": "いしゃにみてもらいました。",
+              "romaji": "isha ni mite moraimashita"
             }
           ]
         }
@@ -13619,7 +13619,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13643,12 +13643,12 @@
       "senses": [
         {
           "id": "ja.sense.kangoshi.1",
-          "definitionJa": "かんごし。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "かんごしは、医師などと協力し、患者の世話や診療の補助を行う医療専門職です。",
           "examples": [
             {
-              "sentence": "「かんごし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かんごしがびょういんでかんじゃをたすけています。",
+              "reading": "かんごしがびょういんでかんじゃをたすけています。",
+              "romaji": "kangoshi ga byouin de kanja o tasukete imasu"
             }
           ]
         }
@@ -13662,7 +13662,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13686,12 +13686,12 @@
       "senses": [
         {
           "id": "ja.sense.keisatsukan.1",
-          "definitionJa": "けいさつかん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "けいさつかんは、警察の仕事を行い、地域の安全を守ったり犯罪を防いだりする人です。",
           "examples": [
             {
-              "sentence": "「けいさつかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "けいさつかんがこうさてんでこうつうをせいりしています。",
+              "reading": "けいさつかんがこうさてんでこうつうをせいりしています。",
+              "romaji": "keisatsukan ga kousaten de koutsuu o seiri shite imasu"
             }
           ]
         }
@@ -13705,7 +13705,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13729,12 +13729,12 @@
       "senses": [
         {
           "id": "ja.sense.tenin.1",
-          "definitionJa": "てんいん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "てんいんは、店で客の対応や商品の販売、案内などをする人です。",
           "examples": [
             {
-              "sentence": "「てんいん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "てんいんにサイズをききました。",
+              "reading": "てんいんにさいずをききました。",
+              "romaji": "tenin ni saizu o kikimashita"
             }
           ]
         }
@@ -13748,7 +13748,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -13772,12 +13772,12 @@
       "senses": [
         {
           "id": "ja.sense.kyaku.1",
-          "definitionJa": "きゃく。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "きゃくは、店や施設を訪れたり、サービスを利用したりする人を指します。",
           "examples": [
             {
-              "sentence": "「きゃく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きゃくがみせにはいってきました。",
+              "reading": "きゃくがみせにはいってきました。",
+              "romaji": "kyaku ga mise ni haitte kimashita"
             }
           ]
         }
@@ -13791,7 +13791,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13815,12 +13815,12 @@
       "senses": [
         {
           "id": "ja.sense.kaishain.1",
-          "definitionJa": "かいしゃいん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "かいしゃいんは、会社に雇われて働いている人を指す語です。",
           "examples": [
             {
-              "sentence": "「かいしゃいん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃいんはまいあさでんしゃでつうきんします。",
+              "reading": "かいしゃいんはまいあさでんしゃでつうきんします。",
+              "romaji": "kaishain wa mai asa densha de tsuukin shimasu"
             }
           ]
         }
@@ -13834,7 +13834,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13858,12 +13858,12 @@
       "senses": [
         {
           "id": "ja.sense.shachou.1",
-          "definitionJa": "しゃちょう。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "しゃちょうは、会社の業務や経営を代表して取りまとめる責任者です。",
           "examples": [
             {
-              "sentence": "「しゃちょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゃちょうがあたらしいけいかくをせつめいしました。",
+              "reading": "しゃちょうがあたらしいけいかくをせつめいしました。",
+              "romaji": "shachou ga atarashii keikaku o setsumei shimashita"
             }
           ]
         }
@@ -13877,7 +13877,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -13901,12 +13901,12 @@
       "senses": [
         {
           "id": "ja.sense.untenshu.1",
-          "definitionJa": "うんてんしゅ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "うんてんしゅは、自動車やバス、タクシーなどの乗り物を運転する仕事をする人です。",
           "examples": [
             {
-              "sentence": "「うんてんしゅ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "うんてんしゅはあんぜんうんてんをこころがけます。",
+              "reading": "うんてんしゅはあんぜんうんてんをこころがけます。",
+              "romaji": "untenshu wa anzen unten o kokorogakemasu"
             }
           ]
         }
@@ -13920,7 +13920,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -13944,12 +13944,12 @@
       "senses": [
         {
           "id": "ja.sense.ryourinin.1",
-          "definitionJa": "りょうりにん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "りょうりにんは、料理を作ることを仕事にしている人です。",
           "examples": [
             {
-              "sentence": "「りょうりにん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りょうりにんがきょうのおすすめをつくっています。",
+              "reading": "りょうりにんがきょうのおすすめをつくっています。",
+              "romaji": "ryourinin ga kyou no osusume o tsukutte imasu"
             }
           ]
         }
@@ -13963,7 +13963,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -13987,12 +13987,12 @@
       "senses": [
         {
           "id": "ja.sense.ekiin.1",
-          "definitionJa": "えきいん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "えきいんは、駅で乗客への案内や切符の確認などの仕事をする人です。",
           "examples": [
             {
-              "sentence": "「えきいん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えきいんにでんしゃのじこくをたずねました。",
+              "reading": "えきいんにでんしゃのじこくをたずねました。",
+              "romaji": "ekiin ni densha no jikoku o tazunemashita"
             }
           ]
         }
@@ -14006,7 +14006,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14030,12 +14030,12 @@
       "senses": [
         {
           "id": "ja.sense.kashu.1",
-          "definitionJa": "かしゅ。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "かしゅは、歌を歌うことを仕事にしたり、専門的に活動したりする人です。",
           "examples": [
             {
-              "sentence": "「かしゅ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かしゅがステージでうたっています。",
+              "reading": "かしゅがすてーじでうたっています。",
+              "romaji": "kashu ga suteeji de utatte imasu"
             }
           ]
         }
@@ -14049,7 +14049,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14073,12 +14073,12 @@
       "senses": [
         {
           "id": "ja.sense.haiyuu.1",
-          "definitionJa": "はいゆう。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "はいゆうは、映画やテレビ、舞台などで役を演じる人です。",
           "examples": [
             {
-              "sentence": "「はいゆう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はいゆうがえいがにでています。",
+              "reading": "はいゆうがえいがにでています。",
+              "romaji": "haiyuu ga eiga ni dete imasu"
             }
           ]
         }
@@ -14092,7 +14092,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14116,12 +14116,12 @@
       "senses": [
         {
           "id": "ja.sense.sakka.1",
-          "definitionJa": "さっか。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "さっかは、小説や物語、評論などの文章を書くことを仕事や活動にしている人です。",
           "examples": [
             {
-              "sentence": "「さっか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さっかがあたらしいしょうせつをかいています。",
+              "reading": "さっかがあたらしいしょうせつをかいています。",
+              "romaji": "sakka ga atarashii shousetsu o kaite imasu"
             }
           ]
         }
@@ -14135,7 +14135,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14159,12 +14159,12 @@
       "senses": [
         {
           "id": "ja.sense.kyou.1",
-          "definitionJa": "きょう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "きょうは、話しているその日、つまり今日を指す語です。",
           "examples": [
             {
-              "sentence": "「きょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きょうはともだちとひるごはんをたべます。",
+              "reading": "きょうはともだちとひるごはんをたべます。",
+              "romaji": "kyou wa tomodachi to hirugohan o tabemasu"
             }
           ]
         }
@@ -14178,7 +14178,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -14202,12 +14202,12 @@
       "senses": [
         {
           "id": "ja.sense.ashita.1",
-          "definitionJa": "あした。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "あしたは、今日の次の日、つまり明日を指す語です。",
           "examples": [
             {
-              "sentence": "「あした」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あしたはあめがふるそうです。",
+              "reading": "あしたはあめがふるそうです。",
+              "romaji": "ashita wa ame ga furu sou desu"
             }
           ]
         }
@@ -14221,7 +14221,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -14245,12 +14245,12 @@
       "senses": [
         {
           "id": "ja.sense.kinou.1",
-          "definitionJa": "きのう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "きのうは、今日の前の日、つまり昨日を指す語です。",
           "examples": [
             {
-              "sentence": "「きのう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きのうはかぞくとこうえんへいきました。",
+              "reading": "きのうはかぞくとこうえんへいきました。",
+              "romaji": "kinou wa kazoku to kouen e ikimashita"
             }
           ]
         }
@@ -14264,7 +14264,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
