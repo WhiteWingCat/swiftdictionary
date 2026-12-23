@@ -9,7 +9,7 @@
   "preparationOnly": true,
   "preparationMilestone": "U3.10",
   "launchMilestone": "U4.0",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-03",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-04",
   "capabilities": {
     "dictionary": false,
     "lessons": false,
@@ -30,7 +30,7 @@
       "files": [
         "content/languages/ja/dictionary/source-content.json"
       ],
-      "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-03",
+      "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-04",
       "knownHeadwordCount": 1794,
       "characterRecordCount": 77,
       "targetHeadwordCount": 1000,
