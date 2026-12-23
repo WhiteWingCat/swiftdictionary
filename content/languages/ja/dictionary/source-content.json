@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-13",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-08",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -32364,12 +32364,12 @@
       "senses": [
         {
           "id": "ja.sense.asagohan-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "朝ご飯は、一日の始まりに食べる朝の食事です。",
           "examples": [
             {
-              "sentence": "みせであさごはんをちゅうもんしました。",
-              "reading": "みせであさごはんをちゅうもんしました",
-              "romaji": "misedeasagohanochuumonshimashita"
+              "sentence": "朝ご飯に焼いた魚とご飯を食べました。",
+              "reading": "あさごはんにやいたさかなとごはんをたべました。",
+              "romaji": "Asagohan ni yaita sakana to gohan o tabemashita."
             }
           ]
         }
@@ -32383,7 +32383,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hirugohan-b04",
@@ -32407,12 +32407,12 @@
       "senses": [
         {
           "id": "ja.sense.hirugohan-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "昼ご飯は、昼ごろに食べる食事で、一般に昼食とも呼ばれます。",
           "examples": [
             {
-              "sentence": "みせでひるごはんをちゅうもんしました。",
-              "reading": "みせでひるごはんをちゅうもんしました",
-              "romaji": "misedehirugohanochuumonshimashita"
+              "sentence": "昼ご飯の時間になったので、弁当を開けました。",
+              "reading": "ひるごはんのじかんになったので、べんとうをあけました。",
+              "romaji": "Hirugohan no jikan ni natta node, bentou o akemashita."
             }
           ]
         }
@@ -32426,7 +32426,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yuugohan-b04",
@@ -32450,12 +32450,12 @@
       "senses": [
         {
           "id": "ja.sense.yuugohan-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "夕ご飯は、夕方から夜にかけて食べる一日の終わりの食事です。",
           "examples": [
             {
-              "sentence": "みせでゆうごはんをちゅうもんしました。",
-              "reading": "みせでゆうごはんをちゅうもんしました",
-              "romaji": "misedeyuugohanochuumonshimashita"
+              "sentence": "家族そろって夕ご飯を食べます。",
+              "reading": "かぞくそろってゆうごはんをたべます。",
+              "romaji": "Kazoku sorotte yuugohan o tabemasu."
             }
           ]
         }
@@ -32469,7 +32469,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oyatsu-b04",
@@ -32493,12 +32493,12 @@
       "senses": [
         {
           "id": "ja.sense.oyatsu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "おやつは、食事と食事の間に楽しむ軽い食べ物や間食です。",
           "examples": [
             {
-              "sentence": "みせでおやつをちゅうもんしました。",
-              "reading": "みせでおやつをちゅうもんしました",
-              "romaji": "misedeoyatsuochuumonshimashita"
+              "sentence": "午後三時に果物をおやつとして食べました。",
+              "reading": "ごごさんじにくだものをおやつとしてたべました。",
+              "romaji": "Gogo sanji ni kudamono o oyatsu to shite tabemashita."
             }
           ]
         }
@@ -32512,7 +32512,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bentou-b04",
@@ -32536,12 +32536,12 @@
       "senses": [
         {
           "id": "ja.sense.bentou-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "弁当は、ご飯やおかずを弁当箱に詰めて持ち運べるようにした食事です。",
           "examples": [
             {
-              "sentence": "みせでべんとうをちゅうもんしました。",
-              "reading": "みせでべんとうをちゅうもんしました",
-              "romaji": "misedebentouochuumonshimashita"
+              "sentence": "母は遠足のために弁当を作りました。",
+              "reading": "はははえんそくのためにべんとうをつくりました。",
+              "romaji": "Haha wa ensoku no tame ni bentou o tsukurimashita."
             }
           ]
         }
@@ -32555,7 +32555,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.onigiri-b04",
@@ -32579,12 +32579,12 @@
       "senses": [
         {
           "id": "ja.sense.onigiri-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "おにぎりは、ご飯を手で三角形や丸形などに握り、具を入れたり海苔を巻いたりした食べ物です。",
           "examples": [
             {
-              "sentence": "みせでおにぎりをちゅうもんしました。",
-              "reading": "みせでおにぎりをちゅうもんしました",
-              "romaji": "misedeonigiriochuumonshimashita"
+              "sentence": "梅干しを入れたおにぎりを二つ作りました。",
+              "reading": "うめぼしをいれたおにぎりをふたつつくりました。",
+              "romaji": "Umeboshi o ireta onigiri o futatsu tsukurimashita."
             }
           ]
         }
@@ -32598,7 +32598,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.okayu-b04",
@@ -32622,12 +32622,12 @@
       "senses": [
         {
           "id": "ja.sense.okayu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "おかゆは、米を通常より多くの水で柔らかく煮た、とろみのある料理です。",
           "examples": [
             {
-              "sentence": "みせでおかゆをちゅうもんしました。",
-              "reading": "みせでおかゆをちゅうもんしました",
-              "romaji": "misedeokayuochuumonshimashita"
+              "sentence": "風邪をひいたので、温かいおかゆを食べました。",
+              "reading": "かぜをひいたので、あたたかいおかゆをたべました。",
+              "romaji": "Kaze o hiita node, atatakai okayu o tabemashita."
             }
           ]
         }
@@ -32641,7 +32641,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.misoshiru-b04",
@@ -32665,12 +32665,12 @@
       "senses": [
         {
           "id": "ja.sense.misoshiru-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "味噌汁は、だしに味噌を溶かし、豆腐やわかめなどの具を加えた日本の汁物です。",
           "examples": [
             {
-              "sentence": "みせでみそしるをちゅうもんしました。",
-              "reading": "みせでみそしるをちゅうもんしました",
-              "romaji": "misedemisoshiruochuumonshimashita"
+              "sentence": "朝食に豆腐とわかめの味噌汁を作りました。",
+              "reading": "ちょうしょくにとうふとわかめのみそしるをつくりました。",
+              "romaji": "Choushoku ni toufu to wakame no misoshiru o tsukurimashita."
             }
           ]
         }
@@ -32684,7 +32684,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suupu-b04",
@@ -32708,12 +32708,12 @@
       "senses": [
         {
           "id": "ja.sense.suupu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "スープは、肉や魚、野菜などを水やだしで煮て作る汁料理です。",
           "examples": [
             {
-              "sentence": "みせですーぷをちゅうもんしました。",
-              "reading": "みせですーぷをちゅうもんしました",
-              "romaji": "misedesuupuochuumonshimashita"
+              "sentence": "寒い日に温かい野菜スープを飲みました。",
+              "reading": "さむいひにあたたかいやさいすーぷをのみました。",
+              "romaji": "Samui hi ni atatakai yasai suupu o nomimashita."
             }
           ]
         }
@@ -32727,7 +32727,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sarada-b04",
@@ -32751,12 +32751,12 @@
       "senses": [
         {
           "id": "ja.sense.sarada-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "サラダは、生野菜や調理した野菜などを盛り合わせ、ドレッシングをかけて食べる料理です。",
           "examples": [
             {
-              "sentence": "みせでさらだをちゅうもんしました。",
-              "reading": "みせでさらだをちゅうもんしました",
-              "romaji": "misedesaradaochuumonshimashita"
+              "sentence": "夕食にトマトとレタスのサラダを添えました。",
+              "reading": "ゆうしょくにとまととれたすのさらだをそえました。",
+              "romaji": "Yuushoku ni tomato to retasu no sarada o soemashita."
             }
           ]
         }
@@ -32770,7 +32770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nimono-b04",
@@ -32794,12 +32794,12 @@
       "senses": [
         {
           "id": "ja.sense.nimono-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "煮物は、野菜や肉、魚などをだしや調味料で煮含めて作る料理です。",
           "examples": [
             {
-              "sentence": "みせでにものをちゅうもんしました。",
-              "reading": "みせでにものをちゅうもんしました",
-              "romaji": "misedenimonoochuumonshimashita"
+              "sentence": "祖母は大根と人参の煮物を作りました。",
+              "reading": "そぼはだいこんとにんじんのにものをつくりました。",
+              "romaji": "Sobo wa daikon to ninjin no nimono o tsukurimashita."
             }
           ]
         }
@@ -32813,7 +32813,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yakiniku-b04",
@@ -32837,12 +32837,12 @@
       "senses": [
         {
           "id": "ja.sense.yakiniku-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "焼肉は、薄切りや一口大にした肉を焼きながら食べる料理です。",
           "examples": [
             {
-              "sentence": "みせでやきにくをちゅうもんしました。",
-              "reading": "みせでやきにくをちゅうもんしました",
-              "romaji": "misedeyakinikuochuumonshimashita"
+              "sentence": "友達と焼肉店で牛肉を焼きました。",
+              "reading": "ともだちとやきにくてんでぎゅうにくをやきました。",
+              "romaji": "Tomodachi to yakiniku ten de gyuuniku o yakimashita."
             }
           ]
         }
@@ -32856,7 +32856,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tenpura-b04",
@@ -32880,12 +32880,12 @@
       "senses": [
         {
           "id": "ja.sense.tenpura-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "天ぷらは、魚介類や野菜に小麦粉を水で溶いた衣をつけ、油で揚げた料理です。",
           "examples": [
             {
-              "sentence": "みせでてんぷらをちゅうもんしました。",
-              "reading": "みせでてんぷらをちゅうもんしました",
-              "romaji": "misedetenpuraochuumonshimashita"
+              "sentence": "えびの天ぷらをそばにのせました。",
+              "reading": "えびのてんぷらをそばにのせました。",
+              "romaji": "Ebi no tenpura o soba ni nosemashita."
             }
           ]
         }
@@ -32899,7 +32899,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.teriyaki-b04",
@@ -32923,12 +32923,12 @@
       "senses": [
         {
           "id": "ja.sense.teriyaki-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "照り焼きは、肉や魚に醤油、みりん、砂糖などを合わせたたれを塗り、照りが出るように焼く調理法です。",
           "examples": [
             {
-              "sentence": "みせでてりやきをちゅうもんしました。",
-              "reading": "みせでてりやきをちゅうもんしました",
-              "romaji": "misedeteriyakiochuumonshimashita"
+              "sentence": "夕食に鶏肉の照り焼きを作りました。",
+              "reading": "ゆうしょくにとりにくのてりやきをつくりました。",
+              "romaji": "Yuushoku ni toriniku no teriyaki o tsukurimashita."
             }
           ]
         }
@@ -32942,7 +32942,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.okonomiyaki-b04",
@@ -32966,12 +32966,12 @@
       "senses": [
         {
           "id": "ja.sense.okonomiyaki-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "お好み焼きは、小麦粉の生地にキャベツなどの具を混ぜ、鉄板で丸く焼く日本の料理です。",
           "examples": [
             {
-              "sentence": "みせでおこのみやきをちゅうもんしました。",
-              "reading": "みせでおこのみやきをちゅうもんしました",
-              "romaji": "misedeokonomiyakiochuumonshimashita"
+              "sentence": "大阪で豚肉入りのお好み焼きを食べました。",
+              "reading": "おおさかでぶたにくいりのおこのみやきをたべました。",
+              "romaji": "Oosaka de butaniku iri no okonomiyaki o tabemashita."
             }
           ]
         }
@@ -32985,7 +32985,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.takoyaki-b04",
@@ -33009,12 +33009,12 @@
       "senses": [
         {
           "id": "ja.sense.takoyaki-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "たこ焼きは、たこを入れた小麦粉の生地を専用の型で丸く焼いた軽食です。",
           "examples": [
             {
-              "sentence": "みせでたこやきをちゅうもんしました。",
-              "reading": "みせでたこやきをちゅうもんしました",
-              "romaji": "misedetakoyakiochuumonshimashita"
+              "sentence": "祭りの屋台で熱いたこ焼きを買いました。",
+              "reading": "まつりのやたいであついたこやきをかいました。",
+              "romaji": "Matsuri no yatai de atsui takoyaki o kaimashita."
             }
           ]
         }
@@ -33028,7 +33028,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gyouza-b04",
@@ -33052,12 +33052,12 @@
       "senses": [
         {
           "id": "ja.sense.gyouza-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "餃子は、ひき肉や野菜などの具を小麦粉の皮で包んだ料理で、焼く、蒸す、ゆでるなどして食べます。",
           "examples": [
             {
-              "sentence": "みせでぎょうざをちゅうもんしました。",
-              "reading": "みせでぎょうざをちゅうもんしました",
-              "romaji": "misedegyouzaochuumonshimashita"
+              "sentence": "夕食に野菜たっぷりの餃子を焼きました。",
+              "reading": "ゆうしょくにやさいたっぷりのぎょうざをやきました。",
+              "romaji": "Yuushoku ni yasai tappuri no gyouza o yakimashita."
             }
           ]
         }
@@ -33071,7 +33071,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuumai-b04",
@@ -33095,12 +33095,12 @@
       "senses": [
         {
           "id": "ja.sense.shuumai-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "焼売は、ひき肉や刻んだ野菜などの具を薄い皮で包み、蒸して作る点心です。",
           "examples": [
             {
-              "sentence": "みせでしゅうまいをちゅうもんしました。",
-              "reading": "みせでしゅうまいをちゅうもんしました",
-              "romaji": "misedeshuumaiochuumonshimashita"
+              "sentence": "蒸し器で焼売を温めました。",
+              "reading": "むしきでしゅうまいをあたためました。",
+              "romaji": "Mushiki de shuumai o atatamemashita."
             }
           ]
         }
@@ -33114,7 +33114,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chaahan-b04",
@@ -33138,12 +33138,12 @@
       "senses": [
         {
           "id": "ja.sense.chaahan-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "チャーハンは、ご飯を卵や肉、野菜などと一緒に油で炒め、味付けした料理です。",
           "examples": [
             {
-              "sentence": "みせでちゃーはんをちゅうもんしました。",
-              "reading": "みせでちゃーはんをちゅうもんしました",
-              "romaji": "misedechaahanochuumonshimashita"
+              "sentence": "残ったご飯で昼食のチャーハンを作りました。",
+              "reading": "のこったごはんでちゅうしょくのちゃーはんをつくりました。",
+              "romaji": "Nokotta gohan de chuushoku no chaahan o tsukurimashita."
             }
           ]
         }
@@ -33157,7 +33157,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.karee-b04",
@@ -33181,12 +33181,12 @@
       "senses": [
         {
           "id": "ja.sense.karee-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "カレーは、肉や野菜などを香辛料入りのソースで煮込んだ料理で、ご飯にかけて食べることも多いです。",
           "examples": [
             {
-              "sentence": "みせでかれーをちゅうもんしました。",
-              "reading": "みせでかれーをちゅうもんしました",
-              "romaji": "misedekareeochuumonshimashita"
+              "sentence": "今日は夕食にカレーライスを食べます。",
+              "reading": "きょうはゆうしょくにかれーらいすをたべます。",
+              "romaji": "Kyou wa yuushoku ni karee raisu o tabemasu."
             }
           ]
         }
@@ -33200,7 +33200,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pasuta-b04",
@@ -33224,12 +33224,12 @@
       "senses": [
         {
           "id": "ja.sense.pasuta-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "パスタは、小麦粉と水などで作るイタリア発祥の麺類の総称です。",
           "examples": [
             {
-              "sentence": "みせでぱすたをちゅうもんしました。",
-              "reading": "みせでぱすたをちゅうもんしました",
-              "romaji": "misedepasutaochuumonshimashita"
+              "sentence": "昼食にトマトソースのパスタを注文しました。",
+              "reading": "ちゅうしょくにとまとそーすのぱすたをちゅうもんしました。",
+              "romaji": "Chuushoku ni tomato soosu no pasuta o chuumon shimashita."
             }
           ]
         }
@@ -33243,7 +33243,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.piza-b04",
@@ -33267,12 +33267,12 @@
       "senses": [
         {
           "id": "ja.sense.piza-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ピザは、生地にトマトソースやチーズ、具材をのせて焼いた料理です。",
           "examples": [
             {
-              "sentence": "みせでぴざをちゅうもんしました。",
-              "reading": "みせでぴざをちゅうもんしました",
-              "romaji": "misedepizaochuumonshimashita"
+              "sentence": "家族で大きなピザを分けて食べました。",
+              "reading": "かぞくでおおきなぴざをわけてたべました。",
+              "romaji": "Kazoku de ookina piza o wakete tabemashita."
             }
           ]
         }
@@ -33286,7 +33286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hanbaagaa-b04",
@@ -33310,12 +33310,12 @@
       "senses": [
         {
           "id": "ja.sense.hanbaagaa-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ハンバーガーは、焼いたひき肉のパティを丸いパンに挟み、野菜やソースなどを加えた料理です。",
           "examples": [
             {
-              "sentence": "みせではんばーがーをちゅうもんしました。",
-              "reading": "みせではんばーがーをちゅうもんしました",
-              "romaji": "misedehanbaagaaochuumonshimashita"
+              "sentence": "昼休みにチーズ入りのハンバーガーを食べました。",
+              "reading": "ひるやすみにちーずいりのはんばーがーをたべました。",
+              "romaji": "Hiruyasumi ni chiizu iri no hanbaagaa o tabemashita."
             }
           ]
         }
@@ -33329,7 +33329,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sandoicchi-b04",
@@ -33353,12 +33353,12 @@
       "senses": [
         {
           "id": "ja.sense.sandoicchi-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "サンドイッチは、パンの間に肉、卵、野菜などの具を挟んだ食べ物です。",
           "examples": [
             {
-              "sentence": "みせでさんどいっちをちゅうもんしました。",
-              "reading": "みせでさんどいっちをちゅうもんしました",
-              "romaji": "misedesandoicchiochuumonshimashita"
+              "sentence": "朝食用に卵のサンドイッチを作りました。",
+              "reading": "ちょうしょくようにたまごのさんどいっちをつくりました。",
+              "romaji": "Choushoku you ni tamago no sandoicchi o tsukurimashita."
             }
           ]
         }
@@ -33372,7 +33372,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hottokeeki-b04",
@@ -33396,12 +33396,12 @@
       "senses": [
         {
           "id": "ja.sense.hottokeeki-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ホットケーキは、小麦粉、卵、牛乳などを混ぜた生地を丸く焼いた厚めのパンケーキです。",
           "examples": [
             {
-              "sentence": "みせでほっとけーきをちゅうもんしました。",
-              "reading": "みせでほっとけーきをちゅうもんしました",
-              "romaji": "misedehottokeekiochuumonshimashita"
+              "sentence": "焼きたてのホットケーキに蜂蜜をかけました。",
+              "reading": "やきたてのほっとけーきにはちみつをかけました。",
+              "romaji": "Yakit ate no hottokeeki ni hachimitsu o kakemashita."
             }
           ]
         }
@@ -33415,7 +33415,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kukkii-b04",
@@ -33439,12 +33439,12 @@
       "senses": [
         {
           "id": "ja.sense.kukkii-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "クッキーは、小麦粉、砂糖、バターなどを混ぜた生地を小さく成形して焼いた菓子です。",
           "examples": [
             {
-              "sentence": "みせでくっきーをちゅうもんしました。",
-              "reading": "みせでくっきーをちゅうもんしました",
-              "romaji": "misedekukkiiochuumonshimashita"
+              "sentence": "子どもと一緒にチョコチップクッキーを焼きました。",
+              "reading": "こどもといっしょにちょこちっぷくっきーをやきました。",
+              "romaji": "Kodomo to issho ni chokochippu kukkii o yakimashita."
             }
           ]
         }
@@ -33458,7 +33458,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chokoreeto-b04",
@@ -33482,12 +33482,12 @@
       "senses": [
         {
           "id": "ja.sense.chokoreeto-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "チョコレートは、カカオ豆を加工して作る食品で、菓子や飲み物の材料にも使われます。",
           "examples": [
             {
-              "sentence": "みせでちょこれーとをちゅうもんしました。",
-              "reading": "みせでちょこれーとをちゅうもんしました",
-              "romaji": "misedechokoreetoochuumonshimashita"
+              "sentence": "休憩中に小さなチョコレートを一つ食べました。",
+              "reading": "きゅうけいちゅうにちいさなちょこれーとをひとつたべました。",
+              "romaji": "Kyuukeichuu ni chiisana chokoreeto o hitotsu tabemashita."
             }
           ]
         }
@@ -33501,7 +33501,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.purin-b04",
@@ -33525,12 +33525,12 @@
       "senses": [
         {
           "id": "ja.sense.purin-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "プリンは、卵、牛乳、砂糖などを混ぜて蒸すか焼いて固めた、柔らかい菓子です。",
           "examples": [
             {
-              "sentence": "みせでぷりんをちゅうもんしました。",
-              "reading": "みせでぷりんをちゅうもんしました",
-              "romaji": "misedepurinochuumonshimashita"
+              "sentence": "冷蔵庫で冷やしたプリンを食後に食べました。",
+              "reading": "れいぞうこでひやしたぷりんをしょくごにたべました。",
+              "romaji": "Reizouko de hiyashita purin o shokugo ni tabemashita."
             }
           ]
         }
@@ -33544,7 +33544,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zerii-b04",
@@ -33568,12 +33568,12 @@
       "senses": [
         {
           "id": "ja.sense.zerii-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ゼリーは、果汁などの液体をゼラチンや寒天などで固めた、弾力のある菓子です。",
           "examples": [
             {
-              "sentence": "みせでぜりーをちゅうもんしました。",
-              "reading": "みせでぜりーをちゅうもんしました",
-              "romaji": "misedezeriiochuumonshimashita"
+              "sentence": "暑い日に冷たい果物ゼリーを食べました。",
+              "reading": "あついひにつめたいくだものぜりーをたべました。",
+              "romaji": "Atsui hi ni tsumetai kudamono zerii o tabemashita."
             }
           ]
         }
@@ -33587,7 +33587,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yooguruto-b04",
@@ -33611,12 +33611,12 @@
       "senses": [
         {
           "id": "ja.sense.yooguruto-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ヨーグルトは、乳酸菌などで牛乳を発酵させて作る、酸味のある乳製品です。",
           "examples": [
             {
-              "sentence": "みせでよーぐるとをちゅうもんしました。",
-              "reading": "みせでよーぐるとをちゅうもんしました",
-              "romaji": "misedeyoogurutoochuumonshimashita"
+              "sentence": "朝食にヨーグルトと果物を食べました。",
+              "reading": "ちょうしょくによーぐるととくだものをたべました。",
+              "romaji": "Choushoku ni yooguruto to kudamono o tabemashita."
             }
           ]
         }
@@ -33630,7 +33630,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mirukutee-b04",
