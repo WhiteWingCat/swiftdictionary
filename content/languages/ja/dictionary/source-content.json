@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-15",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-16",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -32368,7 +32368,7 @@
           "examples": [
             {
               "sentence": "朝ご飯に焼いた魚とご飯を食べました。",
-              "reading": "あさごはんにやいたさかなとごはんをたべました。",
+              "reading": "あさごはんにやいたさかなとごはんをたべました",
               "romaji": "Asagohan ni yaita sakana to gohan o tabemashita."
             }
           ]
@@ -32383,7 +32383,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hirugohan-b04",
@@ -32411,7 +32411,7 @@
           "examples": [
             {
               "sentence": "昼ご飯の時間になったので、弁当を開けました。",
-              "reading": "ひるごはんのじかんになったので、べんとうをあけました。",
+              "reading": "ひるごはんのじかんになったのでべんとうをあけました",
               "romaji": "Hirugohan no jikan ni natta node, bentou o akemashita."
             }
           ]
@@ -32426,7 +32426,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yuugohan-b04",
@@ -32454,7 +32454,7 @@
           "examples": [
             {
               "sentence": "家族そろって夕ご飯を食べます。",
-              "reading": "かぞくそろってゆうごはんをたべます。",
+              "reading": "かぞくそろってゆうごはんをたべます",
               "romaji": "Kazoku sorotte yuugohan o tabemasu."
             }
           ]
@@ -32469,7 +32469,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.oyatsu-b04",
@@ -32497,7 +32497,7 @@
           "examples": [
             {
               "sentence": "午後三時に果物をおやつとして食べました。",
-              "reading": "ごごさんじにくだものをおやつとしてたべました。",
+              "reading": "ごごさんじにくだものをおやつとしてたべました",
               "romaji": "Gogo sanji ni kudamono o oyatsu to shite tabemashita."
             }
           ]
@@ -32512,7 +32512,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.bentou-b04",
@@ -32540,7 +32540,7 @@
           "examples": [
             {
               "sentence": "母は遠足のために弁当を作りました。",
-              "reading": "はははえんそくのためにべんとうをつくりました。",
+              "reading": "はははえんそくのためにべんとうをつくりました",
               "romaji": "Haha wa ensoku no tame ni bentou o tsukurimashita."
             }
           ]
@@ -32555,7 +32555,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.onigiri-b04",
@@ -32583,7 +32583,7 @@
           "examples": [
             {
               "sentence": "梅干しを入れたおにぎりを二つ作りました。",
-              "reading": "うめぼしをいれたおにぎりをふたつつくりました。",
+              "reading": "うめぼしをいれたおにぎりをふたつつくりました",
               "romaji": "Umeboshi o ireta onigiri o futatsu tsukurimashita."
             }
           ]
@@ -32598,7 +32598,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.okayu-b04",
@@ -32626,7 +32626,7 @@
           "examples": [
             {
               "sentence": "風邪をひいたので、温かいおかゆを食べました。",
-              "reading": "かぜをひいたので、あたたかいおかゆをたべました。",
+              "reading": "かぜをひいたのであたたかいおかゆをたべました",
               "romaji": "Kaze o hiita node, atatakai okayu o tabemashita."
             }
           ]
@@ -32641,7 +32641,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.misoshiru-b04",
@@ -32669,7 +32669,7 @@
           "examples": [
             {
               "sentence": "朝食に豆腐とわかめの味噌汁を作りました。",
-              "reading": "ちょうしょくにとうふとわかめのみそしるをつくりました。",
+              "reading": "ちょうしょくにとうふとわかめのみそしるをつくりました",
               "romaji": "Choushoku ni toufu to wakame no misoshiru o tsukurimashita."
             }
           ]
@@ -32684,7 +32684,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.suupu-b04",
@@ -32712,7 +32712,7 @@
           "examples": [
             {
               "sentence": "寒い日に温かい野菜スープを飲みました。",
-              "reading": "さむいひにあたたかいやさいすーぷをのみました。",
+              "reading": "さむいひにあたたかいやさいすーぷをのみました",
               "romaji": "Samui hi ni atatakai yasai suupu o nomimashita."
             }
           ]
@@ -32727,7 +32727,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.sarada-b04",
@@ -32755,7 +32755,7 @@
           "examples": [
             {
               "sentence": "夕食にトマトとレタスのサラダを添えました。",
-              "reading": "ゆうしょくにとまととれたすのさらだをそえました。",
+              "reading": "ゆうしょくにとまととれたすのさらだをそえました",
               "romaji": "Yuushoku ni tomato to retasu no sarada o soemashita."
             }
           ]
@@ -32770,7 +32770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.nimono-b04",
@@ -32798,7 +32798,7 @@
           "examples": [
             {
               "sentence": "祖母は大根と人参の煮物を作りました。",
-              "reading": "そぼはだいこんとにんじんのにものをつくりました。",
+              "reading": "そぼはだいこんとにんじんのにものをつくりました",
               "romaji": "Sobo wa daikon to ninjin no nimono o tsukurimashita."
             }
           ]
@@ -32813,7 +32813,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yakiniku-b04",
@@ -32841,7 +32841,7 @@
           "examples": [
             {
               "sentence": "友達と焼肉店で牛肉を焼きました。",
-              "reading": "ともだちとやきにくてんでぎゅうにくをやきました。",
+              "reading": "ともだちとやきにくてんでぎゅうにくをやきました",
               "romaji": "Tomodachi to yakiniku ten de gyuuniku o yakimashita."
             }
           ]
@@ -32856,7 +32856,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tenpura-b04",
@@ -32884,7 +32884,7 @@
           "examples": [
             {
               "sentence": "えびの天ぷらをそばにのせました。",
-              "reading": "えびのてんぷらをそばにのせました。",
+              "reading": "えびのてんぷらをそばにのせました",
               "romaji": "Ebi no tenpura o soba ni nosemashita."
             }
           ]
@@ -32899,7 +32899,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.teriyaki-b04",
@@ -32927,7 +32927,7 @@
           "examples": [
             {
               "sentence": "夕食に鶏肉の照り焼きを作りました。",
-              "reading": "ゆうしょくにとりにくのてりやきをつくりました。",
+              "reading": "ゆうしょくにとりにくのてりやきをつくりました",
               "romaji": "Yuushoku ni toriniku no teriyaki o tsukurimashita."
             }
           ]
@@ -32942,7 +32942,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.okonomiyaki-b04",
@@ -32970,7 +32970,7 @@
           "examples": [
             {
               "sentence": "大阪で豚肉入りのお好み焼きを食べました。",
-              "reading": "おおさかでぶたにくいりのおこのみやきをたべました。",
+              "reading": "おおさかでぶたにくいりのおこのみやきをたべました",
               "romaji": "Oosaka de butaniku iri no okonomiyaki o tabemashita."
             }
           ]
@@ -32985,7 +32985,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.takoyaki-b04",
@@ -33013,7 +33013,7 @@
           "examples": [
             {
               "sentence": "祭りの屋台で熱いたこ焼きを買いました。",
-              "reading": "まつりのやたいであついたこやきをかいました。",
+              "reading": "まつりのやたいであついたこやきをかいました",
               "romaji": "Matsuri no yatai de atsui takoyaki o kaimashita."
             }
           ]
@@ -33028,7 +33028,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.gyouza-b04",
@@ -33056,7 +33056,7 @@
           "examples": [
             {
               "sentence": "夕食に野菜たっぷりの餃子を焼きました。",
-              "reading": "ゆうしょくにやさいたっぷりのぎょうざをやきました。",
+              "reading": "ゆうしょくにやさいたっぷりのぎょうざをやきました",
               "romaji": "Yuushoku ni yasai tappuri no gyouza o yakimashita."
             }
           ]
@@ -33071,7 +33071,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shuumai-b04",
@@ -33099,7 +33099,7 @@
           "examples": [
             {
               "sentence": "蒸し器で焼売を温めました。",
-              "reading": "むしきでしゅうまいをあたためました。",
+              "reading": "むしきでしゅうまいをあたためました",
               "romaji": "Mushiki de shuumai o atatamemashita."
             }
           ]
@@ -33114,7 +33114,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chaahan-b04",
@@ -33142,7 +33142,7 @@
           "examples": [
             {
               "sentence": "残ったご飯で昼食のチャーハンを作りました。",
-              "reading": "のこったごはんでちゅうしょくのちゃーはんをつくりました。",
+              "reading": "のこったごはんでちゅうしょくのちゃーはんをつくりました",
               "romaji": "Nokotta gohan de chuushoku no chaahan o tsukurimashita."
             }
           ]
@@ -33157,7 +33157,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.karee-b04",
@@ -33185,7 +33185,7 @@
           "examples": [
             {
               "sentence": "今日は夕食にカレーライスを食べます。",
-              "reading": "きょうはゆうしょくにかれーらいすをたべます。",
+              "reading": "きょうはゆうしょくにかれーらいすをたべます",
               "romaji": "Kyou wa yuushoku ni karee raisu o tabemasu."
             }
           ]
@@ -33200,7 +33200,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.pasuta-b04",
@@ -33228,7 +33228,7 @@
           "examples": [
             {
               "sentence": "昼食にトマトソースのパスタを注文しました。",
-              "reading": "ちゅうしょくにとまとそーすのぱすたをちゅうもんしました。",
+              "reading": "ちゅうしょくにとまとそーすのぱすたをちゅうもんしました",
               "romaji": "Chuushoku ni tomato soosu no pasuta o chuumon shimashita."
             }
           ]
@@ -33243,7 +33243,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.piza-b04",
@@ -33271,7 +33271,7 @@
           "examples": [
             {
               "sentence": "家族で大きなピザを分けて食べました。",
-              "reading": "かぞくでおおきなぴざをわけてたべました。",
+              "reading": "かぞくでおおきなぴざをわけてたべました",
               "romaji": "Kazoku de ookina piza o wakete tabemashita."
             }
           ]
@@ -33286,7 +33286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hanbaagaa-b04",
@@ -33314,7 +33314,7 @@
           "examples": [
             {
               "sentence": "昼休みにチーズ入りのハンバーガーを食べました。",
-              "reading": "ひるやすみにちーずいりのはんばーがーをたべました。",
+              "reading": "ひるやすみにちーずいりのはんばーがーをたべました",
               "romaji": "Hiruyasumi ni chiizu iri no hanbaagaa o tabemashita."
             }
           ]
@@ -33329,7 +33329,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.sandoicchi-b04",
@@ -33357,7 +33357,7 @@
           "examples": [
             {
               "sentence": "朝食用に卵のサンドイッチを作りました。",
-              "reading": "ちょうしょくようにたまごのさんどいっちをつくりました。",
+              "reading": "ちょうしょくようにたまごのさんどいっちをつくりました",
               "romaji": "Choushoku you ni tamago no sandoicchi o tsukurimashita."
             }
           ]
@@ -33372,7 +33372,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hottokeeki-b04",
@@ -33400,7 +33400,7 @@
           "examples": [
             {
               "sentence": "焼きたてのホットケーキに蜂蜜をかけました。",
-              "reading": "やきたてのほっとけーきにはちみつをかけました。",
+              "reading": "やきたてのほっとけーきにはちみつをかけました",
               "romaji": "Yakitate no hottokeeki ni hachimitsu o kakemashita."
             }
           ]
@@ -33415,7 +33415,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kukkii-b04",
@@ -33443,7 +33443,7 @@
           "examples": [
             {
               "sentence": "子どもと一緒にチョコチップクッキーを焼きました。",
-              "reading": "こどもといっしょにちょこちっぷくっきーをやきました。",
+              "reading": "こどもといっしょにちょこちっぷくっきーをやきました",
               "romaji": "Kodomo to issho ni chokochippu kukkii o yakimashita."
             }
           ]
@@ -33458,7 +33458,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chokoreeto-b04",
@@ -33486,7 +33486,7 @@
           "examples": [
             {
               "sentence": "休憩中に小さなチョコレートを一つ食べました。",
-              "reading": "きゅうけいちゅうにちいさなちょこれーとをひとつたべました。",
+              "reading": "きゅうけいちゅうにちいさなちょこれーとをひとつたべました",
               "romaji": "Kyuukeichuu ni chiisana chokoreeto o hitotsu tabemashita."
             }
           ]
@@ -33501,7 +33501,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.purin-b04",
@@ -33529,7 +33529,7 @@
           "examples": [
             {
               "sentence": "冷蔵庫で冷やしたプリンを食後に食べました。",
-              "reading": "れいぞうこでひやしたぷりんをしょくごにたべました。",
+              "reading": "れいぞうこでひやしたぷりんをしょくごにたべました",
               "romaji": "Reizouko de hiyashita purin o shokugo ni tabemashita."
             }
           ]
@@ -33544,7 +33544,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.zerii-b04",
@@ -33572,7 +33572,7 @@
           "examples": [
             {
               "sentence": "暑い日に冷たい果物ゼリーを食べました。",
-              "reading": "あついひにつめたいくだものぜりーをたべました。",
+              "reading": "あついひにつめたいくだものぜりーをたべました",
               "romaji": "Atsui hi ni tsumetai kudamono zerii o tabemashita."
             }
           ]
@@ -33587,7 +33587,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yooguruto-b04",
@@ -33615,7 +33615,7 @@
           "examples": [
             {
               "sentence": "朝食にヨーグルトと果物を食べました。",
-              "reading": "ちょうしょくによーぐるととくだものをたべました。",
+              "reading": "ちょうしょくによーぐるととくだものをたべました",
               "romaji": "Choushoku ni yooguruto to kudamono o tabemashita."
             }
           ]
@@ -33630,7 +33630,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.mirukutee-b04",
@@ -35292,7 +35292,7 @@
           "examples": [
             {
               "sentence": "客が来る前に押し入れを片づけました。",
-              "reading": "きゃくがくるまえにおしいれをかたづけました。",
+              "reading": "きゃくがくるまえにおしいれをかたづけました",
               "romaji": "Kyaku ga kuru mae ni oshiire o katazukemashita."
             }
           ]
@@ -35307,7 +35307,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tansu-b04",
@@ -35335,7 +35335,7 @@
           "examples": [
             {
               "sentence": "たんすに冬の服をしまいました。",
-              "reading": "たんすにふゆのふくをしまいました。",
+              "reading": "たんすにふゆのふくをしまいました",
               "romaji": "Tansu ni fuyu no fuku o shimaimashita."
             }
           ]
@@ -35350,7 +35350,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hikidashi-b04",
@@ -35378,7 +35378,7 @@
           "examples": [
             {
               "sentence": "机の引き出しに文房具を入れました。",
-              "reading": "つくえのひきだしにぶんぼうぐをいれました。",
+              "reading": "つくえのひきだしにぶんぼうぐをいれました",
               "romaji": "Tsukue no hikidashi ni bunbougu o iremashita."
             }
           ]
@@ -35393,7 +35393,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.genkanmatto-b04",
@@ -35421,7 +35421,7 @@
           "examples": [
             {
               "sentence": "玄関マットについた砂を外ではらいました。",
-              "reading": "げんかんまっとについたすなをそとではらいました。",
+              "reading": "げんかんまっとについたすなをそとではらいました",
               "romaji": "Genkan matto ni tsuita suna o soto de haraimashita."
             }
           ]
@@ -35436,7 +35436,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.surippa-b04",
@@ -35464,7 +35464,7 @@
           "examples": [
             {
               "sentence": "家に入ってからスリッパに履き替えました。",
-              "reading": "いえにはいってからすりっぱにはきかえました。",
+              "reading": "いえにはいってからすりっぱにはきかえました",
               "romaji": "Ie ni haitte kara surippa ni hakikaemashita."
             }
           ]
@@ -35479,7 +35479,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.zabuton-b04",
@@ -35507,7 +35507,7 @@
           "examples": [
             {
               "sentence": "畳に座布団を敷いて座りました。",
-              "reading": "たたみにざぶとんをしいてすわりました。",
+              "reading": "たたみにざぶとんをしいてすわりました",
               "romaji": "Tatami ni zabuton o shiite suwarimashita."
             }
           ]
@@ -35522,7 +35522,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.moufu-b04",
@@ -35550,7 +35550,7 @@
           "examples": [
             {
               "sentence": "寒い夜は毛布を一枚足して寝ます。",
-              "reading": "さむいよるはもうふをいちまいたしてねます。",
+              "reading": "さむいよるはもうふをいちまいたしてねます",
               "romaji": "Samui yoru wa moufu o ichimai tashite nemasu."
             }
           ]
@@ -35565,7 +35565,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shikibuton-b04",
@@ -35593,7 +35593,7 @@
           "examples": [
             {
               "sentence": "朝、敷布団をたたんで押し入れにしまいました。",
-              "reading": "あさ、しきぶとんをたたんでおしいれにしまいました。",
+              "reading": "あさしきぶとんをたたんでおしいれにしまいました",
               "romaji": "Asa, shikibuton o tatande oshiire ni shimaimashita."
             }
           ]
@@ -35608,7 +35608,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.mattoresu-b04",
@@ -35636,7 +35636,7 @@
           "examples": [
             {
               "sentence": "新しいマットレスをベッドに置きました。",
-              "reading": "あたらしいまっとれすをべっどにおきました。",
+              "reading": "あたらしいまっとれすをべっどにおきました",
               "romaji": "Atarashii mattoresu o beddo ni okimashita."
             }
           ]
@@ -35651,7 +35651,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kaaten-b04",
@@ -35679,7 +35679,7 @@
           "examples": [
             {
               "sentence": "朝になったのでカーテンを開けました。",
-              "reading": "あさになったのでかーてんをあけました。",
+              "reading": "あさになったのでかーてんをあけました",
               "romaji": "Asa ni natta node kaaten o akemashita."
             }
           ]
@@ -35694,7 +35694,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.buraindo-b04",
@@ -35722,7 +35722,7 @@
           "examples": [
             {
               "sentence": "日差しが強いのでブラインドを下ろしました。",
-              "reading": "ひざしがつよいのでぶらいんどをおろしました。",
+              "reading": "ひざしがつよいのでぶらいんどをおろしました",
               "romaji": "Hizashi ga tsuyoi node buraindo o oroshimashita."
             }
           ]
@@ -35737,7 +35737,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.denkyuu-b04",
@@ -35765,7 +35765,7 @@
           "examples": [
             {
               "sentence": "切れた電球を新しいものに交換しました。",
-              "reading": "きれたでんきゅうをあたらしいものにこうかんしました。",
+              "reading": "きれたでんきゅうをあたらしいものにこうかんしました",
               "romaji": "Kireta denkyuu o atarashii mono ni koukan shimashita."
             }
           ]
@@ -35780,7 +35780,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.konsento-b04",
@@ -35808,7 +35808,7 @@
           "examples": [
             {
               "sentence": "使わない電気製品はコンセントから抜きました。",
-              "reading": "つかわないでんきせいひんはこんせんとからぬきました。",
+              "reading": "つかわないでんきせいひんはこんせんとからぬきました",
               "romaji": "Tsukawanai denki seihin wa konsento kara nukimashita."
             }
           ]
@@ -35823,7 +35823,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.suicchi-b04",
@@ -35851,7 +35851,7 @@
           "examples": [
             {
               "sentence": "部屋を出るときに電気のスイッチを切りました。",
-              "reading": "へやをでるときにでんきのすいっちをきりました。",
+              "reading": "へやをでるときにでんきのすいっちをきりました",
               "romaji": "Heya o deru toki ni denki no suicchi o kirimashita."
             }
           ]
@@ -35866,7 +35866,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.rimokon-b04",
@@ -35894,7 +35894,7 @@
           "examples": [
             {
               "sentence": "ソファの下に落ちたリモコンを見つけました。",
-              "reading": "そふぁのしたにおちたりもこんをみつけました。",
+              "reading": "そふぁのしたにおちたりもこんをみつけました",
               "romaji": "Sofa no shita ni ochita rimokon o mitsukemashita."
             }
           ]
@@ -35909,7 +35909,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.sekken-b04",
@@ -35937,7 +35937,7 @@
           "examples": [
             {
               "sentence": "手を洗うときは石鹸をよく泡立てます。",
-              "reading": "てをあらうときはせっけんをよくあわだてます。",
+              "reading": "てをあらうときはせっけんをよくあわだてます",
               "romaji": "Te o arau toki wa sekken o yoku awadatemasu."
             }
           ]
@@ -35952,7 +35952,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hamigakiko-b04",
@@ -35980,7 +35980,7 @@
           "examples": [
             {
               "sentence": "歯ブラシに歯磨き粉をつけました。",
-              "reading": "はぶらしにはみがきこをつけました。",
+              "reading": "はぶらしにはみがきこをつけました",
               "romaji": "Haburashi ni hamigakiko o tsukemashita."
             }
           ]
@@ -35995,7 +35995,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.haburashi-b04",
@@ -36023,7 +36023,7 @@
           "examples": [
             {
               "sentence": "毎朝、歯ブラシで歯を磨きます。",
-              "reading": "まいあさ、はぶらしではをみがきます。",
+              "reading": "まいあさはぶらしではをみがきます",
               "romaji": "Maiasa, haburashi de ha o migakimasu."
             }
           ]
@@ -36038,7 +36038,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.taoru-b04",
@@ -36066,7 +36066,7 @@
           "examples": [
             {
               "sentence": "濡れた手をタオルで拭きました。",
-              "reading": "ぬれたてをたおるでふきました。",
+              "reading": "ぬれたてをたおるでふきました",
               "romaji": "Nureta te o taoru de fukimashita."
             }
           ]
@@ -36081,7 +36081,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.basutaoru-b04",
@@ -36109,7 +36109,7 @@
           "examples": [
             {
               "sentence": "入浴後、バスタオルで体を拭きました。",
-              "reading": "にゅうよくご、ばすたおるでからだをふきました。",
+              "reading": "にゅうよくごばすたおるでからだをふきました",
               "romaji": "Nyuuyokugo, basu taoru de karada o fukimashita."
             }
           ]
@@ -36124,7 +36124,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.senzai-b04",
@@ -36152,7 +36152,7 @@
           "examples": [
             {
               "sentence": "洗濯機に洗剤を入れて服を洗いました。",
-              "reading": "せんたくきにせんざいをいれてふくをあらいました。",
+              "reading": "せんたくきにせんざいをいれてふくをあらいました",
               "romaji": "Sentakuki ni senzai o irete fuku o araimashita."
             }
           ]
@@ -36167,7 +36167,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.zoukin-b04",
@@ -36195,7 +36195,7 @@
           "examples": [
             {
               "sentence": "雑巾で床の水を拭き取りました。",
-              "reading": "ぞうきんでゆかのみずをふきとりました。",
+              "reading": "ぞうきんでゆかのみずをふきとりました",
               "romaji": "Zoukin de yuka no mizu o fukitorimashita."
             }
           ]
@@ -36210,7 +36210,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.houki-b04",
@@ -36238,7 +36238,7 @@
           "examples": [
             {
               "sentence": "ほうきで玄関の砂を掃きました。",
-              "reading": "ほうきでげんかんのすなをはきました。",
+              "reading": "ほうきでげんかんのすなをはきました",
               "romaji": "Houki de genkan no suna o hakimashita."
             }
           ]
@@ -36253,7 +36253,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chiritori-b04",
@@ -36281,7 +36281,7 @@
           "examples": [
             {
               "sentence": "ちりとりで集めたごみを捨てました。",
-              "reading": "ちりとりであつめたごみをすてました。",
+              "reading": "ちりとりであつめたごみをすてました",
               "romaji": "Chiritori de atsumeta gomi o sutemashita."
             }
           ]
@@ -36296,7 +36296,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.baketsu-b04",
@@ -36324,7 +36324,7 @@
           "examples": [
             {
               "sentence": "バケツに水を入れて窓を掃除しました。",
-              "reading": "ばけつにみずをいれてまどをそうじしました。",
+              "reading": "ばけつにみずをいれてまどをそうじしました",
               "romaji": "Baketsu ni mizu o irete mado o souji shimashita."
             }
           ]
@@ -36339,7 +36339,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.gomibako-b04",
@@ -36367,7 +36367,7 @@
           "examples": [
             {
               "sentence": "空き缶は分別してごみ箱に入れます。",
-              "reading": "あきかんはぶんべつしてごみばこにいれます。",
+              "reading": "あきかんはぶんべつしてごみばこにいれます",
               "romaji": "Akikan wa bunbetsu shite gomibako ni iremasu."
             }
           ]
@@ -36382,7 +36382,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.gomibukuro-b04",
@@ -36410,7 +36410,7 @@
           "examples": [
             {
               "sentence": "ごみ袋の口をしっかり結びました。",
-              "reading": "ごみぶくろのくちをしっかりむすびました。",
+              "reading": "ごみぶくろのくちをしっかりむすびました",
               "romaji": "Gomibukuro no kuchi o shikkari musubimashita."
             }
           ]
@@ -36425,7 +36425,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tesshu-b04",
@@ -36453,7 +36453,7 @@
           "examples": [
             {
               "sentence": "鼻をかんだので、ティッシュを一枚使いました。",
-              "reading": "はなをかんだので、てぃっしゅをいちまいつかいました。",
+              "reading": "はなをかんだのでてぃっしゅをいちまいつかいました",
               "romaji": "Hana o kanda node, tisshu o ichimai tsukaimashita."
             }
           ]
@@ -36468,7 +36468,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hankachi-b04",
@@ -36496,7 +36496,7 @@
           "examples": [
             {
               "sentence": "汗をハンカチで拭きました。",
-              "reading": "あせをはんかちでふきました。",
+              "reading": "あせをはんかちでふきました",
               "romaji": "Ase o hankachi de fukimashita."
             }
           ]
@@ -36511,7 +36511,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.sentakubasami-b04",
@@ -36539,7 +36539,7 @@
           "examples": [
             {
               "sentence": "洗濯ばさみでシャツを物干しに留めました。",
-              "reading": "せんたくばさみでしゃつをものほしにとめました。",
+              "reading": "せんたくばさみでしゃつをものほしにとめました",
               "romaji": "Sentakubasami de shatsu o monohoshi ni tomemashita."
             }
           ]
@@ -36554,7 +36554,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.monohoshi-b04",
