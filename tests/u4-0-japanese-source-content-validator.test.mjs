@@ -8,7 +8,7 @@ const clone=()=>structuredClone(source);
 
 test("U4.0 Japanese source catalogue validates without target-language translations",()=>{
   const result=validateJapaneseSourceContent(source);
-  assert.deepEqual(result,{valid:true,charactersChecked:77,wordsChecked:1794,lexicalHeadwordsChecked:1794,minimumHeadwords:0,errors:[]});
+  assert.deepEqual(result,{valid:true,charactersChecked:82,wordsChecked:1794,lexicalHeadwordsChecked:1794,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
   assert.equal(source.contentVersion,"u4.0-ja-source-batch-04-family-01-quality-batch-24");
   assert.ok(source.words.some(item=>item.id==="ja.word.getsuyoubi"&&item.reading==="げつようび"));
