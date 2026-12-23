@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-16",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-17",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -72763,12 +72763,12 @@
       "senses": [
         {
           "id": "ja.sense.asobu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "遊ぶは、勉強や仕事以外で、楽しみのために活動することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつあそぶことがたいせつです。",
-              "reading": "まいにちすこしずつあそぶことがたいせつです",
-              "romaji": "mainichisukoshizutsuasobukotogataisetsudesu"
+              "sentence": "子どもたちは公園で元気に遊んでいます。",
+              "reading": "こどもたちはこうえんでげんきにあそんでいます。",
+              "romaji": "Kodomo tachi wa kouen de genki ni asonde imasu."
             }
           ]
         }
@@ -72782,7 +72782,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -72807,12 +72807,12 @@
       "senses": [
         {
           "id": "ja.sense.aruku-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "歩くは、足を交互に動かして、立った姿勢で前へ進むことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつあるくことがたいせつです。",
-              "reading": "まいにちすこしずつあるくことがたいせつです",
-              "romaji": "mainichisukoshizutsuarukukotogataisetsudesu"
+              "sentence": "駅まで歩いて行きました。",
+              "reading": "えきまであるいていきました。",
+              "romaji": "Eki made aruite ikimashita."
             }
           ]
         }
@@ -72826,7 +72826,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -72851,12 +72851,12 @@
       "senses": [
         {
           "id": "ja.sense.hashiru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "走るは、両足を交互に地面から離し、歩くより速く移動することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつはしることがたいせつです。",
-              "reading": "まいにちすこしずつはしることがたいせつです",
-              "romaji": "mainichisukoshizutsuhashirukotogataisetsudesu"
+              "sentence": "遅刻しそうになり、駅まで走りました。",
+              "reading": "ちこくしそうになり、えきまではしりました。",
+              "romaji": "Chikoku shisou ni nari, eki made hashirimashita."
             }
           ]
         }
@@ -72870,7 +72870,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -72895,12 +72895,12 @@
       "senses": [
         {
           "id": "ja.sense.oyogu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "泳ぐは、水中で手足や体を動かして前へ進むことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおよぐことがたいせつです。",
-              "reading": "まいにちすこしずつおよぐことがたいせつです",
-              "romaji": "mainichisukoshizutsuoyogukotogataisetsudesu"
+              "sentence": "夏休みに海で泳ぎました。",
+              "reading": "なつやすみにうみでおよぎました。",
+              "romaji": "Natsuyasumi ni umi de oyogimashita."
             }
           ]
         }
@@ -72914,7 +72914,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -72939,12 +72939,12 @@
       "senses": [
         {
           "id": "ja.sense.odoru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "踊るは、音楽やリズムに合わせて体を動かし、踊りを表現することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおどることがたいせつです。",
-              "reading": "まいにちすこしずつおどることがたいせつです",
-              "romaji": "mainichisukoshizutsuodorukotogataisetsudesu"
+              "sentence": "祭りで友達と踊りました。",
+              "reading": "まつりでともだちとおどりました。",
+              "romaji": "Matsuri de tomodachi to odorimashita."
             }
           ]
         }
@@ -72958,7 +72958,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -72983,12 +72983,12 @@
       "senses": [
         {
           "id": "ja.sense.utau-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "歌うは、声を使い、音程やリズムに合わせて歌を表現することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつうたうことがたいせつです。",
-              "reading": "まいにちすこしずつうたうことがたいせつです",
-              "romaji": "mainichisukoshizutsuutaukotogataisetsudesu"
+              "sentence": "みんなで誕生日の歌を歌いました。",
+              "reading": "みんなでたんじょうびのうたをうたいました。",
+              "romaji": "Minna de tanjoubi no uta o utaimashita."
             }
           ]
         }
@@ -73002,7 +73002,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73027,12 +73027,12 @@
       "senses": [
         {
           "id": "ja.sense.warau-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "笑うは、おかしさや喜びなどを表すために、口元や表情を緩め、声を出すこともある動作です。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつわらうことがたいせつです。",
-              "reading": "まいにちすこしずつわらうことがたいせつです",
-              "romaji": "mainichisukoshizutsuwaraukotogataisetsudesu"
+              "sentence": "彼の冗談を聞いて、思わず笑いました。",
+              "reading": "かれのじょうだんをきいて、おもわずわらいました。",
+              "romaji": "Kare no joudan o kiite, omowazu waraimashita."
             }
           ]
         }
@@ -73046,7 +73046,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73159,12 +73159,12 @@
       "senses": [
         {
           "id": "ja.sense.wasureru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "忘れるは、覚えていたことを思い出せなくなることや、持ち物などを置き去りにすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつわすれることがたいせつです。",
-              "reading": "まいにちすこしずつわすれることがたいせつです",
-              "romaji": "mainichisukoshizutsuwasurerukotogataisetsudesu"
+              "sentence": "出かける前に鍵を持つのを忘れました。",
+              "reading": "でかけるまえにかぎをもつのをわすれました。",
+              "romaji": "Dekakeru mae ni kagi o motsu no o wasuremashita."
             }
           ]
         }
@@ -73178,7 +73178,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73203,12 +73203,12 @@
       "senses": [
         {
           "id": "ja.sense.oboeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "覚えるは、見聞きしたことを記憶にとどめ、必要なときに思い出せるようにすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおぼえることがたいせつです。",
-              "reading": "まいにちすこしずつおぼえることがたいせつです",
-              "romaji": "mainichisukoshizutsuoboerukotogataisetsudesu"
+              "sentence": "新しい漢字をノートに書いて覚えます。",
+              "reading": "あたらしいかんじをのーとにかいておぼえます。",
+              "romaji": "Atarashii kanji o nooto ni kaite oboemasu."
             }
           ]
         }
@@ -73222,7 +73222,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73247,12 +73247,12 @@
       "senses": [
         {
           "id": "ja.sense.kangaeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "考えるは、知識や情報をもとに、物事の意味や方法、答えを頭の中で検討することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつかんがえることがたいせつです。",
-              "reading": "まいにちすこしずつかんがえることがたいせつです",
-              "romaji": "mainichisukoshizutsukangaerukotogataisetsudesu"
+              "sentence": "答えを出す前に、よく考えてください。",
+              "reading": "こたえをだすまえに、よくかんがえてください。",
+              "romaji": "Kotae o dasu mae ni, yoku kangaete kudasai."
             }
           ]
         }
@@ -73266,7 +73266,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73291,12 +73291,12 @@
       "senses": [
         {
           "id": "ja.sense.manabu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "学ぶは、知識や技能を身につけるために、教えや経験から理解を深めることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつまなぶことがたいせつです。",
-              "reading": "まいにちすこしずつまなぶことがたいせつです",
-              "romaji": "mainichisukoshizutsumanabukotogataisetsudesu"
+              "sentence": "大学で日本の歴史を学んでいます。",
+              "reading": "だいがくでにほんのれきしをまなんでいます。",
+              "romaji": "Daigaku de Nihon no rekishi o manande imasu."
             }
           ]
         }
@@ -73310,7 +73310,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73335,12 +73335,12 @@
       "senses": [
         {
           "id": "ja.sense.narau-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "習うは、人から教わって、知識や技術を身につけることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつならうことがたいせつです。",
-              "reading": "まいにちすこしずつならうことがたいせつです",
-              "romaji": "mainichisukoshizutsunaraukotogataisetsudesu"
+              "sentence": "毎週、先生からピアノを習っています。",
+              "reading": "まいしゅう、せんせいからぴあのをならっています。",
+              "romaji": "Maishuu, sensei kara piano o naratte imasu."
             }
           ]
         }
@@ -73354,7 +73354,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73379,12 +73379,12 @@
       "senses": [
         {
           "id": "ja.sense.oshieru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "教えるは、相手が理解したりできるようになったりするために、知識や方法を伝えることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおしえることがたいせつです。",
-              "reading": "まいにちすこしずつおしえることがたいせつです",
-              "romaji": "mainichisukoshizutsuoshierukotogataisetsudesu"
+              "sentence": "兄が私に自転車の乗り方を教えてくれました。",
+              "reading": "あにがわたしにじてんしゃののりかたをおしえてくれました。",
+              "romaji": "Ani ga watashi ni jitensha no norikata o oshiete kuremashita."
             }
           ]
         }
@@ -73398,7 +73398,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73467,12 +73467,12 @@
       "senses": [
         {
           "id": "ja.sense.kotaeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "答えるは、質問や呼びかけに対して、返事や説明をすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつこたえることがたいせつです。",
-              "reading": "まいにちすこしずつこたえることがたいせつです",
-              "romaji": "mainichisukoshizutsukotaerukotogataisetsudesu"
+              "sentence": "名前を呼ばれたので、はっきり答えました。",
+              "reading": "なまえをよばれたので、はっきりこたえました。",
+              "romaji": "Namae o yobareta node, hakkiri kotaemashita."
             }
           ]
         }
@@ -73486,7 +73486,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73511,12 +73511,12 @@
       "senses": [
         {
           "id": "ja.sense.shiraberu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "調べるは、分からないことや事実を、資料や道具などを使って確かめることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつしらべることがたいせつです。",
-              "reading": "まいにちすこしずつしらべることがたいせつです",
-              "romaji": "mainichisukoshizutsushiraberukotogataisetsudesu"
+              "sentence": "分からない言葉を辞書で調べました。",
+              "reading": "わからないことばをじしょでしらべました。",
+              "romaji": "Wakaranai kotoba o jisho de shirabemashita."
             }
           ]
         }
@@ -73530,7 +73530,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73555,12 +73555,12 @@
       "senses": [
         {
           "id": "ja.sense.kuraberu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "比べるは、二つ以上のものを並べて、違いや共通点を確かめることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつくらべることがたいせつです。",
-              "reading": "まいにちすこしずつくらべることがたいせつです",
-              "romaji": "mainichisukoshizutsukuraberukotogataisetsudesu"
+              "sentence": "二つの商品の値段を比べました。",
+              "reading": "ふたつのしょうひんのねだんをくらべました。",
+              "romaji": "Futatsu no shouhin no nedan o kurabemashita."
             }
           ]
         }
@@ -73574,7 +73574,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73599,12 +73599,12 @@
       "senses": [
         {
           "id": "ja.sense.erabu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "選ぶは、複数の候補の中から、目的や好みに合うものを決めることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつえらぶことがたいせつです。",
-              "reading": "まいにちすこしずつえらぶことがたいせつです",
-              "romaji": "mainichisukoshizutsuerabukotogataisetsudesu"
+              "sentence": "好きな色を一つ選んでください。",
+              "reading": "すきないろをひとつえらんでください。",
+              "romaji": "Suki na iro o hitotsu erande kudasai."
             }
           ]
         }
@@ -73618,7 +73618,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73643,12 +73643,12 @@
       "senses": [
         {
           "id": "ja.sense.kimeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "決めるは、考えたり相談したりしたうえで、方針や内容を確定することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつきめることがたいせつです。",
-              "reading": "まいにちすこしずつきめることがたいせつです",
-              "romaji": "mainichisukoshizutsukimerukotogataisetsudesu"
+              "sentence": "家族と相談して旅行の日を決めました。",
+              "reading": "かぞくとそうだんしてりょこうのひをきめました。",
+              "romaji": "Kazoku to soudan shite ryokou no hi o kimemashita."
             }
           ]
         }
@@ -73662,7 +73662,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73687,12 +73687,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuzukeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "続けるは、途中でやめずに、同じ行動や状態を保つことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつつづけることがたいせつです。",
-              "reading": "まいにちすこしずつつづけることがたいせつです",
-              "romaji": "mainichisukoshizutsutsuzukerukotogataisetsudesu"
+              "sentence": "毎日少しずつ日本語の勉強を続けています。",
+              "reading": "まいにちすこしずつにほんごのべんきょうをつづけています。",
+              "romaji": "Mainichi sukoshi zutsu Nihongo no benkyou o tsuzukete imasu."
             }
           ]
         }
@@ -73706,7 +73706,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73731,12 +73731,12 @@
       "senses": [
         {
           "id": "ja.sense.yameru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "やめるは、続けていた行動や習慣を中止することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつやめることがたいせつです。",
-              "reading": "まいにちすこしずつやめることがたいせつです",
-              "romaji": "mainichisukoshizutsuyamerukotogataisetsudesu"
+              "sentence": "体調が悪くなったので、運動をやめました。",
+              "reading": "たいちょうがわるくなったので、うんどうをやめました。",
+              "romaji": "Taichou ga waruku natta node, undou o yamemashita."
             }
           ]
         }
@@ -73750,7 +73750,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73775,12 +73775,12 @@
       "senses": [
         {
           "id": "ja.sense.hajimeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "始めるは、新しい行動や作業に取りかかることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつはじめることがたいせつです。",
-              "reading": "まいにちすこしずつはじめることがたいせつです",
-              "romaji": "mainichisukoshizutsuhajimerukotogataisetsudesu"
+              "sentence": "来月から新しい仕事を始めます。",
+              "reading": "らいげつからあたらしいしごとをはじめます。",
+              "romaji": "Raigetsu kara atarashii shigoto o hajimemasu."
             }
           ]
         }
@@ -73794,7 +73794,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73819,12 +73819,12 @@
       "senses": [
         {
           "id": "ja.sense.oeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "終えるは、行っていた作業や活動を最後まで済ませることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおえることがたいせつです。",
-              "reading": "まいにちすこしずつおえることがたいせつです",
-              "romaji": "mainichisukoshizutsuoerukotogataisetsudesu"
+              "sentence": "宿題を終えてからテレビを見ました。",
+              "reading": "しゅくだいをおえてからてれびをみました。",
+              "romaji": "Shukudai o oete kara terebi o mimashita."
             }
           ]
         }
@@ -73838,7 +73838,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73863,12 +73863,12 @@
       "senses": [
         {
           "id": "ja.sense.naosu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "直すは、間違いや不具合を正しい状態にしたり、壊れた物を修理したりすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつなおすことがたいせつです。",
-              "reading": "まいにちすこしずつなおすことがたいせつです",
-              "romaji": "mainichisukoshizutsunaosukotogataisetsudesu"
+              "sentence": "間違った漢字を辞書で調べて直しました。",
+              "reading": "まちがったかんじをじしょでしらべてなおしました。",
+              "romaji": "Machigatta kanji o jisho de shirabete naoshimashita."
             }
           ]
         }
@@ -73882,7 +73882,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73907,12 +73907,12 @@
       "senses": [
         {
           "id": "ja.sense.naoru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "治るは、病気やけがが回復して、健康な状態に戻ることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつなおることがたいせつです。",
-              "reading": "まいにちすこしずつなおることがたいせつです",
-              "romaji": "mainichisukoshizutsunaorukotogataisetsudesu"
+              "sentence": "風邪が治って、学校に戻りました。",
+              "reading": "かぜがなおって、がっこうにもどりました。",
+              "romaji": "Kaze ga naotte, gakkou ni modorimashita."
             }
           ]
         }
@@ -73926,7 +73926,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73951,12 +73951,12 @@
       "senses": [
         {
           "id": "ja.sense.kowareru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "壊れるは、物が損傷して、正常に使えない状態になることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつこわれることがたいせつです。",
-              "reading": "まいにちすこしずつこわれることがたいせつです",
-              "romaji": "mainichisukoshizutsukowarerukotogataisetsudesu"
+              "sentence": "強い風で古い看板が壊れました。",
+              "reading": "つよいかぜでふるいかんばんがこわれました。",
+              "romaji": "Tsuyoi kaze de furui kanban ga kowaremashita."
             }
           ]
         }
@@ -73970,7 +73970,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -73995,12 +73995,12 @@
       "senses": [
         {
           "id": "ja.sense.kowasu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "壊すは、物に力を加えて、元の形や機能を失わせることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつこわすことがたいせつです。",
-              "reading": "まいにちすこしずつこわすことがたいせつです",
-              "romaji": "mainichisukoshizutsukowasukotogataisetsudesu"
+              "sentence": "子どもがおもちゃを壊してしまいました。",
+              "reading": "こどもがおもちゃをこわしてしまいました。",
+              "romaji": "Kodomo ga omocha o kowashite shimaimashita."
             }
           ]
         }
@@ -74014,7 +74014,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -74039,12 +74039,12 @@
       "senses": [
         {
           "id": "ja.sense.tsukuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "作るは、材料や部品を組み合わせて、新しい物や料理などを生み出すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつつくることがたいせつです。",
-              "reading": "まいにちすこしずつつくることがたいせつです",
-              "romaji": "mainichisukoshizutsutsukurukotogataisetsudesu"
+              "sentence": "週末に友達とカレーを作りました。",
+              "reading": "しゅうまつにともだちとかれーをつくりました。",
+              "romaji": "Shuumatsu ni tomodachi to karee o tsukurimashita."
             }
           ]
         }
@@ -74058,7 +74058,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -74083,12 +74083,12 @@
       "senses": [
         {
           "id": "ja.sense.tsukau-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "使うは、道具や方法などを目的に合わせて働かせることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつつかうことがたいせつです。",
-              "reading": "まいにちすこしずつつかうことがたいせつです",
-              "romaji": "mainichisukoshizutsutsukaukotogataisetsudesu"
+              "sentence": "このはさみは紙を切るときに使います。",
+              "reading": "このはさみはかみをきるときにつかいます。",
+              "romaji": "Kono hasami wa kami o kiru toki ni tsukaimasu."
             }
           ]
         }
@@ -74102,7 +74102,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -74127,12 +74127,12 @@
       "senses": [
         {
           "id": "ja.sense.suteru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "捨てるは、不要な物を手元から離し、処分することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつすてることがたいせつです。",
-              "reading": "まいにちすこしずつすてることがたいせつです",
-              "romaji": "mainichisukoshizutsusuterukotogataisetsudesu"
+              "sentence": "古い新聞をまとめて捨てました。",
+              "reading": "ふるいしんぶんをまとめてすてました。",
+              "romaji": "Furui shinbun o matomete sutemashita."
             }
           ]
         }
@@ -74146,7 +74146,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -74171,12 +74171,12 @@
       "senses": [
         {
           "id": "ja.sense.hirou-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "拾うは、落ちている物を手に取って取り上げることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつひろうことがたいせつです。",
-              "reading": "まいにちすこしずつひろうことがたいせつです",
-              "romaji": "mainichisukoshizutsuhiroukotogataisetsudesu"
+              "sentence": "道に落ちていた財布を拾って交番に届けました。",
+              "reading": "みちにおちていたさいふをひろってこうばんにとどけました。",
+              "romaji": "Michi ni ochite ita saifu o hirotte kouban ni todokemashita."
             }
           ]
         }
@@ -74190,7 +74190,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
