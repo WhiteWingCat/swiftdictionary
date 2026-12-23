@@ -53654,7 +53654,7 @@
             {
               "sentence": "しんやきんむのひは、ひるにじゅうぶんねておきます。",
               "reading": "しんやきんむのひはひるにじゅうぶんねておきます",
-              "romaji": "shinyakinmunohihahirunijuubunneteokimasu"
+              "romaji": "shinyakinmunohiwahirunijuubunnneteokimasu"
             }
           ]
         }
@@ -53668,7 +53668,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.koutai-b04",
