@@ -26,4 +26,5 @@ jobs:
       - name: Audit Japanese source content
         run: node scripts/japanese/audit-japanese-source-quality.mjs --strict
       - name: Run source-quality audit tests
+        if: always()
         run: node --test tests/u4-0-japanese-source-quality-audit.test.mjs
