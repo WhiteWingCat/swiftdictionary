@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-18",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-19",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -78529,12 +78529,12 @@
       "senses": [
         {
           "id": "ja.sense.dokidoki-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "どきどきは、緊張や期待、驚きなどで心臓の鼓動が速く強く感じられる様子を表します。",
           "examples": [
             {
-              "sentence": "あめがどきどきふっています。",
-              "reading": "あめがどきどきふっています",
-              "romaji": "amegadokidokifutteimasu"
+              "sentence": "合格発表を待つ間、胸がどきどきしました。",
+              "reading": "ごうかくはっぴょうをまつあいだむねがどきどきしました",
+              "romaji": "Goukaku happyou o matsu aida mune ga dokidoki shimashita."
             }
           ]
         }
@@ -78548,7 +78548,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.wakuwaku-b04",
@@ -78572,12 +78572,12 @@
       "senses": [
         {
           "id": "ja.sense.wakuwaku-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "わくわくは、これから起こる楽しいことを期待して、心が弾む様子を表します。",
           "examples": [
             {
-              "sentence": "あめがわくわくふっています。",
-              "reading": "あめがわくわくふっています",
-              "romaji": "amegawakuwakufutteimasu"
+              "sentence": "旅行の日が近づいて、子どもたちはわくわくしています。",
+              "reading": "りょこうのひがちかづいてこどもたちはわくわくしています",
+              "romaji": "Ryokou no hi ga chikazuite kodomotachi wa wakuwaku shite imasu."
             }
           ]
         }
@@ -78591,7 +78591,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.iraira-b04",
@@ -78615,12 +78615,12 @@
       "senses": [
         {
           "id": "ja.sense.iraira-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "いらいらは、思いどおりに進まないことなどに腹を立て、落ち着かない様子を表します。",
           "examples": [
             {
-              "sentence": "あめがいらいらふっています。",
-              "reading": "あめがいらいらふっています",
-              "romaji": "amegairairafutteimasu"
+              "sentence": "電車が遅れて、駅で長く待たされていらいらしました。",
+              "reading": "でんしゃがおくれてえきでながくまたされていらいらしました",
+              "romaji": "Densha ga okurete eki de nagaku matasarete iraira shimashita."
             }
           ]
         }
@@ -78634,7 +78634,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nikoniko-b04",
@@ -78658,12 +78658,12 @@
       "senses": [
         {
           "id": "ja.sense.nikoniko-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "にこにこは、うれしさや親しみを感じて、口元を緩めて笑っている様子を表します。",
           "examples": [
             {
-              "sentence": "あめがにこにこふっています。",
-              "reading": "あめがにこにこふっています",
-              "romaji": "ameganikonikofutteimasu"
+              "sentence": "赤ちゃんは母親の顔を見てにこにこ笑いました。",
+              "reading": "あかちゃんはははおやのかおをみてにこにこわらいました",
+              "romaji": "Akachan wa hahaoya no kao o mite nikoniko waraimashita."
             }
           ]
         }
@@ -78677,7 +78677,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.niyaniya-b04",
@@ -78701,12 +78701,12 @@
       "senses": [
         {
           "id": "ja.sense.niyaniya-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "にやにやは、満足や含みのある気持ちを隠しきれず、口元だけで笑う様子を表します。",
           "examples": [
             {
-              "sentence": "あめがにやにやふっています。",
-              "reading": "あめがにやにやふっています",
-              "romaji": "ameganiyaniyafutteimasu"
+              "sentence": "彼はいたずらが成功して、にやにやしています。",
+              "reading": "かれはいたずらがせいこうしてにやにやしています",
+              "romaji": "Kare wa itazura ga seikou shite niyaniya shite imasu."
             }
           ]
         }
@@ -78720,7 +78720,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shikushiku-b04",
@@ -78744,12 +78744,12 @@
       "senses": [
         {
           "id": "ja.sense.shikushiku-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "しくしくは、声を大きく出さず、弱々しく泣き続ける様子を表します。",
           "examples": [
             {
-              "sentence": "あめがしくしくふっています。",
-              "reading": "あめがしくしくふっています",
-              "romaji": "amegashikushikufutteimasu"
+              "sentence": "悲しい知らせを聞いて、子どもはしくしく泣きました。",
+              "reading": "かなしいしらせをきいてこどもはしくしくなきました",
+              "romaji": "Kanashii shirase o kiite kodomo wa shikushiku nakimashita."
             }
           ]
         }
@@ -78763,7 +78763,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.geragera-b04",
@@ -78787,12 +78787,12 @@
       "senses": [
         {
           "id": "ja.sense.geragera-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "げらげらは、声を大きく出して、遠くまで聞こえるほど豪快に笑う様子を表します。",
           "examples": [
             {
-              "sentence": "あめがげらげらふっています。",
-              "reading": "あめがげらげらふっています",
-              "romaji": "amegageragerafutteimasu"
+              "sentence": "友達の冗談に、みんながげらげら笑いました。",
+              "reading": "ともだちのじょうだんにみんながげらげらわらいました",
+              "romaji": "Tomodachi no joudan ni minna ga geragera waraimashita."
             }
           ]
         }
@@ -78806,7 +78806,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kusukusu-b04",
@@ -78830,12 +78830,12 @@
       "senses": [
         {
           "id": "ja.sense.kusukusu-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "くすくすは、声を抑えながら、小さく何度も笑う様子を表します。",
           "examples": [
             {
-              "sentence": "あめがくすくすふっています。",
-              "reading": "あめがくすくすふっています",
-              "romaji": "amegakusukusufutteimasu"
+              "sentence": "教室の後ろで、二人がくすくす笑っていました。",
+              "reading": "きょうしつのうしろでふたりがくすくすわらっていました",
+              "romaji": "Kyoushitsu no ushiro de futari ga kusukusu waratte imashita."
             }
           ]
         }
@@ -78849,7 +78849,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.perapera-b04",
@@ -78873,12 +78873,12 @@
       "senses": [
         {
           "id": "ja.sense.perapera-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぺらぺらは、外国語などをよどみなく流暢に話す様子を表します。",
           "examples": [
             {
-              "sentence": "あめがぺらぺらふっています。",
-              "reading": "あめがぺらぺらふっています",
-              "romaji": "amegaperaperafutteimasu"
+              "sentence": "彼女は英語をぺらぺら話します。",
+              "reading": "かのじょはえいごをぺらぺらはなします",
+              "romaji": "Kanojo wa eigo o perapera hanashimasu."
             }
           ]
         }
@@ -78892,7 +78892,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pekopeko-b04",
@@ -78916,12 +78916,12 @@
       "senses": [
         {
           "id": "ja.sense.pekopeko-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぺこぺこは、空腹でお腹がすいている様子を表す言葉です。",
           "examples": [
             {
-              "sentence": "あめがぺこぺこふっています。",
-              "reading": "あめがぺこぺこふっています",
-              "romaji": "amegapekopekofutteimasu"
+              "sentence": "朝から何も食べていないので、お腹がぺこぺこです。",
+              "reading": "あさからなにもたべていないのでおなかがぺこぺこです",
+              "romaji": "Asa kara nani mo tabete inai node onaka ga pekopeko desu."
             }
           ]
         }
@@ -78935,7 +78935,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.furafura-b04",
@@ -78959,12 +78959,12 @@
       "senses": [
         {
           "id": "ja.sense.furafura-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ふらふらは、体に力が入らず、まっすぐ安定して立ったり歩いたりできない様子を表します。",
           "examples": [
             {
-              "sentence": "あめがふらふらふっています。",
-              "reading": "あめがふらふらふっています",
-              "romaji": "amegafurafurafutteimasu"
+              "sentence": "暑さでふらふらになり、日陰で休みました。",
+              "reading": "あつさでふらふらになりひかげでやすみました",
+              "romaji": "Atsusa de furafura ni nari hikage de yasumimashita."
             }
           ]
         }
@@ -78978,7 +78978,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kurakura-b04",
@@ -79002,12 +79002,12 @@
       "senses": [
         {
           "id": "ja.sense.kurakura-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "くらくらは、めまいがして、周囲や頭が回るように感じる様子を表します。",
           "examples": [
             {
-              "sentence": "あめがくらくらふっています。",
-              "reading": "あめがくらくらふっています",
-              "romaji": "amegakurakurafutteimasu"
+              "sentence": "急に立ち上がったら、頭がくらくらしました。",
+              "reading": "きゅうにたちあがったらあたまがくらくらしました",
+              "romaji": "Kyuu ni tachiagattara atama ga kurakura shimashita."
             }
           ]
         }
@@ -79021,7 +79021,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.guruguru-b04",
@@ -79045,12 +79045,12 @@
       "senses": [
         {
           "id": "ja.sense.guruguru-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぐるぐるは、同じ場所や軌道を何度も回る様子を表します。",
           "examples": [
             {
-              "sentence": "あめがぐるぐるふっています。",
-              "reading": "あめがぐるぐるふっています",
-              "romaji": "amegagurugurufutteimasu"
+              "sentence": "目が回るほど、その場でぐるぐる回りました。",
+              "reading": "めがまわるほどそのばでぐるぐるまわりました",
+              "romaji": "Me ga mawaru hodo sono ba de guruguru mawarimashita."
             }
           ]
         }
@@ -79064,7 +79064,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gussuri-b04",
@@ -79088,12 +79088,12 @@
       "senses": [
         {
           "id": "ja.sense.gussuri-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぐっすりは、深く十分に眠っていて、簡単には目が覚めない様子を表します。",
           "examples": [
             {
-              "sentence": "あめがぐっすりふっています。",
-              "reading": "あめがぐっすりふっています",
-              "romaji": "amegagussurifutteimasu"
+              "sentence": "昨夜は疲れて、朝までぐっすり眠りました。",
+              "reading": "さくやはつかれてあさまでぐっすりねむりました",
+              "romaji": "Sakuya wa tsukarete asa made gussuri nemurimashita."
             }
           ]
         }
@@ -79107,7 +79107,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suyasuya-b04",
@@ -79131,12 +79131,12 @@
       "senses": [
         {
           "id": "ja.sense.suyasuya-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "すやすやは、静かで気持ちよさそうに、安らかに眠っている様子を表します。",
           "examples": [
             {
-              "sentence": "あめがすやすやふっています。",
-              "reading": "あめがすやすやふっています",
-              "romaji": "amegasuyasuyafutteimasu"
+              "sentence": "赤ちゃんがベッドですやすや眠っています。",
+              "reading": "あかちゃんがべっどですやすやねむっています",
+              "romaji": "Akachan ga beddo de suyasuya nemutte imasu."
             }
           ]
         }
@@ -79150,7 +79150,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.utouto-b04",
@@ -79174,12 +79174,12 @@
       "senses": [
         {
           "id": "ja.sense.utouto-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "うとうとは、眠気に負けて、短い間ぼんやり眠りかける様子を表します。",
           "examples": [
             {
-              "sentence": "あめがうとうとふっています。",
-              "reading": "あめがうとうとふっています",
-              "romaji": "amegautoutofutteimasu"
+              "sentence": "昼食の後、会議中に少しうとうとしてしまいました。",
+              "reading": "ちゅうしょくのあとかいぎちゅうにすこしうとうとしてしまいました",
+              "romaji": "Chuushoku no ato kaigichuu ni sukoshi utouto shite shimaimashita."
             }
           ]
         }
@@ -79193,7 +79193,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bonyari-b04",
@@ -79217,12 +79217,12 @@
       "senses": [
         {
           "id": "ja.sense.bonyari-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぼんやりは、注意や意識がはっきりせず、考えがまとまらない様子を表します。",
           "examples": [
             {
-              "sentence": "あめがぼんやりふっています。",
-              "reading": "あめがぼんやりふっています",
-              "romaji": "amegabonyarifutteimasu"
+              "sentence": "疲れていたので、ソファに座ってぼんやりしていました。",
+              "reading": "つかれていたのでそふぁにすわってぼんやりしていました",
+              "romaji": "Tsukarete ita node sofa ni suwatte bonyari shite imashita."
             }
           ]
         }
@@ -79236,7 +79236,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kirakira-b04",
@@ -79260,12 +79260,12 @@
       "senses": [
         {
           "id": "ja.sense.kirakira-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "きらきらは、小さな光が反射して、明るく美しく輝いている様子を表します。",
           "examples": [
             {
-              "sentence": "あめがきらきらふっています。",
-              "reading": "あめがきらきらふっています",
-              "romaji": "amegakirakirafutteimasu"
+              "sentence": "夜空の星がきらきら光っています。",
+              "reading": "よぞらのほしがきらきらひかっています",
+              "romaji": "Yozora no hoshi ga kirakira hikatte imasu."
             }
           ]
         }
@@ -79279,7 +79279,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pikapika-b04",
@@ -79303,12 +79303,12 @@
       "senses": [
         {
           "id": "ja.sense.pikapika-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぴかぴかは、表面が光を反射して輝いている様子や、汚れがなくきれいな様子を表します。",
           "examples": [
             {
-              "sentence": "あめがぴかぴかふっています。",
-              "reading": "あめがぴかぴかふっています",
-              "romaji": "amegapikapikafutteimasu"
+              "sentence": "靴を磨いたら、表面がぴかぴかになりました。",
+              "reading": "くつをみがいたらひょうめんがぴかぴかになりました",
+              "romaji": "Kutsu o migaitara hyoumen ga pikapika ni narimashita."
             }
           ]
         }
@@ -79322,7 +79322,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsurutsuru-b04",
@@ -79346,12 +79346,12 @@
       "senses": [
         {
           "id": "ja.sense.tsurutsuru-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "つるつるは、表面にざらつきがなく滑らかな様子や、滑りやすい様子を表します。",
           "examples": [
             {
-              "sentence": "あめがつるつるふっています。",
-              "reading": "あめがつるつるふっています",
-              "romaji": "amegatsurutsurufutteimasu"
+              "sentence": "雨で濡れた道は、つるつる滑りやすくなっています。",
+              "reading": "あめでぬれたみちはつるつるすべりやすくなっています",
+              "romaji": "Ame de nureta michi wa tsurutsuru suberiyasuku natte imasu."
             }
           ]
         }
@@ -79365,7 +79365,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zarazara-b04",
@@ -79389,12 +79389,12 @@
       "senses": [
         {
           "id": "ja.sense.zarazara-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ざらざらは、表面に細かな凹凸があり、触ると粗く感じられる様子を表します。",
           "examples": [
             {
-              "sentence": "あめがざらざらふっています。",
-              "reading": "あめがざらざらふっています",
-              "romaji": "amegazarazarafutteimasu"
+              "sentence": "この紙は表面がざらざらしています。",
+              "reading": "このかみはひょうめんがざらざらしています",
+              "romaji": "Kono kami wa hyoumen ga zarazara shite imasu."
             }
           ]
         }
@@ -79408,7 +79408,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fuwafuwa-b04",
@@ -79432,12 +79432,12 @@
       "senses": [
         {
           "id": "ja.sense.fuwafuwa-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ふわふわは、軽く柔らかく、空気を含んだような感触や状態を表します。",
           "examples": [
             {
-              "sentence": "あめがふわふわふっています。",
-              "reading": "あめがふわふわふっています",
-              "romaji": "amegafuwafuwafutteimasu"
+              "sentence": "焼きたてのパンは中までふわふわでした。",
+              "reading": "やきたてのぱんはなかまでふわふわでした",
+              "romaji": "Yakitate no pan wa naka made fuwafuwa deshita."
             }
           ]
         }
@@ -79451,7 +79451,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mokomoko-b04",
@@ -79475,12 +79475,12 @@
       "senses": [
         {
           "id": "ja.sense.mokomoko-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "もこもこは、厚みのある柔らかな物が膨らみ、丸く盛り上がっている様子を表します。",
           "examples": [
             {
-              "sentence": "あめがもこもこふっています。",
-              "reading": "あめがもこもこふっています",
-              "romaji": "amegamokomokofutteimasu"
+              "sentence": "冬用の上着は中綿が入っていて、もこもこしています。",
+              "reading": "ふゆようのうわぎはなかわたがはいっていてもこもこしています",
+              "romaji": "Fuyuyou no uwagi wa nakawata ga haitte ite mokomoko shite imasu."
             }
           ]
         }
@@ -79494,7 +79494,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sarasara-b04",
@@ -79518,12 +79518,12 @@
       "senses": [
         {
           "id": "ja.sense.sarasara-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "さらさらは、液体や粉などが滞らず流れる様子や、髪などの手触りが滑らかな様子を表します。",
           "examples": [
             {
-              "sentence": "あめがさらさらふっています。",
-              "reading": "あめがさらさらふっています",
-              "romaji": "amegasarasarafutteimasu"
+              "sentence": "洗った髪を乾かしたら、さらさらになりました。",
+              "reading": "あらったかみをかわかしたらさらさらになりました",
+              "romaji": "Aratta kami o kawakashitara sarasara ni narimashita."
             }
           ]
         }
@@ -79537,7 +79537,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.betabeta-b04",
@@ -79561,12 +79561,12 @@
       "senses": [
         {
           "id": "ja.sense.betabeta-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "べたべたは、粘り気のある物が表面に付着し、触るとくっつく様子を表します。",
           "examples": [
             {
-              "sentence": "あめがべたべたふっています。",
-              "reading": "あめがべたべたふっています",
-              "romaji": "amegabetabetafutteimasu"
+              "sentence": "手に蜂蜜がついて、べたべたしています。",
+              "reading": "てにはちみつがついてべたべたしています",
+              "romaji": "Te ni hachimitsu ga tsuite betabeta shite imasu."
             }
           ]
         }
@@ -79580,7 +79580,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nebaneba-b04",
@@ -79604,12 +79604,12 @@
       "senses": [
         {
           "id": "ja.sense.nebaneba-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ねばねばは、粘り気が強く、糸を引いたり物にくっついたりする様子を表します。",
           "examples": [
             {
-              "sentence": "あめがねばねばふっています。",
-              "reading": "あめがねばねばふっています",
-              "romaji": "ameganebanebafutteimasu"
+              "sentence": "納豆を混ぜると、糸を引いてねばねばします。",
+              "reading": "なっとうをまぜるといとをひいてねばねばします",
+              "romaji": "Nattou o mazeru to ito o hiite nebaneba shimasu."
             }
           ]
         }
@@ -79623,7 +79623,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nurunuru-b04",
@@ -79647,12 +79647,12 @@
       "senses": [
         {
           "id": "ja.sense.nurunuru-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぬるぬるは、表面にぬめりがあり、滑りやすく感じられる様子を表します。",
           "examples": [
             {
-              "sentence": "あめがぬるぬるふっています。",
-              "reading": "あめがぬるぬるふっています",
-              "romaji": "ameganurunurufutteimasu"
+              "sentence": "雨上がりの石は、苔でぬるぬるしていました。",
+              "reading": "あめあがりのいしはこけでぬるぬるしていました",
+              "romaji": "Ameagari no ishi wa koke de nurunuru shite imashita."
             }
           ]
         }
@@ -79666,7 +79666,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pasapasa-b04",
@@ -79690,12 +79690,12 @@
       "senses": [
         {
           "id": "ja.sense.pasapasa-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "ぱさぱさは、水分や油分が少なく、しっとりせず乾いている様子を表します。",
           "examples": [
             {
-              "sentence": "あめがぱさぱさふっています。",
-              "reading": "あめがぱさぱさふっています",
-              "romaji": "amegapasapasafutteimasu"
+              "sentence": "古いパンは水分が抜けて、ぱさぱさになっていました。",
+              "reading": "ふるいぱんはすいぶんがぬけてぱさぱさになっていました",
+              "romaji": "Furui pan wa suibun ga nukete pasapasa ni natte imashita."
             }
           ]
         }
@@ -79709,7 +79709,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kasakasa-b04",
@@ -79733,12 +79733,12 @@
       "senses": [
         {
           "id": "ja.sense.kasakasa-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "かさかさは、肌や紙などが乾燥して潤いが少ない様子を表します。",
           "examples": [
             {
-              "sentence": "あめがかさかさふっています。",
-              "reading": "あめがかさかさふっています",
-              "romaji": "amegakasakasafutteimasu"
+              "sentence": "冬は空気が乾燥して、手の皮膚がかさかさします。",
+              "reading": "ふゆはくうきがかんそうしててのひふがかさかさします",
+              "romaji": "Fuyu wa kuuki ga kansou shite te no hifu ga kasakasa shimasu."
             }
           ]
         }
@@ -79752,7 +79752,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shittori-b04",
@@ -79776,12 +79776,12 @@
       "senses": [
         {
           "id": "ja.sense.shittori-b04.1",
-          "definitionJa": "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",
+          "definitionJa": "しっとりは、水分や油分が適度にあり、乾きすぎず落ち着いた感触の様子を表します。",
           "examples": [
             {
-              "sentence": "あめがしっとりふっています。",
-              "reading": "あめがしっとりふっています",
-              "romaji": "amegashittorifutteimasu"
+              "sentence": "保湿クリームを塗ると、肌がしっとりしました。",
+              "reading": "ほしつくりーむをぬるとはだがしっとりしました",
+              "romaji": "Hoshitsu kuriimu o nuru to hada ga shittori shimashita."
             }
           ]
         }
@@ -79795,7 +79795,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jittori-b04",
