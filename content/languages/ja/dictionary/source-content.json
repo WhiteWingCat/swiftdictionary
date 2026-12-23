@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-19",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-20",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -69903,12 +69903,12 @@
       "senses": [
         {
           "id": "ja.sense.atatakai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "暖かいは、気温や物の温度が適度に高く、寒さを感じにくい状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはあたたかいです。",
-              "reading": "このへやはあたたかいです",
-              "romaji": "konoheyahaatatakaidesu"
+              "sentence": "春になり、外の空気が暖かくなりました。",
+              "reading": "はるになりそとのくうきがあたたかくなりました",
+              "romaji": "Haru ni nari soto no kuuki ga atatakaku narimashita."
             }
           ]
         }
@@ -69922,7 +69922,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -69947,12 +69947,12 @@
       "senses": [
         {
           "id": "ja.sense.suzushii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "涼しいは、暑すぎず、心地よく感じられる程度に気温が低い状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはすずしいです。",
-              "reading": "このへやはすずしいです",
-              "romaji": "konoheyahasuzushiidesu"
+              "sentence": "夕方になると海から涼しい風が吹いてきます。",
+              "reading": "ゆうがたになるとうみからすずしいかぜがふいてきます",
+              "romaji": "Yuugata ni naru to umi kara suzushii kaze ga fuite kimasu."
             }
           ]
         }
@@ -69966,7 +69966,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -69991,12 +69991,12 @@
       "senses": [
         {
           "id": "ja.sense.tsumetai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "冷たいは、温度が低く、触れたり口にしたりすると冷たさを感じる状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはつめたいです。",
-              "reading": "このへやはつめたいです",
-              "romaji": "konoheyahatsumetaidesu"
+              "sentence": "冷たい水を飲んで喉を潤しました。",
+              "reading": "つめたいみずをのんでのどうるおしました",
+              "romaji": "Tsumetai mizu o nonde nodo o uruoshimashita."
             }
           ]
         }
@@ -70010,7 +70010,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70035,12 +70035,12 @@
       "senses": [
         {
           "id": "ja.sense.atsui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "暑いは、気温が高く、体に強い暑さを感じる状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはあついです。",
-              "reading": "このへやはあついです",
-              "romaji": "konoheyahaatsuidesu"
+              "sentence": "今日は暑いので、帽子をかぶって出かけます。",
+              "reading": "きょうはあついのでぼうしをかぶってでかけます",
+              "romaji": "Kyou wa atsui node boushi o kabutte dekakemasu."
             }
           ]
         }
@@ -70054,7 +70054,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70079,12 +70079,12 @@
       "senses": [
         {
           "id": "ja.sense.samui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "寒いは、気温が低く、体が冷えて不快に感じる状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはさむいです。",
-              "reading": "このへやはさむいです",
-              "romaji": "konoheyahasamuidesu"
+              "sentence": "冬の朝は寒いので、厚いコートを着ます。",
+              "reading": "ふゆのあさはさむいのであついこーとをきます",
+              "romaji": "Fuyu no asa wa samui node atsui kooto o kimasu."
             }
           ]
         }
@@ -70098,7 +70098,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70123,12 +70123,12 @@
       "senses": [
         {
           "id": "ja.sense.nurui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "ぬるいは、飲み物や湯などの温度が、熱くも冷たくもなく中途半端に感じられる状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはぬるいです。",
-              "reading": "このへやはぬるいです",
-              "romaji": "konoheyahanuruidesu"
+              "sentence": "お茶がぬるくなったので、温め直しました。",
+              "reading": "おちゃがぬるくなったのであたためなおしました",
+              "romaji": "Ocha ga nuruku natta node atatamenaoshimashita."
             }
           ]
         }
@@ -70142,7 +70142,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70167,12 +70167,12 @@
       "senses": [
         {
           "id": "ja.sense.katai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "硬いは、押したり曲げたりしても形が変わりにくく、柔らかくない状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはかたいです。",
-              "reading": "このへやはかたいです",
-              "romaji": "konoheyahakataidesu"
+              "sentence": "この木は硬いので、切るのに時間がかかります。",
+              "reading": "このきはかたいのできるのにじかんがかかります",
+              "romaji": "Kono ki wa katai node kiru no ni jikan ga kakarimasu."
             }
           ]
         }
@@ -70186,7 +70186,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70211,12 +70211,12 @@
       "senses": [
         {
           "id": "ja.sense.yawarakai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "柔らかいは、押すとへこみやすく、触れたときに硬さを感じない状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはやわらかいです。",
-              "reading": "このへやはやわらかいです",
-              "romaji": "konoheyahayawarakaidesu"
+              "sentence": "焼きたてのパンは耳まで柔らかいです。",
+              "reading": "やきたてのぱんはみみまでやわらかいです",
+              "romaji": "Yakitate no pan wa mimi made yawarakai desu."
             }
           ]
         }
@@ -70230,7 +70230,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70255,12 +70255,12 @@
       "senses": [
         {
           "id": "ja.sense.karui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "軽いは、重さが少なく、持ち上げたり運んだりしやすい状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはかるいです。",
-              "reading": "このへやはかるいです",
-              "romaji": "konoheyahakaruidesu"
+              "sentence": "このかばんは軽いので、長い距離も楽に歩けます。",
+              "reading": "このかばんはかるいのでながいきょりもらくにあるけます",
+              "romaji": "Kono kaban wa karui node nagai kyori mo raku ni arukemasu."
             }
           ]
         }
@@ -70274,7 +70274,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70299,12 +70299,12 @@
       "senses": [
         {
           "id": "ja.sense.omoi-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "重いは、重量が大きく、持ち上げたり動かしたりするのに力が必要な状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはおもいです。",
-              "reading": "このへやはおもいです",
-              "romaji": "konoheyahaomoidesu"
+              "sentence": "箱が重いので、二人で運びました。",
+              "reading": "はこがおもいのでふたりではこびました",
+              "romaji": "Hako ga omoi node futari de hakobimashita."
             }
           ]
         }
@@ -70318,7 +70318,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70343,12 +70343,12 @@
       "senses": [
         {
           "id": "ja.sense.usui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "薄いは、厚みや濃さが少なく、反対側が透けて見えたり味や色が弱く感じられたりする状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはうすいです。",
-              "reading": "このへやはうすいです",
-              "romaji": "konoheyahausuidesu"
+              "sentence": "この紙は薄いので、二枚重ねて使います。",
+              "reading": "このかみはうすいのでにまいかさねてつかいます",
+              "romaji": "Kono kami wa usui node nimai kasanete tsukaimasu."
             }
           ]
         }
@@ -70362,7 +70362,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70387,12 +70387,12 @@
       "senses": [
         {
           "id": "ja.sense.hiroi-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "広いは、面積や幅が大きく、空間にゆとりがある状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはひろいです。",
-              "reading": "このへやはひろいです",
-              "romaji": "konoheyahahiroidesu"
+              "sentence": "新しい教室は広くて、机をたくさん置けます。",
+              "reading": "あたらしいきょうしつはひろくてつくえをたくさんおけます",
+              "romaji": "Atarashii kyoushitsu wa hirokute tsukue o takusan okemasu."
             }
           ]
         }
@@ -70406,7 +70406,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70431,12 +70431,12 @@
       "senses": [
         {
           "id": "ja.sense.semai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "狭いは、幅や面積が小さく、人や物が入る空間に余裕が少ない状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはせまいです。",
-              "reading": "このへやはせまいです",
-              "romaji": "konoheyahasemaidesu"
+              "sentence": "この道は狭いので、車はゆっくり通ります。",
+              "reading": "このみちはせまいのでくるまはゆっくりとおります",
+              "romaji": "Kono michi wa semai node kuruma wa yukkuri toorimasu."
             }
           ]
         }
@@ -70450,7 +70450,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70475,12 +70475,12 @@
       "senses": [
         {
           "id": "ja.sense.fukai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "深いは、表面から底までの距離が大きい状態や、程度が強い状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはふかいです。",
-              "reading": "このへやはふかいです",
-              "romaji": "konoheyahafukaidesu"
+              "sentence": "この湖は深いので、岸から離れて泳がないでください。",
+              "reading": "このみずうみはふかいのできしからはなれておよがないでください",
+              "romaji": "Kono mizuumi wa fukai node kishi kara hanarete oyoganaide kudasai."
             }
           ]
         }
@@ -70494,7 +70494,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70519,12 +70519,12 @@
       "senses": [
         {
           "id": "ja.sense.asai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "浅いは、表面から底までの距離が小さく、深さがあまりない状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはあさいです。",
-              "reading": "このへやはあさいです",
-              "romaji": "konoheyahaasaidesu"
+              "sentence": "この川は浅いので、子どもでも足が届きます。",
+              "reading": "このかわはあさいのでこどもでもあしがとどきます",
+              "romaji": "Kono kawa wa asai node kodomo demo ashi ga todokimasu."
             }
           ]
         }
@@ -70538,7 +70538,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70563,12 +70563,12 @@
       "senses": [
         {
           "id": "ja.sense.nagai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "長いは、端から端までの距離や、続く時間が大きい状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはながいです。",
-              "reading": "このへやはながいです",
-              "romaji": "konoheyahanagaidesu"
+              "sentence": "駅から家までは長い坂道が続きます。",
+              "reading": "えきからいえまではながいさかみちがつづきます",
+              "romaji": "Eki kara ie made wa nagai sakamichi ga tsuzukimasu."
             }
           ]
         }
@@ -70582,7 +70582,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70607,12 +70607,12 @@
       "senses": [
         {
           "id": "ja.sense.mijikai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "短いは、端から端までの距離や、続く時間が小さい状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはみじかいです。",
-              "reading": "このへやはみじかいです",
-              "romaji": "konoheyahamijikaidesu"
+              "sentence": "会議が短かったので、予定より早く帰れました。",
+              "reading": "かいぎがみじかかったのでよていよりはやくかえれました",
+              "romaji": "Kaigi ga mijikakatta node yotei yori hayaku kaeremashita."
             }
           ]
         }
@@ -70626,7 +70626,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70651,12 +70651,12 @@
       "senses": [
         {
           "id": "ja.sense.takai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "高いは、位置や高さが上にある状態、または値段や程度が大きい状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはたかいです。",
-              "reading": "このへやはたかいです",
-              "romaji": "konoheyahatakaidesu"
+              "sentence": "山の頂上は高く、遠くの町まで見渡せます。",
+              "reading": "やまのちょうじょうはたかくとおくのまちまでみわたせます",
+              "romaji": "Yama no choujou wa takaku tooku no machi made miwatasemasu."
             }
           ]
         }
@@ -70670,7 +70670,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70695,12 +70695,12 @@
       "senses": [
         {
           "id": "ja.sense.hikui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "低いは、位置や高さが下にある状態、または程度や数値が小さい状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはひくいです。",
-              "reading": "このへやはひくいです",
-              "romaji": "konoheyahahikuidesu"
+              "sentence": "この椅子は座面が低いので、子どもにも使いやすいです。",
+              "reading": "このいすはざめんがひくいのでこどもにもつかいやすいです",
+              "romaji": "Kono isu wa zamen ga hikui node kodomo ni mo tsukaiyasui desu."
             }
           ]
         }
@@ -70714,7 +70714,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70739,12 +70739,12 @@
       "senses": [
         {
           "id": "ja.sense.chikai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "近いは、距離や時間の隔たりが小さく、すぐそばにある状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはちかいです。",
-              "reading": "このへやはちかいです",
-              "romaji": "konoheyahachikaidesu"
+              "sentence": "駅が近いので、歩いて通勤できます。",
+              "reading": "えきがちかいのであるいてつうきんできます",
+              "romaji": "Eki ga chikai node aruite tsuukin dekimasu."
             }
           ]
         }
@@ -70758,7 +70758,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70783,12 +70783,12 @@
       "senses": [
         {
           "id": "ja.sense.tooi-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "遠いは、距離や時間の隔たりが大きく、簡単には行き来できない状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはとおいです。",
-              "reading": "このへやはとおいです",
-              "romaji": "konoheyahatooidesu"
+              "sentence": "祖父の家は駅から遠いので、バスで行きます。",
+              "reading": "そふのいえはえきからとおいのでばすでいきます",
+              "romaji": "Sofu no ie wa eki kara tooi node basu de ikimasu."
             }
           ]
         }
@@ -70802,7 +70802,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70827,12 +70827,12 @@
       "senses": [
         {
           "id": "ja.sense.hayai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "速いは、動きや進み方の速度が大きい状態を表します。また、時刻が早い意味にも使われます。",
           "examples": [
             {
-              "sentence": "このへやははやいです。",
-              "reading": "このへやははやいです",
-              "romaji": "konoheyahahayaidesu"
+              "sentence": "この電車は速いので、目的地まで早く着きます。",
+              "reading": "このでんしゃははやいのでもくてきちまではやくつきます",
+              "romaji": "Kono densha wa hayai node mokutekichi made hayaku tsukimasu."
             }
           ]
         }
@@ -70846,7 +70846,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70871,12 +70871,12 @@
       "senses": [
         {
           "id": "ja.sense.osoi-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "遅いは、動きや進み方の速度が小さい状態、または予定より時間が後になる状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはおそいです。",
-              "reading": "このへやはおそいです",
-              "romaji": "konoheyahaosoidesu"
+              "sentence": "道路が混んでいて、バスの進み方が遅いです。",
+              "reading": "どうろがこんでいてばすのすすみかたがおそいです",
+              "romaji": "Douro ga konde ite basu no susumikata ga osoi desu."
             }
           ]
         }
@@ -70890,7 +70890,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70915,12 +70915,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuyoi-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "強いは、力や作用が大きく、簡単には負けたり変化したりしない状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはつよいです。",
-              "reading": "このへやはつよいです",
-              "romaji": "konoheyahatsuyoidesu"
+              "sentence": "今日は風が強いので、窓を閉めました。",
+              "reading": "きょうはかぜがつよいのでまどをしめました",
+              "romaji": "Kyou wa kaze ga tsuyoi node mado o shimemashita."
             }
           ]
         }
@@ -70934,7 +70934,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -70959,12 +70959,12 @@
       "senses": [
         {
           "id": "ja.sense.yowai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "弱いは、力や働きが小さく、強い影響に耐えにくい状態を表します。",
           "examples": [
             {
-              "sentence": "このへやはよわいです。",
-              "reading": "このへやはよわいです",
-              "romaji": "konoheyahayowaidesu"
+              "sentence": "この電池は弱くなったので、新しいものに替えます。",
+              "reading": "このでんちはよわくなったのであたらしいものにかえます",
+              "romaji": "Kono denchi wa yowaku natta node atarashii mono ni kaemasu."
             }
           ]
         }
@@ -70978,7 +70978,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71003,12 +71003,12 @@
       "senses": [
         {
           "id": "ja.sense.kashikoi-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "賢いは、理解力や判断力が高く、状況に応じて適切に考えたり行動したりできる様子を表します。",
           "examples": [
             {
-              "sentence": "このへやはかしこいです。",
-              "reading": "このへやはかしこいです",
-              "romaji": "konoheyahakashikoidesu"
+              "sentence": "賢い犬は、飼い主の合図をすぐに理解します。",
+              "reading": "かしこいいぬはかいぬしのあいずをすぐにりかいします",
+              "romaji": "Kashikoi inu wa kainushi no aizu o sugu ni rikai shimasu."
             }
           ]
         }
@@ -71022,7 +71022,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71047,12 +71047,12 @@
       "senses": [
         {
           "id": "ja.sense.subarashii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "素晴らしいは、質や程度が非常に優れていて、感心したり強く評価したりする様子を表します。",
           "examples": [
             {
-              "sentence": "このへやはすばらしいです。",
-              "reading": "このへやはすばらしいです",
-              "romaji": "konoheyahasubarashiidesu"
+              "sentence": "山頂から見た景色は素晴らしかったです。",
+              "reading": "さんちょうからみたけしきはすばらしかったです",
+              "romaji": "Sanchou kara mita keshiki wa subarashikatta desu."
             }
           ]
         }
@@ -71066,7 +71066,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71091,12 +71091,12 @@
       "senses": [
         {
           "id": "ja.sense.ureshii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "嬉しいは、望んでいたことが起きたり、良い知らせを受けたりして喜びを感じる様子を表します。",
           "examples": [
             {
-              "sentence": "このへやはうれしいです。",
-              "reading": "このへやはうれしいです",
-              "romaji": "konoheyahaureshiidesu"
+              "sentence": "友達から手紙が届いて、とても嬉しかったです。",
+              "reading": "ともだちからてがみがとどいてとてもうれしかったです",
+              "romaji": "Tomodachi kara tegami ga todoite totemo ureshikatta desu."
             }
           ]
         }
@@ -71110,7 +71110,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71135,12 +71135,12 @@
       "senses": [
         {
           "id": "ja.sense.kanashii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "悲しいは、大切なものを失ったり、望ましくないことが起きたりして心が痛む様子を表します。",
           "examples": [
             {
-              "sentence": "このへやはかなしいです。",
-              "reading": "このへやはかなしいです",
-              "romaji": "konoheyahakanashiidesu"
+              "sentence": "長い間飼っていた犬と別れて、悲しかったです。",
+              "reading": "ながいあいだかっていたいぬとわかれてかなしかったです",
+              "romaji": "Nagai aida katte ita inu to wakarete kanashikatta desu."
             }
           ]
         }
@@ -71154,7 +71154,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71179,12 +71179,12 @@
       "senses": [
         {
           "id": "ja.sense.tanoshii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "楽しいは、興味や喜びを感じて、時間を過ごすことが心地よい様子を表します。",
           "examples": [
             {
-              "sentence": "このへやはたのしいです。",
-              "reading": "このへやはたのしいです",
-              "romaji": "konoheyahatanoshiidesu"
+              "sentence": "友達と旅行の計画を立てるのは楽しいです。",
+              "reading": "ともだちとりょこうのけいかくをたてるのはたのしいです",
+              "romaji": "Tomodachi to ryokou no keikaku o tateru no wa tanoshii desu."
             }
           ]
         }
@@ -71198,7 +71198,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
