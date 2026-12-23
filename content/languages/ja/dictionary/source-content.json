@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-09",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-10",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -49091,12 +49091,12 @@
       "senses": [
         {
           "id": "ja.sense.hoshuu-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ほしゅうは、授業で十分に理解できなかった内容を、追加の授業や練習で補うことです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでほしゅうをふくしゅうします。",
-              "reading": "じゅぎょうのあとでほしゅうをふくしゅうします",
-              "romaji": "jugyounoatodehoshuuofukushuushimasu"
+              "sentence": "わからないところをほしゅうでせんせいにおしえてもらいました。",
+              "reading": "わからないところをほしゅうでせんせいにおしえてもらいました",
+              "romaji": "wakaranaitokoroohoshuudesenseinioshietemoraimashita"
             }
           ]
         }
@@ -49110,7 +49110,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.houkago-b04",
@@ -49134,12 +49134,12 @@
       "senses": [
         {
           "id": "ja.sense.houkago-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ほうかごは、その日の学校の授業や活動が終わった後の時間です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでほうかごをふくしゅうします。",
-              "reading": "じゅぎょうのあとでほうかごをふくしゅうします",
-              "romaji": "jugyounoatodehoukagoofukushuushimasu"
+              "sentence": "ほうかごにともだちとこうえんにいきました。",
+              "reading": "ほうかごにともだちとこうえんにいきました",
+              "romaji": "houkagonitomodachitokouenniikimashita"
             }
           ]
         }
@@ -49153,7 +49153,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuugakuryokou-b04",
@@ -49177,12 +49177,12 @@
       "senses": [
         {
           "id": "ja.sense.shuugakuryokou-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しゅうがくりょこうは、学校の教育活動として、生徒が宿泊や見学をしながら行う旅行です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしゅうがくりょこうをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしゅうがくりょこうをふくしゅうします",
-              "romaji": "jugyounoatodeshuugakuryokouofukushuushimasu"
+              "sentence": "しゅうがくりょこうでならのてらをけんがくしました。",
+              "reading": "しゅうがくりょこうでならのてらをけんがくしました",
+              "romaji": "shuugakuryokoudenaranoteraokengakushimashita"
             }
           ]
         }
@@ -49196,7 +49196,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sotsugyoushiki-b04",
@@ -49220,12 +49220,12 @@
       "senses": [
         {
           "id": "ja.sense.sotsugyoushiki-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "そつぎょうしきは、学校の課程を終えたことを祝い、卒業を認める式です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでそつぎょうしきをふくしゅうします。",
-              "reading": "じゅぎょうのあとでそつぎょうしきをふくしゅうします",
-              "romaji": "jugyounoatodesotsugyoushikiofukushuushimasu"
+              "sentence": "そつぎょうしきでせんせいにかんしゃをつたえました。",
+              "reading": "そつぎょうしきでせんせいにかんしゃをつたえました",
+              "romaji": "sotsugyoushikidesenseinikanshaotsutaemashita"
             }
           ]
         }
@@ -49239,7 +49239,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nyuugakushiki-b04",
@@ -49263,12 +49263,12 @@
       "senses": [
         {
           "id": "ja.sense.nyuugakushiki-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "にゅうがくしきは、新しく学校へ入る生徒や学生を迎えるために行う式です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでにゅうがくしきをふくしゅうします。",
-              "reading": "じゅぎょうのあとでにゅうがくしきをふくしゅうします",
-              "romaji": "jugyounoatodenyuugakushikiofukushuushimasu"
+              "sentence": "にゅうがくしきであたらしいせいふくをきました。",
+              "reading": "にゅうがくしきであたらしいせいふくをきました",
+              "romaji": "nyuugakushikideatarashiiseifukuokimashita"
             }
           ]
         }
@@ -49282,7 +49282,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuuryoushiki-b04",
@@ -49306,12 +49306,12 @@
       "senses": [
         {
           "id": "ja.sense.shuuryoushiki-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しゅうりょうしきは、講座や研修などの課程が終わったことを確認する式です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしゅうりょうしきをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしゅうりょうしきをふくしゅうします",
-              "romaji": "jugyounoatodeshuuryoushikiofukushuushimasu"
+              "sentence": "しゅうりょうしきのあとでみんなとしゃしんをとりました。",
+              "reading": "しゅうりょうしきのあとでみんなとしゃしんをとりました",
+              "romaji": "shuuryoushikinoatodeminnatoshashinotorimashita"
             }
           ]
         }
@@ -49325,7 +49325,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuugyoushiki-b04",
@@ -49349,12 +49349,12 @@
       "senses": [
         {
           "id": "ja.sense.shuugyoushiki-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しゅうぎょうしきは、学校で学期や年度の授業を終える日に行う式です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしゅうぎょうしきをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしゅうぎょうしきをふくしゅうします",
-              "romaji": "jugyounoatodeshuugyoushikiofukushuushimasu"
+              "sentence": "しゅうぎょうしきでこうちょうせんせいのはなしをききました。",
+              "reading": "しゅうぎょうしきでこうちょうせんせいのはなしをききました",
+              "romaji": "shuugyoushikidekouchousenseinohanashiokikimashita"
             }
           ]
         }
@@ -49368,7 +49368,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuuryoushousho-b04",
@@ -49392,12 +49392,12 @@
       "senses": [
         {
           "id": "ja.sense.shuuryoushousho-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しゅうりょうしょうしょは、講座や研修などを最後まで終えたことを証明する書類です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしゅうりょうしょうしょをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしゅうりょうしょうしょをふくしゅうします",
-              "romaji": "jugyounoatodeshuuryoushoushoofukushuushimasu"
+              "sentence": "こうざをおえてしゅうりょうしょうしょをうけとりました。",
+              "reading": "こうざをおえてしゅうりょうしょうしょをうけとりました",
+              "romaji": "kouzaooeteshuuryoushoushoouketorimashita"
             }
           ]
         }
@@ -49411,7 +49411,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sotsugyoushousho-b04",
@@ -49435,12 +49435,12 @@
       "senses": [
         {
           "id": "ja.sense.sotsugyoushousho-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "そつぎょうしょうしょは、学校の課程を修了して卒業したことを証明する書類です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでそつぎょうしょうしょをふくしゅうします。",
-              "reading": "じゅぎょうのあとでそつぎょうしょうしょをふくしゅうします",
-              "romaji": "jugyounoatodesotsugyoushoushoofukushuushimasu"
+              "sentence": "そつぎょうしょうしょをたいせつにほぞんしました。",
+              "reading": "そつぎょうしょうしょをたいせつにほぞんしました",
+              "romaji": "sotsugyoushoushootaisetsunihozonshimashita"
             }
           ]
         }
@@ -49454,7 +49454,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.seiseki-b04",
@@ -49478,12 +49478,12 @@
       "senses": [
         {
           "id": "ja.sense.seiseki-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "せいせきは、試験や課題などを通じて評価された学習の結果です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでせいせきをふくしゅうします。",
-              "reading": "じゅぎょうのあとでせいせきをふくしゅうします",
-              "romaji": "jugyounoatodeseisekiofukushuushimasu"
+              "sentence": "せいせきをみて、つぎのもくひょうをきめました。",
+              "reading": "せいせきをみてつぎのもくひょうをきめました",
+              "romaji": "seisekiomitetsuginomokuhyouokimemashita"
             }
           ]
         }
@@ -49497,7 +49497,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tensuu-b04",
@@ -49521,12 +49521,12 @@
       "senses": [
         {
           "id": "ja.sense.tensuu-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "てんすうは、試験や競技などの結果を数値で表したものです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでてんすうをふくしゅうします。",
-              "reading": "じゅぎょうのあとでてんすうをふくしゅうします",
-              "romaji": "jugyounoatodetensuuofukushuushimasu"
+              "sentence": "てすとのてんすうがまえよりあがりました。",
+              "reading": "てすとのてんすうがまえよりあがりました",
+              "romaji": "tesutonotensuugamaeyoriagarimashita"
             }
           ]
         }
@@ -49540,7 +49540,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.saiten-b04",
@@ -49564,12 +49564,12 @@
       "senses": [
         {
           "id": "ja.sense.saiten-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "さいてんは、答案や作品を調べ、正誤や出来ばえに応じて点数をつけることです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでさいてんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでさいてんをふくしゅうします",
-              "romaji": "jugyounoatodesaitenofukushuushimasu"
+              "sentence": "せんせいがさくぶんをさいてんしました。",
+              "reading": "せんせいがさくぶんをさいてんしました",
+              "romaji": "senseigasakubunosaitenshimashita"
             }
           ]
         }
@@ -49583,7 +49583,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shutsuseki-b04",
@@ -49650,12 +49650,12 @@
       "senses": [
         {
           "id": "ja.sense.kesseki-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "けっせきは、出席する予定だった授業や集まりに参加しないことです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでけっせきをふくしゅうします。",
-              "reading": "じゅぎょうのあとでけっせきをふくしゅうします",
-              "romaji": "jugyounoatodekessekiofukushuushimasu"
+              "sentence": "かぜでがっこうをけっせきしました。",
+              "reading": "かぜでがっこうをけっせきしました",
+              "romaji": "kazedegakkouokessekishimashita"
             }
           ]
         }
@@ -49669,7 +49669,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chikoku-b04",
@@ -49693,12 +49693,12 @@
       "senses": [
         {
           "id": "ja.sense.chikoku-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ちこくは、決められた時刻や開始時間に遅れて到着することです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでちこくをふくしゅうします。",
-              "reading": "じゅぎょうのあとでちこくをふくしゅうします",
-              "romaji": "jugyounoatodechikokuofukushuushimasu"
+              "sentence": "でんしゃのおくれでじゅぎょうにちこくしました。",
+              "reading": "でんしゃのおくれでじゅぎょうにちこくしました",
+              "romaji": "denshanookuredejugyounichikokushimashita"
             }
           ]
         }
@@ -49712,7 +49712,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soutai-b04",
@@ -49736,12 +49736,12 @@
       "senses": [
         {
           "id": "ja.sense.soutai-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "そうたいは、授業や勤務などが終わる予定時刻より前に、その場を退出することです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでそうたいをふくしゅうします。",
-              "reading": "じゅぎょうのあとでそうたいをふくしゅうします",
-              "romaji": "jugyounoatodesoutaiofukushuushimasu"
+              "sentence": "たいちょうがわるくなり、ほうかごまえにそうたいしました。",
+              "reading": "たいちょうがわるくなりほうかごまえにそうたいしました",
+              "romaji": "taichougawarukunarihoukagomaenisoutaishimashita"
             }
           ]
         }
@@ -49755,7 +49755,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kadai-b04",
@@ -49779,12 +49779,12 @@
       "senses": [
         {
           "id": "ja.sense.kadai-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "かだいは、学習や仕事のために、取り組んで仕上げるよう求められた課題です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでかだいをふくしゅうします。",
-              "reading": "じゅぎょうのあとでかだいをふくしゅうします",
-              "romaji": "jugyounoatodekadaiofukushuushimasu"
+              "sentence": "せんせいからだされたかだいをしめきりまでにていしゅつしました。",
+              "reading": "せんせいからだされたかだいをしめきりまでにていしゅつしました",
+              "romaji": "senseikaradasaretakadaioshimekirimadeniteishutsushimashita"
             }
           ]
         }
@@ -49798,7 +49798,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ronbun-b04",
@@ -49822,12 +49822,12 @@
       "senses": [
         {
           "id": "ja.sense.ronbun-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ろんぶんは、あるテーマについて資料や根拠を用いて論理的にまとめた文章です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでろんぶんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでろんぶんをふくしゅうします",
-              "romaji": "jugyounoatoderonbunofukushuushimasu"
+              "sentence": "ろんぶんのしりょうをとしょかんであつめました。",
+              "reading": "ろんぶんのしりょうをとしょかんであつめました",
+              "romaji": "ronbunnoshiryouotoshokandeatsumemashita"
             }
           ]
         }
@@ -49841,7 +49841,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sakubun-b04",
@@ -49865,12 +49865,12 @@
       "senses": [
         {
           "id": "ja.sense.sakubun-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "さくぶんは、決められた題やテーマに沿って、自分の考えや経験を書く文章です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでさくぶんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでさくぶんをふくしゅうします",
-              "romaji": "jugyounoatodesakubunofukushuushimasu"
+              "sentence": "なつやすみのさくぶんをかぞくにみせました。",
+              "reading": "なつやすみのさくぶんをかぞくにみせました",
+              "romaji": "natsuyasuminosakubunokazokunimisemashita"
             }
           ]
         }
@@ -49884,7 +49884,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shouronbun-b04",
@@ -49908,12 +49908,12 @@
       "senses": [
         {
           "id": "ja.sense.shouronbun-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しょうろんぶんは、特定の問いやテーマについて、短く論じる文章です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしょうろんぶんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしょうろんぶんをふくしゅうします",
-              "romaji": "jugyounoatodeshouronbunofukushuushimasu"
+              "sentence": "しょうろんぶんでじぶんのいけんをまとめました。",
+              "reading": "しょうろんぶんでじぶんのいけんをまとめました",
+              "romaji": "shouronbundejibunnoikenomatomemashita"
             }
           ]
         }
@@ -49927,7 +49927,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jikken-b04",
@@ -49951,12 +49951,12 @@
       "senses": [
         {
           "id": "ja.sense.jikken-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "じっけんは、条件を変えたり操作を行ったりして、現象や仮説を確かめることです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでじっけんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでじっけんをふくしゅうします",
-              "romaji": "jugyounoatodejikkenofukushuushimasu"
+              "sentence": "じっけんでみずのあたたまりかたをしらべました。",
+              "reading": "じっけんでみずのあたたまりかたをしらべました",
+              "romaji": "jikkendemizunoatatamarikataoshirabemashita"
             }
           ]
         }
@@ -49970,7 +49970,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kansatsu-b04",
@@ -49994,12 +49994,12 @@
       "senses": [
         {
           "id": "ja.sense.kansatsu-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "かんさつは、対象を注意深く見たり調べたりして、特徴や変化を記録することです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでかんさつをふくしゅうします。",
-              "reading": "じゅぎょうのあとでかんさつをふくしゅうします",
-              "romaji": "jugyounoatodekansatsuofukushuushimasu"
+              "sentence": "かんさつのけっかをのーとにきろくしました。",
+              "reading": "かんさつのけっかをのーとにきろくしました",
+              "romaji": "kansatsunokekkaonootonikirokushimashita"
             }
           ]
         }
@@ -50013,7 +50013,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kangaekata-b04",
@@ -50037,12 +50037,12 @@
       "senses": [
         {
           "id": "ja.sense.kangaekata-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "かんがえかたは、物事をどのような立場や方法で判断し、理解するかという思考の傾向です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでかんがえかたをふくしゅうします。",
-              "reading": "じゅぎょうのあとでかんがえかたをふくしゅうします",
-              "romaji": "jugyounoatodekangaekataofukushuushimasu"
+              "sentence": "ともだちとちがうかんがえかたをきいて、あたらしいはっけんがありました。",
+              "reading": "ともだちとちがうかんがえかたをきいてあたらしいはっけんがありました",
+              "romaji": "tomodachitochigaukangaekataokiiteatarashiihakkengaarimashita"
             }
           ]
         }
@@ -50056,7 +50056,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.giron-b04",
@@ -50080,12 +50080,12 @@
       "senses": [
         {
           "id": "ja.sense.giron-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ぎろんは、ある問題について複数の人が意見や理由を出し合って検討することです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでぎろんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでぎろんをふくしゅうします",
-              "romaji": "jugyounoatodegironofukushuushimasu"
+              "sentence": "くらすでぎろんをして、いくつかのかいけつほうほうをかんがえました。",
+              "reading": "くらすでぎろんをしていくつかのかいけつほうほうをかんがえました",
+              "romaji": "kurasudegironoshiteikutsukanokaiketsuhouhouokangaemashita"
             }
           ]
         }
@@ -50099,7 +50099,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.happyou-b04",
@@ -50123,12 +50123,12 @@
       "senses": [
         {
           "id": "ja.sense.happyou-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "はっぴょうは、調べた結果や自分の意見を、人前で説明して伝えることです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとではっぴょうをふくしゅうします。",
-              "reading": "じゅぎょうのあとではっぴょうをふくしゅうします",
-              "romaji": "jugyounoatodehappyouofukushuushimasu"
+              "sentence": "けんきゅうのけっかをみんなのまえではっぴょうしました。",
+              "reading": "けんきゅうのけっかをみんなのまえではっぴょうしました",
+              "romaji": "kenkyuunokekkaominnanomaedehappyoushimashita"
             }
           ]
         }
@@ -50142,7 +50142,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.purezenteeshon-b04",
@@ -50166,12 +50166,12 @@
       "senses": [
         {
           "id": "ja.sense.purezenteeshon-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ぷれぜんてーしょんは、資料や図などを使って、考えや提案を相手に分かりやすく説明することです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでぷれぜんてーしょんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでぷれぜんてーしょんをふくしゅうします",
-              "romaji": "jugyounoatodepurezenteeshonofukushuushimasu"
+              "sentence": "かいぎでぷれぜんてーしょんをおこないました。",
+              "reading": "かいぎでぷれぜんてーしょんをおこないました",
+              "romaji": "kaigidepurezenteeshonookonaimashita"
             }
           ]
         }
@@ -50185,7 +50185,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koushi-b04",
@@ -50209,12 +50209,12 @@
       "senses": [
         {
           "id": "ja.sense.koushi-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "こうしは、講座や研修などで、専門知識や技術を教える人です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでこうしをふくしゅうします。",
-              "reading": "じゅぎょうのあとでこうしをふくしゅうします",
-              "romaji": "jugyounoatodekoushiofukushuushimasu"
+              "sentence": "こうしがじゅぎょうでじっさいのけいけんをしょうかいしました。",
+              "reading": "こうしがじゅぎょうでじっさいのけいけんをしょうかいしました",
+              "romaji": "koushigajugyoudejissainokeikenoshoukaishimashita"
             }
           ]
         }
@@ -50228,7 +50228,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyouju-b04",
@@ -50252,12 +50252,12 @@
       "senses": [
         {
           "id": "ja.sense.kyouju-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "きょうじゅは、大学などの高等教育機関で、研究や教育を行う上位の教員です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとできょうじゅをふくしゅうします。",
-              "reading": "じゅぎょうのあとできょうじゅをふくしゅうします",
-              "romaji": "jugyounoatodekyoujuofukushuushimasu"
+              "sentence": "きょうじゅがけんきゅうのせいかをせつめいしました。",
+              "reading": "きょうじゅがけんきゅうのせいかをせつめいしました",
+              "romaji": "kyoujugakenkyuunoseikaosetsumeishimashita"
             }
           ]
         }
@@ -50271,7 +50271,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jukousei-b04",
@@ -50295,12 +50295,12 @@
       "senses": [
         {
           "id": "ja.sense.jukousei-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "じゅこうせいは、講座や研修などに申し込み、授業や指導を受けている人です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでじゅこうせいをふくしゅうします。",
-              "reading": "じゅぎょうのあとでじゅこうせいをふくしゅうします",
-              "romaji": "jugyounoatodejukouseiofukushuushimasu"
+              "sentence": "じゅこうせいがしつもんをして、こうしがこたえました。",
+              "reading": "じゅこうせいがしつもんをしてこうしがこたえました",
+              "romaji": "jukouseigashitsumonoshitekoushigakotaemashita"
             }
           ]
         }
@@ -50314,7 +50314,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kenkyuushitsu-b04",
@@ -50338,12 +50338,12 @@
       "senses": [
         {
           "id": "ja.sense.kenkyuushitsu-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "けんきゅうしつは、研究者や学生が集まり、特定のテーマを調べたり実験したりする場所です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでけんきゅうしつをふくしゅうします。",
-              "reading": "じゅぎょうのあとでけんきゅうしつをふくしゅうします",
-              "romaji": "jugyounoatodekenkyuushitsuofukushuushimasu"
+              "sentence": "けんきゅうしつであたらしいじっけんをすすめています。",
+              "reading": "けんきゅうしつであたらしいじっけんをすすめています",
+              "romaji": "kenkyuushitsudeatarashiijikkenosusumeteimasu"
             }
           ]
         }
@@ -50357,7 +50357,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.toshoshitsu-b04",
@@ -50381,12 +50381,12 @@
       "senses": [
         {
           "id": "ja.sense.toshoshitsu-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "としょしつは、学校や施設の中で、本や資料を読んだり借りたりできる部屋です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでとしょしつをふくしゅうします。",
-              "reading": "じゅぎょうのあとでとしょしつをふくしゅうします",
-              "romaji": "jugyounoatodetoshoshitsuofukushuushimasu"
+              "sentence": "としょしつでしずかにほんをよみました。",
+              "reading": "としょしつでしずかにほんをよみました",
+              "romaji": "toshoshitsudeshizukanihonoyomimashita"
             }
           ]
         }
@@ -50400,7 +50400,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jishuushitsu-b04",
@@ -50424,12 +50424,12 @@
       "senses": [
         {
           "id": "ja.sense.jishuushitsu-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "じしゅうしつは、利用者が自分で勉強や課題に取り組むために設けられた部屋です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでじしゅうしつをふくしゅうします。",
-              "reading": "じゅぎょうのあとでじしゅうしつをふくしゅうします",
-              "romaji": "jugyounoatodejishuushitsuofukushuushimasu"
+              "sentence": "じしゅうしつでしゅくだいをおわらせました。",
+              "reading": "じしゅうしつでしゅくだいをおわらせました",
+              "romaji": "jishuushitsudeshukudaioowarasemashita"
             }
           ]
         }
@@ -50443,7 +50443,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyouzai-b04",
@@ -50467,12 +50467,12 @@
       "senses": [
         {
           "id": "ja.sense.kyouzai-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "きょうざいは、授業や学習を進めるために使う教材、資料、道具などです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとできょうざいをふくしゅうします。",
-              "reading": "じゅぎょうのあとできょうざいをふくしゅうします",
-              "romaji": "jugyounoatodekyouzaiofukushuushimasu"
+              "sentence": "せんせいがじゅぎょうのきょうざいをじゅんびしました。",
+              "reading": "せんせいがじゅぎょうのきょうざいをじゅんびしました",
+              "romaji": "senseigajugyounokyouzaiojunbishimashita"
             }
           ]
         }
@@ -50486,7 +50486,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyoukasho-b04",
@@ -50510,12 +50510,12 @@
       "senses": [
         {
           "id": "ja.sense.kyoukasho-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "きょうかしょは、学校の教科ごとに、学ぶ内容を順序立ててまとめた本です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとできょうかしょをふくしゅうします。",
-              "reading": "じゅぎょうのあとできょうかしょをふくしゅうします",
-              "romaji": "jugyounoatodekyoukashoofukushuushimasu"
+              "sentence": "きょうかしょのもくじからべんきょうするところをさがしました。",
+              "reading": "きょうかしょのもくじからべんきょうするところをさがしました",
+              "romaji": "kyoukashonomokujikarabenkyousurutokoroosagashimashita"
             }
           ]
         }
@@ -50529,7 +50529,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sankousho-b04",
@@ -50553,12 +50553,12 @@
       "senses": [
         {
           "id": "ja.sense.sankousho-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "さんこうしょは、調べ物や学習をするときに、情報や説明を確かめるために使う本です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでさんこうしょをふくしゅうします。",
-              "reading": "じゅぎょうのあとでさんこうしょをふくしゅうします",
-              "romaji": "jugyounoatodesankoushoofukushuushimasu"
+              "sentence": "さんこうしょでことばのつかいかたをしらべました。",
+              "reading": "さんこうしょでことばのつかいかたをしらべました",
+              "romaji": "sankoushodekotobanotsukaikataoshirabemashita"
             }
           ]
         }
@@ -50572,7 +50572,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jiten-b04",
@@ -50596,12 +50596,12 @@
       "senses": [
         {
           "id": "ja.sense.jiten-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "じてんは、言葉や事柄を項目ごとに並べ、意味や情報を調べられるようにした本や資料です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでじてんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでじてんをふくしゅうします",
-              "romaji": "jugyounoatodejitenofukushuushimasu"
+              "sentence": "じてんでしらないことばのいみをしらべました。",
+              "reading": "じてんでしらないことばのいみをしらべました",
+              "romaji": "jitendeshiranaikotobanoimioshirabemashita"
             }
           ]
         }
@@ -50615,7 +50615,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mondaishuu-b04",
@@ -50639,12 +50639,12 @@
       "senses": [
         {
           "id": "ja.sense.mondaishuu-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "もんだいしゅうは、学習内容を練習できるように、問題を集めてまとめた本です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでもんだいしゅうをふくしゅうします。",
-              "reading": "じゅぎょうのあとでもんだいしゅうをふくしゅうします",
-              "romaji": "jugyounoatodemondaishuuofukushuushimasu"
+              "sentence": "もんだいしゅうをつかって、まいにちえいごをれんしゅうします。",
+              "reading": "もんだいしゅうをつかってまいにちえいごをれんしゅうします",
+              "romaji": "mondaishuuotsukattemainichieigoorenshuushimasu"
             }
           ]
         }
@@ -50658,7 +50658,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.renshuuchou-b04",
@@ -50682,12 +50682,12 @@
       "senses": [
         {
           "id": "ja.sense.renshuuchou-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "れんしゅうちょうは、文字や計算、問題などを繰り返し練習するためのノートです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでれんしゅうちょうをふくしゅうします。",
-              "reading": "じゅぎょうのあとでれんしゅうちょうをふくしゅうします",
-              "romaji": "jugyounoatoderenshuuchouofukushuushimasu"
+              "sentence": "れんしゅうちょうにかんじをなんどもかきました。",
+              "reading": "れんしゅうちょうにかんじをなんどもかきました",
+              "romaji": "renshuuchounikanjionandomokakimashita"
             }
           ]
         }
@@ -50701,7 +50701,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fusen-b04",
@@ -50725,12 +50725,12 @@
       "senses": [
         {
           "id": "ja.sense.fusen-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ふせんは、短いメモを書いて、書類や本などに貼り付ける小さな紙です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでふせんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでふせんをふくしゅうします",
-              "romaji": "jugyounoatodefusenofukushuushimasu"
+              "sentence": "ふせんにおぼえておきたいことをかきました。",
+              "reading": "ふせんにおぼえておきたいことをかきました",
+              "romaji": "fusennioboeteokitaikotookakimashita"
             }
           ]
         }
@@ -50744,7 +50744,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiori-b04",
@@ -50768,12 +50768,12 @@
       "senses": [
         {
           "id": "ja.sense.shiori-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しおりは、読んでいる本のページに挟み、続きの場所が分かるようにするものです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしおりをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしおりをふくしゅうします",
-              "romaji": "jugyounoatodeshioriofukushuushimasu"
+              "sentence": "しおりをはさんで、つづきからほんをよみました。",
+              "reading": "しおりをはさんでつづきからほんをよみました",
+              "romaji": "shioriohasandetsuzukikarahonoyomimashita"
             }
           ]
         }
@@ -50787,7 +50787,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuusei-b04",
@@ -50811,12 +50811,12 @@
       "senses": [
         {
           "id": "ja.sense.shuusei-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しゅうせいは、文章や計画などの誤りや不十分な部分を直して、より適切な形にすることです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしゅうせいをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしゅうせいをふくしゅうします",
-              "romaji": "jugyounoatodeshuuseiofukushuushimasu"
+              "sentence": "せんせいのじょげんをうけて、ろんぶんをしゅうせいしました。",
+              "reading": "せんせいのじょげんをうけてろんぶんをしゅうせいしました",
+              "romaji": "senseinojogenouketeronbunoshuuseishimashita"
             }
           ]
         }
@@ -50830,7 +50830,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tensaku-b04",
@@ -50854,12 +50854,12 @@
       "senses": [
         {
           "id": "ja.sense.tensaku-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "てんさくは、文章や答案を読んで、誤字や表現、内容などを確認して直すことです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでてんさくをふくしゅうします。",
-              "reading": "じゅぎょうのあとでてんさくをふくしゅうします",
-              "romaji": "jugyounoatodetensakuofukushuushimasu"
+              "sentence": "てんさくでまちがったもじをなおしてもらいました。",
+              "reading": "てんさくでまちがったもじをなおしてもらいました",
+              "romaji": "tensakudemachigattamojionaoshitemoraimashita"
             }
           ]
         }
@@ -50873,7 +50873,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soan-b04",
@@ -50897,12 +50897,12 @@
       "senses": [
         {
           "id": "ja.sense.soan-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "そあんは、計画や文章などを完成させる前に作る、最初の案や下書きです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでそあんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでそあんをふくしゅうします",
-              "romaji": "jugyounoatodesoanofukushuushimasu"
+              "sentence": "かいぎのまえに、あたらしいけいかくのそあんをつくりました。",
+              "reading": "かいぎのまえにあたらしいけいかくのそあんをつくりました",
+              "romaji": "kaiginomaeniatarashiikeikakunosoanotsukurimashita"
             }
           ]
         }
@@ -50916,7 +50916,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kousei-b04",
@@ -50940,12 +50940,12 @@
       "senses": [
         {
           "id": "ja.sense.kousei-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "こうせいは、文章や資料の要素を組み立て、全体の順序やまとまりを整えることです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでこうせいをふくしゅうします。",
-              "reading": "じゅぎょうのあとでこうせいをふくしゅうします",
-              "romaji": "jugyounoatodekouseiofukushuushimasu"
+              "sentence": "ぶんしょうのこうせいをかえて、よみやすくしました。",
+              "reading": "ぶんしょうのこうせいをかえてよみやすくしました",
+              "romaji": "bunshounokouseiokaeteyomiyasukushimashita"
             }
           ]
         }
@@ -50959,7 +50959,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ronten-b04",
@@ -50983,12 +50983,12 @@
       "senses": [
         {
           "id": "ja.sense.ronten-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ろんてんは、議論や文章で中心となる、検討すべき問題や主張の点です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでろんてんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでろんてんをふくしゅうします",
-              "romaji": "jugyounoatoderontenofukushuushimasu"
+              "sentence": "ぎろんのろんてんをさいしょにかくにんしました。",
+              "reading": "ぎろんのろんてんをさいしょにかくにんしました",
+              "romaji": "gironnorontenosaishonikakuninshimashita"
             }
           ]
         }
@@ -51002,7 +51002,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.youten-b04",
@@ -51026,12 +51026,12 @@
       "senses": [
         {
           "id": "ja.sense.youten-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ようてんは、話や文章の中で特に重要な点や、押さえるべき内容です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでようてんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでようてんをふくしゅうします",
-              "romaji": "jugyounoatodeyoutenofukushuushimasu"
+              "sentence": "せつめいのようてんをみじかくまとめました。",
+              "reading": "せつめいのようてんをみじかくまとめました",
+              "romaji": "setsumeinoyoutenomijikakumatomemashita"
             }
           ]
         }
@@ -51045,7 +51045,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ketsuron-b04",
@@ -51069,12 +51069,12 @@
       "senses": [
         {
           "id": "ja.sense.ketsuron-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "けつろんは、考察や議論を進めた結果として導き出された最終的な判断です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでけつろんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでけつろんをふくしゅうします",
-              "romaji": "jugyounoatodeketsuronofukushuushimasu"
+              "sentence": "じっけんのけっかから、ひとつのけつろんにたどりつきました。",
+              "reading": "じっけんのけっかからひとつのけつろんにたどりつきました",
+              "romaji": "jikkennokekkakarahitotsunoketsuronnitadoritsukimashita"
             }
           ]
         }
@@ -51088,7 +51088,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.konkyo-b04",
@@ -51112,12 +51112,12 @@
       "senses": [
         {
           "id": "ja.sense.konkyo-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "こんきょは、意見や判断が正しいと考えるための理由や土台となる事実です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでこんきょをふくしゅうします。",
-              "reading": "じゅぎょうのあとでこんきょをふくしゅうします",
-              "romaji": "jugyounoatodekonkyoofukushuushimasu"
+              "sentence": "そのせつめいをささえるこんきょをしめしてください。",
+              "reading": "そのせつめいをささえるこんきょをしめしてください",
+              "romaji": "sonosetsumeiosasaerukonkyooshimeshitekudasai"
             }
           ]
         }
@@ -51131,7 +51131,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shouko-b04",
@@ -51155,12 +51155,12 @@
       "senses": [
         {
           "id": "ja.sense.shouko-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しょうこは、ある事柄が事実であることを示す材料や証拠です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしょうこをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしょうこをふくしゅうします",
-              "romaji": "jugyounoatodeshoukoofukushuushimasu"
+              "sentence": "じっけんのけっかがかせつをうらづけるしょうこになりました。",
+              "reading": "じっけんのけっかがかせつをうらづけるしょうこになりました",
+              "romaji": "jikkennokekkagakasetsuourazukerushoukoninarimashita"
             }
           ]
         }
@@ -51174,7 +51174,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.deeta-b04",
@@ -51198,12 +51198,12 @@
       "senses": [
         {
           "id": "ja.sense.deeta-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "でーたは、分析や判断に使うために集めたり記録したりした数値や事実です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとででーたをふくしゅうします。",
-              "reading": "じゅぎょうのあとででーたをふくしゅうします",
-              "romaji": "jugyounoatodedeetaofukushuushimasu"
+              "sentence": "しゅうしゅうしたでーたをひょうにまとめました。",
+              "reading": "しゅうしゅうしたでーたをひょうにまとめました",
+              "romaji": "shuushuushitadeetaohyounimatomemashita"
             }
           ]
         }
@@ -51217,7 +51217,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bunken-b04",
@@ -51241,12 +51241,12 @@
       "senses": [
         {
           "id": "ja.sense.bunken-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "ぶんけんは、研究や調査の参考になる書籍、論文、記録などの資料です。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでぶんけんをふくしゅうします。",
-              "reading": "じゅぎょうのあとでぶんけんをふくしゅうします",
-              "romaji": "jugyounoatodebunkenofukushuushimasu"
+              "sentence": "ろんぶんをかくまえに、かんれんするぶんけんをよみました。",
+              "reading": "ろんぶんをかくまえにかんれんするぶんけんをよみました",
+              "romaji": "ronbunokakumaenikanrensurubunkenoyomimashita"
             }
           ]
         }
@@ -51260,7 +51260,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.aizuchi-b04",
@@ -51284,12 +51284,12 @@
       "senses": [
         {
           "id": "ja.sense.aizuchi-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "あいづちは、会話中に相手の話を聞いていることや理解を示すために挟む短い返事です。",
           "examples": [
             {
-              "sentence": "あとであいづちをおくります。",
-              "reading": "あとであいづちをおくります",
-              "romaji": "atodeaizuchiookurimasu"
+              "sentence": "あいてのはなしにあいづちをうちながら、さいごまでききました。",
+              "reading": "あいてのはなしにあいづちをうちながらさいごまでききました",
+              "romaji": "aitenohanashiniaizuchiouchinagarasaigomadekikimashita"
             }
           ]
         }
@@ -51303,7 +51303,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.unazuki-b04",
@@ -51327,12 +51327,12 @@
       "senses": [
         {
           "id": "ja.sense.unazuki-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "うなずきは、頭を軽く上下に動かして、同意や理解を示す動作です。",
           "examples": [
             {
-              "sentence": "あとでうなずきをおくります。",
-              "reading": "あとでうなずきをおくります",
-              "romaji": "atodeunazukiookurimasu"
+              "sentence": "せつめいをきいて、りかいしたことをうなずきでしめしました。",
+              "reading": "せつめいをきいてりかいしたことをうなずきでしめしました",
+              "romaji": "setsumeiokiiterikaishitakotoounazukideshimeshimashita"
             }
           ]
         }
@@ -51346,7 +51346,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.iimachigai-b04",
@@ -51370,12 +51370,12 @@
       "senses": [
         {
           "id": "ja.sense.iimachigai-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "いいまちがいは、言おうとした内容とは違う言葉を誤って口にすることです。",
           "examples": [
             {
-              "sentence": "あとでいいまちがいをおくります。",
-              "reading": "あとでいいまちがいをおくります",
-              "romaji": "atodeiimachigaiookurimasu"
+              "sentence": "あわてていいまちがいをしたので、すぐにいいなおしました。",
+              "reading": "あわてていいまちがいをしたのですぐにいいなおしました",
+              "romaji": "awateteiimachigaioshitanodesuguniiinaoshimashita"
             }
           ]
         }
@@ -51389,7 +51389,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kikimachigai-b04",
@@ -51413,12 +51413,12 @@
       "senses": [
         {
           "id": "ja.sense.kikimachigai-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ききまちがいは、相手の言葉や音を、実際とは違う内容として聞き取ることです。",
           "examples": [
             {
-              "sentence": "あとでききまちがいをおくります。",
-              "reading": "あとでききまちがいをおくります",
-              "romaji": "atodekikimachigaiookurimasu"
+              "sentence": "なまえをききまちがい、もういちどたずねました。",
+              "reading": "なまえをききまちがいもういちどたずねました",
+              "romaji": "namaeokikimachigaimouichidotazunemashita"
             }
           ]
         }
@@ -51432,7 +51432,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.iikae-b04",
@@ -51456,12 +51456,12 @@
       "senses": [
         {
           "id": "ja.sense.iikae-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "いいかえは、意味を保ちながら、別の言葉や表現を使って言い直すことです。",
           "examples": [
             {
-              "sentence": "あとでいいかえをおくります。",
-              "reading": "あとでいいかえをおくります",
-              "romaji": "atodeiikaeookurimasu"
+              "sentence": "むずかしいぶんをやさしいことばでいいかえました。",
+              "reading": "むずかしいぶんをやさしいことばでいいかえました",
+              "romaji": "muzukashiibunoyasashiikotobadeiikaemashita"
             }
           ]
         }
@@ -51475,7 +51475,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.iinaoshi-b04",
@@ -51499,12 +51499,12 @@
       "senses": [
         {
           "id": "ja.sense.iinaoshi-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "いいなおしは、最初に言った内容を訂正したり、より分かりやすい表現に変えたりすることです。",
           "examples": [
             {
-              "sentence": "あとでいいなおしをおくります。",
-              "reading": "あとでいいなおしをおくります",
-              "romaji": "atodeiinaoshiookurimasu"
+              "sentence": "つたわりにくかったので、べつのことばでいいなおしました。",
+              "reading": "つたわりにくかったのでべつのことばでいいなおしました",
+              "romaji": "tsutawarinikukattanodebetsunokotobadeiinaoshimashita"
             }
           ]
         }
@@ -51518,7 +51518,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsutaekata-b04",
@@ -51542,12 +51542,12 @@
       "senses": [
         {
           "id": "ja.sense.tsutaekata-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "つたえかたは、情報や気持ちを相手に理解してもらうための表現や伝達の方法です。",
           "examples": [
             {
-              "sentence": "あとでつたえかたをおくります。",
-              "reading": "あとでつたえかたをおくります",
-              "romaji": "atodetsutaekataookurimasu"
+              "sentence": "あいてにあわせてつたえかたをかえると、いみがつたわりやすくなります。",
+              "reading": "あいてにあわせてつたえかたをかえるといみがつたわりやすくなります",
+              "romaji": "aiteniawasetetsutaekataokaerutoimigatsutawariyasukunarimasu"
             }
           ]
         }
@@ -51561,7 +51561,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hanashikata-b04",
@@ -51585,12 +51585,12 @@
       "senses": [
         {
           "id": "ja.sense.hanashikata-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "はなしかたは、声の調子や速さ、言葉の選び方など、話すときの表現の仕方です。",
           "examples": [
             {
-              "sentence": "あとではなしかたをおくります。",
-              "reading": "あとではなしかたをおくります",
-              "romaji": "atodehanashikataookurimasu"
+              "sentence": "はなしかたをゆっくりにすると、ききとりやすくなります。",
+              "reading": "はなしかたをゆっくりにするとききとりやすくなります",
+              "romaji": "hanashikataoyukkurinisurutokikitoriyasukunarimasu"
             }
           ]
         }
@@ -51604,7 +51604,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kikikata-b04",
@@ -51628,12 +51628,12 @@
       "senses": [
         {
           "id": "ja.sense.kikikata-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ききかたは、相手の話を理解するための聞く姿勢や、質問の仕方などを指します。",
           "examples": [
             {
-              "sentence": "あとでききかたをおくります。",
-              "reading": "あとでききかたをおくります",
-              "romaji": "atodekikikataookurimasu"
+              "sentence": "あいてのはなしをさえぎらないききかたをこころがけます。",
+              "reading": "あいてのはなしをさえぎらないききかたをこころがけます",
+              "romaji": "aitenohanashiosaegiranaikikikataokokorogakemasu"
             }
           ]
         }
@@ -51647,7 +51647,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kotobazukai-b04",
@@ -51671,12 +51671,12 @@
       "senses": [
         {
           "id": "ja.sense.kotobazukai-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ことばづかいは、相手や場面に応じた言葉の選び方や表現の丁寧さです。",
           "examples": [
             {
-              "sentence": "あとでことばづかいをおくります。",
-              "reading": "あとでことばづかいをおくります",
-              "romaji": "atodekotobazukaiookurimasu"
+              "sentence": "めうえのひとにたいしてていねいなことばづかいをします。",
+              "reading": "めうえのひとにたいしてていねいなことばづかいをします",
+              "romaji": "meuenohitonitaishiteteineinakotobazukaioshimasu"
             }
           ]
         }
@@ -51690,7 +51690,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hatsuon-b04",
@@ -51714,12 +51714,12 @@
       "senses": [
         {
           "id": "ja.sense.hatsuon-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "はつおんは、言葉を声に出すときの音の作り方や、その音の出し方です。",
           "examples": [
             {
-              "sentence": "あとではつおんをおくります。",
-              "reading": "あとではつおんをおくります",
-              "romaji": "atodehatsuonookurimasu"
+              "sentence": "はつおんをれんしゅうして、ことばをはっきりいえるようになりました。",
+              "reading": "はつおんをれんしゅうしてことばをはっきりいえるようになりました",
+              "romaji": "hatsuonorenshuushitekotobaohakkiriieruyouninarimashita"
             }
           ]
         }
@@ -51733,7 +51733,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.onsei-b04",
@@ -51757,12 +51757,12 @@
       "senses": [
         {
           "id": "ja.sense.onsei-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "おんせいは、人や機器から出る声や音を、録音・再生できる形で扱うものです。",
           "examples": [
             {
-              "sentence": "あとでおんせいをおくります。",
-              "reading": "あとでおんせいをおくります",
-              "romaji": "atodeonseiookurimasu"
+              "sentence": "おんせいをろくおんして、はつおんをききなおしました。",
+              "reading": "おんせいをろくおんしてはつおんをききなおしました",
+              "romaji": "onseiorokuonshitehatsuonokikinaoshimashita"
             }
           ]
         }
@@ -51776,7 +51776,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.boisu-b04",
@@ -51800,12 +51800,12 @@
       "senses": [
         {
           "id": "ja.sense.boisu-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ぼいすは、人の声や、機器・サービスで使われる音声を指す外来語です。",
           "examples": [
             {
-              "sentence": "あとでぼいすをおくります。",
-              "reading": "あとでぼいすをおくります",
-              "romaji": "atodeboisuookurimasu"
+              "sentence": "あぷりのぼいすをおんりょうちょうせいしました。",
+              "reading": "あぷりのぼいすをおんりょうちょうせいしました",
+              "romaji": "apurinoboisuoonryouchouseishimashita"
             }
           ]
         }
@@ -51819,7 +51819,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koe-b04",
@@ -51843,12 +51843,12 @@
       "senses": [
         {
           "id": "ja.sense.koe-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "こえは、人や動物が喉などを使って出す音で、話したり合図したりするときに使います。",
           "examples": [
             {
-              "sentence": "あとでこえをおくります。",
-              "reading": "あとでこえをおくります",
-              "romaji": "atodekoeookurimasu"
+              "sentence": "こうえんじょうでおおきなこえがひびきました。",
+              "reading": "こうえんじょうでおおきなこえがひびきました",
+              "romaji": "kouenjoudeookinakoegahibikimashita"
             }
           ]
         }
@@ -51862,7 +51862,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sasayaki-b04",
@@ -51886,12 +51886,12 @@
       "senses": [
         {
           "id": "ja.sense.sasayaki-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ささやきは、相手にだけ聞こえるように、声を小さくして話すことです。",
           "examples": [
             {
-              "sentence": "あとでささやきをおくります。",
-              "reading": "あとでささやきをおくります",
-              "romaji": "atodesasayakiookurimasu"
+              "sentence": "としょかんでささやきごえのかいわをしました。",
+              "reading": "としょかんでささやきごえのかいわをしました",
+              "romaji": "toshokandesasayakigoenokaiwaoshimashita"
             }
           ]
         }
@@ -51905,7 +51905,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.donarigoe-b04",
@@ -51929,12 +51929,12 @@
       "senses": [
         {
           "id": "ja.sense.donarigoe-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "どなりごえは、怒りや強い感情などから、大きく荒々しく出す声です。",
           "examples": [
             {
-              "sentence": "あとでどなりごえをおくります。",
-              "reading": "あとでどなりごえをおくります",
-              "romaji": "atodedonarigoeookurimasu"
+              "sentence": "となりのへやからおおきなどなりごえがきこえました。",
+              "reading": "となりのへやからおおきなどなりごえがきこえました",
+              "romaji": "tonarinoheyakaraookinadonarigoegakikoemashita"
             }
           ]
         }
@@ -51948,7 +51948,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hitorigoto-b04",
@@ -51972,12 +51972,12 @@
       "senses": [
         {
           "id": "ja.sense.hitorigoto-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ひとりごとは、聞き手がいない状態で、自分に向かって口にする言葉です。",
           "examples": [
             {
-              "sentence": "あとでひとりごとをおくります。",
-              "reading": "あとでひとりごとをおくります",
-              "romaji": "atodehitorigotoookurimasu"
+              "sentence": "かれがあるきながらひとりごとをいっていました。",
+              "reading": "かれがあるきながらひとりごとをいっていました",
+              "romaji": "karegaarukinagarahitorigotooitteimashita"
             }
           ]
         }
@@ -51991,7 +51991,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.uchiawase-b04",
@@ -52015,12 +52015,12 @@
       "senses": [
         {
           "id": "ja.sense.uchiawase-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "うちあわせは、仕事や計画を進める前に、関係者が集まって内容や役割を確認する話し合いです。",
           "examples": [
             {
-              "sentence": "あとでうちあわせをおくります。",
-              "reading": "あとでうちあわせをおくります",
-              "romaji": "atodeuchiawaseookurimasu"
+              "sentence": "うちあわせでたんとうするしごとをきめました。",
+              "reading": "うちあわせでたんとうするしごとをきめました",
+              "romaji": "uchiawasedetantousurushigotookimemashita"
             }
           ]
         }
@@ -52034,7 +52034,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaitou-b04",
@@ -52058,12 +52058,12 @@
       "senses": [
         {
           "id": "ja.sense.kaitou-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "かいとうは、質問や問題に対して、答えを示すこと、またはその答えです。",
           "examples": [
             {
-              "sentence": "あとでかいとうをおくります。",
-              "reading": "あとでかいとうをおくります",
-              "romaji": "atodekaitouookurimasu"
+              "sentence": "しつもんへのかいとうをめーるでおくりました。",
+              "reading": "しつもんへのかいとうをめーるでおくりました",
+              "romaji": "shitsumonhenokaitouomeerudeokurimashita"
             }
           ]
         }
@@ -52077,7 +52077,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.henshin-b04",
@@ -52101,12 +52101,12 @@
       "senses": [
         {
           "id": "ja.sense.henshin-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "へんしんは、手紙やメール、連絡などを受け取った後に返す返事です。",
           "examples": [
             {
-              "sentence": "あとでへんしんをおくります。",
-              "reading": "あとでへんしんをおくります",
-              "romaji": "atodehenshinookurimasu"
+              "sentence": "ともだちからのへんしんをまっていました。",
+              "reading": "ともだちからのへんしんをまっていました",
+              "romaji": "tomodachikaranohenshinomatteimashita"
             }
           ]
         }
@@ -52120,7 +52120,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oshirase-b04",
@@ -52144,12 +52144,12 @@
       "senses": [
         {
           "id": "ja.sense.oshirase-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "おしらせは、予定や変更、必要な情報などを多くの人に知らせること、またはその内容です。",
           "examples": [
             {
-              "sentence": "あとでおしらせをおくります。",
-              "reading": "あとでおしらせをおくります",
-              "romaji": "atodeoshiraseookurimasu"
+              "sentence": "がっこうからのおしらせをかくにんしました。",
+              "reading": "がっこうからのおしらせをかくにんしました",
+              "romaji": "gakkoukaranooshiraseokakuninshimashita"
             }
           ]
         }
@@ -52163,7 +52163,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsuuchi-b04",
@@ -52187,12 +52187,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuuchi-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "つうちは、決定や情報などを、関係する人に正式に知らせること、または届く知らせです。",
           "examples": [
             {
-              "sentence": "あとでつうちをおくります。",
-              "reading": "あとでつうちをおくります",
-              "romaji": "atodetsuuchiookurimasu"
+              "sentence": "あぷりのつうちをおんにしておきました。",
+              "reading": "あぷりのつうちをおんにしておきました",
+              "romaji": "apurinotsuuchioonnishiteokimashita"
             }
           ]
         }
@@ -52206,7 +52206,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.annai-b04",
@@ -52230,12 +52230,12 @@
       "senses": [
         {
           "id": "ja.sense.annai-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "あんないは、場所や方法、手続きなどについて、相手が分かるように説明したり導いたりすることです。",
           "examples": [
             {
-              "sentence": "あとであんないをおくります。",
-              "reading": "あとであんないをおくります",
-              "romaji": "atodeannaiookurimasu"
+              "sentence": "えきいんがのりかえのあんないをしてくれました。",
+              "reading": "えきいんがのりかえのあんないをしてくれました",
+              "romaji": "ekiinganorikaenoannaioshitekuremashita"
             }
           ]
         }
@@ -52249,7 +52249,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.settoku-b04",
@@ -52273,12 +52273,12 @@
       "senses": [
         {
           "id": "ja.sense.settoku-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "せっとくは、理由や根拠を説明して、相手に考えや行動を受け入れてもらうことです。",
           "examples": [
             {
-              "sentence": "あとでせっとくをおくります。",
-              "reading": "あとでせっとくをおくります",
-              "romaji": "atodesettokuookurimasu"
+              "sentence": "せっとくするために、りゆうをじゅんばんにせつめいしました。",
+              "reading": "せっとくするためにりゆうをじゅんばんにせつめいしました",
+              "romaji": "settokusurutameniriyuuojunbannisetsumeishimashita"
             }
           ]
         }
@@ -52292,7 +52292,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hanron-b04",
@@ -52316,12 +52316,12 @@
       "senses": [
         {
           "id": "ja.sense.hanron-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "はんろんは、相手の意見や主張に対して、反対の理由を示して論じ返すことです。",
           "examples": [
             {
-              "sentence": "あとではんろんをおくります。",
-              "reading": "あとではんろんをおくります",
-              "romaji": "atodehanronookurimasu"
+              "sentence": "あいてのいけんをきいてから、はんろんをのべました。",
+              "reading": "あいてのいけんをきいてからはんろんをのべました",
+              "romaji": "aitenoikenokiitekarahanrononobemashita"
             }
           ]
         }
@@ -52335,7 +52335,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ikenkoukan-b04",
@@ -52359,12 +52359,12 @@
       "senses": [
         {
           "id": "ja.sense.ikenkoukan-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "いけんこうかんは、複数の人がそれぞれの考えを述べ、互いに伝え合うことです。",
           "examples": [
             {
-              "sentence": "あとでいけんこうかんをおくります。",
-              "reading": "あとでいけんこうかんをおくります",
-              "romaji": "atodeikenkoukanookurimasu"
+              "sentence": "かいぎでいけんこうかんをして、けつろんをまとめました。",
+              "reading": "かいぎでいけんこうかんをしてけつろんをまとめました",
+              "romaji": "kaigideikenkoukanoshiteketsuronomatomemashita"
             }
           ]
         }
@@ -52378,7 +52378,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.dengon-b04",
@@ -52402,12 +52402,12 @@
       "senses": [
         {
           "id": "ja.sense.dengon-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "でんごんは、その場にいない人へ伝えてもらうために、別の人に託す言葉や知らせです。",
           "examples": [
             {
-              "sentence": "あとででんごんをおくります。",
-              "reading": "あとででんごんをおくります",
-              "romaji": "atodedengonookurimasu"
+              "sentence": "でんごんをたのまれたので、すぐにたんとうしゃにつたえました。",
+              "reading": "でんごんをたのまれたのですぐにたんとうしゃにつたえました",
+              "romaji": "dengonotanomaretanodesugunitantoushanitsutaemashita"
             }
           ]
         }
@@ -52421,7 +52421,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.messeeji-b04",
@@ -52445,12 +52445,12 @@
       "senses": [
         {
           "id": "ja.sense.messeeji-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "めっせーじは、相手に伝えたい情報や気持ちを、言葉や文章にしたものです。",
           "examples": [
             {
-              "sentence": "あとでめっせーじをおくります。",
-              "reading": "あとでめっせーじをおくります",
-              "romaji": "atodemesseejiookurimasu"
+              "sentence": "たいせつなめっせーじをともだちにおくりました。",
+              "reading": "たいせつなめっせーじをともだちにおくりました",
+              "romaji": "taisetsunamesseejiotomodachiniokurimashita"
             }
           ]
         }
@@ -52464,7 +52464,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chatto-b04",
@@ -52488,12 +52488,12 @@
       "senses": [
         {
           "id": "ja.sense.chatto-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ちゃっとは、インターネットを通じて、短い文章などを送り合う会話の方法です。",
           "examples": [
             {
-              "sentence": "あとでちゃっとをおくります。",
-              "reading": "あとでちゃっとをおくります",
-              "romaji": "atodechattoookurimasu"
+              "sentence": "ちゃっとでしゅくだいのしつもんをしました。",
+              "reading": "ちゃっとでしゅくだいのしつもんをしました",
+              "romaji": "chattodeshukudainoshitsumonoshimashita"
             }
           ]
         }
@@ -52507,7 +52507,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bideotsuuwa-b04",
@@ -52531,12 +52531,12 @@
       "senses": [
         {
           "id": "ja.sense.bideotsuuwa-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "びでおつうわは、カメラの映像と音声を使って、離れた相手と会話することです。",
           "examples": [
             {
-              "sentence": "あとでびでおつうわをおくります。",
-              "reading": "あとでびでおつうわをおくります",
-              "romaji": "atodebideotsuuwaookurimasu"
+              "sentence": "びでおつうわでとおくのかぞくとはなしました。",
+              "reading": "びでおつうわでとおくのかぞくとはなしました",
+              "romaji": "bideotsuuwadetookunokazokutohanashimashita"
             }
           ]
         }
@@ -52550,7 +52550,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.onrainkaigi-b04",
@@ -52574,12 +52574,12 @@
       "senses": [
         {
           "id": "ja.sense.onrainkaigi-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "おんらいんかいぎは、通信サービスを使い、離れた場所にいる人同士が参加する会議です。",
           "examples": [
             {
-              "sentence": "あとでおんらいんかいぎをおくります。",
-              "reading": "あとでおんらいんかいぎをおくります",
-              "romaji": "atodeonrainkaigiookurimasu"
+              "sentence": "おんらいんかいぎにさんかして、しりょうをきょうゆうしました。",
+              "reading": "おんらいんかいぎにさんかしてしりょうをきょうゆうしました",
+              "romaji": "onrainkaiginisankashiteshiryouokyouyuushimashita"
             }
           ]
         }
@@ -52593,7 +52593,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.denwabangou-b04",
@@ -52617,12 +52617,12 @@
       "senses": [
         {
           "id": "ja.sense.denwabangou-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "でんわばんごうは、電話をかける相手や回線を特定するために割り当てられた番号です。",
           "examples": [
             {
-              "sentence": "あとででんわばんごうをおくります。",
-              "reading": "あとででんわばんごうをおくります",
-              "romaji": "atodedenwabangouookurimasu"
+              "sentence": "でんわばんごうをまちがえないようにかくにんしました。",
+              "reading": "でんわばんごうをまちがえないようにかくにんしました",
+              "romaji": "denwabangouomachigaenaiyounikakuninshimashita"
             }
           ]
         }
@@ -52636,7 +52636,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.meeruadoresu-b04",
@@ -52660,12 +52660,12 @@
       "senses": [
         {
           "id": "ja.sense.meeruadoresu-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "めーるあどれすは、電子メールを送受信する相手や利用者を特定する文字列です。",
           "examples": [
             {
-              "sentence": "あとでめーるあどれすをおくります。",
-              "reading": "あとでめーるあどれすをおくります",
-              "romaji": "atodemeeruadoresuookurimasu"
+              "sentence": "めーるあどれすをにゅうりょくして、とうろくしました。",
+              "reading": "めーるあどれすをにゅうりょくしてとうろくしました",
+              "romaji": "meeruadoresuonyuuryokushitetourokushimashita"
             }
           ]
         }
@@ -52679,7 +52679,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.juusho-b04",
@@ -52703,12 +52703,12 @@
       "senses": [
         {
           "id": "ja.sense.juusho-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "じゅうしょは、人や建物がある場所を示すために、地域名や番地などで表したものです。",
           "examples": [
             {
-              "sentence": "あとでじゅうしょをおくります。",
-              "reading": "あとでじゅうしょをおくります",
-              "romaji": "atodejuushoookurimasu"
+              "sentence": "ひっこしのあとでじゅうしょをへんこうしました。",
+              "reading": "ひっこしのあとでじゅうしょをへんこうしました",
+              "romaji": "hikkoshinoatodejuushoohenkoushimashita"
             }
           ]
         }
@@ -52722,7 +52722,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.namae-b04",
@@ -52746,12 +52746,12 @@
       "senses": [
         {
           "id": "ja.sense.namae-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "なまえは、人や物、場所などを他と区別するためにつける呼び方です。",
           "examples": [
             {
-              "sentence": "あとでなまえをおくります。",
-              "reading": "あとでなまえをおくります",
-              "romaji": "atodenamaeookurimasu"
+              "sentence": "もうしこみしょになまえをきにゅうしました。",
+              "reading": "もうしこみしょになまえをきにゅうしました",
+              "romaji": "moushikomishoninamaeokinyuushimashita"
             }
           ]
         }
@@ -52765,7 +52765,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shimei-b04",
@@ -52789,12 +52789,12 @@
       "senses": [
         {
           "id": "ja.sense.shimei-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "しめいは、姓と名を合わせた、その人の正式な名前です。",
           "examples": [
             {
-              "sentence": "あとでしめいをおくります。",
-              "reading": "あとでしめいをおくります",
-              "romaji": "atodeshimeiookurimasu"
+              "sentence": "しょるいにしめいをせいかくにかきました。",
+              "reading": "しょるいにしめいをせいかくにかきました",
+              "romaji": "shoruinishimeioseikakunikakimashita"
             }
           ]
         }
@@ -52808,7 +52808,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.adana-b04",
@@ -52832,12 +52832,12 @@
       "senses": [
         {
           "id": "ja.sense.adana-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "あだなは、性格や特徴、出来事などにちなみ、親しい間柄で使う別の呼び名です。",
           "examples": [
             {
-              "sentence": "あとであだなをおくります。",
-              "reading": "あとであだなをおくります",
-              "romaji": "atodeadanaookurimasu"
+              "sentence": "ともだちがわたしにあだなをつけました。",
+              "reading": "ともだちがわたしにあだなをつけました",
+              "romaji": "tomodachigawatashiniadanaotsukemashita"
             }
           ]
         }
@@ -52851,7 +52851,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nikkuneemu-b04",
@@ -52875,12 +52875,12 @@
       "senses": [
         {
           "id": "ja.sense.nikkuneemu-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "にっくねーむは、本名の代わりに使う、親しみを込めた呼び名です。",
           "examples": [
             {
-              "sentence": "あとでにっくねーむをおくります。",
-              "reading": "あとでにっくねーむをおくります",
-              "romaji": "atodenikkuneemuookurimasu"
+              "sentence": "あぷりではすきなにっくねーむをつかっています。",
+              "reading": "あぷりではすきなにっくねーむをつかっています",
+              "romaji": "apuridehasukinanikkuneemuotsukatteimasu"
             }
           ]
         }
@@ -52894,7 +52894,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.orei-b04",
@@ -52918,12 +52918,12 @@
       "senses": [
         {
           "id": "ja.sense.orei-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "おれいは、助けや親切を受けた相手に、感謝の気持ちを伝える言葉や行動です。",
           "examples": [
             {
-              "sentence": "あとでおれいをおくります。",
-              "reading": "あとでおれいをおくります",
-              "romaji": "atodeoreiookurimasu"
+              "sentence": "てつだってくれたひとにおれいをいいました。",
+              "reading": "てつだってくれたひとにおれいをいいました",
+              "romaji": "tetsudattekuretahitonioreioiimashita"
             }
           ]
         }
@@ -52937,7 +52937,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.owabi-b04",
@@ -52961,12 +52961,12 @@
       "senses": [
         {
           "id": "ja.sense.owabi-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "おわびは、自分の失敗や迷惑をかけたことについて、相手に申し訳ない気持ちを伝えることです。",
           "examples": [
             {
-              "sentence": "あとでおわびをおくります。",
-              "reading": "あとでおわびをおくります",
-              "romaji": "atodeowabiookurimasu"
+              "sentence": "おくれたことをあいてにおわびしました。",
+              "reading": "おくれたことをあいてにおわびしました",
+              "romaji": "okuretakotooaiteniowabishimashita"
             }
           ]
         }
@@ -52980,7 +52980,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oiwai-b04",
@@ -53004,12 +53004,12 @@
       "senses": [
         {
           "id": "ja.sense.oiwai-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "おいわいは、誕生日や卒業など、喜ばしい出来事を祝うことや、その贈り物です。",
           "examples": [
             {
-              "sentence": "あとでおいわいをおくります。",
-              "reading": "あとでおいわいをおくります",
-              "romaji": "atodeoiwaiookurimasu"
+              "sentence": "そつぎょうをむかえたともだちにおいわいをおくりました。",
+              "reading": "そつぎょうをむかえたともだちにおいわいをおくりました",
+              "romaji": "sotsugyouomukaetatomodachinioiwaiookurimashita"
             }
           ]
         }
@@ -53023,7 +53023,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ouen-b04",
@@ -53047,12 +53047,12 @@
       "senses": [
         {
           "id": "ja.sense.ouen-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "おうえんは、目標に向かう人やチームを励まし、力になるよう支えることです。",
           "examples": [
             {
-              "sentence": "あとでおうえんをおくります。",
-              "reading": "あとでおうえんをおくります",
-              "romaji": "atodeouenookurimasu"
+              "sentence": "おうえんのこえをきいて、せんしゅがげんきになりました。",
+              "reading": "おうえんのこえをきいてせんしゅがげんきになりました",
+              "romaji": "ouennokoeokiitesenshugagenkininarimashita"
             }
           ]
         }
@@ -53066,7 +53066,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hagemashi-b04",
@@ -53090,12 +53090,12 @@
       "senses": [
         {
           "id": "ja.sense.hagemashi-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "はげましは、落ち込んだ人が元気を取り戻せるように、勇気づける言葉や行動です。",
           "examples": [
             {
-              "sentence": "あとではげましをおくります。",
-              "reading": "あとではげましをおくります",
-              "romaji": "atodehagemashiookurimasu"
+              "sentence": "しっぱいしたともだちに、はげましのことばをおくりました。",
+              "reading": "しっぱいしたともだちにはげましのことばをおくりました",
+              "romaji": "shippaishitatomodachinihagemashinokotobaookurimashita"
             }
           ]
         }
@@ -53109,7 +53109,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chuukoku-b04",
@@ -53133,12 +53133,12 @@
       "senses": [
         {
           "id": "ja.sense.chuukoku-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ちゅうこくは、相手の行動を改めてもらうために、問題点や危険を伝えて注意することです。",
           "examples": [
             {
-              "sentence": "あとでちゅうこくをおくります。",
-              "reading": "あとでちゅうこくをおくります",
-              "romaji": "atodechuukokuookurimasu"
+              "sentence": "せんせいからちゅうこくをうけて、あぶないこうどうをやめました。",
+              "reading": "せんせいからちゅうこくをうけてあぶないこうどうをやめました",
+              "romaji": "senseikarachuukokuouketeabunaikoudouoyamemashita"
             }
           ]
         }
@@ -53152,7 +53152,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chuui-b04",
@@ -53176,12 +53176,12 @@
       "senses": [
         {
           "id": "ja.sense.chuui-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "ちゅういは、失敗や危険を避けるために、気をつけることや意識を向けることです。",
           "examples": [
             {
-              "sentence": "あとでちゅういをおくります。",
-              "reading": "あとでちゅういをおくります",
-              "romaji": "atodechuuiookurimasu"
+              "sentence": "あしもとにちゅういして、ゆっくりあるきました。",
+              "reading": "あしもとにちゅういしてゆっくりあるきました",
+              "romaji": "ashimotonichuuishiteyukkuriarukimashita"
             }
           ]
         }
@@ -53195,7 +53195,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keikoku-b04",
@@ -53219,12 +53219,12 @@
       "senses": [
         {
           "id": "ja.sense.keikoku-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "けいこくは、危険や問題が起こる可能性を、前もって強く知らせることです。",
           "examples": [
             {
-              "sentence": "あとでけいこくをおくります。",
-              "reading": "あとでけいこくをおくります",
-              "romaji": "atodekeikokuookurimasu"
+              "sentence": "きけんをしらせるけいこくのおとがなりました。",
+              "reading": "きけんをしらせるけいこくのおとがなりました",
+              "romaji": "kikenoshiraserukeikokunootoganarimashita"
             }
           ]
         }
@@ -53238,7 +53238,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiji-b04",
@@ -53262,12 +53262,12 @@
       "senses": [
         {
           "id": "ja.sense.shiji-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "しじは、相手に何をどのように行うかを具体的に伝える指図や指示です。",
           "examples": [
             {
-              "sentence": "あとでしじをおくります。",
-              "reading": "あとでしじをおくります",
-              "romaji": "atodeshijiookurimasu"
+              "sentence": "せんせいのしじにしたがって、さぎょうをすすめました。",
+              "reading": "せんせいのしじにしたがってさぎょうをすすめました",
+              "romaji": "senseinoshijinishitagattesagyouosusumemashita"
             }
           ]
         }
@@ -53281,7 +53281,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.meirei-b04",
@@ -53305,12 +53305,12 @@
       "senses": [
         {
           "id": "ja.sense.meirei-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "めいれいは、上の立場にある人などが、相手に特定の行動をするよう命じることです。",
           "examples": [
             {
-              "sentence": "あとでめいれいをおくります。",
-              "reading": "あとでめいれいをおくります",
-              "romaji": "atodemeireiookurimasu"
+              "sentence": "じょうしからのめいれいで、すぐにしゅうりょうしました。",
+              "reading": "じょうしからのめいれいですぐにしゅうりょうしました",
+              "romaji": "joushikaranomeireidesugunishuuryoushimashita"
             }
           ]
         }
@@ -53324,7 +53324,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyoka-b04",
@@ -53348,12 +53348,12 @@
       "senses": [
         {
           "id": "ja.sense.kyoka-b04.1",
-          "definitionJa": "会話、連絡、情報交換や言語表現に関係する語。",
+          "definitionJa": "きょかは、禁止や制限されている行動を、権限のある人や組織が認めることです。",
           "examples": [
             {
-              "sentence": "あとできょかをおくります。",
-              "reading": "あとできょかをおくります",
-              "romaji": "atodekyokaookurimasu"
+              "sentence": "せんせいのきょかをもらって、しりょうをもちだしました。",
+              "reading": "せんせいのきょかをもらってしりょうをもちだしました",
+              "romaji": "senseinokyokaomoratteshiryouomochidashimashita"
             }
           ]
         }
@@ -53367,7 +53367,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shukkin-b04",
@@ -53391,12 +53391,12 @@
       "senses": [
         {
           "id": "ja.sense.shukkin-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しゅっきんは、仕事をするために職場へ行き、勤務を始めることです。",
           "examples": [
             {
-              "sentence": "しごとでしゅっきんをかくにんします。",
-              "reading": "しごとでしゅっきんをかくにんします",
-              "romaji": "shigotodeshukkinokakuninshimasu"
+              "sentence": "あさはちじにしゅっきんして、じむしょをあけました。",
+              "reading": "あさはちじにしゅっきんしてじむしょをあけました",
+              "romaji": "asahachijinishukkinshitejimushooakemashita"
             }
           ]
         }
@@ -53410,7 +53410,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taikin-b04",
@@ -53434,12 +53434,12 @@
       "senses": [
         {
           "id": "ja.sense.taikin-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "たいきんは、その日の仕事を終えて、職場から帰ることです。",
           "examples": [
             {
-              "sentence": "しごとでたいきんをかくにんします。",
-              "reading": "しごとでたいきんをかくにんします",
-              "romaji": "shigotodetaikinokakuninshimasu"
+              "sentence": "ごごごじにたいきんしました。",
+              "reading": "ごごごじにたいきんしました",
+              "romaji": "gogogojinitaikinshimashita"
             }
           ]
         }
@@ -53453,7 +53453,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kinmu-b04",
@@ -53477,12 +53477,12 @@
       "senses": [
         {
           "id": "ja.sense.kinmu-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "きんむは、会社や組織などに所属して、決められた仕事を行うことです。",
           "examples": [
             {
-              "sentence": "しごとできんむをかくにんします。",
-              "reading": "しごとできんむをかくにんします",
-              "romaji": "shigotodekinmuokakuninshimasu"
+              "sentence": "きんむじかんをまもって、まいにちしごとをしています。",
+              "reading": "きんむじかんをまもってまいにちしごとをしています",
+              "romaji": "kinmujikanomamottemainichishigotooshiteimasu"
             }
           ]
         }
@@ -53496,7 +53496,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kinmusaki-b04",
@@ -53520,12 +53520,12 @@
       "senses": [
         {
           "id": "ja.sense.kinmusaki-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "きんむさきは、仕事をするために所属している会社や職場、勤務場所です。",
           "examples": [
             {
-              "sentence": "しごとできんむさきをかくにんします。",
-              "reading": "しごとできんむさきをかくにんします",
-              "romaji": "shigotodekinmusakiokakuninshimasu"
+              "sentence": "あたらしいきんむさきまででんしゃでかよいます。",
+              "reading": "あたらしいきんむさきまででんしゃでかよいます",
+              "romaji": "atarashiikinmusakimadedenshadekayoimasu"
             }
           ]
         }
@@ -53539,7 +53539,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shouyo-b04",
@@ -53563,12 +53563,12 @@
       "senses": [
         {
           "id": "ja.sense.shouyo-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しょうよは、毎月の給料とは別に、会社などから従業員へ支給される特別な給与です。",
           "examples": [
             {
-              "sentence": "しごとでしょうよをかくにんします。",
-              "reading": "しごとでしょうよをかくにんします",
-              "romaji": "shigotodeshouyookakuninshimasu"
+              "sentence": "かいしゃからなつのしょうよがしきゅうされました。",
+              "reading": "かいしゃからなつのしょうよがしきゅうされました",
+              "romaji": "kaishakaranatsunoshouyogashikyuusaremashita"
             }
           ]
         }
@@ -53582,7 +53582,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.teate-b04",
@@ -53606,12 +53606,12 @@
       "senses": [
         {
           "id": "ja.sense.teate-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "てあては、基本給とは別に、通勤や住居、役割などの事情に応じて支給されるお金です。",
           "examples": [
             {
-              "sentence": "しごとでてあてをかくにんします。",
-              "reading": "しごとでてあてをかくにんします",
-              "romaji": "shigotodeteateokakuninshimasu"
+              "sentence": "つうきんのてあてをまいつきうけとっています。",
+              "reading": "つうきんのてあてをまいつきうけとっています",
+              "romaji": "tsuukinnoteateomaitsukiuketotteimasu"
             }
           ]
         }
@@ -53625,7 +53625,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinyakinmu-b04",
@@ -53649,12 +53649,12 @@
       "senses": [
         {
           "id": "ja.sense.shinyakinmu-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しんやきんむは、夜遅い時間から翌朝にかけて行う勤務です。",
           "examples": [
             {
-              "sentence": "しごとでしんやきんむをかくにんします。",
-              "reading": "しごとでしんやきんむをかくにんします",
-              "romaji": "shigotodeshinyakinmuokakuninshimasu"
+              "sentence": "しんやきんむのひは、ひるにじゅうぶんねておきます。",
+              "reading": "しんやきんむのひはひるにじゅうぶんねておきます",
+              "romaji": "shinyakinmunohihahirunijuubunneteokimasu"
             }
           ]
         }
@@ -53668,7 +53668,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koutai-b04",
@@ -53692,12 +53692,12 @@
       "senses": [
         {
           "id": "ja.sense.koutai-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "こうたいは、担当者や勤務時間などを、順番に入れ替えて受け持つことです。",
           "examples": [
             {
-              "sentence": "しごとでこうたいをかくにんします。",
-              "reading": "しごとでこうたいをかくにんします",
-              "romaji": "shigotodekoutaiokakuninshimasu"
+              "sentence": "あしたはこうたいでよるのばんをたんとうします。",
+              "reading": "あしたはこうたいでよるのばんをたんとうします",
+              "romaji": "ashitahakoutaideyorunobanotantoushimasu"
             }
           ]
         }
@@ -53711,7 +53711,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shifuto-b04",
@@ -53735,12 +53735,12 @@
       "senses": [
         {
           "id": "ja.sense.shifuto-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しふとは、働く人が担当する勤務時間帯や、その勤務の割り当てです。",
           "examples": [
             {
-              "sentence": "しごとでしふとをかくにんします。",
-              "reading": "しごとでしふとをかくにんします",
-              "romaji": "shigotodeshifutookakuninshimasu"
+              "sentence": "しふとをこうかんして、どようびにやすみました。",
+              "reading": "しふとをこうかんしてどようびにやすみました",
+              "romaji": "shifutookoukanshitedoyoubiniyasumimashita"
             }
           ]
         }
@@ -53754,7 +53754,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kinmuhyou-b04",
@@ -53778,12 +53778,12 @@
       "senses": [
         {
           "id": "ja.sense.kinmuhyou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "きんむひょうは、従業員ごとの勤務日や勤務時間を一覧にした表です。",
           "examples": [
             {
-              "sentence": "しごとできんむひょうをかくにんします。",
-              "reading": "しごとできんむひょうをかくにんします",
-              "romaji": "shigotodekinmuhyouokakuninshimasu"
+              "sentence": "きんむひょうをみて、らいしゅうのよていをたてました。",
+              "reading": "きんむひょうをみてらいしゅうのよていをたてました",
+              "romaji": "kinmuhyouomiteraishuunoyoteiotatemashita"
             }
           ]
         }
@@ -53797,7 +53797,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shucchou-b04",
@@ -53821,12 +53821,12 @@
       "senses": [
         {
           "id": "ja.sense.shucchou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しゅっちょうは、通常の勤務場所を離れて、仕事のために別の地域や場所へ行くことです。",
           "examples": [
             {
-              "sentence": "しごとでしゅっちょうをかくにんします。",
-              "reading": "しごとでしゅっちょうをかくにんします",
-              "romaji": "shigotodeshucchouokakuninshimasu"
+              "sentence": "らいしゅうはおおさかへしゅっちょうします。",
+              "reading": "らいしゅうはおおさかへしゅっちょうします",
+              "romaji": "raishuuhaoosakaheshucchoushimasu"
             }
           ]
         }
@@ -53840,7 +53840,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tenkin-b04",
@@ -53864,12 +53864,12 @@
       "senses": [
         {
           "id": "ja.sense.tenkin-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "てんきんは、同じ会社や組織の中で、勤務する地域や職場が変わることです。",
           "examples": [
             {
-              "sentence": "しごとでてんきんをかくにんします。",
-              "reading": "しごとでてんきんをかくにんします",
-              "romaji": "shigotodetenkinokakuninshimasu"
+              "sentence": "とうきょうからおおさかへてんきんになりました。",
+              "reading": "とうきょうからおおさかへてんきんになりました",
+              "romaji": "toukyoukaraoosakahetenkinninarimashita"
             }
           ]
         }
@@ -53883,7 +53883,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.haizoku-b04",
@@ -53907,12 +53907,12 @@
       "senses": [
         {
           "id": "ja.sense.haizoku-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "はいぞくは、社員や職員が、特定の部署や担当先に配置されることです。",
           "examples": [
             {
-              "sentence": "しごとではいぞくをかくにんします。",
-              "reading": "しごとではいぞくをかくにんします",
-              "romaji": "shigotodehaizokuokakuninshimasu"
+              "sentence": "あたらしいぶしょにはいぞくされました。",
+              "reading": "あたらしいぶしょにはいぞくされました",
+              "romaji": "atarashiibushonihaizokusaremashita"
             }
           ]
         }
@@ -53926,7 +53926,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.saiyou-b04",
@@ -53950,12 +53950,12 @@
       "senses": [
         {
           "id": "ja.sense.saiyou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "さいようは、会社や組織が、働く人として応募者を選び、雇うことです。",
           "examples": [
             {
-              "sentence": "しごとでさいようをかくにんします。",
-              "reading": "しごとでさいようをかくにんします",
-              "romaji": "shigotodesaiyouokakuninshimasu"
+              "sentence": "かいしゃがえんじにあをさいようしました。",
+              "reading": "かいしゃがえんじにあをさいようしました",
+              "romaji": "kaishagaenjiniaosaiyoushimashita"
             }
           ]
         }
@@ -53969,7 +53969,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.boshuu-b04",
@@ -53993,12 +53993,12 @@
       "senses": [
         {
           "id": "ja.sense.boshuu-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "ぼしゅうは、人材や参加者、作品などを広く集めるために呼びかけることです。",
           "examples": [
             {
-              "sentence": "しごとでぼしゅうをかくにんします。",
-              "reading": "しごとでぼしゅうをかくにんします",
-              "romaji": "shigotodeboshuuokakuninshimasu"
+              "sentence": "しんそつしゃのぼしゅうがはじまりました。",
+              "reading": "しんそつしゃのぼしゅうがはじまりました",
+              "romaji": "shinsotsushanoboshuugahajimarimashita"
             }
           ]
         }
@@ -54012,7 +54012,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mensetsu-b04",
@@ -54036,12 +54036,12 @@
       "senses": [
         {
           "id": "ja.sense.mensetsu-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "めんせつは、応募者などと直接話し、経験や考え、適性などを確かめることです。",
           "examples": [
             {
-              "sentence": "しごとでめんせつをかくにんします。",
-              "reading": "しごとでめんせつをかくにんします",
-              "romaji": "shigotodemensetsuokakuninshimasu"
+              "sentence": "めんせつでこれまでのけいけんをはなしました。",
+              "reading": "めんせつでこれまでのけいけんをはなしました",
+              "romaji": "mensetsudekoremadenokeikenohanashimashita"
             }
           ]
         }
@@ -54055,7 +54055,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oubo-b04",
@@ -54079,12 +54079,12 @@
       "senses": [
         {
           "id": "ja.sense.oubo-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "おうぼは、仕事や学校、企画などに参加したい意思を示して申し込むことです。",
           "examples": [
             {
-              "sentence": "しごとでおうぼをかくにんします。",
-              "reading": "しごとでおうぼをかくにんします",
-              "romaji": "shigotodeoubookakuninshimasu"
+              "sentence": "きぼうするしごとにおうぼしました。",
+              "reading": "きぼうするしごとにおうぼしました",
+              "romaji": "kibousurushigotoniouboshimashita"
             }
           ]
         }
@@ -54098,7 +54098,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rirekisho-b04",
@@ -54122,12 +54122,12 @@
       "senses": [
         {
           "id": "ja.sense.rirekisho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "りれきしょは、学歴や職歴、資格などを記し、応募先へ提出する書類です。",
           "examples": [
             {
-              "sentence": "しごとでりれきしょをかくにんします。",
-              "reading": "しごとでりれきしょをかくにんします",
-              "romaji": "shigotoderirekishookakuninshimasu"
+              "sentence": "りれきしょにがくれきとしょくれきをかきました。",
+              "reading": "りれきしょにがくれきとしょくれきをかきました",
+              "romaji": "rirekishonigakurekitoshokurekiokakimashita"
             }
           ]
         }
@@ -54141,7 +54141,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokumukeireki-b04",
@@ -54165,12 +54165,12 @@
       "senses": [
         {
           "id": "ja.sense.shokumukeireki-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しょくむけいれきは、これまでに担当した仕事や役割、身につけた経験をまとめた記録です。",
           "examples": [
             {
-              "sentence": "しごとでしょくむけいれきをかくにんします。",
-              "reading": "しごとでしょくむけいれきをかくにんします",
-              "romaji": "shigotodeshokumukeirekiokakuninshimasu"
+              "sentence": "しょくむけいれきにこれまでのたんとうぎょうむをまとめました。",
+              "reading": "しょくむけいれきにこれまでのたんとうぎょうむをまとめました",
+              "romaji": "shokumukeirekinikoremadenotantougyoumuomatomemashita"
             }
           ]
         }
@@ -54184,7 +54184,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koyoukeiyaku-b04",
@@ -54208,12 +54208,12 @@
       "senses": [
         {
           "id": "ja.sense.koyoukeiyaku-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "こようけいやくは、雇う側と働く側が、仕事の内容や賃金、期間などを取り決める契約です。",
           "examples": [
             {
-              "sentence": "しごとでこようけいやくをかくにんします。",
-              "reading": "しごとでこようけいやくをかくにんします",
-              "romaji": "shigotodekoyoukeiyakuokakuninshimasu"
+              "sentence": "こようけいやくのないようをよんでから、しょめいしました。",
+              "reading": "こようけいやくのないようをよんでからしょめいしました",
+              "romaji": "koyoukeiyakunonaiyouoyondekarashomeishimashita"
             }
           ]
         }
@@ -54227,7 +54227,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaiko-b04",
@@ -54251,12 +54251,12 @@
       "senses": [
         {
           "id": "ja.sense.kaiko-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "かいこは、雇用する側が、従業員との雇用関係を一方的に終了させることです。",
           "examples": [
             {
-              "sentence": "しごとでかいこをかくにんします。",
-              "reading": "しごとでかいこをかくにんします",
-              "romaji": "shigotodekaikookakuninshimasu"
+              "sentence": "ふとうなかいこをめぐって、ろうどうそうだんをしました。",
+              "reading": "ふとうなかいこをめぐってろうどうそうだんをしました",
+              "romaji": "futounakaikoomegutteroudousoudanoshimashita"
             }
           ]
         }
@@ -54270,7 +54270,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fukushoku-b04",
@@ -54294,12 +54294,12 @@
       "senses": [
         {
           "id": "ja.sense.fukushoku-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "ふくしょくは、休職や療養などで仕事を離れていた人が、再び職場に戻って働き始めることです。",
           "examples": [
             {
-              "sentence": "しごとでふくしょくをかくにんします。",
-              "reading": "しごとでふくしょくをかくにんします",
-              "romaji": "shigotodefukushokuokakuninshimasu"
+              "sentence": "びょうきがなおり、らいしゅうからふくしょくします。",
+              "reading": "びょうきがなおりらいしゅうからふくしょくします",
+              "romaji": "byoukiganaoriraishuukarafukushokushimasu"
             }
           ]
         }
@@ -54313,7 +54313,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokugyou-b04",
@@ -54337,12 +54337,12 @@
       "senses": [
         {
           "id": "ja.sense.shokugyou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しょくぎょうは、生活のために継続して行う仕事や職種です。",
           "examples": [
             {
-              "sentence": "しごとでしょくぎょうをかくにんします。",
-              "reading": "しごとでしょくぎょうをかくにんします",
-              "romaji": "shigotodeshokugyouokakuninshimasu"
+              "sentence": "しょうらいのしょくぎょうについて、せんせいにそうだんしました。",
+              "reading": "しょうらいのしょくぎょうについてせんせいにそうだんしました",
+              "romaji": "shourainoshokugyounitsuitesenseinisoudanshimashita"
             }
           ]
         }
@@ -54356,7 +54356,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.senmonshoku-b04",
@@ -54380,12 +54380,12 @@
       "senses": [
         {
           "id": "ja.sense.senmonshoku-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "せんもんしょくは、特定の分野について高度な知識や技能を使って働く職業です。",
           "examples": [
             {
-              "sentence": "しごとでせんもんしょくをかくにんします。",
-              "reading": "しごとでせんもんしょくをかくにんします",
-              "romaji": "shigotodesenmonshokuokakuninshimasu"
+              "sentence": "かれはほうりつのせんもんしょくとしてはたらいています。",
+              "reading": "かれはほうりつのせんもんしょくとしてはたらいています",
+              "romaji": "karehahouritsunosenmonshokutoshitehataraiteimasu"
             }
           ]
         }
@@ -54399,7 +54399,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.honsha-b04",
@@ -54423,12 +54423,12 @@
       "senses": [
         {
           "id": "ja.sense.honsha-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "ほんしゃは、会社全体の経営や管理を行う中心となる事業所です。",
           "examples": [
             {
-              "sentence": "しごとでほんしゃをかくにんします。",
-              "reading": "しごとでほんしゃをかくにんします",
-              "romaji": "shigotodehonshaokakuninshimasu"
+              "sentence": "ほんしゃでぜんしゃのかいぎがおこなわれました。",
+              "reading": "ほんしゃでぜんしゃのかいぎがおこなわれました",
+              "romaji": "honshadezenshanokaigigaokonawaremashita"
             }
           ]
         }
@@ -54442,7 +54442,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiten-b04",
@@ -54466,12 +54466,12 @@
       "senses": [
         {
           "id": "ja.sense.shiten-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "してんは、本社などの下に置かれ、特定の地域で業務を行う事業所です。",
           "examples": [
             {
-              "sentence": "しごとでしてんをかくにんします。",
-              "reading": "しごとでしてんをかくにんします",
-              "romaji": "shigotodeshitenokakuninshimasu"
+              "sentence": "ちほうのしてんにてんきんしました。",
+              "reading": "ちほうのしてんにてんきんしました",
+              "romaji": "chihounoshitennitenkinshimashita"
             }
           ]
         }
@@ -54485,7 +54485,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.eigyousho-b04",
@@ -54509,12 +54509,12 @@
       "senses": [
         {
           "id": "ja.sense.eigyousho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "えいぎょうしょは、商品やサービスの販売、顧客対応などを行う事業所です。",
           "examples": [
             {
-              "sentence": "しごとでえいぎょうしょをかくにんします。",
-              "reading": "しごとでえいぎょうしょをかくにんします",
-              "romaji": "shigotodeeigyoushookakuninshimasu"
+              "sentence": "えいぎょうしょでおきゃくさまをむかえました。",
+              "reading": "えいぎょうしょでおきゃくさまをむかえました",
+              "romaji": "eigyoushodeokyakusamaomukaemashita"
             }
           ]
         }
@@ -54528,7 +54528,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shorui-b04",
@@ -54552,12 +54552,12 @@
       "senses": [
         {
           "id": "ja.sense.shorui-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しょるいは、情報や手続きの内容を記録した紙や電子形式の文書です。",
           "examples": [
             {
-              "sentence": "しごとでしょるいをかくにんします。",
-              "reading": "しごとでしょるいをかくにんします",
-              "romaji": "shigotodeshoruiokakuninshimasu"
+              "sentence": "ひつようなしょるいをそろえて、まどぐちにだしました。",
+              "reading": "ひつようなしょるいをそろえてまどぐちにだしました",
+              "romaji": "hitsuyounashoruiosoroetemadoguchinidashimashita"
             }
           ]
         }
@@ -54571,7 +54571,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinseisho-b04",
@@ -54595,12 +54595,12 @@
       "senses": [
         {
           "id": "ja.sense.shinseisho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しんせいしょは、許可や登録などを求めるときに、必要事項を書いて提出する書類です。",
           "examples": [
             {
-              "sentence": "しごとでしんせいしょをかくにんします。",
-              "reading": "しごとでしんせいしょをかくにんします",
-              "romaji": "shigotodeshinseishookakuninshimasu"
+              "sentence": "しんせいしょにひつようじこうをきにゅうしました。",
+              "reading": "しんせいしょにひつようじこうをきにゅうしました",
+              "romaji": "shinseishonihitsuyoujikouokinyuushimashita"
             }
           ]
         }
@@ -54614,7 +54614,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.seikyuusho-b04",
@@ -54638,12 +54638,12 @@
       "senses": [
         {
           "id": "ja.sense.seikyuusho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "せいきゅうしょは、商品やサービスの代金を支払うよう、相手に金額や期限を知らせる書類です。",
           "examples": [
             {
-              "sentence": "しごとでせいきゅうしょをかくにんします。",
-              "reading": "しごとでせいきゅうしょをかくにんします",
-              "romaji": "shigotodeseikyuushookakuninshimasu"
+              "sentence": "せいきゅうしょのきんがくをかくにんしました。",
+              "reading": "せいきゅうしょのきんがくをかくにんしました",
+              "romaji": "seikyuushonokingakuokakuninshimashita"
             }
           ]
         }
@@ -54657,7 +54657,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mitsumorisho-b04",
@@ -54681,12 +54681,12 @@
       "senses": [
         {
           "id": "ja.sense.mitsumorisho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "みつもりしょは、仕事や商品の費用、数量、条件などを、契約前に見積もって示す書類です。",
           "examples": [
             {
-              "sentence": "しごとでみつもりしょをかくにんします。",
-              "reading": "しごとでみつもりしょをかくにんします",
-              "romaji": "shigotodemitsumorishookakuninshimasu"
+              "sentence": "こうじのまえにみつもりしょをつくりました。",
+              "reading": "こうじのまえにみつもりしょをつくりました",
+              "romaji": "koujinomaenimitsumorishootsukurimashita"
             }
           ]
         }
@@ -54700,7 +54700,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chuumonsho-b04",
@@ -54724,12 +54724,12 @@
       "senses": [
         {
           "id": "ja.sense.chuumonsho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "ちゅうもんしょは、購入したい商品やサービスの種類、数量などを記して注文する書類です。",
           "examples": [
             {
-              "sentence": "しごとでちゅうもんしょをかくにんします。",
-              "reading": "しごとでちゅうもんしょをかくにんします",
-              "romaji": "shigotodechuumonshookakuninshimasu"
+              "sentence": "ちゅうもんしょにひんもくとすうりょうをかきました。",
+              "reading": "ちゅうもんしょにひんもくとすうりょうをかきました",
+              "romaji": "chuumonshonihinmokutosuuryouokakimashita"
             }
           ]
         }
@@ -54743,7 +54743,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.houkokusho-b04",
@@ -54767,12 +54767,12 @@
       "senses": [
         {
           "id": "ja.sense.houkokusho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "ほうこくしょは、調査や仕事の結果、進み具合などを整理して伝える文書です。",
           "examples": [
             {
-              "sentence": "しごとでほうこくしょをかくにんします。",
-              "reading": "しごとでほうこくしょをかくにんします",
-              "romaji": "shigotodehoukokushookakuninshimasu"
+              "sentence": "しごとのけっかをほうこくしょにまとめました。",
+              "reading": "しごとのけっかをほうこくしょにまとめました",
+              "romaji": "shigotonokekkaohoukokushonimatomemashita"
             }
           ]
         }
@@ -54786,7 +54786,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gijiroku-b04",
@@ -54810,12 +54810,12 @@
       "senses": [
         {
           "id": "ja.sense.gijiroku-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "ぎじろくは、会議で話し合われた内容や決定事項を記録した文書です。",
           "examples": [
             {
-              "sentence": "しごとでぎじろくをかくにんします。",
-              "reading": "しごとでぎじろくをかくにんします",
-              "romaji": "shigotodegijirokuokakuninshimasu"
+              "sentence": "かいぎのぎじろくをさんかしゃにくばりました。",
+              "reading": "かいぎのぎじろくをさんかしゃにくばりました",
+              "romaji": "kaiginogijirokuosankashanikubarimashita"
             }
           ]
         }
@@ -54829,7 +54829,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keiyakusho-b04",
@@ -54853,12 +54853,12 @@
       "senses": [
         {
           "id": "ja.sense.keiyakusho-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "けいやくしょは、当事者が合意した条件や義務などを記した契約の書類です。",
           "examples": [
             {
-              "sentence": "しごとでけいやくしょをかくにんします。",
-              "reading": "しごとでけいやくしょをかくにんします",
-              "romaji": "shigotodekeiyakushookakuninshimasu"
+              "sentence": "けいやくしょのじょうけんをかくにんしました。",
+              "reading": "けいやくしょのじょうけんをかくにんしました",
+              "romaji": "keiyakushonojoukenokakuninshimashita"
             }
           ]
         }
@@ -54872,7 +54872,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.inkan-b04",
@@ -54896,12 +54896,12 @@
       "senses": [
         {
           "id": "ja.sense.inkan-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "いんかんは、本人や組織の意思を示すために、印面を紙などに押す印章です。",
           "examples": [
             {
-              "sentence": "しごとでいんかんをかくにんします。",
-              "reading": "しごとでいんかんをかくにんします",
-              "romaji": "shigotodeinkanokakuninshimasu"
+              "sentence": "しょるいにいんかんをおしてていしゅつしました。",
+              "reading": "しょるいにいんかんをおしてていしゅつしました",
+              "romaji": "shoruiniinkanooshiteteishutsushimashita"
             }
           ]
         }
@@ -54915,7 +54915,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shainshou-b04",
@@ -54939,12 +54939,12 @@
       "senses": [
         {
           "id": "ja.sense.shainshou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しゃいんしょうは、会社の従業員であることを示すために発行される身分証です。",
           "examples": [
             {
-              "sentence": "しごとでしゃいんしょうをかくにんします。",
-              "reading": "しごとでしゃいんしょうをかくにんします",
-              "romaji": "shigotodeshainshouokakuninshimasu"
+              "sentence": "しゃいんしょうをみせて、びるにはいりました。",
+              "reading": "しゃいんしょうをみせてびるにはいりました",
+              "romaji": "shainshouomisetebirunihairimashita"
             }
           ]
         }
@@ -54958,7 +54958,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.meishi-b04",
@@ -54982,12 +54982,12 @@
       "senses": [
         {
           "id": "ja.sense.meishi-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "めいしは、氏名や会社名、連絡先などを記して、相手に渡す小さなカードです。",
           "examples": [
             {
-              "sentence": "しごとでめいしをかくにんします。",
-              "reading": "しごとでめいしをかくにんします",
-              "romaji": "shigotodemeishiokakuninshimasu"
+              "sentence": "はじめてあったひととめいしをこうかんしました。",
+              "reading": "はじめてあったひととめいしをこうかんしました",
+              "romaji": "hajimeteattahitotomeishiokoukanshimashita"
             }
           ]
         }
@@ -55001,7 +55001,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nafuda-b04",
@@ -55025,12 +55025,12 @@
       "senses": [
         {
           "id": "ja.sense.nafuda-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "なふだは、名前や所属などを表示するために、服や持ち物につける札です。",
           "examples": [
             {
-              "sentence": "しごとでなふだをかくにんします。",
-              "reading": "しごとでなふだをかくにんします",
-              "romaji": "shigotodenafudaokakuninshimasu"
+              "sentence": "うけつけでなふだをうけとりました。",
+              "reading": "うけつけでなふだをうけとりました",
+              "romaji": "uketsukedenafudaouketorimashita"
             }
           ]
         }
@@ -55044,7 +55044,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kigyou-b04",
@@ -55068,12 +55068,12 @@
       "senses": [
         {
           "id": "ja.sense.kigyou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "きぎょうは、商品やサービスを提供し、利益や社会的な目的のために事業を行う組織です。",
           "examples": [
             {
-              "sentence": "しごとできぎょうをかくにんします。",
-              "reading": "しごとできぎょうをかくにんします",
-              "romaji": "shigotodekigyouokakuninshimasu"
+              "sentence": "あたらしいきぎょうがこのまちにほんしゃをつくりました。",
+              "reading": "あたらしいきぎょうがこのまちにほんしゃをつくりました",
+              "romaji": "atarashiikigyougakonomachinihonshaotsukurimashita"
             }
           ]
         }
@@ -55087,7 +55087,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kabushikigaisha-b04",
@@ -55111,12 +55111,12 @@
       "senses": [
         {
           "id": "ja.sense.kabushikigaisha-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "かぶしきがいしゃは、株式を発行して資金を集め、株主によって所有される会社の形態です。",
           "examples": [
             {
-              "sentence": "しごとでかぶしきがいしゃをかくにんします。",
-              "reading": "しごとでかぶしきがいしゃをかくにんします",
-              "romaji": "shigotodekabushikigaishaokakuninshimasu"
+              "sentence": "かぶしきがいしゃをせつりつするには、とうきがひつようです。",
+              "reading": "かぶしきがいしゃをせつりつするにはとうきがひつようです",
+              "romaji": "kabushikigaishaosetsuritsusurunihatoukigahitsuyoudesu"
             }
           ]
         }
@@ -55130,7 +55130,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kojinjigyou-b04",
@@ -55154,12 +55154,12 @@
       "senses": [
         {
           "id": "ja.sense.kojinjigyou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "こじんじぎょうは、個人が自分の名義と責任で営む事業です。",
           "examples": [
             {
-              "sentence": "しごとでこじんじぎょうをかくにんします。",
-              "reading": "しごとでこじんじぎょうをかくにんします",
-              "romaji": "shigotodekojinjigyouokakuninshimasu"
+              "sentence": "こじんじぎょうとして、じぶんのみせをうんえいしています。",
+              "reading": "こじんじぎょうとしてじぶんのみせをうんえいしています",
+              "romaji": "kojinjigyoutoshitejibunnomiseouneishiteimasu"
             }
           ]
         }
@@ -55173,7 +55173,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jigyounushi-b04",
@@ -55197,12 +55197,12 @@
       "senses": [
         {
           "id": "ja.sense.jigyounushi-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "じぎょうぬしは、事業を経営し、その活動について責任を負う人や組織です。",
           "examples": [
             {
-              "sentence": "しごとでじぎょうぬしをかくにんします。",
-              "reading": "しごとでじぎょうぬしをかくにんします",
-              "romaji": "shigotodejigyounushiokakuninshimasu"
+              "sentence": "じぎょうぬしがあたらしいてんぽをひらきました。",
+              "reading": "じぎょうぬしがあたらしいてんぽをひらきました",
+              "romaji": "jigyounushigaatarashiitenpoohirakimashita"
             }
           ]
         }
@@ -55216,7 +55216,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.torihikisaki-b04",
@@ -55240,12 +55240,12 @@
       "senses": [
         {
           "id": "ja.sense.torihikisaki-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "とりひきさきは、商品やサービスの売買、契約などで取引を行う相手の会社や人です。",
           "examples": [
             {
-              "sentence": "しごとでとりひきさきをかくにんします。",
-              "reading": "しごとでとりひきさきをかくにんします",
-              "romaji": "shigotodetorihikisakiokakuninshimasu"
+              "sentence": "とりひきさきとねだんやのうきをそうだんしました。",
+              "reading": "とりひきさきとねだんやのうきをそうだんしました",
+              "romaji": "torihikisakitonedanyanoukiosoudanshimashita"
             }
           ]
         }
@@ -55259,7 +55259,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shusseki-b04",
@@ -55283,12 +55283,12 @@
       "senses": [
         {
           "id": "ja.sense.shusseki-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しゅっせきは、会議や勤務など、予定された集まりや活動に参加することです。",
           "examples": [
             {
-              "sentence": "しごとでしゅっせきをかくにんします。",
-              "reading": "しごとでしゅっせきをかくにんします",
-              "romaji": "shigotodeshussekiokakuninshimasu"
+              "sentence": "しゅっせきしゃのなまえを、うけつけでかくにんしました。",
+              "reading": "しゅっせきしゃのなまえをうけつけでかくにんしました",
+              "romaji": "shussekishanonamaeouketsukedekakuninshimashita"
             }
           ]
         }
@@ -55302,7 +55302,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuuryou-b04",
@@ -55326,12 +55326,12 @@
       "senses": [
         {
           "id": "ja.sense.shuuryou-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しゅうりょうは、作業や活動、期間などが終わること、または終えることです。",
           "examples": [
             {
-              "sentence": "しごとでしゅうりょうをかくにんします。",
-              "reading": "しごとでしゅうりょうをかくにんします",
-              "romaji": "shigotodeshuuryouokakuninshimasu"
+              "sentence": "さぎょうのしゅうりょうじこくをほうこくしました。",
+              "reading": "さぎょうのしゅうりょうじこくをほうこくしました",
+              "romaji": "sagyounoshuuryoujikokuohoukokushimashita"
             }
           ]
         }
@@ -55345,7 +55345,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinchoku-b04",
@@ -55369,12 +55369,12 @@
       "senses": [
         {
           "id": "ja.sense.shinchoku-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "しんちょくは、仕事や計画などが、予定に対してどの程度進んでいるかという状況です。",
           "examples": [
             {
-              "sentence": "しごとでしんちょくをかくにんします。",
-              "reading": "しごとでしんちょくをかくにんします",
-              "romaji": "shigotodeshinchokuokakuninshimasu"
+              "sentence": "ぷろじぇくとのしんちょくをまいしゅうかくにんします。",
+              "reading": "ぷろじぇくとのしんちょくをまいしゅうかくにんします",
+              "romaji": "purojikutonoshinchokuomaishuukakuninshimasu"
             }
           ]
         }
@@ -55388,7 +55388,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nouki-b04",
@@ -55412,12 +55412,12 @@
       "senses": [
         {
           "id": "ja.sense.nouki-b04.1",
-          "definitionJa": "職場、雇用、業務や事業活動に関係する語。",
+          "definitionJa": "のうきは、商品や成果物などを相手に納めることになっている期限です。",
           "examples": [
             {
-              "sentence": "しごとでのうきをかくにんします。",
-              "reading": "しごとでのうきをかくにんします",
-              "romaji": "shigotodenoukiokakuninshimasu"
+              "sentence": "のうきにまにあうように、さぎょうをすすめています。",
+              "reading": "のうきにまにあうようにさぎょうをすすめています",
+              "romaji": "noukinimaniauyounisagyouosusumeteimasu"
             }
           ]
         }
@@ -55431,7 +55431,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ongaku-b04",
@@ -55455,12 +55455,12 @@
       "senses": [
         {
           "id": "ja.sense.ongaku-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おんがくは、声や楽器などの音を組み合わせ、リズムや旋律、調和を作る芸術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにおんがくをたのしみます。",
-              "reading": "しゅうまつにおんがくをたのしみます",
-              "romaji": "shuumatsuniongakuotanoshimimasu"
+              "sentence": "おんがくをききながら、へやをそうじしました。",
+              "reading": "おんがくをききながらへやをそうじしました",
+              "romaji": "ongakuokikinagaraheyaosoujishimashita"
             }
           ]
         }
@@ -55474,7 +55474,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bijutsu-b04",
@@ -55498,12 +55498,12 @@
       "senses": [
         {
           "id": "ja.sense.bijutsu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "びじゅつは、絵画や彫刻など、形や色を使って美しさや考えを表現する芸術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにびじゅつをたのしみます。",
-              "reading": "しゅうまつにびじゅつをたのしみます",
-              "romaji": "shuumatsunibijutsuotanoshimimasu"
+              "sentence": "びじゅつのてんらんかいで、えをゆっくりかんしょうしました。",
+              "reading": "びじゅつのてんらんかいでえをゆっくりかんしょうしました",
+              "romaji": "bijutsunotenrankaideeoyukkurikanshoushimashita"
             }
           ]
         }
@@ -55517,7 +55517,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.engeki-b04",
@@ -55541,12 +55541,12 @@
       "senses": [
         {
           "id": "ja.sense.engeki-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "えんげきは、俳優が舞台などで役を演じ、物語や出来事を観客に見せる芸術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにえんげきをたのしみます。",
-              "reading": "しゅうまつにえんげきをたのしみます",
-              "romaji": "shuumatsuniengekiotanoshimimasu"
+              "sentence": "えんげきのこうえんをみて、はいゆうのえんぎにかんどうしました。",
+              "reading": "えんげきのこうえんをみてはいゆうのえんぎにかんどうしました",
+              "romaji": "engekinokouenomitehaiyuunoenginikandoushimashita"
             }
           ]
         }
@@ -55560,7 +55560,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.butai-b04",
