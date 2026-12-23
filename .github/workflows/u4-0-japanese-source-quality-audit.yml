@@ -2,7 +2,7 @@ name: U4.0 Japanese source quality audit
 on:
   pull_request:
     branches:
-      - main
+      - u4.0-japanese-expansion
     paths:
       - 'content/languages/ja/dictionary/source-content.json'
       - 'scripts/japanese/audit-japanese-source-quality.mjs'
@@ -14,6 +14,7 @@ on:
       - 'content/languages/ja/dictionary/source-content.json'
       - 'scripts/japanese/audit-japanese-source-quality.mjs'
       - 'tests/u4-0-japanese-source-quality-audit.test.mjs'
+      - '.github/workflows/u4-0-japanese-source-quality-audit.yml'
 jobs:
   audit:
     runs-on: ubuntu-latest
