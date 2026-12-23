@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-06",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-07",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -13002,7 +13002,7 @@
           "examples": [
             {
               "sentence": "そふはまいあさしんぶんをよみます。",
-              "reading": "そふはまいあさしんぶんをよみます。",
+              "reading": "そふはまいあさしんぶんをよみます",
               "romaji": "sofu wa mai asa shinbun o yomimasu"
             }
           ]
@@ -13017,7 +13017,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13045,7 +13045,7 @@
           "examples": [
             {
               "sentence": "そぼはにわではなをそだてています。",
-              "reading": "そぼはにわではなをそだてています。",
+              "reading": "そぼはにわではなをそだてています",
               "romaji": "sobo wa niwa de hana o sodatete imasu"
             }
           ]
@@ -13060,7 +13060,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13088,7 +13088,7 @@
           "examples": [
             {
               "sentence": "まごとこうえんであそびました。",
-              "reading": "まごとこうえんであそびました。",
+              "reading": "まごとこうえんであそびました",
               "romaji": "mago to kouen de asobimashita"
             }
           ]
@@ -13103,7 +13103,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13131,7 +13131,7 @@
           "examples": [
             {
               "sentence": "しんせきがしゅうまつにあつまります。",
-              "reading": "しんせきがしゅうまつにあつまります。",
+              "reading": "しんせきがしゅうまつにあつまります",
               "romaji": "shinseki ga shuumatsu ni atsumarimasu"
             }
           ]
@@ -13146,7 +13146,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13174,7 +13174,7 @@
           "examples": [
             {
               "sentence": "ともだちとえいがをみにいきます。",
-              "reading": "ともだちとえいがをみにいきます。",
+              "reading": "ともだちとえいがをみにいきます",
               "romaji": "tomodachi to eiga o mi ni ikimasu"
             }
           ]
@@ -13189,7 +13189,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13217,7 +13217,7 @@
           "examples": [
             {
               "sentence": "ゆうじんからてがみがとどきました。",
-              "reading": "ゆうじんからてがみがとどきました。",
+              "reading": "ゆうじんからてがみがとどきました",
               "romaji": "yuujin kara tegami ga todokimashita"
             }
           ]
@@ -13232,7 +13232,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13260,7 +13260,7 @@
           "examples": [
             {
               "sentence": "せんぱいにしごとのやりかたをおしえてもらいました。",
-              "reading": "せんぱいにしごとのやりかたをおしえてもらいました。",
+              "reading": "せんぱいにしごとのやりかたをおしえてもらいました",
               "romaji": "senpai ni shigoto no yarikata o oshiete moraimashita"
             }
           ]
@@ -13275,7 +13275,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13303,7 +13303,7 @@
           "examples": [
             {
               "sentence": "こうはいにしりょうをわたしました。",
-              "reading": "こうはいにしりょうをわたしました。",
+              "reading": "こうはいにしりょうをわたしました",
               "romaji": "kouhai ni shiryou o watashimashita"
             }
           ]
@@ -13318,7 +13318,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13346,7 +13346,7 @@
           "examples": [
             {
               "sentence": "どうりょうといっしょにひるごはんをたべます。",
-              "reading": "どうりょうといっしょにひるごはんをたべます。",
+              "reading": "どうりょうといっしょにひるごはんをたべます",
               "romaji": "douryou to issho ni hirugohan o tabemasu"
             }
           ]
@@ -13361,7 +13361,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13389,7 +13389,7 @@
           "examples": [
             {
               "sentence": "じょうしにしんちょくをほうこくしました。",
-              "reading": "じょうしにしんちょくをほうこくしました。",
+              "reading": "じょうしにしんちょくをほうこくしました",
               "romaji": "joushi ni shinchoku o houkoku shimashita"
             }
           ]
@@ -13404,7 +13404,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13432,7 +13432,7 @@
           "examples": [
             {
               "sentence": "ぶかにしごとをおねがいしました。",
-              "reading": "ぶかにしごとをおねがいしました。",
+              "reading": "ぶかにしごとをおねがいしました",
               "romaji": "buka ni shigoto o onegai shimashita"
             }
           ]
@@ -13447,7 +13447,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13475,7 +13475,7 @@
           "examples": [
             {
               "sentence": "せんせいにしつもんをしました。",
-              "reading": "せんせいにしつもんをしました。",
+              "reading": "せんせいにしつもんをしました",
               "romaji": "sensei ni shitsumon o shimashita"
             }
           ]
@@ -13490,7 +13490,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13518,7 +13518,7 @@
           "examples": [
             {
               "sentence": "がくせいはとしょかんでべんきょうしています。",
-              "reading": "がくせいはとしょかんでべんきょうしています。",
+              "reading": "がくせいはとしょかんでべんきょうしています",
               "romaji": "gakusei wa toshokan de benkyou shite imasu"
             }
           ]
@@ -13533,7 +13533,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13561,7 +13561,7 @@
           "examples": [
             {
               "sentence": "せいとはきょうしつでせんせいのはなしをききます。",
-              "reading": "せいとはきょうしつでせんせいのはなしをききます。",
+              "reading": "せいとはきょうしつでせんせいのはなしをききます",
               "romaji": "seito wa kyoushitsu de sensei no hanashi o kikimasu"
             }
           ]
@@ -13576,7 +13576,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13604,7 +13604,7 @@
           "examples": [
             {
               "sentence": "いしゃにみてもらいました。",
-              "reading": "いしゃにみてもらいました。",
+              "reading": "いしゃにみてもらいました",
               "romaji": "isha ni mite moraimashita"
             }
           ]
@@ -13619,7 +13619,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13647,7 +13647,7 @@
           "examples": [
             {
               "sentence": "かんごしがびょういんでかんじゃをたすけています。",
-              "reading": "かんごしがびょういんでかんじゃをたすけています。",
+              "reading": "かんごしがびょういんでかんじゃをたすけています",
               "romaji": "kangoshi ga byouin de kanja o tasukete imasu"
             }
           ]
@@ -13662,7 +13662,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13690,7 +13690,7 @@
           "examples": [
             {
               "sentence": "けいさつかんがこうさてんでこうつうをせいりしています。",
-              "reading": "けいさつかんがこうさてんでこうつうをせいりしています。",
+              "reading": "けいさつかんがこうさてんでこうつうをせいりしています",
               "romaji": "keisatsukan ga kousaten de koutsuu o seiri shite imasu"
             }
           ]
@@ -13705,7 +13705,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13733,7 +13733,7 @@
           "examples": [
             {
               "sentence": "てんいんにサイズをききました。",
-              "reading": "てんいんにさいずをききました。",
+              "reading": "てんいんにさいずをききました",
               "romaji": "tenin ni saizu o kikimashita"
             }
           ]
@@ -13748,7 +13748,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "health"
       ]
@@ -13776,7 +13776,7 @@
           "examples": [
             {
               "sentence": "きゃくがみせにはいってきました。",
-              "reading": "きゃくがみせにはいってきました。",
+              "reading": "きゃくがみせにはいってきました",
               "romaji": "kyaku ga mise ni haitte kimashita"
             }
           ]
@@ -13791,7 +13791,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13819,7 +13819,7 @@
           "examples": [
             {
               "sentence": "かいしゃいんはまいあさでんしゃでつうきんします。",
-              "reading": "かいしゃいんはまいあさでんしゃでつうきんします。",
+              "reading": "かいしゃいんはまいあさでんしゃでつうきんします",
               "romaji": "kaishain wa mai asa densha de tsuukin shimasu"
             }
           ]
@@ -13834,7 +13834,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13862,7 +13862,7 @@
           "examples": [
             {
               "sentence": "しゃちょうがあたらしいけいかくをせつめいしました。",
-              "reading": "しゃちょうがあたらしいけいかくをせつめいしました。",
+              "reading": "しゃちょうがあたらしいけいかくをせつめいしました",
               "romaji": "shachou ga atarashii keikaku o setsumei shimashita"
             }
           ]
@@ -13877,7 +13877,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "people"
       ]
@@ -13905,7 +13905,7 @@
           "examples": [
             {
               "sentence": "うんてんしゅはあんぜんうんてんをこころがけます。",
-              "reading": "うんてんしゅはあんぜんうんてんをこころがけます。",
+              "reading": "うんてんしゅはあんぜんうんてんをこころがけます",
               "romaji": "untenshu wa anzen unten o kokorogakemasu"
             }
           ]
@@ -13920,7 +13920,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "health"
       ]
@@ -13948,7 +13948,7 @@
           "examples": [
             {
               "sentence": "りょうりにんがきょうのおすすめをつくっています。",
-              "reading": "りょうりにんがきょうのおすすめをつくっています。",
+              "reading": "りょうりにんがきょうのおすすめをつくっています",
               "romaji": "ryourinin ga kyou no osusume o tsukutte imasu"
             }
           ]
@@ -13963,7 +13963,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -13991,7 +13991,7 @@
           "examples": [
             {
               "sentence": "えきいんにでんしゃのじこくをたずねました。",
-              "reading": "えきいんにでんしゃのじこくをたずねました。",
+              "reading": "えきいんにでんしゃのじこくをたずねました",
               "romaji": "ekiin ni densha no jikoku o tazunemashita"
             }
           ]
@@ -14006,7 +14006,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -14034,7 +14034,7 @@
           "examples": [
             {
               "sentence": "かしゅがステージでうたっています。",
-              "reading": "かしゅがすてーじでうたっています。",
+              "reading": "かしゅがすてーじでうたっています",
               "romaji": "kashu ga suteeji de utatte imasu"
             }
           ]
@@ -14049,7 +14049,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -14077,7 +14077,7 @@
           "examples": [
             {
               "sentence": "はいゆうがえいがにでています。",
-              "reading": "はいゆうがえいがにでています。",
+              "reading": "はいゆうがえいがにでています",
               "romaji": "haiyuu ga eiga ni dete imasu"
             }
           ]
@@ -14092,7 +14092,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -14120,7 +14120,7 @@
           "examples": [
             {
               "sentence": "さっかがあたらしいしょうせつをかいています。",
-              "reading": "さっかがあたらしいしょうせつをかいています。",
+              "reading": "さっかがあたらしいしょうせつをかいています",
               "romaji": "sakka ga atarashii shousetsu o kaite imasu"
             }
           ]
@@ -14135,7 +14135,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -14163,7 +14163,7 @@
           "examples": [
             {
               "sentence": "きょうはともだちとひるごはんをたべます。",
-              "reading": "きょうはともだちとひるごはんをたべます。",
+              "reading": "きょうはともだちとひるごはんをたべます",
               "romaji": "kyou wa tomodachi to hirugohan o tabemasu"
             }
           ]
@@ -14178,7 +14178,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "time"
       ]
@@ -14206,7 +14206,7 @@
           "examples": [
             {
               "sentence": "あしたはあめがふるそうです。",
-              "reading": "あしたはあめがふるそうです。",
+              "reading": "あしたはあめがふるそうです",
               "romaji": "ashita wa ame ga furu sou desu"
             }
           ]
@@ -14221,7 +14221,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "time"
       ]
@@ -14249,7 +14249,7 @@
           "examples": [
             {
               "sentence": "きのうはかぞくとこうえんへいきました。",
-              "reading": "きのうはかぞくとこうえんへいきました。",
+              "reading": "きのうはかぞくとこうえんへいきました",
               "romaji": "kinou wa kazoku to kouen e ikimashita"
             }
           ]
@@ -14264,7 +14264,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "time"
       ]
