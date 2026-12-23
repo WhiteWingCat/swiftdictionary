@@ -5,7 +5,15 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const sourcePath = path.join(root, "content/languages/ja/dictionary/source-content.json");
 const source = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
-const GENERIC_EXAMPLE = /という言葉を覚えました/;
+const GENERIC_EXAMPLES = [
+  /という言葉を覚えました/,
+  /^きょうは.+をかんさつしました。$/,
+  /^けんこうのために.+にきをつけます。$/,
+  /^じゅぎょうのあとで.+をふくしゅうします。$/,
+  /^あとで.+をおくります。$/,
+  /^しごとで.+をかくにんします。$/,
+  /^しゅうまつに.+をたのしみます。$/,
+];
 const GENERIC_DEFINITION = /(?:に関係する語|専門的な議論、公共的な課題、分析や運営に関係する語)\。?$/;
 
 const findings = [];
@@ -16,8 +24,8 @@ for (const word of source.words ?? []) {
       findings.push({ ...base, field: `senses[${index}].definitionJa`, severity: "blocker", reason: "Generic category/advanced-template definition; does not explain the lexical meaning." });
     }
     for (const [exampleIndex, example] of (sense.examples ?? []).entries()) {
-      if (GENERIC_EXAMPLE.test(example.sentence ?? "")) {
-        findings.push({ ...base, field: `senses[${index}].examples[${exampleIndex}].sentence`, severity: "blocker", reason: "Placeholder sentence merely announces that the word was learned." });
+      if (GENERIC_EXAMPLES.some(pattern => pattern.test(example.sentence ?? ""))) {
+        findings.push({ ...base, field: `senses[${index}].examples[${exampleIndex}].sentence`, severity: "blocker", reason: "Template sentence does not demonstrate natural, word-specific usage in context." });
       }
     }
     if ((sense.examples ?? []).length === 0) {
