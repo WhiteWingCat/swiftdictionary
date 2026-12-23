@@ -1,0 +1,27 @@
+name: U4.0 Staging Translation Worker Scheduler
+on:
+  schedule:
+    - cron: '13 */2 * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: u4-0-staging-translation-dispatcher
+  cancel-in-progress: false
+jobs:
+  dispatch-staging-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch bounded worker on the U4.0 feature branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST \
+            repos/${GITHUB_REPOSITORY}/actions/workflows/u3-11-translation-worker.yml/dispatches \
+            -f ref=u4.0-japanese-expansion \
+            -F inputs[limit]=1000 \
+            -F inputs[scan_course_inventory]=false \
+            -F inputs[scan_target_language]=ja \
+            -F inputs[scan_source_language]=en \
+            -F inputs[scan_configure_rollout]=false
