@@ -174,7 +174,7 @@ assert(build.includes("daily-learning[.]js") && /3.10.0-ja55/.test(build));
 assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=4\.0.0-ja1/.test(line)));
 assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css") && /v=4\.0\.0-ja1/.test(line)));
 assert(build.split("\n").some(line=>line.includes("feature-loader[.]js") && /v=4\.0.0-ja1/.test(line)));
-assert(build.includes("feature-loader[.]js") && /3\.10\.0-ja55/.test(build));
+assert(build.includes("feature-loader[.]js") && /4\.0\.0-ja1/.test(build));
 
 assert(daily.includes(" ? 120 : 500"));
 
@@ -227,7 +227,7 @@ assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-cards.single-column") && css.includes("grid-template-columns:minmax(0,1fr)!important"));
 assert(css.includes('.daily-activity-card-action .primary-button{width:100%;min-height:46px'));
 assert.match(featureLoader,/daily-learning\.js\?v=[^"']+/);
-assert.match(featureLoader,/lessons\.js\?v=3\.10\.0-ja55/);
+assert.match(featureLoader,/lessons\.js\?v=4\.0\.0-ja1/);
 
 // U3.4 visual acceptance: the page identity must be expressed through its full gradient surface system.
 assert(html.includes("U3.4 Dictionary visual correction"));
