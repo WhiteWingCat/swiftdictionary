@@ -37,7 +37,7 @@ assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
-assert.match(featureLoader,/lessons-ui\.css\?v=3\.4\.0-p\d+/);
+assert.match(featureLoader,/lessons-ui\.css\?v=4\.0\.0-ja1/);
 assert(!css.includes(".daily-activity-tab-indicator{\n  display:inline-flex"), "Daily Learning tabs must not display +/- expand/collapse icons.");
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-tab-indicator{display:none!important}"));
 assert(!css.includes(".daily-activity-allowance-track{"), "Daily Learning allowance must not include a gauge or progress track.");
@@ -169,11 +169,11 @@ assert(css.includes("transition:transform .48s cubic-bezier(.2,.75,.25,1) !impor
 assert(css.includes("#dailyActivityReader.open .daily-activity-modal"));
 assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
-assert.match(featureLoader,/lessons-ui\.css\?v=3\.4\.0-p\d+/);
+assert.match(featureLoader,/lessons-ui\.css\?v=4\.0\.0-ja1/);
 assert(build.includes("daily-learning[.]js") && /3.10.0-ja55/.test(build));
-assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=3\.10\.0-ja55/.test(line)));
-assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css") && /v=3\.4\.0-p\d+/.test(line)));
-assert(build.split("\n").some(line=>line.includes("feature-loader[.]js") && /v=3\.10\.0-ja55/.test(line)));
+assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=4\.0.0-ja1/.test(line)));
+assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css") && /v=4\.0\.0-ja1/.test(line)));
+assert(build.split("\n").some(line=>line.includes("feature-loader[.]js") && /v=4\.0.0-ja1/.test(line)));
 assert(build.includes("feature-loader[.]js") && /3\.10\.0-ja55/.test(build));
 
 assert(daily.includes(" ? 120 : 500"));
@@ -240,7 +240,7 @@ assert(css.includes("#lessonsPage #lessonLibrary .lesson-card{"));
 assert(css.includes("#lessonsPage .daily-activity-panel{"));
 assert(css.includes("#lessonDetailPage #lessonReader.lesson-detail-reader{"));
 assert(css.includes("#lessonDetailPage #lessonReaderContent .lesson-practice-box{"));
-assert.match(featureLoader,/lessons-ui\.css\?v=3\.4\.0-p\d+/);
+assert.match(featureLoader,/lessons-ui\.css\?v=4\.0\.0-ja1/);
 
 
 assert(!html.includes('id="dailyLearningIntro"') && !html.includes('id="dailyLearningAllowanceNote"'));
