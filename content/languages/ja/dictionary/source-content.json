@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-23",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-24",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -3025,6 +3025,191 @@
         "modelName": "ChatGPT",
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
+      },
+      "revision": 1
+    },
+    {
+      "id": "ja.kanji.u6b21",
+      "character": "次",
+      "meaningsJa": [
+        "順序や時間がすぐ後に続くこと。次のもの。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.u6b21.tsugikai",
+          "kana": "じ",
+          "romaji": "ji",
+          "type": "on",
+          "contextWordId": "ja.word.tsugikai-b04",
+          "noteJa": "「次回」のような熟語で使われる音読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.u6b21.tsugikai",
+      "relatedWordIds": [
+        "ja.word.tsugikai-b04"
+      ],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "low",
+        "rationale": "熟語で使われる基本的な漢字として暫定配置。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 Japanese source quality remediation batch 24",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-23"
+      },
+      "revision": 1
+    },
+    {
+      "id": "ja.kanji.u56de",
+      "character": "回",
+      "meaningsJa": [
+        "物事の回数や、順番における一つの機会を数える単位。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.u56de.tsugikai",
+          "kana": "かい",
+          "romaji": "kai",
+          "type": "on",
+          "contextWordId": "ja.word.tsugikai-b04",
+          "noteJa": "「次回」のように機会や順番を表す熟語で使われる音読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.u56de.tsugikai",
+      "relatedWordIds": [
+        "ja.word.tsugikai-b04"
+      ],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "low",
+        "rationale": "回数や機会を表す熟語で使われる漢字として暫定配置。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 Japanese source quality remediation batch 24",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-23"
+      },
+      "revision": 1
+    },
+    {
+      "id": "ja.kanji.u770c",
+      "character": "県",
+      "meaningsJa": [
+        "日本の地方行政区画の一つ。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.u770c.kenchousha",
+          "kana": "けん",
+          "romaji": "ken",
+          "type": "on",
+          "contextWordId": "ja.word.kenchousho-b04",
+          "noteJa": "「県庁」など、都道府県に関する熟語で使われる音読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.u770c.kenchousha",
+      "relatedWordIds": [
+        "ja.word.kenchousho-b04"
+      ],
+      "jlpt": {
+        "band": "N3",
+        "classification": "estimated",
+        "confidence": "low",
+        "rationale": "行政区画を表す基本的な漢字として暫定配置。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 Japanese source quality remediation batch 24",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-23"
+      },
+      "revision": 1
+    },
+    {
+      "id": "ja.kanji.u5e81",
+      "character": "庁",
+      "meaningsJa": [
+        "行政事務を取り扱う役所や行政機関。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.u5e81.kenchousha",
+          "kana": "ちょう",
+          "romaji": "chou",
+          "type": "on",
+          "contextWordId": "ja.word.kenchousho-b04",
+          "noteJa": "「県庁」など、行政機関を表す熟語で使われる音読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.u5e81.kenchousha",
+      "relatedWordIds": [
+        "ja.word.kenchousho-b04"
+      ],
+      "jlpt": {
+        "band": "N2",
+        "classification": "estimated",
+        "confidence": "low",
+        "rationale": "行政機関を表す熟語で使われる漢字として暫定配置。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 Japanese source quality remediation batch 24",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-23"
+      },
+      "revision": 1
+    },
+    {
+      "id": "ja.kanji.u820e",
+      "character": "舎",
+      "meaningsJa": [
+        "人が住んだり活動したりするための建物。"
+      ],
+      "readings": [
+        {
+          "id": "ja.reading.u820e.kenchousha",
+          "kana": "しゃ",
+          "romaji": "sha",
+          "type": "on",
+          "contextWordId": "ja.word.kenchousho-b04",
+          "noteJa": "「県庁舎」など、建物を表す熟語で使われる音読み。"
+        }
+      ],
+      "gridReadingId": "ja.reading.u820e.kenchousha",
+      "relatedWordIds": [
+        "ja.word.kenchousho-b04"
+      ],
+      "jlpt": {
+        "band": "N2",
+        "classification": "estimated",
+        "confidence": "low",
+        "rationale": "建物を表す熟語で使われる漢字として暫定配置。"
+      },
+      "provenance": {
+        "sourceType": "model-assisted",
+        "sourceName": "SwiftDictionary U4.0 Japanese source quality remediation batch 24",
+        "license": "Original generated text; no third-party corpus text included",
+        "licenseStatus": "verified",
+        "modelName": "ChatGPT",
+        "modelVersion": "GPT-6",
+        "generatedAt": "2026-12-23"
       },
       "revision": 1
     }
@@ -41509,7 +41694,10 @@
       "partOfSpeech": [
         "noun"
       ],
-      "characterComponents": [],
+      "characterComponents": [
+        "ja.kanji.u6b21",
+        "ja.kanji.u56de"
+      ],
       "relatedWordIds": [],
       "categories": [
         "time"
@@ -41542,7 +41730,17 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3,
+      "furigana": [
+        {
+          "surface": "次",
+          "reading": "じ"
+        },
+        {
+          "surface": "回",
+          "reading": "かい"
+        }
+      ]
     },
     {
       "id": "ja.word.maemotte-b04",
@@ -42068,7 +42266,11 @@
       "partOfSpeech": [
         "noun"
       ],
-      "characterComponents": [],
+      "characterComponents": [
+        "ja.kanji.u770c",
+        "ja.kanji.u5e81",
+        "ja.kanji.u820e"
+      ],
       "relatedWordIds": [],
       "categories": [
         "places"
@@ -42101,7 +42303,21 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4,
+      "furigana": [
+        {
+          "surface": "県",
+          "reading": "けん"
+        },
+        {
+          "surface": "庁",
+          "reading": "ちょう"
+        },
+        {
+          "surface": "舎",
+          "reading": "しゃ"
+        }
+      ]
     },
     {
       "id": "ja.word.shiyakusho-b04",
