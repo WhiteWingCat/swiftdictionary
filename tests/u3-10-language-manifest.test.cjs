@@ -36,7 +36,7 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.equal(ja.packages.dictionary.targetHeadwordCount,1000);
  for(const [name,feature] of Object.entries(ja.packages)){
   if(name==="dictionary") continue;
-  assert.equal(feature.status,"not-started");
+  assert.equal(feature.status,"in-progress-not-runtime");
   assert.deepEqual(feature.files,[]);
  }
 });
