@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-14",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-15",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -35288,12 +35288,12 @@
       "senses": [
         {
           "id": "ja.sense.oshiire-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "押し入れは、布団や衣類、季節用品などをしまうために、和室の壁面に設けられる戸付きの収納場所です。",
           "examples": [
             {
-              "sentence": "へやにおしいれがあります。",
-              "reading": "へやにおしいれがあります",
-              "romaji": "heyanioshiiregaarimasu"
+              "sentence": "客が来る前に押し入れを片づけました。",
+              "reading": "きゃくがくるまえにおしいれをかたづけました。",
+              "romaji": "Kyaku ga kuru mae ni oshiire o katazukemashita."
             }
           ]
         }
@@ -35307,7 +35307,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tansu-b04",
@@ -35331,12 +35331,12 @@
       "senses": [
         {
           "id": "ja.sense.tansu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "たんすは、衣類などを収納するための、引き出しや扉が付いた家具です。",
           "examples": [
             {
-              "sentence": "へやにたんすがあります。",
-              "reading": "へやにたんすがあります",
-              "romaji": "heyanitansugaarimasu"
+              "sentence": "たんすに冬の服をしまいました。",
+              "reading": "たんすにふゆのふくをしまいました。",
+              "romaji": "Tansu ni fuyu no fuku o shimaimashita."
             }
           ]
         }
@@ -35350,7 +35350,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hikidashi-b04",
@@ -35374,12 +35374,12 @@
       "senses": [
         {
           "id": "ja.sense.hikidashi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "引き出しは、机やたんすなどに取り付けられ、手前に引いて開ける収納部分です。",
           "examples": [
             {
-              "sentence": "へやにひきだしがあります。",
-              "reading": "へやにひきだしがあります",
-              "romaji": "heyanihikidashigaarimasu"
+              "sentence": "机の引き出しに文房具を入れました。",
+              "reading": "つくえのひきだしにぶんぼうぐをいれました。",
+              "romaji": "Tsukue no hikidashi ni bunbougu o iremashita."
             }
           ]
         }
@@ -35393,7 +35393,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.genkanmatto-b04",
@@ -35417,12 +35417,12 @@
       "senses": [
         {
           "id": "ja.sense.genkanmatto-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "玄関マットは、玄関の床に敷き、靴の泥やほこりを落とすための敷物です。",
           "examples": [
             {
-              "sentence": "へやにげんかんまっとがあります。",
-              "reading": "へやにげんかんまっとがあります",
-              "romaji": "heyanigenkanmattogaarimasu"
+              "sentence": "玄関マットについた砂を外ではらいました。",
+              "reading": "げんかんまっとについたすなをそとではらいました。",
+              "romaji": "Genkan matto ni tsuita suna o soto de haraimashita."
             }
           ]
         }
@@ -35436,7 +35436,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.surippa-b04",
@@ -35460,12 +35460,12 @@
       "senses": [
         {
           "id": "ja.sense.surippa-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "スリッパは、室内で足に履く、かかと部分が開いた簡単な履物です。",
           "examples": [
             {
-              "sentence": "へやにすりっぱがあります。",
-              "reading": "へやにすりっぱがあります",
-              "romaji": "heyanisurippagaarimasu"
+              "sentence": "家に入ってからスリッパに履き替えました。",
+              "reading": "いえにはいってからすりっぱにはきかえました。",
+              "romaji": "Ie ni haitte kara surippa ni hakikaemashita."
             }
           ]
         }
@@ -35479,7 +35479,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zabuton-b04",
@@ -35503,12 +35503,12 @@
       "senses": [
         {
           "id": "ja.sense.zabuton-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "座布団は、畳や床に座るときに、お尻の下に敷く四角い布製のクッションです。",
           "examples": [
             {
-              "sentence": "へやにざぶとんがあります。",
-              "reading": "へやにざぶとんがあります",
-              "romaji": "heyanizabutongaarimasu"
+              "sentence": "畳に座布団を敷いて座りました。",
+              "reading": "たたみにざぶとんをしいてすわりました。",
+              "romaji": "Tatami ni zabuton o shiite suwarimashita."
             }
           ]
         }
@@ -35522,7 +35522,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.moufu-b04",
@@ -35546,12 +35546,12 @@
       "senses": [
         {
           "id": "ja.sense.moufu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "毛布は、体を暖めるために寝具として掛けたり、敷いたりする厚手の布です。",
           "examples": [
             {
-              "sentence": "へやにもうふがあります。",
-              "reading": "へやにもうふがあります",
-              "romaji": "heyanimoufugaarimasu"
+              "sentence": "寒い夜は毛布を一枚足して寝ます。",
+              "reading": "さむいよるはもうふをいちまいたしてねます。",
+              "romaji": "Samui yoru wa moufu o ichimai tashite nemasu."
             }
           ]
         }
@@ -35565,7 +35565,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shikibuton-b04",
@@ -35589,12 +35589,12 @@
       "senses": [
         {
           "id": "ja.sense.shikibuton-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "敷布団は、床や畳の上に敷き、その上に横になって寝るための布団です。",
           "examples": [
             {
-              "sentence": "へやにしきぶとんがあります。",
-              "reading": "へやにしきぶとんがあります",
-              "romaji": "heyanishikibutongaarimasu"
+              "sentence": "朝、敷布団をたたんで押し入れにしまいました。",
+              "reading": "あさ、しきぶとんをたたんでおしいれにしまいました。",
+              "romaji": "Asa, shikibuton o tatande oshiire ni shimaimashita."
             }
           ]
         }
@@ -35608,7 +35608,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mattoresu-b04",
@@ -35632,12 +35632,12 @@
       "senses": [
         {
           "id": "ja.sense.mattoresu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "マットレスは、ベッドの上などに置き、体を支えて寝心地を整える厚い寝具です。",
           "examples": [
             {
-              "sentence": "へやにまっとれすがあります。",
-              "reading": "へやにまっとれすがあります",
-              "romaji": "heyanimattoresugaarimasu"
+              "sentence": "新しいマットレスをベッドに置きました。",
+              "reading": "あたらしいまっとれすをべっどにおきました。",
+              "romaji": "Atarashii mattoresu o beddo ni okimashita."
             }
           ]
         }
@@ -35651,7 +35651,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaaten-b04",
@@ -35675,12 +35675,12 @@
       "senses": [
         {
           "id": "ja.sense.kaaten-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "カーテンは、窓などに取り付け、光や視線を遮ったり、室内を飾ったりする布です。",
           "examples": [
             {
-              "sentence": "へやにかーてんがあります。",
-              "reading": "へやにかーてんがあります",
-              "romaji": "heyanikaatengaarimasu"
+              "sentence": "朝になったのでカーテンを開けました。",
+              "reading": "あさになったのでかーてんをあけました。",
+              "romaji": "Asa ni natta node kaaten o akemashita."
             }
           ]
         }
@@ -35694,7 +35694,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.buraindo-b04",
@@ -35718,12 +35718,12 @@
       "senses": [
         {
           "id": "ja.sense.buraindo-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ブラインドは、細長い羽根を並べ、角度や高さを調節して光や視線を遮る窓用の設備です。",
           "examples": [
             {
-              "sentence": "へやにぶらいんどがあります。",
-              "reading": "へやにぶらいんどがあります",
-              "romaji": "heyaniburaindogaarimasu"
+              "sentence": "日差しが強いのでブラインドを下ろしました。",
+              "reading": "ひざしがつよいのでぶらいんどをおろしました。",
+              "romaji": "Hizashi ga tsuyoi node buraindo o oroshimashita."
             }
           ]
         }
@@ -35737,7 +35737,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.denkyuu-b04",
@@ -35761,12 +35761,12 @@
       "senses": [
         {
           "id": "ja.sense.denkyuu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "電球は、電気を通すと光を出す、照明器具に取り付ける部品です。",
           "examples": [
             {
-              "sentence": "へやにでんきゅうがあります。",
-              "reading": "へやにでんきゅうがあります",
-              "romaji": "heyanidenkyuugaarimasu"
+              "sentence": "切れた電球を新しいものに交換しました。",
+              "reading": "きれたでんきゅうをあたらしいものにこうかんしました。",
+              "romaji": "Kireta denkyuu o atarashii mono ni koukan shimashita."
             }
           ]
         }
@@ -35780,7 +35780,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.konsento-b04",
@@ -35804,12 +35804,12 @@
       "senses": [
         {
           "id": "ja.sense.konsento-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "コンセントは、電気製品のプラグを差し込み、電源につなぐために壁などに設けられた差し込み口です。",
           "examples": [
             {
-              "sentence": "へやにこんせんとがあります。",
-              "reading": "へやにこんせんとがあります",
-              "romaji": "heyanikonsentogaarimasu"
+              "sentence": "使わない電気製品はコンセントから抜きました。",
+              "reading": "つかわないでんきせいひんはこんせんとからぬきました。",
+              "romaji": "Tsukawanai denki seihin wa konsento kara nukimashita."
             }
           ]
         }
@@ -35823,7 +35823,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suicchi-b04",
@@ -35847,12 +35847,12 @@
       "senses": [
         {
           "id": "ja.sense.suicchi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "スイッチは、電気回路や機械の電源を入れたり切ったりするための操作部品です。",
           "examples": [
             {
-              "sentence": "へやにすいっちがあります。",
-              "reading": "へやにすいっちがあります",
-              "romaji": "heyanisuicchigaarimasu"
+              "sentence": "部屋を出るときに電気のスイッチを切りました。",
+              "reading": "へやをでるときにでんきのすいっちをきりました。",
+              "romaji": "Heya o deru toki ni denki no suicchi o kirimashita."
             }
           ]
         }
@@ -35866,7 +35866,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rimokon-b04",
@@ -35890,12 +35890,12 @@
       "senses": [
         {
           "id": "ja.sense.rimokon-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "リモコンは、離れた場所からテレビやエアコンなどの機器を操作するための装置です。",
           "examples": [
             {
-              "sentence": "へやにりもこんがあります。",
-              "reading": "へやにりもこんがあります",
-              "romaji": "heyanirimokongaarimasu"
+              "sentence": "ソファの下に落ちたリモコンを見つけました。",
+              "reading": "そふぁのしたにおちたりもこんをみつけました。",
+              "romaji": "Sofa no shita ni ochita rimokon o mitsukemashita."
             }
           ]
         }
@@ -35909,7 +35909,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sekken-b04",
@@ -35933,12 +35933,12 @@
       "senses": [
         {
           "id": "ja.sense.sekken-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "石鹸は、水と一緒に使って汚れや皮脂を落とすための洗浄剤です。",
           "examples": [
             {
-              "sentence": "へやにせっけんがあります。",
-              "reading": "へやにせっけんがあります",
-              "romaji": "heyanisekkengaarimasu"
+              "sentence": "手を洗うときは石鹸をよく泡立てます。",
+              "reading": "てをあらうときはせっけんをよくあわだてます。",
+              "romaji": "Te o arau toki wa sekken o yoku awadatemasu."
             }
           ]
         }
@@ -35952,7 +35952,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hamigakiko-b04",
@@ -35976,12 +35976,12 @@
       "senses": [
         {
           "id": "ja.sense.hamigakiko-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "歯磨き粉は、歯ブラシにつけて歯を磨き、歯の汚れを落とすためのペースト状の製品です。",
           "examples": [
             {
-              "sentence": "へやにはみがきこがあります。",
-              "reading": "へやにはみがきこがあります",
-              "romaji": "heyanihamigakikogaarimasu"
+              "sentence": "歯ブラシに歯磨き粉をつけました。",
+              "reading": "はぶらしにはみがきこをつけました。",
+              "romaji": "Haburashi ni hamigakiko o tsukemashita."
             }
           ]
         }
@@ -35995,7 +35995,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.haburashi-b04",
@@ -36019,12 +36019,12 @@
       "senses": [
         {
           "id": "ja.sense.haburashi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "歯ブラシは、柄の先に小さな毛が付いていて、歯の表面を磨くための道具です。",
           "examples": [
             {
-              "sentence": "へやにはぶらしがあります。",
-              "reading": "へやにはぶらしがあります",
-              "romaji": "heyanihaburashigaarimasu"
+              "sentence": "毎朝、歯ブラシで歯を磨きます。",
+              "reading": "まいあさ、はぶらしではをみがきます。",
+              "romaji": "Maiasa, haburashi de ha o migakimasu."
             }
           ]
         }
@@ -36038,7 +36038,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taoru-b04",
@@ -36062,12 +36062,12 @@
       "senses": [
         {
           "id": "ja.sense.taoru-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "タオルは、水分を吸い取るために使う、柔らかい布製品です。",
           "examples": [
             {
-              "sentence": "へやにたおるがあります。",
-              "reading": "へやにたおるがあります",
-              "romaji": "heyanitaorugaarimasu"
+              "sentence": "濡れた手をタオルで拭きました。",
+              "reading": "ぬれたてをたおるでふきました。",
+              "romaji": "Nureta te o taoru de fukimashita."
             }
           ]
         }
@@ -36081,7 +36081,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.basutaoru-b04",
@@ -36105,12 +36105,12 @@
       "senses": [
         {
           "id": "ja.sense.basutaoru-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "バスタオルは、入浴やシャワーの後に体全体を拭くための、大きなタオルです。",
           "examples": [
             {
-              "sentence": "へやにばすたおるがあります。",
-              "reading": "へやにばすたおるがあります",
-              "romaji": "heyanibasutaorugaarimasu"
+              "sentence": "入浴後、バスタオルで体を拭きました。",
+              "reading": "にゅうよくご、ばすたおるでからだをふきました。",
+              "romaji": "Nyuuyokugo, basu taoru de karada o fukimashita."
             }
           ]
         }
@@ -36124,7 +36124,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.senzai-b04",
@@ -36148,12 +36148,12 @@
       "senses": [
         {
           "id": "ja.sense.senzai-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "洗剤は、衣類や食器、住まいの汚れを落とすために使う洗浄用の製品です。",
           "examples": [
             {
-              "sentence": "へやにせんざいがあります。",
-              "reading": "へやにせんざいがあります",
-              "romaji": "heyanisenzaigaarimasu"
+              "sentence": "洗濯機に洗剤を入れて服を洗いました。",
+              "reading": "せんたくきにせんざいをいれてふくをあらいました。",
+              "romaji": "Sentakuki ni senzai o irete fuku o araimashita."
             }
           ]
         }
@@ -36167,7 +36167,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zoukin-b04",
@@ -36191,12 +36191,12 @@
       "senses": [
         {
           "id": "ja.sense.zoukin-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "雑巾は、床や家具などの汚れや水分を拭き取るために使う布です。",
           "examples": [
             {
-              "sentence": "へやにぞうきんがあります。",
-              "reading": "へやにぞうきんがあります",
-              "romaji": "heyanizoukingaarimasu"
+              "sentence": "雑巾で床の水を拭き取りました。",
+              "reading": "ぞうきんでゆかのみずをふきとりました。",
+              "romaji": "Zoukin de yuka no mizu o fukitorimashita."
             }
           ]
         }
@@ -36210,7 +36210,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.houki-b04",
@@ -36234,12 +36234,12 @@
       "senses": [
         {
           "id": "ja.sense.houki-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ほうきは、細い枝や繊維などを束ね、床のごみやほこりを掃き集める道具です。",
           "examples": [
             {
-              "sentence": "へやにほうきがあります。",
-              "reading": "へやにほうきがあります",
-              "romaji": "heyanihoukigaarimasu"
+              "sentence": "ほうきで玄関の砂を掃きました。",
+              "reading": "ほうきでげんかんのすなをはきました。",
+              "romaji": "Houki de genkan no suna o hakimashita."
             }
           ]
         }
@@ -36253,7 +36253,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chiritori-b04",
@@ -36277,12 +36277,12 @@
       "senses": [
         {
           "id": "ja.sense.chiritori-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ちりとりは、ほうきで掃き集めたごみを受け止めて集める、浅い板状の掃除道具です。",
           "examples": [
             {
-              "sentence": "へやにちりとりがあります。",
-              "reading": "へやにちりとりがあります",
-              "romaji": "heyanichiritorigaarimasu"
+              "sentence": "ちりとりで集めたごみを捨てました。",
+              "reading": "ちりとりであつめたごみをすてました。",
+              "romaji": "Chiritori de atsumeta gomi o sutemashita."
             }
           ]
         }
@@ -36296,7 +36296,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.baketsu-b04",
@@ -36320,12 +36320,12 @@
       "senses": [
         {
           "id": "ja.sense.baketsu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "バケツは、水や物を入れて運んだり、掃除に使ったりする取っ手付きの容器です。",
           "examples": [
             {
-              "sentence": "へやにばけつがあります。",
-              "reading": "へやにばけつがあります",
-              "romaji": "heyanibaketsugaarimasu"
+              "sentence": "バケツに水を入れて窓を掃除しました。",
+              "reading": "ばけつにみずをいれてまどをそうじしました。",
+              "romaji": "Baketsu ni mizu o irete mado o souji shimashita."
             }
           ]
         }
@@ -36339,7 +36339,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gomibako-b04",
@@ -36363,12 +36363,12 @@
       "senses": [
         {
           "id": "ja.sense.gomibako-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ごみ箱は、家庭や職場などで不要な物を一時的に入れておくための容器です。",
           "examples": [
             {
-              "sentence": "へやにごみばこがあります。",
-              "reading": "へやにごみばこがあります",
-              "romaji": "heyanigomibakogaarimasu"
+              "sentence": "空き缶は分別してごみ箱に入れます。",
+              "reading": "あきかんはぶんべつしてごみばこにいれます。",
+              "romaji": "Akikan wa bunbetsu shite gomibako ni iremasu."
             }
           ]
         }
@@ -36382,7 +36382,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gomibukuro-b04",
@@ -36406,12 +36406,12 @@
       "senses": [
         {
           "id": "ja.sense.gomibukuro-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ごみ袋は、捨てるごみを入れて口を閉じ、収集場所まで運ぶための袋です。",
           "examples": [
             {
-              "sentence": "へやにごみぶくろがあります。",
-              "reading": "へやにごみぶくろがあります",
-              "romaji": "heyanigomibukurogaarimasu"
+              "sentence": "ごみ袋の口をしっかり結びました。",
+              "reading": "ごみぶくろのくちをしっかりむすびました。",
+              "romaji": "Gomibukuro no kuchi o shikkari musubimashita."
             }
           ]
         }
@@ -36425,7 +36425,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tesshu-b04",
@@ -36449,12 +36449,12 @@
       "senses": [
         {
           "id": "ja.sense.tesshu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ティッシュは、鼻をかんだり、軽い汚れを拭いたりするときに使う薄く柔らかい紙です。",
           "examples": [
             {
-              "sentence": "へやにてぃっしゅがあります。",
-              "reading": "へやにてぃっしゅがあります",
-              "romaji": "heyanitisshugaarimasu"
+              "sentence": "鼻をかんだので、ティッシュを一枚使いました。",
+              "reading": "はなをかんだので、てぃっしゅをいちまいつかいました。",
+              "romaji": "Hana o kanda node, tisshu o ichimai tsukaimashita."
             }
           ]
         }
@@ -36468,7 +36468,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hankachi-b04",
@@ -36492,12 +36492,12 @@
       "senses": [
         {
           "id": "ja.sense.hankachi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ハンカチは、汗や手の水分を拭いたり、身だしなみに使ったりする小さな布です。",
           "examples": [
             {
-              "sentence": "へやにはんかちがあります。",
-              "reading": "へやにはんかちがあります",
-              "romaji": "heyanihankachigaarimasu"
+              "sentence": "汗をハンカチで拭きました。",
+              "reading": "あせをはんかちでふきました。",
+              "romaji": "Ase o hankachi de fukimashita."
             }
           ]
         }
@@ -36511,7 +36511,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sentakubasami-b04",
@@ -36535,12 +36535,12 @@
       "senses": [
         {
           "id": "ja.sense.sentakubasami-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "洗濯ばさみは、洗濯物を物干し竿などに留めて、風で飛ばされないようにする小さな留め具です。",
           "examples": [
             {
-              "sentence": "へやにせんたくばさみがあります。",
-              "reading": "へやにせんたくばさみがあります",
-              "romaji": "heyanisentakubasamigaarimasu"
+              "sentence": "洗濯ばさみでシャツを物干しに留めました。",
+              "reading": "せんたくばさみでしゃつをものほしにとめました。",
+              "romaji": "Sentakubasami de shatsu o monohoshi ni tomemashita."
             }
           ]
         }
@@ -36554,7 +36554,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.monohoshi-b04",
