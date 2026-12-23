@@ -18,8 +18,8 @@ test("Japanese dictionary quality audit detects generic definitions and placehol
     }
   }
   assert.equal(source.words.length, 1794);
-  assert.equal(definitions, 954);
-  assert.equal(examples, 1009);
+  assert.equal(definitions, 924);
+  assert.equal(examples, 979);
 });
 
 test("Japanese dictionary audit detects batch-04 category definitions", () => {\n  for (const value of [\n    "食事や調理に関係する食品・料理・調味料の一つ。",\n    "住まいや室内で使う家具、設備、道具、生活用品。",\n    "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",\n    "音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語。",\n  ]) assert.equal(genericDefinition.test(value), true);\n});\n\ntest("Japanese dictionary audit never treats a category label as a lexical definition", () => {
