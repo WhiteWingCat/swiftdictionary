@@ -4,7 +4,7 @@
  */
 (() => {
   "use strict";
-  const localizationSource = "js/core/ui-localization.js?v=3.10.0-ja55";
+  const localizationSource = "js/core/ui-localization.js?v=4.0.0-ja1";
   let loading = false;
 
   function isJapaneseSelected() {
