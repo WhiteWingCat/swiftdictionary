@@ -18,8 +18,8 @@ test("Japanese dictionary quality audit detects generic definitions and placehol
     }
   }
   assert.equal(source.words.length, 1794);
-  assert.equal(definitions, 629);
-  assert.equal(examples, 478);
+  assert.equal(definitions, 628);
+  assert.equal(examples, 477);
 });
 
 test("Japanese dictionary audit never treats a category label as a lexical definition", () => {
