@@ -10891,12 +10891,12 @@
       "senses": [
         {
           "id": "ja.sense.dentou.1",
-          "definitionJa": "でんとう。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "伝統は、長い時間をかけて人々の間で受け継がれてきた習慣、技術、文化などです。",
           "examples": [
             {
-              "sentence": "「でんとう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このまちでは、でんとうのまつりがまいとしひらかれます。",
+              "reading": "このまちではでんとうのまつりがまいとしひらかれます",
+              "romaji": "konomachidehadentounomatsurigamaitoshihirakaremasu"
             }
           ]
         }
@@ -10910,7 +10910,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -11407,12 +11407,12 @@
       "senses": [
         {
           "id": "ja.sense.hashi.1",
-          "definitionJa": "はし。家や日常生活で使う物、場所、生活動作に関係する語。",
+          "definitionJa": "箸は、食べ物を挟んで口に運ぶために使う、二本一組の細い道具です。",
           "examples": [
             {
-              "sentence": "「はし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はしをつかって、そばをたべました。",
+              "reading": "はしをつかってそばをたべました",
+              "romaji": "hashiotsukattesobaotabemashita"
             }
           ]
         }
@@ -11426,7 +11426,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -14288,12 +14288,12 @@
       "senses": [
         {
           "id": "ja.sense.ototoi.1",
-          "definitionJa": "おととい。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "一昨日は、今日から数えて二日前の日を指す言葉です。",
           "examples": [
             {
-              "sentence": "「おととい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おととい、ともだちとえいがをみにいきました。",
+              "reading": "おとといともだちとえいがをみにいきました",
+              "romaji": "ototoitomodachitoeigaominiikimashita"
             }
           ]
         }
@@ -14307,7 +14307,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14331,12 +14331,12 @@
       "senses": [
         {
           "id": "ja.sense.asatte.1",
-          "definitionJa": "あさって。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "明後日は、今日から数えて二日後の日を指す言葉です。",
           "examples": [
             {
-              "sentence": "「あさって」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさって、びょういんでけんさをうけます。",
+              "reading": "あさってびょういんでけんさをうけます",
+              "romaji": "asattebyouindekensaoukemasu"
             }
           ]
         }
@@ -14350,7 +14350,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -14374,12 +14374,12 @@
       "senses": [
         {
           "id": "ja.sense.maiasa.1",
-          "definitionJa": "まいあさ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "毎朝は、朝の時間に一日も欠かさず、または習慣として行うことを表します。",
           "examples": [
             {
-              "sentence": "「まいあさ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいあさ、こうえんをさんぽしています。",
+              "reading": "まいあさこうえんをさんぽしています",
+              "romaji": "maiasakouenosanposhiteimasu"
             }
           ]
         }
@@ -14393,7 +14393,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -14417,12 +14417,12 @@
       "senses": [
         {
           "id": "ja.sense.maiban.1",
-          "definitionJa": "まいばん。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "毎晩は、夜になるたびに、または夜ごとに繰り返すことを表します。",
           "examples": [
             {
-              "sentence": "「まいばん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいばん、ねるまえにほんをよみます。",
+              "reading": "まいばんねるまえにほんをよみます",
+              "romaji": "maibannerumaenihonoyomimasu"
             }
           ]
         }
@@ -14436,7 +14436,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -14460,12 +14460,12 @@
       "senses": [
         {
           "id": "ja.sense.maishuu.1",
-          "definitionJa": "まいしゅう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "毎週は、一週間ごとに同じことが繰り返されることを表します。",
           "examples": [
             {
-              "sentence": "「まいしゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいしゅうどようびに、すいえいをならっています。",
+              "reading": "まいしゅうどようびにすいえいをならっています",
+              "romaji": "maishuudoyoubinisuieionaratteimasu"
             }
           ]
         }
@@ -14479,7 +14479,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -14503,12 +14503,12 @@
       "senses": [
         {
           "id": "ja.sense.maitsuki.1",
-          "definitionJa": "まいつき。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "毎月は、月が変わるたびに、または一か月ごとに行うことを表します。",
           "examples": [
             {
-              "sentence": "「まいつき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいつき、でんきだいをこうざからしはらいます。",
+              "reading": "まいつきでんきだいをこうざからしはらいます",
+              "romaji": "maitsukidenkidaiokouzakarashiharaimasu"
             }
           ]
         }
@@ -14522,7 +14522,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -14546,12 +14546,12 @@
       "senses": [
         {
           "id": "ja.sense.maitoshi.1",
-          "definitionJa": "まいとし。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "毎年は、一年ごとに同じ時期や周期で繰り返すことを表します。",
           "examples": [
             {
-              "sentence": "「まいとし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいとし、かぞくでうみにいきます。",
+              "reading": "まいとしかぞくでうみにいきます",
+              "romaji": "maitoshikazokudeuminiikimasu"
             }
           ]
         }
@@ -14565,7 +14565,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14589,12 +14589,12 @@
       "senses": [
         {
           "id": "ja.sense.konshuu.1",
-          "definitionJa": "こんしゅう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "今週は、現在を含む週、つまり今の週を指します。",
           "examples": [
             {
-              "sentence": "「こんしゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こんしゅう、しごとがいそがしいです。",
+              "reading": "こんしゅうしごとがいそがしいです",
+              "romaji": "konshuushigotogaisogashiidesu"
             }
           ]
         }
@@ -14608,7 +14608,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14632,12 +14632,12 @@
       "senses": [
         {
           "id": "ja.sense.senshuu.1",
-          "definitionJa": "せんしゅう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "先週は、今週の一つ前にあたる週を指します。",
           "examples": [
             {
-              "sentence": "「せんしゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんしゅう、あたらしいくつをかいました。",
+              "reading": "せんしゅうあたらしいくつをかいました",
+              "romaji": "senshuuatarashiikutsuokaimashita"
             }
           ]
         }
@@ -14651,7 +14651,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14675,12 +14675,12 @@
       "senses": [
         {
           "id": "ja.sense.raishuu.1",
-          "definitionJa": "らいしゅう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "来週は、今週の次に来る週を指します。",
           "examples": [
             {
-              "sentence": "「らいしゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "らいしゅう、きょうとにりょこうします。",
+              "reading": "らいしゅうきょうとにりょこうします",
+              "romaji": "raishuukyoutoniryokoushimasu"
             }
           ]
         }
@@ -14694,7 +14694,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14718,12 +14718,12 @@
       "senses": [
         {
           "id": "ja.sense.kongetsu.1",
-          "definitionJa": "こんげつ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "今月は、現在の日付が含まれている月を指します。",
           "examples": [
             {
-              "sentence": "「こんげつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こんげつのよさんをかぞくでそうだんしました。",
+              "reading": "こんげつのよさんをかぞくでそうだんしました",
+              "romaji": "kongetsunoyosanokazokudesoudanshimashita"
             }
           ]
         }
@@ -14737,7 +14737,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14761,12 +14761,12 @@
       "senses": [
         {
           "id": "ja.sense.sengetsu.1",
-          "definitionJa": "せんげつ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "先月は、今月の一つ前にあたる月を指します。",
           "examples": [
             {
-              "sentence": "「せんげつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんげつ、ひっこしをしました。",
+              "reading": "せんげつひっこしをしました",
+              "romaji": "sengetsuhikkoshioshimashita"
             }
           ]
         }
@@ -14780,7 +14780,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14804,12 +14804,12 @@
       "senses": [
         {
           "id": "ja.sense.raigetsu.1",
-          "definitionJa": "らいげつ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "来月は、今月の次に来る月を指します。",
           "examples": [
             {
-              "sentence": "「らいげつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "らいげつから、あたらしいしごとがはじまります。",
+              "reading": "らいげつからあたらしいしごとがはじまります",
+              "romaji": "raigetsukaraatarashiishigotogahajimarimasu"
             }
           ]
         }
@@ -14823,7 +14823,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14847,12 +14847,12 @@
       "senses": [
         {
           "id": "ja.sense.kotoshi.1",
-          "definitionJa": "ことし。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "今年は、現在の日付が含まれている年を指します。",
           "examples": [
             {
-              "sentence": "「ことし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ことしも、にほんごのべんきょうをつづけます。",
+              "reading": "ことしもにほんごのべんきょうをつづけます",
+              "romaji": "kotoshimonihongonobenkyouotsuzukemasu"
             }
           ]
         }
@@ -14866,7 +14866,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14890,12 +14890,12 @@
       "senses": [
         {
           "id": "ja.sense.kyonen.1",
-          "definitionJa": "きょねん。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "去年は、今年の一つ前にあたる年を指します。",
           "examples": [
             {
-              "sentence": "「きょねん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きょねん、かぞくでおきなわをりょこうしました。",
+              "reading": "きょねんかぞくでおきなわをりょこうしました",
+              "romaji": "kyonenkazokudeokinawaoryokoushimashita"
             }
           ]
         }
@@ -14909,7 +14909,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14933,12 +14933,12 @@
       "senses": [
         {
           "id": "ja.sense.rainen.1",
-          "definitionJa": "らいねん。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "来年は、今年の次に来る年を指します。",
           "examples": [
             {
-              "sentence": "「らいねん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "らいねん、だいがくにしんがくするよていです。",
+              "reading": "らいねんだいがくにしんがくするよていです",
+              "romaji": "rainendaigakunishingakusuruyoteidesu"
             }
           ]
         }
@@ -14952,7 +14952,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -14976,12 +14976,12 @@
       "senses": [
         {
           "id": "ja.sense.shuumatsu.1",
-          "definitionJa": "しゅうまつ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "週末は、一週間の終わりにあたる土曜日や日曜日ごろを指します。",
           "examples": [
             {
-              "sentence": "「しゅうまつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゅうまつに、こうえんでこどもとあそびました。",
+              "reading": "しゅうまつにこうえんでこどもとあそびました",
+              "romaji": "shuumatsunikouendekodomotoasobimashita"
             }
           ]
         }
@@ -14995,7 +14995,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15019,12 +15019,12 @@
       "senses": [
         {
           "id": "ja.sense.heijitsu.1",
-          "definitionJa": "へいじつ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "平日は、一般に土曜日、日曜日、祝日を除いた通常の勤務日や通学日です。",
           "examples": [
             {
-              "sentence": "「へいじつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "へいじつになると、でんしゃがこんでいます。",
+              "reading": "へいじつになるとでんしゃがこんでいます",
+              "romaji": "heijitsuninarutodenshagakondeimasu"
             }
           ]
         }
@@ -15038,7 +15038,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15062,12 +15062,12 @@
       "senses": [
         {
           "id": "ja.sense.shukujitsu.1",
-          "definitionJa": "しゅくじつ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "祝日は、国や地域の制度で定められ、休日として扱われる特別な日です。",
           "examples": [
             {
-              "sentence": "「しゅくじつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゅくじつになると、みせがやすみになることがあります。",
+              "reading": "しゅくじつになるとみせがやすみになることがあります",
+              "romaji": "shukujitsuninarutomisegayasumininarukotogaarimasu"
             }
           ]
         }
@@ -15081,7 +15081,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15105,12 +15105,12 @@
       "senses": [
         {
           "id": "ja.sense.tanjoubi.1",
-          "definitionJa": "たんじょうび。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "誕生日は、人が生まれた月日で、毎年その日を祝うこともあります。",
           "examples": [
             {
-              "sentence": "「たんじょうび」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たんじょうびに、かぞくからほんをもらいました。",
+              "reading": "たんじょうびにかぞくからほんをもらいました",
+              "romaji": "tanjoubinikazokukarahonomoraimashita"
             }
           ]
         }
@@ -15124,7 +15124,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15148,12 +15148,12 @@
       "senses": [
         {
           "id": "ja.sense.yasumi.1",
-          "definitionJa": "やすみ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "休みは、仕事や学校などを行わずに過ごす時間や、活動の合間に体を休めることです。",
           "examples": [
             {
-              "sentence": "「やすみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きょうがやすみなので、いえでゆっくりします。",
+              "reading": "きょうがやすみなのでいえでゆっくりします",
+              "romaji": "kyougayasuminanodeiedeyukkurishimasu"
             }
           ]
         }
@@ -15167,7 +15167,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -15191,12 +15191,12 @@
       "senses": [
         {
           "id": "ja.sense.haru.1",
-          "definitionJa": "はる。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "春は、冬の次に来て夏の前にあたる季節で、気温が上がり植物が芽吹く時期です。",
           "examples": [
             {
-              "sentence": "「はる」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はるになると、さくらのはながさきます。",
+              "reading": "はるになるとさくらのはながさきます",
+              "romaji": "haruninarutosakuranohanagasakimasu"
             }
           ]
         }
@@ -15210,7 +15210,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -15234,12 +15234,12 @@
       "senses": [
         {
           "id": "ja.sense.natsu.1",
-          "definitionJa": "なつ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "夏は、春の次に来る、一般に気温が高く日差しの強い季節です。",
           "examples": [
             {
-              "sentence": "「なつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なつになると、ひるのじかんがながくなります。",
+              "reading": "なつになるとひるのじかんがながくなります",
+              "romaji": "natsuninarutohirunojikanganagakunarimasu"
             }
           ]
         }
@@ -15253,7 +15253,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -15277,12 +15277,12 @@
       "senses": [
         {
           "id": "ja.sense.aki.1",
-          "definitionJa": "あき。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "秋は、夏の次に来て冬の前にあたる、気温が下がり木の葉が色づく季節です。",
           "examples": [
             {
-              "sentence": "「あき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あきになると、きのはがあかやきいろにかわります。",
+              "reading": "あきになるときのはがあかやきいろにかわります",
+              "romaji": "akininarutokinohagaakayakiironikawarimasu"
             }
           ]
         }
@@ -15296,7 +15296,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -15320,12 +15320,12 @@
       "senses": [
         {
           "id": "ja.sense.fuyu.1",
-          "definitionJa": "ふゆ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "冬は、秋の次に来る、一般に気温が低く寒さの厳しい季節です。",
           "examples": [
             {
-              "sentence": "「ふゆ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ふゆになると、あさのくうきがつめたくなります。",
+              "reading": "ふゆになるとあさのくうきがつめたくなります",
+              "romaji": "fuyuninarutoasanokuukigatsumetakunarimasu"
             }
           ]
         }
@@ -15339,7 +15339,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -15363,12 +15363,12 @@
       "senses": [
         {
           "id": "ja.sense.haruyasumi.1",
-          "definitionJa": "はるやすみ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "春休みは、学校などで春の時期に設けられる休暇期間です。",
           "examples": [
             {
-              "sentence": "「はるやすみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はるやすみに、そふぼのいえにいきました。",
+              "reading": "はるやすみにそふぼのいえにいきました",
+              "romaji": "haruyasuminisofubonoieniikimashita"
             }
           ]
         }
@@ -15382,7 +15382,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -15406,12 +15406,12 @@
       "senses": [
         {
           "id": "ja.sense.natsuyasumi.1",
-          "definitionJa": "なつやすみ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "夏休みは、学校などで夏の時期に設けられる比較的長い休暇期間です。",
           "examples": [
             {
-              "sentence": "「なつやすみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なつやすみに、うみでおよぎました。",
+              "reading": "なつやすみにうみでおよぎました",
+              "romaji": "natsuyasuminiumideoyogimashita"
             }
           ]
         }
@@ -15425,7 +15425,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -15449,12 +15449,12 @@
       "senses": [
         {
           "id": "ja.sense.fuyuyasumi.1",
-          "definitionJa": "ふゆやすみ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "冬休みは、学校などで冬の時期や年末年始に設けられる休暇期間です。",
           "examples": [
             {
-              "sentence": "「ふゆやすみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ふゆやすみに、ゆきやまでそりにのりました。",
+              "reading": "ふゆやすみにゆきやまでそりにのりました",
+              "romaji": "fuyuyasuminiyukiyamadesorininorimashita"
             }
           ]
         }
@@ -15468,7 +15468,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -15492,12 +15492,12 @@
       "senses": [
         {
           "id": "ja.sense.jikan-b03.1",
-          "definitionJa": "じかん。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "時間は、出来事の長さや、ある時点から別の時点までの経過を表すものです。",
           "examples": [
             {
-              "sentence": "「じかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このしごとをおえるまで、あとにじかんかかります。",
+              "reading": "このしごとをおえるまであとにじかんかかります",
+              "romaji": "konoshigotoooerumadeatonijikankakarimasu"
             }
           ]
         }
@@ -15511,7 +15511,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15535,12 +15535,12 @@
       "senses": [
         {
           "id": "ja.sense.jikoku.1",
-          "definitionJa": "じこく。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "時刻は、一日の中の特定の時点を、時計の数字などで示したものです。",
           "examples": [
             {
-              "sentence": "「じこく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんしゃのはっしゃじこくを、えきのひょうじでかくにんしました。",
+              "reading": "でんしゃのはっしゃじこくをえきのひょうじでかくにんしました",
+              "romaji": "denshanohasshajikokuoekinohyoujidekakuninshimashita"
             }
           ]
         }
@@ -15554,7 +15554,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15578,12 +15578,12 @@
       "senses": [
         {
           "id": "ja.sense.fun.1",
-          "definitionJa": "ふん。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "分は、時間を六十分の一に分けた単位で、一分は六十秒です。",
           "examples": [
             {
-              "sentence": "「ふん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えきまであるいて、ごふんでつきました。",
+              "reading": "えきまであるいてごふんでつきました",
+              "romaji": "ekimadearuitegofundetsukimashita"
             }
           ]
         }
@@ -15597,7 +15597,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15621,12 +15621,12 @@
       "senses": [
         {
           "id": "ja.sense.byou.1",
-          "definitionJa": "びょう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "秒は、時間を表す単位で、一分の六十分の一にあたります。",
           "examples": [
             {
-              "sentence": "「びょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しんごうがあおになるまで、あとじゅうびょうまちました。",
+              "reading": "しんごうがあおになるまであとじゅうびょうまちました",
+              "romaji": "shingougaaoninarumadeatojuubyoumachimashita"
             }
           ]
         }
@@ -15640,7 +15640,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15664,12 +15664,12 @@
       "senses": [
         {
           "id": "ja.sense.hantoshi.1",
-          "definitionJa": "はんとし。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "半年は、一年を二つに分けたうちの一つで、六か月ほどの期間です。",
           "examples": [
             {
-              "sentence": "「はんとし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はんとしのあいだに、にほんごのたんごをたくさんおぼえました。",
+              "reading": "はんとしのあいだににほんごのたんごをたくさんおぼえました",
+              "romaji": "hantoshinoaidaninihongonotangootakusanoboemashita"
             }
           ]
         }
@@ -15683,7 +15683,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -15707,12 +15707,12 @@
       "senses": [
         {
           "id": "ja.sense.shunkan.1",
-          "definitionJa": "しゅんかん。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "瞬間は、時間のごく短い一時点や、非常に短い間を指します。",
           "examples": [
             {
-              "sentence": "「しゅんかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そのしゅんかん、まどのそとでひかりがひかりました。",
+              "reading": "そのしゅんかんまどのそとでひかりがひかりました",
+              "romaji": "sonoshunkanmadonosotodehikarigahikarimashita"
             }
           ]
         }
@@ -15726,7 +15726,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -15750,12 +15750,12 @@
       "senses": [
         {
           "id": "ja.sense.saisho.1",
-          "definitionJa": "さいしょ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "最初は、順序や時間の中で、ほかのものより先にあることや、その時点を指します。",
           "examples": [
             {
-              "sentence": "「さいしょ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さいしょに、ひつようなしょるいをそろえました。",
+              "reading": "さいしょにひつようなしょるいをそろえました",
+              "romaji": "saishonihitsuyounashoruiosoroemashita"
             }
           ]
         }
@@ -15769,7 +15769,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15793,12 +15793,12 @@
       "senses": [
         {
           "id": "ja.sense.saigo.1",
-          "definitionJa": "さいご。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "最後は、順序や時間の中で、ほかのものの後に続くものがないことや、その時点を指します。",
           "examples": [
             {
-              "sentence": "「さいご」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えいがのさいごに、しゅじんこうがもどってきました。",
+              "reading": "えいがのさいごにしゅじんこうがもどってきました",
+              "romaji": "eiganosaigonishujinkougamodottekimashita"
             }
           ]
         }
@@ -15812,7 +15812,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15836,12 +15836,12 @@
       "senses": [
         {
           "id": "ja.sense.hajime.1",
-          "definitionJa": "はじめ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "初めは、物事が始まる最初の部分や時点を指します。",
           "examples": [
             {
-              "sentence": "「はじめ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はじめに、せんせいがきょうのもくひょうをせつめいしました。",
+              "reading": "はじめにせんせいがきょうのもくひょうをせつめいしました",
+              "romaji": "hajimenisenseigakyounomokuhyouosetsumeishimashita"
             }
           ]
         }
@@ -15855,7 +15855,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -15879,12 +15879,12 @@
       "senses": [
         {
           "id": "ja.sense.owari.1",
-          "definitionJa": "おわり。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "終わりは、物事や活動が続く最後の部分や、そこで終了することです。",
           "examples": [
             {
-              "sentence": "「おわり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じゅぎょうのおわりに、しゅくだいがだされました。",
+              "reading": "じゅぎょうのおわりにしゅくだいがだされました",
+              "romaji": "jugyounoowarinishukudaigadasaremashita"
             }
           ]
         }
@@ -15898,7 +15898,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -15922,12 +15922,12 @@
       "senses": [
         {
           "id": "ja.sense.tsugi.1",
-          "definitionJa": "つぎ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "次は、順序や時間の中で、現在のもののすぐ後に続くものを指します。",
           "examples": [
             {
-              "sentence": "「つぎ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "つぎのえきで、ちかてつにのりかえます。",
+              "reading": "つぎのえきでちかてつにのりかえます",
+              "romaji": "tsuginoekidechikatetsuninorikaemasu"
             }
           ]
         }
@@ -15941,7 +15941,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -15965,12 +15965,12 @@
       "senses": [
         {
           "id": "ja.sense.mae.1",
-          "definitionJa": "まえ。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "前は、時間や順序で先にあたること、または人や物の正面側を指します。",
           "examples": [
             {
-              "sentence": "「まえ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でかけるまえに、かぎをかくにんしました。",
+              "reading": "でかけるまえにかぎをかくにんしました",
+              "romaji": "dekakerumaenikagiokakuninshimashita"
             }
           ]
         }
@@ -15984,7 +15984,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16008,12 +16008,12 @@
       "senses": [
         {
           "id": "ja.sense.ato.1",
-          "definitionJa": "あと。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "後は、時間や順序でそれより後にあたること、または残っている部分を指します。",
           "examples": [
             {
-              "sentence": "「あと」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しごとのあとで、ともだちとばんごはんをたべました。",
+              "reading": "しごとのあとでともだちとばんごはんをたべました",
+              "romaji": "shigotonoatodetomodachitobangohanotabemashita"
             }
           ]
         }
@@ -16027,7 +16027,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16051,12 +16051,12 @@
       "senses": [
         {
           "id": "ja.sense.ichido.1",
-          "definitionJa": "いちど。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "一度は、ある行動や出来事が一回起こることを表します。",
           "examples": [
             {
-              "sentence": "「いちど」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "いちど、ひとりでふじさんにのぼってみたいです。",
+              "reading": "いちどひとりでふじさんにのぼってみたいです",
+              "romaji": "ichidohitoridefujisanninobottemitaidesu"
             }
           ]
         }
@@ -16070,7 +16070,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16094,12 +16094,12 @@
       "senses": [
         {
           "id": "ja.sense.nido.1",
-          "definitionJa": "にど。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "二度は、ある行動や出来事が二回起こることを表します。",
           "examples": [
             {
-              "sentence": "「にど」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このもんだいを、にどかんがえなおしました。",
+              "reading": "このもんだいをにどかんがえなおしました",
+              "romaji": "konomondaionidokangaenaoshimashita"
             }
           ]
         }
@@ -16113,7 +16113,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16137,12 +16137,12 @@
       "senses": [
         {
           "id": "ja.sense.nando.1",
-          "definitionJa": "なんど。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "何度は、回数や角度、温度などの程度がどれほどかを尋ねるときに使います。",
           "examples": [
             {
-              "sentence": "「なんど」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なんどもれんしゅうして、じてんしゃにのれるようになりました。",
+              "reading": "なんどもれんしゅうしてじてんしゃにのれるようになりました",
+              "romaji": "nandomorenshuushitejitenshaninoreruyouninarimashita"
             }
           ]
         }
@@ -16156,7 +16156,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16180,12 +16180,12 @@
       "senses": [
         {
           "id": "ja.sense.tabi.1",
-          "definitionJa": "たび。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "度は、ある出来事が起こる一回一回の機会や場合を指し、「その度に」などと使います。",
           "examples": [
             {
-              "sentence": "「たび」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そのたびに、あたらしいことをまなびました。",
+              "reading": "そのたびにあたらしいことをまなびました",
+              "romaji": "sonotabiniatarashiikotoomanabimashita"
             }
           ]
         }
@@ -16199,7 +16199,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16223,12 +16223,12 @@
       "senses": [
         {
           "id": "ja.sense.kai.1",
-          "definitionJa": "かい。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "回は、出来事や動作が起きた回数を数えるときに使う単位です。",
           "examples": [
             {
-              "sentence": "「かい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このほんを、さんかいよみました。",
+              "reading": "このほんをさんかいよみました",
+              "romaji": "konohonosankaiyomimashita"
             }
           ]
         }
@@ -16242,7 +16242,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16266,12 +16266,12 @@
       "senses": [
         {
           "id": "ja.sense.bangou.1",
-          "definitionJa": "ばんごう。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "番号は、人や物、場所などを区別したり順序を示したりするための数字や記号です。",
           "examples": [
             {
-              "sentence": "「ばんごう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんわばんごうを、もういちどかくにんしてください。",
+              "reading": "でんわばんごうをもういちどかくにんしてください",
+              "romaji": "denwabangouomouichidokakuninshitekudasai"
             }
           ]
         }
@@ -16285,7 +16285,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16309,12 +16309,12 @@
       "senses": [
         {
           "id": "ja.sense.junban.1",
-          "definitionJa": "じゅんばん。時刻、日付、頻度、順序、数え方に関係する語。",
+          "definitionJa": "順番は、複数の人や物事を並べるときの、先後や進行の並び方です。",
           "examples": [
             {
-              "sentence": "「じゅんばん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じゅんばんに、なまえをよんでください。",
+              "reading": "じゅんばんになまえをよんでください",
+              "romaji": "junbanninamaeoyondekudasai"
             }
           ]
         }
@@ -16328,7 +16328,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16352,12 +16352,12 @@
       "senses": [
         {
           "id": "ja.sense.machi.1",
-          "definitionJa": "まち。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "町は、人々が住み、店や公共施設、住宅などが集まっている地域です。",
           "examples": [
             {
-              "sentence": "「まち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まちのちゅうしんに、おおきなとしょかんがあります。",
+              "reading": "まちのちゅうしんにおおきなとしょかんがあります",
+              "romaji": "machinochuushinniookinatoshokangaarimasu"
             }
           ]
         }
@@ -16371,7 +16371,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16395,12 +16395,12 @@
       "senses": [
         {
           "id": "ja.sense.mura.1",
-          "definitionJa": "むら。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "村は、町より規模が小さいことが多い、人々が暮らす地域や自治体です。",
           "examples": [
             {
-              "sentence": "「むら」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "やまのむらで、ちいきのひとがやさいをそだてています。",
+              "reading": "やまのむらでちいきのひとがやさいをそだてています",
+              "romaji": "yamanomuradechiikinohitogayasaiosodateteimasu"
             }
           ]
         }
@@ -16414,7 +16414,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16438,12 +16438,12 @@
       "senses": [
         {
           "id": "ja.sense.kuni.1",
-          "definitionJa": "くに。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "国は、一定の領域と人々を持ち、政府などによって統治される政治的なまとまりです。",
           "examples": [
             {
-              "sentence": "「くに」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このくにで、でんしゃがとてもべんりです。",
+              "reading": "このくにででんしゃがとてもべんりです",
+              "romaji": "konokunidedenshagatotemobenridesu"
             }
           ]
         }
@@ -16457,7 +16457,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16481,12 +16481,12 @@
       "senses": [
         {
           "id": "ja.sense.sekai.1",
-          "definitionJa": "せかい。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "世界は、地球上の国や地域、または人間や自然が存在する全体を指します。",
           "examples": [
             {
-              "sentence": "「せかい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せかいのいろいろなくにから、りゅうがくせいがあつまりました。",
+              "reading": "せかいのいろいろなくにからりゅうがくせいがあつまりました",
+              "romaji": "sekainoiroironakunikararyuugakuseigaatsumarimashita"
             }
           ]
         }
@@ -16500,7 +16500,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16524,12 +16524,12 @@
       "senses": [
         {
           "id": "ja.sense.chihou.1",
-          "definitionJa": "ちほう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "地方は、国や地域をいくつかに分けたときの、ある広がりを持つ区域です。",
           "examples": [
             {
-              "sentence": "「ちほう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちほうによって、ことばやたべものがちがいます。",
+              "reading": "ちほうによってことばやたべものがちがいます",
+              "romaji": "chihouniyottekotobayatabemonogachigaimasu"
             }
           ]
         }
@@ -16543,7 +16543,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16567,12 +16567,12 @@
       "senses": [
         {
           "id": "ja.sense.machikado.1",
-          "definitionJa": "まちかど。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "街角は、町の通りが交わる角や、建物が並ぶ通りの一角を指します。",
           "examples": [
             {
-              "sentence": "「まちかど」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まちかどのこうばんで、みちをたずねました。",
+              "reading": "まちかどのこうばんでみちをたずねました",
+              "romaji": "machikadonokoubandemichiotazunemashita"
             }
           ]
         }
@@ -16586,7 +16586,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16610,12 +16610,12 @@
       "senses": [
         {
           "id": "ja.sense.kouen.1",
-          "definitionJa": "こうえん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "公園は、地域の人々が散歩や遊び、休憩などに利用できるよう整備された公共の場所です。",
           "examples": [
             {
-              "sentence": "「こうえん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうえんで、こどもたちがぼーるをおいかけています。",
+              "reading": "こうえんでこどもたちがぼーるをおいかけています",
+              "romaji": "kouendekodomotachigabooruooikaketeimasu"
             }
           ]
         }
@@ -16629,7 +16629,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16653,12 +16653,12 @@
       "senses": [
         {
           "id": "ja.sense.toshokan.1",
-          "definitionJa": "としょかん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "図書館は、本や資料を集めて整理し、人々が読んだり調べたりできるようにした施設です。",
           "examples": [
             {
-              "sentence": "「としょかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "としょかんで、しずかにほんをよみました。",
+              "reading": "としょかんでしずかにほんをよみました",
+              "romaji": "toshokandeshizukanihonoyomimashita"
             }
           ]
         }
@@ -16672,7 +16672,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16696,12 +16696,12 @@
       "senses": [
         {
           "id": "ja.sense.hakubutsukan.1",
-          "definitionJa": "はくぶつかん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "博物館は、歴史、自然、科学、文化などに関する資料や標本を収集・保存・展示する施設です。",
           "examples": [
             {
-              "sentence": "「はくぶつかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はくぶつかんで、むかしのどうぐをみました。",
+              "reading": "はくぶつかんでむかしのどうぐをみました",
+              "romaji": "hakubutsukandemukashinodouguomimashita"
             }
           ]
         }
@@ -16715,7 +16715,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16739,12 +16739,12 @@
       "senses": [
         {
           "id": "ja.sense.bijutsukan.1",
-          "definitionJa": "びじゅつかん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "美術館は、絵画や彫刻、工芸などの美術作品を収集し、保存や展示を行う施設です。",
           "examples": [
             {
-              "sentence": "「びじゅつかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "びじゅつかんで、えのいろづかいをじっくりみました。",
+              "reading": "びじゅつかんでえのいろづかいをじっくりみました",
+              "romaji": "bijutsukandeenoirozukaiojikkurimimashita"
             }
           ]
         }
@@ -16758,7 +16758,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16782,12 +16782,12 @@
       "senses": [
         {
           "id": "ja.sense.byouin.1",
-          "definitionJa": "びょういん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "病院は、医師や看護師などが病気やけがの診察、治療を行う医療施設です。",
           "examples": [
             {
-              "sentence": "「びょういん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かぜがながびいたので、びょういんでしんさつをうけました。",
+              "reading": "かぜがながびいたのでびょういんでしんさつをうけました",
+              "romaji": "kazeganagabiitanodebyouindeshinsatsuoukemashita"
             }
           ]
         }
@@ -16801,7 +16801,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -16825,12 +16825,12 @@
       "senses": [
         {
           "id": "ja.sense.ginkou.1",
-          "definitionJa": "ぎんこう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "銀行は、お金を預かったり貸し出したり、振り込みなどの金融サービスを提供したりする機関です。",
           "examples": [
             {
-              "sentence": "「ぎんこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ぎんこうで、こうざをひらくてつづきをしました。",
+              "reading": "ぎんこうでこうざをひらくてつづきをしました",
+              "romaji": "ginkoudekouzaohirakutetsuzukioshimashita"
             }
           ]
         }
@@ -16844,7 +16844,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16868,12 +16868,12 @@
       "senses": [
         {
           "id": "ja.sense.yuubinkyoku.1",
-          "definitionJa": "ゆうびんきょく。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "郵便局は、手紙や荷物の引き受け・配達、郵便や金融に関するサービスを行う施設です。",
           "examples": [
             {
-              "sentence": "「ゆうびんきょく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ゆうびんきょくから、にもつをおくりました。",
+              "reading": "ゆうびんきょくからにもつをおくりました",
+              "romaji": "yuubinkyokukaranimotsuookurimashita"
             }
           ]
         }
@@ -16887,7 +16887,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -16911,12 +16911,12 @@
       "senses": [
         {
           "id": "ja.sense.kouban.1",
-          "definitionJa": "こうばん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "交番は、警察官が地域の見回りや道案内、落とし物の対応などを行う小規模な警察施設です。",
           "examples": [
             {
-              "sentence": "「こうばん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さいふをなくしたので、こうばんにとどけました。",
+              "reading": "さいふをなくしたのでこうばんにとどけました",
+              "romaji": "saifuonakushitanodekoubannitodokemashita"
             }
           ]
         }
@@ -16930,7 +16930,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16954,12 +16954,12 @@
       "senses": [
         {
           "id": "ja.sense.shoubousho.1",
-          "definitionJa": "しょうぼうしょ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "消防署は、火災の消火や救急活動、災害への対応などを行う消防機関の施設です。",
           "examples": [
             {
-              "sentence": "「しょうぼうしょ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しょうぼうしょのひとが、まちでぼうさいくんれんをしました。",
+              "reading": "しょうぼうしょのひとがまちでぼうさいくんれんをしました",
+              "romaji": "shouboushonohitogamachidebousaikunrenoshimashita"
             }
           ]
         }
@@ -16973,7 +16973,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -16997,12 +16997,12 @@
       "senses": [
         {
           "id": "ja.sense.taishikan.1",
-          "definitionJa": "たいしかん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "大使館は、外国にある自国の政府機関で、外交や自国民への支援などを行う施設です。",
           "examples": [
             {
-              "sentence": "「たいしかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たいしかんで、ぱすぽーとのてつづきをたずねました。",
+              "reading": "たいしかんでぱすぽーとのてつづきをたずねました",
+              "romaji": "taishikandepasupootonotetsuzukiotazunemashita"
             }
           ]
         }
@@ -17016,7 +17016,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17040,12 +17040,12 @@
       "senses": [
         {
           "id": "ja.sense.kuukou.1",
-          "definitionJa": "くうこう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "空港は、飛行機が発着し、乗客や貨物の搭乗・到着などを扱う施設です。",
           "examples": [
             {
-              "sentence": "「くうこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "くうこうについたあと、にもつをうけとりました。",
+              "reading": "くうこうについたあとにもつをうけとりました",
+              "romaji": "kuukounitsuitaatonimotsuouketorimashita"
             }
           ]
         }
@@ -17059,7 +17059,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17083,12 +17083,12 @@
       "senses": [
         {
           "id": "ja.sense.eki-b03.1",
-          "definitionJa": "えき。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "駅は、電車や列車が停車し、乗客が乗り降りするための施設です。",
           "examples": [
             {
-              "sentence": "「えき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えきのまえで、ともだちとまちあわせをしました。",
+              "reading": "えきのまえでともだちとまちあわせをしました",
+              "romaji": "ekinomaedetomodachitomachiawaseoshimashita"
             }
           ]
         }
@@ -17102,7 +17102,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17126,12 +17126,12 @@
       "senses": [
         {
           "id": "ja.sense.basutei.1",
-          "definitionJa": "ばすてい。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "バス停は、バスが決められた場所に停車し、乗客が乗り降りする地点です。",
           "examples": [
             {
-              "sentence": "「ばすてい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ばすていで、つぎのばすをまちました。",
+              "reading": "ばすていでつぎのばすをまちました",
+              "romaji": "basuteidetsuginobasuomachimashita"
             }
           ]
         }
@@ -17145,7 +17145,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17169,12 +17169,12 @@
       "senses": [
         {
           "id": "ja.sense.minato.1",
-          "definitionJa": "みなと。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "港は、船が停泊し、乗客や貨物の乗り降り・積み下ろしを行う場所です。",
           "examples": [
             {
-              "sentence": "「みなと」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "みなとに、おおきなふねがとまっています。",
+              "reading": "みなとにおおきなふねがとまっています",
+              "romaji": "minatoniookinafunegatomatteimasu"
             }
           ]
         }
@@ -17188,7 +17188,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17212,12 +17212,12 @@
       "senses": [
         {
           "id": "ja.sense.michi.1",
-          "definitionJa": "みち。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "道は、人や車などが通行するために作られた通路や道路です。",
           "examples": [
             {
-              "sentence": "「みち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このみちは、やまのむらまでつづいています。",
+              "reading": "このみちはやまのむらまでつづいています",
+              "romaji": "konomichihayamanomuramadetsuzuiteimasu"
             }
           ]
         }
@@ -17231,7 +17231,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17255,12 +17255,12 @@
       "senses": [
         {
           "id": "ja.sense.kousaten.1",
-          "definitionJa": "こうさてん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "交差点は、二本以上の道路が交わる場所です。",
           "examples": [
             {
-              "sentence": "「こうさてん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうさてんをわたるまえに、みぎとひだりをみました。",
+              "reading": "こうさてんをわたるまえにみぎとひだりをみました",
+              "romaji": "kousatenowatarumaenimigitohidariomimashita"
             }
           ]
         }
@@ -17274,7 +17274,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17298,12 +17298,12 @@
       "senses": [
         {
           "id": "ja.sense.shingou.1",
-          "definitionJa": "しんごう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "信号は、光や音などを使って、進行や停止などの指示を伝える合図や装置です。",
           "examples": [
             {
-              "sentence": "「しんごう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しんごうがあかのあいだ、みちをわたりません。",
+              "reading": "しんごうがあかのあいだみちをわたりません",
+              "romaji": "shingougaakanoaidamichiowatarimasen"
             }
           ]
         }
@@ -17317,7 +17317,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17341,12 +17341,12 @@
       "senses": [
         {
           "id": "ja.sense.kousokudouro.1",
-          "definitionJa": "こうそくどうろ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "高速道路は、自動車が比較的高い速度で安全に移動できるよう整備された道路です。",
           "examples": [
             {
-              "sentence": "「こうそくどうろ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうそくどうろをつかうと、となりのけんまでみじかいじかんでいけます。",
+              "reading": "こうそくどうろをつかうととなりのけんまでみじかいじかんでいけます",
+              "romaji": "kousokudourootsukautotonarinokenmademijikaijikandeikemasu"
             }
           ]
         }
@@ -17360,7 +17360,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17384,12 +17384,12 @@
       "senses": [
         {
           "id": "ja.sense.chikatetsu.1",
-          "definitionJa": "ちかてつ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "地下鉄は、主に都市部で、地下に設けられた線路を走る鉄道です。",
           "examples": [
             {
-              "sentence": "「ちかてつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめのひになると、ちかてつでつうきんします。",
+              "reading": "あめのひになるとちかてつでつうきんします",
+              "romaji": "amenohininarutochikatetsudetsuukinshimasu"
             }
           ]
         }
@@ -17403,7 +17403,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17427,12 +17427,12 @@
       "senses": [
         {
           "id": "ja.sense.densha-b03.1",
-          "definitionJa": "でんしゃ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "電車は、電気を動力として線路の上を走り、人や荷物を運ぶ鉄道車両です。",
           "examples": [
             {
-              "sentence": "「でんしゃ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんしゃのなかで、おとをたてずにほんをよみました。",
+              "reading": "でんしゃのなかでおとをたてずにほんをよみました",
+              "romaji": "denshanonakadeotootatezunihonoyomimashita"
             }
           ]
         }
@@ -17446,7 +17446,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17470,12 +17470,12 @@
       "senses": [
         {
           "id": "ja.sense.shinkansen.1",
-          "definitionJa": "しんかんせん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "新幹線は、日本の主要都市間を高速で結ぶ、専用の線路を走る鉄道です。",
           "examples": [
             {
-              "sentence": "「しんかんせん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しんかんせんで、とうきょうからおおさかまでいきました。",
+              "reading": "しんかんせんでとうきょうからおおさかまでいきました",
+              "romaji": "shinkansendetoukyoukaraoosakamadeikimashita"
             }
           ]
         }
@@ -17489,7 +17489,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17513,12 +17513,12 @@
       "senses": [
         {
           "id": "ja.sense.basu.1",
-          "definitionJa": "バス。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "バスは、多くの乗客を乗せ、決められた路線や時間に沿って道路を走る乗り物です。",
           "examples": [
             {
-              "sentence": "「バス」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ばすのうんてんしゅに、つぎのおりばをききました。",
+              "reading": "ばすのうんてんしゅにつぎのおりばをききました",
+              "romaji": "basunountenshunitsuginooribaokikimashita"
             }
           ]
         }
@@ -17532,7 +17532,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17556,12 +17556,12 @@
       "senses": [
         {
           "id": "ja.sense.takushii.1",
-          "definitionJa": "タクシー。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "タクシーは、乗客の希望する場所まで運び、距離や時間などに応じた料金を受け取る自動車です。",
           "examples": [
             {
-              "sentence": "「タクシー」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "にもつがおおかったので、たくしーをよびました。",
+              "reading": "にもつがおおかったのでたくしーをよびました",
+              "romaji": "nimotsugaookattanodetakushiioyobimashita"
             }
           ]
         }
@@ -17575,7 +17575,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17599,12 +17599,12 @@
       "senses": [
         {
           "id": "ja.sense.jitensha.1",
-          "definitionJa": "じてんしゃ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "自転車は、ペダルを足でこいで車輪を回し、人が乗って移動する乗り物です。",
           "examples": [
             {
-              "sentence": "「じてんしゃ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じてんしゃで、かわぞいのみちをはしりました。",
+              "reading": "じてんしゃでかわぞいのみちをはしりました",
+              "romaji": "jitenshadekawazoinomichiohashirimashita"
             }
           ]
         }
@@ -17618,7 +17618,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17642,12 +17642,12 @@
       "senses": [
         {
           "id": "ja.sense.baiku.1",
-          "definitionJa": "バイク。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "バイクは、エンジンなどの動力で走る、二輪の乗り物です。",
           "examples": [
             {
-              "sentence": "「バイク」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ばいくにのるときは、へるめっとをかぶります。",
+              "reading": "ばいくにのるときはへるめっとをかぶります",
+              "romaji": "baikuninorutokihaherumettookaburimasu"
             }
           ]
         }
@@ -17661,7 +17661,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17685,12 +17685,12 @@
       "senses": [
         {
           "id": "ja.sense.hikouki.1",
-          "definitionJa": "ひこうき。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "飛行機は、翼を使って空中を飛び、人や貨物を運ぶ乗り物です。",
           "examples": [
             {
-              "sentence": "「ひこうき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ひこうきがくうこうをはなれ、そらにとびたちました。",
+              "reading": "ひこうきがくうこうをはなれそらにとびたちました",
+              "romaji": "hikoukigakuukouohanaresoranitobitachimashita"
             }
           ]
         }
@@ -17704,7 +17704,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -17728,12 +17728,12 @@
       "senses": [
         {
           "id": "ja.sense.fune.1",
-          "definitionJa": "ふね。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "船は、水面に浮かび、海や川などを移動して人や荷物を運ぶ乗り物です。",
           "examples": [
             {
-              "sentence": "「ふね」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ふねで、しまのちかくまでわたりました。",
+              "reading": "ふねでしまのちかくまでわたりました",
+              "romaji": "funedeshimanochikakumadewatarimashita"
             }
           ]
         }
@@ -17747,7 +17747,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -17771,12 +17771,12 @@
       "senses": [
         {
           "id": "ja.sense.kuruma-b03.1",
-          "definitionJa": "くるま。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "車は、車輪を使って道路などを走り、人や物を運ぶ乗り物です。",
           "examples": [
             {
-              "sentence": "「くるま」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "くるまをちゅうしゃじょうにとめました。",
+              "reading": "くるまをちゅうしゃじょうにとめました",
+              "romaji": "kurumaochuushajounitomemashita"
             }
           ]
         }
@@ -17790,7 +17790,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17814,12 +17814,12 @@
       "senses": [
         {
           "id": "ja.sense.chizu.1",
-          "definitionJa": "ちず。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "地図は、土地や道路、建物などの位置や形を、縮尺を使って平面上に表したものです。",
           "examples": [
             {
-              "sentence": "「ちず」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちずをひらいて、もくてきちまでのみちをしらべました。",
+              "reading": "ちずをひらいてもくてきちまでのみちをしらべました",
+              "romaji": "chizuohiraitemokutekichimadenomichioshirabemashita"
             }
           ]
         }
@@ -17833,7 +17833,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17857,12 +17857,12 @@
       "senses": [
         {
           "id": "ja.sense.kippu.1",
-          "definitionJa": "きっぷ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "切符は、電車やバスへの乗車、施設への入場などを認める券です。",
           "examples": [
             {
-              "sentence": "「きっぷ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きっぷをかってから、かいさつぐちをとおりました。",
+              "reading": "きっぷをかってからかいさつぐちをとおりました",
+              "romaji": "kippuokattekarakaisatsuguchiotoorimashita"
             }
           ]
         }
@@ -17876,7 +17876,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17900,12 +17900,12 @@
       "senses": [
         {
           "id": "ja.sense.joushaken.1",
-          "definitionJa": "じょうしゃけん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "乗車券は、指定された区間や交通機関に乗るために必要な券です。",
           "examples": [
             {
-              "sentence": "「じょうしゃけん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じょうしゃけんをみせて、ばすにのりました。",
+              "reading": "じょうしゃけんをみせてばすにのりました",
+              "romaji": "joushakenomisetebasuninorimashita"
             }
           ]
         }
@@ -17919,7 +17919,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -17943,12 +17943,12 @@
       "senses": [
         {
           "id": "ja.sense.teikiken.1",
-          "definitionJa": "ていきけん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "定期券は、決められた区間や期間内で、繰り返し乗り物を利用できる乗車券です。",
           "examples": [
             {
-              "sentence": "「ていきけん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ていきけんをつかって、まいにちでんしゃにのります。",
+              "reading": "ていきけんをつかってまいにちでんしゃにのります",
+              "romaji": "teikikenotsukattemainichidenshaninorimasu"
             }
           ]
         }
@@ -17962,7 +17962,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -17986,12 +17986,12 @@
       "senses": [
         {
           "id": "ja.sense.ryokou.1",
-          "definitionJa": "りょこう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "旅行は、仕事や休暇などの目的で、普段暮らしている場所を離れて別の場所へ行くことです。",
           "examples": [
             {
-              "sentence": "「りょこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "らいげつ、かぞくでほっかいどうにりょこうします。",
+              "reading": "らいげつかぞくでほっかいどうにりょこうします",
+              "romaji": "raigetsukazokudehokkaidouniryokoushimasu"
             }
           ]
         }
@@ -18005,7 +18005,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18029,12 +18029,12 @@
       "senses": [
         {
           "id": "ja.sense.kankou.1",
-          "definitionJa": "かんこう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "観光は、景色や名所、文化施設などを訪れて見て回り、その土地を楽しむことです。",
           "examples": [
             {
-              "sentence": "「かんこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きょうとは、れきしのあるまちをかんこうするひとでにぎわいます。",
+              "reading": "きょうとはれきしのあるまちをかんこうするひとでにぎわいます",
+              "romaji": "kyoutoharekishinoarumachiokankousuruhitodenigiwaimasu"
             }
           ]
         }
@@ -18048,7 +18048,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18072,12 +18072,12 @@
       "senses": [
         {
           "id": "ja.sense.shuppatsu.1",
-          "definitionJa": "しゅっぱつ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "出発は、目的地へ向かって、今いる場所を離れて移動を始めることです。",
           "examples": [
             {
-              "sentence": "「しゅっぱつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんしゃのしゅっぱつじこくにまにあいました。",
+              "reading": "でんしゃのしゅっぱつじこくにまにあいました",
+              "romaji": "denshanoshuppatsujikokunimaniaimashita"
             }
           ]
         }
@@ -18091,7 +18091,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18115,12 +18115,12 @@
       "senses": [
         {
           "id": "ja.sense.touchaku.1",
-          "definitionJa": "とうちゃく。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "到着は、乗り物や人が目的地や決められた場所に着くことです。",
           "examples": [
             {
-              "sentence": "「とうちゃく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ひこうきのとうちゃくがおくれました。",
+              "reading": "ひこうきのとうちゃくがおくれました",
+              "romaji": "hikoukinotouchakugaokuremashita"
             }
           ]
         }
@@ -18134,7 +18134,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18158,12 +18158,12 @@
       "senses": [
         {
           "id": "ja.sense.noriba.1",
-          "definitionJa": "のりば。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "乗り場は、電車やバス、船などに乗るために待ったり乗車したりする場所です。",
           "examples": [
             {
-              "sentence": "「のりば」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えきののりばで、ばすのばんごうをかくにんしました。",
+              "reading": "えきののりばでばすのばんごうをかくにんしました",
+              "romaji": "ekinonoribadebasunobangouokakuninshimashita"
             }
           ]
         }
@@ -18177,7 +18177,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18201,12 +18201,12 @@
       "senses": [
         {
           "id": "ja.sense.oriba.1",
-          "definitionJa": "おりば。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "降り場は、バスや乗り物から降りるために指定された場所です。",
           "examples": [
             {
-              "sentence": "「おりば」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このばすのおりばは、びょういんのまえです。",
+              "reading": "このばすのおりばはびょういんのまえです",
+              "romaji": "konobasunooribahabyouinnomaedesu"
             }
           ]
         }
@@ -18220,7 +18220,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18244,12 +18244,12 @@
       "senses": [
         {
           "id": "ja.sense.hoomu.1",
-          "definitionJa": "ほーむ。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "ホームは、駅で乗客が列車を待ち、乗り降りするための場所です。",
           "examples": [
             {
-              "sentence": "「ほーむ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ほーむで、でんしゃがくるのをまちました。",
+              "reading": "ほーむででんしゃがくるのをまちました",
+              "romaji": "hoomudedenshagakurunoomachimashita"
             }
           ]
         }
@@ -18263,7 +18263,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18287,12 +18287,12 @@
       "senses": [
         {
           "id": "ja.sense.kaisatsuguchi.1",
-          "definitionJa": "かいさつぐち。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "改札口は、駅で乗車券などを確認し、駅の内外を出入りする場所です。",
           "examples": [
             {
-              "sentence": "「かいさつぐち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいさつぐちで、きっぷをいれました。",
+              "reading": "かいさつぐちできっぷをいれました",
+              "romaji": "kaisatsuguchidekippuoiremashita"
             }
           ]
         }
@@ -18306,7 +18306,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18330,12 +18330,12 @@
       "senses": [
         {
           "id": "ja.sense.iriguchi.1",
-          "definitionJa": "いりぐち。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "入口は、建物や部屋、敷地などに入るための場所や開口部です。",
           "examples": [
             {
-              "sentence": "「いりぐち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "びじゅつかんのいりぐちに、ちけっとうりばがあります。",
+              "reading": "びじゅつかんのいりぐちにちけっとうりばがあります",
+              "romaji": "bijutsukannoiriguchinichikettouribagaarimasu"
             }
           ]
         }
@@ -18349,7 +18349,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18373,12 +18373,12 @@
       "senses": [
         {
           "id": "ja.sense.deguchi.1",
-          "definitionJa": "でぐち。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "出口は、建物や部屋、敷地などから外へ出るための場所や開口部です。",
           "examples": [
             {
-              "sentence": "「でぐち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えきのでぐちで、かぞくがまっていました。",
+              "reading": "えきのでぐちでかぞくがまっていました",
+              "romaji": "ekinodeguchidekazokugamatteimashita"
             }
           ]
         }
@@ -18392,7 +18392,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18416,12 +18416,12 @@
       "senses": [
         {
           "id": "ja.sense.chuushajou.1",
-          "definitionJa": "ちゅうしゃじょう。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "駐車場は、自動車や自転車などを停めておくために設けられた場所です。",
           "examples": [
             {
-              "sentence": "「ちゅうしゃじょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちゅうしゃじょうがいっぱいだったので、べつのばしょにとめました。",
+              "reading": "ちゅうしゃじょうがいっぱいだったのでべつのばしょにとめました",
+              "romaji": "chuushajougaippaidattanodebetsunobashonitomemashita"
             }
           ]
         }
@@ -18435,7 +18435,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18459,12 +18459,12 @@
       "senses": [
         {
           "id": "ja.sense.hoteru.1",
-          "definitionJa": "ホテル。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "ホテルは、旅行者や出張者などに客室や食事、各種サービスを提供する宿泊施設です。",
           "examples": [
             {
-              "sentence": "「ホテル」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ほてるのまどから、よるのまちがみえました。",
+              "reading": "ほてるのまどからよるのまちがみえました",
+              "romaji": "hoterunomadokarayorunomachigamiemashita"
             }
           ]
         }
@@ -18478,7 +18478,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -18502,12 +18502,12 @@
       "senses": [
         {
           "id": "ja.sense.ryokan.1",
-          "definitionJa": "りょかん。場所、建物、交通手段、移動や旅行に関係する語。",
+          "definitionJa": "旅館は、和室や和食、入浴設備などを備え、日本式のもてなしを提供する宿泊施設です。",
           "examples": [
             {
-              "sentence": "「りょかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りょかんで、ゆかたをきておんせんにはいりました。",
+              "reading": "りょかんでゆかたをきておんせんにはいりました",
+              "romaji": "ryokandeyukataokiteonsennihairimashita"
             }
           ]
         }
@@ -18521,7 +18521,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -18601,12 +18601,12 @@
       "senses": [
         {
           "id": "ja.sense.sora.1",
-          "definitionJa": "そら。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "空は、地上から見上げたときに広がって見える大気や、その上方の空間です。",
           "examples": [
             {
-              "sentence": "「そら」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさのそらに、うすいくもがひろがっていました。",
+              "reading": "あさのそらにうすいくもがひろがっていました",
+              "romaji": "asanosoraniusuikumogahirogatteimashita"
             }
           ]
         }
@@ -18620,7 +18620,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18644,12 +18644,12 @@
       "senses": [
         {
           "id": "ja.sense.kumo.1",
-          "definitionJa": "くも。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "雲は、空気中の水蒸気が冷えて小さな水滴や氷の粒となり、集まって見えるものです。",
           "examples": [
             {
-              "sentence": "「くも」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "くものあいだから、たいようのひかりがさしました。",
+              "reading": "くものあいだからたいようのひかりがさしました",
+              "romaji": "kumonoaidakarataiyounohikarigasashimashita"
             }
           ]
         }
@@ -18663,7 +18663,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18687,12 +18687,12 @@
       "senses": [
         {
           "id": "ja.sense.taiyou.1",
-          "definitionJa": "たいよう。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "太陽は、地球に光と熱を届ける、太陽系の中心にある恒星です。",
           "examples": [
             {
-              "sentence": "「たいよう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たいようがのぼると、そとがあかるくなります。",
+              "reading": "たいようがのぼるとそとがあかるくなります",
+              "romaji": "taiyouganoborutosotogaakarukunarimasu"
             }
           ]
         }
@@ -18706,7 +18706,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18730,12 +18730,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuki.1",
-          "definitionJa": "つき。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "月は、地球の周りを回り、夜空などに見える自然の衛星です。",
           "examples": [
             {
-              "sentence": "「つき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "よるのそらに、まるいつきがうかんでいました。",
+              "reading": "よるのそらにまるいつきがうかんでいました",
+              "romaji": "yorunosoranimaruitsukigaukandeimashita"
             }
           ]
         }
@@ -18749,7 +18749,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -18773,12 +18773,12 @@
       "senses": [
         {
           "id": "ja.sense.hoshi.1",
-          "definitionJa": "ほし。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "星は、夜空に光って見える天体を指し、恒星や惑星などを含めて呼ぶことがあります。",
           "examples": [
             {
-              "sentence": "「ほし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "よるになると、そらにたくさんのほしがみえます。",
+              "reading": "よるになるとそらにたくさんのほしがみえます",
+              "romaji": "yoruninarutosoranitakusannohoshigamiemasu"
             }
           ]
         }
@@ -18792,7 +18792,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18816,12 +18816,12 @@
       "senses": [
         {
           "id": "ja.sense.uchuu.1",
-          "definitionJa": "うちゅう。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "宇宙は、地球や太陽、星、銀河など、すべての天体と空間を含む広大な領域です。",
           "examples": [
             {
-              "sentence": "「うちゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "うちゅうについて、まだわかっていないことがたくさんあります。",
+              "reading": "うちゅうについてまだわかっていないことがたくさんあります",
+              "romaji": "uchuunitsuitemadawakatteinaikotogatakusanarimasu"
             }
           ]
         }
@@ -18835,7 +18835,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18859,12 +18859,12 @@
       "senses": [
         {
           "id": "ja.sense.chikyuu.1",
-          "definitionJa": "ちきゅう。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "地球は、人間や多くの生物が暮らす、太陽から三番目の惑星です。",
           "examples": [
             {
-              "sentence": "「ちきゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちきゅうのまわりを、つきがまわっています。",
+              "reading": "ちきゅうのまわりをつきがまわっています",
+              "romaji": "chikyuunomawariotsukigamawatteimasu"
             }
           ]
         }
@@ -18878,7 +18878,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18902,12 +18902,12 @@
       "senses": [
         {
           "id": "ja.sense.taiyoukou.1",
-          "definitionJa": "たいようこう。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "太陽光は、太陽から地球へ届く光や、その光のエネルギーを指します。",
           "examples": [
             {
-              "sentence": "「たいようこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たいようこうをつかって、いえのやねででんきをつくります。",
+              "reading": "たいようこうをつかっていえのやねででんきをつくります",
+              "romaji": "taiyoukouotsukatteienoyanededenkiotsukurimasu"
             }
           ]
         }
@@ -18921,7 +18921,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18945,12 +18945,12 @@
       "senses": [
         {
           "id": "ja.sense.hikari.1",
-          "definitionJa": "ひかり。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "光は、人の目に見える電磁波や、物を明るく照らすものを指します。",
           "examples": [
             {
-              "sentence": "「ひかり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まどからひかりがはいり、へやがあかるくなりました。",
+              "reading": "まどからひかりがはいりへやがあかるくなりました",
+              "romaji": "madokarahikarigahairiheyagaakarukunarimashita"
             }
           ]
         }
@@ -18964,7 +18964,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -18988,12 +18988,12 @@
       "senses": [
         {
           "id": "ja.sense.kage.1",
-          "definitionJa": "かげ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "影は、光が物体に遮られることで、その反対側などにできる暗い部分です。",
           "examples": [
             {
-              "sentence": "「かげ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ゆうがたになると、きのかげがながくのびます。",
+              "reading": "ゆうがたになるときのかげがながくのびます",
+              "romaji": "yuugataninarutokinokageganagakunobimasu"
             }
           ]
         }
@@ -19007,7 +19007,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -19031,12 +19031,12 @@
       "senses": [
         {
           "id": "ja.sense.kaze.1",
-          "definitionJa": "かぜ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "風は、空気がある場所から別の場所へ流れて動くことです。",
           "examples": [
             {
-              "sentence": "「かぜ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "つよいかぜで、こうえんのはっぱがまいあがりました。",
+              "reading": "つよいかぜでこうえんのはっぱがまいあがりました",
+              "romaji": "tsuyoikazedekouennohappagamaiagarimashita"
             }
           ]
         }
@@ -19050,7 +19050,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19074,12 +19074,12 @@
       "senses": [
         {
           "id": "ja.sense.ame.1",
-          "definitionJa": "あめ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "雨は、雲の中の水滴が大きくなり、地上へ水として降ってくる気象現象です。",
           "examples": [
             {
-              "sentence": "「あめ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめがふりはじめたので、かさをひらきました。",
+              "reading": "あめがふりはじめたのでかさをひらきました",
+              "romaji": "amegafurihajimetanodekasaohirakimashita"
             }
           ]
         }
@@ -19093,7 +19093,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19117,12 +19117,12 @@
       "senses": [
         {
           "id": "ja.sense.yuki.1",
-          "definitionJa": "ゆき。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "雪は、雲の中でできた氷の結晶が集まり、地上へ降ってくるものです。",
           "examples": [
             {
-              "sentence": "「ゆき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ゆきがつもり、こどもたちがゆきだるまをつくりました。",
+              "reading": "ゆきがつもりこどもたちがゆきだるまをつくりました",
+              "romaji": "yukigatsumorikodomotachigayukidarumaotsukurimashita"
             }
           ]
         }
@@ -19136,7 +19136,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19160,12 +19160,12 @@
       "senses": [
         {
           "id": "ja.sense.koori.1",
-          "definitionJa": "こおり。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "氷は、水が冷えて凍り、固体になったものです。",
           "examples": [
             {
-              "sentence": "「こおり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "みずをれいとうこにいれると、こおりになります。",
+              "reading": "みずをれいとうこにいれるとこおりになります",
+              "romaji": "mizuoreitoukoniirerutokoorininarimasu"
             }
           ]
         }
@@ -19179,7 +19179,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19203,12 +19203,12 @@
       "senses": [
         {
           "id": "ja.sense.kiri.1",
-          "definitionJa": "きり。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "霧は、地面に近い空気中に小さな水滴が浮かび、周囲が見えにくくなる現象です。",
           "examples": [
             {
-              "sentence": "「きり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさのきりで、やまのむこうがみえませんでした。",
+              "reading": "あさのきりでやまのむこうがみえませんでした",
+              "romaji": "asanokirideyamanomukougamiemasendeshita"
             }
           ]
         }
@@ -19222,7 +19222,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -19246,12 +19246,12 @@
       "senses": [
         {
           "id": "ja.sense.kaminari.1",
-          "definitionJa": "かみなり。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "雷は、雲の間や雲と地面の間で起こる大きな電気の放電や、そのときの音を指します。",
           "examples": [
             {
-              "sentence": "「かみなり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "とおくでかみなりがなり、あめがつよくなりました。",
+              "reading": "とおくでかみなりがなりあめがつよくなりました",
+              "romaji": "tookudekaminariganariamegatsuyokunarimashita"
             }
           ]
         }
@@ -19265,7 +19265,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -19289,12 +19289,12 @@
       "senses": [
         {
           "id": "ja.sense.niji.1",
-          "definitionJa": "にじ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "虹は、雨粒などで太陽光が分かれ、空に弧を描くように見える色の帯です。",
           "examples": [
             {
-              "sentence": "「にじ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめがやんだあと、そらににじがかかりました。",
+              "reading": "あめがやんだあとそらににじがかかりました",
+              "romaji": "amegayandaatosoraninijigakakarimashita"
             }
           ]
         }
@@ -19308,7 +19308,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19332,12 +19332,12 @@
       "senses": [
         {
           "id": "ja.sense.taifuu.1",
-          "definitionJa": "たいふう。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "台風は、熱帯の海上で発生し、強い風や大雨を伴って移動する発達した低気圧です。",
           "examples": [
             {
-              "sentence": "「たいふう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たいふうがちかづいているので、そとにでないでください。",
+              "reading": "たいふうがちかづいているのでそとにでないでください",
+              "romaji": "taifuugachikazuiteirunodesotonidenaidekudasai"
             }
           ]
         }
@@ -19351,7 +19351,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19375,12 +19375,12 @@
       "senses": [
         {
           "id": "ja.sense.arashi.1",
-          "definitionJa": "あらし。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "嵐は、強い風や激しい雨、雪などを伴う荒れた天候です。",
           "examples": [
             {
-              "sentence": "「あらし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "よるのあらしで、きのえだがおれました。",
+              "reading": "よるのあらしできのえだがおれました",
+              "romaji": "yorunoarashidekinoedagaoremashita"
             }
           ]
         }
@@ -19394,7 +19394,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19418,12 +19418,12 @@
       "senses": [
         {
           "id": "ja.sense.jishin.1",
-          "definitionJa": "じしん。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "地震は、地下の岩盤が急に動くことで、地面が揺れる自然現象です。",
           "examples": [
             {
-              "sentence": "「じしん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じしんのあとで、たなのうえのものがおちていました。",
+              "reading": "じしんのあとでたなのうえのものがおちていました",
+              "romaji": "jishinnoatodetananouenomonogaochiteimashita"
             }
           ]
         }
@@ -19437,7 +19437,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19461,12 +19461,12 @@
       "senses": [
         {
           "id": "ja.sense.tsunami.1",
-          "definitionJa": "つなみ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "津波は、海底の地震や地形の変化などによって海水が大きく動き、沿岸へ押し寄せる波です。",
           "examples": [
             {
-              "sentence": "「つなみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "つなみのけいほうがでたら、すぐにたかいところににげます。",
+              "reading": "つなみのけいほうがでたらすぐにたかいところににげます",
+              "romaji": "tsunaminokeihougadetarasugunitakaitokoroninigemasu"
             }
           ]
         }
@@ -19480,7 +19480,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19504,12 +19504,12 @@
       "senses": [
         {
           "id": "ja.sense.kazan-b03.1",
-          "definitionJa": "かざん。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "火山は、地下のマグマや火山ガスなどが地表へ出ることがある山や地形です。",
           "examples": [
             {
-              "sentence": "「かざん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かざんのちょうじょうから、けむりがあがっています。",
+              "reading": "かざんのちょうじょうからけむりがあがっています",
+              "romaji": "kazannochoujoukarakemurigaagatteimasu"
             }
           ]
         }
@@ -19523,7 +19523,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19547,12 +19547,12 @@
       "senses": [
         {
           "id": "ja.sense.shima.1",
-          "definitionJa": "しま。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "島は、周囲を水に囲まれた陸地です。",
           "examples": [
             {
-              "sentence": "「しま」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちいさなしままで、ふねでわたりました。",
+              "reading": "ちいさなしままでふねでわたりました",
+              "romaji": "chiisanashimamadefunedewatarimashita"
             }
           ]
         }
@@ -19566,7 +19566,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19590,12 +19590,12 @@
       "senses": [
         {
           "id": "ja.sense.umi.1",
-          "definitionJa": "うみ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "海は、地球の表面に広がる塩水の大きな水域です。",
           "examples": [
             {
-              "sentence": "「うみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なつのうみに、こどもたちがおよぎにきました。",
+              "reading": "なつのうみにこどもたちがおよぎにきました",
+              "romaji": "natsunouminikodomotachigaoyoginikimashita"
             }
           ]
         }
@@ -19609,7 +19609,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19633,12 +19633,12 @@
       "senses": [
         {
           "id": "ja.sense.kawa-b03.1",
-          "definitionJa": "かわ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "川は、雨や雪解け水などが地表を流れ、湖や海などへ向かう水の流れです。",
           "examples": [
             {
-              "sentence": "「かわ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かわのそばで、つりをたのしみました。",
+              "reading": "かわのそばでつりをたのしみました",
+              "romaji": "kawanosobadetsuriotanoshimimashita"
             }
           ]
         }
@@ -19652,7 +19652,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19676,12 +19676,12 @@
       "senses": [
         {
           "id": "ja.sense.mizuumi.1",
-          "definitionJa": "みずうみ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "湖は、周囲を陸地に囲まれた、比較的大きな水のたまりです。",
           "examples": [
             {
-              "sentence": "「みずうみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "みずうみのほとりで、あさひをみました。",
+              "reading": "みずうみのほとりであさひをみました",
+              "romaji": "mizuuminohotorideasahiomimashita"
             }
           ]
         }
@@ -19695,7 +19695,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -19719,12 +19719,12 @@
       "senses": [
         {
           "id": "ja.sense.ike.1",
-          "definitionJa": "いけ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "池は、湖より小規模なことが多い、陸地に囲まれた水のたまりです。",
           "examples": [
             {
-              "sentence": "「いけ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうえんのいけに、かめがすんでいます。",
+              "reading": "こうえんのいけにかめがすんでいます",
+              "romaji": "kouennoikenikamegasundeimasu"
             }
           ]
         }
@@ -19738,7 +19738,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -19762,12 +19762,12 @@
       "senses": [
         {
           "id": "ja.sense.taki.1",
-          "definitionJa": "たき。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "滝は、川や水の流れが、段差のある場所から落ちて流れる地形です。",
           "examples": [
             {
-              "sentence": "「たき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "やまのたきから、つめたいみずがおちています。",
+              "reading": "やまのたきからつめたいみずがおちています",
+              "romaji": "yamanotakikaratsumetaimizugaochiteimasu"
             }
           ]
         }
@@ -19781,7 +19781,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -19805,12 +19805,12 @@
       "senses": [
         {
           "id": "ja.sense.mori.1",
-          "definitionJa": "もり。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "森は、多くの木がまとまって生え、広い範囲を覆っている場所です。",
           "examples": [
             {
-              "sentence": "「もり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "もりのなかで、とりのこえがきこえました。",
+              "reading": "もりのなかでとりのこえがきこえました",
+              "romaji": "morinonakadetorinokoegakikoemashita"
             }
           ]
         }
@@ -19824,7 +19824,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19848,12 +19848,12 @@
       "senses": [
         {
           "id": "ja.sense.hayashi.1",
-          "definitionJa": "はやし。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "林は、木がまとまって生えている場所で、森より小規模なものを指すことが多いです。",
           "examples": [
             {
-              "sentence": "「はやし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はやしのなかをあるくと、きのかおりがしました。",
+              "reading": "はやしのなかをあるくときのかおりがしました",
+              "romaji": "hayashinonakaoarukutokinokaorigashimashita"
             }
           ]
         }
@@ -19867,7 +19867,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19891,12 +19891,12 @@
       "senses": [
         {
           "id": "ja.sense.kusa.1",
-          "definitionJa": "くさ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "草は、木のような太い幹を持たず、地面の近くに茎や葉を伸ばす植物の総称です。",
           "examples": [
             {
-              "sentence": "「くさ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめのあとで、にわのくさがのびました。",
+              "reading": "あめのあとでにわのくさがのびました",
+              "romaji": "amenoatodeniwanokusaganobimashita"
             }
           ]
         }
@@ -19910,7 +19910,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -19934,12 +19934,12 @@
       "senses": [
         {
           "id": "ja.sense.ki.1",
-          "definitionJa": "き。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "木は、太く硬い幹を持ち、枝や葉を伸ばして成長する植物です。",
           "examples": [
             {
-              "sentence": "「き」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "にわにきがいっぽんたっています。",
+              "reading": "にわにきがいっぽんたっています",
+              "romaji": "niwanikigaippontatteimasu"
             }
           ]
         }
@@ -19953,7 +19953,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -19977,12 +19977,12 @@
       "senses": [
         {
           "id": "ja.sense.eda.1",
-          "definitionJa": "えだ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "枝は、木や草の茎から分かれて伸びる部分です。",
           "examples": [
             {
-              "sentence": "「えだ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おおきなえだが、かぜでゆれています。",
+              "reading": "おおきなえだがかぜでゆれています",
+              "romaji": "ookinaedagakazedeyureteimasu"
             }
           ]
         }
@@ -19996,7 +19996,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20020,12 +20020,12 @@
       "senses": [
         {
           "id": "ja.sense.ha.1",
-          "definitionJa": "は。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "葉は、植物の茎や枝につき、光を受けて養分を作る働きをする部分です。",
           "examples": [
             {
-              "sentence": "「は」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あきになると、きのはがあかくなります。",
+              "reading": "あきになるときのはがあかくなります",
+              "romaji": "akininarutokinohagaakakunarimasu"
             }
           ]
         }
@@ -20039,7 +20039,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20063,12 +20063,12 @@
       "senses": [
         {
           "id": "ja.sense.ne.1",
-          "definitionJa": "ね。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "根は、植物の地中などに伸び、水や養分を吸収して体を支える部分です。",
           "examples": [
             {
-              "sentence": "「ね」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねがしっかりはると、きはたおれにくくなります。",
+              "reading": "ねがしっかりはるときはたおれにくくなります",
+              "romaji": "negashikkariharutokihataorenikukunarimasu"
             }
           ]
         }
@@ -20082,7 +20082,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20106,12 +20106,12 @@
       "senses": [
         {
           "id": "ja.sense.mi.1",
-          "definitionJa": "み。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "実は、植物の花が受粉した後に成長し、種を含むことが多い部分です。",
           "examples": [
             {
-              "sentence": "「み」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きのみに、あまいじゅうすがつまっています。",
+              "reading": "きのみにあまいじゅうすがつまっています",
+              "romaji": "kinominiamaijuusugatsumatteimasu"
             }
           ]
         }
@@ -20125,7 +20125,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20149,12 +20149,12 @@
       "senses": [
         {
           "id": "ja.sense.tane.1",
-          "definitionJa": "たね。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "種は、植物が新しい個体を増やすために作るもので、発芽すると芽や根が伸びます。",
           "examples": [
             {
-              "sentence": "「たね」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はなのたねを、はるににわにまきました。",
+              "reading": "はなのたねをはるににわにまきました",
+              "romaji": "hananotaneoharuniniwanimakimashita"
             }
           ]
         }
@@ -20168,7 +20168,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20192,12 +20192,12 @@
       "senses": [
         {
           "id": "ja.sense.hana.1",
-          "definitionJa": "はな。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "花は、植物にできる器官で、色や形、香りなどによって昆虫などを引き寄せることがあります。",
           "examples": [
             {
-              "sentence": "「はな」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はながさくと、にわがあかるくなります。",
+              "reading": "はながさくとにわがあかるくなります",
+              "romaji": "hanagasakutoniwagaakarukunarimasu"
             }
           ]
         }
@@ -20211,7 +20211,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -20235,12 +20235,12 @@
       "senses": [
         {
           "id": "ja.sense.sakura.1",
-          "definitionJa": "さくら。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "桜は、春に淡い色の花を咲かせる木で、日本では花見の対象として親しまれています。",
           "examples": [
             {
-              "sentence": "「さくら」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうえんのさくらが、まんかいになりました。",
+              "reading": "こうえんのさくらがまんかいになりました",
+              "romaji": "kouennosakuragamankaininarimashita"
             }
           ]
         }
@@ -20254,7 +20254,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -20278,12 +20278,12 @@
       "senses": [
         {
           "id": "ja.sense.ume.1",
-          "definitionJa": "うめ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "梅は、早春に香りのある花を咲かせ、実は梅干しや梅酒などにも使われる木です。",
           "examples": [
             {
-              "sentence": "「うめ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "うめのはなが、はるさきにさきました。",
+              "reading": "うめのはながはるさきにさきました",
+              "romaji": "umenohanagaharusakinisakimashita"
             }
           ]
         }
@@ -20297,7 +20297,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -20321,12 +20321,12 @@
       "senses": [
         {
           "id": "ja.sense.take.1",
-          "definitionJa": "たけ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "竹は、節のあるまっすぐな茎を伸ばす植物で、建材や道具などにも利用されます。",
           "examples": [
             {
-              "sentence": "「たけ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たけがのびて、にわのすみにたくさんはえました。",
+              "reading": "たけがのびてにわのすみにたくさんはえました",
+              "romaji": "takeganobiteniwanosuminitakusanhaemashita"
             }
           ]
         }
@@ -20340,7 +20340,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -20364,12 +20364,12 @@
       "senses": [
         {
           "id": "ja.sense.matsu-b03.1",
-          "definitionJa": "まつ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "松は、細長い葉を持ち、比較的長く緑を保つ針葉樹です。",
           "examples": [
             {
-              "sentence": "「まつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まつのきは、ながいみどりのはをつけています。",
+              "reading": "まつのきはながいみどりのはをつけています",
+              "romaji": "matsunokihanagaimidorinohaotsuketeimasu"
             }
           ]
         }
@@ -20383,7 +20383,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -20407,12 +20407,12 @@
       "senses": [
         {
           "id": "ja.sense.ishi.1",
-          "definitionJa": "いし。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "石は、岩の一部が小さくなったものや、地面にある硬い鉱物のかたまりです。",
           "examples": [
             {
-              "sentence": "「いし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かわべりで、まるいいしをひろいました。",
+              "reading": "かわべりでまるいいしをひろいました",
+              "romaji": "kawaberidemaruiishiohiroimashita"
             }
           ]
         }
@@ -20426,7 +20426,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20450,12 +20450,12 @@
       "senses": [
         {
           "id": "ja.sense.suna.1",
-          "definitionJa": "すな。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "砂は、岩石や鉱物が細かく砕けた粒の集まりです。",
           "examples": [
             {
-              "sentence": "「すな」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "すなのうえに、かいがらをならべました。",
+              "reading": "すなのうえにかいがらをならべました",
+              "romaji": "sunanouenikaigaraonarabemashita"
             }
           ]
         }
@@ -20469,7 +20469,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20493,12 +20493,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuchi.1",
-          "definitionJa": "つち。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "土は、岩石の細かな粒や有機物、水、空気などが混ざった地表の層です。",
           "examples": [
             {
-              "sentence": "「つち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はなのなえをうえるため、つちをやわらかくしました。",
+              "reading": "はなのなえをうえるためつちをやわらかくしました",
+              "romaji": "hananonaeouerutametsuchioyawarakakushimashita"
             }
           ]
         }
@@ -20512,7 +20512,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20536,12 +20536,12 @@
       "senses": [
         {
           "id": "ja.sense.iwa.1",
-          "definitionJa": "いわ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "岩は、石より大きく、硬い鉱物などが集まってできた自然のかたまりです。",
           "examples": [
             {
-              "sentence": "「いわ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "うみべに、おおきないわがならんでいます。",
+              "reading": "うみべにおおきないわがならんでいます",
+              "romaji": "umibeniookinaiwaganarandeimasu"
             }
           ]
         }
@@ -20555,7 +20555,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20579,12 +20579,12 @@
       "senses": [
         {
           "id": "ja.sense.doukutsu.1",
-          "definitionJa": "どうくつ。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "洞窟は、岩山や地中などに自然にできた、奥へ続く空洞です。",
           "examples": [
             {
-              "sentence": "「どうくつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "どうくつのなかは、ひんやりしていました。",
+              "reading": "どうくつのなかはひんやりしていました",
+              "romaji": "doukutsunonakahahinyarishiteimashita"
             }
           ]
         }
@@ -20598,7 +20598,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -20622,12 +20622,12 @@
       "senses": [
         {
           "id": "ja.sense.sabaku.1",
-          "definitionJa": "さばく。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "砂漠は、降水量が非常に少なく、植物が育ちにくい乾燥した地域です。",
           "examples": [
             {
-              "sentence": "「さばく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さばくでは、ひるとよるのきおんさがおおきいです。",
+              "reading": "さばくではひるとよるのきおんさがおおきいです",
+              "romaji": "sabakudehahirutoyorunokionsagaookiidesu"
             }
           ]
         }
@@ -20641,7 +20641,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -20665,12 +20665,12 @@
       "senses": [
         {
           "id": "ja.sense.tani.1",
-          "definitionJa": "たに。自然環境、地形、天候、季節、動植物に関係する語。",
+          "definitionJa": "谷は、山や丘の間にできた、細長く低くなっている地形です。",
           "examples": [
             {
-              "sentence": "「たに」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "やまのたにに、きれいなかわがながれています。",
+              "reading": "やまのたににきれいなかわがながれています",
+              "romaji": "yamanotaninikireinakawaganagareteimasu"
             }
           ]
         }
@@ -20684,7 +20684,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
