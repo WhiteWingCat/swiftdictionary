@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-10",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-11",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -49587,8 +49587,8 @@
     },
     {
       "id": "ja.word.shutsuseki-b04",
-      "writtenForm": "しゅつせき",
-      "reading": "しゅつせき",
+      "writtenForm": "しゅっせき",
+      "reading": "しゅっせき",
       "romaji": "shutsuseki",
       "partOfSpeech": [
         "noun"
@@ -49607,12 +49607,12 @@
       "senses": [
         {
           "id": "ja.sense.shutsuseki-b04.1",
-          "definitionJa": "学習、研究、学校生活や知識の習得に関係する語。",
+          "definitionJa": "しゅっせきは、授業や会議など、予定された集まりや活動に参加することです。",
           "examples": [
             {
-              "sentence": "じゅぎょうのあとでしゅつせきをふくしゅうします。",
-              "reading": "じゅぎょうのあとでしゅつせきをふくしゅうします",
-              "romaji": "jugyounoatodeshutsusekiofukushuushimasu"
+              "sentence": "しゅっせきして、じゅぎょうにさんかしました。",
+              "reading": "しゅっせきしてじゅぎょうにさんかしました",
+              "romaji": "shussekishitejugyounisankashimashita"
             }
           ]
         }
@@ -49626,7 +49626,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kesseki-b04",
@@ -55263,8 +55263,8 @@
     },
     {
       "id": "ja.word.shusseki-b04",
-      "writtenForm": "しゅっせき",
-      "reading": "しゅっせき",
+      "writtenForm": "しゅっせきりつ",
+      "reading": "しゅっせきりつ",
       "romaji": "shusseki",
       "partOfSpeech": [
         "noun"
@@ -55283,12 +55283,12 @@
       "senses": [
         {
           "id": "ja.sense.shusseki-b04.1",
-          "definitionJa": "しゅっせきは、会議や勤務など、予定された集まりや活動に参加することです。",
+          "definitionJa": "しゅっせきりつは、授業や勤務などに参加した回数を、予定された全体の回数に対する割合で示したものです。",
           "examples": [
             {
-              "sentence": "しゅっせきしゃのなまえを、うけつけでかくにんしました。",
-              "reading": "しゅっせきしゃのなまえをうけつけでかくにんしました",
-              "romaji": "shussekishanonamaeouketsukedekakuninshimashita"
+              "sentence": "がっこうのしゅっせきりつがまえのつきよりあがりました。",
+              "reading": "がっこうのしゅっせきりつがまえのつきよりあがりました",
+              "romaji": "gakkounoshussekiritsugamaenotsukiyoriagarimashita"
             }
           ]
         }
@@ -55302,7 +55302,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shuuryou-b04",
