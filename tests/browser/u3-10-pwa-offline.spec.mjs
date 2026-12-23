@@ -26,7 +26,7 @@ try {
   });
 
   const cachedPaths = await page.evaluate(async () => {
-    const cache = await caches.open("swiftdictionary-pwa-shell-v11");
+    const cache = await caches.open("swiftdictionary-pwa-shell-v12");
     return (await cache.keys()).map(request => {
       const url = new URL(request.url);
       return url.pathname + url.search;
@@ -34,8 +34,8 @@ try {
   });
   assert.ok(cachedPaths.includes("/offline.html"), "offline fallback page is precached");
   assert.ok(cachedPaths.includes("/js/core/standalone-language-preference.js?v=3.10.0-ja1"));
-  assert.ok(cachedPaths.includes("/js/core/ui-localization-loader.js?v=3.10.0-ja55"));
-  assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=3.10.0-ja55"));
+  assert.ok(cachedPaths.includes("/js/core/ui-localization-loader.js?v=4.0.0-ja1"));
+  assert.ok(cachedPaths.includes("/js/core/ui-localization.js?v=4.0.0-ja1"));
 
   const offlinePageErrorStart = pageErrors.length;
   await cdp.send("Network.clearBrowserCache");
@@ -62,7 +62,7 @@ try {
       localizationLanguage:window.SwiftUILocalization?.language || null,
       scripts:[...document.scripts].map(script=>({src:script.src,loaded:Boolean(script.dataset.loaded)})),
       cacheKeys:await caches.keys(),
-      cachedLocalization:(await caches.open("swiftdictionary-pwa-shell-v11")).keys().then(keys=>keys.map(key=>new URL(key.url).pathname+new URL(key.url).search))
+      cachedLocalization:(await caches.open("swiftdictionary-pwa-shell-v12")).keys().then(keys=>keys.map(key=>new URL(key.url).pathname+new URL(key.url).search))
     }));
     throw new Error(error.message + "\nOffline fallback diagnostic: " + JSON.stringify(diagnostic));
   }
