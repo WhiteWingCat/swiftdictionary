@@ -52880,7 +52880,7 @@
             {
               "sentence": "あぷりではすきなにっくねーむをつかっています。",
               "reading": "あぷりではすきなにっくねーむをつかっています",
-              "romaji": "apuridehasukinanikkuneemuotsukatteimasu"
+              "romaji": "apuridewasukinanikkuneemuotsukatteimasu"
             }
           ]
         }
@@ -52894,7 +52894,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.orei-b04",
@@ -53697,7 +53697,7 @@
             {
               "sentence": "あしたはこうたいでよるのばんをたんとうします。",
               "reading": "あしたはこうたいでよるのばんをたんとうします",
-              "romaji": "ashitahakoutaideyorunobanotantoushimasu"
+              "romaji": "ashitawakoutaideyorunobanotantoushimasu"
             }
           ]
         }
@@ -53711,7 +53711,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shifuto-b04",
@@ -53826,7 +53826,7 @@
             {
               "sentence": "らいしゅうはおおさかへしゅっちょうします。",
               "reading": "らいしゅうはおおさかへしゅっちょうします",
-              "romaji": "raishuuhaoosakaheshucchoushimasu"
+              "romaji": "raishuuwaoosakaeshucchoushimasu"
             }
           ]
         }
@@ -53840,7 +53840,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tenkin-b04",
@@ -53869,7 +53869,7 @@
             {
               "sentence": "とうきょうからおおさかへてんきんになりました。",
               "reading": "とうきょうからおおさかへてんきんになりました",
-              "romaji": "toukyoukaraoosakahetenkinninarimashita"
+              "romaji": "toukyoukaraoosakaetenkinninarimashita"
             }
           ]
         }
@@ -53883,7 +53883,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.haizoku-b04",
@@ -55116,7 +55116,7 @@
             {
               "sentence": "かぶしきがいしゃをせつりつするには、とうきがひつようです。",
               "reading": "かぶしきがいしゃをせつりつするにはとうきがひつようです",
-              "romaji": "kabushikigaishaosetsuritsusurunihatoukigahitsuyoudesu"
+              "romaji": "kabushikigaishaosetsuritsusuruniwatoukigahitsuyoudesu"
             }
           ]
         }
@@ -55130,7 +55130,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kojinjigyou-b04",
