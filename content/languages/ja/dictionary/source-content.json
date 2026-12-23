@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-11",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-12",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -39158,12 +39158,12 @@
       "senses": [
         {
           "id": "ja.sense.ensouka-b04.1",
-          "definitionJa": "家族、友人、職場や地域で関わる人・立場を表す語。",
+          "definitionJa": "えんそうかは、楽器や声を使って音楽を演奏する人、つまり音楽の演奏家です。",
           "examples": [
             {
-              "sentence": "あとでえんそうかにあいます。",
-              "reading": "あとでえんそうかにあいます",
-              "romaji": "atodeensoukaniaimasu"
+              "sentence": "えんそうかがぴあのでうつくしいきょくをひきました。",
+              "reading": "えんそうかがぴあのでうつくしいきょくをひきました",
+              "romaji": "ensoukagapianodeutsukushiikyokuohikimashita"
             }
           ]
         }
@@ -39177,7 +39177,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.henshuusha-b04",
@@ -55584,12 +55584,12 @@
       "senses": [
         {
           "id": "ja.sense.butai-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぶたいは、演劇や音楽などを観客に見せるために、俳優や演奏者が立つ場所や、その公演の場です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぶたいをたのしみます。",
-              "reading": "しゅうまつにぶたいをたのしみます",
-              "romaji": "shuumatsunibutaiotanoshimimasu"
+              "sentence": "ぶたいでやくしゃがせりふをいっています。",
+              "reading": "ぶたいでやくしゃがせりふをいっています",
+              "romaji": "butaideyakushagaserifuoitteimasu"
             }
           ]
         }
@@ -55603,7 +55603,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.eiga-b04",
@@ -55627,12 +55627,12 @@
       "senses": [
         {
           "id": "ja.sense.eiga-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "えいがは、連続した映像と音声などを使って、物語や出来事を表現する作品です。",
           "examples": [
             {
-              "sentence": "しゅうまつにえいがをたのしみます。",
-              "reading": "しゅうまつにえいがをたのしみます",
-              "romaji": "shuumatsunieigaotanoshimimasu"
+              "sentence": "えいがのさいごに、すたっふのなまえがながれました。",
+              "reading": "えいがのさいごにすたっふのなまえがながれました",
+              "romaji": "eiganosaigonisutaffunonamaeganagaremashita"
             }
           ]
         }
@@ -55646,7 +55646,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.dorama-b04",
@@ -55670,12 +55670,12 @@
       "senses": [
         {
           "id": "ja.sense.dorama-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "どらまは、登場人物や出来事を描き、複数の場面や回を通して物語を展開する映像作品です。",
           "examples": [
             {
-              "sentence": "しゅうまつにどらまをたのしみます。",
-              "reading": "しゅうまつにどらまをたのしみます",
-              "romaji": "shuumatsunidoramaotanoshimimasu"
+              "sentence": "どらまのつづきがきになって、つぎのかいもみました。",
+              "reading": "どらまのつづきがきになってつぎのかいもみました",
+              "romaji": "doramanotsuzukigakininattetsuginokaimomimashita"
             }
           ]
         }
@@ -55689,7 +55689,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.anime-b04",
@@ -55713,12 +55713,12 @@
       "senses": [
         {
           "id": "ja.sense.anime-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "あにめは、絵やコンピューター画像などに動きをつけて作る映像作品で、日本のアニメーション作品を指すことも多いです。",
           "examples": [
             {
-              "sentence": "しゅうまつにあにめをたのしみます。",
-              "reading": "しゅうまつにあにめをたのしみます",
-              "romaji": "shuumatsunianimeotanoshimimasu"
+              "sentence": "あにめのしゅじんこうがともだちをたすけました。",
+              "reading": "あにめのしゅじんこうがともだちをたすけました",
+              "romaji": "animenoshujinkougatomodachiotasukemashita"
             }
           ]
         }
@@ -55732,7 +55732,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.manga-b04",
@@ -55756,12 +55756,12 @@
       "senses": [
         {
           "id": "ja.sense.manga-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "まんがは、絵とせりふ、説明文などを組み合わせ、こまの順に物語や情報を伝える表現です。",
           "examples": [
             {
-              "sentence": "しゅうまつにまんがをたのしみます。",
-              "reading": "しゅうまつにまんがをたのしみます",
-              "romaji": "shuumatsunimangaotanoshimimasu"
+              "sentence": "まんがのあたらしいかんをほんやでかいました。",
+              "reading": "まんがのあたらしいかんをほんやでかいました",
+              "romaji": "manganoatarashiikanohonyadekaimashita"
             }
           ]
         }
@@ -55775,7 +55775,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shousetsu-b04",
@@ -55799,12 +55799,12 @@
       "senses": [
         {
           "id": "ja.sense.shousetsu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "しょうせつは、人物や出来事を文章で描き、物語として展開する文学作品です。",
           "examples": [
             {
-              "sentence": "しゅうまつにしょうせつをたのしみます。",
-              "reading": "しゅうまつにしょうせつをたのしみます",
-              "romaji": "shuumatsunishousetsuotanoshimimasu"
+              "sentence": "しょうせつをよみおえて、ものがたりのよいんにひたりました。",
+              "reading": "しょうせつをよみおえてものがたりのよいんにひたりました",
+              "romaji": "shousetsuoyomioetemonogatarinoyoinnihitarimashita"
             }
           ]
         }
@@ -55818,7 +55818,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shi-b04",
@@ -55842,12 +55842,12 @@
       "senses": [
         {
           "id": "ja.sense.shi-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "しは、言葉の響きやリズム、比喩などを用いて、感情や情景を表現する文学作品です。",
           "examples": [
             {
-              "sentence": "しゅうまつにしをたのしみます。",
-              "reading": "しゅうまつにしをたのしみます",
-              "romaji": "shuumatsunishiotanoshimimasu"
+              "sentence": "しにことばのひびきをいかして、きもちをえがきました。",
+              "reading": "しにことばのひびきをいかしてきもちをえがきました",
+              "romaji": "shinikotobanohibikioikashitekimochioegakimashita"
             }
           ]
         }
@@ -55861,7 +55861,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.haiku-b04",
@@ -55885,12 +55885,12 @@
       "senses": [
         {
           "id": "ja.sense.haiku-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "はいくは、一般に五・七・五の音数で作り、季節を表す季語を含むことが多い短い詩です。",
           "examples": [
             {
-              "sentence": "しゅうまつにはいくをたのしみます。",
-              "reading": "しゅうまつにはいくをたのしみます",
-              "romaji": "shuumatsunihaikuotanoshimimasu"
+              "sentence": "はいくにきせつをあらわすことばをいれました。",
+              "reading": "はいくにきせつをあらわすことばをいれました",
+              "romaji": "haikunikisetsuoarawasukotobaoiremashita"
             }
           ]
         }
@@ -55904,7 +55904,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tanka-b04",
@@ -55928,12 +55928,12 @@
       "senses": [
         {
           "id": "ja.sense.tanka-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "たんかは、一般に五・七・五・七・七の音数で作る、日本の短い定型詩です。",
           "examples": [
             {
-              "sentence": "しゅうまつにたんかをたのしみます。",
-              "reading": "しゅうまつにたんかをたのしみます",
-              "romaji": "shuumatsunitankaotanoshimimasu"
+              "sentence": "たんかにふゆのけしきをよみこみました。",
+              "reading": "たんかにふゆのけしきをよみこみました",
+              "romaji": "tankanifuyunokeshikioyomikomimashita"
             }
           ]
         }
@@ -55947,7 +55947,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.monogatari-b04",
@@ -55971,12 +55971,12 @@
       "senses": [
         {
           "id": "ja.sense.monogatari-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ものがたりは、人物や出来事を順序立てて語り、物語として伝えること、またはその内容です。",
           "examples": [
             {
-              "sentence": "しゅうまつにものがたりをたのしみます。",
-              "reading": "しゅうまつにものがたりをたのしみます",
-              "romaji": "shuumatsunimonogatariotanoshimimasu"
+              "sentence": "ものがたりのさいごにおもいがけないてんかいがありました。",
+              "reading": "ものがたりのさいごにおもいがけないてんかいがありました",
+              "romaji": "monogatarinosaigoniomoigakenaitenkaigaarimashita"
             }
           ]
         }
@@ -55990,7 +55990,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.dentougeinou-b04",
@@ -56014,12 +56014,12 @@
       "senses": [
         {
           "id": "ja.sense.dentougeinou-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "でんとうげいのうは、長い年月をかけて受け継がれてきた、地域や社会に根づく芸能です。",
           "examples": [
             {
-              "sentence": "しゅうまつにでんとうげいのうをたのしみます。",
-              "reading": "しゅうまつにでんとうげいのうをたのしみます",
-              "romaji": "shuumatsunidentougeinouotanoshimimasu"
+              "sentence": "でんとうげいのうをまもるために、わかいてがけいこしています。",
+              "reading": "でんとうげいのうをまもるためにわかいてがけいこしています",
+              "romaji": "dentougeinouomamorutameniwakaitegakeikoshiteimasu"
             }
           ]
         }
@@ -56033,7 +56033,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bunkazai-b04",
@@ -56057,12 +56057,12 @@
       "senses": [
         {
           "id": "ja.sense.bunkazai-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぶんかざいは、歴史や芸術、暮らしの理解に役立つ建造物、作品、技術、行事などの文化的な財産です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぶんかざいをたのしみます。",
-              "reading": "しゅうまつにぶんかざいをたのしみます",
-              "romaji": "shuumatsunibunkazaiotanoshimimasu"
+              "sentence": "ぶんかざいをたいせつにほぞんするため、しゅうりをしました。",
+              "reading": "ぶんかざいをたいせつにほぞんするためしゅうりをしました",
+              "romaji": "bunkazaiotaisetsunihozonsurutameshuurioshimashita"
             }
           ]
         }
@@ -56076,7 +56076,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tenrankai-b04",
@@ -56100,12 +56100,12 @@
       "senses": [
         {
           "id": "ja.sense.tenrankai-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "てんらんかいは、絵画や写真、工芸品などを会場に並べ、多くの人に見てもらう催しです。",
           "examples": [
             {
-              "sentence": "しゅうまつにてんらんかいをたのしみます。",
-              "reading": "しゅうまつにてんらんかいをたのしみます",
-              "romaji": "shuumatsunitenrankaiotanoshimimasu"
+              "sentence": "てんらんかいでえのまえにたち、じっくりながめました。",
+              "reading": "てんらんかいでえのまえにたちじっくりながめました",
+              "romaji": "tenrankaideenomaenitachijikkurinagamemashita"
             }
           ]
         }
@@ -56119,7 +56119,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ongakukai-b04",
@@ -56143,12 +56143,12 @@
       "senses": [
         {
           "id": "ja.sense.ongakukai-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おんがくかいは、演奏者が音楽を披露し、聴衆がそれを聴くために開かれる催しです。",
           "examples": [
             {
-              "sentence": "しゅうまつにおんがくかいをたのしみます。",
-              "reading": "しゅうまつにおんがくかいをたのしみます",
-              "romaji": "shuumatsuniongakukaiotanoshimimasu"
+              "sentence": "おんがくかいでぴあのとばいおりんのえんそうをききました。",
+              "reading": "おんがくかいでぴあのとばいおりんのえんそうをききました",
+              "romaji": "ongakukaidepianotobaiorinnoensouokikimashita"
             }
           ]
         }
@@ -56162,12 +56162,12 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koensou-b04",
-      "writtenForm": "こえんそう",
-      "reading": "こえんそう",
+      "writtenForm": "えんそう",
+      "reading": "えんそう",
       "romaji": "koensou",
       "partOfSpeech": [
         "noun"
@@ -56186,12 +56186,12 @@
       "senses": [
         {
           "id": "ja.sense.koensou-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "えんそうは、楽器や声などを使って、音楽を実際の音として奏でることです。",
           "examples": [
             {
-              "sentence": "しゅうまつにこえんそうをたのしみます。",
-              "reading": "しゅうまつにこえんそうをたのしみます",
-              "romaji": "shuumatsunikoensouotanoshimimasu"
+              "sentence": "えんそうのまえに、がっきのちょうりつをしました。",
+              "reading": "えんそうのまえにがっきのちょうりつをしました",
+              "romaji": "ensounomaenigakkinochouritsuoshimashita"
             }
           ]
         }
@@ -56205,7 +56205,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ongakutai-b04",
@@ -56229,12 +56229,12 @@
       "senses": [
         {
           "id": "ja.sense.ongakutai-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おんがくたいは、複数の演奏者が集まり、楽器などを使って音楽を演奏する集団です。",
           "examples": [
             {
-              "sentence": "しゅうまつにおんがくたいをたのしみます。",
-              "reading": "しゅうまつにおんがくたいをたのしみます",
-              "romaji": "shuumatsuniongakutaiotanoshimimasu"
+              "sentence": "おんがくたいがまちのまつりでえんそうしました。",
+              "reading": "おんがくたいがまちのまつりでえんそうしました",
+              "romaji": "ongakutaigamachinomatsurideensoushimashita"
             }
           ]
         }
@@ -56248,7 +56248,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gassou-b04",
@@ -56272,12 +56272,12 @@
       "senses": [
         {
           "id": "ja.sense.gassou-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "がっそうは、複数の楽器や演奏者が、それぞれの音を合わせて一緒に演奏することです。",
           "examples": [
             {
-              "sentence": "しゅうまつにがっそうをたのしみます。",
-              "reading": "しゅうまつにがっそうをたのしみます",
-              "romaji": "shuumatsunigassouotanoshimimasu"
+              "sentence": "がっそうでふたつのがっきのねいろがかさなりました。",
+              "reading": "がっそうでふたつのがっきのねいろがかさなりました",
+              "romaji": "gassoudefutatsunogakkinoneirogakasanarimashita"
             }
           ]
         }
@@ -56291,7 +56291,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soro-b04",
@@ -56315,12 +56315,12 @@
       "senses": [
         {
           "id": "ja.sense.soro-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "そろは、音楽や舞台などで、一人の演奏者や出演者が単独で行う演奏や出演を指します。",
           "examples": [
             {
-              "sentence": "しゅうまつにそろをたのしみます。",
-              "reading": "しゅうまつにそろをたのしみます",
-              "romaji": "shuumatsunisorootanoshimimasu"
+              "sentence": "そろでぴあのをひき、かんきゃくからはくしゅをうけました。",
+              "reading": "そろでぴあのをひきかんきゃくからはくしゅをうけました",
+              "romaji": "sorodepianoohikikankyakukarahakushuoukemashita"
             }
           ]
         }
@@ -56334,7 +56334,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jazu-b04",
@@ -56358,12 +56358,12 @@
       "senses": [
         {
           "id": "ja.sense.jazu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "じゃずは、即興演奏や独特のリズム、和音などを特徴とする音楽のジャンルです。",
           "examples": [
             {
-              "sentence": "しゅうまつにじゃずをたのしみます。",
-              "reading": "しゅうまつにじゃずをたのしみます",
-              "romaji": "shuumatsunijazuotanoshimimasu"
+              "sentence": "じゃずのりずむにあわせて、からだをゆらしました。",
+              "reading": "じゃずのりずむにあわせてからだをゆらしました",
+              "romaji": "jazunorizumuniawasetekaradaoyurashimashita"
             }
           ]
         }
@@ -56377,7 +56377,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rokku-b04",
@@ -56401,12 +56401,12 @@
       "senses": [
         {
           "id": "ja.sense.rokku-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ろっくは、強いリズムやギターなどの音を特徴とする、現代の大衆音楽のジャンルです。",
           "examples": [
             {
-              "sentence": "しゅうまつにろっくをたのしみます。",
-              "reading": "しゅうまつにろっくをたのしみます",
-              "romaji": "shuumatsunirokkuotanoshimimasu"
+              "sentence": "ろっくのらいぶで、かんきゃくがいっしょにうたいました。",
+              "reading": "ろっくのらいぶでかんきゃくがいっしょにうたいました",
+              "romaji": "rokkunoraibudekankyakugaisshoniutaimashita"
             }
           ]
         }
@@ -56420,7 +56420,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.poppusu-b04",
@@ -56444,12 +56444,12 @@
       "senses": [
         {
           "id": "ja.sense.poppusu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぽっぷすは、多くの人に親しまれることを目的に作られる、流行性の高い大衆音楽です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぽっぷすをたのしみます。",
-              "reading": "しゅうまつにぽっぷすをたのしみます",
-              "romaji": "shuumatsunipoppusuotanoshimimasu"
+              "sentence": "ぽっぷすのあたらしいきょくをくりかえしききました。",
+              "reading": "ぽっぷすのあたらしいきょくをくりかえしききました",
+              "romaji": "poppusunoatarashiikyokuokurikaeshikikimashita"
             }
           ]
         }
@@ -56463,7 +56463,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kurashikku-b04",
@@ -56487,12 +56487,12 @@
       "senses": [
         {
           "id": "ja.sense.kurashikku-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "くらしっくは、長い歴史を持つ西洋の芸術音楽や、その様式を指す言葉です。",
           "examples": [
             {
-              "sentence": "しゅうまつにくらしっくをたのしみます。",
-              "reading": "しゅうまつにくらしっくをたのしみます",
-              "romaji": "shuumatsunikurashikkuotanoshimimasu"
+              "sentence": "くらしっくのこうきょうきょくをほーるでききました。",
+              "reading": "くらしっくのこうきょうきょくをほーるでききました",
+              "romaji": "kurashikkunokoukyoukyokuohoorudekikimashita"
             }
           ]
         }
@@ -56506,7 +56506,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.opera-b04",
@@ -56530,12 +56530,12 @@
       "senses": [
         {
           "id": "ja.sense.opera-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おぺらは、歌唱を中心に、演技や舞台装置、管弦楽を組み合わせて物語を表現する舞台芸術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにおぺらをたのしみます。",
-              "reading": "しゅうまつにおぺらをたのしみます",
-              "romaji": "shuumatsunioperaotanoshimimasu"
+              "sentence": "おぺらのかしゅがたかいこえでうたいました。",
+              "reading": "おぺらのかしゅがたかいこえでうたいました",
+              "romaji": "operanokashugatakaikoedeutaimashita"
             }
           ]
         }
@@ -56549,7 +56549,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.baree-b04",
@@ -56573,12 +56573,12 @@
       "senses": [
         {
           "id": "ja.sense.baree-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ばれえは、音楽に合わせた決まった身体の動きや姿勢で、物語や感情を表現する舞台舞踊です。",
           "examples": [
             {
-              "sentence": "しゅうまつにばれえをたのしみます。",
-              "reading": "しゅうまつにばれえをたのしみます",
-              "romaji": "shuumatsunibareeotanoshimimasu"
+              "sentence": "ばれえのだんしゃがゆびさきまでうつくしくうごきました。",
+              "reading": "ばれえのだんしゃがゆびさきまでうつくしくうごきました",
+              "romaji": "bareenodanshagayubisakimadeutsukushikuugokimashita"
             }
           ]
         }
@@ -56592,7 +56592,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.dansu-b04",
@@ -56616,12 +56616,12 @@
       "senses": [
         {
           "id": "ja.sense.dansu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "だんすは、音楽やリズムに合わせて、身体を動かして表現することです。",
           "examples": [
             {
-              "sentence": "しゅうまつにだんすをたのしみます。",
-              "reading": "しゅうまつにだんすをたのしみます",
-              "romaji": "shuumatsunidansuotanoshimimasu"
+              "sentence": "だんすのれんしゅうで、あたらしいふりつけをおぼえました。",
+              "reading": "だんすのれんしゅうであたらしいふりつけをおぼえました",
+              "romaji": "dansunorenshuudeatarashiifuritsukeooboemashita"
             }
           ]
         }
@@ -56635,7 +56635,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bureikudansu-b04",
@@ -56659,12 +56659,12 @@
       "senses": [
         {
           "id": "ja.sense.bureikudansu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぶれいくだんすは、床での回転や力強い姿勢、素早い足さばきなどを組み合わせるストリートダンスです。",
           "examples": [
             {
-              "sentence": "しゅうまつにぶれいくだんすをたのしみます。",
-              "reading": "しゅうまつにぶれいくだんすをたのしみます",
-              "romaji": "shuumatsunibureikudansuotanoshimimasu"
+              "sentence": "ぶれいくだんすのせんしゅがくるくるまわりました。",
+              "reading": "ぶれいくだんすのせんしゅがくるくるまわりました",
+              "romaji": "bureikudansunosenshugakurukurumawarimashita"
             }
           ]
         }
@@ -56678,7 +56678,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kabuki-b04",
@@ -56702,12 +56702,12 @@
       "senses": [
         {
           "id": "ja.sense.kabuki-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "かぶきは、派手な衣装や化粧、独特の演技や音楽を特徴とする日本の伝統演劇です。",
           "examples": [
             {
-              "sentence": "しゅうまつにかぶきをたのしみます。",
-              "reading": "しゅうまつにかぶきをたのしみます",
-              "romaji": "shuumatsunikabukiotanoshimimasu"
+              "sentence": "かぶきのぶたいで、やくしゃがみえをきりました。",
+              "reading": "かぶきのぶたいでやくしゃがみえをきりました",
+              "romaji": "kabukinobutaideyakushagamieokirimashita"
             }
           ]
         }
@@ -56721,7 +56721,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyougen-b04",
@@ -56745,12 +56745,12 @@
       "senses": [
         {
           "id": "ja.sense.kyougen-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "きょうげんは、能の合間などに演じられてきた、日本の伝統的なせりふ中心の喜劇です。",
           "examples": [
             {
-              "sentence": "しゅうまつにきょうげんをたのしみます。",
-              "reading": "しゅうまつにきょうげんをたのしみます",
-              "romaji": "shuumatsunikyougenotanoshimimasu"
+              "sentence": "きょうげんのせりふにかんきゃくのわらいがおきました。",
+              "reading": "きょうげんのせりふにかんきゃくのわらいがおきました",
+              "romaji": "kyougennoserifunikankyakunowaraigaokimashita"
             }
           ]
         }
@@ -56764,7 +56764,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bunraku-b04",
@@ -56788,12 +56788,12 @@
       "senses": [
         {
           "id": "ja.sense.bunraku-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぶんらくは、語りや三味線の演奏に合わせて、人形を操って物語を演じる日本の伝統芸能です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぶんらくをたのしみます。",
-              "reading": "しゅうまつにぶんらくをたのしみます",
-              "romaji": "shuumatsunibunrakuotanoshimimasu"
+              "sentence": "ぶんらくではにんぎょうをさんにんであやつります。",
+              "reading": "ぶんらくではにんぎょうをさんにんであやつります",
+              "romaji": "bunrakudehaningyouosannindeayatsurimasu"
             }
           ]
         }
@@ -56807,7 +56807,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chadou-b04",
@@ -56831,12 +56831,12 @@
       "senses": [
         {
           "id": "ja.sense.chadou-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ちゃどうは、茶を点てて客に出す手順や作法を通じて、もてなしや精神性を大切にする日本の文化です。",
           "examples": [
             {
-              "sentence": "しゅうまつにちゃどうをたのしみます。",
-              "reading": "しゅうまつにちゃどうをたのしみます",
-              "romaji": "shuumatsunichadouotanoshimimasu"
+              "sentence": "ちゃどうのせんせいから、おちゃのたてかたをならいました。",
+              "reading": "ちゃどうのせんせいからおちゃのたてかたをならいました",
+              "romaji": "chadounosenseikaraochanotatekataonaraimashita"
             }
           ]
         }
@@ -56850,7 +56850,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ikebana-b04",
@@ -56874,12 +56874,12 @@
       "senses": [
         {
           "id": "ja.sense.ikebana-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "いけばなは、花や枝、葉などを器に生け、形や空間の美しさを表現する日本の伝統芸術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにいけばなをたのしみます。",
-              "reading": "しゅうまつにいけばなをたのしみます",
-              "romaji": "shuumatsuniikebanaotanoshimimasu"
+              "sentence": "いけばなで、きせつのはなをいけました。",
+              "reading": "いけばなできせつのはなをいけました",
+              "romaji": "ikebanadekisetsunohanaoikemashita"
             }
           ]
         }
@@ -56893,7 +56893,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shodou-b04",
@@ -56917,12 +56917,12 @@
       "senses": [
         {
           "id": "ja.sense.shodou-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "しょどうは、筆や墨を使い、文字の形や線の動きによって美しさを表現する芸術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにしょどうをたのしみます。",
-              "reading": "しゅうまつにしょどうをたのしみます",
-              "romaji": "shuumatsunishodouotanoshimimasu"
+              "sentence": "しょどうのじゅぎょうで、ふでのもちかたをおそわりました。",
+              "reading": "しょどうのじゅぎょうでふでのもちかたをおそわりました",
+              "romaji": "shodounojugyoudefudenomochikataoosowarimashita"
             }
           ]
         }
@@ -56936,7 +56936,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.origami-b04",
@@ -56960,12 +56960,12 @@
       "senses": [
         {
           "id": "ja.sense.origami-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おりがみは、一枚の紙を切らずに折り、動物や道具などの形を作る日本の遊びや工芸です。",
           "examples": [
             {
-              "sentence": "しゅうまつにおりがみをたのしみます。",
-              "reading": "しゅうまつにおりがみをたのしみます",
-              "romaji": "shuumatsuniorigamiotanoshimimasu"
+              "sentence": "おりがみでつるをおって、かざりにしました。",
+              "reading": "おりがみでつるをおってかざりにしました",
+              "romaji": "origamidetsuruoottekazarinishimashita"
             }
           ]
         }
@@ -56979,7 +56979,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shugei-b04",
@@ -57003,12 +57003,12 @@
       "senses": [
         {
           "id": "ja.sense.shugei-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "しゅげいは、布や糸、紙などを使って、手作業で実用品や飾りを作ることです。",
           "examples": [
             {
-              "sentence": "しゅうまつにしゅげいをたのしみます。",
-              "reading": "しゅうまつにしゅげいをたのしみます",
-              "romaji": "shuumatsunishugeiotanoshimimasu"
+              "sentence": "しゅげいのじかんに、ぬのでこものをつくりました。",
+              "reading": "しゅげいのじかんにぬのでこものをつくりました",
+              "romaji": "shugeinojikanninunodekomonootsukurimashita"
             }
           ]
         }
@@ -57022,7 +57022,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nuimono-b04",
@@ -57046,12 +57046,12 @@
       "senses": [
         {
           "id": "ja.sense.nuimono-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぬいものは、針と糸を使って布を縫う作業、または縫って作った衣類や品物です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぬいものをたのしみます。",
-              "reading": "しゅうまつにぬいものをたのしみます",
-              "romaji": "shuumatsuninuimonootanoshimimasu"
+              "sentence": "ぬいもののまえに、ぬのをはさみできりました。",
+              "reading": "ぬいもののまえにぬのをはさみできりました",
+              "romaji": "nuimononomaeninunoohasamidekirimashita"
             }
           ]
         }
@@ -57065,7 +57065,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.amimono-b04",
@@ -57089,12 +57089,12 @@
       "senses": [
         {
           "id": "ja.sense.amimono-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "あみものは、毛糸などの糸を編み、衣類や小物を作る手芸です。",
           "examples": [
             {
-              "sentence": "しゅうまつにあみものをたのしみます。",
-              "reading": "しゅうまつにあみものをたのしみます",
-              "romaji": "shuumatsuniamimonootanoshimimasu"
+              "sentence": "あみもので、あたたかいまふらーをつくりました。",
+              "reading": "あみものであたたかいまふらーをつくりました",
+              "romaji": "amimonodeatatakaimafuraaotsukurimashita"
             }
           ]
         }
@@ -57108,7 +57108,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tougei-b04",
@@ -57132,12 +57132,12 @@
       "senses": [
         {
           "id": "ja.sense.tougei-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "とうげいは、粘土を形作って焼き、器や置物などの陶磁器を作る技術や芸術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにとうげいをたのしみます。",
-              "reading": "しゅうまつにとうげいをたのしみます",
-              "romaji": "shuumatsunitougeiotanoshimimasu"
+              "sentence": "とうげいのこうぼうで、ねんどをこねました。",
+              "reading": "とうげいのこうぼうでねんどをこねました",
+              "romaji": "tougeinokouboudenendookonemashita"
             }
           ]
         }
@@ -57151,7 +57151,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mokukou-b04",
@@ -57175,12 +57175,12 @@
       "senses": [
         {
           "id": "ja.sense.mokukou-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "もくこうは、木材を切ったり削ったり組み立てたりして、家具や道具などを作る加工技術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにもくこうをたのしみます。",
-              "reading": "しゅうまつにもくこうをたのしみます",
-              "romaji": "shuumatsunimokukouotanoshimimasu"
+              "sentence": "もくこうで、きのいたからちいさなはこをつくりました。",
+              "reading": "もくこうできのいたからちいさなはこをつくりました",
+              "romaji": "mokukoudekinoitakarachiisanahakootsukurimashita"
             }
           ]
         }
@@ -57194,7 +57194,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kinkou-b04",
@@ -57218,12 +57218,12 @@
       "senses": [
         {
           "id": "ja.sense.kinkou-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "きんこうは、金属を切る、曲げる、打つ、接合するなどして、器具や工芸品を作る技術です。",
           "examples": [
             {
-              "sentence": "しゅうまつにきんこうをたのしみます。",
-              "reading": "しゅうまつにきんこうをたのしみます",
-              "romaji": "shuumatsunikinkouotanoshimimasu"
+              "sentence": "きんこうのぎじゅつで、どうのうつわをつくりました。",
+              "reading": "きんこうのぎじゅつでどうのうつわをつくりました",
+              "romaji": "kinkounogijutsudedounoutsuwaotsukurimashita"
             }
           ]
         }
@@ -57237,7 +57237,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.garasukougei-b04",
@@ -57261,12 +57261,12 @@
       "senses": [
         {
           "id": "ja.sense.garasukougei-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "がらすこうげいは、ガラスを吹く、削る、色をつけるなどして、器や装飾品を作る工芸です。",
           "examples": [
             {
-              "sentence": "しゅうまつにがらすこうげいをたのしみます。",
-              "reading": "しゅうまつにがらすこうげいをたのしみます",
-              "romaji": "shuumatsunigarasukougeiotanoshimimasu"
+              "sentence": "がらすこうげいのさくひんに、ひかりがすけてみえました。",
+              "reading": "がらすこうげいのさくひんにひかりがすけてみえました",
+              "romaji": "garasukougeinosakuhinnihikarigasuketemiemashita"
             }
           ]
         }
@@ -57280,7 +57280,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shishuu-b04",
@@ -57304,12 +57304,12 @@
       "senses": [
         {
           "id": "ja.sense.shishuu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ししゅうは、針と糸で布の表面に模様や文字を縫い表す技法です。",
           "examples": [
             {
-              "sentence": "しゅうまつにししゅうをたのしみます。",
-              "reading": "しゅうまつにししゅうをたのしみます",
-              "romaji": "shuumatsunishishuuotanoshimimasu"
+              "sentence": "ししゅうで、はんかちにちいさなもようをぬいました。",
+              "reading": "ししゅうではんかちにちいさなもようをぬいました",
+              "romaji": "shishuudehankachinichiisanamoyouonuimashita"
             }
           ]
         }
@@ -57323,7 +57323,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kimono-b04",
@@ -57347,12 +57347,12 @@
       "senses": [
         {
           "id": "ja.sense.kimono-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "きものは、長い袖と合わせた前身頃を特徴とする、日本の伝統的な衣服です。",
           "examples": [
             {
-              "sentence": "しゅうまつにきものをたのしみます。",
-              "reading": "しゅうまつにきものをたのしみます",
-              "romaji": "shuumatsunikimonootanoshimimasu"
+              "sentence": "きものをきて、しきにさんかしました。",
+              "reading": "きものをきてしきにさんかしました",
+              "romaji": "kimonookiteshikinisankashimashita"
             }
           ]
         }
@@ -57366,7 +57366,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yukata-b04",
@@ -57390,12 +57390,12 @@
       "senses": [
         {
           "id": "ja.sense.yukata-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ゆかたは、主に夏に着る、裏地のない軽い木綿などで作られた着物です。",
           "examples": [
             {
-              "sentence": "しゅうまつにゆかたをたのしみます。",
-              "reading": "しゅうまつにゆかたをたのしみます",
-              "romaji": "shuumatsuniyukataotanoshimimasu"
+              "sentence": "ゆかたをきて、なつまつりにでかけました。",
+              "reading": "ゆかたをきてなつまつりにでかけました",
+              "romaji": "yukataokitenatsumatsurinidekakemashita"
             }
           ]
         }
@@ -57409,7 +57409,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.obi-b04",
@@ -57433,12 +57433,12 @@
       "senses": [
         {
           "id": "ja.sense.obi-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おびは、着物の上から腰に巻き、結んで着姿を整える幅広い布です。",
           "examples": [
             {
-              "sentence": "しゅうまつにおびをたのしみます。",
-              "reading": "しゅうまつにおびをたのしみます",
-              "romaji": "shuumatsuniobiotanoshimimasu"
+              "sentence": "おびをむすぶと、きもののすがたがととのいました。",
+              "reading": "おびをむすぶときもののすがたがととのいました",
+              "romaji": "obiomusubutokimononosugatagatotonoimashita"
             }
           ]
         }
@@ -57452,7 +57452,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zouri-b04",
@@ -57476,12 +57476,12 @@
       "senses": [
         {
           "id": "ja.sense.zouri-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぞうりは、平らな台に鼻緒をつけ、足の指で挟んで履く日本の履物です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぞうりをたのしみます。",
-              "reading": "しゅうまつにぞうりをたのしみます",
-              "romaji": "shuumatsunizouriotanoshimimasu"
+              "sentence": "ぞうりをはいて、げんかんをでました。",
+              "reading": "ぞうりをはいてげんかんをでました",
+              "romaji": "zouriohaitegenkanodemashita"
             }
           ]
         }
@@ -57495,7 +57495,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.geta-b04",
@@ -57519,12 +57519,12 @@
       "senses": [
         {
           "id": "ja.sense.geta-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "げたは、木などで作った台の下に歯をつけ、鼻緒を足の指で挟んで履く履物です。",
           "examples": [
             {
-              "sentence": "しゅうまつにげたをたのしみます。",
-              "reading": "しゅうまつにげたをたのしみます",
-              "romaji": "shuumatsunigetaotanoshimimasu"
+              "sentence": "げたをはくと、あるくたびにおとがしました。",
+              "reading": "げたをはくとあるくたびにおとがしました",
+              "romaji": "getaohakutoarukutabiniotogashimashita"
             }
           ]
         }
@@ -57538,7 +57538,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bonodori-b04",
@@ -57562,12 +57562,12 @@
       "senses": [
         {
           "id": "ja.sense.bonodori-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ぼんおどりは、お盆の時期に、先祖を迎え送る行事などに合わせて地域の人々が輪になって踊る踊りです。",
           "examples": [
             {
-              "sentence": "しゅうまつにぼんおどりをたのしみます。",
-              "reading": "しゅうまつにぼんおどりをたのしみます",
-              "romaji": "shuumatsunibonodoriotanoshimimasu"
+              "sentence": "ぼんおどりで、ちいきのひとたちがわになっておどりました。",
+              "reading": "ぼんおどりでちいきのひとたちがわになっておどりました",
+              "romaji": "bonodoridechiikinohitotachigawaninatteodorimashita"
             }
           ]
         }
@@ -57581,7 +57581,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hanabi-b04",
@@ -57605,12 +57605,12 @@
       "senses": [
         {
           "id": "ja.sense.hanabi-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "はなびは、火薬などを使って火花や光を空中に広げ、色や形を楽しむものです。",
           "examples": [
             {
-              "sentence": "しゅうまつにはなびをたのしみます。",
-              "reading": "しゅうまつにはなびをたのしみます",
-              "romaji": "shuumatsunihanabiotanoshimimasu"
+              "sentence": "はなびがよぞらにひろがり、まちがあかるくなりました。",
+              "reading": "はなびがよぞらにひろがりまちがあかるくなりました",
+              "romaji": "hanabigayozoranihirogarimachigaakarukunarimashita"
             }
           ]
         }
@@ -57624,7 +57624,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oshougatsu-b04",
@@ -57648,12 +57648,12 @@
       "senses": [
         {
           "id": "ja.sense.oshougatsu-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おしょうがつは、新しい年を迎える日本の行事や、一般に一月初めの休暇期間を指します。",
           "examples": [
             {
-              "sentence": "しゅうまつにおしょうがつをたのしみます。",
-              "reading": "しゅうまつにおしょうがつをたのしみます",
-              "romaji": "shuumatsunioshougatsuotanoshimimasu"
+              "sentence": "おしょうがつに、かぞくでじんじゃにはつもうでにいきました。",
+              "reading": "おしょうがつにかぞくでじんじゃにはつもうでにいきました",
+              "romaji": "oshougatsunikazokudejinjanihatsumoudeniikimashita"
             }
           ]
         }
@@ -57667,7 +57667,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.setsubun-b04",
@@ -57691,12 +57691,12 @@
       "senses": [
         {
           "id": "ja.sense.setsubun-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "せつぶんは、季節の変わり目を指す行事で、特に立春の前日に豆まきなどを行う日です。",
           "examples": [
             {
-              "sentence": "しゅうまつにせつぶんをたのしみます。",
-              "reading": "しゅうまつにせつぶんをたのしみます",
-              "romaji": "shuumatsunisetsubunotanoshimimasu"
+              "sentence": "せつぶんに、まめをまいておにをおいはらいました。",
+              "reading": "せつぶんにまめをまいておにをおいはらいました",
+              "romaji": "setsubunnimameomaiteoniooiharaimashita"
             }
           ]
         }
@@ -57710,7 +57710,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hinamatsuri-b04",
@@ -57734,12 +57734,12 @@
       "senses": [
         {
           "id": "ja.sense.hinamatsuri-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "ひなまつりは、三月三日にひな人形を飾り、女の子の健やかな成長を願う日本の行事です。",
           "examples": [
             {
-              "sentence": "しゅうまつにひなまつりをたのしみます。",
-              "reading": "しゅうまつにひなまつりをたのしみます",
-              "romaji": "shuumatsunihinamatsuriotanoshimimasu"
+              "sentence": "ひなまつりに、ひなにんぎょうをかざりました。",
+              "reading": "ひなまつりにひなにんぎょうをかざりました",
+              "romaji": "hinamatsurinihinaningyouokazarimashita"
             }
           ]
         }
@@ -57753,7 +57753,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tanabata-b04",
@@ -57777,12 +57777,12 @@
       "senses": [
         {
           "id": "ja.sense.tanabata-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "たなばたは、七月七日ごろに短冊へ願い事を書き、笹に飾る日本の年中行事です。",
           "examples": [
             {
-              "sentence": "しゅうまつにたなばたをたのしみます。",
-              "reading": "しゅうまつにたなばたをたのしみます",
-              "romaji": "shuumatsunitanabataotanoshimimasu"
+              "sentence": "たなばたに、ねがいごとをたんざくにかきました。",
+              "reading": "たなばたにねがいごとをたんざくにかきました",
+              "romaji": "tanabataninegaigotootanzakunikakimashita"
             }
           ]
         }
@@ -57796,7 +57796,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.obon-b04",
@@ -57820,12 +57820,12 @@
       "senses": [
         {
           "id": "ja.sense.obon-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おぼんは、先祖の霊を迎えて供養し、家族や親族が集まる日本の年中行事です。",
           "examples": [
             {
-              "sentence": "しゅうまつにおぼんをたのしみます。",
-              "reading": "しゅうまつにおぼんをたのしみます",
-              "romaji": "shuumatsuniobonotanoshimimasu"
+              "sentence": "おぼんに、ふるさとのかぞくがあつまりました。",
+              "reading": "おぼんにふるさとのかぞくがあつまりました",
+              "romaji": "obonnifurusatonokazokugaatsumarimashita"
             }
           ]
         }
@@ -57839,7 +57839,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oomisoka-b04",
@@ -57863,12 +57863,12 @@
       "senses": [
         {
           "id": "ja.sense.oomisoka-b04.1",
-          "definitionJa": "芸術、娯楽、伝統や文化活動に関係する語。",
+          "definitionJa": "おおみそかは、一年の最後の日である十二月三十一日を指します。",
           "examples": [
             {
-              "sentence": "しゅうまつにおおみそかをたのしみます。",
-              "reading": "しゅうまつにおおみそかをたのしみます",
-              "romaji": "shuumatsunioomisokaotanoshimimasu"
+              "sentence": "おおみそかに、かぞくでとしこしそばをたべました。",
+              "reading": "おおみそかにかぞくでとしこしそばをたべました",
+              "romaji": "oomisokanikazokudetoshikoshisobaotabemashita"
             }
           ]
         }
@@ -57882,7 +57882,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sumaatofon-b04",
@@ -57906,12 +57906,12 @@
       "senses": [
         {
           "id": "ja.sense.sumaatofon-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "すまーとふぉんは、電話や通信に加え、アプリやインターネットなど多くの機能を使える携帯端末です。",
           "examples": [
             {
-              "sentence": "あたらしいすまーとふぉんについてしらべています。",
-              "reading": "あたらしいすまーとふぉんについてしらべています",
-              "romaji": "atarashiisumaatofonnitsuiteshirabeteimasu"
+              "sentence": "すまーとふぉんでちずをひらき、もくてきちまでのるーとをしらべました。",
+              "reading": "すまーとふぉんでちずをひらきもくてきちまでのるーとをしらべました",
+              "romaji": "sumaatofondechizuohirakimokutekichimadenoruutooshirabemashita"
             }
           ]
         }
@@ -57925,7 +57925,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taburetto-b04",
@@ -57949,12 +57949,12 @@
       "senses": [
         {
           "id": "ja.sense.taburetto-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "たぶれっとは、画面に触れて操作する、板状の携帯型コンピューターです。",
           "examples": [
             {
-              "sentence": "あたらしいたぶれっとについてしらべています。",
-              "reading": "あたらしいたぶれっとについてしらべています",
-              "romaji": "atarashiitaburettonitsuiteshirabeteimasu"
+              "sentence": "たぶれっとでえをかいて、くらうどにほぞんしました。",
+              "reading": "たぶれっとでえをかいてくらうどにほぞんしました",
+              "romaji": "taburettodeeokaitekuraudonihozonshimashita"
             }
           ]
         }
@@ -57968,7 +57968,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nootopasokon-b04",
@@ -57992,12 +57992,12 @@
       "senses": [
         {
           "id": "ja.sense.nootopasokon-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "のーとぱそこんは、画面とキーボードを折りたたんで持ち運べる、小型のパソコンです。",
           "examples": [
             {
-              "sentence": "あたらしいのーとぱそこんについてしらべています。",
-              "reading": "あたらしいのーとぱそこんについてしらべています",
-              "romaji": "atarashiinootopasokonnitsuiteshirabeteimasu"
+              "sentence": "のーとぱそこんをかばんにいれて、かいぎしつにむかいました。",
+              "reading": "のーとぱそこんをかばんにいれてかいぎしつにむかいました",
+              "romaji": "nootopasokonokabanniiretekaigishitsunimukaimashita"
             }
           ]
         }
@@ -58011,7 +58011,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.desupurei-b04",
@@ -58035,12 +58035,12 @@
       "senses": [
         {
           "id": "ja.sense.desupurei-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "でぃすぷれいは、文字や画像、映像などの情報を画面に表示する装置です。",
           "examples": [
             {
-              "sentence": "あたらしいでぃすぷれいについてしらべています。",
-              "reading": "あたらしいでぃすぷれいについてしらべています",
-              "romaji": "atarashiidisupureinitsuiteshirabeteimasu"
+              "sentence": "でぃすぷれいのあかるさをへやにあわせてちょうせいしました。",
+              "reading": "でぃすぷれいのあかるさをへやにあわせてちょうせいしました",
+              "romaji": "disupureinoakarusaoheyaniawasetechouseishimashita"
             }
           ]
         }
@@ -58054,7 +58054,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.monitaa-b04",
@@ -58078,12 +58078,12 @@
       "senses": [
         {
           "id": "ja.sense.monitaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "もにたーは、パソコンなどから送られた映像や情報を表示する画面装置です。",
           "examples": [
             {
-              "sentence": "あたらしいもにたーについてしらべています。",
-              "reading": "あたらしいもにたーについてしらべています",
-              "romaji": "atarashiimonitaanitsuiteshirabeteimasu"
+              "sentence": "もにたーをふたつならべて、しりょうをみくらべました。",
+              "reading": "もにたーをふたつならべてしりょうをみくらべました",
+              "romaji": "monitaaofutatsunarabeteshiryouomikurabemashita"
             }
           ]
         }
@@ -58097,7 +58097,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.purintaa-b04",
@@ -58121,12 +58121,12 @@
       "senses": [
         {
           "id": "ja.sense.purintaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ぷりんたーは、文書や写真などのデータを紙に印刷する装置です。",
           "examples": [
             {
-              "sentence": "あたらしいぷりんたーについてしらべています。",
-              "reading": "あたらしいぷりんたーについてしらべています",
-              "romaji": "atarashiipurintaanitsuiteshirabeteimasu"
+              "sentence": "ぷりんたーでかいぎのしりょうをいんさつしました。",
+              "reading": "ぷりんたーでかいぎのしりょうをいんさつしました",
+              "romaji": "purintaadekaiginoshiryouoinsatsushimashita"
             }
           ]
         }
@@ -58140,7 +58140,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sukyanaa-b04",
@@ -58164,12 +58164,12 @@
       "senses": [
         {
           "id": "ja.sense.sukyanaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "すきゃなーは、紙の文書や写真などを読み取り、画像やデータとして取り込む装置です。",
           "examples": [
             {
-              "sentence": "あたらしいすきゃなーについてしらべています。",
-              "reading": "あたらしいすきゃなーについてしらべています",
-              "romaji": "atarashiisukyanaanitsuiteshirabeteimasu"
+              "sentence": "すきゃなーでしゃしんをでーたにかえました。",
+              "reading": "すきゃなーでしゃしんをでーたにかえました",
+              "romaji": "sukyanaadeshashinodeetanikaemashita"
             }
           ]
         }
@@ -58183,7 +58183,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kamera-b04",
@@ -58207,12 +58207,12 @@
       "senses": [
         {
           "id": "ja.sense.kamera-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "かめらは、レンズを通して光を取り込み、写真や映像を記録する装置です。",
           "examples": [
             {
-              "sentence": "あたらしいかめらについてしらべています。",
-              "reading": "あたらしいかめらについてしらべています",
-              "romaji": "atarashiikameranitsuiteshirabeteimasu"
+              "sentence": "かめらのれんずをこうかんして、よこながのしゃしんをとりました。",
+              "reading": "かめらのれんずをこうかんしてよこながのしゃしんをとりました",
+              "romaji": "kameranorenzuokoukanshiteyokonaganoshashinotorimashita"
             }
           ]
         }
@@ -58226,7 +58226,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.renzu-b04",
@@ -58250,12 +58250,12 @@
       "senses": [
         {
           "id": "ja.sense.renzu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "れんずは、光を集めたり曲げたりして、カメラなどに像を結ばせる透明な光学部品です。",
           "examples": [
             {
-              "sentence": "あたらしいれんずについてしらべています。",
-              "reading": "あたらしいれんずについてしらべています",
-              "romaji": "atarashiirenzunitsuiteshirabeteimasu"
+              "sentence": "れんずをふいて、しゃしんのくもりをとりました。",
+              "reading": "れんずをふいてしゃしんのくもりをとりました",
+              "romaji": "renzuofuiteshashinnokumoriotorimashita"
             }
           ]
         }
@@ -58269,7 +58269,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.maiku-b04",
@@ -58293,12 +58293,12 @@
       "senses": [
         {
           "id": "ja.sense.maiku-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "まいくは、声や音を電気信号に変えて、録音や通話に使う装置です。",
           "examples": [
             {
-              "sentence": "あたらしいまいくについてしらべています。",
-              "reading": "あたらしいまいくについてしらべています",
-              "romaji": "atarashiimaikunitsuiteshirabeteimasu"
+              "sentence": "まいくをつかって、こうえんのこえをろくおんしました。",
+              "reading": "まいくをつかってこうえんのこえをろくおんしました",
+              "romaji": "maikuotsukattekouennokoeorokuonshimashita"
             }
           ]
         }
@@ -58312,7 +58312,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.heddohon-b04",
@@ -58336,12 +58336,12 @@
       "senses": [
         {
           "id": "ja.sense.heddohon-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "へっどほんは、耳に装着して、周囲に音を広げずに音楽や音声を聞くための機器です。",
           "examples": [
             {
-              "sentence": "あたらしいへっどほんについてしらべています。",
-              "reading": "あたらしいへっどほんについてしらべています",
-              "romaji": "atarashiiheddohonnitsuiteshirabeteimasu"
+              "sentence": "へっどほんをつけて、おんがくをききました。",
+              "reading": "へっどほんをつけておんがくをききました",
+              "romaji": "heddohonotsuketeongakuokikimashita"
             }
           ]
         }
@@ -58355,7 +58355,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.supiikaa-b04",
@@ -58379,12 +58379,12 @@
       "senses": [
         {
           "id": "ja.sense.supiikaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "すぴーかーは、電気信号を音に変えて、音楽や音声を周囲に聞こえるようにする装置です。",
           "examples": [
             {
-              "sentence": "あたらしいすぴーかーについてしらべています。",
-              "reading": "あたらしいすぴーかーについてしらべています",
-              "romaji": "atarashiisupiikaanitsuiteshirabeteimasu"
+              "sentence": "すぴーかーから、はっきりとしたおとがながれました。",
+              "reading": "すぴーかーからはっきりとしたおとがながれました",
+              "romaji": "supiikaakarahakkiritoshitaotoganagaremashita"
             }
           ]
         }
@@ -58398,7 +58398,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.batterii-b04",
@@ -58422,12 +58422,12 @@
       "senses": [
         {
           "id": "ja.sense.batterii-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ばってりーは、電気エネルギーを蓄え、機器へ電力を供給する部品や装置です。",
           "examples": [
             {
-              "sentence": "あたらしいばってりーについてしらべています。",
-              "reading": "あたらしいばってりーについてしらべています",
-              "romaji": "atarashiibatteriinitsuiteshirabeteimasu"
+              "sentence": "ばってりーののこりがすくないので、でんげんをせつやくしました。",
+              "reading": "ばってりーののこりがすくないのででんげんをせつやくしました",
+              "romaji": "batteriinonokorigasukunainodedengenosetsuyakushimashita"
             }
           ]
         }
@@ -58441,7 +58441,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.juudenki-b04",
@@ -58465,12 +58465,12 @@
       "senses": [
         {
           "id": "ja.sense.juudenki-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "じゅうでんきは、充電池や携帯端末などに電気を送り、電力を蓄えさせる装置です。",
           "examples": [
             {
-              "sentence": "あたらしいじゅうでんきについてしらべています。",
-              "reading": "あたらしいじゅうでんきについてしらべています",
-              "romaji": "atarashiijuudenkinitsuiteshirabeteimasu"
+              "sentence": "じゅうでんきにつないで、すまーとふぉんをじゅうでんしました。",
+              "reading": "じゅうでんきにつないですまーとふぉんをじゅうでんしました",
+              "romaji": "juudenkinitsunaidesumaatofonojuudenshimashita"
             }
           ]
         }
@@ -58484,7 +58484,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keeburu-b04",
@@ -58508,12 +58508,12 @@
       "senses": [
         {
           "id": "ja.sense.keeburu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "けーぶるは、電気や信号を送るために、導線などを保護材で覆った線です。",
           "examples": [
             {
-              "sentence": "あたらしいけーぶるについてしらべています。",
-              "reading": "あたらしいけーぶるについてしらべています",
-              "romaji": "atarashiikeeburunitsuiteshirabeteimasu"
+              "sentence": "けーぶるがいたんでいたので、あたらしいものにこうかんしました。",
+              "reading": "けーぶるがいたんでいたのであたらしいものにこうかんしました",
+              "romaji": "keeburugaitandeitanodeatarashiimononikoukanshimashita"
             }
           ]
         }
@@ -58527,7 +58527,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.adaputaa-b04",
@@ -58551,12 +58551,12 @@
       "senses": [
         {
           "id": "ja.sense.adaputaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あだぷたーは、電源や接続方式などの違いを調整し、機器同士を使えるようにする部品です。",
           "examples": [
             {
-              "sentence": "あたらしいあだぷたーについてしらべています。",
-              "reading": "あたらしいあだぷたーについてしらべています",
-              "romaji": "atarashiiadaputaanitsuiteshirabeteimasu"
+              "sentence": "あだぷたーをつないで、でんあつをあわせました。",
+              "reading": "あだぷたーをつないででんあつをあわせました",
+              "romaji": "adaputaaotsunaidedenatsuoawasemashita"
             }
           ]
         }
@@ -58570,7 +58570,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ruutaa-b04",
@@ -58594,12 +58594,12 @@
       "senses": [
         {
           "id": "ja.sense.ruutaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "るーたーは、複数の機器やネットワークの間でデータの通り道を選び、通信を中継する装置です。",
           "examples": [
             {
-              "sentence": "あたらしいるーたーについてしらべています。",
-              "reading": "あたらしいるーたーについてしらべています",
-              "romaji": "atarashiiruutaanitsuiteshirabeteimasu"
+              "sentence": "るーたーをさいきどうして、ねっとわーくをなおしました。",
+              "reading": "るーたーをさいきどうしてねっとわーくをなおしました",
+              "romaji": "ruutaaosaikidoushitenettowaakuonaoshimashita"
             }
           ]
         }
@@ -58613,7 +58613,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.modemu-b04",
@@ -58637,12 +58637,12 @@
       "senses": [
         {
           "id": "ja.sense.modemu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "もでむは、通信回線で送受信できるように、データ信号の形式を変換する装置です。",
           "examples": [
             {
-              "sentence": "あたらしいもでむについてしらべています。",
-              "reading": "あたらしいもでむについてしらべています",
-              "romaji": "atarashiimodemunitsuiteshirabeteimasu"
+              "sentence": "もでむのらんぷがてんとうして、つうしんがかいふくしました。",
+              "reading": "もでむのらんぷがてんとうしてつうしんがかいふくしました",
+              "romaji": "modemunoranpugatentoushitetsuushingakaifukushimashita"
             }
           ]
         }
@@ -58656,7 +58656,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nettowaaku-b04",
@@ -58680,12 +58680,12 @@
       "senses": [
         {
           "id": "ja.sense.nettowaaku-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ねっとわーくは、複数のコンピューターや機器を接続し、データをやり取りできるようにした仕組みです。",
           "examples": [
             {
-              "sentence": "あたらしいねっとわーくについてしらべています。",
-              "reading": "あたらしいねっとわーくについてしらべています",
-              "romaji": "atarashiinettowaakunitsuiteshirabeteimasu"
+              "sentence": "ねっとわーくをつかって、しゃないのふぁいるをきょうゆうしました。",
+              "reading": "ねっとわーくをつかってしゃないのふぁいるをきょうゆうしました",
+              "romaji": "nettowaakuotsukatteshanainofairuokyouyuushimashita"
             }
           ]
         }
@@ -58699,7 +58699,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.saabaa-b04",
@@ -58723,12 +58723,12 @@
       "senses": [
         {
           "id": "ja.sense.saabaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "さーばーは、ネットワークを通じて、ほかの機器へデータや機能を提供するコンピューターです。",
           "examples": [
             {
-              "sentence": "あたらしいさーばーについてしらべています。",
-              "reading": "あたらしいさーばーについてしらべています",
-              "romaji": "atarashiisaabaanitsuiteshirabeteimasu"
+              "sentence": "さーばーにほぞんしたでーたを、べつのばしょにばっくあっぷしました。",
+              "reading": "さーばーにほぞんしたでーたをべつのばしょにばっくあっぷしました",
+              "romaji": "saabaanihozonshitadeetaobetsunobashonibakkuappushimashita"
             }
           ]
         }
@@ -58742,7 +58742,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kuraudo-b04",
@@ -58766,12 +58766,12 @@
       "senses": [
         {
           "id": "ja.sense.kuraudo-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "くらうどは、インターネット上のサーバーを使って、データ保存やソフトウェアなどを利用する仕組みです。",
           "examples": [
             {
-              "sentence": "あたらしいくらうどについてしらべています。",
-              "reading": "あたらしいくらうどについてしらべています",
-              "romaji": "atarashiikuraudonitsuiteshirabeteimasu"
+              "sentence": "くらうどにしゃしんをほぞんして、どのたんまつからもみられるようにしました。",
+              "reading": "くらうどにしゃしんをほぞんしてどのたんまつからもみられるようにしました",
+              "romaji": "kuraudonishashinohozonshitedonotanmatsukaramomirareruyounishimashita"
             }
           ]
         }
@@ -58785,7 +58785,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.apuri-b04",
@@ -58809,12 +58809,12 @@
       "senses": [
         {
           "id": "ja.sense.apuri-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あぷりは、スマートフォンやパソコンなどで特定の目的のために使うソフトウェアです。",
           "examples": [
             {
-              "sentence": "あたらしいあぷりについてしらべています。",
-              "reading": "あたらしいあぷりについてしらべています",
-              "romaji": "atarashiiapurinitsuiteshirabeteimasu"
+              "sentence": "あぷりをひらいて、きょうのよていをかくにんしました。",
+              "reading": "あぷりをひらいてきょうのよていをかくにんしました",
+              "romaji": "apuriohiraitekyounoyoteiokakuninshimashita"
             }
           ]
         }
@@ -58828,7 +58828,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.apurikeeshon-b04",
@@ -58852,12 +58852,12 @@
       "senses": [
         {
           "id": "ja.sense.apurikeeshon-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あぷりけーしょんは、利用者が特定の作業や目的を行うために使うソフトウェアです。",
           "examples": [
             {
-              "sentence": "あたらしいあぷりけーしょんについてしらべています。",
-              "reading": "あたらしいあぷりけーしょんについてしらべています",
-              "romaji": "atarashiiapurikeeshonnitsuiteshirabeteimasu"
+              "sentence": "あぷりけーしょんをいんすとーるして、しごとでつかいはじめました。",
+              "reading": "あぷりけーしょんをいんすとーるしてしごとでつかいはじめました",
+              "romaji": "apurikeeshonoinsutoorushiteshigotodetsukaihajimemashita"
             }
           ]
         }
@@ -58871,7 +58871,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sofutoua-b04",
@@ -58895,12 +58895,12 @@
       "senses": [
         {
           "id": "ja.sense.sofutoua-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "そふとうぇあは、コンピューターに処理や操作を行わせるためのプログラムや関連データです。",
           "examples": [
             {
-              "sentence": "あたらしいそふとうぇあについてしらべています。",
-              "reading": "あたらしいそふとうぇあについてしらべています",
-              "romaji": "atarashiisofutoweanitsuiteshirabeteimasu"
+              "sentence": "そふとうぇあをこうしんして、あたらしいきのうをつかえるようにしました。",
+              "reading": "そふとうぇあをこうしんしてあたらしいきのうをつかえるようにしました",
+              "romaji": "sofutoweaokoushinshiteatarashiikinouotsukaeruyounishimashita"
             }
           ]
         }
@@ -58914,7 +58914,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.haadoua-b04",
@@ -58938,12 +58938,12 @@
       "senses": [
         {
           "id": "ja.sense.haadoua-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "はーどうぇあは、コンピューターや電子機器を構成する、実際に触れることのできる部品や装置です。",
           "examples": [
             {
-              "sentence": "あたらしいはーどうぇあについてしらべています。",
-              "reading": "あたらしいはーどうぇあについてしらべています",
-              "romaji": "atarashiihaadoweanitsuiteshirabeteimasu"
+              "sentence": "はーどうぇあのふぐあいをしらべるため、せつぞくをかくにんしました。",
+              "reading": "はーどうぇあのふぐあいをしらべるためせつぞくをかくにんしました",
+              "romaji": "haadoweanofuguaioshiraberutamesetsuzokuokakuninshimashita"
             }
           ]
         }
@@ -58957,7 +58957,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.opereetengushisutemu-b04",
@@ -58981,12 +58981,12 @@
       "senses": [
         {
           "id": "ja.sense.opereetengushisutemu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "おぺれーてぃんぐしすてむは、機器の基本的な動作や資源を管理し、アプリケーションを動かす基盤となるソフトウェアです。",
           "examples": [
             {
-              "sentence": "あたらしいおぺれーてぃんぐしすてむについてしらべています。",
-              "reading": "あたらしいおぺれーてぃんぐしすてむについてしらべています",
-              "romaji": "atarashiiopereetingushisutemunitsuiteshirabeteimasu"
+              "sentence": "おぺれーてぃんぐしすてむをさいきどうして、こうしんをかんりょうしました。",
+              "reading": "おぺれーてぃんぐしすてむをさいきどうしてこうしんをかんりょうしました",
+              "romaji": "opereetingushisutemuosaikidoushitekoushinokanryoushimashita"
             }
           ]
         }
@@ -59000,7 +59000,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.deetabeesu-b04",
@@ -59024,12 +59024,12 @@
       "senses": [
         {
           "id": "ja.sense.deetabeesu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "でーたべーすは、情報を整理して保存し、必要なときに検索や更新ができるようにしたデータの集まりです。",
           "examples": [
             {
-              "sentence": "あたらしいでーたべーすについてしらべています。",
-              "reading": "あたらしいでーたべーすについてしらべています",
-              "romaji": "atarashiideetabeesunitsuiteshirabeteimasu"
+              "sentence": "でーたべーすからひつようなきろくをけんさくしました。",
+              "reading": "でーたべーすからひつようなきろくをけんさくしました",
+              "romaji": "deetabeesukarahitsuyounakirokuokensakushimashita"
             }
           ]
         }
@@ -59043,7 +59043,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fairu-b04",
@@ -59067,12 +59067,12 @@
       "senses": [
         {
           "id": "ja.sense.fairu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ふぁいるは、文書や画像、音声などのデータを、ひとまとまりとして保存したものです。",
           "examples": [
             {
-              "sentence": "あたらしいふぁいるについてしらべています。",
-              "reading": "あたらしいふぁいるについてしらべています",
-              "romaji": "atarashiifairunitsuiteshirabeteimasu"
+              "sentence": "ふぁいるになまえをつけて、しょるいをほぞんしました。",
+              "reading": "ふぁいるになまえをつけてしょるいをほぞんしました",
+              "romaji": "fairuninamaeotsuketeshoruiohozonshimashita"
             }
           ]
         }
@@ -59086,7 +59086,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.forudaa-b04",
@@ -59110,12 +59110,12 @@
       "senses": [
         {
           "id": "ja.sense.forudaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ふぉるだーは、ファイルやほかのフォルダーをまとめて整理するための入れ物です。",
           "examples": [
             {
-              "sentence": "あたらしいふぉるだーについてしらべています。",
-              "reading": "あたらしいふぉるだーについてしらべています",
-              "romaji": "atarashiiforudaanitsuiteshirabeteimasu"
+              "sentence": "ふぉるだーをつくって、しゃしんをしゅるいごとにわけました。",
+              "reading": "ふぉるだーをつくってしゃしんをしゅるいごとにわけました",
+              "romaji": "forudaaotsukutteshashinoshuruigotoniwakemashita"
             }
           ]
         }
@@ -59129,7 +59129,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pasuwaado-b04",
@@ -59153,12 +59153,12 @@
       "senses": [
         {
           "id": "ja.sense.pasuwaado-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ぱすわーどは、本人確認や利用制限のために、利用者が入力する秘密の文字列です。",
           "examples": [
             {
-              "sentence": "あたらしいぱすわーどについてしらべています。",
-              "reading": "あたらしいぱすわーどについてしらべています",
-              "romaji": "atarashiipasuwaadonitsuiteshirabeteimasu"
+              "sentence": "ぱすわーどをほかのひとにしられないようにかんりします。",
+              "reading": "ぱすわーどをほかのひとにしられないようにかんりします",
+              "romaji": "pasuwaadoohokanohitonishirarenaiyounikanrishimasu"
             }
           ]
         }
@@ -59172,7 +59172,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.akaunto-b04",
@@ -59196,12 +59196,12 @@
       "senses": [
         {
           "id": "ja.sense.akaunto-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あかうんとは、サービスやシステムを利用する人を識別し、設定や利用情報を管理するための登録情報です。",
           "examples": [
             {
-              "sentence": "あたらしいあかうんとについてしらべています。",
-              "reading": "あたらしいあかうんとについてしらべています",
-              "romaji": "atarashiiakauntonitsuiteshirabeteimasu"
+              "sentence": "あかうんとにろぐいんして、せっていをへんこうしました。",
+              "reading": "あかうんとにろぐいんしてせっていをへんこうしました",
+              "romaji": "akauntoniroguinshitesetteiohenkoushimashita"
             }
           ]
         }
@@ -59215,7 +59215,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.roguin-b04",
@@ -59239,12 +59239,12 @@
       "senses": [
         {
           "id": "ja.sense.roguin-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ろぐいんは、利用者の情報を入力して本人確認を行い、サービスやシステムを使える状態にすることです。",
           "examples": [
             {
-              "sentence": "あたらしいろぐいんについてしらべています。",
-              "reading": "あたらしいろぐいんについてしらべています",
-              "romaji": "atarashiiroguinnitsuiteshirabeteimasu"
+              "sentence": "ろぐいんするときに、にだんかいにんしょうをつかいました。",
+              "reading": "ろぐいんするときににだんかいにんしょうをつかいました",
+              "romaji": "roguinsurutokininidankaininshouotsukaimashita"
             }
           ]
         }
@@ -59258,7 +59258,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.roguauto-b04",
@@ -59282,12 +59282,12 @@
       "senses": [
         {
           "id": "ja.sense.roguauto-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ろぐあうとは、利用中のサービスやシステムから退出し、利用者の接続状態を終了することです。",
           "examples": [
             {
-              "sentence": "あたらしいろぐあうとについてしらべています。",
-              "reading": "あたらしいろぐあうとについてしらべています",
-              "romaji": "atarashiiroguautonitsuiteshirabeteimasu"
+              "sentence": "しごとがおわったら、あかうんとからろぐあうとしました。",
+              "reading": "しごとがおわったらあかうんとからろぐあうとしました",
+              "romaji": "shigotogaowattaraakauntokararoguautoshimashita"
             }
           ]
         }
@@ -59301,7 +59301,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.akusesu-b04",
@@ -59325,12 +59325,12 @@
       "senses": [
         {
           "id": "ja.sense.akusesu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あくせすは、情報や場所、機能などに接近したり、利用したりできることです。",
           "examples": [
             {
-              "sentence": "あたらしいあくせすについてしらべています。",
-              "reading": "あたらしいあくせすについてしらべています",
-              "romaji": "atarashiiakusesunitsuiteshirabeteimasu"
+              "sentence": "ひつようなふぁいるにだけあくせすできるようにしました。",
+              "reading": "ひつようなふぁいるにだけあくせすできるようにしました",
+              "romaji": "hitsuyounafairunidakeakusesudekiruyounishimashita"
             }
           ]
         }
@@ -59344,7 +59344,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sekyurite-b04",
@@ -59368,12 +59368,12 @@
       "senses": [
         {
           "id": "ja.sense.sekyurite-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "せきゅりてぃは、情報や機器、システムを不正利用や攻撃、損失などから守るための対策や状態です。",
           "examples": [
             {
-              "sentence": "あたらしいせきゅりてぃについてしらべています。",
-              "reading": "あたらしいせきゅりてぃについてしらべています",
-              "romaji": "atarashiisekyuritinitsuiteshirabeteimasu"
+              "sentence": "せきゅりてぃをたかめるため、そふとうぇあをこうしんしました。",
+              "reading": "せきゅりてぃをたかめるためそふとうぇあをこうしんしました",
+              "romaji": "sekyuritiotakamerutamesofutoweaokoushinshimashita"
             }
           ]
         }
@@ -59387,7 +59387,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.puraibashii-b04",
@@ -59411,12 +59411,12 @@
       "senses": [
         {
           "id": "ja.sense.puraibashii-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ぷらいばしーは、個人の生活や情報を、本人の意思に反して他人に知られたり利用されたりしない権利や状態です。",
           "examples": [
             {
-              "sentence": "あたらしいぷらいばしーについてしらべています。",
-              "reading": "あたらしいぷらいばしーについてしらべています",
-              "romaji": "atarashiipuraibashiinitsuiteshirabeteimasu"
+              "sentence": "ぷらいばしーをまもるため、こじんじょうほうをこうかいしません。",
+              "reading": "ぷらいばしーをまもるためこじんじょうほうをこうかいしません",
+              "romaji": "puraibashiiomamorutamekojinjouhouokoukaishimasen"
             }
           ]
         }
@@ -59430,7 +59430,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ankeeto-b04",
@@ -59454,12 +59454,12 @@
       "senses": [
         {
           "id": "ja.sense.ankeeto-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あんけーとは、多くの人に質問をして、意見や経験、回答などを集める調査方法です。",
           "examples": [
             {
-              "sentence": "あたらしいあんけーとについてしらべています。",
-              "reading": "あたらしいあんけーとについてしらべています",
-              "romaji": "atarashiiankeetonitsuiteshirabeteimasu"
+              "sentence": "あんけーとにこたえて、さーびすのかんそうをおくりました。",
+              "reading": "あんけーとにこたえてさーびすのかんそうをおくりました",
+              "romaji": "ankeetonikotaetesaabisunokansouookurimashita"
             }
           ]
         }
@@ -59473,7 +59473,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ubusaito-b04",
@@ -59497,12 +59497,12 @@
       "senses": [
         {
           "id": "ja.sense.ubusaito-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "うぇぶさいとは、インターネット上で、複数のウェブページや情報をまとめて公開する場所です。",
           "examples": [
             {
-              "sentence": "あたらしいうぇぶさいとについてしらべています。",
-              "reading": "あたらしいうぇぶさいとについてしらべています",
-              "romaji": "atarashiiwebusaitonitsuiteshirabeteimasu"
+              "sentence": "うぇぶさいとにしんしいじょうをこうしんしました。",
+              "reading": "うぇぶさいとにしんしいじょうをこうしんしました",
+              "romaji": "webusaitonishinshiijouokoushinshimashita"
             }
           ]
         }
@@ -59516,7 +59516,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.burauzaa-b04",
@@ -59540,12 +59540,12 @@
       "senses": [
         {
           "id": "ja.sense.burauzaa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ぶらうざーは、ウェブサイトやウェブページを表示し、インターネット上の情報を閲覧するためのソフトウェアです。",
           "examples": [
             {
-              "sentence": "あたらしいぶらうざーについてしらべています。",
-              "reading": "あたらしいぶらうざーについてしらべています",
-              "romaji": "atarashiiburauzaanitsuiteshirabeteimasu"
+              "sentence": "ぶらうざーのたぶをふたつひらいて、じょうほうをみくらべました。",
+              "reading": "ぶらうざーのたぶをふたつひらいてじょうほうをみくらべました",
+              "romaji": "burauzaanotabuofutatsuhiraitejouhouomikurabemashita"
             }
           ]
         }
@@ -59559,7 +59559,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rinku-b04",
@@ -59583,12 +59583,12 @@
       "senses": [
         {
           "id": "ja.sense.rinku-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "りんくは、クリックやタップによって、別のページやファイル、場所へ移動できるようにした接続先です。",
           "examples": [
             {
-              "sentence": "あたらしいりんくについてしらべています。",
-              "reading": "あたらしいりんくについてしらべています",
-              "romaji": "atarashiirinkunitsuiteshirabeteimasu"
+              "sentence": "りんくをおして、しょうさいのぺーじにうつりました。",
+              "reading": "りんくをおしてしょうさいのぺーじにうつりました",
+              "romaji": "rinkuooshiteshousainopeejiniutsurimashita"
             }
           ]
         }
@@ -59602,7 +59602,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tabu-b04",
@@ -59626,12 +59626,12 @@
       "senses": [
         {
           "id": "ja.sense.tabu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "たぶは、ブラウザーなどで複数のページや画面を切り替えて表示するための見出しです。",
           "examples": [
             {
-              "sentence": "あたらしいたぶについてしらべています。",
-              "reading": "あたらしいたぶについてしらべています",
-              "romaji": "atarashiitabunitsuiteshirabeteimasu"
+              "sentence": "たぶをきりかえて、べつのぺーじをひらきました。",
+              "reading": "たぶをきりかえてべつのぺーじをひらきました",
+              "romaji": "tabuokirikaetebetsunopeejiohirakimashita"
             }
           ]
         }
@@ -59645,7 +59645,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.saachi-b04",
@@ -59669,12 +59669,12 @@
       "senses": [
         {
           "id": "ja.sense.saachi-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "さーちは、必要な情報を見つけるために、条件や言葉を使って探すことです。",
           "examples": [
             {
-              "sentence": "あたらしいさーちについてしらべています。",
-              "reading": "あたらしいさーちについてしらべています",
-              "romaji": "atarashiisaachinitsuiteshirabeteimasu"
+              "sentence": "さーちきのうにことばをいれて、ひつようなぺーじをさがしました。",
+              "reading": "さーちきのうにことばをいれてひつようなぺーじをさがしました",
+              "romaji": "saachikinounikotobaoiretehitsuyounapeejiosagashimashita"
             }
           ]
         }
@@ -59688,7 +59688,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kensaku-b04",
@@ -59712,12 +59712,12 @@
       "senses": [
         {
           "id": "ja.sense.kensaku-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "けんさくは、データやウェブページなどの中から、指定した言葉や条件に合う情報を探すことです。",
           "examples": [
             {
-              "sentence": "あたらしいけんさくについてしらべています。",
-              "reading": "あたらしいけんさくについてしらべています",
-              "romaji": "atarashiikensakunitsuiteshirabeteimasu"
+              "sentence": "けんさくけっかから、しんらいできるじょうほうをえらびました。",
+              "reading": "けんさくけっかからしんらいできるじょうほうをえらびました",
+              "romaji": "kensakukekkakarashinraidekirujouhouoerabimashita"
             }
           ]
         }
@@ -59731,7 +59731,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.daunroodo-b04",
@@ -59755,12 +59755,12 @@
       "senses": [
         {
           "id": "ja.sense.daunroodo-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "だうんろーどは、ネットワーク上のデータやファイルを、自分の端末へ取り込むことです。",
           "examples": [
             {
-              "sentence": "あたらしいだうんろーどについてしらべています。",
-              "reading": "あたらしいだうんろーどについてしらべています",
-              "romaji": "atarashiidaunroodonitsuiteshirabeteimasu"
+              "sentence": "ふぁいるをだうんろーどして、ぱそこんにほぞんしました。",
+              "reading": "ふぁいるをだうんろーどしてぱそこんにほぞんしました",
+              "romaji": "fairuodaunroodoshitepasokonnihozonshimashita"
             }
           ]
         }
@@ -59774,7 +59774,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.appuroodo-b04",
@@ -59798,12 +59798,12 @@
       "senses": [
         {
           "id": "ja.sense.appuroodo-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あっぷろーどは、自分の端末にあるデータやファイルを、サーバーなどへ送ることです。",
           "examples": [
             {
-              "sentence": "あたらしいあっぷろーどについてしらべています。",
-              "reading": "あたらしいあっぷろーどについてしらべています",
-              "romaji": "atarashiiappuroodonitsuiteshirabeteimasu"
+              "sentence": "しゃしんをさーばーにあっぷろーどしました。",
+              "reading": "しゃしんをさーばーにあっぷろーどしました",
+              "romaji": "shashinosaabaaniappuroodoshimashita"
             }
           ]
         }
@@ -59817,7 +59817,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bakkuappu-b04",
@@ -59841,12 +59841,12 @@
       "senses": [
         {
           "id": "ja.sense.bakkuappu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ばっくあっぷは、故障や誤操作によるデータ消失に備えて、別の場所へ複製を保存することです。",
           "examples": [
             {
-              "sentence": "あたらしいばっくあっぷについてしらべています。",
-              "reading": "あたらしいばっくあっぷについてしらべています",
-              "romaji": "atarashiibakkuappunitsuiteshirabeteimasu"
+              "sentence": "たいせつなでーたをばっくあっぷして、そんしつにそなえました。",
+              "reading": "たいせつなでーたをばっくあっぷしてそんしつにそなえました",
+              "romaji": "taisetsunadeetaobakkuappushitesonshitsunisonaemashita"
             }
           ]
         }
@@ -59860,7 +59860,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.appudeeto-b04",
@@ -59884,12 +59884,12 @@
       "senses": [
         {
           "id": "ja.sense.appudeeto-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あっぷでーとは、ソフトウェアやデータを新しい状態に更新することです。",
           "examples": [
             {
-              "sentence": "あたらしいあっぷでーとについてしらべています。",
-              "reading": "あたらしいあっぷでーとについてしらべています",
-              "romaji": "atarashiiappudeetonitsuiteshirabeteimasu"
+              "sentence": "あぷりをあっぷでーとして、あたらしいばーじょんにしました。",
+              "reading": "あぷりをあっぷでーとしてあたらしいばーじょんにしました",
+              "romaji": "apurioappudeetoshiteatarashiibaajonnishimashita"
             }
           ]
         }
@@ -59903,7 +59903,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.baajon-b04",
@@ -59927,12 +59927,12 @@
       "senses": [
         {
           "id": "ja.sense.baajon-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ばーじょんは、ソフトウェアや文書などの改訂段階を区別するための版や番号です。",
           "examples": [
             {
-              "sentence": "あたらしいばーじょんについてしらべています。",
-              "reading": "あたらしいばーじょんについてしらべています",
-              "romaji": "atarashiibaajonnitsuiteshirabeteimasu"
+              "sentence": "ばーじょんをかくにんして、さいしんのものをつかいました。",
+              "reading": "ばーじょんをかくにんしてさいしんのものをつかいました",
+              "romaji": "baajonokakuninshitesaishinnomonootsukaimashita"
             }
           ]
         }
@@ -59946,7 +59946,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.eraa-b04",
@@ -59970,12 +59970,12 @@
       "senses": [
         {
           "id": "ja.sense.eraa-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "えらーは、機器やプログラムなどが、期待した処理を正しく行えなかったときに生じる誤りや状態です。",
           "examples": [
             {
-              "sentence": "あたらしいえらーについてしらべています。",
-              "reading": "あたらしいえらーについてしらべています",
-              "romaji": "atarashiieraanitsuiteshirabeteimasu"
+              "sentence": "えらーがでたので、めっせーじをよんでげんいんをしらべました。",
+              "reading": "えらーがでたのでめっせーじをよんでげんいんをしらべました",
+              "romaji": "eraagadetanodemesseejioyondegeninoshirabemashita"
             }
           ]
         }
@@ -59989,7 +59989,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bagu-b04",
@@ -60013,12 +60013,12 @@
       "senses": [
         {
           "id": "ja.sense.bagu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ばぐは、プログラムやシステムに含まれる誤りで、予期しない動作や不具合の原因になるものです。",
           "examples": [
             {
-              "sentence": "あたらしいばぐについてしらべています。",
-              "reading": "あたらしいばぐについてしらべています",
-              "romaji": "atarashiibagunitsuiteshirabeteimasu"
+              "sentence": "ばぐをみつけたので、さいげんほうほうをほうこくしました。",
+              "reading": "ばぐをみつけたのでさいげんほうほうをほうこくしました",
+              "romaji": "baguomitsuketanodesaigenhouhouohoukokushimashita"
             }
           ]
         }
@@ -60032,7 +60032,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shisutemu-b04",
@@ -60056,12 +60056,12 @@
       "senses": [
         {
           "id": "ja.sense.shisutemu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "しすてむは、複数の部品や仕組みが組み合わさり、特定の目的を果たす全体の構成です。",
           "examples": [
             {
-              "sentence": "あたらしいしすてむについてしらべています。",
-              "reading": "あたらしいしすてむについてしらべています",
-              "romaji": "atarashiishisutemunitsuiteshirabeteimasu"
+              "sentence": "しすてむのうごきをかくにんして、ふぐあいをちょうさしました。",
+              "reading": "しすてむのうごきをかくにんしてふぐあいをちょうさしました",
+              "romaji": "shisutemunougokiokakuninshitefuguaiochousashimashita"
             }
           ]
         }
@@ -60075,7 +60075,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.puroguramu-b04",
@@ -60099,12 +60099,12 @@
       "senses": [
         {
           "id": "ja.sense.puroguramu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "ぷろぐらむは、コンピューターに実行させる処理や命令を、順序立てて記述したものです。",
           "examples": [
             {
-              "sentence": "あたらしいぷろぐらむについてしらべています。",
-              "reading": "あたらしいぷろぐらむについてしらべています",
-              "romaji": "atarashiipuroguramunitsuiteshirabeteimasu"
+              "sentence": "ぷろぐらむをじっこうして、けいさんけっかをたしかめました。",
+              "reading": "ぷろぐらむをじっこうしてけいさんけっかをたしかめました",
+              "romaji": "puroguramuojikkoushitekeisankekkaotashikamemashita"
             }
           ]
         }
@@ -60118,7 +60118,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koodo-b04",
@@ -60142,12 +60142,12 @@
       "senses": [
         {
           "id": "ja.sense.koodo-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "こーどは、プログラムや情報を表すために、決められた規則に従って記述した文字や記号の列です。",
           "examples": [
             {
-              "sentence": "あたらしいこーどについてしらべています。",
-              "reading": "あたらしいこーどについてしらべています",
-              "romaji": "atarashiikoodonitsuiteshirabeteimasu"
+              "sentence": "こーどをよみやすくするため、へんすうになまえをつけました。",
+              "reading": "こーどをよみやすくするためへんすうになまえをつけました",
+              "romaji": "koodooyomiyasukusurutamehensuuninamaeotsukemashita"
             }
           ]
         }
@@ -60161,7 +60161,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.aikon-b04",
@@ -60185,12 +60185,12 @@
       "senses": [
         {
           "id": "ja.sense.aikon-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "あいこんは、アプリや機能、ファイルなどを絵や記号で表した小さな画像です。",
           "examples": [
             {
-              "sentence": "あたらしいあいこんについてしらべています。",
-              "reading": "あたらしいあいこんについてしらべています",
-              "romaji": "atarashiiaikonnitsuiteshirabeteimasu"
+              "sentence": "あいこんをおして、せっていがめんをひらきました。",
+              "reading": "あいこんをおしてせっていがめんをひらきました",
+              "romaji": "aikonooshitesetteigamenohirakimashita"
             }
           ]
         }
@@ -60204,7 +60204,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.menyuu-b04",
@@ -60228,12 +60228,12 @@
       "senses": [
         {
           "id": "ja.sense.menyuu-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "めにゅーは、利用できる機能や選択肢を一覧にして、選べるようにしたものです。",
           "examples": [
             {
-              "sentence": "あたらしいめにゅーについてしらべています。",
-              "reading": "あたらしいめにゅーについてしらべています",
-              "romaji": "atarashiimenyuunitsuiteshirabeteimasu"
+              "sentence": "めにゅーからひつようなきのうをえらびました。",
+              "reading": "めにゅーからひつようなきのうをえらびました",
+              "romaji": "menyuukarahitsuyounakinouoerabimashita"
             }
           ]
         }
@@ -60247,7 +60247,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.settei-b04",
@@ -60271,12 +60271,12 @@
       "senses": [
         {
           "id": "ja.sense.settei-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "せっていは、機器やアプリなどの動作や表示を、利用者の希望に合わせて決めること、またはその内容です。",
           "examples": [
             {
-              "sentence": "あたらしいせっていについてしらべています。",
-              "reading": "あたらしいせっていについてしらべています",
-              "romaji": "atarashiisetteinitsuiteshirabeteimasu"
+              "sentence": "せっていをへんこうして、つうちのおとをけしました。",
+              "reading": "せっていをへんこうしてつうちのおとをけしました",
+              "romaji": "setteiohenkoushitetsuuchinootookeshimashita"
             }
           ]
         }
@@ -60290,7 +60290,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ofurain-b04",
@@ -60314,12 +60314,12 @@
       "senses": [
         {
           "id": "ja.sense.ofurain-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "おふらいんは、インターネットやネットワークに接続していない状態です。",
           "examples": [
             {
-              "sentence": "あたらしいおふらいんについてしらべています。",
-              "reading": "あたらしいおふらいんについてしらべています",
-              "romaji": "atarashiiofurainnitsuiteshirabeteimasu"
+              "sentence": "おふらいんでもよめるように、しりょうをほぞんしました。",
+              "reading": "おふらいんでもよめるようにしりょうをほぞんしました",
+              "romaji": "ofuraindemoyomeruyounishiryouohozonshimashita"
             }
           ]
         }
@@ -60333,7 +60333,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.onrain-b04",
@@ -60357,12 +60357,12 @@
       "senses": [
         {
           "id": "ja.sense.onrain-b04.1",
-          "definitionJa": "電子機器、情報通信やデジタル技術に関係する語。",
+          "definitionJa": "おんらいんは、インターネットやネットワークに接続し、情報を送受信できる状態です。",
           "examples": [
             {
-              "sentence": "あたらしいおんらいんについてしらべています。",
-              "reading": "あたらしいおんらいんについてしらべています",
-              "romaji": "atarashiionrainnitsuiteshirabeteimasu"
+              "sentence": "おんらいんでかいぎにさんかして、しりょうをきょうゆうしました。",
+              "reading": "おんらいんでかいぎにさんかしてしりょうをきょうゆうしました",
+              "romaji": "onraindekaiginisankashiteshiryouokyouyuushimashita"
             }
           ]
         }
@@ -60376,7 +60376,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kankouchi-b04",
@@ -60400,12 +60400,12 @@
       "senses": [
         {
           "id": "ja.sense.kankouchi-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "かんこうちは、景色や文化財、施設などを見に、多くの旅行者が訪れる場所です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにかんこうちをかくにんしました。",
-              "reading": "りょこうのまえにかんこうちをかくにんしました",
-              "romaji": "ryokounomaenikankouchiokakuninshimashita"
+              "sentence": "かんこうちのちずをみて、いきたいばしょをきめました。",
+              "reading": "かんこうちのちずをみていきたいばしょをきめました",
+              "romaji": "kankouchinochizuomiteikitaibashookimemashita"
             }
           ]
         }
@@ -60419,7 +60419,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kankouannai-b04",
@@ -60443,12 +60443,12 @@
       "senses": [
         {
           "id": "ja.sense.kankouannai-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "かんこうあんないは、観光地の見どころや行き方、利用方法などを旅行者に説明すること、またはその情報です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにかんこうあんないをかくにんしました。",
-              "reading": "りょこうのまえにかんこうあんないをかくにんしました",
-              "romaji": "ryokounomaenikankouannaiokakuninshimashita"
+              "sentence": "かんこうあんないで、ちいきのれきしやみどころをしらべました。",
+              "reading": "かんこうあんないでちいきのれきしやみどころをしらべました",
+              "romaji": "kankouannaidechiikinorekishiyamidokorooshirabemashita"
             }
           ]
         }
@@ -60462,7 +60462,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryokousha-b04",
@@ -60486,12 +60486,12 @@
       "senses": [
         {
           "id": "ja.sense.ryokousha-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "りょこうしゃは、仕事や休暇などの目的で、住んでいる場所を離れて旅をする人です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにりょこうしゃをかくにんしました。",
-              "reading": "りょこうのまえにりょこうしゃをかくにんしました",
-              "romaji": "ryokounomaeniryokoushaokakuninshimashita"
+              "sentence": "りょこうしゃがちずをみながら、まちのなかをあるいています。",
+              "reading": "りょこうしゃがちずをみながらまちのなかをあるいています",
+              "romaji": "ryokoushagachizuominagaramachinonakaoaruiteimasu"
             }
           ]
         }
@@ -60505,7 +60505,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsuaa-b04",
@@ -60529,12 +60529,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuaa-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "つあーは、旅行や見学、観賞などのために、複数の場所を順に訪れる一連の行程です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにつあーをかくにんしました。",
-              "reading": "りょこうのまえにつあーをかくにんしました",
-              "romaji": "ryokounomaenitsuaaokakuninshimashita"
+              "sentence": "つあーにさんかして、がいこくのまちをめぐりました。",
+              "reading": "つあーにさんかしてがいこくのまちをめぐりました",
+              "romaji": "tsuaanisankashitegaikokunomachiomegurimashita"
             }
           ]
         }
@@ -60548,7 +60548,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gaikokuryokou-b04",
@@ -60572,12 +60572,12 @@
       "senses": [
         {
           "id": "ja.sense.gaikokuryokou-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "がいこくりょこうは、自分の国を出て、外国の地域や国を訪れる旅行です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにがいこくりょこうをかくにんしました。",
-              "reading": "りょこうのまえにがいこくりょこうをかくにんしました",
-              "romaji": "ryokounomaenigaikokuryokouokakuninshimashita"
+              "sentence": "がいこくりょこうのまえに、ぱすぽーととびざをかくにんしました。",
+              "reading": "がいこくりょこうのまえにぱすぽーととびざをかくにんしました",
+              "romaji": "gaikokuryokounomaenipasupoototobizaokakuninshimashita"
             }
           ]
         }
@@ -60591,7 +60591,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kokunairyokou-b04",
@@ -60615,12 +60615,12 @@
       "senses": [
         {
           "id": "ja.sense.kokunairyokou-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "こくないりょこうは、自分の国の中にある別の地域や場所を訪れる旅行です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにこくないりょこうをかくにんしました。",
-              "reading": "りょこうのまえにこくないりょこうをかくにんしました",
-              "romaji": "ryokounomaenikokunairyokouokakuninshimashita"
+              "sentence": "こくないりょこうで、ほっかいどうのしぜんをたのしみました。",
+              "reading": "こくないりょこうでほっかいどうのしぜんをたのしみました",
+              "romaji": "kokunairyokoudehokkaidounoshizenotanoshimimashita"
             }
           ]
         }
@@ -60634,7 +60634,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shukuhaku-b04",
@@ -60658,12 +60658,12 @@
       "senses": [
         {
           "id": "ja.sense.shukuhaku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "しゅくはくは、旅行や出張などで、宿やホテルに泊まって夜を過ごすことです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにしゅくはくをかくにんしました。",
-              "reading": "りょこうのまえにしゅくはくをかくにんしました",
-              "romaji": "ryokounomaenishukuhakuokakuninshimashita"
+              "sentence": "しゅくはくするほてるを、よやくさいとでさがしました。",
+              "reading": "しゅくはくするほてるをよやくさいとでさがしました",
+              "romaji": "shukuhakusuruhoteruoyoyakusaitodesagashimashita"
             }
           ]
         }
@@ -60677,7 +60677,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yoyaku-b04",
@@ -60701,12 +60701,12 @@
       "senses": [
         {
           "id": "ja.sense.yoyaku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "よやくは、後で利用したり参加したりできるように、日時や席、部屋などを前もって確保することです。",
           "examples": [
             {
-              "sentence": "りょこうのまえによやくをかくにんしました。",
-              "reading": "りょこうのまえによやくをかくにんしました",
-              "romaji": "ryokounomaeniyoyakuokakuninshimashita"
+              "sentence": "よやくのないようを、めーるでもういちどかくにんしました。",
+              "reading": "よやくのないようをめーるでもういちどかくにんしました",
+              "romaji": "yoyakunonaiyouomeerudemouichidokakuninshimashita"
             }
           ]
         }
@@ -60720,7 +60720,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chikkuin-b04",
@@ -60744,12 +60744,12 @@
       "senses": [
         {
           "id": "ja.sense.chikkuin-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ちぇっくいんは、ホテルや空港などで到着を伝え、宿泊や搭乗などに必要な手続きをすることです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにちぇっくいんをかくにんしました。",
-              "reading": "りょこうのまえにちぇっくいんをかくにんしました",
-              "romaji": "ryokounomaenichikkuinokakuninshimashita"
+              "sentence": "ほてるにちぇっくいんして、へやのかぎをうけとりました。",
+              "reading": "ほてるにちぇっくいんしてへやのかぎをうけとりました",
+              "romaji": "hoterunichekkuinshiteheyanokagiouketorimashita"
             }
           ]
         }
@@ -60763,7 +60763,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chikkuauto-b04",
@@ -60787,12 +60787,12 @@
       "senses": [
         {
           "id": "ja.sense.chikkuauto-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ちぇっくあうとは、ホテルなどで利用を終え、料金の精算や鍵の返却などをして退出する手続きです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにちぇっくあうとをかくにんしました。",
-              "reading": "りょこうのまえにちぇっくあうとをかくにんしました",
-              "romaji": "ryokounomaenichikkuautookakuninshimashita"
+              "sentence": "あさのちぇっくあうとまでに、にもつをまとめました。",
+              "reading": "あさのちぇっくあうとまでににもつをまとめました",
+              "romaji": "asanochekkuautomadeninimotsuomatomemashita"
             }
           ]
         }
@@ -60806,7 +60806,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.furonto-b04",
@@ -60830,12 +60830,12 @@
       "senses": [
         {
           "id": "ja.sense.furonto-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ふろんとは、ホテルなどで宿泊客の受付や案内、手続きなどを行う窓口です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにふろんとをかくにんしました。",
-              "reading": "りょこうのまえにふろんとをかくにんしました",
-              "romaji": "ryokounomaenifurontookakuninshimashita"
+              "sentence": "ふろんとでちずをもらい、ちかくのみせをおしえてもらいました。",
+              "reading": "ふろんとでちずをもらいちかくのみせをおしえてもらいました",
+              "romaji": "furontodechizuomoraichikakunomiseooshietemoraimashita"
             }
           ]
         }
@@ -60849,7 +60849,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.robii-b04",
@@ -60873,12 +60873,12 @@
       "senses": [
         {
           "id": "ja.sense.robii-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ろびーは、ホテルや劇場などで、人が待ち合わせたり休憩したりするための広い共用空間です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにろびーをかくにんしました。",
-              "reading": "りょこうのまえにろびーをかくにんしました",
-              "romaji": "ryokounomaenirobiiokakuninshimashita"
+              "sentence": "ろびーでともだちとまちあわせをしました。",
+              "reading": "ろびーでともだちとまちあわせをしました",
+              "romaji": "robiidetomodachitomachiawaseoshimashita"
             }
           ]
         }
@@ -60892,7 +60892,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyakushitsu-b04",
@@ -60916,12 +60916,12 @@
       "senses": [
         {
           "id": "ja.sense.kyakushitsu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "きゃくしつは、ホテルや旅館などで、宿泊客が寝泊まりするための部屋です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにきゃくしつをかくにんしました。",
-              "reading": "りょこうのまえにきゃくしつをかくにんしました",
-              "romaji": "ryokounomaenikyakushitsuokakuninshimashita"
+              "sentence": "きゃくしつのまどから、うみがみえました。",
+              "reading": "きゃくしつのまどからうみがみえました",
+              "romaji": "kyakushitsunomadokaraumigamiemashita"
             }
           ]
         }
@@ -60935,7 +60935,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shingururuumu-b04",
@@ -60959,12 +60959,12 @@
       "senses": [
         {
           "id": "ja.sense.shingururuumu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "しんぐるるーむは、基本的に一人で宿泊するために用意された客室です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにしんぐるるーむをかくにんしました。",
-              "reading": "りょこうのまえにしんぐるるーむをかくにんしました",
-              "romaji": "ryokounomaenishingururuumuokakuninshimashita"
+              "sentence": "しんぐるるーむをよやくして、ひとりでとまりました。",
+              "reading": "しんぐるるーむをよやくしてひとりでとまりました",
+              "romaji": "shingururuumuoyoyakushitehitoridetomarimashita"
             }
           ]
         }
@@ -60978,7 +60978,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsuinruumu-b04",
@@ -61002,12 +61002,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuinruumu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ついんるーむは、二人が別々に寝られるベッドを備えた客室です。",
           "examples": [
             {
-              "sentence": "りょこうのまえについんるーむをかくにんしました。",
-              "reading": "りょこうのまえについんるーむをかくにんしました",
-              "romaji": "ryokounomaenitsuinruumuokakuninshimashita"
+              "sentence": "ついんるーむにべっどがふたつならんでいました。",
+              "reading": "ついんるーむにべっどがふたつならんでいました",
+              "romaji": "tsuinruumunibeddogafutatsunarandeimashita"
             }
           ]
         }
@@ -61021,7 +61021,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suiitoruumu-b04",
@@ -61045,12 +61045,12 @@
       "senses": [
         {
           "id": "ja.sense.suiitoruumu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "すいーとるーむは、寝室のほかに居間などを備えた、比較的広く設備の整った客室です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにすいーとるーむをかくにんしました。",
-              "reading": "りょこうのまえにすいーとるーむをかくにんしました",
-              "romaji": "ryokounomaenisuiitoruumuokakuninshimashita"
+              "sentence": "すいーとるーむには、ひろいりびんぐがありました。",
+              "reading": "すいーとるーむにはひろいりびんぐがありました",
+              "romaji": "suiitoruumunihahiroiribingugaarimashita"
             }
           ]
         }
@@ -61064,7 +61064,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.asashoku-b04",
@@ -61088,12 +61088,12 @@
       "senses": [
         {
           "id": "ja.sense.asashoku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "あさしょくは、朝に食べる食事で、「朝食（ちょうしょく）」とも呼ばれます。",
           "examples": [
             {
-              "sentence": "りょこうのまえにあさしょくをかくにんしました。",
-              "reading": "りょこうのまえにあさしょくをかくにんしました",
-              "romaji": "ryokounomaeniasashokuokakuninshimashita"
+              "sentence": "あさしょくにぱんとたまごをたべました。",
+              "reading": "あさしょくにぱんとたまごをたべました",
+              "romaji": "asashokunipantotamagootabemashita"
             }
           ]
         }
@@ -61107,7 +61107,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ruumusaabisu-b04",
@@ -61131,12 +61131,12 @@
       "senses": [
         {
           "id": "ja.sense.ruumusaabisu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "るーむさーびすは、ホテルの客室まで食事や飲み物などを届けるサービスです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにるーむさーびすをかくにんしました。",
-              "reading": "りょこうのまえにるーむさーびすをかくにんしました",
-              "romaji": "ryokounomaeniruumusaabisuokakuninshimashita"
+              "sentence": "るーむさーびすで、へやにのみものをとどけてもらいました。",
+              "reading": "るーむさーびすでへやにのみものをとどけてもらいました",
+              "romaji": "ruumusaabisudeheyaninomimonootodoketemoraimashita"
             }
           ]
         }
@@ -61150,7 +61150,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.minshuku-b04",
@@ -61174,12 +61174,12 @@
       "senses": [
         {
           "id": "ja.sense.minshuku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "みんしゅくは、個人の家などが宿泊施設として旅行者を受け入れる、小規模な宿です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにみんしゅくをかくにんしました。",
-              "reading": "りょこうのまえにみんしゅくをかくにんしました",
-              "romaji": "ryokounomaeniminshukuokakuninshimashita"
+              "sentence": "みんしゅくで、いえのひとがつくったりょうりをたべました。",
+              "reading": "みんしゅくでいえのひとがつくったりょうりをたべました",
+              "romaji": "minshukudeienohitogatsukuttaryouriotabemashita"
             }
           ]
         }
@@ -61193,7 +61193,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gesutohausu-b04",
@@ -61217,12 +61217,12 @@
       "senses": [
         {
           "id": "ja.sense.gesutohausu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "げすとはうすは、旅行者が比較的手頃な料金で泊まり、共用の設備を使う宿泊施設です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにげすとはうすをかくにんしました。",
-              "reading": "りょこうのまえにげすとはうすをかくにんしました",
-              "romaji": "ryokounomaenigesutohausuokakuninshimashita"
+              "sentence": "げすとはうすで、ほかのりょこうしゃとこうりゅうしました。",
+              "reading": "げすとはうすでほかのりょこうしゃとこうりゅうしました",
+              "romaji": "gesutohausudehokanoryokoushatokouryuushimashita"
             }
           ]
         }
@@ -61236,7 +61236,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hosuteru-b04",
@@ -61260,12 +61260,12 @@
       "senses": [
         {
           "id": "ja.sense.hosuteru-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ほすてるは、相部屋や共用設備を備え、比較的安い料金で泊まれる宿泊施設です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにほすてるをかくにんしました。",
-              "reading": "りょこうのまえにほすてるをかくにんしました",
-              "romaji": "ryokounomaenihosuteruokakuninshimashita"
+              "sentence": "ほすてるのきょうゆうすぺーすで、りょこうのけいかくをたてました。",
+              "reading": "ほすてるのきょうゆうすぺーすでりょこうのけいかくをたてました",
+              "romaji": "hosuterunokyouyuusupeesuderyokounokeikakuotatemashita"
             }
           ]
         }
@@ -61279,7 +61279,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyanpu-b04",
@@ -61303,12 +61303,12 @@
       "senses": [
         {
           "id": "ja.sense.kyanpu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "きゃんぷは、屋外でテントなどを使い、自然の中で寝泊まりする活動です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにきゃんぷをかくにんしました。",
-              "reading": "りょこうのまえにきゃんぷをかくにんしました",
-              "romaji": "ryokounomaenikyanpuokakuninshimashita"
+              "sentence": "きゃんぷじょうで、よるにほしをながめました。",
+              "reading": "きゃんぷじょうでよるにほしをながめました",
+              "romaji": "kyanpujoudeyorunihoshionagamemashita"
             }
           ]
         }
@@ -61322,7 +61322,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tento-b04",
@@ -61346,12 +61346,12 @@
       "senses": [
         {
           "id": "ja.sense.tento-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "てんとは、布などを張って作る、屋外で寝泊まりするための簡易な住まいです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにてんとをかくにんしました。",
-              "reading": "りょこうのまえにてんとをかくにんしました",
-              "romaji": "ryokounomaenitentookakuninshimashita"
+              "sentence": "てんとをたてて、やまのなかでいちやをすごしました。",
+              "reading": "てんとをたててやまのなかでいちやをすごしました",
+              "romaji": "tentootateteyamanonakadeichiyaosugoshimashita"
             }
           ]
         }
@@ -61365,7 +61365,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shukuhakuhi-b04",
@@ -61389,12 +61389,12 @@
       "senses": [
         {
           "id": "ja.sense.shukuhakuhi-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "しゅくはくひは、ホテルや旅館などに泊まるために支払う料金です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにしゅくはくひをかくにんしました。",
-              "reading": "りょこうのまえにしゅくはくひをかくにんしました",
-              "romaji": "ryokounomaenishukuhakuhiokakuninshimashita"
+              "sentence": "しゅくはくひをせつやくするため、はやめによやくしました。",
+              "reading": "しゅくはくひをせつやくするためはやめによやくしました",
+              "romaji": "shukuhakuhiosetsuyakusurutamehayameniyoyakushimashita"
             }
           ]
         }
@@ -61408,7 +61408,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryohi-b04",
@@ -61432,12 +61432,12 @@
       "senses": [
         {
           "id": "ja.sense.ryohi-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "りょひは、旅行や出張に必要な交通費、宿泊費、食費などの費用です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにりょひをかくにんしました。",
-              "reading": "りょこうのまえにりょひをかくにんしました",
-              "romaji": "ryokounomaeniryohiokakuninshimashita"
+              "sentence": "りょひをけいさんして、たびのよさんをきめました。",
+              "reading": "りょひをけいさんしてたびのよさんをきめました",
+              "romaji": "ryohiokeisanshitetabinoyosanokimemashita"
             }
           ]
         }
@@ -61451,7 +61451,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koutsuuhi-b04",
@@ -61475,12 +61475,12 @@
       "senses": [
         {
           "id": "ja.sense.koutsuuhi-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "こうつうひは、電車やバス、飛行機などを利用して移動するためにかかる費用です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにこうつうひをかくにんしました。",
-              "reading": "りょこうのまえにこうつうひをかくにんしました",
-              "romaji": "ryokounomaenikoutsuuhiokakuninshimashita"
+              "sentence": "こうつうひをひかくして、やすいるーとをえらびました。",
+              "reading": "こうつうひをひかくしてやすいるーとをえらびました",
+              "romaji": "koutsuuhiohikakushiteyasuiruutooerabimashita"
             }
           ]
         }
@@ -61494,7 +61494,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.idoushudan-b04",
@@ -61518,12 +61518,12 @@
       "senses": [
         {
           "id": "ja.sense.idoushudan-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "いどうしゅだんは、人や物がある場所から別の場所へ移るために使う乗り物や方法です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにいどうしゅだんをかくにんしました。",
-              "reading": "りょこうのまえにいどうしゅだんをかくにんしました",
-              "romaji": "ryokounomaeniidoushudanokakuninshimashita"
+              "sentence": "いどうしゅだんとして、でんしゃとばすをつかいました。",
+              "reading": "いどうしゅだんとしてでんしゃとばすをつかいました",
+              "romaji": "idoushudantoshitedenshatobasuotsukaimashita"
             }
           ]
         }
@@ -61537,7 +61537,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.norikae-b04",
@@ -61561,12 +61561,12 @@
       "senses": [
         {
           "id": "ja.sense.norikae-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "のりかえは、目的地へ向かう途中で、別の電車やバスなどに乗り移ることです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにのりかえをかくにんしました。",
-              "reading": "りょこうのまえにのりかえをかくにんしました",
-              "romaji": "ryokounomaeninorikaeokakuninshimashita"
+              "sentence": "えきでのりかえをして、もくてきちにむかいました。",
+              "reading": "えきでのりかえをしてもくてきちにむかいました",
+              "romaji": "ekidenorikaeoshitemokutekichinimukaimashita"
             }
           ]
         }
@@ -61580,7 +61580,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jousha-b04",
@@ -61604,12 +61604,12 @@
       "senses": [
         {
           "id": "ja.sense.jousha-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "じょうしゃは、電車やバス、船などの乗り物に乗ることです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにじょうしゃをかくにんしました。",
-              "reading": "りょこうのまえにじょうしゃをかくにんしました",
-              "romaji": "ryokounomaenijoushaokakuninshimashita"
+              "sentence": "ばすにじょうしゃするまえに、きっぷをよういしました。",
+              "reading": "ばすにじょうしゃするまえにきっぷをよういしました",
+              "romaji": "basunijoushasurumaenikippuoyouishimashita"
             }
           ]
         }
@@ -61623,7 +61623,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gesha-b04",
@@ -61647,12 +61647,12 @@
       "senses": [
         {
           "id": "ja.sense.gesha-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "げしゃは、乗っていた電車やバスなどから降りることです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにげしゃをかくにんしました。",
-              "reading": "りょこうのまえにげしゃをかくにんしました",
-              "romaji": "ryokounomaenigeshaokakuninshimashita"
+              "sentence": "つぎのえきでげしゃして、ちかてつにのりかえます。",
+              "reading": "つぎのえきでげしゃしてちかてつにのりかえます",
+              "romaji": "tsuginoekidegeshashitechikatetsuninorikaemasu"
             }
           ]
         }
@@ -61666,7 +61666,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.unchin-b04",
@@ -61690,12 +61690,12 @@
       "senses": [
         {
           "id": "ja.sense.unchin-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "うんちんは、電車やバス、タクシーなどの乗り物を利用するときに支払う料金です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにうんちんをかくにんしました。",
-              "reading": "りょこうのまえにうんちんをかくにんしました",
-              "romaji": "ryokounomaeniunchinokakuninshimashita"
+              "sentence": "ばすのうんちんを、げんきんでしはらいました。",
+              "reading": "ばすのうんちんをげんきんでしはらいました",
+              "romaji": "basunounchinogenkindeshiharaimashita"
             }
           ]
         }
@@ -61709,7 +61709,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryoukin-b04",
@@ -61733,12 +61733,12 @@
       "senses": [
         {
           "id": "ja.sense.ryoukin-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "りょうきんは、サービスや施設、商品などを利用したり受け取ったりするときに支払う金額です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにりょうきんをかくにんしました。",
-              "reading": "りょこうのまえにりょうきんをかくにんしました",
-              "romaji": "ryokounomaeniryoukinokakuninshimashita"
+              "sentence": "しせつのりょうきんを、うけつけではらいました。",
+              "reading": "しせつのりょうきんをうけつけではらいました",
+              "romaji": "shisetsunoryoukinouketsukedeharaimashita"
             }
           ]
         }
@@ -61752,7 +61752,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaisuuken-b04",
@@ -61776,12 +61776,12 @@
       "senses": [
         {
           "id": "ja.sense.kaisuuken-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "かいすうけんは、決められた回数だけ乗り物を利用できるようにした乗車券です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにかいすうけんをかくにんしました。",
-              "reading": "りょこうのまえにかいすうけんをかくにんしました",
-              "romaji": "ryokounomaenikaisuukenokakuninshimashita"
+              "sentence": "かいすうけんをかうと、なんどものるときにべんりです。",
+              "reading": "かいすうけんをかうとなんどものるときにべんりです",
+              "romaji": "kaisuukenokautonandomonorutokinibenridesu"
             }
           ]
         }
@@ -61795,7 +61795,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ichinichijoushaken-b04",
@@ -61819,12 +61819,12 @@
       "senses": [
         {
           "id": "ja.sense.ichinichijoushaken-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "いちにちじょうしゃけんは、指定された範囲や交通機関を一日中利用できる乗車券です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにいちにちじょうしゃけんをかくにんしました。",
-              "reading": "りょこうのまえにいちにちじょうしゃけんをかくにんしました",
-              "romaji": "ryokounomaeniichinichijoushakenokakuninshimashita"
+              "sentence": "いちにちじょうしゃけんで、まちのばすをなんどものりました。",
+              "reading": "いちにちじょうしゃけんでまちのばすをなんどものりました",
+              "romaji": "ichinichijoushakendemachinobasuonandomonorimashita"
             }
           ]
         }
@@ -61838,7 +61838,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pasupooto-b04",
@@ -61862,12 +61862,12 @@
       "senses": [
         {
           "id": "ja.sense.pasupooto-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ぱすぽーとは、国籍や身分を証明し、外国へ渡航するときに使う政府発行の旅券です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにぱすぽーとをかくにんしました。",
-              "reading": "りょこうのまえにぱすぽーとをかくにんしました",
-              "romaji": "ryokounomaenipasupootookakuninshimashita"
+              "sentence": "ぱすぽーとをみせて、くうこうのしゅっこくしんさをうけました。",
+              "reading": "ぱすぽーとをみせてくうこうのしゅっこくしんさをうけました",
+              "romaji": "pasupootoomisetekuukounoshukkokushinsaoukemashita"
             }
           ]
         }
@@ -61881,7 +61881,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.biza-b04",
@@ -61905,12 +61905,12 @@
       "senses": [
         {
           "id": "ja.sense.biza-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "びざは、外国へ入国したり滞在したりするために、その国から受ける許可や証明です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにびざをかくにんしました。",
-              "reading": "りょこうのまえにびざをかくにんしました",
-              "romaji": "ryokounomaenibizaokakuninshimashita"
+              "sentence": "びざをしんせいするため、ひつようなしょるいをそろえました。",
+              "reading": "びざをしんせいするためひつようなしょるいをそろえました",
+              "romaji": "bizaoshinseisurutamehitsuyounashoruiosoroemashita"
             }
           ]
         }
@@ -61924,7 +61924,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nyuukoku-b04",
@@ -61948,12 +61948,12 @@
       "senses": [
         {
           "id": "ja.sense.nyuukoku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "にゅうこくは、外国からある国へ入り、その国の領域内に入ることです。",
           "examples": [
             {
-              "sentence": "りょこうのまえににゅうこくをかくにんしました。",
-              "reading": "りょこうのまえににゅうこくをかくにんしました",
-              "romaji": "ryokounomaeninyuukokuokakuninshimashita"
+              "sentence": "くうこうでにゅうこくしんさをうけて、くににはいりました。",
+              "reading": "くうこうでにゅうこくしんさをうけてくににはいりました",
+              "romaji": "kuukoudenyuukokushinsaouketekuninihairimashita"
             }
           ]
         }
@@ -61967,7 +61967,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shukkoku-b04",
@@ -61991,12 +61991,12 @@
       "senses": [
         {
           "id": "ja.sense.shukkoku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "しゅっこくは、自分がいる国から出て、外国へ向かうことです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにしゅっこくをかくにんしました。",
-              "reading": "りょこうのまえにしゅっこくをかくにんしました",
-              "romaji": "ryokounomaenishukkokuokakuninshimashita"
+              "sentence": "しゅっこくのまえに、にもつのさいしゅうかくにんをしました。",
+              "reading": "しゅっこくのまえににもつのさいしゅうかくにんをしました",
+              "romaji": "shukkokunomaeninimotsunosaishuukakuninoshimashita"
             }
           ]
         }
@@ -62010,7 +62010,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanzei-b04",
