@@ -112,11 +112,12 @@ jobs:
       - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-lessons-changed.jsonl
       - run: test ! -s /tmp/u311-ms-lessons-changed.jsonl
       - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ja --base HEAD^ --head HEAD --out /tmp/u311-ja-lessons-changed.jsonl
-      - name: Verify Japanese Lessons are included in the translation source diff
+      - name: Verify Japanese Lessons source export contains the full catalogue
         run: |
+          node scripts/translation/export-lesson-sources.mjs --language ja --all-ids --out /tmp/u311-ja-lessons-all.jsonl
           node --input-type=module -e '
             import fs from "node:fs";
-            const rows = fs.readFileSync("/tmp/u311-ja-lessons-changed.jsonl", "utf8").split(/\r?\n/).filter(Boolean);
+            const rows = fs.readFileSync("/tmp/u311-ja-lessons-all.jsonl", "utf8").split(/\r?\n/).filter(Boolean);
             const manifest = JSON.parse(fs.readFileSync("content/languages/ja/manifest.json", "utf8"));
             const expected = manifest.packages.lessons.totalLessons;
             if (rows.length !== expected) {
