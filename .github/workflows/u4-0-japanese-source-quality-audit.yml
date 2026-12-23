@@ -28,3 +28,6 @@ jobs:
       - name: Run source-quality audit tests
         if: always()
         run: node --test tests/u4-0-japanese-source-quality-audit.test.mjs
+      - name: Run Japanese Dictionary source-contract regression tests
+        if: always()
+        run: node --test tests/u4-0-japanese-source-content-validator.test.mjs
