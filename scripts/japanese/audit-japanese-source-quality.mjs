@@ -1,0 +1,40 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const sourcePath = path.join(root, "content/languages/ja/dictionary/source-content.json");
+const source = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
+const GENERIC_EXAMPLE = /という言葉を覚えました/;
+const GENERIC_DEFINITION = /(?:に関係する語|専門的な議論、公共的な課題、分析や運営に関係する語)\。?$/;
+
+const findings = [];
+for (const word of source.words ?? []) {
+  for (const [index, sense] of (word.senses ?? []).entries()) {
+    const base = { wordId: word.id, writtenForm: word.writtenForm, reading: word.reading, senseId: sense.id, batch: word.provenance?.sourceName };
+    if (GENERIC_DEFINITION.test(sense.definitionJa ?? "")) {
+      findings.push({ ...base, field: `senses[${index}].definitionJa`, severity: "blocker", reason: "Generic category/advanced-template definition; does not explain the lexical meaning." });
+    }
+    for (const [exampleIndex, example] of (sense.examples ?? []).entries()) {
+      if (GENERIC_EXAMPLE.test(example.sentence ?? "")) {
+        findings.push({ ...base, field: `senses[${index}].examples[${exampleIndex}].sentence`, severity: "blocker", reason: "Placeholder sentence merely announces that the word was learned." });
+      }
+    }
+    if ((sense.examples ?? []).length === 0) {
+      findings.push({ ...base, field: `senses[${index}].examples`, severity: "blocker", reason: "No contextual example sentence." });
+    }
+  }
+}
+const summary = {
+  sourceRecords: source.words?.length ?? 0,
+  uniqueHeadwords: new Set((source.words ?? []).map(word => word.writtenForm)).size,
+  findings: findings.length,
+  genericDefinitions: findings.filter(item => item.field.endsWith(".definitionJa")).length,
+  placeholderExamples: findings.filter(item => item.field.includes(".examples[")).length,
+  byBatch: Object.fromEntries([...new Set(findings.map(item => item.batch ?? "unknown"))].map(batch => [batch, findings.filter(item => item.batch === batch).length])),
+};
+const report = { schemaVersion: 1, generatedAt: new Date().toISOString(), summary, findings };
+const output = process.argv.find(value => value.startsWith("--out="))?.slice(6);
+if (output) fs.writeFileSync(path.resolve(output), JSON.stringify(report, null, 2) + "\n");
+console.log(JSON.stringify(summary, null, 2));
+if (process.argv.includes("--strict") && findings.length) process.exitCode = 1;
