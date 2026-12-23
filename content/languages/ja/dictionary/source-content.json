@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-08",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-09",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -44106,9 +44106,9 @@
           "definitionJa": "ひなたは、日光が直接当たって明るく暖かい場所を指します。",
           "examples": [
             {
-              "sentence": "きょうはひなたをかんさつしました。",
-              "reading": "きょうはひなたをかんさつしました",
-              "romaji": "kyouhahinataokansatsushimashita"
+              "sentence": "ひなたでこどもたちがあそんでいます。",
+              "reading": "ひなたでこどもたちがあそんでいます",
+              "romaji": "hinatadekodomotachigaasondeimasu"
             }
           ]
         }
@@ -44122,7 +44122,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hikage-b04",
@@ -44149,9 +44149,9 @@
           "definitionJa": "ひかげは、建物や木などに日光が遮られて、日が当たらない場所です。",
           "examples": [
             {
-              "sentence": "きょうはひかげをかんさつしました。",
-              "reading": "きょうはひかげをかんさつしました",
-              "romaji": "kyouhahikageokansatsushimashita"
+              "sentence": "あついひはひかげでやすむとすずしいです。",
+              "reading": "あついひはひかげでやすむとすずしいです",
+              "romaji": "atsuihihahikagedeyasumutosuzushiidesu"
             }
           ]
         }
@@ -44165,7 +44165,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.soyokaze-b04",
@@ -44192,9 +44192,9 @@
           "definitionJa": "そよかぜは、肌に心地よく感じられる、弱く穏やかな風です。",
           "examples": [
             {
-              "sentence": "きょうはそよかぜをかんさつしました。",
-              "reading": "きょうはそよかぜをかんさつしました",
-              "romaji": "kyouhasoyokazeokansatsushimashita"
+              "sentence": "そよかぜがほほをやさしくなでました。",
+              "reading": "そよかぜがほほをやさしくなでました",
+              "romaji": "soyokazegahohooyasashikunademashita"
             }
           ]
         }
@@ -44208,7 +44208,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tsumujikaze-b04",
@@ -44235,9 +44235,9 @@
           "definitionJa": "つむじかぜは、地面近くで空気が渦を巻き、砂や落ち葉などを巻き上げる風です。",
           "examples": [
             {
-              "sentence": "きょうはつむじかぜをかんさつしました。",
-              "reading": "きょうはつむじかぜをかんさつしました",
-              "romaji": "kyouhatsumujikazeokansatsushimashita"
+              "sentence": "つむじかぜですなぼこりがまいあがりました。",
+              "reading": "つむじかぜですなぼこりがまいあがりました",
+              "romaji": "tsumujikazedesunabokorigamaiagarimashita"
             }
           ]
         }
@@ -44251,7 +44251,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kosame-b04",
@@ -44278,9 +44278,9 @@
           "definitionJa": "こさめは、雨粒が細かく、降り方の弱い雨です。",
           "examples": [
             {
-              "sentence": "きょうはこさめをかんさつしました。",
-              "reading": "きょうはこさめをかんさつしました",
-              "romaji": "kyouhakosameokansatsushimashita"
+              "sentence": "こさめがふりはじめたのでかさをさしました。",
+              "reading": "こさめがふりはじめたのでかさをさしました",
+              "romaji": "kosamegafurihajimetanodekasaosashimashita"
             }
           ]
         }
@@ -44294,7 +44294,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ooame-b04",
@@ -44321,9 +44321,9 @@
           "definitionJa": "おおあめは、短い時間または広い範囲に大量に降る雨です。",
           "examples": [
             {
-              "sentence": "きょうはおおあめをかんさつしました。",
-              "reading": "きょうはおおあめをかんさつしました",
-              "romaji": "kyouhaooameokansatsushimashita"
+              "sentence": "おおあめのあとでかわのみずがふえました。",
+              "reading": "おおあめのあとでかわのみずがふえました",
+              "romaji": "ooamenoatodekawanomizugafuemashita"
             }
           ]
         }
@@ -44337,7 +44337,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.koyuki-b04",
@@ -44364,9 +44364,9 @@
           "definitionJa": "こゆきは、降る量が少ない雪、または少しだけ降る雪を指します。",
           "examples": [
             {
-              "sentence": "きょうはこゆきをかんさつしました。",
-              "reading": "きょうはこゆきをかんさつしました",
-              "romaji": "kyouhakoyukiokansatsushimashita"
+              "sentence": "こゆきがまちのやねにうっすらつもりました。",
+              "reading": "こゆきがまちのやねにうっすらつもりました",
+              "romaji": "koyukigamachinoyaneniussuratsumorimashita"
             }
           ]
         }
@@ -44380,7 +44380,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.botanyuki-b04",
@@ -44407,9 +44407,9 @@
           "definitionJa": "ぼたんゆきは、牡丹の花びらのように大きな雪片がゆっくり降る雪です。",
           "examples": [
             {
-              "sentence": "きょうはぼたんゆきをかんさつしました。",
-              "reading": "きょうはぼたんゆきをかんさつしました",
-              "romaji": "kyouhabotanyukiokansatsushimashita"
+              "sentence": "ぼたんゆきがおおきなかたまりになっておちてきました。",
+              "reading": "ぼたんゆきがおおきなかたまりになっておちてきました",
+              "romaji": "botanyukigaookinakatamarininatteochitekimashita"
             }
           ]
         }
@@ -44423,7 +44423,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.mizore-b04",
@@ -44450,9 +44450,9 @@
           "definitionJa": "みぞれは、雨と雪が混じった状態で降るものです。",
           "examples": [
             {
-              "sentence": "きょうはみぞれをかんさつしました。",
-              "reading": "きょうはみぞれをかんさつしました",
-              "romaji": "kyouhamizoreokansatsushimashita"
+              "sentence": "みぞれがふり、みちがぬれていました。",
+              "reading": "みぞれがふりみちがぬれていました",
+              "romaji": "mizoregafurimichiganureteimashita"
             }
           ]
         }
@@ -44466,7 +44466,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shimo-b04",
@@ -44493,9 +44493,9 @@
           "definitionJa": "しもは、冷えた地面や植物の表面にできる、細かな氷の結晶です。",
           "examples": [
             {
-              "sentence": "きょうはしもをかんさつしました。",
-              "reading": "きょうはしもをかんさつしました",
-              "romaji": "kyouhashimookansatsushimashita"
+              "sentence": "さむいあさにくさのうえでしもがひかっていました。",
+              "reading": "さむいあさにくさのうえでしもがひかっていました",
+              "romaji": "samuiasanikusanouedeshimogahikatteimashita"
             }
           ]
         }
@@ -44509,7 +44509,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tsuyu-b04",
@@ -44536,9 +44536,9 @@
           "definitionJa": "つゆは、日本で初夏ごろに続く、雨の多い季節を指します。",
           "examples": [
             {
-              "sentence": "きょうはつゆをかんさつしました。",
-              "reading": "きょうはつゆをかんさつしました",
-              "romaji": "kyouhatsuyuokansatsushimashita"
+              "sentence": "つゆのあいだはあめのひがつづきます。",
+              "reading": "つゆのあいだはあめのひがつづきます",
+              "romaji": "tsuyunoaidahaamenohigatsuzukimasu"
             }
           ]
         }
@@ -44552,7 +44552,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kasumi-b04",
@@ -44579,9 +44579,9 @@
           "definitionJa": "かすみは、空気中の水滴や細かな粒子によって、遠くの景色がぼんやり見える現象です。",
           "examples": [
             {
-              "sentence": "きょうはかすみをかんさつしました。",
-              "reading": "きょうはかすみをかんさつしました",
-              "romaji": "kyouhakasumiokansatsushimashita"
+              "sentence": "はるのかすみでやまがぼんやりみえます。",
+              "reading": "はるのかすみでやまがぼんやりみえます",
+              "romaji": "harunokasumideyamagabonyarimiemasu"
             }
           ]
         }
@@ -44595,7 +44595,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.moya-b04",
@@ -44622,9 +44622,9 @@
           "definitionJa": "もやは、地表近くに細かな水滴が浮かび、遠くが見えにくくなる薄い霧状の現象です。",
           "examples": [
             {
-              "sentence": "きょうはもやをかんさつしました。",
-              "reading": "きょうはもやをかんさつしました",
-              "romaji": "kyouhamoyaokansatsushimashita"
+              "sentence": "あさのもやでむこうのはしがみえにくくなりました。",
+              "reading": "あさのもやでむこうのはしがみえにくくなりました",
+              "romaji": "asanomoyademukounohashigamienikukunarimashita"
             }
           ]
         }
@@ -44638,7 +44638,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hyou-b04",
@@ -44665,9 +44665,9 @@
           "definitionJa": "ひょうは、発達した雲から降ってくる、氷でできた粒です。",
           "examples": [
             {
-              "sentence": "きょうはひょうをかんさつしました。",
-              "reading": "きょうはひょうをかんさつしました",
-              "romaji": "kyouhahyouokansatsushimashita"
+              "sentence": "ひょうがふって、はたけのやさいがいたみました。",
+              "reading": "ひょうがふってはたけのやさいがいたみました",
+              "romaji": "hyougafuttehatakenoyasaigaitamimashita"
             }
           ]
         }
@@ -44681,7 +44681,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tsurara-b04",
@@ -44708,9 +44708,9 @@
           "definitionJa": "つららは、屋根の端などから垂れ下がる、棒のような形に凍った水です。",
           "examples": [
             {
-              "sentence": "きょうはつららをかんさつしました。",
-              "reading": "きょうはつららをかんさつしました",
-              "romaji": "kyouhatsuraraokansatsushimashita"
+              "sentence": "やねのはしにつららができていました。",
+              "reading": "やねのはしにつららができていました",
+              "romaji": "yanenohashinitsuraragadekiteimashita"
             }
           ]
         }
@@ -44724,7 +44724,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kanki-b04",
@@ -44751,9 +44751,9 @@
           "definitionJa": "かんきは、室内の空気を外の新鮮な空気と入れ替えることです。",
           "examples": [
             {
-              "sentence": "きょうはかんきをかんさつしました。",
-              "reading": "きょうはかんきをかんさつしました",
-              "romaji": "kyouhakankiokansatsushimashita"
+              "sentence": "かんきのためにまどをあけてくうきをいれかえました。",
+              "reading": "かんきのためにまどをあけてくうきをいれかえました",
+              "romaji": "kankinotamenimadooaketekuukioirekaemashita"
             }
           ]
         }
@@ -44767,7 +44767,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shikke-b04",
@@ -44794,9 +44794,9 @@
           "definitionJa": "しっけは、空気や物に水分が多く含まれ、じめじめしている状態です。",
           "examples": [
             {
-              "sentence": "きょうはしっけをかんさつしました。",
-              "reading": "きょうはしっけをかんさつしました",
-              "romaji": "kyouhashikkeokansatsushimashita"
+              "sentence": "あめのひはへやのしっけがたかくなります。",
+              "reading": "あめのひはへやのしっけがたかくなります",
+              "romaji": "amenohihaheyanoshikkegatakakunarimasu"
             }
           ]
         }
@@ -44810,7 +44810,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kawaki-b04",
@@ -44837,9 +44837,9 @@
           "definitionJa": "かわきは、水分が少なくなって乾いた状態、または乾いていくことです。",
           "examples": [
             {
-              "sentence": "きょうはかわきをかんさつしました。",
-              "reading": "きょうはかわきをかんさつしました",
-              "romaji": "kyouhakawakiokansatsushimashita"
+              "sentence": "かわきがつよいので、はだにほしつざいをぬりました。",
+              "reading": "かわきがつよいのではだにほしつざいをぬりました",
+              "romaji": "kawakigatsuyoinodehadanihoshitsuzaionurimashita"
             }
           ]
         }
@@ -44853,7 +44853,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shinrin-b04",
@@ -44880,9 +44880,9 @@
           "definitionJa": "しんりんは、広い範囲に多くの樹木が集まって生えている場所です。",
           "examples": [
             {
-              "sentence": "きょうはしんりんをかんさつしました。",
-              "reading": "きょうはしんりんをかんさつしました",
-              "romaji": "kyouhashinrinokansatsushimashita"
+              "sentence": "しんりんのなかをあるくと、とりのこえがきこえます。",
+              "reading": "しんりんのなかをあるくととりのこえがきこえます",
+              "romaji": "shinrinnonakaoarukutotorinokoegakikoemasu"
             }
           ]
         }
@@ -44896,7 +44896,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.jurin-b04",
@@ -44923,9 +44923,9 @@
           "definitionJa": "じゅりんは、樹木がまとまって生えている林や木立を指します。",
           "examples": [
             {
-              "sentence": "きょうはじゅりんをかんさつしました。",
-              "reading": "きょうはじゅりんをかんさつしました",
-              "romaji": "kyouhajurinokansatsushimashita"
+              "sentence": "じゅりんのあいだに、こみちがつづいています。",
+              "reading": "じゅりんのあいだにこみちがつづいています",
+              "romaji": "jurinnoaidanikomichigatsuzuiteimasu"
             }
           ]
         }
@@ -44939,7 +44939,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kusahara-b04",
@@ -44966,9 +44966,9 @@
           "definitionJa": "くさはらは、草が一面に生えている、開けた土地です。",
           "examples": [
             {
-              "sentence": "きょうはくさはらをかんさつしました。",
-              "reading": "きょうはくさはらをかんさつしました",
-              "romaji": "kyouhakusaharaokansatsushimashita"
+              "sentence": "くさはらでちょうちょがとんでいます。",
+              "reading": "くさはらでちょうちょがとんでいます",
+              "romaji": "kusaharadechouchogatondeimasu"
             }
           ]
         }
@@ -44982,7 +44982,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shigemi-b04",
@@ -45009,9 +45009,9 @@
           "definitionJa": "しげみは、草や低い木が密集して生い茂っている場所です。",
           "examples": [
             {
-              "sentence": "きょうはしげみをかんさつしました。",
-              "reading": "きょうはしげみをかんさつしました",
-              "romaji": "kyouhashigemiokansatsushimashita"
+              "sentence": "しげみのなかからことりがとびだしました。",
+              "reading": "しげみのなかからことりがとびだしました",
+              "romaji": "shigeminonakakarakotorigatobidashimashita"
             }
           ]
         }
@@ -45025,7 +45025,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shinyouju-b04",
@@ -45052,9 +45052,9 @@
           "definitionJa": "しんようじゅは、細い葉やうろこ状の葉を持ち、季節を問わず葉をつける樹木の総称です。",
           "examples": [
             {
-              "sentence": "きょうはしんようじゅをかんさつしました。",
-              "reading": "きょうはしんようじゅをかんさつしました",
-              "romaji": "kyouhashinyoujuokansatsushimashita"
+              "sentence": "しんようじゅのはは、ふゆでもみどりいろです。",
+              "reading": "しんようじゅのははふゆでもみどりいろです",
+              "romaji": "shinyoujunohahafuyudemomidoriirodesu"
             }
           ]
         }
@@ -45068,7 +45068,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.rakuyouju-b04",
@@ -45095,9 +45095,9 @@
           "definitionJa": "らくようじゅは、秋などに葉を落とし、季節によって葉のない時期がある樹木です。",
           "examples": [
             {
-              "sentence": "きょうはらくようじゅをかんさつしました。",
-              "reading": "きょうはらくようじゅをかんさつしました",
-              "romaji": "kyouharakuyoujuokansatsushimashita"
+              "sentence": "らくようじゅはあきになるとはをおとします。",
+              "reading": "らくようじゅはあきになるとはをおとします",
+              "romaji": "rakuyoujuhaakininarutohaootoshimasu"
             }
           ]
         }
@@ -45111,7 +45111,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shokubutsu-b04",
@@ -45138,9 +45138,9 @@
           "definitionJa": "しょくぶつは、根や茎、葉などを持ち、光合成を行う生物の仲間です。",
           "examples": [
             {
-              "sentence": "きょうはしょくぶつをかんさつしました。",
-              "reading": "きょうはしょくぶつをかんさつしました",
-              "romaji": "kyouhashokubutsuokansatsushimashita"
+              "sentence": "しょくぶつにみずをあげると、はがしゃきっとしました。",
+              "reading": "しょくぶつにみずをあげるとはがしゃきっとしました",
+              "romaji": "shokubutsunimizuoagerutohagashakittoshimashita"
             }
           ]
         }
@@ -45154,7 +45154,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.doubutsu-b04",
@@ -45181,9 +45181,9 @@
           "definitionJa": "どうぶつは、食物を取り入れて生き、成長や運動を行う生物の仲間です。",
           "examples": [
             {
-              "sentence": "きょうはどうぶつをかんさつしました。",
-              "reading": "きょうはどうぶつをかんさつしました",
-              "romaji": "kyouhadoubutsuokansatsushimashita"
+              "sentence": "どうぶつえんでいろいろなどうぶつをみました。",
+              "reading": "どうぶつえんでいろいろなどうぶつをみました",
+              "romaji": "doubutsuendeiroironadoubutsuomimashita"
             }
           ]
         }
@@ -45197,7 +45197,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.konchuu-b04",
@@ -45224,9 +45224,9 @@
           "definitionJa": "こんちゅうは、体が頭・胸・腹に分かれ、胸に三対の脚を持つ節足動物です。",
           "examples": [
             {
-              "sentence": "きょうはこんちゅうをかんさつしました。",
-              "reading": "きょうはこんちゅうをかんさつしました",
-              "romaji": "kyouhakonchuuokansatsushimashita"
+              "sentence": "こんちゅうのからだは、あたま・むね・はらにわかれています。",
+              "reading": "こんちゅうのからだはあたま・むね・はらにわかれています",
+              "romaji": "konchuunokaradahaatamamuneharaniwakareteimasu"
             }
           ]
         }
@@ -45240,7 +45240,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.choucho-b04",
@@ -45267,9 +45267,9 @@
           "definitionJa": "ちょうちょは、幅広い翅に細かな鱗粉があり、花の蜜などを吸う昆虫です。",
           "examples": [
             {
-              "sentence": "きょうはちょうちょをかんさつしました。",
-              "reading": "きょうはちょうちょをかんさつしました",
-              "romaji": "kyouhachouchookansatsushimashita"
+              "sentence": "ちょうちょがはなのみつをすっています。",
+              "reading": "ちょうちょがはなのみつをすっています",
+              "romaji": "chouchogahananomitsuosutteimasu"
             }
           ]
         }
@@ -45283,7 +45283,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kabutomushi-b04",
@@ -45310,9 +45310,9 @@
           "definitionJa": "かぶとむしは、雄の頭に角のような突起がある、大型のコガネムシ科の昆虫です。",
           "examples": [
             {
-              "sentence": "きょうはかぶとむしをかんさつしました。",
-              "reading": "きょうはかぶとむしをかんさつしました",
-              "romaji": "kyouhakabutomushiokansatsushimashita"
+              "sentence": "かぶとむしがきのえきにあつまっていました。",
+              "reading": "かぶとむしがきのえきにあつまっていました",
+              "romaji": "kabutomushigakinoekiniatsumatteimashita"
             }
           ]
         }
@@ -45326,7 +45326,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.semi-b04",
@@ -45353,9 +45353,9 @@
           "definitionJa": "せみは、雄が腹部の発音器を使って、夏に大きな声で鳴く昆虫です。",
           "examples": [
             {
-              "sentence": "きょうはせみをかんさつしました。",
-              "reading": "きょうはせみをかんさつしました",
-              "romaji": "kyouhasemiokansatsushimashita"
+              "sentence": "なつのよるにせみのこえがきこえます。",
+              "reading": "なつのよるにせみのこえがきこえます",
+              "romaji": "natsunoyoruniseminokoegakikoemasu"
             }
           ]
         }
@@ -45369,7 +45369,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tonbo-b04",
@@ -45396,9 +45396,9 @@
           "definitionJa": "とんぼは、細長い体と二対の翅を持ち、空中を素早く飛ぶ昆虫です。",
           "examples": [
             {
-              "sentence": "きょうはとんぼをかんさつしました。",
-              "reading": "きょうはとんぼをかんさつしました",
-              "romaji": "kyouhatonbookansatsushimashita"
+              "sentence": "とんぼがいけのうえをすばやくとびました。",
+              "reading": "とんぼがいけのうえをすばやくとびました",
+              "romaji": "tonbogaikenoueosubayakutobimashita"
             }
           ]
         }
@@ -45412,7 +45412,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.batta-b04",
@@ -45439,9 +45439,9 @@
           "definitionJa": "ばったは、発達した後ろ脚で跳びはね、草などを食べる昆虫です。",
           "examples": [
             {
-              "sentence": "きょうはばったをかんさつしました。",
-              "reading": "きょうはばったをかんさつしました",
-              "romaji": "kyouhabattaokansatsushimashita"
+              "sentence": "ばったがくさむらからぴょんとはねました。",
+              "reading": "ばったがくさむらからぴょんとはねました",
+              "romaji": "battagakusamurakarapyontohanemashita"
             }
           ]
         }
@@ -45455,7 +45455,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ari-b04",
@@ -45482,9 +45482,9 @@
           "definitionJa": "ありは、集団で巣を作り、餌を運んで生活する小さな昆虫です。",
           "examples": [
             {
-              "sentence": "きょうはありをかんさつしました。",
-              "reading": "きょうはありをかんさつしました",
-              "romaji": "kyouhaariokansatsushimashita"
+              "sentence": "ありがえさをはこびながら、れつをつくっています。",
+              "reading": "ありがえさをはこびながられつをつくっています",
+              "romaji": "arigaesaohakobinagararetsuotsukutteimasu"
             }
           ]
         }
@@ -45498,7 +45498,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.mimizu-b04",
@@ -45525,9 +45525,9 @@
           "definitionJa": "みみずは、細長く柔らかい体を持ち、土の中で生活する環形動物です。",
           "examples": [
             {
-              "sentence": "きょうはみみずをかんさつしました。",
-              "reading": "きょうはみみずをかんさつしました",
-              "romaji": "kyouhamimizuokansatsushimashita"
+              "sentence": "あめのあとにみみずがつちのうえにでてきました。",
+              "reading": "あめのあとにみみずがつちのうえにでてきました",
+              "romaji": "amenoatonimimizugatsuchinouenidetekimashita"
             }
           ]
         }
@@ -45541,7 +45541,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kaeru-b04",
@@ -45568,9 +45568,9 @@
           "definitionJa": "かえるは、水辺で暮らすことが多く、成長すると四本の脚で跳ねる両生類です。",
           "examples": [
             {
-              "sentence": "きょうはかえるをかんさつしました。",
-              "reading": "きょうはかえるをかんさつしました",
-              "romaji": "kyouhakaeruokansatsushimashita"
+              "sentence": "かえるがみずべのいしにとびのりました。",
+              "reading": "かえるがみずべのいしにとびのりました",
+              "romaji": "kaerugamizubenoishinitobinorimashita"
             }
           ]
         }
@@ -45584,7 +45584,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hebi-b04",
@@ -45611,9 +45611,9 @@
           "definitionJa": "へびは、脚がなく、細長い体をくねらせて地面などを移動する爬虫類です。",
           "examples": [
             {
-              "sentence": "きょうはへびをかんさつしました。",
-              "reading": "きょうはへびをかんさつしました",
-              "romaji": "kyouhahebiokansatsushimashita"
+              "sentence": "へびがくさのあいだをするするとすすみました。",
+              "reading": "へびがくさのあいだをするするとすすみました",
+              "romaji": "hebigakusanoaidaosurusurutosusumimashita"
             }
           ]
         }
@@ -45627,7 +45627,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kame-b04",
@@ -45654,9 +45654,9 @@
           "definitionJa": "かめは、背中と腹側に硬い甲羅を持つ爬虫類です。",
           "examples": [
             {
-              "sentence": "きょうはかめをかんさつしました。",
-              "reading": "きょうはかめをかんさつしました",
-              "romaji": "kyouhakameokansatsushimashita"
+              "sentence": "かめがこうらのなかにあたまをひっこめました。",
+              "reading": "かめがこうらのなかにあたまをひっこめました",
+              "romaji": "kamegakouranonakaniatamaohikkomemashita"
             }
           ]
         }
@@ -45670,7 +45670,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tokage-b04",
@@ -45697,9 +45697,9 @@
           "definitionJa": "とかげは、うろこに覆われた体と四本の脚を持つ種類が多い爬虫類です。",
           "examples": [
             {
-              "sentence": "きょうはとかげをかんさつしました。",
-              "reading": "きょうはとかげをかんさつしました",
-              "romaji": "kyouhatokageokansatsushimashita"
+              "sentence": "とかげがあたたかいいしのうえでひなたぼっこをしています。",
+              "reading": "とかげがあたたかいいしのうえでひなたぼっこをしています",
+              "romaji": "tokagegaatatakaiishinouedehinatabokkooshiteimasu"
             }
           ]
         }
@@ -45713,7 +45713,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.koumori-b04",
@@ -45740,9 +45740,9 @@
           "definitionJa": "こうもりは、前脚の指の間にある皮膜を広げて飛ぶことができる哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはこうもりをかんさつしました。",
-              "reading": "きょうはこうもりをかんさつしました",
-              "romaji": "kyouhakoumoriokansatsushimashita"
+              "sentence": "ゆうぐれにこうもりがそらをとびはじめました。",
+              "reading": "ゆうぐれにこうもりがそらをとびはじめました",
+              "romaji": "yuugurenikoumorigasoraotobihajimemashita"
             }
           ]
         }
@@ -45756,7 +45756,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.fukurou-b04",
@@ -45783,9 +45783,9 @@
           "definitionJa": "ふくろうは、大きな目と曲がったくちばしを持ち、夜に活動する種類が多い鳥です。",
           "examples": [
             {
-              "sentence": "きょうはふくろうをかんさつしました。",
-              "reading": "きょうはふくろうをかんさつしました",
-              "romaji": "kyouhafukurouokansatsushimashita"
+              "sentence": "ふくろうがよるのもりでえものをさがしています。",
+              "reading": "ふくろうがよるのもりでえものをさがしています",
+              "romaji": "fukurougayorunomorideemonoosagashiteimasu"
             }
           ]
         }
@@ -45799,7 +45799,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.suzume-b04",
@@ -45826,9 +45826,9 @@
           "definitionJa": "すずめは、人家の近くにも暮らし、群れで行動することが多い小型の鳥です。",
           "examples": [
             {
-              "sentence": "きょうはすずめをかんさつしました。",
-              "reading": "きょうはすずめをかんさつしました",
-              "romaji": "kyouhasuzumeokansatsushimashita"
+              "sentence": "すずめがにわのえさをついばんでいます。",
+              "reading": "すずめがにわのえさをついばんでいます",
+              "romaji": "suzumeganiwanoesaotsuibandeimasu"
             }
           ]
         }
@@ -45842,7 +45842,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.karasu-b04",
@@ -45869,9 +45869,9 @@
           "definitionJa": "からすは、黒い羽を持つ種類がよく知られ、学習能力の高い鳥です。",
           "examples": [
             {
-              "sentence": "きょうはからすをかんさつしました。",
-              "reading": "きょうはからすをかんさつしました",
-              "romaji": "kyouhakarasuokansatsushimashita"
+              "sentence": "からすがきのえだにとまっていました。",
+              "reading": "からすがきのえだにとまっていました",
+              "romaji": "karasugakinoedanitomatteimashita"
             }
           ]
         }
@@ -45885,7 +45885,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hato-b04",
@@ -45912,9 +45912,9 @@
           "definitionJa": "はとは、丸みのある体と短い首を持ち、街中や森林などで見られる鳥です。",
           "examples": [
             {
-              "sentence": "きょうははとをかんさつしました。",
-              "reading": "きょうははとをかんさつしました",
-              "romaji": "kyouhahatookansatsushimashita"
+              "sentence": "はとがこうえんのひろばをあるいています。",
+              "reading": "はとがこうえんのひろばをあるいています",
+              "romaji": "hatogakouennohirobaoaruiteimasu"
             }
           ]
         }
@@ -45928,7 +45928,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tsubame-b04",
@@ -45955,9 +45955,9 @@
           "definitionJa": "つばめは、長い翼で素早く飛び、飛びながら昆虫を捕らえる渡り鳥です。",
           "examples": [
             {
-              "sentence": "きょうはつばめをかんさつしました。",
-              "reading": "きょうはつばめをかんさつしました",
-              "romaji": "kyouhatsubameokansatsushimashita"
+              "sentence": "つばめがいえののきしたにすをつくりました。",
+              "reading": "つばめがいえののきしたにすをつくりました",
+              "romaji": "tsubamegaienonokishitanisuotsukurimashita"
             }
           ]
         }
@@ -45971,7 +45971,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kamome-b04",
@@ -45998,9 +45998,9 @@
           "definitionJa": "かもめは、海岸や湖の近くで暮らし、水辺で餌を探す鳥です。",
           "examples": [
             {
-              "sentence": "きょうはかもめをかんさつしました。",
-              "reading": "きょうはかもめをかんさつしました",
-              "romaji": "kyouhakamomeokansatsushimashita"
+              "sentence": "かもめがうみのうえをとびながらえさをさがしています。",
+              "reading": "かもめがうみのうえをとびながらえさをさがしています",
+              "romaji": "kamomegauminoueotobinagaraesaosagashiteimasu"
             }
           ]
         }
@@ -46014,7 +46014,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.taka-b04",
@@ -46041,9 +46041,9 @@
           "definitionJa": "たかは、鋭い爪とくちばしで小動物などを捕らえる猛禽類です。",
           "examples": [
             {
-              "sentence": "きょうはたかをかんさつしました。",
-              "reading": "きょうはたかをかんさつしました",
-              "romaji": "kyouhatakaokansatsushimashita"
+              "sentence": "たかがそらのたかいところをゆっくりまっています。",
+              "reading": "たかがそらのたかいところをゆっくりまっています",
+              "romaji": "takagasoranotakaitokorooyukkurimatteimasu"
             }
           ]
         }
@@ -46057,7 +46057,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.washi-b04",
@@ -46084,9 +46084,9 @@
           "definitionJa": "わしは、体が大きく、強い脚と鋭い爪を持つ猛禽類です。",
           "examples": [
             {
-              "sentence": "きょうはわしをかんさつしました。",
-              "reading": "きょうはわしをかんさつしました",
-              "romaji": "kyouhawashiokansatsushimashita"
+              "sentence": "わしがつよいはねでかぜにのっています。",
+              "reading": "わしがつよいはねでかぜにのっています",
+              "romaji": "washigatsuyoihanedekazeninotteimasu"
             }
           ]
         }
@@ -46100,7 +46100,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shika-b04",
@@ -46127,9 +46127,9 @@
           "definitionJa": "しかは、細長い脚を持つ草食性の哺乳類で、雄には枝分かれした角が生える種類がいます。",
           "examples": [
             {
-              "sentence": "きょうはしかをかんさつしました。",
-              "reading": "きょうはしかをかんさつしました",
-              "romaji": "kyouhashikaokansatsushimashita"
+              "sentence": "しかのおすにはりっぱなつのがあります。",
+              "reading": "しかのおすにはりっぱなつのがあります",
+              "romaji": "shikanoosuniharippanatsunogaarimasu"
             }
           ]
         }
@@ -46143,7 +46143,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.saru-b04",
@@ -46170,9 +46170,9 @@
           "definitionJa": "さるは、手足で枝をつかむことができ、群れで生活する種類が多い哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはさるをかんさつしました。",
-              "reading": "きょうはさるをかんさつしました",
-              "romaji": "kyouhasaruokansatsushimashita"
+              "sentence": "さるがきのえだをつたってうつりました。",
+              "reading": "さるがきのえだをつたってうつりました",
+              "romaji": "sarugakinoedaotsutatteutsurimashita"
             }
           ]
         }
@@ -46186,7 +46186,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kitsune-b04",
@@ -46213,9 +46213,9 @@
           "definitionJa": "きつねは、とがった耳とふさふさした尾を持つ、イヌ科の哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはきつねをかんさつしました。",
-              "reading": "きょうはきつねをかんさつしました",
-              "romaji": "kyouhakitsuneokansatsushimashita"
+              "sentence": "きつねがもりのはしをしずかにあるいていました。",
+              "reading": "きつねがもりのはしをしずかにあるいていました",
+              "romaji": "kitsunegamorinohashioshizukaniaruiteimashita"
             }
           ]
         }
@@ -46229,7 +46229,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tanuki-b04",
@@ -46256,9 +46256,9 @@
           "definitionJa": "たぬきは、日本などに生息するイヌ科の哺乳類で、丸い体と顔の模様が特徴です。",
           "examples": [
             {
-              "sentence": "きょうはたぬきをかんさつしました。",
-              "reading": "きょうはたぬきをかんさつしました",
-              "romaji": "kyouhatanukiokansatsushimashita"
+              "sentence": "たぬきがよるにえさをさがしにでてきました。",
+              "reading": "たぬきがよるにえさをさがしにでてきました",
+              "romaji": "tanukigayoruniesaosagashinidetekimashita"
             }
           ]
         }
@@ -46272,7 +46272,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.risu-b04",
@@ -46299,9 +46299,9 @@
           "definitionJa": "りすは、長い尾を持ち、木登りが得意な小型のげっ歯類です。",
           "examples": [
             {
-              "sentence": "きょうはりすをかんさつしました。",
-              "reading": "きょうはりすをかんさつしました",
-              "romaji": "kyouharisuokansatsushimashita"
+              "sentence": "りすがどんぐりをほおぶくろにためています。",
+              "reading": "りすがどんぐりをほおぶくろにためています",
+              "romaji": "risugadonguriohoobukuronitameteimasu"
             }
           ]
         }
@@ -46315,7 +46315,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.usagi-b04",
@@ -46342,9 +46342,9 @@
           "definitionJa": "うさぎは、長い耳と発達した後ろ脚を持ち、草などを食べる哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはうさぎをかんさつしました。",
-              "reading": "きょうはうさぎをかんさつしました",
-              "romaji": "kyouhausagiokansatsushimashita"
+              "sentence": "うさぎがながいみみをたててまわりをみています。",
+              "reading": "うさぎがながいみみをたててまわりをみています",
+              "romaji": "usagiganagaimimiotatetemawariomiteimasu"
             }
           ]
         }
@@ -46358,7 +46358,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hitsuji-b04",
@@ -46385,9 +46385,9 @@
           "definitionJa": "ひつじは、厚い毛に覆われ、毛や肉を得るために飼育されることが多い家畜です。",
           "examples": [
             {
-              "sentence": "きょうはひつじをかんさつしました。",
-              "reading": "きょうはひつじをかんさつしました",
-              "romaji": "kyouhahitsujiokansatsushimashita"
+              "sentence": "ひつじのからだからあたたかいけがとれます。",
+              "reading": "ひつじのからだからあたたかいけがとれます",
+              "romaji": "hitsujinokaradakaraatatakaikegatoremasu"
             }
           ]
         }
@@ -46401,7 +46401,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yagi-b04",
@@ -46428,9 +46428,9 @@
           "definitionJa": "やぎは、角とひげを持つことが多く、草や木の葉を食べる家畜です。",
           "examples": [
             {
-              "sentence": "きょうはやぎをかんさつしました。",
-              "reading": "きょうはやぎをかんさつしました",
-              "romaji": "kyouhayagiokansatsushimashita"
+              "sentence": "やぎがやまのしゃめんでくさをたべています。",
+              "reading": "やぎがやまのしゃめんでくさをたべています",
+              "romaji": "yagigayamanoshamendekusaotabeteimasu"
             }
           ]
         }
@@ -46444,7 +46444,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ushi-b04",
@@ -46471,9 +46471,9 @@
           "definitionJa": "うしは、草を反芻して食べる大型の家畜で、乳や肉を得るために飼育されます。",
           "examples": [
             {
-              "sentence": "きょうはうしをかんさつしました。",
-              "reading": "きょうはうしをかんさつしました",
-              "romaji": "kyouhaushiokansatsushimashita"
+              "sentence": "うしがぼくじょうでゆっくりくさをかんでいます。",
+              "reading": "うしがぼくじょうでゆっくりくさをかんでいます",
+              "romaji": "ushigabokujoudeyukkurikusaokandeimasu"
             }
           ]
         }
@@ -46487,7 +46487,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.uma-b04",
@@ -46514,9 +46514,9 @@
           "definitionJa": "うまは、長い脚と丈夫なひづめを持ち、人を乗せたり荷物を運んだりするために飼育されてきた草食哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはうまをかんさつしました。",
-              "reading": "きょうはうまをかんさつしました",
-              "romaji": "kyouhaumaokansatsushimashita"
+              "sentence": "うまがくびをふってから、かけだしました。",
+              "reading": "うまがくびをふってからかけだしました",
+              "romaji": "umagakubiofuttekarakakedashimashita"
             }
           ]
         }
@@ -46530,7 +46530,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.buta-b04",
@@ -46557,9 +46557,9 @@
           "definitionJa": "ぶたは、鼻先が発達した家畜で、主に肉を得るために飼育されます。",
           "examples": [
             {
-              "sentence": "きょうはぶたをかんさつしました。",
-              "reading": "きょうはぶたをかんさつしました",
-              "romaji": "kyouhabutaokansatsushimashita"
+              "sentence": "ぶたがどろのなかでからだをころがしています。",
+              "reading": "ぶたがどろのなかでからだをころがしています",
+              "romaji": "butagadorononakadekaradaokorogashiteimasu"
             }
           ]
         }
@@ -46573,7 +46573,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.rakuda-b04",
@@ -46600,9 +46600,9 @@
           "definitionJa": "らくだは、背中のこぶに脂肪を蓄え、乾燥した地域での移動に適した哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはらくだをかんさつしました。",
-              "reading": "きょうはらくだをかんさつしました",
-              "romaji": "kyouharakudaokansatsushimashita"
+              "sentence": "らくだはすなばくでもながいきょりをあるけます。",
+              "reading": "らくだはすなばくでもながいきょりをあるけます",
+              "romaji": "rakudahasunabakudemonagaikyorioarukemasu"
             }
           ]
         }
@@ -46616,7 +46616,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.iruka-b04",
@@ -46643,9 +46643,9 @@
           "definitionJa": "いるかは、海に暮らす鯨類の一種で、音を使って周囲を探りながら泳ぎます。",
           "examples": [
             {
-              "sentence": "きょうはいるかをかんさつしました。",
-              "reading": "きょうはいるかをかんさつしました",
-              "romaji": "kyouhairukaokansatsushimashita"
+              "sentence": "いるかがみずのなかでたかくとびはねました。",
+              "reading": "いるかがみずのなかでたかくとびはねました",
+              "romaji": "irukagamizunonakadetakakutobihanemashita"
             }
           ]
         }
@@ -46659,7 +46659,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kujira-b04",
@@ -46686,9 +46686,9 @@
           "definitionJa": "くじらは、海で生活しながら肺で呼吸する、大型の哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはくじらをかんさつしました。",
-              "reading": "きょうはくじらをかんさつしました",
-              "romaji": "kyouhakujiraokansatsushimashita"
+              "sentence": "くじらがしおをふきながらうみをおよいでいます。",
+              "reading": "くじらがしおをふきながらうみをおよいでいます",
+              "romaji": "kujiragashioofukinagaraumiooyoideimasu"
             }
           ]
         }
@@ -46702,7 +46702,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.azarashi-b04",
@@ -46729,9 +46729,9 @@
           "definitionJa": "あざらしは、四肢がひれ状に発達し、海で泳いで魚などを捕らえる哺乳類です。",
           "examples": [
             {
-              "sentence": "きょうはあざらしをかんさつしました。",
-              "reading": "きょうはあざらしをかんさつしました",
-              "romaji": "kyouhaazarashiokansatsushimashita"
+              "sentence": "あざらしがいわのうえでひなたぼっこをしています。",
+              "reading": "あざらしがいわのうえでひなたぼっこをしています",
+              "romaji": "azarashigaiwanouedehinatabokkooshiteimasu"
             }
           ]
         }
@@ -46745,7 +46745,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.pengin-b04",
@@ -46772,9 +46772,9 @@
           "definitionJa": "ぺんぎんは、飛ぶことはできませんが、翼をひれのように使って海中を泳ぐ鳥です。",
           "examples": [
             {
-              "sentence": "きょうはぺんぎんをかんさつしました。",
-              "reading": "きょうはぺんぎんをかんさつしました",
-              "romaji": "kyouhapenginokansatsushimashita"
+              "sentence": "ぺんぎんがつばさをひれのようにうごかしておよぎます。",
+              "reading": "ぺんぎんがつばさをひれのようにうごかしておよぎます",
+              "romaji": "pengingatsubasaohirenoyouniugokashiteoyogimasu"
             }
           ]
         }
@@ -46788,7 +46788,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kurage-b04",
@@ -46815,9 +46815,9 @@
           "definitionJa": "くらげは、柔らかな体と触手を持ち、水中を漂いながら生活する刺胞動物です。",
           "examples": [
             {
-              "sentence": "きょうはくらげをかんさつしました。",
-              "reading": "きょうはくらげをかんさつしました",
-              "romaji": "kyouhakurageokansatsushimashita"
+              "sentence": "くらげがとうめいなからだをゆらしながらただよっています。",
+              "reading": "くらげがとうめいなからだをゆらしながらただよっています",
+              "romaji": "kuragegatoumeinakaradaoyurashinagaratadayotteimasu"
             }
           ]
         }
@@ -46831,7 +46831,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.sango-b04",
@@ -46858,9 +46858,9 @@
           "definitionJa": "さんごは、小さな動物が集まって石灰質の骨格を作り、海中に群体や礁を形成する生物です。",
           "examples": [
             {
-              "sentence": "きょうはさんごをかんさつしました。",
-              "reading": "きょうはさんごをかんさつしました",
-              "romaji": "kyouhasangookansatsushimashita"
+              "sentence": "さんごのまわりにちいさなさかながあつまっています。",
+              "reading": "さんごのまわりにちいさなさかながあつまっています",
+              "romaji": "sangonomawarinichiisanasakanagaatsumatteimasu"
             }
           ]
         }
@@ -46874,7 +46874,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kaigara-b04",
@@ -46901,9 +46901,9 @@
           "definitionJa": "かいがらは、貝の柔らかい体を守っていた硬い殻で、浜辺に打ち上げられることがあります。",
           "examples": [
             {
-              "sentence": "きょうはかいがらをかんさつしました。",
-              "reading": "きょうはかいがらをかんさつしました",
-              "romaji": "kyouhakaigaraokansatsushimashita"
+              "sentence": "すなはまにうちあげられたかいがらをひろいました。",
+              "reading": "すなはまにうちあげられたかいがらをひろいました",
+              "romaji": "sunahamaniuchiageraretakaigaraohiroimashita"
             }
           ]
         }
@@ -46917,7 +46917,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shiokaze-b04",
@@ -46944,9 +46944,9 @@
           "definitionJa": "しおかぜは、海から吹いてくる、塩分を含んだ空気を伴う風です。",
           "examples": [
             {
-              "sentence": "きょうはしおかぜをかんさつしました。",
-              "reading": "きょうはしおかぜをかんさつしました",
-              "romaji": "kyouhashiokazeokansatsushimashita"
+              "sentence": "しおかぜがうみからふいてきて、すずしくかんじました。",
+              "reading": "しおかぜがうみからふいてきてすずしくかんじました",
+              "romaji": "shiokazegaumikarafuitekitesuzushikukanjimashita"
             }
           ]
         }
@@ -46960,7 +46960,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shiodamari-b04",
@@ -46987,9 +46987,9 @@
           "definitionJa": "しおだまりは、潮が引いた後に岩場などへ海水が残ってできる、小さな水たまりです。",
           "examples": [
             {
-              "sentence": "きょうはしおだまりをかんさつしました。",
-              "reading": "きょうはしおだまりをかんさつしました",
-              "romaji": "kyouhashiodamariokansatsushimashita"
+              "sentence": "ひきしおのあとにできたしおだまりでかにをみつけました。",
+              "reading": "ひきしおのあとにできたしおだまりでかにをみつけました",
+              "romaji": "hikishionoatonidekitashiodamaridekaniomitsukemashita"
             }
           ]
         }
@@ -47003,7 +47003,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tairyoku-b04",
@@ -47030,9 +47030,9 @@
           "definitionJa": "たいりょくは、運動や日常生活を続けるために必要な、体全体の力や持久力です。",
           "examples": [
             {
-              "sentence": "けんこうのためにたいりょくにきをつけます。",
-              "reading": "けんこうのためにたいりょくにきをつけます",
-              "romaji": "kenkounotamenitairyokunikiotsukemasu"
+              "sentence": "たいりょくをつけるために、まいにちあるいています。",
+              "reading": "たいりょくをつけるためにまいにちあるいています",
+              "romaji": "tairyokuotsukerutamenimainichiaruiteimasu"
             }
           ]
         }
@@ -47046,7 +47046,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kinryoku-b04",
@@ -47073,9 +47073,9 @@
           "definitionJa": "きんりょくは、筋肉が収縮して物を動かしたり体を支えたりする力です。",
           "examples": [
             {
-              "sentence": "けんこうのためにきんりょくにきをつけます。",
-              "reading": "けんこうのためにきんりょくにきをつけます",
-              "romaji": "kenkounotamenikinryokunikiotsukemasu"
+              "sentence": "きんりょくをきたえるために、かるいおもりをもちあげました。",
+              "reading": "きんりょくをきたえるためにかるいおもりをもちあげました",
+              "romaji": "kinryokuokitaerutamenikaruiomoriomochiagemashita"
             }
           ]
         }
@@ -47089,7 +47089,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shintai-b04",
@@ -47116,9 +47116,9 @@
           "definitionJa": "しんたいは、人や動物の頭、胴、手足などを含む体全体を指します。",
           "examples": [
             {
-              "sentence": "けんこうのためにしんたいにきをつけます。",
-              "reading": "けんこうのためにしんたいにきをつけます",
-              "romaji": "kenkounotamenishintainikiotsukemasu"
+              "sentence": "しんたいのしくみを、ずかんでしらべました。",
+              "reading": "しんたいのしくみをずかんでしらべました",
+              "romaji": "shintainoshikumiozukandeshirabemashita"
             }
           ]
         }
@@ -47132,7 +47132,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.nemuri-b04",
@@ -47159,9 +47159,9 @@
           "definitionJa": "ねむりは、意識や体の活動が低下し、休息を取っている状態です。",
           "examples": [
             {
-              "sentence": "けんこうのためにねむりにきをつけます。",
-              "reading": "けんこうのためにねむりにきをつけます",
-              "romaji": "kenkounotameninemurinikiotsukemasu"
+              "sentence": "ねむりがたりないと、あさからつかれをかんじます。",
+              "reading": "ねむりがたりないとあさからつかれをかんじます",
+              "romaji": "nemurigatarinaitoasakaratsukareokanjimasu"
             }
           ]
         }
@@ -47175,7 +47175,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.suimin-b04",
@@ -47202,9 +47202,9 @@
           "definitionJa": "すいみんは、脳や体を休ませるために、一定の周期で眠る生理的な状態です。",
           "examples": [
             {
-              "sentence": "けんこうのためにすいみんにきをつけます。",
-              "reading": "けんこうのためにすいみんにきをつけます",
-              "romaji": "kenkounotamenisuiminnikiotsukemasu"
+              "sentence": "すいみんをじゅうぶんにとると、からだがやすまります。",
+              "reading": "すいみんをじゅうぶんにとるとからだがやすまります",
+              "romaji": "suiminojuubunnitorutokaradagayasumarimasu"
             }
           ]
         }
@@ -47218,7 +47218,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.suibun-b04",
@@ -47245,9 +47245,9 @@
           "definitionJa": "すいぶんは、水に含まれる水分、または体や食品などに含まれる水の量を指します。",
           "examples": [
             {
-              "sentence": "けんこうのためにすいぶんにきをつけます。",
-              "reading": "けんこうのためにすいぶんにきをつけます",
-              "romaji": "kenkounotamenisuibunnikiotsukemasu"
+              "sentence": "うんどうのあとには、すいぶんをほきゅうしましょう。",
+              "reading": "うんどうのあとにはすいぶんをほきゅうしましょう",
+              "romaji": "undounoatonihasuibunohokyuushimashou"
             }
           ]
         }
@@ -47261,7 +47261,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.eiyou-b04",
@@ -47288,9 +47288,9 @@
           "definitionJa": "えいようは、体の成長や活動を保つために、食べ物から取り入れる必要のある成分や働きです。",
           "examples": [
             {
-              "sentence": "けんこうのためにえいようにきをつけます。",
-              "reading": "けんこうのためにえいようにきをつけます",
-              "romaji": "kenkounotamenieiyounikiotsukemasu"
+              "sentence": "えいようのかたよりをふせぐために、やさいもたべます。",
+              "reading": "えいようのかたよりをふせぐためにやさいもたべます",
+              "romaji": "eiyounokatayoriofusegutameniyasaimotabemasu"
             }
           ]
         }
@@ -47304,7 +47304,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shokuyoku-b04",
@@ -47331,9 +47331,9 @@
           "definitionJa": "しょくよくは、食べ物を食べたいと感じる気持ちや欲求です。",
           "examples": [
             {
-              "sentence": "けんこうのためにしょくよくにきをつけます。",
-              "reading": "けんこうのためにしょくよくにきをつけます",
-              "romaji": "kenkounotamenishokuyokunikiotsukemasu"
+              "sentence": "しょくよくがないときは、むりをせずにすこしずつたべます。",
+              "reading": "しょくよくがないときはむりをせずにすこしずつたべます",
+              "romaji": "shokuyokuganaitokihamuriosezunisukoshizutsutabemasu"
             }
           ]
         }
@@ -47347,7 +47347,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shouka-b04",
@@ -47374,9 +47374,9 @@
           "definitionJa": "しょうかは、食べ物を体内で分解し、栄養として吸収できる形にする働きです。",
           "examples": [
             {
-              "sentence": "けんこうのためにしょうかにきをつけます。",
-              "reading": "けんこうのためにしょうかにきをつけます",
-              "romaji": "kenkounotamenishoukanikiotsukemasu"
+              "sentence": "しょうかをたすけるために、よくかんでたべます。",
+              "reading": "しょうかをたすけるためによくかんでたべます",
+              "romaji": "shoukaotasukerutameniyokukandetabemasu"
             }
           ]
         }
@@ -47390,7 +47390,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ketsuatsu-b04",
@@ -47417,9 +47417,9 @@
           "definitionJa": "けつあつは、心臓から送り出された血液が血管の壁を押す圧力です。",
           "examples": [
             {
-              "sentence": "けんこうのためにけつあつにきをつけます。",
-              "reading": "けんこうのためにけつあつにきをつけます",
-              "romaji": "kenkounotameniketsuatsunikiotsukemasu"
+              "sentence": "けつあつをはかるときは、すわってしばらくやすみます。",
+              "reading": "けつあつをはかるときはすわってしばらくやすみます",
+              "romaji": "ketsuatsuohakarutokihasuwatteshibarakuyasumimasu"
             }
           ]
         }
@@ -47433,7 +47433,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.myakuhaku-b04",
@@ -47460,9 +47460,9 @@
           "definitionJa": "みゃくはくは、一定時間に心臓の拍動が動脈に伝わる回数です。",
           "examples": [
             {
-              "sentence": "けんこうのためにみゃくはくにきをつけます。",
-              "reading": "けんこうのためにみゃくはくにきをつけます",
-              "romaji": "kenkounotamenimyakuhakunikiotsukemasu"
+              "sentence": "うんどうのあとで、みゃくはくがはやくなりました。",
+              "reading": "うんどうのあとでみゃくはくがはやくなりました",
+              "romaji": "undounoatodemyakuhakugahayakunarimashita"
             }
           ]
         }
@@ -47476,7 +47476,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shinzou-b04",
@@ -47503,9 +47503,9 @@
           "definitionJa": "しんぞうは、血液を全身へ送り出すために、規則的に収縮する筋肉でできた臓器です。",
           "examples": [
             {
-              "sentence": "けんこうのためにしんぞうにきをつけます。",
-              "reading": "けんこうのためにしんぞうにきをつけます",
-              "romaji": "kenkounotamenishinzounikiotsukemasu"
+              "sentence": "しんぞうは、けつえきをからだじゅうにおくります。",
+              "reading": "しんぞうはけつえきをからだじゅうにおくります",
+              "romaji": "shinzouhaketsuekiokaradajuuniokurimasu"
             }
           ]
         }
@@ -47519,7 +47519,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hai-b04",
@@ -47546,9 +47546,9 @@
           "definitionJa": "はいは、空気中の酸素を血液に取り込み、二酸化炭素を体外へ出す呼吸器官です。",
           "examples": [
             {
-              "sentence": "けんこうのためにはいにきをつけます。",
-              "reading": "けんこうのためにはいにきをつけます",
-              "romaji": "kenkounotamenihainikiotsukemasu"
+              "sentence": "はいにくうきをとりこむと、こきゅうができます。",
+              "reading": "はいにくうきをとりこむとこきゅうができます",
+              "romaji": "hainikuukiotorikomutokokyuugadekimasu"
             }
           ]
         }
@@ -47562,7 +47562,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.i-b04",
@@ -47589,9 +47589,9 @@
           "definitionJa": "いは、食べ物を一時的にため、胃液などで消化を進める袋状の臓器です。",
           "examples": [
             {
-              "sentence": "けんこうのためにいにきをつけます。",
-              "reading": "けんこうのためにいにきをつけます",
-              "romaji": "kenkounotameniinikiotsukemasu"
+              "sentence": "いのなかで、たべもののしょうかがはじまります。",
+              "reading": "いのなかでたべもののしょうかがはじまります",
+              "romaji": "inonakadetabemononoshoukagahajimarimasu"
             }
           ]
         }
@@ -47605,7 +47605,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chou-b04",
@@ -47632,9 +47632,9 @@
           "definitionJa": "ちょうは、胃から送られた食べ物をさらに消化し、栄養や水分を吸収する器官です。",
           "examples": [
             {
-              "sentence": "けんこうのためにちょうにきをつけます。",
-              "reading": "けんこうのためにちょうにきをつけます",
-              "romaji": "kenkounotamenichounikiotsukemasu"
+              "sentence": "ちょうでは、えいようやすいぶんがきゅうしゅうされます。",
+              "reading": "ちょうではえいようやすいぶんがきゅうしゅうされます",
+              "romaji": "choudehaeiyouyasuibungakyuushuusaremasu"
             }
           ]
         }
@@ -47648,7 +47648,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.jinzou-b04",
@@ -47675,9 +47675,9 @@
           "definitionJa": "じんぞうは、血液をろ過して老廃物や余分な水分を尿として排出する臓器です。",
           "examples": [
             {
-              "sentence": "けんこうのためにじんぞうにきをつけます。",
-              "reading": "けんこうのためにじんぞうにきをつけます",
-              "romaji": "kenkounotamenijinzounikiotsukemasu"
+              "sentence": "じんぞうは、けつえきからよぶんなものをとりのぞきます。",
+              "reading": "じんぞうはけつえきからよぶんなものをとりのぞきます",
+              "romaji": "jinzouhaketsuekikarayobunnamonootorinozokimasu"
             }
           ]
         }
@@ -47691,7 +47691,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kanzou-b04",
@@ -47718,9 +47718,9 @@
           "definitionJa": "かんぞうは、栄養の代謝や有害物質の分解、胆汁の生成などを行う臓器です。",
           "examples": [
             {
-              "sentence": "けんこうのためにかんぞうにきをつけます。",
-              "reading": "けんこうのためにかんぞうにきをつけます",
-              "romaji": "kenkounotamenikanzounikiotsukemasu"
+              "sentence": "かんぞうは、えいようのちょうせいやかいどくをおこないます。",
+              "reading": "かんぞうはえいようのちょうせいやかいどくをおこないます",
+              "romaji": "kanzouhaeiyounochouseiyakaidokuookonaimasu"
             }
           ]
         }
@@ -47734,7 +47734,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.nodo-b04",
@@ -47761,9 +47761,9 @@
           "definitionJa": "のどは、口や鼻の奥から食道や気管へつながる部分で、飲食や呼吸に関わります。",
           "examples": [
             {
-              "sentence": "けんこうのためにのどにきをつけます。",
-              "reading": "けんこうのためにのどにきをつけます",
-              "romaji": "kenkounotameninodonikiotsukemasu"
+              "sentence": "のどがかわいたので、みずをのみました。",
+              "reading": "のどがかわいたのでみずをのみました",
+              "romaji": "nodogakawaitanodemizuonomimashita"
             }
           ]
         }
@@ -47777,7 +47777,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.mabuta-b04",
@@ -47804,9 +47804,9 @@
           "definitionJa": "まぶたは、目の表面を覆って保護し、まばたきによって乾燥を防ぐ皮膚の部分です。",
           "examples": [
             {
-              "sentence": "けんこうのためにまぶたにきをつけます。",
-              "reading": "けんこうのためにまぶたにきをつけます",
-              "romaji": "kenkounotamenimabutanikiotsukemasu"
+              "sentence": "まぶたをとじて、めをやすませました。",
+              "reading": "まぶたをとじてめをやすませました",
+              "romaji": "mabutaotojitemeoyasumasemashita"
             }
           ]
         }
@@ -47820,7 +47820,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hoho-b04",
@@ -47847,9 +47847,9 @@
           "definitionJa": "ほほは、顔の目の下から口の横にかけて広がる部分です。",
           "examples": [
             {
-              "sentence": "けんこうのためにほほにきをつけます。",
-              "reading": "けんこうのためにほほにきをつけます",
-              "romaji": "kenkounotamenihohonikiotsukemasu"
+              "sentence": "ほほにあたたかいかぜがふきました。",
+              "reading": "ほほにあたたかいかぜがふきました",
+              "romaji": "hohoniatatakaikazegafukimashita"
             }
           ]
         }
@@ -47863,7 +47863,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hoo-b04",
@@ -47890,9 +47890,9 @@
           "definitionJa": "ほおは、顔の目の下から口の横にかけて広がる部分で、「ほほ」とも読みます。",
           "examples": [
             {
-              "sentence": "けんこうのためにほおにきをつけます。",
-              "reading": "けんこうのためにほおにきをつけます",
-              "romaji": "kenkounotamenihoonikiotsukemasu"
+              "sentence": "ほおがあかくなるほど、さむいそとをあるきました。",
+              "reading": "ほおがあかくなるほどさむいそとをあるきました",
+              "romaji": "hoogaakakunaruhodosamuisotooarukimashita"
             }
           ]
         }
@@ -47906,7 +47906,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tsuchifumazu-b04",
@@ -47933,9 +47933,9 @@
           "definitionJa": "つちふまずは、足の裏の中央にある、地面に接しない弓形のくぼみです。",
           "examples": [
             {
-              "sentence": "けんこうのためにつちふまずにきをつけます。",
-              "reading": "けんこうのためにつちふまずにきをつけます",
-              "romaji": "kenkounotamenitsuchifumazunikiotsukemasu"
+              "sentence": "つちふまずがいたむので、くつをかえました。",
+              "reading": "つちふまずがいたむのでくつをかえました",
+              "romaji": "tsuchifumazugaitamunodekutsuokaemashita"
             }
           ]
         }
@@ -47949,7 +47949,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tsumasaki-b04",
@@ -47976,9 +47976,9 @@
           "definitionJa": "つまさきは、足の指がある、足の先端の部分です。",
           "examples": [
             {
-              "sentence": "けんこうのためにつまさきにきをつけます。",
-              "reading": "けんこうのためにつまさきにきをつけます",
-              "romaji": "kenkounotamenitsumasakinikiotsukemasu"
+              "sentence": "つまさきでゆかをけって、からだをささえました。",
+              "reading": "つまさきでゆかをけってからだをささえました",
+              "romaji": "tsumasakideyukaokettekaradaosasaemashita"
             }
           ]
         }
@@ -47992,7 +47992,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shibire-b04",
@@ -48019,9 +48019,9 @@
           "definitionJa": "しびれは、皮膚の感覚が鈍くなったり、針で刺すような違和感が続いたりする状態です。",
           "examples": [
             {
-              "sentence": "けんこうのためにしびれにきをつけます。",
-              "reading": "けんこうのためにしびれにきをつけます",
-              "romaji": "kenkounotamenishibirenikiotsukemasu"
+              "sentence": "てがしびれて、ものをつかみにくくなりました。",
+              "reading": "てがしびれてものをつかみにくくなりました",
+              "romaji": "tegashibiretemonootsukaminikukunarimashita"
             }
           ]
         }
@@ -48035,7 +48035,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.zutsuu-b04",
@@ -48062,9 +48062,9 @@
           "definitionJa": "ずつうは、頭の一部または全体に痛みを感じる症状です。",
           "examples": [
             {
-              "sentence": "けんこうのためにずつうにきをつけます。",
-              "reading": "けんこうのためにずつうにきをつけます",
-              "romaji": "kenkounotamenizutsuunikiotsukemasu"
+              "sentence": "ずつうがしたので、しずかなへやでやすみました。",
+              "reading": "ずつうがしたのでしずかなへやでやすみました",
+              "romaji": "zutsuugashitanodeshizukanaheyadeyasumimashita"
             }
           ]
         }
@@ -48078,7 +48078,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hakike-b04",
@@ -48105,9 +48105,9 @@
           "definitionJa": "はきけは、胃の内容物を吐き出しそうに感じる不快な症状です。",
           "examples": [
             {
-              "sentence": "けんこうのためにはきけにきをつけます。",
-              "reading": "けんこうのためにはきけにきをつけます",
-              "romaji": "kenkounotamenihakikenikiotsukemasu"
+              "sentence": "はきけがして、たべものをうけつけませんでした。",
+              "reading": "はきけがしてたべものをうけつけませんでした",
+              "romaji": "hakikegashitetabemonoouketsukemasendeshita"
             }
           ]
         }
@@ -48121,7 +48121,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.memai-b04",
@@ -48148,9 +48148,9 @@
           "definitionJa": "めまいは、自分や周囲が回る、揺れるなど、平衡感覚が乱れたように感じる症状です。",
           "examples": [
             {
-              "sentence": "けんこうのためにめまいにきをつけます。",
-              "reading": "けんこうのためにめまいにきをつけます",
-              "romaji": "kenkounotamenimemainikiotsukemasu"
+              "sentence": "めまいがしたので、すぐにすわりました。",
+              "reading": "めまいがしたのですぐにすわりました",
+              "romaji": "memaigashitanodesugunisuwarimashita"
             }
           ]
         }
@@ -48164,7 +48164,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.douki-b04",
@@ -48191,9 +48191,9 @@
           "definitionJa": "どうきは、心臓の拍動が普段より速く、強く、または不規則に感じられる状態です。",
           "examples": [
             {
-              "sentence": "けんこうのためにどうきにきをつけます。",
-              "reading": "けんこうのためにどうきにきをつけます",
-              "romaji": "kenkounotamenidoukinikiotsukemasu"
+              "sentence": "はげしいどうきをかんじたら、むりをせずにやすみます。",
+              "reading": "はげしいどうきをかんじたらむりをせずにやすみます",
+              "romaji": "hageshiidoukiokanjitaramuriosezuniyasumimasu"
             }
           ]
         }
@@ -48207,7 +48207,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tan-b04",
@@ -48234,9 +48234,9 @@
           "definitionJa": "たんは、気道から分泌され、せきとともに口へ出される粘り気のある液体です。",
           "examples": [
             {
-              "sentence": "けんこうのためにたんにきをつけます。",
-              "reading": "けんこうのためにたんにきをつけます",
-              "romaji": "kenkounotamenitannikiotsukemasu"
+              "sentence": "せきといっしょにたんがでました。",
+              "reading": "せきといっしょにたんがでました",
+              "romaji": "sekitoisshonitangademashita"
             }
           ]
         }
@@ -48250,7 +48250,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hanazumari-b04",
@@ -48277,9 +48277,9 @@
           "definitionJa": "はなづまりは、鼻の粘膜が腫れるなどして、鼻で息をしにくくなる状態です。",
           "examples": [
             {
-              "sentence": "けんこうのためにはなづまりにきをつけます。",
-              "reading": "けんこうのためにはなづまりにきをつけます",
-              "romaji": "kenkounotamenihanazumarinikiotsukemasu"
+              "sentence": "はなづまりで、ねるときにいきがしにくくなりました。",
+              "reading": "はなづまりでねるときにいきがしにくくなりました",
+              "romaji": "hanazumaridenerutokiniikigashinikukunarimashita"
             }
           ]
         }
@@ -48293,7 +48293,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.nenza-b04",
@@ -48320,9 +48320,9 @@
           "definitionJa": "ねんざは、関節に無理な力が加わり、周囲の靱帯などを傷めるけがです。",
           "examples": [
             {
-              "sentence": "けんこうのためにねんざにきをつけます。",
-              "reading": "けんこうのためにねんざにきをつけます",
-              "romaji": "kenkounotameninenzanikiotsukemasu"
+              "sentence": "うんどうちゅうにあしをひねって、ねんざしました。",
+              "reading": "うんどうちゅうにあしをひねってねんざしました",
+              "romaji": "undouchuuniashiohinettenenzashimashita"
             }
           ]
         }
@@ -48336,7 +48336,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.daboku-b04",
@@ -48363,9 +48363,9 @@
           "definitionJa": "だぼくは、体を強く打ちつけて、皮膚の下の組織や血管を傷めるけがです。",
           "examples": [
             {
-              "sentence": "けんこうのためにだぼくにきをつけます。",
-              "reading": "けんこうのためにだぼくにきをつけます",
-              "romaji": "kenkounotamenidabokunikiotsukemasu"
+              "sentence": "ころんでひざをうち、だぼくになりました。",
+              "reading": "ころんでひざをうちだぼくになりました",
+              "romaji": "korondehizaouchidabokuninarimashita"
             }
           ]
         }
@@ -48379,7 +48379,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.surikizu-b04",
@@ -48406,9 +48406,9 @@
           "definitionJa": "すりきずは、皮膚が地面などにこすれて表面が削れた傷です。",
           "examples": [
             {
-              "sentence": "けんこうのためにすりきずにきをつけます。",
-              "reading": "けんこうのためにすりきずにきをつけます",
-              "romaji": "kenkounotamenisurikizunikiotsukemasu"
+              "sentence": "すりきずをみずであらって、きれいにしました。",
+              "reading": "すりきずをみずであらってきれいにしました",
+              "romaji": "surikizuomizudearattekireinishimashita"
             }
           ]
         }
@@ -48422,7 +48422,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yakedo-b04",
@@ -48449,9 +48449,9 @@
           "definitionJa": "やけどは、熱や薬品などによって皮膚や組織が損傷することです。",
           "examples": [
             {
-              "sentence": "けんこうのためにやけどにきをつけます。",
-              "reading": "けんこうのためにやけどにきをつけます",
-              "romaji": "kenkounotameniyakedonikiotsukemasu"
+              "sentence": "あついなべにふれて、ゆびをやけどしました。",
+              "reading": "あついなべにふれてゆびをやけどしました",
+              "romaji": "atsuinabenifureteyubioyakedoshimashita"
             }
           ]
         }
@@ -48465,7 +48465,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kirikizu-b04",
@@ -48492,9 +48492,9 @@
           "definitionJa": "きりきずは、刃物などで皮膚が切れてできた傷です。",
           "examples": [
             {
-              "sentence": "けんこうのためにきりきずにきをつけます。",
-              "reading": "けんこうのためにきりきずにきをつけます",
-              "romaji": "kenkounotamenikirikizunikiotsukemasu"
+              "sentence": "かみでゆびをきって、きりきずができました。",
+              "reading": "かみでゆびをきってきりきずができました",
+              "romaji": "kamideyubiokittekirikizugadekimashita"
             }
           ]
         }
@@ -48508,7 +48508,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.houtai-b04",
@@ -48535,9 +48535,9 @@
           "definitionJa": "ほうたいは、傷口の保護や固定のために、体に巻いたり当てたりする布などの材料です。",
           "examples": [
             {
-              "sentence": "けんこうのためにほうたいにきをつけます。",
-              "reading": "けんこうのためにほうたいにきをつけます",
-              "romaji": "kenkounotamenihoutainikiotsukemasu"
+              "sentence": "けがをしたうでにほうたいをまきました。",
+              "reading": "けがをしたうでにほうたいをまきました",
+              "romaji": "kegaoshitaudenihoutaiomakimashita"
             }
           ]
         }
@@ -48551,7 +48551,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.bansoukou-b04",
@@ -48578,9 +48578,9 @@
           "definitionJa": "ばんそうこうは、小さな傷口を覆って保護する、粘着剤付きの衛生用品です。",
           "examples": [
             {
-              "sentence": "けんこうのためにばんそうこうにきをつけます。",
-              "reading": "けんこうのためにばんそうこうにきをつけます",
-              "romaji": "kenkounotamenibansoukounikiotsukemasu"
+              "sentence": "ばんそうこうでちいさなきずをおおいました。",
+              "reading": "ばんそうこうでちいさなきずをおおいました",
+              "romaji": "bansoukoudechiisanakizuoooimashita"
             }
           ]
         }
@@ -48594,7 +48594,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.taionkei-b04",
@@ -48621,9 +48621,9 @@
           "definitionJa": "たいおんけいは、人の体温を測るための器具です。",
           "examples": [
             {
-              "sentence": "けんこうのためにたいおんけいにきをつけます。",
-              "reading": "けんこうのためにたいおんけいにきをつけます",
-              "romaji": "kenkounotamenitaionkeinikiotsukemasu"
+              "sentence": "たいおんけいでねつをはかりました。",
+              "reading": "たいおんけいでねつをはかりました",
+              "romaji": "taionkeidenetsuohakarimashita"
             }
           ]
         }
@@ -48637,7 +48637,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kenon-b04",
@@ -48664,9 +48664,9 @@
           "definitionJa": "けんおんは、体温計などを使って体の温度を測ることです。",
           "examples": [
             {
-              "sentence": "けんこうのためにけんおんにきをつけます。",
-              "reading": "けんこうのためにけんおんにきをつけます",
-              "romaji": "kenkounotamenikenonnikiotsukemasu"
+              "sentence": "けんおんのまえに、たいおんけいをじゅんびしました。",
+              "reading": "けんおんのまえにたいおんけいをじゅんびしました",
+              "romaji": "kenonnomaenitaionkeiojunbishimashita"
             }
           ]
         }
@@ -48680,7 +48680,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shinsatsu-b04",
@@ -48707,9 +48707,9 @@
           "definitionJa": "しんさつは、医師などが体の状態を調べ、症状や病気を判断することです。",
           "examples": [
             {
-              "sentence": "けんこうのためにしんさつにきをつけます。",
-              "reading": "けんこうのためにしんさつにきをつけます",
-              "romaji": "kenkounotamenishinsatsunikiotsukemasu"
+              "sentence": "いしゃがしんさつをして、からだのようすをたしかめました。",
+              "reading": "いしゃがしんさつをしてからだのようすをたしかめました",
+              "romaji": "ishagashinsatsuoshitekaradanoyousuotashikamemashita"
             }
           ]
         }
@@ -48723,7 +48723,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chiryou-b04",
@@ -48750,9 +48750,9 @@
           "definitionJa": "ちりょうは、病気やけがを治したり、症状を軽くしたりするために行う処置です。",
           "examples": [
             {
-              "sentence": "けんこうのためにちりょうにきをつけます。",
-              "reading": "けんこうのためにちりょうにきをつけます",
-              "romaji": "kenkounotamenichiryounikiotsukemasu"
+              "sentence": "けがのちりょうをうけて、いたみがやわらぎました。",
+              "reading": "けがのちりょうをうけていたみがやわらぎました",
+              "romaji": "keganochiryououketeitamigayawaragimashita"
             }
           ]
         }
@@ -48766,7 +48766,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kaifuku-b04",
@@ -48793,9 +48793,9 @@
           "definitionJa": "かいふくは、病気やけが、疲れなどで低下した体の状態が、元に戻っていくことです。",
           "examples": [
             {
-              "sentence": "けんこうのためにかいふくにきをつけます。",
-              "reading": "けんこうのためにかいふくにきをつけます",
-              "romaji": "kenkounotamenikaifukunikiotsukemasu"
+              "sentence": "じゅうぶんにねて、からだのかいふくをまちます。",
+              "reading": "じゅうぶんにねてからだのかいふくをまちます",
+              "romaji": "juubunninetekaradanokaifukuomachimasu"
             }
           ]
         }
@@ -48809,7 +48809,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yobou-b04",
@@ -48836,9 +48836,9 @@
           "definitionJa": "よぼうは、病気や事故などが起こらないように、前もって対策を取ることです。",
           "examples": [
             {
-              "sentence": "けんこうのためによぼうにきをつけます。",
-              "reading": "けんこうのためによぼうにきをつけます",
-              "romaji": "kenkounotameniyobounikiotsukemasu"
+              "sentence": "びょうきのよぼうには、てあらいもたいせつです。",
+              "reading": "びょうきのよぼうにはてあらいもたいせつです",
+              "romaji": "byoukinoyobounihatearaimotaisetsudesu"
             }
           ]
         }
@@ -48852,7 +48852,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kenshin-b04",
@@ -48879,9 +48879,9 @@
           "definitionJa": "けんしんは、病気の有無や体の状態を調べるために受ける健康上の検査です。",
           "examples": [
             {
-              "sentence": "けんこうのためにけんしんにきをつけます。",
-              "reading": "けんこうのためにけんしんにきをつけます",
-              "romaji": "kenkounotamenikenshinnikiotsukemasu"
+              "sentence": "けんしんで、けつあつやしんちょうをはかりました。",
+              "reading": "けんしんでけつあつやしんちょうをはかりました",
+              "romaji": "kenshindeketsuatsuyashinchouohakarimashita"
             }
           ]
         }
@@ -48895,7 +48895,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kenkoushindan-b04",
@@ -48922,9 +48922,9 @@
           "definitionJa": "けんこうしんだんは、身長や体重、血圧などを測り、健康状態を総合的に確認する検査です。",
           "examples": [
             {
-              "sentence": "けんこうのためにけんこうしんだんにきをつけます。",
-              "reading": "けんこうのためにけんこうしんだんにきをつけます",
-              "romaji": "kenkounotamenikenkoushindannikiotsukemasu"
+              "sentence": "けんこうしんだんのけっかを、いしゃにそうだんしました。",
+              "reading": "けんこうしんだんのけっかをいしゃにそうだんしました",
+              "romaji": "kenkoushindannokekkaoishanisoudanshimashita"
             }
           ]
         }
@@ -48938,7 +48938,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shoudoku-b04",
@@ -48965,9 +48965,9 @@
           "definitionJa": "しょうどくは、薬剤や熱などを使って、病原体を減らしたり感染力を失わせたりすることです。",
           "examples": [
             {
-              "sentence": "けんこうのためにしょうどくにきをつけます。",
-              "reading": "けんこうのためにしょうどくにきをつけます",
-              "romaji": "kenkounotamenishoudokunikiotsukemasu"
+              "sentence": "しょうどくえきで、てをきれいにしました。",
+              "reading": "しょうどくえきでてをきれいにしました",
+              "romaji": "shoudokuekideteokireinishimashita"
             }
           ]
         }
@@ -48981,7 +48981,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tearai-b04",
@@ -49008,9 +49008,9 @@
           "definitionJa": "てあらいは、水や石けんを使って手の汚れや病原体を洗い落とすことです。",
           "examples": [
             {
-              "sentence": "けんこうのためにてあらいにきをつけます。",
-              "reading": "けんこうのためにてあらいにきをつけます",
-              "romaji": "kenkounotamenitearainikiotsukemasu"
+              "sentence": "てあらいをして、てについたよごれをおとしました。",
+              "reading": "てあらいをしててについたよごれをおとしました",
+              "romaji": "tearaioshitetenitsuitayogoreootoshimashita"
             }
           ]
         }
@@ -49024,7 +49024,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ugai-b04",
@@ -49051,9 +49051,9 @@
           "definitionJa": "うがいは、水などを口に含み、のどの奥まで行き渡らせて吐き出すことです。",
           "examples": [
             {
-              "sentence": "けんこうのためにうがいにきをつけます。",
-              "reading": "けんこうのためにうがいにきをつけます",
-              "romaji": "kenkounotameniugainikiotsukemasu"
+              "sentence": "かぜをふせぐために、そとからかえったらうがいをします。",
+              "reading": "かぜをふせぐためにそとからかえったらうがいをします",
+              "romaji": "kazeofusegutamenisotokarakaettaraugaioshimasu"
             }
           ]
         }
@@ -49067,7 +49067,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hoshuu-b04",
