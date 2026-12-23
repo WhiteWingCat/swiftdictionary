@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-12",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-13",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -62034,12 +62034,12 @@
       "senses": [
         {
           "id": "ja.sense.kanzei-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "かんぜいは、外国から輸入する商品などに対して、国が課す税金です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにかんぜいをかくにんしました。",
-              "reading": "りょこうのまえにかんぜいをかくにんしました",
-              "romaji": "ryokounomaenikanzeiokakuninshimashita"
+              "sentence": "くうこうで、もちこんだしょうひんにかんぜいがかかるかたずねました。",
+              "reading": "くうこうでもちこんだしょうひんにかんぜいがかかるかたずねました",
+              "romaji": "kuukoudemochikondashouhinnikanzeigakakarukatazunemashita"
             }
           ]
         }
@@ -62053,7 +62053,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nimotsu-b04",
@@ -62077,12 +62077,12 @@
       "senses": [
         {
           "id": "ja.sense.nimotsu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "にもつは、旅行や移動のときに持ち運ぶ荷物です。",
           "examples": [
             {
-              "sentence": "りょこうのまえににもつをかくにんしました。",
-              "reading": "りょこうのまえににもつをかくにんしました",
-              "romaji": "ryokounomaeninimotsuokakuninshimashita"
+              "sentence": "にもつをへやのすみにまとめておきました。",
+              "reading": "にもつをへやのすみにまとめておきました",
+              "romaji": "nimotsuoheyanosuminimatometeokimashita"
             }
           ]
         }
@@ -62096,7 +62096,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tenimotsu-b04",
@@ -62120,12 +62120,12 @@
       "senses": [
         {
           "id": "ja.sense.tenimotsu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "てにもつは、飛行機や列車などに乗るとき、手元に持って入る小さな荷物です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにてにもつをかくにんしました。",
-              "reading": "りょこうのまえにてにもつをかくにんしました",
-              "romaji": "ryokounomaenitenimotsuokakuninshimashita"
+              "sentence": "てにもつのなかに、ぱすぽーととさいふをいれました。",
+              "reading": "てにもつのなかにぱすぽーととさいふをいれました",
+              "romaji": "tenimotsunonakanipasupoototosaifuoiremashita"
             }
           ]
         }
@@ -62139,7 +62139,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suutsukeesu-b04",
@@ -62163,12 +62163,12 @@
       "senses": [
         {
           "id": "ja.sense.suutsukeesu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "すーつけーすは、衣類や旅行用品を入れて運ぶ、持ち手や車輪の付いた箱型のかばんです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにすーつけーすをかくにんしました。",
-              "reading": "りょこうのまえにすーつけーすをかくにんしました",
-              "romaji": "ryokounomaenisuutsukeesuokakuninshimashita"
+              "sentence": "すーつけーすにふくをつめて、くうこうにむかいました。",
+              "reading": "すーつけーすにふくをつめてくうこうにむかいました",
+              "romaji": "suutsukeesunifukuotsumetekuukounimukaimashita"
             }
           ]
         }
@@ -62182,7 +62182,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryukku-b04",
@@ -62206,12 +62206,12 @@
       "senses": [
         {
           "id": "ja.sense.ryukku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "りゅっくは、肩にかける二本のひもで背負う形のかばんです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにりゅっくをかくにんしました。",
-              "reading": "りょこうのまえにりゅっくをかくにんしました",
-              "romaji": "ryokounomaeniryukkuokakuninshimashita"
+              "sentence": "りゅっくにみずとおべんとうをいれて、やまにのぼりました。",
+              "reading": "りゅっくにみずとおべんとうをいれてやまにのぼりました",
+              "romaji": "ryukkunimizutoobentouoireteyamaninoborimashita"
             }
           ]
         }
@@ -62225,7 +62225,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryokoukaban-b04",
@@ -62249,12 +62249,12 @@
       "senses": [
         {
           "id": "ja.sense.ryokoukaban-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "りょこうかばんは、旅行に必要な衣類や小物をまとめて運ぶためのかばんです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにりょこうかばんをかくにんしました。",
-              "reading": "りょこうのまえにりょこうかばんをかくにんしました",
-              "romaji": "ryokounomaeniryokoukabanokakuninshimashita"
+              "sentence": "りょこうかばんによびのくつしたをいれました。",
+              "reading": "りょこうかばんによびのくつしたをいれました",
+              "romaji": "ryokoukabanniyobinokutsushitaoiremashita"
             }
           ]
         }
@@ -62268,7 +62268,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gaikokugo-b04",
@@ -62292,12 +62292,12 @@
       "senses": [
         {
           "id": "ja.sense.gaikokugo-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "がいこくごは、自分の国や地域で主に使われる言語とは別の国や地域で使われる言語です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにがいこくごをかくにんしました。",
-              "reading": "りょこうのまえにがいこくごをかくにんしました",
-              "romaji": "ryokounomaenigaikokugookakuninshimashita"
+              "sentence": "りょこうのまえに、かんたんながいこくごのあいさつをおぼえました。",
+              "reading": "りょこうのまえにかんたんながいこくごのあいさつをおぼえました",
+              "romaji": "ryokounomaenikantannagaikokugonoaisatsuooboemashita"
             }
           ]
         }
@@ -62311,7 +62311,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gaido-b04",
@@ -62335,12 +62335,12 @@
       "senses": [
         {
           "id": "ja.sense.gaido-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "がいどは、場所や見どころを案内したり、説明したりする人です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにがいどをかくにんしました。",
-              "reading": "りょこうのまえにがいどをかくにんしました",
-              "romaji": "ryokounomaenigaidookakuninshimashita"
+              "sentence": "がいどがてらのれきしをせつめいしてくれました。",
+              "reading": "がいどがてらのれきしをせつめいしてくれました",
+              "romaji": "gaidogateranorekishiosetsumeishitekuremashita"
             }
           ]
         }
@@ -62354,7 +62354,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gaidobukku-b04",
@@ -62378,12 +62378,12 @@
       "senses": [
         {
           "id": "ja.sense.gaidobukku-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "がいどぶっくは、観光地や施設の情報、地図、見どころなどをまとめた本です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにがいどぶっくをかくにんしました。",
-              "reading": "りょこうのまえにがいどぶっくをかくにんしました",
-              "romaji": "ryokounomaenigaidobukkuokakuninshimashita"
+              "sentence": "がいどぶっくで、れすとらんのばしょをしらべました。",
+              "reading": "がいどぶっくでれすとらんのばしょをしらべました",
+              "romaji": "gaidobukkuderesutorannobashooshirabemashita"
             }
           ]
         }
@@ -62397,7 +62397,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chizuapuri-b04",
@@ -62421,12 +62421,12 @@
       "senses": [
         {
           "id": "ja.sense.chizuapuri-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ちずあぷりは、地図や現在地、目的地までの経路などを表示するアプリです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにちずあぷりをかくにんしました。",
-              "reading": "りょこうのまえにちずあぷりをかくにんしました",
-              "romaji": "ryokounomaenichizuapuriokakuninshimashita"
+              "sentence": "ちずあぷりで、いちばんちかいえきまでのるーとをさがしました。",
+              "reading": "ちずあぷりでいちばんちかいえきまでのるーとをさがしました",
+              "romaji": "chizuapurideichibanchikaiekimadenoruutoosagashimashita"
             }
           ]
         }
@@ -62440,7 +62440,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.michijun-b04",
@@ -62464,12 +62464,12 @@
       "senses": [
         {
           "id": "ja.sense.michijun-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "みちじゅんは、目的地へ行くまでに通る道や進む順序です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにみちじゅんをかくにんしました。",
-              "reading": "りょこうのまえにみちじゅんをかくにんしました",
-              "romaji": "ryokounomaenimichijunokakuninshimashita"
+              "sentence": "みちじゅんをかくにんして、まよわずにえきにつきました。",
+              "reading": "みちじゅんをかくにんしてまよわずにえきにつきました",
+              "romaji": "michijunokakuninshitemayowazuniekinitsukimashita"
             }
           ]
         }
@@ -62483,7 +62483,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keiyu-b04",
@@ -62507,12 +62507,12 @@
       "senses": [
         {
           "id": "ja.sense.keiyu-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "けいゆは、ある場所を通って目的地へ向かうことを示す言葉です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにけいゆをかくにんしました。",
-              "reading": "りょこうのまえにけいゆをかくにんしました",
-              "romaji": "ryokounomaenikeiyuokakuninshimashita"
+              "sentence": "よこはまからとうきょうをとおって、ほっかいどうにいきました。",
+              "reading": "よこはまからとうきょうをとおってほっかいどうにいきました",
+              "romaji": "yokohamakaratoukyouotoottehokkaidouniikimashita"
             }
           ]
         }
@@ -62526,7 +62526,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chokukou-b04",
@@ -62550,12 +62550,12 @@
       "senses": [
         {
           "id": "ja.sense.chokukou-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "ちょくこうは、途中で乗り換えたり別の場所に立ち寄ったりせず、目的地へ直接向かうことです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにちょくこうをかくにんしました。",
-              "reading": "りょこうのまえにちょくこうをかくにんしました",
-              "romaji": "ryokounomaenichokukouokakuninshimashita"
+              "sentence": "ちょくこうびんをえらんだので、のりかえずにとうちゃくしました。",
+              "reading": "ちょくこうびんをえらんだのでのりかえずにとうちゃくしました",
+              "romaji": "chokukoubinoerandanodenorikaezunitouchakushimashita"
             }
           ]
         }
@@ -62569,7 +62569,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuuten-b04",
@@ -62593,12 +62593,12 @@
       "senses": [
         {
           "id": "ja.sense.shuuten-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "しゅうてんは、乗り物や路線が最後に到着する地点です。",
           "examples": [
             {
-              "sentence": "りょこうのまえにしゅうてんをかくにんしました。",
-              "reading": "りょこうのまえにしゅうてんをかくにんしました",
-              "romaji": "ryokounomaenishuutenokakuninshimashita"
+              "sentence": "このばすのしゅうてんでおりて、あるいてやどにむかいました。",
+              "reading": "このばすのしゅうてんでおりてあるいてやどにむかいました",
+              "romaji": "konobasunoshuutendeoritearuiteyadonimukaimashita"
             }
           ]
         }
@@ -62612,7 +62612,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.orikaeshi-b04",
@@ -62636,12 +62636,12 @@
       "senses": [
         {
           "id": "ja.sense.orikaeshi-b04.1",
-          "definitionJa": "旅行、宿泊、観光や交通機関に関係する語。",
+          "definitionJa": "おりかえしは、乗り物などが終点で進行方向を変え、反対方向へ戻ることです。",
           "examples": [
             {
-              "sentence": "りょこうのまえにおりかえしをかくにんしました。",
-              "reading": "りょこうのまえにおりかえしをかくにんしました",
-              "romaji": "ryokounomaeniorikaeshiokakuninshimashita"
+              "sentence": "でんしゃはしゅうてんでおりかえし、もとのえきにもどりました。",
+              "reading": "でんしゃはしゅうてんでおりかえしもとのえきにもどりました",
+              "romaji": "denshahashuutendeorikaeshimotonoekinimodorimashita"
             }
           ]
         }
@@ -62655,7 +62655,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.okane-b04",
@@ -62679,12 +62679,12 @@
       "senses": [
         {
           "id": "ja.sense.okane-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "おかねは、商品やサービスの代金を支払ったり、価値を交換したりするために使うものです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにおかねをかくにんします。",
-              "reading": "しはらいのまえにおかねをかくにんします",
-              "romaji": "shiharainomaeniokaneokakuninshimasu"
+              "sentence": "おかねをさいふにいれて、かいものにでかけました。",
+              "reading": "おかねをさいふにいれてかいものにでかけました",
+              "romaji": "okaneosaifuniiretekaimononidekakemashita"
             }
           ]
         }
@@ -62698,7 +62698,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kozeni-b04",
@@ -62722,12 +62722,12 @@
       "senses": [
         {
           "id": "ja.sense.kozeni-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "こぜには、少額の硬貨や小さな金額のお金を指す言葉です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにこぜにをかくにんします。",
-              "reading": "しはらいのまえにこぜにをかくにんします",
-              "romaji": "shiharainomaenikozeniokakuninshimasu"
+              "sentence": "じはんきでつかうため、こぜにをさいふにいれました。",
+              "reading": "じはんきでつかうためこぜにをさいふにいれました",
+              "romaji": "jihankidetsukautamekozeniosaifuniiremashita"
             }
           ]
         }
@@ -62741,7 +62741,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.satsu-b04",
@@ -62765,12 +62765,12 @@
       "senses": [
         {
           "id": "ja.sense.satsu-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "さつは、紙などで作られたお金の券で、額面に応じて支払いに使えます。",
           "examples": [
             {
-              "sentence": "しはらいのまえにさつをかくにんします。",
-              "reading": "しはらいのまえにさつをかくにんします",
-              "romaji": "shiharainomaenisatsuokakuninshimasu"
+              "sentence": "ごせんえんさつをれじでわたしました。",
+              "reading": "ごせんえんさつをれじでわたしました",
+              "romaji": "gosenensatsuorejidewatashimashita"
             }
           ]
         }
@@ -62784,7 +62784,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.genkin-b04",
@@ -62808,12 +62808,12 @@
       "senses": [
         {
           "id": "ja.sense.genkin-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "げんきんは、硬貨や紙幣など、手元にある現金で支払う方法です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにげんきんをかくにんします。",
-              "reading": "しはらいのまえにげんきんをかくにんします",
-              "romaji": "shiharainomaenigenkinokakuninshimasu"
+              "sentence": "このみせではげんきんだけでしはらえます。",
+              "reading": "このみせではげんきんだけでしはらえます",
+              "romaji": "konomisedehagenkindakedeshiharaemasu"
             }
           ]
         }
@@ -62827,7 +62827,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsurisen-b04",
@@ -62851,12 +62851,12 @@
       "senses": [
         {
           "id": "ja.sense.tsurisen-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "つりせんは、代金より多く支払ったときに、差額として返されるお金です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにつりせんをかくにんします。",
-              "reading": "しはらいのまえにつりせんをかくにんします",
-              "romaji": "shiharainomaenitsurisenokakuninshimasu"
+              "sentence": "せんえんをだすと、つりせんがかえってきました。",
+              "reading": "せんえんをだすとつりせんがかえってきました",
+              "romaji": "senenodasutotsurisengakaettekimashita"
             }
           ]
         }
@@ -62870,7 +62870,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.otsuri-b04",
@@ -62894,12 +62894,12 @@
       "senses": [
         {
           "id": "ja.sense.otsuri-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "おつりは、代金を超えて支払った分から、返される差額のお金です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにおつりをかくにんします。",
-              "reading": "しはらいのまえにおつりをかくにんします",
-              "romaji": "shiharainomaeniotsuriokakuninshimasu"
+              "sentence": "おつりをさいふにしまってから、みせをでました。",
+              "reading": "おつりをさいふにしまってからみせをでました",
+              "romaji": "otsuriosaifunishimattekaramiseodemashita"
             }
           ]
         }
@@ -62913,7 +62913,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nedan-b04",
@@ -62937,12 +62937,12 @@
       "senses": [
         {
           "id": "ja.sense.nedan-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ねだんは、商品やサービスを買うために必要な金額です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにねだんをかくにんします。",
-              "reading": "しはらいのまえにねだんをかくにんします",
-              "romaji": "shiharainomaeninedanokakuninshimasu"
+              "sentence": "ねだんをくらべて、やすいほうをえらびました。",
+              "reading": "ねだんをくらべてやすいほうをえらびました",
+              "romaji": "nedanokurabeteyasuihouoerabimashita"
             }
           ]
         }
@@ -62956,7 +62956,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kakaku-b04",
@@ -62980,12 +62980,12 @@
       "senses": [
         {
           "id": "ja.sense.kakaku-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "かかくは、商品やサービスの価値を金額で示したものです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにかかくをかくにんします。",
-              "reading": "しはらいのまえにかかくをかくにんします",
-              "romaji": "shiharainomaenikakakuokakuninshimasu"
+              "sentence": "しんせいひんのかかくがはっぴょうされました。",
+              "reading": "しんせいひんのかかくがはっぴょうされました",
+              "romaji": "shinseihinnokakakugahappyousaremashita"
             }
           ]
         }
@@ -62999,7 +62999,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.waribiki-b04",
@@ -63023,12 +63023,12 @@
       "senses": [
         {
           "id": "ja.sense.waribiki-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "わりびきは、表示された価格や通常の料金から、一定の金額や割合を差し引くことです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにわりびきをかくにんします。",
-              "reading": "しはらいのまえにわりびきをかくにんします",
-              "romaji": "shiharainomaeniwaribikiokakuninshimasu"
+              "sentence": "わりびきけんをつかって、ねだんがやすくなりました。",
+              "reading": "わりびきけんをつかってねだんがやすくなりました",
+              "romaji": "waribikikenotsukattenedangayasukunarimashita"
             }
           ]
         }
@@ -63042,7 +63042,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.seeru-b04",
@@ -63066,12 +63066,12 @@
       "senses": [
         {
           "id": "ja.sense.seeru-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "せーるは、商品を通常より安い価格で販売する期間や催しです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにせーるをかくにんします。",
-              "reading": "しはらいのまえにせーるをかくにんします",
-              "romaji": "shiharainomaeniseeruokakuninshimasu"
+              "sentence": "せーるのひに、ふゆのこーとをかいました。",
+              "reading": "せーるのひにふゆのこーとをかいました",
+              "romaji": "seerunohinifuyunokootookaimashita"
             }
           ]
         }
@@ -63085,7 +63085,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shouhizei-b04",
@@ -63109,12 +63109,12 @@
       "senses": [
         {
           "id": "ja.sense.shouhizei-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "しょうひぜいは、商品やサービスの購入などに対して課される税金です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにしょうひぜいをかくにんします。",
-              "reading": "しはらいのまえにしょうひぜいをかくにんします",
-              "romaji": "shiharainomaenishouhizeiokakuninshimasu"
+              "sentence": "れしーとで、しょうひぜいのがくをかくにんしました。",
+              "reading": "れしーとでしょうひぜいのがくをかくにんしました",
+              "romaji": "reshiitodeshouhizeinogakuokakuninshimashita"
             }
           ]
         }
@@ -63128,7 +63128,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ryoushuusho-b04",
@@ -63152,12 +63152,12 @@
       "senses": [
         {
           "id": "ja.sense.ryoushuusho-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "りょうしゅうしょは、代金を受け取ったことを証明するために発行される書類です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにりょうしゅうしょをかくにんします。",
-              "reading": "しはらいのまえにりょうしゅうしょをかくにんします",
-              "romaji": "shiharainomaeniryoushuushookakuninshimasu"
+              "sentence": "しはらいのあとで、りょうしゅうしょをうけとりました。",
+              "reading": "しはらいのあとでりょうしゅうしょをうけとりました",
+              "romaji": "shiharainoatoderyoushuushoouketorimashita"
             }
           ]
         }
@@ -63171,7 +63171,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.reshiito-b04",
@@ -63195,12 +63195,12 @@
       "senses": [
         {
           "id": "ja.sense.reshiito-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "れしーとは、購入した商品や支払った金額などを記録した明細書です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにれしーとをかくにんします。",
-              "reading": "しはらいのまえにれしーとをかくにんします",
-              "romaji": "shiharainomaenireshiitookakuninshimasu"
+              "sentence": "れしーとをみて、かいもののごうけいをたしかめました。",
+              "reading": "れしーとをみてかいもののごうけいをたしかめました",
+              "romaji": "reshiitoomitekaimononogoukeiotashikamemashita"
             }
           ]
         }
@@ -63214,7 +63214,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiharai-b04",
@@ -63238,12 +63238,12 @@
       "senses": [
         {
           "id": "ja.sense.shiharai-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "しはらいは、商品やサービスの代金、料金、債務などを相手に渡して清算することです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにしはらいをかくにんします。",
-              "reading": "しはらいのまえにしはらいをかくにんします",
-              "romaji": "shiharainomaenishiharaiokakuninshimasu"
+              "sentence": "しはらいをかーどでおこない、れしーとをうけとりました。",
+              "reading": "しはらいをかーどでおこないれしーとをうけとりました",
+              "romaji": "shiharaiokaadodeokonaireshiitoouketorimashita"
             }
           ]
         }
@@ -63257,7 +63257,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.furikomi-b04",
@@ -63281,12 +63281,12 @@
       "senses": [
         {
           "id": "ja.sense.furikomi-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ふりこみは、銀行などの口座へお金を送ることです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにふりこみをかくにんします。",
-              "reading": "しはらいのまえにふりこみをかくにんします",
-              "romaji": "shiharainomaenifurikomiokakuninshimasu"
+              "sentence": "やちんをぎんこうこうざにふりこみました。",
+              "reading": "やちんをぎんこうこうざにふりこみました",
+              "romaji": "yachinoginkoukouzanifurikomimashita"
             }
           ]
         }
@@ -63300,7 +63300,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hikiotoshi-b04",
@@ -63324,12 +63324,12 @@
       "senses": [
         {
           "id": "ja.sense.hikiotoshi-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ひきおとしは、指定した口座から料金や代金などが自動的に差し引かれることです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにひきおとしをかくにんします。",
-              "reading": "しはらいのまえにひきおとしをかくにんします",
-              "romaji": "shiharainomaenihikiotoshiokakuninshimasu"
+              "sentence": "でんきだいはまいつきこうざからひきおとされます。",
+              "reading": "でんきだいはまいつきこうざからひきおとされます",
+              "romaji": "denkidaihamaitsukikouzakarahikiotosaremasu"
             }
           ]
         }
@@ -63343,7 +63343,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yokin-b04",
@@ -63367,12 +63367,12 @@
       "senses": [
         {
           "id": "ja.sense.yokin-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "よきんは、銀行などの金融機関にお金を預けること、または預けたお金です。",
           "examples": [
             {
-              "sentence": "しはらいのまえによきんをかくにんします。",
-              "reading": "しはらいのまえによきんをかくにんします",
-              "romaji": "shiharainomaeniyokinokakuninshimasu"
+              "sentence": "つきのはじめに、きゅうりょうのいちぶをよきんしました。",
+              "reading": "つきのはじめにきゅうりょうのいちぶをよきんしました",
+              "romaji": "tsukinohajimenikyuuryounoichibuoyokinshimashita"
             }
           ]
         }
@@ -63386,7 +63386,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chokin-b04",
@@ -63410,12 +63410,12 @@
       "senses": [
         {
           "id": "ja.sense.chokin-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ちょきんは、将来の目的や必要に備えて、お金を使わずに蓄えておくことです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにちょきんをかくにんします。",
-              "reading": "しはらいのまえにちょきんをかくにんします",
-              "romaji": "shiharainomaenichokinokakuninshimasu"
+              "sentence": "りょこうのために、まいつきすこしずつちょきんしています。",
+              "reading": "りょこうのためにまいつきすこしずつちょきんしています",
+              "romaji": "ryokounotamenimaitsukisukoshizutsuchokinshiteimasu"
             }
           ]
         }
@@ -63429,7 +63429,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kariire-b04",
@@ -63453,12 +63453,12 @@
       "senses": [
         {
           "id": "ja.sense.kariire-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "かりいれは、金融機関などからお金を借りて受け取り、後で返すことです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにかりいれをかくにんします。",
-              "reading": "しはらいのまえにかりいれをかくにんします",
-              "romaji": "shiharainomaenikariireokakuninshimasu"
+              "sentence": "じゅうたくをかうために、ぎんこうからおかねをかりいれました。",
+              "reading": "じゅうたくをかうためにぎんこうからおかねをかりいれました",
+              "romaji": "juutakuokautameniginkoukaraokaneokariiremashita"
             }
           ]
         }
@@ -63472,7 +63472,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hensai-b04",
@@ -63496,12 +63496,12 @@
       "senses": [
         {
           "id": "ja.sense.hensai-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "へんさいは、借りたお金や受けた融資を、決められた条件に従って返すことです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにへんさいをかくにんします。",
-              "reading": "しはらいのまえにへんさいをかくにんします",
-              "romaji": "shiharainomaenihensaiokakuninshimasu"
+              "sentence": "まいつきのへんさいがよていどおりにおこなわれました。",
+              "reading": "まいつきのへんさいがよていどおりにおこなわれました",
+              "romaji": "maitsukinohensaigayoteidooriniokonawaremashita"
             }
           ]
         }
@@ -63515,7 +63515,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.risoku-b04",
@@ -63539,12 +63539,12 @@
       "senses": [
         {
           "id": "ja.sense.risoku-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "りそくは、お金を借りたり預けたりしたことに対して、元金とは別に支払われたり受け取られたりする金額です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにりそくをかくにんします。",
-              "reading": "しはらいのまえにりそくをかくにんします",
-              "romaji": "shiharainomaenirisokuokakuninshimasu"
+              "sentence": "ていきよきんのりそくがこうざにふりこまれました。",
+              "reading": "ていきよきんのりそくがこうざにふりこまれました",
+              "romaji": "teikiyokinnorisokugakouzanifurikomaremashita"
             }
           ]
         }
@@ -63558,7 +63558,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tesuuryou-b04",
@@ -63582,12 +63582,12 @@
       "senses": [
         {
           "id": "ja.sense.tesuuryou-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "てすうりょうは、手続きやサービスを利用するために、代金とは別に支払う料金です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにてすうりょうをかくにんします。",
-              "reading": "しはらいのまえにてすうりょうをかくにんします",
-              "romaji": "shiharainomaenitesuuryouokakuninshimasu"
+              "sentence": "ぎんこうのふりこみにてすうりょうがかかりました。",
+              "reading": "ぎんこうのふりこみにてすうりょうがかかりました",
+              "romaji": "ginkounofurikominitesuuryougakakarimashita"
             }
           ]
         }
@@ -63601,7 +63601,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gensen-b04",
@@ -63625,12 +63625,12 @@
       "senses": [
         {
           "id": "ja.sense.gensen-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "げんせんは、物事が生じるもとや、水・温泉などが湧き出る場所を指します。税務では「源泉徴収」のように、所得の支払元を指すこともあります。",
           "examples": [
             {
-              "sentence": "しはらいのまえにげんせんをかくにんします。",
-              "reading": "しはらいのまえにげんせんをかくにんします",
-              "romaji": "shiharainomaenigensenokakuninshimasu"
+              "sentence": "やまのげんせんから、きれいなみずがながれています。",
+              "reading": "やまのげんせんからきれいなみずがながれています",
+              "romaji": "yamanogensenkarakireinamizuganagareteimasu"
             }
           ]
         }
@@ -63644,7 +63644,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shuunyuu-b04",
@@ -63668,12 +63668,12 @@
       "senses": [
         {
           "id": "ja.sense.shuunyuu-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "しゅうにゅうは、仕事や事業、資産などから得られるお金です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにしゅうにゅうをかくにんします。",
-              "reading": "しはらいのまえにしゅうにゅうをかくにんします",
-              "romaji": "shiharainomaenishuunyuuokakuninshimasu"
+              "sentence": "まいつきのしゅうにゅうとししゅつをひょうにまとめました。",
+              "reading": "まいつきのしゅうにゅうとししゅつをひょうにまとめました",
+              "romaji": "maitsukinoshuunyuutoshishutsuohyounimatomemashita"
             }
           ]
         }
@@ -63687,7 +63687,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shishutsu-b04",
@@ -63711,12 +63711,12 @@
       "senses": [
         {
           "id": "ja.sense.shishutsu-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ししゅつは、生活や事業などのために外へ出ていくお金です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにししゅつをかくにんします。",
-              "reading": "しはらいのまえにししゅつをかくにんします",
-              "romaji": "shiharainomaenishishutsuokakuninshimasu"
+              "sentence": "ししゅつをへらすため、つかわないさーびすをかいやくしました。",
+              "reading": "ししゅつをへらすためつかわないさーびすをかいやくしました",
+              "romaji": "shishutsuoherasutametsukawanaisaabisuokaiyakushimashita"
             }
           ]
         }
@@ -63730,7 +63730,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yosan-b04",
@@ -63754,12 +63754,12 @@
       "senses": [
         {
           "id": "ja.sense.yosan-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "よさんは、一定の期間や目的に使う予定のお金を、収入や支出に分けて見積もったものです。",
           "examples": [
             {
-              "sentence": "しはらいのまえによさんをかくにんします。",
-              "reading": "しはらいのまえによさんをかくにんします",
-              "romaji": "shiharainomaeniyosanokakuninshimasu"
+              "sentence": "つきのよさんをきめて、むだづかいをへらしました。",
+              "reading": "つきのよさんをきめてむだづかいをへらしました",
+              "romaji": "tsukinoyosanokimetemudazukaioherashimashita"
             }
           ]
         }
@@ -63773,7 +63773,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kessai-b04",
@@ -63797,12 +63797,12 @@
       "senses": [
         {
           "id": "ja.sense.kessai-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "けっさいは、商品やサービスの代金を、現金やカードなどで支払って取引を完了することです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにけっさいをかくにんします。",
-              "reading": "しはらいのまえにけっさいをかくにんします",
-              "romaji": "shiharainomaenikessaiokakuninshimasu"
+              "sentence": "れじでかーどをつかって、かいもののけっさいをしました。",
+              "reading": "れじでかーどをつかってかいもののけっさいをしました",
+              "romaji": "rejidekaadootsukattekaimononokessaioshimashita"
             }
           ]
         }
@@ -63816,7 +63816,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kurejittokaado-b04",
@@ -63840,12 +63840,12 @@
       "senses": [
         {
           "id": "ja.sense.kurejittokaado-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "くれじっとかーどは、購入時に代金を立て替えてもらい、後でまとめて支払う仕組みのカードです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにくれじっとかーどをかくにんします。",
-              "reading": "しはらいのまえにくれじっとかーどをかくにんします",
-              "romaji": "shiharainomaenikurejittokaadookakuninshimasu"
+              "sentence": "くれじっとかーどでこうにゅうし、らいげつしはらいます。",
+              "reading": "くれじっとかーどでこうにゅうしらいげつしはらいます",
+              "romaji": "kurejittokaadodekounyuushiraigetsushiharaimasu"
             }
           ]
         }
@@ -63859,7 +63859,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.debittokaado-b04",
@@ -63883,12 +63883,12 @@
       "senses": [
         {
           "id": "ja.sense.debittokaado-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "でびっとかーどは、支払いをすると、利用額が登録した銀行口座から原則としてすぐに引き落とされるカードです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにでびっとかーどをかくにんします。",
-              "reading": "しはらいのまえにでびっとかーどをかくにんします",
-              "romaji": "shiharainomaenidebittokaadookakuninshimasu"
+              "sentence": "でびっとかーどでしはらうと、こうざのざんだかがへりました。",
+              "reading": "でびっとかーどでしはらうとこうざのざんだかがへりました",
+              "romaji": "debittokaadodeshiharautokouzanozandakagaherimashita"
             }
           ]
         }
@@ -63902,7 +63902,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.puripeidokaado-b04",
@@ -63926,12 +63926,12 @@
       "senses": [
         {
           "id": "ja.sense.puripeidokaado-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ぷりぺいどかーどは、前もって入金した金額の範囲内で支払いに使えるカードです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにぷりぺいどかーどをかくにんします。",
-              "reading": "しはらいのまえにぷりぺいどかーどをかくにんします",
-              "romaji": "shiharainomaenipuripeidokaadookakuninshimasu"
+              "sentence": "ぷりぺいどかーどに、つかうぶんだけおかねをちゃーじしました。",
+              "reading": "ぷりぺいどかーどにつかうぶんだけおかねをちゃーじしました",
+              "romaji": "puripeidokaadonitsukaubundakeokaneochaajishimashita"
             }
           ]
         }
@@ -63945,7 +63945,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyasshuresu-b04",
@@ -63969,12 +63969,12 @@
       "senses": [
         {
           "id": "ja.sense.kyasshuresu-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "きゃっしゅれすは、紙幣や硬貨を使わず、カードや電子決済などで支払う方法です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにきゃっしゅれすをかくにんします。",
-              "reading": "しはらいのまえにきゃっしゅれすをかくにんします",
-              "romaji": "shiharainomaenikyasshuresuokakuninshimasu"
+              "sentence": "このみせでは、きゃっしゅれすでしはらえます。",
+              "reading": "このみせではきゃっしゅれすでしはらえます",
+              "romaji": "konomisedehakyasshuresudeshiharaemasu"
             }
           ]
         }
@@ -63988,7 +63988,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.denshimanee-b04",
@@ -64012,12 +64012,12 @@
       "senses": [
         {
           "id": "ja.sense.denshimanee-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "でんしまねーは、電子的に記録された金額を使って、商品やサービスの支払いをする仕組みです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにでんしまねーをかくにんします。",
-              "reading": "しはらいのまえにでんしまねーをかくにんします",
-              "romaji": "shiharainomaenidenshimaneeokakuninshimasu"
+              "sentence": "でんしまねーをつかって、こんびにでのみものをかいました。",
+              "reading": "でんしまねーをつかってこんびにでのみものをかいました",
+              "romaji": "denshimaneeotsukattekonbinidenomimonookaimashita"
             }
           ]
         }
@@ -64031,7 +64031,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pointo-b04",
@@ -64055,12 +64055,12 @@
       "senses": [
         {
           "id": "ja.sense.pointo-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ぽいんとは、買い物やサービスの利用に応じて付与され、割引や交換などに使える特典の単位です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにぽいんとをかくにんします。",
-              "reading": "しはらいのまえにぽいんとをかくにんします",
-              "romaji": "shiharainomaenipointookakuninshimasu"
+              "sentence": "かいものでもらったぽいんとを、つぎのしはらいにつかいました。",
+              "reading": "かいものでもらったぽいんとをつぎのしはらいにつかいました",
+              "romaji": "kaimonodemorattapointootsuginoshiharainitsukaimashita"
             }
           ]
         }
@@ -64074,7 +64074,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaado-b04",
@@ -64098,12 +64098,12 @@
       "senses": [
         {
           "id": "ja.sense.kaado-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "かーどは、情報を記録したり、本人確認や支払いなどに使ったりする、薄い板状のものです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにかーどをかくにんします。",
-              "reading": "しはらいのまえにかーどをかくにんします",
-              "romaji": "shiharainomaenikaadookakuninshimasu"
+              "sentence": "としょかんのかーどをみせて、ほんをかりました。",
+              "reading": "としょかんのかーどをみせてほんをかりました",
+              "romaji": "toshokannokaadoomisetehonokarimashita"
             }
           ]
         }
@@ -64117,7 +64117,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kouzabangou-b04",
@@ -64141,12 +64141,12 @@
       "senses": [
         {
           "id": "ja.sense.kouzabangou-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "こうざばんごうは、銀行などの口座を他の口座と区別するために割り当てられた番号です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにこうざばんごうをかくにんします。",
-              "reading": "しはらいのまえにこうざばんごうをかくにんします",
-              "romaji": "shiharainomaenikouzabangouokakuninshimasu"
+              "sentence": "ふりこみさきのこうざばんごうを、もういちどかくにんしました。",
+              "reading": "ふりこみさきのこうざばんごうをもういちどかくにんしました",
+              "romaji": "furikomisakinokouzabangouomouichidokakuninshimashita"
             }
           ]
         }
@@ -64160,7 +64160,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.anshoubangou-b04",
@@ -64184,12 +64184,12 @@
       "senses": [
         {
           "id": "ja.sense.anshoubangou-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "あんしょうばんごうは、本人確認のために、カードや端末で入力する秘密の数字です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにあんしょうばんごうをかくにんします。",
-              "reading": "しはらいのまえにあんしょうばんごうをかくにんします",
-              "romaji": "shiharainomaenianshoubangouokakuninshimasu"
+              "sentence": "かーどをつかうとき、あんしょうばんごうをにゅうりょくしました。",
+              "reading": "かーどをつかうときあんしょうばんごうをにゅうりょくしました",
+              "romaji": "kaadootsukautokianshoubangouonyuuryokushimashita"
             }
           ]
         }
@@ -64203,7 +64203,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soukin-b04",
@@ -64227,12 +64227,12 @@
       "senses": [
         {
           "id": "ja.sense.soukin-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "そうきんは、離れた相手や別の口座へお金を送ることです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにそうきんをかくにんします。",
-              "reading": "しはらいのまえにそうきんをかくにんします",
-              "romaji": "shiharainomaenisoukinokakuninshimasu"
+              "sentence": "かぞくにせいかつひをそうきんしました。",
+              "reading": "かぞくにせいかつひをそうきんしました",
+              "romaji": "kazokuniseikatsuhiosoukinshimashita"
             }
           ]
         }
@@ -64246,7 +64246,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kawase-b04",
@@ -64270,12 +64270,12 @@
       "senses": [
         {
           "id": "ja.sense.kawase-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "かわせは、異なる通貨や地域の間で、資金を送ったり交換したりする仕組みです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにかわせをかくにんします。",
-              "reading": "しはらいのまえにかわせをかくにんします",
-              "romaji": "shiharainomaenikawaseokakuninshimasu"
+              "sentence": "りょこうまえに、えんをがいこくつうかにかわせしました。",
+              "reading": "りょこうまえにえんをがいこくつうかにかわせしました",
+              "romaji": "ryokoumaenienogaikokutsuukanikawaseshimashita"
             }
           ]
         }
@@ -64289,7 +64289,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shisan-b04",
@@ -64313,12 +64313,12 @@
       "senses": [
         {
           "id": "ja.sense.shisan-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "しさんは、現金や預金、不動産など、個人や組織が所有し経済的な価値を持つものです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにしさんをかくにんします。",
-              "reading": "しはらいのまえにしさんをかくにんします",
-              "romaji": "shiharainomaenishisanokakuninshimasu"
+              "sentence": "かいしゃのしさんを、ねんどごとにまとめました。",
+              "reading": "かいしゃのしさんをねんどごとにまとめました",
+              "romaji": "kaishanoshisanonendogotonimatomemashita"
             }
           ]
         }
@@ -64332,7 +64332,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fusai-b04",
@@ -64356,12 +64356,12 @@
       "senses": [
         {
           "id": "ja.sense.fusai-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "ふさいは、借入金や未払い金など、将来返済や支払いをする義務のある金額です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにふさいをかくにんします。",
-              "reading": "しはらいのまえにふさいをかくにんします",
-              "romaji": "shiharainomaenifusaiokakuninshimasu"
+              "sentence": "けっさんしょで、かいしゃのふさいをかくにんしました。",
+              "reading": "けっさんしょでかいしゃのふさいをかくにんしました",
+              "romaji": "kessanshodekaishanofusaiokakuninshimashita"
             }
           ]
         }
@@ -64375,7 +64375,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keihi-b04",
@@ -64399,12 +64399,12 @@
       "senses": [
         {
           "id": "ja.sense.keihi-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "けいひは、仕事や事業を行うために必要となる費用です。",
           "examples": [
             {
-              "sentence": "しはらいのまえにけいひをかくにんします。",
-              "reading": "しはらいのまえにけいひをかくにんします",
-              "romaji": "shiharainomaenikeihiokakuninshimasu"
+              "sentence": "しごとでつかったこうつうひを、けいひとしてせいさんしました。",
+              "reading": "しごとでつかったこうつうひをけいひとしてせいさんしました",
+              "romaji": "shigotodetsukattakoutsuuhiokeihitoshiteseisanshimashita"
             }
           ]
         }
@@ -64418,7 +64418,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaikei-b04",
@@ -64442,12 +64442,12 @@
       "senses": [
         {
           "id": "ja.sense.kaikei-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "かいけいは、お金の出入りや財産の状況を記録し、整理して管理することです。",
           "examples": [
             {
-              "sentence": "しはらいのまえにかいけいをかくにんします。",
-              "reading": "しはらいのまえにかいけいをかくにんします",
-              "romaji": "shiharainomaenikaikeiokakuninshimasu"
+              "sentence": "かいしゃのかいけいをたんとうし、まいつきしゅうしをまとめています。",
+              "reading": "かいしゃのかいけいをたんとうしまいつきしゅうしをまとめています",
+              "romaji": "kaishanokaikeiotantoushimaitsukishuushiomatometeimasu"
             }
           ]
         }
@@ -64461,7 +64461,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kabu-b04",
@@ -64485,12 +64485,12 @@
       "senses": [
         {
           "id": "ja.sense.kabu-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "かぶは、金融では株式会社の持分を指し、株主が会社の所有権の一部を持つことを表します。",
           "examples": [
             {
-              "sentence": "しはらいのまえにかぶをかくにんします。",
-              "reading": "しはらいのまえにかぶをかくにんします",
-              "romaji": "shiharainomaenikabuokakuninshimasu"
+              "sentence": "かぶをこうにゅうするまえに、かいしゃのぎょうせきをしらべました。",
+              "reading": "かぶをこうにゅうするまえにかいしゃのぎょうせきをしらべました",
+              "romaji": "kabuokounyuusurumaenikaishanogyousekioshirabemashita"
             }
           ]
         }
@@ -64504,7 +64504,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kabushiki-b04",
@@ -64528,12 +64528,12 @@
       "senses": [
         {
           "id": "ja.sense.kabushiki-b04.1",
-          "definitionJa": "金銭、価格、支払い、銀行や経済活動に関係する語。",
+          "definitionJa": "かぶしきは、株式会社の資本を一定の単位に分けたもので、株主が保有する権利を表します。",
           "examples": [
             {
-              "sentence": "しはらいのまえにかぶしきをかくにんします。",
-              "reading": "しはらいのまえにかぶしきをかくにんします",
-              "romaji": "shiharainomaenikabushikiokakuninshimasu"
+              "sentence": "かぶしきのねだんが、きょうはじょうしょうしました。",
+              "reading": "かぶしきのねだんがきょうはじょうしょうしました",
+              "romaji": "kabushikinonedangakyouhajoushoushimashita"
             }
           ]
         }
@@ -64547,7 +64547,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.supootsu-b04",
@@ -64571,12 +64571,12 @@
       "senses": [
         {
           "id": "ja.sense.supootsu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "すぽーつは、体を動かして競技や運動を行い、技術や体力を競ったり楽しんだりする活動です。",
           "examples": [
             {
-              "sentence": "しゅうまつにすぽーつをします。",
-              "reading": "しゅうまつにすぽーつをします",
-              "romaji": "shuumatsunisupootsuoshimasu"
+              "sentence": "こどもたちはこうえんで、いろいろなすぽーつをたのしみました。",
+              "reading": "こどもたちはこうえんでいろいろなすぽーつをたのしみました",
+              "romaji": "kodomotachihakouendeiroironasupootsuotanoshimimashita"
             }
           ]
         }
@@ -64590,7 +64590,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.undou-b04",
@@ -64614,12 +64614,12 @@
       "senses": [
         {
           "id": "ja.sense.undou-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "うんどうは、健康や体力の維持・向上などのために、体を動かすことです。",
           "examples": [
             {
-              "sentence": "しゅうまつにうんどうをします。",
-              "reading": "しゅうまつにうんどうをします",
-              "romaji": "shuumatsuniundouoshimasu"
+              "sentence": "まいあささんじゅっぷんうんどうしています。",
+              "reading": "まいあささんじゅっぷんうんどうしています",
+              "romaji": "maiasasanjuppunundoushiteimasu"
             }
           ]
         }
@@ -64633,7 +64633,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taisou-b04",
@@ -64657,12 +64657,12 @@
       "senses": [
         {
           "id": "ja.sense.taisou-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "たいそうは、体を曲げたり伸ばしたり、跳んだりして、柔軟性や筋力、動きを整える運動です。",
           "examples": [
             {
-              "sentence": "しゅうまつにたいそうをします。",
-              "reading": "しゅうまつにたいそうをします",
-              "romaji": "shuumatsunitaisouoshimasu"
+              "sentence": "おんがくにあわせて、みんなでたいそうをしました。",
+              "reading": "おんがくにあわせてみんなでたいそうをしました",
+              "romaji": "ongakuniawaseteminnadetaisouoshimashita"
             }
           ]
         }
@@ -64676,7 +64676,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.junbiundou-b04",
@@ -64700,12 +64700,12 @@
       "senses": [
         {
           "id": "ja.sense.junbiundou-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "じゅんびうんどうは、本格的な運動や競技を始める前に、体を温めて動きやすくする運動です。",
           "examples": [
             {
-              "sentence": "しゅうまつにじゅんびうんどうをします。",
-              "reading": "しゅうまつにじゅんびうんどうをします",
-              "romaji": "shuumatsunijunbiundouoshimasu"
+              "sentence": "らんなーたちは、れーすのまえにじゅんびうんどうをしました。",
+              "reading": "らんなーたちはれーすのまえにじゅんびうんどうをしました",
+              "romaji": "rannaatachihareesunomaenijunbiundouoshimashita"
             }
           ]
         }
@@ -64719,7 +64719,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sutorecchi-b04",
@@ -64743,12 +64743,12 @@
       "senses": [
         {
           "id": "ja.sense.sutorecchi-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "すとれっちは、筋肉や関節をゆっくり伸ばして、体の柔軟性を高める運動です。",
           "examples": [
             {
-              "sentence": "しゅうまつにすとれっちをします。",
-              "reading": "しゅうまつにすとれっちをします",
-              "romaji": "shuumatsunisutorecchioshimasu"
+              "sentence": "うんどうのあとで、あしのすとれっちをしました。",
+              "reading": "うんどうのあとであしのすとれっちをしました",
+              "romaji": "undounoatodeashinosutorecchioshimashita"
             }
           ]
         }
@@ -64762,7 +64762,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jogingu-b04",
@@ -64786,12 +64786,12 @@
       "senses": [
         {
           "id": "ja.sense.jogingu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "じょぎんぐは、健康維持などを目的に、無理のない速さで走る運動です。",
           "examples": [
             {
-              "sentence": "しゅうまつにじょぎんぐをします。",
-              "reading": "しゅうまつにじょぎんぐをします",
-              "romaji": "shuumatsunijoginguoshimasu"
+              "sentence": "あさのこうえんで、じょぎんぐをするひとをみかけました。",
+              "reading": "あさのこうえんでじょぎんぐをするひとをみかけました",
+              "romaji": "asanokouendejoginguosuruhitoomikakemashita"
             }
           ]
         }
@@ -64805,7 +64805,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ranningu-b04",
@@ -64829,12 +64829,12 @@
       "senses": [
         {
           "id": "ja.sense.ranningu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "らんにんぐは、一定の距離や時間を走る運動で、競技として行う場合もあります。",
           "examples": [
             {
-              "sentence": "しゅうまつにらんにんぐをします。",
-              "reading": "しゅうまつにらんにんぐをします",
-              "romaji": "shuumatsuniranninguoshimasu"
+              "sentence": "らんにんぐのきょりを、まいしゅうすこしずつのばしています。",
+              "reading": "らんにんぐのきょりをまいしゅうすこしずつのばしています",
+              "romaji": "ranningunokyoriomaishuusukoshizutsunobashiteimasu"
             }
           ]
         }
@@ -64848,7 +64848,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.aruki-b04",
@@ -64872,12 +64872,12 @@
       "senses": [
         {
           "id": "ja.sense.aruki-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "あるきは、足を交互に動かして、歩いて移動することです。",
           "examples": [
             {
-              "sentence": "しゅうまつにあるきをします。",
-              "reading": "しゅうまつにあるきをします",
-              "romaji": "shuumatsuniarukioshimasu"
+              "sentence": "えきまであるきでいくと、よいきぶんてんかんになります。",
+              "reading": "えきまであるきでいくとよいきぶんてんかんになります",
+              "romaji": "ekimadearukideikutoyoikibuntenkanninarimasu"
             }
           ]
         }
@@ -64891,7 +64891,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sanpo-b04",
@@ -64915,12 +64915,12 @@
       "senses": [
         {
           "id": "ja.sense.sanpo-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "さんぽは、健康や気分転換などのために、景色を楽しみながら歩くことです。",
           "examples": [
             {
-              "sentence": "しゅうまつにさんぽをします。",
-              "reading": "しゅうまつにさんぽをします",
-              "romaji": "shuumatsunisanpooshimasu"
+              "sentence": "ゆうがたにこうえんをさんぽしました。",
+              "reading": "ゆうがたにこうえんをさんぽしました",
+              "romaji": "yuugatanikouenosanposhimashita"
             }
           ]
         }
@@ -64934,7 +64934,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suiei-b04",
@@ -64958,12 +64958,12 @@
       "senses": [
         {
           "id": "ja.sense.suiei-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "すいえいは、水の中で手足や体を動かして進む運動や競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにすいえいをします。",
-              "reading": "しゅうまつにすいえいをします",
-              "romaji": "shuumatsunisuieioshimasu"
+              "sentence": "なつやすみに、ぷーるですいえいをれんしゅうしました。",
+              "reading": "なつやすみにぷーるですいえいをれんしゅうしました",
+              "romaji": "natsuyasuminipuurudesuieiorenshuushimashita"
             }
           ]
         }
@@ -64977,7 +64977,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sukii-b04",
@@ -65001,12 +65001,12 @@
       "senses": [
         {
           "id": "ja.sense.sukii-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "すきーは、板を両足につけて雪の斜面を滑り降りるスポーツです。",
           "examples": [
             {
-              "sentence": "しゅうまつにすきーをします。",
-              "reading": "しゅうまつにすきーをします",
-              "romaji": "shuumatsunisukiioshimasu"
+              "sentence": "ゆきやまですきーをして、ながいこーすをすべりました。",
+              "reading": "ゆきやまですきーをしてながいこーすをすべりました",
+              "romaji": "yukiyamadesukiioshitenagaikoosuosuberimashita"
             }
           ]
         }
@@ -65020,7 +65020,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sukeeto-b04",
@@ -65044,12 +65044,12 @@
       "senses": [
         {
           "id": "ja.sense.sukeeto-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "すけーとは、靴の底についた刃や車輪を使い、氷や地面の上を滑る運動です。",
           "examples": [
             {
-              "sentence": "しゅうまつにすけーとをします。",
-              "reading": "しゅうまつにすけーとをします",
-              "romaji": "shuumatsunisukeetooshimasu"
+              "sentence": "こおりのうえで、はじめてすけーとにちょうせんしました。",
+              "reading": "こおりのうえではじめてすけーとにちょうせんしました",
+              "romaji": "koorinouedehajimetesukeetonichousenshimashita"
             }
           ]
         }
@@ -65063,7 +65063,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sunooboodo-b04",
@@ -65087,12 +65087,12 @@
       "senses": [
         {
           "id": "ja.sense.sunooboodo-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "すのーぼーどは、一枚の板に両足を固定し、雪の斜面を滑るスポーツです。",
           "examples": [
             {
-              "sentence": "しゅうまつにすのーぼーどをします。",
-              "reading": "しゅうまつにすのーぼーどをします",
-              "romaji": "shuumatsunisunooboodooshimasu"
+              "sentence": "すのーぼーどで、ゆるやかなしゃめんをすべりました。",
+              "reading": "すのーぼーどでゆるやかなしゃめんをすべりました",
+              "romaji": "sunooboododeyuruyakanashamenosuberimashita"
             }
           ]
         }
@@ -65106,7 +65106,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sakkaa-b04",
@@ -65130,12 +65130,12 @@
       "senses": [
         {
           "id": "ja.sense.sakkaa-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "さっかーは、二つのチームが主に足でボールを扱い、相手のゴールに入れて得点を競う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにさっかーをします。",
-              "reading": "しゅうまつにさっかーをします",
-              "romaji": "shuumatsunisakkaaoshimasu"
+              "sentence": "こどもたちがひろばでさっかーをしています。",
+              "reading": "こどもたちがひろばでさっかーをしています",
+              "romaji": "kodomotachigahirobadesakkaaoshiteimasu"
             }
           ]
         }
@@ -65149,7 +65149,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.futtosaru-b04",
@@ -65173,12 +65173,12 @@
       "senses": [
         {
           "id": "ja.sense.futtosaru-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ふっとさるは、主に屋内の小さなコートで、少人数のチームが行うサッカーに似た競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにふっとさるをします。",
-              "reading": "しゅうまつにふっとさるをします",
-              "romaji": "shuumatsunifuttosaruoshimasu"
+              "sentence": "ふっとさるのしあいで、さいごにごーるをきめました。",
+              "reading": "ふっとさるのしあいでさいごにごーるをきめました",
+              "romaji": "futtosarunoshiaidesaigonigooruokimemashita"
             }
           ]
         }
@@ -65192,7 +65192,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.basukettobooru-b04",
@@ -65216,12 +65216,12 @@
       "senses": [
         {
           "id": "ja.sense.basukettobooru-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ばすけっとぼーるは、二つのチームがボールを相手のリングに投げ入れて得点を競う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにばすけっとぼーるをします。",
-              "reading": "しゅうまつにばすけっとぼーるをします",
-              "romaji": "shuumatsunibasukettobooruoshimasu"
+              "sentence": "ばすけっとぼーるのれんしゅうで、ふりーすろーをくりかえしました。",
+              "reading": "ばすけっとぼーるのれんしゅうでふりーすろーをくりかえしました",
+              "romaji": "basukettoboorunorenshuudefuriisuroookurikaeshimashita"
             }
           ]
         }
@@ -65235,7 +65235,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bareebooru-b04",
@@ -65259,12 +65259,12 @@
       "senses": [
         {
           "id": "ja.sense.bareebooru-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ばれーぼーるは、ネットを挟んだ二つのチームが、ボールを床に落とさないように打ち合う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにばれーぼーるをします。",
-              "reading": "しゅうまつにばれーぼーるをします",
-              "romaji": "shuumatsunibareebooruoshimasu"
+              "sentence": "ばれーぼーるのしあいで、さいごのぼーるをひろいました。",
+              "reading": "ばれーぼーるのしあいでさいごのぼーるをひろいました",
+              "romaji": "bareeboorunoshiaidesaigonobooruohiroimashita"
             }
           ]
         }
@@ -65278,7 +65278,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tenisu-b04",
@@ -65302,12 +65302,12 @@
       "senses": [
         {
           "id": "ja.sense.tenisu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "てにすは、ラケットでボールを打ち、ネット越しに相手のコートへ返して得点を競う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにてにすをします。",
-              "reading": "しゅうまつにてにすをします",
-              "romaji": "shuumatsunitenisuoshimasu"
+              "sentence": "てにすのれんしゅうで、さーぶをなんどもれんしゅうしました。",
+              "reading": "てにすのれんしゅうでさーぶをなんどもれんしゅうしました",
+              "romaji": "tenisunorenshuudesaabuonandomorenshuushimashita"
             }
           ]
         }
@@ -65321,7 +65321,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.badominton-b04",
@@ -65345,12 +65345,12 @@
       "senses": [
         {
           "id": "ja.sense.badominton-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ばどみんとんは、ラケットでシャトルを打ち、ネットを挟んで相手と打ち合う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにばどみんとんをします。",
-              "reading": "しゅうまつにばどみんとんをします",
-              "romaji": "shuumatsunibadomintonoshimasu"
+              "sentence": "ばどみんとんで、しゃとるをたかくうちあげました。",
+              "reading": "ばどみんとんでしゃとるをたかくうちあげました",
+              "romaji": "badomintondeshatoruotakakuuchiagemashita"
             }
           ]
         }
@@ -65364,7 +65364,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.takkyuu-b04",
@@ -65388,12 +65388,12 @@
       "senses": [
         {
           "id": "ja.sense.takkyuu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "たっきゅうは、小さなラケットで軽いボールを打ち、卓球台のネット越しに打ち合う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにたっきゅうをします。",
-              "reading": "しゅうまつにたっきゅうをします",
-              "romaji": "shuumatsunitakkyuuoshimasu"
+              "sentence": "たっきゅうのらりーがつづき、かんきゃくがはくしゅしました。",
+              "reading": "たっきゅうのらりーがつづきかんきゃくがはくしゅしました",
+              "romaji": "takkyuunorariigatsuzukikankyakugahakushushimashita"
             }
           ]
         }
@@ -65407,7 +65407,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yakyuu-b04",
@@ -65431,12 +65431,12 @@
       "senses": [
         {
           "id": "ja.sense.yakyuu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "やきゅうは、投手が投げたボールを打者が打ち、走者が塁を回って得点を競う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにやきゅうをします。",
-              "reading": "しゅうまつにやきゅうをします",
-              "romaji": "shuumatsuniyakyuuoshimasu"
+              "sentence": "やきゅうのしあいで、せんしゅがほーむらんをうちました。",
+              "reading": "やきゅうのしあいでせんしゅがほーむらんをうちました",
+              "romaji": "yakyuunoshiaidesenshugahoomuranouchimashita"
             }
           ]
         }
@@ -65450,7 +65450,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sofutobooru-b04",
@@ -65474,12 +65474,12 @@
       "senses": [
         {
           "id": "ja.sense.sofutobooru-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "そふとぼーるは、野球に似た競技で、比較的大きなボールを使って投球や打撃を行います。",
           "examples": [
             {
-              "sentence": "しゅうまつにそふとぼーるをします。",
-              "reading": "しゅうまつにそふとぼーるをします",
-              "romaji": "shuumatsunisofutobooruoshimasu"
+              "sentence": "そふとぼーるのしあいで、ちーむがれんけつしてかちました。",
+              "reading": "そふとぼーるのしあいでちーむがれんけつしてかちました",
+              "romaji": "sofutoboorunoshiaidechiimugarenketsushitekachimashita"
             }
           ]
         }
@@ -65493,7 +65493,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ragubii-b04",
@@ -65517,12 +65517,12 @@
       "senses": [
         {
           "id": "ja.sense.ragubii-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "らぐびーは、楕円形のボールを持って走ったり蹴ったりしながら、相手の陣地へ進んで得点を競う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにらぐびーをします。",
-              "reading": "しゅうまつにらぐびーをします",
-              "romaji": "shuumatsuniragubiioshimasu"
+              "sentence": "らぐびーのせんしゅが、ぼーるをかかえてとらいをきめました。",
+              "reading": "らぐびーのせんしゅがぼーるをかかえてとらいをきめました",
+              "romaji": "ragubiinosenshugabooruokakaetetoraiokimemashita"
             }
           ]
         }
@@ -65536,7 +65536,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.amerikanfuttobooru-b04",
@@ -65560,12 +65560,12 @@
       "senses": [
         {
           "id": "ja.sense.amerikanfuttobooru-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "あめりかんふっとぼーるは、攻撃と守備を交代しながら、ボールを相手側の得点区域へ運んで得点を競う競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにあめりかんふっとぼーるをします。",
-              "reading": "しゅうまつにあめりかんふっとぼーるをします",
-              "romaji": "shuumatsuniamerikanfuttobooruoshimasu"
+              "sentence": "あめりかんふっとぼーるのしあいで、たっちだうんがきまりました。",
+              "reading": "あめりかんふっとぼーるのしあいでたっちだうんがきまりました",
+              "romaji": "amerikanfuttoboorunoshiaidetacchidaungakimarimashita"
             }
           ]
         }
@@ -65579,7 +65579,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gorufu-b04",
@@ -65603,12 +65603,12 @@
       "senses": [
         {
           "id": "ja.sense.gorufu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ごるふは、クラブでボールを打ち、できるだけ少ない打数で各ホールに入れる競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにごるふをします。",
-              "reading": "しゅうまつにごるふをします",
-              "romaji": "shuumatsunigorufuoshimasu"
+              "sentence": "ごるふのこーすで、ぼーるをぐりーんにのせました。",
+              "reading": "ごるふのこーすでぼーるをぐりーんにのせました",
+              "romaji": "gorufunokoosudebooruoguriinninosemashita"
             }
           ]
         }
@@ -65622,7 +65622,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bouringu-b04",
@@ -65646,12 +65646,12 @@
       "senses": [
         {
           "id": "ja.sense.bouringu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ぼうりんぐは、レーンの先に並んだピンを、ボールを転がして倒す競技や遊びです。",
           "examples": [
             {
-              "sentence": "しゅうまつにぼうりんぐをします。",
-              "reading": "しゅうまつにぼうりんぐをします",
-              "romaji": "shuumatsunibouringuoshimasu"
+              "sentence": "ぼうりんぐで、さいごのとうきゅうがすとらいくになりました。",
+              "reading": "ぼうりんぐでさいごのとうきゅうがすとらいくになりました",
+              "romaji": "bouringudesaigonotoukyuugasutoraikuninarimashita"
             }
           ]
         }
@@ -65665,7 +65665,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bokushingu-b04",
@@ -65689,12 +65689,12 @@
       "senses": [
         {
           "id": "ja.sense.bokushingu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ぼくしんぐは、グローブを着けた選手がリング上で拳を使って戦う格闘競技です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぼくしんぐをします。",
-              "reading": "しゅうまつにぼくしんぐをします",
-              "romaji": "shuumatsunibokushinguoshimasu"
+              "sentence": "ぼくしんぐのせんしゅが、あいてのぱんちをよけました。",
+              "reading": "ぼくしんぐのせんしゅがあいてのぱんちをよけました",
+              "romaji": "bokushingunosenshugaaitenopanchioyokemashita"
             }
           ]
         }
@@ -65708,7 +65708,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.juudou-b04",
@@ -65732,12 +65732,12 @@
       "senses": [
         {
           "id": "ja.sense.juudou-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "じゅうどうは、投げ技や固め技などを使い、相手との攻防を行う日本発祥の武道です。",
           "examples": [
             {
-              "sentence": "しゅうまつにじゅうどうをします。",
-              "reading": "しゅうまつにじゅうどうをします",
-              "romaji": "shuumatsunijuudouoshimasu"
+              "sentence": "じゅうどうのしあいで、せんしゅがきれいななげわざをきめました。",
+              "reading": "じゅうどうのしあいでせんしゅがきれいななげわざをきめました",
+              "romaji": "juudounoshiaidesenshugakireinanagewazaokimemashita"
             }
           ]
         }
@@ -65751,7 +65751,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kendou-b04",
@@ -65775,12 +65775,12 @@
       "senses": [
         {
           "id": "ja.sense.kendou-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "けんどうは、竹刀や防具を使い、決められた部位を打って勝敗を競う日本の武道です。",
           "examples": [
             {
-              "sentence": "しゅうまつにけんどうをします。",
-              "reading": "しゅうまつにけんどうをします",
-              "romaji": "shuumatsunikendouoshimasu"
+              "sentence": "けんどうのけいこで、せんせいからしないのもちかたをならいました。",
+              "reading": "けんどうのけいこでせんせいからしないのもちかたをならいました",
+              "romaji": "kendounokeikodesenseikarashinainomochikataonaraimashita"
             }
           ]
         }
@@ -65794,7 +65794,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.karate-b04",
@@ -65818,12 +65818,12 @@
       "senses": [
         {
           "id": "ja.sense.karate-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "からては、拳や足による突き、蹴り、受けなどを使う日本発祥の武道です。",
           "examples": [
             {
-              "sentence": "しゅうまつにからてをします。",
-              "reading": "しゅうまつにからてをします",
-              "romaji": "shuumatsunikarateoshimasu"
+              "sentence": "からてのれんしゅうで、きほんのつきをくりかえしました。",
+              "reading": "からてのれんしゅうできほんのつきをくりかえしました",
+              "romaji": "karatenorenshuudekihonnotsukiokurikaeshimashita"
             }
           ]
         }
@@ -65837,7 +65837,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.aikidou-b04",
@@ -65861,12 +65861,12 @@
       "senses": [
         {
           "id": "ja.sense.aikidou-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "あいきどうは、相手の力を利用した投げ技や関節技などを中心とする日本の武道です。",
           "examples": [
             {
-              "sentence": "しゅうまつにあいきどうをします。",
-              "reading": "しゅうまつにあいきどうをします",
-              "romaji": "shuumatsuniaikidouoshimasu"
+              "sentence": "あいきどうのけいこで、せんせいのうごきをまねしました。",
+              "reading": "あいきどうのけいこでせんせいのうごきをまねしました",
+              "romaji": "aikidounokeikodesenseinougokiomaneshimashita"
             }
           ]
         }
@@ -65880,7 +65880,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yoga-b04",
@@ -65904,12 +65904,12 @@
       "senses": [
         {
           "id": "ja.sense.yoga-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "よがは、呼吸や姿勢、瞑想などを組み合わせ、心身の調和を目指す運動や実践です。",
           "examples": [
             {
-              "sentence": "しゅうまつによがをします。",
-              "reading": "しゅうまつによがをします",
-              "romaji": "shuumatsuniyogaoshimasu"
+              "sentence": "あさのよがで、ゆっくりこきゅうをととのえました。",
+              "reading": "あさのよがでゆっくりこきゅうをととのえました",
+              "romaji": "asanoyogadeyukkurikokyuuototonoemashita"
             }
           ]
         }
@@ -65923,7 +65923,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.piratesu-b04",
@@ -65947,12 +65947,12 @@
       "senses": [
         {
           "id": "ja.sense.piratesu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ぴらてぃすは、呼吸と体幹の動きを意識しながら、姿勢や筋力を整える運動法です。",
           "examples": [
             {
-              "sentence": "しゅうまつにぴらてぃすをします。",
-              "reading": "しゅうまつにぴらてぃすをします",
-              "romaji": "shuumatsunipiratisuoshimasu"
+              "sentence": "ぴらてぃすのれっすんで、せなかとおなかのきんにくをうごかしました。",
+              "reading": "ぴらてぃすのれっすんでせなかとおなかのきんにくをうごかしました",
+              "romaji": "piratisunoressundesenakatoonakanokinnikuougokashimashita"
             }
           ]
         }
@@ -65966,7 +65966,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.taikai-b04",
@@ -65990,12 +65990,12 @@
       "senses": [
         {
           "id": "ja.sense.taikai-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "たいかいは、多くの選手やチームが集まり、複数の試合や競技を行う催しです。",
           "examples": [
             {
-              "sentence": "しゅうまつにたいかいをします。",
-              "reading": "しゅうまつにたいかいをします",
-              "romaji": "shuumatsunitaikaioshimasu"
+              "sentence": "らいげつ、がっこうでばすけっとぼーるのたいかいがあります。",
+              "reading": "らいげつがっこうでばすけっとぼーるのたいかいがあります",
+              "romaji": "raigetsugakkoudebasukettoboorunotaikaigaarimasu"
             }
           ]
         }
@@ -66009,7 +66009,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiai-b04",
@@ -66033,12 +66033,12 @@
       "senses": [
         {
           "id": "ja.sense.shiai-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "しあいは、競技の規則に従って、選手やチームが勝敗を競う一回の対戦です。",
           "examples": [
             {
-              "sentence": "しゅうまつにしあいをします。",
-              "reading": "しゅうまつにしあいをします",
-              "romaji": "shuumatsunishiaioshimasu"
+              "sentence": "しあいのまえに、せんしゅたちはじゅんびうんどうをしました。",
+              "reading": "しあいのまえにせんしゅたちはじゅんびうんどうをしました",
+              "romaji": "shiainomaenisenshutachihajunbiundouoshimashita"
             }
           ]
         }
@@ -66052,7 +66052,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kintore-b04",
@@ -66076,12 +66076,12 @@
       "senses": [
         {
           "id": "ja.sense.kintore-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "きんとれは、筋肉に負荷をかけて、筋力や筋肉量を高めるためのトレーニングです。",
           "examples": [
             {
-              "sentence": "しゅうまつにきんとれをします。",
-              "reading": "しゅうまつにきんとれをします",
-              "romaji": "shuumatsunikintoreoshimasu"
+              "sentence": "きんとれのあとで、たんぱくしつをふくむしょくじをとりました。",
+              "reading": "きんとれのあとでたんぱくしつをふくむしょくじをとりました",
+              "romaji": "kintorenoatodetanpakushitsuofukumushokujiotorimashita"
             }
           ]
         }
@@ -66095,7 +66095,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.danberu-b04",
@@ -66119,12 +66119,12 @@
       "senses": [
         {
           "id": "ja.sense.danberu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "だんべるは、両端に重りがついた、片手で持ち上げるための筋力トレーニング器具です。",
           "examples": [
             {
-              "sentence": "しゅうまつにだんべるをします。",
-              "reading": "しゅうまつにだんべるをします",
-              "romaji": "shuumatsunidanberuoshimasu"
+              "sentence": "だんべるをつかって、うでのきんにくをきたえました。",
+              "reading": "だんべるをつかってうでのきんにくをきたえました",
+              "romaji": "danberuotsukatteudenokinnikuokitaemashita"
             }
           ]
         }
@@ -66138,7 +66138,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.baaberu-b04",
@@ -66162,12 +66162,12 @@
       "senses": [
         {
           "id": "ja.sense.baaberu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ばーべるは、一本の棒の両端に重りを取り付け、両手で持ち上げる筋力トレーニング器具です。",
           "examples": [
             {
-              "sentence": "しゅうまつにばーべるをします。",
-              "reading": "しゅうまつにばーべるをします",
-              "romaji": "shuumatsunibaaberuoshimasu"
+              "sentence": "ばーべるをつかって、せなかとあしのきんりょくをきたえました。",
+              "reading": "ばーべるをつかってせなかとあしのきんりょくをきたえました",
+              "romaji": "baaberuotsukattesenakatoashinokinryokuokitaemashita"
             }
           ]
         }
@@ -66181,7 +66181,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yonkaiten-b04",
@@ -66205,12 +66205,12 @@
       "senses": [
         {
           "id": "ja.sense.yonkaiten-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "よんかいてんは、フィギュアスケートなどで、空中で体を四回転させるジャンプを指す言葉です。",
           "examples": [
             {
-              "sentence": "しゅうまつによんかいてんをします。",
-              "reading": "しゅうまつによんかいてんをします",
-              "romaji": "shuumatsuniyonkaitenoshimasu"
+              "sentence": "せんしゅがよんかいてんじゃんぷをせいこうさせ、かんきゃくがわきました。",
+              "reading": "せんしゅがよんかいてんじゃんぷをせいこうさせかんきゃくがわきました",
+              "romaji": "senshugayonkaitenjanpuoseikousasekankyakugawakimashita"
             }
           ]
         }
@@ -66224,7 +66224,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinpan-b04",
@@ -66248,12 +66248,12 @@
       "senses": [
         {
           "id": "ja.sense.shinpan-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "しんぱんは、競技の規則に従って試合を進行させ、反則や得点を判断する人です。",
           "examples": [
             {
-              "sentence": "しゅうまつにしんぱんをします。",
-              "reading": "しゅうまつにしんぱんをします",
-              "romaji": "shuumatsunishinpanoshimasu"
+              "sentence": "しんぱんがふえをふき、しあいをとめました。",
+              "reading": "しんぱんがふえをふきしあいをとめました",
+              "romaji": "shinpangafueofukishiaiotomemashita"
             }
           ]
         }
@@ -66267,7 +66267,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.senshu-b04",
@@ -66291,12 +66291,12 @@
       "senses": [
         {
           "id": "ja.sense.senshu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "せんしゅは、競技や試合に参加し、技術や体力を使って勝敗や記録を競う人です。",
           "examples": [
             {
-              "sentence": "しゅうまつにせんしゅをします。",
-              "reading": "しゅうまつにせんしゅをします",
-              "romaji": "shuumatsunisenshuoshimasu"
+              "sentence": "せんしゅがれんしゅうのせいかをしあいでみせました。",
+              "reading": "せんしゅがれんしゅうのせいかをしあいでみせました",
+              "romaji": "senshugarenshuunoseikaoshiaidemisemashita"
             }
           ]
         }
@@ -66310,7 +66310,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kantoku-b04",
@@ -66334,12 +66334,12 @@
       "senses": [
         {
           "id": "ja.sense.kantoku-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "かんとくは、チームや選手を指導し、練習や試合の方針を決める責任者です。",
           "examples": [
             {
-              "sentence": "しゅうまつにかんとくをします。",
-              "reading": "しゅうまつにかんとくをします",
-              "romaji": "shuumatsunikantokuoshimasu"
+              "sentence": "かんとくがせんしゅに、こうげきのほうしんをせつめいしました。",
+              "reading": "かんとくがせんしゅにこうげきのほうしんをせつめいしました",
+              "romaji": "kantokugasenshunikougekinohoushinosetsumeishimashita"
             }
           ]
         }
@@ -66353,7 +66353,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chiimu-b04",
@@ -66377,12 +66377,12 @@
       "senses": [
         {
           "id": "ja.sense.chiimu-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ちーむは、共通の目標に向かって協力して活動する選手やメンバーの集まりです。",
           "examples": [
             {
-              "sentence": "しゅうまつにちーむをします。",
-              "reading": "しゅうまつにちーむをします",
-              "romaji": "shuumatsunichiimuoshimasu"
+              "sentence": "ちーむのみんなでれんしゅうし、れんけいをたかめました。",
+              "reading": "ちーむのみんなでれんしゅうしれんけいをたかめました",
+              "romaji": "chiimunominnaderenshuushirenkeiotakamemashita"
             }
           ]
         }
@@ -66396,7 +66396,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taisen-b04",
@@ -66420,12 +66420,12 @@
       "senses": [
         {
           "id": "ja.sense.taisen-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "たいせんは、二つのチームや選手が競技で向かい合い、勝敗を競うことです。",
           "examples": [
             {
-              "sentence": "しゅうまつにたいせんをします。",
-              "reading": "しゅうまつにたいせんをします",
-              "romaji": "shuumatsunitaisenoshimasu"
+              "sentence": "らいしゅうのたいせんあいてが、きょうはっぴょうされました。",
+              "reading": "らいしゅうのたいせんあいてがきょうはっぴょうされました",
+              "romaji": "raishuunotaisenaitegakyouhappyousaremashita"
             }
           ]
         }
@@ -66439,7 +66439,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shouri-b04",
@@ -66463,12 +66463,12 @@
       "senses": [
         {
           "id": "ja.sense.shouri-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "しょうりは、試合や競争で相手を上回り、勝つことです。",
           "examples": [
             {
-              "sentence": "しゅうまつにしょうりをします。",
-              "reading": "しゅうまつにしょうりをします",
-              "romaji": "shuumatsunishourioshimasu"
+              "sentence": "さいごのしゅーとがきまり、ちーむがしょうりしました。",
+              "reading": "さいごのしゅーとがきまりちーむがしょうりしました",
+              "romaji": "saigonoshuutogakimarichiimugashourishimashita"
             }
           ]
         }
@@ -66482,7 +66482,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.haiboku-b04",
@@ -66506,12 +66506,12 @@
       "senses": [
         {
           "id": "ja.sense.haiboku-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "はいぼくは、試合や競争で相手に負けることです。",
           "examples": [
             {
-              "sentence": "しゅうまつにはいぼくをします。",
-              "reading": "しゅうまつにはいぼくをします",
-              "romaji": "shuumatsunihaibokuoshimasu"
+              "sentence": "はいぼくのあとで、せんしゅたちはしあいをふりかえりました。",
+              "reading": "はいぼくのあとでせんしゅたちはしあいをふりかえりました",
+              "romaji": "haibokunoatodesenshutachihashiaiofurikaerimashita"
             }
           ]
         }
@@ -66525,7 +66525,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hikiwake-b04",
@@ -66549,12 +66549,12 @@
       "senses": [
         {
           "id": "ja.sense.hikiwake-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ひきわけは、試合が終わったときに、両者の得点や成績が同じで勝敗がつかないことです。",
           "examples": [
             {
-              "sentence": "しゅうまつにひきわけをします。",
-              "reading": "しゅうまつにひきわけをします",
-              "romaji": "shuumatsunihikiwakeoshimasu"
+              "sentence": "りょうちーむがてんをとりあい、しあいはひきわけになりました。",
+              "reading": "りょうちーむがてんをとりあいしあいはひきわけになりました",
+              "romaji": "ryouchiimugatenotoriaishiaihahikiwakeninarimashita"
             }
           ]
         }
@@ -66568,7 +66568,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tokuten-b04",
@@ -66592,12 +66592,12 @@
       "senses": [
         {
           "id": "ja.sense.tokuten-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "とくてんは、競技の規則に従って、成功したプレーなどに与えられる点数です。",
           "examples": [
             {
-              "sentence": "しゅうまつにとくてんをします。",
-              "reading": "しゅうまつにとくてんをします",
-              "romaji": "shuumatsunitokutenoshimasu"
+              "sentence": "このしゅーとで、ちーむにさんとくてんがはいりました。",
+              "reading": "このしゅーとでちーむにさんとくてんがはいりました",
+              "romaji": "konoshuutodechiimunisantokutengahairimashita"
             }
           ]
         }
@@ -66611,7 +66611,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kiroku-b04",
@@ -66635,12 +66635,12 @@
       "senses": [
         {
           "id": "ja.sense.kiroku-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "きろくは、競技や練習などで達成した時間、距離、得点などを記録した結果です。",
           "examples": [
             {
-              "sentence": "しゅうまつにきろくをします。",
-              "reading": "しゅうまつにきろくをします",
-              "romaji": "shuumatsunikirokuoshimasu"
+              "sentence": "せんしゅがじぶんのさいこうきろくをこうしんしました。",
+              "reading": "せんしゅがじぶんのさいこうきろくをこうしんしました",
+              "romaji": "senshugajibunnosaikoukirokuokoushinshimashita"
             }
           ]
         }
@@ -66654,7 +66654,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.medaru-b04",
@@ -66678,12 +66678,12 @@
       "senses": [
         {
           "id": "ja.sense.medaru-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "めだるは、競技会などで優れた成績を収めた人に贈られる、金属製の記念品です。",
           "examples": [
             {
-              "sentence": "しゅうまつにめだるをします。",
-              "reading": "しゅうまつにめだるをします",
-              "romaji": "shuumatsunimedaruoshimasu"
+              "sentence": "ゆうしょうしたせんしゅに、きんめだるがわたされました。",
+              "reading": "ゆうしょうしたせんしゅにきんめだるがわたされました",
+              "romaji": "yuushoushitasenshunikinmedarugawatasaremashita"
             }
           ]
         }
@@ -66697,7 +66697,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yuushou-b04",
@@ -66721,12 +66721,12 @@
       "senses": [
         {
           "id": "ja.sense.yuushou-b04.1",
-          "definitionJa": "運動、競技、体力づくりやスポーツ活動に関係する語。",
+          "definitionJa": "ゆうしょうは、大会や競技で最も良い成績を収め、優勝者となることです。",
           "examples": [
             {
-              "sentence": "しゅうまつにゆうしょうをします。",
-              "reading": "しゅうまつにゆうしょうをします",
-              "romaji": "shuumatsuniyuushouoshimasu"
+              "sentence": "けっしょうでかったちーむが、たいかいのゆうしょうをはたしました。",
+              "reading": "けっしょうでかったちーむがたいかいのゆうしょうをはたしました",
+              "romaji": "kesshoudekattachiimugataikainoyuushouohatashimashita"
             }
           ]
         }
@@ -66740,7 +66740,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsumari-b04",
