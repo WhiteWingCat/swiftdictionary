@@ -254,6 +254,50 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("名詞","ja","en"),"noun")
         self.assertEqual(worker.map_pos_base("noun","en","zh"),"名词")
 
+    def test_batch_structural_failure_retries_one_record_before_rejecting(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["An item used to protect someone from rain." for _ in texts]
+            def translate_headwords_batch(self,items,source,target):
+                return ["umbrella" for _ in items]
+        class FakeGate:
+            def score(self,source,target): return 0.95
+        source={
+            "headword":"かさ","part_of_speech":"名詞",
+            "definition":"雨の日に使い、雨を防ぐために頭上に広げる道具です。"
+        }
+        batch_result=(
+            {"headword":"umbrella","part_of_speech":"noun",
+             "definition":"雨の日に使い、雨を防ぐために頭上に広げる道具です。"},
+            ["雨の日に使い、雨を防ぐために頭上に広げる道具です。"],
+            ["雨の日に使い、雨を防ぐために頭上に広げる道具です。"]
+        )
+        translated,similarity,elapsed=worker.fallback_single_record_translation(
+            source,"dictionary_entry","ja","en",FakeTranslator(),FakeGate()
+        )
+        self.assertEqual(translated[0]["definition"],"An item used to protect someone from rain.")
+        self.assertEqual(translated[0]["headword"],"umbrella")
+        self.assertGreater(similarity,worker.MIN_SIMILARITY)
+        self.assertGreaterEqual(elapsed,0)
+        self.assertTrue(worker.structural_errors(
+            source,batch_result[0],"ja","en","dictionary_entry"
+        ))
+
+    def test_single_record_fallback_remains_fail_closed_on_untranslated_japanese(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["雨の日に使う道具です。" for _ in texts]
+            def translate_headwords_batch(self,items,source,target):
+                return ["umbrella" for _ in items]
+        class FakeGate:
+            def score(self,source,target): return 0.95
+        source={"headword":"かさ","part_of_speech":"名詞",
+                "definition":"雨の日に使う道具です。"}
+        with self.assertRaisesRegex(ValueError,"failed structural QA"):
+            worker.fallback_single_record_translation(
+                source,"dictionary_entry","ja","en",FakeTranslator(),FakeGate()
+            )
+
     def test_batch_reviewer_restores_index_order_and_checks_each_translation(self):
         class FakeModel:
             def __init__(self): self.calls=[]
