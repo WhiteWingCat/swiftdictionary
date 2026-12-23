@@ -44151,7 +44151,7 @@
             {
               "sentence": "あついひはひかげでやすむとすずしいです。",
               "reading": "あついひはひかげでやすむとすずしいです",
-              "romaji": "atsuihihahikagedeyasumutosuzushiidesu"
+              "romaji": "atsuihiwahikagedeyasumutosuzushiidesu"
             }
           ]
         }
@@ -44165,7 +44165,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.soyokaze-b04",
@@ -44538,7 +44538,7 @@
             {
               "sentence": "つゆのあいだはあめのひがつづきます。",
               "reading": "つゆのあいだはあめのひがつづきます",
-              "romaji": "tsuyunoaidahaamenohigatsuzukimasu"
+              "romaji": "tsuyunoaidawaamenohigatsuzukimasu"
             }
           ]
         }
@@ -44552,7 +44552,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.kasumi-b04",
@@ -44796,7 +44796,7 @@
             {
               "sentence": "あめのひはへやのしっけがたかくなります。",
               "reading": "あめのひはへやのしっけがたかくなります",
-              "romaji": "amenohihaheyanoshikkegatakakunarimasu"
+              "romaji": "amenohiwaheyanoshikkegatakakunarimasu"
             }
           ]
         }
@@ -44810,7 +44810,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.kawaki-b04",
@@ -45097,7 +45097,7 @@
             {
               "sentence": "らくようじゅはあきになるとはをおとします。",
               "reading": "らくようじゅはあきになるとはをおとします",
-              "romaji": "rakuyoujuhaakininarutohaootoshimasu"
+              "romaji": "rakuyoujuwaakininarutohaootoshimasu"
             }
           ]
         }
@@ -45111,7 +45111,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.shokubutsu-b04",
@@ -45226,7 +45226,7 @@
             {
               "sentence": "こんちゅうのからだは、あたま・むね・はらにわかれています。",
               "reading": "こんちゅうのからだはあたま・むね・はらにわかれています",
-              "romaji": "konchuunokaradahaatamamuneharaniwakareteimasu"
+              "romaji": "konchuunokaradawaatamamuneharaniwakareteimasu"
             }
           ]
         }
@@ -45240,7 +45240,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.choucho-b04",
@@ -46129,7 +46129,7 @@
             {
               "sentence": "しかのおすにはりっぱなつのがあります。",
               "reading": "しかのおすにはりっぱなつのがあります",
-              "romaji": "shikanoosuniharippanatsunogaarimasu"
+              "romaji": "shikanoosuniwarippanatsunogaarimasu"
             }
           ]
         }
@@ -46143,7 +46143,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.saru-b04",
@@ -46602,7 +46602,7 @@
             {
               "sentence": "らくだはすなばくでもながいきょりをあるけます。",
               "reading": "らくだはすなばくでもながいきょりをあるけます",
-              "romaji": "rakudahasunabakudemonagaikyorioarukemasu"
+              "romaji": "rakudawasanabakudemonagaikyorioarukemasu"
             }
           ]
         }
@@ -46616,7 +46616,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.iruka-b04",
@@ -47247,7 +47247,7 @@
             {
               "sentence": "うんどうのあとには、すいぶんをほきゅうしましょう。",
               "reading": "うんどうのあとにはすいぶんをほきゅうしましょう",
-              "romaji": "undounoatonihasuibunohokyuushimashou"
+              "romaji": "undounoatoniwasuibunohokyuushimashou"
             }
           ]
         }
@@ -47261,7 +47261,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.eiyou-b04",
@@ -47333,7 +47333,7 @@
             {
               "sentence": "しょくよくがないときは、むりをせずにすこしずつたべます。",
               "reading": "しょくよくがないときはむりをせずにすこしずつたべます",
-              "romaji": "shokuyokuganaitokihamuriosezunisukoshizutsutabemasu"
+              "romaji": "shokuyokuganaitokiwamuriosezunisukoshizutsutabemasu"
             }
           ]
         }
@@ -47347,7 +47347,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.shouka-b04",
@@ -47419,7 +47419,7 @@
             {
               "sentence": "けつあつをはかるときは、すわってしばらくやすみます。",
               "reading": "けつあつをはかるときはすわってしばらくやすみます",
-              "romaji": "ketsuatsuohakarutokihasuwatteshibarakuyasumimasu"
+              "romaji": "ketsuatsuohakarutokiwasuwatteshibarakuyasumimasu"
             }
           ]
         }
@@ -47433,7 +47433,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.myakuhaku-b04",
@@ -47505,7 +47505,7 @@
             {
               "sentence": "しんぞうは、けつえきをからだじゅうにおくります。",
               "reading": "しんぞうはけつえきをからだじゅうにおくります",
-              "romaji": "shinzouhaketsuekiokaradajuuniokurimasu"
+              "romaji": "shinzouwaketsuekiokaradajuuniokurimasu"
             }
           ]
         }
@@ -47519,7 +47519,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.hai-b04",
@@ -47634,7 +47634,7 @@
             {
               "sentence": "ちょうでは、えいようやすいぶんがきゅうしゅうされます。",
               "reading": "ちょうではえいようやすいぶんがきゅうしゅうされます",
-              "romaji": "choudehaeiyouyasuibungakyuushuusaremasu"
+              "romaji": "choudewaeiyouyasuibungakyuushuusaremasu"
             }
           ]
         }
@@ -47648,7 +47648,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.jinzou-b04",
@@ -47677,7 +47677,7 @@
             {
               "sentence": "じんぞうは、けつえきからよぶんなものをとりのぞきます。",
               "reading": "じんぞうはけつえきからよぶんなものをとりのぞきます",
-              "romaji": "jinzouhaketsuekikarayobunnamonootorinozokimasu"
+              "romaji": "jinzouwaketsuekikarayobunnamonootorinozokimasu"
             }
           ]
         }
@@ -47691,7 +47691,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.kanzou-b04",
@@ -47720,7 +47720,7 @@
             {
               "sentence": "かんぞうは、えいようのちょうせいやかいどくをおこないます。",
               "reading": "かんぞうはえいようのちょうせいやかいどくをおこないます",
-              "romaji": "kanzouhaeiyounochouseiyakaidokuookonaimasu"
+              "romaji": "kanzouwaeiyounochouseiyakaidokuookonaimasu"
             }
           ]
         }
@@ -47734,7 +47734,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.nodo-b04",
@@ -48838,7 +48838,7 @@
             {
               "sentence": "びょうきのよぼうには、てあらいもたいせつです。",
               "reading": "びょうきのよぼうにはてあらいもたいせつです",
-              "romaji": "byoukinoyobounihatearaimotaisetsudesu"
+              "romaji": "byoukinoyobouniwatearaimotaisetsudesu"
             }
           ]
         }
@@ -48852,7 +48852,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3
+      "revision": 4
     },
     {
       "id": "ja.word.kenshin-b04",
