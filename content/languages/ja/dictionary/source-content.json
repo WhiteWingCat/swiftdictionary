@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-07",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-08",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -44103,7 +44103,7 @@
       "senses": [
         {
           "id": "ja.sense.hinata-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ひなたは、日光が直接当たって明るく暖かい場所を指します。",
           "examples": [
             {
               "sentence": "きょうはひなたをかんさつしました。",
@@ -44122,7 +44122,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hikage-b04",
@@ -44146,7 +44146,7 @@
       "senses": [
         {
           "id": "ja.sense.hikage-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ひかげは、建物や木などに日光が遮られて、日が当たらない場所です。",
           "examples": [
             {
               "sentence": "きょうはひかげをかんさつしました。",
@@ -44165,7 +44165,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soyokaze-b04",
@@ -44189,7 +44189,7 @@
       "senses": [
         {
           "id": "ja.sense.soyokaze-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "そよかぜは、肌に心地よく感じられる、弱く穏やかな風です。",
           "examples": [
             {
               "sentence": "きょうはそよかぜをかんさつしました。",
@@ -44208,7 +44208,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsumujikaze-b04",
@@ -44232,7 +44232,7 @@
       "senses": [
         {
           "id": "ja.sense.tsumujikaze-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "つむじかぜは、地面近くで空気が渦を巻き、砂や落ち葉などを巻き上げる風です。",
           "examples": [
             {
               "sentence": "きょうはつむじかぜをかんさつしました。",
@@ -44251,7 +44251,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kosame-b04",
@@ -44275,7 +44275,7 @@
       "senses": [
         {
           "id": "ja.sense.kosame-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "こさめは、雨粒が細かく、降り方の弱い雨です。",
           "examples": [
             {
               "sentence": "きょうはこさめをかんさつしました。",
@@ -44294,7 +44294,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ooame-b04",
@@ -44318,7 +44318,7 @@
       "senses": [
         {
           "id": "ja.sense.ooame-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "おおあめは、短い時間または広い範囲に大量に降る雨です。",
           "examples": [
             {
               "sentence": "きょうはおおあめをかんさつしました。",
@@ -44337,7 +44337,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koyuki-b04",
@@ -44361,7 +44361,7 @@
       "senses": [
         {
           "id": "ja.sense.koyuki-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "こゆきは、降る量が少ない雪、または少しだけ降る雪を指します。",
           "examples": [
             {
               "sentence": "きょうはこゆきをかんさつしました。",
@@ -44380,7 +44380,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.botanyuki-b04",
@@ -44404,7 +44404,7 @@
       "senses": [
         {
           "id": "ja.sense.botanyuki-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ぼたんゆきは、牡丹の花びらのように大きな雪片がゆっくり降る雪です。",
           "examples": [
             {
               "sentence": "きょうはぼたんゆきをかんさつしました。",
@@ -44423,7 +44423,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mizore-b04",
@@ -44447,7 +44447,7 @@
       "senses": [
         {
           "id": "ja.sense.mizore-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "みぞれは、雨と雪が混じった状態で降るものです。",
           "examples": [
             {
               "sentence": "きょうはみぞれをかんさつしました。",
@@ -44466,7 +44466,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shimo-b04",
@@ -44490,7 +44490,7 @@
       "senses": [
         {
           "id": "ja.sense.shimo-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しもは、冷えた地面や植物の表面にできる、細かな氷の結晶です。",
           "examples": [
             {
               "sentence": "きょうはしもをかんさつしました。",
@@ -44509,7 +44509,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsuyu-b04",
@@ -44533,7 +44533,7 @@
       "senses": [
         {
           "id": "ja.sense.tsuyu-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "つゆは、日本で初夏ごろに続く、雨の多い季節を指します。",
           "examples": [
             {
               "sentence": "きょうはつゆをかんさつしました。",
@@ -44552,7 +44552,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kasumi-b04",
@@ -44576,7 +44576,7 @@
       "senses": [
         {
           "id": "ja.sense.kasumi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かすみは、空気中の水滴や細かな粒子によって、遠くの景色がぼんやり見える現象です。",
           "examples": [
             {
               "sentence": "きょうはかすみをかんさつしました。",
@@ -44595,7 +44595,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.moya-b04",
@@ -44619,7 +44619,7 @@
       "senses": [
         {
           "id": "ja.sense.moya-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "もやは、地表近くに細かな水滴が浮かび、遠くが見えにくくなる薄い霧状の現象です。",
           "examples": [
             {
               "sentence": "きょうはもやをかんさつしました。",
@@ -44638,7 +44638,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hyou-b04",
@@ -44662,7 +44662,7 @@
       "senses": [
         {
           "id": "ja.sense.hyou-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ひょうは、発達した雲から降ってくる、氷でできた粒です。",
           "examples": [
             {
               "sentence": "きょうはひょうをかんさつしました。",
@@ -44681,7 +44681,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsurara-b04",
@@ -44705,7 +44705,7 @@
       "senses": [
         {
           "id": "ja.sense.tsurara-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "つららは、屋根の端などから垂れ下がる、棒のような形に凍った水です。",
           "examples": [
             {
               "sentence": "きょうはつららをかんさつしました。",
@@ -44724,7 +44724,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanki-b04",
@@ -44748,7 +44748,7 @@
       "senses": [
         {
           "id": "ja.sense.kanki-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かんきは、室内の空気を外の新鮮な空気と入れ替えることです。",
           "examples": [
             {
               "sentence": "きょうはかんきをかんさつしました。",
@@ -44767,7 +44767,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shikke-b04",
@@ -44791,7 +44791,7 @@
       "senses": [
         {
           "id": "ja.sense.shikke-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しっけは、空気や物に水分が多く含まれ、じめじめしている状態です。",
           "examples": [
             {
               "sentence": "きょうはしっけをかんさつしました。",
@@ -44810,7 +44810,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kawaki-b04",
@@ -44834,7 +44834,7 @@
       "senses": [
         {
           "id": "ja.sense.kawaki-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かわきは、水分が少なくなって乾いた状態、または乾いていくことです。",
           "examples": [
             {
               "sentence": "きょうはかわきをかんさつしました。",
@@ -44853,7 +44853,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinrin-b04",
@@ -44877,7 +44877,7 @@
       "senses": [
         {
           "id": "ja.sense.shinrin-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しんりんは、広い範囲に多くの樹木が集まって生えている場所です。",
           "examples": [
             {
               "sentence": "きょうはしんりんをかんさつしました。",
@@ -44896,7 +44896,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jurin-b04",
@@ -44920,7 +44920,7 @@
       "senses": [
         {
           "id": "ja.sense.jurin-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "じゅりんは、樹木がまとまって生えている林や木立を指します。",
           "examples": [
             {
               "sentence": "きょうはじゅりんをかんさつしました。",
@@ -44939,7 +44939,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kusahara-b04",
@@ -44963,7 +44963,7 @@
       "senses": [
         {
           "id": "ja.sense.kusahara-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "くさはらは、草が一面に生えている、開けた土地です。",
           "examples": [
             {
               "sentence": "きょうはくさはらをかんさつしました。",
@@ -44982,7 +44982,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shigemi-b04",
@@ -45006,7 +45006,7 @@
       "senses": [
         {
           "id": "ja.sense.shigemi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しげみは、草や低い木が密集して生い茂っている場所です。",
           "examples": [
             {
               "sentence": "きょうはしげみをかんさつしました。",
@@ -45025,7 +45025,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinyouju-b04",
@@ -45049,7 +45049,7 @@
       "senses": [
         {
           "id": "ja.sense.shinyouju-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しんようじゅは、細い葉やうろこ状の葉を持ち、季節を問わず葉をつける樹木の総称です。",
           "examples": [
             {
               "sentence": "きょうはしんようじゅをかんさつしました。",
@@ -45068,7 +45068,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rakuyouju-b04",
@@ -45092,7 +45092,7 @@
       "senses": [
         {
           "id": "ja.sense.rakuyouju-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "らくようじゅは、秋などに葉を落とし、季節によって葉のない時期がある樹木です。",
           "examples": [
             {
               "sentence": "きょうはらくようじゅをかんさつしました。",
@@ -45111,7 +45111,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokubutsu-b04",
@@ -45135,7 +45135,7 @@
       "senses": [
         {
           "id": "ja.sense.shokubutsu-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しょくぶつは、根や茎、葉などを持ち、光合成を行う生物の仲間です。",
           "examples": [
             {
               "sentence": "きょうはしょくぶつをかんさつしました。",
@@ -45154,7 +45154,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.doubutsu-b04",
@@ -45178,7 +45178,7 @@
       "senses": [
         {
           "id": "ja.sense.doubutsu-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "どうぶつは、食物を取り入れて生き、成長や運動を行う生物の仲間です。",
           "examples": [
             {
               "sentence": "きょうはどうぶつをかんさつしました。",
@@ -45197,7 +45197,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.konchuu-b04",
@@ -45221,7 +45221,7 @@
       "senses": [
         {
           "id": "ja.sense.konchuu-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "こんちゅうは、体が頭・胸・腹に分かれ、胸に三対の脚を持つ節足動物です。",
           "examples": [
             {
               "sentence": "きょうはこんちゅうをかんさつしました。",
@@ -45240,7 +45240,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.choucho-b04",
@@ -45264,7 +45264,7 @@
       "senses": [
         {
           "id": "ja.sense.choucho-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ちょうちょは、幅広い翅に細かな鱗粉があり、花の蜜などを吸う昆虫です。",
           "examples": [
             {
               "sentence": "きょうはちょうちょをかんさつしました。",
@@ -45283,7 +45283,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kabutomushi-b04",
@@ -45307,7 +45307,7 @@
       "senses": [
         {
           "id": "ja.sense.kabutomushi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かぶとむしは、雄の頭に角のような突起がある、大型のコガネムシ科の昆虫です。",
           "examples": [
             {
               "sentence": "きょうはかぶとむしをかんさつしました。",
@@ -45326,7 +45326,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.semi-b04",
@@ -45350,7 +45350,7 @@
       "senses": [
         {
           "id": "ja.sense.semi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "せみは、雄が腹部の発音器を使って、夏に大きな声で鳴く昆虫です。",
           "examples": [
             {
               "sentence": "きょうはせみをかんさつしました。",
@@ -45369,7 +45369,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tonbo-b04",
@@ -45393,7 +45393,7 @@
       "senses": [
         {
           "id": "ja.sense.tonbo-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "とんぼは、細長い体と二対の翅を持ち、空中を素早く飛ぶ昆虫です。",
           "examples": [
             {
               "sentence": "きょうはとんぼをかんさつしました。",
@@ -45412,7 +45412,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.batta-b04",
@@ -45436,7 +45436,7 @@
       "senses": [
         {
           "id": "ja.sense.batta-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ばったは、発達した後ろ脚で跳びはね、草などを食べる昆虫です。",
           "examples": [
             {
               "sentence": "きょうはばったをかんさつしました。",
@@ -45455,7 +45455,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ari-b04",
@@ -45479,7 +45479,7 @@
       "senses": [
         {
           "id": "ja.sense.ari-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ありは、集団で巣を作り、餌を運んで生活する小さな昆虫です。",
           "examples": [
             {
               "sentence": "きょうはありをかんさつしました。",
@@ -45498,7 +45498,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mimizu-b04",
@@ -45522,7 +45522,7 @@
       "senses": [
         {
           "id": "ja.sense.mimizu-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "みみずは、細長く柔らかい体を持ち、土の中で生活する環形動物です。",
           "examples": [
             {
               "sentence": "きょうはみみずをかんさつしました。",
@@ -45541,7 +45541,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaeru-b04",
@@ -45565,7 +45565,7 @@
       "senses": [
         {
           "id": "ja.sense.kaeru-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かえるは、水辺で暮らすことが多く、成長すると四本の脚で跳ねる両生類です。",
           "examples": [
             {
               "sentence": "きょうはかえるをかんさつしました。",
@@ -45584,7 +45584,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hebi-b04",
@@ -45608,7 +45608,7 @@
       "senses": [
         {
           "id": "ja.sense.hebi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "へびは、脚がなく、細長い体をくねらせて地面などを移動する爬虫類です。",
           "examples": [
             {
               "sentence": "きょうはへびをかんさつしました。",
@@ -45627,7 +45627,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kame-b04",
@@ -45651,7 +45651,7 @@
       "senses": [
         {
           "id": "ja.sense.kame-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かめは、背中と腹側に硬い甲羅を持つ爬虫類です。",
           "examples": [
             {
               "sentence": "きょうはかめをかんさつしました。",
@@ -45670,7 +45670,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tokage-b04",
@@ -45694,7 +45694,7 @@
       "senses": [
         {
           "id": "ja.sense.tokage-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "とかげは、うろこに覆われた体と四本の脚を持つ種類が多い爬虫類です。",
           "examples": [
             {
               "sentence": "きょうはとかげをかんさつしました。",
@@ -45713,7 +45713,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koumori-b04",
@@ -45737,7 +45737,7 @@
       "senses": [
         {
           "id": "ja.sense.koumori-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "こうもりは、前脚の指の間にある皮膜を広げて飛ぶことができる哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはこうもりをかんさつしました。",
@@ -45756,7 +45756,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fukurou-b04",
@@ -45780,7 +45780,7 @@
       "senses": [
         {
           "id": "ja.sense.fukurou-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ふくろうは、大きな目と曲がったくちばしを持ち、夜に活動する種類が多い鳥です。",
           "examples": [
             {
               "sentence": "きょうはふくろうをかんさつしました。",
@@ -45799,7 +45799,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suzume-b04",
@@ -45823,7 +45823,7 @@
       "senses": [
         {
           "id": "ja.sense.suzume-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "すずめは、人家の近くにも暮らし、群れで行動することが多い小型の鳥です。",
           "examples": [
             {
               "sentence": "きょうはすずめをかんさつしました。",
@@ -45842,7 +45842,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.karasu-b04",
@@ -45866,7 +45866,7 @@
       "senses": [
         {
           "id": "ja.sense.karasu-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "からすは、黒い羽を持つ種類がよく知られ、学習能力の高い鳥です。",
           "examples": [
             {
               "sentence": "きょうはからすをかんさつしました。",
@@ -45885,7 +45885,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hato-b04",
@@ -45909,7 +45909,7 @@
       "senses": [
         {
           "id": "ja.sense.hato-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "はとは、丸みのある体と短い首を持ち、街中や森林などで見られる鳥です。",
           "examples": [
             {
               "sentence": "きょうははとをかんさつしました。",
@@ -45928,7 +45928,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsubame-b04",
@@ -45952,7 +45952,7 @@
       "senses": [
         {
           "id": "ja.sense.tsubame-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "つばめは、長い翼で素早く飛び、飛びながら昆虫を捕らえる渡り鳥です。",
           "examples": [
             {
               "sentence": "きょうはつばめをかんさつしました。",
@@ -45971,7 +45971,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kamome-b04",
@@ -45995,7 +45995,7 @@
       "senses": [
         {
           "id": "ja.sense.kamome-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かもめは、海岸や湖の近くで暮らし、水辺で餌を探す鳥です。",
           "examples": [
             {
               "sentence": "きょうはかもめをかんさつしました。",
@@ -46014,7 +46014,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taka-b04",
@@ -46038,7 +46038,7 @@
       "senses": [
         {
           "id": "ja.sense.taka-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "たかは、鋭い爪とくちばしで小動物などを捕らえる猛禽類です。",
           "examples": [
             {
               "sentence": "きょうはたかをかんさつしました。",
@@ -46057,7 +46057,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.washi-b04",
@@ -46081,7 +46081,7 @@
       "senses": [
         {
           "id": "ja.sense.washi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "わしは、体が大きく、強い脚と鋭い爪を持つ猛禽類です。",
           "examples": [
             {
               "sentence": "きょうはわしをかんさつしました。",
@@ -46100,7 +46100,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shika-b04",
@@ -46124,7 +46124,7 @@
       "senses": [
         {
           "id": "ja.sense.shika-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しかは、細長い脚を持つ草食性の哺乳類で、雄には枝分かれした角が生える種類がいます。",
           "examples": [
             {
               "sentence": "きょうはしかをかんさつしました。",
@@ -46143,7 +46143,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.saru-b04",
@@ -46167,7 +46167,7 @@
       "senses": [
         {
           "id": "ja.sense.saru-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "さるは、手足で枝をつかむことができ、群れで生活する種類が多い哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはさるをかんさつしました。",
@@ -46186,7 +46186,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kitsune-b04",
@@ -46210,7 +46210,7 @@
       "senses": [
         {
           "id": "ja.sense.kitsune-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "きつねは、とがった耳とふさふさした尾を持つ、イヌ科の哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはきつねをかんさつしました。",
@@ -46229,7 +46229,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tanuki-b04",
@@ -46253,7 +46253,7 @@
       "senses": [
         {
           "id": "ja.sense.tanuki-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "たぬきは、日本などに生息するイヌ科の哺乳類で、丸い体と顔の模様が特徴です。",
           "examples": [
             {
               "sentence": "きょうはたぬきをかんさつしました。",
@@ -46272,7 +46272,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.risu-b04",
@@ -46296,7 +46296,7 @@
       "senses": [
         {
           "id": "ja.sense.risu-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "りすは、長い尾を持ち、木登りが得意な小型のげっ歯類です。",
           "examples": [
             {
               "sentence": "きょうはりすをかんさつしました。",
@@ -46315,7 +46315,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.usagi-b04",
@@ -46339,7 +46339,7 @@
       "senses": [
         {
           "id": "ja.sense.usagi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "うさぎは、長い耳と発達した後ろ脚を持ち、草などを食べる哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはうさぎをかんさつしました。",
@@ -46358,7 +46358,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hitsuji-b04",
@@ -46382,7 +46382,7 @@
       "senses": [
         {
           "id": "ja.sense.hitsuji-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ひつじは、厚い毛に覆われ、毛や肉を得るために飼育されることが多い家畜です。",
           "examples": [
             {
               "sentence": "きょうはひつじをかんさつしました。",
@@ -46401,7 +46401,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yagi-b04",
@@ -46425,7 +46425,7 @@
       "senses": [
         {
           "id": "ja.sense.yagi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "やぎは、角とひげを持つことが多く、草や木の葉を食べる家畜です。",
           "examples": [
             {
               "sentence": "きょうはやぎをかんさつしました。",
@@ -46444,7 +46444,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ushi-b04",
@@ -46468,7 +46468,7 @@
       "senses": [
         {
           "id": "ja.sense.ushi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "うしは、草を反芻して食べる大型の家畜で、乳や肉を得るために飼育されます。",
           "examples": [
             {
               "sentence": "きょうはうしをかんさつしました。",
@@ -46487,7 +46487,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.uma-b04",
@@ -46511,7 +46511,7 @@
       "senses": [
         {
           "id": "ja.sense.uma-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "うまは、長い脚と丈夫なひづめを持ち、人を乗せたり荷物を運んだりするために飼育されてきた草食哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはうまをかんさつしました。",
@@ -46530,7 +46530,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.buta-b04",
@@ -46554,7 +46554,7 @@
       "senses": [
         {
           "id": "ja.sense.buta-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ぶたは、鼻先が発達した家畜で、主に肉を得るために飼育されます。",
           "examples": [
             {
               "sentence": "きょうはぶたをかんさつしました。",
@@ -46573,7 +46573,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.rakuda-b04",
@@ -46597,7 +46597,7 @@
       "senses": [
         {
           "id": "ja.sense.rakuda-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "らくだは、背中のこぶに脂肪を蓄え、乾燥した地域での移動に適した哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはらくだをかんさつしました。",
@@ -46616,7 +46616,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.iruka-b04",
@@ -46640,7 +46640,7 @@
       "senses": [
         {
           "id": "ja.sense.iruka-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "いるかは、海に暮らす鯨類の一種で、音を使って周囲を探りながら泳ぎます。",
           "examples": [
             {
               "sentence": "きょうはいるかをかんさつしました。",
@@ -46659,7 +46659,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kujira-b04",
@@ -46683,7 +46683,7 @@
       "senses": [
         {
           "id": "ja.sense.kujira-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "くじらは、海で生活しながら肺で呼吸する、大型の哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはくじらをかんさつしました。",
@@ -46702,7 +46702,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.azarashi-b04",
@@ -46726,7 +46726,7 @@
       "senses": [
         {
           "id": "ja.sense.azarashi-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "あざらしは、四肢がひれ状に発達し、海で泳いで魚などを捕らえる哺乳類です。",
           "examples": [
             {
               "sentence": "きょうはあざらしをかんさつしました。",
@@ -46745,7 +46745,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pengin-b04",
@@ -46769,7 +46769,7 @@
       "senses": [
         {
           "id": "ja.sense.pengin-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "ぺんぎんは、飛ぶことはできませんが、翼をひれのように使って海中を泳ぐ鳥です。",
           "examples": [
             {
               "sentence": "きょうはぺんぎんをかんさつしました。",
@@ -46788,7 +46788,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kurage-b04",
@@ -46812,7 +46812,7 @@
       "senses": [
         {
           "id": "ja.sense.kurage-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "くらげは、柔らかな体と触手を持ち、水中を漂いながら生活する刺胞動物です。",
           "examples": [
             {
               "sentence": "きょうはくらげをかんさつしました。",
@@ -46831,7 +46831,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sango-b04",
@@ -46855,7 +46855,7 @@
       "senses": [
         {
           "id": "ja.sense.sango-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "さんごは、小さな動物が集まって石灰質の骨格を作り、海中に群体や礁を形成する生物です。",
           "examples": [
             {
               "sentence": "きょうはさんごをかんさつしました。",
@@ -46874,7 +46874,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaigara-b04",
@@ -46898,7 +46898,7 @@
       "senses": [
         {
           "id": "ja.sense.kaigara-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "かいがらは、貝の柔らかい体を守っていた硬い殻で、浜辺に打ち上げられることがあります。",
           "examples": [
             {
               "sentence": "きょうはかいがらをかんさつしました。",
@@ -46917,7 +46917,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiokaze-b04",
@@ -46941,7 +46941,7 @@
       "senses": [
         {
           "id": "ja.sense.shiokaze-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しおかぜは、海から吹いてくる、塩分を含んだ空気を伴う風です。",
           "examples": [
             {
               "sentence": "きょうはしおかぜをかんさつしました。",
@@ -46960,7 +46960,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shiodamari-b04",
@@ -46984,7 +46984,7 @@
       "senses": [
         {
           "id": "ja.sense.shiodamari-b04.1",
-          "definitionJa": "自然環境、天候、動植物や地形に関係する語。",
+          "definitionJa": "しおだまりは、潮が引いた後に岩場などへ海水が残ってできる、小さな水たまりです。",
           "examples": [
             {
               "sentence": "きょうはしおだまりをかんさつしました。",
@@ -47003,7 +47003,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tairyoku-b04",
@@ -47027,7 +47027,7 @@
       "senses": [
         {
           "id": "ja.sense.tairyoku-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "たいりょくは、運動や日常生活を続けるために必要な、体全体の力や持久力です。",
           "examples": [
             {
               "sentence": "けんこうのためにたいりょくにきをつけます。",
@@ -47046,7 +47046,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kinryoku-b04",
@@ -47070,7 +47070,7 @@
       "senses": [
         {
           "id": "ja.sense.kinryoku-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "きんりょくは、筋肉が収縮して物を動かしたり体を支えたりする力です。",
           "examples": [
             {
               "sentence": "けんこうのためにきんりょくにきをつけます。",
@@ -47089,7 +47089,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shintai-b04",
@@ -47113,7 +47113,7 @@
       "senses": [
         {
           "id": "ja.sense.shintai-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "しんたいは、人や動物の頭、胴、手足などを含む体全体を指します。",
           "examples": [
             {
               "sentence": "けんこうのためにしんたいにきをつけます。",
@@ -47132,7 +47132,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nemuri-b04",
@@ -47156,7 +47156,7 @@
       "senses": [
         {
           "id": "ja.sense.nemuri-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ねむりは、意識や体の活動が低下し、休息を取っている状態です。",
           "examples": [
             {
               "sentence": "けんこうのためにねむりにきをつけます。",
@@ -47175,7 +47175,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suimin-b04",
@@ -47199,7 +47199,7 @@
       "senses": [
         {
           "id": "ja.sense.suimin-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "すいみんは、脳や体を休ませるために、一定の周期で眠る生理的な状態です。",
           "examples": [
             {
               "sentence": "けんこうのためにすいみんにきをつけます。",
@@ -47218,7 +47218,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suibun-b04",
@@ -47242,7 +47242,7 @@
       "senses": [
         {
           "id": "ja.sense.suibun-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "すいぶんは、水に含まれる水分、または体や食品などに含まれる水の量を指します。",
           "examples": [
             {
               "sentence": "けんこうのためにすいぶんにきをつけます。",
@@ -47261,7 +47261,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.eiyou-b04",
@@ -47285,7 +47285,7 @@
       "senses": [
         {
           "id": "ja.sense.eiyou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "えいようは、体の成長や活動を保つために、食べ物から取り入れる必要のある成分や働きです。",
           "examples": [
             {
               "sentence": "けんこうのためにえいようにきをつけます。",
@@ -47304,7 +47304,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokuyoku-b04",
@@ -47328,7 +47328,7 @@
       "senses": [
         {
           "id": "ja.sense.shokuyoku-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "しょくよくは、食べ物を食べたいと感じる気持ちや欲求です。",
           "examples": [
             {
               "sentence": "けんこうのためにしょくよくにきをつけます。",
@@ -47347,7 +47347,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shouka-b04",
@@ -47371,7 +47371,7 @@
       "senses": [
         {
           "id": "ja.sense.shouka-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "しょうかは、食べ物を体内で分解し、栄養として吸収できる形にする働きです。",
           "examples": [
             {
               "sentence": "けんこうのためにしょうかにきをつけます。",
@@ -47390,7 +47390,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ketsuatsu-b04",
@@ -47414,7 +47414,7 @@
       "senses": [
         {
           "id": "ja.sense.ketsuatsu-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "けつあつは、心臓から送り出された血液が血管の壁を押す圧力です。",
           "examples": [
             {
               "sentence": "けんこうのためにけつあつにきをつけます。",
@@ -47433,7 +47433,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.myakuhaku-b04",
@@ -47457,7 +47457,7 @@
       "senses": [
         {
           "id": "ja.sense.myakuhaku-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "みゃくはくは、一定時間に心臓の拍動が動脈に伝わる回数です。",
           "examples": [
             {
               "sentence": "けんこうのためにみゃくはくにきをつけます。",
@@ -47476,7 +47476,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinzou-b04",
@@ -47500,7 +47500,7 @@
       "senses": [
         {
           "id": "ja.sense.shinzou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "しんぞうは、血液を全身へ送り出すために、規則的に収縮する筋肉でできた臓器です。",
           "examples": [
             {
               "sentence": "けんこうのためにしんぞうにきをつけます。",
@@ -47519,7 +47519,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hai-b04",
@@ -47543,7 +47543,7 @@
       "senses": [
         {
           "id": "ja.sense.hai-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "はいは、空気中の酸素を血液に取り込み、二酸化炭素を体外へ出す呼吸器官です。",
           "examples": [
             {
               "sentence": "けんこうのためにはいにきをつけます。",
@@ -47562,7 +47562,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.i-b04",
@@ -47586,7 +47586,7 @@
       "senses": [
         {
           "id": "ja.sense.i-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "いは、食べ物を一時的にため、胃液などで消化を進める袋状の臓器です。",
           "examples": [
             {
               "sentence": "けんこうのためにいにきをつけます。",
@@ -47605,7 +47605,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chou-b04",
@@ -47629,7 +47629,7 @@
       "senses": [
         {
           "id": "ja.sense.chou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ちょうは、胃から送られた食べ物をさらに消化し、栄養や水分を吸収する器官です。",
           "examples": [
             {
               "sentence": "けんこうのためにちょうにきをつけます。",
@@ -47648,7 +47648,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jinzou-b04",
@@ -47672,7 +47672,7 @@
       "senses": [
         {
           "id": "ja.sense.jinzou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "じんぞうは、血液をろ過して老廃物や余分な水分を尿として排出する臓器です。",
           "examples": [
             {
               "sentence": "けんこうのためにじんぞうにきをつけます。",
@@ -47691,7 +47691,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanzou-b04",
@@ -47715,7 +47715,7 @@
       "senses": [
         {
           "id": "ja.sense.kanzou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "かんぞうは、栄養の代謝や有害物質の分解、胆汁の生成などを行う臓器です。",
           "examples": [
             {
               "sentence": "けんこうのためにかんぞうにきをつけます。",
@@ -47734,7 +47734,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nodo-b04",
@@ -47758,7 +47758,7 @@
       "senses": [
         {
           "id": "ja.sense.nodo-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "のどは、口や鼻の奥から食道や気管へつながる部分で、飲食や呼吸に関わります。",
           "examples": [
             {
               "sentence": "けんこうのためにのどにきをつけます。",
@@ -47777,7 +47777,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mabuta-b04",
@@ -47801,7 +47801,7 @@
       "senses": [
         {
           "id": "ja.sense.mabuta-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "まぶたは、目の表面を覆って保護し、まばたきによって乾燥を防ぐ皮膚の部分です。",
           "examples": [
             {
               "sentence": "けんこうのためにまぶたにきをつけます。",
@@ -47820,7 +47820,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hoho-b04",
@@ -47844,7 +47844,7 @@
       "senses": [
         {
           "id": "ja.sense.hoho-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ほほは、顔の目の下から口の横にかけて広がる部分です。",
           "examples": [
             {
               "sentence": "けんこうのためにほほにきをつけます。",
@@ -47863,7 +47863,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hoo-b04",
@@ -47887,7 +47887,7 @@
       "senses": [
         {
           "id": "ja.sense.hoo-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ほおは、顔の目の下から口の横にかけて広がる部分で、「ほほ」とも読みます。",
           "examples": [
             {
               "sentence": "けんこうのためにほおにきをつけます。",
@@ -47906,7 +47906,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsuchifumazu-b04",
@@ -47930,7 +47930,7 @@
       "senses": [
         {
           "id": "ja.sense.tsuchifumazu-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "つちふまずは、足の裏の中央にある、地面に接しない弓形のくぼみです。",
           "examples": [
             {
               "sentence": "けんこうのためにつちふまずにきをつけます。",
@@ -47949,7 +47949,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsumasaki-b04",
@@ -47973,7 +47973,7 @@
       "senses": [
         {
           "id": "ja.sense.tsumasaki-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "つまさきは、足の指がある、足の先端の部分です。",
           "examples": [
             {
               "sentence": "けんこうのためにつまさきにきをつけます。",
@@ -47992,7 +47992,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shibire-b04",
@@ -48016,7 +48016,7 @@
       "senses": [
         {
           "id": "ja.sense.shibire-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "しびれは、皮膚の感覚が鈍くなったり、針で刺すような違和感が続いたりする状態です。",
           "examples": [
             {
               "sentence": "けんこうのためにしびれにきをつけます。",
@@ -48035,7 +48035,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zutsuu-b04",
@@ -48059,7 +48059,7 @@
       "senses": [
         {
           "id": "ja.sense.zutsuu-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ずつうは、頭の一部または全体に痛みを感じる症状です。",
           "examples": [
             {
               "sentence": "けんこうのためにずつうにきをつけます。",
@@ -48078,7 +48078,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hakike-b04",
@@ -48102,7 +48102,7 @@
       "senses": [
         {
           "id": "ja.sense.hakike-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "はきけは、胃の内容物を吐き出しそうに感じる不快な症状です。",
           "examples": [
             {
               "sentence": "けんこうのためにはきけにきをつけます。",
@@ -48121,7 +48121,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.memai-b04",
@@ -48145,7 +48145,7 @@
       "senses": [
         {
           "id": "ja.sense.memai-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "めまいは、自分や周囲が回る、揺れるなど、平衡感覚が乱れたように感じる症状です。",
           "examples": [
             {
               "sentence": "けんこうのためにめまいにきをつけます。",
@@ -48164,7 +48164,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.douki-b04",
@@ -48188,7 +48188,7 @@
       "senses": [
         {
           "id": "ja.sense.douki-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "どうきは、心臓の拍動が普段より速く、強く、または不規則に感じられる状態です。",
           "examples": [
             {
               "sentence": "けんこうのためにどうきにきをつけます。",
@@ -48207,7 +48207,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tan-b04",
@@ -48231,7 +48231,7 @@
       "senses": [
         {
           "id": "ja.sense.tan-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "たんは、気道から分泌され、せきとともに口へ出される粘り気のある液体です。",
           "examples": [
             {
               "sentence": "けんこうのためにたんにきをつけます。",
@@ -48250,7 +48250,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hanazumari-b04",
@@ -48274,7 +48274,7 @@
       "senses": [
         {
           "id": "ja.sense.hanazumari-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "はなづまりは、鼻の粘膜が腫れるなどして、鼻で息をしにくくなる状態です。",
           "examples": [
             {
               "sentence": "けんこうのためにはなづまりにきをつけます。",
@@ -48293,7 +48293,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nenza-b04",
@@ -48317,7 +48317,7 @@
       "senses": [
         {
           "id": "ja.sense.nenza-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ねんざは、関節に無理な力が加わり、周囲の靱帯などを傷めるけがです。",
           "examples": [
             {
               "sentence": "けんこうのためにねんざにきをつけます。",
@@ -48336,7 +48336,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.daboku-b04",
@@ -48360,7 +48360,7 @@
       "senses": [
         {
           "id": "ja.sense.daboku-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "だぼくは、体を強く打ちつけて、皮膚の下の組織や血管を傷めるけがです。",
           "examples": [
             {
               "sentence": "けんこうのためにだぼくにきをつけます。",
@@ -48379,7 +48379,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.surikizu-b04",
@@ -48403,7 +48403,7 @@
       "senses": [
         {
           "id": "ja.sense.surikizu-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "すりきずは、皮膚が地面などにこすれて表面が削れた傷です。",
           "examples": [
             {
               "sentence": "けんこうのためにすりきずにきをつけます。",
@@ -48422,7 +48422,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yakedo-b04",
@@ -48446,7 +48446,7 @@
       "senses": [
         {
           "id": "ja.sense.yakedo-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "やけどは、熱や薬品などによって皮膚や組織が損傷することです。",
           "examples": [
             {
               "sentence": "けんこうのためにやけどにきをつけます。",
@@ -48465,7 +48465,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kirikizu-b04",
@@ -48489,7 +48489,7 @@
       "senses": [
         {
           "id": "ja.sense.kirikizu-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "きりきずは、刃物などで皮膚が切れてできた傷です。",
           "examples": [
             {
               "sentence": "けんこうのためにきりきずにきをつけます。",
@@ -48508,7 +48508,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.houtai-b04",
@@ -48532,7 +48532,7 @@
       "senses": [
         {
           "id": "ja.sense.houtai-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ほうたいは、傷口の保護や固定のために、体に巻いたり当てたりする布などの材料です。",
           "examples": [
             {
               "sentence": "けんこうのためにほうたいにきをつけます。",
@@ -48551,7 +48551,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bansoukou-b04",
@@ -48575,7 +48575,7 @@
       "senses": [
         {
           "id": "ja.sense.bansoukou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ばんそうこうは、小さな傷口を覆って保護する、粘着剤付きの衛生用品です。",
           "examples": [
             {
               "sentence": "けんこうのためにばんそうこうにきをつけます。",
@@ -48594,7 +48594,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taionkei-b04",
@@ -48618,7 +48618,7 @@
       "senses": [
         {
           "id": "ja.sense.taionkei-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "たいおんけいは、人の体温を測るための器具です。",
           "examples": [
             {
               "sentence": "けんこうのためにたいおんけいにきをつけます。",
@@ -48637,7 +48637,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kenon-b04",
@@ -48661,7 +48661,7 @@
       "senses": [
         {
           "id": "ja.sense.kenon-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "けんおんは、体温計などを使って体の温度を測ることです。",
           "examples": [
             {
               "sentence": "けんこうのためにけんおんにきをつけます。",
@@ -48680,7 +48680,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinsatsu-b04",
@@ -48704,7 +48704,7 @@
       "senses": [
         {
           "id": "ja.sense.shinsatsu-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "しんさつは、医師などが体の状態を調べ、症状や病気を判断することです。",
           "examples": [
             {
               "sentence": "けんこうのためにしんさつにきをつけます。",
@@ -48723,7 +48723,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chiryou-b04",
@@ -48747,7 +48747,7 @@
       "senses": [
         {
           "id": "ja.sense.chiryou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "ちりょうは、病気やけがを治したり、症状を軽くしたりするために行う処置です。",
           "examples": [
             {
               "sentence": "けんこうのためにちりょうにきをつけます。",
@@ -48766,7 +48766,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kaifuku-b04",
@@ -48790,7 +48790,7 @@
       "senses": [
         {
           "id": "ja.sense.kaifuku-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "かいふくは、病気やけが、疲れなどで低下した体の状態が、元に戻っていくことです。",
           "examples": [
             {
               "sentence": "けんこうのためにかいふくにきをつけます。",
@@ -48809,7 +48809,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yobou-b04",
@@ -48833,7 +48833,7 @@
       "senses": [
         {
           "id": "ja.sense.yobou-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "よぼうは、病気や事故などが起こらないように、前もって対策を取ることです。",
           "examples": [
             {
               "sentence": "けんこうのためによぼうにきをつけます。",
@@ -48852,7 +48852,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kenshin-b04",
@@ -48876,7 +48876,7 @@
       "senses": [
         {
           "id": "ja.sense.kenshin-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "けんしんは、病気の有無や体の状態を調べるために受ける健康上の検査です。",
           "examples": [
             {
               "sentence": "けんこうのためにけんしんにきをつけます。",
@@ -48895,7 +48895,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kenkoushindan-b04",
@@ -48919,7 +48919,7 @@
       "senses": [
         {
           "id": "ja.sense.kenkoushindan-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "けんこうしんだんは、身長や体重、血圧などを測り、健康状態を総合的に確認する検査です。",
           "examples": [
             {
               "sentence": "けんこうのためにけんこうしんだんにきをつけます。",
@@ -48938,7 +48938,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shoudoku-b04",
@@ -48962,7 +48962,7 @@
       "senses": [
         {
           "id": "ja.sense.shoudoku-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "しょうどくは、薬剤や熱などを使って、病原体を減らしたり感染力を失わせたりすることです。",
           "examples": [
             {
               "sentence": "けんこうのためにしょうどくにきをつけます。",
@@ -48981,7 +48981,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tearai-b04",
@@ -49005,7 +49005,7 @@
       "senses": [
         {
           "id": "ja.sense.tearai-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "てあらいは、水や石けんを使って手の汚れや病原体を洗い落とすことです。",
           "examples": [
             {
               "sentence": "けんこうのためにてあらいにきをつけます。",
@@ -49024,7 +49024,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ugai-b04",
@@ -49048,7 +49048,7 @@
       "senses": [
         {
           "id": "ja.sense.ugai-b04.1",
-          "definitionJa": "身体、健康管理、医療や衛生に関係する語。",
+          "definitionJa": "うがいは、水などを口に含み、のどの奥まで行き渡らせて吐き出すことです。",
           "examples": [
             {
               "sentence": "けんこうのためにうがいにきをつけます。",
@@ -49067,7 +49067,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hoshuu-b04",
