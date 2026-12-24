@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-44",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-45",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -76939,12 +76939,12 @@
       "senses": [
         {
           "id": "ja.sense.ohayou-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "おはようは、朝に会った人に向けて使う、親しい相手にも使える日常的な挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「おはよう」といいました。",
-              "reading": "かいわのなかでおはようといいました",
-              "romaji": "kaiwanonakadeohayoutoiimashita"
+              "sentence": "あさ、がっこうにつくと、ともだちに「おはよう」とあいさつします。",
+              "reading": "あさがっこうにつくとともだちにおはようとあいさつします",
+              "romaji": "asagakkounitsukutotomodachiniohayoutoaisatsushimasu"
             }
           ]
         }
@@ -76958,7 +76958,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.konnichiha-b04",
@@ -76982,12 +76982,12 @@
       "senses": [
         {
           "id": "ja.sense.konnichiha-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "こんにちはは、昼間に人と会ったときに使う一般的な挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「こんにちは」といいました。",
-              "reading": "かいわのなかでこんにちはといいました",
-              "romaji": "kaiwanonakadekonnichihatoiimashita"
+              "sentence": "ひるにあったせんせいに、「こんにちは」とあいさつしました。",
+              "reading": "ひるにあったせんせいにこんにちはとあいさつしました",
+              "romaji": "hiruniattasenseinikonnichihatoaisatsushimashita"
             }
           ]
         }
@@ -77001,7 +77001,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.konbanha-b04",
@@ -77025,12 +77025,12 @@
       "senses": [
         {
           "id": "ja.sense.konbanha-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "こんばんはは、夕方から夜に人と会ったときに使う挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「こんばんは」といいました。",
-              "reading": "かいわのなかでこんばんはといいました",
-              "romaji": "kaiwanonakadekonbanhatoiimashita"
+              "sentence": "ばん、となりのひとに「こんばんは」とこえをかけました。",
+              "reading": "ばんとなりのひとにこんばんはとこえをかけました",
+              "romaji": "bantonarinohitonikonbanhatokoeokakemashita"
             }
           ]
         }
@@ -77044,7 +77044,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oyasumi-b04",
@@ -77068,12 +77068,12 @@
       "senses": [
         {
           "id": "ja.sense.oyasumi-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "おやすみは、寝る前や夜に別れるときに、相手の休息を願って使う親しい挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「おやすみ」といいました。",
-              "reading": "かいわのなかでおやすみといいました",
-              "romaji": "kaiwanonakadeoyasumitoiimashita"
+              "sentence": "ねるまえに、こどもに「おやすみ」とこえをかけました。",
+              "reading": "ねるまえにこどもにおやすみとこえをかけました",
+              "romaji": "nerumaenikodomonioyasumitokoeokakemashita"
             }
           ]
         }
@@ -77087,7 +77087,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.arigatou-b04",
@@ -77111,12 +77111,12 @@
       "senses": [
         {
           "id": "ja.sense.arigatou-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "ありがとうは、相手がしてくれたことに対して感謝の気持ちを伝える表現です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ありがとう」といいました。",
-              "reading": "かいわのなかでありがとうといいました",
-              "romaji": "kaiwanonakadearigatoutoiimashita"
+              "sentence": "てつだってくれたともだちに、「ありがとう」とつたえました。",
+              "reading": "てつだってくれたともだちにありがとうとつたえました",
+              "romaji": "tetsudattekuretatomodachiniarigatoutotsutaemashita"
             }
           ]
         }
@@ -77130,7 +77130,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.arigatougozaimasu-b04",
@@ -77154,12 +77154,12 @@
       "senses": [
         {
           "id": "ja.sense.arigatougozaimasu-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "ありがとうございますは、感謝を丁寧に伝える表現で、目上の人や改まった場面でも使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ありがとうございます」といいました。",
-              "reading": "かいわのなかでありがとうございますといいました",
-              "romaji": "kaiwanonakadearigatougozaimasutoiimashita"
+              "sentence": "ぷれぜんとをいただき、「ありがとうございます」とおれいをいいました。",
+              "reading": "ぷれぜんとをいただきありがとうございますとおれいをいいました",
+              "romaji": "purezentooitadakiarigatougozaimasutooreioiimashita"
             }
           ]
         }
@@ -77173,7 +77173,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.doumo-b04",
@@ -77197,12 +77197,12 @@
       "senses": [
         {
           "id": "ja.sense.doumo-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "どうもは、軽い感謝や挨拶を表すほか、「どうもありがとう」のように感謝を強めるときにも使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「どうも」といいました。",
-              "reading": "かいわのなかでどうもといいました",
-              "romaji": "kaiwanonakadedoumotoiimashita"
+              "sentence": "にもつをはこんでもらい、「どうも、たすかりました」とおれいをいいました。",
+              "reading": "にもつをはこんでもらいどうもたすかりましたとおれいをいいました",
+              "romaji": "nimotsuohakondemoraidoumotasukarimashitatooreioiimashita"
             }
           ]
         }
@@ -77216,7 +77216,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sumimasen-b04",
@@ -77240,12 +77240,12 @@
       "senses": [
         {
           "id": "ja.sense.sumimasen-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "すみませんは、人に声をかけるときや、軽く謝るとき、相手に手間をかけたことへの感謝を表すときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「すみません」といいました。",
-              "reading": "かいわのなかですみませんといいました",
-              "romaji": "kaiwanonakadesumimasentoiimashita"
+              "sentence": "みちをたずねるとき、「すみません」とこえをかけました。",
+              "reading": "みちをたずねるときすみませんとこえをかけました",
+              "romaji": "michiotazunerutokisumimasentokoeokakemashita"
             }
           ]
         }
@@ -77259,7 +77259,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gomennasai-b04",
@@ -77283,12 +77283,12 @@
       "senses": [
         {
           "id": "ja.sense.gomennasai-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "ごめんなさいは、自分の失敗や迷惑について、相手に謝るときに使う表現です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ごめんなさい」といいました。",
-              "reading": "かいわのなかでごめんなさいといいました",
-              "romaji": "kaiwanonakadegomennasaitoiimashita"
+              "sentence": "やくそくにおくれて、「ごめんなさい」とあやまりました。",
+              "reading": "やくそくにおくれてごめんなさいとあやまりました",
+              "romaji": "yakusokuniokuretegomennasaitoayamarimashita"
             }
           ]
         }
@@ -77302,7 +77302,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.moushiwakearimasen-b04",
@@ -77326,12 +77326,12 @@
       "senses": [
         {
           "id": "ja.sense.moushiwakearimasen-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "申し訳ありませんは、相手に迷惑や損害を与えたことを、改まった形で深く謝る表現です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「もうしわけありません」といいました。",
-              "reading": "かいわのなかでもうしわけありませんといいました",
-              "romaji": "kaiwanonakademoushiwakearimasentoiimashita"
+              "sentence": "ごめいわくをおかけして、もうしわけありません。",
+              "reading": "ごめいわくをおかけしてもうしわけありません",
+              "romaji": "gomeiwakuookakeshitemoushiwakearimasen"
             }
           ]
         }
@@ -77345,7 +77345,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.onegaishimasu-b04",
@@ -77369,12 +77369,12 @@
       "senses": [
         {
           "id": "ja.sense.onegaishimasu-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "お願いしますは、相手に何かをしてほしいと頼むときや、依頼を丁寧に伝えるときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「おねがいします」といいました。",
-              "reading": "かいわのなかでおねがいしますといいました",
-              "romaji": "kaiwanonakadeonegaishimasutoiimashita"
+              "sentence": "このしょるいをかくにんしてください。よろしくおねがいします。",
+              "reading": "このしょるいをかくにんしてくださいよろしくおねがいします",
+              "romaji": "konoshoruiokakuninshitekudasaiyoroshikuonegaishimasu"
             }
           ]
         }
@@ -77388,7 +77388,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yoroshiku-b04",
@@ -77412,12 +77412,12 @@
       "senses": [
         {
           "id": "ja.sense.yoroshiku-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "よろしくは、相手に好意的な対応や協力を求めるときに使い、「よろしくお願いします」の形でもよく用います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「よろしく」といいました。",
-              "reading": "かいわのなかでよろしくといいました",
-              "romaji": "kaiwanonakadeyoroshikutoiimashita"
+              "sentence": "あたらしいしょくばで、「よろしくおねがいします」とあいさつしました。",
+              "reading": "あたらしいしょくばでよろしくおねがいしますとあいさつしました",
+              "romaji": "atarashiishokubadeyoroshikuonegaishimasutoaisatsushimashita"
             }
           ]
         }
@@ -77431,7 +77431,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.irasshaimase-b04",
@@ -77455,12 +77455,12 @@
       "senses": [
         {
           "id": "ja.sense.irasshaimase-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "いらっしゃいませは、店員などが来店した客を歓迎するときに使う丁寧な挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「いらっしゃいませ」といいました。",
-              "reading": "かいわのなかでいらっしゃいませといいました",
-              "romaji": "kaiwanonakadeirasshaimasetoiimashita"
+              "sentence": "みせにはいると、てんいんが「いらっしゃいませ」とむかえてくれました。",
+              "reading": "みせにはいるとてんいんがいらっしゃいませとむかえてくれました",
+              "romaji": "misenihairutoteningairasshaimasetomukaetekuremashita"
             }
           ]
         }
@@ -77474,7 +77474,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.okaeri-b04",
@@ -77498,12 +77498,12 @@
       "senses": [
         {
           "id": "ja.sense.okaeri-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "おかえりは、家などに戻ってきた人を迎えるときに使う親しい挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「おかえり」といいました。",
-              "reading": "かいわのなかでおかえりといいました",
-              "romaji": "kaiwanonakadeokaeritoiimashita"
+              "sentence": "かぞくがかえってきたので、「おかえり」とむかえました。",
+              "reading": "かぞくがかえってきたのでおかえりとむかえました",
+              "romaji": "kazokugakaettekitanodeokaeritomukaemashita"
             }
           ]
         }
@@ -77517,7 +77517,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ittekimasu-b04",
@@ -77541,12 +77541,12 @@
       "senses": [
         {
           "id": "ja.sense.ittekimasu-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "いってきますは、外出するときに、出かけたあと戻ってくることを伝える挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「いってきます」といいました。",
-              "reading": "かいわのなかでいってきますといいました",
-              "romaji": "kaiwanonakadeittekimasutoiimashita"
+              "sentence": "げんかんで「いってきます」といって、がっこうへむかいました。",
+              "reading": "げんかんでいってきますといってがっこうへむかいました",
+              "romaji": "genkandeittekimasutoittegakkouhemukaimashita"
             }
           ]
         }
@@ -77560,7 +77560,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.itterasshai-b04",
@@ -77584,12 +77584,12 @@
       "senses": [
         {
           "id": "ja.sense.itterasshai-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "いってらっしゃいは、出かける人を見送るときに、無事に戻ることを願って使う挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「いってらっしゃい」といいました。",
-              "reading": "かいわのなかでいってらっしゃいといいました",
-              "romaji": "kaiwanonakadeitterasshaitoiimashita"
+              "sentence": "でかけるかぞくに「いってらっしゃい」とこえをかけました。",
+              "reading": "でかけるかぞくにいってらっしゃいとこえをかけました",
+              "romaji": "dekakerukazokuniitterasshaitokoeokakemashita"
             }
           ]
         }
@@ -77603,7 +77603,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.itadakimasu-b04",
@@ -77627,12 +77627,12 @@
       "senses": [
         {
           "id": "ja.sense.itadakimasu-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "いただきますは、食事を始める前に、食べ物や作ってくれた人への感謝を込めて言う表現です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「いただきます」といいました。",
-              "reading": "かいわのなかでいただきますといいました",
-              "romaji": "kaiwanonakadeitadakimasutoiimashita"
+              "sentence": "しょくじをはじめるまえに、みんなで「いただきます」といいました。",
+              "reading": "しょくじをはじめるまえにみんなでいただきますといいました",
+              "romaji": "shokujiohajimerumaeniminnadeitadakimasutoiimashita"
             }
           ]
         }
@@ -77646,7 +77646,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gochisousama-b04",
@@ -77670,12 +77670,12 @@
       "senses": [
         {
           "id": "ja.sense.gochisousama-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "ごちそうさまは、食事を終えたときに、料理やもてなしへの感謝を表す挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ごちそうさま」といいました。",
-              "reading": "かいわのなかでごちそうさまといいました",
-              "romaji": "kaiwanonakadegochisousamatoiimashita"
+              "sentence": "たべおわったあと、「ごちそうさま」といって、しょっきをかたづけました。",
+              "reading": "たべおわったあとごちそうさまといってしょっきをかたづけました",
+              "romaji": "tabeowattaatogochisousamatoitteshokkiokatazukemashita"
             }
           ]
         }
@@ -77689,7 +77689,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hajimemashite-b04",
@@ -77713,12 +77713,12 @@
       "senses": [
         {
           "id": "ja.sense.hajimemashite-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "はじめましては、初めて会った人に自己紹介を始めるときに使う挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「はじめまして」といいました。",
-              "reading": "かいわのなかではじめましてといいました",
-              "romaji": "kaiwanonakadehajimemashitetoiimashita"
+              "sentence": "はじめてあったひとに、「はじめまして」とじこしょうかいしました。",
+              "reading": "はじめてあったひとにはじめましてとじこしょうかいしました",
+              "romaji": "hajimeteattahitonihajimemashitetojikoshoukaishimashita"
             }
           ]
         }
@@ -77732,7 +77732,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sayounara-b04",
@@ -77756,12 +77756,12 @@
       "senses": [
         {
           "id": "ja.sense.sayounara-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "さようならは、別れるときに使う挨拶で、しばらく会わない相手との別れにも用います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「さようなら」といいました。",
-              "reading": "かいわのなかでさようならといいました",
-              "romaji": "kaiwanonakadesayounaratoiimashita"
+              "sentence": "そつぎょうしきのあと、せんせいに「さようなら」とあいさつしました。",
+              "reading": "そつぎょうしきのあとせんせいにさようならとあいさつしました",
+              "romaji": "sotsugyoushikinoatosenseinisayounaratoaisatsushimashita"
             }
           ]
         }
@@ -77775,7 +77775,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.matane-b04",
@@ -77799,12 +77799,12 @@
       "senses": [
         {
           "id": "ja.sense.matane-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "またねは、近いうちに再び会うことを期待して、親しい相手と別れるときに使う表現です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「またね」といいました。",
-              "reading": "かいわのなかでまたねといいました",
-              "romaji": "kaiwanonakadematanetoiimashita"
+              "sentence": "ともだちとわかれるとき、「またね」とてをふりました。",
+              "reading": "ともだちとわかれるときまたねとてをふりました",
+              "romaji": "tomodachitowakarerutokimatanetoteofurimashita"
             }
           ]
         }
@@ -77818,7 +77818,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jaane-b04",
@@ -77842,12 +77842,12 @@
       "senses": [
         {
           "id": "ja.sense.jaane-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "じゃあねは、親しい相手との会話や別れを軽く締めくくる、くだけた挨拶です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「じゃあね」といいました。",
-              "reading": "かいわのなかでじゃあねといいました",
-              "romaji": "kaiwanonakadejaanetoiimashita"
+              "sentence": "かいさつでわかれるとき、「じゃあね」といってべつれました。",
+              "reading": "かいさつでわかれるときじゃあねといってべつれました",
+              "romaji": "kaisatsudewakarerutokijaanetoittebetsuremashita"
             }
           ]
         }
@@ -77861,7 +77861,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.omedetou-b04",
@@ -77885,12 +77885,12 @@
       "senses": [
         {
           "id": "ja.sense.omedetou-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "おめでとうは、誕生日や合格など、相手に喜ばしい出来事があったときに祝う表現です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「おめでとう」といいました。",
-              "reading": "かいわのなかでおめでとうといいました",
-              "romaji": "kaiwanonakadeomedetoutoiimashita"
+              "sentence": "しけんにごうかくしたともだちに、「おめでとう」とつたえました。",
+              "reading": "しけんにごうかくしたともだちにおめでとうとつたえました",
+              "romaji": "shikennigoukakushitatomodachiniomedetoutotsutaemashita"
             }
           ]
         }
@@ -77904,7 +77904,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanpai-b04",
@@ -77928,12 +77928,12 @@
       "senses": [
         {
           "id": "ja.sense.kanpai-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "乾杯は、飲み物を持ち上げて祝いの気持ちを示し、みんなで飲み始めるときの掛け声です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「かんぱい」といいました。",
-              "reading": "かいわのなかでかんぱいといいました",
-              "romaji": "kaiwanonakadekanpaitoiimashita"
+              "sentence": "けっこんしきをいわって、みんなで「かんぱい」といいました。",
+              "reading": "けっこんしきをいわってみんなでかんぱいといいました",
+              "romaji": "kekkonshikioiwatteminnadekanpaitoiimashita"
             }
           ]
         }
@@ -77947,7 +77947,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.douzo-b04",
@@ -77971,12 +77971,12 @@
       "senses": [
         {
           "id": "ja.sense.douzo-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "どうぞは、物を渡すときや、相手に先へ進むこと・行動することを勧めるときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「どうぞ」といいました。",
-              "reading": "かいわのなかでどうぞといいました",
-              "romaji": "kaiwanonakadedouzotoiimashita"
+              "sentence": "せきをゆずるとき、「どうぞ」といってあいてにすすめました。",
+              "reading": "せきをゆずるときどうぞといってあいてにすすめました",
+              "romaji": "sekioyuzurutokidouzotoitteaitenisusumemashita"
             }
           ]
         }
@@ -77990,7 +77990,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.douitashimashite-b04",
@@ -78014,12 +78014,12 @@
       "senses": [
         {
           "id": "ja.sense.douitashimashite-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "どういたしましては、感謝の言葉を受けたときに、「気にしないでください」という気持ちで返す表現です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「どういたしまして」といいました。",
-              "reading": "かいわのなかでどういたしましてといいました",
-              "romaji": "kaiwanonakadedouitashimashitetoiimashita"
+              "sentence": "おれいをいわれたので、「どういたしまして」とこたえました。",
+              "reading": "おれいをいわれたのでどういたしましてとこたえました",
+              "romaji": "oreioiwaretanodedouitashimashitetokotaemashita"
             }
           ]
         }
@@ -78033,7 +78033,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.iie-b04",
@@ -78057,12 +78057,12 @@
       "senses": [
         {
           "id": "ja.sense.iie-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "いいえは、相手の質問や申し出を否定するときに使うほか、感謝や謝罪に対して謙遜して返す場合もあります。",
           "examples": [
             {
-              "sentence": "かいわのなかで「いいえ」といいました。",
-              "reading": "かいわのなかでいいえといいました",
-              "romaji": "kaiwanonakadeiietoiimashita"
+              "sentence": "もういちどきいてもいいですかとたずねられ、「いいえ、だいじょうぶです」とこたえました。",
+              "reading": "もういちどきいてもいいですかとたずねられいいえだいじょうぶですとこたえました",
+              "romaji": "mouichidokiitemoiidesukatotazunerareiiedaijoubudesutokotaemashita"
             }
           ]
         }
@@ -78076,7 +78076,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.un-b04",
@@ -78100,12 +78100,12 @@
       "senses": [
         {
           "id": "ja.sense.un-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "うんは、親しい相手との会話で、同意や肯定を表すくだけた返事です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「うん」といいました。",
-              "reading": "かいわのなかでうんといいました",
-              "romaji": "kaiwanonakadeuntoiimashita"
+              "sentence": "ともだちに「いく？」ときかれて、「うん」とこたえました。",
+              "reading": "ともだちにいくときかれてうんとこたえました",
+              "romaji": "tomodachiniikutokikareteuntokotaemashita"
             }
           ]
         }
@@ -78119,7 +78119,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.uun-b04",
@@ -78143,12 +78143,12 @@
       "senses": [
         {
           "id": "ja.sense.uun-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "ううんは、親しい相手との会話で、否定や不同意を表すくだけた返事です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ううん」といいました。",
-              "reading": "かいわのなかでううんといいました",
-              "romaji": "kaiwanonakadeuuntoiimashita"
+              "sentence": "「これでいい？」ときかれて、「ううん、ちがうよ」とこたえました。",
+              "reading": "これでいいときかれてううんちがうよとこたえました",
+              "romaji": "koredeiitokikareteuunchigauyotokotaemashita"
             }
           ]
         }
@@ -78162,7 +78162,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ee-b04",
@@ -78186,12 +78186,12 @@
       "senses": [
         {
           "id": "ja.sense.ee-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "ええは、相手の質問に肯定して答えるときや、柔らかく同意を示すときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ええ」といいました。",
-              "reading": "かいわのなかでええといいました",
-              "romaji": "kaiwanonakadeeetoiimashita"
+              "sentence": "「いっしょにいきますか」ときかれて、「ええ、いきます」とこたえました。",
+              "reading": "いっしょにいきますかときかれてええいきますとこたえました",
+              "romaji": "isshoniikimasukatokikareteeeikimasutokotaemashita"
             }
           ]
         }
@@ -78205,7 +78205,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soudesu-b04",
@@ -78229,12 +78229,12 @@
       "senses": [
         {
           "id": "ja.sense.soudesu-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "そうですは、相手の確認や説明に対して、その内容が正しいと肯定するときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「そうです」といいました。",
-              "reading": "かいわのなかでそうですといいました",
-              "romaji": "kaiwanonakadesoudesutoiimashita"
+              "sentence": "「こちらがよやくしたへやですか」ときかれて、「そうです」とこたえました。",
+              "reading": "こちらがよやくしたへやですかときかれてそうですとこたえました",
+              "romaji": "kochiragayoyakushitaheyadesukatokikaretesoudesutokotaemashita"
             }
           ]
         }
@@ -78248,7 +78248,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soudesune-b04",
@@ -78272,12 +78272,12 @@
       "senses": [
         {
           "id": "ja.sense.soudesune-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "そうですねは、相手の意見に同意したり、少し考えてから返事をしたりするときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「そうですね」といいました。",
-              "reading": "かいわのなかでそうですねといいました",
-              "romaji": "kaiwanonakadesoudesunetoiimashita"
+              "sentence": "「きょうはあついですね」といわれて、「そうですね」とこたえました。",
+              "reading": "きょうはあついですねといわれてそうですねとこたえました",
+              "romaji": "kyouhaatsuidesunetoiwaretesoudesunetokotaemashita"
             }
           ]
         }
@@ -78291,7 +78291,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hee-b04",
@@ -78315,12 +78315,12 @@
       "senses": [
         {
           "id": "ja.sense.hee-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "へえは、初めて聞いたことや意外な話に対して、軽い驚きや関心を表すときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「へえ」といいました。",
-              "reading": "かいわのなかでへえといいました",
-              "romaji": "kaiwanonakadeheetoiimashita"
+              "sentence": "ともだちがひっこすときいて、「へえ、そうなんだ」とおどろきました。",
+              "reading": "ともだちがひっこすときいてへえそうなんだとおどろきました",
+              "romaji": "tomodachigahikkosutokiiteheesounandatoodorokimashita"
             }
           ]
         }
@@ -78334,7 +78334,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.are-b04",
@@ -78358,12 +78358,12 @@
       "senses": [
         {
           "id": "ja.sense.are-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "あれは、何かに気づいたり、予想と違うことに気づいて不思議に思ったりしたときに発する言葉です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「あれ」といいました。",
-              "reading": "かいわのなかであれといいました",
-              "romaji": "kaiwanonakadearetoiimashita"
+              "sentence": "かぎをさがしていて、「あれ、どこにおいたかな」とつぶやきました。",
+              "reading": "かぎをさがしていてあれどこにおいたかなとつぶやきました",
+              "romaji": "kagiosagashiteitearedokonioitakanatotsubuyakimashita"
             }
           ]
         }
@@ -78377,7 +78377,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ano-b04",
@@ -78401,12 +78401,12 @@
       "senses": [
         {
           "id": "ja.sense.ano-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "あのは、話し始める前に相手の注意を引いたり、言葉を探しながら間を置いたりするときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「あの」といいました。",
-              "reading": "かいわのなかであのといいました",
-              "romaji": "kaiwanonakadeanotoiimashita"
+              "sentence": "しつもんしたいとき、「あの、いまよろしいですか」とこえをかけました。",
+              "reading": "しつもんしたいときあのいまよろしいですかとこえをかけました",
+              "romaji": "shitsumonshitaitokianoimayoroshiidesukatokoeokakemashita"
             }
           ]
         }
@@ -78420,7 +78420,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.etto-b04",
@@ -78444,12 +78444,12 @@
       "senses": [
         {
           "id": "ja.sense.etto-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "えっとは、返事や説明を考えている間に、少し時間を置くために使う言葉です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「えっと」といいました。",
-              "reading": "かいわのなかでえっとといいました",
-              "romaji": "kaiwanonakadeettotoiimashita"
+              "sentence": "こたえをかんがえながら、「えっと、なんだったかな」といいました。",
+              "reading": "こたえをかんがえながらえっとなんだったかなといいました",
+              "romaji": "kotaeokangaenagaraettonandattakanatoiimashita"
             }
           ]
         }
@@ -78463,7 +78463,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.eeto-b04",
@@ -78487,12 +78487,12 @@
       "senses": [
         {
           "id": "ja.sense.eeto-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "ええとは、考えをまとめたり、記憶をたどったりしながら話すときに使う言葉です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ええと」といいました。",
-              "reading": "かいわのなかでええとといいました",
-              "romaji": "kaiwanonakadeeetotoiimashita"
+              "sentence": "つぎのよていをおもいだして、「ええと、まずえきへいきます」といいました。",
+              "reading": "つぎのよていをおもいだしてええとまずえきへいきますといいました",
+              "romaji": "tsuginoyoteioomoidashiteeetomazuekiheikimasutoiimashita"
             }
           ]
         }
@@ -78506,7 +78506,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.masaka-b04",
@@ -78530,12 +78530,12 @@
       "senses": [
         {
           "id": "ja.sense.masaka-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "まさかは、予想外の出来事を聞いて、信じられない気持ちや強い驚きを表す言葉です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「まさか」といいました。",
-              "reading": "かいわのなかでまさかといいました",
-              "romaji": "kaiwanonakademasakatoiimashita"
+              "sentence": "かれがゆうしょうしたときいて、「まさか」とおどろきました。",
+              "reading": "かれがゆうしょうしたときいてまさかとおどろきました",
+              "romaji": "karegayuushoushitatokiitemasakatoodorokimashita"
             }
           ]
         }
@@ -78549,7 +78549,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hontou-b04",
@@ -78573,12 +78573,12 @@
       "senses": [
         {
           "id": "ja.sense.hontou-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "本当は、事実であることを表す語で、疑問の形では相手の話が事実かどうかを確かめるときにも使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「ほんとう」といいました。",
-              "reading": "かいわのなかでほんとうといいました",
-              "romaji": "kaiwanonakadehontoutoiimashita"
+              "sentence": "ともだちがひっこすときいて、「ほんとう？」とかくにんしました。",
+              "reading": "ともだちがひっこすときいてほんとうとかくにんしました",
+              "romaji": "tomodachigahikkosutokiitehontoutokakuninshimashita"
             }
           ]
         }
@@ -78592,7 +78592,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mochiron-b04",
@@ -78616,12 +78616,12 @@
       "senses": [
         {
           "id": "ja.sense.mochiron-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "もちろんは、当然そうであることや、ためらわずに同意する気持ちを表す言葉です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「もちろん」といいました。",
-              "reading": "かいわのなかでもちろんといいました",
-              "romaji": "kaiwanonakademochirontoiimashita"
+              "sentence": "「てつだってくれますか」とたのまれて、「もちろん」とこたえました。",
+              "reading": "てつだってくれますかとたのまれてもちろんとこたえました",
+              "romaji": "tetsudattekuremasukatotanomaretemochirontokotaemashita"
             }
           ]
         }
@@ -78635,7 +78635,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tashikani-b04",
@@ -78659,12 +78659,12 @@
       "senses": [
         {
           "id": "ja.sense.tashikani-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "確かには、相手の説明や事実に納得し、その内容が正しいと認めるときに使います。",
           "examples": [
             {
-              "sentence": "かいわのなかで「たしかに」といいました。",
-              "reading": "かいわのなかでたしかにといいました",
-              "romaji": "kaiwanonakadetashikanitoiimashita"
+              "sentence": "そのせつめいをきいて、「たしかに、そのとおりですね」とおもいました。",
+              "reading": "そのせつめいをきいてたしかにそのとおりですねとおもいました",
+              "romaji": "sonosetsumeiokiitetashikanisonotooridesunetoomoimashita"
             }
           ]
         }
@@ -78678,7 +78678,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.naruhodone-b04",
@@ -78702,12 +78702,12 @@
       "senses": [
         {
           "id": "ja.sense.naruhodone-b04.1",
-          "definitionJa": "会話の始まり、返事、驚き、感謝や謝罪に使う短い表現。",
+          "definitionJa": "なるほどねは、相手の説明を聞いて内容を理解し、納得した気持ちを親しい調子で表す言葉です。",
           "examples": [
             {
-              "sentence": "かいわのなかで「なるほどね」といいました。",
-              "reading": "かいわのなかでなるほどねといいました",
-              "romaji": "kaiwanonakadenaruhodonetoiimashita"
+              "sentence": "しくみをせつめいしてもらい、「なるほどね」となっとくしました。",
+              "reading": "しくみをせつめいしてもらいなるほどねとなっとくしました",
+              "romaji": "shikumiosetsumeishitemorainaruhodonetonattokushimashita"
             }
           ]
         }
@@ -78721,7 +78721,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.dokidoki-b04",
