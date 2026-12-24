@@ -360,7 +360,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 
 ### Quality remediation batches 52–53
 - Replaced the remaining 49 generic verb examples with word-specific Japanese sentences covering transport, movement, transfers, communication, transactions, collaboration, and interpersonal actions. Kana readings and romaji were refreshed, and source revisions incremented.
-- Current deterministic CI audit baseline after batch 53: 0 generic definitions and 0 placeholder examples remain (0 findings). A zero result will be verified by the strict GitHub Actions audit, not inferred from the local count.
+- Verified by strict GitHub Actions audit run 51538089958 on commit 15f095c5dcba54c55ed2505fd925b55e9a5fe39d: 0 generic definitions, 0 placeholder examples and 0 total findings across all 1,794 records. The duplicate-content regression also passed, confirming 1,794 unique definitions and 1,794 unique example sentences.
 
 ### Additional duplicate-content check
 - A full-catalogue scan found 1,794/1,794 unique Japanese definitions and 1,794/1,794 unique example sentences. Added a regression test to prevent verbatim copy/paste duplication across headwords.
