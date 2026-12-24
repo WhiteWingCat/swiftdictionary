@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-41",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-42",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -28423,7 +28423,7 @@
             {
               "sentence": "けんさのけっかは、きろくとせいかくにいっちしました。",
               "reading": "けんさのけっかはきろくとせいかくにいっちしました",
-              "romaji": "kensanokekkahakirokutoseikakunitchishimashita"
+              "romaji": "kensanokekkahakirokutoseikakuniitchishimashita"
             }
           ]
         }
@@ -28437,7 +28437,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 3,
+      "revision": 4,
       "categories": [
         "daily-life"
       ]
