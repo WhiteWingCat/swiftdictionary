@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-36",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-37",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -31557,12 +31557,12 @@
       "senses": [
         {
           "id": "ja.sense.shien.1",
-          "definitionJa": "しえん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "支援は、困っている人や活動を助けるために、必要な力や資源を提供することです。",
           "examples": [
             {
-              "sentence": "「しえん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しえんがひつようなこどもたちに、まなぶきかいをとどけました。",
+              "reading": "しえんがひつようなこどもたちにまなぶきかいをとどけました",
+              "romaji": "shiengahitsuyounakodomotachinimanabukikaiotodokemashita"
             }
           ]
         }
@@ -31576,7 +31576,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31643,12 +31643,12 @@
       "senses": [
         {
           "id": "ja.sense.hogo.1",
-          "definitionJa": "ほご。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "保護は、人や物を危険や損害から守り、安全な状態を保つことです。",
           "examples": [
             {
-              "sentence": "「ほご」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あらしからどうぶつをほごするために、いえにいれました。",
+              "reading": "あらしからどうぶつをほごするためにいえにいれました",
+              "romaji": "arashikaradoubutsuohogosurutameniieniiremashita"
             }
           ]
         }
@@ -31662,7 +31662,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31686,12 +31686,12 @@
       "senses": [
         {
           "id": "ja.sense.kakuho.1",
-          "definitionJa": "かくほ。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "確保は、必要な人員、場所、時間、物などを、確実に手に入れて保つことです。",
           "examples": [
             {
-              "sentence": "「かくほ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゅっぱつまえに、ひこうきのせきをかくほしました。",
+              "reading": "しゅっぱつまえにひこうきのせきをかくほしました",
+              "romaji": "shuppatsumaenihikoukinosekiokakuhoshimashita"
             }
           ]
         }
@@ -31705,7 +31705,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31729,12 +31729,12 @@
       "senses": [
         {
           "id": "ja.sense.kakuritsu.1",
-          "definitionJa": "かくりつ。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "確率は、ある出来事が起こる可能性の度合いを、数値などで表したものです。",
           "examples": [
             {
-              "sentence": "「かくりつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さいころをふって、いちがでるかくりつはろくぶんのいちです。",
+              "reading": "さいころをふっていちがでるかくりつはろくぶんのいちです",
+              "romaji": "saikoroofutteichigaderukakuritsuharokubunnoichidesu"
             }
           ]
         }
@@ -31748,7 +31748,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31772,12 +31772,12 @@
       "senses": [
         {
           "id": "ja.sense.suishin.1",
-          "definitionJa": "すいしん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "推進は、計画や活動が前に進むように、積極的に取り組み進めることです。",
           "examples": [
             {
-              "sentence": "「すいしん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しは、じてんしゃのりようをすいしんするために、せんようれーんをつくりました。",
+              "reading": "しはじてんしゃのりようをすいしんするためにせんようれーんをつくりました",
+              "romaji": "shihajitenshanoriyouosuishinsurutamenisenyoureenotsukurimashita"
             }
           ]
         }
@@ -31791,7 +31791,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31815,12 +31815,12 @@
       "senses": [
         {
           "id": "ja.sense.sokushin.1",
-          "definitionJa": "そくしん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "促進は、物事がより速く、または活発に進むように働きかけることです。",
           "examples": [
             {
-              "sentence": "「そくしん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいせいどのりようをそくしんするため、せつめいかいをひらきました。",
+              "reading": "あたらしいせいどのりようをそくしんするためせつめいかいをひらきました",
+              "romaji": "atarashiiseidonoriyouosokushinsurutamesetsumeikaiohirakimashita"
             }
           ]
         }
@@ -31834,7 +31834,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31858,12 +31858,12 @@
       "senses": [
         {
           "id": "ja.sense.kaihi.1",
-          "definitionJa": "かいひ。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "回避は、危険や問題、望ましくない状況などを避けることです。",
           "examples": [
             {
-              "sentence": "「かいひ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じこをかいひするために、うんてんしゅはすぴーどをおとしました。",
+              "reading": "じこをかいひするためにうんてんしゅはすぴーどをおとしました",
+              "romaji": "jikookaihisurutameniuntenshuhasupiidoootoshimashita"
             }
           ]
         }
@@ -31877,7 +31877,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31901,12 +31901,12 @@
       "senses": [
         {
           "id": "ja.sense.keizoku.1",
-          "definitionJa": "けいぞく。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "継続は、物事を途中でやめずに、そのまま続けて行うことです。",
           "examples": [
             {
-              "sentence": "「けいぞく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "にほんごのべんきょうをまいにちけいぞくしています。",
+              "reading": "にほんごのべんきょうをまいにちけいぞくしています",
+              "romaji": "nihongonobenkyouomainichikeizokushiteimasu"
             }
           ]
         }
@@ -31920,7 +31920,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31944,12 +31944,12 @@
       "senses": [
         {
           "id": "ja.sense.teppai.1",
-          "definitionJa": "てっぱい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "撤廃は、法律や制度、規則などを正式に取りやめてなくすことです。",
           "examples": [
             {
-              "sentence": "「てっぱい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ふるいきそくをてっぱいすることが、ぎかいできまりました。",
+              "reading": "ふるいきそくをてっぱいすることがぎかいできまりました",
+              "romaji": "furuikisokuoteppaisurukotogagikaidekimarimashita"
             }
           ]
         }
@@ -31963,7 +31963,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -31987,12 +31987,12 @@
       "senses": [
         {
           "id": "ja.sense.minaoshi.1",
-          "definitionJa": "みなおし。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "見直しは、内容や方法をもう一度確認し、必要に応じて改めることです。",
           "examples": [
             {
-              "sentence": "「みなおし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "よさんのつかいかたをみなおして、むだなししゅつをへらしました。",
+              "reading": "よさんのつかいかたをみなおしてむだなししゅつをへらしました",
+              "romaji": "yosannotsukaikataominaoshitemudanashishutsuoherashimashita"
             }
           ]
         }
@@ -32006,7 +32006,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32030,12 +32030,12 @@
       "senses": [
         {
           "id": "ja.sense.tekiyou.1",
-          "definitionJa": "てきよう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "適用は、法律や規則、方法などを、特定の人や場合に当てはめて使うことです。",
           "examples": [
             {
-              "sentence": "「てきよう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このわりびきは、がくせいのきっぷにもてきようされます。",
+              "reading": "このわりびきはがくせいのきっぷにもてきようされます",
+              "romaji": "konowaribikihagakuseinokippunimotekiyousaremasu"
             }
           ]
         }
@@ -32049,7 +32049,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -32073,12 +32073,12 @@
       "senses": [
         {
           "id": "ja.sense.jisshi.1",
-          "definitionJa": "じっし。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "実施は、計画や決定した内容を、実際に行うことです。",
           "examples": [
             {
-              "sentence": "「じっし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しは、らいげつからあんぜんてんけんをじっしします。",
+              "reading": "しはらいげつからあんぜんてんけんをじっしします",
+              "romaji": "shiharaigetsukaraanzentenkenojisshishimasu"
             }
           ]
         }
@@ -32092,7 +32092,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32116,12 +32116,12 @@
       "senses": [
         {
           "id": "ja.sense.jikkou.1",
-          "definitionJa": "じっこう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "実行は、考えたり計画したりしたことを、実際の行動に移すことです。",
           "examples": [
             {
-              "sentence": "「じっこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "けいかくをたてるだけでなく、すぐにじっこうすることがたいせつです。",
+              "reading": "けいかくをたてるだけでなくすぐにじっこうすることがたいせつです",
+              "romaji": "keikakuotaterudakedenakusugunijikkousurukotogataisetsudesu"
             }
           ]
         }
@@ -32135,7 +32135,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32159,12 +32159,12 @@
       "senses": [
         {
           "id": "ja.sense.junshu.1",
-          "definitionJa": "じゅんしゅ。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "遵守は、法律や規則、約束などを守り、それに従って行動することです。",
           "examples": [
             {
-              "sentence": "「じゅんしゅ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうじょうでは、あんぜんきそくのじゅんしゅがもとめられます。",
+              "reading": "こうじょうではあんぜんきそくのじゅんしゅがもとめられます",
+              "romaji": "koujoudehaanzenkisokunojunshugamotomeraremasu"
             }
           ]
         }
@@ -32178,7 +32178,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32202,12 +32202,12 @@
       "senses": [
         {
           "id": "ja.sense.ihan.1",
-          "definitionJa": "いはん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "違反は、法律や規則、約束などで定められた内容に反することです。",
           "examples": [
             {
-              "sentence": "「いはん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうそくどうろでのすぴーどいはんは、じこにつながります。",
+              "reading": "こうそくどうろでのすぴーどいはんはじこにつながります",
+              "romaji": "kousokudourodenosupiidoihanhajikonitsunagarimasu"
             }
           ]
         }
@@ -32221,7 +32221,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32245,12 +32245,12 @@
       "senses": [
         {
           "id": "ja.sense.tekisetsu.1",
-          "definitionJa": "てきせつ。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "適切は、その状況や目的に合っていて、ふさわしい様子を表します。",
           "examples": [
             {
-              "sentence": "「てきせつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このばあいには、てきせつなほうほうをえらぶひつようがあります。",
+              "reading": "このばあいにはてきせつなほうほうをえらぶひつようがあります",
+              "romaji": "konobaainihatekisetsunahouhouoerabuhitsuyougaarimasu"
             }
           ]
         }
@@ -32264,7 +32264,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -32288,12 +32288,12 @@
       "senses": [
         {
           "id": "ja.sense.kouhei.1",
-          "definitionJa": "こうへい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "公平は、特定の人だけを優遇せず、関係する人を偏りなく同じ基準で扱うことです。",
           "examples": [
             {
-              "sentence": "「こうへい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんせいは、すべてのせいとをこうへいにひょうかしました。",
+              "reading": "せんせいはすべてのせいとをこうへいにひょうかしました",
+              "romaji": "senseihasubetenoseitookouheinihyoukashimashita"
             }
           ]
         }
@@ -32307,7 +32307,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32331,12 +32331,12 @@
       "senses": [
         {
           "id": "ja.sense.toumei.1",
-          "definitionJa": "とうめい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "透明は、光を通して向こう側が見える性質、または隠し事がなく明らかな状態を表します。",
           "examples": [
             {
-              "sentence": "「とうめい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このびんはとうめいなので、なかのすいりょうがよくみえます。",
+              "reading": "このびんはとうめいなのでなかのすいりょうがよくみえます",
+              "romaji": "konobinhatoumeinanodenakanosuiryougayokumiemasu"
             }
           ]
         }
@@ -32350,7 +32350,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -32417,12 +32417,12 @@
       "senses": [
         {
           "id": "ja.sense.jizoku.1",
-          "definitionJa": "じぞく。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "持続は、物事が途切れずに続くことです。持続可能は、将来にわたって続けられることを表します。",
           "examples": [
             {
-              "sentence": "「じぞく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しぜんをまもりながら、じぞくかのうなまちづくりをすすめています。",
+              "reading": "しぜんをまもりながらじぞくかのうなまちづくりをすすめています",
+              "romaji": "shizenomamorinagarajizokukanounamachizukuriosusumeteimasu"
             }
           ]
         }
@@ -32436,7 +32436,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32460,12 +32460,12 @@
       "senses": [
         {
           "id": "ja.sense.kiban.1",
-          "definitionJa": "きばん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "基盤は、物事を成り立たせたり支えたりする、基本となる仕組みや土台です。",
           "examples": [
             {
-              "sentence": "「きばん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あんていしたせいかつには、けんこうときょういくのきばんがひつようです。",
+              "reading": "あんていしたせいかつにはけんこうときょういくのきばんがひつようです",
+              "romaji": "anteishitaseikatsunihakenkoutokyouikunokibangahitsuyoudesu"
             }
           ]
         }
@@ -32479,7 +32479,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32503,12 +32503,12 @@
       "senses": [
         {
           "id": "ja.sense.senmon.1",
-          "definitionJa": "せんもん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "専門は、特定の学問や仕事などについて、深い知識や技能を持つ分野を指します。",
           "examples": [
             {
-              "sentence": "「せんもん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かれは、いりょうのなかでもしょうにかをせんもんにしています。",
+              "reading": "かれはいりょうのなかでもしょうにかをせんもんにしています",
+              "romaji": "karehairyounonakademoshounikaosenmonnishiteimasu"
             }
           ]
         }
@@ -32522,7 +32522,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
