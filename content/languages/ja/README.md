@@ -168,3 +168,12 @@ The Japanese Lessons source package is `content/languages/ja/lessons/source-cont
 - This first batch is authoring content only. It is not loaded into the runtime and does not activate Japanese as a learning course.
 
 Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `node --test tests/japanese-lessons-source.test.mjs`.
+
+
+## U4.0 Japanese source — Translation Bus preparation
+
+- `scripts/translation/export-japanese-dictionary-sources.mjs` exports revision-pinned Japanese Dictionary records into the existing U3.11 JSONL envelope. It includes Japanese headwords, part of speech, definitions and sense-level examples while keeping reading/romaji learning metadata out of the translatable payload.
+- The exporter requires an explicit stable-ID list. Full-catalogue export is blocked unless the internal diff-mode guard is set; unknown IDs, duplicate IDs, missing senses/examples and oversized payloads fail closed.
+- Validate a selected export without queue writes using `node scripts/translation/export-japanese-dictionary-sources.mjs --ids-file <ids.txt> --out <sources.jsonl>` followed by `node scripts/translation/enqueue-content.mjs <sources.jsonl> --dry-run`.
+- The offline review harness `scripts/translation/smoke-japanese-source.py` uses the pinned U3.11 local translator, LaBSE similarity gate, semantic reviewer and target-language fluency reviewer on ten actual Japanese source records for English, Simplified Chinese and Malaysian Standard Malay. It records generation/review throughput and acceptance/rejection, without Supabase, queue, publication or paid inference API access.
+- The representative model run is a separate CI opt-in and must be reported from its uploaded artifact. A deterministic test with fake models validates the harness wiring but is not translation-quality evidence.
