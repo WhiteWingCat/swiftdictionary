@@ -86,3 +86,11 @@ The deployed Staging `translation-runner-bridge` is ACTIVE version 15 and still 
 6. Re-measure current-revision publication coverage, accepted/rejected rates and end-to-end throughput. Do not use historical published job counts as current coverage.
 
 No operational action above the approval gate has been performed.
+
+## Safe source-diff regression follow-up
+
+- A trial expansion of the Japanese exporter payload added immutable pronunciation/JLPT metadata to existing word envelopes. The source-diff gate correctly rejected the payload projection change as a translatable source change without a revision bump. The exporter was restored to its previously verified minimal lexical payload; no source revision was artificially bumped and no queue action was taken.
+- Updated `scripts/translation/source-diff-utils.mjs` to compare Japanese translation-relevant fields while excluding immutable reading/romaji/Furigana/JLPT/link metadata. Reading-note text remains revision-guarded.
+- Added regression coverage for immutable metadata-only changes and translatable reading-note changes. The isolated workflow now runs that regression test.
+- Exact workflow run `51559568616` passed on head `e991f55f857aa795126153dae01de59240915d95`: Japanese source-diff detector reported 1,794 base records, 1,794 head records, 0 changed, 0 removed; regression tests passed. The workflow remains artifact-only and cannot enqueue or publish.
+- The Japanese custom exporter still exports lexical words only. The five missing Kanji character jobs remain an identified inventory gap; do not claim they were fixed by this diff-utility change.
