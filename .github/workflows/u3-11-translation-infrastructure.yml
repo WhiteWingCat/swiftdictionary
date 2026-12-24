@@ -83,6 +83,8 @@ jobs:
       - run: node scripts/translation/scan-course-sources.mjs --targets en,zh,ms --source ja --configure-order auto --dry-run
       - run: node scripts/translation/test-enqueue-via-oidc.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
+      - run: node --check scripts/translation/export-japanese-dictionary-sources.mjs
+      - run: node scripts/translation/test-japanese-dictionary-exporter.mjs
       - run: node --check scripts/translation/export-lesson-sources.mjs
       - run: node --check scripts/translation/export-daily-learning-sources.mjs
       - run: node --check scripts/translation/detect-changed-daily-learning-sources.mjs
