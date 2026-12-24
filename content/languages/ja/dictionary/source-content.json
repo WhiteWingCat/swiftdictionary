@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-42",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-43",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -28891,12 +28891,12 @@
       "senses": [
         {
           "id": "ja.sense.seichou.1",
-          "definitionJa": "せいちょう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "成長は、人や動植物が育ち、体の大きさや能力などが発達していくことです。",
           "examples": [
             {
-              "sentence": "「せいちょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こどもはまいとしせがのびて、すこしずつせいちょうします。",
+              "reading": "こどもはまいとしせがのびてすこしずつせいちょうします",
+              "romaji": "kodomohamaitoshiseganobitesukoshizutsuseichoushimasu"
             }
           ]
         }
@@ -28910,7 +28910,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28934,12 +28934,12 @@
       "senses": [
         {
           "id": "ja.sense.hattatsu.1",
-          "definitionJa": "はったつ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "発達は、体や心、能力などが成長し、より複雑で十分な働きができるようになることです。",
           "examples": [
             {
-              "sentence": "「はったつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あかちゃんはことばのはったつにあわせて、はなせることがふえます。",
+              "reading": "あかちゃんはことばのはったつにあわせてはなせることがふえます",
+              "romaji": "akachanhakotobanohattatsuniawasetehanaserukotogafuemasu"
             }
           ]
         }
@@ -28953,7 +28953,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28977,12 +28977,12 @@
       "senses": [
         {
           "id": "ja.sense.shinpo.1",
-          "definitionJa": "しんぽ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "進歩は、技術や能力、物事の状態などが前より望ましい段階へ進むことです。",
           "examples": [
             {
-              "sentence": "「しんぽ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいぎじゅつのおかげで、いりょうがしんぽしました。",
+              "reading": "あたらしいぎじゅつのおかげでいりょうがしんぽしました",
+              "romaji": "atarashiigijutsunookagedeiryougashinposhimashita"
             }
           ]
         }
@@ -28996,7 +28996,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29020,12 +29020,12 @@
       "senses": [
         {
           "id": "ja.sense.kaizen.1",
-          "definitionJa": "かいぜん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "改善は、悪い点や不便な点を見直し、前よりよい状態に変えることです。",
           "examples": [
             {
-              "sentence": "「かいぜん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せいかつのしゅうかんをみなおして、すいみんのしつをかいぜんしました。",
+              "reading": "せいかつのしゅうかんをみなおしてすいみんのしつをかいぜんしました",
+              "romaji": "seikatsunoshuukanominaoshitesuiminnoshitsuokaizenshimashita"
             }
           ]
         }
@@ -29039,7 +29039,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29063,12 +29063,12 @@
       "senses": [
         {
           "id": "ja.sense.kakudai.1",
-          "definitionJa": "かくだい。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "拡大は、大きさ、範囲、規模などを以前より大きく広げることです。",
           "examples": [
             {
-              "sentence": "「かくだい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃはあたらしいみせをだして、じぎょうをかくだいしました。",
+              "reading": "かいしゃはあたらしいみせをだしてじぎょうをかくだいしました",
+              "romaji": "kaishahaatarashiimiseodashitejigyouokakudaishimashita"
             }
           ]
         }
@@ -29082,7 +29082,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29106,12 +29106,12 @@
       "senses": [
         {
           "id": "ja.sense.shukushou.1",
-          "definitionJa": "しゅくしょう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "縮小は、大きさ、範囲、規模などを以前より小さくすることです。",
           "examples": [
             {
-              "sentence": "「しゅくしょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "うりあげがへったため、みせはえいぎょうじかんをしゅくしょうしました。",
+              "reading": "うりあげがへったためみせはえいぎょうじかんをしゅくしょうしました",
+              "romaji": "uriagegahettatamemisehaeigyoujikanoshukushoushimashita"
             }
           ]
         }
@@ -29125,7 +29125,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29149,12 +29149,12 @@
       "senses": [
         {
           "id": "ja.sense.zouka.1",
-          "definitionJa": "ぞうか。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "増加は、数量や割合などが前より多くなることです。",
           "examples": [
             {
-              "sentence": "「ぞうか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さいきん、このまちではじてんしゃをつかうひとがぞうかしています。",
+              "reading": "さいきんこのまちではじてんしゃをつかうひとがぞうかしています",
+              "romaji": "saikinkonomachidehajitenshaotsukauhitogazoukashiteimasu"
             }
           ]
         }
@@ -29168,7 +29168,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29192,12 +29192,12 @@
       "senses": [
         {
           "id": "ja.sense.genshou.1",
-          "definitionJa": "げんしょう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "減少は、数量や割合などが前より少なくなることです。",
           "examples": [
             {
-              "sentence": "「げんしょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめがすくないと、かわのみずのりょうがげんしょうします。",
+              "reading": "あめがすくないとかわのみずのりょうがげんしょうします",
+              "romaji": "amegasukunaitokawanomizunoryougagenshoushimasu"
             }
           ]
         }
@@ -29211,7 +29211,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29235,12 +29235,12 @@
       "senses": [
         {
           "id": "ja.sense.seigen.1",
-          "definitionJa": "せいげん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "制限は、行動や数量、範囲などが一定の限度を超えないようにすることです。",
           "examples": [
             {
-              "sentence": "「せいげん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうじちゅうのため、このみちはつうこうがせいげんされています。",
+              "reading": "こうじちゅうのためこのみちはつうこうがせいげんされています",
+              "romaji": "koujichuunotamekonomichihatsuukougaseigensareteimasu"
             }
           ]
         }
@@ -29254,7 +29254,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29278,12 +29278,12 @@
       "senses": [
         {
           "id": "ja.sense.kaiketsu.1",
-          "definitionJa": "かいけつ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "解決は、問題や困難の原因を取り除き、納得できる状態にすることです。",
           "examples": [
             {
-              "sentence": "「かいけつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はなしあいをつづけて、ふたりのもんだいをかいけつしました。",
+              "reading": "はなしあいをつづけてふたりのもんだいをかいけつしました",
+              "romaji": "hanashiaiotsuzuketefutarinomondaiokaiketsushimashita"
             }
           ]
         }
@@ -29297,7 +29297,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29321,12 +29321,12 @@
       "senses": [
         {
           "id": "ja.sense.taiou.1",
-          "definitionJa": "たいおう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "対応は、状況や相手の求めに合わせて、必要な行動や処置を取ることです。",
           "examples": [
             {
-              "sentence": "「たいおう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こまったことがあれば、たんとうしゃがすぐにたいおうします。",
+              "reading": "こまったことがあればたんとうしゃがすぐにたいおうします",
+              "romaji": "komattakotogaarebatantoushagasugunitaioushimasu"
             }
           ]
         }
@@ -29340,7 +29340,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29364,12 +29364,12 @@
       "senses": [
         {
           "id": "ja.sense.handan.1",
-          "definitionJa": "はんだん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "判断は、情報や状況をもとに考え、何が適切か、どうするべきかを決めることです。",
           "examples": [
             {
-              "sentence": "「はんだん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じょうほうをくらべてから、どちらがよいかはんだんします。",
+              "reading": "じょうほうをくらべてからどちらがよいかはんだんします",
+              "romaji": "jouhouokurabetekaradochiragayoikahandanshimasu"
             }
           ]
         }
@@ -29383,7 +29383,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29407,12 +29407,12 @@
       "senses": [
         {
           "id": "ja.sense.kettei.1",
-          "definitionJa": "けってい。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "決定は、複数の選択肢などを検討したうえで、最終的に一つを選んで定めることです。",
           "examples": [
             {
-              "sentence": "「けってい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かぞくではなしあって、りょこうのひをけっていしました。",
+              "reading": "かぞくではなしあってりょこうのひをけっていしました",
+              "romaji": "kazokudehanashiatteryokounohioketteishimashita"
             }
           ]
         }
@@ -29426,7 +29426,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
