@@ -244,3 +244,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-35`.
 
 - Follow-up wording review corrected the definitions for それで and それに; the audit baseline is now 305 generic definitions and 358 placeholder examples (663 findings).
+
+
+### Quality remediation batch 36
+
+- Corrected 20 batch-03 economics, production, finance, employment and organisational-management entries.
+- Replaced broad category definitions and memorisation-only examples with specific Japanese explanations and contextual usage.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 285 generic definitions and 338 placeholder examples (623 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-36`.
