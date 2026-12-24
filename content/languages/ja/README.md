@@ -286,3 +286,9 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Replaced generic definitions and memorisation-only examples with meaning-specific explanations and contextual sentences; refreshed kana readings, romaji and source revisions.
 - Expected audit baseline: 206 generic definitions and 260 placeholder examples (466 field-level findings), pending exact-head CI confirmation.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-40`.
+
+
+### Quality metadata correction batch 41
+
+- Corrected the Hepburn romanization of the contextual example for `せいかく`: the small `っ` before `ち` is represented as `t` (`itchi`), not `c` (`icchi`). The example kana and Japanese definition remain unchanged; the source revision and catalogue version were advanced.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-41`.
