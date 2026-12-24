@@ -298,3 +298,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 
 - Corrected the full romanized example for `せいかく`, preserving the vowel before the small `っ` and using `t` before `ち`: `...seikakuniitchishimashita`.
 - Added an exact source-contract assertion to prevent this romanization regression. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-42`.
+
+
+### Quality remediation batch 43
+
+- Expanded the audit to recognise the generic abstract-word template used across batch 03. This exposed 33 additional generic definitions that the previous audit did not count.
+- Corrected the remaining 13 records using that template, covering growth, development, progress, improvement, expansion/reduction, increase/decrease, limits, problem-solving, response, judgement and decisions.
+- Replaced the generic definitions and memorisation-only examples with word-specific Japanese explanations and contextual sentences; refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 246 generic definitions and 260 placeholder examples (506 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-43`.
