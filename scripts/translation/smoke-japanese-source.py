@@ -94,6 +94,18 @@ def load_sample(source_path: pathlib.Path, limit: int = 10):
     return source, rows
 
 
+def apply_headword_guard(record: dict[str, Any], verdict: dict[str, Any], worker) -> dict[str, Any]:
+    """Reapply deterministic known-concept checks at the harness boundary.
+
+    This is deliberately independent of the LLM reviewer so a model's false
+    approval cannot override a high-confidence Japanese headword contradiction.
+    """
+    issue = worker.known_headword_contradiction(record)
+    if issue:
+        return {"approved": False, "issues": [issue]}
+    return verdict
+
+
 def run_review(source_path: pathlib.Path, limit: int = 10, targets=TARGETS,
                translator=None, gate=None, reviewer=None, worker=None):
     worker = worker or load_worker()
@@ -177,6 +189,7 @@ def run_review(source_path: pathlib.Path, limit: int = 10, targets=TARGETS,
                 flu = fluency[index]
                 record = records[index]
                 index += 1
+                sem = apply_headword_guard(record, sem, worker)
                 semantic_approved = bool(sem.get("approved"))
                 semantic_issues = sem.get("issues", [])
                 if not semantic_approved and set(str(issue).strip().lower() for issue in semantic_issues) == {"wrong headword"}:
