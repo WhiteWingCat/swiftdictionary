@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-37",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-38",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -37666,12 +37666,12 @@
       "senses": [
         {
           "id": "ja.sense.himo-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ひもは、物を結んだり束ねたり、つないだりするために使う細長い柔らかい素材です。",
           "examples": [
             {
-              "sentence": "へやにひもがあります。",
-              "reading": "へやにひもがあります",
-              "romaji": "heyanihimogaarimasu"
+              "sentence": "にもつがひらかないように、ひもでしっかりむすびました。",
+              "reading": "にもつがひらかないようにひもでしっかりむすびました",
+              "romaji": "nimotsugahirakanaiyounihimodeshikkarimusubimashita"
             }
           ]
         }
@@ -37685,7 +37685,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.teepu-b04",
@@ -37709,12 +37709,12 @@
       "senses": [
         {
           "id": "ja.sense.teepu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "テープは、細長い帯状の素材で、貼り付けたり、固定したり、録音・記録したりするために使います。",
           "examples": [
             {
-              "sentence": "へやにてーぷがあります。",
-              "reading": "へやにてーぷがあります",
-              "romaji": "heyaniteepugaarimasu"
+              "sentence": "やぶれたかみを、てーぷではりあわせました。",
+              "reading": "やぶれたかみをてーぷではりあわせました",
+              "romaji": "yaburetakamioteepudehariawasemashita"
             }
           ]
         }
@@ -37728,7 +37728,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.neji-b04",
@@ -37752,12 +37752,12 @@
       "senses": [
         {
           "id": "ja.sense.neji-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ねじは、表面にらせん状の溝があり、回して部品などを固定する金属製の部品です。",
           "examples": [
             {
-              "sentence": "へやにねじがあります。",
-              "reading": "へやにねじがあります",
-              "romaji": "heyaninejigaarimasu"
+              "sentence": "つくえのあしがゆるんだので、ねじをしめなおしました。",
+              "reading": "つくえのあしがゆるんだのでねじをしめなおしました",
+              "romaji": "tsukuenoashigayurundanodenejioshimenaoshimashita"
             }
           ]
         }
@@ -37771,7 +37771,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kugi-b04",
@@ -37795,12 +37795,12 @@
       "senses": [
         {
           "id": "ja.sense.kugi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "釘は、木材などを固定するために、先の尖った部分を打ち込んで使う金属製の細い部品です。",
           "examples": [
             {
-              "sentence": "へやにくぎがあります。",
-              "reading": "へやにくぎがあります",
-              "romaji": "heyanikugigaarimasu"
+              "sentence": "かなづちでくぎをうち、いたをかべにとめました。",
+              "reading": "かなづちでくぎをうちいたをかべにとめました",
+              "romaji": "kanazuchidekugiouchiitaokabenitomemashita"
             }
           ]
         }
@@ -37814,7 +37814,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanazuchi-b04",
@@ -37838,12 +37838,12 @@
       "senses": [
         {
           "id": "ja.sense.kanazuchi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "かなづちは、釘を打ったり物を叩いたりするための、硬い頭と柄が付いた手工具です。",
           "examples": [
             {
-              "sentence": "へやにかなづちがあります。",
-              "reading": "へやにかなづちがあります",
-              "romaji": "heyanikanazuchigaarimasu"
+              "sentence": "かなづちをつかって、いたにくぎをうちました。",
+              "reading": "かなづちをつかっていたにくぎをうちました",
+              "romaji": "kanazuchiotsukatteitanikugiouchimashita"
             }
           ]
         }
@@ -37857,7 +37857,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.doraibaa-b04",
@@ -37881,12 +37881,12 @@
       "senses": [
         {
           "id": "ja.sense.doraibaa-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ドライバーは、ねじの頭に合う先端を差し込み、回して締めたり緩めたりする工具です。",
           "examples": [
             {
-              "sentence": "へやにどらいばーがあります。",
-              "reading": "へやにどらいばーがあります",
-              "romaji": "heyanidoraibaagaarimasu"
+              "sentence": "どらいばーでねじをまわして、いすをくみたてました。",
+              "reading": "どらいばーでねじをまわしていすをくみたてました",
+              "romaji": "doraibaadenejiomawashiteisuokumitatemashita"
             }
           ]
         }
@@ -37900,7 +37900,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nokogiri-b04",
@@ -37924,12 +37924,12 @@
       "senses": [
         {
           "id": "ja.sense.nokogiri-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "のこぎりは、刃に付いた細かな歯を前後に動かして、木材などを切る工具です。",
           "examples": [
             {
-              "sentence": "へやにのこぎりがあります。",
-              "reading": "へやにのこぎりがあります",
-              "romaji": "heyaninokogirigaarimasu"
+              "sentence": "のこぎりでいたをきって、ながさをそろえました。",
+              "reading": "のこぎりでいたをきってながさをそろえました",
+              "romaji": "nokogirideitaokittenagasaosoroemashita"
             }
           ]
         }
@@ -37943,7 +37943,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.monosashi-b04",
@@ -37967,12 +37967,12 @@
       "senses": [
         {
           "id": "ja.sense.monosashi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ものさしは、長さを測ったり、直線を引いたりするために目盛りが付けられた道具です。",
           "examples": [
             {
-              "sentence": "へやにものさしがあります。",
-              "reading": "へやにものさしがあります",
-              "romaji": "heyanimonosashigaarimasu"
+              "sentence": "ものさしをつかって、かみのながさをはかりました。",
+              "reading": "ものさしをつかってかみのながさをはかりました",
+              "romaji": "monosashiotsukattekaminonagasaohakarimashita"
             }
           ]
         }
@@ -37986,7 +37986,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hakari-b04",
@@ -67840,12 +67840,12 @@
       "senses": [
         {
           "id": "ja.sense.saigoni-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "最後には、複数の手順や話の流れの中で、最も後に行うことや述べることを示します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにさいごにをつかいます。",
-              "reading": "ぶんしょうをかくときにさいごにをつかいます",
-              "romaji": "bunshouokakutokinisaigoniotsukaimasu"
+              "sentence": "さいごに、みんなでしゃしんをとりました。",
+              "reading": "さいごにみんなでしゃしんをとりました",
+              "romaji": "saigoniminnadeshashinotorimashita"
             }
           ]
         }
@@ -67859,7 +67859,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ippou-b04",
@@ -67883,12 +67883,12 @@
       "senses": [
         {
           "id": "ja.sense.ippou-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "一方は、二つの事柄を比べたり、別の側面や対照的な状況を示したりするときに使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにいっぽうをつかいます。",
-              "reading": "ぶんしょうをかくときにいっぽうをつかいます",
-              "romaji": "bunshouokakutokiniippouotsukaimasu"
+              "sentence": "あにはあさはやくおきます。いっぽう、あねはよるおそくまでべんきょうします。",
+              "reading": "あにはあさはやくおきますいっぽうあねはよるおそくまでべんきょうします",
+              "romaji": "anihaasahayakuokimasuippouanehayoruosokumadebenkyoushimasu"
             }
           ]
         }
@@ -67902,7 +67902,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tatoe-b04",
@@ -67926,12 +67926,12 @@
       "senses": [
         {
           "id": "ja.sense.tatoe-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "たとえは、実際にはそうでない場合や難しい条件を仮定し、その場合でも結果が変わらないことを示す表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにたとえをつかいます。",
-              "reading": "ぶんしょうをかくときにたとえをつかいます",
-              "romaji": "bunshouokakutokinitatoeotsukaimasu"
+              "sentence": "たとえあめがふっても、しあいはつづけます。",
+              "reading": "たとえあめがふってもしあいはつづけます",
+              "romaji": "tatoeamegafuttemoshiaihatsuzukemasu"
             }
           ]
         }
@@ -67945,7 +67945,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.moshi-b04",
@@ -67969,12 +67969,12 @@
       "senses": [
         {
           "id": "ja.sense.moshi-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "もしは、まだ起きていないことや確かでないことを仮定して述べるときに使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにもしをつかいます。",
-              "reading": "ぶんしょうをかくときにもしをつかいます",
-              "romaji": "bunshouokakutokinimoshiotsukaimasu"
+              "sentence": "もしじかんがあれば、いっしょにえいがをみませんか。",
+              "reading": "もしじかんがあればいっしょにえいがをみませんか",
+              "romaji": "moshijikangaarebaisshonieigaomimasenka"
             }
           ]
         }
@@ -67988,7 +67988,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.moshimo-b04",
@@ -68012,12 +68012,12 @@
       "senses": [
         {
           "id": "ja.sense.moshimo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "もしもは、起こるかどうか分からない事態を仮定し、その場合を考えるときに使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにもしもをつかいます。",
-              "reading": "ぶんしょうをかくときにもしもをつかいます",
-              "romaji": "bunshouokakutokinimoshimootsukaimasu"
+              "sentence": "もしもでんしゃがとまったら、ばすでかえります。",
+              "reading": "もしもでんしゃがとまったらばすでかえります",
+              "romaji": "moshimodenshagatomattarabasudekaerimasu"
             }
           ]
         }
@@ -68031,7 +68031,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tabun-b04",
@@ -68055,12 +68055,12 @@
       "senses": [
         {
           "id": "ja.sense.tabun-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "たぶんは、確実ではないものの、そうなる可能性が高いと考えていることを表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにたぶんをつかいます。",
-              "reading": "ぶんしょうをかくときにたぶんをつかいます",
-              "romaji": "bunshouokakutokinitabunotsukaimasu"
+              "sentence": "あしたはたぶんあめがふるでしょう。",
+              "reading": "あしたはたぶんあめがふるでしょう",
+              "romaji": "ashitahatabunamegafurudeshou"
             }
           ]
         }
@@ -68074,7 +68074,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.osoraku-b04",
@@ -68098,12 +68098,12 @@
       "senses": [
         {
           "id": "ja.sense.osoraku-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "おそらくは、確かなことではないが、そうである可能性が高いと判断していることを表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにおそらくをつかいます。",
-              "reading": "ぶんしょうをかくときにおそらくをつかいます",
-              "romaji": "bunshouokakutokiniosorakuotsukaimasu"
+              "sentence": "このみせは、おそらくごごにはしまるでしょう。",
+              "reading": "このみせはおそらくごごにはしまるでしょう",
+              "romaji": "konomisehaosorakugogonihashimarudeshou"
             }
           ]
         }
@@ -68117,7 +68117,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kitto-b04",
@@ -68141,12 +68141,12 @@
       "senses": [
         {
           "id": "ja.sense.kitto-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "きっとは、話し手が強い確信を持って、あることが実現すると考えている様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにきっとをつかいます。",
-              "reading": "ぶんしょうをかくときにきっとをつかいます",
-              "romaji": "bunshouokakutokinikittootsukaimasu"
+              "sentence": "まいにちれんしゅうすれば、きっとじょうずになります。",
+              "reading": "まいにちれんしゅうすればきっとじょうずになります",
+              "romaji": "mainichirenshuusurebakittojouzuninarimasu"
             }
           ]
         }
@@ -68160,7 +68160,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zettai-b04",
@@ -68184,12 +68184,12 @@
       "senses": [
         {
           "id": "ja.sense.zettai-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "絶対は、例外を認めないことや、確実であると強く言い切る様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにぜったいをつかいます。",
-              "reading": "ぶんしょうをかくときにぜったいをつかいます",
-              "romaji": "bunshouokakutokinizettaiotsukaimasu"
+              "sentence": "このひみつは、ぜったいにだれにもいいません。",
+              "reading": "このひみつはぜったいにだれにもいいません",
+              "romaji": "konohimitsuhazettainidarenimoiimasen"
             }
           ]
         }
@@ -68203,7 +68203,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanarazu-b04",
@@ -68227,12 +68227,12 @@
       "senses": [
         {
           "id": "ja.sense.kanarazu-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "必ずは、例外なく確実にそうなることや、忘れずに行う必要があることを表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにかならずをつかいます。",
-              "reading": "ぶんしょうをかくときにかならずをつかいます",
-              "romaji": "bunshouokakutokinikanarazuotsukaimasu"
+              "sentence": "でかけるまえに、かならずかぎをかくにんします。",
+              "reading": "でかけるまえにかならずかぎをかくにんします",
+              "romaji": "dekakerumaenikanarazukagiokakuninshimasu"
             }
           ]
         }
@@ -68246,7 +68246,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zehi-b04",
@@ -68270,12 +68270,12 @@
       "senses": [
         {
           "id": "ja.sense.zehi-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "ぜひは、相手に強く勧めたり、自分がぜひ実現したいと願ったりする気持ちを表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにぜひをつかいます。",
-              "reading": "ぶんしょうをかくときにぜひをつかいます",
-              "romaji": "bunshouokakutokinizehiotsukaimasu"
+              "sentence": "にほんにきたら、ぜひこのまつりをみにきてください。",
+              "reading": "にほんにきたらぜひこのまつりをみにきてください",
+              "romaji": "nihonnikitarazehikonomatsuriominikitekudasai"
             }
           ]
         }
@@ -68289,7 +68289,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.narubeku-b04",
@@ -68313,12 +68313,12 @@
       "senses": [
         {
           "id": "ja.sense.narubeku-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "なるべくは、可能な範囲でできるだけそうすることを表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときになるべくをつかいます。",
-              "reading": "ぶんしょうをかくときになるべくをつかいます",
-              "romaji": "bunshouokakutokininarubekuotsukaimasu"
+              "sentence": "けんこうのために、なるべくあるくようにしています。",
+              "reading": "けんこうのためになるべくあるくようにしています",
+              "romaji": "kenkounotameninarubekuarukuyounishiteimasu"
             }
           ]
         }
@@ -68332,7 +68332,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.dekirudake-b04",
