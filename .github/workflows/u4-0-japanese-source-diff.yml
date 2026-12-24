@@ -1,0 +1,52 @@
+name: U4.0 Japanese Dictionary source diff
+on:
+  push:
+    branches:
+      - u4.0-japanese-expansion
+      - u4.0-translation-throughput-recovery
+    paths:
+      - 'content/languages/ja/dictionary/source-content.json'
+      - 'scripts/translation/export-japanese-dictionary-sources.mjs'
+      - 'scripts/translation/detect-changed-japanese-dictionary-sources.mjs'
+      - 'scripts/translation/source-diff-utils.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: u4-japanese-source-diff-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resolve source comparison base
+        id: refs
+        shell: bash
+        run: |
+          BASE="${{ github.event.before }}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="$(git rev-parse "${GITHUB_SHA}^")"
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+      - name: Detect revision-pinned Japanese source changes
+        run: |
+          node scripts/translation/detect-changed-japanese-dictionary-sources.mjs \
+            --base "${{ steps.refs.outputs.base }}" \
+            --head "${GITHUB_SHA}" \
+            --out japanese-dictionary-changed.jsonl \
+            --removed-out japanese-dictionary-removed.jsonl
+      - name: Upload source diff only; do not enqueue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u4-japanese-dictionary-source-diff
+          path: |
+            japanese-dictionary-changed.jsonl
+            japanese-dictionary-removed.jsonl
+          if-no-files-found: ignore
