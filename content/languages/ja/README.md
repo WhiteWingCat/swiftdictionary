@@ -339,3 +339,8 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Quality remediation batch 47
 - Replaced 52 repeated/template example sentences across batch 03 and batch 04 with contextual, word-specific Japanese examples. Kana readings and romaji were refreshed; each modified word revision was incremented.
 - Current deterministic CI audit baseline after batch 47: 125 generic definitions and 74 placeholder examples remain (199 findings). Strict audit remains a release blocker until corrected.
+
+
+### Quality remediation batch 48
+- Replaced 49 generic category definitions with word-specific Japanese lexical explanations across batch 03 and batch 04. The existing example sentences were retained and independently contextualised in batch 47.
+- Current deterministic CI audit baseline after batch 48: 76 generic definitions and 74 placeholder examples remain (150 field-level findings). The strict audit remains a release blocker until all remaining findings are corrected.
