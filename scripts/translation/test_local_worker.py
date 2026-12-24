@@ -873,7 +873,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             "jlpt_rationale":"日常生活の初級的な会話や文章で使われる語。",
             "word_families":[{
                 "id":"ja.family.hi",
-                "label":"「火」を含む語",
+                "label":"「火」を含む曜日・火山関連の語",
                 "note":"「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。",
                 "character_id":"ja.kanji.ka",
                 "relation_type":"shared-kanji",
@@ -942,7 +942,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
         self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
         self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
-        self.assertIn("qwen3-4b-compact-context-split-fallback-38-japanese-kana-homophone-polysemy-headword-guard",worker.QA_VERSION)
+        self.assertIn("qwen3-4b-compact-context-split-fallback-39-japanese-target-script-field-repair",worker.QA_VERSION)
 
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
