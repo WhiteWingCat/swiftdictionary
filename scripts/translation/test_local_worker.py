@@ -48,7 +48,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-36-japanese-kanji-preservation"))
+        self.assertTrue(worker.QA_VERSION.endswith("-37-japanese-polysemy-headword-guard"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -64,6 +64,42 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertFalse(checked[0]["approved"])
         self.assertFalse(checked[1]["approved"])
         self.assertTrue(checked[2]["approved"])
+
+
+    def test_japanese_polysemous_momo_headword_guard_uses_definition_context(self):
+        source={"headword":"もも","part_of_speech":"noun",
+                "definition":"ももは、やわらかい果肉と甘い香りが特徴の、夏に旬を迎える果物です。"}
+        wrong_targets=[
+            ("en","legs"),
+            ("zh","腰果"),
+            ("ms","dada"),
+            ("ms","mangga"),
+        ]
+        for language,headword in wrong_targets:
+            record={"content_type":"dictionary_entry","source_language":"ja","target_language":language,
+                    "source":source,"target":{"headword":headword}}
+            self.assertIsNotNone(worker.known_headword_contradiction(record),(language,headword))
+        correct_targets=[("en","peach"),("zh","桃子"),("ms","pic")]
+        for language,headword in correct_targets:
+            record={"content_type":"dictionary_entry","source_language":"ja","target_language":language,
+                    "source":source,"target":{"headword":headword}}
+            self.assertIsNone(worker.known_headword_contradiction(record),(language,headword))
+
+    def test_batch_reviewer_overrides_false_approval_for_known_japanese_momo_mismatch(self):
+        class FakeModel:
+            def create_chat_completion(self,**kwargs):
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]},{"index":1,"approved":true,"issues":[]},{"index":2,"approved":true,"issues":[]}]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        source={"headword":"もも","part_of_speech":"noun",
+                "definition":"ももは、やわらかい果肉と甘い香りが特徴の、夏に旬を迎える果物です。"}
+        records=[]
+        for language,headword in [("en","legs"),("zh","腰果"),("ms","dada")]:
+            records.append({"source":source,"target":{"headword":headword,"part_of_speech":"noun","definition":"localized definition"},
+                            "source_language":"ja","target_language":language,"content_type":"dictionary_entry"})
+        verdicts=reviewer.review_batch(records)
+        self.assertTrue(all(not verdict["approved"] for verdict in verdicts))
+        self.assertTrue(all("Incorrect headword" in verdict["issues"][0] for verdict in verdicts))
 
     def test_headword_guard_leaves_unknown_vocabulary_to_semantic_reviewer(self):
         record={"content_type":"dictionary_entry","source_language":"en","target_language":"ms",
