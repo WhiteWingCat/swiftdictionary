@@ -233,3 +233,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Refreshed kana readings and romaji and incremented source revisions.
 - Strict-audit baseline after this batch: 325 generic definitions and 378 placeholder examples (703 field-level findings). The strict gate remains enabled.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-34`.
+
+
+### Quality remediation batch 35
+
+- Corrected 20 batch-04 conjunction and discourse-marker entries covering explanation, contrast, cause, result, addition and sequence.
+- Replaced broad category definitions and repetitive sentence templates with precise usage explanations and natural contextual examples.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 305 generic definitions and 358 placeholder examples (663 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-35`.
