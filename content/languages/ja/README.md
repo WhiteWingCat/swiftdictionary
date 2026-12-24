@@ -292,3 +292,9 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 
 - Corrected the Hepburn romanization of the contextual example for `せいかく`: the small `っ` before `ち` is represented as `t` (`itchi`), not `c` (`icchi`). The example kana and Japanese definition remain unchanged; the source revision and catalogue version were advanced.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-41`.
+
+
+### Quality metadata correction batch 42
+
+- Corrected the full romanized example for `せいかく`, preserving the vowel before the small `っ` and using `t` before `ち`: `...seikakuniitchishimashita`.
+- Added an exact source-contract assertion to prevent this romanization regression. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-42`.
