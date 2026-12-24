@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-50",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-51",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -37623,7 +37623,7 @@
       "senses": [
         {
           "id": "ja.sense.hako-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "物を入れたり運んだり保管したりするために、紙、木、プラスチックなどで作られた容器です。",
           "examples": [
             {
               "sentence": "こわれやすいさらを、あついはこのなかにしんちょうにつめました。",
@@ -37642,7 +37642,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.himo-b04",
@@ -38010,7 +38010,7 @@
       "senses": [
         {
           "id": "ja.sense.hakari-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "物の重さを量るための道具や機器です。",
           "examples": [
             {
               "sentence": "こむぎこをはかりにのせて、ひゃくぐらむだけはかりました。",
@@ -38029,7 +38029,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.aniki-b04",
@@ -74783,7 +74783,7 @@
       "senses": [
         {
           "id": "ja.sense.renshuusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "技能や知識を身につけるために、同じことを繰り返し行って上達を目指すことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつれんしゅうすることがたいせつです。",
@@ -74802,7 +74802,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -74827,7 +74827,7 @@
       "senses": [
         {
           "id": "ja.sense.shuppatsusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "目的地へ向かうために、今いる場所を離れて移動を始めることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつしゅっぱつすることがたいせつです。",
@@ -74846,7 +74846,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -74871,7 +74871,7 @@
       "senses": [
         {
           "id": "ja.sense.touchakusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "人や乗り物が、移動先としていた場所に着くことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつとうちゃくすることがたいせつです。",
@@ -74890,7 +74890,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -74915,7 +74915,7 @@
       "senses": [
         {
           "id": "ja.sense.norikaeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "目的地へ向かう途中で、利用する乗り物や路線を別のものに変えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつのりかえることがたいせつです。",
@@ -74934,7 +74934,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -74959,7 +74959,7 @@
       "senses": [
         {
           "id": "ja.sense.oriru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "乗り物から外へ出ること、または高い場所から低い場所へ移動することです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつおりることがたいせつです。",
@@ -74978,7 +74978,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -75003,7 +75003,7 @@
       "senses": [
         {
           "id": "ja.sense.noboru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "階段や坂、山などを通って、低い場所から高い場所へ進むことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつのぼることがたいせつです。",
@@ -75022,7 +75022,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75047,7 +75047,7 @@
       "senses": [
         {
           "id": "ja.sense.kudaru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "坂や階段などを通って、高い場所から低い場所へ進むことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつくだることがたいせつです。",
@@ -75066,7 +75066,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75091,7 +75091,7 @@
       "senses": [
         {
           "id": "ja.sense.wataru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "道や川、橋などの一方の側から反対側へ移動することです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつわたることがたいせつです。",
@@ -75110,7 +75110,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75135,7 +75135,7 @@
       "senses": [
         {
           "id": "ja.sense.magaru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "進んでいる方向を変えて、別の方向へ進むことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつまがることがたいせつです。",
@@ -75154,7 +75154,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75179,7 +75179,7 @@
       "senses": [
         {
           "id": "ja.sense.tomaru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "動いていた人や乗り物が動きをやめること、または宿泊することです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつとまることがたいせつです。",
@@ -75198,7 +75198,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75223,7 +75223,7 @@
       "senses": [
         {
           "id": "ja.sense.tomeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "動いている物を止まった状態にすること、または進行を中断させることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつとめることがたいせつです。",
@@ -75242,7 +75242,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -75267,7 +75267,7 @@
       "senses": [
         {
           "id": "ja.sense.ugoku-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "人や物の位置が変わったり、活動や動作を始めたりすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつうごくことがたいせつです。",
@@ -75286,7 +75286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75311,7 +75311,7 @@
       "senses": [
         {
           "id": "ja.sense.ugokasu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "人や物に力を加えて、その位置や状態を変えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつうごかすことがたいせつです。",
@@ -75330,7 +75330,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75355,7 +75355,7 @@
       "senses": [
         {
           "id": "ja.sense.hakobu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "物を持ったり乗り物を使ったりして、別の場所へ移すことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつはこぶことがたいせつです。",
@@ -75374,7 +75374,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75399,7 +75399,7 @@
       "senses": [
         {
           "id": "ja.sense.okuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "物や人を目的の場所へ届けること、または相手に手紙や連絡などを送ることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつおくることがたいせつです。",
@@ -75418,7 +75418,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75443,7 +75443,7 @@
       "senses": [
         {
           "id": "ja.sense.uketoru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "人から渡された物や届けられた物を、自分の手元に受け取ることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつうけとることがたいせつです。",
@@ -75462,7 +75462,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75487,7 +75487,7 @@
       "senses": [
         {
           "id": "ja.sense.watasu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "持っている物を相手に渡し、相手の手元に移すことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつわたすことがたいせつです。",
@@ -75506,7 +75506,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75531,7 +75531,7 @@
       "senses": [
         {
           "id": "ja.sense.kaesu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "借りた物を持ち主に戻すこと、または元の状態や方向に戻すことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつかえすことがたいせつです。",
@@ -75550,7 +75550,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75575,7 +75575,7 @@
       "senses": [
         {
           "id": "ja.sense.kariru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "一時的に他人の物を使い、あとで持ち主に返すことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつかりることがたいせつです。",
@@ -75594,7 +75594,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -75619,7 +75619,7 @@
       "senses": [
         {
           "id": "ja.sense.kasu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "自分の物を一時的に相手に使わせ、あとで返してもらうことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつかすことがたいせつです。",
@@ -75638,7 +75638,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75663,7 +75663,7 @@
       "senses": [
         {
           "id": "ja.sense.harau-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "商品やサービスを受ける代わりに、お金を相手へ渡すことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつはらうことがたいせつです。",
@@ -75682,7 +75682,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75707,7 +75707,7 @@
       "senses": [
         {
           "id": "ja.sense.kau-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "お金を渡して、商品やサービスなどを自分のものにすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつかうことがたいせつです。",
@@ -75726,7 +75726,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75751,7 +75751,7 @@
       "senses": [
         {
           "id": "ja.sense.uru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "商品や物を相手に渡し、その代金を受け取ることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつうることがたいせつです。",
@@ -75770,7 +75770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75795,7 +75795,7 @@
       "senses": [
         {
           "id": "ja.sense.moushikomu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "参加や利用などを希望して、必要な情報を提出し正式に申し出ることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつもうしこむことがたいせつです。",
@@ -75814,7 +75814,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -75839,7 +75839,7 @@
       "senses": [
         {
           "id": "ja.sense.yoyakusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "後で利用したり参加したりできるように、日時や席などを前もって確保することです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつよやくすることがたいせつです。",
@@ -75858,7 +75858,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -75883,7 +75883,7 @@
       "senses": [
         {
           "id": "ja.sense.renrakusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "必要な情報や予定などを、電話やメッセージなどで相手に伝えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつれんらくすることがたいせつです。",
@@ -75902,7 +75902,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -75927,7 +75927,7 @@
       "senses": [
         {
           "id": "ja.sense.soudansuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "問題や迷っていることについて、相手に意見や助言を求めて話し合うことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつそうだんすることがたいせつです。",
@@ -75946,7 +75946,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -75971,7 +75971,7 @@
       "senses": [
         {
           "id": "ja.sense.setsumeisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "相手が理解できるように、物事の内容や理由、仕組みなどを分かりやすく伝えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつせつめいすることがたいせつです。",
@@ -75990,7 +75990,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76015,7 +76015,7 @@
       "senses": [
         {
           "id": "ja.sense.shoukaisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "人や物、場所などについて、相手に分かるように知らせたり取り次いだりすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつしょうかいすることがたいせつです。",
@@ -76034,7 +76034,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76059,7 +76059,7 @@
       "senses": [
         {
           "id": "ja.sense.sankasuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "集まりや活動、行事などに加わり、その一員として行動することです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつさんかすることがたいせつです。",
@@ -76078,7 +76078,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76103,7 +76103,7 @@
       "senses": [
         {
           "id": "ja.sense.kyouryokusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "同じ目的を達成するために、ほかの人と力や知識を合わせて取り組むことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつきょうりょくすることがたいせつです。",
@@ -76122,7 +76122,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76147,7 +76147,7 @@
       "senses": [
         {
           "id": "ja.sense.seikousuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "計画や目的としていたことを、望んだ結果になるように成し遂げることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつせいこうすることがたいせつです。",
@@ -76166,7 +76166,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76191,7 +76191,7 @@
       "senses": [
         {
           "id": "ja.sense.shippaisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "計画や行動が思いどおりの結果にならず、目的を達成できないことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつしっぱいすることがたいせつです。",
@@ -76210,7 +76210,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76235,7 +76235,7 @@
       "senses": [
         {
           "id": "ja.sense.kanseisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "作業や制作を最後まで終え、使ったり見せたりできる状態にすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつかんせいすることがたいせつです。",
@@ -76254,7 +76254,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76279,7 +76279,7 @@
       "senses": [
         {
           "id": "ja.sense.kaizensuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "問題や不十分な点を見直し、よりよい状態に変えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつかいぜんすることがたいせつです。",
@@ -76298,7 +76298,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76323,7 +76323,7 @@
       "senses": [
         {
           "id": "ja.sense.kakuninsuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "内容や状態が正しいかどうかを、もう一度調べて確かめることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつかくにんすることがたいせつです。",
@@ -76342,7 +76342,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76367,7 +76367,7 @@
       "senses": [
         {
           "id": "ja.sense.seirisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "物や情報を一定の基準に従って分け、順序よくまとめることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつせいりすることがたいせつです。",
@@ -76386,7 +76386,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76411,7 +76411,7 @@
       "senses": [
         {
           "id": "ja.sense.setsuyakusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "お金や時間、資源などを無駄に使わないように、使用量を抑えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつせつやくすることがたいせつです。",
@@ -76430,7 +76430,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76455,7 +76455,7 @@
       "senses": [
         {
           "id": "ja.sense.chuuisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "危険や間違いが起きないように、ある点に意識を向けて気をつけることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつちゅういすることがたいせつです。",
@@ -76474,7 +76474,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76499,7 +76499,7 @@
       "senses": [
         {
           "id": "ja.sense.annaisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "道順や手続き、施設の使い方などを相手に説明し、目的の場所や行動へ導くことです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつあんないすることがたいせつです。",
@@ -76518,7 +76518,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76543,7 +76543,7 @@
       "senses": [
         {
           "id": "ja.sense.ouensuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "人やチームが力を発揮できるように、励ましたり支えたりすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつおうえんすることがたいせつです。",
@@ -76562,7 +76562,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -76587,7 +76587,7 @@
       "senses": [
         {
           "id": "ja.sense.tasukeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "困っている人の負担を軽くしたり、問題を解決できるように力を貸したりすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつたすけることがたいせつです。",
@@ -76606,7 +76606,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -76631,7 +76631,7 @@
       "senses": [
         {
           "id": "ja.sense.mamoru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "決まりや約束、危険から人や物を守るために、必要な行動を取ることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつまもることがたいせつです。",
@@ -76650,7 +76650,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -76675,7 +76675,7 @@
       "senses": [
         {
           "id": "ja.sense.sasaeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "人や物が安定して存在したり活動したりできるように、下から支えたり助けたりすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつささえることがたいせつです。",
@@ -76694,7 +76694,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -76719,7 +76719,7 @@
       "senses": [
         {
           "id": "ja.sense.yurusu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "相手の過ちや行為を責めずに受け入れたり、行動することを認めたりすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつゆるすことがたいせつです。",
@@ -76738,7 +76738,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -76763,7 +76763,7 @@
       "senses": [
         {
           "id": "ja.sense.kotowaru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "依頼や誘いなどを受け入れず、相手にその意思を伝えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつことわることがたいせつです。",
@@ -76782,7 +76782,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -76807,7 +76807,7 @@
       "senses": [
         {
           "id": "ja.sense.ayamaru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "自分の過ちや失礼な行為を認め、相手に申し訳ない気持ちを伝えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつあやまることがたいせつです。",
@@ -76826,7 +76826,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -76851,7 +76851,7 @@
       "senses": [
         {
           "id": "ja.sense.homeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "相手の行動や能力、成果などをよいと認め、その気持ちを言葉で伝えることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつほめることがたいせつです。",
@@ -76870,7 +76870,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -76895,7 +76895,7 @@
       "senses": [
         {
           "id": "ja.sense.shikaru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "相手のよくない行動を正すために、強い口調で注意したり叱責したりすることです。",
           "examples": [
             {
               "sentence": "まいにちすこしずつしかることがたいせつです。",
@@ -76914,7 +76914,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
