@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-47",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-48",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -29450,7 +29450,7 @@
       "senses": [
         {
           "id": "ja.sense.sentaku.1",
-          "definitionJa": "せんたく。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "複数のものの中から、目的や条件に合うものを選び決めることです。",
           "examples": [
             {
               "sentence": "あしたはあめのよほうなので、よるのうちにせんたくをすませました。",
@@ -29469,7 +29469,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29493,7 +29493,7 @@
       "senses": [
         {
           "id": "ja.sense.hikaku.1",
-          "definitionJa": "ひかく。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "二つ以上のものを並べ、共通点や違い、優劣などを調べることです。",
           "examples": [
             {
               "sentence": "ふたつのじしょをひかくして、れいぶんがおおいほうをえらびました。",
@@ -29512,7 +29512,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29536,7 +29536,7 @@
       "senses": [
         {
           "id": "ja.sense.kentou.1",
-          "definitionJa": "けんとう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "条件や問題点をよく調べ、どうするのがよいかを考えることです。",
           "examples": [
             {
               "sentence": "ひようとじかんをくらべてから、あたらしいほうほうをけんとうします。",
@@ -29555,7 +29555,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29579,7 +29579,7 @@
       "senses": [
         {
           "id": "ja.sense.kakunin.1",
-          "definitionJa": "かくにん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "事実や内容が正しいかどうかを、実際に調べて確かめることです。",
           "examples": [
             {
               "sentence": "でかけるまえに、まどのかぎをかくにんしてください。",
@@ -29598,7 +29598,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "places"
       ]
@@ -29622,7 +29622,7 @@
       "senses": [
         {
           "id": "ja.sense.rikai.1",
-          "definitionJa": "りかい。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "物事の意味や仕組み、相手の考えなどを正しく分かることです。",
           "examples": [
             {
               "sentence": "せつめいをなんどもよんで、ようやくしくみをりかいできました。",
@@ -29641,7 +29641,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29665,7 +29665,7 @@
       "senses": [
         {
           "id": "ja.sense.haaku.1",
-          "definitionJa": "はあく。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "状況や内容を全体として正確につかみ、把握することです。",
           "examples": [
             {
               "sentence": "まずげんざいのじょうきょうをはあくしてから、たいさくをかんがえましょう。",
@@ -29684,7 +29684,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29708,7 +29708,7 @@
       "senses": [
         {
           "id": "ja.sense.kioku.1",
-          "definitionJa": "きおく。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "経験したことや学んだことを、あとで思い出せるように心にとどめておくことです。",
           "examples": [
             {
               "sentence": "こどものころのきおくが、しゃしんをみてよみがえりました。",
@@ -29727,7 +29727,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29751,7 +29751,7 @@
       "senses": [
         {
           "id": "ja.sense.souzou.1",
-          "definitionJa": "そうぞう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "実際には目の前にない物事や場面を、頭の中に思い描くことです。",
           "examples": [
             {
               "sentence": "ちずをみながら、まだいったことのないまちのくらしをそうぞうしました。",
@@ -29770,7 +29770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29794,7 +29794,7 @@
       "senses": [
         {
           "id": "ja.sense.sousaku.1",
-          "definitionJa": "そうさく。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "新しい作品や物を、自分の考えや技術を使って作り出すことです。",
           "examples": [
             {
               "sentence": "このしょうせつは、さっかのそうぞうからうまれたものです。",
@@ -29813,7 +29813,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29837,7 +29837,7 @@
       "senses": [
         {
           "id": "ja.sense.hakken.1",
-          "definitionJa": "はっけん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "これまで知られていなかった物や事実を見つけ出すことです。",
           "examples": [
             {
               "sentence": "こうじちゅうのかべから、ふるいえがらがはっけんされました。",
@@ -29856,7 +29856,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29880,7 +29880,7 @@
       "senses": [
         {
           "id": "ja.sense.kaihatsu.1",
-          "definitionJa": "かいはつ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "研究や工夫を重ねて、新しい製品、技術、仕組みなどを作り出すことです。",
           "examples": [
             {
               "sentence": "かいしゃは、でんきをあまりつかわないせいひんをかいはつしています。",
@@ -29899,7 +29899,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29923,7 +29923,7 @@
       "senses": [
         {
           "id": "ja.sense.kenkyuu.1",
-          "definitionJa": "けんきゅう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "物事を詳しく調べ、観察や実験などを通して新しい知識を得ようとすることです。",
           "examples": [
             {
               "sentence": "だいがくで、ちいきのきこうについてけんきゅうしています。",
@@ -29942,7 +29942,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -29966,7 +29966,7 @@
       "senses": [
         {
           "id": "ja.sense.chousa.1",
-          "definitionJa": "ちょうさ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "事実や状態を明らかにするため、資料を集めたり現地を調べたりすることです。",
           "examples": [
             {
               "sentence": "しゅっぱつのまえに、でんしゃのうんこうじょうきょうをちょうさしました。",
@@ -29985,7 +29985,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -30009,7 +30009,7 @@
       "senses": [
         {
           "id": "ja.sense.bunseki.1",
-          "definitionJa": "ぶんせき。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "物事を要素や部分に分け、それぞれの関係や原因を詳しく調べることです。",
           "examples": [
             {
               "sentence": "けっかをひょうにまとめて、もんだいのげんいんをぶんせきします。",
@@ -30028,7 +30028,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -30052,7 +30052,7 @@
       "senses": [
         {
           "id": "ja.sense.hyouka.1",
-          "definitionJa": "ひょうか。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "人や物事の価値、能力、成果などを、基準に照らして判断することです。",
           "examples": [
             {
               "sentence": "せんせいは、てんすうだけでなく、まいにちのどりょくもひょうかします。",
@@ -30071,7 +30071,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -30095,7 +30095,7 @@
       "senses": [
         {
           "id": "ja.sense.kachi.1",
-          "definitionJa": "かち。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "物や行動などが持つ、役に立つ度合いや大切さ、認められる意味のことです。",
           "examples": [
             {
               "sentence": "このとけいはふるいものですが、かぞくからもらったのでおおきなかちがあります。",
@@ -30114,7 +30114,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -30138,7 +30138,7 @@
       "senses": [
         {
           "id": "ja.sense.kouka.1",
-          "definitionJa": "こうか。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "ある行動や働きかけによって生じる、望ましい結果や変化のことです。",
           "examples": [
             {
               "sentence": "このくすりは、のみはじめてからすこしずつこうかがあらわれました。",
@@ -30157,7 +30157,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -30181,7 +30181,7 @@
       "senses": [
         {
           "id": "ja.sense.kouritsu.1",
-          "definitionJa": "こうりつ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "使った時間や労力に対して、どれだけ無駄なく成果を上げられるかという度合いです。",
           "examples": [
             {
               "sentence": "さぎょうのじゅんばんをかえたら、しごとのこうりつがよくなりました。",
@@ -30200,7 +30200,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -30224,7 +30224,7 @@
       "senses": [
         {
           "id": "ja.sense.hinshitsu.1",
-          "definitionJa": "ひんしつ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "製品やサービスなどが備えている性質や性能が、求められる水準を満たしている度合いです。",
           "examples": [
             {
               "sentence": "こうじょうでは、しゅっかするまえにせいひんのひんしつをしらべます。",
@@ -30243,7 +30243,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -30267,7 +30267,7 @@
       "senses": [
         {
           "id": "ja.sense.juubun.1",
-          "definitionJa": "じゅうぶん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "必要な量や程度に達していて、不足がないことを表します。",
           "examples": [
             {
               "sentence": "りょうりをはじめるまえに、ざいりょうがじゅうぶんあるかたしかめました。",
@@ -30286,7 +30286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -31600,7 +31600,7 @@
       "senses": [
         {
           "id": "ja.sense.hoshou.1",
-          "definitionJa": "ほしょう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "商品やサービスに問題があった場合などに、一定の条件で修理や補償を約束することです。",
           "examples": [
             {
               "sentence": "このせいひんには、こうにゅうしたひからいちねんかんのほしょうがついています。",
@@ -31619,7 +31619,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "daily-life"
       ]
@@ -32374,7 +32374,7 @@
       "senses": [
         {
           "id": "ja.sense.kyousei.1",
-          "definitionJa": "きょうせい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "異なる生物や人々が、互いに関わりながら同じ環境や社会で共に生きることです。",
           "examples": [
             {
               "sentence": "このどうぶつは、ほかのしゅるいときょうせいすることでえさをえています。",
@@ -32393,7 +32393,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "categories": [
         "time"
       ]
@@ -68356,7 +68356,7 @@
       "senses": [
         {
           "id": "ja.sense.dekirudake-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "可能な範囲で最大限に、またはできる限りそうすることを表します。",
           "examples": [
             {
               "sentence": "まちがいをへらすために、できるだけゆっくりはっきりはなしてください。",
@@ -68375,7 +68375,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.sukoshi-b04",
@@ -68399,7 +68399,7 @@
       "senses": [
         {
           "id": "ja.sense.sukoshi-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "量や程度が少ないこと、またはわずかな差や時間を表します。",
           "examples": [
             {
               "sentence": "さとうをすこしいれると、こーひーのにがみがやわらぎます。",
@@ -68418,7 +68418,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chotto-b04",
@@ -68442,7 +68442,7 @@
       "senses": [
         {
           "id": "ja.sense.chotto-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "量や時間、程度が少しであることを表す、くだけた言い方です。依頼をやわらげるときにも使います。",
           "examples": [
             {
               "sentence": "すみません、ちょっとてつだっていただけませんか。",
@@ -68461,7 +68461,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kanari-b04",
@@ -68485,7 +68485,7 @@
       "senses": [
         {
           "id": "ja.sense.kanari-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "普通に考えられる程度を超えて、相当な程度に達していることを表します。",
           "examples": [
             {
               "sentence": "きょうはかなりさむいので、あたたかいふくをきてください。",
@@ -68504,7 +68504,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.zuibun-b04",
@@ -68528,7 +68528,7 @@
       "senses": [
         {
           "id": "ja.sense.zuibun-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "以前や通常と比べて、程度や変化がかなり大きいことを表します。",
           "examples": [
             {
               "sentence": "ひさしぶりにあったともだちは、ずいぶんせがのびていました。",
@@ -68547,7 +68547,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.totemo-b04",
@@ -68571,7 +68571,7 @@
       "senses": [
         {
           "id": "ja.sense.totemo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "程度が非常に高いことを表す副詞で、形容詞や状態を強めます。",
           "examples": [
             {
               "sentence": "このみせのけーきは、とてもあまくておいしいです。",
@@ -68590,7 +68590,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.taihen-b04",
@@ -68614,7 +68614,7 @@
       "senses": [
         {
           "id": "ja.sense.taihen-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "程度が非常に大きいことを表します。また、苦労や負担が大きい状態にも使います。",
           "examples": [
             {
               "sentence": "ひとりでにもつをはこぶのはたいへんなので、てつだってください。",
@@ -68633,7 +68633,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.motto-b04",
@@ -68657,7 +68657,7 @@
       "senses": [
         {
           "id": "ja.sense.motto-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "現在より程度や量をさらに増やすことを表します。",
           "examples": [
             {
               "sentence": "もうすこしれんしゅうすれば、もっとはやくおよげるようになります。",
@@ -68676,7 +68676,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ichiban-b04",
@@ -68700,7 +68700,7 @@
       "senses": [
         {
           "id": "ja.sense.ichiban-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "複数のものの中で、程度や順位が最も上であることを表します。",
           "examples": [
             {
               "sentence": "このみせでは、いちばんにんきのあるめにゅーをちゅうもんしました。",
@@ -68719,7 +68719,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hotondo-b04",
@@ -68743,7 +68743,7 @@
       "senses": [
         {
           "id": "ja.sense.hotondo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "全体の大部分を占めること、または残りがごく少ないことを表します。",
           "examples": [
             {
               "sentence": "しゅくだいはほとんどおわりましたが、さいごのもんだいがのこっています。",
@@ -68762,7 +68762,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.daitai-b04",
@@ -68786,7 +68786,7 @@
       "senses": [
         {
           "id": "ja.sense.daitai-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "細部を省いたおおよその程度や数量、全体の大部分を表します。",
           "examples": [
             {
               "sentence": "えきからがっこうまでは、だいたいじゅっぷんであるけます。",
@@ -68805,7 +68805,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.oyoso-b04",
@@ -68829,7 +68829,7 @@
       "senses": [
         {
           "id": "ja.sense.oyoso-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "正確な数ではなく、概算した数量や程度を表します。",
           "examples": [
             {
               "sentence": "このはこには、およそひゃくまいのかみがはいっています。",
@@ -68848,7 +68848,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.choudo-b04",
@@ -68872,7 +68872,7 @@
       "senses": [
         {
           "id": "ja.sense.choudo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "数量や時刻、程度などが過不足なく一致していることを表します。",
           "examples": [
             {
               "sentence": "えきについたとき、ちょうどでんしゃがでるところでした。",
@@ -68891,7 +68891,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.pittari-b04",
@@ -68915,7 +68915,7 @@
       "senses": [
         {
           "id": "ja.sense.pittari-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "大きさや形、条件などがよく合い、隙間やずれがほとんどない様子を表します。",
           "examples": [
             {
               "sentence": "このくつは、わたしのあしにぴったりあっています。",
@@ -68934,7 +68934,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.mattaku-b04",
@@ -68958,7 +68958,7 @@
       "senses": [
         {
           "id": "ja.sense.mattaku-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "程度が完全であることを表します。否定表現とともに使うことも多い語です。",
           "examples": [
             {
               "sentence": "そのせつめいは、わたしにはまったくりかいできませんでした。",
@@ -68977,7 +68977,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.zenzen-b04",
@@ -69001,7 +69001,7 @@
       "senses": [
         {
           "id": "ja.sense.zenzen-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "程度がまったくないことを表す副詞で、一般に否定表現とともに使います。",
           "examples": [
             {
               "sentence": "きのうはねむれなかったので、きょうはぜんぜんげんきがありません。",
@@ -69020,7 +69020,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kesshite-b04",
@@ -69044,7 +69044,7 @@
       "senses": [
         {
           "id": "ja.sense.kesshite-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "強い否定や禁止を表し、絶対にそうしない、またはしてはならないという意味を加えます。",
           "examples": [
             {
               "sentence": "このひみつは、だれにもけっしてはなさないでください。",
@@ -69063,7 +69063,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.amari-b04",
@@ -69087,7 +69087,7 @@
       "senses": [
         {
           "id": "ja.sense.amari-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "程度や頻度がそれほど高くないことを表し、否定表現とともに使うことが多い語です。",
           "examples": [
             {
               "sentence": "からいものはあまりたべないので、やさしいあじのりょうりをえらびます。",
@@ -69106,7 +69106,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.mettani-b04",
@@ -69130,7 +69130,7 @@
       "senses": [
         {
           "id": "ja.sense.mettani-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "起こる回数や頻度が非常に少ないことを表し、通常は否定表現とともに使います。",
           "examples": [
             {
               "sentence": "このちいきではゆきがめったにふらないので、こどもたちはおおよろこびでした。",
@@ -69149,7 +69149,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tabitabi-b04",
@@ -69173,7 +69173,7 @@
       "senses": [
         {
           "id": "ja.sense.tabitabi-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "同じことが何度も繰り返し起こる様子を表します。",
           "examples": [
             {
               "sentence": "しごとのしんちょくを、たびたびたんとうしゃにほうこくしています。",
@@ -69192,7 +69192,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yoku-b04",
@@ -69216,7 +69216,7 @@
       "senses": [
         {
           "id": "ja.sense.yoku-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "物事が頻繁に起こることや、程度が高いこと、上手にできることなどを表します。",
           "examples": [
             {
               "sentence": "このみちはよくとおるので、ちかくのみせもおぼえています。",
@@ -69235,7 +69235,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.taitei-b04",
@@ -69259,7 +69259,7 @@
       "senses": [
         {
           "id": "ja.sense.taitei-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "特別な場合を除き、たいていそうであるという一般的な傾向や頻度を表します。",
           "examples": [
             {
               "sentence": "ひるごはんは、たいていかいしゃのちかくでたべます。",
@@ -69278,7 +69278,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.futsuu-b04",
@@ -69302,7 +69302,7 @@
       "senses": [
         {
           "id": "ja.sense.futsuu-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "特別ではなく、一般的または標準的な状態であることを表します。",
           "examples": [
             {
               "sentence": "このとしょかんは、ふつうごごろくじにしまります。",
@@ -69321,7 +69321,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tokuni-b04",
@@ -69345,7 +69345,7 @@
       "senses": [
         {
           "id": "ja.sense.tokuni-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "ほかと比べて、ある一つのものや点を取り立てて示すときに使います。",
           "examples": [
             {
               "sentence": "くだもののなかでは、とくにみかんがすきです。",
@@ -69364,7 +69364,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.betsuni-b04",
@@ -69388,7 +69388,7 @@
       "senses": [
         {
           "id": "ja.sense.betsuni-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "ほかとは別であることを表します。また、否定表現とともに使い、特にそうではないという意味にもなります。",
           "examples": [
             {
               "sentence": "きょうはべつにいそいでいないので、ゆっくりあるきましょう。",
@@ -69407,7 +69407,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.wazato-b04",
@@ -69431,7 +69431,7 @@
       "senses": [
         {
           "id": "ja.sense.wazato-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "偶然ではなく、意識してその行動をする様子を表します。",
           "examples": [
             {
               "sentence": "かれはわざとこえをおとして、となりのひとにだけはなしました。",
@@ -69450,7 +69450,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ukkari-b04",
@@ -69474,7 +69474,7 @@
       "senses": [
         {
           "id": "ja.sense.ukkari-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "注意が足りず、気づかないまま失敗や忘れ物などをしてしまう様子を表します。",
           "examples": [
             {
               "sentence": "でかけるとき、うっかりさいふをいえにわすれてしまいました。",
@@ -69493,7 +69493,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tamatama-b04",
