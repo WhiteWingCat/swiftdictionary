@@ -153,7 +153,7 @@ For a release-candidate package, add `--min-headwords=1000`. The older `tests/fi
 
 The source package now contains nine curated shared-kanji word families linking 34 existing lexical headwords. Each family identifies a representative word, the shared character, member headword IDs, and explicit Japanese relationship notes. The word links are also exposed through each member's `wordFamilyIds` and `relatedWordIds` so a future Japanese detail panel can present them in the same discoverable Related Words pattern used elsewhere in SwiftDictionary. Families are curated explicitly; membership is never inferred from substring matching. Family links do not count toward the unique lexical headword total.
 
-Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-28`.
+Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-29`.
 
 
 ## U4.0 Japanese Lessons
@@ -186,3 +186,5 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Batch 28 repairs 26 batch-03 body, health and medical vocabulary records with lexical Japanese definitions and contextual example sentences; example kana readings and romaji were refreshed, and source revisions incremented.
 - Exact committed audit baseline after batch 28: 1,794 unique lexical records; 451 generic/template definitions and 506 placeholder/template examples remain (957 field-level findings). The previous exact-head baseline was 1,009 findings, so this batch removes 52.
 - The strict audit remains a release blocker until all findings are resolved. The audit's deterministic pattern tests are not a substitute for linguistic review; continue expanding detection carefully and inspect ambiguous records individually.
+
+- Batch 29 repairs 28 planning, study, reading and school/technology tool entries with word-specific definitions and contextual examples. The exact audit baseline after this batch is 425 generic definitions and 478 placeholder examples remaining (903 total findings).
