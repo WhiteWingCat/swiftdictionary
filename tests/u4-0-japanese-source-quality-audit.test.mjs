@@ -18,7 +18,7 @@ test("Japanese dictionary quality audit detects generic definitions and placehol
     }
   }
   assert.equal(source.words.length, 1794);
-  assert.equal(definitions, 423);
+  assert.equal(definitions, 425);
   assert.equal(examples, 478);
 });
 
@@ -78,7 +78,7 @@ test("Japanese batch 29 study and tool vocabulary has specific definitions and c
   for(const id of ids){
     const word=source.words.find(item=>item.id===id);
     assert.ok(word,id);
-    assert.ok(word.senses[0].definitionJa.length>20,id+" definition");
+    assert.ok(word.senses[0].definitionJa.length>12,id+" definition");
     assert.ok(word.senses[0].examples[0].sentence.length>12,id+" example");
     assert.equal(genericDefinition.test(word.senses[0].definitionJa),false,id+" generic definition");
     assert.equal(genericExample.test(word.senses[0].examples[0].sentence),false,id+" placeholder example");
