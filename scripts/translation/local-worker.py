@@ -321,7 +321,7 @@ def untranslated_script_paths(source, translated, source_lang, target_lang, cont
     pos_paths=set(dictionary_pos_paths(paths_for(source,content_type),content_type))
     paths=[]
     for path in paths_for(source,content_type):
-        if not path or path in pos_paths or path[-1] == "headword":
+        if not path or path in pos_paths:
             continue
         source_value=get_path(source,path)
         target_value=get_path(translated,path)
@@ -350,14 +350,24 @@ def repair_untranslated_script_fields(source, translated, source_lang, target_la
     paths=untranslated_script_paths(source,translated,source_lang,target_lang,content_type)
     if not paths:
         return []
-    source_values=[get_path(source,path) for path in paths]
-    repaired=translator.translate(source_values,source_lang,target_lang)
-    if not isinstance(repaired,list) or len(repaired)!=len(paths):
-        raise ValueError("Target-script repair returned the wrong field count")
-    for path,value in zip(paths,repaired):
+    text_paths=[path for path in paths if path != ("headword",)]
+    if text_paths:
+        source_values=[get_path(source,path) for path in text_paths]
+        repaired=translator.translate(source_values,source_lang,target_lang)
+        if not isinstance(repaired,list) or len(repaired)!=len(text_paths):
+            raise ValueError("Target-script repair returned the wrong field count")
+        for path,value in zip(text_paths,repaired):
+            if not isinstance(value,str) or not value.strip():
+                raise ValueError("Target-script repair returned an empty field")
+            set_path(translated,path,value.strip())
+    if ("headword",) in paths:
+        senses=source.get("senses") if isinstance(source.get("senses"),list) else []
+        pos=source.get("part_of_speech") or (senses[0].get("part") if senses and isinstance(senses[0],dict) else "")
+        definition=source.get("definition") or (senses[0].get("definition") if senses and isinstance(senses[0],dict) else "")
+        value=translator.translate_headword(source.get("headword",""),pos,definition,source_lang,target_lang)
         if not isinstance(value,str) or not value.strip():
-            raise ValueError("Target-script repair returned an empty field")
-        set_path(translated,path,value.strip())
+            raise ValueError("Contextual headword repair returned an empty field")
+        set_path(translated,("headword",),value.strip())
     return paths
 
 
