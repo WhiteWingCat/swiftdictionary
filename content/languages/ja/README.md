@@ -356,3 +356,8 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Quality remediation batch 51
 - Replaced the remaining 51 generic definitions in batch 04 (objects and verbs) with word-specific Japanese explanations. All 1,794 headwords remain unique; no target-language translation fields were modified.
 - Current deterministic CI audit baseline after batch 51: 0 generic definitions and 49 placeholder examples remain (49 field-level findings). Remaining findings are example-sentence templates only.
+
+
+### Quality remediation batches 52–53
+- Replaced the remaining 49 generic verb examples with word-specific Japanese sentences covering transport, movement, transfers, communication, transactions, collaboration, and interpersonal actions. Kana readings and romaji were refreshed, and source revisions incremented.
+- Current deterministic CI audit baseline after batch 53: 0 generic definitions and 0 placeholder examples remain (0 findings). A zero result will be verified by the strict GitHub Actions audit, not inferred from the local count.
