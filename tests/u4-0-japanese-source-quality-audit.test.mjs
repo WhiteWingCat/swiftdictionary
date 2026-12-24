@@ -6,7 +6,7 @@ import path from "node:path";
 const root = process.cwd();
 const source = JSON.parse(fs.readFileSync(path.join(root, "content/languages/ja/dictionary/source-content.json"), "utf8"));
 const genericExample = /(?:という言葉を覚えました|^きょうは.+をかんさつしました。$|^けんこうのために.+にきをつけます。$|^じゅぎょうのあとで.+をふくしゅうします。$|^あとで.+をおくります。$|^しごとで.+をかくにんします。$|^しゅうまつに.+をたのしみます。$|^りょこうのまえに.+をかくにんしました。$|^しはらいのまえに.+をかくにんします。$|^しゅうまつに.+をします。$|^まいにちすこしずつ.+ことがたいせつです。$|^あめが.+ふっています。$|^ぶんしょうをかくときに.+をつかいます。$|^このへやは.+です。$|^へやに.+があります。$|^.+にえきでまちあわせます。$|^.+でしゃしんをとりました。$|^あとで.+にあいます。$|^かいわのなかで「.+」といいました。$|^みせで.+をちゅうもんしました。$)/;
-const genericDefinition = /(?:に関係する語|専門的な議論、公共的な課題、分析や運営に関係する語|日常の行動、移動、操作、思考や人とのやり取りを表す動詞|音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語|文のつながり、話し手の態度や程度を表す表現|性質、感情、評価や状態を表す語|住まいや室内で使う家具、設備、道具、生活用品|時刻、期間、頻度、順序や予定を表す語|人が利用する施設、移動経路または地理的な場所を表す語|家族、友人、職場や地域で関わる人・立場を表す語|会話の始まり、返事、驚き、感謝や謝罪に使う短い表現|食事や調理に関係する食品・料理・調味料の一つ)。?$/;
+const genericDefinition = /(?:人を表す語や、家族・友人・社会的な関係を表す語|に関係する語|専門的な議論、公共的な課題、分析や運営に関係する語|日常の行動、移動、操作、思考や人とのやり取りを表す動詞|音、動き、感触、様子や気持ちを生き生きと表す擬音語・擬態語|文のつながり、話し手の態度や程度を表す表現|性質、感情、評価や状態を表す語|住まいや室内で使う家具、設備、道具、生活用品|時刻、期間、頻度、順序や予定を表す語|人が利用する施設、移動経路または地理的な場所を表す語|家族、友人、職場や地域で関わる人・立場を表す語|会話の始まり、返事、驚き、感謝や謝罪に使う短い表現|食事や調理に関係する食品・料理・調味料の一つ)。?$/;
 
 test("Japanese dictionary quality audit detects generic definitions and placeholder examples", () => {
   let definitions = 0;
@@ -18,12 +18,13 @@ test("Japanese dictionary quality audit detects generic definitions and placehol
     }
   }
   assert.equal(source.words.length, 1794);
-  assert.equal(definitions, 425);
+  assert.equal(definitions, 423);
   assert.equal(examples, 478);
 });
 
 test("Japanese dictionary audit detects batch-04 category definitions", () => {
   for (const value of [
+    "人を表す語や、家族・友人・社会的な関係を表す語。",
     "食事や調理に関係する食品・料理・調味料の一つ。",
     "住まいや室内で使う家具、設備、道具、生活用品。",
     "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
@@ -34,6 +35,7 @@ test("Japanese dictionary audit detects batch-04 category definitions", () => {
 test("Japanese dictionary audit never treats a category label as a lexical definition", () => {
   assert.equal(genericDefinition.test("食事や飲み物として口にするもの、または食事に関係する語。"), true);
   assert.equal(genericDefinition.test("口を開け閉めするときに使う、顔の下側にある部分。"), false);
+  assert.equal(genericDefinition.test("自分の夫を指すときに使われることがある語。"), false);
 });
 
 test("Japanese dictionary audit detects repeated category-based example templates", () => {
