@@ -153,7 +153,7 @@ For a release-candidate package, add `--min-headwords=1000`. The older `tests/fi
 
 The source package now contains nine curated shared-kanji word families linking 34 existing lexical headwords. Each family identifies a representative word, the shared character, member headword IDs, and explicit Japanese relationship notes. The word links are also exposed through each member's `wordFamilyIds` and `relatedWordIds` so a future Japanese detail panel can present them in the same discoverable Related Words pattern used elsewhere in SwiftDictionary. Families are curated explicitly; membership is never inferred from substring matching. Family links do not count toward the unique lexical headword total.
 
-Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-27`.
+Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-28`.
 
 
 ## U4.0 Japanese Lessons
@@ -179,3 +179,10 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Validate a selected export without queue writes using `node scripts/translation/export-japanese-dictionary-sources.mjs --ids-file <ids.txt> --out <sources.jsonl>` followed by `node scripts/translation/enqueue-content.mjs <sources.jsonl> --dry-run`.
 - The offline review harness `scripts/translation/smoke-japanese-source.py` uses the pinned U3.11 local translator, LaBSE similarity gate, semantic reviewer and target-language fluency reviewer on ten actual Japanese source records for English, Simplified Chinese and Malaysian Standard Malay. It records generation/review throughput and acceptance/rejection, without Supabase, queue, publication or paid inference API access.
 - The representative model run is a separate CI opt-in and must be reported from its uploaded artifact. A deterministic test with fake models validates the harness wiring but is not translation-quality evidence.
+
+
+## Japanese source-quality remediation status (2026-12-24)
+
+- Batch 28 repairs 26 batch-03 body, health and medical vocabulary records with lexical Japanese definitions and contextual example sentences; example kana readings and romaji were refreshed, and source revisions incremented.
+- Exact committed audit baseline after batch 28: 1,794 unique lexical records; 451 generic/template definitions and 506 placeholder/template examples remain (957 field-level findings). The previous exact-head baseline was 1,009 findings, so this batch removes 52.
+- The strict audit remains a release blocker until all findings are resolved. The audit's deterministic pattern tests are not a substitute for linguistic review; continue expanding detection carefully and inspect ambiguous records individually.
