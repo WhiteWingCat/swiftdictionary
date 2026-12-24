@@ -48,7 +48,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-37-japanese-polysemy-headword-guard"))
+        self.assertTrue(worker.QA_VERSION.endswith("u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-38-japanese-kana-homophone-polysemy-headword-guard"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -870,7 +870,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
         self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
         self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
-        self.assertIn("qwen3-4b-compact-context-split-fallback-37-japanese-polysemy-headword-guard",worker.QA_VERSION)
+        self.assertIn("qwen3-4b-compact-context-split-fallbacku3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-38-japanese-kana-homophone-polysemy-headword-guard",worker.QA_VERSION)
 
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
