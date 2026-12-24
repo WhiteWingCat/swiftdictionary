@@ -224,3 +224,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Refreshed kana readings and romaji and incremented source revisions.
 - Strict-audit baseline after this batch: 345 generic definitions and 398 placeholder examples (743 field-level findings). The strict gate remains enabled.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-33`.
+
+
+### Quality remediation batch 34
+
+- Corrected 20 batch-03 communication, language-services, methods and public-policy entries.
+- Replaced generic definitions and memorisation-only examples with word-specific explanations and contextual Japanese sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 325 generic definitions and 378 placeholder examples (703 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-34`.
