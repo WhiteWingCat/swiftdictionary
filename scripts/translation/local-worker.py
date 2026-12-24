@@ -17,7 +17,7 @@ REVIEWER = "Qwen/Qwen3-4B-GGUF"
 REVIEWER_REV = "bc640142c66e1fdd12af0bd68f40445458f3869b"
 REVIEWER_FILES = ["Qwen3-4B-Q4_K_M.gguf"]
 REVIEWER_SHA256 = "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
-QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-38-japanese-kana-homophone-polysemy-headword-guard"
+QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-39-japanese-target-script-field-repair"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -312,6 +312,53 @@ def preserved_japanese_han(source, source_lang, content_type):
                 if len(glyphs)==1 and token==glyphs[0]:
                     allowed.add(glyphs[0])
     return allowed
+
+
+def untranslated_script_paths(source, translated, source_lang, target_lang, content_type):
+    """Return only translatable prose fields that still violate the target-script contract."""
+    if not isinstance(source,dict) or not isinstance(translated,dict):
+        return []
+    pos_paths=set(dictionary_pos_paths(paths_for(source,content_type),content_type))
+    paths=[]
+    for path in paths_for(source,content_type):
+        if not path or path in pos_paths or path[-1] == "headword":
+            continue
+        source_value=get_path(source,path)
+        target_value=get_path(translated,path)
+        if not isinstance(source_value,str) or not isinstance(target_value,str):
+            continue
+        source_text=source_value.strip()
+        target_text=target_value.strip()
+        if len(source_text)<8 or len(target_text)<4:
+            continue
+        mismatch=False
+        if target_lang=="zh" and source_lang!="zh":
+            mismatch=not CJK.search(target_text) or bool(KANA.search(target_text))
+        elif target_lang=="ja" and source_lang!="ja":
+            mismatch=(bool(LATIN.search(source_text)) or bool(CJK.search(target_text))) and not KANA.search(target_text)
+        elif target_lang in {"en","ms"} and CJK.search(source_text):
+            preserved_han=preserved_japanese_han(source,source_lang,content_type)
+            unexpected_han=set(HAN.findall(target_text))-preserved_han
+            mismatch=not LATIN.search(target_text) or bool(KANA.search(target_text)) or bool(unexpected_han)
+        if mismatch:
+            paths.append(path)
+    return paths
+
+
+def repair_untranslated_script_fields(source, translated, source_lang, target_lang, content_type, translator):
+    """Retry only fields with deterministic script failures, then let normal QA decide."""
+    paths=untranslated_script_paths(source,translated,source_lang,target_lang,content_type)
+    if not paths:
+        return []
+    source_values=[get_path(source,path) for path in paths]
+    repaired=translator.translate(source_values,source_lang,target_lang)
+    if not isinstance(repaired,list) or len(repaired)!=len(paths):
+        raise ValueError("Target-script repair returned the wrong field count")
+    for path,value in zip(paths,repaired):
+        if not isinstance(value,str) or not value.strip():
+            raise ValueError("Target-script repair returned an empty field")
+        set_path(translated,path,value.strip())
+    return paths
 
 
 def structural_errors(source, translated, source_lang, target_lang, content_type):
@@ -1389,6 +1436,20 @@ def run_queue(limit,bridge,model_factory=None):
                     "headword_backtranslation_used":False,"headword_backtranslation_ms":0.0,
                     "semantic_review_batch_size":0}
                 stage=time.perf_counter()
+                repaired_paths=[]
+                try:
+                    repaired_paths=repair_untranslated_script_fields(
+                        item["source_payload"],translated,group_source,group_target,group_kind,translator
+                    )
+                except Exception as repair_error:
+                    print(json.dumps({"event":"target_script_field_repair_failed",
+                        "job":item.get("id"),"source_id":item.get("source_id"),
+                        "target_language":group_target,"reason":str(repair_error)[:240]}),file=sys.stderr)
+                if repaired_paths:
+                    print(json.dumps({"event":"target_script_field_repair",
+                        "job":item.get("id"),"source_id":item.get("source_id"),
+                        "target_language":group_target,"field_count":len(repaired_paths),
+                        "fields":[".".join(map(str,path)) for path in repaired_paths]}))
                 errors=structural_errors(item["source_payload"],translated,group_source,group_target,group_kind)
                 qa_metrics["structural_qa_ms"]=round((time.perf_counter()-stage)*1000,3)
                 if errors:
