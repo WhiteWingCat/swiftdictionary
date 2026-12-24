@@ -172,6 +172,8 @@ assert.ok(courseScanner.includes("completeCourseScan") && courseScanner.includes
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY") && adapter.includes("u311_enqueue_translation_jobs"), "enqueue adapter must use restricted server RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
 assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exporter.includes("SWIFT_TRANSLATION_DIFF_MODE"), "Dictionary exporter must require targeted stable IDs");
+assert.ok(japaneseDictionaryExporter.includes('sourceLanguage:"ja"') && japaneseDictionaryExporter.includes('sourceRevision:String(word.revision)') && japaneseDictionaryExporter.includes('u4.0-ja-dictionary-1'), "Japanese Dictionary export must preserve source language, source revision and U4.0 prompt version");
+assert.ok(japaneseDictionaryExporterTest.includes('enqueue-content.mjs') && japaneseDictionaryExporterTest.includes('--dry-run') && japaneseDictionaryExporterTest.includes('unknown IDs must fail closed'), "Japanese source exporter must be covered by dry-run and fail-closed contracts");
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporter.includes('"description","details"') && exporter.includes("localizedText(sense.description)") && exporter.includes("localizedText(sense.details)"), "Dictionary exporter must include entry- and sense-level descriptions/details");
