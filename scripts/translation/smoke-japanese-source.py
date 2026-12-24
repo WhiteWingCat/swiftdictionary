@@ -28,6 +28,11 @@ SAMPLE_IDS = [
     "ja.word.kazan-b03",
     "ja.word.kippu",
     "ja.word.kusuri",
+    "ja.word.hayai-b04",
+    "ja.word.setsumei",
+    "ja.word.taion",
+    "ja.word.sushi",
+    "ja.word.kougen",
 ]
 TARGETS = ("en", "zh", "ms")
 
