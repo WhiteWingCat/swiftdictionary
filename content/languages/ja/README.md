@@ -316,3 +316,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Refreshed kana readings, Hepburn romaji and source revisions.
 - Expected expanded-audit baseline: 211 generic definitions and 212 placeholder examples (423 field-level findings), pending exact-head CI confirmation.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-44`.
+
+
+### Quality remediation batch 45
+
+- Corrected 42 batch-04 conversational expressions, including greetings, thanks, apologies, meal expressions, farewells, requests, agreement, hesitation and surprise.
+- Replaced the generic interjection-category definition and repeated “said the word in conversation” example with usage-specific Japanese explanations and natural dialogue contexts.
+- Refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 169 generic definitions and 170 placeholder examples (339 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-45`.
