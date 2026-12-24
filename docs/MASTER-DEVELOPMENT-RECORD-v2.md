@@ -1428,3 +1428,12 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Failure classification: 812 structural/script or payload failures, 457 semantic/fluency reviewer rejections, 3 bridge/control failures. All 30 processing jobs have stale locks dating from 2026-12-23. Staging worker controls currently read enabled/enabled with daily budget 9,000. No operational writes or queue actions were taken; stale-lock reset, retry, enqueue, publication and control changes remain approval-gated.
 - PR #62 remains open/unmerged and GitHub reports `dirty`: feature branch is 343 commits ahead and 28 behind target. Target-only changes include QA-37 kana-homophone context and single-record structural fallback; feature branch includes QA-39 target-script field repair. Integrate all protections under a synchronized new QA profile rather than choosing one side wholesale. Temporary reverse-sync PR #64 was closed after GitHub also reported `dirty`.
 - No changes to `main`, Production, Cloudflare Pages or Production/Staging data were made. No paid inference API or provider activation occurred.
+
+
+### Staging Translation Worker OIDC blocker — 2026-12-24
+
+- Read-only inspection confirms Staging `translation-runner-bridge` is ACTIVE version 15 and still advertises QA profile 36. Its deployed OIDC actor allowlist accepts `WhiteWingCat` only.
+- Latest manual worker dispatch run `51492319953` failed all three worker slots at the OIDC identity check with HTTP 401 because the actual GitHub workflow actor is `github-actions[bot]`. No queue jobs were claimed by this run.
+- Feature PR #62 contains the automation-actor allowance and synchronized worker/bridge profile tests, but it is not deployed. Target-branch QA-37 homophone updates alone do not fix the actor mismatch.
+- Staging bridge deployment and queue recovery remain separate approval gates. No deployment, worker-control change, stale-lock reset, retry, enqueue or publication was performed.
+- Additional evidence is recorded in [progress checkpoint 02](conversation-archive/2026-12-24-u4-0-progress-checkpoint-02.md).
