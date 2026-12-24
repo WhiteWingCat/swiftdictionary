@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-28",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-29",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -12882,12 +12882,12 @@
       "senses": [
         {
           "id": "ja.sense.shujin.1",
-          "definitionJa": "しゅじん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "自分の夫を指すときに使われることがある語。相手の夫を指す場合は「ご主人」など、文脈に応じた表現を使う。",
           "examples": [
             {
-              "sentence": "「しゅじん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゅじんは、まいあさろくじにいえをでます。",
+              "reading": "しゅじんはまいあさろくじにいえをでます",
+              "romaji": "shujinhamaiasarokujiniieodemasu"
             }
           ]
         }
@@ -12901,7 +12901,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -12925,12 +12925,12 @@
       "senses": [
         {
           "id": "ja.sense.okusan.1",
-          "definitionJa": "おくさん。人を表す語や、家族・友人・社会的な関係を表す語。",
+          "definitionJa": "ほかの人の妻を敬意を込めて指すときに使う呼び方。",
           "examples": [
             {
-              "sentence": "「おくさん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たなかさんのおくさんは、ちかくのびょういんではたらいています。",
+              "reading": "たなかさんのおくさんはちかくのびょういんではたらいています",
+              "romaji": "tanakasannookusanhachikakunobyouindehataraiteimasu"
             }
           ]
         }
@@ -12944,7 +12944,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -24720,12 +24720,12 @@
       "senses": [
         {
           "id": "ja.sense.yotei.1",
-          "definitionJa": "よてい。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "これから行うことや起こることについて、前もって決めてある内容や日時。",
           "examples": [
             {
-              "sentence": "「よてい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あしたのよていを、てちょうにかきました。",
+              "reading": "あしたのよていをてちょうにかきました",
+              "romaji": "ashitanoyoteiotechounikakimashita"
             }
           ]
         }
@@ -24739,7 +24739,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -24763,12 +24763,12 @@
       "senses": [
         {
           "id": "ja.sense.mokuhyou.1",
-          "definitionJa": "もくひょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "達成したいと考えて定める目当てや到達点。",
           "examples": [
             {
-              "sentence": "「もくひょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ことしのもくひょうは、にほんごでほんをいっさつよむことです。",
+              "reading": "ことしのもくひょうはにほんごでほんをいっさつよむことです",
+              "romaji": "kotoshinomokuhyouhanihongodehonoissatsuyomukotodesu"
             }
           ]
         }
@@ -24782,7 +24782,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24806,12 +24806,12 @@
       "senses": [
         {
           "id": "ja.sense.keikaku.1",
-          "definitionJa": "けいかく。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "何かを実行するために、方法や順序、必要な時間などを前もって考えて決めること。",
           "examples": [
             {
-              "sentence": "「けいかく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りょこうのけいかくを、かぞくとはなしあいました。",
+              "reading": "りょこうのけいかくをかぞくとはなしあいました",
+              "romaji": "ryokounokeikakuokazokutohanashiaimashita"
             }
           ]
         }
@@ -24825,7 +24825,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24849,12 +24849,12 @@
       "senses": [
         {
           "id": "ja.sense.kekka.1",
-          "definitionJa": "けっか。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "行動や試み、調査などを行ったあとに明らかになる内容や状態。",
           "examples": [
             {
-              "sentence": "「けっか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しけんのけっかが、きょうはっぴょうされました。",
+              "reading": "しけんのけっかがきょうはっぴょうされました",
+              "romaji": "shikennokekkagakyouhappyousaremashita"
             }
           ]
         }
@@ -24868,7 +24868,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24892,12 +24892,12 @@
       "senses": [
         {
           "id": "ja.sense.seikou.1",
-          "definitionJa": "せいこう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "目標としていたことを、望んだとおりに成し遂げること。",
           "examples": [
             {
-              "sentence": "「せいこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なんどもれんしゅうしたので、はっぴょうはせいこうしました。",
+              "reading": "なんどもれんしゅうしたのではっぴょうはせいこうしました",
+              "romaji": "nandomorenshuushitanodehappyouhaseikoushimashita"
             }
           ]
         }
@@ -24911,7 +24911,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24935,12 +24935,12 @@
       "senses": [
         {
           "id": "ja.sense.shippai.1",
-          "definitionJa": "しっぱい。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "目的を達成できなかったり、期待した結果にならなかったりすること。",
           "examples": [
             {
-              "sentence": "「しっぱい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さいしょはしっぱいしましたが、もういちどやってみました。",
+              "reading": "さいしょはしっぱいしましたがもういちどやってみました",
+              "romaji": "saishohashippaishimashitagamouichidoyattemimashita"
             }
           ]
         }
@@ -24954,7 +24954,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24978,12 +24978,12 @@
       "senses": [
         {
           "id": "ja.sense.keiken.1",
-          "definitionJa": "けいけん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "実際に見たり聞いたり行ったりすることで得られる知識や技能。",
           "examples": [
             {
-              "sentence": "「けいけん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りゅうがくのけいけんは、わたしのかんがえかたをかえました。",
+              "reading": "りゅうがくのけいけんはわたしのかんがえかたをかえました",
+              "romaji": "ryuugakunokeikenhawatashinokangaekataokaemashita"
             }
           ]
         }
@@ -24997,7 +24997,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25021,12 +25021,12 @@
       "senses": [
         {
           "id": "ja.sense.chishiki.1",
-          "definitionJa": "ちしき。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "学習や経験によって知るようになった事柄や情報。",
           "examples": [
             {
-              "sentence": "「ちしき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ほんをよんで、れきしのちしきをふやしました。",
+              "reading": "ほんをよんでれきしのちしきをふやしました",
+              "romaji": "honoyonderekishinochishikiofuyashimashita"
             }
           ]
         }
@@ -25040,7 +25040,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25064,12 +25064,12 @@
       "senses": [
         {
           "id": "ja.sense.gijutsu.1",
-          "definitionJa": "ぎじゅつ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "目的を達成するために身につけた、実際に使える専門的な方法や技能。",
           "examples": [
             {
-              "sentence": "「ぎじゅつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このしごとには、ぱそこんをつかうぎじゅつがひつようです。",
+              "reading": "このしごとにはぱそこんをつかうぎじゅつがひつようです",
+              "romaji": "konoshigotonihapasokonotsukaugijutsugahitsuyoudesu"
             }
           ]
         }
@@ -25083,7 +25083,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25107,12 +25107,12 @@
       "senses": [
         {
           "id": "ja.sense.nouryoku.1",
-          "definitionJa": "のうりょく。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "物事を理解したり、判断したり、実行したりすることができる力。",
           "examples": [
             {
-              "sentence": "「のうりょく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "れんしゅうをつづけると、ことばをききとるのうりょくがたかまります。",
+              "reading": "れんしゅうをつづけるとことばをききとるのうりょくがたかまります",
+              "romaji": "renshuuotsuzukerutokotobaokikitorunouryokugatakamarimasu"
             }
           ]
         }
@@ -25126,7 +25126,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -25150,12 +25150,12 @@
       "senses": [
         {
           "id": "ja.sense.shuukan.1",
-          "definitionJa": "しゅうかん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "同じ行動を繰り返すうちに、いつものこととして身についた行い方。",
           "examples": [
             {
-              "sentence": "「しゅうかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいあさみずをのむしゅうかんがあります。",
+              "reading": "まいあさみずをのむしゅうかんがあります",
+              "romaji": "maiasamizuonomushuukangaarimasu"
             }
           ]
         }
@@ -25169,7 +25169,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25193,12 +25193,12 @@
       "senses": [
         {
           "id": "ja.sense.doryoku.1",
-          "definitionJa": "どりょく。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "目標を実現するために、力や時間を使って続けて取り組むこと。",
           "examples": [
             {
-              "sentence": "「どりょく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "どりょくをつづけたので、すこしずつじょうずになりました。",
+              "reading": "どりょくをつづけたのですこしずつじょうずになりました",
+              "romaji": "doryokuotsuzuketanodesukoshizutsujouzuninarimashita"
             }
           ]
         }
@@ -25212,7 +25212,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25236,12 +25236,12 @@
       "senses": [
         {
           "id": "ja.sense.jisho.1",
-          "definitionJa": "じしょ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "言葉の意味、読み方、使い方などを調べられるようにまとめた本や資料。",
           "examples": [
             {
-              "sentence": "「じしょ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "わからないことばを、じしょでしらべました。",
+              "reading": "わからないことばをじしょでしらべました",
+              "romaji": "wakaranaikotobaojishodeshirabemashita"
             }
           ]
         }
@@ -25255,7 +25255,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25279,12 +25279,12 @@
       "senses": [
         {
           "id": "ja.sense.hon.1",
-          "definitionJa": "ほん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "文字や絵などを紙に印刷し、ページをまとめて表紙を付けた読み物や資料。",
           "examples": [
             {
-              "sentence": "「ほん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねるまえに、すきなほんをよみます。",
+              "reading": "ねるまえにすきなほんをよみます",
+              "romaji": "nerumaenisukinahonoyomimasu"
             }
           ]
         }
@@ -25298,7 +25298,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25322,12 +25322,12 @@
       "senses": [
         {
           "id": "ja.sense.zasshi.1",
-          "definitionJa": "ざっし。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "特定のテーマや幅広い話題の記事、写真などを集め、定期的または不定期に発行する刊行物。",
           "examples": [
             {
-              "sentence": "「ざっし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えきのきっさてんで、りょこうのざっしをよみました。",
+              "reading": "えきのきっさてんでりょこうのざっしをよみました",
+              "romaji": "ekinokissatenderyokounozasshioyomimashita"
             }
           ]
         }
@@ -25341,7 +25341,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25365,12 +25365,12 @@
       "senses": [
         {
           "id": "ja.sense.shinbun.1",
-          "definitionJa": "しんぶん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "ニュースや社会の出来事、意見などを記事にして、定期的に発行する印刷物や電子媒体。",
           "examples": [
             {
-              "sentence": "「しんぶん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちちがまいあさ、しんぶんをよんでいます。",
+              "reading": "ちちがまいあさしんぶんをよんでいます",
+              "romaji": "chichigamaiasashinbunoyondeimasu"
             }
           ]
         }
@@ -25384,7 +25384,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25408,12 +25408,12 @@
       "senses": [
         {
           "id": "ja.sense.pen.1",
-          "definitionJa": "ペン。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "インクを使って紙などに文字や線を書くための筆記用具。",
           "examples": [
             {
-              "sentence": "「ペン」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あおいぺんで、だいじなところにしるしをつけました。",
+              "reading": "あおいぺんでだいじなところにしるしをつけました",
+              "romaji": "aoipendedaijinatokoronishirushiotsukemashita"
             }
           ]
         }
@@ -25427,7 +25427,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25451,12 +25451,12 @@
       "senses": [
         {
           "id": "ja.sense.enpitsu.1",
-          "definitionJa": "えんぴつ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "黒鉛などの芯を木や樹脂で包み、文字や絵を書くための筆記用具。",
           "examples": [
             {
-              "sentence": "「えんぴつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えんぴつで、かんじをなんどもかきました。",
+              "reading": "えんぴつでかんじをなんどもかきました",
+              "romaji": "enpitsudekanjionandomokakimashita"
             }
           ]
         }
@@ -25470,7 +25470,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25494,12 +25494,12 @@
       "senses": [
         {
           "id": "ja.sense.keshigomu.1",
-          "definitionJa": "けしごむ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "鉛筆などで書いた線や文字をこすって消すための道具。",
           "examples": [
             {
-              "sentence": "「けしごむ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まちがえたもじを、けしごむできれいにけしました。",
+              "reading": "まちがえたもじをけしごむできれいにけしました",
+              "romaji": "machigaetamojiokeshigomudekireinikeshimashita"
             }
           ]
         }
@@ -25513,7 +25513,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25537,12 +25537,12 @@
       "senses": [
         {
           "id": "ja.sense.nooto.1",
-          "definitionJa": "ノート。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "授業や会議などで、文字や図を書き留めるためのページを綴じた冊子。",
           "examples": [
             {
-              "sentence": "「ノート」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんせいのせつめいを、のーとにまとめました。",
+              "reading": "せんせいのせつめいをのーとにまとめました",
+              "romaji": "senseinosetsumeionootonimatomemashita"
             }
           ]
         }
@@ -25556,7 +25556,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25580,12 +25580,12 @@
       "senses": [
         {
           "id": "ja.sense.hasami.1",
-          "definitionJa": "はさみ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "二枚の刃を交差させて動かし、紙や布などを切る道具。",
           "examples": [
             {
-              "sentence": "「はさみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はさみで、いろがみをほしのかたちにきりました。",
+              "reading": "はさみでいろがみをほしのかたちにきりました",
+              "romaji": "hasamideirogamiohoshinokatachinikirimashita"
             }
           ]
         }
@@ -25599,7 +25599,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25623,12 +25623,12 @@
       "senses": [
         {
           "id": "ja.sense.nori.1",
-          "definitionJa": "のり。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "紙や木などの物を貼り合わせるために使う粘着性のある材料。",
           "examples": [
             {
-              "sentence": "「のり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "のりをつけて、えをだいしにはりました。",
+              "reading": "のりをつけてえをだいしにはりました",
+              "romaji": "noriotsuketeeodaishiniharimashita"
             }
           ]
         }
@@ -25642,7 +25642,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25666,12 +25666,12 @@
       "senses": [
         {
           "id": "ja.sense.pasokon.1",
-          "definitionJa": "パソコン。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "文書作成や計算、情報検索など、さまざまな処理を行う個人用の電子計算機。",
           "examples": [
             {
-              "sentence": "「パソコン」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ぱそこんで、がっこうのしゅくだいをしました。",
+              "reading": "ぱそこんでがっこうのしゅくだいをしました",
+              "romaji": "pasokondegakkounoshukudaioshimashita"
             }
           ]
         }
@@ -25685,7 +25685,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25709,12 +25709,12 @@
       "senses": [
         {
           "id": "ja.sense.kiiboodo.1",
-          "definitionJa": "キーボード。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "文字や数字、記号などを入力するために、複数のキーを並べた装置。",
           "examples": [
             {
-              "sentence": "「キーボード」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きーぼーどをつかって、にほんごをにゅうりょくします。",
+              "reading": "きーぼーどをつかってにほんごをにゅうりょくします",
+              "romaji": "kiiboodootsukattenihongoonyuuryokushimasu"
             }
           ]
         }
@@ -25728,7 +25728,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25752,12 +25752,12 @@
       "senses": [
         {
           "id": "ja.sense.mausu.1",
-          "definitionJa": "マウス。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "画面上のポインターを動かし、クリックなどの操作を行うための入力装置。",
           "examples": [
             {
-              "sentence": "「マウス」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まうすをうごかして、みたいしゃしんをえらびました。",
+              "reading": "まうすをうごかしてみたいしゃしんをえらびました",
+              "romaji": "mausuougokashitemitaishashinoerabimashita"
             }
           ]
         }
@@ -25771,7 +25771,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25795,12 +25795,12 @@
       "senses": [
         {
           "id": "ja.sense.sumaatofon.1",
-          "definitionJa": "スマートフォン。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "通話、通信、写真撮影、アプリの利用などができる携帯型の多機能端末。",
           "examples": [
             {
-              "sentence": "「スマートフォン」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "すまーとふぉんで、でんしゃのじこくをしらべました。",
+              "reading": "すまーとふぉんででんしゃのじこくをしらべました",
+              "romaji": "sumaatofundedenshanojikokuoshirabemashita"
             }
           ]
         }
@@ -25814,7 +25814,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
