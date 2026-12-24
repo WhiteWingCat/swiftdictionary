@@ -271,3 +271,18 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Refreshed kana readings and romaji and incremented source revisions.
 - Strict-audit baseline after this batch: 244 generic definitions and 298 placeholder examples (542 field-level findings). The strict gate remains enabled.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-38`.
+
+
+### Quality remediation batch 39
+
+- Corrected 18 batch-04 food entries across sea vegetables, seasonal vegetables, beans, herbs and cooking ingredients with specific Japanese definitions and natural culinary examples.
+- Refreshed kana readings, romaji and source revisions. The audit fell from 542 to 506 field-level findings (226 generic definitions and 280 placeholder examples).
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-39`.
+
+
+### Quality remediation batch 40
+
+- Corrected 20 batch-03 abstract vocabulary entries covering reasons, purposes, causes, effects, possibility, necessity, importance, complexity, accuracy, detail, concepts, fundamentals and conditions.
+- Replaced generic definitions and memorisation-only examples with meaning-specific explanations and contextual sentences; refreshed kana readings, romaji and source revisions.
+- Expected audit baseline: 206 generic definitions and 260 placeholder examples (466 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-40`.
