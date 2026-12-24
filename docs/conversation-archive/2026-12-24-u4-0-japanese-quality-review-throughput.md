@@ -104,3 +104,49 @@ Added `scripts/translation/smoke-japanese-source.py` and `scripts/translation/te
 - One Malay rejection exposed the wrong translation of Japanese `もも` (peach) as `dada`, with a misleading fluency-review explanation suggesting `mangga` (mango). The harness now reapplies the deterministic peach/chest headword guard after model verdicts. No translation was published.
 - No main merge, Production deployment, Production/Staging database write, queue activation, full-course scan, paid provider activation or Japanese course activation occurred. Source remains non-runtime; automatic source enqueue remains disabled.
 - Next: continue the larger batch-04 backlog with meaning-aware definitions/examples; preserve reviewer-owned target translations; rerun exact-head tests and repeat the offline reviewer sample on the newer source catalogue before claiming representative accuracy.
+
+
+## U4.0 Japanese source-quality and live Staging reconciliation — 2026-12-24
+
+Application branch head at this checkpoint: 6a5599dd945f5618741b685a05ef3329b15f41f2  
+Source catalogue: u4.0-ja-source-batch-04-family-01-quality-batch-46  
+PR #62: open and unmerged; target u4.0-japanese-expansion.
+
+### Japanese source remediation and audit
+
+- The catalogue remains at 1,794 unique lexical headwords and 82 character records; Japanese remains non-runtime.
+- Quality batches 39–46 corrected 172 records: 18 food entries, 20 abstract-concept entries, 13 growth/change/process entries, 35 descriptive adjectives, 42 conversational expressions, and 44 mimetic/descriptive expressions. Every changed record received a meaning-specific Japanese definition and contextual example; kana readings, Hepburn romaji and source revisions were refreshed.
+- Batches 41–42 also corrected and regression-tested a small-tsu Hepburn romanization error.
+- The audit was expanded to recognise an additional generic abstract-definition pattern. The latest exact source-quality CI run 51530814852 reports 251 remaining field-level findings: 125 generic definitions and 126 placeholder examples. The strict audit remains red by design. Its regression tests passed; do not weaken the gate.
+- The latest U3.11 local-worker contract job passed on run 51531592338. Its real-model Japanese sample job was still running; no new acceptance or throughput figure is claimed at this checkpoint.
+- The current sample harness still needs to apply the same deterministic target-script repair used by the production local worker before it can be treated as a fully representative pipeline sample. The follow-up sample must include and time that repair stage.
+- The prior 29/30 sample is only a small pre-repair sample. It accepted incorrect English and Chinese headwords for もも (peach). PR #62 now has deterministic headword-guard tests for English legs, Chinese 腰果 and Malay dada, and confirms valid peach translations remain accepted.
+
+### Read-only Staging operational reconciliation
+
+A fresh read-only inspection of Staging on 2026-12-24 contradicts the earlier inert-queue checkpoints:
+
+- Registered source rows: 5,844; published catalogue rows: 2,843; current registered-source coverage: 48.65%.
+- Japanese Dictionary sources: English 1,058/1,871 (56.55%); Malay 1,014/1,871 (54.20%); Chinese 768/1,871 (41.05%).
+- Japanese Lessons sources: 0/76 published for each target (English, Chinese, Malay).
+- Across the 5,841 Japanese-to-existing-language sources (Dictionary plus Lessons), 2,840 current translations are published (48.62%).
+- Japanese-source jobs: 2,840 published, 1,272 failed, 30 processing and 1,699 queued.
+- Failed-job classification: 812 structural/script or payload-validation failures; 457 semantic/fluency reviewer rejections; 3 bridge/control failures. The most common issues are untranslated Japanese text in target fields and incorrect/missing target headwords. Do not relax these QA checks.
+- Thirty processing jobs have stale locks from 2026-12-23; the claim RPC is designed to reclaim jobs locked for more than ten minutes.
+- Staging controls currently read local_worker_enabled=true, source_enqueue_enabled=true, daily_budget=9000. This differs from the earlier recorded false/5 configuration. No settings or job state were changed.
+
+### Staging worker/bridge blockers and approval boundary
+
+- Staging bridge function translation-runner-bridge is ACTIVE v15 and reports QA profile 36.
+- The U4.0 branch worker expects profile 37; its latest push run failed closed at the QA-profile mismatch. Manual-dispatch runs also failed OIDC authentication because the bridge did not yet permit the narrowly scoped github-actions[bot] actor for workflow_dispatch.
+- PR #62 contains bridge/worker source changes for QA profile 39 and a narrowly scoped manual-dispatch actor allowance, with regression tests. The Staging bridge has not been deployed with those changes.
+- No Staging setting changes, stale-lock resets, retries, queue claims, new scans, enqueues, publications or bridge deployments were performed. Production remains untouched.
+- Owner approval to merge PR #62 into the U4.0 feature branch does not itself authorize a Staging bridge deployment or restarting a worker with the currently configured 9,000-attempt budget. Obtain separate explicit approval before either operation.
+
+### Next actions
+
+1. Complete the current real-model sample, inspect its artifact, and label it pre-repair.
+2. Update the sample harness to invoke the same target-script repair helper as the local worker, record repair counts/time, and rerun the sample.
+3. Continue meaning-aware remediation from the 251-field audit backlog; preserve the strict audit and exact-head regression checks.
+4. Reconcile PR #62's bridge profile/identity fixes with the deployed Staging bridge only after explicit deployment approval.
+5. Do not restart the worker, reset locks, retry jobs, enqueue new sources or publish translations until the owner explicitly approves the Staging operational plan.
