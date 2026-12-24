@@ -5,6 +5,7 @@ on:
       - u4.0-japanese-expansion
       - u4.0-translation-throughput-recovery
     paths:
+      - '.github/workflows/u4-0-japanese-source-diff.yml'
       - 'content/languages/ja/dictionary/source-content.json'
       - 'scripts/translation/export-japanese-dictionary-sources.mjs'
       - 'scripts/translation/detect-changed-japanese-dictionary-sources.mjs'
