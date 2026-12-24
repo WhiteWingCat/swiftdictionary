@@ -325,3 +325,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Refreshed kana readings, Hepburn romaji and source revisions.
 - Expected expanded-audit baseline: 169 generic definitions and 170 placeholder examples (339 field-level findings), pending exact-head CI confirmation.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-45`.
+
+
+### Quality remediation batch 46
+
+- Corrected 44 batch-04 mimetic and descriptive expressions covering dampness, fear, movement, pace, disorder, quantity, taste, rainfall, wind and sudden changes.
+- Replaced the generic onomatopoeia-category definition and the repeated rain sentence with specific explanations and examples that demonstrate each expression's actual usage.
+- Refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 127 generic definitions and 128 placeholder examples (255 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-46`.
