@@ -32,7 +32,7 @@ SAMPLE_IDS = [
     "ja.word.setsumei",
     "ja.word.taion",
     "ja.word.sushi",
-    "ja.word.kougen",
+    "ja.word.hanabi-b04",
 ]
 TARGETS = ("en", "zh", "ms")
 
