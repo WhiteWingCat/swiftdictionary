@@ -307,3 +307,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Replaced the generic definitions and memorisation-only examples with word-specific Japanese explanations and contextual sentences; refreshed kana readings, Hepburn romaji and source revisions.
 - Expected expanded-audit baseline: 246 generic definitions and 247 placeholder examples (493 field-level findings), pending exact-head CI confirmation.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-43`.
+
+
+### Quality remediation batch 44
+
+- Corrected 35 batch-04 adjectives and descriptive words covering emotions, physical sensations, sound, cleanliness, safety, usefulness, personal qualities and behaviour.
+- Replaced category-level definitions and the repeated “this room is…” sentence template with precise meanings and natural contextual examples.
+- Refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 211 generic definitions and 212 placeholder examples (423 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-44`.
