@@ -364,3 +364,9 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 
 ### Additional duplicate-content check
 - A full-catalogue scan found 1,794/1,794 unique Japanese definitions and 1,794/1,794 unique example sentences. Added a regression test to prevent verbatim copy/paste duplication across headwords.
+
+
+### Japanese Lessons source-quality remediation batch 11
+- Corrected one duplicated N5 example and two duplicated N2/N1 practice questions with lesson-specific contexts; incremented the three affected lesson revisions.
+- Added a regression test requiring all 228 example phrases and all 228 practice questions to be unique across the 76 lessons.
+- Updated the Lessons package content version to `u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11`. Japanese Lessons remain source-only, in-progress and not runtime-enabled.
