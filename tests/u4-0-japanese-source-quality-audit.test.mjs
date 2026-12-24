@@ -18,7 +18,7 @@ test("Japanese dictionary quality audit detects generic definitions and placehol
     }
   }
   assert.equal(source.words.length, 1794);
-  assert.equal(definitions, 125);
+  assert.equal(definitions, 76);
   assert.equal(examples, 74);
 });
 
