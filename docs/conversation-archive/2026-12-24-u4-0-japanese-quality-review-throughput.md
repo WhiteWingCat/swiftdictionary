@@ -38,9 +38,8 @@ Exact audit evidence: run `51502590267`, which printed 1,009 findings, 477 gener
 
 ## Structural and source regression validation
 
-- Japanese Lessons validation passed on exact code head `e59414925ae368ca79c00a7d52bcc946fdd2f029` (run `51504057970`).
-- U3.11 Translation Infrastructure Validation passed on earlier exact head `a07829458df7b9eec0dc1f9fdd8906402b051bea` (run `51501964337`).
-- A newer U3.11 validation now includes the Japanese Dictionary exporter. Its first run caught an ordering mismatch: selected records were emitted in catalogue order rather than the explicit ID-list order. The exporter now preserves requested ID order. The exact-head rerun is pending; do not claim it passed until confirmed.
+- Japanese Lessons validation passed on exact branch head `9b910aa97a01c55546ecc9b3c120e9b38081f509`.
+- U3.11 Translation Infrastructure Validation run `51504713893` passed on that same exact head, including Japanese exporter JSONL dry-run, revision-bump enforcement, same-ref no-op diff tests and static checks that the source-diff workflow has no OIDC/Supabase/queue access. The first exporter run caught an ordering mismatch; the exporter now preserves explicit ID-list order.
 - The offline review harness has deterministic fake-model contract tests. The local model workflow contract-test job passed on run `51502748805`; the real-model review job was still in progress at this checkpoint.
 
 ## Japanese Dictionary Translation Bus exporter
