@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-26",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-27",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -23473,12 +23473,12 @@
       "senses": [
         {
           "id": "ja.sense.shigoto-b03.1",
-          "definitionJa": "しごと。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "仕事は、生活のために行う職業上の活動や、引き受けて行う作業です。",
           "examples": [
             {
-              "sentence": "「しごと」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいしごとをはじめるまえに、ひつようなちしきをみにつけました。",
+              "reading": "あたらしいしごとをはじめるまえにひつようなちしきをみにつけました",
+              "romaji": "atarashiishigotoohajimerumaenihitsuyounachishikiominitsukemashita"
             }
           ]
         }
@@ -23492,7 +23492,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -23516,12 +23516,12 @@
       "senses": [
         {
           "id": "ja.sense.benkyou.1",
-          "definitionJa": "べんきょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "勉強は、知識や技能を身につけるために、本を読んだり練習したりして学ぶことです。",
           "examples": [
             {
-              "sentence": "「べんきょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいあさ、でんしゃのなかでにほんごをべんきょうしています。",
+              "reading": "まいあさでんしゃのなかでにほんごをべんきょうしています",
+              "romaji": "maiasadenshanonakadenihongoobenkyoushiteimasu"
             }
           ]
         }
@@ -23535,7 +23535,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -23559,12 +23559,12 @@
       "senses": [
         {
           "id": "ja.sense.shukudai.1",
-          "definitionJa": "しゅくだい。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "宿題は、授業のあとに学習内容を身につけるため、家などで行う課題です。",
           "examples": [
             {
-              "sentence": "「しゅくだい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きょうのしゅくだいをおえるまで、あそびにいかないときめました。",
+              "reading": "きょうのしゅくだいをおえるまであそびにいかないときめました",
+              "romaji": "kyounoshukudaiooerumadeasobiniikanaitokimemashita"
             }
           ]
         }
@@ -23578,7 +23578,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "education"
       ]
@@ -23602,12 +23602,12 @@
       "senses": [
         {
           "id": "ja.sense.shiken.1",
-          "definitionJa": "しけん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "試験は、知識や能力がどの程度身についているかを確かめるためのテストです。",
           "examples": [
             {
-              "sentence": "「しけん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "らいしゅうのしけんにそなえて、まいにちもんだいをといています。",
+              "reading": "らいしゅうのしけんにそなえてまいにちもんだいをといています",
+              "romaji": "raishuunoshikennisonaetemainichimondaiotoiteimasu"
             }
           ]
         }
@@ -23621,7 +23621,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "education"
       ]
@@ -23645,12 +23645,12 @@
       "senses": [
         {
           "id": "ja.sense.mondai.1",
-          "definitionJa": "もんだい。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "問題は、解決や回答が必要な事柄、またはテストなどで答えを求められる問いです。",
           "examples": [
             {
-              "sentence": "「もんだい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このもんだいはむずかしかったので、せんせいにしつもんしました。",
+              "reading": "このもんだいはむずかしかったのでせんせいにしつもんしました",
+              "romaji": "konomondaihamuzukashikattanodesenseinishitsumonshimashita"
             }
           ]
         }
@@ -23664,7 +23664,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "education"
       ]
@@ -23688,12 +23688,12 @@
       "senses": [
         {
           "id": "ja.sense.kotae.1",
-          "definitionJa": "こたえ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "答えは、質問や問題に対して示す返事や解決の内容です。",
           "examples": [
             {
-              "sentence": "「こたえ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいとうらんに、ただしいこたえをかきました。",
+              "reading": "かいとうらんにただしいこたえをかきました",
+              "romaji": "kaitourannitadashiikotaeokakimashita"
             }
           ]
         }
@@ -23707,7 +23707,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "education"
       ]
@@ -23731,12 +23731,12 @@
       "senses": [
         {
           "id": "ja.sense.shitsumon.1",
-          "definitionJa": "しつもん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "質問は、分からないことや確かめたいことについて、相手に答えを求めることです。",
           "examples": [
             {
-              "sentence": "「しつもん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せつめいをきいたあとで、ひとつしつもんしてもいいですか。",
+              "reading": "せつめいをきいたあとでひとつしつもんしてもいいですか",
+              "romaji": "setsumeiokiitaatodehitotsushitsumonshitemoiidesuka"
             }
           ]
         }
@@ -23750,7 +23750,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "education"
       ]
@@ -23774,12 +23774,12 @@
       "senses": [
         {
           "id": "ja.sense.renshuu.1",
-          "definitionJa": "れんしゅう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "練習は、上達するために同じ動作や課題を繰り返し行うことです。",
           "examples": [
             {
-              "sentence": "「れんしゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ぴあのをじょうずにひくために、まいばんれんしゅうしています。",
+              "reading": "ぴあのをじょうずにひくためにまいばんれんしゅうしています",
+              "romaji": "pianoojouzunihikutamenimaibanrenshuushiteimasu"
             }
           ]
         }
@@ -23793,7 +23793,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "education"
       ]
@@ -23817,12 +23817,12 @@
       "senses": [
         {
           "id": "ja.sense.fukushuu.1",
-          "definitionJa": "ふくしゅう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "復習は、一度学んだ内容をもう一度学び直し、理解を確かなものにすることです。",
           "examples": [
             {
-              "sentence": "「ふくしゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "わすれないように、じゅぎょうのあとでそのひのないようをふくしゅうしました。",
+              "reading": "わすれないようにじゅぎょうのあとでそのひのないようをふくしゅうしました",
+              "romaji": "wasurenaiyounijugyounoatodesonohinonaiyouofukushuushimashita"
             }
           ]
         }
@@ -23836,7 +23836,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "education"
       ]
@@ -23860,12 +23860,12 @@
       "senses": [
         {
           "id": "ja.sense.yoshuu.1",
-          "definitionJa": "よしゅう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "予習は、授業や活動の前に内容を調べたり学んだりして、準備しておくことです。",
           "examples": [
             {
-              "sentence": "「よしゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あしたのじゅぎょうでよむところを、ねるまえによしゅうしました。",
+              "reading": "あしたのじゅぎょうでよむところをねるまえによしゅうしました",
+              "romaji": "ashitanojugyoudeyomutokoroonerumaeniyoshuushimashita"
             }
           ]
         }
@@ -23879,7 +23879,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23903,12 +23903,12 @@
       "senses": [
         {
           "id": "ja.sense.kougi.1",
-          "definitionJa": "こうぎ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "講義は、先生や専門家が、あるテーマについて大勢の人に説明する授業形式です。",
           "examples": [
             {
-              "sentence": "「こうぎ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "だいがくのこうぎで、にほんのれきしについてまなびました。",
+              "reading": "だいがくのこうぎでにほんのれきしについてまなびました",
+              "romaji": "daigakunokougidenihonnorekishinitsuitemanabimashita"
             }
           ]
         }
@@ -23922,7 +23922,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23946,12 +23946,12 @@
       "senses": [
         {
           "id": "ja.sense.jugyou.1",
-          "definitionJa": "じゅぎょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "授業は、学校などで先生が学習内容を教え、生徒や学生が学ぶ時間です。",
           "examples": [
             {
-              "sentence": "「じゅぎょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ごごのじゅぎょうでは、ちいきのぶんかについてはなしあいました。",
+              "reading": "ごごのじゅぎょうではちいきのぶんかについてはなしあいました",
+              "romaji": "gogonojugyoudehachiikinobunkanitsuitehanashiaimashita"
             }
           ]
         }
@@ -23965,7 +23965,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23989,12 +23989,12 @@
       "senses": [
         {
           "id": "ja.sense.kouza.1",
-          "definitionJa": "こうざ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "講座は、特定のテーマや技能を学ぶために、何回かに分けて行われる学習の機会です。",
           "examples": [
             {
-              "sentence": "「こうざ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちいきせんたーのりょうりこうざに、らいげつからかようよていです。",
+              "reading": "ちいきせんたーのりょうりこうざにらいげつからかようよていです",
+              "romaji": "chiikisentaanoryourikouzaniraigetsukarakayouyoteidesu"
             }
           ]
         }
@@ -24008,7 +24008,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24032,12 +24032,12 @@
       "senses": [
         {
           "id": "ja.sense.kyoushitsu.1",
-          "definitionJa": "きょうしつ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "教室は、学校などで授業や学習を行うための部屋です。",
           "examples": [
             {
-              "sentence": "「きょうしつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じゅぎょうがはじまるまえに、きょうしつのまどをあけました。",
+              "reading": "じゅぎょうがはじまるまえにきょうしつのまどをあけました",
+              "romaji": "jugyougahajimarumaenikyoushitsunomadooakemashita"
             }
           ]
         }
@@ -24051,7 +24051,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -24075,12 +24075,12 @@
       "senses": [
         {
           "id": "ja.sense.kougyou.1",
-          "definitionJa": "こうぎょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "工業は、原料を加工して製品を作る産業の分野です。",
           "examples": [
             {
-              "sentence": "「こうぎょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このちいきでは、じどうしゃをつくるこうぎょうがさかんです。",
+              "reading": "このちいきではじどうしゃをつくるこうぎょうがさかんです",
+              "romaji": "konochiikidehajidoushaotsukurukougyougasakandesu"
             }
           ]
         }
@@ -24094,7 +24094,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24118,12 +24118,12 @@
       "senses": [
         {
           "id": "ja.sense.kaigi.1",
-          "definitionJa": "かいぎ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "会議は、複数の人が集まり、仕事や計画などについて話し合って決める場です。",
           "examples": [
             {
-              "sentence": "「かいぎ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいぷろじぇくとのすすめかたを、あしたのかいぎできめます。",
+              "reading": "あたらしいぷろじぇくとのすすめかたをあしたのかいぎできめます",
+              "romaji": "atarashiipurojikutonosusumekataoashitanokaigidekimemasu"
             }
           ]
         }
@@ -24137,7 +24137,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24161,12 +24161,12 @@
       "senses": [
         {
           "id": "ja.sense.kaisha-b03.1",
-          "definitionJa": "かいしゃ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "会社は、商品を作ったりサービスを提供したりして、事業を行う組織です。",
           "examples": [
             {
-              "sentence": "「かいしゃ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あにはえきのちかくにあるかいしゃではたらいています。",
+              "reading": "あにはえきのちかくにあるかいしゃではたらいています",
+              "romaji": "anihaekinochikakuniarukaishadehataraiteimasu"
             }
           ]
         }
@@ -24180,7 +24180,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "people"
       ]
@@ -24204,12 +24204,12 @@
       "senses": [
         {
           "id": "ja.sense.koujou.1",
-          "definitionJa": "こうじょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "工場は、機械や道具を使って、製品を作ったり加工したりする施設です。",
           "examples": [
             {
-              "sentence": "「こうじょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうじょうでは、ろぼっとがぶひんをせいかくにくみたてています。",
+              "reading": "こうじょうではろぼっとがぶひんをせいかくにくみたてています",
+              "romaji": "koujoudeharobottogabuhinoseikakunikumitateteimasu"
             }
           ]
         }
@@ -24223,7 +24223,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24247,12 +24247,12 @@
       "senses": [
         {
           "id": "ja.sense.jimusho.1",
-          "definitionJa": "じむしょ。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "事務所は、書類の作成や連絡、管理などの事務作業を行う場所です。",
           "examples": [
             {
-              "sentence": "「じむしょ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "にもつをうけとるために、かいしゃのじむしょへいきました。",
+              "reading": "にもつをうけとるためにかいしゃのじむしょへいきました",
+              "romaji": "nimotsuouketorutamenikaishanojimushoheikimashita"
             }
           ]
         }
@@ -24266,7 +24266,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24290,12 +24290,12 @@
       "senses": [
         {
           "id": "ja.sense.shokuba.1",
-          "definitionJa": "しょくば。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "職場は、人が仕事をする場所や、そこで働く環境を指します。",
           "examples": [
             {
-              "sentence": "「しょくば」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいしょくばでは、どうりょうがしんせつにおしえてくれました。",
+              "reading": "あたらしいしょくばではどうりょうがしんせつにおしえてくれました",
+              "romaji": "atarashiishokubadehadouryougashinsetsunioshietekuremashita"
             }
           ]
         }
@@ -24309,7 +24309,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24333,12 +24333,12 @@
       "senses": [
         {
           "id": "ja.sense.kyuuryou.1",
-          "definitionJa": "きゅうりょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "給料は、働いたことに対して、雇い主から定期的に支払われるお金です。",
           "examples": [
             {
-              "sentence": "「きゅうりょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こんげつのきゅうりょうで、ひつようなほんをかいました。",
+              "reading": "こんげつのきゅうりょうでひつようなほんをかいました",
+              "romaji": "kongetsunokyuuryoudehitsuyounahonokaimashita"
             }
           ]
         }
@@ -24352,7 +24352,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24376,12 +24376,12 @@
       "senses": [
         {
           "id": "ja.sense.zangyou.1",
-          "definitionJa": "ざんぎょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "残業は、決められた勤務時間を過ぎても仕事を続けることです。",
           "examples": [
             {
-              "sentence": "「ざんぎょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きょうはざんぎょうがあるので、かえるじかんがおそくなります。",
+              "reading": "きょうはざんぎょうがあるのでかえるじかんがおそくなります",
+              "romaji": "kyouhazangyougaarunodekaerujikangaosokunarimasu"
             }
           ]
         }
@@ -24395,7 +24395,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24419,12 +24419,12 @@
       "senses": [
         {
           "id": "ja.sense.yasumijikan.1",
-          "definitionJa": "やすみじかん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "休み時間は、授業や仕事などの合間に、活動を中断して休む時間です。",
           "examples": [
             {
-              "sentence": "「やすみじかん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "やすみじかんに、そとでともだちとはなしました。",
+              "reading": "やすみじかんにそとでともだちとはなしました",
+              "romaji": "yasumijikannisotodetomodachitohanashimashita"
             }
           ]
         }
@@ -24438,7 +24438,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -24462,12 +24462,12 @@
       "senses": [
         {
           "id": "ja.sense.kyuukei.1",
-          "definitionJa": "きゅうけい。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "休憩は、仕事や勉強などをいったん止めて、心や体を休ませることです。",
           "examples": [
             {
-              "sentence": "「きゅうけい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "にじかんつづけてはしったので、みずをのんできゅうけいしました。",
+              "reading": "にじかんつづけてはしったのでみずをのんできゅうけいしました",
+              "romaji": "nijikantsuzuketehashittanodemizuonondekyuukeishimashita"
             }
           ]
         }
@@ -24481,7 +24481,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -24505,12 +24505,12 @@
       "senses": [
         {
           "id": "ja.sense.shiryou.1",
-          "definitionJa": "しりょう。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "資料は、調査や説明、判断などに使う情報や文書、図表などです。",
           "examples": [
             {
-              "sentence": "「しりょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はっぴょうのまえに、ひつようなしりょうをいんさつしました。",
+              "reading": "はっぴょうのまえにひつようなしりょうをいんさつしました",
+              "romaji": "happyounomaenihitsuyounashiryouoinsatsushimashita"
             }
           ]
         }
@@ -24524,7 +24524,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24548,12 +24548,12 @@
       "senses": [
         {
           "id": "ja.sense.setsumei.1",
-          "definitionJa": "せつめい。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "説明は、物事の内容や理由が分かるように、順序立てて伝えることです。",
           "examples": [
             {
-              "sentence": "「せつめい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんせいがじっけんのてじゅんを、しゃしんをつかってせつめいしました。",
+              "reading": "せんせいがじっけんのてじゅんをしゃしんをつかってせつめいしました",
+              "romaji": "senseigajikkennotejunoshashinotsukattesetsumeishimashita"
             }
           ]
         }
@@ -24567,7 +24567,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -24591,12 +24591,12 @@
       "senses": [
         {
           "id": "ja.sense.houkoku.1",
-          "definitionJa": "ほうこく。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "報告は、出来事や進み具合、調査の結果などを、関係する人に伝えることです。",
           "examples": [
             {
-              "sentence": "「ほうこく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しごとのしんちょくを、まいしゅうげつようびにじょうしへほうこくします。",
+              "reading": "しごとのしんちょくをまいしゅうげつようびにじょうしへほうこくします",
+              "romaji": "shigotonoshinchokuomaishuugetsuyoubinijoushihehoukokushimasu"
             }
           ]
         }
@@ -24610,7 +24610,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24634,12 +24634,12 @@
       "senses": [
         {
           "id": "ja.sense.renraku.1",
-          "definitionJa": "れんらく。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "連絡は、必要な情報や知らせを、電話やメールなどで相手に伝えることです。",
           "examples": [
             {
-              "sentence": "「れんらく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんしゃがおくれているので、かいしゃにれんらくしました。",
+              "reading": "でんしゃがおくれているのでかいしゃにれんらくしました",
+              "romaji": "denshagaokureteirunodekaishanirenrakushimashita"
             }
           ]
         }
@@ -24653,7 +24653,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
@@ -24677,12 +24677,12 @@
       "senses": [
         {
           "id": "ja.sense.soudan.1",
-          "definitionJa": "そうだん。仕事、勉強、技術、道具、情報に関係する語。",
+          "definitionJa": "相談は、困っていることや決めたいことについて、相手に意見や助言を求めることです。",
           "examples": [
             {
-              "sentence": "「そうだん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しんろについて、たんにんのせんせいにそうだんしました。",
+              "reading": "しんろについてたんにんのせんせいにそうだんしました",
+              "romaji": "shinronitsuitetanninnosenseinisoudanshimashita"
             }
           ]
         }
@@ -24696,7 +24696,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "work"
       ]
