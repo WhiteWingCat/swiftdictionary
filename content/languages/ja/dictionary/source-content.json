@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-43",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-44",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -71439,12 +71439,12 @@
       "senses": [
         {
           "id": "ja.sense.sabishii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "寂しいは、一緒にいたい人がいなかったり、親しい人や居場所から離れたりして、心細く感じる様子です。",
           "examples": [
             {
-              "sentence": "このへやはさびしいです。",
-              "reading": "このへやはさびしいです",
-              "romaji": "konoheyahasabishiidesu"
+              "sentence": "ともだちがひっこしてしまい、ひとりでいるとさびしいです。",
+              "reading": "ともだちがひっこしてしまいひとりでいるとさびしいです",
+              "romaji": "tomodachigahikkoshiteshimaihitorideirutosabishiidesu"
             }
           ]
         }
@@ -71458,7 +71458,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71483,12 +71483,12 @@
       "senses": [
         {
           "id": "ja.sense.kowai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "怖いは、危険や悪いことが起こりそうに感じたり、正体の分からないものに不安を覚えたりする様子です。",
           "examples": [
             {
-              "sentence": "このへやはこわいです。",
-              "reading": "このへやはこわいです",
-              "romaji": "konoheyahakowaidesu"
+              "sentence": "よるにおばけのえいがをみて、こわくなりました。",
+              "reading": "よるにおばけのえいがをみてこわくなりました",
+              "romaji": "yoruniobakenoeigaomitekowakunarimashita"
             }
           ]
         }
@@ -71502,7 +71502,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71527,12 +71527,12 @@
       "senses": [
         {
           "id": "ja.sense.hazukashii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "恥ずかしいは、人に見られたり失敗を知られたりして、気まずさや照れを感じる様子です。",
           "examples": [
             {
-              "sentence": "このへやははずかしいです。",
-              "reading": "このへやははずかしいです",
-              "romaji": "konoheyahahazukashiidesu"
+              "sentence": "みんなのまえでまちがえて、はずかしかったです。",
+              "reading": "みんなのまえでまちがえてはずかしかったです",
+              "romaji": "minnanomaedemachigaetehazukashikattadesu"
             }
           ]
         }
@@ -71546,7 +71546,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71571,12 +71571,12 @@
       "senses": [
         {
           "id": "ja.sense.urayamashii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "羨ましいは、ほかの人が持っているものや恵まれた状況を、自分も欲しいと思う気持ちです。",
           "examples": [
             {
-              "sentence": "このへやはうらやましいです。",
-              "reading": "このへやはうらやましいです",
-              "romaji": "konoheyahaurayamashiidesu"
+              "sentence": "ともだちがあたらしいじてんしゃをかってもらって、うらやましいです。",
+              "reading": "ともだちがあたらしいじてんしゃをかってもらってうらやましいです",
+              "romaji": "tomodachigaatarashiijitenshaokattemoratteurayamashiidesu"
             }
           ]
         }
@@ -71590,7 +71590,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71615,12 +71615,12 @@
       "senses": [
         {
           "id": "ja.sense.kuyashii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "悔しいは、負けたり失敗したりして、思いどおりにならなかったことを残念に感じる様子です。",
           "examples": [
             {
-              "sentence": "このへやはくやしいです。",
-              "reading": "このへやはくやしいです",
-              "romaji": "konoheyahakuyashiidesu"
+              "sentence": "しあいにまけて、ほんとうにくやしかったです。",
+              "reading": "しあいにまけてほんとうにくやしかったです",
+              "romaji": "shiainimaketehontounikuyashikattadesu"
             }
           ]
         }
@@ -71634,7 +71634,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71659,12 +71659,12 @@
       "senses": [
         {
           "id": "ja.sense.nemui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "眠いは、睡眠が足りないときなどに、眠りたいと感じたり目を開けているのがつらくなったりする様子です。",
           "examples": [
             {
-              "sentence": "このへやはねむいです。",
-              "reading": "このへやはねむいです",
-              "romaji": "konoheyahanemuidesu"
+              "sentence": "きのうおそくまでおきていたので、いまはとてもねむいです。",
+              "reading": "きのうおそくまでおきていたのでいまはとてもねむいです",
+              "romaji": "kinouosokumadeokiteitanodeimahatotemonemuidesu"
             }
           ]
         }
@@ -71678,7 +71678,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71703,12 +71703,12 @@
       "senses": [
         {
           "id": "ja.sense.darui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "だるいは、体が重く感じられ、疲れや不調のために動くのがおっくうな様子です。",
           "examples": [
             {
-              "sentence": "このへやはだるいです。",
-              "reading": "このへやはだるいです",
-              "romaji": "konoheyahadaruidesu"
+              "sentence": "かぜをひいて、からだがだるいです。",
+              "reading": "かぜをひいてからだがだるいです",
+              "romaji": "kazeohiitekaradagadaruidesu"
             }
           ]
         }
@@ -71722,7 +71722,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71747,12 +71747,12 @@
       "senses": [
         {
           "id": "ja.sense.itai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "痛いは、体の一部にけがや刺激などによる不快な感覚がある様子です。",
           "examples": [
             {
-              "sentence": "このへやはいたいです。",
-              "reading": "このへやはいたいです",
-              "romaji": "konoheyahaitaidesu"
+              "sentence": "はしってころび、ひざがいたくなりました。",
+              "reading": "はしってころびひざがいたくなりました",
+              "romaji": "hashittekorobihizagaitakunarimashita"
             }
           ]
         }
@@ -71766,7 +71766,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71791,12 +71791,12 @@
       "senses": [
         {
           "id": "ja.sense.kayui-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "かゆいは、皮膚などにむずむずした刺激があり、かきたくなる感覚がある様子です。",
           "examples": [
             {
-              "sentence": "このへやはかゆいです。",
-              "reading": "このへやはかゆいです",
-              "romaji": "konoheyahakayuidesu"
+              "sentence": "むしにさされたところが、ずっとかゆいです。",
+              "reading": "むしにさされたところがずっとかゆいです",
+              "romaji": "mushinisasaretatokorogazuttokayuidesu"
             }
           ]
         }
@@ -71810,7 +71810,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71835,12 +71835,12 @@
       "senses": [
         {
           "id": "ja.sense.mabushii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "眩しいは、光が強すぎて目を開けにくかったり、目に刺激を感じたりする様子です。",
           "examples": [
             {
-              "sentence": "このへやはまぶしいです。",
-              "reading": "このへやはまぶしいです",
-              "romaji": "konoheyahamabushiidesu"
+              "sentence": "あさのたいようがまぶしくて、めをあけられません。",
+              "reading": "あさのたいようがまぶしくてめをあけられません",
+              "romaji": "asanotaiyougamabushikutemeoakeraremasen"
             }
           ]
         }
@@ -71854,7 +71854,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71879,12 +71879,12 @@
       "senses": [
         {
           "id": "ja.sense.urusai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "うるさいは、音が大きかったり何度も聞こえたりして、不快に感じる様子です。",
           "examples": [
             {
-              "sentence": "このへやはうるさいです。",
-              "reading": "このへやはうるさいです",
-              "romaji": "konoheyahaurusaidesu"
+              "sentence": "となりのへやでおんがくをおおきくながしていて、うるさいです。",
+              "reading": "となりのへやでおんがくをおおきくながしていてうるさいです",
+              "romaji": "tonarinoheyadeongakuoookikunagashiteiteurusaidesu"
             }
           ]
         }
@@ -71898,7 +71898,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71923,12 +71923,12 @@
       "senses": [
         {
           "id": "ja.sense.yakamashii-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "やかましいは、大きな音や騒がしい声が続き、落ち着けないほど音が気になる様子です。",
           "examples": [
             {
-              "sentence": "このへやはやかましいです。",
-              "reading": "このへやはやかましいです",
-              "romaji": "konoheyahayakamashiidesu"
+              "sentence": "こうじのおとがやかましくて、しごとにしゅうちゅうできません。",
+              "reading": "こうじのおとがやかましくてしごとにしゅうちゅうできません",
+              "romaji": "koujinootogayakamashikuteshigotonishuuchuudekimasen"
             }
           ]
         }
@@ -71942,7 +71942,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -71967,12 +71967,12 @@
       "senses": [
         {
           "id": "ja.sense.shizuka-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "静かは、音や人の動きが少なく、落ち着いて過ごせる様子です。",
           "examples": [
             {
-              "sentence": "このへやはしずかです。",
-              "reading": "このへやはしずかです",
-              "romaji": "konoheyahashizukadesu"
+              "sentence": "としょかんのなかは、とてもしずかです。",
+              "reading": "としょかんのなかはとてもしずかです",
+              "romaji": "toshokannonakahatotemoshizukadesu"
             }
           ]
         }
@@ -71986,7 +71986,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72011,12 +72011,12 @@
       "senses": [
         {
           "id": "ja.sense.nigiyaka-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "賑やかは、人や音が多く、活気があって明るい雰囲気の様子です。",
           "examples": [
             {
-              "sentence": "このへやはにぎやかです。",
-              "reading": "このへやはにぎやかです",
-              "romaji": "konoheyahanigiyakadesu"
+              "sentence": "まつりのひは、えきまえがひとでにぎやかです。",
+              "reading": "まつりのひはえきまえがひとでにぎやかです",
+              "romaji": "matsurinohihaekimaegahitodenigiyakadesu"
             }
           ]
         }
@@ -72030,7 +72030,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -72055,12 +72055,12 @@
       "senses": [
         {
           "id": "ja.sense.kirei-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "きれいは、汚れや乱れがなく清潔な様子、または形や色などが美しい様子です。",
           "examples": [
             {
-              "sentence": "このへやはきれいです。",
-              "reading": "このへやはきれいです",
-              "romaji": "konoheyahakireidesu"
+              "sentence": "まどをふいたら、そとがよくみえてきれいになりました。",
+              "reading": "まどをふいたらそとがよくみえてきれいになりました",
+              "romaji": "madoofuitarasotogayokumietekireininarimashita"
             }
           ]
         }
@@ -72074,7 +72074,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72099,12 +72099,12 @@
       "senses": [
         {
           "id": "ja.sense.shinsetsu-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "親切は、相手の立場を思いやり、困っている人を助けたり丁寧に接したりする様子です。",
           "examples": [
             {
-              "sentence": "このへやはしんせつです。",
-              "reading": "このへやはしんせつです",
-              "romaji": "konoheyahashinsetsudesu"
+              "sentence": "みちにまよったとき、しんせつなひとがおしえてくれました。",
+              "reading": "みちにまよったときしんせつなひとがおしえてくれました",
+              "romaji": "michinimayottatokishinsetsunahitogaoshietekuremashita"
             }
           ]
         }
@@ -72118,7 +72118,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72143,12 +72143,12 @@
       "senses": [
         {
           "id": "ja.sense.teinei-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "丁寧は、言葉や動作に気を配り、相手を大切に扱う様子や、細かな点まで注意深く行う様子です。",
           "examples": [
             {
-              "sentence": "このへやはていねいです。",
-              "reading": "このへやはていねいです",
-              "romaji": "konoheyahateineidesu"
+              "sentence": "てんいんがていねいにせつめいしてくれました。",
+              "reading": "てんいんがていねいにせつめいしてくれました",
+              "romaji": "teningateineinisetsumeishitekuremashita"
             }
           ]
         }
@@ -72162,7 +72162,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72187,12 +72187,12 @@
       "senses": [
         {
           "id": "ja.sense.shinpai-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "心配は、悪いことが起きないか、または人や物事がどうなるか気にかけて不安に思うことです。",
           "examples": [
             {
-              "sentence": "このへやはしんぱいです。",
-              "reading": "このへやはしんぱいです",
-              "romaji": "konoheyahashinpaidesu"
+              "sentence": "かえりがおそいので、りょうしんがしんぱいしています。",
+              "reading": "かえりがおそいのでりょうしんがしんぱいしています",
+              "romaji": "kaerigaosoinoderyoushingashinpaishiteimasu"
             }
           ]
         }
@@ -72206,7 +72206,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72231,12 +72231,12 @@
       "senses": [
         {
           "id": "ja.sense.anshin-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "安心は、危険や心配がなくなり、気持ちが落ち着いてほっとすることです。",
           "examples": [
             {
-              "sentence": "このへやはあんしんです。",
-              "reading": "このへやはあんしんです",
-              "romaji": "konoheyahaanshindesu"
+              "sentence": "ぶじについたときいて、あんしんしました。",
+              "reading": "ぶじについたときいてあんしんしました",
+              "romaji": "bujinitsuitatokiiteanshinshimashita"
             }
           ]
         }
@@ -72250,7 +72250,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72275,12 +72275,12 @@
       "senses": [
         {
           "id": "ja.sense.fuan-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "不安は、先のことが分からなかったり悪い結果を想像したりして、心が落ち着かない状態です。",
           "examples": [
             {
-              "sentence": "このへやはふあんです。",
-              "reading": "このへやはふあんです",
-              "romaji": "konoheyahafuandesu"
+              "sentence": "はじめてのしけんなので、すこしふあんです。",
+              "reading": "はじめてのしけんなのですこしふあんです",
+              "romaji": "hajimetenoshikennanodesukoshifuandesu"
             }
           ]
         }
@@ -72294,7 +72294,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72319,12 +72319,12 @@
       "senses": [
         {
           "id": "ja.sense.genki-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "元気は、体や心に活力があり、健康で意欲的に活動できる様子です。",
           "examples": [
             {
-              "sentence": "このへやはげんきです。",
-              "reading": "このへやはげんきです",
-              "romaji": "konoheyahagenkidesu"
+              "sentence": "まいあさこうえんをはしっているので、げんきです。",
+              "reading": "まいあさこうえんをはしっているのでげんきです",
+              "romaji": "maiasakouenohashitteirunodegenkidesu"
             }
           ]
         }
@@ -72338,7 +72338,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72363,12 +72363,12 @@
       "senses": [
         {
           "id": "ja.sense.yuumei-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "有名は、多くの人に名前や業績などを知られている様子です。",
           "examples": [
             {
-              "sentence": "このへやはゆうめいです。",
-              "reading": "このへやはゆうめいです",
-              "romaji": "konoheyahayuumeidesu"
+              "sentence": "このまちは、おいしいらーめんでゆうめいです。",
+              "reading": "このまちはおいしいらーめんでゆうめいです",
+              "romaji": "konomachihaoishiiraamendeyuumeidesu"
             }
           ]
         }
@@ -72382,7 +72382,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72407,12 +72407,12 @@
       "senses": [
         {
           "id": "ja.sense.benri-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "便利は、使いやすかったり都合がよかったりして、手間や時間を減らせる様子です。",
           "examples": [
             {
-              "sentence": "このへやはべんりです。",
-              "reading": "このへやはべんりです",
-              "romaji": "konoheyahabenridesu"
+              "sentence": "えきのちかくにすむと、つうきんにべんりです。",
+              "reading": "えきのちかくにすむとつうきんにべんりです",
+              "romaji": "ekinochikakunisumutotsuukinnibenridesu"
             }
           ]
         }
@@ -72426,7 +72426,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72451,12 +72451,12 @@
       "senses": [
         {
           "id": "ja.sense.fuben-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "不便は、必要な設備や手段が足りないなどの理由で、使いにくく手間がかかる様子です。",
           "examples": [
             {
-              "sentence": "このへやはふべんです。",
-              "reading": "このへやはふべんです",
-              "romaji": "konoheyahafubendesu"
+              "sentence": "ちかくにばすていがなくて、ふべんです。",
+              "reading": "ちかくにばすていがなくてふべんです",
+              "romaji": "chikakunibasuteiganakutefubendesu"
             }
           ]
         }
@@ -72470,7 +72470,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72495,12 +72495,12 @@
       "senses": [
         {
           "id": "ja.sense.taisetsu-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "大切は、価値が高く、失わないように守ったり丁寧に扱ったりする必要がある様子です。",
           "examples": [
             {
-              "sentence": "このへやはたいせつです。",
-              "reading": "このへやはたいせつです",
-              "romaji": "konoheyahataisetsudesu"
+              "sentence": "かぞくとすごすじかんを、たいせつにしています。",
+              "reading": "かぞくとすごすじかんをたいせつにしています",
+              "romaji": "kazokutosugosujikanotaisetsunishiteimasu"
             }
           ]
         }
@@ -72514,7 +72514,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72539,12 +72539,12 @@
       "senses": [
         {
           "id": "ja.sense.joubu-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "丈夫は、壊れにくく、強い力や長い使用にも耐えられる様子です。",
           "examples": [
             {
-              "sentence": "このへやはじょうぶです。",
-              "reading": "このへやはじょうぶです",
-              "romaji": "konoheyahajoubudesu"
+              "sentence": "このかばんはじょうぶで、ながくつかえます。",
+              "reading": "このかばんはじょうぶでながくつかえます",
+              "romaji": "konokabanhajoubudenagakutsukaemasu"
             }
           ]
         }
@@ -72558,7 +72558,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "i-adjective"
     },
     {
@@ -72583,12 +72583,12 @@
       "senses": [
         {
           "id": "ja.sense.anzen-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "安全は、事故やけが、危険が起こる可能性が低く、安心して利用できる状態です。",
           "examples": [
             {
-              "sentence": "このへやはあんぜんです。",
-              "reading": "このへやはあんぜんです",
-              "romaji": "konoheyahaanzendesu"
+              "sentence": "こどもがあそべるように、こうえんのゆうぐをあんぜんにしました。",
+              "reading": "こどもがあそべるようにこうえんのゆうぐをあんぜんにしました",
+              "romaji": "kodomogaasoberuyounikouennoyuuguoanzennishimashita"
             }
           ]
         }
@@ -72602,7 +72602,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72627,12 +72627,12 @@
       "senses": [
         {
           "id": "ja.sense.kiken-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "危険は、事故やけが、損害などにつながるおそれがある状態です。",
           "examples": [
             {
-              "sentence": "このへやはきけんです。",
-              "reading": "このへやはきけんです",
-              "romaji": "konoheyahakikendesu"
+              "sentence": "うみがあれているので、ここでおよぐのはきけんです。",
+              "reading": "うみがあれているのでここでおよぐのはきけんです",
+              "romaji": "umigaareteirunodekokodeoyogunohakikendesu"
             }
           ]
         }
@@ -72646,7 +72646,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72671,12 +72671,12 @@
       "senses": [
         {
           "id": "ja.sense.seiketsu-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "清潔は、汚れや細菌などが少なく、衛生的で気持ちよく使える状態です。",
           "examples": [
             {
-              "sentence": "このへやはせいけつです。",
-              "reading": "このへやはせいけつです",
-              "romaji": "konoheyahaseiketsudesu"
+              "sentence": "しょくじのまえに、てをあらってせいけつにします。",
+              "reading": "しょくじのまえにてをあらってせいけつにします",
+              "romaji": "shokujinomaeniteoaratteseiketsunishimasu"
             }
           ]
         }
@@ -72690,7 +72690,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72715,12 +72715,12 @@
       "senses": [
         {
           "id": "ja.sense.fuketsu-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "不潔は、汚れや細菌などが付着していて、衛生的でない状態です。",
           "examples": [
             {
-              "sentence": "このへやはふけつです。",
-              "reading": "このへやはふけつです",
-              "romaji": "konoheyahafuketsudesu"
+              "sentence": "ごみをほうちすると、へやがふけつになります。",
+              "reading": "ごみをほうちするとへやがふけつになります",
+              "romaji": "gomiohouchisurutoheyagafuketsuninarimasu"
             }
           ]
         }
@@ -72734,7 +72734,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72759,12 +72759,12 @@
       "senses": [
         {
           "id": "ja.sense.majime-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "真面目は、やるべきことに誠実に向き合い、ふざけずに責任を持って取り組む様子です。",
           "examples": [
             {
-              "sentence": "このへやはまじめです。",
-              "reading": "このへやはまじめです",
-              "romaji": "konoheyahamajimedesu"
+              "sentence": "かれはまじめにべんきょうして、まいにちしゅくだいをします。",
+              "reading": "かれはまじめにべんきょうしてまいにちしゅくだいをします",
+              "romaji": "karehamajimenibenkyoushitemainichishukudaioshimasu"
             }
           ]
         }
@@ -72778,7 +72778,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72803,12 +72803,12 @@
       "senses": [
         {
           "id": "ja.sense.shoujiki-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "正直は、うそをつかず、事実や自分の気持ちをそのまま伝える様子です。",
           "examples": [
             {
-              "sentence": "このへやはしょうじきです。",
-              "reading": "このへやはしょうじきです",
-              "romaji": "konoheyahashoujikidesu"
+              "sentence": "まちがえたことを、しょうじきにはなしました。",
+              "reading": "まちがえたことをしょうじきにはなしました",
+              "romaji": "machigaetakotooshoujikinihanashimashita"
             }
           ]
         }
@@ -72822,7 +72822,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72847,12 +72847,12 @@
       "senses": [
         {
           "id": "ja.sense.shinchou-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "慎重は、失敗や危険がないように、結果をよく考えて注意深く行動する様子です。",
           "examples": [
             {
-              "sentence": "このへやはしんちょうです。",
-              "reading": "このへやはしんちょうです",
-              "romaji": "konoheyahashinchoudesu"
+              "sentence": "こわれやすいびんを、しんちょうにはこびました。",
+              "reading": "こわれやすいびんをしんちょうにはこびました",
+              "romaji": "kowareyasuibinoshinchounihakobimashita"
             }
           ]
         }
@@ -72866,7 +72866,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72891,12 +72891,12 @@
       "senses": [
         {
           "id": "ja.sense.sekkyokuteki-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "積極的は、自分から進んで物事に取り組み、機会を見つけて行動する様子です。",
           "examples": [
             {
-              "sentence": "このへやはせっきょくてきです。",
-              "reading": "このへやはせっきょくてきです",
-              "romaji": "konoheyahasekkyokutekidesu"
+              "sentence": "かのじょはせっきょくてきにしつもんして、じゅぎょうにさんかします。",
+              "reading": "かのじょはせっきょくてきにしつもんしてじゅぎょうにさんかします",
+              "romaji": "kanojohasekkyokutekinishitsumonshitejugyounisankashimasu"
             }
           ]
         }
@@ -72910,7 +72910,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
@@ -72935,12 +72935,12 @@
       "senses": [
         {
           "id": "ja.sense.shoukyokuteki-b04.1",
-          "definitionJa": "性質、感情、評価や状態を表す語。",
+          "definitionJa": "消極的は、自分から進んで行動することを避けたり、物事にあまり関わろうとしなかったりする様子です。",
           "examples": [
             {
-              "sentence": "このへやはしょうきょくてきです。",
-              "reading": "このへやはしょうきょくてきです",
-              "romaji": "konoheyahashoukyokutekidesu"
+              "sentence": "かれはじぶんのいけんをいうことに、しょうきょくてきです。",
+              "reading": "かれはじぶんのいけんをいうことにしょうきょくてきです",
+              "romaji": "karehajibunnoikenoiukotonishoukyokutekidesu"
             }
           ]
         }
@@ -72954,7 +72954,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "na-adjective"
     },
     {
