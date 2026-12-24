@@ -67066,7 +67066,7 @@
       "senses": [
         {
           "id": "ja.sense.sorede-b04.1",
-          "definitionJa": "それでは、前の出来事や理由を受けて、その結果や次の行動を述べるときに使う接続表現です。",
+          "definitionJa": "「それで」は、前に述べた事情を受けて、その結果や次の行動を示す接続表現です。",
           "examples": [
             {
               "sentence": "でんしゃがおくれました。それで、かいぎにすこしおくれました。",
@@ -67085,7 +67085,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.soreni-b04",
@@ -67109,7 +67109,7 @@
       "senses": [
         {
           "id": "ja.sense.soreni-b04.1",
-          "definitionJa": "それには、すでに述べた内容に、別の情報や理由を付け加えるときに使う表現です。",
+          "definitionJa": "「それに」は、すでに述べた内容に別の情報や理由を付け加えるときに使う接続表現です。",
           "examples": [
             {
               "sentence": "このほんはおもしろいです。それに、えもたくさんのっています。",
@@ -67128,7 +67128,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.soredemo-b04",
