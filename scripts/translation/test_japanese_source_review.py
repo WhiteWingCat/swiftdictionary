@@ -19,18 +19,19 @@ class JapaneseSourceReviewContractTests(unittest.TestCase):
     def test_fixed_sample_contains_ten_real_revision_pinned_japanese_records(self):
         harness = load_harness()
         source, rows = harness.load_sample(harness.DEFAULT_SOURCE, 10)
-        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows), 15)
         self.assertEqual(source["languageCode"], "ja")
-        self.assertEqual(len({row["source_id"] for row in rows}), 10)
+        self.assertEqual(len({row["source_id"] for row in rows}), 15)
         self.assertTrue(all(row["source_revision"] > 0 for row in rows))
         self.assertTrue(all(row["source"]["headword"] for row in rows))
         self.assertTrue(all(row["source"]["senses"] for row in rows))
+        self.assertEqual({row["source_id"] for row in rows[-5:]}, {"ja.word.hayai-b04", "ja.word.setsumei", "ja.word.taion", "ja.word.sushi", "ja.word.kougen"})
         self.assertTrue(all(sense["definition"] and sense["examples"] for row in rows for sense in row["source"]["senses"]))
 
     def test_sample_is_bounded_and_missing_records_fail_closed(self):
         harness = load_harness()
         with self.assertRaises(ValueError):
-            harness.load_sample(harness.DEFAULT_SOURCE, 11)
+            harness.load_sample(harness.DEFAULT_SOURCE, 16)
         with self.assertRaises(ValueError):
             harness.load_sample(pathlib.Path("/does/not/exist/japanese.json"), 10)
 
