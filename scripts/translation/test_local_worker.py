@@ -1,4 +1,5 @@
 import importlib.util
+import copy
 import json
 import unittest
 import unittest.mock
