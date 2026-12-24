@@ -32,7 +32,7 @@ The Japanese source catalogue is `content/languages/ja/dictionary/source-content
 - Quality remediation batch 22 corrects the malformed `けんちょうしょ` headword to the standard `県庁舎` (けんちょうしゃ), keeping its definition and contextual example aligned; the source revision is incremented. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-22`.
 - Quality remediation batch 21 repairs 48 public-facility, transport, school and location entries with specific definitions and contextual examples; kana readings and romaji are aligned. Affected revisions are incremented. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-21`.
 - Quality remediation batch 20 repairs 30 batch-04 descriptive adjectives with sense-specific definitions and contextual example sentences; kana readings and romaji are synchronized. Affected source revisions are incremented. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-20`.
-- Quality remediation batch 26 repairs 34 additional batch-03 records covering terrain, compass directions, body parts and common health vocabulary. Each corrected definition is word-specific and each example is contextual, with aligned kana readings and romaji.
+- Quality remediation batch 27 repairs 29 additional batch-03 education and workplace records with word-specific Japanese definitions, contextual examples, aligned kana readings and refreshed romaji. Each corrected definition is word-specific and each example is contextual, with aligned kana readings and romaji.
 
 The U4.0 source-only validator is `scripts/japanese/validate-japanese-source-content.mjs`. It checks character/word identity, kana and romaji fields, contextual kanji readings, furigana alignment, parts of speech, conjugation classes, estimated JLPT bands, provenance, unique headwords and reciprocal character/compound relationships. It rejects embedded translation payloads. Use `--min-headwords=1000` only for final release-candidate validation.
 
@@ -153,7 +153,7 @@ For a release-candidate package, add `--min-headwords=1000`. The older `tests/fi
 
 The source package now contains nine curated shared-kanji word families linking 34 existing lexical headwords. Each family identifies a representative word, the shared character, member headword IDs, and explicit Japanese relationship notes. The word links are also exposed through each member's `wordFamilyIds` and `relatedWordIds` so a future Japanese detail panel can present them in the same discoverable Related Words pattern used elsewhere in SwiftDictionary. Families are curated explicitly; membership is never inferred from substring matching. Family links do not count toward the unique lexical headword total.
 
-Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-26`.
+Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-27`.
 
 
 ## U4.0 Japanese Lessons
