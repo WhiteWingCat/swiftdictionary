@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-48",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-49",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -69517,12 +69517,12 @@
       "senses": [
         {
           "id": "ja.sense.tamatama-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "偶然そうなる様子を表し、意図していない出来事に使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにたまたまをつかいます。",
-              "reading": "ぶんしょうをかくときにたまたまをつかいます",
-              "romaji": "bunshouokakutokinitamatamaotsukaimasu"
+              "sentence": "駅で、たまたま昔の先生に会いました。",
+              "reading": "駅でたまたま昔の先生に会いました",
+              "romaji": "detamatamanoniimashita"
             }
           ]
         }
@@ -69536,7 +69536,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.guuzen-b04",
@@ -69560,12 +69560,12 @@
       "senses": [
         {
           "id": "ja.sense.guuzen-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "予想や計画をしていないのに、思いがけず物事が起こることです。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにぐうぜんをつかいます。",
-              "reading": "ぶんしょうをかくときにぐうぜんをつかいます",
-              "romaji": "bunshouokakutokiniguuzenotsukaimasu"
+              "sentence": "旅行先の小さな店で、ぐうぜん友人に会いました。",
+              "reading": "旅行先の小さな店でぐうぜん友人に会いました",
+              "romaji": "nosanadeguuzenniimashita"
             }
           ]
         }
@@ -69579,7 +69579,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.toutou-b04",
@@ -69603,12 +69603,12 @@
       "senses": [
         {
           "id": "ja.sense.toutou-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "さまざまな経過のあとで、最後にある結果に達したことを表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにとうとうをつかいます。",
-              "reading": "ぶんしょうをかくときにとうとうをつかいます",
-              "romaji": "bunshouokakutokinitoutouotsukaimasu"
+              "sentence": "長いあいだ待って、とうとう電車が来ました。",
+              "reading": "長いあいだ待ってとうとう電車が来ました",
+              "romaji": "iaidattetoutougamashita"
             }
           ]
         }
@@ -69622,7 +69622,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsuini-b04",
@@ -69646,12 +69646,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuini-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "時間や努力を重ねた末に、ある結果に達したことを表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときについにをつかいます。",
-              "reading": "ぶんしょうをかくときについにをつかいます",
-              "romaji": "bunshouokakutokinitsuiniotsukaimasu"
+              "sentence": "何度も練習して、ついに難しい曲を弾けました。",
+              "reading": "何度も練習してついに難しい曲を弾けました",
+              "romaji": "moshitetsuinishiiokemashita"
             }
           ]
         }
@@ -69665,7 +69665,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yatto-b04",
@@ -69689,12 +69689,12 @@
       "senses": [
         {
           "id": "ja.sense.yatto-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "時間や苦労がかかったあとで、ようやく目的を達成した様子です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにやっとをつかいます。",
-              "reading": "ぶんしょうをかくときにやっとをつかいます",
-              "romaji": "bunshouokakutokiniyattootsukaimasu"
+              "sentence": "道に迷いましたが、やっと駅に着きました。",
+              "reading": "道に迷いましたがやっと駅に着きました",
+              "romaji": "niimashitagayattonikimashita"
             }
           ]
         }
@@ -69708,7 +69708,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suguni-b04",
@@ -69732,12 +69732,12 @@
       "senses": [
         {
           "id": "ja.sense.suguni-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "時間をおかず、ほとんど待たずに行動する様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにすぐにをつかいます。",
-              "reading": "ぶんしょうをかくときにすぐにをつかいます",
-              "romaji": "bunshouokakutokinisuguniotsukaimasu"
+              "sentence": "雨が降り始めたので、すぐに家へ帰りました。",
+              "reading": "雨が降り始めたのですぐに家へ帰りました",
+              "romaji": "garimetanodesuguniherimashita"
             }
           ]
         }
@@ -69751,7 +69751,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tadachini-b04",
@@ -69775,12 +69775,12 @@
       "senses": [
         {
           "id": "ja.sense.tadachini-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "遅れたり時間をおいたりせず、その場ですぐに行う様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにただちにをつかいます。",
-              "reading": "ぶんしょうをかくときにただちにをつかいます",
-              "romaji": "bunshouokakutokinitadachiniotsukaimasu"
+              "sentence": "火事を見つけたら、ただちに消防署へ知らせてください。",
+              "reading": "火事を見つけたらただちに消防署へ知らせてください",
+              "romaji": "otsuketaratadachiniherasetekudasai"
             }
           ]
         }
@@ -69794,7 +69794,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yukkuri-b04",
@@ -69818,12 +69818,12 @@
       "senses": [
         {
           "id": "ja.sense.yukkuri-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "動作や進み方が速くなく、時間をかけている様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにゆっくりをつかいます。",
-              "reading": "ぶんしょうをかくときにゆっくりをつかいます",
-              "romaji": "bunshouokakutokiniyukkuriotsukaimasu"
+              "sentence": "熱いお茶なので、ゆっくり飲んでください。",
+              "reading": "熱いお茶なのでゆっくり飲んでください",
+              "romaji": "ionanodeyukkurindekudasai"
             }
           ]
         }
@@ -69837,7 +69837,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sotto-b04",
@@ -69861,12 +69861,12 @@
       "senses": [
         {
           "id": "ja.sense.sotto-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "音や動きが目立たないように、静かで慎重に行う様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにそっとをつかいます。",
-              "reading": "ぶんしょうをかくときにそっとをつかいます",
-              "romaji": "bunshouokakutokinisottootsukaimasu"
+              "sentence": "赤ちゃんが起きないように、そっとドアを閉めました。",
+              "reading": "赤ちゃんが起きないようにそっとドアを閉めました",
+              "romaji": "changakinaiyounisottoomemashita"
             }
           ]
         }
@@ -69880,7 +69880,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shikkari-b04",
@@ -69904,12 +69904,12 @@
       "senses": [
         {
           "id": "ja.sense.shikkari-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "確実で十分な状態になるように、力を入れて行う様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにしっかりをつかいます。",
-              "reading": "ぶんしょうをかくときにしっかりをつかいます",
-              "romaji": "bunshouokakutokinishikkariotsukaimasu"
+              "sentence": "出発する前に、荷物をしっかり確認しました。",
+              "reading": "出発する前に荷物をしっかり確認しました",
+              "romaji": "surunioshikkarishimashita"
             }
           ]
         }
@@ -69923,7 +69923,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hakkiri-b04",
@@ -69947,12 +69947,12 @@
       "senses": [
         {
           "id": "ja.sense.hakkiri-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "形や内容、声などが明確で、分かりやすい様子を表します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにはっきりをつかいます。",
-              "reading": "ぶんしょうをかくときにはっきりをつかいます",
-              "romaji": "bunshouokakutokinihakkiriotsukaimasu"
+              "sentence": "遠くの人にも聞こえるように、はっきり名前を言いました。",
+              "reading": "遠くの人にも聞こえるようにはっきり名前を言いました",
+              "romaji": "kunonimokoeruyounihakkirioimashita"
             }
           ]
         }
@@ -69966,7 +69966,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kichinto-b04",
@@ -69990,12 +69990,12 @@
       "senses": [
         {
           "id": "ja.sense.kichinto-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "決まりや手順に従い、間違いや不足がないように行う様子です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにきちんとをつかいます。",
-              "reading": "ぶんしょうをかくときにきちんとをつかいます",
-              "romaji": "bunshouokakutokinikichintootsukaimasu"
+              "sentence": "借りた本は、期限までにきちんと返してください。",
+              "reading": "借りた本は期限までにきちんと返してください",
+              "romaji": "ritahamadenikichintoshitekudasai"
             }
           ]
         }
@@ -70009,7 +70009,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chanto-b04",
@@ -70033,12 +70033,12 @@
       "senses": [
         {
           "id": "ja.sense.chanto-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "必要なことを省かず、期待されるとおりに行う様子を表す口語です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにちゃんとをつかいます。",
-              "reading": "ぶんしょうをかくときにちゃんとをつかいます",
-              "romaji": "bunshouokakutokinichantootsukaimasu"
+              "sentence": "薬を飲んだかどうか、ちゃんと覚えていますか。",
+              "reading": "薬を飲んだかどうかちゃんと覚えていますか",
+              "romaji": "ondakadoukachantoeteimasuka"
             }
           ]
         }
@@ -70052,7 +70052,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.naruhodo-b04",
@@ -70076,12 +70076,12 @@
       "senses": [
         {
           "id": "ja.sense.naruhodo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "相手の説明を聞いて、内容に納得したときに使う言葉です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときになるほどをつかいます。",
-              "reading": "ぶんしょうをかくときになるほどをつかいます",
-              "romaji": "bunshouokakutokininaruhodootsukaimasu"
+              "sentence": "なるほど、その方法なら時間を短くできますね。",
+              "reading": "なるほどその方法なら時間を短くできますね",
+              "romaji": "naruhodosononaraokudekimasune"
             }
           ]
         }
@@ -70095,7 +70095,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.atatakai-b04",
@@ -73287,12 +73287,12 @@
       "senses": [
         {
           "id": "ja.sense.naku-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "悲しみや痛み、喜びなどの感情を、声や涙で表すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつなくことがたいせつです。",
-              "reading": "まいにちすこしずつなくことがたいせつです",
-              "romaji": "mainichisukoshizutsunakukotogataisetsudesu"
+              "sentence": "迷子になった子どもは、母親を見つけて泣きました。",
+              "reading": "迷子になった子どもは母親を見つけて泣きました",
+              "romaji": "ninattadomohaotsuketekimashita"
             }
           ]
         }
@@ -73306,7 +73306,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73331,12 +73331,12 @@
       "senses": [
         {
           "id": "ja.sense.okoru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "腹を立てて、不満や強い気持ちを表すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおこることがたいせつです。",
-              "reading": "まいにちすこしずつおこることがたいせつです",
-              "romaji": "mainichisukoshizutsuokorukotogataisetsudesu"
+              "sentence": "約束の時間に遅れたので、先生に怒られました。",
+              "reading": "約束の時間に遅れたので先生に怒られました",
+              "romaji": "noniretanodeniraremashita"
             }
           ]
         }
@@ -73350,7 +73350,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -73639,12 +73639,12 @@
       "senses": [
         {
           "id": "ja.sense.tazuneru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "分からないことを知るために、人に質問することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつたずねることがたいせつです。",
-              "reading": "まいにちすこしずつたずねることがたいせつです",
-              "romaji": "mainichisukoshizutsutazunerukotogataisetsudesu"
+              "sentence": "道が分からなかったので、駅員に行き方を尋ねました。",
+              "reading": "道が分からなかったので駅員に行き方を尋ねました",
+              "romaji": "gakaranakattanodenikionemashita"
             }
           ]
         }
@@ -73658,7 +73658,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -74431,12 +74431,12 @@
       "senses": [
         {
           "id": "ja.sense.hirogeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "折りたたまれた物などを開き、広い状態にすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつひろげることがたいせつです。",
-              "reading": "まいにちすこしずつひろげることがたいせつです",
-              "romaji": "mainichisukoshizutsuhirogerukotogataisetsudesu"
+              "sentence": "地図を机の上に広げて、目的地を探しました。",
+              "reading": "地図を机の上に広げて目的地を探しました",
+              "romaji": "ononigeteoshimashita"
             }
           ]
         }
@@ -74450,7 +74450,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -74475,12 +74475,12 @@
       "senses": [
         {
           "id": "ja.sense.tatamu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "広がっている布や紙などを折り重ねて、小さくまとめることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつたたむことがたいせつです。",
-              "reading": "まいにちすこしずつたたむことがたいせつです",
-              "romaji": "mainichisukoshizutsutatamukotogataisetsudesu"
+              "sentence": "使い終わった傘をたたんで、袋に入れました。",
+              "reading": "使い終わった傘をたたんで袋に入れました",
+              "romaji": "iwattaotatandeniremashita"
             }
           ]
         }
@@ -74494,7 +74494,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "godan"
     },
     {
@@ -74519,12 +74519,12 @@
       "senses": [
         {
           "id": "ja.sense.naraberu-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "複数の物を順序や列に沿って置くことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつならべることがたいせつです。",
-              "reading": "まいにちすこしずつならべることがたいせつです",
-              "romaji": "mainichisukoshizutsunaraberukotogataisetsudesu"
+              "sentence": "子どもたちは背の低い順に椅子を並べました。",
+              "reading": "子どもたちは背の低い順に椅子を並べました",
+              "romaji": "domotachihanoiniobemashita"
             }
           ]
         }
@@ -74538,7 +74538,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -74563,12 +74563,12 @@
       "senses": [
         {
           "id": "ja.sense.katazukeru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "使った物を元の場所に戻したり、不要な物を取り除いたりすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつかたづけることがたいせつです。",
-              "reading": "まいにちすこしずつかたづけることがたいせつです",
-              "romaji": "mainichisukoshizutsukatazukerukotogataisetsudesu"
+              "sentence": "食事のあとで、テーブルの上を片づけました。",
+              "reading": "食事のあとでテーブルの上を片づけました",
+              "romaji": "noatodenoozukemashita"
             }
           ]
         }
@@ -74582,7 +74582,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "ichidan"
     },
     {
@@ -74607,12 +74607,12 @@
       "senses": [
         {
           "id": "ja.sense.soujisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "ほこりや汚れを取り除いて、場所や物をきれいにすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつそうじすることがたいせつです。",
-              "reading": "まいにちすこしずつそうじすることがたいせつです",
-              "romaji": "mainichisukoshizutsusoujisurukotogataisetsudesu"
+              "sentence": "毎週土曜日に、家族で部屋を掃除します。",
+              "reading": "毎週土曜日に家族で部屋を掃除します",
+              "romaji": "nideoshimasu"
             }
           ]
         }
@@ -74626,7 +74626,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -74651,12 +74651,12 @@
       "senses": [
         {
           "id": "ja.sense.sentakusuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "衣類などを水や洗剤で洗い、汚れを落とすことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつせんたくすることがたいせつです。",
-              "reading": "まいにちすこしずつせんたくすることがたいせつです",
-              "romaji": "mainichisukoshizutsusentakusurukotogataisetsudesu"
+              "sentence": "週末に、家族全員の服を洗濯しました。",
+              "reading": "週末に家族全員の服を洗濯しました",
+              "romaji": "ninooshimashita"
             }
           ]
         }
@@ -74670,7 +74670,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -74695,12 +74695,12 @@
       "senses": [
         {
           "id": "ja.sense.ryourisuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "食材を切ったり加熱したりして、食べられる食事を作ることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつりょうりすることがたいせつです。",
-              "reading": "まいにちすこしずつりょうりすることがたいせつです",
-              "romaji": "mainichisukoshizutsuryourisurukotogataisetsudesu"
+              "sentence": "夕食には、母が野菜と魚を料理しました。",
+              "reading": "夕食には母が野菜と魚を料理しました",
+              "romaji": "nihagatooshimashita"
             }
           ]
         }
@@ -74714,7 +74714,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
@@ -74739,12 +74739,12 @@
       "senses": [
         {
           "id": "ja.sense.undousuru-b04.1",
-          "definitionJa": "日常の行動、移動、操作、思考や人とのやり取りを表す動詞。",
+          "definitionJa": "体を動かして、体力や健康を保ったり高めたりすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつうんどうすることがたいせつです。",
-              "reading": "まいにちすこしずつうんどうすることがたいせつです",
-              "romaji": "mainichisukoshizutsuundousurukotogataisetsudesu"
+              "sentence": "健康を保つために、毎朝公園で運動しています。",
+              "reading": "健康を保つために毎朝公園で運動しています",
+              "romaji": "otsutamenideshiteimasu"
             }
           ]
         }
@@ -74758,7 +74758,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "conjugationClass": "suru"
     },
     {
