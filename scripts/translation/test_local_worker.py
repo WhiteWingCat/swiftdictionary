@@ -908,7 +908,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             def __init__(self): self.inputs=[]
             def translate(self,texts,source_language,target_language):
                 self.inputs.append((list(texts),source_language,target_language))
-                return ["Words containing the character 火" if "「火」" in value and "火山" not in value else ("The character 火 means fire in 火山 and is part of the weekday name in 火曜日." if "火山" in value else "A word used in basic everyday conversation and writing.") for value in texts]
+                return ["Words containing the character 火" if "「火」" in value and "火山" not in value else ("The character 火 represents fire in a volcano and appears in a Japanese weekday name." if "火山" in value else "A word used in basic everyday conversation and writing.") for value in texts]
             def translate_headword(self,headword,part_of_speech,definition,source_language,target_language):
                 return "Tuesday"
         translator=FakeTranslator()
@@ -927,13 +927,15 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.structural_errors(source,translated,"ja","en","dictionary_entry"),[])
 
     def test_target_script_repair_does_not_touch_already_localized_or_immutable_fields(self):
-        source={"headword":"火山","part_of_speech":"noun","definition":"A volcano is a mountain with volcanic activity.",
-                "word_families":[{"id":"ja.family.hi","label":"Words containing 火","note":"The character 火 means fire here.",
+        source={"headword":"火山","part_of_speech":"名詞","definition":"地下のマグマや火山ガスなどが地表に出る活動をする山。",
+                "word_families":[{"id":"ja.family.hi","label":"「火」を含む語","note":"「火」は火山や火曜日などの語に使われます。",
                                   "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
-        translated=copy.deepcopy(source)
+        translated={"headword":"volcano","part_of_speech":"kata nama","definition":"Gunung yang terbentuk melalui aktiviti magma dan gas gunung berapi.",
+                "word_families":[{"id":"ja.family.hi","label":"Perkataan yang mengandungi aksara 火","note":"Aksara 火 melambangkan api dalam beberapa perkataan Jepun.",
+                                  "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
         class NeverCalled:
             def translate(self,*args): raise AssertionError("No field should need repair")
-        self.assertEqual(worker.repair_untranslated_script_fields(source,translated,"en","ms","dictionary_entry",NeverCalled()),[])
+        self.assertEqual(worker.repair_untranslated_script_fields(source,translated,"ja","ms","dictionary_entry",NeverCalled()),[])
         self.assertEqual(translated,source)
 
     def test_reviewer_model_is_pinned_to_qwen3_4b(self):
