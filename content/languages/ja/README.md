@@ -351,3 +351,8 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Quality remediation batches 49–50
 - Repaired 25 adverb/verb entries with specific Japanese definitions and contextual examples, then corrected every corresponding kana reading and romaji field. Each source revision was incremented.
 - Current deterministic CI audit baseline after batch 50: 51 generic definitions and 49 placeholder examples remain (100 field-level findings). All remaining findings are confined to batch 04. The strict audit remains a release blocker until corrected.
+
+
+### Quality remediation batch 51
+- Replaced the remaining 51 generic definitions in batch 04 (objects and verbs) with word-specific Japanese explanations. All 1,794 headwords remain unique; no target-language translation fields were modified.
+- Current deterministic CI audit baseline after batch 51: 0 generic definitions and 49 placeholder examples remain (49 field-level findings). Remaining findings are example-sentence templates only.
