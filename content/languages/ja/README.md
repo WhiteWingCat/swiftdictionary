@@ -188,3 +188,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - The strict audit remains a release blocker until all findings are resolved. The audit's deterministic pattern tests are not a substitute for linguistic review; continue expanding detection carefully and inspect ambiguous records individually.
 
 - Batch 29 repairs 28 planning, study, reading and school/technology tool entries with word-specific definitions and contextual examples. The exact audit baseline after this batch is 425 generic definitions and 478 placeholder examples remaining (903 total findings).
+
+
+### Quality remediation batch 30
+
+- Corrected 20 batch-03 entries across society, culture, education, employment, politics, law and public life.
+- Replaced generic definitions with word-specific Japanese explanations and memorisation-only examples with contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 405 generic definitions and 458 placeholder examples (863 findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-30`.
