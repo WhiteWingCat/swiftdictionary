@@ -18,8 +18,8 @@ test("Japanese dictionary quality audit detects generic definitions and placehol
     }
   }
   assert.equal(source.words.length, 1794);
-  assert.equal(definitions, 451);
-  assert.equal(examples, 506);
+  assert.equal(definitions, 425);
+  assert.equal(examples, 478);
 });
 
 test("Japanese dictionary audit detects batch-04 category definitions", () => {
@@ -69,4 +69,16 @@ test("Japanese dictionary audit detects batch-04 generic example templates", () 
 test("Japanese dictionary audit recognises meaningful example sentences", () => {
   assert.equal(genericExample.test("「あご」という言葉を覚えました。"), true);
   assert.equal(genericExample.test("転んであごを打ち、少し痛くなった。"), false);
+});
+
+test("Japanese batch 29 study and tool vocabulary has specific definitions and contextual examples",()=>{
+  const ids=["ja.word.shujin","ja.word.okusan","ja.word.yotei","ja.word.mokuhyou","ja.word.keikaku","ja.word.kekka","ja.word.seikou","ja.word.shippai","ja.word.keiken","ja.word.chishiki","ja.word.gijutsu","ja.word.nouryoku","ja.word.shuukan","ja.word.doryoku","ja.word.jisho","ja.word.hon","ja.word.zasshi","ja.word.shinbun","ja.word.pen","ja.word.enpitsu","ja.word.keshigomu","ja.word.nooto","ja.word.hasami","ja.word.nori","ja.word.pasokon","ja.word.kiiboodo","ja.word.mausu","ja.word.sumaatofon"];
+  for(const id of ids){
+    const word=source.words.find(item=>item.id===id);
+    assert.ok(word,id);
+    assert.ok(word.senses[0].definitionJa.length>20,id+" definition");
+    assert.ok(word.senses[0].examples[0].sentence.length>12,id+" example");
+    assert.equal(genericDefinition.test(word.senses[0].definitionJa),false,id+" generic definition");
+    assert.equal(genericExample.test(word.senses[0].examples[0].sentence),false,id+" placeholder example");
+  }
 });
