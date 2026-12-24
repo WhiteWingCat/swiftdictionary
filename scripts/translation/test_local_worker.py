@@ -935,8 +935,9 @@ class TranslationWorkerContracts(unittest.TestCase):
                                   "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
         class NeverCalled:
             def translate(self,*args): raise AssertionError("No field should need repair")
+        before=__import__("copy").deepcopy(translated)
         self.assertEqual(worker.repair_untranslated_script_fields(source,translated,"ja","ms","dictionary_entry",NeverCalled()),[])
-        self.assertEqual(translated,source)
+        self.assertEqual(translated,before)
 
     def test_reviewer_model_is_pinned_to_qwen3_4b(self):
         self.assertEqual(worker.REVIEWER,"Qwen/Qwen3-4B-GGUF")
