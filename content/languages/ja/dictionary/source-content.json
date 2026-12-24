@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-34",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-35",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -66980,12 +66980,12 @@
       "senses": [
         {
           "id": "ja.sense.tsumari-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "つまりは、前に述べた内容を別の言い方でまとめたり、結論を示したりするときに使う表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにつまりをつかいます。",
-              "reading": "ぶんしょうをかくときにつまりをつかいます",
-              "romaji": "bunshouokakutokinitsumariotsukaimasu"
+              "sentence": "このまちはこうつうがべんりです。つまり、どこへいくにもじかんがかかりません。",
+              "reading": "このまちはこうつうがべんりですつまりどこへいくにもじかんがかかりません",
+              "romaji": "konomachihakoutsuugabenridesutsumaridokoheikunimojikangakakarimasen"
             }
           ]
         }
@@ -66999,7 +66999,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tatoeba-b04",
@@ -67023,12 +67023,12 @@
       "senses": [
         {
           "id": "ja.sense.tatoeba-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "たとえばは、説明を分かりやすくするために、具体的な例を挙げるときに使う表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにたとえばをつかいます。",
-              "reading": "ぶんしょうをかくときにたとえばをつかいます",
-              "romaji": "bunshouokakutokinitatoebaotsukaimasu"
+              "sentence": "くだものがすきです。たとえば、りんごやももをよくたべます。",
+              "reading": "くだものがすきですたとえばりんごやももをよくたべます",
+              "romaji": "kudamonogasukidesutatoebaringoyamomooyokutabemasu"
             }
           ]
         }
@@ -67042,7 +67042,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sorede-b04",
@@ -67066,12 +67066,12 @@
       "senses": [
         {
           "id": "ja.sense.sorede-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "それでは、前の出来事や理由を受けて、その結果や次の行動を述べるときに使う接続表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにそれでをつかいます。",
-              "reading": "ぶんしょうをかくときにそれでをつかいます",
-              "romaji": "bunshouokakutokinisoredeotsukaimasu"
+              "sentence": "でんしゃがおくれました。それで、かいぎにすこしおくれました。",
+              "reading": "でんしゃがおくれましたそれでかいぎにすこしおくれました",
+              "romaji": "denshagaokuremashitasoredekaiginisukoshiokuremashita"
             }
           ]
         }
@@ -67085,7 +67085,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soreni-b04",
@@ -67109,12 +67109,12 @@
       "senses": [
         {
           "id": "ja.sense.soreni-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "それには、すでに述べた内容に、別の情報や理由を付け加えるときに使う表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにそれにをつかいます。",
-              "reading": "ぶんしょうをかくときにそれにをつかいます",
-              "romaji": "bunshouokakutokinisoreniotsukaimasu"
+              "sentence": "このほんはおもしろいです。それに、えもたくさんのっています。",
+              "reading": "このほんはおもしろいですそれにえもたくさんのっています",
+              "romaji": "konohonhaomoshiroidesusoreniemotakusannotteimasu"
             }
           ]
         }
@@ -67128,7 +67128,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soredemo-b04",
@@ -67152,12 +67152,12 @@
       "senses": [
         {
           "id": "ja.sense.soredemo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "それでもは、前に述べた事情があっても、結果や判断が変わらないことを示す表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにそれでもをつかいます。",
-              "reading": "ぶんしょうをかくときにそれでもをつかいます",
-              "romaji": "bunshouokakutokinisoredemootsukaimasu"
+              "sentence": "そとはあめでした。それでも、わたしたちはさんぽにでかけました。",
+              "reading": "そとはあめでしたそれでもわたしたちはさんぽにでかけました",
+              "romaji": "sotohaamedeshitasoredemowatashitachihasanponidekakemashita"
             }
           ]
         }
@@ -67171,7 +67171,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tokoroga-b04",
@@ -67195,12 +67195,12 @@
       "senses": [
         {
           "id": "ja.sense.tokoroga-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "ところがは、予想していたことと違う結果や、意外な展開を示すときに使う接続表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにところがをつかいます。",
-              "reading": "ぶんしょうをかくときにところがをつかいます",
-              "romaji": "bunshouokakutokinitokorogaotsukaimasu"
+              "sentence": "はやくつくとおもっていました。ところが、みちがこんでいました。",
+              "reading": "はやくつくとおもっていましたところがみちがこんでいました",
+              "romaji": "hayakutsukutoomotteimashitatokorogamichigakondeimashita"
             }
           ]
         }
@@ -67214,7 +67214,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shikashi-b04",
@@ -67238,12 +67238,12 @@
       "senses": [
         {
           "id": "ja.sense.shikashi-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "しかしは、前の内容と対立することや、予想と異なることを述べるときに使う接続詞です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにしかしをつかいます。",
-              "reading": "ぶんしょうをかくときにしかしをつかいます",
-              "romaji": "bunshouokakutokinishikashiotsukaimasu"
+              "sentence": "このみせはねだんがやすいです。しかし、えらべるしゅるいはすくないです。",
+              "reading": "このみせはねだんがやすいですしかしえらべるしゅるいはすくないです",
+              "romaji": "konomisehanedangayasuidesushikashieraberushuruihasukunaidesu"
             }
           ]
         }
@@ -67257,7 +67257,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keredo-b04",
@@ -67281,12 +67281,12 @@
       "senses": [
         {
           "id": "ja.sense.keredo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "けれどは、前の内容と対照的なことを続けたり、文をやわらかく終えたりするときに使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにけれどをつかいます。",
-              "reading": "ぶんしょうをかくときにけれどをつかいます",
-              "romaji": "bunshouokakutokinikeredootsukaimasu"
+              "sentence": "いきたいけれど、きょうはじかんがありません。",
+              "reading": "いきたいけれどきょうはじかんがありません",
+              "romaji": "ikitaikeredokyouhajikangaarimasen"
             }
           ]
         }
@@ -67300,7 +67300,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.keredomo-b04",
@@ -67324,12 +67324,12 @@
       "senses": [
         {
           "id": "ja.sense.keredomo-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "けれどもは、前の内容に対する対比や譲歩を表し、後に続く内容との関係を示します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにけれどもをつかいます。",
-              "reading": "ぶんしょうをかくときにけれどもをつかいます",
-              "romaji": "bunshouokakutokinikeredomootsukaimasu"
+              "sentence": "むずかしかったけれども、さいごまであきらめませんでした。",
+              "reading": "むずかしかったけれどもさいごまであきらめませんでした",
+              "romaji": "muzukashikattakeredomosaigomadeakiramemasendeshita"
             }
           ]
         }
@@ -67343,7 +67343,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.dakara-b04",
@@ -67367,12 +67367,12 @@
       "senses": [
         {
           "id": "ja.sense.dakara-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "だからは、前に述べた理由や事情から導かれる結果や判断を示す表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにだからをつかいます。",
-              "reading": "ぶんしょうをかくときにだからをつかいます",
-              "romaji": "bunshouokakutokinidakaraotsukaimasu"
+              "sentence": "あしたはしけんです。だから、きょうははやくねます。",
+              "reading": "あしたはしけんですだからきょうははやくねます",
+              "romaji": "ashitahashikendesudakarakyouhahayakunemasu"
             }
           ]
         }
@@ -67386,7 +67386,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shitagatte-b04",
@@ -67410,12 +67410,12 @@
       "senses": [
         {
           "id": "ja.sense.shitagatte-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "したがっては、前に述べた事実や理由から、論理的に導かれる結論を示す接続表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにしたがってをつかいます。",
-              "reading": "ぶんしょうをかくときにしたがってをつかいます",
-              "romaji": "bunshouokakutokinishitagatteotsukaimasu"
+              "sentence": "すべてのせきがうまりました。したがって、いまはよやくできません。",
+              "reading": "すべてのせきがうまりましたしたがっていまはよやくできません",
+              "romaji": "subetenosekigaumarimashitashitagatteimahayoyakudekimasen"
             }
           ]
         }
@@ -67429,7 +67429,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sonotame-b04",
@@ -67453,12 +67453,12 @@
       "senses": [
         {
           "id": "ja.sense.sonotame-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "そのためは、前に述べた原因や事情によって生じた結果を説明するときに使う表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにそのためをつかいます。",
-              "reading": "ぶんしょうをかくときにそのためをつかいます",
-              "romaji": "bunshouokakutokinisonotameotsukaimasu"
+              "sentence": "ゆきがたくさんふりました。そのため、みちがとおれなくなりました。",
+              "reading": "ゆきがたくさんふりましたそのためみちがとおれなくなりました",
+              "romaji": "yukigatakusanfurimashitasonotamemichigatoorenakunarimashita"
             }
           ]
         }
@@ -67472,7 +67472,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nazenara-b04",
@@ -67496,12 +67496,12 @@
       "senses": [
         {
           "id": "ja.sense.nazenara-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "なぜならは、直前に述べた考えや判断の理由を、後に続けて説明するときに使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときになぜならをつかいます。",
-              "reading": "ぶんしょうをかくときになぜならをつかいます",
-              "romaji": "bunshouokakutokininazenaraotsukaimasu"
+              "sentence": "わたしはこのまちがすきです。なぜなら、ひとがしんせつだからです。",
+              "reading": "わたしはこのまちがすきですなぜならひとがしんせつだからです",
+              "romaji": "watashihakonomachigasukidesunazenarahitogashinsetsudakaradesu"
             }
           ]
         }
@@ -67515,7 +67515,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nao-b04",
@@ -67539,12 +67539,12 @@
       "senses": [
         {
           "id": "ja.sense.nao-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "なおは、補足情報や注意事項を付け加えるときに使う、やや改まった接続表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときになおをつかいます。",
-              "reading": "ぶんしょうをかくときになおをつかいます",
-              "romaji": "bunshouokakutokininaootsukaimasu"
+              "sentence": "もうしこみはきんようびまでです。なお、ていしゅつはめーるでもできます。",
+              "reading": "もうしこみはきんようびまでですなおていしゅつはめーるでもできます",
+              "romaji": "moushikomihakinyoubimadedesunaoteishutsuhameerudemodekimasu"
             }
           ]
         }
@@ -67558,7 +67558,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mata-b04",
@@ -67582,12 +67582,12 @@
       "senses": [
         {
           "id": "ja.sense.mata-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "または、別の情報を付け加えたり、同じことがもう一度起きたりすることを表す語です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにまたをつかいます。",
-              "reading": "ぶんしょうをかくときにまたをつかいます",
-              "romaji": "bunshouokakutokinimataotsukaimasu"
+              "sentence": "このとしょかんにはほんがあります。また、しずかにべんきょうできるへやもあります。",
+              "reading": "このとしょかんにはほんがありますまたしずかにべんきょうできるへやもあります",
+              "romaji": "konotoshokannihahongaarimasumatashizukanibenkyoudekiruheyamoarimasu"
             }
           ]
         }
@@ -67601,7 +67601,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sarani-b04",
@@ -67625,12 +67625,12 @@
       "senses": [
         {
           "id": "ja.sense.sarani-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "さらには、すでに述べた内容に加えて、情報や程度をもう一段加えるときに使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにさらにをつかいます。",
-              "reading": "ぶんしょうをかくときにさらにをつかいます",
-              "romaji": "bunshouokakutokinisaraniotsukaimasu"
+              "sentence": "あめがつよくなりました。さらに、かぜもふきはじめました。",
+              "reading": "あめがつよくなりましたさらにかぜもふきはじめました",
+              "romaji": "amegatsuyokunarimashitasaranikazemofukihajimemashita"
             }
           ]
         }
@@ -67644,7 +67644,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soshite-b04",
@@ -67668,12 +67668,12 @@
       "senses": [
         {
           "id": "ja.sense.soshite-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "そしては、前の出来事や内容に続けて、次の事柄を並べて述べるときに使う接続詞です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにそしてをつかいます。",
-              "reading": "ぶんしょうをかくときにそしてをつかいます",
-              "romaji": "bunshouokakutokinisoshiteotsukaimasu"
+              "sentence": "あさごはんをたべました。そして、がっこうへむかいました。",
+              "reading": "あさごはんをたべましたそしてがっこうへむかいました",
+              "romaji": "asagohanotabemashitasoshitegakkouhemukaimashita"
             }
           ]
         }
@@ -67687,7 +67687,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sorekara-b04",
@@ -67711,12 +67711,12 @@
       "senses": [
         {
           "id": "ja.sense.sorekara-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "それからは、ある出来事の後に続く行動や、追加の情報を示すときに使います。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにそれからをつかいます。",
-              "reading": "ぶんしょうをかくときにそれからをつかいます",
-              "romaji": "bunshouokakutokinisorekaraotsukaimasu"
+              "sentence": "まずてをあらいました。それから、りょうりをはじめました。",
+              "reading": "まずてをあらいましたそれからりょうりをはじめました",
+              "romaji": "mazuteoaraimashitasorekararyouriohajimemashita"
             }
           ]
         }
@@ -67730,7 +67730,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mazu-b04",
@@ -67754,12 +67754,12 @@
       "senses": [
         {
           "id": "ja.sense.mazu-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "まずは、複数の手順や事柄のうち、最初に行うものを示す表現です。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにまずをつかいます。",
-              "reading": "ぶんしょうをかくときにまずをつかいます",
-              "romaji": "bunshouokakutokinimazuotsukaimasu"
+              "sentence": "りょうりをはじめるまえに、まずやさいをあらいます。",
+              "reading": "りょうりをはじめるまえにまずやさいをあらいます",
+              "romaji": "ryouriohajimerumaenimazuyasaioaraimasu"
             }
           ]
         }
@@ -67773,7 +67773,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tsugini-b04",
@@ -67797,12 +67797,12 @@
       "senses": [
         {
           "id": "ja.sense.tsugini-b04.1",
-          "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
+          "definitionJa": "次には、順序のある事柄の中で、現在のもののすぐ後に来るものを示します。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにつぎにをつかいます。",
-              "reading": "ぶんしょうをかくときにつぎにをつかいます",
-              "romaji": "bunshouokakutokinitsuginiotsukaimasu"
+              "sentence": "なまえをかいたら、つぎにひづけをきにゅうしてください。",
+              "reading": "なまえをかいたらつぎにひづけをきにゅうしてください",
+              "romaji": "namaeokaitaratsuginihizukeokinyuushitekudasai"
             }
           ]
         }
@@ -67816,7 +67816,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.saigoni-b04",
