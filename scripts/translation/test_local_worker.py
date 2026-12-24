@@ -48,7 +48,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-38-japanese-kana-homophone-polysemy-headword-guard"))
+        self.assertTrue(worker.QA_VERSION.endswith("u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-39-japanese-target-script-field-repair"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -863,6 +863,75 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.TRANSLATOR_REV,"0296962")
         self.assertEqual(worker.TRANSLATOR_FILE,"Hy-MT3-1.8B-Q4_K_M.gguf")
         self.assertEqual(len(worker.TRANSLATOR_SHA256),64)
+
+    def test_target_script_repair_retries_only_untranslated_japanese_prose_fields(self):
+        source={
+            "headword":"火曜日",
+            "part_of_speech":"noun",
+            "definition":"月曜日の次で、水曜日の前の日。",
+            "jlpt_rationale":"日常生活の初級的な会話や文章で使われる語。",
+            "word_families":[{
+                "id":"ja.family.hi",
+                "label":"「火」を含む語",
+                "note":"「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。",
+                "character_id":"ja.kanji.ka",
+                "relation_type":"shared-kanji",
+                "relationships":[{
+                    "note":"「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。",
+                    "to_word_id":"ja.word.kayoubi",
+                    "from_word_id":"ja.word.kazan",
+                    "relation_type":"shares-kanji"
+                }]
+            }]
+        }
+        translated={
+            "headword":"Tuesday",
+            "part_of_speech":"noun",
+            "definition":"The day after Monday and before Wednesday.",
+            "jlpt_rationale":source["jlpt_rationale"],
+            "word_families":[{
+                "id":"ja.family.hi",
+                "label":source["word_families"][0]["label"],
+                "note":source["word_families"][0]["note"],
+                "character_id":"ja.kanji.ka",
+                "relation_type":"shared-kanji",
+                "relationships":[{
+                    "note":source["word_families"][0]["note"],
+                    "to_word_id":"ja.word.kayoubi",
+                    "from_word_id":"ja.word.kazan",
+                    "relation_type":"shares-kanji"
+                }]
+            }]
+        }
+        class FakeTranslator:
+            def __init__(self): self.inputs=[]
+            def translate(self,texts,source_language,target_language):
+                self.inputs.append((list(texts),source_language,target_language))
+                return ["The character 火 appears in 火山 to mean fire and in 火曜日 as part of the weekday name." if "火山" in value else "A common word used in elementary daily conversation and writing." for value in texts]
+        translator=FakeTranslator()
+        paths=worker.untranslated_script_paths(source,translated,"ja","en","dictionary_entry")
+        self.assertEqual(set(paths),{
+            ("jlpt_rationale",),("word_families",0,"label"),
+            ("word_families",0,"note"),("word_families",0,"relationships",0,"note")
+        })
+        repaired=worker.repair_untranslated_script_fields(source,translated,"ja","en","dictionary_entry",translator)
+        self.assertEqual(set(repaired),set(paths))
+        self.assertEqual(len(translator.inputs),1)
+        self.assertEqual(len(translator.inputs[0][0]),4)
+        self.assertEqual(translated["headword"],"Tuesday")
+        self.assertEqual(translated["word_families"][0]["id"],"ja.family.hi")
+        self.assertEqual(translated["word_families"][0]["character_id"],"ja.kanji.ka")
+        self.assertEqual(worker.structural_errors(source,translated,"ja","en","dictionary_entry"),[])
+
+    def test_target_script_repair_does_not_touch_already_localized_or_immutable_fields(self):
+        source={"headword":"火山","part_of_speech":"noun","definition":"A volcano is a mountain with volcanic activity.",
+                "word_families":[{"id":"ja.family.hi","label":"Words containing 火","note":"The character 火 means fire here.",
+                                  "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
+        translated=copy.deepcopy(source)
+        class NeverCalled:
+            def translate(self,*args): raise AssertionError("No field should need repair")
+        self.assertEqual(worker.repair_untranslated_script_fields(source,translated,"en","ms","dictionary_entry",NeverCalled()),[])
+        self.assertEqual(translated,source)
 
     def test_reviewer_model_is_pinned_to_qwen3_4b(self):
         self.assertEqual(worker.REVIEWER,"Qwen/Qwen3-4B-GGUF")
