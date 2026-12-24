@@ -907,7 +907,9 @@ class TranslationWorkerContracts(unittest.TestCase):
             def __init__(self): self.inputs=[]
             def translate(self,texts,source_language,target_language):
                 self.inputs.append((list(texts),source_language,target_language))
-                return ["The character 火 appears in 火山 to mean fire and in 火曜日 as part of the weekday name." if "火山" in value else "A common word used in elementary daily conversation and writing." for value in texts]
+                return ["Words containing the character 火" if "「火」" in value and "火山" not in value else ("The character 火 means fire in 火山 and is part of the weekday name in 火曜日." if "火山" in value else "A word used in basic everyday conversation and writing.") for value in texts]
+            def translate_headword(self,headword,part_of_speech,definition,source_language,target_language):
+                return "Tuesday"
         translator=FakeTranslator()
         paths=worker.untranslated_script_paths(source,translated,"ja","en","dictionary_entry")
         self.assertEqual(set(paths),{
