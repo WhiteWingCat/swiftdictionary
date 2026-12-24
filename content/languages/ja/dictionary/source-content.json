@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-49",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-50",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -69520,9 +69520,9 @@
           "definitionJa": "偶然そうなる様子を表し、意図していない出来事に使います。",
           "examples": [
             {
-              "sentence": "駅で、たまたま昔の先生に会いました。",
-              "reading": "駅でたまたま昔の先生に会いました",
-              "romaji": "detamatamanoniimashita"
+              "sentence": "えきで、たまたまむかしのせんせいにあいました。",
+              "reading": "えきでたまたまむかしのせんせいにあいました",
+              "romaji": "ekidetamatamamukashinosenseiniaimashita"
             }
           ]
         }
@@ -69536,7 +69536,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.guuzen-b04",
@@ -69563,9 +69563,9 @@
           "definitionJa": "予想や計画をしていないのに、思いがけず物事が起こることです。",
           "examples": [
             {
-              "sentence": "旅行先の小さな店で、ぐうぜん友人に会いました。",
-              "reading": "旅行先の小さな店でぐうぜん友人に会いました",
-              "romaji": "nosanadeguuzenniimashita"
+              "sentence": "りょこうさきのちいさなみせで、ぐうぜんゆうじんにあいました。",
+              "reading": "りょこうさきのちいさなみせでぐうぜんゆうじんにあいました",
+              "romaji": "ryokousakinochiisanamisedeguuzenyuujinniaimashita"
             }
           ]
         }
@@ -69579,7 +69579,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.toutou-b04",
@@ -69606,9 +69606,9 @@
           "definitionJa": "さまざまな経過のあとで、最後にある結果に達したことを表します。",
           "examples": [
             {
-              "sentence": "長いあいだ待って、とうとう電車が来ました。",
-              "reading": "長いあいだ待ってとうとう電車が来ました",
-              "romaji": "iaidattetoutougamashita"
+              "sentence": "ながいあいだまって、とうとうでんしゃがきました。",
+              "reading": "ながいあいだまってとうとうでんしゃがきました",
+              "romaji": "nagaiaidamattetoutoudenshagakimashita"
             }
           ]
         }
@@ -69622,7 +69622,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tsuini-b04",
@@ -69649,9 +69649,9 @@
           "definitionJa": "時間や努力を重ねた末に、ある結果に達したことを表します。",
           "examples": [
             {
-              "sentence": "何度も練習して、ついに難しい曲を弾けました。",
-              "reading": "何度も練習してついに難しい曲を弾けました",
-              "romaji": "moshitetsuinishiiokemashita"
+              "sentence": "なんどもれんしゅうして、ついにむずかしいきょくをひけました。",
+              "reading": "なんどもれんしゅうしてついにむずかしいきょくをひけました",
+              "romaji": "nandomorenshuushitetsuinimuzukashiikyokuohikemashita"
             }
           ]
         }
@@ -69665,7 +69665,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yatto-b04",
@@ -69692,9 +69692,9 @@
           "definitionJa": "時間や苦労がかかったあとで、ようやく目的を達成した様子です。",
           "examples": [
             {
-              "sentence": "道に迷いましたが、やっと駅に着きました。",
-              "reading": "道に迷いましたがやっと駅に着きました",
-              "romaji": "niimashitagayattonikimashita"
+              "sentence": "みちにまよいましたが、やっとえきにつきました。",
+              "reading": "みちにまよいましたがやっとえきにつきました",
+              "romaji": "michinimayoimashitagayattoekinitsukimashita"
             }
           ]
         }
@@ -69708,7 +69708,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.suguni-b04",
@@ -69735,9 +69735,9 @@
           "definitionJa": "時間をおかず、ほとんど待たずに行動する様子を表します。",
           "examples": [
             {
-              "sentence": "雨が降り始めたので、すぐに家へ帰りました。",
-              "reading": "雨が降り始めたのですぐに家へ帰りました",
-              "romaji": "garimetanodesuguniherimashita"
+              "sentence": "あめがふりはじめたので、すぐにいえへかえりました。",
+              "reading": "あめがふりはじめたのですぐにいえへかえりました",
+              "romaji": "amegafurihajimetanodesuguniiehekaerimashita"
             }
           ]
         }
@@ -69751,7 +69751,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.tadachini-b04",
@@ -69778,9 +69778,9 @@
           "definitionJa": "遅れたり時間をおいたりせず、その場ですぐに行う様子を表します。",
           "examples": [
             {
-              "sentence": "火事を見つけたら、ただちに消防署へ知らせてください。",
-              "reading": "火事を見つけたらただちに消防署へ知らせてください",
-              "romaji": "otsuketaratadachiniherasetekudasai"
+              "sentence": "かじをみつけたら、ただちにしょうぼうしょへしらせてください。",
+              "reading": "かじをみつけたらただちにしょうぼうしょへしらせてください",
+              "romaji": "kajiomitsuketaratadachinishouboushoheshirasetekudasai"
             }
           ]
         }
@@ -69794,7 +69794,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.yukkuri-b04",
@@ -69821,9 +69821,9 @@
           "definitionJa": "動作や進み方が速くなく、時間をかけている様子を表します。",
           "examples": [
             {
-              "sentence": "熱いお茶なので、ゆっくり飲んでください。",
-              "reading": "熱いお茶なのでゆっくり飲んでください",
-              "romaji": "ionanodeyukkurindekudasai"
+              "sentence": "あついおちゃなので、ゆっくりのんでください。",
+              "reading": "あついおちゃなのでゆっくりのんでください",
+              "romaji": "atsuiochananodeyukkurinondekudasai"
             }
           ]
         }
@@ -69837,7 +69837,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.sotto-b04",
@@ -69864,9 +69864,9 @@
           "definitionJa": "音や動きが目立たないように、静かで慎重に行う様子を表します。",
           "examples": [
             {
-              "sentence": "赤ちゃんが起きないように、そっとドアを閉めました。",
-              "reading": "赤ちゃんが起きないようにそっとドアを閉めました",
-              "romaji": "changakinaiyounisottoomemashita"
+              "sentence": "あかちゃんがおきないように、そっとどあをしめました。",
+              "reading": "あかちゃんがおきないようにそっとどあをしめました",
+              "romaji": "akachangaokinaiyounisottodoaoshimemashita"
             }
           ]
         }
@@ -69880,7 +69880,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.shikkari-b04",
@@ -69907,9 +69907,9 @@
           "definitionJa": "確実で十分な状態になるように、力を入れて行う様子を表します。",
           "examples": [
             {
-              "sentence": "出発する前に、荷物をしっかり確認しました。",
-              "reading": "出発する前に荷物をしっかり確認しました",
-              "romaji": "surunioshikkarishimashita"
+              "sentence": "しゅっぱつするまえに、にもつをしっかりかくにんしました。",
+              "reading": "しゅっぱつするまえににもつをしっかりかくにんしました",
+              "romaji": "shuppatsusurumaeninimotsuoshikkarikakuninshimashita"
             }
           ]
         }
@@ -69923,7 +69923,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.hakkiri-b04",
@@ -69950,9 +69950,9 @@
           "definitionJa": "形や内容、声などが明確で、分かりやすい様子を表します。",
           "examples": [
             {
-              "sentence": "遠くの人にも聞こえるように、はっきり名前を言いました。",
-              "reading": "遠くの人にも聞こえるようにはっきり名前を言いました",
-              "romaji": "kunonimokoeruyounihakkirioimashita"
+              "sentence": "とおくのひとにもきこえるように、はっきりなまえをいいました。",
+              "reading": "とおくのひとにもきこえるようにはっきりなまえをいいました",
+              "romaji": "tookunohitonimokikoeruyounihakkirinamaeoiimashita"
             }
           ]
         }
@@ -69966,7 +69966,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.kichinto-b04",
@@ -69993,9 +69993,9 @@
           "definitionJa": "決まりや手順に従い、間違いや不足がないように行う様子です。",
           "examples": [
             {
-              "sentence": "借りた本は、期限までにきちんと返してください。",
-              "reading": "借りた本は期限までにきちんと返してください",
-              "romaji": "ritahamadenikichintoshitekudasai"
+              "sentence": "かりたほんは、きげんまでにきちんとかえしてください。",
+              "reading": "かりたほんはきげんまでにきちんとかえしてください",
+              "romaji": "karitahonhakigenmadenikichintokaeshitekudasai"
             }
           ]
         }
@@ -70009,7 +70009,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.chanto-b04",
@@ -70036,9 +70036,9 @@
           "definitionJa": "必要なことを省かず、期待されるとおりに行う様子を表す口語です。",
           "examples": [
             {
-              "sentence": "薬を飲んだかどうか、ちゃんと覚えていますか。",
-              "reading": "薬を飲んだかどうかちゃんと覚えていますか",
-              "romaji": "ondakadoukachantoeteimasuka"
+              "sentence": "くすりをのんだかどうか、ちゃんとおぼえていますか。",
+              "reading": "くすりをのんだかどうかちゃんとおぼえていますか",
+              "romaji": "kusurionondakadoukachantooboeteimasuka"
             }
           ]
         }
@@ -70052,7 +70052,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.naruhodo-b04",
@@ -70079,9 +70079,9 @@
           "definitionJa": "相手の説明を聞いて、内容に納得したときに使う言葉です。",
           "examples": [
             {
-              "sentence": "なるほど、その方法なら時間を短くできますね。",
-              "reading": "なるほどその方法なら時間を短くできますね",
-              "romaji": "naruhodosononaraokudekimasune"
+              "sentence": "なるほど、そのほうほうならじかんをみじかくできますね。",
+              "reading": "なるほどそのほうほうならじかんをみじかくできますね",
+              "romaji": "naruhodosonohouhounarajikanomijikakudekimasune"
             }
           ]
         }
@@ -70095,7 +70095,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.atatakai-b04",
@@ -73290,9 +73290,9 @@
           "definitionJa": "悲しみや痛み、喜びなどの感情を、声や涙で表すことです。",
           "examples": [
             {
-              "sentence": "迷子になった子どもは、母親を見つけて泣きました。",
-              "reading": "迷子になった子どもは母親を見つけて泣きました",
-              "romaji": "ninattadomohaotsuketekimashita"
+              "sentence": "まいごになったこどもは、ははおやをみつけてなきました。",
+              "reading": "まいごになったこどもはははおやをみつけてなきました",
+              "romaji": "maigoninattakodomohahahaoyaomitsuketenakimashita"
             }
           ]
         }
@@ -73306,7 +73306,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73334,9 +73334,9 @@
           "definitionJa": "腹を立てて、不満や強い気持ちを表すことです。",
           "examples": [
             {
-              "sentence": "約束の時間に遅れたので、先生に怒られました。",
-              "reading": "約束の時間に遅れたので先生に怒られました",
-              "romaji": "noniretanodeniraremashita"
+              "sentence": "やくそくのじかんにおくれたので、せんせいにおこられました。",
+              "reading": "やくそくのじかんにおくれたのでせんせいにおこられました",
+              "romaji": "yakusokunojikanniokuretanodesenseiniokoraremashita"
             }
           ]
         }
@@ -73350,7 +73350,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -73642,9 +73642,9 @@
           "definitionJa": "分からないことを知るために、人に質問することです。",
           "examples": [
             {
-              "sentence": "道が分からなかったので、駅員に行き方を尋ねました。",
-              "reading": "道が分からなかったので駅員に行き方を尋ねました",
-              "romaji": "gakaranakattanodenikionemashita"
+              "sentence": "みちがわからなかったので、えきいんにいきかたをたずねました。",
+              "reading": "みちがわからなかったのでえきいんにいきかたをたずねました",
+              "romaji": "michigawakaranakattanodeekiinniikikataotazunemashita"
             }
           ]
         }
@@ -73658,7 +73658,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -74434,9 +74434,9 @@
           "definitionJa": "折りたたまれた物などを開き、広い状態にすることです。",
           "examples": [
             {
-              "sentence": "地図を机の上に広げて、目的地を探しました。",
-              "reading": "地図を机の上に広げて目的地を探しました",
-              "romaji": "ononigeteoshimashita"
+              "sentence": "ちずをつくえのうえにひろげて、もくてきちをさがしました。",
+              "reading": "ちずをつくえのうえにひろげてもくてきちをさがしました",
+              "romaji": "chizuotsukuenouenihirogetemokutekichiosagashimashita"
             }
           ]
         }
@@ -74450,7 +74450,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -74478,9 +74478,9 @@
           "definitionJa": "広がっている布や紙などを折り重ねて、小さくまとめることです。",
           "examples": [
             {
-              "sentence": "使い終わった傘をたたんで、袋に入れました。",
-              "reading": "使い終わった傘をたたんで袋に入れました",
-              "romaji": "iwattaotatandeniremashita"
+              "sentence": "つかいおわったかさをたたんで、ふくろにいれました。",
+              "reading": "つかいおわったかさをたたんでふくろにいれました",
+              "romaji": "tsukaiowattakasaotatandefukuroniiremashita"
             }
           ]
         }
@@ -74494,7 +74494,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -74522,9 +74522,9 @@
           "definitionJa": "複数の物を順序や列に沿って置くことです。",
           "examples": [
             {
-              "sentence": "子どもたちは背の低い順に椅子を並べました。",
-              "reading": "子どもたちは背の低い順に椅子を並べました",
-              "romaji": "domotachihanoiniobemashita"
+              "sentence": "こどもたちはせのひくいじゅんにいすをならべました。",
+              "reading": "こどもたちはせのひくいじゅんにいすをならべました",
+              "romaji": "kodomotachihasenohikuijunniisuonarabemashita"
             }
           ]
         }
@@ -74538,7 +74538,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -74566,9 +74566,9 @@
           "definitionJa": "使った物を元の場所に戻したり、不要な物を取り除いたりすることです。",
           "examples": [
             {
-              "sentence": "食事のあとで、テーブルの上を片づけました。",
-              "reading": "食事のあとでテーブルの上を片づけました",
-              "romaji": "noatodenoozukemashita"
+              "sentence": "しょくじのあとで、てーぶるのうえをかたづけました。",
+              "reading": "しょくじのあとでてーぶるのうえをかたづけました",
+              "romaji": "shokujinoatodeteburunoueokatazukemashita"
             }
           ]
         }
@@ -74582,7 +74582,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -74610,9 +74610,9 @@
           "definitionJa": "ほこりや汚れを取り除いて、場所や物をきれいにすることです。",
           "examples": [
             {
-              "sentence": "毎週土曜日に、家族で部屋を掃除します。",
-              "reading": "毎週土曜日に家族で部屋を掃除します",
-              "romaji": "nideoshimasu"
+              "sentence": "まいしゅうどようびに、かぞくでへやをそうじします。",
+              "reading": "まいしゅうどようびにかぞくでへやをそうじします",
+              "romaji": "maishuudoyoubinikazokudeheyaosoujishimasu"
             }
           ]
         }
@@ -74626,7 +74626,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
@@ -74654,9 +74654,9 @@
           "definitionJa": "衣類などを水や洗剤で洗い、汚れを落とすことです。",
           "examples": [
             {
-              "sentence": "週末に、家族全員の服を洗濯しました。",
-              "reading": "週末に家族全員の服を洗濯しました",
-              "romaji": "ninooshimashita"
+              "sentence": "しゅうまつに、かぞくぜんいんのふくをせんたくしました。",
+              "reading": "しゅうまつにかぞくぜんいんのふくをせんたくしました",
+              "romaji": "shuumatsunikazokuzeninnofukuosentakushimashita"
             }
           ]
         }
@@ -74670,7 +74670,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
@@ -74698,9 +74698,9 @@
           "definitionJa": "食材を切ったり加熱したりして、食べられる食事を作ることです。",
           "examples": [
             {
-              "sentence": "夕食には、母が野菜と魚を料理しました。",
-              "reading": "夕食には母が野菜と魚を料理しました",
-              "romaji": "nihagatooshimashita"
+              "sentence": "ゆうしょくには、ははがやさいとさかなをりょうりしました。",
+              "reading": "ゆうしょくにはははがやさいとさかなをりょうりしました",
+              "romaji": "yuushokunihahahagayasaitosakanaoryourishimashita"
             }
           ]
         }
@@ -74714,7 +74714,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
@@ -74742,9 +74742,9 @@
           "definitionJa": "体を動かして、体力や健康を保ったり高めたりすることです。",
           "examples": [
             {
-              "sentence": "健康を保つために、毎朝公園で運動しています。",
-              "reading": "健康を保つために毎朝公園で運動しています",
-              "romaji": "otsutamenideshiteimasu"
+              "sentence": "けんこうをたもつために、まいあさこうえんでうんどうしています。",
+              "reading": "けんこうをたもつためにまいあさこうえんでうんどうしています",
+              "romaji": "kenkouotamotsutamenimaiasakouendeundoushiteimasu"
             }
           ]
         }
@@ -74758,7 +74758,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
