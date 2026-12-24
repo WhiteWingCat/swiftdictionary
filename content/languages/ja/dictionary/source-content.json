@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-30",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-31",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -33839,12 +33839,12 @@
       "senses": [
         {
           "id": "ja.sense.mirukutee-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ミルクティーは、紅茶に牛乳を加えた飲み物です。",
           "examples": [
             {
-              "sentence": "みせでみるくてぃーをちゅうもんしました。",
-              "reading": "みせでみるくてぃーをちゅうもんしました",
-              "romaji": "misedemirukutiiochuumonshimashita"
+              "sentence": "こうちゃにぎゅうにゅうをいれて、あたたかいみるくてぃーをつくりました。",
+              "reading": "こうちゃにぎゅうにゅうをいれてあたたかいみるくてぃーをつくりました",
+              "romaji": "kouchanigyuunyuuoireteatatakaimirukuteeotsukurimashita"
             }
           ]
         }
@@ -33858,7 +33858,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koohii-b04",
@@ -33882,12 +33882,12 @@
       "senses": [
         {
           "id": "ja.sense.koohii-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "コーヒーは、焙煎したコーヒー豆を挽き、お湯などで成分を抽出して作る飲み物です。",
           "examples": [
             {
-              "sentence": "みせでこーひーをちゅうもんしました。",
-              "reading": "みせでこーひーをちゅうもんしました",
-              "romaji": "misedekoohiiochuumonshimashita"
+              "sentence": "あさは、こーひーのかおりをたのしみながらしんぶんをよみます。",
+              "reading": "あさはこーひーのかおりをたのしみながらしんぶんをよみます",
+              "romaji": "asahakoohiinokaoriotanoshiminagarashinbunoyomimasu"
             }
           ]
         }
@@ -33901,7 +33901,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.juusu-b04",
@@ -33925,12 +33925,12 @@
       "senses": [
         {
           "id": "ja.sense.juusu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ジュースは、果物や野菜の汁、またはそれらを加工した飲料です。",
           "examples": [
             {
-              "sentence": "みせでじゅーすをちゅうもんしました。",
-              "reading": "みせでじゅーすをちゅうもんしました",
-              "romaji": "misedejuusuochuumonshimashita"
+              "sentence": "あついひだったので、れいぞうこのじゅーすをのみました。",
+              "reading": "あついひだったのでれいぞうこのじゅーすをのみました",
+              "romaji": "atsuihidattanodereizoukonojuusuonomimashita"
             }
           ]
         }
@@ -33944,7 +33944,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mizuwari-b04",
@@ -33968,12 +33968,12 @@
       "senses": [
         {
           "id": "ja.sense.mizuwari-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "水割りは、酒などの飲み物を水で薄めて作る飲み方、またはその飲み物です。",
           "examples": [
             {
-              "sentence": "みせでみずわりをちゅうもんしました。",
-              "reading": "みせでみずわりをちゅうもんしました",
-              "romaji": "misedemizuwariochuumonshimashita"
+              "sentence": "ちちは、しょうちゅうをみずでわってのみました。",
+              "reading": "ちちはしょうちゅうをみずでわってのみました",
+              "romaji": "chichihashouchuuomizudewattenomimashita"
             }
           ]
         }
@@ -33987,7 +33987,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mizugyouza-b04",
@@ -34011,12 +34011,12 @@
       "senses": [
         {
           "id": "ja.sense.mizugyouza-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "水餃子は、具を包んだ餃子を主に湯でゆでて作る料理です。",
           "examples": [
             {
-              "sentence": "みせでみずぎょうざをちゅうもんしました。",
-              "reading": "みせでみずぎょうざをちゅうもんしました",
-              "romaji": "misedemizugyouzaochuumonshimashita"
+              "sentence": "ばんごはんに、にらとぶたにくのはいったみずぎょうざをたべました。",
+              "reading": "ばんごはんににらとぶたにくのはいったみずぎょうざをたべました",
+              "romaji": "bangohanniniratobutanikunohaittamizugyouzaotabemashita"
             }
           ]
         }
@@ -34030,7 +34030,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.komugiko-b04",
@@ -34054,12 +34054,12 @@
       "senses": [
         {
           "id": "ja.sense.komugiko-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "小麦粉は、小麦の粒を挽いて粉にしたもので、パンや麺、お菓子などに使います。",
           "examples": [
             {
-              "sentence": "みせでこむぎこをちゅうもんしました。",
-              "reading": "みせでこむぎこをちゅうもんしました",
-              "romaji": "misedekomugikoochuumonshimashita"
+              "sentence": "ぱんをやくために、こむぎことみずをぼうるにいれました。",
+              "reading": "ぱんをやくためにこむぎことみずをぼうるにいれました",
+              "romaji": "panoyakutamenikomugikotomizuobouruniiremashita"
             }
           ]
         }
@@ -34073,7 +34073,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.komeko-b04",
@@ -34097,12 +34097,12 @@
       "senses": [
         {
           "id": "ja.sense.komeko-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "米粉は、米を細かく挽いて粉にしたもので、菓子や麺、料理などに使います。",
           "examples": [
             {
-              "sentence": "みせでこめこをちゅうもんしました。",
-              "reading": "みせでこめこをちゅうもんしました",
-              "romaji": "misedekomekoochuumonshimashita"
+              "sentence": "こめこをつかうと、もちもちしたけーきがやけます。",
+              "reading": "こめこをつかうともちもちしたけーきがやけます",
+              "romaji": "komekootsukautomochimochishitakeekigayakemasu"
             }
           ]
         }
@@ -34116,7 +34116,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.komenuka-b04",
@@ -34140,12 +34140,12 @@
       "senses": [
         {
           "id": "ja.sense.komenuka-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "米ぬかは、玄米を精米するときに取り除かれる、米の外側のぬか層です。",
           "examples": [
             {
-              "sentence": "みせでこめぬかをちゅうもんしました。",
-              "reading": "みせでこめぬかをちゅうもんしました",
-              "romaji": "misedekomenukaochuumonshimashita"
+              "sentence": "ぬかどこをつくるために、こめぬかをよういしました。",
+              "reading": "ぬかどこをつくるためにこめぬかをよういしました",
+              "romaji": "nukadokootsukurutamenikomenukaoyouishimashita"
             }
           ]
         }
@@ -34159,7 +34159,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.koshou-b04",
@@ -34183,12 +34183,12 @@
       "senses": [
         {
           "id": "ja.sense.koshou-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "胡椒は、コショウ科の植物の果実を乾燥させた香辛料で、料理に辛みや香りを加えます。",
           "examples": [
             {
-              "sentence": "みせでこしょうをちゅうもんしました。",
-              "reading": "みせでこしょうをちゅうもんしました",
-              "romaji": "misedekoshouochuumonshimashita"
+              "sentence": "すーぷにこしょうをすこしくわえると、かおりがよくなります。",
+              "reading": "すーぷにこしょうをすこしくわえるとかおりがよくなります",
+              "romaji": "suupunikoshouosukoshikuwaerutokaorigayokunarimasu"
             }
           ]
         }
@@ -34202,7 +34202,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.su-b04",
@@ -34226,12 +34226,12 @@
       "senses": [
         {
           "id": "ja.sense.su-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "酢は、酢酸を含む酸味のある調味料で、料理の味付けや保存などに使います。",
           "examples": [
             {
-              "sentence": "みせですをちゅうもんしました。",
-              "reading": "みせですをちゅうもんしました",
-              "romaji": "misedesuochuumonshimashita"
+              "sentence": "きゅうりをうすくきって、すとさとうであじをつけました。",
+              "reading": "きゅうりをうすくきってすとさとうであじをつけました",
+              "romaji": "kyuuriousukukittesutosatoudeajiotsukemashita"
             }
           ]
         }
@@ -34245,7 +34245,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mirin-b04",
@@ -34269,12 +34269,12 @@
       "senses": [
         {
           "id": "ja.sense.mirin-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "みりんは、もち米や米こうじなどを原料に作られる、甘みのある日本の調味料です。",
           "examples": [
             {
-              "sentence": "みせでみりんをちゅうもんしました。",
-              "reading": "みせでみりんをちゅうもんしました",
-              "romaji": "misedemirinochuumonshimashita"
+              "sentence": "さかなをにるときに、しょうゆとみりんをくわえました。",
+              "reading": "さかなをにるときにしょうゆとみりんをくわえました",
+              "romaji": "sakanaonirutokinishouyutomirinokuwaemashita"
             }
           ]
         }
@@ -34288,7 +34288,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.goma-b04",
@@ -34312,12 +34312,12 @@
       "senses": [
         {
           "id": "ja.sense.goma-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ごまは、ゴマ科の植物の種子で、炒ったりすったりして料理や菓子に使います。",
           "examples": [
             {
-              "sentence": "みせでごまをちゅうもんしました。",
-              "reading": "みせでごまをちゅうもんしました",
-              "romaji": "misedegomaochuumonshimashita"
+              "sentence": "ほうれんそうに、すったごまをたっぷりかけました。",
+              "reading": "ほうれんそうにすったごまをたっぷりかけました",
+              "romaji": "hourensounisuttagomaotappurikakemashita"
             }
           ]
         }
@@ -34331,7 +34331,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.abura-b04",
@@ -34355,12 +34355,12 @@
       "senses": [
         {
           "id": "ja.sense.abura-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "油は、水に溶けにくく、料理では炒めたり揚げたりするために使う液体状の脂質です。",
           "examples": [
             {
-              "sentence": "みせであぶらをちゅうもんしました。",
-              "reading": "みせであぶらをちゅうもんしました",
-              "romaji": "misedeaburaochuumonshimashita"
+              "sentence": "ふらいぱんにあぶらをひいて、やさいをいためました。",
+              "reading": "ふらいぱんにあぶらをひいてやさいをいためました",
+              "romaji": "furaipanniaburaohiiteyasaioitamemashita"
             }
           ]
         }
@@ -34374,7 +34374,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.banira-b04",
@@ -34398,12 +34398,12 @@
       "senses": [
         {
           "id": "ja.sense.banira-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "バニラは、ラン科の植物の果実から得られる香料で、菓子や飲み物に甘い香りを加えます。",
           "examples": [
             {
-              "sentence": "みせでばにらをちゅうもんしました。",
-              "reading": "みせでばにらをちゅうもんしました",
-              "romaji": "misedebaniraochuumonshimashita"
+              "sentence": "ぷりんにばにらのかおりをつけるため、えっせんすをくわえました。",
+              "reading": "ぷりんにばにらのかおりをつけるためえっせんすをくわえました",
+              "romaji": "purinnibaniranokaoriotsukerutameessensuokuwaemashita"
             }
           ]
         }
@@ -34417,7 +34417,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shinamon-b04",
@@ -34441,12 +34441,12 @@
       "senses": [
         {
           "id": "ja.sense.shinamon-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "シナモンは、樹皮を乾燥させて作る香辛料で、甘く温かみのある香りがあります。",
           "examples": [
             {
-              "sentence": "みせでしなもんをちゅうもんしました。",
-              "reading": "みせでしなもんをちゅうもんしました",
-              "romaji": "misedeshinamonochuumonshimashita"
+              "sentence": "とーすとにしなもんをふりかけて、あさごはんにしました。",
+              "reading": "とーすとにしなもんをふりかけてあさごはんにしました",
+              "romaji": "toosutonishinamonofurikaketeasagohannishimashita"
             }
           ]
         }
@@ -34460,7 +34460,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hachimitsu-b04",
@@ -34484,12 +34484,12 @@
       "senses": [
         {
           "id": "ja.sense.hachimitsu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "蜂蜜は、ミツバチが花の蜜を集め、巣の中で濃縮して作る甘い食品です。",
           "examples": [
             {
-              "sentence": "みせではちみつをちゅうもんしました。",
-              "reading": "みせではちみつをちゅうもんしました",
-              "romaji": "misedehachimitsuochuumonshimashita"
+              "sentence": "のどがいたいので、おゆにはちみつをとかしてのみました。",
+              "reading": "のどがいたいのでおゆにはちみつをとかしてのみました",
+              "romaji": "nodogaitainodeoyunihachimitsuotokashitenomimashita"
             }
           ]
         }
@@ -34503,7 +34503,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.jamu-b04",
@@ -34527,12 +34527,12 @@
       "senses": [
         {
           "id": "ja.sense.jamu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ジャムは、果物に砂糖などを加えて煮詰め、とろみをつけた保存食品です。",
           "examples": [
             {
-              "sentence": "みせでじゃむをちゅうもんしました。",
-              "reading": "みせでじゃむをちゅうもんしました",
-              "romaji": "misedejamuochuumonshimashita"
+              "sentence": "あさは、しょくぱんにいちごじゃむをぬってたべます。",
+              "reading": "あさはしょくぱんにいちごじゃむをぬってたべます",
+              "romaji": "asahashokupanniichigojamuonuttetabemasu"
             }
           ]
         }
@@ -34546,7 +34546,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mayoneezu-b04",
@@ -34570,12 +34570,12 @@
       "senses": [
         {
           "id": "ja.sense.mayoneezu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "マヨネーズは、植物油、卵、酢などを混ぜて作る、乳化した調味料です。",
           "examples": [
             {
-              "sentence": "みせでまよねーずをちゅうもんしました。",
-              "reading": "みせでまよねーずをちゅうもんしました",
-              "romaji": "misedemayoneezuochuumonshimashita"
+              "sentence": "さらだにまよねーずをかけて、よくまぜました。",
+              "reading": "さらだにまよねーずをかけてよくまぜました",
+              "romaji": "saradanimayoneezuokaketeyokumazemashita"
             }
           ]
         }
@@ -34589,7 +34589,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kechappu-b04",
@@ -34613,12 +34613,12 @@
       "senses": [
         {
           "id": "ja.sense.kechappu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ケチャップは、トマトを主な原料に、酢や砂糖、香辛料などを加えた調味料です。",
           "examples": [
             {
-              "sentence": "みせでけちゃっぷをちゅうもんしました。",
-              "reading": "みせでけちゃっぷをちゅうもんしました",
-              "romaji": "misedekechappuochuumonshimashita"
+              "sentence": "おこのみで、はんばーぐにけちゃっぷをかけてください。",
+              "reading": "おこのみではんばーぐにけちゃっぷをかけてください",
+              "romaji": "okonomidehanbaagunikechappuokaketekudasai"
             }
           ]
         }
@@ -34632,7 +34632,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soosu-b04",
@@ -34656,12 +34656,12 @@
       "senses": [
         {
           "id": "ja.sense.soosu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "ソースは、食材に味や香りを加えるために使う液状またはペースト状の調味料です。",
           "examples": [
             {
-              "sentence": "みせでそーすをちゅうもんしました。",
-              "reading": "みせでそーすをちゅうもんしました",
-              "romaji": "misedesoosuochuumonshimashita"
+              "sentence": "やきそばにそーすをまんべんなくからめました。",
+              "reading": "やきそばにそーすをまんべんなくからめました",
+              "romaji": "yakisobanisoosuomanbennakukaramemashita"
             }
           ]
         }
@@ -34675,7 +34675,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.doresshingu-b04",
