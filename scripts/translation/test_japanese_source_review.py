@@ -77,6 +77,22 @@ class JapaneseSourceReviewContractTests(unittest.TestCase):
         self.assertEqual(result["totals"]["rejected"], 0)
         self.assertTrue(all(row["accepted"] == 2 for row in result["targetResults"]))
 
+    def test_harness_reapplies_deterministic_japanese_headword_guard(self):
+        harness = load_harness()
+        worker = harness.load_worker()
+        source, rows = harness.load_sample(harness.DEFAULT_SOURCE, 6)
+        momo = next(row for row in rows if row["source_id"] == "ja.word.momo")
+        record = {
+            "source": momo["source"],
+            "target": {"headword": "dada", "definition": "Buah dada yang manis."},
+            "source_language": "ja",
+            "target_language": "ms",
+            "content_type": "dictionary_entry",
+        }
+        verdict = harness.apply_headword_guard(record, {"approved": True, "issues": []}, worker)
+        self.assertFalse(verdict["approved"])
+        self.assertIn("peach", verdict["issues"][0])
+
 
 if __name__ == "__main__":
     unittest.main()
