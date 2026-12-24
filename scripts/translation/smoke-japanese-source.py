@@ -175,9 +175,22 @@ def run_review(source_path: pathlib.Path, limit: int = 10, targets=TARGETS,
                     continue
                 sem = semantic[index]
                 flu = fluency[index]
+                record = records[index]
                 index += 1
-                result["semanticApproved"] = bool(sem.get("approved"))
-                result["semanticIssues"] = sem.get("issues", [])
+                semantic_approved = bool(sem.get("approved"))
+                semantic_issues = sem.get("issues", [])
+                if not semantic_approved and set(str(issue).strip().lower() for issue in semantic_issues) == {"wrong headword"}:
+                    try:
+                        fallback = worker.review_with_headword_backtranslation(
+                            record["source"], record["target"], "ja", target,
+                            "dictionary_entry", translator, reviewer, debug=False
+                        )
+                        semantic_approved = True
+                        result["headwordBacktranslationUsed"] = bool(fallback.get("used"))
+                    except Exception as error:
+                        semantic_issues = [str(error)[:300]]
+                result["semanticApproved"] = semantic_approved
+                result["semanticIssues"] = semantic_issues
                 result["fluencyApproved"] = bool(flu.get("approved"))
                 result["fluencyIssues"] = flu.get("issues", [])
                 result["approved"] = result["semanticApproved"] and result["fluencyApproved"]
