@@ -1437,3 +1437,11 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Feature PR #62 contains the automation-actor allowance and synchronized worker/bridge profile tests, but it is not deployed. Target-branch QA-37 homophone updates alone do not fix the actor mismatch.
 - Staging bridge deployment and queue recovery remain separate approval gates. No deployment, worker-control change, stale-lock reset, retry, enqueue or publication was performed.
 - Additional evidence is recorded in [progress checkpoint 02](conversation-archive/2026-12-24-u4-0-progress-checkpoint-02.md).
+
+
+### Japanese Lessons source-quality batch 11 — 2026-12-24
+
+- Read-only review of all 76 Japanese Lessons found one duplicate example phrase and two duplicate practice questions across N5, N2 and N1. All three were replaced with lesson-specific Japanese content; affected lesson revisions incremented.
+- Package version: `u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11`. Regression coverage now requires 228 unique example phrases and 228 unique practice questions. The generated runtime asset was regenerated from the source package.
+- Validation run `51552784223` passed source validation, runtime asset consistency, lesson regression tests and Translation Bus source export. Lessons remain source-only, in-progress and runtime-disabled.
+- See [progress checkpoint 02](conversation-archive/2026-12-24-u4-0-progress-checkpoint-02.md).
