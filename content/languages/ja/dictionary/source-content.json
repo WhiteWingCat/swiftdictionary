@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-29",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-30",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -25838,12 +25838,12 @@
       "senses": [
         {
           "id": "ja.sense.shakai.1",
-          "definitionJa": "しゃかい。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "社会とは、人々が集まって暮らし、互いに関わりながら作る生活のまとまりです。",
           "examples": [
             {
-              "sentence": "「しゃかい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゃかいのしくみについて、じゅぎょうでいっしょにかんがえました。",
+              "reading": "しゃかいのしくみについてじゅぎょうでいっしょにかんがえました",
+              "romaji": "shakainoshikuminitsuitejugyoudeisshonikangaemashita"
             }
           ]
         }
@@ -25857,7 +25857,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25881,12 +25881,12 @@
       "senses": [
         {
           "id": "ja.sense.bunka.1",
-          "definitionJa": "ぶんか。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "文化は、ある地域や集団で受け継がれてきた生活様式、価値観、芸術、習慣などの総体です。",
           "examples": [
             {
-              "sentence": "「ぶんか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そのとちのぶんかをしるために、でんとうげいのうをみにいきました。",
+              "reading": "そのとちのぶんかをしるためにでんとうげいのうをみにいきました",
+              "romaji": "sonotochinobunkaoshirutamenidentougeinouominiikimashita"
             }
           ]
         }
@@ -25900,7 +25900,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25924,12 +25924,12 @@
       "senses": [
         {
           "id": "ja.sense.rekishi.1",
-          "definitionJa": "れきし。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "歴史は、過去に起きた出来事や、人々の暮らし、社会の変化を記録し考える分野です。",
           "examples": [
             {
-              "sentence": "「れきし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "としょかんで、このまちのれきしをしらべました。",
+              "reading": "としょかんでこのまちのれきしをしらべました",
+              "romaji": "toshokandekonomachinorekishioshirabemashita"
             }
           ]
         }
@@ -25943,7 +25943,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -25967,12 +25967,12 @@
       "senses": [
         {
           "id": "ja.sense.gyouji.1",
-          "definitionJa": "ぎょうじ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "行事は、決まった時期や目的に合わせて行われる催しや活動です。",
           "examples": [
             {
-              "sentence": "「ぎょうじ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "がっこうのぎょうじで、みんなとおんがくをえんそうしました。",
+              "reading": "がっこうのぎょうじでみんなとおんがくをえんそうしました",
+              "romaji": "gakkounogyoujideminnatoongakuoensoushimashita"
             }
           ]
         }
@@ -25986,7 +25986,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26010,12 +26010,12 @@
       "senses": [
         {
           "id": "ja.sense.matsuri.1",
-          "definitionJa": "まつり。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "祭りは、地域の神社や伝統、季節などに関係して人々が集まり、催しを楽しむ行事です。",
           "examples": [
             {
-              "sentence": "「まつり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "なつまつりで、やたいのたこやきをかいました。",
+              "reading": "なつまつりでやたいのたこやきをかいました",
+              "romaji": "natsumatsurideyatainotakoyakiokaimashita"
             }
           ]
         }
@@ -26029,7 +26029,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -26053,12 +26053,12 @@
       "senses": [
         {
           "id": "ja.sense.shiki.1",
-          "definitionJa": "しき。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "式は、入学、卒業、結婚などの節目に、決まった手順で行う公式の行事です。",
           "examples": [
             {
-              "sentence": "「しき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そつぎょうしきで、せんせいにおれいをいいました。",
+              "reading": "そつぎょうしきでせんせいにおれいをいいました",
+              "romaji": "sotsugyoushikidesenseinioreioiimashita"
             }
           ]
         }
@@ -26072,7 +26072,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26096,12 +26096,12 @@
       "senses": [
         {
           "id": "ja.sense.kekkon.1",
-          "definitionJa": "けっこん。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "結婚は、二人が夫婦となり、社会的・法的な関係を結ぶことです。",
           "examples": [
             {
-              "sentence": "「けっこん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あねはらいねんのはるにけっこんするよていです。",
+              "reading": "あねはらいねんのはるにけっこんするよていです",
+              "romaji": "aneharainennoharunikekkonsuruyoteidesu"
             }
           ]
         }
@@ -26115,7 +26115,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26139,12 +26139,12 @@
       "senses": [
         {
           "id": "ja.sense.sotsugyou-b03.1",
-          "definitionJa": "そつぎょう。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "卒業は、学校などで定められた課程を修了し、その教育機関を終えることです。",
           "examples": [
             {
-              "sentence": "「そつぎょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "らいしゅう、だいがくをそつぎょうします。",
+              "reading": "らいしゅうだいがくをそつぎょうします",
+              "romaji": "raishuudaigakuosotsugyoushimasu"
             }
           ]
         }
@@ -26158,7 +26158,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26182,12 +26182,12 @@
       "senses": [
         {
           "id": "ja.sense.nyuugaku-b03.1",
-          "definitionJa": "にゅうがく。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "入学は、試験や手続きを経て学校に入り、その学校の学生や生徒になることです。",
           "examples": [
             {
-              "sentence": "「にゅうがく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "いもうとは、らいげつこうこうににゅうがくします。",
+              "reading": "いもうとはらいげつこうこうににゅうがくします",
+              "romaji": "imoutoharaigetsukoukouninyuugakushimasu"
             }
           ]
         }
@@ -26201,7 +26201,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26225,12 +26225,12 @@
       "senses": [
         {
           "id": "ja.sense.shuushoku.1",
-          "definitionJa": "しゅうしょく。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "就職は、会社や団体などに雇われ、仕事に就くことです。",
           "examples": [
             {
-              "sentence": "「しゅうしょく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "だいがくをでたあと、びょういんにしゅうしょくしました。",
+              "reading": "だいがくをでたあとびょういんにしゅうしょくしました",
+              "romaji": "daigakuodetaatobyouinnishuushokushimashita"
             }
           ]
         }
@@ -26244,7 +26244,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26268,12 +26268,12 @@
       "senses": [
         {
           "id": "ja.sense.taishoku.1",
-          "definitionJa": "たいしょく。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "退職は、勤めている会社や組織を辞め、職を離れることです。",
           "examples": [
             {
-              "sentence": "「たいしょく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちちは、さんじゅうねんつとめたかいしゃをたいしょくしました。",
+              "reading": "ちちはさんじゅうねんつとめたかいしゃをたいしょくしました",
+              "romaji": "chichihasanjuunentsutometakaishaotaishokushimashita"
             }
           ]
         }
@@ -26287,7 +26287,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26311,12 +26311,12 @@
       "senses": [
         {
           "id": "ja.sense.seiji.1",
-          "definitionJa": "せいじ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "政治は、国や地域の方針を決め、社会を運営するための活動や仕組みです。",
           "examples": [
             {
-              "sentence": "「せいじ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せいじについて、しんぶんのきじをよんでいけんをはなしました。",
+              "reading": "せいじについてしんぶんのきじをよんでいけんをはなしました",
+              "romaji": "seijinitsuiteshinbunnokijioyondeikenohanashimashita"
             }
           ]
         }
@@ -26330,7 +26330,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26354,12 +26354,12 @@
       "senses": [
         {
           "id": "ja.sense.keizai.1",
-          "definitionJa": "けいざい。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "経済は、お金や商品、サービスが生産・交換・消費される社会の活動全体です。",
           "examples": [
             {
-              "sentence": "「けいざい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "けいざいのじゅぎょうで、もののねだんがかわるりゆうをまなびました。",
+              "reading": "けいざいのじゅぎょうでもののねだんがかわるりゆうをまなびました",
+              "romaji": "keizainojugyoudemonononedangakawaruriyuuomanabimashita"
             }
           ]
         }
@@ -26373,7 +26373,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26397,12 +26397,12 @@
       "senses": [
         {
           "id": "ja.sense.houritsu.1",
-          "definitionJa": "ほうりつ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "法律は、国などが定め、人々の権利や義務、社会の秩序を規定する決まりです。",
           "examples": [
             {
-              "sentence": "「ほうりつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいほうりつのないようを、せんせいがせつめいしました。",
+              "reading": "あたらしいほうりつのないようをせんせいがせつめいしました",
+              "romaji": "atarashiihouritsunonaiyouosenseigasetsumeishimashita"
             }
           ]
         }
@@ -26416,7 +26416,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26440,12 +26440,12 @@
       "senses": [
         {
           "id": "ja.sense.seido.1",
-          "definitionJa": "せいど。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "制度は、社会や組織を運営するために定められた規則や仕組みです。",
           "examples": [
             {
-              "sentence": "「せいど」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このせいどでは、まいつきしえんきんをうけとれます。",
+              "reading": "このせいどではまいつきしえんきんをうけとれます",
+              "romaji": "konoseidodehamaitsukishienkinouketoremasu"
             }
           ]
         }
@@ -26459,7 +26459,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26483,12 +26483,12 @@
       "senses": [
         {
           "id": "ja.sense.kisoku.1",
-          "definitionJa": "きそく。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "規則は、集団や組織の中で守るように定められた具体的な決まりです。",
           "examples": [
             {
-              "sentence": "「きそく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "としょかんのきそくをまもって、しずかによみました。",
+              "reading": "としょかんのきそくをまもってしずかによみました",
+              "romaji": "toshokannokisokuomamotteshizukaniyomimashita"
             }
           ]
         }
@@ -26502,7 +26502,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26526,12 +26526,12 @@
       "senses": [
         {
           "id": "ja.sense.kenri.1",
-          "definitionJa": "けんり。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "権利は、法律や社会の取り決めによって認められ、行使できる利益や資格です。",
           "examples": [
             {
-              "sentence": "「けんり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こどもにも、まなぶけんりがあります。",
+              "reading": "こどもにもまなぶけんりがあります",
+              "romaji": "kodomonimomanabukenrigaarimasu"
             }
           ]
         }
@@ -26545,7 +26545,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26569,12 +26569,12 @@
       "senses": [
         {
           "id": "ja.sense.gimu.1",
-          "definitionJa": "ぎむ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "義務は、法律や立場、約束などによって、果たさなければならない事柄です。",
           "examples": [
             {
-              "sentence": "「ぎむ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こくみんには、ほうりつをまもるぎむがあります。",
+              "reading": "こくみんにはほうりつをまもるぎむがあります",
+              "romaji": "kokuminnihahouritsuomamorugimugaarimasu"
             }
           ]
         }
@@ -26588,7 +26588,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26612,12 +26612,12 @@
       "senses": [
         {
           "id": "ja.sense.sekinin.1",
-          "definitionJa": "せきにん。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "責任は、自分の行動や役割の結果を引き受け、必要な対応をすることです。",
           "examples": [
             {
-              "sentence": "「せきにん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じぶんのしっぱいについて、せきにんをもってせつめいしました。",
+              "reading": "じぶんのしっぱいについてせきにんをもってせつめいしました",
+              "romaji": "jibunnoshippainitsuitesekininomottesetsumeishimashita"
             }
           ]
         }
@@ -26631,7 +26631,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -26655,12 +26655,12 @@
       "senses": [
         {
           "id": "ja.sense.jiyuu.1",
-          "definitionJa": "じゆう。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "自由は、他人の権利や法律を侵さない範囲で、自分の意思に従って行動できることです。",
           "examples": [
             {
-              "sentence": "「じゆう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "やすみのひは、じゆうなじかんをすきなことにつかいます。",
+              "reading": "やすみのひはじゆうなじかんをすきなことにつかいます",
+              "romaji": "yasuminohihajiyuunajikanosukinakotonitsukaimasu"
             }
           ]
         }
@@ -26674,7 +26674,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
