@@ -9,6 +9,7 @@ on:
       - 'scripts/translation/export-japanese-dictionary-sources.mjs'
       - 'scripts/translation/detect-changed-japanese-dictionary-sources.mjs'
       - 'scripts/translation/source-diff-utils.mjs'
+      - 'scripts/translation/test-japanese-dictionary-diff.mjs'
 permissions:
   contents: read
 concurrency:
@@ -41,6 +42,8 @@ jobs:
             --head "${GITHUB_SHA}" \
             --out japanese-dictionary-changed.jsonl \
             --removed-out japanese-dictionary-removed.jsonl
+      - name: Run Japanese source-diff regression tests
+        run: node scripts/translation/test-japanese-dictionary-diff.mjs
       - name: Upload source diff only; do not enqueue
         if: always()
         uses: actions/upload-artifact@v4
