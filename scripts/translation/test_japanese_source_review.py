@@ -45,5 +45,38 @@ class JapaneseSourceReviewContractTests(unittest.TestCase):
         self.assertEqual(payload["headword"], "おか")
 
 
+    def test_review_pipeline_uses_batched_worker_and_both_review_gates(self):
+        harness = load_harness()
+
+        class FakeTranslator:
+            def translate(self, texts, source, target):
+                value = {"en": "A clear translated definition.", "zh": "清楚的中文翻译。", "ms": "Terjemahan yang jelas."}[target]
+                return [value for _ in texts]
+
+            def translate_headwords_batch(self, items, source, target):
+                value = {"en": "hill", "zh": "丘", "ms": "bukit"}[target]
+                return [value for _ in items]
+
+        class FakeGate:
+            def score(self, source, target):
+                return 0.95
+
+        class FakeReviewer:
+            def review_batch(self, records, debug=False):
+                return [{"approved": True, "issues": []} for _ in records]
+
+            def review_fluency_batch(self, records, debug=False):
+                return [{"approved": True, "issues": []} for _ in records]
+
+        result = harness.run_review(
+            harness.DEFAULT_SOURCE, limit=2, targets=("en", "zh", "ms"),
+            translator=FakeTranslator(), gate=FakeGate(), reviewer=FakeReviewer()
+        )
+        self.assertEqual(result["totals"]["recordsReviewed"], 6)
+        self.assertEqual(result["totals"]["accepted"], 6)
+        self.assertEqual(result["totals"]["rejected"], 0)
+        self.assertTrue(all(row["accepted"] == 2 for row in result["targetResults"]))
+
+
 if __name__ == "__main__":
     unittest.main()
