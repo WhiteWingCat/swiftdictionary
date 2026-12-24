@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-46",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-47",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -29453,9 +29453,9 @@
           "definitionJa": "せんたく。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「せんたく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あしたはあめのよほうなので、よるのうちにせんたくをすませました。",
+              "reading": "あしたはあめのよほうなのでよるのうちにせんたくをすませました",
+              "romaji": "ashitahaamenoyohounanodeyorunouchinisentakuosumasemashita"
             }
           ]
         }
@@ -29469,7 +29469,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29496,9 +29496,9 @@
           "definitionJa": "ひかく。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「ひかく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ふたつのじしょをひかくして、れいぶんがおおいほうをえらびました。",
+              "reading": "ふたつのじしょをひかくしてれいぶんがおおいほうをえらびました",
+              "romaji": "futatsunojishoohikakushitereibungaooihouoerabimashita"
             }
           ]
         }
@@ -29512,7 +29512,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29539,9 +29539,9 @@
           "definitionJa": "けんとう。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「けんとう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ひようとじかんをくらべてから、あたらしいほうほうをけんとうします。",
+              "reading": "ひようとじかんをくらべてからあたらしいほうほうをけんとうします",
+              "romaji": "hiyoutojikanokurabetekaraatarashiihouhouokentoushimasu"
             }
           ]
         }
@@ -29555,7 +29555,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29582,9 +29582,9 @@
           "definitionJa": "かくにん。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「かくにん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でかけるまえに、まどのかぎをかくにんしてください。",
+              "reading": "でかけるまえにまどのかぎをかくにんしてください",
+              "romaji": "dekakerumaenimadonokagiokakuninshitekudasai"
             }
           ]
         }
@@ -29598,7 +29598,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "places"
       ]
@@ -29625,9 +29625,9 @@
           "definitionJa": "りかい。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「りかい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せつめいをなんどもよんで、ようやくしくみをりかいできました。",
+              "reading": "せつめいをなんどもよんでようやくしくみをりかいできました",
+              "romaji": "setsumeionandomoyondeyouyakushikumiorikaidekimashita"
             }
           ]
         }
@@ -29641,7 +29641,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29668,9 +29668,9 @@
           "definitionJa": "はあく。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「はあく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まずげんざいのじょうきょうをはあくしてから、たいさくをかんがえましょう。",
+              "reading": "まずげんざいのじょうきょうをはあくしてからたいさくをかんがえましょう",
+              "romaji": "mazugenzainojoukyouohaakushitekarataisakuokangaemashou"
             }
           ]
         }
@@ -29684,7 +29684,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29711,9 +29711,9 @@
           "definitionJa": "きおく。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「きおく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こどものころのきおくが、しゃしんをみてよみがえりました。",
+              "reading": "こどものころのきおくがしゃしんをみてよみがえりました",
+              "romaji": "kodomonokoronokiokugashashinomiteyomigaerimashita"
             }
           ]
         }
@@ -29727,7 +29727,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29754,9 +29754,9 @@
           "definitionJa": "そうぞう。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「そうぞう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちずをみながら、まだいったことのないまちのくらしをそうぞうしました。",
+              "reading": "ちずをみながらまだいったことのないまちのくらしをそうぞうしました",
+              "romaji": "chizuominagaramadaittakotononaimachinokurashiosouzoushimashita"
             }
           ]
         }
@@ -29770,7 +29770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29797,9 +29797,9 @@
           "definitionJa": "そうさく。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「そうさく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このしょうせつは、さっかのそうぞうからうまれたものです。",
+              "reading": "このしょうせつはさっかのそうぞうからうまれたものです",
+              "romaji": "konoshousetsuhasakkanosouzoukaraumaretamonodesu"
             }
           ]
         }
@@ -29813,7 +29813,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29840,9 +29840,9 @@
           "definitionJa": "はっけん。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「はっけん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうじちゅうのかべから、ふるいえがらがはっけんされました。",
+              "reading": "こうじちゅうのかべからふるいえがらがはっけんされました",
+              "romaji": "koujichuunokabekarafuruiegaragahakkensaremashita"
             }
           ]
         }
@@ -29856,7 +29856,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29883,9 +29883,9 @@
           "definitionJa": "かいはつ。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「かいはつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃは、でんきをあまりつかわないせいひんをかいはつしています。",
+              "reading": "かいしゃはでんきをあまりつかわないせいひんをかいはつしています",
+              "romaji": "kaishahadenkioamaritsukawanaiseihinokaihatsushiteimasu"
             }
           ]
         }
@@ -29899,7 +29899,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29926,9 +29926,9 @@
           "definitionJa": "けんきゅう。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「けんきゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "だいがくで、ちいきのきこうについてけんきゅうしています。",
+              "reading": "だいがくでちいきのきこうについてけんきゅうしています",
+              "romaji": "daigakudechiikinokikounitsuitekenkyuushiteimasu"
             }
           ]
         }
@@ -29942,7 +29942,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -29969,9 +29969,9 @@
           "definitionJa": "ちょうさ。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「ちょうさ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゅっぱつのまえに、でんしゃのうんこうじょうきょうをちょうさしました。",
+              "reading": "しゅっぱつのまえにでんしゃのうんこうじょうきょうをちょうさしました",
+              "romaji": "shuppatsunomaenidenshanounkoujoukyouochousashimashita"
             }
           ]
         }
@@ -29985,7 +29985,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30012,9 +30012,9 @@
           "definitionJa": "ぶんせき。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「ぶんせき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "けっかをひょうにまとめて、もんだいのげんいんをぶんせきします。",
+              "reading": "けっかをひょうにまとめてもんだいのげんいんをぶんせきします",
+              "romaji": "kekkaohyounimatometemondainogeninobunsekishimasu"
             }
           ]
         }
@@ -30028,7 +30028,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30055,9 +30055,9 @@
           "definitionJa": "ひょうか。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「ひょうか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんせいは、てんすうだけでなく、まいにちのどりょくもひょうかします。",
+              "reading": "せんせいはてんすうだけでなくまいにちのどりょくもひょうかします",
+              "romaji": "senseihatensuudakedenakumainichinodoryokumohyoukashimasu"
             }
           ]
         }
@@ -30071,7 +30071,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30098,9 +30098,9 @@
           "definitionJa": "かち。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「かち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このとけいはふるいものですが、かぞくからもらったのでおおきなかちがあります。",
+              "reading": "このとけいはふるいものですがかぞくからもらったのでおおきなかちがあります",
+              "romaji": "konotokeihafuruimonodesugakazokukaramorattanodeookinakachigaarimasu"
             }
           ]
         }
@@ -30114,7 +30114,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30141,9 +30141,9 @@
           "definitionJa": "こうか。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「こうか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このくすりは、のみはじめてからすこしずつこうかがあらわれました。",
+              "reading": "このくすりはのみはじめてからすこしずつこうかがあらわれました",
+              "romaji": "konokusurihanomihajimetekarasukoshizutsukoukagaarawaremashita"
             }
           ]
         }
@@ -30157,7 +30157,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30184,9 +30184,9 @@
           "definitionJa": "こうりつ。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「こうりつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さぎょうのじゅんばんをかえたら、しごとのこうりつがよくなりました。",
+              "reading": "さぎょうのじゅんばんをかえたらしごとのこうりつがよくなりました",
+              "romaji": "sagyounojunbanokaetarashigotonokouritsugayokunarimashita"
             }
           ]
         }
@@ -30200,7 +30200,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30227,9 +30227,9 @@
           "definitionJa": "ひんしつ。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「ひんしつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうじょうでは、しゅっかするまえにせいひんのひんしつをしらべます。",
+              "reading": "こうじょうではしゅっかするまえにせいひんのひんしつをしらべます",
+              "romaji": "koujoudehashukkasurumaeniseihinnohinshitsuoshirabemasu"
             }
           ]
         }
@@ -30243,7 +30243,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30270,9 +30270,9 @@
           "definitionJa": "じゅうぶん。考え、判断、状態、変化、程度などを表す抽象語。",
           "examples": [
             {
-              "sentence": "「じゅうぶん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りょうりをはじめるまえに、ざいりょうがじゅうぶんあるかたしかめました。",
+              "reading": "りょうりをはじめるまえにざいりょうがじゅうぶんあるかたしかめました",
+              "romaji": "ryouriohajimerumaenizairyougajuubunarukatashikamemashita"
             }
           ]
         }
@@ -30286,7 +30286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31603,9 +31603,9 @@
           "definitionJa": "ほしょう。専門的な議論、公共的な課題、分析や運営に関係する語。",
           "examples": [
             {
-              "sentence": "「ほしょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このせいひんには、こうにゅうしたひからいちねんかんのほしょうがついています。",
+              "reading": "このせいひんにはこうにゅうしたひからいちねんかんのほしょうがついています",
+              "romaji": "konoseihinnihakounyuushitahikaraichinenkannohoshougatsuiteimasu"
             }
           ]
         }
@@ -31619,7 +31619,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -32377,9 +32377,9 @@
           "definitionJa": "きょうせい。専門的な議論、公共的な課題、分析や運営に関係する語。",
           "examples": [
             {
-              "sentence": "「きょうせい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このどうぶつは、ほかのしゅるいときょうせいすることでえさをえています。",
+              "reading": "このどうぶつはほかのしゅるいときょうせいすることでえさをえています",
+              "romaji": "konodoubutsuhahokanoshuruitokyouseisurukotodeesaoeteimasu"
             }
           ]
         }
@@ -32393,7 +32393,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -37626,9 +37626,9 @@
           "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
           "examples": [
             {
-              "sentence": "へやにはこがあります。",
-              "reading": "へやにはこがあります",
-              "romaji": "heyanihakogaarimasu"
+              "sentence": "こわれやすいさらを、あついはこのなかにしんちょうにつめました。",
+              "reading": "こわれやすいさらをあついはこのなかにしんちょうにつめました",
+              "romaji": "kowareyasuisaraoatsuihakononakanishinchounitsumemashita"
             }
           ]
         }
@@ -37642,7 +37642,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.himo-b04",
@@ -38013,9 +38013,9 @@
           "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
           "examples": [
             {
-              "sentence": "へやにはかりがあります。",
-              "reading": "へやにはかりがあります",
-              "romaji": "heyanihakarigaarimasu"
+              "sentence": "こむぎこをはかりにのせて、ひゃくぐらむだけはかりました。",
+              "reading": "こむぎこをはかりにのせてひゃくぐらむだけはかりました",
+              "romaji": "komugikoohakarininosetehyakuguramudakehakarimashita"
             }
           ]
         }
@@ -38029,7 +38029,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.aniki-b04",
@@ -67843,9 +67843,9 @@
           "definitionJa": "最後には、複数の手順や話の流れの中で、最も後に行うことや述べることを示します。",
           "examples": [
             {
-              "sentence": "さいごに、みんなでしゃしんをとりました。",
-              "reading": "さいごにみんなでしゃしんをとりました",
-              "romaji": "saigoniminnadeshashinotorimashita"
+              "sentence": "さいごに、つかったどうぐをもとのばしょにもどしてください。",
+              "reading": "さいごにつかったどうぐをもとのばしょにもどしてください",
+              "romaji": "saigonitsukattadouguomotonobashonimodoshitekudasai"
             }
           ]
         }
@@ -67859,7 +67859,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "ja.word.ippou-b04",
@@ -68359,9 +68359,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにできるだけをつかいます。",
-              "reading": "ぶんしょうをかくときにできるだけをつかいます",
-              "romaji": "bunshouokakutokinidekirudakeotsukaimasu"
+              "sentence": "まちがいをへらすために、できるだけゆっくりはっきりはなしてください。",
+              "reading": "まちがいをへらすためにできるだけゆっくりはっきりはなしてください",
+              "romaji": "machigaioherasutamenidekirudakeyukkurihakkirihanashitekudasai"
             }
           ]
         }
@@ -68375,7 +68375,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.sukoshi-b04",
@@ -68402,9 +68402,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにすこしをつかいます。",
-              "reading": "ぶんしょうをかくときにすこしをつかいます",
-              "romaji": "bunshouokakutokinisukoshiotsukaimasu"
+              "sentence": "さとうをすこしいれると、こーひーのにがみがやわらぎます。",
+              "reading": "さとうをすこしいれるとこーひーのにがみがやわらぎます",
+              "romaji": "satouosukoshiirerutokohinonigamigayawaragimasu"
             }
           ]
         }
@@ -68418,7 +68418,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.chotto-b04",
@@ -68445,9 +68445,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにちょっとをつかいます。",
-              "reading": "ぶんしょうをかくときにちょっとをつかいます",
-              "romaji": "bunshouokakutokinichottootsukaimasu"
+              "sentence": "すみません、ちょっとてつだっていただけませんか。",
+              "reading": "すみませんちょっとてつだっていただけませんか",
+              "romaji": "sumimasenchottotetsudatteitadakemasenka"
             }
           ]
         }
@@ -68461,7 +68461,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kanari-b04",
@@ -68488,9 +68488,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにかなりをつかいます。",
-              "reading": "ぶんしょうをかくときにかなりをつかいます",
-              "romaji": "bunshouokakutokinikanariotsukaimasu"
+              "sentence": "きょうはかなりさむいので、あたたかいふくをきてください。",
+              "reading": "きょうはかなりさむいのであたたかいふくをきてください",
+              "romaji": "kyouhakanarisamuinodeatatakaifukuokitekudasai"
             }
           ]
         }
@@ -68504,7 +68504,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zuibun-b04",
@@ -68531,9 +68531,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにずいぶんをつかいます。",
-              "reading": "ぶんしょうをかくときにずいぶんをつかいます",
-              "romaji": "bunshouokakutokinizuibunotsukaimasu"
+              "sentence": "ひさしぶりにあったともだちは、ずいぶんせがのびていました。",
+              "reading": "ひさしぶりにあったともだちはずいぶんせがのびていました",
+              "romaji": "hisashiburiniattatomodachihazuibunseganobiteimashita"
             }
           ]
         }
@@ -68547,7 +68547,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.totemo-b04",
@@ -68574,9 +68574,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにとてもをつかいます。",
-              "reading": "ぶんしょうをかくときにとてもをつかいます",
-              "romaji": "bunshouokakutokinitotemootsukaimasu"
+              "sentence": "このみせのけーきは、とてもあまくておいしいです。",
+              "reading": "このみせのけーきはとてもあまくておいしいです",
+              "romaji": "konomisenokekihatotemoamakuteoishiidesu"
             }
           ]
         }
@@ -68590,7 +68590,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taihen-b04",
@@ -68617,9 +68617,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにたいへんをつかいます。",
-              "reading": "ぶんしょうをかくときにたいへんをつかいます",
-              "romaji": "bunshouokakutokinitaihenotsukaimasu"
+              "sentence": "ひとりでにもつをはこぶのはたいへんなので、てつだってください。",
+              "reading": "ひとりでにもつをはこぶのはたいへんなのでてつだってください",
+              "romaji": "hitoridenimotsuohakobunohataihennanodetetsudattekudasai"
             }
           ]
         }
@@ -68633,7 +68633,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.motto-b04",
@@ -68660,9 +68660,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにもっとをつかいます。",
-              "reading": "ぶんしょうをかくときにもっとをつかいます",
-              "romaji": "bunshouokakutokinimottootsukaimasu"
+              "sentence": "もうすこしれんしゅうすれば、もっとはやくおよげるようになります。",
+              "reading": "もうすこしれんしゅうすればもっとはやくおよげるようになります",
+              "romaji": "mousukoshirenshuusurebamottohayakuoyogeruyouninarimasu"
             }
           ]
         }
@@ -68676,7 +68676,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ichiban-b04",
@@ -68703,9 +68703,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにいちばんをつかいます。",
-              "reading": "ぶんしょうをかくときにいちばんをつかいます",
-              "romaji": "bunshouokakutokiniichibanotsukaimasu"
+              "sentence": "このみせでは、いちばんにんきのあるめにゅーをちゅうもんしました。",
+              "reading": "このみせではいちばんにんきのあるめにゅーをちゅうもんしました",
+              "romaji": "konomisedehaichibanninkinoarumenyuochuumonshimashita"
             }
           ]
         }
@@ -68719,7 +68719,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hotondo-b04",
@@ -68746,9 +68746,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにほとんどをつかいます。",
-              "reading": "ぶんしょうをかくときにほとんどをつかいます",
-              "romaji": "bunshouokakutokinihotondootsukaimasu"
+              "sentence": "しゅくだいはほとんどおわりましたが、さいごのもんだいがのこっています。",
+              "reading": "しゅくだいはほとんどおわりましたがさいごのもんだいがのこっています",
+              "romaji": "shukudaihahotondoowarimashitagasaigonomondaiganokotteimasu"
             }
           ]
         }
@@ -68762,7 +68762,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.daitai-b04",
@@ -68789,9 +68789,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにだいたいをつかいます。",
-              "reading": "ぶんしょうをかくときにだいたいをつかいます",
-              "romaji": "bunshouokakutokinidaitaiotsukaimasu"
+              "sentence": "えきからがっこうまでは、だいたいじゅっぷんであるけます。",
+              "reading": "えきからがっこうまではだいたいじゅっぷんであるけます",
+              "romaji": "ekikaragakkoumadehadaitaijuppundearukemasu"
             }
           ]
         }
@@ -68805,7 +68805,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oyoso-b04",
@@ -68832,9 +68832,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにおよそをつかいます。",
-              "reading": "ぶんしょうをかくときにおよそをつかいます",
-              "romaji": "bunshouokakutokinioyosootsukaimasu"
+              "sentence": "このはこには、およそひゃくまいのかみがはいっています。",
+              "reading": "このはこにはおよそひゃくまいのかみがはいっています",
+              "romaji": "konohakonihaoyosohyakumainokamigahaitteimasu"
             }
           ]
         }
@@ -68848,7 +68848,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.choudo-b04",
@@ -68875,9 +68875,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにちょうどをつかいます。",
-              "reading": "ぶんしょうをかくときにちょうどをつかいます",
-              "romaji": "bunshouokakutokinichoudootsukaimasu"
+              "sentence": "えきについたとき、ちょうどでんしゃがでるところでした。",
+              "reading": "えきについたときちょうどでんしゃがでるところでした",
+              "romaji": "ekinitsuitatokichoudodenshagaderutokorodeshita"
             }
           ]
         }
@@ -68891,7 +68891,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.pittari-b04",
@@ -68918,9 +68918,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにぴったりをつかいます。",
-              "reading": "ぶんしょうをかくときにぴったりをつかいます",
-              "romaji": "bunshouokakutokinipittariotsukaimasu"
+              "sentence": "このくつは、わたしのあしにぴったりあっています。",
+              "reading": "このくつはわたしのあしにぴったりあっています",
+              "romaji": "konokutsuhawatashinoashinipittariatteimasu"
             }
           ]
         }
@@ -68934,7 +68934,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mattaku-b04",
@@ -68961,9 +68961,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにまったくをつかいます。",
-              "reading": "ぶんしょうをかくときにまったくをつかいます",
-              "romaji": "bunshouokakutokinimattakuotsukaimasu"
+              "sentence": "そのせつめいは、わたしにはまったくりかいできませんでした。",
+              "reading": "そのせつめいはわたしにはまったくりかいできませんでした",
+              "romaji": "sonosetsumeihawatashinihamattakurikaidekimasendeshita"
             }
           ]
         }
@@ -68977,7 +68977,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zenzen-b04",
@@ -69004,9 +69004,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにぜんぜんをつかいます。",
-              "reading": "ぶんしょうをかくときにぜんぜんをつかいます",
-              "romaji": "bunshouokakutokinizenzenotsukaimasu"
+              "sentence": "きのうはねむれなかったので、きょうはぜんぜんげんきがありません。",
+              "reading": "きのうはねむれなかったのできょうはぜんぜんげんきがありません",
+              "romaji": "kinouhanemurenakattanodekyouhazenzengenkigaarimasen"
             }
           ]
         }
@@ -69020,7 +69020,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kesshite-b04",
@@ -69047,9 +69047,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにけっしてをつかいます。",
-              "reading": "ぶんしょうをかくときにけっしてをつかいます",
-              "romaji": "bunshouokakutokinikesshiteotsukaimasu"
+              "sentence": "このひみつは、だれにもけっしてはなさないでください。",
+              "reading": "このひみつはだれにもけっしてはなさないでください",
+              "romaji": "konohimitsuhadarenimokesshitehanasanaidekudasai"
             }
           ]
         }
@@ -69063,7 +69063,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.amari-b04",
@@ -69090,9 +69090,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにあまりをつかいます。",
-              "reading": "ぶんしょうをかくときにあまりをつかいます",
-              "romaji": "bunshouokakutokiniamariotsukaimasu"
+              "sentence": "からいものはあまりたべないので、やさしいあじのりょうりをえらびます。",
+              "reading": "からいものはあまりたべないのでやさしいあじのりょうりをえらびます",
+              "romaji": "karaimonohaamaritabenainodeyasashiiajinoryourioerabimasu"
             }
           ]
         }
@@ -69106,7 +69106,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.mettani-b04",
@@ -69133,9 +69133,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにめったにをつかいます。",
-              "reading": "ぶんしょうをかくときにめったにをつかいます",
-              "romaji": "bunshouokakutokinimettaniotsukaimasu"
+              "sentence": "このちいきではゆきがめったにふらないので、こどもたちはおおよろこびでした。",
+              "reading": "このちいきではゆきがめったにふらないのでこどもたちはおおよろこびでした",
+              "romaji": "konochiikidehayukigamettanifuranainodekodomotachihaooyorokobideshita"
             }
           ]
         }
@@ -69149,7 +69149,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tabitabi-b04",
@@ -69176,9 +69176,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにたびたびをつかいます。",
-              "reading": "ぶんしょうをかくときにたびたびをつかいます",
-              "romaji": "bunshouokakutokinitabitabiotsukaimasu"
+              "sentence": "しごとのしんちょくを、たびたびたんとうしゃにほうこくしています。",
+              "reading": "しごとのしんちょくをたびたびたんとうしゃにほうこくしています",
+              "romaji": "shigotonoshinchokuotabitabitantoushanihoukokushiteimasu"
             }
           ]
         }
@@ -69192,7 +69192,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yoku-b04",
@@ -69219,9 +69219,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときによくをつかいます。",
-              "reading": "ぶんしょうをかくときによくをつかいます",
-              "romaji": "bunshouokakutokiniyokuotsukaimasu"
+              "sentence": "このみちはよくとおるので、ちかくのみせもおぼえています。",
+              "reading": "このみちはよくとおるのでちかくのみせもおぼえています",
+              "romaji": "konomichihayokutoorunodechikakunomisemooboeteimasu"
             }
           ]
         }
@@ -69235,7 +69235,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.taitei-b04",
@@ -69262,9 +69262,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにたいていをつかいます。",
-              "reading": "ぶんしょうをかくときにたいていをつかいます",
-              "romaji": "bunshouokakutokinitaiteiotsukaimasu"
+              "sentence": "ひるごはんは、たいていかいしゃのちかくでたべます。",
+              "reading": "ひるごはんはたいていかいしゃのちかくでたべます",
+              "romaji": "hirugohanhataiteikaishanochikakudetabemasu"
             }
           ]
         }
@@ -69278,7 +69278,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.futsuu-b04",
@@ -69305,9 +69305,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにふつうをつかいます。",
-              "reading": "ぶんしょうをかくときにふつうをつかいます",
-              "romaji": "bunshouokakutokinifutsuuotsukaimasu"
+              "sentence": "このとしょかんは、ふつうごごろくじにしまります。",
+              "reading": "このとしょかんはふつうごごろくじにしまります",
+              "romaji": "konotoshokanhafutsuugogorokujinishimarimasu"
             }
           ]
         }
@@ -69321,7 +69321,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tokuni-b04",
@@ -69348,9 +69348,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにとくにをつかいます。",
-              "reading": "ぶんしょうをかくときにとくにをつかいます",
-              "romaji": "bunshouokakutokinitokuniotsukaimasu"
+              "sentence": "くだもののなかでは、とくにみかんがすきです。",
+              "reading": "くだもののなかではとくにみかんがすきです",
+              "romaji": "kudamonononakadehatokunimikangasukidesu"
             }
           ]
         }
@@ -69364,7 +69364,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.betsuni-b04",
@@ -69391,9 +69391,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにべつにをつかいます。",
-              "reading": "ぶんしょうをかくときにべつにをつかいます",
-              "romaji": "bunshouokakutokinibetsuniotsukaimasu"
+              "sentence": "きょうはべつにいそいでいないので、ゆっくりあるきましょう。",
+              "reading": "きょうはべつにいそいでいないのでゆっくりあるきましょう",
+              "romaji": "kyouhabetsuniisoideinainodeyukkuriarukimashou"
             }
           ]
         }
@@ -69407,7 +69407,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.wazato-b04",
@@ -69434,9 +69434,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにわざとをつかいます。",
-              "reading": "ぶんしょうをかくときにわざとをつかいます",
-              "romaji": "bunshouokakutokiniwazatootsukaimasu"
+              "sentence": "かれはわざとこえをおとして、となりのひとにだけはなしました。",
+              "reading": "かれはわざとこえをおとしてとなりのひとにだけはなしました",
+              "romaji": "karehawazatokoeootoshitetonarinohitonidakehanashimashita"
             }
           ]
         }
@@ -69450,7 +69450,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ukkari-b04",
@@ -69477,9 +69477,9 @@
           "definitionJa": "文のつながり、話し手の態度や程度を表す表現。",
           "examples": [
             {
-              "sentence": "ぶんしょうをかくときにうっかりをつかいます。",
-              "reading": "ぶんしょうをかくときにうっかりをつかいます",
-              "romaji": "bunshouokakutokiniukkariotsukaimasu"
+              "sentence": "でかけるとき、うっかりさいふをいえにわすれてしまいました。",
+              "reading": "でかけるときうっかりさいふをいえにわすれてしまいました",
+              "romaji": "dekakerutokiukkarisaifuoieniwasureteshimaimashita"
             }
           ]
         }
@@ -69493,7 +69493,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.tamatama-b04",
