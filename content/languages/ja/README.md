@@ -197,3 +197,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Refreshed kana readings and romaji and incremented source revisions.
 - Strict-audit baseline after this batch: 405 generic definitions and 458 placeholder examples (863 findings). The strict gate remains enabled.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-30`.
+
+
+### Quality remediation batch 31
+
+- Corrected 20 batch-04 food and drink entries, including beverages, grains, seasonings and common condiments.
+- Replaced category-level definitions and repetitive shop-order examples with specific Japanese meanings and contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 385 generic definitions and 438 placeholder examples (823 findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-31`.
