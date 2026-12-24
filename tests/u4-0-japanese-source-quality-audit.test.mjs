@@ -85,3 +85,16 @@ test("Japanese batch 29 study and tool vocabulary has specific definitions and c
     assert.equal(genericExample.test(word.senses[0].examples[0].sentence),false,id+" placeholder example");
   }
 });
+
+test("Japanese Dictionary source definitions and examples are not copied verbatim across headwords",()=>{
+  const definitions=[];
+  const examples=[];
+  for(const word of source.words){
+    for(const sense of word.senses??[]){
+      definitions.push(sense.definitionJa);
+      for(const example of sense.examples??[])examples.push(example.sentence);
+    }
+  }
+  assert.equal(new Set(definitions).size,definitions.length,"duplicate Japanese definitions need a word-specific review");
+  assert.equal(new Set(examples).size,examples.length,"duplicate Japanese examples need a contextual review");
+});
