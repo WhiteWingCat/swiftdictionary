@@ -240,5 +240,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Corrected 20 batch-04 conjunction and discourse-marker entries covering explanation, contrast, cause, result, addition and sequence.
 - Replaced broad category definitions and repetitive sentence templates with precise usage explanations and natural contextual examples.
 - Refreshed kana readings and romaji and incremented source revisions.
-- Strict-audit baseline after this batch: 305 generic definitions and 358 placeholder examples (663 field-level findings). The strict gate remains enabled.
+- Strict-audit baseline after this batch: 303 generic definitions and 358 placeholder examples (661 field-level findings). The strict gate remains enabled.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-35`.
+
+- Follow-up wording review corrected the definitions for それで and それに; the audit baseline is now 303 generic definitions and 358 placeholder examples (661 findings).
