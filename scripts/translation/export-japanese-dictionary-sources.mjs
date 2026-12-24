@@ -55,6 +55,7 @@ for(const word of source.words){
 }
 const missing=wanted?[...wanted].filter(id=>!seen.has(id)):[];
 if(missing.length)throw new Error("Requested Japanese source IDs were not found: "+missing.slice(0,20).join(", "));
+if(wanted)selected.sort((left,right)=>requested.indexOf(left.sourceId)-requested.indexOf(right.sourceId));
 if(!selected.length)throw new Error("No Japanese Dictionary source records were selected.");
 fs.writeFileSync(output,selected.map(value=>JSON.stringify(value)).join("\n")+"\n","utf8");
 process.stdout.write(JSON.stringify({sourceLanguage:"ja",sourceContentVersion:source.contentVersion,exportedEntries:selected.length,output})+"\n");
