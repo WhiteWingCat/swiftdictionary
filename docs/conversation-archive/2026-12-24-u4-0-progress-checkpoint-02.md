@@ -57,3 +57,14 @@ Project: `SwiftDictionary Indie Staging` (`ivatvkfrtifgfheeaelj`). All queries b
 - Latest Staging worker dispatch run `51492319953` (2026-12-24 02:32 UTC) failed all three worker slots at the OIDC identity check with HTTP 401: `GitHub workflow identity is not authorized for this translation worker.` No queue claims or translation work occurred in that run.
 - The feature branch contains a narrowly scoped `github-actions[bot]` actor allowance and profile synchronization tests, but this bridge change has **not** been deployed to Staging. The target branch's QA-37 changes alone do not resolve the actor mismatch.
 - A Staging bridge deployment is an operational change and remains separately approval-gated. Do not deploy, change worker controls, reclaim stale locks, retry jobs or publish translations without explicit owner approval.
+
+
+## Japanese Lessons source quality batch 11
+
+- Read-only inspection of all 76 Japanese Lessons found one duplicate example phrase and two duplicate practice questions across N5, N2 and N1 lessons.
+- Replaced the duplicated example with a distinct, natural Japanese sentence and updated its kana reading and Hepburn romaji. Rewrote both duplicate practice questions with lesson-specific contextual prompts and answer explanations.
+- Incremented the three affected lesson revisions and updated the Lessons package version to `u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11`.
+- Added a regression test requiring all 228 example phrases and all 228 practice questions to be unique across the 76 lessons.
+- Regenerated `data/japanese-lessons-u4.0.js` from the canonical source package.
+- Validation run `51552784223` passed all four steps: source package validation, generated runtime asset consistency, lesson regression tests and Translation Bus source export.
+- Japanese Lessons remain in-progress, source-only and runtime-disabled.
