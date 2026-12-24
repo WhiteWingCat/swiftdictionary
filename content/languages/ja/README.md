@@ -346,3 +346,8 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Current deterministic CI audit baseline after batch 48: 76 generic definitions and 74 placeholder examples remain (150 field-level findings). The strict audit remains a release blocker until all remaining findings are corrected.
 
 - Batch 48 also triggers a fresh CPU-only Japanese source review sample (10 actual source records per target language) via the pinned local models; the result must be inspected before claiming reviewer accuracy or throughput.
+
+
+### Quality remediation batches 49–50
+- Repaired 25 adverb/verb entries with specific Japanese definitions and contextual examples, then corrected every corresponding kana reading and romaji field. Each source revision was incremented.
+- Current deterministic CI audit baseline after batch 50: 51 generic definitions and 49 placeholder examples remain (100 field-level findings). All remaining findings are confined to batch 04. The strict audit remains a release blocker until corrected.
