@@ -344,3 +344,5 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Quality remediation batch 48
 - Replaced 49 generic category definitions with word-specific Japanese lexical explanations across batch 03 and batch 04. The existing example sentences were retained and independently contextualised in batch 47.
 - Current deterministic CI audit baseline after batch 48: 76 generic definitions and 74 placeholder examples remain (150 field-level findings). The strict audit remains a release blocker until all remaining findings are corrected.
+
+- Batch 48 also triggers a fresh CPU-only Japanese source review sample (10 actual source records per target language) via the pinned local models; the result must be inspected before claiming reviewer accuracy or throughput.
