@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-35",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-36",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -30654,12 +30654,12 @@
       "senses": [
         {
           "id": "ja.sense.shisei.1",
-          "definitionJa": "しせい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "市政は、市の行政や政治を運営し、市民生活に関わる施策を決めて実行することです。",
           "examples": [
             {
-              "sentence": "「しせい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しちょうは、しみんのいけんをきいて、これからのしせいについてせつめいしました。",
+              "reading": "しちょうはしみんのいけんをきいてこれからのしせいについてせつめいしました",
+              "romaji": "shichouhashiminnoikenokiitekorekaranoshiseinitsuitesetsumeishimashita"
             }
           ]
         }
@@ -30673,7 +30673,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30740,12 +30740,12 @@
       "senses": [
         {
           "id": "ja.sense.juyou.1",
-          "definitionJa": "じゅよう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "需要は、商品やサービスなどを必要とし、購入したいと考える人や組織の量を表します。",
           "examples": [
             {
-              "sentence": "「じゅよう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねだんがさがると、このしょうひんのじゅようがふえることがあります。",
+              "reading": "ねだんがさがるとこのしょうひんのじゅようがふえることがあります",
+              "romaji": "nedangasagarutokonoshouhinnojuyougafuerukotogaarimasu"
             }
           ]
         }
@@ -30759,7 +30759,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30783,12 +30783,12 @@
       "senses": [
         {
           "id": "ja.sense.kyoukyuu.1",
-          "definitionJa": "きょうきゅう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "供給は、商品やサービスを市場に提供すること、または提供できる量を指します。",
           "examples": [
             {
-              "sentence": "「きょうきゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめがつづいたため、やさいのきょうきゅうがすくなくなりました。",
+              "reading": "あめがつづいたためやさいのきょうきゅうがすくなくなりました",
+              "romaji": "amegatsuzuitatameyasainokyoukyuugasukunakunarimashita"
             }
           ]
         }
@@ -30802,7 +30802,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -30826,12 +30826,12 @@
       "senses": [
         {
           "id": "ja.sense.shijou.1",
-          "definitionJa": "しじょう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "市場は、商品やサービスを売り手と買い手が取引する場や、その取引の仕組み全体です。",
           "examples": [
             {
-              "sentence": "「しじょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このしじょうでは、あたらしいでんきせいひんがよくうれています。",
+              "reading": "このしじょうではあたらしいでんきせいひんがよくうれています",
+              "romaji": "konoshijoudehaatarashiidenkiseihingayokuureteimasu"
             }
           ]
         }
@@ -30845,7 +30845,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30869,12 +30869,12 @@
       "senses": [
         {
           "id": "ja.sense.shouhi.1",
-          "definitionJa": "しょうひ。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "消費は、商品やサービスを使ったり、食べたりして、必要や欲求を満たすことです。",
           "examples": [
             {
-              "sentence": "「しょうひ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かぞくのしょうひがふえると、しょくひのよさんもおおきくなります。",
+              "reading": "かぞくのしょうひがふえるとしょくひのよさんもおおきくなります",
+              "romaji": "kazokunoshouhigafuerutoshokuhinoyosanmoookikunarimasu"
             }
           ]
         }
@@ -30888,7 +30888,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30912,12 +30912,12 @@
       "senses": [
         {
           "id": "ja.sense.seisan.1",
-          "definitionJa": "せいさん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "生産は、材料や労働、設備などを使って、商品やサービスを作り出すことです。",
           "examples": [
             {
-              "sentence": "「せいさん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このこうじょうでは、まいにちじどうしゃをせいさんしています。",
+              "reading": "このこうじょうではまいにちじどうしゃをせいさんしています",
+              "romaji": "konokoujoudehamainichijidoushaoseisanshiteimasu"
             }
           ]
         }
@@ -30931,7 +30931,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30955,12 +30955,12 @@
       "senses": [
         {
           "id": "ja.sense.bunpai.1",
-          "definitionJa": "ぶんぱい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "分配は、作られた物や得られた利益などを、複数の人や組織に分けて配ることです。",
           "examples": [
             {
-              "sentence": "「ぶんぱい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃは、りえきをしゃいんにぶんぱいしました。",
+              "reading": "かいしゃはりえきをしゃいんにぶんぱいしました",
+              "romaji": "kaishahariekioshainnibunpaishimashita"
             }
           ]
         }
@@ -30974,7 +30974,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30998,12 +30998,12 @@
       "senses": [
         {
           "id": "ja.sense.shihon.1",
-          "definitionJa": "しほん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "資本は、事業や生産を始めたり続けたりするために使う、お金や設備などの資産です。",
           "examples": [
             {
-              "sentence": "「しほん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいみせをひらくために、ひつようなしほんをあつめました。",
+              "reading": "あたらしいみせをひらくためにひつようなしほんをあつめました",
+              "romaji": "atarashiimiseohirakutamenihitsuyounashihonoatsumemashita"
             }
           ]
         }
@@ -31017,7 +31017,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31041,12 +31041,12 @@
       "senses": [
         {
           "id": "ja.sense.toushi.1",
-          "definitionJa": "とうし。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "投資は、将来の利益や成長を期待して、お金や時間などの資源を投入することです。",
           "examples": [
             {
-              "sentence": "「とうし」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃは、こうじょうのせつびにおおきなとうしをしました。",
+              "reading": "かいしゃはこうじょうのせつびにおおきなとうしをしました",
+              "romaji": "kaishahakoujounosetsubiniookinatoushioshimashita"
             }
           ]
         }
@@ -31060,7 +31060,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31084,12 +31084,12 @@
       "senses": [
         {
           "id": "ja.sense.shuueki.1",
-          "definitionJa": "しゅうえき。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "収益は、事業や活動によって得られる売上やその他の収入を指します。",
           "examples": [
             {
-              "sentence": "「しゅうえき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このみせは、なつのあいだにおおきなしゅうえきをあげました。",
+              "reading": "このみせはなつのあいだにおおきなしゅうえきをあげました",
+              "romaji": "konomisehanatsunoaidaniookinashuuekioagemashita"
             }
           ]
         }
@@ -31103,7 +31103,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31127,12 +31127,12 @@
       "senses": [
         {
           "id": "ja.sense.sonshitsu.1",
-          "definitionJa": "そんしつ。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "損失は、費用や価値の減少などによって、金銭や資産を失うことです。",
           "examples": [
             {
-              "sentence": "「そんしつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃは、こうじょうのかじでおおきなそんしつをうけました。",
+              "reading": "かいしゃはこうじょうのかじでおおきなそんしつをうけました",
+              "romaji": "kaishahakoujounokajideookinasonshitsuoukemashita"
             }
           ]
         }
@@ -31146,7 +31146,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31170,12 +31170,12 @@
       "senses": [
         {
           "id": "ja.sense.zaisei.1",
-          "definitionJa": "ざいせい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "財政は、国や自治体などが収入と支出を管理し、公共の活動を支える仕組みです。",
           "examples": [
             {
-              "sentence": "「ざいせい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しは、ざいせいのじょうきょうをしみんにこうひょうしました。",
+              "reading": "しはざいせいのじょうきょうをしみんにこうひょうしました",
+              "romaji": "shihazaiseinojoukyouoshiminnikouhyoushimashita"
             }
           ]
         }
@@ -31189,7 +31189,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31213,12 +31213,12 @@
       "senses": [
         {
           "id": "ja.sense.zeikin.1",
-          "definitionJa": "ぜいきん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "税金は、国や自治体が公共サービスなどの費用をまかなうため、法律に基づいて集めるお金です。",
           "examples": [
             {
-              "sentence": "「ぜいきん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "わたしたちは、きゅうりょうからぜいきんをおさめています。",
+              "reading": "わたしたちはきゅうりょうからぜいきんをおさめています",
+              "romaji": "watashitachihakyuuryoukarazeikinoosameteimasu"
             }
           ]
         }
@@ -31232,7 +31232,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31256,12 +31256,12 @@
       "senses": [
         {
           "id": "ja.sense.koyou.1",
-          "definitionJa": "こよう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "雇用は、会社や組織が人を仕事に就かせ、賃金などを支払って働いてもらうことです。",
           "examples": [
             {
-              "sentence": "「こよう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このこうじょうは、あたらしいしゃいんをさんじゅうにんこようしました。",
+              "reading": "このこうじょうはあたらしいしゃいんをさんじゅうにんこようしました",
+              "romaji": "konokoujouhaatarashiishainosanjuuninkoyoushimashita"
             }
           ]
         }
@@ -31275,7 +31275,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31299,12 +31299,12 @@
       "senses": [
         {
           "id": "ja.sense.jinzai.1",
-          "definitionJa": "じんざい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "人材は、仕事や活動に必要な知識、技能、経験などを持つ人を指します。",
           "examples": [
             {
-              "sentence": "「じんざい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃは、せかいでかつやくできるじんざいをそだてています。",
+              "reading": "かいしゃはせかいでかつやくできるじんざいをそだてています",
+              "romaji": "kaishahasekaidekatsuyakudekirujinzaiosodateteimasu"
             }
           ]
         }
@@ -31318,7 +31318,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31342,12 +31342,12 @@
       "senses": [
         {
           "id": "ja.sense.soshiki.1",
-          "definitionJa": "そしき。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "組織は、共通の目的を達成するために、人々や役割、仕組みをまとめた集団です。",
           "examples": [
             {
-              "sentence": "「そしき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このそしきでは、めんばーがやくわりをわけてはたらいています。",
+              "reading": "このそしきではめんばーがやくわりをわけてはたらいています",
+              "romaji": "konososhikidehamenbaagayakuwariowaketehataraiteimasu"
             }
           ]
         }
@@ -31361,7 +31361,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31385,12 +31385,12 @@
       "senses": [
         {
           "id": "ja.sense.unei.1",
-          "definitionJa": "うんえい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "運営は、組織や施設、事業などが目的に沿って動くように、計画し管理することです。",
           "examples": [
             {
-              "sentence": "「うんえい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちいきのひとたちが、こうえんのうんえいをてつだっています。",
+              "reading": "ちいきのひとたちがこうえんのうんえいをてつだっています",
+              "romaji": "chiikinohitotachigakouennouneiotetsudatteimasu"
             }
           ]
         }
@@ -31404,7 +31404,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31428,12 +31428,12 @@
       "senses": [
         {
           "id": "ja.sense.kanri.1",
-          "definitionJa": "かんり。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "管理は、物事が適切に進むように、状態を把握し、必要な調整や対応を行うことです。",
           "examples": [
             {
-              "sentence": "「かんり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "たんとうしゃが、ざいこのすうりょうをかんりしています。",
+              "reading": "たんとうしゃがざいこのすうりょうをかんりしています",
+              "romaji": "tantoushagazaikonosuuryouokanrishiteimasu"
             }
           ]
         }
@@ -31447,7 +31447,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31471,12 +31471,12 @@
       "senses": [
         {
           "id": "ja.sense.chousei.1",
-          "definitionJa": "ちょうせい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "調整は、異なる条件や意見の間を整え、全体がうまく合うようにすることです。",
           "examples": [
             {
-              "sentence": "「ちょうせい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りょうちーむは、しあいのじかんをちょうせいしました。",
+              "reading": "りょうちーむはしあいのじかんをちょうせいしました",
+              "romaji": "ryouchiimuhashiainojikanochouseishimashita"
             }
           ]
         }
@@ -31490,7 +31490,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -31514,12 +31514,12 @@
       "senses": [
         {
           "id": "ja.sense.kainyuu.1",
-          "definitionJa": "かいにゅう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "介入は、進行中の出来事や他者の行動に、外部から関わって影響を与えることです。",
           "examples": [
             {
-              "sentence": "「かいにゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんせいは、けんかがひどくなるまえに、こどもたちのあいだにはいってかいにゅうしました。",
+              "reading": "せんせいはけんかがひどくなるまえにこどもたちのあいだにはいってかいにゅうしました",
+              "romaji": "senseihakenkagahidokunarumaenikodomotachinoaidanihaittekainyuushimashita"
             }
           ]
         }
@@ -31533,7 +31533,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
