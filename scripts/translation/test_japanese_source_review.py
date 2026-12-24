@@ -77,21 +77,37 @@ class JapaneseSourceReviewContractTests(unittest.TestCase):
         self.assertEqual(result["totals"]["rejected"], 0)
         self.assertTrue(all(row["accepted"] == 2 for row in result["targetResults"]))
 
-    def test_harness_reapplies_deterministic_japanese_headword_guard(self):
+    def test_harness_reapplies_deterministic_japanese_headword_guard_for_all_targets(self):
         harness = load_harness()
         worker = harness.load_worker()
-        source, rows = harness.load_sample(harness.DEFAULT_SOURCE, 6)
+        source, rows = harness.load_sample(harness.DEFAULT_SOURCE, 10)
         momo = next(row for row in rows if row["source_id"] == "ja.word.momo")
-        record = {
-            "source": momo["source"],
-            "target": {"headword": "dada", "definition": "Buah dada yang manis."},
-            "source_language": "ja",
-            "target_language": "ms",
-            "content_type": "dictionary_entry",
-        }
-        verdict = harness.apply_headword_guard(record, {"approved": True, "issues": []}, worker)
-        self.assertFalse(verdict["approved"])
-        self.assertIn("peach", verdict["issues"][0])
+
+        wrong_targets = {"en": "legs", "zh": "腰果", "ms": "dada"}
+        for language, headword in wrong_targets.items():
+            record = {
+                "source": momo["source"],
+                "target": {"headword": headword, "definition": "localized definition"},
+                "source_language": "ja",
+                "target_language": language,
+                "content_type": "dictionary_entry",
+            }
+            verdict = harness.apply_headword_guard(record, {"approved": True, "issues": []}, worker)
+            self.assertFalse(verdict["approved"], (language, headword))
+            self.assertIn("peach", verdict["issues"][0])
+
+        correct_targets = {"en": "peach", "zh": "桃子", "ms": "pic"}
+        for language, headword in correct_targets.items():
+            record = {
+                "source": momo["source"],
+                "target": {"headword": headword, "definition": "localized definition"},
+                "source_language": "ja",
+                "target_language": language,
+                "content_type": "dictionary_entry",
+            }
+            verdict = harness.apply_headword_guard(record, {"approved": True, "issues": []}, worker)
+            self.assertTrue(verdict["approved"], (language, headword))
+
 
 
 if __name__ == "__main__":
