@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-31",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-32",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -36763,12 +36763,12 @@
       "senses": [
         {
           "id": "ja.sense.monohoshi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "物干しは、洗濯した衣類などを掛けて乾かすための場所や道具です。",
           "examples": [
             {
-              "sentence": "へやにものほしがあります。",
-              "reading": "へやにものほしがあります",
-              "romaji": "heyanimonohoshigaarimasu"
+              "sentence": "せんたくしたふくを、ものほしにかけてかわかしました。",
+              "reading": "せんたくしたふくをものほしにかけてかわかしました",
+              "romaji": "sentakushitafukuomonohoshinikaketekawakashimashita"
             }
           ]
         }
@@ -36782,7 +36782,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.monohoshizao-b04",
@@ -36806,12 +36806,12 @@
       "senses": [
         {
           "id": "ja.sense.monohoshizao-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "物干し竿は、洗濯物を掛けて干すために使う、細長い棒です。",
           "examples": [
             {
-              "sentence": "へやにものほしざおがあります。",
-              "reading": "へやにものほしざおがあります",
-              "romaji": "heyanimonohoshizaogaarimasu"
+              "sentence": "ものほしざおに、ぬれたしゃつをならべてほしました。",
+              "reading": "ものほしざおにぬれたしゃつをならべてほしました",
+              "romaji": "monohoshizaoninuretashatsuonarabetehoshimashita"
             }
           ]
         }
@@ -36825,7 +36825,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.monoire-b04",
@@ -36849,12 +36849,12 @@
       "senses": [
         {
           "id": "ja.sense.monoire-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "物入れは、衣類や道具などをしまっておくための箱や収納場所です。",
           "examples": [
             {
-              "sentence": "へやにものいれがあります。",
-              "reading": "へやにものいれがあります",
-              "romaji": "heyanimonoiregaarimasu"
+              "sentence": "ふゆのふとんを、たんすのとなりのものいれにしまいました。",
+              "reading": "ふゆのふとんをたんすのとなりのものいれにしまいました",
+              "romaji": "fuyunofutonotansunotonarinomonoirenishimaimashita"
             }
           ]
         }
@@ -36868,7 +36868,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.komonoire-b04",
@@ -36892,12 +36892,12 @@
       "senses": [
         {
           "id": "ja.sense.komonoire-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "小物入れは、鍵や文房具などの小さな物をまとめて収納する容器です。",
           "examples": [
             {
-              "sentence": "へやにこものいれがあります。",
-              "reading": "へやにこものいれがあります",
-              "romaji": "heyanikomonoiregaarimasu"
+              "sentence": "なくしやすいかぎを、げんかんのこものいれにいれています。",
+              "reading": "なくしやすいかぎをげんかんのこものいれにいれています",
+              "romaji": "nakushiyasuikagiogenkannokomonoireniireteimasu"
             }
           ]
         }
@@ -36911,7 +36911,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kuzukago-b04",
@@ -36935,12 +36935,12 @@
       "senses": [
         {
           "id": "ja.sense.kuzukago-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "くずかごは、紙くずや小さなごみなどを入れておくための容器です。",
           "examples": [
             {
-              "sentence": "へやにくずかごがあります。",
-              "reading": "へやにくずかごがあります",
-              "romaji": "heyanikuzukagogaarimasu"
+              "sentence": "つかったかみを、つくえのよこにあるくずかごにすてました。",
+              "reading": "つかったかみをつくえのよこにあるくずかごにすてました",
+              "romaji": "tsukattakamiotsukuenoyokoniarukuzukagonisutemashita"
             }
           ]
         }
@@ -36954,7 +36954,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shokki-b04",
@@ -36978,12 +36978,12 @@
       "senses": [
         {
           "id": "ja.sense.shokki-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "食器は、食事のときに料理や飲み物を盛ったり入れたりする皿、碗、カップなどの道具です。",
           "examples": [
             {
-              "sentence": "へやにしょっきがあります。",
-              "reading": "へやにしょっきがあります",
-              "romaji": "heyanishokkigaarimasu"
+              "sentence": "あらったしょっきを、かわいたものからたなにもどしました。",
+              "reading": "あらったしょっきをかわいたものからたなにもどしました",
+              "romaji": "arattashokkiokawaitamonokaratananimodoshimashita"
             }
           ]
         }
@@ -36997,7 +36997,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kyuusu-b04",
@@ -37021,12 +37021,12 @@
       "senses": [
         {
           "id": "ja.sense.kyuusu-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "急須は、茶葉に湯を注いでお茶をいれ、湯飲みなどに注ぐための小さな茶器です。",
           "examples": [
             {
-              "sentence": "へやにきゅうすがあります。",
-              "reading": "へやにきゅうすがあります",
-              "romaji": "heyanikyuusugaarimasu"
+              "sentence": "きゅうすにちゃばをいれて、おゆをそそぎました。",
+              "reading": "きゅうすにちゃばをいれておゆをそそぎました",
+              "romaji": "kyuusunichabaoireteoyuososogimashita"
             }
           ]
         }
@@ -37040,7 +37040,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.yakan-b04",
@@ -37064,12 +37064,12 @@
       "senses": [
         {
           "id": "ja.sense.yakan-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "やかんは、水を入れて火にかけ、湯を沸かすための金属製などの容器です。",
           "examples": [
             {
-              "sentence": "へやにやかんがあります。",
-              "reading": "へやにやかんがあります",
-              "romaji": "heyaniyakangaarimasu"
+              "sentence": "やかんのおゆがわいたので、ひをとめました。",
+              "reading": "やかんのおゆがわいたのでひをとめました",
+              "romaji": "yakannooyugawaitanodehiotomemashita"
             }
           ]
         }
@@ -37083,7 +37083,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.manaita-b04",
@@ -37107,12 +37107,12 @@
       "senses": [
         {
           "id": "ja.sense.manaita-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "まな板は、包丁で食材を切るときに、その下に敷いて使う板状の調理道具です。",
           "examples": [
             {
-              "sentence": "へやにまないたがあります。",
-              "reading": "へやにまないたがあります",
-              "romaji": "heyanimanaitagaarimasu"
+              "sentence": "やさいをきるまえに、まないたをきれいにあらいました。",
+              "reading": "やさいをきるまえにまないたをきれいにあらいました",
+              "romaji": "yasaiokirumaenimanaitaokireiniaraimashita"
             }
           ]
         }
@@ -37126,7 +37126,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fukin-b04",
@@ -37150,12 +37150,12 @@
       "senses": [
         {
           "id": "ja.sense.fukin-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ふきんは、食器や調理台を拭いたり、料理の水気を取ったりする布です。",
           "examples": [
             {
-              "sentence": "へやにふきんがあります。",
-              "reading": "へやにふきんがあります",
-              "romaji": "heyanifukingaarimasu"
+              "sentence": "あらったさらのよごれを、きれいなふきんでふきました。",
+              "reading": "あらったさらのよごれをきれいなふきんでふきました",
+              "romaji": "arattasaranoyogoreokireinafukindefukimashita"
             }
           ]
         }
@@ -37169,7 +37169,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.zaru-b04",
@@ -37193,12 +37193,12 @@
       "senses": [
         {
           "id": "ja.sense.zaru-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ざるは、食材を洗ったり、水や湯を切ったりするための、穴や網目のある容器です。",
           "examples": [
             {
-              "sentence": "へやにざるがあります。",
-              "reading": "へやにざるがあります",
-              "romaji": "heyanizarugaarimasu"
+              "sentence": "ゆであがっためんを、ざるにあげてみずをきりました。",
+              "reading": "ゆであがっためんをざるにあげてみずをきりました",
+              "romaji": "yudeagattamenozaruniagetemizuokirimashita"
             }
           ]
         }
@@ -37212,7 +37212,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.otama-b04",
@@ -37236,12 +37236,12 @@
       "senses": [
         {
           "id": "ja.sense.otama-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "おたまは、汁物や煮物などをすくって器に盛るための、柄の付いた丸い調理道具です。",
           "examples": [
             {
-              "sentence": "へやにおたまがあります。",
-              "reading": "へやにおたまがあります",
-              "romaji": "heyaniotamagaarimasu"
+              "sentence": "みそしるを、おたまですくっておわんによそいました。",
+              "reading": "みそしるをおたまですくっておわんによそいました",
+              "romaji": "misoshiruootamadesukutteowanniyosoimashita"
             }
           ]
         }
@@ -37255,7 +37255,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.shamoji-b04",
@@ -37279,12 +37279,12 @@
       "senses": [
         {
           "id": "ja.sense.shamoji-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "しゃもじは、ご飯を混ぜたり、炊飯器から茶碗によそったりするための道具です。",
           "examples": [
             {
-              "sentence": "へやにしゃもじがあります。",
-              "reading": "へやにしゃもじがあります",
-              "romaji": "heyanishamojigaarimasu"
+              "sentence": "たきたてのごはんを、しゃもじでふんわりまぜました。",
+              "reading": "たきたてのごはんをしゃもじでふんわりまぜました",
+              "romaji": "takitatenogohanoshamojidefunwarimazemashita"
             }
           ]
         }
@@ -37298,7 +37298,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.suribachi-b04",
@@ -37322,12 +37322,12 @@
       "senses": [
         {
           "id": "ja.sense.suribachi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "すり鉢は、ごまや香辛料などをすりつぶすために、内側に溝が付けられた鉢です。",
           "examples": [
             {
-              "sentence": "へやにすりばちがあります。",
-              "reading": "へやにすりばちがあります",
-              "romaji": "heyanisuribachigaarimasu"
+              "sentence": "すりばちにごまをいれて、なめらかになるまですりました。",
+              "reading": "すりばちにごまをいれてなめらかになるまですりました",
+              "romaji": "suribachinigomaoiretenamerakaninarumadesurimashita"
             }
           ]
         }
@@ -37341,7 +37341,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.surikogi-b04",
@@ -37365,12 +37365,12 @@
       "senses": [
         {
           "id": "ja.sense.surikogi-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "すりこぎは、すり鉢の中の食材を押しつぶしたり、すったりするための棒です。",
           "examples": [
             {
-              "sentence": "へやにすりこぎがあります。",
-              "reading": "へやにすりこぎがあります",
-              "romaji": "heyanisurikogigaarimasu"
+              "sentence": "すりこぎをつかって、ゆでたやさいをつぶしました。",
+              "reading": "すりこぎをつかってゆでたやさいをつぶしました",
+              "romaji": "surikogiotsukatteyudetayasaiotsubushimashita"
             }
           ]
         }
@@ -37384,7 +37384,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.houchou-b04",
@@ -37408,12 +37408,12 @@
       "senses": [
         {
           "id": "ja.sense.houchou-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "包丁は、食材を切ったり刻んだりするために使う、刃の付いた調理用の刃物です。",
           "examples": [
             {
-              "sentence": "へやにほうちょうがあります。",
-              "reading": "へやにほうちょうがあります",
-              "romaji": "heyanihouchougaarimasu"
+              "sentence": "ほうちょうをつかって、にんじんをほそくきりました。",
+              "reading": "ほうちょうをつかってにんじんをほそくきりました",
+              "romaji": "houchouotsukatteninjinohosokukirimashita"
             }
           ]
         }
@@ -37427,7 +37427,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.futa-b04",
@@ -37451,12 +37451,12 @@
       "senses": [
         {
           "id": "ja.sense.futa-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "ふたは、容器や鍋などの口を覆い、中身がこぼれたり冷めたりするのを防ぐものです。",
           "examples": [
             {
-              "sentence": "へやにふたがあります。",
-              "reading": "へやにふたがあります",
-              "romaji": "heyanifutagaarimasu"
+              "sentence": "なべにふたをして、やさいがやわらかくなるまでにました。",
+              "reading": "なべにふたをしてやさいがやわらかくなるまでにました",
+              "romaji": "nabenifutaoshiteyasaigayawarakakunarumadenimashita"
             }
           ]
         }
@@ -37470,7 +37470,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.bin-b04",
@@ -37494,12 +37494,12 @@
       "senses": [
         {
           "id": "ja.sense.bin-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "びんは、飲み物や調味料などを入れて保存する、口の細いガラス製などの容器です。",
           "examples": [
             {
-              "sentence": "へやにびんがあります。",
-              "reading": "へやにびんがあります",
-              "romaji": "heyanibingaarimasu"
+              "sentence": "あまったじゅーすを、あらったびんにうつしました。",
+              "reading": "あまったじゅーすをあらったびんにうつしました",
+              "romaji": "amattajuusuoarattabinniutsushimashita"
             }
           ]
         }
@@ -37513,7 +37513,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kan-b04",
@@ -37537,12 +37537,12 @@
       "senses": [
         {
           "id": "ja.sense.kan-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "缶は、金属を薄く加工して作った容器で、飲料や食品などの保存に使われます。",
           "examples": [
             {
-              "sentence": "へやにかんがあります。",
-              "reading": "へやにかんがあります",
-              "romaji": "heyanikangaarimasu"
+              "sentence": "のみおわったかんを、すすいでりさいくるにだしました。",
+              "reading": "のみおわったかんをすすいでりさいくるにだしました",
+              "romaji": "nomiowattakanosusuiderisaikurunidashimashita"
             }
           ]
         }
@@ -37556,7 +37556,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.fukuro-b04",
@@ -37580,12 +37580,12 @@
       "senses": [
         {
           "id": "ja.sense.fukuro-b04.1",
-          "definitionJa": "住まいや室内で使う家具、設備、道具、生活用品。",
+          "definitionJa": "袋は、物を入れて持ち運んだり保管したりするための、紙や布、プラスチックなどでできた入れ物です。",
           "examples": [
             {
-              "sentence": "へやにふくろがあります。",
-              "reading": "へやにふくろがあります",
-              "romaji": "heyanifukurogaarimasu"
+              "sentence": "かいものしたやさいを、ふくろにいれてもちかえりました。",
+              "reading": "かいものしたやさいをふくろにいれてもちかえりました",
+              "romaji": "kaimonoshitayasaiofukuroniiretemochikaerimashita"
             }
           ]
         }
@@ -37599,7 +37599,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.hako-b04",
