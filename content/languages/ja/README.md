@@ -269,5 +269,5 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Corrected 20 batch-04 entries covering hypothetical expressions, probability and certainty, discourse comparison, cords, adhesive tape and common hand tools.
 - Replaced generic category definitions and repeated sentence templates with precise Japanese usage notes and contextual examples.
 - Refreshed kana readings and romaji and incremented source revisions.
-- Strict-audit baseline after this batch: 244 generic definitions and 297 placeholder examples (541 field-level findings). The strict gate remains enabled.
+- Strict-audit baseline after this batch: 244 generic definitions and 298 placeholder examples (542 field-level findings). The strict gate remains enabled.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-38`.
