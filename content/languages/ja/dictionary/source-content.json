@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-38",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-39",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -34699,12 +34699,12 @@
       "senses": [
         {
           "id": "ja.sense.doresshingu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "サラダや肉料理などにかけて、味や香りを加える液状または半液状の調味料です。",
           "examples": [
             {
-              "sentence": "みせでどれっしんぐをちゅうもんしました。",
-              "reading": "みせでどれっしんぐをちゅうもんしました",
-              "romaji": "misededoresshinguochuumonshimashita"
+              "sentence": "さらだにごまどれっしんぐをかけました。",
+              "reading": "さらだにごまどれっしんぐをかけました",
+              "romaji": "saradanigomadoresshinguokakemashita"
             }
           ]
         }
@@ -34718,7 +34718,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.katsuobushi-b04",
@@ -34742,12 +34742,12 @@
       "senses": [
         {
           "id": "ja.sense.katsuobushi-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "かつおを煮てから燻製にし、乾燥させて作る食品で、削って料理のだしや薬味に使います。",
           "examples": [
             {
-              "sentence": "みせでかつおぶしをちゅうもんしました。",
-              "reading": "みせでかつおぶしをちゅうもんしました",
-              "romaji": "misedekatsuobushiochuumonshimashita"
+              "sentence": "おこのみにかつおぶしをたっぷりのせました。",
+              "reading": "おこのみにかつおぶしをたっぷりのせました",
+              "romaji": "okonominikatsuobushiotappurinosemashita"
             }
           ]
         }
@@ -34761,7 +34761,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.konbu-b04",
@@ -34785,12 +34785,12 @@
       "senses": [
         {
           "id": "ja.sense.konbu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "海で育つ褐色の海藻で、うま味のあるだしを取ったり、煮物や佃煮に使ったりします。",
           "examples": [
             {
-              "sentence": "みせでこんぶをちゅうもんしました。",
-              "reading": "みせでこんぶをちゅうもんしました",
-              "romaji": "misedekonbuochuumonshimashita"
+              "sentence": "こんぶをみずにつけて、だしをとりました。",
+              "reading": "こんぶをみずにつけてだしをとりました",
+              "romaji": "konbuomizunitsuketedashiotorimashita"
             }
           ]
         }
@@ -34804,7 +34804,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.wakame-b04",
@@ -34828,12 +34828,12 @@
       "senses": [
         {
           "id": "ja.sense.wakame-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "海で育つ食用の海藻で、味噌汁や酢の物、サラダなどに使われます。",
           "examples": [
             {
-              "sentence": "みせでわかめをちゅうもんしました。",
-              "reading": "みせでわかめをちゅうもんしました",
-              "romaji": "misedewakameochuumonshimashita"
+              "sentence": "みそしるにわかめをいれました。",
+              "reading": "みそしるにわかめをいれました",
+              "romaji": "misoshiruniwakameoiremashita"
             }
           ]
         }
@@ -34847,7 +34847,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.takenoko-b04",
@@ -34871,12 +34871,12 @@
       "senses": [
         {
           "id": "ja.sense.takenoko-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "竹の地下茎から春に出てくる若い芽で、ゆでて煮物や炊き込みご飯などに使います。",
           "examples": [
             {
-              "sentence": "みせでたけのこをちゅうもんしました。",
-              "reading": "みせでたけのこをちゅうもんしました",
-              "romaji": "misedetakenokoochuumonshimashita"
+              "sentence": "はるにとれたたけのこを、にものにしました。",
+              "reading": "はるにとれたたけのこをにものにしました",
+              "romaji": "harunitoretatakenokoonimononishimashita"
             }
           ]
         }
@@ -34890,7 +34890,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.kabocha-b04",
@@ -34914,12 +34914,12 @@
       "senses": [
         {
           "id": "ja.sense.kabocha-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "甘みのある果肉を食べる、皮が硬くて丸みのあるかぼちゃの一種です。",
           "examples": [
             {
-              "sentence": "みせでかぼちゃをちゅうもんしました。",
-              "reading": "みせでかぼちゃをちゅうもんしました",
-              "romaji": "misedekabochaochuumonshimashita"
+              "sentence": "かぼちゃをやわらかくにて、さらだにしました。",
+              "reading": "かぼちゃをやわらかくにてさらだにしました",
+              "romaji": "kabochaoyawarakakunitesaradanishimashita"
             }
           ]
         }
@@ -34933,7 +34933,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.satsumaimo-b04",
@@ -34957,12 +34957,12 @@
       "senses": [
         {
           "id": "ja.sense.satsumaimo-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "皮が赤紫色で中身が黄色いことが多く、加熱すると甘くなる芋です。焼き芋や菓子に使います。",
           "examples": [
             {
-              "sentence": "みせでさつまいもをちゅうもんしました。",
-              "reading": "みせでさつまいもをちゅうもんしました",
-              "romaji": "misedesatsumaimoochuumonshimashita"
+              "sentence": "さつまいもをふかすと、あまいかおりがしました。",
+              "reading": "さつまいもをふかすとあまいかおりがしました",
+              "romaji": "satsumaimoofukasutoamaikaorigashimashita"
             }
           ]
         }
@@ -34976,7 +34976,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.renkon-b04",
@@ -35000,12 +35000,12 @@
       "senses": [
         {
           "id": "ja.sense.renkon-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "蓮の地下茎が太くなった食材で、切ると穴がいくつも見え、煮物や炒め物、天ぷらに使います。",
           "examples": [
             {
-              "sentence": "みせでれんこんをちゅうもんしました。",
-              "reading": "みせでれんこんをちゅうもんしました",
-              "romaji": "misederenkonochuumonshimashita"
+              "sentence": "れんこんをうすくきって、てんぷらにしました。",
+              "reading": "れんこんをうすくきっててんぷらにしました",
+              "romaji": "renkonousukukittetenpuranishimashita"
             }
           ]
         }
@@ -35019,7 +35019,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.gobou-b04",
@@ -35043,12 +35043,12 @@
       "senses": [
         {
           "id": "ja.sense.gobou-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "細長い根を食べる野菜で、独特の香りと歯ごたえがあり、きんぴらや煮物に使われます。",
           "examples": [
             {
-              "sentence": "みせでごぼうをちゅうもんしました。",
-              "reading": "みせでごぼうをちゅうもんしました",
-              "romaji": "misedegobouochuumonshimashita"
+              "sentence": "ごぼうをほそくきって、きんぴらにしました。",
+              "reading": "ごぼうをほそくきってきんぴらにしました",
+              "romaji": "gobouohosokukittekinpiranishimashita"
             }
           ]
         }
@@ -35062,7 +35062,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.piiman-b04",
@@ -35086,12 +35086,12 @@
       "senses": [
         {
           "id": "ja.sense.piiman-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "緑色で中が空洞になった、苦みのある甘唐辛子の一種です。炒め物や肉詰めなどに使います。",
           "examples": [
             {
-              "sentence": "みせでぴーまんをちゅうもんしました。",
-              "reading": "みせでぴーまんをちゅうもんしました",
-              "romaji": "misedepiimanochuumonshimashita"
+              "sentence": "ぴーまんのなかに、ひきにくをつめてやきました。",
+              "reading": "ぴーまんのなかにひきにくをつめてやきました",
+              "romaji": "piimannonakanihikinikuotsumeteyakimashita"
             }
           ]
         }
@@ -35105,7 +35105,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.nasu-b04",
@@ -35129,12 +35129,12 @@
       "senses": [
         {
           "id": "ja.sense.nasu-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "紫色の皮と柔らかい果肉を持つ野菜で、焼く、煮る、揚げるなどさまざまな調理法で食べます。",
           "examples": [
             {
-              "sentence": "みせでなすをちゅうもんしました。",
-              "reading": "みせでなすをちゅうもんしました",
-              "romaji": "misedenasuochuumonshimashita"
+              "sentence": "なすをあぶらでいためて、しょうゆであじつけしました。",
+              "reading": "なすをあぶらでいためてしょうゆであじつけしました",
+              "romaji": "nasuoaburadeitameteshouyudeajitsukeshimashita"
             }
           ]
         }
@@ -35148,7 +35148,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.moyashi-b04",
@@ -35172,12 +35172,12 @@
       "senses": [
         {
           "id": "ja.sense.moyashi-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "豆などの種を暗い場所で発芽させた若い芽と茎で、炒め物や汁物によく使われます。",
           "examples": [
             {
-              "sentence": "みせでもやしをちゅうもんしました。",
-              "reading": "みせでもやしをちゅうもんしました",
-              "romaji": "misedemoyashiochuumonshimashita"
+              "sentence": "もやしをさっとゆでて、らーめんにのせました。",
+              "reading": "もやしをさっとゆでてらーめんにのせました",
+              "romaji": "moyashiosattoyudeteraamenninosemashita"
             }
           ]
         }
@@ -35191,7 +35191,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.toumorokoshi-b04",
@@ -35215,12 +35215,12 @@
       "senses": [
         {
           "id": "ja.sense.toumorokoshi-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "粒の多い実を食べる穀物で、甘みがあり、ゆでたり焼いたりして食べるほか、加工食品にも使われます。",
           "examples": [
             {
-              "sentence": "みせでとうもろこしをちゅうもんしました。",
-              "reading": "みせでとうもろこしをちゅうもんしました",
-              "romaji": "misedetoumorokoshiochuumonshimashita"
+              "sentence": "ゆでたとうもろこしに、しおをふりました。",
+              "reading": "ゆでたとうもろこしにしおをふりました",
+              "romaji": "yudetatoumorokoshinishioofurimashita"
             }
           ]
         }
@@ -35234,7 +35234,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.edamame-b04",
@@ -35258,12 +35258,12 @@
       "senses": [
         {
           "id": "ja.sense.edamame-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "大豆がまだ熟していないうちに収穫したもので、さやごとゆでて豆を食べます。",
           "examples": [
             {
-              "sentence": "みせでえだまめをちゅうもんしました。",
-              "reading": "みせでえだまめをちゅうもんしました",
-              "romaji": "misedeedamameochuumonshimashita"
+              "sentence": "えだまめをしおゆでにして、おつまみにしました。",
+              "reading": "えだまめをしおゆでにしておつまみにしました",
+              "romaji": "edamameoshioyudenishiteotsumaminishimashita"
             }
           ]
         }
@@ -35277,7 +35277,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.soramame-b04",
@@ -35301,12 +35301,12 @@
       "senses": [
         {
           "id": "ja.sense.soramame-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "大きなさやに数個の豆が入る豆類で、若い豆をゆでたり焼いたりして食べます。",
           "examples": [
             {
-              "sentence": "みせでそらまめをちゅうもんしました。",
-              "reading": "みせでそらまめをちゅうもんしました",
-              "romaji": "misedesoramameochuumonshimashita"
+              "sentence": "そらまめのかわをむいて、しおでゆでました。",
+              "reading": "そらまめのかわをむいてしおでゆでました",
+              "romaji": "soramamenokawaomuiteshiodeyudemashita"
             }
           ]
         }
@@ -35320,7 +35320,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.ingen-b04",
@@ -35344,12 +35344,12 @@
       "senses": [
         {
           "id": "ja.sense.ingen-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "細長いさやごと食べる豆の野菜で、ゆで物や炒め物、和え物などに使われます。",
           "examples": [
             {
-              "sentence": "みせでいんげんをちゅうもんしました。",
-              "reading": "みせでいんげんをちゅうもんしました",
-              "romaji": "misedeingenochuumonshimashita"
+              "sentence": "いんげんをゆでて、ごまあえにしました。",
+              "reading": "いんげんをゆでてごまあえにしました",
+              "romaji": "ingenoyudetegomaaenishimashita"
             }
           ]
         }
@@ -35363,7 +35363,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.paseri-b04",
@@ -35387,12 +35387,12 @@
       "senses": [
         {
           "id": "ja.sense.paseri-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "細かく縮れた葉と強い香りを持つハーブで、料理の飾りや香りづけに使われます。",
           "examples": [
             {
-              "sentence": "みせでぱせりをちゅうもんしました。",
-              "reading": "みせでぱせりをちゅうもんしました",
-              "romaji": "misedepaseriochuumonshimashita"
+              "sentence": "ぱせりをきざんで、すーぷにちらしました。",
+              "reading": "ぱせりをきざんですーぷにちらしました",
+              "romaji": "paseriokizandesuupunichirashimashita"
             }
           ]
         }
@@ -35406,7 +35406,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.serori-b04",
@@ -35430,12 +35430,12 @@
       "senses": [
         {
           "id": "ja.sense.serori-b04.1",
-          "definitionJa": "食事や調理に関係する食品・料理・調味料の一つ。",
+          "definitionJa": "独特の香りと歯切れのよい茎を持つ野菜で、生で食べたり、スープや炒め物に加えたりします。",
           "examples": [
             {
-              "sentence": "みせでせろりをちゅうもんしました。",
-              "reading": "みせでせろりをちゅうもんしました",
-              "romaji": "misedeseroriochuumonshimashita"
+              "sentence": "せろりをうすくきって、さらだにいれました。",
+              "reading": "せろりをうすくきってさらだにいれました",
+              "romaji": "seroriousukukittesaradaniiremashita"
             }
           ]
         }
@@ -35449,7 +35449,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ja.word.oshiire-b04",
