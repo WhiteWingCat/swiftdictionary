@@ -17,7 +17,7 @@ REVIEWER = "Qwen/Qwen3-4B-GGUF"
 REVIEWER_REV = "bc640142c66e1fdd12af0bd68f40445458f3869b"
 REVIEWER_FILES = ["Qwen3-4B-Q4_K_M.gguf"]
 REVIEWER_SHA256 = "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
-QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-36-japanese-kanji-preservation"
+QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-37-japanese-polysemy-headword-guard"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -27,9 +27,9 @@ CPU_THREADS = max(1, min(2, os.cpu_count() or 2))
 # reviewer remains responsible for open-vocabulary terms; this only rejects a
 # known headword when it maps to a different established concept in another language.
 HEADWORD_CONCEPTS = {
-    "en": {"door":"door", "window":"window", "water":"water", "air":"air"},
-    "zh": {"门":"door", "窗户":"window", "水":"water", "空气":"air"},
-    "ms": {"pintu":"door", "tingkap":"window", "air":"water", "udara":"air"},
+    "en": {"door":"door", "window":"window", "water":"water", "air":"air", "peach":"peach", "legs":"leg", "leg":"leg", "thigh":"leg", "cashew":"cashew", "mango":"mango"},
+    "zh": {"门":"door", "窗户":"window", "水":"water", "空气":"air", "桃":"peach", "桃子":"peach", "腰果":"cashew", "大腿":"leg", "腿":"leg", "芒果":"mango"},
+    "ms": {"pintu":"door", "tingkap":"window", "air":"water", "udara":"air", "pic":"peach", "buah pic":"peach", "dada":"chest", "paha":"leg", "kaki":"leg", "gajus":"cashew", "mangga":"mango"},
     "ja": {"ドア":"door", "扉":"door", "窓":"window", "水":"water", "空気":"air"},
 }
 
@@ -45,6 +45,16 @@ def known_headword_contradiction(record):
     source_headword=unicodedata.normalize("NFC",str(source.get("headword", "")).strip()).casefold()
     target_headword=unicodedata.normalize("NFC",str(target.get("headword", "")).strip()).casefold()
     source_concept=source_aliases.get(source_headword)
+    if source_language == "ja" and source_headword == "もも":
+        definition = str(source.get("definition", "")) + " " + " ".join(
+            str(sense.get("definition", "")) for sense in source.get("senses", []) if isinstance(sense, dict)
+        )
+        # もも is polysemous (peach / thigh). Use the supplied Japanese definition
+        # to select the concept; never infer the fruit sense from the spelling alone.
+        if any(marker in definition for marker in ("果物", "果実", "果肉", "甘い香り", "桃")):
+            source_concept = "peach"
+        elif any(marker in definition for marker in ("太もも", "大腿", "脚の上部", "足の付け根")):
+            source_concept = "leg"
     target_concept=target_aliases.get(target_headword)
     if source_concept and target_concept and source_concept != target_concept:
         return "Incorrect headword: '"+str(target.get("headword"))+"' does not match source concept '"+source_concept+"'"
