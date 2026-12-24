@@ -206,3 +206,12 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Refreshed kana readings and romaji and incremented source revisions.
 - Strict-audit baseline after this batch: 385 generic definitions and 438 placeholder examples (823 findings). The strict gate remains enabled.
 - Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-31`.
+
+
+### Quality remediation batch 32
+
+- Corrected 20 batch-04 household storage, tableware and kitchen-tool entries.
+- Replaced generic category definitions and repeated room-existence examples with word-specific meanings and practical contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 365 generic definitions and 418 placeholder examples (783 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-32`.
