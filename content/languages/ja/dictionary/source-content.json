@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-27",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-28",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -21323,12 +21323,12 @@
       "senses": [
         {
           "id": "ja.sense.kami.1",
-          "definitionJa": "かみ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "頭皮から生えている糸状のもの。人の髪の毛を指す。",
           "examples": [
             {
-              "sentence": "「かみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かみがのびたので、きょうびようしつへいきました。",
+              "reading": "かみがのびたのできょうびようしつへいきました",
+              "romaji": "kamiganobitanodekyoubiyoushitsuheikimashita"
             }
           ]
         }
@@ -21342,7 +21342,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -21624,12 +21624,12 @@
       "senses": [
         {
           "id": "ja.sense.kuchibiru.1",
-          "definitionJa": "くちびる。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "口の周りにある、上下二つの柔らかい部分。食べたり話したりするときに使う。",
           "examples": [
             {
-              "sentence": "「くちびる」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "くちびるがかわいたので、りっぷくりーむをぬりました。",
+              "reading": "くちびるがかわいたのでりっぷくりーむをぬりました",
+              "romaji": "kuchibirugakawaitanoderippukuri-muonurimashita"
             }
           ]
         }
@@ -21643,7 +21643,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -21667,12 +21667,12 @@
       "senses": [
         {
           "id": "ja.sense.shita.1",
-          "definitionJa": "した。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "口の中にある筋肉の器官。味を感じたり、食べ物を動かしたり、発音を助けたりする。",
           "examples": [
             {
-              "sentence": "「した」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "からいものをたべて、したがひりひりしました。",
+              "reading": "からいものをたべてしたがひりひりしました",
+              "romaji": "karaimonootabeteshitagahirihirishimashita"
             }
           ]
         }
@@ -21686,7 +21686,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -21968,12 +21968,12 @@
       "senses": [
         {
           "id": "ja.sense.tekubi.1",
-          "definitionJa": "てくび。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "手と腕の間にある関節部分。手を曲げたり回したりできる。",
           "examples": [
             {
-              "sentence": "「てくび」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おもいにもつをもって、てくびがいたくなりました。",
+              "reading": "おもいにもつをもっててくびがいたくなりました",
+              "romaji": "omoinimotsuomottetekubigaitakunarimashita"
             }
           ]
         }
@@ -21987,7 +21987,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -22097,12 +22097,12 @@
       "senses": [
         {
           "id": "ja.sense.mune.1",
-          "definitionJa": "むね。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "首の下から腹の上までの、体の前側の部分。心臓や肺などがある。",
           "examples": [
             {
-              "sentence": "「むね」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はしると、むねがどきどきしました。",
+              "reading": "はしるとむねがどきどきしました",
+              "romaji": "hashirutomunegadokidokishimashita"
             }
           ]
         }
@@ -22116,7 +22116,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -22226,12 +22226,12 @@
       "senses": [
         {
           "id": "ja.sense.onaka.1",
-          "definitionJa": "おなか。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "胸より下にある体の前側の部分。胃や腸などの消化器がある。",
           "examples": [
             {
-              "sentence": "「おなか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ひるごはんをたべたら、おなかがいっぱいになりました。",
+              "reading": "ひるごはんをたべたらおなかがいっぱいになりました",
+              "romaji": "hirugohanotabetaraonakagaippaininarimashita"
             }
           ]
         }
@@ -22245,7 +22245,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -22269,12 +22269,12 @@
       "senses": [
         {
           "id": "ja.sense.oheso.1",
-          "definitionJa": "おへそ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "腹部の中央にある小さなくぼみ。へその緒がつながっていた跡。",
           "examples": [
             {
-              "sentence": "「おへそ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あかちゃんのおへそを、やさしくふきました。",
+              "reading": "あかちゃんのおへそをやさしくふきました",
+              "romaji": "akachannoohesooyasashikufukimashita"
             }
           ]
         }
@@ -22288,7 +22288,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -22312,12 +22312,12 @@
       "senses": [
         {
           "id": "ja.sense.oshiri.1",
-          "definitionJa": "おしり。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "腰の下にある、左右の臀部を含む体の部分。座るときに体重を支える。",
           "examples": [
             {
-              "sentence": "「おしり」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ながいあいだすわっていたので、おしりがいたくなりました。",
+              "reading": "ながいあいだすわっていたのでおしりがいたくなりました",
+              "romaji": "nagaiaidasuwatteitanodeoshirigaitakunarimashita"
             }
           ]
         }
@@ -22331,7 +22331,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -22441,12 +22441,12 @@
       "senses": [
         {
           "id": "ja.sense.fukurahagi.1",
-          "definitionJa": "ふくらはぎ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "膝の裏から足首までの後ろ側にある、ふくらんだ筋肉の部分。",
           "examples": [
             {
-              "sentence": "「ふくらはぎ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "うんどうのあと、ふくらはぎをゆっくりのばしました。",
+              "reading": "うんどうのあとふくらはぎをゆっくりのばしました",
+              "romaji": "undounoatofukurahagioyukkurinobashimashita"
             }
           ]
         }
@@ -22460,7 +22460,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -22484,12 +22484,12 @@
       "senses": [
         {
           "id": "ja.sense.kakato.1",
-          "definitionJa": "かかと。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "足の裏の後ろ端にある、丸く硬い部分。歩いたり立ったりするときに体重を支える。",
           "examples": [
             {
-              "sentence": "「かかと」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あたらしいくつであるいたら、かかとにまめができました。",
+              "reading": "あたらしいくつであるいたらかかとにまめができました",
+              "romaji": "atarashiikutsudearuitarakakatonimamegadekimashita"
             }
           ]
         }
@@ -22503,7 +22503,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -22527,12 +22527,12 @@
       "senses": [
         {
           "id": "ja.sense.kokoro.1",
-          "definitionJa": "こころ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "人の感情、考え、意志などが生まれると考えられる内面。",
           "examples": [
             {
-              "sentence": "「こころ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "やさしいことばをかけてもらい、こころがあたたかくなりました。",
+              "reading": "やさしいことばをかけてもらいこころがあたたかくなりました",
+              "romaji": "yasashiikotobaokaketemoraikokorogaatatakakunarimashita"
             }
           ]
         }
@@ -22546,7 +22546,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -22570,12 +22570,12 @@
       "senses": [
         {
           "id": "ja.sense.nou.1",
-          "definitionJa": "のう。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "頭蓋骨の中にあり、考えることや記憶、体の働きを調整する器官。",
           "examples": [
             {
-              "sentence": "「のう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "のうは、からだからおくられるじょうほうをしょりします。",
+              "reading": "のうはからだからおくられるじょうほうをしょりします",
+              "romaji": "nouhakaradakaraokurarerujouhouoshorishimasu"
             }
           ]
         }
@@ -22589,7 +22589,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -22656,12 +22656,12 @@
       "senses": [
         {
           "id": "ja.sense.kinniku.1",
-          "definitionJa": "きんにく。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "体を動かしたり姿勢を保ったりするために収縮する組織。",
           "examples": [
             {
-              "sentence": "「きんにく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "まいにちあるいて、あしのきんにくをきたえています。",
+              "reading": "まいにちあるいてあしのきんにくをきたえています",
+              "romaji": "mainichiaruiteashinokinnikuokitaeteimasu"
             }
           ]
         }
@@ -22675,7 +22675,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -22699,12 +22699,12 @@
       "senses": [
         {
           "id": "ja.sense.chi.1",
-          "definitionJa": "ち。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "血管の中を流れ、酸素や栄養などを全身に運ぶ液体。",
           "examples": [
             {
-              "sentence": "「ち」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ころんでひざをすりむき、すこしちがでました。",
+              "reading": "ころんでひざをすりむきすこしちがでました",
+              "romaji": "korondehizaosurimukisukoshichigademashita"
             }
           ]
         }
@@ -22718,7 +22718,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -22785,12 +22785,12 @@
       "senses": [
         {
           "id": "ja.sense.iki.1",
-          "definitionJa": "いき。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "肺などから出入りする空気。また、呼吸によって吐き出す空気。",
           "examples": [
             {
-              "sentence": "「いき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はしったあと、いきをととのえてからはなしはじめました。",
+              "reading": "はしったあといきをととのえてからはなしはじめました",
+              "romaji": "hashittaatoikiototonoetekarahanashihajimemashita"
             }
           ]
         }
@@ -22804,7 +22804,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -22828,12 +22828,12 @@
       "senses": [
         {
           "id": "ja.sense.kokyuu.1",
-          "definitionJa": "こきゅう。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "空気を吸って酸素を取り入れ、二酸化炭素を吐き出す体の働き。",
           "examples": [
             {
-              "sentence": "「こきゅう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "およぐときは、みずのなかではくこきゅうをれんしゅうします。",
+              "reading": "およぐときはみずのなかではくこきゅうをれんしゅうします",
+              "romaji": "oyogutokihamizunonakadehakukokyuuorenshuushimasu"
             }
           ]
         }
@@ -22847,7 +22847,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -22957,12 +22957,12 @@
       "senses": [
         {
           "id": "ja.sense.kayumi.1",
-          "definitionJa": "かゆみ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "皮膚などに生じ、かきたくなる不快な感覚。",
           "examples": [
             {
-              "sentence": "「かゆみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "むしにさされたところに、つよいかゆみがあります。",
+              "reading": "むしにさされたところにつよいかゆみがあります",
+              "romaji": "mushinisasaretatokoronitsuyoikayumigaarimasu"
             }
           ]
         }
@@ -22976,7 +22976,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "nature"
       ]
@@ -23000,12 +23000,12 @@
       "senses": [
         {
           "id": "ja.sense.seki.1",
-          "definitionJa": "せき。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "気道に入った異物や分泌物などを बाहरへ出すため、急に強く息を吐く反応。",
           "examples": [
             {
-              "sentence": "「せき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かぜをひいて、よるになるとせきがでます。",
+              "reading": "かぜをひいてよるになるとせきがでます",
+              "romaji": "kazeohiiteyoruninarutosekigademasu"
             }
           ]
         }
@@ -23019,7 +23019,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23043,12 +23043,12 @@
       "senses": [
         {
           "id": "ja.sense.kushami.1",
-          "definitionJa": "くしゃみ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "鼻や喉への刺激によって、空気を急に強く鼻や口から出す反射。",
           "examples": [
             {
-              "sentence": "「くしゃみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ほこりをすいこんで、なんどもくしゃみがでました。",
+              "reading": "ほこりをすいこんでなんどもくしゃみがでました",
+              "romaji": "hokoriosuikondenandomokushamigademashita"
             }
           ]
         }
@@ -23062,7 +23062,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23086,12 +23086,12 @@
       "senses": [
         {
           "id": "ja.sense.hanamizu.1",
-          "definitionJa": "はなみず。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "鼻の中から出る液体。風邪やアレルギーなどで量が増えることがある。",
           "examples": [
             {
-              "sentence": "「はなみず」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "はながつまって、はなみずもとまりません。",
+              "reading": "はながつまってはなみずもとまりません",
+              "romaji": "hanagatsumattehanamizumotomarimasen"
             }
           ]
         }
@@ -23105,7 +23105,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "food"
       ]
@@ -23172,12 +23172,12 @@
       "senses": [
         {
           "id": "ja.sense.kega.1",
-          "definitionJa": "けが。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "事故や転倒などによって、体の一部を傷つけること。",
           "examples": [
             {
-              "sentence": "「けが」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ころんであしにけがをしたので、てあてをうけました。",
+              "reading": "ころんであしにけがをしたのでてあてをうけました",
+              "romaji": "korondeashinikegaoshitanodeteateoukemashita"
             }
           ]
         }
@@ -23191,7 +23191,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -23215,12 +23215,12 @@
       "senses": [
         {
           "id": "ja.sense.nemuke.1",
-          "definitionJa": "ねむけ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "眠りたいと感じる状態。目が重くなったり集中しにくくなったりする。",
           "examples": [
             {
-              "sentence": "「ねむけ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ひるごはんのあと、つよいねむけをかんじました。",
+              "reading": "ひるごはんのあとつよいねむけをかんじました",
+              "romaji": "hirugohannoatotsuyoinemukeokanjimashita"
             }
           ]
         }
@@ -23234,7 +23234,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23258,12 +23258,12 @@
       "senses": [
         {
           "id": "ja.sense.tsukare.1",
-          "definitionJa": "つかれ。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "体や心を使ったあとに生じる、力が出にくい状態や疲労感。",
           "examples": [
             {
-              "sentence": "「つかれ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しごとがおわるころには、つかれがたまっていました。",
+              "reading": "しごとがおわるころにはつかれがたまっていました",
+              "romaji": "shigotogaowarukoronihatsukaregatamatteimashita"
             }
           ]
         }
@@ -23277,7 +23277,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23301,12 +23301,12 @@
       "senses": [
         {
           "id": "ja.sense.kenkou.1",
-          "definitionJa": "けんこう。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "体や心の状態が良く、病気や不調が少ないこと。",
           "examples": [
             {
-              "sentence": "「けんこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "けんこうをたもつために、よくねてよくたべています。",
+              "reading": "けんこうをたもつためによくねてよくたべています",
+              "romaji": "kenkouotamotsutameniyokuneteyokutabeteimasu"
             }
           ]
         }
@@ -23320,7 +23320,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -23344,12 +23344,12 @@
       "senses": [
         {
           "id": "ja.sense.taion.1",
-          "definitionJa": "たいおん。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "人や動物の体の温度。健康状態を確かめる目安の一つ。",
           "examples": [
             {
-              "sentence": "「たいおん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねつがあるかどうか、たいおんをはかりました。",
+              "reading": "ねつがあるかどうかたいおんをはかりました",
+              "romaji": "netsugaarukadoukataionohakarimashita"
             }
           ]
         }
@@ -23363,7 +23363,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -23430,12 +23430,12 @@
       "senses": [
         {
           "id": "ja.sense.shohou.1",
-          "definitionJa": "しょほう。身体の部位、健康状態、医療、感覚に関係する語。",
+          "definitionJa": "医師などが薬の種類や使い方を決めて指示すること。また、その指示内容。",
           "examples": [
             {
-              "sentence": "「しょほう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しんさつのあと、いしゃがくすりをしょほうしました。",
+              "reading": "しんさつのあといしゃがくすりをしょほうしました",
+              "romaji": "shinsatsunoatoishagakusurioshohoushimashita"
             }
           ]
         }
@@ -23449,7 +23449,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
