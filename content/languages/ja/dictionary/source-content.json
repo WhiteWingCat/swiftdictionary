@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-39",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-40",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -28031,12 +28031,12 @@
       "senses": [
         {
           "id": "ja.sense.riyuu.1",
-          "definitionJa": "りゆう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "理由は、ある行動や判断をしたり、物事が起きたりした根拠やわけを指します。",
           "examples": [
             {
-              "sentence": "「りゆう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そのせつめいには、はんだんのりゆうがはっきりかいてあります。",
+              "reading": "そのせつめいにははんだんのりゆうがはっきりかいてあります",
+              "romaji": "sonosetsumeinihahandannoriyuugahakkirikaitearimasu"
             }
           ]
         }
@@ -28050,7 +28050,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28074,12 +28074,12 @@
       "senses": [
         {
           "id": "ja.sense.mokuteki.1",
-          "definitionJa": "もくてき。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "目的は、行動や計画を通じて達成しようとする目標や、何かをするねらいです。",
           "examples": [
             {
-              "sentence": "「もくてき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このりょこうのもくてきは、しぜんをまなぶことです。",
+              "reading": "このりょこうのもくてきはしぜんをまなぶことです",
+              "romaji": "konoryokounomokutekihashizenomanabukotodesu"
             }
           ]
         }
@@ -28093,7 +28093,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -28117,12 +28117,12 @@
       "senses": [
         {
           "id": "ja.sense.genin.1",
-          "definitionJa": "げんいん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "原因は、ある出来事や結果を引き起こしたもとになる事柄です。",
           "examples": [
             {
-              "sentence": "「げんいん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんしゃがおくれたげんいんは、せんろのてんけんでした。",
+              "reading": "でんしゃがおくれたげんいんはせんろのてんけんでした",
+              "romaji": "denshagaokuretageninhasenronotenkendeshita"
             }
           ]
         }
@@ -28136,7 +28136,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28160,12 +28160,12 @@
       "senses": [
         {
           "id": "ja.sense.eikyou.1",
-          "definitionJa": "えいきょう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "影響は、ある物事の働きによって、別の物事の状態や結果が変わることです。",
           "examples": [
             {
-              "sentence": "「えいきょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねぶそくは、しごとのしゅうちゅうりょくにえいきょうします。",
+              "reading": "ねぶそくはしごとのしゅうちゅうりょくにえいきょうします",
+              "romaji": "nebusokuhashigotonoshuuchuuryokunieikyoushimasu"
             }
           ]
         }
@@ -28179,7 +28179,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -28203,12 +28203,12 @@
       "senses": [
         {
           "id": "ja.sense.kanousei.1",
-          "definitionJa": "かのうせい。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "可能性は、ある出来事が起こったり、計画などが実現したりする見込みです。",
           "examples": [
             {
-              "sentence": "「かのうせい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "れんしゅうをつづければ、じょうずになるかのうせいがあります。",
+              "reading": "れんしゅうをつづければじょうずになるかのうせいがあります",
+              "romaji": "renshuuotsuzukerebajouzuninarukanouseigaarimasu"
             }
           ]
         }
@@ -28222,7 +28222,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -28246,12 +28246,12 @@
       "senses": [
         {
           "id": "ja.sense.hitsuyou.1",
-          "definitionJa": "ひつよう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "必要は、目的を達成したり物事を成り立たせたりするために、なくてはならないことです。",
           "examples": [
             {
-              "sentence": "「ひつよう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しゅっぱつまえに、きっぷをかくにんするひつようがあります。",
+              "reading": "しゅっぱつまえにきっぷをかくにんするひつようがあります",
+              "romaji": "shuppatsumaenikippuokakuninsuruhitsuyougaarimasu"
             }
           ]
         }
@@ -28265,7 +28265,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28289,12 +28289,12 @@
       "senses": [
         {
           "id": "ja.sense.juuyou.1",
-          "definitionJa": "じゅうよう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "重要は、価値や意味が大きく、特に注意したり大切に扱ったりする必要があることです。",
           "examples": [
             {
-              "sentence": "「じゅうよう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あんぜんをまもることは、なによりもじゅうようです。",
+              "reading": "あんぜんをまもることはなによりもじゅうようです",
+              "romaji": "anzenomamorukotohananiyorimojuuyoudesu"
             }
           ]
         }
@@ -28308,7 +28308,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28332,12 +28332,12 @@
       "senses": [
         {
           "id": "ja.sense.fukuzatsu.1",
-          "definitionJa": "ふくざつ。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "複雑は、要素や関係が多く、仕組みを理解したり整理したりするのが簡単ではない様子です。",
           "examples": [
             {
-              "sentence": "「ふくざつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このもんだいは、いくつものじょうけんがあってふくざつです。",
+              "reading": "このもんだいはいくつものじょうけんがあってふくざつです",
+              "romaji": "konomondaihaikutsumonojoukengaattefukuzatsudesu"
             }
           ]
         }
@@ -28351,7 +28351,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "objects"
       ]
@@ -28375,12 +28375,12 @@
       "senses": [
         {
           "id": "ja.sense.kantan.1",
-          "definitionJa": "かんたん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "簡単は、仕組みや手順が単純で、あまり難しくなく行える様子です。",
           "examples": [
             {
-              "sentence": "「かんたん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このあぷりは、そうさがかんたんなので、すぐにつかえます。",
+              "reading": "このあぷりはそうさがかんたんなのですぐにつかえます",
+              "romaji": "konoapurihasousagakantannanodesugunitsukaemasu"
             }
           ]
         }
@@ -28394,7 +28394,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28418,12 +28418,12 @@
       "senses": [
         {
           "id": "ja.sense.seikaku.1",
-          "definitionJa": "せいかく。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "正確は、情報や作業に間違いがなく、事実や決められた基準に合っている様子です。",
           "examples": [
             {
-              "sentence": "「せいかく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "けんさのけっかは、きろくとせいかくにいっちしました。",
+              "reading": "けんさのけっかはきろくとせいかくにいっちしました",
+              "romaji": "kensanokekkahakirokutoseikakuniicchishimashita"
             }
           ]
         }
@@ -28437,7 +28437,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28461,12 +28461,12 @@
       "senses": [
         {
           "id": "ja.sense.shousai.1",
-          "definitionJa": "しょうさい。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "詳細は、全体だけでなく、細かな点まで具体的に示したり説明したりすることです。",
           "examples": [
             {
-              "sentence": "「しょうさい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "もうすこししょうさいなじょうほうを、おしえてください。",
+              "reading": "もうすこししょうさいなじょうほうをおしえてください",
+              "romaji": "mousukoshishousainajouhouooshietekudasai"
             }
           ]
         }
@@ -28480,7 +28480,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28504,12 +28504,12 @@
       "senses": [
         {
           "id": "ja.sense.gutaiteki.1",
-          "definitionJa": "ぐたいてき。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "具体的は、実際の例や形がはっきりしていて、内容を思い浮かべやすい様子です。",
           "examples": [
             {
-              "sentence": "「ぐたいてき」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ぐたいてきなれいをあげると、いみがわかりやすくなります。",
+              "reading": "ぐたいてきなれいをあげるといみがわかりやすくなります",
+              "romaji": "gutaitekinareioagerutoimigawakariyasukunarimasu"
             }
           ]
         }
@@ -28523,7 +28523,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -28547,12 +28547,12 @@
       "senses": [
         {
           "id": "ja.sense.chuushou.1",
-          "definitionJa": "ちゅうしょう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "抽象は、個々の物事から共通する特徴を取り出し、具体的な形から離れて考えることです。",
           "examples": [
             {
-              "sentence": "「ちゅうしょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちゅうしょうてきなかんがえを、えでせつめいしました。",
+              "reading": "ちゅうしょうてきなかんがえをえでせつめいしました",
+              "romaji": "chuushoutekinakangaeoedesetsumeishimashita"
             }
           ]
         }
@@ -28566,7 +28566,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28590,12 +28590,12 @@
       "senses": [
         {
           "id": "ja.sense.kihon.1",
-          "definitionJa": "きほん。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "基本は、物事を成り立たせる土台となる知識、方法、考え方などです。",
           "examples": [
             {
-              "sentence": "「きほん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "りょうりのきほんをまなんでから、あれんじにちょうせんします。",
+              "reading": "りょうりのきほんをまなんでからあれんじにちょうせんします",
+              "romaji": "ryourinokihonomanandekaraarenjinichousenshimasu"
             }
           ]
         }
@@ -28609,7 +28609,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28633,12 +28633,12 @@
       "senses": [
         {
           "id": "ja.sense.ouyou.1",
-          "definitionJa": "おうよう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "応用は、基本として学んだ知識や技術を、別の場面や実際の問題に合わせて使うことです。",
           "examples": [
             {
-              "sentence": "「おうよう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ならったぶんぽうを、じっさいのかいわにおうようしました。",
+              "reading": "ならったぶんぽうをじっさいのかいわにおうようしました",
+              "romaji": "narattabunpouojissainokaiwaniouyoushimashita"
             }
           ]
         }
@@ -28652,7 +28652,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28676,12 +28676,12 @@
       "senses": [
         {
           "id": "ja.sense.joutai.1",
-          "definitionJa": "じょうたい。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "状態は、人や物、物事がある時点でどのようなありさまにあるかを表します。",
           "examples": [
             {
-              "sentence": "「じょうたい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ねつがあるので、からだのじょうたいをかくにんします。",
+              "reading": "ねつがあるのでからだのじょうたいをかくにんします",
+              "romaji": "netsugaarunodekaradanojoutaiokakuninshimasu"
             }
           ]
         }
@@ -28695,7 +28695,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28719,12 +28719,12 @@
       "senses": [
         {
           "id": "ja.sense.joukyou.1",
-          "definitionJa": "じょうきょう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "状況は、その場で起きていることや周囲の条件を含めた、物事のありさまです。",
           "examples": [
             {
-              "sentence": "「じょうきょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "じこくによって、えきのこんざつじょうきょうがかわります。",
+              "reading": "じこくによってえきのこんざつじょうきょうがかわります",
+              "romaji": "jikokuniyotteekinokonzatsujoukyougakawarimasu"
             }
           ]
         }
@@ -28738,7 +28738,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "time"
       ]
@@ -28762,12 +28762,12 @@
       "senses": [
         {
           "id": "ja.sense.baai.1",
-          "definitionJa": "ばあい。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "場合は、ある条件や特定の事態に当てはまるとき、その状況を指して使う言葉です。",
           "examples": [
             {
-              "sentence": "「ばあい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あめがふるばあいは、うんどうかいをえんきします。",
+              "reading": "あめがふるばあいはうんどうかいをえんきします",
+              "romaji": "amegafurubaaihaundoukaioenkishimasu"
             }
           ]
         }
@@ -28781,7 +28781,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28805,12 +28805,12 @@
       "senses": [
         {
           "id": "ja.sense.keikou.1",
-          "definitionJa": "けいこう。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "傾向は、物事が特定の方向や性質に向かいやすいという、繰り返し見られる特徴です。",
           "examples": [
             {
-              "sentence": "「けいこう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "さいきん、このちいきではあめのひがふえるけいこうがあります。",
+              "reading": "さいきんこのちいきではあめのひがふえるけいこうがあります",
+              "romaji": "saikinkonochiikidehaamenohigafuerukeikougaarimasu"
             }
           ]
         }
@@ -28824,7 +28824,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -28848,12 +28848,12 @@
       "senses": [
         {
           "id": "ja.sense.henka.1",
-          "definitionJa": "へんか。考え、判断、状態、変化、程度などを表す抽象語。",
+          "definitionJa": "変化は、物事の状態、性質、形などが、それまでとは違うものになることです。",
           "examples": [
             {
-              "sentence": "「へんか」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "きせつがかわると、やさいのねだんにもへんかがでます。",
+              "reading": "きせつがかわるとやさいのねだんにもへんかがでます",
+              "romaji": "kisetsugakawarutoyasainonedannimohenkagademasu"
             }
           ]
         }
@@ -28867,7 +28867,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
