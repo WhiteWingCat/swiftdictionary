@@ -48,3 +48,12 @@ Project: `SwiftDictionary Indie Staging` (`ivatvkfrtifgfheeaelj`). All queries b
 - No Staging writes, queue activation changes, worker restarts, stale-lock resets, full-course scans, or translation publication occurred.
 - No paid model/API activation or recurring service was introduced.
 - PR #62 remains unmerged. Owner's merge approval is not used to bypass unresolved target-branch conflicts or failed CI.
+
+
+## Staging worker dispatch blocker confirmed after checkpoint
+
+- Read-only inspection of Staging Edge Function `translation-runner-bridge` confirms it is ACTIVE version **15**, with QA profile `u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-36-japanese-kanji-preservation`.
+- Its deployed OIDC allowlist accepts actor `WhiteWingCat` only. The current GitHub Actions worker uses actor `github-actions[bot]` for scheduled/manual dispatch.
+- Latest Staging worker dispatch run `51492319953` (2026-12-24 02:32 UTC) failed all three worker slots at the OIDC identity check with HTTP 401: `GitHub workflow identity is not authorized for this translation worker.` No queue claims or translation work occurred in that run.
+- The feature branch contains a narrowly scoped `github-actions[bot]` actor allowance and profile synchronization tests, but this bridge change has **not** been deployed to Staging. The target branch's QA-37 changes alone do not resolve the actor mismatch.
+- A Staging bridge deployment is an operational change and remains separately approval-gated. Do not deploy, change worker controls, reclaim stale locks, retry jobs or publish translations without explicit owner approval.
