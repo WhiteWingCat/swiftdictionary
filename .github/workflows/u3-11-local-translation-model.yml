@@ -127,7 +127,7 @@ jobs:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-japanese-source-review]')
     needs: contract-tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -152,7 +152,7 @@ jobs:
           HF_HUB_DISABLE_TELEMETRY: '1'
           HF_HUB_ENABLE_HF_TRANSFER: '0'
           TOKENIZERS_PARALLELISM: 'false'
-        run: python scripts/translation/smoke-japanese-source.py --limit 10 --targets en,zh,ms --out japanese-source-review.json
+        run: python scripts/translation/smoke-japanese-source.py --limit 15 --targets en,zh,ms --out japanese-source-review.json
       - name: Upload Japanese source review evidence
         if: always()
         uses: actions/upload-artifact@v4
