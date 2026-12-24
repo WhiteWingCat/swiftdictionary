@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-51",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-52",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -74786,9 +74786,9 @@
           "definitionJa": "技能や知識を身につけるために、同じことを繰り返し行って上達を目指すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつれんしゅうすることがたいせつです。",
-              "reading": "まいにちすこしずつれんしゅうすることがたいせつです",
-              "romaji": "mainichisukoshizutsurenshuusurukotogataisetsudesu"
+              "sentence": "まいにちぴあのをれんしゅうして、すきなきょくをひけるようになりました。",
+              "reading": "まいにちぴあのをれんしゅうしてすきなきょくをひけるようになりました",
+              "romaji": "mainichipianoorenshuushitesukinakyokuohikeruyouninarimashita"
             }
           ]
         }
@@ -74802,7 +74802,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
@@ -74830,9 +74830,9 @@
           "definitionJa": "目的地へ向かうために、今いる場所を離れて移動を始めることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつしゅっぱつすることがたいせつです。",
-              "reading": "まいにちすこしずつしゅっぱつすることがたいせつです",
-              "romaji": "mainichisukoshizutsushuppatsusurukotogataisetsudesu"
+              "sentence": "あさろくじにいえをしゅっぱつして、えきまであるきました。",
+              "reading": "あさろくじにいえをしゅっぱつしてえきまであるきました",
+              "romaji": "asarokujiniieoshuppatsushiteekimadearukimashita"
             }
           ]
         }
@@ -74846,7 +74846,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
@@ -74874,9 +74874,9 @@
           "definitionJa": "人や乗り物が、移動先としていた場所に着くことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつとうちゃくすることがたいせつです。",
-              "reading": "まいにちすこしずつとうちゃくすることがたいせつです",
-              "romaji": "mainichisukoshizutsutouchakusurukotogataisetsudesu"
+              "sentence": "ひこうきはよていよりじゅっぷんはやくくうこうにとうちゃくしました。",
+              "reading": "ひこうきはよていよりじゅっぷんはやくくうこうにとうちゃくしました",
+              "romaji": "hikoukihayoteiyorijuppunhayakukuukounitouchakushimashita"
             }
           ]
         }
@@ -74890,7 +74890,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
@@ -74918,9 +74918,9 @@
           "definitionJa": "目的地へ向かう途中で、利用する乗り物や路線を別のものに変えることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつのりかえることがたいせつです。",
-              "reading": "まいにちすこしずつのりかえることがたいせつです",
-              "romaji": "mainichisukoshizutsunorikaerukotogataisetsudesu"
+              "sentence": "しんじゅくえきでちゅうおうせんにのりかえてください。",
+              "reading": "しんじゅくえきでちゅうおうせんにのりかえてください",
+              "romaji": "shinjukuekidechuuousenninorikaetekudasai"
             }
           ]
         }
@@ -74934,7 +74934,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -74962,9 +74962,9 @@
           "definitionJa": "乗り物から外へ出ること、または高い場所から低い場所へ移動することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおりることがたいせつです。",
-              "reading": "まいにちすこしずつおりることがたいせつです",
-              "romaji": "mainichisukoshizutsuorirukotogataisetsudesu"
+              "sentence": "つぎのえきでおりて、ひだりのかいだんをつかってください。",
+              "reading": "つぎのえきでおりてひだりのかいだんをつかってください",
+              "romaji": "tsuginoekideoritehidarinokaidanotsukattekudasai"
             }
           ]
         }
@@ -74978,7 +74978,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -75006,9 +75006,9 @@
           "definitionJa": "階段や坂、山などを通って、低い場所から高い場所へ進むことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつのぼることがたいせつです。",
-              "reading": "まいにちすこしずつのぼることがたいせつです",
-              "romaji": "mainichisukoshizutsunoborukotogataisetsudesu"
+              "sentence": "まいあさ、けんこうのためにちかくのやまをのぼります。",
+              "reading": "まいあさけんこうのためにちかくのやまをのぼります",
+              "romaji": "maiasakenkounotamenichikakunoyamaonoborimasu"
             }
           ]
         }
@@ -75022,7 +75022,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75050,9 +75050,9 @@
           "definitionJa": "坂や階段などを通って、高い場所から低い場所へ進むことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつくだることがたいせつです。",
-              "reading": "まいにちすこしずつくだることがたいせつです",
-              "romaji": "mainichisukoshizutsukudarukotogataisetsudesu"
+              "sentence": "ながいさかをくだるときは、ころばないようにきをつけてください。",
+              "reading": "ながいさかをくだるときはころばないようにきをつけてください",
+              "romaji": "nagaisakaokudarutokihakorobanaiyounikiotsuketekudasai"
             }
           ]
         }
@@ -75066,7 +75066,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75094,9 +75094,9 @@
           "definitionJa": "道や川、橋などの一方の側から反対側へ移動することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつわたることがたいせつです。",
-              "reading": "まいにちすこしずつわたることがたいせつです",
-              "romaji": "mainichisukoshizutsuwatarukotogataisetsudesu"
+              "sentence": "しんごうがあおになってから、どうろをわたりましょう。",
+              "reading": "しんごうがあおになってからどうろをわたりましょう",
+              "romaji": "shingougaaoninattekaradouroowatarimashou"
             }
           ]
         }
@@ -75110,7 +75110,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75138,9 +75138,9 @@
           "definitionJa": "進んでいる方向を変えて、別の方向へ進むことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつまがることがたいせつです。",
-              "reading": "まいにちすこしずつまがることがたいせつです",
-              "romaji": "mainichisukoshizutsumagarukotogataisetsudesu"
+              "sentence": "つぎのかどをみぎにまがると、ゆうびんきょくがあります。",
+              "reading": "つぎのかどをみぎにまがるとゆうびんきょくがあります",
+              "romaji": "tsuginokadoomiginimagarutoyuubinkyokugaarimasu"
             }
           ]
         }
@@ -75154,7 +75154,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75182,9 +75182,9 @@
           "definitionJa": "動いていた人や乗り物が動きをやめること、または宿泊することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつとまることがたいせつです。",
-              "reading": "まいにちすこしずつとまることがたいせつです",
-              "romaji": "mainichisukoshizutsutomarukotogataisetsudesu"
+              "sentence": "このばすは、びょういんのまえにとまります。",
+              "reading": "このばすはびょういんのまえにとまります",
+              "romaji": "konobasuhabyouinnomaenitomarimasu"
             }
           ]
         }
@@ -75198,7 +75198,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75226,9 +75226,9 @@
           "definitionJa": "動いている物を止まった状態にすること、または進行を中断させることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつとめることがたいせつです。",
-              "reading": "まいにちすこしずつとめることがたいせつです",
-              "romaji": "mainichisukoshizutsutomerukotogataisetsudesu"
+              "sentence": "くるまをとめてから、にもつをおろしてください。",
+              "reading": "くるまをとめてからにもつをおろしてください",
+              "romaji": "kurumaotometekaranimotsuooroshitekudasai"
             }
           ]
         }
@@ -75242,7 +75242,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -75270,9 +75270,9 @@
           "definitionJa": "人や物の位置が変わったり、活動や動作を始めたりすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつうごくことがたいせつです。",
-              "reading": "まいにちすこしずつうごくことがたいせつです",
-              "romaji": "mainichisukoshizutsuugokukotogataisetsudesu"
+              "sentence": "とけいのはりが、ゆっくりうごいています。",
+              "reading": "とけいのはりがゆっくりうごいています",
+              "romaji": "tokeinoharigayukkuriugoiteimasu"
             }
           ]
         }
@@ -75286,7 +75286,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75314,9 +75314,9 @@
           "definitionJa": "人や物に力を加えて、その位置や状態を変えることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつうごかすことがたいせつです。",
-              "reading": "まいにちすこしずつうごかすことがたいせつです",
-              "romaji": "mainichisukoshizutsuugokasukotogataisetsudesu"
+              "sentence": "おもいはこをひとりでうごかすのはたいへんです。",
+              "reading": "おもいはこをひとりでうごかすのはたいへんです",
+              "romaji": "omoihakoohitorideugokasunohataihendesu"
             }
           ]
         }
@@ -75330,7 +75330,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75358,9 +75358,9 @@
           "definitionJa": "物を持ったり乗り物を使ったりして、別の場所へ移すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつはこぶことがたいせつです。",
-              "reading": "まいにちすこしずつはこぶことがたいせつです",
-              "romaji": "mainichisukoshizutsuhakobukotogataisetsudesu"
+              "sentence": "ひっこしのために、おおきなつくえをとなりのへやへはこびました。",
+              "reading": "ひっこしのためにおおきなつくえをとなりのへやへはこびました",
+              "romaji": "hikkoshinotameniookinatsukueotonarinoheyahehakobimashita"
             }
           ]
         }
@@ -75374,7 +75374,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75402,9 +75402,9 @@
           "definitionJa": "物や人を目的の場所へ届けること、または相手に手紙や連絡などを送ることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつおくることがたいせつです。",
-              "reading": "まいにちすこしずつおくることがたいせつです",
-              "romaji": "mainichisukoshizutsuokurukotogataisetsudesu"
+              "sentence": "そつぎょうするともだちに、おいわいのはなをおくりました。",
+              "reading": "そつぎょうするともだちにおいわいのはなをおくりました",
+              "romaji": "sotsugyousurutomodachinioiwainohanaookurimashita"
             }
           ]
         }
@@ -75418,7 +75418,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75446,9 +75446,9 @@
           "definitionJa": "人から渡された物や届けられた物を、自分の手元に受け取ることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつうけとることがたいせつです。",
-              "reading": "まいにちすこしずつうけとることがたいせつです",
-              "romaji": "mainichisukoshizutsuuketorukotogataisetsudesu"
+              "sentence": "えきのまどぐちで、よやくしたきっぷをうけとりました。",
+              "reading": "えきのまどぐちでよやくしたきっぷをうけとりました",
+              "romaji": "ekinomadoguchideyoyakushitakippuouketorimashita"
             }
           ]
         }
@@ -75462,7 +75462,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75490,9 +75490,9 @@
           "definitionJa": "持っている物を相手に渡し、相手の手元に移すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつわたすことがたいせつです。",
-              "reading": "まいにちすこしずつわたすことがたいせつです",
-              "romaji": "mainichisukoshizutsuwatasukotogataisetsudesu"
+              "sentence": "かいぎのまえに、さんかしゃへしりょうをわたしました。",
+              "reading": "かいぎのまえにさんかしゃへしりょうをわたしました",
+              "romaji": "kaiginomaenisankashaheshiryouowatashimashita"
             }
           ]
         }
@@ -75506,7 +75506,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75534,9 +75534,9 @@
           "definitionJa": "借りた物を持ち主に戻すこと、または元の状態や方向に戻すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつかえすことがたいせつです。",
-              "reading": "まいにちすこしずつかえすことがたいせつです",
-              "romaji": "mainichisukoshizutsukaesukotogataisetsudesu"
+              "sentence": "としょかんからかりたほんを、きょうかえしました。",
+              "reading": "としょかんからかりたほんをきょうかえしました",
+              "romaji": "toshokankarakaritahonokyoukaeshimashita"
             }
           ]
         }
@@ -75550,7 +75550,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75578,9 +75578,9 @@
           "definitionJa": "一時的に他人の物を使い、あとで持ち主に返すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつかりることがたいせつです。",
-              "reading": "まいにちすこしずつかりることがたいせつです",
-              "romaji": "mainichisukoshizutsukarirukotogataisetsudesu"
+              "sentence": "りょこうのあいだ、えきでじてんしゃをかりました。",
+              "reading": "りょこうのあいだえきでじてんしゃをかりました",
+              "romaji": "ryokounoaidaekidejitenshaokarimashita"
             }
           ]
         }
@@ -75594,7 +75594,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "ichidan"
     },
     {
@@ -75622,9 +75622,9 @@
           "definitionJa": "自分の物を一時的に相手に使わせ、あとで返してもらうことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつかすことがたいせつです。",
-              "reading": "まいにちすこしずつかすことがたいせつです",
-              "romaji": "mainichisukoshizutsukasukotogataisetsudesu"
+              "sentence": "ともだちにかさをかしたので、あしたかえしてもらいます。",
+              "reading": "ともだちにかさをかしたのであしたかえしてもらいます",
+              "romaji": "tomodachinikasaokashitanodeashitakaeshitemoraimasu"
             }
           ]
         }
@@ -75638,7 +75638,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75666,9 +75666,9 @@
           "definitionJa": "商品やサービスを受ける代わりに、お金を相手へ渡すことです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつはらうことがたいせつです。",
-              "reading": "まいにちすこしずつはらうことがたいせつです",
-              "romaji": "mainichisukoshizutsuharaukotogataisetsudesu"
+              "sentence": "れすとらんで、かーどをつかってりょうきんをはらいました。",
+              "reading": "れすとらんでかーどをつかってりょうきんをはらいました",
+              "romaji": "resutorandekadootsukatteryoukinoharaimashita"
             }
           ]
         }
@@ -75682,7 +75682,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75710,9 +75710,9 @@
           "definitionJa": "お金を渡して、商品やサービスなどを自分のものにすることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつかうことがたいせつです。",
-              "reading": "まいにちすこしずつかうことがたいせつです",
-              "romaji": "mainichisukoshizutsukaukotogataisetsudesu"
+              "sentence": "やさいをかうために、あさのいちばへいきました。",
+              "reading": "やさいをかうためにあさのいちばへいきました",
+              "romaji": "yasaiokautameniasanoichibaheikimashita"
             }
           ]
         }
@@ -75726,7 +75726,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75754,9 +75754,9 @@
           "definitionJa": "商品や物を相手に渡し、その代金を受け取ることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつうることがたいせつです。",
-              "reading": "まいにちすこしずつうることがたいせつです",
-              "romaji": "mainichisukoshizutsuurukotogataisetsudesu"
+              "sentence": "このみせでは、ちいきでとれたくだものをうっています。",
+              "reading": "このみせではちいきでとれたくだものをうっています",
+              "romaji": "konomisedehachiikidetoretakudamonooutteimasu"
             }
           ]
         }
@@ -75770,7 +75770,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75798,9 +75798,9 @@
           "definitionJa": "参加や利用などを希望して、必要な情報を提出し正式に申し出ることです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつもうしこむことがたいせつです。",
-              "reading": "まいにちすこしずつもうしこむことがたいせつです",
-              "romaji": "mainichisukoshizutsumoushikomukotogataisetsudesu"
+              "sentence": "なつのこうざにさんかするため、ほーむぺーじからもうしこみました。",
+              "reading": "なつのこうざにさんかするためほーむぺーじからもうしこみました",
+              "romaji": "natsunokouzanisankasurutamehomupejikaramoushikomimashita"
             }
           ]
         }
@@ -75814,7 +75814,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "godan"
     },
     {
@@ -75842,9 +75842,9 @@
           "definitionJa": "後で利用したり参加したりできるように、日時や席などを前もって確保することです。",
           "examples": [
             {
-              "sentence": "まいにちすこしずつよやくすることがたいせつです。",
-              "reading": "まいにちすこしずつよやくすることがたいせつです",
-              "romaji": "mainichisukoshizutsuyoyakusurukotogataisetsudesu"
+              "sentence": "まんいんになるまえに、ひこうきのせきをよやくしました。",
+              "reading": "まんいんになるまえにひこうきのせきをよやくしました",
+              "romaji": "maninninarumaenihikoukinosekioyoyakushimashita"
             }
           ]
         }
@@ -75858,7 +75858,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 2,
+      "revision": 3,
       "conjugationClass": "suru"
     },
     {
