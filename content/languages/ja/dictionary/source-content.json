@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-33",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-34",
   "releaseStatus": "in-progress",
   "characters": [
     {
@@ -27558,12 +27558,12 @@
       "senses": [
         {
           "id": "ja.sense.kanjou.1",
-          "definitionJa": "かんじょう。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "感情は、喜び、怒り、悲しみ、恐れなど、出来事に応じて心に生じる反応です。",
           "examples": [
             {
-              "sentence": "「かんじょう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "おんがくをきくと、さまざまなかんじょうがうまれます。",
+              "reading": "おんがくをきくとさまざまなかんじょうがうまれます",
+              "romaji": "ongakuokikutosamazamanakanjougaumaremasu"
             }
           ]
         }
@@ -27577,7 +27577,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27601,12 +27601,12 @@
       "senses": [
         {
           "id": "ja.sense.hyougen.1",
-          "definitionJa": "ひょうげん。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "表現は、考えや感情、情報などを、言葉や動作、作品などで外に示すことです。",
           "examples": [
             {
-              "sentence": "「ひょうげん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えをつかって、ことばにできないきもちをひょうげんしました。",
+              "reading": "えをつかってことばにできないきもちをひょうげんしました",
+              "romaji": "eotsukattekotobanidekinaikimochiohyougenshimashita"
             }
           ]
         }
@@ -27620,7 +27620,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27644,12 +27644,12 @@
       "senses": [
         {
           "id": "ja.sense.kaiwa.1",
-          "definitionJa": "かいわ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "会話は、二人以上の人が言葉を交わし、情報や考えを伝え合うことです。",
           "examples": [
             {
-              "sentence": "「かいわ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "えきまでのあいだ、ともだちとかいわをたのしみました。",
+              "reading": "えきまでのあいだともだちとかいわをたのしみました",
+              "romaji": "ekimadenoaidatomodachitokaiwaotanoshimimashita"
             }
           ]
         }
@@ -27663,7 +27663,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27687,12 +27687,12 @@
       "senses": [
         {
           "id": "ja.sense.denwa-b03.1",
-          "definitionJa": "でんわ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "電話は、離れた場所にいる人と音声を通じて話すための通信手段や、その通話です。",
           "examples": [
             {
-              "sentence": "「でんわ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "でんわで、あしたのまちあわせじかんをきめました。",
+              "reading": "でんわであしたのまちあわせじかんをきめました",
+              "romaji": "denwadeashitanomachiawasejikanokimemashita"
             }
           ]
         }
@@ -27706,7 +27706,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27730,12 +27730,12 @@
       "senses": [
         {
           "id": "ja.sense.meeru.1",
-          "definitionJa": "メール。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "メールは、インターネットなどを通じて送受信する電子的な手紙やメッセージです。",
           "examples": [
             {
-              "sentence": "「メール」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいぎのしりょうを、めーるでおくりました。",
+              "reading": "かいぎのしりょうをめーるでおくりました",
+              "romaji": "kaiginoshiryouomeerudeokurimashita"
             }
           ]
         }
@@ -27749,7 +27749,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -27773,12 +27773,12 @@
       "senses": [
         {
           "id": "ja.sense.tegami.1",
-          "definitionJa": "てがみ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "手紙は、伝えたい内容を紙などに書き、相手に届ける文書です。",
           "examples": [
             {
-              "sentence": "「てがみ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "そふぼに、りょこうのしゃしんをそえててがみをおくりました。",
+              "reading": "そふぼにりょこうのしゃしんをそえててがみをおくりました",
+              "romaji": "sofuboniryokounoshashinosoetetegamiookurimashita"
             }
           ]
         }
@@ -27792,7 +27792,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -27816,12 +27816,12 @@
       "senses": [
         {
           "id": "ja.sense.henji.1",
-          "definitionJa": "へんじ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "返事は、質問や連絡、呼びかけなどに対して返す言葉や反応です。",
           "examples": [
             {
-              "sentence": "「へんじ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しつもんのへんじを、あしたまでにおねがいします。",
+              "reading": "しつもんのへんじをあしたまでにおねがいします",
+              "romaji": "shitsumonnohenjioashitamadenionegaishimasu"
             }
           ]
         }
@@ -27835,7 +27835,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27859,12 +27859,12 @@
       "senses": [
         {
           "id": "ja.sense.aisatsu.1",
-          "definitionJa": "あいさつ。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "挨拶は、人に会ったときや別れるときなどに交わす、礼儀を示す言葉や行動です。",
           "examples": [
             {
-              "sentence": "「あいさつ」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あさ、となりのひとにげんきよくあいさつしました。",
+              "reading": "あさとなりのひとにげんきよくあいさつしました",
+              "romaji": "asatonarinohitonigenkiyokuaisatsushimashita"
             }
           ]
         }
@@ -27878,7 +27878,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27902,12 +27902,12 @@
       "senses": [
         {
           "id": "ja.sense.shoukai.1",
-          "definitionJa": "しょうかい。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "紹介は、人や物事について、相手が知らない情報を伝えて知らせることです。",
           "examples": [
             {
-              "sentence": "「しょうかい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ともだちが、わたしをせんせいにしょうかいしてくれました。",
+              "reading": "ともだちがわたしをせんせいにしょうかいしてくれました",
+              "romaji": "tomodachigawatashiosenseinishoukaishitekuremashita"
             }
           ]
         }
@@ -27921,7 +27921,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27945,12 +27945,12 @@
       "senses": [
         {
           "id": "ja.sense.tsuuyaku.1",
-          "definitionJa": "つうやく。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "通訳は、話し言葉を別の言語に置き換え、話し手と聞き手の意思疎通を助けることです。",
           "examples": [
             {
-              "sentence": "「つうやく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいぎでは、つうやくのひとがにほんごをえいごにかえました。",
+              "reading": "かいぎではつうやくのひとがにほんごをえいごにかえました",
+              "romaji": "kaigidehatsuuyakunohitoganihongooeigonikaemashita"
             }
           ]
         }
@@ -27964,7 +27964,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -27988,12 +27988,12 @@
       "senses": [
         {
           "id": "ja.sense.honyaku.1",
-          "definitionJa": "ほんやく。社会生活、文化、情報交換、制度、公共生活に関係する語。",
+          "definitionJa": "翻訳は、文章や書かれた内容を別の言語に置き換えることです。",
           "examples": [
             {
-              "sentence": "「ほんやく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このほんのほんやくには、さんかげつかかりました。",
+              "reading": "このほんのほんやくにはさんかげつかかりました",
+              "romaji": "konohonnohonyakunihasankagetsukakarimashita"
             }
           ]
         }
@@ -28007,7 +28007,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30310,12 +30310,12 @@
       "senses": [
         {
           "id": "ja.sense.shudan.1",
-          "definitionJa": "しゅだん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "手段は、目的を達成するために用いる方法や道具です。",
           "examples": [
             {
-              "sentence": "「しゅだん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "もくてきにあわせて、いちばんよいしゅだんをえらびました。",
+              "reading": "もくてきにあわせていちばんよいしゅだんをえらびました",
+              "romaji": "mokutekiniawaseteichibanyoishudanoerabimashita"
             }
           ]
         }
@@ -30329,7 +30329,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30353,12 +30353,12 @@
       "senses": [
         {
           "id": "ja.sense.houhou.1",
-          "definitionJa": "ほうほう。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "方法は、物事を行ったり問題を解決したりするための手順ややり方です。",
           "examples": [
             {
-              "sentence": "「ほうほう」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "せんせいは、もんだいをとくほうほうをおしえてくれました。",
+              "reading": "せんせいはもんだいをとくほうほうをおしえてくれました",
+              "romaji": "senseihamondaiotokuhouhouooshietekuremashita"
             }
           ]
         }
@@ -30372,7 +30372,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30396,12 +30396,12 @@
       "senses": [
         {
           "id": "ja.sense.tejun.1",
-          "definitionJa": "てじゅん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "手順は、作業や手続きを進めるときに守る、一つ一つの順序です。",
           "examples": [
             {
-              "sentence": "「てじゅん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "あんぜんのために、せつめいしょのてじゅんをまもりました。",
+              "reading": "あんぜんのためにせつめいしょのてじゅんをまもりました",
+              "romaji": "anzennotamenisetsumeishonotejunomamorimashita"
             }
           ]
         }
@@ -30415,7 +30415,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "health"
       ]
@@ -30439,12 +30439,12 @@
       "senses": [
         {
           "id": "ja.sense.kijun.1",
-          "definitionJa": "きじゅん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "基準は、物事を比べたり判断したりするときのよりどころとなる標準です。",
           "examples": [
             {
-              "sentence": "「きじゅん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "このしけんでは、あんてんのきじゅんがきびしくきめられています。",
+              "reading": "このしけんではあんてんのきじゅんがきびしくきめられています",
+              "romaji": "konoshikendehaantennokijungakibishikukimerareteimasu"
             }
           ]
         }
@@ -30458,7 +30458,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30482,12 +30482,12 @@
       "senses": [
         {
           "id": "ja.sense.gensoku.1",
-          "definitionJa": "げんそく。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "原則は、さまざまな場合に共通して当てはめる、基本となる考え方や決まりです。",
           "examples": [
             {
-              "sentence": "「げんそく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "こうきょうのばしょでは、きまりをまもるのがげんそくです。",
+              "reading": "こうきょうのばしょではきまりをまもるのがげんそくです",
+              "romaji": "koukyounobashodehakimariomamorunogagensokudesu"
             }
           ]
         }
@@ -30501,7 +30501,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30525,12 +30525,12 @@
       "senses": [
         {
           "id": "ja.sense.houshin.1",
-          "definitionJa": "ほうしん。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "方針は、組織や個人が今後どのように行動するかを示す基本的な考えです。",
           "examples": [
             {
-              "sentence": "「ほうしん」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "かいしゃは、らいねんのうんえいほうしんをはっぴょうしました。",
+              "reading": "かいしゃはらいねんのうんえいほうしんをはっぴょうしました",
+              "romaji": "kaishaharainennouneihoushinohappyoushimashita"
             }
           ]
         }
@@ -30544,7 +30544,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30568,12 +30568,12 @@
       "senses": [
         {
           "id": "ja.sense.senryaku.1",
-          "definitionJa": "せんりゃく。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "戦略は、目標を達成するために、状況を考えて立てる長期的・全体的な計画です。",
           "examples": [
             {
-              "sentence": "「せんりゃく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "ちーむは、しあいにかつためのせんりゃくをねりなおしました。",
+              "reading": "ちーむはしあいにかつためのせんりゃくをねりなおしました",
+              "romaji": "chiimuhashiainikatsutamenosenryakuonerinaoshimashita"
             }
           ]
         }
@@ -30587,7 +30587,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30611,12 +30611,12 @@
       "senses": [
         {
           "id": "ja.sense.seisaku.1",
-          "definitionJa": "せいさく。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "政策は、政府や自治体などが社会の課題に対応するために定める方針や施策です。",
           "examples": [
             {
-              "sentence": "「せいさく」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "しは、こどものそだちをささえるせいさくをはじめました。",
+              "reading": "しはこどものそだちをささえるせいさくをはじめました",
+              "romaji": "shihakodomonosodachiosasaeruseisakuohajimemashita"
             }
           ]
         }
@@ -30630,7 +30630,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
@@ -30697,12 +30697,12 @@
       "senses": [
         {
           "id": "ja.sense.jittai.1",
-          "definitionJa": "じったい。専門的な議論、公共的な課題、分析や運営に関係する語。",
+          "definitionJa": "実態は、表面から想像される様子ではなく、実際に存在している状態や事情です。",
           "examples": [
             {
-              "sentence": "「じったい」という言葉を覚えました。",
-              "reading": "ということばをおぼえました",
-              "romaji": "to iu kotoba o oboemashita"
+              "sentence": "げんばのじったいをしるために、ちょうさをしました。",
+              "reading": "げんばのじったいをしるためにちょうさをしました",
+              "romaji": "genbanojittaioshirutamenichousaoshimashita"
             }
           ]
         }
@@ -30716,7 +30716,7 @@
         "modelVersion": "GPT-6",
         "generatedAt": "2026-12-19"
       },
-      "revision": 1,
+      "revision": 2,
       "categories": [
         "daily-life"
       ]
