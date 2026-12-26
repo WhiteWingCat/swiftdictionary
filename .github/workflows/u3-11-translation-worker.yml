@@ -268,4 +268,4 @@ jobs:
           LIMIT=200
           if (( REQUESTED_LIMIT < LIMIT )); then LIMIT="$REQUESTED_LIMIT"; fi
           echo "Processing at most $LIMIT jobs in this worker slot (hard cap 200)."
-          python scripts/translation/local-worker.py --run-queue --limit "$LIMIT"
+          python scripts/translation/local-worker.py --run-queue --content-type dictionary_entry --limit "$LIMIT"
