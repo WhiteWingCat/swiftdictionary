@@ -20,6 +20,7 @@ on:
   push:
     branches:
       - u3.11-multilingual-translation-bus
+      - u4.0-translation-throughput-recovery
     paths:
       - '.github/workflows/u3-11-translation-infrastructure.yml'
       - '.github/workflows/u3-11-translation-worker.yml'
@@ -165,6 +166,8 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261221100000_u311_translation_batch_enqueue.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261221120000_u311_translation_daily_budget_scale.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261221170000_u311_translation_worker_lease_window.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261226034144_u311_translation_source_revision_guard.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261226041959_u311_dictionary_only_claim_rpc.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_worker_settings.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_approval_reuse.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql
