@@ -51,7 +51,7 @@ try{
  const fullPath=path.join(temp,"full.jsonl");
  const full=spawnSync(process.execPath,["scripts/translation/export-japanese-dictionary-sources.mjs","--all-ids","--out",fullPath],{cwd:root,encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"1"}});
  assert.equal(full.status,0,full.stderr||full.stdout);
- const fullRows=fs.readFileSync(fullPath,"utf8").trim().split(/\\r?\\n/).map(JSON.parse);
+ const fullRows=fs.readFileSync(fullPath,"utf8").trim().split(/\r?\n/).map(JSON.parse);
  assert.equal(fullRows.length,source.words.length+source.characters.length);
  assert.equal(fullRows.filter(row=>!row.payload.readings).length,source.words.length);
  assert.equal(fullRows.filter(row=>Array.isArray(row.payload.readings)).length,source.characters.length);
