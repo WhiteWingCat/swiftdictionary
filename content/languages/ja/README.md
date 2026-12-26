@@ -172,7 +172,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 
 ## U4.0 Japanese source — Translation Bus preparation
 
-- `scripts/translation/export-japanese-dictionary-sources.mjs` exports revision-pinned Japanese Dictionary records into the existing U3.11 JSONL envelope. It includes Japanese headwords, part of speech, definitions and sense-level examples while keeping reading/romaji learning metadata out of the translatable payload.
+- `scripts/translation/export-japanese-dictionary-sources.mjs` exports revision-pinned Japanese lexical words and Kanji character records into the existing U3.11 JSONL envelope. Word payloads retain the established headword/part-of-speech/definition/sense contract; character payloads carry character meanings and reading metadata. Guarded full export covers all 1,794 words and 82 characters (1,876 records).
 - The exporter requires an explicit stable-ID list. Full-catalogue export is blocked unless the internal diff-mode guard is set; unknown IDs, duplicate IDs, missing senses/examples and oversized payloads fail closed.
 - `scripts/translation/detect-changed-japanese-dictionary-sources.mjs` compares revision-pinned Japanese exports across two Git refs, emits changed source envelopes and withdrawal records, and rejects translatable payload changes without a source revision bump. It is a local diff detector only; the output is not enqueued automatically.
 - `.github/workflows/u4-0-japanese-source-diff.yml` runs that detector on Japanese source/exporter changes and uploads changed/removed JSONL artifacts only. It has read-only repository permission and no OIDC, Supabase credentials, enqueue step or publication path.
