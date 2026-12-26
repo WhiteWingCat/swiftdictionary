@@ -49,7 +49,7 @@ begin
  end loop;
  return v_count;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.claim_translation_jobs(p_worker_id text, p_batch_size integer DEFAULT 2, p_daily_budget integer DEFAULT 0)
@@ -136,7 +136,7 @@ begin
  )
  select claimed.* from claimed join logged on logged.job_id=claimed.id;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.publish_translation_job(p_job_id bigint, p_worker_id text, p_translated_payload jsonb, p_qa_version text, p_provider_profile text)
@@ -192,7 +192,7 @@ begin
   locked_at=null,locked_by=null,completed_at=now(),updated_at=now() where id=v.id;
  return true;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.reuse_translation_job(p_job_id bigint, p_worker_id text, p_qa_version text, p_provider_profile text)
