@@ -92,6 +92,40 @@ Deno.test("OIDC bridge accepts the exact authorized push identity", async () => 
   assertEquals(supabase.calls[0].args.p_batch_size, 10);
 });
 
+Deno.test("Dictionary-focused worker claims through the Dictionary-only RPC", async () => {
+  const supabase = mockSupabase([]);
+  const response = await handleRequest(
+    await makeRequest({
+      action: "claim",
+      content_type: "dictionary_entry",
+      qa_version: QA_VERSION,
+      worker_id: "123e4567-e89b-42d3-a456-426614174000",
+      batch_size: 10,
+    }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 9000 }),
+  );
+  assertEquals(response.status, 200);
+  assertEquals((await response.json()).ok, true);
+  assertEquals(supabase.calls[0].name, "u311_claim_dictionary_translation_jobs");
+  assertEquals(supabase.calls[0].args.p_batch_size, 10);
+});
+
+Deno.test("Dictionary-focused bridge rejects other content types before database access", async () => {
+  const supabase = mockSupabase([]);
+  const response = await handleRequest(
+    await makeRequest({
+      action: "claim",
+      content_type: "lesson",
+      qa_version: QA_VERSION,
+      worker_id: "123e4567-e89b-42d3-a456-426614174000",
+      batch_size: 10,
+    }),
+    dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 9000 }),
+  );
+  assertEquals(response.status, 400);
+  assertEquals(supabase.calls.length, 0);
+});
+
 Deno.test("bridge rejects missing or stale QA profiles before claiming work", async () => {
   for (const qaVersion of [undefined, "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-32-shared-han-headword"]) {
     const supabase = mockSupabase([]);
