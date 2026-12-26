@@ -24,10 +24,10 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Maximum jobs to process in this run (1-1000; claimed in batches of ten; Supabase daily budget remains the hard cap)
+        description: Requested maximum jobs per worker slot (hard-capped at 200; claimed in batches of ten; Supabase daily budget remains the hard cap)
         required: true
         type: number
-        default: 1000
+        default: 200
       scan_course_inventory:
         description: Run a one-time full static and database-backed course inventory (requires source enqueue enabled)
         required: true
@@ -261,8 +261,11 @@ jobs:
           TOKENIZERS_PARALLELISM: 'false'
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            LIMIT="${{ inputs.limit }}"
+            REQUESTED_LIMIT="${{ inputs.limit }}"
           else
-            LIMIT=1000
+            REQUESTED_LIMIT=1000
           fi
+          LIMIT=200
+          if (( REQUESTED_LIMIT < LIMIT )); then LIMIT="$REQUESTED_LIMIT"; fi
+          echo "Processing at most $LIMIT jobs in this worker slot (hard cap 200)."
           python scripts/translation/local-worker.py --run-queue --limit "$LIMIT"
