@@ -255,5 +255,4 @@ begin
   locked_at=null,locked_by=null,completed_at=now(),updated_at=now() where id=v.id;
  return true;
 end;
-$function$
-
+$function$;
