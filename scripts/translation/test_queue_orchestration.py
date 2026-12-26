@@ -133,12 +133,11 @@ class TranslationQueueOrchestration(unittest.TestCase):
         bridge=FakeBridge([sample_job(21),sample_job(22,headword="book")])
         result=worker.run_queue(2,bridge,lambda:models)
         self.assertEqual(result["published"],2)
-        # One combined call for definitions/examples, then one contextual
-        # fallback call per headword because this fixture uses a minimal fake.
+        # One combined call for definitions/examples, deduplicating exact
+        # repeated text, then one fallback call per contextual headword.
         self.assertEqual(len(translator.calls),3)
-        self.assertEqual(len(translator.calls[0]),4)
+        self.assertEqual(len(translator.calls[0]),2)
         self.assertEqual(translator.calls[0],[
-            "A movable barrier.","Open the door.",
             "A movable barrier.","Open the door."
         ])
 
