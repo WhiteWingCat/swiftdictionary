@@ -48,6 +48,28 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","zh"),"汉字词条")
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
+    def test_queue_defaults_to_dictionary_only_and_requests_dictionary_rpc_scope(self):
+        class FakeBridge:
+            def __init__(self): self.requests=[]
+            def call(self,request):
+                self.requests.append(request)
+                return {"jobs":[]}
+        bridge=FakeBridge()
+        worker.run_queue(1,bridge)
+        self.assertEqual(len(bridge.requests),1)
+        self.assertEqual(bridge.requests[0]["content_type"],"dictionary_entry")
+        self.assertEqual(bridge.requests[0]["action"],"claim")
+
+    def test_queue_all_mode_omits_dictionary_scope_for_legacy_generic_claim(self):
+        class FakeBridge:
+            def __init__(self): self.requests=[]
+            def call(self,request):
+                self.requests.append(request)
+                return {"jobs":[]}
+        bridge=FakeBridge()
+        worker.run_queue(1,bridge,content_type="all")
+        self.assertNotIn("content_type",bridge.requests[0])
+
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
         self.assertTrue(worker.QA_VERSION.endswith("-40-japanese-kana-homophone-context-target-script-field-repair"))
 
