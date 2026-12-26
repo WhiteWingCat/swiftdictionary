@@ -17,7 +17,7 @@ const root=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),"swift-u40-ja
 const baseDir=path.join(temp,"base"),headDir=path.join(temp,"head");
 function git(args){return execFileSync("git",args,{cwd:root,encoding:"utf8",stdio:["ignore","pipe","pipe"]});}
 function exportAt(worktree,destination){
- const exporter=path.join(worktree,"scripts/translation/export-japanese-dictionary-sources.mjs");
+ const exporter=path.join(root,"scripts/translation/export-japanese-dictionary-sources.mjs");
  const run=spawnSync(process.execPath,[exporter,"--all-ids","--out",destination],{
   cwd:worktree,encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"1"}
  });
