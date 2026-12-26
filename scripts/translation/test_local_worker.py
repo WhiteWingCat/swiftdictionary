@@ -1045,6 +1045,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         for target in ("en","zh"):
             translated=__import__("copy").deepcopy(source)
             translated["definition"]="A Kanji representing small size or degree." if target=="en" else "表示大小或程度较小的汉字。"
+            translated["jlpt_rationale"]="A Kanji used in basic everyday vocabulary." if target=="en" else "在日常生活基础词汇中使用的汉字。"
             translator=ExplicitRepair()
             paths=worker.repair_untranslated_script_fields(source,translated,"ja",target,"dictionary_entry",translator)
             self.assertIn(("readings",0,"note"),paths)
