@@ -34,9 +34,6 @@ for(const item of records){
  if(seen.has(word.id))throw new Error("Duplicate Japanese source ID: "+word.id);
  seen.add(word.id);
  if(!Number.isInteger(word.revision)||word.revision<1)throw new Error("Invalid source revision: "+word.id);
- if(typeof word.writtenForm!=="string"||!word.writtenForm.trim())throw new Error("Missing Japanese written form: "+word.id);
- if(!Array.isArray(word.partOfSpeech)||!word.partOfSpeech.length||word.partOfSpeech.some(value=>typeof value!=="string"||!value.trim()))throw new Error("Missing part-of-speech metadata: "+word.id);
- if(!Array.isArray(word.senses)||!word.senses.length)throw new Error("Missing Japanese senses: "+word.id);
  let payload;
  if(item.kind==="word"){
   if(typeof word.writtenForm!=="string"||!word.writtenForm.trim())throw new Error("Missing Japanese written form: "+word.id);
