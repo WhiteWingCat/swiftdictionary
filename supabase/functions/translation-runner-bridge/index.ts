@@ -275,7 +275,14 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
     if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 10) {
       return json({ ok: false, error: "Batch size must be between 1 and 10." }, 400);
     }
-    const { data, error } = await supabase.rpc("u311_claim_translation_jobs", {
+    const contentType = body.content_type;
+    if (contentType !== undefined && contentType !== "dictionary_entry") {
+      return json({ ok: false, error: "This recovery worker is restricted to Dictionary entries." }, 400);
+    }
+    const claimRpc = contentType === "dictionary_entry"
+      ? "u311_claim_dictionary_translation_jobs"
+      : "u311_claim_translation_jobs";
+    const { data, error } = await supabase.rpc(claimRpc, {
       p_worker_id: body.worker_id,
       p_batch_size: batchSize,
       p_daily_budget: Math.min(dailyBudget, 10000),
