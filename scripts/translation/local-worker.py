@@ -1373,17 +1373,24 @@ class GitHubOidcBridge:
             raise RuntimeError("Translation bridge rejected the request: "+str(data)[:400])
         return data
 
-def run_queue(limit,bridge,model_factory=None):
+def run_queue(limit,bridge,model_factory=None,content_type="dictionary_entry"):
     if not isinstance(limit,int) or not 1<=limit<=1000:
         raise ValueError("Queue run limit must be between 1 and 1000.")
+    if content_type not in {"dictionary_entry","all"}:
+        raise ValueError("Queue content type must be dictionary_entry or all.")
     worker_id=str(uuid.uuid4())
+    print(json.dumps({"event":"worker_started","worker_id":worker_id,
+        "content_type":content_type,"limit":limit}),flush=True)
     totals={"claimed":0,"published":0,"reused":0,"superseded":0,"failed":0}
     models=None
     disabled=False
     while totals["claimed"]<limit:
         # Keep claims aligned with the ten-record batch size validated by the CPU benchmark.
         batch_size=min(10,limit-totals["claimed"])
-        claim=bridge.call({"action":"claim","worker_id":worker_id,"batch_size":batch_size,"qa_version":QA_VERSION})
+        claim_request={"action":"claim","worker_id":worker_id,"batch_size":batch_size,"qa_version":QA_VERSION}
+        if content_type == "dictionary_entry":
+            claim_request["content_type"]="dictionary_entry"
+        claim=bridge.call(claim_request)
         if claim.get("disabled"):
             disabled=True
             break
@@ -1392,6 +1399,12 @@ def run_queue(limit,bridge,model_factory=None):
             break
         if not isinstance(jobs,list) or len(jobs)>batch_size:
             raise RuntimeError("Bridge returned an invalid or oversized claim batch.")
+        if any(job.get("locked_by") != worker_id for job in jobs):
+            raise RuntimeError("Claimed job lock owner does not match the active worker identity.")
+        print(json.dumps({"event":"queue_batch_claimed","worker_id":worker_id,
+            "job_ids":[job.get("id") for job in jobs],
+            "content_types":sorted({job.get("content_type") for job in jobs}),
+            "source_languages":sorted({job.get("source_language") for job in jobs})}),flush=True)
         totals["claimed"]+=len(jobs)
         pending_jobs=[]
         for job in jobs:
@@ -1765,6 +1778,8 @@ def main():
     parser.add_argument("--smoke-test",action="store_true")
     parser.add_argument("--run-queue",action="store_true")
     parser.add_argument("--limit",type=int,default=1000)
+    parser.add_argument("--content-type",choices=["dictionary_entry","all"],default="dictionary_entry",
+        help="Default is Dictionary-only for U4.0; use all only for an explicitly approved broader run.")
     args=parser.parse_args()
     if not 1<=args.limit<=1000: parser.error("--limit must be 1..1000")
     if not args.smoke_test and not args.run_queue:
@@ -1882,6 +1897,6 @@ def main():
     bridge_url=os.environ.get("TRANSLATION_BRIDGE_URL","").strip()
     if not bridge_url:
         raise RuntimeError("TRANSLATION_BRIDGE_URL is not configured.")
-    run_queue(args.limit,GitHubOidcBridge(bridge_url))
+    run_queue(args.limit,GitHubOidcBridge(bridge_url),content_type=args.content_type)
 
 if __name__=="__main__": main()
